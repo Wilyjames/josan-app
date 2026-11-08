@@ -1,0 +1,268 @@
+// ============================================================================
+//  B-07 · K1E-03 · C15 direkt · E21 (Befund 38-9) — der Rechte-Editor
+//  kennzeichnet jedes Sonderrecht, das der Server NICHT prüft.
+// ============================================================================
+//  Befund 38-9 (docs/AUDIT-BUSINESS-2026-10-30/38-sicherheit-rls.md @ bb3da088c):
+//  „Von den 44 Sonderrechten des Katalogs prüft der Server nur 8 … Ein Entzug
+//  in der Rechte-Tabelle versteckt also nur den Knopf." Fehlender Bildschirm 1:
+//  „Rechte-Editor ohne Kennzeichnung ‚nur Bildschirm' und ‚Server prüft'".
+//  K1E-03 (b): die Kennzeichnung kommt direkt, sie entzieht nichts.
+//
+//  ① GEMESSEN, nicht abgeschrieben: welche Sonderrechte nennt der Server
+//    (Funktionskörper, Policies, Lese-/Schreib-/Eigen-/Teilrecht-Matrix in
+//    PGlite über ALLE Migrationen, dazu die Rechte-Abfragen der Edge
+//    Functions)? Genau diese Menge muss SERVER_GEPRUEFT sein — sonst lügt die
+//    Kennzeichnung, in die eine oder die andere Richtung.
+//    SCHALTER (R3637A, Entscheid Koordinator): ein Recht, dessen Prüfung
+//    hinter `c15_tuer_zu('<tür>')` steht, zählt nur, wenn diese Tür in der
+//    Saat/Fixture scharf ist (Saat: alle AUS). „Hinter" heißt: die Funktion
+//    beginnt mit `if not c15_tuer_zu('<tür>') then return …; end if;`, oder
+//    sie ist kein Einstieg (kein EXECUTE für anon/authenticated, kein Trigger,
+//    keine Policy) und wird nur aus solchen Funktionen gerufen. Gemessen in
+//    PGlite (prosrc, has_function_privilege, pg_trigger), nicht abgeschrieben.
+//    SCHARF_IN_FIXTURE legt Türen für diese Fixture scharf (Standard: keine).
+//  ①b SCHARF (K1-BAU-E21K, Inhaber „alles einschalten" #43 6549378566): dieselbe
+//    Messung je Tür mit NUR dieser Tür scharf, dann mit allen. Was dazukommt,
+//    muss SERVER_GEPRUEFT_WENN_SCHARF[<tür>] sein ; ohneServerpruefung(e,
+//    scharfeTueren) und der Editor (c15Scharf, sonst c15_tuer_zu gelesen)
+//    kennzeichnen genau nach dem Schalterzustand.
+//  ② der Editor zeigt das Zeichen bei jedem anderen Sonderrecht, und nur dort ;
+//  ③ nichts anderes ändert sich: dieselben Haken, dieselbe Zahl.
+// ============================================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import process from "node:process";
+import path from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen } from "../../bugs947/l15/_pglite-dekor.js";
+import * as KATALOG from "../../../lib/rechteKatalog.js";
+import RechteMatrix from "../../../modules/rechte/RechteMatrix.jsx";
+
+const FUNCS = path.join(process.cwd(), "supabase", "functions");
+let gemessen;
+let hinterSchalter; // Recht → Türen, deren Schalter AUS ist und hinter denen es allein steht
+let tafel;          // Türen der Schaltertafel → scharf (gelesen über c15_tuer_zu)
+let tueren;         // alle Türen der Schaltertafel
+let kandidaten;     // Sonderrechte des Katalogs (Code ∪ rechte_katalog art = 'sonder')
+let ausGemessen;    // Messung über die Kandidaten, Schalter wie die Saat (alle AUS)
+let jeTuer;         // Tür → Rechte, die NUR mit dieser Tür scharf dazukommen
+let alleGemessen;   // Messung über die Kandidaten, alle Türen scharf
+let gelesen;        // c15ScharfeTuerenLesen über ein rpc auf PGlite, alle Türen scharf
+const { SONDERRECHTE, SERVER_GEPRUEFT, ohneServerpruefung, rechteKatalog } = KATALOG;
+const WENN_SCHARF = KATALOG.SERVER_GEPRUEFT_WENN_SCHARF || {};
+
+// Türen, die diese Fixture scharf stellt — Standard keine, wie die Saat.
+const SCHARF_IN_FIXTURE = Object.freeze([]);
+
+// Erste Anweisung `if not [public.]c15_tuer_zu('<tür>') then return …; end if;`
+const TUER_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+(?:public\.)?c15_tuer_zu\(\s*'([a-z0-9_]+)'\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
+
+beforeAll(async () => {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  for (const t of SCHARF_IN_FIXTURE) {
+    await db.query(`insert into public.app_state_c15_schalter (tuer, scharf) values ($1, true)
+        on conflict (tuer) do update set scharf = true`, [t]);
+  }
+  const tafelLesen = async () => {
+    const m = new Map();
+    for (const { tuer } of (await db.query(`select tuer from public.app_state_c15_schalter order by tuer`)).rows) {
+      m.set(tuer, (await db.query(`select public.c15_tuer_zu($1) z`, [tuer])).rows[0].z === true);
+    }
+    return m;
+  };
+  tafel = await tafelLesen();
+  tueren = [...tafel.keys()];
+  // Jede Funktion in public: Körper, Einstieg (EXECUTE für anon/authenticated,
+  // Trigger, Policy) und ob ihre erste Anweisung eine C15-Tür ist.
+  const pols = (await db.query(`select coalesce(qual, '') || ' ' || coalesce(with_check, '') t from pg_policies`)).rows
+    .map((r) => r.t).join("\n");
+  const ruf = (name) => new RegExp(`(^|[^a-z0-9_])${name}\\s*\\(`, "i");
+  const funcs = (await db.query(`select p.oid::int oid, p.proname, p.prosrc,
+        (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')) offen,
+        exists (select 1 from pg_trigger t where t.tgfoid = p.oid) trig
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows
+    .map((f) => ({ ...f, tuer: (f.prosrc.match(TUER_ZUERST) || [])[1] || null, einstieg: f.offen || f.trig || ruf(f.proname).test(pols) }));
+  const tabs = (await db.query(`select table_name from information_schema.tables where table_schema = 'public'
+      and table_name in ('app_state_lesematrix', 'app_state_schreibmatrix', 'app_state_eigen_spec', 'app_state_teilrecht')`)).rows
+    .map((r) => r.table_name);
+  const edge = fs.readdirSync(FUNCS).filter((d) => fs.existsSync(path.join(FUNCS, d, "index.ts")))
+    .map((d) => fs.readFileSync(path.join(FUNCS, d, "index.ts"), "utf8")).join("\n");
+  // messen(t, rechte) : { gemessen, hinter } bei der Schaltertafel t.
+  const messen = async (t, rechte) => {
+    // wirkt(f) : greift die Prüfung in f ? { an, tueren } — an = sie greift,
+    // tueren = die AUS-Türen, hinter denen sie allein steht.
+    const memo = new Map();
+    const wirkt = (f, unterwegs = new Set()) => {
+      if (memo.has(f.oid)) return memo.get(f.oid);
+      let r;
+      if (f.tuer) r = { an: t.get(f.tuer) === true, tueren: [f.tuer] };
+      else if (f.einstieg) r = { an: true, tueren: [] };
+      else {
+        const rufer = funcs.filter((g) => g.oid !== f.oid && !unterwegs.has(g.oid) && ruf(f.proname).test(g.prosrc));
+        if (!rufer.length) r = { an: true, tueren: [] };   // kein Rufer gefunden : vorsichtig als Prüfung zählen
+        else {
+          const u = new Set([...unterwegs, f.oid]);
+          const rs = rufer.map((g) => wirkt(g, u));
+          r = rs.some((x) => x.an) ? { an: true, tueren: [] } : { an: false, tueren: [...new Set(rs.flatMap((x) => x.tueren))].sort() };
+        }
+      }
+      if (!unterwegs.size) memo.set(f.oid, r);
+      return r;
+    };
+    const g = new Set();
+    const hinter = new Map();
+    for (const recht of rechte) {
+      const lit = "'" + recht + "'";
+      const treffer = funcs.filter((f) => f.prosrc.includes(lit)).map((f) => wirkt(f));
+      const fn = treffer.filter((x) => x.an).length;
+      const pol = (await db.query(`select count(*)::int n from pg_policies
+          where position($1 in coalesce(qual, '') || ' ' || coalesce(with_check, '')) > 0`, [lit])).rows[0].n;
+      let mt = 0;
+      for (const tb of tabs) mt += (await db.query(`select count(*)::int n from public.${tb} x where position($1 in x::text) > 0`, [recht])).rows[0].n;
+      const ed = new RegExp(`(rechtFuer|p_recht:)\\s*\\(?\\s*"${recht.replace(/\./g, "\\.")}"`).test(edge);
+      if (fn + pol + mt > 0 || ed) g.add(recht);
+      else if (treffer.length) hinter.set(recht, [...new Set(treffer.flatMap((x) => x.tueren))].sort());
+    }
+    return { gemessen: g, hinter };
+  };
+  ({ gemessen, hinter: hinterSchalter } = await messen(tafel, SONDERRECHTE.map((s) => s.recht)));
+
+  // ①b · SCHARF. Kandidaten: jedes Sonderrecht des Katalogs (Code und Server-Tabelle).
+  kandidaten = [...new Set([...SONDERRECHTE.map((s) => s.recht),
+    ...(await db.query(`select recht from public.rechte_katalog where art = 'sonder'`)).rows.map((r) => r.recht)])].sort();
+  const setzen = async (scharfe) => {
+    await db.query(`update public.app_state_c15_schalter set scharf = (tuer = any($1::text[]))`, [scharfe]);
+    return tafelLesen();
+  };
+  ausGemessen = (await messen(await setzen(SCHARF_IN_FIXTURE), kandidaten)).gemessen;
+  jeTuer = new Map();
+  for (const t of tueren) {
+    const m = (await messen(await setzen([...new Set([...SCHARF_IN_FIXTURE, t])]), kandidaten)).gemessen;
+    jeTuer.set(t, [...m].filter((r) => !ausGemessen.has(r)).sort());
+  }
+  alleGemessen = (await messen(await setzen(tueren), kandidaten)).gemessen;
+  // Der Leser des Editors gegen die echte c15_tuer_zu (alle Türen scharf).
+  const rpcPglite = { rpc: async (fn, args) => {
+    if (fn !== "c15_tuer_zu") return { data: null, error: { message: "unbekannt" } };
+    return { data: (await db.query(`select public.c15_tuer_zu($1) z`, [args.p_tuer])).rows[0].z, error: null };
+  } };
+  gelesen = KATALOG.c15ScharfeTuerenLesen ? await KATALOG.c15ScharfeTuerenLesen(rpcPglite) : [];
+  await setzen(SCHARF_IN_FIXTURE);
+  await db.close();
+}, 900_000);
+afterAll(() => {});
+
+describe("C15 · E21 · ① die Liste ist gemessen", () => {
+  it("SERVER_GEPRUEFT ist genau die Menge der Sonderrechte, die der Server nennt", () => {
+    expect([...SERVER_GEPRUEFT].sort()).toEqual([...gemessen].sort());
+  });
+  it("ein Recht hinter einer Tür zählt nur, wenn ihr Schalter in der Fixture scharf ist", () => {
+    for (const t of SCHARF_IN_FIXTURE) expect(tafel.get(t), "Schalter " + t).toBe(true);
+    for (const [recht, tueren] of hinterSchalter) {
+      expect(tueren.length, recht).toBeGreaterThan(0);
+      for (const t of tueren) {
+        expect(tafel.has(t), recht + " → Tür " + t + " fehlt in der Schaltertafel").toBe(true);
+        expect(tafel.get(t), recht + " → Tür " + t).toBe(false);
+      }
+      expect(SERVER_GEPRUEFT.includes(recht), recht + " steht hinter " + tueren.join("/") + " (AUS)").toBe(false);
+    }
+  });
+  it("jedes Recht aus SERVER_GEPRUEFT ist ein Sonderrecht des Katalogs", () => {
+    const s = new Set(SONDERRECHTE.map((x) => x.recht));
+    for (const r of SERVER_GEPRUEFT) expect(s.has(r), r).toBe(true);
+  });
+  it("die Mehrheit bleibt ohne Serverprüfung (Befund 38-9: der Entzug versteckt nur)", () => {
+    const ohne = SONDERRECHTE.filter((s) => ohneServerpruefung({ ...s, art: "sonder" }));
+    expect(ohne.length).toBe(SONDERRECHTE.length - SERVER_GEPRUEFT.length);
+    expect(ohne.length).toBeGreaterThan(SERVER_GEPRUEFT.length);
+  });
+});
+
+describe("C15 · E21 · ①b mit scharfen Türen (Inhaber: alles EIN, #43 6549378566)", () => {
+  it("je Tür: was NUR mit dieser Tür scharf dazukommt, ist SERVER_GEPRUEFT_WENN_SCHARF[<tür>]", () => {
+    for (const t of tueren) expect([...(WENN_SCHARF[t] || [])].sort(), "Tür " + t).toEqual(jeTuer.get(t));
+    for (const t of Object.keys(WENN_SCHARF)) expect(tueren, "Tür " + t + " fehlt in der Schaltertafel").toContain(t);
+  });
+  it("e19 und e21 bringen die Sonderrechte, die ihr Migrationskopf nennt", () => {
+    expect(jeTuer.get("e19")).toContain("sonder.chat_alle_abteilungen");
+    for (const r of ["sonder.antrag_krank", "sonder.antrag_urlaub", "sonder.antrag_sonstige", "sonder.woche_abrechnen"]) {
+      expect(jeTuer.get("e21"), r).toContain(r);
+    }
+  });
+  it("alle Türen scharf: die Kennzeichnung folgt dem Schalter (gemessen = nicht gekennzeichnet)", () => {
+    const sonder = (r) => ({ recht: r, art: "sonder" });
+    // Rechte nur der Server-Tabelle, die der Server schon OHNE Tür prüft, sind nicht Gegenstand
+    // dieser Messung (SERVER_GEPRUEFT kennt nur den Code-Katalog) ; alles andere folgt dem Schalter.
+    const code = new Set(SONDERRECHTE.map((s) => s.recht));
+    for (const r of kandidaten.filter((x) => code.has(x) || !ausGemessen.has(x))) {
+      expect(ohneServerpruefung(sonder(r), tueren), r).toBe(!alleGemessen.has(r));
+    }
+  });
+  it("ohne Tür (Standard AUS) bleibt die Kennzeichnung wie heute", () => {
+    for (const s of SONDERRECHTE) {
+      expect(ohneServerpruefung({ ...s, art: "sonder" }), s.recht).toBe(!SERVER_GEPRUEFT.includes(s.recht));
+      expect(ohneServerpruefung({ ...s, art: "sonder" }, []), s.recht).toBe(!SERVER_GEPRUEFT.includes(s.recht));
+    }
+  });
+  it("der Editor liest die scharfen Türen über c15_tuer_zu", () => {
+    expect([...gelesen].sort()).toEqual(tueren.filter((t) => (WENN_SCHARF[t] || []).length).sort());
+    expect(gelesen).toEqual(expect.arrayContaining(["e19", "e21"]));
+  });
+  it("der Editor mit scharfen Türen: kein Zeichen bei chat_alle_abteilungen und woche_abrechnen", () => {
+    const zeichen = (c15Scharf) => {
+      const html = renderToStaticMarkup(createElement(RechteMatrix, { rolleStart: "teamleiter", c15Scharf }));
+      return new Map(html.split("<li ").slice(1).map((li) => [(li.match(/data-anker="recht\.(.+?)\.teamleiter"/) || [])[1],
+        li.includes('data-c15="ohne-server"')]).filter(([r]) => r));
+    };
+    const ein = zeichen(tueren);
+    for (const [recht, z] of ein) {
+      const e = rechteKatalog().find((k) => k.recht === recht);
+      expect(z, recht).toBe(e.art === "sonder" && !alleGemessen.has(recht));
+    }
+    expect(ein.get("sonder.chat_alle_abteilungen")).toBe(false);
+    expect(ein.get("sonder.woche_abrechnen")).toBe(false);
+    const aus = zeichen([]);
+    expect(aus.get("sonder.chat_alle_abteilungen")).toBe(true);
+    expect(aus.get("sonder.woche_abrechnen")).toBe(true);
+  });
+});
+
+describe("C15 · E21 · ② der Editor kennzeichnet", () => {
+  const html = renderToStaticMarkup(createElement(RechteMatrix, { rolleStart: "teamleiter" }));
+  // je <li> eines Rechts: Haken-Anker → Recht ; Zeichen im selben <li>
+  const zeilen = html.split("<li ").slice(1).map((li) => ({
+    recht: (li.match(/data-anker="recht\.(.+?)\.teamleiter"/) || [])[1],
+    zeichen: li.includes('data-c15="ohne-server"'),
+  })).filter((z) => z.recht);
+
+  it("jedes Sonderrecht ohne Serverprüfung trägt das Zeichen „Ohne Serverprüfung“", () => {
+    for (const s of SONDERRECHTE.filter((x) => !SERVER_GEPRUEFT.includes(x.recht))) {
+      const z = zeilen.find((y) => y.recht === s.recht);
+      expect(z, s.recht + " fehlt im Editor").toBeTruthy();
+      expect(z.zeichen, s.recht).toBe(true);
+    }
+    expect(html).toContain("Ohne Serverprüfung: ein Entzug blendet nur die Oberfläche aus.");
+  });
+  it("ein Recht, das der Server prüft, und jedes Nicht-Sonderrecht trägt es NICHT", () => {
+    for (const z of zeilen) {
+      const e = rechteKatalog().find((k) => k.recht === z.recht);
+      expect(z.zeichen, z.recht).toBe(e.art === "sonder" && !SERVER_GEPRUEFT.includes(z.recht));
+    }
+    expect(zeilen.find((z) => z.recht === "sonder.zeit_abrechnen").zeichen).toBe(false);
+  });
+});
+
+describe("C15 · E21 · ③ nichts sonst ändert sich", () => {
+  it("ein Haken je Katalog-Recht, kein zusätzlicher data-anker", () => {
+    const html = renderToStaticMarkup(createElement(RechteMatrix, { rolleStart: "lohn" }));
+    const haken = [...html.matchAll(/data-anker="recht\.([^"]+)\.([a-z]+)"/g)];
+    expect(new Set(haken.map((m) => m[1])).size).toBe(rechteKatalog().length);
+    expect(html).not.toMatch(/data-anker="[^"]*ohne/);
+  });
+});

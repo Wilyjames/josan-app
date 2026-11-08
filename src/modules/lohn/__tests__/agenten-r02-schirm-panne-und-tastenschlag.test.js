@@ -107,11 +107,20 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
   //  Le code de l'écran n'est pas touché ; ce sont ces gardes-là qui doivent
   //  tenir, et ce sont elles que ce banc épingle désormais.
   it("SAIN — les cinq sources passent par des lectures qui ne rejettent jamais", () => {
-    for (const appel of ["await sGet(\"state:antraege\", [])", "await sGet(\"state:verwaltung\", {})",
-      "await sGet(NACHWEIS_KEY, {})", "await bueroRepository.liste()",
-      "await bueroRepository.konfigListe()"]) {
-      expect(VUE, `la requête lit ${appel}`).toContain(appel);
+    // R3.4 (Lohn-Perf) : les cinq lectures partent ensemble (`Promise.all`) ;
+    // c'est parce qu'aucune ne rejette que l'attente commune ne rejette pas.
+    // 04.11.2026 · AUD-D16-G5-016 : la requête de l'écran est `nachweisQuellenLesen`
+    // (lohn/nachweisQuellen.js) — les clés nues passent par `sGetViele`, qui ne
+    // rejette pas davantage : toute panne de la lecture groupée repart clé par
+    // clé par `sGet` (lib/storage.js, `einzeln`).
+    const QUELLEN = readFileSync("src/modules/lohn/nachweisQuellen.js", "utf8");
+    expect(VUE).toContain("queryFn: nachweisQuellenLesen,");
+    for (const appel of ["sGetViele([\"state:antraege\", \"state:verwaltung\", NACHWEIS_QUELLEN_KEY,", "bueroRepository.liste()",
+      "bueroRepository.konfigListe()"]) {
+      expect(QUELLEN, `la requête lit ${appel}`).toContain(appel);
     }
+    const STORE = readFileSync("src/lib/storage.js", "utf8");
+    expect(STORE).toContain("catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}");
     // Les deux portes Büro ne sont que des `sGet` habillés.
     expect(BUERO).toContain("const l = await sGet(BUERO_KEY, []);");
     expect(BUERO).toContain("const k = await sGet(BUERO_KONFIG_KEY, {});");

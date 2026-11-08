@@ -1,0 +1,112 @@
+{
+  "build_servi": "index-DDW1eYaE.js",
+  "fzliste_nav": {
+    "ok": true,
+    "grund": "écran /fzliste"
+  },
+  "fzliste_contenu": [
+    "JOSAN",
+    "COCKPIT",
+    "WIRD GELADEN",
+    "⚠ STAGING · TEST"
+  ],
+  "fzzuord_nav": {
+    "ok": true,
+    "grund": "écran /fzzuord"
+  },
+  "fzzuord_contenu": [
+    "JOSAN",
+    "COCKPIT",
+    "WIRD GELADEN",
+    "⚠ STAGING · TEST"
+  ],
+  "fahrgemeinschaft_nav": {
+    "ok": true,
+    "grund": "écran /fahrgemeinschaft"
+  },
+  "fg_baustelle_wahl_present": 0,
+  "fg_fahrer_options": {
+    "trouve": true,
+    "total_options": 126,
+    "REDACTED": "liste integrale retiree apres capture (violation de la consigne de filtrage des tables de personnes, CONSIGNES-SIM5.md section 7) -- seuls les 5 employes du jeu et leur presence sont gardes ci-dessous",
+    "options_des_5_employes_du_jeu": [
+      {
+        "texte": "Alice Muster",
+        "valeur": "rv7s7x8",
+        "gesperre": false
+      },
+      {
+        "texte": "Benoit Muster",
+        "valeur": "zffs69a",
+        "gesperre": false
+      },
+      {
+        "texte": "Cem Muster",
+        "valeur": "8k3zlj4",
+        "gesperre": false
+      },
+      {
+        "texte": "Daria Muster",
+        "valeur": "1qht95a",
+        "gesperre": false
+      },
+      {
+        "texte": "Elena Beispiel",
+        "valeur": "9bbz8ab",
+        "gesperre": false
+      }
+    ]
+  },
+  "fg_fahrzeuge_options": {
+    "trouve": true,
+    "options": [
+      {
+        "texte": "— Fahrzeug —",
+        "valeur": "",
+        "gesperre": false
+      },
+      {
+        "texte": "Privatauto",
+        "valeur": "privat",
+        "gesperre": false
+      }
+    ]
+  },
+  "fg_baustelle_datalist": [
+    "BE-EL2 Anforderungskasten 2026-10-07",
+    "BE-EL2 LNB-Akzeptieren 2026-10-07",
+    "BE-EL2 LNB-Aufheben 2026-10-07",
+    "BE-EL2 LNB-Box-Quelle 2026-10-07",
+    "BE-EL2 LNB-Erhalten 2026-10-07",
+    "BE-EL2 LNB-Hochladen 2026-10-07",
+    "BE-EL2 LNB-Postfach 2026-10-07",
+    "BE-EL2 LNB-Rechnung 2026-10-07",
+    "BE-EL2 LNB-Tag-Quelle 2026-10-07",
+    "BE-EL2 LNB-Tag-Ziel 2026-10-07",
+    "BE-EL2 LNB-Zuruecknehmen 2026-10-07",
+    "BE-EL2 Probekasten 2026-10-07",
+    "BE-EL2 Zielkasten 2026-10-07",
+    "BE-S63-TL Probe-Kasten",
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt B - imprévus",
+    "Musterstadt C - évolution de commande",
+    "Musterstadt D - essai reseau",
+    "Musterstadt E - essai materiel",
+    "U310 Baustelle Beispiel B",
+    "U310 Baustelle Muster A",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B02 Mannheim",
+    "VT2609-B03 Karlsruhe",
+    "VT2609-B04 Saarbrücken",
+    "VT2609-B05 Darmstadt",
+    "VT2609-B06 Nürnberg",
+    "VT2609-B07 Kaiserslautern"
+  ],
+  "plan_kw45_nav": {
+    "ok": true,
+    "grund": "écran /plan/kw45-2026"
+  },
+  "plan_kw45_refus": null,
+  "plan_kw45_pathname": "/plan/kw45-2026",
+  "plan_kw45_entete": "Wochenplan\n‹\nKW 45 · 02.11-08.11.26\n▾\n›\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nWochenplan\n›\nKW 45\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\n+25\n🧭\nKOMPASS\nSchicht unvollständig\nMusterstadt A - déroulement nominal · 2026-11-02\nWarum?\nErledigen\nSpäter\n🧭\nKOMPASS\nSchicht unvollständig\nMusterstadt B - imprévus · 2026-11"
+}

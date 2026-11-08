@@ -1,0 +1,63 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 20,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:24:54.773Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : presence et etat (actif/desactive) des affordances relevees, aucun clic d ecriture.",
+  "instances": [
+    {
+      "id": "S098",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S098.P01": "vrai sur A",
+        "S098.P02": "vrai (Akte -> /postfach/akte-kw39-2026-38, KW39 = periode de l Einsatz du 23.09.2026)",
+        "S098.P03": "vrai en affordance : chaque profil n a d ecriture que dans sa categorie",
+        "S098.N01": "vrai : la vue agregee ne distribue pas l ecriture (LN desactive pour le Statistiker)"
+      },
+      "profils_mesures": {
+        "p-rolle-einsatzleiter": {
+          "ecriture": [
+            "Foto hochladen (actif)",
+            "Papier-Leistungsnachweis erfassen (actif)"
+          ]
+        },
+        "p-rolle-verwaltung": {
+          "ecriture": [
+            "Papier-Leistungsnachweis erfassen (actif)"
+          ]
+        },
+        "p-rolle-statistiker": {
+          "ecriture": [
+            "Kosten-Zuordnung",
+            "Papier-Leistungsnachweis erfassen (DESACTIVE)"
+          ]
+        }
+      },
+      "portes_du_contrat": {
+        "akte": true,
+        "checkliste": true,
+        "kontrolle_vorbereiten": true
+      },
+      "part_fermee": "chantier A (U310 Baustelle Muster A, A-U310-1, 23.09.26) : les 4 assertions observees vraies",
+      "part_bloquee": "chantiers B et C : aucun Postfach (aucun chantier Muster B ni Muster C) -> BLOCKED_AMONT",
+      "reserve": "Les ecritures n ont pas ete jouees : seule la presence et l etat de l affordance sont mesures.",
+      "preuve": [
+        "evidence/S098/chap20.json",
+        "evidence/S098/chap20-akte-droits.json",
+        "evidence/S098/p-rolle-einsatzleiter-akte.png",
+        "evidence/S098/p-rolle-statistiker-postfach.png"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 1,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 0,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  }
+}

@@ -85,7 +85,7 @@ beforeAll(async () => {
   for (const [k, v] of lignes) {
     await db.query(`insert into public.app_state (key, value) values ($1, $2)`, [k, v]);
   }
-});
+}, 300000);   // train 5 : décor PGlite (toutes les migrations), > 20 s sous la suite
 
 /** Les deux requêtes EXACTES de supabase.js (voir en-tête), sur PGlite. */
 async function getPraefixSQL(praefix) {

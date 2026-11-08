@@ -333,7 +333,9 @@ describe("S36 ③ · l'écran prévient tôt, la porte tranche", () => {
     // n°119 : rien de conséquent ne part avant le verdict de l'écriture.
     expect(nach.indexOf("if(tor.konflikt)"),
       "la porte tranche avant la trace").toBeLessThan(nach.indexOf("logEreignis("));
-    expect(nach.indexOf("if(!tor.ok)return;")).toBeLessThan(nach.indexOf("urlaubGenehmigtWirkung"));
+    // 27.10.2026 · R3.2 : les effets passent par la suite unique (wirkung.js).
+    expect(nach.indexOf("if(!tor.ok||tor.doppelt)return;")).toBeGreaterThan(0);
+    expect(nach.indexOf("if(!tor.ok||tor.doppelt)return;")).toBeLessThan(nach.indexOf("await abwesenheitWirkung("));
   });
 
   it("l'accord applique le verdict de la porte, et la Rückfrage part avec sa question", () => {

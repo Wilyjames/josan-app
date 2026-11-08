@@ -69,8 +69,13 @@ describe("LAUF 4 · K9 · le dictionnaire du lecteur", () => {
     // la preuve par le dictionnaire lui-même : parmi les noms résolus du bloc,
     // certains résolvent vers un PRÉFIXE ou une LIGNE, pas vers un bouton. Donc
     // aucune API de ce module ne rend « l'ancre à cliquer » — elle n'existe pas.
-    const r = nameAufgeloest("mitarbeiter-vorschuss", t);
-    expect(r.anker.some((a) => a.endsWith("."))).toBe(true);
+    // 05.11.2026 : le témoin « mitarbeiter-vorschuss » (résolu vers un préfixe)
+    // a été posé sous son nom ; le témoin est pris dans le dictionnaire du jour —
+    // un nom résolu vers un PRÉFIXE (« x. ») ou une LIGNE (« x.zeile »).
+    const namen = t.zeilen instanceof Map ? [...t.zeilen.keys()] : Object.keys(t.zeilen);
+    const temoin = namen.map((n) => nameAufgeloest(n, t))
+      .find((r) => r && Array.isArray(r.anker) && r.anker.some((a) => a.endsWith(".") || /\.zeile$/.test(a)));
+    expect(temoin, "aucun nom résolu vers un préfixe ou une ligne : la clause ne garderait rien").toBeTruthy();
     for (const k of Object.keys(modul)) expect(k, k).not.toMatch(/klick|ersetz|substitu/i);
   });
 });

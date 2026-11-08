@@ -65,12 +65,13 @@ describe("R02 · A15 — les clauses du Wortlaut, une par une", () => {
     expect(storno.needsLn).toBe(false);
     expect(ausfall.nachweisPflichtig, "l Ausfallschicht sortait du circuit LN").toBe(true);
     expect(ausfall.needsLn).toBe(true);
-    // la meme regle, cote Sakra : l Ausfallschicht lui est reclamee, pas le storno.
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : côté Sakra/MA, l'Ausfall
+    // n'est plus réclamée (pas travaillée). La liste du LN-Management ci-dessus N'EST PAS touchée par ce lot.
     const keys = lnEintraege(mkData(), "Ben", {}).map((e) => e.d);
-    expect(keys).toContain(3);
+    expect(keys).not.toContain(3);
     expect(keys).not.toContain(2);
     // et la regle pure, seule.
-    expect(lnRelevant({ status: "Ausfallschicht bezahlt", wirk: { zaehlt: false } })).toBe(true);
+    expect(lnRelevant({ status: "Ausfallschicht bezahlt", wirk: { zaehlt: false } })).toBe(false);
     expect(lnRelevant({ status: "Storniert", wirk: { zaehlt: false } })).toBe(false);
   });
 

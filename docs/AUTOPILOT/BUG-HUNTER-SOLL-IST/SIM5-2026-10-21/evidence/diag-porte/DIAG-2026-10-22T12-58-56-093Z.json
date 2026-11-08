@@ -1,0 +1,36 @@
+{
+  "quand": "2026-10-22T12:58:56.094Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-fuhrpark",
+      "ok": false,
+      "verdict_porte": {
+        "lebt": false,
+        "zustand": "kein_netz",
+        "geste": "nichts",
+        "sekunden": 28.9,
+        "grund": "« Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien"
+      },
+      "bandeaux": [],
+      "onglets_monde": [],
+      "reponses_auth": [
+        {
+          "chemin": "/auth/v1/token",
+          "methode": "POST",
+          "statut": 200
+        }
+      ],
+      "reponses_non_2xx": [],
+      "requetes_sans_reponse": [
+        {
+          "chemin": "/rail-bg.mp4",
+          "methode": "GET",
+          "echec": "net::ERR_ABORTED"
+        }
+      ],
+      "abandons_garde": [],
+      "capture": null
+    }
+  ]
+}

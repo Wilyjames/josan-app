@@ -1,5 +1,5 @@
 import { activeLocale } from "../i18n.js";
-import { BERLIN_TZ } from "./dates.js";
+import { BERLIN_TZ, datumsFormat } from "./dates.js";
 
 export function emLow(e){return String(e||"").trim().toLowerCase();}
 // 02.09.2026, agents — « L'horodatage de la trace perd son année et son
@@ -13,11 +13,11 @@ export function emLow(e){return String(e||"").trim().toLowerCase();}
 export function tsLabel(ts){const d=new Date(ts);
   if(ts==null||ts===""||isNaN(d.getTime()))return "";
   const opt={timeZone:BERLIN_TZ,hour:"2-digit",minute:"2-digit"};
-  const tag=(x)=>x.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"});
-  const time=d.toLocaleTimeString(activeLocale(),opt);
+  const tag=(x)=>datumsFormat("de-DE","berlinDatum",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(x);   // R3.3 P5b : formateur gardé (dates.js `datumsFormat`)
+  const time=datumsFormat(activeLocale(),"tsLabelZeit",opt).format(d);
   return tag(d)===tag(new Date())?time:tag(d)+" "+time;}
 // ---------- Helpers ----------
-export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
+const CLEAN_PUFFER=new Map(),PUFFER_MAX=50000,PUFFER_LAENGE=256;const gepuffert=(m,x,f)=>{if(typeof x!=="string"||x.length>PUFFER_LAENGE)return f(x);let r=m.get(x);if(r===undefined){r=f(x);if(m.size>=PUFFER_MAX)m.clear();m.set(x,r);}return r;};const cleanRoh=(x)=>String(x??"").replace(/\s+/g," ").trim();export const clean=(x)=>gepuffert(CLEAN_PUFFER,x,cleanRoh);   // R3.3 P5b : profil Staging (CPU×4) — `clean` 1,6 à 2,9 s de temps propre par vue, appelé en boucle sur les mêmes noms ; même résultat, mis en mémoire (chaînes courtes, borné)
 // ============================================================
 //  12.10.2026 · n°482 — DEUX DÉCIMALES, UNE SEULE FOIS.
 //
@@ -98,7 +98,8 @@ export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;
 //  persistées state:conf / state:conf2 / state:wa) — les deux visages
 //  et les clés suivent d'un seul geste. Les clés DÉJÀ écrites en casse
 //  d'origine sont rattrapées par `schluesselKarteNormalisieren` au
-//  chargement, une fois, avec ré-écriture tracée.
+//  chargement, EN MÉMOIRE (R3.4 : plus de ré-écriture au chargement) ;
+//  la clé normalisée part au magasin avec le prochain geste.
 // ------------------------------------------------------------
 export const namensSchluessel=(x)=>clean(x).toLowerCase();
 export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
@@ -149,7 +150,16 @@ export const schluesselKarteNormalisieren=(karte)=>{
   return geaendert?neu:karte;
 };
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
-export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
+// 04.11.2026 · AUD-D17-301 / AUD-D10-305b — LE FORMAT ALLEMAND, PARTOUT : « 42.930,00 € » et non
+// « 42930,00 € » (Fuhrpark Kosten gesamt, Material LAGERWERT, Lohn Summe à côté de sa KPI groupée).
+// Même arrondi `toFixed`, même signe, même « 0,00 € » pour l'illisible ; seuls les entiers se
+// groupent par trois. UNE fabrique : `euroTausend` (lot Lohn, AUD-D16-G5-004) devient son alias.
+// Jamais pour un CSV/DATEV : ceux-là écrivent `toFixed(2)` nu (lib/export/datev.js, lohn/logic.js).
+export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
+// 04.11.2026 · AUD-D16-G5-004 — « 2.556,80 € » à la KPI, « 2556,80 € » à la ligne Summe : le lot Lohn
+// avait posé `euroTausend` à côté d'`euro`. Depuis AUD-D17-301, `euro` groupe lui-même : ALIAS gardé
+// pour les écrans Lohn qui l'importent, une seule fabrique.
+export const euroTausend=(n)=>euro(n);
 // ============================================================
 //  20.08 · DÉFAUT n°286 — LE MODULE LN ARRONDISSAIT L'EURO À L'ENTIER.
 //
@@ -217,6 +227,11 @@ export const prozent=(n)=>{
 //  Abweichung négative se lit « -12,5 h ») ; ceux qui veulent un « + »
 //  devant un dépassement le posent chez eux, c'est un choix d'écran.
 // ============================================================
+// 04.11.2026 · AUD-D18-001 — UN NOM DE FICHIER TRANSLITTÈRE avant de nettoyer : « Qualitaetsmanagement »,
+// « Hans-Mueller », jamais « Qualit-tsmanagement ». Une règle pour toutes les fabriques de noms
+// (dokumentation/logic.js dateiTeil, lib/export/brand.js, verlauf/csv.js).
+const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
+export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
 export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
@@ -304,7 +319,7 @@ export function landesVorwahl(d){
 // ============================================================
 export function waLink(tel,msg){const d=normTel(tel);const t=encodeURIComponent(msg);
   return d?`https://api.whatsapp.com/send?phone=${d}&text=${t}`:`https://api.whatsapp.com/send?text=${t}`;}
-export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+export function slug(s){return gepuffert(SLUG_PUFFER,s,slugRoh);}const SLUG_PUFFER=new Map(),slugRoh=(s)=>clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");   // R3.4 perf : le Wochenplan (bedarfsprognose → scheineFuer) le rappelle par personne × fonction × jour ; même résultat, mis en mémoire comme `clean`
 export const uid=()=>Math.random().toString(36).slice(2,9);
 // 02.09.2026, agents — « Le décompte de la prochaine Schicht compte à rebours
 // dans le mauvais sens : "in -30 Min" ». L'entrée négative est produite par la
@@ -380,3 +395,8 @@ export function zahlAusDe(roh) {
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }
+
+/** R34 (27.10.2026) — « 1 Schicht », « 2 Schichten » : une quantité et son
+ *  nom, au singulier pour UN. Les messages et les livres écrivaient
+ *  « 1 Schichten », « 1 Tage ». */
+export const anzahlText = (n, einzahl, mehrzahl) => `${n} ${Number(n) === 1 ? einzahl : mehrzahl}`;

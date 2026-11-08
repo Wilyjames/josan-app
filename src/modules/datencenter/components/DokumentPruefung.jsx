@@ -16,7 +16,7 @@
 //  ne devient PAS suspect — comme la qualité, ce qui n'est pas mesuré n'est
 //  pas reproché.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // S48 (05.09.2026) — une date de validité se lit en allemand, jamais en ISO.
@@ -135,8 +135,10 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
   // Le verdict n'est PAS recalculé ici : c'est `vollstaendigkeit` qui tranche,
   // la même autorité, la même règle de jour local — une seule règle de date
   // dans la maison (n°252).
+  // R3.3 — ein ersetztes, archiviertes Dokument ist erledigt : es blieb sonst
+  // für immer rot unter « abgelaufen » (dieselbe Ausnahme wie `doppelt`).
   const abgelaufen = useMemo(() => dokumente
-    .filter((d) => d && d.gueltigBis)
+    .filter((d) => d && d.gueltigBis && d.bearbStatus !== "archiviert")
     .map((d) => ({ d, v: vollstaendigkeit({ baustelle: d.name,
       erwartet: [{ typ: d.kategorie }],
       vorhanden: [{ typ: d.kategorie, gueltigBis: d.gueltigBis }] }) }))
@@ -150,7 +152,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🔍</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔍")}</span>
         <span className="sec-t">{tt("PRÜFUNG")}</span>
         <span className="grow" />
         {/* 05.09.2026, premium — L ONGLET OUVERT NE SE VOYAIT PAS. Les quatre

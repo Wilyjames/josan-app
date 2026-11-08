@@ -27,7 +27,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { namensSchluessel, isX } from "../../../lib/format.js";
+import { namensSchluessel, isX, anzahlText } from "../../../lib/format.js";
 import { statusWirkung } from "../../../lib/lohn.js";
 import { grundLabel, dsKey } from "../../durchfuehrung/logic.js";
 import { schichtKonvId } from "../../chat/logic.js";
@@ -280,7 +280,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       zaehler.lnFehlt += 1;
       const tage = tageZwischen(e.datum, stichtag);
       if (tage != null && tage > lnTage)
-        auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: objektText, tag: e.datum, seit: e.datum, text: `Kein Leistungsnachweis, ${tage} Tage nach dem Einsatz (Schwelle ${lnTage}).` }));
+        auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: objektText, tag: e.datum, seit: e.datum, text: `Kein Leistungsnachweis, ${anzahlText(tage, "Tag", "Tage")} nach dem Einsatz (Schwelle ${lnTage}).` }));
       offen.push({ was: "Leistungsnachweis fehlt", objekt: objektText, seit: e.datum, wer: "LN-Management" });
     }
     if (e.lnRec && e.lnRec.fileId)
@@ -387,7 +387,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       zaehlerB.geplant += aktiv.length; zaehlerB.storniert = (zaehlerB.storniert || 0) + (desTages.length - aktiv.length); zaehlerB.durch += durchN; zaehlerB.nicht += nichtN; zaehlerB.offen += offenN;
       zaehlerB.soll += soll; zaehlerB.ist += ist; zaehlerB.istN += istN.length; zaehlerB.lnFehlt += lnFehlt; zaehlerB.umpl += saetze.length;
       if (detail) {
-        bloecke.push(untertitel(tagMitWochentag(t), `${aktiv.length} Schichten${desTages.length > aktiv.length ? " (" + (desTages.length - aktiv.length) + " storniert)" : ""} · geplant ${fmtH(soll)} h · durchgeführt ${durchN} · nicht durchgeführt ${nichtN}${offenN ? " · offen " + offenN : ""}${istN.length ? " · Ist erfasst " + vonN(istN.length, aktiv.length) : ""}`));
+        bloecke.push(untertitel(tagMitWochentag(t), `${anzahlText(aktiv.length, "Schicht", "Schichten")}${desTages.length > aktiv.length ? " (" + (desTages.length - aktiv.length) + " storniert)" : ""} · geplant ${fmtH(soll)} h · durchgeführt ${durchN} · nicht durchgeführt ${nichtN}${offenN ? " · offen " + offenN : ""}${istN.length ? " · Ist erfasst " + vonN(istN.length, aktiv.length) : ""}`));
         bloecke.push(tabelle(buch, { titel: "", spalten: spaltenTag, objekte: desTages.map(tagZeile) }));
         if (!kunde && !eigen) {
           for (const s of saetze) bloecke.push(absatz(`Umplanung: ${s}`));

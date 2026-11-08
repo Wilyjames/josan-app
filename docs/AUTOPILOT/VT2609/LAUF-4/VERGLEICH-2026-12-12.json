@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
+    "kopf": "b87b735558a477c6f14a06821e5e1ef61e769a9a",
+    "kopfKurz": "b87b73555",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-12",
   "erzeugt": "2026-12-12T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-12.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-12.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 22,
+    "A": 21,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 1,
     "I": 0,
     "M": 18,
     "OFFEN": 40
@@ -84,7 +84,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)) ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
+        "motif": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (497 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (497 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
       },
       "ecran": null,
       "orakel": {
@@ -204,13 +204,13 @@
     },
     {
       "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (477 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : plan_kasten_uebernommen, backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (477 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : plan_kasten_uebernommen, backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -238,7 +238,10 @@
             "soll": "unveraendert, aucune écriture"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
@@ -1116,11 +1119,11 @@
       "id": "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 1,00 €, 7,00 €, 750,00 €, 0,00 €, 6,00 €) ; 3 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 1,00 €, 7,00 €, 750,00 €, 0,00 €, 6,00 €) ; 3 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 1,00 €, 7,00 €, 750,00 €, 0,00 €, 6,00 €) ; 3 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 1,00 €, 7,00 €, 750,00 €, 0,00 €, 6,00 €) ; 3 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
+        "motif": "5 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -1661,11 +1664,11 @@
       "id": "2026-12-12|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -1957,11 +1960,11 @@
       "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)"
+        "motif": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))"
       },
       "ecran": null,
       "orakel": {
@@ -2149,11 +2152,11 @@
       "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 86 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 86 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 66 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 11 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 103 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 103 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "86 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 86 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 66 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 11 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
+        "motif": "103 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 103 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -2214,11 +2217,11 @@
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 454 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 475 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "454 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt)"
+        "motif": "475 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
       },
       "ecran": null,
       "orakel": {

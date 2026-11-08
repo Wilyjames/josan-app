@@ -136,7 +136,7 @@ try {
 
   const okNav = await page.evaluate(() => {
     const els = [...document.querySelectorAll("button,a,li,div,span")];
-    const cible = els.find((e) => (e.innerText || "").trim() === "Dokumente & Scheine");
+    const cible = els.find((e) => (e.innerText || "").trim() === "Dokumente & Befähigungen");
     if (!cible) return false;
     cible.click();
     return true;

@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  LES LIVRES DE BORD (12.09.2026) — Wortlaut 195, décisions 197 ① à ⑮.
 //
@@ -491,7 +492,9 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     expect(neu.dokumentationen.fehler, "aucune Abteilung ne doit échouer sur la démo").toEqual([]);
     const nachher = (await sGet(DOKUMENTATIONEN_KEY, null)).eintraege.length;
     // 01.10.2026 : + le livre du Qualitaetsmanagement (Wortlaut 286).
-    expect(nachher - vorher).toBe(15);
+    // 27.10.2026 — Inhaber-QCM : le Lohnbuch du mois s'archive en DEUX fassungen
+    // (avec montants, confidentielle ; sans montants, pour les autres services).
+    expect(nachher - vorher).toBe(16);
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: monat + "-01", drole: "kraftstoff", akteur: "Rita" });
     expect(st.stand, "le mois clos rend une pièce endgültig").toBe("endgueltig");
   }, 300000);
@@ -629,9 +632,9 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
   it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, Kosten 130 830, Gewinn 58 470", async () => {
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "jahr", datum: "2026", drole: "statistiker", akteur: "Stat", jetzt: new Date() });
     const k = Object.fromEntries(st.buch.kennzahlen.map((x) => [x.label, x.wert]));
-    expect(k["Erlös"]).toBe("189300,00 €");
-    expect(k["Kosten"]).toBe("130830,00 €");
-    expect(k["Gewinn"]).toBe("58470,00 €");
+    expect(k["Erlös"]).toBe("189.300,00 €");
+    expect(k["Kosten"]).toBe("130.830,00 €");
+    expect(k["Gewinn"]).toBe("58.470,00 €");
     expect(st.buch.objekte.filter((o) => o.art === "baustelle").length).toBe(7);
   }, 120000);
 
@@ -658,3 +661,8 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     expect(chronikZeilen(fp.buch)).toBeGreaterThan(0);
   }, 120000);
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

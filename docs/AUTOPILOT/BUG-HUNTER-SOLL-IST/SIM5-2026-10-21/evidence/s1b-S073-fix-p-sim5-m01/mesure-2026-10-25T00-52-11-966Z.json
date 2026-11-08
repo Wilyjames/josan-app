@@ -1,0 +1,209 @@
+{
+  "quand": "2026-10-25T00:51:55.597Z",
+  "compte": "p-sim5-m01",
+  "build_servi": "index-BofGVxvM.js",
+  "attente_geocodage_ms": 1000,
+  "recap_texte": "Alles prüfen & senden\n⭐ BESONDERHEIT\nSonstiges · SIM5 S073 (S1B remesure 24.10) — fahrt fuer das buero, test auto-service\n●\nDomplatz 1, 67346 Speyer\n◉\nMaximilianstraße 12, 67346 Speyer\n↩\n… und zurück\n🚗 FAHRZEUG\nAuto · 8 l/100 km\n📏 KM\n≈ 0,4 km\nGESCHÄTZTER BETRAG\n0,07 €\n💡 Vorschlag — wird von der Disposition geprüft\ninkl. Weg-Toleranz +5 %\n📎 Dokument anhängen (optional)\n⛽ Anfrage senden\n‹ Zurück\n⚠ STAGING · TEST",
+  "toast": "Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen",
+  "toast_typ": "err",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-25T00:51:58.843Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.876Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.876Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.877Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.883Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.894Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.916Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.917Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.917Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.917Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.918Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:51:58.918Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:02.998Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:03.305Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:03.630Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:03.993Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.001Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.005Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.011Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.012Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.014Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.015Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.018Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.033Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.072Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.392Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:04.728Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:05.043Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:52:06.600Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/app_state",
+      "statut": 201
+    },
+    {
+      "horodatage": "2026-10-25T00:52:07.451Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/app_state",
+      "statut": 201
+    },
+    {
+      "horodatage": "2026-10-25T00:52:08.450Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/app_state",
+      "statut": 201
+    },
+    {
+      "horodatage": "2026-10-25T00:52:08.582Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/app_state",
+      "statut": 201
+    },
+    {
+      "horodatage": "2026-10-25T00:52:09.190Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/app_state",
+      "statut": 201
+    }
+  ]
+}

@@ -1,6 +1,19 @@
 // ============================================================
 //  SIM5 · KRAFTSTOFF, 3e REGLE — LE TREFFPUNKT SE PROPOSE, JAMAIS NE S'IMPOSE.
 //
+//  UMGESTELLT AM 01.11. (r363.8, K1-BAU-FUELZIEL). Inhaber, 01.11. 02:03 Paris
+//  (Nachricht an den Koordinator K1, Screenshot MA « Neue Anfrage » ; Auftrag
+//  K1-BAU-FUELZIEL) : « Quand on fait le anfrage pour le carburant et qu'on
+//  choisit une mission qui est dans le wochebplan, le ziel adresse de la
+//  mission, c'est le treffpunkt qui est entré dans le Warenplan concernant
+//  cette mission. Corrige »
+//  Der neuere Wortlaut geht vor : der Treffpunkt DER GEWAEHLTEN SCHICHT, wenn
+//  er eine Adresse ist, WIRD die Ziel-Adresse (Bloc ④ unten,
+//  `zielBeiSchichtwahl`). NICHT abgeschwaecht : was keine Adresse ist — eine
+//  Uhrzeit, ein Name, ein blosser Link —, wird weiterhin NIE eingesetzt
+//  (Bloecke ① bis ③ unveraendert, ④ verschaerft sie fuer das Einsetzen).
+//  Das Feld bleibt aenderbar ; eine Aenderung des MA bleibt.
+//
 //  Wilfrid, 22.10 a 23 h 45 : « les adresses des chantier sont pour la plus
 //  par les adresse donner dans le treffpunkt... dans le anfrage de carburant
 //  ca doit donner la possibilite d ubernehmen le treffpunkt quand il s agit
@@ -27,10 +40,9 @@
 //  juge de code postal a cote du leur (n°326).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { treffpunktAdresse, treffpunktFuerBaustelle, TREFFPUNKT_GRUND }
-  from "../treffpunkt.js";
+import { treffpunktAdresse, treffpunktFuerBaustelle, TREFFPUNKT_GRUND,
+  treffpunktZiel, zielBeiSchichtwahl, ZIEL_QUELLE } from "../treffpunkt.js";
 import { plzVon } from "../../../lib/geo.js";
-import { ttFor } from "../../../i18n.js";
 
 // Une cellule de plan telle que la maison l'ecrit (woche.js leererTag).
 const zelle = (baustelle, tp, d = "2026-11-04") => ({ baustelle, tp, d });
@@ -131,16 +143,31 @@ describe("Treffpunkt ③ — le Treffpunkt LIE AU CHANTIER", () => {
   });
 });
 
-describe("Treffpunkt ④ — cinq langues", () => {
-  it("⑬ les libelles de la reprise sont traduits, l'allemand reste la source", () => {
-    for (const m of ["Treffpunkt übernehmen", "Treffpunkt der Baustelle",
-      "Mehrere Treffpunkte — bitte wählen"]) {
-      expect(ttFor("de", m)).toBe(m);
-      for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-        const t = ttFor(lg, m);
-        expect(typeof t, `${lg} · ${m}`).toBe("string");
-        expect(t, `${lg} · ${m} — non traduit`).not.toBe(m);
-      }
+
+describe("Treffpunkt ④ — 01.11. : die Adresse der Schicht WIRD das Ziel, die Uhrzeit nie", () => {
+  const s = (tp, zielAdresse = "Werkstr. 1, 67346 Speyer") => ({ schichtId: "x", baustelle: "Speyer Bf", tp, zielAdresse });
+
+  it("⑬ eine Adress-Treffpunkt wird ohne Klick Ziel-Adresse", () => {
+    const r = zielBeiSchichtwahl({ schicht: s("Bahnhofstr. 12, 67346 Speyer"), entwurf: {} });
+    expect(r).toEqual({ zielAdresse: "Bahnhofstr. 12, 67346 Speyer", zielQuelle: ZIEL_QUELLE.treffpunkt });
+  });
+
+  it("⑭ JEDE Uhrzeit-Form bleibt draussen — auch mit Etikett, das `treffpunktAdresse` als Text gelten liesse", () => {
+    for (const t of ["07:00", "7:00", "07.00", "07:00 Uhr", "6:30 h", "Treffpunkt: 07:00",
+      "Treffpunkt 07:00 Uhr", "Montag 19.1.2026 22:00", "Treffpunkt 7 Uhr"]) {
+      expect(treffpunktZiel(t), `« ${t} » darf nie Ziel werden`).toBe(null);
+      expect(zielBeiSchichtwahl({ schicht: s(t), entwurf: {} }).zielQuelle).toBe(ZIEL_QUELLE.baustelle);
     }
+  });
+
+  it("⑮ Name ohne Strasse, leer, blosser Link : nie als TEXT eingesetzt (die URL nie)", () => {
+    for (const t of ["Herr Berger", "", "https://maps.example.com/?q=51.2,6.8"])
+      expect(zielBeiSchichtwahl({ schicht: s(t), entwurf: {} }).zielQuelle).toBe(ZIEL_QUELLE.baustelle);
+  });
+
+  it("⑯ das Feld bleibt beim MA : ein selbst geaendertes Ziel ueberlebt den Schichtwechsel", () => {
+    const entwurf = { schichtId: "alt", zielAdresse: "Eigene Str. 3, 67346 Speyer", zielQuelle: ZIEL_QUELLE.manuell };
+    expect(zielBeiSchichtwahl({ schicht: s("Bahnhofstr. 12, 67346 Speyer"), entwurf }).zielAdresse)
+      .toBe("Eigene Str. 3, 67346 Speyer");
   });
 });

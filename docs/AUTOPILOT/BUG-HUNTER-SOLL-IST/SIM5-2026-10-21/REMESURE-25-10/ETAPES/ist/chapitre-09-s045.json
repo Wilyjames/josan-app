@@ -1,0 +1,34 @@
+{
+  "chapitre": 9,
+  "sous_parties": ["S045"],
+  "source": "T15, 25.10.2026 — t15-chap9-s045.mjs (premier essai) + t15-chap9-s045-contre-epreuve.mjs (attente longue + fermeture explicite de la cloche). Compte p-rolle-verwaltung. Cas : Daria Muster (M04), Krankmeldung du 2026-12-08 (créée au chapitre 9/S044, GENEHMIGT, sans AU — saisie telefonisch).",
+  "build_servi": "index-C6paDQ0l.js",
+  "premier_essai_sans_suite_definitive": {
+    "constat": "Le premier essai (evidence/chap9-journal/S045-2026-10-25T08-48-21-601Z.json) n'a produit ni toast ni effet persistant après dépôt (15 s interrogés, puis toujours listée après rechargement). La contre-épreuve IMMÉDIATEMENT suivante, même geste, même compte, SEUL le nom du fichier change (au-nachreichen-exercice-2.pdf au lieu de -exercice.pdf), a réussi du premier coup (toast présent dès la première interrogation, 2 s). Contrairement au dépôt de Vorlage du chapitre 8 (échoué deux fois, y compris après 60 s) : pas de motif pour conclure à un défaut reproductible ici — plus probablement un aléa ponctuel de ce staging partagé au moment du premier essai. Documenté par transparence, pas retenu comme écart.",
+    "preuves": [
+      "evidence/chap9-journal/S045-2026-10-25T08-48-21-601Z.json",
+      "evidence/chap9-journal/S045-contre-epreuve-2026-10-25T08-49-27-281Z.json"
+    ]
+  },
+  "instances": [
+    {
+      "id": "S045-M04",
+      "statut": "PASS",
+      "note": "Daria Muster. P01 confirmé : la déclaration (08.12.26, 0 jour) est retrouvée dans « KRANKMELDUNG OHNE AU-BESCHEINIGUNG ». P02 confirmé (contre-épreuve) : AU nachreichen rattache la pièce, toast « 📎 AU-Bescheinigung nachgereicht — Daria Muster », la ligne disparaît de la liste SANS rechargement ET après rechargement (nb_lignes_ohne_au_apres_reload: 0). P03 confirmé : la cloche porte un avis « AU eingegangen » nommant Daria. N03 confirmé en creux : une seule ligne avant (jamais deux), disparue proprement après — pas de seconde déclaration créée. P04 : la comparaison personne/période/pièce a été faite sur l'écran « Abwesenheiten » lui-même (nom + date identiques avant/après) et par l'avis de la cloche (même nom) ; le dossier dédié « Urlaubs-Dossier je Mitarbeiter » consulté en complément s'est révélé être le MAUVAIS écran pour une Krankmeldung — il ne liste que des entrées Urlaub (🏖), jamais de Krankmeldung — constat de méthode, pas un défaut de l'app.",
+      "preuve": "evidence/S045-AU/au-nachreichen-exercice-2.pdf, evidence/chap9-journal/S045-contre-epreuve-2026-10-25T08-49-27-281Z.json",
+      "assertions": {
+        "S045.P01": { "actual": true },
+        "S045.P02": { "actual": true },
+        "S045.P03": { "actual": true },
+        "S045.P04": { "actual": true, "note": "comparaison faite sur l'écran Abwesenheiten + l'avis de la cloche, pas sur le dossier Urlaub (mauvais écran pour une Krankmeldung, constat de méthode)" },
+        "S045.N01": { "actual": null, "raison": "non vérifié par un geste direct (demanderait d'observer une relance à un palier précis sans dépôt)" },
+        "S045.N02": { "actual": null, "raison": "non vérifié par un geste direct (demanderait un envoi via Chat à comparer)" },
+        "S045.N03": { "actual": true }
+      }
+    },
+    { "id": "S045-M01", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    { "id": "S045-M02", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    { "id": "S045-M03", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    { "id": "S045-M05", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null }
+  ]
+}

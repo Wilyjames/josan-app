@@ -285,7 +285,7 @@ export const probe = {
     const rV1 = await profilWechseln(page, o, "Verwaltung");
     o.ok(rV1.ok, `S22 : role Verwaltung actif${rV1.ok ? "" : ` — ${rV1.grund}`}`);
     if (rV1.ok) {
-      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD.ok, `S22 : ecran Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
       if (navD.ok) {
         await o.attendre(1200);
@@ -478,7 +478,7 @@ export const probe = {
     const rV3 = await profilWechseln(page, o, "Verwaltung");
     o.ok(rV3.ok, `S24 : role Verwaltung actif${rV3.ok ? "" : ` — ${rV3.grund}`}`);
     if (rV3.ok) {
-      const navD3 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD3 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD3.ok, `S24 : ecran Dokumente & Scheine atteint${navD3.ok ? "" : ` — ${navD3.grund}`}`);
       if (navD3.ok) {
         await o.attendre(1200);

@@ -1,0 +1,269 @@
+// ============================================================
+//  DROITS-FUITES B2 (06.11.2026) — LE OUI / NON DU SERVEUR SUR LES PIÈCES
+//  MÉDICALES, POUR QUI NE LES LIT PLUS.
+//
+//  Décision de Wilfrid (06.11.2026, option 3) : un profil sans
+//  `dokumente.medizinisch.select` (Lohn, Einsatzleitung, Teamleiter, QM et les
+//  autres profils Dispo) ne reçoit plus aucune pièce médicale de
+//  state:verwaltung (migration 20261106120500 : la part « dispo » les retire).
+//  La planifiabilité qu'elles commandent se demande au serveur,
+//  `planbar_medizinisch` : par personne et date, oui / non et des motifs
+//  courts (fehlt / abgelaufen / ungeprueft) avec les fonctions fermées — ni type de visite, ni
+//  échéance.
+//
+//  CE MODULE est la mémoire de ces réponses, lue EN SYNCHRONE par
+//  `maPlanbar` (verwaltung/logic.js) : une question sans réponse part au
+//  serveur (regroupée), et la réponse fait rendre de nouveau la racine Dispo
+//  (`useRechteStand(drole)`, lib/rechteLive.js, s'abonne ici).
+//
+//  FAIL-CLOSED, comme H1/H3 : tant que la réponse manque — en route, refusée,
+//  hors ligne — `urteilLesen` rend `null` et `maPlanbar` dit « Prüfung nicht
+//  möglich », jamais planbar.
+//
+//  Module-feuille : il n'importe que rechteSpeicher.js (feuille) ; le client
+//  Supabase se charge à la demande (le banc injecte le sien).
+// ============================================================
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { gleicherName } from "../../lib/format.js";
+
+/** L'identifiant d'une personne pour les appelants qui la tiennent par son NOM
+ *  (volets « smart ») : la fiche des Stammdaten d'abord, sinon une de ses
+ *  pièces visibles. `null` si rien ne la désigne — la question ne part pas, et
+ *  le motif dit « Prüfung nicht möglich » (fail-closed). */
+export function maIdVonName(stammdaten, name) {
+  const ma = ((stammdaten && stammdaten.mitarbeiter) || []).find((m) => m && gleicherName(m.name, name));
+  return ma && ma.id != null && String(ma.id).trim() ? String(ma.id) : null;
+}
+export const maIdAusDocs = (docs) => {
+  const d = (docs || []).find((x) => x && x.mitarbeiterId != null && String(x.mitarbeiterId).trim());
+  return d ? String(d.mitarbeiterId) : null;
+};
+
+/** Le droit qui ouvre les pièces médicales (role_permissions) ; ses titulaires dans le code (repli
+ *  quand la table n'est pas lue) sont la liste passée à rechtOderStandard dans medizinVerdeckt. */
+export const MEDIZIN_RECHT = "dokumente.medizinisch.select";
+
+/** Le nom générique d'un motif rendu par le serveur — pas de type de visite. */
+export const MEDIZIN_NACHWEIS_TEXT = "Pflichtnachweis";
+/** Le motif quand la réponse manque (fail-closed). */
+export const PRUEFUNG_NICHT_MOEGLICH = "Prüfung nicht möglich";
+
+/** Combien de temps une réponse sert avant d'être redemandée (elle reste lue
+ *  pendant qu'on la redemande) ; et l'attente après un échec. */
+const FRISCH_MS = 60_000;
+const FEHLER_PAUSE_MS = 30_000;
+
+let PROFIL = null;
+let RPC = null;                     // (fragen) => Promise<antworten[]> ; null = supabase.rpc
+const CACHE = new Map();            // schlüssel → { urteil, zeit }
+const FEHLER = new Map();           // schlüssel → zeit du dernier échec
+const OFFEN = new Map();            // schlüssel → frage en attente d'envoi
+const UNTERWEGS = new Set();        // promesses en vol
+const IM_FLUG = new Set();          // schlüssel envoyés, sans réponse encore
+const HOERER = new Set();
+let STAND = 0;
+let GEPLANT = false;
+
+const tag2 = (n) => String(n).padStart(2, "0");
+/** Le jour local d'une date (comme `tageBis` : minuit local de `now`). */
+export function lokalerTag(now) {
+  const d = new Date(now);
+  if (isNaN(d)) return null;
+  return `${d.getFullYear()}-${tag2(d.getMonth() + 1)}-${tag2(d.getDate())}`;
+}
+
+/** Un type dont les pièces sont cachées à ce profil : médical, ou sans
+ *  catégorie (même règle que app_state_verwaltung_med_ids, serveur). */
+export const serverTyp = (t) => !!t && (!String(t.kategorie == null ? "" : t.kategorie).trim() || t.kategorie === "medizinisch");
+
+/** Le profil de la session Dispo (posé par la racine à chaque rendu). */
+export function medizinProfilSetzen(drole) {
+  const p = drole == null || drole === "" ? null : String(drole);
+  if (p === PROFIL) return;
+  PROFIL = p;
+  CACHE.clear(); FEHLER.clear(); OFFEN.clear(); IM_FLUG.clear();
+  // posé pendant le rendu de la racine : les abonnés l'apprennent au tour suivant, jamais pendant ce rendu
+  Promise.resolve().then(melden);
+}
+export const medizinProfil = () => PROFIL;
+
+/** Ce profil ne lit-il pas les pièces médicales ? Faux hors session Dispo
+ *  (Mitarbeiter, banc sans profil) : le calcul reste local, comme avant. */
+export function medizinVerdeckt() {
+  if (!PROFIL) return false;
+  return !rechtOderStandard(MEDIZIN_RECHT, PROFIL, ["master", "chefin", "verwaltung"]);
+}
+
+/** Le banc (ou un hôte) remplace l'appel réseau ; `null` rétablit Supabase. */
+export function medizinRpcSetzen(fn) { RPC = typeof fn === "function" ? fn : null; }
+
+export function medizinAbonnieren(fn) { HOERER.add(fn); return () => HOERER.delete(fn); }
+export const medizinStand = () => STAND;
+function melden() { STAND += 1; for (const h of [...HOERER]) { try { h(); } catch (e) { console.warn("[medizinUrteil]", e); } } }
+
+/** Remise à zéro (bancs). */
+export function medizinZuruecksetzen() {
+  PROFIL = null; RPC = null; CACHE.clear(); FEHLER.clear(); OFFEN.clear(); UNTERWEGS.clear(); IM_FLUG.clear(); GEPLANT = false; melden();
+}
+
+/** L'horizon que le serveur accepte (planbar_medizinisch_fenster) : la paie du
+ *  mois précédent — aujourd'hui − 45 j, ou le 1er du mois précédent s'il est
+ *  plus loin — jusqu'à + 62 j. Le client garde un jour de marge de chaque côté
+ *  (son jour local n'est pas forcément celui de Berlin) : une question hors de
+ *  l'horizon ne part pas — elle est « Prüfung nicht möglich » sur-le-champ. */
+export function medizinFenster(jetzt = new Date()) {
+  const h = new Date(jetzt); h.setHours(12, 0, 0, 0);
+  const tag = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const vorMonat = new Date(h.getFullYear(), h.getMonth() - 1, 1, 12);
+  const unten = tag(h, -45) < vorMonat ? tag(h, -45) : vorMonat;
+  return { von: lokalerTag(tag(unten, 1)), bis: lokalerTag(tag(h, 61)) };
+}
+
+const schluessel = (maId, datum) => `${maId}|${datum}`;   // tour 3 : le régime est celui de la maison, fixé au serveur
+
+/**
+ *  La réponse du serveur pour (personne, jour) — TOUS les motifs de
+ *  la personne ce jour-là, chacun avec les fonctions qu'il ferme (clés
+ *  calculées au serveur) ; l'appelant garde ceux de SES fonctions.
+ *  Rend `{ urteil, stand }` : stand = "da" | "offen" (question en route) |
+ *  "fehler" (refus, hors ligne) | "ausserhalb" (hors de l'horizon, jamais
+ *  envoyée) | "ohne" (sans personne). `urteil` est `null` sauf pour "da" (ou
+ *  une réponse ancienne gardée pendant qu'on la redemande).
+ */
+export function urteilLesen({ maId, datum } = {}) {
+  const id = String(maId == null ? "" : maId).trim();
+  if (!id || !datum) return { urteil: null, stand: "ohne" };
+  const f = medizinFenster();
+  if (datum < f.von || datum > f.bis) return { urteil: null, stand: "ausserhalb" };
+  const k = schluessel(id, datum);
+  const c = CACHE.get(k);
+  const jetzt = Date.now();
+  if (c && jetzt - c.zeit < FRISCH_MS) return { urteil: c.urteil, stand: "da" };
+  const e = FEHLER.get(k);
+  if (!(e && jetzt - e < FEHLER_PAUSE_MS)) {
+    if (!IM_FLUG.has(k)) { OFFEN.set(k, { maId: id, datum }); planen(); }
+    return { urteil: c ? c.urteil : null, stand: c ? "da" : "offen" };
+  }
+  return { urteil: c ? c.urteil : null, stand: c ? "da" : "fehler" };
+}
+
+/** Des questions restent-elles sans réponse ? (l'écran dit « wird geprüft ») */
+export const medizinOffen = () => OFFEN.size > 0 || IM_FLUG.size > 0 || GEPLANT;
+
+function planen() {
+  if (GEPLANT) return;
+  GEPLANT = true;
+  Promise.resolve().then(() => { GEPLANT = false; senden(); });
+}
+
+async function rufen(fragen) {
+  if (RPC) return RPC(fragen);
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc("planbar_medizinisch", { p_fragen: fragen });
+  if (error) throw error;
+  return data;
+}
+
+function senden() {
+  if (!OFFEN.size) return null;
+  const paket = [...OFFEN.entries()].slice(0, 2000);
+  for (const [k] of paket) { OFFEN.delete(k); IM_FLUG.add(k); }
+  const fragen = paket.map(([, v]) => v);
+  const lauf = (async () => {
+    try {
+      const antworten = await rufen(fragen);
+      const zeit = Date.now();
+      paket.forEach(([k], i) => {
+        const a = Array.isArray(antworten) ? antworten[i] : null;
+        if (a && typeof a.planbar === "boolean") {
+          CACHE.set(k, { urteil: Object.freeze({ planbar: a.planbar,
+            gruende: Object.freeze((a.gruende || []).map((g) => Object.freeze({ motiv: String(g.motiv || ""),
+              funktionen: Object.freeze(Array.isArray(g.funktionen) ? g.funktionen.map(String) : []) }))) }), zeit });
+          FEHLER.delete(k);
+        } else FEHLER.set(k, zeit);
+      });
+    } catch (e) {
+      console.warn("[medizinUrteil] planbar_medizinisch", e && (e.message || e));
+      const zeit = Date.now();
+      for (const [k] of paket) FEHLER.set(k, zeit);
+    } finally {
+      for (const [k] of paket) IM_FLUG.delete(k);
+    }
+    melden();
+  })();
+  UNTERWEGS.add(lauf);
+  lauf.finally(() => UNTERWEGS.delete(lauf));
+  if (OFFEN.size) planen();
+  return lauf;
+}
+
+/** Attend que les questions posées jusqu'ici aient leur réponse (ou leur
+ *  échec) — pour les portes asynchrones (paie) qui jugent puis écrivent. */
+export async function medizinAbwarten() {
+  for (let i = 0; i < 5 && (OFFEN.size || UNTERWEGS.size || GEPLANT); i += 1) {
+    if (OFFEN.size && !GEPLANT) senden();
+    await Promise.resolve();
+    await Promise.all([...UNTERWEGS]);
+  }
+}
+
+/** Juger APRÈS les réponses (tour 2, ⑦) : un calcul synchrone qui pose des
+ *  questions (proposition de semaine, assistant, porte de paie) se joue une
+ *  première fois pour les poser, on attend, puis il se rejoue et c'est ce
+ *  second résultat qui compte. Hors profil masqué : une seule fois. */
+export async function medizinVorab(fn) {
+  if (!medizinVerdeckt()) return fn();
+  fn();
+  await medizinAbwarten();
+  return fn();
+}
+
+// ============================================================
+//  LA MÊME QUESTION QUE `maPlanbar` (verwaltung/logic.js), QUAND LE DOSSIER
+//  REÇU N'A PLUS SES PIÈCES MÉDICALES.
+//
+//  Les types dont les pièces sont cachées (`serverTyp`) se jugent au serveur ;
+//  les autres, par `maPlanbar` lui-même (opt.lokal), comme avant. La question
+//  part par (personne, jour, régime) : le serveur rend TOUS les motifs de ce
+//  jour, chacun avec les fonctions qu'il ferme (clés calculées chez lui, tour 2
+//  ③a) ; on garde ceux des fonctions demandées — c'est `istVoraussetzung` /
+//  `betroffeneFunktionen` appliqués à sa réponse (un Pflicht ferme tout et ne
+//  nomme rien). Le motif ne nomme ni le type ni l'échéance : « Pflichtnachweis
+//  (fehlt | abgelaufen | noch nicht kontrolliert) ». Sans réponse :
+//  « Pflichtnachweis (wird geprüft) » tant qu'elle est en route, « (Prüfung
+//  nicht möglich) » si elle manque — jamais planbar.
+//  `h` : les fonctions de logic.js (passées par l'appelant : pas de cycle).
+// ============================================================
+export const WIRD_GEPRUEFT = "wird geprüft";
+
+export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, h) {
+  const alle = dokumentTypen || [];
+  const lokal = h.maPlanbar(maDokumente, alle.filter((t) => !serverTyp(t)), funktionen, now, einstellungen, { lokal: true });
+  const rel = alle.filter(serverTyp).filter((t) => h.istVoraussetzung(t, funktionen));
+  if (!rel.length) return lokal;
+  const { urteil, stand } = urteilLesen({ maId: opt && opt.maId, datum: lokalerTag(now) });   // le régime : celui de la maison, au serveur (tour 3)
+  const nachweis = { dokumentId: null, typId: null, typName: MEDIZIN_NACHWEIS_TEXT, maskiert: true };
+  let extra;
+  if (urteil) {
+    const keys = funktionen == null ? null : h.funktionsSchluessel(funktionen);
+    const gesehen = new Set();
+    extra = [];
+    for (const g of urteil.gruende) {
+      const fn = !g.funktionen.length ? [] : (keys == null ? [...g.funktionen] : g.funktionen.filter((k) => keys.includes(k)));
+      if (g.funktionen.length && !fn.length) continue;          // ce motif ne touche pas ces fonctions
+      const sig = `${g.motiv}|${fn.join(",")}`;
+      if (gesehen.has(sig)) continue;
+      gesehen.add(sig);
+      extra.push({ ...nachweis, motiv: g.motiv, funktionen: fn,
+        ...(g.motiv === "fehlt" ? { fehlt: true } : {}), ...(g.motiv === "ungeprueft" ? { pruef: "ungeprueft" } : {}) });
+    }
+  } else {
+    extra = [{ ...nachweis, nichtMoeglich: true, ...(stand === "offen" ? { ausstehend: true } : {}),
+      pruef: stand === "offen" ? WIRD_GEPRUEFT : PRUEFUNG_NICHT_MOEGLICH,
+      funktionen: rel.some((t) => !!t.pflicht) ? [] : [...new Set(rel.flatMap((t) => h.betroffeneFunktionen(t, funktionen)))] }];
+  }
+  const gruende = [...lokal.gruende, ...extra];
+  const alleFunktionen = gruende.some((g) => !(g.funktionen || []).length);
+  const gesperrteFunktionen = alleFunktionen ? [] : [...new Set(gruende.flatMap((g) => g.funktionen || []))];
+  return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen };
+}

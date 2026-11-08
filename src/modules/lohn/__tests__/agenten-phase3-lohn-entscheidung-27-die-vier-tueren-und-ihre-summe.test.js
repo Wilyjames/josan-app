@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  05.09.2026 (16 h) · DÉCISION 27 — LES QUATRE AUTRES PORTES D'EXPORT
 //  FILTRENT SUR LA FREIGABE, ET LEUR LIGNE « SUMME » NE COMPTE QUE CE QU'ELLES
@@ -81,8 +82,8 @@ const SD = { mitarbeiter: [
 const OHNE_KRUG = (name) => name !== "Sabine Krug";
 const ALLE_FREI = () => true;
 
-const kopf = (csv) => csv.trim().split("\n")[0].split(";");
-const zeilen = (csv) => csv.trim().split("\n").slice(1).map((l) => l.split(";"));
+const kopf = (csv) => csv.trim().split(/\r?\n/)[0].split(";");
+const zeilen = (csv) => csv.trim().split(/\r?\n/).slice(1).map((l) => l.split(";"));
 const spalte = (csv, name) => {
   const i = kopf(csv).indexOf(name);
   return zeilen(csv).map((z) => z[i]);
@@ -93,7 +94,7 @@ const istFuss = (z) => z.slice(0, 2).some((v) => /^"?Summe"?$/.test(String(v)));
 /** Les lignes de données (tout sauf le pied « Summe »). */
 const daten = (csv) => zeilen(csv).filter((z) => !istFuss(z));
 const fuss = (csv) => zeilen(csv).find(istFuss);
-const zahl = (csv, name, z) => +z[kopf(csv).indexOf(name)];
+const zahl = (csv, name, z) => +String(z[kopf(csv).indexOf(name)]).replace(",", ".");
 
 describe("Décision 27 · les quatre portes trient, et leur Summe suit", () => {
   it("① CSV DU MOIS — le total du fichier ÉGALE la somme de SES lignes", () => {
@@ -113,7 +114,7 @@ describe("Décision 27 · les quatre portes trient, et leur Summe suit", () => {
     expect(zahl(csv, "Brutto", f), "le pied comptait encore les trois hommes").toBe(740.6);
     expect(zahl(csv, "Brutto", f)).not.toBe(RES().summe.brutto);
     // Les heures aussi : NettoStunden est écrit en heures décimales.
-    expect(+fuss(csv)[kopf(csv).indexOf("NettoStunden")]).toBe(46);
+    expect(+fuss(csv)[kopf(csv).indexOf("NettoStunden")].replace(",", ".")).toBe(46);
   });
 
   it("② CSV DU MOIS — la mention est sur le fichier, et sur chaque ligne", () => {

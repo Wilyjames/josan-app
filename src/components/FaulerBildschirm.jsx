@@ -20,10 +20,11 @@
 // ============================================================
 import React from "react";
 import { tt } from "../i18n.js";
-import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS } from "../lib/chunkFehler.js";
+import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert } from "../lib/chunkFehler.js";
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
+import { hartNeuLaden } from "../lib/hartNeuLaden.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
-import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
+import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js"; import LadeWache from "./LadeWache.jsx"; import { ladeMitNachladen } from "../lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15)
 
 const MARKE = "diag:neuladen";
 
@@ -45,7 +46,7 @@ export function versucheNeuLaden(fehler, jetzt = Date.now()) {
   const online = typeof navigator === "undefined" ? true : navigator.onLine;
   if (!darfNeuLaden({ zuletzt: zuletztGeladen(), jetzt, online })) return false;
   merkeNeuladen(jetzt);
-  try { location.reload(); } catch { return false; }
+  try { hartNeuLaden(); } catch { return false; }   // 03.11. (Inhaber, Safari) : ohne den alten Worker-Cache
   return true;
 }
 
@@ -120,7 +121,7 @@ class Grenze extends React.Component {
             ? tt("Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
             : String((fehler && fehler.message) || fehler)}
         </div>
-        <button className="btn-prim" onClick={() => location.reload()}>
+        <button className="btn-prim" onClick={() => hartNeuLaden()}>{/* 03.11. : « Neu laden » holt sicher die neue Version, in jedem Browser */}
           {tt("Neu laden")}
         </button>
       </div>
@@ -143,20 +144,32 @@ class Grenze extends React.Component {
 
 /** Un écran chargé à la demande, protégé. */
 export function faul(lade) {
-  const L = React.lazy(lade);
-  const F = (props) => (
-    <Grenze>
-      <React.Suspense fallback={
+  // EXT-08b (28.10.2026) : `F.vorladen()` charge le module SANS le poser. Une
+  // instance montée ensuite le rend tout de suite, sans Suspense — c'est ce
+  // qui permet de le poser PENDANT `beforeprint` (sichtbarDruck.js) : un
+  // Suspense ne montrerait que son gabarit sur le papier. Le chemin se choisit
+  // au montage de chaque instance : une saisie en cours n'est jamais remontée.
+  let fertig = null;
+  // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
+  const nachladen = () => ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) }); const L = React.lazy(() => Promise.resolve().then(nachladen).then(modulGeliefert));   // K4-MA-SPINNER (Hotfix 15) : Chunk-Fehler (404 nach Deploy, alter SW) → EINMAL mit Cache-Bust nachladen, sonst Fehlertext der Grenze ; ein Chunk ohne Antwort → LadeWache
+  const F = (props) => {
+    const [direkt] = React.useState(() => fertig);
+    return (
+    <Grenze>{direkt ? React.createElement(direkt, props) : (
+      <React.Suspense fallback={<LadeWache kompakt>
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />
           <div className="skel skel-z kurz" />
           <span className="fns">{tt("Wird geladen …")}</span>
-        </div>}>
+        </div></LadeWache>}>
         <L {...props} />
-      </React.Suspense>
+      </React.Suspense>)}
     </Grenze>
-  );
+    );
+  };
+  F.vorladen = () => nachladen().then(modulGeliefert)
+    .then((m) => { fertig = m.default; return m; });
   return F;
 }
 

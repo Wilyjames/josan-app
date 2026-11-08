@@ -1,0 +1,172 @@
+{
+  "build_servi": "index-DDW1eYaE.js",
+  "lignes_wochenboard": [
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt B - imprévus",
+    "Musterstadt B - imprévus",
+    "Musterstadt B - imprévus",
+    "Musterstadt B - imprévus",
+    "Musterstadt B - imprévus",
+    "Musterstadt C - évolution de commande",
+    "Musterstadt C - évolution de commande",
+    "Musterstadt C - évolution de commande",
+    "Musterstadt C - évolution de commande",
+    "Musterstadt C - évolution de commande"
+  ],
+  "kaesten": [
+    {
+      "nom": "Musterstadt A - déroulement nominal",
+      "index_wochenboard": 0,
+      "jours": [
+        "Mo"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt A - déroulement nominal",
+      "index_wochenboard": 1,
+      "jours": [
+        "Di"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt A - déroulement nominal",
+      "index_wochenboard": 2,
+      "jours": [
+        "Mi"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt A - déroulement nominal",
+      "index_wochenboard": 3,
+      "jours": [
+        "Do"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt A - déroulement nominal",
+      "index_wochenboard": 4,
+      "jours": [
+        "Fr"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt B - imprévus",
+      "index_wochenboard": 5,
+      "jours": [
+        "Mo"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt B - imprévus",
+      "index_wochenboard": 6,
+      "jours": [
+        "Di"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt B - imprévus",
+      "index_wochenboard": 7,
+      "jours": [
+        "Mi"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt B - imprévus",
+      "index_wochenboard": 8,
+      "jours": [
+        "Do"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt B - imprévus",
+      "index_wochenboard": 9,
+      "jours": [
+        "Fr"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt C - évolution de commande",
+      "index_wochenboard": 10,
+      "jours": [
+        "Mo"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt C - évolution de commande",
+      "index_wochenboard": 11,
+      "jours": [
+        "Di"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt C - évolution de commande",
+      "index_wochenboard": 12,
+      "jours": [
+        "Mi"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt C - évolution de commande",
+      "index_wochenboard": 13,
+      "jours": [
+        "Do"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    },
+    {
+      "nom": "Musterstadt C - évolution de commande",
+      "index_wochenboard": 14,
+      "jours": [
+        "Fr"
+      ],
+      "funktionSelects": [],
+      "gemeldetInputs": [],
+      "spurLabel": null
+    }
+  ]
+}

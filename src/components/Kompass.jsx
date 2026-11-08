@@ -25,6 +25,7 @@
 //  dans leur pastille, à côté.
 // ============================================================
 import { tt } from "../i18n.js";
+import { anzeigeTag } from "../lib/dates.js";   // AUD-D19-G1-007 (04.11.2026) : Frist et jour en TT.MM.JJJJ (jour de Berlin), plus l'ISO ni l'UTC brut
 import {
   NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS,
 } from "../lib/kompass.js";
@@ -40,8 +41,8 @@ function Aufgabe({ a, onGehZu, onVertagen, onAblehnen }) {
   const letzterRefus = a.aufschub ? a.aufschub.abgelehnt : null;
   const vertagt = a.aufschub ? a.aufschub.vertagt : null;
   const namen = [...new Set([
-    a.baustelle, a.tag || (a.wochentag ? tt(a.wochentag) : null), a.person,
-    ...(a.objekte || []),
+    a.baustelle, a.tag ? anzeigeTag(a.tag) : (a.wochentag ? tt(a.wochentag) : null), a.person,
+    ...(a.objekte || []).map((o) => (typeof o === "string" ? anzeigeTag(o) : o)),
   ].filter(Boolean))];
   return (
     <li className={"kp-a kp-" + (a.schwere || "info")} data-anker="kompass-aufgabe"
@@ -76,7 +77,7 @@ function Aufgabe({ a, onGehZu, onVertagen, onAblehnen }) {
         <dd data-anker="kompass-aufgabe-frist">
           {a.fristFehlt
             ? <Fehlt anker="kompass-ohne-frist" wort={OHNE_FRIST} />
-            : a.frist}
+            : anzeigeTag(a.frist)}
         </dd>
         <dt>{tt("Abgeschlossen, wenn")}</dt>
         <dd data-anker="kompass-aufgabe-abschluss">
@@ -89,7 +90,7 @@ function Aufgabe({ a, onGehZu, onVertagen, onAblehnen }) {
           il s'écrit à côté de la tâche, qui reste là. */}
       {vertagt
         ? <p className="kp-vertagt" data-anker="kompass-aufgabe-vertagt">
-          <span>{tt("Vertagt bis")}</span> <b>{vertagt.bis}</b>
+          <span>{tt("Vertagt bis")}</span> <b>{anzeigeTag(vertagt.bis)}</b>
           <span className="sm-sub"> · {vertagt.grund}</span>
         </p>
         : null}

@@ -38,10 +38,11 @@
 //  vaut ici plus qu'ailleurs : un document qui rend « — » partout a l'air
 //  complet, et il est vide.
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, dateiSicher } from "../../lib/format.js";
 import { isoDay, isoWeek, monthLabel, revDate, berlinTag, BERLIN_TZ } from "../../lib/dates.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { DROLE_LABEL, istProfil, schreibRollen } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** Le domaine de droits de ce module dans `SCHREIB_BEREICHE` (lib/roles.js). */
 export const DOKU_BEREICH = "dokumentation";
@@ -294,7 +295,7 @@ export const ALLE_ABTEILUNGEN_PROFILE = ["master", "chefin"];
 export function abteilungenFuer(drole, schreibRechte = null) {
   if (!istProfil(drole)) return [];
   if (!schreibRollen(DOKU_BEREICH, schreibRechte).includes(drole)) return [];
-  if (ALLE_ABTEILUNGEN_PROFILE.includes(drole)) return [...ABTEILUNGEN];
+  if (rechtOderStandard("sonder.doku_alle_abteilungen", drole, ALLE_ABTEILUNGEN_PROFILE)) return [...ABTEILUNGEN];   // W4 · 27.10.2026 : `sonder.doku_alle_abteilungen`
   return ABTEILUNGEN.filter((a) => a.profile.includes(drole));
 }
 
@@ -333,6 +334,12 @@ export const empfaengerVon = (id) => EMPFAENGER.find((e) => e.id === id) || null
 //  fichier dit par quelle porte il est sorti »).
 //    Josan_Dokumentation_Einsatzleitung_Tag_2026-09-11.pdf
 // ------------------------------------------------------------
+// AUD-D18-001 (04.11.2026) — « Josan_Dokumentation_Qualit-tsmanagement_… » :
+// `[^\w.-]` coupait chaque Umlaut en « - » (Geschäftsführung → Gesch-ftsf-hrung).
+// Translittération d'abord, comme « ohne-Betraege » plus bas l'écrit déjà.
+// 04.11.2026 (lot C) : la règle vit désormais dans lib/format.js (`dateiSicher`), une pour toutes les fabriques.
+export const dateiTeil = (s) => dateiSicher(s || "");
+
 export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = "", fokus = "" } = {}) {
   const ab = abteilungVon(abteilungId);
   const teile = ["Josan", "Dokumentation", (ab && ab.label) || abteilungId || "Abteilung",
@@ -345,7 +352,7 @@ export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = 
   else if (variante === "ohneBetraege") teile.push("ohne-Betraege");
   else if (variante) teile.push(String(variante));
   if (fokus) teile.push("Fokus-" + String(fokus).slice(0, 40));
-  return teile.filter(Boolean).join("_").replace(/[^\w.-]+/g, "-") + "." + endung;
+  return dateiTeil(teile.filter(Boolean).join("_")) + "." + endung;
 }
 
 // ------------------------------------------------------------
@@ -846,7 +853,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
 export function archivName(roh, rang, gesehen = null) {
   const s = clean(roh) || `Datei-${rang}`;
   const punkt = s.lastIndexOf(".");
-  const basis = (punkt > 0 ? s.slice(0, punkt) : s).replace(/[^\w .-]+/g, "-").slice(0, 80).trim() || `Datei-${rang}`;
+  const basis = (punkt > 0 ? s.slice(0, punkt) : s).replace(/[^\p{L}\p{N}_ .-]+/gu, "-").slice(0, 80).trim() || `Datei-${rang}`;
   const ext = punkt > 0 ? s.slice(punkt).replace(/[^\w.]+/g, "").slice(0, 10) : "";
   let name = `${String(rang).padStart(3, "0")}_${basis}${ext}`;
   if (gesehen) {
@@ -887,7 +894,7 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
       t.block,
     ],
     dateiname: (istDoku ? "Josan_Dokumentation_" : `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`)
-      .concat(clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier", ".pdf"),
+      .concat(dateiTeil(clean(titel)) || "Dossier", ".pdf"),   // AUD-D18-001
   });
 }
 

@@ -203,7 +203,7 @@ try {
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
 
-  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNav1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 
@@ -289,7 +289,7 @@ try {
   if (page && (pflichtActive || typPose)) {
     rapport.nettoyage_de_secours = {};
     try {
-      const okNav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+      const okNav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
       if (!okNav) throw new Error("retour a 'Dokumente & Scheine' impossible");
       await stabil(page, { minMs: 400 });
       if (pflichtActive) {

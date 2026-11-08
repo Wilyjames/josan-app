@@ -86,6 +86,12 @@ const _roh = {
       await logEreignis({ domaene: "lohn", aktion: "lohn_sonderfall_gesetzt",
         akteur: eintrag.akteur, ref: { name: clean(name), tag },
         vorher: alt ? alt.grund : null, nachher: eintrag.grund,
+        // 25.10.2026 · LOT GATE-SWEEP-0 (D2) — LE MOTIF OBLIGATOIRE ENTRE DANS
+        // LA COLONNE DU MOTIF. Même constat qu'à `azk.js` : un geste d'ARGENT
+        // qui REFUSE d'agir sans motif (`SONDERFALL_GRUND_FEHLT`, poser comme
+        // lever) laissait vide la colonne `grund` de l'entrée, celle que le
+        // Verlauf rend en ligne dédiée et que le CSV sort sous « Grund ».
+        grund: eintrag.grund,
         details: { tag, grund: eintrag.grund, mindestAb: MINDEST_PFLICHT_AB } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     // L'homme dont la paie du jour change l'apprend par la cloche, pas par la
@@ -124,6 +130,7 @@ const _roh = {
       await logEreignis({ domaene: "lohn", aktion: "lohn_sonderfall_aufgehoben",
         akteur: akteurVon(akteur), ref: { name: clean(name), tag },
         vorher: alt.grund, nachher: clean(grund) || null,
+        grund: clean(grund) || null,
         details: { tag } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     return { key, tag, vorher: alt };

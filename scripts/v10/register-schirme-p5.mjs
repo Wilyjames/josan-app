@@ -2593,7 +2593,7 @@ const HOCH474_DISPO = [
   ["fzprotokoll", "Übergabe-Protokolle"], ["fzpostfach", "Fahrzeugpostfach"], ["fzfuehrerschein", "Führerscheine"],
   ["fzadac", "ADAC"], ["fzwartung", "TÜV & Wartung"], ["fzereignis", "Ereignisse"],
   ["fzfahrten", "Fahrten je Fahrzeug"], ["fzversicherung", "Versicherung"], ["fzkosten", "Kfz-Kosten"],
-  ["dokumente", "Dokumente & Scheine"], ["schulungen", "Schulungen"], ["urlaubverw", "Urlaub"],
+  ["dokumente", "Dokumente & Befähigungen"], ["schulungen", "Schulungen"], ["urlaubverw", "Urlaub"],
   ["bestaetigungen", "Bestätigungen"], ["kosten", "Kosten"], ["psakleidung", "PSA & Kleidung"],
   ["medizinisch", "Medizin. Unterlagen"], ["lohnauto", "Lohn"], ["lohn", "Lohnabrechnungen"],
   ["lohnmonat", "Lohn-Monat"], ["loehne", "Stundenlöhne"], ["speicher", "Speicher"], ["stamm", "Stammdaten"],

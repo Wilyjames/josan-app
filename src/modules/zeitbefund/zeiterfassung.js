@@ -25,7 +25,7 @@
 //  refusée rendue comme « aucun ») et du 15e faux vert. L'écran, lui, montre
 //  alors « nicht gemessen » et pas « keine ».
 // ============================================================
-import { clean, namensSchluessel } from "../../lib/format.js";
+import { clean, namensSchluessel, gleicherName } from "../../lib/format.js";
 import { istAbweichung } from "../durchfuehrung/differenz.js";
 import { durchMeta } from "../durchfuehrung/logic.js";
 // Le fil de Klärung existe déjà et il a SA clé de référence. On l'importe au
@@ -690,4 +690,24 @@ export function fuerNachweis(zeitbefunde, { monat = "" } = {}) {
   const personen = [...proPerson.values()].sort((a, b) => a.name.localeCompare(b.name));
   return { monat: m || null, personen, ist,
     vollstaendig: personen.every((p) => p.fehlt.length === 0) };
+}
+
+// ------------------------------------------------------------
+//  R3.3 — LA PERSONNE D'UNE ABSENCE SAISIE À LA VOLÉE.
+//
+//  « anna meier; Urlaub; … » décomptait le congé et payait l'Urlaub (les deux
+//  lisent par `gleicherName`), mais le Wochenplan, qui lit par la graphie,
+//  la croyait disponible. Le nom saisi se résout donc sur la fiche : la
+//  graphie de la fiche et son identifiant partent à la porte. Un nom qu'aucune
+//  fiche ne porte est refusé et nommé — quand les Stammdaten sont là.
+// ------------------------------------------------------------
+export const ABWESENHEIT_PERSON_UNBEKANNT = "Kein Mitarbeiter mit diesem Namen in den Stammdaten";
+export function abwesenheitPerson(sd, eingabe) {
+  const name = clean(eingabe);
+  if (!name) return { name: "", maId: null, fehler: "" };
+  const liste = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
+  if (!liste.length) return { name, maId: null, fehler: "" };
+  const m = liste.find((x) => x && gleicherName(x.name, name));
+  if (!m) return { name, maId: null, fehler: ABWESENHEIT_PERSON_UNBEKANNT };
+  return { name: clean(m.name), maId: m.id || null, fehler: "" };
 }

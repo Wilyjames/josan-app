@@ -31,6 +31,7 @@
 //  de la maison (`abzugFaelligkeit`, n°115), pour que ce banc dise la même
 //  chose le 3 du mois et le 27.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { stammdatenSchreiben, stammdatenLesen, lohnsaetzeVergessen } from "../../../lib/lohnsaetze.js";

@@ -37,7 +37,8 @@
 //      et le magasin ne bouge pas.
 //
 //  CE QUE CE CHAMP NE FAIT PAS : il n'invente aucune valeur. `Escape` rend la
-//  valeur du magasin ; un champ vide reste vide (jamais un 0 né d'un `+""`).
+//  valeur du magasin ET le dit (r35 B3) ; un champ vide reste vide (jamais un
+//  0 né d'un `+""`). Une valeur collée ou remplie d'un coup est jugée tout de suite.
 //
 //  LA DÉCISION N'EST PAS ÉCRITE ICI. Elle vit dans `lib/geduldigesFeld.js`,
 //  en logique pure, parce que cette suite de bancs n'a pas de DOM : le banc
@@ -46,7 +47,8 @@
 // ============================================================
 import { useEffect, useId, useRef, useState } from "react";
 import { tt } from "../i18n.js";
-import { feldStart, feldSchritt, vorschlaegeFiltern } from "../lib/geduldigesFeld.js";
+import { feldStart, feldSchritt, vorschlaegeFiltern, istEinsetzen } from "../lib/geduldigesFeld.js";
+import { useEntwurfSicherung } from "../hooks/useEntwurfSicherung.js";
 
 export default function GeduldigesFeld({
   value,
@@ -60,12 +62,15 @@ export default function GeduldigesFeld({
   listId,
   refusAussen = "",
   ankerName = "",
+  sichern = false,   // PERF 03.11 : envoi aussi au démontage, en arrière-plan et après une pause (hooks/useEntwurfSicherung.js)
+  pauseMs = 0,
   ...rest
 }) {
   const extern = value == null ? "" : String(value);
   const [zustand, setZustand] = useState(() => feldStart(extern));
   const hatFokus = useRef(false);
   const eigeneId = useId();
+  useEntwurfSicherung({ aktiv: !!sichern, zustand, setZustand, pruefen, vorschlaege, onCommit, pauseMs });
   const liste = listId || (vorschlaege.length ? `gf-${eigeneId}` : undefined);
 
   // La valeur venue d'ailleurs n'entre que hors frappe (règle du 24.07).
@@ -113,7 +118,8 @@ export default function GeduldigesFeld({
     title: motifSichtbar || (rest.disabled && rest.title ? rest.title : tt("Wird geprüft, wenn das Feld verlassen wird")),
     "data-anker": ankerName || undefined,
     onFocus: (e) => { hatFokus.current = true; if (onFocus) onFocus(e); },
-    onChange: (e) => { schritt({ art: "tippen", text: e.target.value }); },
+    // r35 B3 : coller / autofill / valeur posée par programme = une valeur entière, jugée tout de suite.
+    onChange: (e) => { const t = e.nativeEvent && e.nativeEvent.inputType; schritt({ art: istEinsetzen(t, hatFokus.current) ? "einsetzen" : "tippen", text: e.target.value }); },
     onKeyDown: (e) => {
       if (onKeyDown) onKeyDown(e);
       if (e.key === "Enter" && !mehrzeilig) { e.preventDefault(); schritt({ art: "enter" }); }
@@ -137,6 +143,7 @@ export default function GeduldigesFeld({
         <datalist id={liste}>{vorschlaegeJetzt.map((v) => <option key={v} value={v} />)}</datalist>
       )}
       {motifSichtbar && <span className="gf-refus" role="alert">{motifSichtbar}</span>}
+      {!motifSichtbar && zustand.hinweis && <span className="gf-hinweis" role="status" style={{ display: "block", marginTop: 4, fontSize: "var(--fs-xs)", opacity: 0.8 }}>{tt(zustand.hinweis)}</span>}
     </span>
   );
 }

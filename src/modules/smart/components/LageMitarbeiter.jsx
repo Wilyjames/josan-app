@@ -10,14 +10,45 @@
 //  par son identifiant, et ne s'invente pas de mot.
 //
 //  UN NOMBRE N'EST PAS DANS LA PHRASE : le mot se traduit, le nombre se pose
-//  à côté (une phrase qui porte un nombre n'est pas une clé).
+//  à côté. SIM5 T10 : un instrument SANS SOURCE MA ne se montre PAS ici.
 //
 //  ANCRES : lage-ma, lage-ma-stumm, lage-ma-horizont (data-horizont),
 //  lage-ma-punkt, lage-ma-nachweis, lage-ma-dimension (data-dimension),
 //  lage-ma-dimension-oeffnen.
+//
+//  r363.8 · 01.11.2026 — DIE STARTSEITE, WARM (K1-BAU-START ; Inhaber 01.11. :
+//  « L'accueil dans l'application doit être chaleureux… qui donne envie »).
+//  Über « Deine Lage » steht eine Begrüßung : Datum mit Tageszeit, « Schön,
+//  dass du da bist » mit dem Vornamen, die nächste Schicht (ein Tipp öffnet
+//  den Plan, wenn das Hôte `onPlan` gibt) und was heute offen ist. Nur was
+//  `lageMitarbeiter` schon gelesen hat ; ohne Plan sagt die Kachel nichts
+//  Erfundenes. Ancres : start.ma, start.ma.naechste, start.ma.heute.
+//
+//  design/lage-real · 03.11.2026 — Inhaber : « des chiffres qui ne veulent rien
+//  dire dans le concret … on doit facilement se repérer ». Der Empfang des MA
+//  sagt jetzt : WO er als Nächstes arbeitet (Baustelle, Tag, von–bis, wie
+//  lange noch, bestätigt oder nicht), WAS er jetzt tun soll (Schicht
+//  bestätigen, Punkte der Mappe für heute, ablaufende Nachweise — jede Zeile
+//  mit ihrer Tür) und SEINE nächsten 7 Tage als Leiste. « Deine Lage »
+//  (Horizonte, Dimensionen) bleibt unverändert, zum Aufklappen. Ancres neu :
+//  start.ma.countdown, start.ma.tun, start.ma.woche, start.ma.tag, start.ma.mehr.
 // ============================================================
-import { tt } from "../../../i18n.js";
-import { LAGE_STAND } from "../../../lib/smart/lageMitarbeiter.js";
+import { tt } from "../../../i18n.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
+import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
+import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
+import { maCountdown, maWoche } from "../../../lib/smart/startTag.js";
+import StartIcon from "./StartIcon.jsx";
+import { ZU_ART } from "../../../lib/sakra-mappe.js";
+// 07.11.2026 · LAUF 4 · fenêtre MA (maquette v22) : héros du jour + check-in, liste groupée, semaine Mo–So,
+// « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
+import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
+import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
+import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
+import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
+import { heuteSchichten, heuteHauptSchicht, wocheMoSo } from "../../maHeute/logic.js";
+import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
+import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
 
 const MAX_PUNKTE = 3;
 
@@ -33,9 +64,10 @@ function Horizont({ h }) {
           : <>
             <span className="lma-zahlen">
               <span><b>{h.schichten}</b> {tt(h.schichten === 1 ? "Schicht" : "Schichten")}</span>
-              {h.kompass.gelesen
-                ? <span><b>{h.kompass.punkte.length}</b> {tt("offen")}</span>
-                : <em>{tt("Kompass")} · {tt("nicht gemessen")}</em>}
+              {h.kompass.gelesen || h.unbestaetigt
+                ? <span data-anker="lage-ma-offen"><b>{h.offen ?? h.kompass.punkte.length}</b> {tt("offen")}</span>
+                : null}
+              {h.kompass.gelesen ? null : <em>{tt("Kompass")} · {tt("nicht gemessen")}</em>}
               {h.nachweise.gelesen
                 ? (h.nachweise.liste.length
                   ? <span><b>{h.nachweise.liste.length}</b> {tt(h.nachweise.liste.length === 1 ? "Nachweis läuft ab" : "Nachweise laufen ab")}</span>
@@ -69,24 +101,172 @@ function Horizont({ h }) {
   );
 }
 
-export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null }) {
+
+/** design/lage-real · 03.11. — der Empfang des Mitarbeiters : wo er heute
+ *  hinmuss, wann, was er jetzt tun soll, und seine Woche auf einen Blick. */
+/** « 22.10. » aus « 2026-10-22 » (Ortszeit, mittags : kein Sprung über Mitternacht). */
+const kurzDatum = (iso) => { const d = new Date(`${iso}T12:00:00`); return Number.isNaN(d.getTime()) ? (iso || "") : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }); };
+
+/** Zur Stelle derselben Seite rollen (die Mappe und die LN-Warnung stehen darunter). */
+const zeige = (sel) => () => {
+  try { const el = typeof document !== "undefined" ? document.querySelector(sel) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* nichts */ }
+};
+
+function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift = null, lnFehlt = null, q = null }) {
+  const zeit = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
+  const vn = vorname(name);
+  const n = lage ? startNaechste(lage, zeit) : null;
+  const roh = lage && lage.naechste ? lage.naechste : null;
+  const planGelesen = !!(lage && lage.stand !== LAGE_STAND.NICHT_GELESEN);
+  const cd = roh && roh.start ? maCountdown(roh.start, roh.ende, zeit) : null;
+  const woche = planGelesen ? maWoche(lage.schichten, zeit) : null;
+  const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
+  const hHeute = hz.find((h) => h && h.id === "heute") || null;
+  const hWoche = hz.find((h) => h && h.id === "woche") || null;
+  const hMonat = hz.find((h) => h && h.id === "monat") || null;
+  const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
+  // WAS JETZT ZU TUN IST — nur aus Gelesenem, jede Zeile mit ihrer Tür.
+  const tun = [];
+  if (roh && roh.unbestaetigt) tun.push({ id: "bestaetigen", ic: "haken", ton: "gelb", verb: "Schicht bestätigen",
+    sub: [roh.baustelle, n ? n.wochentag : null].filter(Boolean).join(" · "), tuer: onPlan });
+  const weitere = hWoche && hWoche.stand !== LAGE_STAND.NICHT_GELESEN ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt ? 1 : 0) : 0;
+  if (weitere > 0) tun.push({ id: "weitere", ic: "kalender", ton: "gelb", verb: weitere === 1 ? "Weitere Schicht bestätigen" : "Weitere Schichten bestätigen",
+    zahl: weitere, sub: tt("Nächste 7 Tage"), tuer: onPlan });
+  // Was die Mappe schon gelesen hat : Dokumente, die ER jetzt unterschreiben
+  // kann, und vergangene Schichten ohne Leistungsnachweis (lnFehltFuerMa).
+  const zuListe = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(zurUnterschrift.liste)
+    ? zurUnterschrift.liste.filter((d) => d && d.art === ZU_ART.UNTERSCHREIBEN) : [];
+  if (zuListe.length) tun.push({ id: "unterschreiben", ic: "dokument", ton: "gelb",
+    verb: zuListe.length === 1 ? "Dokument unterschreiben" : "Dokumente unterschreiben", zahl: zuListe.length > 1 ? zuListe.length : null,
+    sub: [tt(zuListe[0].wort || "Dokument"), zuListe[0].baustelle].filter(Boolean).join(" · "), tuer: zeige('[data-anker="sakra-mappe-zur-unterschrift"]') });
+  if (Array.isArray(lnFehlt) && lnFehlt.length) tun.push({ id: "ln", ic: "dokument", ton: "rot",
+    verb: lnFehlt.length === 1 ? "Leistungsnachweis hochladen" : "Leistungsnachweise hochladen", zahl: lnFehlt.length > 1 ? lnFehlt.length : null,
+    sub: [lnFehlt[0].baustelle, kurzDatum(lnFehlt[0].datum)].filter(Boolean).join(" · "), tuer: zeige(".warn-gross") });
+  if (hHeute && hHeute.kompass && hHeute.kompass.gelesen) {
+    for (const p of hHeute.kompass.punkte.slice(0, 3)) tun.push({ id: "k-" + p.id, ic: "liste", ton: "info", verb: p.text || "", sub: p.baustelle || "", tuer: onPlan });
+  }
+  if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && hMonat.nachweise.liste.length) {
+    const l = hMonat.nachweise.liste;
+    const d0 = l[0] && l[0].stueck ? l[0].stueck : {};
+    tun.push({ id: "nachweise", ic: "dokument", ton: "rot", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
+      sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${d0.gueltigBis}` : null].filter(Boolean).join(" · "),
+      tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
+  }
+  // 07.11 · LAUF 4 MA : les groupes de la maquette (0 Dringend, 1 Heute & morgen, 2 Später).
+  const GRUPPE = { unterschreiben: [0, "in der App"], ln: [0, "überfällig"], bestaetigen: [1, "diese Woche"], weitere: [1, "diese Woche"], nachweise: [2, "Frist"] };
+  for (const z of tun) { const gr = GRUPPE[z.id] || [1, null]; z.g = gr[0]; if (!z.due && gr[1]) z.due = gr[1]; z.ic = z.ic === "liste" ? "liste" : z.ic; }
+  const heute = q ? heuteSchichten(q.data, name, (q.me && q.me.id) || "", zeit) : [];
+  const s0 = heuteHauptSchicht(heute, zeit);
+  const vor = s0 && (() => { const m = /^(\d{1,2}):(\d{2})/.exec(s0.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : false; })();
+  // Les sources de la liste à faire, données telles quelles à la liste ET à « Heute frei » (un seul calcul : useHeuteAufgaben).
+  const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
+    jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
+    nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) } : null;
+  const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
+  const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
+    ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
+  const naechsteInhalt = n ? (<>
+    <span className="sx-eyebrow">
+      <span className={"sx-live" + (n.heute ? "" : " sx-live-ruhig")} aria-hidden="true" />
+      {tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}
+      {cd ? <span className={"sx-countdown sx-countdown-" + cd.art} data-anker="start.ma.countdown">{tt(cd.wort)}{cd.wert ? ` ${cd.wert}` : ""}</span> : null}
+    </span>
+    <b className="sx-held-ort">{n.baustelle || tt("Baustelle offen")}</b>
+    <span className="sx-held-fakten">
+      <span className="sx-fakt"><StartIcon name="kalender" groesse={18} />{n.heute ? tt("Heute") : n.wochentag}</span>
+      {roh && roh.von ? <span className="sx-fakt sx-fakt-zeit"><StartIcon name="uhr" groesse={18} />{roh.von}{roh.bis ? `–${roh.bis}` : ""}</span>
+        : n.uhrzeit ? <span className="sx-fakt sx-fakt-zeit"><StartIcon name="uhr" groesse={18} />{n.uhrzeit}</span> : null}
+    </span>
+    <span className="sx-held-fuss">
+      {roh && roh.unbestaetigt
+        ? <span className="sx-pille sx-pille-gelb"><i aria-hidden="true" />{tt("Noch nicht bestätigt")}</span>
+        : <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("Bestätigt")}</span>}
+      {typeof onPlan === "function" ? <span className="sx-link sx-link-still">{tt("Im Plan ansehen")}<StartIcon name="pfeil" groesse={16} /></span> : null}
+    </span>
+  </>) : (<>
+    <span className="sx-eyebrow">{tt("Nächste Schicht")}</span>
+    <b className="sx-held-ort">{tt("Keine Schicht geplant")}</b>
+    <span className="sx-held-fakten"><span className="sx-fakt">{tt("Sobald du eingeplant bist, steht sie hier.")}</span></span>
+  </>);
+  return (
+    <section className="start-held-ma sx sx-ma" data-anker="start.ma">
+      <header className="sx-kopf sx-kopf-ma">
+        <div className="sx-kopf-text">
+          <p className="sx-wo"><StartIcon name={nachts ? "mond" : "sonne"} groesse={16} /><span>{startDatum(zeit)}</span>{startKw(zeit) ? <><span className="sx-punkt" aria-hidden="true" /><b className="sx-kw" data-anker="start.ma.kw">{startKw(zeit)}</b></> : null}</p>
+          <h2 className="lage-gruss sx-gruss">{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2>
+        </div>
+        <p className="sx-stand" data-anker="start.ma.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
+      </header>
+      {planGelesen ? (
+        <div className="sx-raster sx-raster-ma">
+          {s0 ? <HeuteHeld schicht={s0} me={q.me} jetzt={zeit} nurLesen={q.nurLesen} toast={q.toast}
+              onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null}
+              zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} onUnterschrift={zeige('[data-anker="sakra-mappe-zur-unterschrift"]')} />
+          : q && !heute.length && !(n && n.heute)
+            ? <HeuteFreiQuellen naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} quellen={quellen} />
+          : typeof onPlan === "function"
+            ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
+            : <div className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste">{naechsteInhalt}</div>}
+          {q ? <HeuteAufgabenQuellen titel={tunTitel} leerText={tunLeer} {...quellen} />
+            : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
+        </div>
+      ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
+      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
+      {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit)} onPlan={onPlan}
+          onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
+      {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && q.mappe.schichten[0]
+        ? <AllesZurSchicht ms={q.mappe.schichten[0]} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={q.onDokument || null} /> : null}
+      {q ? <NeuInTeamQuellen data={q.data} name={name} me={q.me} msgs={q.msgs} dispoUngelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
+      {!q && woche ? (
+        <section className="sx-karte sx-woche" data-anker="start.ma.woche" aria-labelledby="sx-ma-woche">
+          <div className="sx-karte-kopf">
+            <h3 className="sx-h" id="sx-ma-woche"><StartIcon name="kalender" />{tt("Deine nächsten 7 Tage")}</h3>
+            <span className="sx-zaehler" data-anker="start.ma.woche.zahl">{woche.reduce((s, t) => s + t.schichten.length, 0)}</span>
+          </div>
+          <ol className="sx-tage">
+            {woche.map((t) => {
+              const s = t.schichten[0] || null;
+              return (
+                <li key={t.tag} className={"sx-tag" + (t.heute ? " sx-tag-heute" : "") + (s ? " sx-tag-voll" : "")} data-anker="start.ma.tag" data-tag={t.tag}>
+                  <span className="sx-tag-kopf"><span className="sx-tag-wt">{t.kurz}</span><b className="sx-tag-nr">{t.nr}</b></span>
+                  {s ? (<span className="sx-tag-schicht">
+                    <span className="sx-tag-zeit">{s.von || "—"}</span>
+                    <span className="sx-tag-ort">{s.baustelle || tt("Baustelle offen")}</span>
+                    {s.unbestaetigt ? <i className="sx-tag-offen" title={tt("Noch nicht bestätigt")} aria-label={tt("Noch nicht bestätigt")} /> : null}
+                    {t.schichten.length > 1 ? <span className="sx-tag-mehr">+{t.schichten.length - 1}</span> : null}
+                  </span>) : <span className="sx-tag-frei">{tt("frei")}</span>}
+                </li>);
+            })}
+          </ol>
+        </section>
+      ) : null}
+    </section>
+  );
+}
+
+export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null, name = "", jetzt = null, onPlan = null,
+  zurUnterschrift = null, lnFehlt = null, heuteQuellen = null }) {
+  const gruss = <Begruessung lage={lage} name={name} jetzt={jetzt} onPlan={onPlan} onDimension={onDimension}
+    zurUnterschrift={zurUnterschrift} lnFehlt={lnFehlt} q={heuteQuellen} />;
   if (!lage) {
-    return (
+    return (<>{gruss}<PushEinladung />
       <section className="lma card" data-anker="lage-ma">
         <h3 className="lma-t">{tt("Deine Lage")}</h3>
         <p className="lma-leer" data-anker="lage-ma-stumm">{tt("nicht gemessen")}</p>
-      </section>
+      </section></>
     );
   }
   const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
-  return (
+  return (<>{gruss}<PushEinladung />
+    <details className="sx-mehr sx-mehr-ma" data-anker="start.ma.mehr">
+      <summary className="sx-mehr-knopf"><span className="sx-mehr-t">{tt("Deine Lage")}</span><span className="sx-mehr-wer">{tt("Heute, 7 und 30 Tage")}</span><StartIcon name="rechts" className="sx-chevron" groesse={18} /></summary>
     <section className="lma card" data-anker="lage-ma">
       <h3 className="lma-t">{tt("Deine Lage")}</h3>
       <ul className="lma-horizonte">
         {lage.horizonte.map((h) => <Horizont key={h.id} h={h} />)}
       </ul>
-      <ul className="lma-dimensionen" aria-label={tt("Die sieben Dimensionen")}>
-        {lage.dimensionen.map((d) => {
+      <ul className="lma-dimensionen" aria-label={tt("Deine Lage")}>
+        {lage.dimensionen.filter((d) => d.gemessen || d.grund !== OHNE_QUELLE).map((d) => {
           const t = tabelle.get(d.id) || null;
           const wort = t && t.wort ? tt(t.wort) : d.id;
           const inhalt = (
@@ -110,11 +290,11 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
       </ul>
       {/* POURQUOI UN COMPTE MANQUE, À VOIR ET NON SEULEMENT AU SURVOL : un
           `title` n'existe pas pour un doigt (décision 50). Une ligne par
-          raison, avec les dimensions qu'elle touche. */}
+          raison — SIM5 T10 : aucune pour ce qui n'a pas de source MA. */}
       {(() => {
         const je = new Map();
         for (const d of lage.dimensionen) {
-          if (d.gemessen) continue;
+          if (d.gemessen || d.grund === OHNE_QUELLE) continue;
           const t = tabelle.get(d.id);
           const liste = je.get(d.grund) || [];
           liste.push(t && t.wort ? tt(t.wort) : d.id);
@@ -125,6 +305,6 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
             {namen.join(", ")}{" · "}{tt(grund || "nicht gemessen")}
           </p>));
       })()}
-    </section>
+    </section></details></>
   );
 }

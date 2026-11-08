@@ -15,7 +15,8 @@
 import process from "node:process";
 import { describe, it, expect, vi } from "vitest";
 import { writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { artefaktZiel } from "../../_artefakt.js";
 import { MEM } from "../../../lib/storage.js";
 import { weltBauen, DATENSATZ } from "./welt.js";
 import { kalenderSpielen } from "./kalender.js";
@@ -36,8 +37,9 @@ describe("VT10F · export du monde pour le semis staging", () => {
     const clefs = Object.keys(dump).sort();
     expect(clefs.length, "le monde porte des clefs").toBeGreaterThan(5);
     expect(clefs, "les Stammdaten VT10F sont là").toContain("app:stammdaten");
-    mkdirSync(ZIEL, { recursive: true });
-    writeFileSync(join(ZIEL, "WELT-DUMP.json"), JSON.stringify({
+    const AUS = artefaktZiel(join(ZIEL, "WELT-DUMP.json"));   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    mkdirSync(dirname(AUS), { recursive: true });
+    writeFileSync(AUS, JSON.stringify({
       erzeugt: new Date().toISOString(), bis: DATENSATZ.periode.bis, tage: DATENSATZ.periode.tage, ids: welt && welt.ids,
       clefs: clefs.length, dump,
     }, null, 1));

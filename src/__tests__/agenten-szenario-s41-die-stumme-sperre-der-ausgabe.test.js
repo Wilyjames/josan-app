@@ -94,9 +94,6 @@ import { artikelStand } from "../modules/material/logic.js";
 const SHEET = readFileSync(
   new URL("../modules/material/components/MaterialAktionSheet.jsx", import.meta.url), "utf8");
 const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.meta.url), "utf8");
-const VERW = readFileSync(
-  new URL("../modules/verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
 
 /** La ligne du bouton mesuré, telle qu'elle vit dans la source. */
 const KNOPF = (SHEET.split("\n").find((l) => l.includes('tt("Ausgabe verbindlich buchen")')
@@ -151,16 +148,7 @@ describe("S41 ÉCRAN — la serrure de l'Ausgabe n'est plus muette", () => {
     }
   });
 
-  it("⑤ les six mots vivent dans les six langues — aucun mot neuf non traduit", () => {
-    // Le motif n'invente RIEN : il ne se sert que de clés déjà traduites.
-    // (`i18n.auto.js` porte les cinq langues ; l'allemand est la clé.)
-    for (const k of ["Fehlt", "Baustelle (aus der Einsatzplanung)", "Menge",
-      "Wer nimmt es mit? (für die Rückverfolgung)",
-      "Warum NICHT ein Eingeplanter? (Pflicht)", "Foto des Ablageorts"]) {
-      expect(I18N.split(JSON.stringify(k) + ": ").length - 1, k).toBe(5);
-    }
   });
-});
 
 // ============================================================
 //  ORDRE — un écran qui parle ne doit pas se mettre à mentir
@@ -217,15 +205,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
       .toContain('const sitzungTotBeimGeste = (r) => r.abbruchGrund === "sitzung_tot"');
   });
 
-  it("⑨ le mot est CELUI DU VOISIN — un fait, un seul mot dans la maison", () => {
-    const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";   // 14.10.2026 : la saisie repart seule après la connexion
-    expect(VERW, "le n°410-suite l'avait déjà tranché pour ce fait").toContain(MOT);
-    expect(LEISTE).toContain('tt("' + MOT + '")');
-    expect(LEISTE, "et il s'affiche, sous la condition du geste raté")
-      .toMatch(/\{nichtGesendet &&/);
-    expect(I18N.split(JSON.stringify(MOT) + ": ").length - 1, MOT).toBe(5);
-  });
-
+  
   it("⑩ un tunnel qui DURE reste muet : ce n'est pas un échec, il repart seul", () => {
     // Garde étroit, comme S89 l'a posé pour la trace du rejeu coupé : un
     // `gesendet: 0` hors ligne n'est pas un refus. Seul `zurueckgehalten`

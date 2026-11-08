@@ -1,0 +1,99 @@
+// ============================================================
+//  27.10.2026 — VERTRAGLICHE WOCHENSTUNDEN JE MITARBEITER (Stundenkonto).
+//
+//  Décision du propriétaire : « tout se fait selon le contrat du
+//  mitarbeiter… ce réglage est à laisser au Lohnmanager ». Ce tableau vit
+//  sous « Stundenlöhne » et suit SA garde d'écriture (`gesperrt` = la
+//  `lohnSperre` de LohnSaetze, useSchreibWache("lohn","lohnsaetzeSetzen")) :
+//  qui ne peut pas écrire la paie lit, sans champ qui promet une écriture.
+//  // W4 → hatRecht('lohn.vertragsstunden_pflegen')
+//
+//  Chaque réglage porte un « gültig ab » : un changement de contrat ne
+//  réécrit pas les semaines d'avant. Sans réglage, la ligne dit d'où vient
+//  le chiffre (Vertragsart, × 12 / 52) ou qu'il manque.
+// ============================================================
+import { useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { heuteIso } from "../../../lib/dates.js";
+import { vertragsWochenstunden, wochenstundenEintraege, wochenstundenSetzen } from "../vertragsWochen.js";
+// 05.11.2026 · « DATEV-PNr. übernehmen » : ce bloc est le seul du schirm Stundenlöhne hors App.jsx qui reçoit
+// déjà setStammdaten, la lohnSperre (`gesperrt`) et le `journal` de LohnSaetze — le chemin de la colonne DATEV-PNr.
+import DatevPnrUebernahme from "./DatevPnrUebernahme.jsx";
+
+const zahl = (x) => String(x).replace(".", ",");
+const datum = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
+
+export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = false, journal = null, standard }) {
+  const mitarbeiter = (sd && sd.mitarbeiter) || [];
+  const [maId, setMaId] = useState("");
+  const [stunden, setStunden] = useState("");
+  const [ab, setAb] = useState(heuteIso());
+  const heute = heuteIso();
+  const setzen = (id, tag, h) => {
+    if (gesperrt) return;
+    const ma = mitarbeiter.find((m) => m.id === id);
+    const vorher = (wochenstundenEintraege(sd, id).find((e) => e.ab === tag) || {}).stunden;
+    setStammdaten(wochenstundenSetzen(sd, id, tag, h));
+    if (journal) journal("vertragsvolumen_geaendert", { mitarbeiter: ma ? ma.name : id, einheit: "h/Woche", gueltigAb: datum(tag) }, vorher ?? "", h);
+  };
+  const uebernehmen = () => {
+    if (!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab) return;
+    setzen(maId, ab, stunden);
+    setStunden("");
+  };
+  return (
+    <div data-testid="vertrags-wochenstunden">
+      {!gesperrt && (
+        <div className="kf-lt-akt no-print">
+          <JosanWahl className="inp w-text" value={maId} onChange={(e) => setMaId(e.target.value)} aria-label={tt("Mitarbeiter")}>
+            <option value="">{tt("— Mitarbeiter wählen —")}</option>
+            {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+          </JosanWahl>
+          <label className="fns">{tt("h/Woche")}{" "}
+            <input className="inp w-menge" type="number" step="0.5" min="1" max="168" inputMode="decimal"
+              value={stunden} placeholder="38" aria-label={tt("Vertragliche Wochenstunden")}
+              onChange={(e) => setStunden(e.target.value)} />
+          </label>
+          <label className="fns">{tt("gültig ab")}{" "}
+            <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
+          </label>
+          <button className="btn sm" data-testid="vws-uebernehmen" onClick={uebernehmen}
+            title={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab ? tt("Mitarbeiter, Stunden pro Woche und „gültig ab“ angeben") : ""}
+            disabled={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab}>{tt("Übernehmen")}</button>
+        </div>
+      )}
+      <div className="table-scroll"><table className="tbl tbl-karten loehne">
+        <thead><tr>
+          <th>{tt("Mitarbeiter")}</th>
+          <th className="r">{tt("Heute (h/Woche)")}</th>
+          <th>{tt("Quelle")}</th>
+          <th>{tt("Verlauf (gültig ab)")}</th>
+        </tr></thead>
+        <tbody>{mitarbeiter.map((m) => {
+          const jetzt = vertragsWochenstunden(sd, m, heute, standard);
+          const liste = wochenstundenEintraege(sd, m.id);
+          return (
+            <tr key={m.id}>
+              <td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
+              <td className="r mono" data-lbl={tt("Heute (h/Woche)")}>{zahl(jetzt.stunden)}</td>
+              <td data-lbl={tt("Quelle")}>{jetzt.quelle === "eigen"
+                ? <span className="wchip green">{tt("eingetragen")}</span>
+                : jetzt.quelle === "vertragsart"
+                  ? <span className="wchip blue" title={tt("Monatsstunden der Vertragsart × 12 ÷ 52")}>{tt("aus Vertragsart")} {zahl(jetzt.monat)} {tt("h/Monat")}</span>
+                  : <span className="wchip amber" data-testid="vws-fehlt">{tt("Vertragsstunden fehlen")}</span>}</td>
+              <td data-lbl={tt("Verlauf (gültig ab)")}>{liste.length ? liste.map((e) => (
+                <span key={e.ab} className="wchip">{zahl(e.stunden)} h {tt("ab")} {datum(e.ab)}
+                  {!gesperrt && <button className="linkbtn no-print" title={tt("Eintrag entfernen")} aria-label={tt("Eintrag entfernen")}
+                    onClick={() => setzen(m.id, e.ab, "")}>×</button>}</span>
+              )) : <span className="fns">—</span>}</td>
+            </tr>
+          );
+        })}</tbody>
+      </table></div>
+      <DatevPnrUebernahme sd={sd} setStammdaten={setStammdaten} gesperrt={gesperrt} journal={journal} />
+    </div>
+  );
+}

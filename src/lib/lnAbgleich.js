@@ -1,0 +1,134 @@
+// ============================================================
+//  04.11.2026 · LN-ABGLEICH — DER STICHTAG DER REGELN AUS DEN LOHNNACHWEISEN.
+//
+//  Abgleich der Paie mit den Lohnnachweisen der Firma (Stundenzettel-
+//  Zusammenstellung, Lohnkosten-Block). Entscheide des Inhabers :
+//   · « tte les regle c est ab 01.09 » — jede Regel des Abgleichs gilt für
+//     Schichten / Monate AB dem 01.09.2026 ;
+//   · « Aligne tt les reglage selon le documents ».
+//
+//  Jede Regel hat ihren eigenen Stichtag in den Stammdaten (ein Feld
+//  « YYYY-MM-DD »), sonst den gemeinsamen `sd.lnAbgleichAb`, sonst den
+//  Standard `LN_ABGLEICH_AB`. Ein Tag, der sich nicht lesen lässt, fällt
+//  unter die neue Regel (wie D1, wie `zuschlagBasisAb`).
+//
+//  Die Felder (alle optional) :
+//    zuschlagBasisAb    — %-Zuschläge auf den Grundlohn (lib/lohn.js)
+//    zuschlagRegelnAb   — NZ 23–06 · FZ 100 % · ÜZ 25 % über 8 h · SZ 0–24 h
+//    pauseZuschlagAb    — die ganze Pause aus dem Nacht-/Sonntags-/Feiertagsteil
+//    pausenregelAb      — Pause 30 min bis 9 h brutto (45 erst darüber)
+//    vmaAb              — VMA 8 € je Baustellentag ≥ 8 h, ausgezahlt
+//    feiertagBezahltAb  — Feiertag nicht gearbeitet : 8 h für Vollzeit, nie Minijob
+//    azkFolgemonatAb    — AZK : Aufbau im Folgemonat bezahlt, Abbau nur aus Saldo, NEU ≥ 0
+//
+//  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (vertrag.js
+//  und nachweis.js lesen diese Datei, lohn.js liest vertrag.js).
+// ============================================================
+import { clean } from "./format.js";
+import { isoDay, revDate } from "./dates.js";
+
+export const LN_ABGLEICH_AB = "2026-09-01";
+export const LN_ABGLEICH_FELDER = Object.freeze(["zuschlagBasisAb", "zuschlagRegelnAb", "pauseZuschlagAb",
+  "pausenregelAb", "vmaAb", "feiertagBezahltAb", "azkFolgemonatAb",
+  // 05.11.2026 · LN-KONFORMITÄT (Inhaber : « tout réaligné selon et UNIQUEMENT selon les documents ») —
+  // aus dem Rejeu aller Lohnnachweise 2025/2026 (Stand der Regeln : docs/LN-ABGLEICH/KONFORMITAET.md) :
+  //   zuschlagVertragAb      — Geringfügig und Teilzeit : keine Zuschläge (ÜZ/NZ/SZ/FZ) — in keinem Nachweis
+  //   vmaVertragAb           — VMA nur Vollzeit und Werkstudent (nie Geringfügig, nie Teilzeit)
+  //   pause6hAb              — bis 6 h brutto keine Pause (30 min erst über 6 h)
+  //   pauseNachMitternachtAb — über Mitternacht : die Pause liegt nach 00:00 ; ein Zuschlagsfenster verliert sie
+  //                            nur aus seinem Teil nach Mitternacht (Sonntag 20:00–05:45, 45 min : SZ 4 h, NZ 6 h)
+  //   azkImKontoAb           — AZK-Aufbau bleibt im Konto (keine Auszahlung im Folgemonat) ; Geld nur als Abbau.
+  //                            05.11.2026 · ENTSCHEID DES INHABERS (« B : on garde ta règle, les heures AZK sont payées
+  //                            le mois suivant ») : im Standard « aus » (LN_FELD_STANDARD) — der Aufbau wird im Folgemonat
+  //                            ausgezahlt (1008) ; per Stammdaten-Feld wieder einschaltbar. Der Lohnmanager entscheidet je
+  //                            Monat und Mitarbeiter (modules/lohn/azkMonatsentscheidRegel.js).
+  //   mindestAusAb           — keine 8-h-Mindestvergütung (die Nachweise zahlen 2-h-Schichten mit 2 h)
+  "zuschlagVertragAb", "vmaVertragAb", "pause6hAb", "pauseNachMitternachtAb", "azkImKontoAb", "mindestAusAb"]);
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+/** « aus » : der Abgleich ist ausgeschaltet — die Regel gilt an keinem Tag (alte Rechnung, wie vor dem 04.11.2026). */
+export const LN_AUS = "9999-12-31";
+const lesbar = (x) => { const s = clean(x == null ? "" : x); return s.toLowerCase() === "aus" ? LN_AUS : ISO.test(s) ? s : ""; };
+let STANDARD = LN_ABGLEICH_AB;
+/** Der Standard-Stichtag (ohne Feld in den Stammdaten). Für die kalibrierten Prüfwelten (vt2609, vt-lns, …) :
+ *  `setLnAbgleichStandard("aus")` hält sie auf der Rechnung, auf der ihr Orakel geeicht ist ; `null` = 01.09.2026. */
+export function setLnAbgleichStandard(ab) { STANDARD = lesbar(ab) || LN_ABGLEICH_AB; }
+export const lnAbgleichStandard = () => STANDARD;
+
+/** 05.11.2026 · LN-KONFORMITÄT — die sechs Regeln aus dem Rejeu der Nachweise (Felder unten in LN_ABGLEICH_FELDER). */
+export const LN_KONFORMITAET_FELDER = Object.freeze(["zuschlagVertragAb", "vmaVertragAb", "pause6hAb", "pauseNachMitternachtAb", "azkImKontoAb", "mindestAusAb"]);
+let KONFORMITAET_STANDARD = "";
+/** Für die kalibrierten Prüfwelten, die VOR dem Rejeu geeicht sind (8-h-Boden, Minijob-Zuschläge, Aufbau im Folgemonat
+ *  ausgezahlt …) : `setLnKonformitaetStandard("aus")` hält NUR diese sechs Regeln aus — vor `sd.lnAbgleichAb` ;
+ *  ein eigenes Feld der Stammdaten geht weiter vor. `null` : wie die übrigen Regeln. */
+export function setLnKonformitaetStandard(ab) { KONFORMITAET_STANDARD = lesbar(ab); }
+
+/** 05.11.2026 · Der eigene Standard einzelner Felder (vor `sd.lnAbgleichAb`) : `azkImKontoAb` « aus » — Entscheid des
+ *  Inhabers vom 05.11.2026 über die Dokumente (docs/LN-ABGLEICH/KONFORMITAET.md). */
+export const LN_FELD_STANDARD = Object.freeze({ azkImKontoAb: "aus" });
+
+/** Der Stichtag einer Regel : eigenes Feld → (Prüfwelten) → Feld-Standard → `sd.lnAbgleichAb` → Standard (01.09.2026). « aus » = nie. */
+export function lnAbgleichAb(sd, feld) {
+  const eigen = lesbar(sd && feld ? sd[feld] : "");
+  if (eigen) return eigen;
+  if (KONFORMITAET_STANDARD && LN_KONFORMITAET_FELDER.includes(feld)) return KONFORMITAET_STANDARD;
+  if (feld && LN_FELD_STANDARD[feld]) return lesbar(LN_FELD_STANDARD[feld]);
+  return lesbar(sd && sd.lnAbgleichAb) || STANDARD;
+}
+
+/** Der Tag (ISO) eines Datums / Monats ; ein Monat zählt mit seinem ersten Tag. */
+export function lnTag(datum) {
+  if (datum == null || datum === "") return "";
+  if (typeof datum === "string") {
+    const m = /^\s*(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(datum);
+    if (m) return `${m[1]}-${m[2]}-${m[3] || "01"}`;
+  }
+  const d = revDate(datum);
+  return d ? isoDay(d) : "";
+}
+
+/** Gilt die Regel `feld` an diesem Tag / in diesem Monat ? Unlesbar = ja. */
+export function lnAbgleichGilt(sd, feld, datum) {
+  const t = lnTag(datum);
+  return !t || t >= lnAbgleichAb(sd, feld);
+}
+
+// ============================================================
+//  04.11.2026 · LN-ABGLEICH — MONATE, DIE SCHON NACH DER ALTEN REGEL AUSGEZAHLT SIND.
+//
+//  Befund der Koordination (prod, nur gelesen) : September und Oktober 2026 sind nach der ALTEN Regel
+//  ausgezahlt, aber in der App OFFEN, ohne Abschluss-Photo. Ohne diese Liste rechnete die App sie neu, und
+//  der November zahlte den nach der neuen Regel « einbehaltenen » AZK-Aufbau des Oktobers (1008) noch einmal.
+//  Für einen Monat dieser Liste ist « bereits ausgezahlt » das Brutto je Person nach der ALTEN Regel
+//  (LN-ABGLEICH aus, wie `--bezahlt-alt` der Vergleichstafel) ; der erste nicht ausgezahlte Monat danach
+//  trägt den Ausgleich (1012/1013, modules/lohn/lohnAusgleich.js). Eine Abschluss-Photo geht vor.
+//  Stammdaten `bereitsAusgezahltAlt` : Liste « YYYY-MM » (ersetzt die Konstante) oder « aus » (keine).
+//
+//  05.11.2026 · BERICHTIGUNG DES INHABERS (« rien n'a encore été versé de l'application ») : aus der App ist noch
+//  KEIN Lohn ausgezahlt ; September und Oktober wurden außerhalb der App nach den Lohnnachweisen (= den neuen
+//  Regeln) bezahlt. Standard daher : KEIN Monat — Sep./Okt./Nov. rechnen rein neu, kein Ausgleich, und der im
+//  Oktober einbehaltene AZK-Aufbau wird im November genau einmal ausgezahlt (1008). Der Mechanismus bleibt als
+//  Werkzeug : nur wenn `sd.bereitsAusgezahltAlt` eine Liste setzt.
+// ============================================================
+export const LN_BEREITS_AUSGEZAHLT_ALT = Object.freeze([]);
+const MONAT = /^\d{4}-\d{2}$/;
+/** Die Monate « nach der alten Regel ausgezahlt » : `sd.bereitsAusgezahltAlt` (Liste oder « a,b »), « aus » = keine,
+ *  sonst die Konstante. Ist jede Regel des Abgleichs « aus », ändert die alte Regel nichts : keine. */
+export function bereitsAusgezahltAltMonate(sd) {
+  const roh = sd ? sd.bereitsAusgezahltAlt : undefined;
+  if (typeof roh === "string" && clean(roh).toLowerCase() === "aus") return [];
+  const liste = Array.isArray(roh) ? roh : (typeof roh === "string" && clean(roh) ? clean(roh).split(/[,;\s]+/) : LN_BEREITS_AUSGEZAHLT_ALT);
+  if (liste.some((m) => String(m).toLowerCase() === "aus")) return [];
+  if (LN_ABGLEICH_FELDER.every((f) => lnAbgleichAb(sd, f) === LN_AUS)) return [];
+  return [...new Set(liste.map((m) => clean(m == null ? "" : m)).filter((m) => MONAT.test(m)))].sort();
+}
+
+/** Die Stammdaten der Rechnung « alt » : jeder Stichtag des Abgleichs auf « aus » (Vergleichstafel und « bereits ausgezahlt »). */
+export function sdOhneAbgleich(sdRoh) {
+  const aus = { lnAbgleichAb: "aus", lnAbgleichRegeln: "aus" };
+  for (const f of LN_ABGLEICH_FELDER) aus[f] = "aus";
+  // die eingespielten Versionen (falls schon gespeichert) gehören nicht zur alten Rechnung
+  const z = sdRoh && sdRoh.zuschlaege;
+  const regeln = z && Array.isArray(z.regeln) ? z.regeln.filter((r) => !(r && r.herkunft === "ln-abgleich")) : undefined;
+  return { ...(sdRoh || {}), ...aus, ...(z ? { zuschlaege: { ...z, ...(regeln ? { regeln } : {}) } } : {}) };
+}

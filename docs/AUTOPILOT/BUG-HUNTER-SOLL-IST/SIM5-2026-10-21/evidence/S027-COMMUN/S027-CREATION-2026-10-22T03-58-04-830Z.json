@@ -1,0 +1,202 @@
+{
+  "konto": "p-rolle-einsatzleiter",
+  "quand": "2026-10-22T03:56:32.036Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 13
+  },
+  "semaine_affichee": "[TEST] JOSAN Cockpit — Einsatzplanung",
+  "pathname": "/plan/kw43-2026",
+  "jour_choisi_index": 3,
+  "jour_choisi_note": "Lundi=0..Dimanche=6 ; index = aujourd'hui dans la semaine courante au lancement (TZ=Europe/Berlin)",
+  "chantiers": [
+    {
+      "site": "A",
+      "ref": "SIM-A",
+      "titre": "Musterstadt A - déroulement nominal",
+      "horaire_fixture": "08:00-16:30",
+      "boutons_avant": 7,
+      "kasten_ouvert": false,
+      "erreur": "le Kasten ouvert (#k2-detail) ne s'est pas pose apres le clic"
+    },
+    {
+      "site": "B",
+      "ref": "SIM-B",
+      "titre": "Musterstadt B - imprévus",
+      "horaire_fixture": "08:00-16:30",
+      "boutons_avant": 7,
+      "kasten_ouvert": false,
+      "erreur": "le Kasten ouvert (#k2-detail) ne s'est pas pose apres le clic"
+    },
+    {
+      "site": "C",
+      "ref": "SIM-C",
+      "titre": "Musterstadt C - évolution de commande",
+      "horaire_fixture": "08:00-16:30",
+      "boutons_avant": 7,
+      "kasten_ouvert": false,
+      "erreur": "le Kasten ouvert (#k2-detail) ne s'est pas pose apres le clic"
+    }
+  ],
+  "maison_posee_apres_reload": true,
+  "titres_apres_reload": [
+    "VT2609-B01 Frankfurt",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B07 Kaiserslautern",
+    "VT2609-B07 Kaiserslautern",
+    "VT2609-B07 Kaiserslautern",
+    "VT2609-B05 Darmstadt",
+    "VT2609-B05 Darmstadt",
+    "VT2609-B05 Darmstadt",
+    "VT2609-B02 Mannheim",
+    "VT2609-B02 Mannheim",
+    "VT2609-B02 Mannheim",
+    "VT2609-B02 Mannheim",
+    "VT2609-B03 Karlsruhe",
+    "VT2609-B03 Karlsruhe",
+    "VT2609-B03 Karlsruhe",
+    "VT2609-B03 Karlsruhe",
+    "VT2609-B04 Saarbrücken",
+    "VT2609-B04 Saarbrücken",
+    "VT2609-B04 Saarbrücken",
+    "VT2609-B04 Saarbrücken",
+    "VT2609-B06 Nürnberg",
+    "VT2609-B06 Nürnberg",
+    "VT2609-B06 Nürnberg",
+    "＋ Neue Baustelle"
+  ],
+  "chantiers_vus_apres_reload": [
+    {
+      "site": "A",
+      "present": false
+    },
+    {
+      "site": "B",
+      "present": false
+    },
+    {
+      "site": "C",
+      "present": false
+    }
+  ],
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T03:56:46.608Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:47.488Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:55.116Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:55.118Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:55.119Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:56.795Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:57.065Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:57.069Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:56:57.074Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:01.072Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:11.455Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:13.500Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:14.405Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:17.666Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:18.776Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:27.006Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:54.685Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:57:54.690Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    }
+  ]
+}

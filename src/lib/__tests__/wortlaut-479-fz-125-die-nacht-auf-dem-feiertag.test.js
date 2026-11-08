@@ -1,3 +1,4 @@
+import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  WORTLAUT 479 · LA MAJORATION FZ DE 125 %, ET LA NUIT QUI DÉBORDE DESSUS.
 //

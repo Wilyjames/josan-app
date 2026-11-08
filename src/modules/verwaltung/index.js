@@ -6,11 +6,11 @@
 //  Les Kfz-Kosten remonteront au Statistiker (P7) ; le blocage
 //  planbar (J-30/J-7) est piloté ici.
 // ============================================================
-export { default as VerwaltungBereich } from "./components/VerwaltungBereich.jsx";
+// 26.10.2026 · P20 : VerwaltungBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 // 29.09.2026 · update 5 — l'onglet « Kunden » des Stammdaten, écran n°7 de la
 // section 5 du concept. Entrée NEUVE : aucun onglet existant n'est retiré,
 // renommé ni fusionné (menus sacrés, n°60). C5 le câble dans `App.jsx`.
-export { default as KundenStammdaten } from "./components/KundenStammdaten.jsx";
+// 26.10.2026 · P20 : KundenStammdaten non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { useVerwaltung } from "./hooks.js";
 export { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY } from "./repository.js";
 // 30.09.2026 · W7 (Wortlaut 259) — LA PORTE DE LA CLASSIFICATION PAR FONCTION.

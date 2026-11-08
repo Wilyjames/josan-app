@@ -1,0 +1,76 @@
+{
+  "quand_debut": "2026-10-23T02:37:22.089Z",
+  "semaines": [
+    {
+      "kw": "40",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 40 · 28.09-04.10.26",
+        "wert": "3"
+      },
+      "wp_texte": "‹\nKW 40 · 28.09-04.10.26\n▾\n›",
+      "n_lignes_total": 98,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "41",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 41 · 05.10-11.10.26",
+        "wert": "4"
+      },
+      "wp_texte": "‹\nKW 41 · 05.10-11.10.26\n▾\n›",
+      "n_lignes_total": 50,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "42",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 42 · 12.10-18.10.26",
+        "wert": "5"
+      },
+      "wp_texte": "‹\nKW 42 · 12.10-18.10.26\n▾\n›",
+      "n_lignes_total": 32,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "43",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 43 · 19.10-25.10.26",
+        "wert": "6"
+      },
+      "wp_texte": "‹\nKW 43 · 19.10-25.10.26\n▾\n›",
+      "n_lignes_total": 27,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "44",
+      "selection": {
+        "ok": false,
+        "art": "hauswahl",
+        "grund": "option absente : [\"KW\",\"44\"] parmi KW 37 · 07.09-13.09.26 | KW 38 · 14.09-20.09.26 | KW 39 · 21.09-27.09.26 | KW 40 · 28.09-04.10.26 | KW 41 · 05.10-11.10.26 | KW 42 · 12.10-18.10.26 | KW 43 · 19.10-25.10.26 | KW 45 · 02.11-08.11.26 | KW 46 · 09.11-15.11.26 | KW 48 · 23.11-29.11.26 | KW 49 · 30.11-06.12.26"
+      },
+      "wp_texte": "‹\nKW 43 · 19.10-25.10.26\n▾\n›",
+      "n_lignes_total": 27,
+      "lignes_sujets_du_jeu": []
+    }
+  ],
+  "build_servi": "index-6_SYAMZ3.js",
+  "navigation_durchfuehrung": {
+    "ok": true,
+    "grund": "écran /durchfuehrung"
+  },
+  "onglet_zeiterfassung_present": 1,
+  "ecran_present": 1,
+  "quand_fin": "2026-10-23T02:37:42.847Z"
+}

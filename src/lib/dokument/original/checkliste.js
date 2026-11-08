@@ -18,14 +18,18 @@
 //  L'annexe Personal a seize lignes par page : la page 2 de l'original est
 //  REPRISE autant de fois qu'il le faut. Personne ne disparaît.
 //
-//  Les cases OK restent vides, toujours. Les trois zones de signature ne
-//  portent que ce qu'une personne a signé elle-même dans l'app.
+//  Les cases OK ne portent que ce qu'une PERSONNE a coché dans l'app (Note 29,
+//  amendée le 22.10.2026 ; décision du 27.10.2026 : « le PDF montre les points
+//  abgezeichnet avec nom, rôle et heure, de même une Rücknahme ») — jamais une
+//  coche posée par l'app. Les trois zones de signature ne portent que ce
+//  qu'une personne a signé elle-même dans l'app.
 // ============================================================
 import { dokumentFeld } from "../objekt.js";
 import { materialSorte, MAT_SORTE } from "../../checkliste.js";
 import { stift, GEDAEMPFT, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
 // 06.10.2026 — où se pose chaque trait : la MÊME table que l'écran lit.
 import { UNTERSCHRIFT_FELDER } from "./unterschriftFelder.js";
+import { DROLE_LABEL } from "../../roles.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => txt(v).toLowerCase().replace(/\s+/g, "");
@@ -65,6 +69,32 @@ const MATERIAL = Object.freeze({
     { sorte: MAT_SORTE.PSA, gedruckt: "PSA", y: 204, nameX: null },
   ],
 });
+// La colonne OK de chaque côté (en-tête « OK » relevé à x 271,9 et 535,5) :
+// entre la fin de la colonne IST et le bord du tableau.
+const OK_SPALTE = Object.freeze({ a: { x: 265, max: 26 }, b: { x: 529, max: 26 } });
+
+/** R34 · la case OK d'une ligne : ce que la personne qui a contrôlé a posé
+ *  (nom, rôle, heure — Note 29) ; une coche retirée garde sa trace, atténuée.
+ *  Rien quand personne n'a coché. */
+function okKasten(s, pruefungen, schluessel, seite, y, ort) {
+  const p = pruefungen && schluessel ? pruefungen[schluessel] : null;
+  if (!p || typeof p !== "object") return;
+  const { x, max } = OK_SPALTE[seite];
+  const opt = { x, max, size: 4.6, min: 3.2 };
+  const rolle = (r) => (r ? DROLE_LABEL[r] || r : "");
+  // « 27.10.26 14:05 » : la case fait 26 points, la forme longue y était coupée.
+  const zeit = (z) => zeitBerlin(z).replace(/\.20(\d\d), /, ".$1 ");
+  if (p.geprueft) {
+    s.zelle(`${ort}.ok.name`, p.geprueftVon, { ...opt, y: y + 4.6, fett: true });
+    s.zelle(`${ort}.ok.rolle`, rolle(p.rolle), { ...opt, y });
+    s.zelle(`${ort}.ok.zeit`, zeit(p.geprueftAm), { ...opt, y: y - 4.6 });
+  } else if (p.zurueckVon) {
+    s.zelle(`${ort}.ok.zurueck`, "zurückgen.", { ...opt, y: y + 4.6, ton: GEDAEMPFT });
+    s.zelle(`${ort}.ok.name`, p.zurueckVon, { ...opt, y, ton: GEDAEMPFT });
+    s.zelle(`${ort}.ok.zeit`, zeit(p.zurueckAm), { ...opt, y: y - 4.6, ton: GEDAEMPFT });
+  }
+}
+
 // Les trois zones de signature : la ligne « Name », « Datum / Ort », « Unterschrift ».
 const ZONEN = Object.freeze([
   { id: "einsatzleitung", nameX: 76, x: 95 },
@@ -90,7 +120,8 @@ const DETAIL = Object.freeze({ bezugX: 46, angabeX: 143, angabeMax: 326, datumX:
 /** L'en-tête, commun aux deux pages : le nom au-dessus du trait, puis la
  *  ligne AKTE où la valeur REMPLACE le texte d'attente quand elle est connue. */
 function kopf(s, D, y) {
-  s.zelle("baustelle", wert(D, "baustelle"), { x: 44, y: y.name, max: 236, size: 10.5, min: 6.5, fett: true });
+  // R34 : un nom long se replie vers le haut, dans le blanc sous le titre.
+  s.zelle("baustelle", wert(D, "baustelle"), { x: 44, y: y.name, max: 236, size: 10.5, min: 6, fett: true, zeilenMax: 2, umbruchAb: 8.5, aufwaerts: true });
   const akte = wert(D, "akte"), zeitraum = wert(D, "zeitraum");
   if (akte || zeitraum) {
     s.decke({ x: 68, y: y.akte - 3, w: 118, h: 11 });
@@ -109,7 +140,7 @@ function kopf(s, D, y) {
  *  rend donc le dépassement, et l'appelant l'inscrit dans `protokoll.gekuerzt`,
  *  le canal que la maison a fait pour ça (« ceux qui ont été raccourcis ») :
  *  une valeur perdue est NOMMÉE, sans phrase neuve à traduire. */
-function positionen(s, D, tabelle, seite) {
+function positionen(s, D, tabelle, seite, pruefungen = null) {
   const g = SEITE[seite];
   const alle = zeilen(D, tabelle);
   const platz = POS[tabelle].length;
@@ -126,6 +157,7 @@ function positionen(s, D, tabelle, seite) {
     if (tabelle === "a2" && i > 0) y += 2.5;
     s.zelle(`${tabelle}.${i + 1}`, angabe, { x, y, max, size: 7.5, min: 5.5, zeilenMax, umbruchAb: 6.5,
       fett: !!(r && Array.isArray(r.hervorheben)), ton: r && r.entfaellt ? GEDAEMPFT : null });
+    okKasten(s, pruefungen, r && (r.schluessel || r.nr), seite, POS[tabelle][i], `${tabelle}.${i + 1}`);
   });
   return alle.slice(platz)
     .map((r) => ({ tabelle, angabe: txt(r && r.angabe) }))
@@ -134,7 +166,7 @@ function positionen(s, D, tabelle, seite) {
 
 /** Le matériel planifié, rangé sur les lignes imprimées de sa sorte. Rend les
  *  lignes qui n'ont pas trouvé de place. */
-function material(s, D, tabelle, seite) {
+function material(s, D, tabelle, seite, pruefungen = null) {
   const g = SEITE[seite];
   const plaetze = MATERIAL[seite].map((p) => ({ ...p, belegt: false }));
   const rest = [];
@@ -171,6 +203,7 @@ function material(s, D, tabelle, seite) {
     }
     s.zelle(`${tabelle}.${p.gedruckt}.soll`, r.soll, { x: g.sollX, y: p.y, max: g.mengeMax, size: 7.5, min: 5, zeilenMax: 2, fett: true });
     s.zelle(`${tabelle}.${p.gedruckt}.ist`, r.ist, { x: g.istX, y: p.y, max: g.mengeMax, size: 7.5, min: 5, zeilenMax: 2 });
+    okKasten(s, pruefungen, r.schluessel || r.nr, seite, p.y, `${tabelle}.${p.gedruckt}`);
   }
   return rest;
 }
@@ -234,14 +267,14 @@ function personalSeite(s, D, reihen, erste, details) {
  *  Remplit l'original. `pdf` est l'original chargé (ses deux pages en place),
  *  `leer()` rend un second chargement, intact, pour reprendre la page 2.
  */
-export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll }) {
+export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll, pruefungen = null }) {
   const s1 = stift(pdf, pdf.getPage(0), fonts, protokoll, 1);
   kopf(s1, D, { name: 768, akte: 748 });
   s1.zelle("auftraggeber", wert(D, "auftraggeber"), { x: 44, y: 716.5, max: 232, size: 8, min: 5.5 });
   s1.zelle("funktionAnzahl", wert(D, "funktionAnzahl"), { x: 287, y: 716.5, max: 262, size: 8, min: 5.5 });
   const restPositionen = [];
-  for (const t of ["a1", "a2", "a3"]) restPositionen.push(...positionen(s1, D, t, "a"));
-  for (const t of ["b1", "b2", "b3"]) restPositionen.push(...positionen(s1, D, t, "b"));
+  for (const t of ["a1", "a2", "a3"]) restPositionen.push(...positionen(s1, D, t, "a", pruefungen));
+  for (const t of ["b1", "b2", "b3"]) restPositionen.push(...positionen(s1, D, t, "b", pruefungen));
   //  S053-5 : ce que le formulaire n'a pas la place de porter est nommé, dans
   //  le canal que la maison a fait pour ça.
   if (protokoll && Array.isArray(protokoll.gekuerzt)) {
@@ -249,7 +282,7 @@ export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll }) {
       protokoll.gekuerzt.push({ seite: 1, ort: `${r.tabelle}.ohne_zeile`, text: r.angabe });
     }
   }
-  const restMaterial = [...material(s1, D, "a4", "a"), ...material(s1, D, "b4", "b")];
+  const restMaterial = [...material(s1, D, "a4", "a", pruefungen), ...material(s1, D, "b4", "b", pruefungen)];
   await unterschriften(s1, D);
 
   // L'annexe : seize lignes par page, la page 2 reprise tant qu'il en reste.
@@ -263,6 +296,15 @@ export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll }) {
       pdf.addPage(kopie);
     }
     const s = stift(pdf, pdf.getPage(1 + n), fonts, protokoll, 2 + n);
+    //  27.10.2026 · R34 — LA PAGE REPRISE DISAIT « Seite 2 ». L'original
+    //  imprime son numéro au pied (x 547,3 · y 15,9) ; chaque reprise de la
+    //  page 2 le recopiait, et une Personal-Anlage de trois feuilles sortait
+    //  « Seite 2, Seite 2, Seite 2 ». Le chiffre imprimé est couvert et la
+    //  page porte le sien.
+    if (n > 0) {
+      s.decke({ x: 546, y: 13.5, w: 14, h: 10 });
+      s.zelle("seite", String(2 + n), { x: 547.3, y: 15.9, max: 12, size: 7.5, min: 7.5, fett: true });
+    }
     const teil = personal.slice(n * PERSONAL_ZEILEN_JE_SEITE, (n + 1) * PERSONAL_ZEILEN_JE_SEITE);
     const r = personalSeite(s, D, teil, n === 0, details);
     if (n === 0) restDetails = r;

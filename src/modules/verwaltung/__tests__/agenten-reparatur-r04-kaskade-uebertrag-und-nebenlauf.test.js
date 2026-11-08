@@ -184,11 +184,11 @@ describe("REPARE ③ — le declencheur du Verfall ne saute plus le 30.03", () =
 
   it("la regle du report et celle du declencheur parlent du MEME jour", () => {
     // Ce que la lecture dit : le 29 a 23:00 le report vit, le 30 a 00:00 il est mort.
-    expect(uebertragGueltig(KONTO, new Date("2026-03-29T23:00:00"))).toBe(true);
-    expect(uebertragGueltig(KONTO, new Date("2026-03-30T00:00:00")),
+    expect(uebertragGueltig(KONTO, new Date("2026-03-31T23:00:00"))).toBe(true);
+    expect(uebertragGueltig(KONTO, new Date("2026-04-01T00:00:00")),
       "le 30.03 a 00:00 le report est mort").toBe(false);
-    expect(urlaubRest(KONTO, new Date("2026-03-29T23:00:00"))).toBe(29);
-    expect(urlaubRest(KONTO, new Date("2026-03-30T00:00:00")),
+    expect(urlaubRest(KONTO, new Date("2026-03-31T23:00:00"))).toBe(29);
+    expect(urlaubRest(KONTO, new Date("2026-04-01T00:00:00")),
       "cinq jours ont disparu du solde ce jour-la").toBe(24);
     // Et ce que le declencheur fait, desormais : la MEME borne. Le garde est
     // relu en source — c'est un `useEffect`, il n'y a pas de porte a appeler
@@ -196,8 +196,9 @@ describe("REPARE ③ — le declencheur du Verfall ne saute plus le 30.03", () =
     // Le garde du Verfall est un `useEffect` : pas de porte a appeler, on relit
     // la source (meme technique que les bancs KETTE du depot).
     const src = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-    expect(src, "le garde ne saute plus le 30.03 lui-meme")
-      .toContain("if (isoDay(now) < `${jahr}-03-30`) return;");
+    // 27.10.2026 (R3.2 F3) : le garde lit la date de la règle elle-même (01.04).
+    expect(src, "le garde lit la même date que la règle")
+      .toContain("if (isoDay(now) < uebertragVerfaelltAm(jahr)) return;");
     expect(src, "l'ancienne borne, celle qui documentait un jour trop tard, a disparu")
       .not.toContain("if (isoDay(now) <= `${jahr}-03-30`) return;");
   });
@@ -215,7 +216,7 @@ describe("REPARE ③ — le declencheur du Verfall ne saute plus le 30.03", () =
     expect(spur[0].details.jahr).toBe(2026);
     expect(spur[0].details.betroffene, "le Verfall NOMME qui il touche, et de combien")
       .toEqual(["Rep Mann (5)"]);
-    expect(spur[0].grund).toMatch(/30\.03/);
+    expect(spur[0].grund).toMatch(/31\.03/);   // 27.10.2026 (F3) : « verfällt nach dem 31.03 »
     // L'annee suivante repart : le fait est annuel, la marque aussi.
     expect((await verwaltungRepository.uebertragVerfallBuchen({ jahr: 2027, betroffene: [], akteur: "System" }))
       .schonGebucht).toBe(false);

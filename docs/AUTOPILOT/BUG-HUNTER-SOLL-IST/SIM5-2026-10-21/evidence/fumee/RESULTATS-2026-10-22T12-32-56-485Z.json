@@ -1,0 +1,17 @@
+{
+  "quand": "2026-10-22T12:32:56.485Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-lohn",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-lohn/en-tete.png",
+      "texte_releve": "? Guten Tag 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 14 › ▾ Bestätigungen 14 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN › ▾ Meine Auf",
+      "refus_lu": null,
+      "ecritures_de_chargement": [],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    }
+  ]
+}

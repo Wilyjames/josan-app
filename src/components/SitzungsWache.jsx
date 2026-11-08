@@ -31,6 +31,7 @@ import {
   fristMinuten, sitzungsLage,
 } from "../lib/sitzungsablauf.js";
 import { praesenzGeste } from "./sitzungsPraesenz.js";
+import { abmeldeGrundSetzen } from "../lib/abmeldeGrund.js";   // E5 · G30 : le push reste au téléphone après une fermeture pour inactivité
 
 export default function SitzungsWache({
   onAbmelden = null,
@@ -74,6 +75,7 @@ export default function SitzungsWache({
     const abmelden = () => {
       if (abgemeldet.current || typeof porte.current !== "function") return;
       abgemeldet.current = true;
+      abmeldeGrundSetzen("inaktiv");
       porte.current({ grund: "inaktiv", fristMinuten: fristMinuten(fristMs) });
     };
     //  BUGS-947 · S010-1 — UN RETOUR D'ONGLET NE RESSUSCITE PLUS UNE SESSION

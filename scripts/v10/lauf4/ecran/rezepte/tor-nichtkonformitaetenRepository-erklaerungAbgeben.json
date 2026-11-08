@@ -1,0 +1,21 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-erklaerungAbgeben",
+  "schirm": "ma:antr",
+  "braucht": [
+    "erklaerungId",
+    "antwort"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.erklaerungAbgeben"
+  ],
+  "schritte": [
+    {
+      "fuelle": "[data-anker=\"ma.nk-erklaerung\"][data-erklaerung=\"${eingabe.erklaerungId}\"] [data-anker=\"ma.nk-erklaerung-text\"]",
+      "wert": "$eingabe.antwort"
+    },
+    {
+      "klick": "[data-anker=\"ma.nk-erklaerung\"][data-erklaerung=\"${eingabe.erklaerungId}\"] [data-anker=\"ma.nk-erklaerung-senden\"]"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/MaNkErklaerungen.jsx (lu à 1b043f71b) : section data-anker=ma.nk-erklaerungen (:66), monté dans l'onglet Anträge du Mitarbeiter (src/legacy/App.jsx:20042, tab===\"antr\") ; une carte div data-anker=ma.nk-erklaerung data-erklaerung={x.erklaerungId} par question (:71) ; textarea data-anker=ma.nk-erklaerung-text (:77-80, rendue tant que la réponse n'est pas donnée) ; bouton data-anker=ma.nk-erklaerung-senden (:81-86, disabled tant que le texte est vide ou nurLesen) → senden(x) → nichtkonformitaetenRepository.erklaerungAbgeben({id: x.nkId, erklaerungId: x.erklaerungId, antwort, von: person.name}) (:52-56) ; le refus s'affiche dans data-anker=ma.nk-erklaerung-refus (:69). L'id du dossier suit la carte (x.nkId), d'où braucht sans id."
+}

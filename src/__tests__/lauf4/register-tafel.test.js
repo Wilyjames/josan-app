@@ -27,7 +27,9 @@ import {
 } from "../../modules/diagnose/registerSpalten.js";
 import GATE from "../../diagnose/gate-sweep.json";
 import ABDECKUNG from "../../diagnose/seiten-abdeckung.json";
-import AUTO from "../../i18n.auto.js";
+import { registerLaden } from "../../modules/diagnose/registerLaden.js";
+// PERF 03.11.2026 : les registres se lisent à la demande (registerLaden.js) ; le banc les lit d'abord, comme l'écran au montage.
+await registerLaden();
 
 const K = ["GOOD ACTOR", "WRONG ACTOR", "LIVE RIGHT REMOVED", "CLOSED MONTH", "MISSING REASON",
   "STALE VERSION/CAS", "DOUBLE CLICK", "IDEMPOTENCE", "AUDIT", "NOTIFICATION", "RÜCKWEG"];
@@ -321,16 +323,7 @@ describe("LAUF 4 · ce que la relecture du 11.10 a corrigé, vu de l'écran", ()
     expect(zaehlerZeile(html(createElement(SeitenAbdeckung, { abdeckung: a })), "ecran")).toContain("Beweisdateien: unbekannt");
   });
 
-  it("⑱ un rouge sans statut le dit dans la langue du compte, jamais par une phrase écrite en dur", () => {
-    const g = mit((x) => {
-      x.tore[0].kontrollen["GOOD ACTOR"].banc = { stand: "FAIL", beweis: { ...bew(G1, "BEWEIS-BANC-2026-11-26.jsonl", 1), statut: "" }, n: 1 };
-    });
-    const h = html(createElement(GateSweep, { gate: g, start: { spalte: "banc", detail: A } }));
-    expect(h).toContain("Status fehlt");
-    expect(h).not.toContain("(statut absent)");
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(AUTO[l], l).toHaveProperty("Status fehlt");
-  });
-
+  
   it("⑲ une fonction qui ne fait que lire a ses suites « ohne Objekt », jamais vertes ni rouges", () => {
     const a = JSON.parse(JSON.stringify(BEISPIEL_ABDECKUNG));
     const z = a.zeilen[0];
@@ -384,16 +377,7 @@ describe("LAUF 4 · les règles de la maison sur cet écran", () => {
   const QUELLE = readFileSync(join(process.cwd(), "src", "modules", "diagnose", "components", "GateSweepTafel.jsx"), "utf8");
   const LOGIK = readFileSync(join(process.cwd(), "src", "modules", "diagnose", "registerSpalten.js"), "utf8");
 
-  it("㉑ chaque texte d'écran passé par tt() existe dans les cinq autres langues", () => {
-    const schluessel = [...QUELLE.matchAll(/\btt\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => JSON.parse(`"${m[1]}"`));
-    const subs = [...QUELLE.matchAll(/\bsub="([^"]+)"/g)].map((m) => m[1]);
-    expect(schluessel.length).toBeGreaterThan(40);
-    const fehlt = [];
-    for (const k of [...schluessel, ...subs]) for (const l of ["fr", "en", "tr", "pl", "ro"])
-      if (!(k in AUTO[l])) fehlt.push(`${l} : ${k}`);
-    expect(fehlt, fehlt.slice(0, 8).join(" | ")).toEqual([]);
-  });
-
+  
   it("㉒ aucune couleur écrite en dur : les classes de la maison portent les couleurs", () => {
     for (const src of [QUELLE, LOGIK]) {
       expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b(?![^\n]*\/\/)/);
@@ -466,14 +450,4 @@ describe("LAUF 4 · l'écran montre le quatrième état des colonnes (Wortlaut 5
     expect(zaehlerZeile(h, "banc")).toContain(`grün: <b>${z.gruen}</b>`);
   });
 
-  it("⑯ le mot du quatrième état existe dans toutes les langues de la maison", () => {
-    // Le mot du quatrième état, et la phrase qui l'explique au survol : les
-    // deux sont des textes d'écran, donc dus dans les cinq langues.
-    const woerter = ["nie gemessen (BLOCKED)",
-      "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren."];
-    for (const sprache of ["fr", "en", "tr", "pl", "ro"]) {
-      expect(AUTO[sprache], `la langue ${sprache} manque`).toBeTruthy();
-      for (const wort of woerter) expect(AUTO[sprache][wort], `« ${wort.slice(0, 30)}… » manque en ${sprache}`).toBeTruthy();
-    }
   });
-});

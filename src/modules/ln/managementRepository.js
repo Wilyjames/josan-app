@@ -14,10 +14,10 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
-import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
+import { tagNachweisbar } from "../../lib/tagMarken.js";
+import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 · tour 3 : le verrou de la case RE
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
+import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 // 16.10.2026 · BUGS-947 R1-8 / R1-9 — les deux portes du monde « tables »
 // vivent dans `ln/repository.js` : la résolution de l'uuid depuis la clé v1 et
@@ -26,14 +26,14 @@ import { LN_KEY, lnIdFinden, spiegleLnRec } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { lnRecAkzeptiert, lnMonatAusKey, monateImZeitraum } from "./logic.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { clean as sauber } from "../../lib/format.js";
+import { clean as sauber } from "../../lib/format.js"; import { freigabeZielFehler, zuordnungMitStatus } from "../kraftstoff/logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { ttFor } from "../../i18n.js";
 // 04.09.2026 — reprendre une décision LN : le profil qui l'a le droit, et le
 // mois qui refuse. `abschluss/repository.js` n'importe rien de `ln/` : pas de
 // cycle (il ne connaît que `abschluss/logic.js`, qui lit `ln/logic.js` seul).
 import { DROLE_LABEL, schreibRollen, SCHREIB_BEREICHE } from "../../lib/roles.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { lnLohnMonatZu, lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.5.1 L-B1 : le Lohnmonat clos se note (voir le bloc en fin de fichier)
 
 export { EVENTLOG_KEY }; // Verlauf global (§2.9 → lib/verlauf.js, Bloc 1.2)
 export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → Baustellenkasten (+ note)
@@ -202,8 +202,8 @@ const lnRolleFehler = (rolle, schreibRechte) => (!rolle
 const lnMonatVerriegelt = async (monat) => {
   const m = String(monat || "").trim();
   if (!m) return null;
-  const zu = await abschlussRepository.istGeschlossen(m);
-  return zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
+  let zu; try { zu = await abschlussRepository.istGeschlossen(m); } catch { zu = "unlesbar"; } if (!zu && !monatSicherGelesen()) zu = "unlesbar";   // H3 · tour 3 : un registre illisible n'est pas un mois ouvert (décision b) ; le doute sur la CLÉ, lui, ne refuse toujours pas
+  return zu === "unlesbar" ? `${MONAT_UNLESBAR} (${m}). Bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.` : zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
 };
 
 // ------------------------------------------------------------
@@ -227,19 +227,20 @@ const lnMonatVerriegelt = async (monat) => {
 //  LE DOUTE NE REFUSE JAMAIS : une clé illisible et un mois absent rendent
 //  `null`, exactement comme `lnMonatVerriegelt` le fait déjà.
 // ------------------------------------------------------------
-const lnMonatVerriegeltFuer = async (monat, key) => {
+// R3.3 — exportiert : « RE setzen ✓ » (hooks.js `reSetzen`) fragt dieselbe Sperre.
+export const lnMonatVerriegeltFuer = async (monat, key) => {
   const m = String(monat || "").trim() || lnMonatAusKey(key);
   return lnMonatVerriegelt(m);
 };
 
-/** Le premier mois clos d'une période (bornes comprises), ou null. */
-const lnZeitraumVerriegelt = async (von, bis) => {
-  for (const m of monateImZeitraum(von, bis)) {
-    const zu = await lnMonatVerriegelt(m);
-    if (zu) return zu;
-  }
-  return null;
-};
+// R3.5.1 · L-B1 (Inhaber-Entscheid 28.10 11:40Z) — le Lohnmonat clos d'un LN :
+// demandé (même autorité que la clôture), NOTÉ, jamais refusé. Le pourquoi
+// au long : le bloc « R3.5.1 · L-B1 » en fin de fichier. `lnLohnMonatFuer`
+// lit chaque mois de la période, puis le mois de l'appelant ou de la clé ;
+// le doute (clé illisible, lecture qui jette) ne note rien.
+const lnLohnMonatFuer = (monat, key, von = null, bis = null) =>
+  lnLohnMonatZu([...monateImZeitraum(von, bis), String(monat || "").trim() || lnMonatAusKey(key)]);
+const lohnVermerk = (m, rueck = false) => (m ? { nachAbschluss: m, vermerk: rueck ? lnNachAbschlussText(m) : lnLohnWirkungText(m) } : {});
 
 // ============================================================
 //  05.09.2026 · S06 — LE REFUS PARTAIT SANS ESCALADE.
@@ -277,8 +278,12 @@ export async function lnAblehnungEskalieren({
   if (!key) return null;
   const ort = [sauber(baustelle), sauber(datum)].filter(Boolean).join(" · ") || "Baustelle";
   const titel = `LN abgelehnt: ${ort}`;
+  // LAUF 4 ln-l123 L-3 — LE TOUR DANS LE TEXTE : un second refus au même motif
+  // écrivait la même cloche à l'identique, qui gardait son « lu » ; l'Einsatzleitung
+  // n'était pas réalertée. Le premier refus garde son texte d'avant.
   const text = `${titel}${sauber(motiv) ? " · Grund: " + sauber(motiv) : ""}`
-    + `${sauber(wer) ? " · " + sauber(wer) : ""}`;
+    + `${sauber(wer) ? " · " + sauber(wer) : ""}`
+    + `${+anzahl > 1 ? ` · ${+anzahl}×` : ""}`;
   // ① les deux cloches ciblées — elles disent LE FAIT, pas une consigne.
   for (const drole of LN_ABLEHNUNG_EMPFAENGER) {
     try {
@@ -324,8 +329,8 @@ const _lnManagementRepositoryRoh = {
     const schonGeprueft = await schonSo(key, { st: "geprueft" });
     if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
     // BUGS-947 S159-1 : accepter pose le haken et rend le chantier facturable.
-    const mv = await lnMonatVerriegeltFuer(monat, key);
-    if (mv) throw new Error(mv);
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → noté.
+    const lz = await lnLohnMonatFuer(monat, key); // keine Lohnwirkung, plus de refus
     if (tablesAktiv())
       await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
@@ -336,8 +341,8 @@ const _lnManagementRepositoryRoh = {
     };
     delete neuRec.verdachtFalschZugeordnet;
     const ln = await setRec(key, neuRec);
-    await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer } });
-    return { ln, rec: neuRec };
+    await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } });
+    return { ln, rec: neuRec, lohnMonatZu: lz || null };
   },
 
   // ============================================================
@@ -382,8 +387,8 @@ const _lnManagementRepositoryRoh = {
     // 24.09.2026 : la liste vit dans logic.js, que l'écran lit aussi pour
     // n'offrir ce bouton que là où cette porte l'acceptera.
     if (!lnRecAkzeptiert(alt)) throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
-    const mv = await lnMonatVerriegelt(monat);
-    if (mv) throw new Error(mv);
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung)
+    const lz = await lnLohnMonatFuer(monat, key); // le mois clos se NOTE (« nach Abschluss »)
     const jetzt = new Date().toISOString();
     const neuRec = {
       ...alt,
@@ -395,7 +400,7 @@ const _lnManagementRepositoryRoh = {
     const neuLn = await setRec(key, neuRec);
     await logEreignis({ aktion: "ln_akzeptanz_zurueckgenommen", akteur, ref: key,
       vorher: "akzeptiert", nachher: "eingereicht", grund: String(grund).trim(),
-      details: { baustelle, wer, warPruefer: neuRec.akzeptanzZurueck.warPruefer } });
+      details: { baustelle, wer, warPruefer: neuRec.akzeptanzZurueck.warPruefer, ...lohnVermerk(lz, true) } });
     // La cloche part à celui qui a déposé le LN : son document redevient à
     // examiner, il doit pouvoir répondre. `id` déterministe (notifications/
     // repository.js:270) — reprendre deux fois le même LN ne sonne qu'une fois.
@@ -408,7 +413,7 @@ const _lnManagementRepositoryRoh = {
         ziel: { tab: "antr", bereich: "ln" },
       });
     } catch (e) { console.warn("[ln-mgmt] notification", e); }
-    return { ln: neuLn, rec: neuRec };
+    return { ln: neuLn, rec: neuRec, lohnMonatZu: lz || null, nachAbschluss: !!lz };
   },
 
   // ============================================================
@@ -446,8 +451,8 @@ const _lnManagementRepositoryRoh = {
     const ln0 = await sGet(LN_KEY, {});
     const alt = rec || ln0[key] || null;
     if (!alt || alt.st !== "geprueft") throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
-    const mv = await lnMonatVerriegelt(monat);
-    if (mv) throw new Error(mv);
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung)
+    const lz = await lnLohnMonatFuer(monat, key); // le mois clos se NOTE (« nach Abschluss »)
     const jetzt = new Date().toISOString();
     const neuRec = {
       ...alt,
@@ -460,7 +465,7 @@ const _lnManagementRepositoryRoh = {
     const ln = await setRec(key, neuRec);
     await logEreignis({ aktion: "ln_entkoppelt", akteur, ref: key,
       vorher: "akzeptiert", nachher: "entkoppelt", grund: String(grund).trim(),
-      details: { baustelle, wer, warPruefer: neuRec.entkoppelt.warPruefer } });
+      details: { baustelle, wer, warPruefer: neuRec.entkoppelt.warPruefer, ...lohnVermerk(lz, true) } });
     // La cloche NE REPROCHE RIEN : elle informe celui qui a déposé la pièce
     // que son chantier a disparu du plan et que son Nachweis attend une
     // nouvelle affectation. `id` déterministe — découpler deux fois le même LN
@@ -474,7 +479,7 @@ const _lnManagementRepositoryRoh = {
         ziel: { tab: "antr", bereich: "ln" },
       });
     } catch (e) { console.warn("[ln-mgmt] notification", e); }
-    return { ln, rec: neuRec };
+    return { ln, rec: neuRec, lohnMonatZu: lz || null, nachAbschluss: !!lz };
   },
 
   /** Ablehnen avec motif standardisé + note libre → le Sakra est sommé de
@@ -487,9 +492,9 @@ const _lnManagementRepositoryRoh = {
     if (!String(grundId || "").trim() && !String(note || "").trim())
       throw new Error("Grund ist Pflicht");
     // 17.09.2026 (Gate Sweep ④) — un mois clos ne se rejuge pas : une facture
-    // s'appuie peut-être déjà sur ce Nachweis.
-    const zuAblehnen = await lnMonatVerriegelt(String(datum || "").slice(0, 7));
-    if (zuAblehnen) throw new Error(zuAblehnen);
+    // s'appuie peut-être déjà sur ce Nachweis. R3.5.1 L-B1 (Inhaber-Entscheid
+    // 28.10 11:40Z) : juger un LN n'écrit pas le Lohn — le refus passe, noté.
+    const lz = await lnLohnMonatFuer(String(datum || "").slice(0, 7), key);
     // 17.09.2026 (Gate Sweep ⑦) — LE DOUBLE CLIC, PAS LE SECOND JUGEMENT. Un
     // même Nachweis PEUT être refusé deux fois : c'est le n°211 (« le refus ne
     // se comptait pas »), et le compteur doit avancer — deux refus, deux
@@ -538,7 +543,7 @@ const _lnManagementRepositoryRoh = {
     delete neuRec.verdachtFalschZugeordnet;
     const ln = await setRec(key, neuRec);
     const eskalation = anzahl >= LN_ESKALATION_SCHWELLE;
-    await logEreignis({ aktion: "ln_abgelehnt", akteur, ref: key, details: { baustelle, wer, grundId, note, anzahl, eskalation } });
+    await logEreignis({ aktion: "ln_abgelehnt", akteur, ref: key, details: { baustelle, wer, grundId, note, anzahl, eskalation, ...lohnVermerk(lz) } });
     // AUDIT 24.07 : le refus était seulement JOURNALISÉ. Celui qui a déposé le
     // LN n'en savait rien — il ne pouvait donc jamais en fournir un corrigé, et
     // le chantier restait non facturable sans que personne ne s'en aperçoive.
@@ -576,7 +581,9 @@ const _lnManagementRepositoryRoh = {
           id: `ln-abgelehnt:${key}`,
           titel: ttFor(L, "Leistungsnachweis abgelehnt"),
           text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${baustelle || ""}`
-            + `${motiv ? " — " + motiv : ""}`,
+            + `${motiv ? " — " + motiv : ""}`
+            // LAUF 4 ln-l123 L-3 — le tour : le second refus au même motif réveille le Sakra.
+            + `${+anzahl > 1 ? ` (${+anzahl}×)` : ""}`,
           ziel: { tab: "antr", bereich: "ln" },
         });
       // Escalade : au-delà du seuil, ce n'est plus une affaire entre deux
@@ -596,7 +603,7 @@ const _lnManagementRepositoryRoh = {
     const eskaliert = await lnAblehnungEskalieren({
       key, baustelle, wer, motiv: motivIntern, anzahl, akteur, datum,
     });
-    return { ln, rec: neuRec, eskalation, anzahl, eskaliert };
+    return { ln, rec: neuRec, eskalation, anzahl, eskaliert, lohnMonatZu: lz || null };
   },
 
   /** Re-Zuordnung : un LN juste mais mal affecté est déplacé vers le bon
@@ -629,11 +636,11 @@ const _lnManagementRepositoryRoh = {
   async neuZuordnen({ vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle,
     monat = null, zielMonat = null }) {
     if (vonKey === zielKey) return { ln: await sGet(LN_KEY, {}), rec, unveraendert: true };
-    const mvVon = await lnMonatVerriegelt(monat);
-    if (mvVon) throw new Error(mvVon);
-    const mvZiel = await lnMonatVerriegelt(zielMonat);
-    if (mvZiel) throw new Error(mvZiel);
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ) : passe après la clôture, sans Lohnwirkung ; les DEUX mois demandés, le premier
+    const lz = (await lnLohnMonatFuer(monat, vonKey)) // clos se note (« nach Abschluss »)
+      || (await lnLohnMonatFuer(zielMonat, zielKey));
     const ln = await sGet(LN_KEY, {});
+    if (!(vonKey in ln) && ln[zielKey] && ln[zielKey].umgehaengtVon === vonKey) return { ln, rec: ln[zielKey], unveraendert: true }; // R3.5.1 : le 2ᵉ clic trouve le LN déjà déplacé — rien n'est réécrit (gate-sweep DOUBLE CLICK)
     const neu = { ...ln };
     const moved = {
       ...(rec || {}),
@@ -645,12 +652,12 @@ const _lnManagementRepositoryRoh = {
     delete moved.verdachtFalschZugeordnet;
     delete neu[vonKey];
     neu[zielKey] = moved;
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, vonKey !== zielKey ? { entfernen: [vonKey] } : undefined);   // 3.5.4 (Listen-Wache) : le déplacement retire vonKey, annoncé
     await logEreignis({
       aktion: "ln_neu_zugeordnet", akteur, ref: zielKey,
-      details: { vonKey, zielKey, vonBaustelle, zielBaustelle },
+      details: { vonKey, zielKey, vonBaustelle, zielBaustelle, ...lohnVermerk(lz, true) },
     });
-    return { ln: neu, rec: moved };
+    return { ln: neu, rec: moved, lohnMonatZu: lz || null, nachAbschluss: !!lz };
   },
 
   /** P4-Korr — accepte le Vorschlag de Leistungszeitraum d'une Baustellenbox :
@@ -663,10 +670,10 @@ const _lnManagementRepositoryRoh = {
       { typ: "vorschlag", bestaetigt: true, von: von || null, bis: bis || null });
     if (schonBox) return { ln: schonBox.ln, rec: schonBox.rec };
     // BUGS-947 S159-1 : la confirmation couvre TOUTE la période — chacun de
-    // ses mois doit être ouvert, pas seulement celui du premier jour.
-    const mv = (await lnZeitraumVerriegelt(von, bis))
-      || (await lnMonatVerriegeltFuer(monat, boxKey(tag, bi)));
-    if (mv) throw new Error(mv);
+    // ses mois est demandé, pas seulement celui du premier jour.
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un mois clos se note,
+    // il ne refuse plus (keine Lohnwirkung).
+    const lz = await lnLohnMonatFuer(monat, boxKey(tag, bi), von, bis);
     if (tablesAktiv())
       await rpcZeitraumBestaetigen({ lnId }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
@@ -676,8 +683,8 @@ const _lnManagementRepositoryRoh = {
     };
     const ln = await setRec(boxKey(tag, bi), rec);
     await logEreignis({ aktion: "ln_zeitraum_akzeptiert", akteur, ref: boxKey(tag, bi),
-      details: { baustelle, von, bis, anzahl: (tage || []).length } });
-    return { ln, rec };
+      details: { baustelle, von, bis, anzahl: (tage || []).length, ...lohnVermerk(lz) } });
+    return { ln, rec, lohnMonatZu: lz || null };
   },
 
   /** P4-Korr — Zuordnung manuelle d'une Baustellenbox : la période (et, côté
@@ -688,10 +695,10 @@ const _lnManagementRepositoryRoh = {
     const schonManuell = await schonSo(boxKey(tag, bi),
       { typ: "manuell", bestaetigt: true, von: von || null, bis: bis || null });
     if (schonManuell) return { ln: schonManuell.ln, rec: schonManuell.rec };
-    // BUGS-947 S159-1 : même règle que `boxAkzeptieren`, même geste.
-    const mv = (await lnZeitraumVerriegelt(von, bis))
-      || (await lnMonatVerriegeltFuer(monat, boxKey(tag, bi)));
-    if (mv) throw new Error(mv);
+    // BUGS-947 S159-1 / R3.5.1 L-B1 : même règle que `boxAkzeptieren`, même geste
+    // — chaque mois de la période est demandé ; un mois clos se note, il ne
+    // refuse plus (Inhaber-Entscheid 28.10 11:40Z).
+    const lz = await lnLohnMonatFuer(monat, boxKey(tag, bi), von, bis);
     if (tablesAktiv())
       await rpcZeitraumManuell({ lnId, baustelleId, von, bis }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
@@ -701,8 +708,8 @@ const _lnManagementRepositoryRoh = {
     };
     const ln = await setRec(boxKey(tag, bi), rec);
     await logEreignis({ aktion: "ln_zeitraum_manuell", akteur, ref: boxKey(tag, bi),
-      details: { baustelle, von, bis, anzahl: (tage || []).length } });
-    return { ln, rec };
+      details: { baustelle, von, bis, anzahl: (tage || []).length, ...lohnVermerk(lz) } });
+    return { ln, rec, lohnMonatZu: lz || null };
   },
 
   /** P4-Korr — Leistungszeitraum sur PLUSIEURS Baustellen (Wortlaut §86 :
@@ -714,9 +721,9 @@ const _lnManagementRepositoryRoh = {
   /** @rueckweg boxZuordnungAufheben — ce qu'une période a rattaché en bloc se défait pièce par pièce. */
   async zeitraumAlleZuordnen({ tag, von, bis, boxRecs = [], baustellen = [], anzahlTage = 0, akteur, anr = null }) {
     // BUGS-947 S159-1 : cette porte rattache une période à TOUS les chantiers
-    // qu'elle couvre, d'un seul geste. Chacun de ses mois doit être ouvert.
-    const mv = await lnZeitraumVerriegelt(von, bis);
-    if (mv) throw new Error(mv);
+    // qu'elle couvre, d'un seul geste. Chacun de ses mois est demandé ;
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un mois clos se note.
+    const lz = await lnLohnMonatFuer(null, null, von, bis);
     const ln = await sGet(LN_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — le même bloc, deux fois, n'est pas deux
     // rattachements : si chaque box porte déjà son rec, rien n'est réécrit et
@@ -734,8 +741,8 @@ const _lnManagementRepositoryRoh = {
     await logEreignis({ aktion: perAnr ? "ln_anr_zugeordnet" : "ln_zeitraum_alle", akteur,
       ref: perAnr ? `${tag}|anr|${anr}` : `${tag}|zeitraum`,
       details: { von: von || null, bis: bis || null, ...(perAnr ? { anr } : {}),
-        anzahlBaustellen: baustellen.length, baustellen, anzahlTage } });
-    return { ln: neu };
+        anzahlBaustellen: baustellen.length, baustellen, anzahlTage, ...lohnVermerk(lz) } });
+    return { ln: neu, lohnMonatZu: lz || null };
   },
 
   // ============================================================
@@ -768,8 +775,8 @@ const _lnManagementRepositoryRoh = {
     const alt = ln0[key] || null;
     if (!alt || !alt.bestaetigt)
       throw new Error(ttFor("de", "Für diese Baustelle ist kein Leistungszeitraum bestätigt"));
-    const mv = await lnMonatVerriegelt(monat);
-    if (mv) throw new Error(mv);
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung)
+    const lz = await lnLohnMonatFuer(monat, key, alt.von, alt.bis); // noté « nach Abschluss »
     const jetzt = new Date().toISOString();
     const neuRec = { ...alt, bestaetigt: false, tage: [],
       zuordnungZurueck: { von: akteur || "LN-Management", ts: jetzt, grund: String(grund).trim(),
@@ -779,8 +786,8 @@ const _lnManagementRepositoryRoh = {
     await logEreignis({ aktion: "ln_zeitraum_aufgehoben", akteur, ref: key,
       vorher: "bestaetigt", nachher: "offen", grund: String(grund).trim(),
       details: { baustelle, von: alt.von || null, bis: alt.bis || null,
-        anzahl: (Array.isArray(alt.tage) ? alt.tage : []).length } });
-    return { ln, rec: neuRec };
+        anzahl: (Array.isArray(alt.tage) ? alt.tage : []).length, ...lohnVermerk(lz, true) } });
+    return { ln, rec: neuRec, lohnMonatZu: lz || null, nachAbschluss: !!lz };
   },
 
   /** P4-Korr — réassignation d'un LN de Baustellenbox à une AUTRE Baustellenbox
@@ -795,10 +802,10 @@ const _lnManagementRepositoryRoh = {
   async boxNeuZuordnen({ vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle,
     monat = null, zielMonat = null }) {
     if (vonBoxKey === zielBoxKey) return { ln: await sGet(LN_KEY, {}), unveraendert: true };
-    const mvVon = await lnMonatVerriegelt(monat);
-    if (mvVon) throw new Error(mvVon);
-    const mvZiel = await lnMonatVerriegelt(zielMonat);
-    if (mvZiel) throw new Error(mvZiel);
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ) : une réaffectation après la
+    // clôture passe, sans Lohnwirkung ; les DEUX mois sont demandés, le premier
+    const lz = (await lnLohnMonatFuer(monat, vonBoxKey)) // clos se note (« nach Abschluss »)
+      || (await lnLohnMonatFuer(zielMonat, zielBoxKey));
     // ------------------------------------------------------------
     //  16.10.2026 · BUGS-947 S159-4 — UNE BOX SANS RATTACHEMENT SE
     //  RÉAFFECTAIT, ET COUVRAIT ALORS TOUS LES JOURS.
@@ -826,10 +833,10 @@ const _lnManagementRepositoryRoh = {
     };
     delete neu[vonBoxKey];
     neu[zielBoxKey] = moved;
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, vonBoxKey !== zielBoxKey ? { entfernen: [vonBoxKey] } : undefined);   // 3.5.4 (Listen-Wache)
     await logEreignis({ aktion: "ln_neu_zugeordnet", akteur, ref: zielBoxKey,
-      details: { vonKey: vonBoxKey, zielKey: zielBoxKey, vonBaustelle, zielBaustelle, art: "box" } });
-    return { ln: neu, rec: moved };
+      details: { vonKey: vonBoxKey, zielKey: zielBoxKey, vonBaustelle, zielBaustelle, art: "box", ...lohnVermerk(lz, true) } });
+    return { ln: neu, rec: moved, lohnMonatZu: lz || null, nachAbschluss: !!lz };
   },
 
   /** Source (c) — le LN-Manager uploade LUI-MÊME un LN (Wortlaut : « soit le LN
@@ -839,11 +846,11 @@ const _lnManagementRepositoryRoh = {
    *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
   /** @rueckweg dateiLoeschen — un dépôt se retire (corbeille, puis dateiWiederherstellen). */
   async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null, monat = null }) {
-    // BUGS-947 S159-1 : déposer une preuve dans un mois clos, c'est fabriquer
-    // une preuve que la clôture n'a jamais vue — `einreichen`
-    // (ln/repository.js) refuse déjà, par la même question.
-    const mvUp = await lnMonatVerriegeltFuer(monat, key);
-    if (mvUp) throw new Error(mvUp);
+    // BUGS-947 S159-1 demandait le mois et refusait. R3.5.1 L-B1
+    // (Inhaber-Entscheid 28.10 11:40Z) : un LN se dépose TOUJOURS ; le Lohnmonat
+    // clos se note au Verlauf (`details.nachAbschluss`), il ne refuse plus —
+    // keine Lohnwirkung.
+    const lz = await lnLohnMonatFuer(monat, key);
     const jetzt = new Date().toISOString();
     // ----------------------------------------------------------
     //  Cette porte était la SEULE de ce magasin à écrire un rec NEUF : toutes
@@ -902,8 +909,8 @@ const _lnManagementRepositoryRoh = {
     await logEreignis({ aktion: "ln_hochgeladen", akteur, ref: key,
       vorher: (alt && alt.st) || null, nachher: "hochgeladen",
       details: { baustelle, quelle: "ln_manager", von, bis,
-        ...(alt ? { ersetzt: alt.st || "vorhanden" } : {}) } });
-    return { ln, rec };
+        ...(alt ? { ersetzt: alt.st || "vorhanden" } : {}), ...lohnVermerk(lz) } });
+    return { ln, rec, lohnMonatZu: lz || null };
   },
 
   /** « per WhatsApp / analog erhalten » : LN reçu hors app → rec 'whatsapp',
@@ -912,17 +919,17 @@ const _lnManagementRepositoryRoh = {
   async alsErhalten({ key, rec, akteur, baustelle, wer, monat = null }) {
     const schonErhalten = await schonSo(key, { st: "whatsapp" });
     if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec };
-    // BUGS-947 S159-1 : « erhalten » pose le haken, comme l'acceptation.
-    const mv = await lnMonatVerriegeltFuer(monat, key);
-    if (mv) throw new Error(mv);
+    // BUGS-947 S159-1 : « erhalten » pose le haken, comme l'acceptation —
+    // et suit donc sa règle R3.5.1 L-B1 : le Lohnmonat clos se note.
+    const lz = await lnLohnMonatFuer(monat, key);
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "whatsapp", wer: (rec && rec.wer) || wer || "",
       pruefer: akteur || "LN-Management", ts: new Date().toISOString(),
     };
     const ln = await setRec(key, neuRec);
-    await logEreignis({ aktion: "ln_erhalten", akteur, ref: key, details: { baustelle, wer } });
-    return { ln, rec: neuRec };
+    await logEreignis({ aktion: "ln_erhalten", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } });
+    return { ln, rec: neuRec, lohnMonatZu: lz || null };
   },
 
   /** Gestion des fichiers reçus (Wortlaut) : bearbeiten & löschen. Supprime le
@@ -1108,6 +1115,7 @@ const _lnManagementRepositoryRoh = {
     const alt = (z || {})[belegId];
     if (!alt) throw new Error("Zuordnung nicht gefunden");
     if (!alt.automatisch || alt.status === "freigegeben") return alt;   // déjà humaine
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : libérer rend la proposition COMPTABLE — un mois clos n'en reçoit plus
     // 16.10.2026 · BUGS-947 S159-7 — LA NOTE DU RATTACHEMENT N'EST PAS UN
     // STATUT. `note: "Freigegeben"` écrasait le texte que la Zuordnung
     // automatique avait écrit pour EXPLIQUER son choix (§94 : « plusieurs
@@ -1117,7 +1125,7 @@ const _lnManagementRepositoryRoh = {
     const rec = { ...alt, status: "freigegeben",
       ...(sauber(alt.note) ? { noteVorher: alt.note } : {}),
       freigegebenVon: akteur || null, freigegebenAm: new Date().toISOString() };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: rec });
+    const w = await zuordnungAendern(belegId, (frisch) => (frisch && frisch.automatisch && frisch.status !== "freigegeben" ? { ...frisch, status: "freigegeben", ...(sauber(frisch.note) ? { noteVorher: frisch.note } : {}), freigegebenVon: rec.freigegebenVon, freigegebenAm: rec.freigegebenAm } : undefined)); if (!w.geschrieben) { if (!w.rec) throw new Error("Zuordnung nicht gefunden"); return w.rec; } // 27.10.2026 (audit, défaut 8) : relu dans la file de la clé — une proposition libérée ou retirée entre-temps ne se relibère pas
     await logEreignis({ aktion: "tankbeleg_zuordnung_freigegeben", akteur, ref: belegId,
       details: { baustelle: alt.baustelle, art: "tankbeleg" } });
     // 17.09.2026 (Gate Sweep ⑩) — LA LIBÉRATION A UN LECTEUR. Tant qu'une
@@ -1149,9 +1157,9 @@ const _lnManagementRepositoryRoh = {
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     const alt = (z || {})[belegId];
     if (!alt || !alt.automatisch || alt.status === "freigegeben") return null;
-    const neu = { ...(z || {}) };
-    delete neu[belegId];
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    const w = await zuordnungAendern(belegId, (frisch) => (frisch && frisch.automatisch && frisch.status !== "freigegeben" ? null : undefined)); // 27.10.2026 (audit, défaut 8) : retirée dans la file de la clé, sur l'état relu
+    if (!w.geschrieben) return null;
+    // (les autres attributions sont celles qu'on vient de relire : aucune n'est effacée)
     await logEreignis({ aktion: "tankbeleg_zuordnung_verworfen", akteur, ref: belegId,
       grund: sauber(grund), details: { baustelle: alt.baustelle, art: "tankbeleg" } });
     try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
@@ -1166,11 +1174,12 @@ const _lnManagementRepositoryRoh = {
     const altZu = (z || {})[belegId];
     if (altZu && altZu.baustelleKey === baustelleKey
       && String(altZu.note || "") === String(note || "")) return { zuordnung: z, rec: altZu };
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
     // Un geste humain EST la décision : il vaut tout de suite, sans libération.
     const rec = { baustelleKey, baustelle: baustelle || "", note: note || "",
       von: akteur || "LN-Management", ts: new Date().toISOString() };
-    const neu = { ...(z || {}), [belegId]: rec };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    const { zuordnung: neu } = await zuordnungAendern(belegId, () => rec); // 27.10.2026 (audit, défaut 8) : seule l'entrée de CE Beleg s'écrit, sur la carte relue dans sa file
+    // (l'écriture vit dans `zuordnungAendern`, une ligne plus haut)
     // 24.09.2026 (bloc BE, relecture des droits) — POSER, C EST AUSSI
     // REMPLACER, ET SANS GRUND. La porte ecrase ce que le Beleg portait :
     //  · une proposition de la machine (`belegAutoZuordnen`, automatisch +
@@ -1219,14 +1228,15 @@ const _lnManagementRepositoryRoh = {
       && altMehr.ziele.every((x, i) => x.baustelleKey === ziele[i].baustelleKey)
       && String(altMehr.note || "") === String(note || "");
     if (gleicheZiele) return { zuordnung: z, rec: altMehr };
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
     const rec = {
       ziele: ziele.map((x) => ({ baustelleKey: x.baustelleKey, baustelle: x.baustelle || "" })),
       note: note || "", modus: modus === "anr" ? "anr" : "zeitraum", anr: anr || null,
       zr_von: zrVon || null, zr_bis: zrBis || null,
       von: akteur || "LN-Management", ts: new Date().toISOString(),
     };
-    const neu = { ...(z || {}), [belegId]: rec };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    const { zuordnung: neu } = await zuordnungAendern(belegId, () => rec); // 27.10.2026 (audit, défaut 8) : même file, même relecture que `tankbelegZuordnen`
+    // (l'écriture vit dans `zuordnungAendern`, une ligne plus haut)
     await logEreignis({ aktion: modus === "anr" ? "tankbeleg_anr_zugeordnet" : "tankbeleg_zeitraum_zugeordnet",
       akteur, ref: belegId, details: { anzahl: ziele.length, baustellen: ziele.map((x) => x.baustelle),
         anr: anr || null, von: zrVon || null, bis: zrBis || null, art: "tankbeleg" } });
@@ -1244,9 +1254,10 @@ const _lnManagementRepositoryRoh = {
     // 17.09.2026 (Gate Sweep ⑦) — rien à défaire deux fois : si l'attribution
     // n'existe plus, le second clic repart sans écrire ni tracer.
     if (!(z || {})[belegId]) return { zuordnung: z || {} };
-    const neu = { ...(z || {}) };
-    delete neu[belegId];
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
+    const { zuordnung: neu } = await zuordnungAendern(belegId, (frisch) => (frisch ? null : undefined)); // 27.10.2026 (audit, défaut 8) : retirée dans la file de la clé, sur l'état relu
+    // (les autres attributions sont celles qu'on vient de relire :
+    //  une pose simultanée du Kraftstoff n'est plus effacée)
     await logEreignis({ aktion: "tankbeleg_aufgehoben", akteur, ref: belegId,
       grund: sauber(grund), details: { baustelle, art: "tankbeleg" } });
     try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
@@ -1278,7 +1289,7 @@ export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementR
   // (`vorher`, `details.ersetzt`) ; le refuser est une question posee a Wilfrid.
   wache: torWache("ln", {
     je: { lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien", tankbelegAufheben: "dateien", tankbelegDateiLoeschen: "dateien", tankbelegMehrfachZuordnen: "dateien", tankbelegZuordnen: "tankbeleg_zuordnung" },
-    ohneWache: ["list", "tankbelegZuordnungList"],
+    ohneWache: ["list", "tankbelegZuordnungList", "verlaufListe"],   // W4 · 27.10.2026 : verlaufListe est une LECTURE (le Verlauf LN, smoke Staging tl/qm)
   }),
 });
 
@@ -1320,7 +1331,7 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
   (week.blocks || []).forEach((b, bi) => {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagGeplant(D))) continue;
+      if (!(tagNachweisbar(b, d))) continue;
       if (!_statusWirkung(D.status).zaehlt) continue;
       if (_isX(D.ln)) continue;
       const key = _lnKey(week.tag, bi, d);
@@ -1474,7 +1485,7 @@ async function seedVerlaufEinmal() {
     // 12.10.2026 · n°484 — LA GARDE « DÉJÀ SEMÉ » SE DEMANDE À LA FENÊTRE, pas
     // à la clef : celle-ci ne porte plus que le jour en cours, et un semis de
     // la veille se relirait comme absent, donc se referait chaque jour.
-    const fenster = await verlaufListe();
+    const fenster = await verlaufListeGezielt({ aktionen: DEMO_LN_AKTIONEN });   // AUD-X-002 (04.11.2026) : la fenêtre ciblée sur les aktions du semis, plus le journal entier
     if (fenster.some((e) => e && e.demo && e.domaene === "ln")) return; // déjà semé
     const cur = await sGet(EVENTLOG_KEY, []);
     const t = (minAgo) => new Date(Date.now() - minAgo * 60000).toISOString();
@@ -1495,3 +1506,64 @@ async function seedVerlaufEinmal() {
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
   } catch (e) { console.warn("[ln-mgmt] seed verlauf", e); }
 }
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 8) — LA CARTE DES ATTRIBUTIONS
+//  S'ÉCRIT DANS SA PROPRE FILE. Les portes Tankbeleg de ce repository
+//  tournent dans la file `state:ln` ; le Kraftstoff écrit la même clé
+//  `state:tankbelegzuordnung` depuis la file `state:fuelreq`. Chacun
+//  réécrivait la carte ENTIÈRE lue avant l'attente réseau : l'écriture de
+//  l'autre disparaissait. Ici, la lecture-modification-écriture passe par
+//  `sSeriell(TANKBELEG_ZUORDNUNG_KEY)` et RELIT à l'intérieur ; `fn` reçoit
+//  l'attribution actuelle du Beleg (ou `null`) et rend la nouvelle, `null`
+//  pour la retirer, `undefined` pour ne rien écrire.
+//  MÊME CONTRAT, MOT POUR MOT, que `kraftstoff/repository.js#zuordnungAendern`
+//  (le Kraftstoff ne peut pas importer ce fichier : cycle). La copie vit ici
+//  pour que l'écriture se LISE dans ce fichier, comme les autres écritures
+//  de ses portes. Pas d'interblocage : cette file n'attend personne.
+// ------------------------------------------------------------
+async function zuordnungAendern(belegId, fn) {
+  return sSeriell(TANKBELEG_ZUORDNUNG_KEY, async () => {
+    const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const z = { ...(roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {}) };
+    const alt = z[belegId] === undefined ? null : z[belegId];
+    const neu = zuordnungMitStatus(fn(alt)); if (neu) { const fF = freigabeZielFehler(await sGet("state:fuelreq", null), belegId, neu); if (fF) throw new Error(fF); }   // 27.10.2026 (Inhaber 3) : la même règle que la file du Kraftstoff · E7 G6-013 : le statut toujours dans la liste fermée
+    if (neu === undefined) return { geschrieben: false, zuordnung: z, rec: alt };
+    if (neu === null) delete z[belegId];
+    else z[belegId] = neu;
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, z);
+    return { geschrieben: true, zuordnung: z, rec: neu };
+  });
+}
+
+// ------------------------------------------------------------
+//  R3.5.1 · L-B1 — INHABER-ENTSCHEID 28.10.2026 11:40Z (Wortlaut) :
+//  « on doit toujours pouvoir envoyer les Leistungsnachweise à tout moment …
+//  mais un Lohn fermé est fermé ».
+//
+//  MESURÉ (retest 3.5) : m01 dépose un LN pour le 01.10, octobre est clos ;
+//  `akzeptieren` refusait (« Der Monat 2026-10 ist geschlossen. ») et le LN
+//  restait pendu. Le LN ne fait pas le Lohn : aucun lecteur du Lohn ne lit
+//  `state:ln` ni le haken `ln` du plan, et la clôture (`monatsabschluss`) n'est
+//  pas écrite ici. Les portes qui DÉPOSENT et qui JUGENT un LN neuf
+//  (`lnHochladen`, `akzeptieren`, `alsErhalten`, `ablehnen`, `boxAkzeptieren`,
+//  `boxManuellZuordnen`, `zeitraumAlleZuordnen`) passent donc, et notent le
+//  Lohnmonat clos au Verlauf (`details.nachAbschluss`, `details.vermerk`) —
+//  la règle EXT-05b de la facture (erlauben, aber verfolgen).
+//
+//  28.10.2026 · Inhaber-Entscheid 14:5xZ (Wortlaut, PR #20) : « auch die
+//  Rücknahmen (Akzeptanz zurücknehmen, entkoppeln, neu zuordnen,
+//  Box-Zuordnung aufheben, MA „entfernen“) sind im geschlossenen Monat
+//  erlaubt, ohne Lohnwirkung … sichtbarer Vermerk „nach Abschluss“ +
+//  Verlauf ». `akzeptanzZuruecknehmen`, `entkoppeln`, `neuZuordnen`,
+//  `boxNeuZuordnen` et `boxZuordnungAufheben` passent donc aussi ; leur
+//  Verlauf porte `vermerk` = « nach Abschluss — Lohnmonat MM/JJJJ geschlossen
+//  — keine Lohnwirkung » et ils rendent `nachAbschluss: true`.
+//  `lnMonatVerriegelt` ne garde plus que « RE setzen ✓ » (hooks.js), qui
+//  touche la facture.
+// ------------------------------------------------------------
+
+// AUD-X-002 (04.11.2026) — les aktions du semis de démo du Verlauf LN
+// (seedVerlaufEinmal) : la garde « déjà semé » ne relit qu'elles. En fin de
+// fichier : managementRepository.js est cité par numéro de ligne.
+const DEMO_LN_AKTIONEN = ["ln_akzeptiert", "ln_abgelehnt", "ln_neu_zugeordnet", "rechnung_zugeordnet", "rechnung_manuell_zugeordnet"];

@@ -120,16 +120,32 @@ const HOTE = "legacy/App.jsx";
 //  donc la nouvelle écriture des deux côtés ; la migration B3 qu'elles gardent
 //  — « pas lu » n'est pas « lu et vide » — n'a pas bougé d'un mot.
 // ------------------------------------------------------------
+/** ZertPflege ne porte plus de porte d'ajout : son seul écrivain est le retrait
+ *  (`qualisOhne`). Dérivation des deux ancres « zertpflege-tor » et
+ *  « zertpflege-schreiben » depuis le 27.10.2026. */
+const zertpflegeSchreibtNicht = (hote) => {
+  const i = hote.indexOf("function ZertPflege(");
+  if (i < 0) return false;
+  const corps = hote.slice(i, hote.indexOf("\nfunction ", i + 1));
+  const schreiber = corps.match(/setQualis\(([^()]*\()?/g) || [];
+  return !corps.includes("const add=") && schreiber.length > 0
+    && schreiber.every((x) => x === "setQualis(qualisOhne(");
+};
 export const HOTE_LIGNES = [
-  { id: "import",
-    vorher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";`,
-    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";\nimport { frischGelesen, kontoAktuell } from "../lib/storage.js";` },
+  { id: "import",   // 27.10.2026 (Wochenplan) : `qualisMitDokumenten` rejoint l'import — l'ancre suit 1:1, la migration B3 ne bouge pas
+    vorher: `import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";`,
+    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";\nimport { frischGelesen, kontoAktuell } from "../lib/storage.js";` },
   // La LECTURE : quatre lignes, trois chemins (le premier chargement, le
   // rechargement périodique, la relecture après le retrait d'un homme). Aucune
   // ne rend plus `[]` pour « la lecture est tombée ».
   { id: "lesen-boot-vague",
     vorher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",[]),`,
-    nachher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",null),` },
+    nachher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",null),`,
+    // 27.10.2026 · R3.3 perf P1 : la vague du démarrage est groupée — la liste
+    // (clef, repli) vit dans lib/ladeplan.js#BOOT_ZUSTAND et l'hôte l'attend par
+    // `vorab.zust()`. Le FAIT reste : qualis s'y lit avec le repli `null`.
+    posee: (text) => text.includes("]=await vorab.zust();")
+      && /\["state:qualis", null\]/.test(fs.readFileSync(path.join(SRC, "lib/ladeplan.js"), "utf8")) },
   { id: "lesen-boot-setzen",
     vorher: `setQualisS(vQualis);`,
     nachher: `setQualisS(qualisAusLesung(vQualis,frischGelesen("state:qualis")));   // B3 : absent = [] · tombé = null` },
@@ -205,16 +221,32 @@ export const HOTE_LIGNES = [
     nachher: `const list=qualisVon(qualis,maId);   // B3 : null = pas lu` },
   { id: "zertpflege-tor",
     vorher: `const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");`,
-    nachher: `const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");\n    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");` },
+    nachher: `const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");\n    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");`,
+    // 27.10.2026 (Dokumente & Befähigungen, décision du Inhaber) — la PORTE
+    // D'AJOUT de ZertPflege n'existe plus : la saisie a déménagé sous Personal →
+    // Dokumente & Befähigungen. Le fait gardé tient alors entier : ZertPflege
+    // n'écrit plus RIEN dans `state:qualis` hormis le retrait par `qualisOhne`,
+    // qui refuse un registre pas lu.
+    posee: zertpflegeSchreibtNicht },
   { id: "zertpflege-schreiben",
     vorher: `setQualis([...(qualis||[]),{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}]);`,
-    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));` },
+    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));`,
+    // 27.10.2026 (Dokumente & Befähigungen, décision du Inhaber) — la PORTE
+    // D'AJOUT de ZertPflege n'existe plus : la saisie a déménagé sous Personal →
+    // Dokumente & Befähigungen. Le fait gardé tient alors entier : ZertPflege
+    // n'écrit plus RIEN dans `state:qualis` hormis le retrait par `qualisOhne`,
+    // qui refuse un registre pas lu.
+    posee: zertpflegeSchreibtNicht },
   { id: "zertpflege-anzeige",
     vorher: `{list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;`,
     nachher: `{list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;` },
   { id: "zertpflege-loeschen",
     vorher: `<button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>{tt("×")}</button></div>);})`,
-    nachher: `<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})` },
+    nachher: `<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})`,
+    // 27.10.2026 (Dokumente & Befähigungen) — le « × » se tait sur une pièce
+    // tirée du lieu (`q.ausDokument`) : la ligne a grandi d'une condition. Le
+    // fait gardé ne bouge pas : le retrait passe par `qualisOhne`.
+    posee: (hote) => hote.includes('onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})') },
   { id: "maprofil-liste",
     vorher: `const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));`,
     nachher: `const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu` },
@@ -223,13 +255,19 @@ export const HOTE_LIGNES = [
     nachher: `const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");\n    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");` },
   { id: "maprofil-schreiben",
     vorher: `setQualis([...(qualis||[]),{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}]);`,
-    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}));` },
+    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}));`,
+    // W1-f (30.10.2026, 04-3) : le verdict est attendu — `rueckmeldung(setQualis(...),"state:qualis")`.
+    posee: (t) => t.includes(`rueckmeldung(setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname})),"state:qualis")`) },
   { id: "maprofil-anzeige",
     vorher: `{meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;`,
     nachher: `{meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;` },
   { id: "maprofil-loeschen",
     vorher: `setQualis((qualis||[]).filter(x=>x.id!==q.id));}}>{tt("×")}</button></div>);})`,
-    nachher: `setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button></div>);})` },
+    nachher: `setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button></div>);})`,
+    // 27.10.2026 (Dokumente & Befähigungen) — le « × » se tait sur une pièce
+    // tirée du lieu (`q.ausDokument`) : la ligne a grandi d'une condition. Le
+    // fait gardé ne bouge pas : le retrait passe par `qualisOhne`.
+    posee: (hote) => hote.includes('setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button>}</div>);})') },
 ];
 
 const zaehle = (text, nadel) => text.split(nadel).length - 1;

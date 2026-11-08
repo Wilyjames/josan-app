@@ -23,13 +23,13 @@
 //  les actes les moins réversibles de l'app. `rolle` reste "master" : c'est
 //  le DROIT que `nurMaster` contrôle, et il ne se confond pas avec un nom.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026, agents — l'horodatage de la trace vient désormais du formateur
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
 // l'heure du navigateur d'un Mitarbeiter en déplacement »).
 import { tsLabel } from "../../../lib/format.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { wiederherstellenMitRueckfrage, OHNE_RUECKWEG_NICHTS } from "../wiederherstellungRueckfrage.js";   // H3 : la seconde confirmation « Kein Rückweg möglich »
 import { C } from "../../../styles.js";
 import { MEM, DEMO, modus, dualSchreiben, sGet } from "../../../lib/storage.js";
 import { supabase } from "../../../supabase.js";
@@ -40,7 +40,7 @@ import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { istGlobalDemo } from "../../../lib/storage.js";
-import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js";
+import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
@@ -76,7 +76,7 @@ import {
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
 import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose,
-  referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose,
+  referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose, kontenLeseHinweis,
   aktionenFuerDiagnose, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose } from "../sammler.js";
 // 17.09.2026 — les trois contrôles qui n'avaient jamais reçu leurs données
 // lisent les MÊMES sources que les écrans qui en répondent : le modèle de coûts
@@ -91,12 +91,13 @@ import SystemLupe from "./SystemLupe.jsx";
 // blocs BF et BE) doivent EXISTER et se LIRE À L'ÉCRAN, par le Master. Ils
 // sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
 // sections les affichent, sans rien recalculer.
-import GateSweepTafel from "./GateSweepTafel.jsx";
+import GateSweepTafel from "./GateSweepTafel.jsx"; import WarteschlangeTafel from "./WarteschlangeTafel.jsx";   // H2-bis · 6
 // 24.09.2026 — le MÊME registre que le tableau ci-dessous : le contrôle ⑥ et
 //  la surface qui le montre lisent un seul fichier, jamais deux vérités.
-import GATE_SWEEP from "../../../diagnose/gate-sweep.json";
+import { useRegister } from "../registerLaden.js";   // PERF 03.11.2026 : le registre du Gate Sweep (2,7 Mo) se lit à la demande, plus dans le JavaScript de l'écran
 // clause 520 : la porte qui retire une cloche, la MEME que les sentinelles.
 import { notificationsRepository } from "../../notifications/repository.js";
+import { useDispoPraesenz } from "../../dispoteam/hooks.js"; import { praesenzDiagnose, PRAESENZ_KANAL } from "../../dispoteam/logic.js";
 
 // 05.09.2026, ronde PREMIUM — LA TEINTE DU FEU EST UNE CLASSE, PLUS UNE
 // COULEUR EN LIGNE. `farbe` reste (bordure, fond doux : deux propriétés que
@@ -191,7 +192,7 @@ const REPARATUREN = {
   },
 };
 
-function AutoPruefung({ befunde, toast }) {
+function AutoPruefung({ befunde, toast, kontenGrund = null }) {
   const [detail, setDetail] = useState(null);
   const [repariert, setRepariert] = useState("");
   if (!befunde) return null;
@@ -225,7 +226,7 @@ function AutoPruefung({ befunde, toast }) {
     : befunde.probleme.length ? "warn" : "ok");
   return (
     <section className="sec" data-anker="dg.pruefungen">
-      <div className="sec-h"><span className="sec-n">🔎</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t">{tt("AUTOMATISCHE PRÜFUNGEN")}</span>
         <span className="sec-act"><span className="kf-chip" style={{ background: gA.soft, color: gA.farbe }}>
           {gA.ic} {tt(befunde.text)}</span></span>
@@ -238,7 +239,7 @@ function AutoPruefung({ befunde, toast }) {
               className={"kf-item " + (b.schwere === "fehler" ? "rot"
                 : b.schwere === "warnung" ? "orange" : "gruen")}>
               <div className="kf-item-h">
-                <b className="kf-item-t">{SCHWERE_ICON[b.schwere]} {tt(b.text)}</b>
+                <b className="kf-item-t" title={b.herkunft || undefined}>{SCHWERE_ICON[b.schwere]} {tt(b.text)}</b>
                 <span className="grow" />
                 {b.reparatur !== "keine" && (
                   <span className={"kf-chip " + (b.reparatur === "technisch" ? "blau" : "orange")}>
@@ -297,6 +298,9 @@ function AutoPruefung({ befunde, toast }) {
             ⓘ {tt("Nicht geprüft (keine Daten geladen)")}: {befunde.nichtGeprueft.join(", ")}
           </div>
         )}
+        {kontenGrund && (
+          <div className="hint orange dg-teil" role="status" data-testid="dg-konten-grund">🔒 {tt(kontenGrund)}</div>
+        )}
         {/* 06.09.2026, S100 (KONF2) — L'HOMONYME. Cette ligne partage sa
             classe avec la carte Datensicherung du bas de page et la précède
             dans le DOM : c'est elle que tout sélecteur de classe attrapait.
@@ -309,6 +313,7 @@ function AutoPruefung({ befunde, toast }) {
 }
 
 export default function DiagnoseView(props) {
+  const { gate: GATE_SWEEP } = useRegister();   // null tant qu'il n'est pas lu : ⑥ reste « nicht geprüft »
   const [resetAudit,setResetAudit]=useState([]);
   const [resetBackup,setResetBackup]=useState(null);
   // L'etat d'AVANT la derniere restauration — tant qu'il existe, le retour est
@@ -380,6 +385,7 @@ export default function DiagnoseView(props) {
   const st = useStatistik();
   const fp = useFuhrpark();
   const [konten, setKonten] = useState(null);
+  const [kontenGrund, setKontenGrund] = useState(null);   // r33 E3 : warum die Konten-Liste fehlt (kontenLeseHinweis)
   useEffect(() => {
     let lebt = true;
     // Sans client, `konten` reste ce qu'il est (null au départ) : le contrôle
@@ -389,8 +395,9 @@ export default function DiagnoseView(props) {
       .then(({ data, error }) => {
         if (!lebt) return;
         setKonten(!error && data && Array.isArray(data.profiles) ? data.profiles : null);
+        setKontenGrund(kontenLeseHinweis(error, data));
       })
-      .catch(() => { if (lebt) setKonten(null); });
+      .catch((e) => { if (lebt) { setKonten(null); setKontenGrund(kontenLeseHinweis(e || { status: 0 })); } });
     return () => { lebt = false; };
   }, [bump]);
 
@@ -432,8 +439,8 @@ export default function DiagnoseView(props) {
     let lebt = true;
     (async () => {
       try {
-        const { KV_NOTIF_V2_KEY } = await import("../../notifications/repository.js");
-        const roh = await sGet(KV_NOTIF_V2_KEY, null);
+        const [{ KV_NOTIF_V2_KEY, notificationsRepository }, { kvAus }] = await Promise.all([import("../../notifications/repository.js"), import("../../../data/backendFlag.js")]);
+        const roh = kvAus("notifications") ? await notificationsRepository.meldungenVomTyp() : await sGet(KV_NOTIF_V2_KEY, null);   // E 29.10 : unter kvAus die Tabelle
         if (lebt) setMeldungenRoh(Array.isArray(roh) ? roh : null);
       } catch { if (lebt) setMeldungenRoh(null); }
     })();
@@ -486,6 +493,7 @@ export default function DiagnoseView(props) {
   }, [bump, fehler]);
 
   // ---- Synchro (d) ----
+  const dispoPraesenz = useDispoPraesenz();
   const backend = (() => {
     if (DEMO) return "kv";
     try { return dualSchreiben() ? "dual" : "kv"; } // le drapeau de recette est purgé au démarrage
@@ -494,6 +502,7 @@ export default function DiagnoseView(props) {
   // Wortlaut 531 : la carte lit enfin le canal temps réel (lib/kanalstatus.js).
   const sync = synchroStatus({ mode: modus(), demo: DEMO, backend, letzteMessung: new Date().toISOString(),
     kanal: kanalZustand("app_state_rt") });
+  const praesenzZeile = praesenzDiagnose(kanalZustand(PRAESENZ_KANAL), dispoPraesenz);   // 03.11 : la présence Dispo-Team se lit ici
 
   const anzahlAnomalien = anomalienGesamt(anomalien);
   // n°172 : le compte doit distinguer ce qui est CRITIQUE de ce qui est un
@@ -545,7 +554,7 @@ export default function DiagnoseView(props) {
     });
     return diagnose(daten);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten, meldungenRoh, divergenzRoh]);
+  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten, meldungenRoh, divergenzRoh, GATE_SWEEP]);
 
   // ---- Gesamt-Gesundheit (agrégat worst-wins) ----
   const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);
@@ -576,24 +585,24 @@ export default function DiagnoseView(props) {
   const backfillStarten = async () => {
     if (DEMO) { toast && toast(tt("Im Demo-Modus nicht verfügbar"), "warn"); return; }
     if (!await frage({ titel: tt("Tables aus dem KV befüllen?"), gefahr: false,
-      details: tt("Idempotent — kann mehrfach laufen."), okLabel: tt("Befüllen") })) return;
+      details: tt("Idempotent — kann mehrfach laufen. Phase 1 läuft nur, wenn die Lesequelle der Planung „kv“ ist; sonst startet nichts."), okLabel: tt("Befüllen") })) return;
     setBfBusy(true); setBfErgebnis(null);
     try {
       const { supabase } = await import("../../../supabase.js");
       // 01.10.2026 · PLAN-42, fiche 25 : UNE phase par appel. « alle » en un seul
       // appel dépassait le délai du serveur (150 s) puis sa limite de ressources.
-      const { backfillInPhasen } = await import("../backfill.js");
-      const { edgeFehler } = await import("../../../data/backendFlag.js");
-      const r = await backfillInPhasen(
+      // 30.10 · K3-DIAG-BACKFILL : phase 1 seulement sous read_from.planung = "kv" LUE ICI (PRÜFER-24 #43 6510523788, Hinweis 1 + 4).
+      const { backfillInPhasenGeschuetzt } = await import("../backfill.js");
+      const { edgeFehler, leseReadFrom } = await import("../../../data/backendFlag.js");
+      const { DIAG_BACKFILL_TABLES_AN } = await import("../../../lib/diagBackfillSchalter.js");
+      const r = await backfillInPhasenGeschuetzt(
         (phase) => supabase.functions.invoke("backfill", { body: { phase } }),
-        { fehlerText: edgeFehler });
-      // Les compteurs atteints AVANT un échec s'affichent : ils disent à quelle
-      // phase le remplissage a cassé.
-      if (!r.ok) {
-        if (r.stats) setBfErgebnis(r.stats);
-        throw new Error(`Phase ${r.phase}: ${r.fehler}`);
-      }
-      setBfErgebnis(r.stats ? r.stats : { ok: 1 });
+        { fehlerText: edgeFehler, tablesWeiter: DIAG_BACKFILL_TABLES_AN,
+          lesePlanung: async () => (await leseReadFrom()).planung });
+      // Les compteurs atteints AVANT un échec s'affichent, avec le statut :
+      // l'écran ne dit « ✓ » que pour « fertig ».
+      setBfErgebnis({ status: r.status, meldung: r.meldung, stats: r.stats });
+      if (!r.ok) throw new Error(r.meldung);
       toast && toast("✓ " + tt("Backfill abgeschlossen"));
     } catch (e) { toast && toast(tt(e.message || "Backfill fehlgeschlagen"), "err"); }
     setBfBusy(false);
@@ -603,11 +612,14 @@ export default function DiagnoseView(props) {
   //      read_from). Écriture protégée par la RLS (config.write = Admin/GF).
   const [rfBusy, setRfBusy] = useState(false);
   const [rfMap, setRfMap] = useState(null);
+  const [rfVeraltetFn, setRfVeraltetFn] = useState(null);   // K1-BAU-ZEILE-B : tablesWeicheVeraltet, chargé avec la carte
+  const rfVeraltet = (d) => (rfVeraltetFn ? rfVeraltetFn(d) : ["chat", "kraftstoff", "ln"].includes(d));
   const rfLaden = async () => {
     if (DEMO) { toast && toast(tt("Im Demo-Modus nicht verfügbar"), "warn"); return; }
     setRfBusy(true);
     try {
-      const { leseReadFrom } = await import("../../../data/backendFlag.js");
+      const { leseReadFrom, tablesWeicheVeraltet } = await import("../../../data/backendFlag.js");
+      setRfVeraltetFn(() => tablesWeicheVeraltet);
       setRfMap(await leseReadFrom());
     } catch (e) { toast && toast(tt(e.message || "Laden fehlgeschlagen"), "err"); }
     setRfBusy(false);
@@ -645,6 +657,8 @@ export default function DiagnoseView(props) {
   };
 
   const rfSetzen = async (domain, wert) => {
+    // K1-BAU-ZEILE-B (01.11.2026) : « tables » pour chat/kraftstoff/ln lit les ANCIENNES tables, vides en Prod — veraltet, gesperrt (backendFlag.tablesWeicheVeraltet) ; le retour sur KV reste libre.
+    if (wert === "tables" && rfVeraltet(domain)) { toast && toast(tt("Veraltet — würde leer lesen. Lesen aus den Zeilen: lies_zeile.<Domäne>"), "warn"); return; }
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
     const brauchtRolle = domain !== "notifications" && domain !== "chat";
@@ -661,6 +675,23 @@ export default function DiagnoseView(props) {
       setRfMap(await setzeReadFrom(domain, wert));
       toast && toast("✓ " + tt("Gespeichert — gilt beim nächsten Laden"));
     } catch (e) { toast && toast(tt(e.message || "Speichern fehlgeschlagen"), "err"); }
+    setRfBusy(false);
+  };
+
+  // 28.10.2026 · EXT-33 · S02 — LE RAPPROCHEMENT EST UN GESTE. La lecture des
+  // Stammdaten et des Stundenlöhne n'écrit plus (quellenRegister.js) ; l'écart
+  // bloc ↔ lignes se rapproche ICI, sur demande, et le bilan (des cas, aucun
+  // nom) s'affiche. Sans effet en lecture KV : rien à rapprocher.
+  const [sdAbgleich, setSdAbgleich] = useState(null);
+  const sdAbgleichen = async () => {
+    if (!await frage({ titel: tt("Stammdaten und Löhne abgleichen?"),
+      text: tt("Der Bestand (KV) wird in die Tabellen übernommen, wo sie abweichen."), okLabel: tt("Abgleichen") })) return;
+    setRfBusy(true);
+    try {
+      const { stammdatenAbgleichen } = await import("../../../lib/lohnsaetze.js");
+      setSdAbgleich(await stammdatenAbgleichen());
+      toast && toast("✓ " + tt("Abgleich ausgeführt"));
+    } catch (e) { toast && toast(tt(e.message || "Abgleich fehlgeschlagen"), "err"); }
     setRfBusy(false);
   };
 
@@ -728,7 +759,7 @@ export default function DiagnoseView(props) {
       try {
         // S94 : le geste NOMME celui qui l'a fait — meme source que le bouton
         // voisin (`adminName`), pour la ligne de Verlauf et pour la cloche.
-        const r = await backupWiederherstellen(obj, { wer: adminName(), rolle: props.drole });
+        const r = await wiederherstellenMitRueckfrage(() => backupWiederherstellen(obj, { wer: adminName(), rolle: props.drole }), { tt, ohne: () => backupWiederherstellen(obj, { wer: adminName(), rolle: props.drole, ohneRueckweg: true }) }); if (!r) { toast && toast(tt(OHNE_RUECKWEG_NICHTS), "warn"); return; }   // H3 : sans filet, la seconde confirmation (wiederherstellungRueckfrage.js)
         setWhAbbruch(null);
         try { setVrWeg(await verlorenerRueckweg()); } catch { /* noop */ }
         toast && toast("✓ " + tt("Wiederhergestellt") + " (" + r.geschrieben + " " + tt("Einträge") + ", " + r.wochen + " " + tt("Wochen") + ") — " + tt("App wird neu geladen …"));
@@ -739,6 +770,10 @@ export default function DiagnoseView(props) {
         // premier.
         if (r.rueckwegVerloren) {
           toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");
+        }
+        // r35 : une clé sauvegardée en part n'a pas été écrite — on dit laquelle et pourquoi.
+        if (r.uebersprungen && r.uebersprungen.length) {
+          toast && toast("⚠ " + tt("Übersprungen") + ": " + r.uebersprungen.map((u) => u.key + " (" + tt(u.grund) + ")").join(", "), "err");
         }
         setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
       } catch (e) {
@@ -848,9 +883,12 @@ export default function DiagnoseView(props) {
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
-      const r = await backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole });
+      const r = await wiederherstellenMitRueckfrage(() => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole }), { tt, ohne: () => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole, ohneRueckweg: true }) }); if (!r) { toast && toast(tt(OHNE_RUECKWEG_NICHTS), "warn"); return; } if (r.rueckwegVerloren) toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");   // H3 : idem, et la perte se dit
       toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
         + " (" + r.geschrieben + " " + tt("Einträge") + ")");
+      if (r.uebersprungen && r.uebersprungen.length) {   // r35 : la part n'écrase pas la valeur entière
+        toast && toast("⚠ " + tt("Übersprungen") + ": " + r.uebersprungen.map((u) => u.key + " (" + tt(u.grund) + ")").join(", "), "err");
+      }
       setTimeout(()=>window.location.reload(),1200);
     } catch(e) { toast && toast(tt(e.message),"err"); }
     finally { setBkBusy(false); }
@@ -1034,25 +1072,25 @@ export default function DiagnoseView(props) {
       const r = await werksReset(adminName() || "Administrator", "master", a.text);
       const photo = await sGet(r.backup || WERKSRESET_BACKUP_KEY, null);
       const zeile = werksresetToastZeile(photo, seit);
-      toast && toast(zeile.text, zeile.art);
+      const h3Ng = werksResetNichtGelesenText(r); toast && toast(h3Ng ? zeile.text + " ⚠ " + h3Ng : zeile.text, h3Ng ? "err" : zeile.art);   // H3 · tour 6 : un magasin non réécrit se dit à l'écran (werksResetSicher.js)
       setBump((b) => b + 1);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy6(false);
   };
 
   return (
-    <div className="diagnose">
+    <fieldset className="diagnose" disabled={!!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} />
+      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
-        <div className="sec-h"><span className="sec-n">🎛</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
           <span className="sec-t">{tt("MASTER-SCHALTER")}</span></div>
         <div className="sec-b">
           <div className="drow">
             <span className="b w150">🧪 {tt("Globale Demo")}</span>
             <span className="grow fns">{tt("Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück.")}</span>
-            <button className={"btn-mini" + (demoAn ? " red" : "")} disabled={busy6} onClick={demoSchalten}>
+            <button data-anker={demoAn ? "master-demo-globale-off" : "master-demo-globale-on"} className={"btn-mini" + (demoAn ? " red" : "")} disabled={busy6} onClick={demoSchalten}>
               {demoAn ? tt("Demo AUSSCHALTEN") : tt("Demo einschalten")}</button>
           </div>
           <div className="drow">
@@ -1087,7 +1125,7 @@ export default function DiagnoseView(props) {
                 un banc voisin (`lib/__tests__/agenten-zeit-anzeige-der-zeit`)
                 compte ses appels un par un pour surveiller les surfaces qu'il
                 sert. Le tiret est écrit ici, la mesure du voisin reste juste. */}
-            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || "—"}</span>
+            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
             <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
               onClick={resetStarten}>{tt("Werksreset ausführen")}</button>
           </div>
@@ -1096,7 +1134,7 @@ export default function DiagnoseView(props) {
       {/* En-tête : santé globale */}
       <section className="sec" data-anker="dg.system-health">
         <div className="sec-h">
-          <span className="sec-n">🩺</span>
+          <span className="sec-n">{secIkone("🩺")}</span>
           <span className="sec-t">{tt("System-Health / Diagnose")}</span>
           <span className="sec-act">
             <button className="linkbtn" onClick={() => setBump((b) => b + 1)}>↻ {tt("neu prüfen")}</button>
@@ -1143,7 +1181,7 @@ export default function DiagnoseView(props) {
       </Sec>
 
       {/* (b) Warnungen aller Bereiche */}
-      <Sec n="⚠️" t="WARNUNGEN ALLER BEREICHE" sub="Aggregiert aus den bereits berechneten Anomalie-Zählern (Belege, Dokumente, LN, Bestätigungen, Anträge).">
+      <Sec anker="master-warnungen-bereiche" n="⚠️" t="WARNUNGEN ALLER BEREICHE" sub="Aggregiert aus den bereits berechneten Anomalie-Zählern (Belege, Dokumente, LN, Bestätigungen, Anträge).">
         <div className="dg-grid">
           {anomalien.map((k) => {
             const a = ampel(k.stufe);
@@ -1194,6 +1232,7 @@ export default function DiagnoseView(props) {
             {sync.kanalVersuche > 0 && <div className="dg-kv"><span>{tt("Wiederholungen")}</span><b>{sync.kanalVersuche}</b></div>}
             <div className="dg-kv"><span>{tt("Ersatz-Abgleich")}</span><b>{tt(sync.abgleichLabel)}</b></div>
           </>}
+          <div className="dg-kv" data-anker="diagnose.dispo-praesenz"><span>{tt("Dispo-Präsenz")}</span><b>{praesenzZeile.text}</b></div>
           {/* Bascule tables (23.07) : backfill KV → tables (Phase 1 — Mitarbeiter,
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print dg-tools">
@@ -1201,19 +1240,19 @@ export default function DiagnoseView(props) {
               🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1+2)")}</button>
           </div>
           {bfErgebnis && <div className="fns dg-mono">
-            ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ")}</div>}
+            {bfErgebnis.status === "fertig" ? "✓" : "⚠ " + bfErgebnis.status} {tt(bfErgebnis.meldung || "")}{bfErgebnis.stats ? " · " + Object.entries(bfErgebnis.stats).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ") : ""}</div>}
           {/* Levier d'ÉQUIPE (24.07) : lecture kv|tables PAR DOMAINE — app_config
               read_from, appliqué à tous les navigateurs au prochain chargement
               (cache client 5 min). Retour sur KV = rollback immédiat. */}
           <div className="kf-lt-akt no-print dg-tools">
-            <button className="btn-ghost sm" disabled={rfBusy} onClick={rfLaden}>
+            <button className="btn-ghost sm" data-anker="master-lese-umschalter" disabled={rfBusy} onClick={rfLaden}>
               🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfPruefen}>
               🩺 {tt("Bereitschaft prüfen")}</button>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(false)}>
               🔎 {tt("v2-Rollen simulieren")}</button>
             {rvPlan && rvPlan.simulation && rvPlan.geaendert > 0 &&
-              <button className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(true)}>
+              <button data-anker="master-v2-rollen" className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(true)}>
                 ✅ {tt("v2-Rollen jetzt setzen")} ({rvPlan.geaendert})</button>}
           </div>
           {rvPlan && <div className="fns dg-mono">
@@ -1255,12 +1294,18 @@ export default function DiagnoseView(props) {
                 disabled={rfBusy}
                 onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
               <button className={"btn-ghost sm" + (rfMap[d] === "tables" ? " dg-an" : "")}
-                disabled={rfBusy}
+                disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
                 onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
+              {rfVeraltet(d) && <span className="dg-mono-z leise">{tt("veraltet — würde leer lesen")}</span>}
             </div>
           ))}
           {rfMap && <div className="fns dg-mono leise">
             {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback.")}</div>}
+          <div className="fns dg-bereit">
+            <button className="btn-ghost sm" disabled={rfBusy} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
+          </div>
+          {sdAbgleich && <div className="fns dg-mono leise">
+            {["verwaltung", "lohn"].map((d) => `${d}: ${Object.entries(sdAbgleich[d] || {}).map(([k, n]) => `${k} ${n}`).join(", ") || "—"}`).join(" · ")}</div>}
         </StatusKarte>
       </div>
 
@@ -1306,7 +1351,7 @@ export default function DiagnoseView(props) {
           recalculés dans le navigateur. Leur place est celle de SystemLupe :
           sous la Diagnose que seul le master ouvre, et sans une seule
           écriture. */}
-      <GateSweepTafel />
+      <GateSweepTafel /><WarteschlangeTafel />
 
       {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
@@ -1328,20 +1373,20 @@ export default function DiagnoseView(props) {
               relevé pris 1,8 s après le clic ne pouvait rien conclure. Le
               libellé DIT que ça travaille — le silence prenait la forme d'un
               bouton mort. */}
-          <button className="btn-prim" disabled={bkBusy} onClick={backupSpeichern}>
+          <button data-anker="master-backup-herunterladen" className="btn-prim" disabled={bkBusy} onClick={backupSpeichern}>
             {bkBusy ? `⏳ ${tt("Backup wird erstellt …")}` : `⬇ ${tt("Backup herunterladen")}`}</button>
-          <label className={"btn-ghost dg-datei-btn" + (bkBusy ? " disabled" : "")}>
+          <label data-anker="master-backup-restaurer" className={"btn-ghost dg-datei-btn" + (bkBusy ? " disabled" : "")}>
             ♻ {tt("Aus Datei wiederherstellen")}
             <input type="file" accept="application/json,.json" className="dg-datei-in" disabled={bkBusy} onChange={backupLaden} />
           </label>
-          {resetBackup && <button className="btn-ghost" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
+          {resetBackup && <button className="btn-ghost" data-anker="master-backup-rueckgaengig" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
           {/* 04.09.2026 — LE RETOUR D'UNE RESTAURATION. Elle ecrasait toute
               l'application et rechargeait la page : la mauvaise photo, le
               mauvais jour, et il n'existait plus aucun chemin en arriere. */}
           {vorWh && <button className="btn-ghost" disabled={bkBusy} onClick={wiederherstellungRueckgaengig}>
             ↩ {tt("Letzte Wiederherstellung rückgängig")}</button>}
           {/* 05.09.2026, S13 — le mois de paie rouvert a désormais son retour. */}
-          {vorMonat && <button className="btn-ghost" disabled={bkBusy} onClick={monatBackupLaden}>
+          {vorMonat && <button data-anker="master-backup-mois-reouvert" className="btn-ghost" disabled={bkBusy} onClick={monatBackupLaden}>
             ↶ {tt("Stand vor Monats-Wiedereröffnung wiederherstellen")}</button>}
         </div>
         {/* ============================================================
@@ -1371,6 +1416,8 @@ export default function DiagnoseView(props) {
             ? `${tsOderStrich(letztesBk.ts)}${letztesBk.wer ? ` · ${letztesBk.wer}` : ""} · ${letztesBk.schluessel} ${tt("Einträge")} · ${letztesBk.wochen} ${tt("Wochen")}`
             : tt("Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.")}</span>
           {resetBackup && <span>↶ {tt("Stand vor letztem Reset")}: {tsOderStrich(resetBackup.erstelltAm)}</span>}
+          {/* 27.10.2026 A11 (Rollen-Prüfung) : en lecture seule (QM), le serveur cache backup:* (config.write) — dire pourquoi, pas « aucune sauvegarde ». */}
+          {!resetBackup && props.nurLesen && <span data-testid="dg-sicherung-nur-admin">↶ {tt("Stand vor letztem Reset")}: {tt("Inhalt nur für den Administrator")}</span>}
           {vorWh && <span>↩ {tt("Stand vor letzter Wiederherstellung")}: {tsOderStrich(vorWh.erstelltAm)}</span>}
           {/* 25.09.2026 — À LA PLACE QU'AURAIT PRISE LA LIGNE ↩. Là où
               quelqu'un cherche son chemin de retour, il lit pourquoi il n'y en
@@ -1448,23 +1495,23 @@ export default function DiagnoseView(props) {
         sub="Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einstellungen, Dispo-Profile, Fahrzeuge, Material-Inventar und QR-Einstellungen bleiben erhalten. Vorher wird automatisch ein Wiederherstellungs-Backup erstellt.">
         <div className="mat-admin-danger">
           <div className="kf-lt-akt dg-tools">
-            <button className="btn-mini red" disabled={bkBusy} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
-            <button className="btn-mini red" disabled={bkBusy} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
-            <button className="btn-mini red" disabled={bkBusy} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
+            <button data-anker="master-dashboards-zuruecksetzen" className="btn-mini red" disabled={bkBusy} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
+            <button data-anker="master-baustellen-waisen" className="btn-mini red" disabled={bkBusy} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
+            <button data-anker="master-protokolle-leeren" className="btn-mini red" disabled={bkBusy} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
             <span className="fns">{tt("Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup wiederherstellen.")}</span>
           </div>
           {resetAudit.length>0&&<details className="hint dg-teil"><summary>{tt("Protokoll der Zurücksetzungen")} ({resetAudit.length})</summary>
             {resetAudit.slice().reverse().map((a)=><div className="fns" key={a.id}>{tsOderStrich(a.ts)} · <b>{a.wer}</b> · {a.grund} · {a.bereiche} {tt("Bereiche")}</div>)}</details>}
         </div>
       </Sec>
-    </div>
+    </fieldset>
   );
 }
 
 // Petites primitives locales (mêmes classes que le reste de l'app).
-function Sec({ n, t, sub, children, actions }) {
+function Sec({ n, t, sub, children, actions, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
         {actions && <span className="sec-act">{actions}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}

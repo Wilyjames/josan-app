@@ -24,7 +24,7 @@
 import { clean } from "../format.js";
 import { mappeKopf } from "../kompass.js";
 import { ABLAUF_STAND } from "../vorschauAblauf.js";
-import { antragOffen } from "../../modules/antraege/logic.js";
+import { antragOffen, antragWartetAufEntscheidung } from "../../modules/antraege/logic.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 const nk = (v) => txt(v).toLowerCase();
@@ -78,12 +78,26 @@ export function offeneAntraege(antraege, person) {
   const name = nk(istObjekt ? person.name : person);
   if (!id && !name) return [];
   return antraege.filter((a) => {
+    // 04.11.2026 · AUD-D06-G2-011 — `antragOffen` est le juge des demandes
+    // « sonstige » (un Vorschuss genehmigt attend encore sa retenue). Une
+    // ABSENCE (Urlaub, Krank) accordée est tranchée : « krank +2 » annonçait
+    // comme en attente une Krankmeldung que la liste montrait GENEHMIGT.
+    if (a && ABWESENHEIT_TYPEN.has(a.typ)) return ABWESENHEIT_OFFEN.has(txt(a.status)) && wer(a);
     if (!a || !antragOffen(a.status)) return false;
+    return wer(a);
+  });
+  function wer(a) {
     const aId = txt(a.mitarbeiterId);
     if (id && aId) return aId === id;
     return !!name && nk(a.name) === name;
-  });
+  }
 }
+const ABWESENHEIT_TYPEN = new Set(["urlaub", "krank", "abwesend"]);
+const ABWESENHEIT_OFFEN = new Set(["eingereicht", "in_pruefung", "rueckfrage", "offen", "beantragt"]);
+/** AUD-D06-G2-011 — le NOM d'un type d'Antrag, jamais le code (« krank »). */
+const ANTRAG_TYP_NAME = { urlaub: "Urlaub", krank: "Krankmeldung", abwesend: "Abwesenheit",
+  tausch: "Schicht-Tausch", vorschuss: "Vorschuss" };
+export const antragTypName = (typ) => ANTRAG_TYP_NAME[txt(typ)] || txt(typ);
 
 /**
  *  LES PHRASES DE L'ONGLET AFFICHÉ.
@@ -143,7 +157,9 @@ export function beifahrerMitarbeiter({
   if (antraege === null) {
     alle.push(satz("assistent", BEIFAHRER_TEXT.ANTRAEGE_NICHT_GELESEN, [], "antr"));
   } else {
-    for (const a of antraege) alle.push(satz("assistent", BEIFAHRER_TEXT.ANTRAG_OFFEN, [txt(a.typ)], "antr"));
+    // AUD-D20-G5-005 (04.11.2026) : la phrase dit « wartet noch auf eine Antwort » — une demande genehmigt a sa réponse.
+    // AUD-D06-G2-011 : le type se dit par son nom (« Krankmeldung »), jamais par le code.
+    for (const a of antraege) if (antragWartetAufEntscheidung(a.status)) alle.push(satz("assistent", BEIFAHRER_TEXT.ANTRAG_OFFEN, [antragTypName(a.typ)], "antr"));
   }
 
   //  L'ONGLET AFFICHÉ D'ABORD, puis ce qui presse ailleurs : une personne qui

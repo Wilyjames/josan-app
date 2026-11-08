@@ -1,0 +1,12 @@
+{
+  "quand": "2026-10-22T21:03:00.948Z",
+  "build_servi": "index-Bm9QYjqY.js",
+  "ligne_trouvee": true,
+  "texte_avant_retrait": "✓ bestätigt Andrei Popescu · Di 06:00-18:00 · VT2609-B02 Mannheim „SIM5 S1-bureau : mesure S034, reprise reversible“ — validiert · p-rolle-chefin@josan-test.invalid · 22.10., 22:59 ↩ Rückgängig",
+  "bouton_visible": true,
+  "boite_motif_ouverte": true,
+  "compteur_apres": "🧭\nKOMPASS\n🕒\nSchicht nicht bestätigt\n14",
+  "andrei_ligne_apres": "Andrei Popescu\n1 offen\n📤 Plan noch nicht gesendet\nStufe 1\n⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN\n⚠ kein Telefon\n💬 Rückmeldung erfassen",
+  "entschieden_header_apres": "ENTSCHIEDEN (1)",
+  "verdict": "A VERIFIER MANUELLEMENT : voir andrei_ligne_apres et la capture ci-dessus."
+}

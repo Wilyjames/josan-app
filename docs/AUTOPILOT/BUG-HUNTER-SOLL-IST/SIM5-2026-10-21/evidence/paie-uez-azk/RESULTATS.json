@@ -1,0 +1,498 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-23T02:52:06.101Z",
+  "instance": "ORDRE PAIE n°2 (ÜZ) -- preuve a l'ecran avant correction, ABW-LOHN-UEZ-01 si FAILED",
+  "build_servi": "index-6_SYAMZ3.js",
+  "clause143_buero_elena": {
+    "ok": true,
+    "vertrag_affiche": "— kein Vertrag —",
+    "grundlohn_std_value": "20",
+    "grundlohn_std_placeholder": "—"
+  },
+  "navigation": {
+    "ok": true,
+    "grund": "écran /lohnauto"
+  },
+  "sujets_scannes": [
+    {
+      "nom": "Alice Muster",
+      "lignes_lues": 1,
+      "ligne_plus_de_8h": null
+    },
+    {
+      "nom": "Benoit Muster",
+      "lignes_lues": 1,
+      "ligne_plus_de_8h": null
+    },
+    {
+      "nom": "Cem Muster",
+      "lignes_lues": 1,
+      "ligne_plus_de_8h": null
+    },
+    {
+      "nom": "Daria Muster",
+      "lignes_lues": 1,
+      "ligne_plus_de_8h": null
+    },
+    {
+      "nom": "Elena Beispiel",
+      "lignes_lues": 1,
+      "ligne_plus_de_8h": null
+    }
+  ],
+  "jour_plus_de_8h_trouve": null,
+  "a17_paie_centime": {
+    "Alice Muster": {
+      "mitarbeiter_id": "M01",
+      "contexte_affiche": [
+        "Alice Muster▾",
+        "Oktober 2026▾"
+      ],
+      "lohnkosten_gesamt_ecran": "0,00 €",
+      "lohnkosten_gesamt_ecran_cents": 0,
+      "soll_recalcule_cents_BASE_octobre": 17600,
+      "ecart_cents": -17600,
+      "verdict": "ECART_UN_CENTIME_OU_PLUS",
+      "lignes_journalieres_completes": [
+        {
+          "tag": null,
+          "datum": null,
+          "als": null,
+          "von": null,
+          "bis": null,
+          "pause": null,
+          "std": null,
+          "uez": null,
+          "nz": null,
+          "sz": null,
+          "fz": null,
+          "baustelle": null,
+          "vma": null
+        }
+      ],
+      "somme_heures_mois_lues_a_l_ecran": 0,
+      "hint_n138_kein_stundensatz_present": false,
+      "diagnostic_donnee_vs_calcul": "DONNEE_ABSENTE -- aucune ligne journaliere visible ne porte d'heures (somme 0 h sur 1 ligne(s) lue(s)) : aucune Schicht/heure qui coute, le zero est juste (mais a confirmer : voir si d'autres jours d'octobre existent hors de ce qui est actuellement affiche).",
+      "novembre": {
+        "ok": true,
+        "contexte_affiche": [
+          "Alice Muster▾",
+          "November 2026▾"
+        ],
+        "lohnkosten_gesamt_ecran": "0,00 €",
+        "lohnkosten_gesamt_ecran_cents": 0,
+        "soll_recalcule_cents_BASE_novembre_MONTH_GROSS": 17600,
+        "ecart_cents": -17600,
+        "verdict": "ECART_UN_CENTIME_OU_PLUS"
+      }
+    },
+    "Benoit Muster": {
+      "mitarbeiter_id": "M02",
+      "contexte_affiche": [
+        "Benoit Muster▾",
+        "Oktober 2026▾"
+      ],
+      "lohnkosten_gesamt_ecran": "0,00 €",
+      "lohnkosten_gesamt_ecran_cents": 0,
+      "soll_recalcule_cents_BASE_octobre": 15200,
+      "ecart_cents": -15200,
+      "verdict": "ECART_UN_CENTIME_OU_PLUS",
+      "lignes_journalieres_completes": [
+        {
+          "tag": null,
+          "datum": null,
+          "als": null,
+          "von": null,
+          "bis": null,
+          "pause": null,
+          "std": null,
+          "uez": null,
+          "nz": null,
+          "sz": null,
+          "fz": null,
+          "baustelle": null,
+          "vma": null
+        }
+      ],
+      "somme_heures_mois_lues_a_l_ecran": 0,
+      "hint_n138_kein_stundensatz_present": false,
+      "diagnostic_donnee_vs_calcul": "DONNEE_ABSENTE -- aucune ligne journaliere visible ne porte d'heures (somme 0 h sur 1 ligne(s) lue(s)) : aucune Schicht/heure qui coute, le zero est juste (mais a confirmer : voir si d'autres jours d'octobre existent hors de ce qui est actuellement affiche).",
+      "novembre": {
+        "ok": true,
+        "contexte_affiche": [
+          "Benoit Muster▾",
+          "November 2026▾"
+        ],
+        "lohnkosten_gesamt_ecran": "0,00 €",
+        "lohnkosten_gesamt_ecran_cents": 0,
+        "soll_recalcule_cents_BASE_novembre_MONTH_GROSS": 15200,
+        "ecart_cents": -15200,
+        "verdict": "ECART_UN_CENTIME_OU_PLUS"
+      }
+    },
+    "Cem Muster": {
+      "mitarbeiter_id": "M03",
+      "contexte_affiche": [
+        "Cem Muster▾",
+        "Oktober 2026▾"
+      ],
+      "lohnkosten_gesamt_ecran": "0,00 €",
+      "lohnkosten_gesamt_ecran_cents": 0,
+      "soll_recalcule_cents_BASE_octobre": 16800,
+      "ecart_cents": -16800,
+      "verdict": "ECART_UN_CENTIME_OU_PLUS",
+      "lignes_journalieres_completes": [
+        {
+          "tag": null,
+          "datum": null,
+          "als": null,
+          "von": null,
+          "bis": null,
+          "pause": null,
+          "std": null,
+          "uez": null,
+          "nz": null,
+          "sz": null,
+          "fz": null,
+          "baustelle": null,
+          "vma": null
+        }
+      ],
+      "somme_heures_mois_lues_a_l_ecran": 0,
+      "hint_n138_kein_stundensatz_present": false,
+      "diagnostic_donnee_vs_calcul": "DONNEE_ABSENTE -- aucune ligne journaliere visible ne porte d'heures (somme 0 h sur 1 ligne(s) lue(s)) : aucune Schicht/heure qui coute, le zero est juste (mais a confirmer : voir si d'autres jours d'octobre existent hors de ce qui est actuellement affiche).",
+      "novembre": {
+        "ok": true,
+        "contexte_affiche": [
+          "Cem Muster▾",
+          "November 2026▾"
+        ],
+        "lohnkosten_gesamt_ecran": "152,00 €",
+        "lohnkosten_gesamt_ecran_cents": 15200,
+        "soll_recalcule_cents_BASE_novembre_MONTH_GROSS": 24400,
+        "ecart_cents": -9200,
+        "verdict": "ECART_UN_CENTIME_OU_PLUS"
+      }
+    },
+    "Daria Muster": {
+      "mitarbeiter_id": "M04",
+      "contexte_affiche": [
+        "Daria Muster▾",
+        "Oktober 2026▾"
+      ],
+      "lohnkosten_gesamt_ecran": "0,00 €",
+      "lohnkosten_gesamt_ecran_cents": 0,
+      "soll_recalcule_cents_BASE_octobre": 14400,
+      "ecart_cents": -14400,
+      "verdict": "ECART_UN_CENTIME_OU_PLUS",
+      "lignes_journalieres_completes": [
+        {
+          "tag": null,
+          "datum": null,
+          "als": null,
+          "von": null,
+          "bis": null,
+          "pause": null,
+          "std": null,
+          "uez": null,
+          "nz": null,
+          "sz": null,
+          "fz": null,
+          "baustelle": null,
+          "vma": null
+        }
+      ],
+      "somme_heures_mois_lues_a_l_ecran": 0,
+      "hint_n138_kein_stundensatz_present": false,
+      "diagnostic_donnee_vs_calcul": "DONNEE_ABSENTE -- aucune ligne journaliere visible ne porte d'heures (somme 0 h sur 1 ligne(s) lue(s)) : aucune Schicht/heure qui coute, le zero est juste (mais a confirmer : voir si d'autres jours d'octobre existent hors de ce qui est actuellement affiche).",
+      "novembre": {
+        "ok": true,
+        "contexte_affiche": [
+          "Daria Muster▾",
+          "November 2026▾"
+        ],
+        "lohnkosten_gesamt_ecran": "0,00 €",
+        "lohnkosten_gesamt_ecran_cents": 0,
+        "soll_recalcule_cents_BASE_novembre_MONTH_GROSS": 14400,
+        "ecart_cents": -14400,
+        "verdict": "ECART_UN_CENTIME_OU_PLUS"
+      }
+    },
+    "Elena Beispiel": {
+      "mitarbeiter_id": "M05",
+      "contexte_affiche": [
+        "Elena Beispiel▾",
+        "Oktober 2026▾"
+      ],
+      "lohnkosten_gesamt_ecran": "0,00 €",
+      "lohnkosten_gesamt_ecran_cents": 0,
+      "soll_recalcule_cents_BASE_octobre": 18400,
+      "ecart_cents": -18400,
+      "verdict": "ECART_UN_CENTIME_OU_PLUS",
+      "lignes_journalieres_completes": [
+        {
+          "tag": null,
+          "datum": null,
+          "als": null,
+          "von": null,
+          "bis": null,
+          "pause": null,
+          "std": null,
+          "uez": null,
+          "nz": null,
+          "sz": null,
+          "fz": null,
+          "baustelle": null,
+          "vma": null
+        }
+      ],
+      "somme_heures_mois_lues_a_l_ecran": 0,
+      "hint_n138_kein_stundensatz_present": false,
+      "diagnostic_donnee_vs_calcul": "DONNEE_ABSENTE -- aucune ligne journaliere visible ne porte d'heures (somme 0 h sur 1 ligne(s) lue(s)) : aucune Schicht/heure qui coute, le zero est juste (mais a confirmer : voir si d'autres jours d'octobre existent hors de ce qui est actuellement affiche).",
+      "novembre": {
+        "ok": true,
+        "contexte_affiche": [
+          "Elena Beispiel▾",
+          "November 2026▾"
+        ],
+        "lohnkosten_gesamt_ecran": "0,00 €",
+        "lohnkosten_gesamt_ecran_cents": 0,
+        "soll_recalcule_cents_BASE_novembre_MONTH_GROSS": 26400,
+        "ecart_cents": -26400,
+        "verdict": "ECART_UN_CENTIME_OU_PLUS"
+      }
+    }
+  },
+  "verification_secondaire_zuschlag_stundenloehne": {
+    "mentions_texte": []
+  },
+  "verdict": "AUCUNE_INSTANCE_TROUVEE",
+  "verdict_detail": "Aucun des 5/5 sujets lus avec succes ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis (sujets non lus cette passe : 0). Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si Wilfrid veut cette preuve.",
+  "note_jours_sans_baustelle_lot_a": {
+    "rappel": "Lot A a mesure que les journees payees SANS chantier (absences, plancher 8h, Buero) ne remontent pas chez le statistiker -- gap connu, PAS un ecart A17 centime si rencontre ici.",
+    "sujets_avec_au_moins_un_jour_sans_baustelle": []
+  },
+  "a17_verdict": "ECART_ABW-LOHN-A17-CENTIME-01",
+  "a17_detail": "ECART POSE (ABW-LOHN-A17-CENTIME-01) : M01 affiche 0,00 € (0 c) contre un recalcul independant de 17600 c -- ecart de -17600 centime(s) ; M02 affiche 0,00 € (0 c) contre un recalcul independant de 15200 c -- ecart de -15200 centime(s) ; M03 affiche 0,00 € (0 c) contre un recalcul independant de 16800 c -- ecart de -16800 centime(s) ; M04 affiche 0,00 € (0 c) contre un recalcul independant de 14400 c -- ecart de -14400 centime(s) ; M05 affiche 0,00 € (0 c) contre un recalcul independant de 18400 c -- ecart de -18400 centime(s)",
+  "a17_diagnostic_synthese": "DONNEE_ABSENTE pour 5/5 sujet(s) -- aucune ligne journaliere visible ne porte d'heures : le zero affiche est coherent avec l'absence de donnee, PAS un ecart de calcul pose sur cette seule base.",
+  "a17_novembre_synthese": "ECART -- 5/5 sujet(s) comparable(s) sur novembre ne concordent PAS au centime avec MONTH-GROSS : 0,00 € vs 17600 c, ecart -17600 ; 0,00 € vs 15200 c, ecart -15200 ; 152,00 € vs 24400 c, ecart -9200 ; 0,00 € vs 14400 c, ecart -14400 ; 0,00 € vs 26400 c, ecart -26400.",
+  "refus_lu": null,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-23T02:52:09.862Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:09.881Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.179Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.204Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.204Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.260Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.263Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.270Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.271Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.291Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:10.291Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:13.462Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:13.896Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:13.902Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:14.003Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:14.164Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:14.164Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:14.164Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:14.164Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:14.164Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:15.011Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:15.480Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:15.556Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:16.229Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:16.267Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:16.391Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:16.743Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:18.539Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:20.301Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:20.504Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:20.517Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:20.720Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:20.883Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:21.321Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:21.599Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:52:21.818Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

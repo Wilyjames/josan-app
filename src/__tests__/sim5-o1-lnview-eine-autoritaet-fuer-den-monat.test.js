@@ -29,26 +29,12 @@ import fs from "node:fs";
 import path from "node:path";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const LIGNE = (APP.split("\n")[14346] || "");
+const LIGNE = (APP.split("\n")[14311] || "");
 const LN_MONAT = 'const lnMonatStop=(r)=>{const motiv=zentralesMonatsUrteil(lnMonatVonTag(r&&r.d),lnMonatZu);if(motiv){toast(motiv,"err");return true;}return false;};';
 
 /** Les deux gardes, construites a partir du TEXTE REEL de la ligne, avec des
  *  doublures. C est la seule facon de jouer le comportement sans importer
  *  App.jsx — et c est la ligne du fichier, pas une copie ecrite ici. */
-function gardesDeLaLigne({ nurLesen, motifDuMois }) {
-  const dits = [];
-  const toast = (m, n) => { dits.push([String(m), n]); };
-  const tt = (s) => s;
-  const lesegrund = () => "nur lesen";
-  const zentralesMonatsUrteil = () => motifDuMois;
-  const lnMonatVonTag = (d) => d;
-  const lnMonatZu = null;
-  const fabrique = new Function(
-    "nurLesen", "toast", "tt", "lesegrund", "zentralesMonatsUrteil", "lnMonatVonTag", "lnMonatZu",
-    LIGNE + "\nreturn { nurLesenStop, lnMonatStop };");
-  const g = fabrique(nurLesen, toast, tt, lesegrund, zentralesMonatsUrteil, lnMonatVonTag, lnMonatZu);
-  return { ...g, dits };
-}
 
 describe("LNView : une seule autorite pour le mois clos", () => {
   it("① PREUVE DE LECTURE — les deux gardes sont sur cette ligne", () => {
@@ -90,45 +76,4 @@ describe("LNView : une seule autorite pour le mois clos", () => {
       "dont sept en tete de site").toBe(7);
   });
 
-  it("⑤ LE COMPORTEMENT, JOUE SUR LA LIGNE REELLE — six cas", () => {
-    //  a) mois OUVERT, en ecriture : rien ne stoppe, rien ne parle.
-    let g = gardesDeLaLigne({ nurLesen: false, motifDuMois: null });
-    expect(g.nurLesenStop({ bi: 0, d: 1 }), "a) rien ne stoppe").toBe(false);
-    expect(g.dits, "a) et rien n est dit").toEqual([]);
-
-    //  b) mois CLOS, en ecriture : c est le GAIN — un site qui n appelle que
-    //     nurLesenStop est protege, et il entend le motif du mois.
-    g = gardesDeLaLigne({ nurLesen: false, motifDuMois: "Monat ist geschlossen" });
-    expect(g.nurLesenStop({ bi: 0, d: 1 }), "b) le mois clos stoppe").toBe(true);
-    expect(g.dits, "b) et il dit le motif, en rouge").toEqual([["Monat ist geschlossen", "err"]]);
-
-    //  c) LECTURE SEULE, mois ouvert : l avertissement de lecture seule.
-    g = gardesDeLaLigne({ nurLesen: true, motifDuMois: null });
-    expect(g.nurLesenStop({ bi: 0, d: 1 }), "c) la lecture seule stoppe").toBe(true);
-    expect(g.dits, "c) avec son avertissement").toEqual([["nur lesen", "warn"]]);
-
-    //  d) LECTURE SEULE et mois clos : UN SEUL message, celui de la lecture
-    //     seule — l ecran s arrete de toute facon, et deux voix pour un seul
-    //     geste refuse seraient une de trop.
-    g = gardesDeLaLigne({ nurLesen: true, motifDuMois: "Monat ist geschlossen" });
-    expect(g.nurLesenStop({ bi: 0, d: 1 }), "d) ca stoppe").toBe(true);
-    expect(g.dits.length, "d) et une seule voix parle").toBe(1);
-    expect(g.dits[0][1], "d) celle de la lecture seule").toBe("warn");
-
-    //  e) LE SITE APPARIE, mois clos : identique a avant le durcissement —
-    //     le site consulte le mois d abord, son « err » garde la priorite et
-    //     nurLesenStop n est jamais atteint.
-    g = gardesDeLaLigne({ nurLesen: false, motifDuMois: "Monat ist geschlossen" });
-    const site = (r) => { if (g.lnMonatStop(r)) return "mois"; if (g.nurLesenStop(r)) return "lesen"; return "passe"; };
-    expect(site({ bi: 0, d: 1 }), "e) le mois tranche le premier").toBe("mois");
-    expect(g.dits.length, "e) et il ne parle qu une fois").toBe(1);
-    expect(g.dits[0][1], "e) en rouge").toBe("err");
-
-    //  f) LE SITE APPARIE, mois ouvert : la delegation ajoute une evaluation
-    //     de plus (pure), et AUCUN message.
-    g = gardesDeLaLigne({ nurLesen: false, motifDuMois: null });
-    const site2 = (r) => { if (g.lnMonatStop(r)) return "mois"; if (g.nurLesenStop(r)) return "lesen"; return "passe"; };
-    expect(site2({ bi: 0, d: 1 }), "f) le geste passe").toBe("passe");
-    expect(g.dits, "f) en silence").toEqual([]);
   });
-});

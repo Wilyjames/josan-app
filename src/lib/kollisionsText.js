@@ -102,7 +102,7 @@ const FESTE_SCHLUESSEL = {
 /** Le nom lisible de ce qu'une entrée de la file contient. Rendu : `{text, roh}`
  *  — `text` se montre, `roh` reste disponible pour l'infobulle : on n'efface
  *  jamais la clef, on cesse seulement d'en faire la seule chose lisible. */
-export function schluesselText(key) {
+/** K3-FIX-BEISEITE · 29.10.2026 — « Kopieren » d une saisie mise de côté : un blob (app:stammdaten) pèse des centaines de Ko — le presse-papiers le prend mal et un message ne le porte pas. Par entrée, KOPIER_GRENZE caractères au plus ; la coupe se DIT, avec les deux nombres ; l entrée entière reste au Papierkorb de l appareil. */ export const KOPIER_GRENZE = 20000; export function kopierText(eintraege, grenze = KOPIER_GRENZE) { return (eintraege || []).map((x) => { const j = typeof (x && x.json) === "string" ? x.json : ""; const kurz = j.length > grenze ? `${j.slice(0, grenze)}\n… ${tt("gekürzt")}: ${grenze} / ${j.length} ${tt("Zeichen — der vollständige Eintrag liegt im Papierkorb dieses Geräts.")}` : j; return `${schluesselText(x && x.key).text}\n${kurz}`; }).join("\n\n"); } export function schluesselText(key) {
   const roh = String(key == null ? "" : key).trim();
   if (!roh) return { text: tt("Unbekannte Eingabe"), roh: "" };
   if (Object.prototype.hasOwnProperty.call(FESTE_SCHLUESSEL, roh)) {
@@ -123,7 +123,7 @@ export function schluesselText(key) {
 //  « bestaetigt ») : ce module n'en invente aucune et n'en oublie aucune.
 // ------------------------------------------------------------
 const GRUND_SATZ = {
-  kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK.",
+  kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wird automatisch zusammengeführt und gesendet.",
   verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
   sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
   bestaetigt: "Von dir freigegeben — sie geht beim nächsten Versand raus.",
@@ -184,7 +184,7 @@ export function neuZurueckgehalten(eintraege, keys, vorher) {
   // 14.10.2026 : une session morte ne RETIENT plus (la saisie repart seule),
   // mais ce geste-ci n'est PAS parti — l'écran ne doit pas dire « gespeichert ».
   // Elle compte donc ici, avec sa cause, comme une collision ou un refus.
-  return (eintraege || []).find((e) => e && (e.wartetAufBestaetigung || e.grund === "sitzung") && wichtig.has(e.key)
+  return (eintraege || []).find((e) => e && (e.wartetAufBestaetigung || e.grund === "sitzung" || e.grund === "verweigert") && wichtig.has(e.key)
     && !(Object.prototype.hasOwnProperty.call(alt, e.key) && alt[e.key] === e.ts)) || null;
 }
 
@@ -205,10 +205,17 @@ export function zeitText(ts) {
 // ------------------------------------------------------------
 /** Rendu : `{was, warum, wann, roh}` — quatre morceaux, pour que chaque écran
  *  les dispose à sa façon sans réécrire la règle. */
+const KONTO_URSACHE = {
+  konto_unbekannt: "Ohne angemeldetes Konto gespeichert — bitte prüfen",
+  konto_rueckkehr: "Gespeichert, als ein anderes Konto angemeldet war — bitte prüfen",
+  teil_umfang: "Nur ein Teil war sichtbar — bitte prüfen",
+};
 export function haltZeile(eintrag) {
   const e = eintrag || {};
   const s = schluesselText(e.key);
-  return { was: s.text, roh: s.roh, warum: haltGrundSatz(e.grund), wann: zeitText(e.ts) };
+  const zuGross = haltGesten(e).zuGross;   // H2-bis tour 6 : le motif d'une entrée garée spur_zu_gross (les autres ne changent pas)
+  const konto = e.geparkt && KONTO_URSACHE[e.geparkt.ursache];   // H2-ter : la cause d'une entrée garée pour son compte ou sa portée (phrases accordées par le coordinateur, RAPPORTS/H2-TER/PHRASES.md)
+  return { was: s.text, roh: s.roh, warum: zuGross ? tt("zu groß, um die Kollegen-Version zu sichern") : konto ? tt(konto) : haltGrundSatz(e.grund), wann: zeitText(e.ts), zuGross };
 }
 
 // ------------------------------------------------------------
@@ -340,4 +347,17 @@ export function zeilenText(ziel) {
   const tab = Object.prototype.hasOwnProperty.call(FESTE_TABELLEN, tabelle)
     ? tt(FESTE_TABELLEN[tabelle]) : "";
   return { text: tab ? `${tab} ${wer}` : wer, roh };
+}
+
+// ------------------------------------------------------------
+//  ⑥ LES GESTES D'UNE ENTRÉE RETENUE — H2-bis tour 5 (06.11.2026, décision du coordinateur).
+//  Une entrée garée se décide UNE PAR UNE (« Prüfen & senden » sur sa ligne). Une entrée garée
+//  `spur_zu_gross` n'a PAS d'envoi : les valeurs du collègue n'ont aucun lieu sûr au-delà de 64 Kio.
+//  Elle offre « Meine Version als Datei sichern » (puis le Papierkorb) et « Version des Kollegen
+//  behalten » (le Papierkorb). Pur ; banc : src/__tests__/h2bis/h2bis-tour5.test.js
+// ------------------------------------------------------------
+export function haltGesten(eintrag) {
+  const e = eintrag || {};
+  const zuGross = !!(e.wartetAufBestaetigung && e.geparkt && e.geparkt.ursache === "spur_zu_gross");
+  return { senden: !!e.wartetAufBestaetigung && !zuGross, datei: zuGross, verwerfen: true, zuGross };
 }

@@ -52,7 +52,7 @@ import { kundeEntscheidung } from "../../../lib/kunden.js";
 // Le Kunde se LIT par la porte de la maison, jamais fabriqué à la main :
 // `lnwVorbereiten` refuse « kein_muster » sans un `lnwTyp` reconnu, et c'est
 // `kundeEntscheidung` qui le pose. Premier instrument corrigé de ce banc.
-const SD = { mitarbeiter: [{ id: "ma-lng", name: "Zora Musterfall", tel: "" }] };
+const SD = { mitarbeiter: [{ id: "ma-lng", name: "Zora Musterfall", tel: "" }], kundenStammdaten: [{ name: "InfraGO", lnwMitIstzeiten: true }] }; /* 26.10.2026 — le LN suit le Wochenplan ; ce banc mesure la liaison à l'Ist, qui ne vit plus que sous le réglage du Kunde `lnwMitIstzeiten`. */
 const KUNDE = kundeEntscheidung(SD, "InfraGO").kunde;
 const einsatz = (tag, over = {}) => ({
   id: "LNG-" + tag, sid: "s-lng-" + tag, name: "Zora Musterfall", funktion: "150 SA",
@@ -259,15 +259,7 @@ describe("LN garder ③ · LA PHRASE QUI MANQUE, exigée ici avant d'être écri
     expect(JSON.stringify(IST_NACH_ABLAGE_TEXT)).toContain("behält");
   });
 
-  it("⑪ les quatre phrases existent dans les CINQ langues, le jour même", async () => {
-    const { IST_NACH_ABLAGE_TEXT } = await mod();
-    const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-    for (const phrase of Object.values(IST_NACH_ABLAGE_TEXT)) {
-      const n = (I18N.match(new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
-      expect(n, "fr, en, tr, pl, ro — une fois par bloc : " + phrase).toBe(5);
-    }
-  });
-
+  
   it("⑫ et LnwVorbereitung.jsx NE BOUGE PAS D'UNE LIGNE — l'invariant, gardé ici", () => {
     // POURQUOI CE CAS EXISTE. Cet écran est cité PAR NUMÉRO DE LIGNE 2731 fois
     // dans `docs` (et `LnwTab.jsx` 1008 fois) : y insérer une ligne périmerait

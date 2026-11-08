@@ -51,13 +51,13 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "0 offen"
     },
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen",
+     "anker": "bestaetigungen",
      "zustand": "M16 a confirmé elle-même, aucune procuration"
     }
    ],
@@ -1257,7 +1257,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "14 500 €"
     },
     {
@@ -1686,8 +1686,9 @@
    "tor": "lohnRepository.nachweisErzeugt",
    "torOrt": "src/modules/lohn/repository.js:915",
    "eingabe": {
-    "mitarbeiter": "Stefan Huber (M14)",
     "monat": "2026-11",
+    "mitarbeiterId": "m14",
+    "name": "Stefan Huber",
     "bereich": "baustelle",
     "datei": "Stundenzettel-2026-11-M14-Baustelle.pdf"
    },
@@ -1711,22 +1712,16 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma:stunden",
-     "anker": "mitarbeiter-stunden",
-     "zustand": "cloche Stundenzettel 2026-11",
-     "konto": "p-vt2609-m14"
-    },
-    {
-     "profil": "lohn",
-     "schirm": "lohnmonat",
-     "anker": "lohn-nachweis-pdf",
-     "zustand": "document remis"
+     "konto": "p-vt2609-m14",
+     "schirm": "lage",
+     "anker": "schale-glocke",
+     "wert": "nachweis_erzeugt"
     },
     {
      "profil": "master",
      "schirm": "verlauf",
-     "anker": "verlauf.liste",
-     "zustand": "nachweis_erzeugt 2026-11 M14"
+     "anker": "verlauf-zeile",
+     "wert": "nachweis_erzeugt"
     }
    ],
    "kontrollen": [
@@ -1813,7 +1808,7 @@
     {
      "profil": "master",
      "schirm": "monat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "zustand": "Oktober nie geschlossen, November geschlossen"
     },
     {
@@ -1848,7 +1843,7 @@
     "schirm": "lohnmonat",
     "schritte": [
      {
-      "klick": "master-mois-reouvrir",
+      "klick": "lohn-abschluss-oeffnen",
       "nav": true
      },
      {
@@ -1856,12 +1851,12 @@
      }
     ],
     "ankerVorschlag": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "inventaire BE|master|master-mois-reouvrir « Lohn-Monat › Monat wieder öffnen » ; MonatsAbschluss.jsx (l ecran, appel a :229) ne porte aucune ancre, le nom reste a resoudre",
     "familie": "monat-oeffnen",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -2277,7 +2272,7 @@
     {
      "profil": "master",
      "schirm": "monat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "zustand": "Oktober geschlossen"
     },
     {
@@ -2394,7 +2389,8 @@
    ],
    "nach": [
     "2026-12-16|verwaltung|akte-m16|M16#woche3",
-    "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3"
+    "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3",
+    "2026-12-10|teamleiter|onboarding-aufgabe|M16-ankunft#woche3"
    ],
    "liens": [
     "koordination › verwaltung"
@@ -3461,7 +3457,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "14 500 €"
     },
     {

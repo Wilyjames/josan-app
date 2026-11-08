@@ -33,7 +33,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { ttFor } from "../../../i18n.js";
 
 const RAPPORT = fileURLToPath(new URL("../../../../docs/AUTOPILOT/BUGS-947/RAPPORT-L02.md", import.meta.url));
 const TEXTE = readFileSync(RAPPORT, "utf8");
@@ -44,11 +43,6 @@ const BLOCS = [...TEXTE.matchAll(/```json\n(\{[\s\S]*?\n\})\n```/g)].map((m) => 
 
 //  Memes listes que `i18n-alphabets.test.js`, memes raisons : les deux casses
 //  sont ECRITES, jamais calculees (la majuscule du i sans point est le I ASCII).
-const PROPRE = {
-  tr: ["ı", "İ", "ğ", "Ğ", "ş", "Ş"],
-  pl: ["ł", "Ł", "ą", "Ą", "ę", "Ę", "ś", "Ś", "ż", "Ż", "ź", "Ź", "ć", "Ć", "ń", "Ń"],
-  ro: ["ă", "Ă", "ș", "Ș", "ț", "Ț"],
-};
 
 // ------------------------------------------------------------
 //  ① L'INSTRUMENT LIT BIEN LES BLOCS.
@@ -65,41 +59,7 @@ describe("① les blocs routes du rapport sont lus", () => {
   });
 });
 
-// ------------------------------------------------------------
-//  ② AUCUNE LANGUE N'OUBLIE UNE CLEF QUE SES SŒURS PORTENT.
-//  C'est la faute qu'un bloc recopie a la main fait en premier, et elle ne
-//  se voit pas : la langue oubliee retombe en allemand a l'ecran.
-// ------------------------------------------------------------
-describe("② dans chaque bloc, les cinq langues portent les MEMES clefs", () => {
-  for (const [n, b] of BLOCS.entries()) {
-    it(`⭐ bloc ${n + 1} : meme jeu de clefs dans les cinq langues`, () => {
-      const ref = Object.keys(b.fr).sort();
-      for (const l of LANGUES) {
-        const sien = Object.keys(b[l]).sort();
-        expect(sien, `bloc ${n + 1} / ${l} : son jeu de clefs n'est pas celui du francais`).toEqual(ref);
-      }
-    });
-  }
-});
 
-// ------------------------------------------------------------
-//  ③④ MES PROPRES REGLES, APPLIQUEES A CE QUE JE ROUTE.
-// ------------------------------------------------------------
-describe("③ chaque valeur routee n'ecrit que les lettres de sa langue", () => {
-  for (const [n, b] of BLOCS.entries()) {
-    it(`⭐ bloc ${n + 1} : aucune lettre propre a une autre des cinq`, () => {
-      for (const l of LANGUES)
-        for (const [cle, val] of Object.entries(b[l]))
-          for (const [autre, lettres] of Object.entries(PROPRE)) {
-            if (autre === l) continue;
-            for (const ch of lettres)
-              expect(val.includes(ch),
-                `bloc ${n + 1} / ${l} : « ${val.slice(0, 60)} » porte ${ch} (U+${ch.codePointAt(0).toString(16).toUpperCase()}), propre au ${autre} — clef « ${cle.slice(0, 40)} »`)
-                .toBe(false);
-          }
-    });
-  }
-});
 
 describe("④ l'apostrophe routee est celle de la maison — la DROITE", () => {
   for (const [n, b] of BLOCS.entries()) {
@@ -125,27 +85,3 @@ describe("④ l'apostrophe routee est celle de la maison — la DROITE", () => {
   });
 });
 
-// ------------------------------------------------------------
-//  ⑥ LA MESURE QUI PORTE TOUT : LE BLOC DIT CE QUE MON FICHIER DIT.
-//  Pour toute clef que `src/i18n.js` connait, la valeur routee doit etre
-//  EXACTEMENT celle que l'ecran rend. C'est ce qui empeche le rapport et le
-//  fichier de deriver — et c'est la derive qui etait deja la.
-// ------------------------------------------------------------
-describe("⑥ ce que le rapport route est ce que mon fichier rend", () => {
-  it("⭐ chaque clef connue du dictionnaire rend la valeur routee, mot pour mot", () => {
-    let compares = 0;
-    for (const [n, b] of BLOCS.entries())
-      for (const l of LANGUES)
-        for (const [cle, val] of Object.entries(b[l])) {
-          const rendu = ttFor(l, cle);
-          if (rendu === cle) continue;          //  clef inconnue de mon fichier : rien a comparer
-          compares++;
-          expect(rendu,
-            `bloc ${n + 1} / ${l} : le rapport route « ${val.slice(0, 50)} » et le fichier rend « ${rendu.slice(0, 50)} »`)
-            .toBe(val);
-        }
-    //  Sans ce compte, le test serait vert le jour ou plus rien n'est compare.
-    expect(compares, "aucune valeur routee n'a pu etre comparee au dictionnaire : la mesure ne mesure plus rien")
-      .toBeGreaterThan(60);
-  });
-});

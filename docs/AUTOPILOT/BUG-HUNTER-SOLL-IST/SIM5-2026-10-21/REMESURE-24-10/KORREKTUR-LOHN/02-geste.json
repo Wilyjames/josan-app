@@ -1,0 +1,178 @@
+{
+ "schema": "sim5-korrektur-lohn-geste-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-24T18:17:32.244Z",
+ "ordre": "correction de la DONNÉE d'exercice par l'écran /loehne, geste métier du profil Lohn ; aucun SQL, aucune écriture directe au magasin, aucune bascule globale",
+ "soll_source": "paket/03-FIXTURE-5-MA.json#payment_parameters.function_bonus_sources",
+ "soll": {
+  "catalogue_global": {
+   "100 SI": 1,
+   "150 SA": 2
+  },
+  "par_sujet": {
+   "Alice Muster": {
+    "grundlohn": 20,
+    "fonction": "150 SA",
+    "zusatz": 2,
+    "zusatz_source": "global",
+    "total": 22,
+    "art": "zusammengesetzt"
+   },
+   "Benoit Muster": {
+    "grundlohn": 18,
+    "fonction": "100 SI",
+    "zusatz": 1,
+    "zusatz_source": "global",
+    "total": 19,
+    "art": "zusammengesetzt"
+   },
+   "Cem Muster": {
+    "grundlohn": 19,
+    "fonction": "150 SA",
+    "zusatz": 2,
+    "zusatz_source": "global",
+    "total": 21,
+    "art": "zusammengesetzt"
+   },
+   "Daria Muster": {
+    "grundlohn": 17,
+    "fonction": "100 SI",
+    "zusatz": 1,
+    "zusatz_source": "global",
+    "total": 18,
+    "art": "zusammengesetzt"
+   },
+   "Elena Beispiel": {
+    "grundlohn": 20,
+    "fonction": "150 SA",
+    "zusatz": 3,
+    "zusatz_source": "eigen",
+    "total": 23,
+    "art": "zusammengesetzt"
+   }
+  }
+ },
+ "champs_touches": 3,
+ "pas": [
+  {
+   "id": "GESTE-1-CATALOGUE-100SI",
+   "intitule": "catalogue FUNKTIONSZUSATZ, colonne « 100 SI » : 0 → 1 (SOLL de la fixture : global 100 SI +1 EUR)",
+   "ok": true,
+   "champ": {
+    "contexte": "FUNKTIONSZUSATZ (€/h) — Ausgangswert, 1re table .tbl.loehne",
+    "entete_colonne": "100 SI",
+    "sujet": null
+   },
+   "valeur_avant_geste": "0",
+   "title_avant_geste": null,
+   "valeur_saisie": "1",
+   "valeur_a_lecran_apres_saisie": "1",
+   "attente_ms": 18217,
+   "toasts_avant": [
+    "?Guten Abend 👋",
+    "Guten Abend 👋",
+    "👋"
+   ],
+   "toasts_apres": [],
+   "rechargement": {
+    "arrivee": {
+     "ok": true,
+     "grund": "maison posée"
+    },
+    "ecran_pose": true,
+    "depliage": null
+   },
+   "valeur_apres_rechargement": "1",
+   "title_apres_rechargement": null,
+   "relecture_grund": null,
+   "verdict": "PERSISTE — donnée d'exercice corrigée par l'écran",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   }
+  },
+  {
+   "id": "GESTE-2A-ELENA-TAUX-FIXE-RETIRE",
+   "intitule": "Elena Beispiel, cellule de taux FIXE « 150 SA » : 3 → vide (le +3 n'est pas un taux, c'est un Zusatz)",
+   "ok": true,
+   "champ": {
+    "contexte": "STUNDENLÖHNE — Elena Beispiel, cellule de TAUX FIXE de la fonction",
+    "entete_colonne": "150 SA",
+    "sujet": "Elena Beispiel"
+   },
+   "valeur_avant_geste": "3",
+   "title_avant_geste": "3 €/h · fest",
+   "valeur_saisie": "",
+   "valeur_a_lecran_apres_saisie": "",
+   "attente_ms": 18325,
+   "toasts_avant": [
+    "?Guten Abend 👋",
+    "Guten Abend 👋",
+    "👋"
+   ],
+   "toasts_apres": [],
+   "rechargement": {
+    "arrivee": {
+     "ok": true,
+     "grund": "maison posée"
+    },
+    "ecran_pose": true,
+    "depliage": null
+   },
+   "valeur_apres_rechargement": "",
+   "title_apres_rechargement": "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+   "relecture_grund": null,
+   "verdict": "PERSISTE — donnée d'exercice corrigée par l'écran",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   }
+  },
+  {
+   "id": "GESTE-2B-ELENA-ZUSATZ-INDIVIDUEL",
+   "intitule": "Elena Beispiel, ligne « ± Zusätze », colonne « 150 SA » : vide → 3 (SOLL : M05 surcharge individuelle +3 EUR)",
+   "ok": true,
+   "champ": {
+    "contexte": "STUNDENLÖHNE — Elena Beispiel, ligne « ± Zusätze dieses Mitarbeiters (€/h) »",
+    "entete_colonne": "150 SA",
+    "sujet": "Elena Beispiel"
+   },
+   "valeur_avant_geste": "",
+   "title_avant_geste": null,
+   "valeur_saisie": "3",
+   "valeur_a_lecran_apres_saisie": "3",
+   "attente_ms": 18794,
+   "toasts_avant": [],
+   "toasts_apres": [],
+   "rechargement": {
+    "arrivee": {
+     "ok": true,
+     "grund": "maison posée"
+    },
+    "ecran_pose": true,
+    "depliage": {
+     "ok": true,
+     "titre_bouton": "Funktions-Zusätze dieses Mitarbeiters einstellen",
+     "texte_bouton": "± Zusätze",
+     "depliee": true
+    }
+   },
+   "valeur_apres_rechargement": "3",
+   "title_apres_rechargement": null,
+   "relecture_grund": null,
+   "verdict": "PERSISTE — donnée d'exercice corrigée par l'écran",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   }
+  }
+ ],
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

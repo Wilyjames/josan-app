@@ -26,9 +26,12 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import { sql } from "../v10/balayage/sql-mondes.mjs";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { historischGesperrt } from "../lib/historisch.mjs";
+historischGesperrt("kw43-material-artikel");   // 06.11.2026 : fermé (écrivait state:eventlog en direct) — avant toute lecture
 
 const APP_STATE = "public.app_state";
 //  16.10.2026 : « planifie bien egalement le KW42 » — la semaine devient un
@@ -115,7 +118,7 @@ console.log(`  ${umbenannt.length} ligne(s) rattachée(s), ${gelassen.length} la
 if (!anwenden) { console.log("\nJEU À BLANC : rien n'est écrit. Relancer avec --anwenden."); process.exit(0); }
 
 const ts = new Date().toISOString().replace(/[:.]/g, "-");
-const sicherung = resolve(process.cwd(), `docs/AUTOPILOT/KW43-MATERIAL-SAUVEGARDE-${weltKurz}-${ts}.json`);
+const sicherung = sicherungZiel(`KW43-MATERIAL-SAUVEGARDE-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
 mkdirSync(dirname(sicherung), { recursive: true });
 writeFileSync(sicherung, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key: KEY, version: jetzt.version, value: jetzt.value }), "utf8");
 const relu = JSON.parse(readFileSync(sicherung, "utf8"));

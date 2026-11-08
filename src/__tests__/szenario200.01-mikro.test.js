@@ -59,7 +59,7 @@ describe("① l'infiniment petit — un geste, un champ, une valeur limite", () 
   });
 
   it("008 · un montant s'écrit à l'allemande, virgule décimale", () => {
-    expect(euro(1234.5)).toBe("1234.50 €".replace(".", ","));
+    expect(euro(1234.5)).toBe("1.234,50 €");   // AUD-D17-301 (04.11.2026) : virgule décimale ET point de milliers (de-DE)
     expect(euro(0)).toBe("0,00 €");
   });
 

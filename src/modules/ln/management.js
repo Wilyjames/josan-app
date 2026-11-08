@@ -22,12 +22,12 @@
 //  lecture (mapStatus) ; aucune écriture ne renomme un champ v1.
 //  Fonctions pures, testables sans React.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagNachweisbar, tagZaehltAlsBaustellentag } from "../../lib/tagMarken.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
@@ -118,7 +118,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
     }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagGeplant(D))) continue;
+      if (!(tagZaehltAlsBaustellentag(b, d) || (tagNachweisbar(b, d) && (lnRecMitInhalt(lnState[lnKey(week.tag, bi, d)]) || deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: lnKey(week.tag, bi, d) }) || abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)))))) continue;   // R35 W1-Rest : une personne posée, ou un LN/RE déjà là (plan, rec, Zeitraum, document)
       const team = eins.filter((e) => e.block === bi && e.tag === d);
       const sak = traegerVor(team);
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
@@ -128,7 +128,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // le Nachweis d une autre journee de cette box dont la periode englobe
       // ce jour fait foi — sinon les deux ecrans se contredisent, ce qui est
       // le defaut que la correction repare.
-      const eigenRec = lnState[key] || null;
+      const eigenRec = lnRecMitInhalt(lnState[key]);
       const deckung = eigenRec ? null
         : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key });
       const rec = eigenRec || (deckung && deckung.rec) || null;
@@ -419,11 +419,11 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     return rt >= boxTs;
   });
   if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || alleGecoched))
-    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || "" };
+    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
-  const eing = recs.find((r) => mapStatus(r) === "eingereicht");
+  const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
-  const abg = recs.find((r) => r.st === "abgelehnt");
+  const abg = neuesteZuerst(recs).find((r) => r.st === "abgelehnt");
   if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
   // 516 : la box dont CHAQUE jour qui compte a sa pièce dérivée l'a aussi.
   const tage = zaehlendTage.length ? zaehlendTage : aktiveTage;
@@ -449,7 +449,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const aktiveTage = [];
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (tagGeplant(D)) aktiveTage.push(d);
+      if (tagNachweisbar(b, d)) aktiveTage.push(d);
     }
     if (!aktiveTage.length) return;
     // 508/509 : dans le contexte LN/RE, « les jours qui comptent » = ceux qui
@@ -494,7 +494,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const tage = aktiveTage.map((d) => {
       const D = (b.days && b.days[d]) || {};
       const dK = lnKey(week.tag, bi, d);
-      const dEigen = lnState[dK] || null;
+      const dEigen = lnRecMitInhalt(lnState[dK]);
       const dDeck = dEigen ? null
         : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: dK });
       const rec = dEigen || (dDeck && dDeck.rec) || null;
@@ -563,7 +563,7 @@ export function wochenTage(week) {
   (week.blocks || []).forEach((b) => { if (!b) return;
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (tagGeplant(D)) set.add(d);
+      if (tagNachweisbar(b, d)) set.add(d);
     }
   });
   return [...set].sort((a, b) => a - b).map((d) => ({ d, dd: dayDate(week.monday, d) }));
@@ -572,6 +572,30 @@ export function wochenTage(week) {
 /** n°61 (04.08) : les jours zählenden d'un bloc couverts par un Zeitraum ISO
  *  [von,bis] — la base de « le LN est zugeordnet au chantier dans tout son
  *  Zeitraum » quand le Sakra a saisi la période à l'upload. */
+/**
+ *  R3.3 — DIE TAGE, DEREN HAKEN EINE ZURÜCKGENOMMENE ENTSCHEIDUNG MITNIMMT.
+ *  `akzeptieren` setzt den LN-Haken auf jeden zählenden Tag des Zeitraums ;
+ *  Zurücknehmen, Entkoppeln und Ablehnen nahmen nur den Tag der Clé zurück —
+ *  Di–Fr blieben « X » und lasen sich später als « akzeptiert ». Hier : der
+ *  Tag der Clé und jeder Tag des Zeitraums, außer ein ANDERER akzeptierter
+ *  Nachweis desselben Kastens deckt ihn (eigene Clé oder eigener Zeitraum).
+ */
+export function hakenTageZurueck(week, bi, key, zeitraum, lnState) {
+  const eigen = Number(String(key || "").split("|")[2]);
+  const tage = new Set(Number.isInteger(eigen) ? [eigen] : []);
+  if (zeitraum && zeitraum.von && zeitraum.bis)
+    tageImZeitraum(week, bi, zeitraum.von, zeitraum.bis).forEach((d) => tage.add(d));
+  const andere = Object.entries(lnState || {}).filter(([k, rec]) => k !== key
+    && k.startsWith(`${week && week.tag}|${bi}|`) && LN_AKZEPTIERT_ST.includes(rec && rec.st));
+  const gedeckt = new Set();
+  for (const [k, rec] of andere) {
+    gedeckt.add(Number(k.split("|")[2]));
+    const zr = rec.zeitraum;
+    if (zr && zr.von && zr.bis) tageImZeitraum(week, bi, zr.von, zr.bis).forEach((d) => gedeckt.add(d));
+  }
+  return [...tage].filter((d) => !gedeckt.has(d)).sort((a, b) => a - b);
+}
+
 export function tageImZeitraum(week, bi, vonIso, bisIso) {
   if (!week || !week.blocks || !week.blocks[bi] || !vonIso || !bisIso) return [];
   const lo = vonIso <= bisIso ? vonIso : bisIso;
@@ -580,7 +604,7 @@ export function tageImZeitraum(week, bi, vonIso, bisIso) {
   const out = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    const aktiv = tagGeplant(D);
+    const aktiv = tagNachweisbar(b, d);
     if (!aktiv || clean(D.status) === "Storniert") continue;
     const dd = dayDate(week.monday, d);
     const iso = dd ? isoDay(dd) : null;
@@ -623,7 +647,7 @@ export function reTageDesBlocks(week, bi, quellen = []) {
   const out = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
+    if (!(tagNachweisbar(b, d))) continue;
     if (clean(D.status) === "Storniert") continue;
     const dd = dayDate(week.monday, d);
     const t = dd ? isoDay(dd) : null;
@@ -714,7 +738,7 @@ export function kaestenDerWoche(week) {
     const anrs = new Set();
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (tagGeplant(D)) tage.push(d);
+      if (tagNachweisbar(b, d)) tage.push(d);
       if (D.anr) anrs.add(clean(D.anr));
     }
     if (!tage.length) return;
@@ -1086,4 +1110,12 @@ export function verantwortlicheDerBox(week, bi, sd) {
       return { id: m ? m.id : null, name: x.name, funktion: x.funktion };
     }),
   };
+}
+
+/** R35 · 28.10.2026 (N1) — les recs d'une box, le plus récent d'abord (`ts`) ;
+ *  sans horodatage, après les datés, dans leur ordre. */
+function neuesteZuerst(recs) {
+  return (Array.isArray(recs) ? recs : []).map((r, i) => [r, i])
+    .sort(([a, i], [b, j]) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")) || i - j)
+    .map(([r]) => r);
 }

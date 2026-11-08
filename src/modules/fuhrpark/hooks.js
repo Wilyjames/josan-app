@@ -10,7 +10,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { fuhrparkRepository } from "./repository.js";
+import { fuhrparkRepository, FUHRPARK_KEY } from "./repository.js"; import { quelleNeuLaden } from "../../lib/leseFehlerHook.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { fahrzeugTuevQuelle, fuehrerscheinQuelle } from "../../lib/vorschau/fuhrpark.js";
 
 export function useFuhrpark() {
@@ -18,14 +18,24 @@ export function useFuhrpark() {
     queryKey: ["fuhrpark", "uebersicht"],
     queryFn: () => fuhrparkRepository.uebersicht(),
   });
-  const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
+  const lf = leseFehlerFuer(FUHRPARK_KEY); const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
 
   return useMemo(() => {
     // SIM5 ABW-FUHRPARK-01 — LA RELECTURE EST ATTENDUE : l ecran se repeint au
     // RETOUR de l action ; un refus de relecture ne fait pas echouer l ecriture.
-    const refresh = () => Promise.all([["fuhrpark"], ["kraftstoff"], ["statistik"]]
-      .map((queryKey) => queryClient.invalidateQueries({ queryKey })))
-      .then(() => {}, (e) => console.warn("[fuhrpark] Auffrischung", e));
+    // AUD-D10-307 (04.11.2026) — L'ÉCRAN N'ATTEND QUE SA PROPRE RELECTURE.
+    // Mesuré : « Mit Grund speichern » 4 988 ms, « Ereignis speichern » 3 666 ms —
+    // le geste attendait la relecture du Fuhrpark ET celle du Kraftstoff
+    // (kv_tabellen_lesen_versioniert, 31 Ko) ET de la Statistik. Le Fuhrpark se
+    // repeint au retour (ABW-FUHRPARK-01, inchangé) ; Kraftstoff et Statistik
+    // sont invalidés dans la même foulée mais NON attendus : ils se relisent
+    // en arrière-plan, et un échec n'y fait pas échouer l'écriture.
+    const refresh = () => {
+      for (const queryKey of [["kraftstoff"], ["statistik"]])
+        Promise.resolve(queryClient.invalidateQueries({ queryKey })).catch((e) => console.warn("[fuhrpark] Auffrischung", e));
+      return Promise.resolve(queryClient.invalidateQueries({ queryKey: ["fuhrpark"] }))
+        .then(() => {}, (e) => console.warn("[fuhrpark] Auffrischung", e));
+    };
     const aktion = (fn) => async (args) => {
       const r = await fn(args);
       await refresh();
@@ -33,6 +43,11 @@ export function useFuhrpark() {
     };
     return {
       laedt: q.isLoading,
+      // R33 : « gelesen » ist nicht « leer ». Solange `uebersicht()` lädt oder
+      // gescheitert ist, liefert dieser Hook das Ersatzobjekt mit
+      // `fahrzeuge: []` — wer daraus Schlüsse zieht (der TÜV-Wächter räumt
+      // Glocken ab), fragt zuerst hier.
+      geladen: !!q.isSuccess, fehler: (!!q.isError && q.data === undefined) || (!!lf && !(daten.fahrzeuge || []).length), erneut: () => Promise.all([quelleNeuLaden(FUHRPARK_KEY), q.refetch()]).then(() => {}, () => {}), // W1-j (09-M3): gescheitert ohne Stand ≠ leer ; `sGet` wirft nie → Lesefehler-Stand (lib/leseFehler.js)
       fahrzeuge: daten.fahrzeuge,
       zuordnungen: daten.zuordnungen,
       einstellungen: daten.einstellungen,
@@ -96,15 +111,15 @@ export function useFuhrpark() {
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isSuccess, q.isError, q.refetch, lf]);
 }
 
 /** Verbrauch programmé (Auto & Bus) — repli du calcul quand aucun
  *  véhicule précis n'est choisi (Stepper ④ « le type suffit »). */
-export function useVerbrauchEinstellungen() {
+export function useVerbrauchEinstellungen({ enabled = true } = {}) {   // W1-k · 30.10.2026 : `enabled` pour le veilleur Unterkunft éteint (08-B2)
   const q = useQuery({
     queryKey: ["fuhrpark", "einstellungen"],
-    queryFn: () => fuhrparkRepository.einstellungen(),
+    queryFn: () => fuhrparkRepository.einstellungen(), enabled: !!enabled,
   });
   return q.data || {};
 }

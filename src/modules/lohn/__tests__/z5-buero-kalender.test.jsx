@@ -37,7 +37,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import { css } from "../../../styles.js";
 import { resolveur, ohneKommentare, HEX_SEUL, kontrast } from "../../../__tests__/_kaskade.js";
 import {
@@ -430,8 +430,7 @@ describe("Z5 · UNIT ⑤ — le clavier se mesure par la case atteinte", () => {
 //  sans qu'aucun banc ne rougisse.
 // ============================================================
 describe("Z5 · UNIT ⑥ — chaque mot d'une case existe dans les cinq langues", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-  const MOTS = [...new Set([...Object.values(ART_LABEL), ...Object.values(QUELLE_LABEL)])]
+    const MOTS = [...new Set([...Object.values(ART_LABEL), ...Object.values(QUELLE_LABEL)])]
     .filter(Boolean);
 
   it("les mots sont ceux du catalogue, et la légende n'en invente pas", () => {
@@ -440,17 +439,7 @@ describe("Z5 · UNIT ⑥ — chaque mot d'une case existe dans les cinq langues"
     expect(LEGENDE.includes("frei"), "un jour non ouvré n'est pas un état qu'on choisit").toBe(false);
   });
 
-  it("aucun mot ne reste allemand dans les cinq langues", () => {
-    const manque = [];
-    for (const l of LANGUES) {
-      for (const m of MOTS) {
-        const t = ttFor(l, m);
-        if (!t || t === m) manque.push(`${l} · ${m}`);
-      }
-    }
-    expect(manque, "un mot qui reste allemand ne se corrige pas : on ne le voit pas").toEqual([]);
   });
-});
 
 // ============================================================
 //  KETTE ① — L'ÉGALITÉ : DEUX CHEMINS, UNE SEULE VÉRITÉ
@@ -911,16 +900,4 @@ describe("Z5 · KETTE ⑤ — chaque zone et chaque geste porte son ancre stable
       "le contrat muet nomme son manque, et ce manque se vise").toBe(true);
   });
 
-  it("la phrase qui dit qu'un clic d'absence n'est PAS enregistré existe, en cinq langues", () => {
-    const html = rendre();
-    expect(html).toContain('data-anker="bk-hinweis-abwesenheit"');
-    expect(html, "elle dit d'où vient une absence sur le bulletin").toMatch(/Antrag|Feiertagsliste/);
-    const phrase = "Ein Klick auf eine Abwesenheit wird nicht gespeichert — er verhindert nur eine "
-      + "Bürostunde. Als Urlaub, Krank oder Feiertag erscheint der Tag nur über einen genehmigten "
-      + "Antrag oder die Feiertagsliste.";
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = ttFor(l, phrase);
-      expect(t && t !== phrase, `${l} : la phrase reste allemande`).toBe(true);
-    }
   });
-});

@@ -61,12 +61,12 @@ const kontrast = (encre, fond) => {
 
 describe("R01 · A9 ① — l'encre accusee par la sonde est bien C.amber, et le calcul retombe au centieme", () => {
   it("C.amber est exactement l'encre lue a l'ecran : rgb(176,106,34)", () => {
-    expect(rgb(C.amber), "04.09 : encre relevee #8A5119").toEqual([138, 81, 25]);
+    expect(rgb(C.amber), "palette canvas v32 validée par Wilfrid le 05.11.2026 : encre #7A5A12").toEqual([122, 90, 18]);
   });
 
   it("les fonds lus a l'ecran sont C.amberSoft rgb(248,239,227) et C.lineSoft rgb(241,236,226)", () => {
-    expect(rgb(C.amberSoft)).toEqual([248, 239, 227]);
-    expect(rgb(C.lineSoft)).toEqual([241, 236, 226]);
+    expect(rgb(C.amberSoft)).toEqual([248, 239, 216]); // palette canvas v32 validée par Wilfrid le 05.11.2026
+    expect(rgb(C.lineSoft)).toEqual([238, 234, 225]); // palette canvas v32 validée par Wilfrid le 05.11.2026 : C.lineSoft = #EEEAE1
     expect(FOND_JETON.amberSoft.toUpperCase()).toBe(C.amberSoft.toUpperCase());
     expect(FOND_JETON.lineSoft.toUpperCase()).toBe(C.lineSoft.toUpperCase());
   });
@@ -79,7 +79,7 @@ describe("R01 · A9 ① — l'encre accusee par la sonde est bien C.amber, et le
 
   it("LA DETTE EST PAYEE (04.09.2026, session, K-1902) : le siege dans styles.js porte l'encre relevee, 4,5:1 tenu a la source", () => {
     const styles = lire("styles.js");
-    expect(styles).toMatch(/amber:"#8A5119"/);
+    expect(lire("styles/tokens.js")).toMatch(/amber:"#7A5A12"/); // palette canvas v32 validée par Wilfrid le 05.11.2026 // 26.10.2026 · P18 : la palette vit dans styles/tokens.js
     expect(styles).toMatch(/\.wchip\.amber\{background:\$\{C\.amberSoft\};color:\$\{C\.amber\}\}/);
     expect(kontrast(C.amber, C.amberSoft)).toBeGreaterThanOrEqual(4.5);
   });

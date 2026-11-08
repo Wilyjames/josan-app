@@ -1,0 +1,21 @@
+{
+  "konto": "p-sim5-m04",
+  "quand": "2026-10-25T00:37:24.446Z",
+  "geste": "lecture",
+  "build_servi": "index-BmqQyz9R.js",
+  "ouverture_1": {
+    "ok": true
+  },
+  "modale_1": {
+    "texte": "? Problem in der Unterkunft melden × Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …) * Abbrechen Melden",
+    "inputs": [
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": null,
+        "placeholder": null,
+        "value": null
+      }
+    ]
+  }
+}

@@ -10,7 +10,7 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -289,7 +289,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
         // Liage SIMPLE : une seule paire de chantiers proches suffit — le
         // premier de chaque groupe n est plus la seule ancre.
         const nah = [...gruppen[i].baustellen].some((a) => [...gruppen[j].baustellen].some((b) => {
-          const adrA = baustellenAdr[a], adrB = baustellenAdr[b];
+          const adrA = baustellenAdresse(baustellenAdr, a), adrB = baustellenAdresse(baustellenAdr, b);   // K1 30.10 : die Lesefunktion, nicht der Schlüssel aufs Zeichen
           if (!adrA || !adrB) return false;
           const st = naehe(adrA, adrB).stufe;
           return st === "nah" || st === "mittel";
@@ -400,6 +400,20 @@ export function sitzplaetze(fahrzeug) {
   const s = +(fahrzeug && fahrzeug.sitze);
   if (s > 0) return Math.floor(s);
   return SITZE_STANDARD[clean(fahrzeug && fahrzeug.typ)] || SITZE_STANDARD.auto;
+}
+
+/** AUDIT 07-B-02 (30.10.2026) — LES PLACES D'UNE FAHRT QUAND PERSONNE NE LES
+ *  DIT. `+plaetze || 0` donnait 0 à un champ vide : chaque « Einsteigen »
+ *  finissait sur « Auto ist voll ». Un nombre > 0 vaut ; sinon les places du
+ *  véhicule (`sitzplaetze`, comme `fahrtAusVorschlag`) ; un Privatauto ou un
+ *  véhicule hors liste prend la valeur « auto ». Seule une Fahrt SANS
+ *  véhicule reste à 0. */
+export function plaetzeVorgabe(plaetze, fahrzeugId, fahrzeuge) {
+  const n = +plaetze;
+  if (n > 0) return Math.floor(n);
+  if (!fahrzeugId) return 0;
+  const fz = (Array.isArray(fahrzeuge) ? fahrzeuge : []).find((x) => x && x.id === fahrzeugId);
+  return fz ? sitzplaetze(fz) : SITZE_STANDARD.auto;
 }
 
 /** La clé de zone d'habitation : la PLZ si on l'a, sinon le nom de la ville. */
@@ -1327,14 +1341,14 @@ export function fahrtenOhneSchicht({ fahrten = [], eintraege = [] } = {}) {
 
 export function fgStornoWirkung(fg, { eintraege = [] } = {}) {
   const leer = { wirkung: "unberuehrt", weg: [], bleiben: [] };
-  if (!fg || !["Bestätigt", "Änderung erforderlich"].includes(fg.status)) return leer;
+  if (!fg || !["Bestätigt", "Änderung erforderlich", "Problem"].includes(fg.status)) return leer; // 27.10.2026 · audit FG n°9
   const daNamen = nochGeplantNamen(fg, eintraege);
   const leute = trajektPersonen(fg);
   if (!leute.length) return leer;
   const bleiben = leute.filter((p) => daNamen.has(norm(p.name)));
   const weg = leute.filter((p) => !daNamen.has(norm(p.name)));
   if (!weg.length) return { ...leer, bleiben };
-  return { wirkung: bleiben.length ? "pruefen" : "aufloesen", weg, bleiben };
+  return { wirkung: bleiben.length ? (fg.status === "Problem" ? "unberuehrt" : "pruefen") : "aufloesen", weg, bleiben }; // n°9 : déjà « Problem » = déjà à reprendre
 }
 
 /** Les FG de CE jour et de CE chantier, avec l'effet de l'annulation sur
@@ -1388,7 +1402,8 @@ export function kraftstoffKonflikte(fahrgemeinschaften = [], anfragen = []) {
       out.push({ datum: g.datum, baustelle: g.baustelle,
         fahrzeuge: g.fgs.length, anfragen: passend.length,
         maIds: passend.map((a) => a.maId).filter(Boolean),
-        text: `${g.baustelle} am ${g.datum}: Fahrgemeinschaft mit ${g.fgs.length} Fahrzeug(en) bestätigt — aber ${passend.length} getrennte Kraftstoff-Anfragen` });
+        // AUD-D11-303 (04.11.2026) : « am 2026-09-24 » et « 1 Fahrzeug(en) » — le jour se lit à l'allemande, le nombre accorde son nom.
+        text: `${g.baustelle} am ${/^\d{4}-\d{2}-\d{2}$/.test(String(g.datum)) ? String(g.datum).split("-").reverse().join(".") : g.datum}: Fahrgemeinschaft mit ${g.fgs.length} ${g.fgs.length === 1 ? "Fahrzeug" : "Fahrzeugen"} bestätigt — aber ${passend.length} getrennte Kraftstoff-Anfragen` });
   }
   return out;
 }
@@ -1469,7 +1484,7 @@ export function maFgStatusAm({ fahrgemeinschaften = [], vorschlaege = [],
 //  §19.4 — LA STATISTIK du module : proposées, validées, véhicules évités,
 //  km/L/€ estimés ET confirmés, occupation moyenne, refus par motif.
 // ------------------------------------------------------------
-export function fgStatistik(fahrgemeinschaften = [], vorschlaege = []) {
+export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = null) {
   const R2_ = (x) => Math.round((x || 0) * 100) / 100;
   const st = { vorgeschlagen: (vorschlaege || []).length
       + (fahrgemeinschaften || []).filter((f) => f && f.quelleVorschlagId).length,
@@ -1504,11 +1519,45 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = []) {
       const g = clean(fg.ablehnGrund) || "ohne Grund";
       st.ablehnGruende[g] = (st.ablehnGruende[g] || 0) + 1;
     }
-    if (fg.status === "Beendet") st.beendet++;
+    if (fg.status === "Beendet") { st.beendet++; if (fg.durchgefuehrt) beendetErsparnisZaehlen(st, fg, R2_); } // 27.10.2026 · audit FG n°7
     if (fg.status === "Problem") st.problem++;
   }
   st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
+  // ============================================================
+  //  04.11.2026 · AUD-D13-003 — LES LITRES DE L'ÉCRAN SUIVENT LA RÈGLE DE
+  //  L'ÉCRAN. `liter`/`betrag` sont figés à la création de chaque trajet avec
+  //  la règle DU MOMENT ; la tuile additionnait ces valeurs figées sous la
+  //  règle COURANTE affichée juste dessous (« 383 km · 26,1 L » sous
+  //  « Verbrauch: 8,5 L/100 » : 32,6 L attendus). Avec `regeln`, la somme se
+  //  recompose depuis les km et la règle affichée, ARRONDIE UNE FOIS (le Q25
+  //  « l'écran se recompose toujours ») ; sans elle, la lecture d'avant.
+  // ============================================================
+  if (regeln) {
+    const R = fgRegelnMitStandard(regeln);
+    for (const t of [st.geschaetzt, st.bestaetigtReal]) {
+      t.liter = R1(t.km * (+R.verbrauchL100 || 0) / 100);
+      t.betrag = R2(t.liter * (+R.kraftstoffPreis || 0));
+    }
+  }
   return st;
+}
+
+/** 04.11.2026 · AUD-D13-002 — la période que la Statistik regarde : le « Tag »
+ *  choisi (défaut), sa semaine ISO (lundi → dimanche) ou « gesamt ». La tuile
+ *  affichait « TAG Mi., 04.11.2026 » et additionnait TOUS les jours. */
+export const FG_ZEITRAEUME = ["tag", "woche", "gesamt"];
+export function fgImZeitraum(liste = [], datum = "", zeitraum = "tag") {
+  const arr = (liste || []).filter(Boolean);
+  const t = String(datum || "").slice(0, 10);
+  if (zeitraum === "gesamt" || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return arr;
+  if (zeitraum === "woche") {
+    const d = new Date(`${t}T12:00:00Z`);
+    const mo = new Date(d); mo.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    const so = new Date(mo); so.setUTCDate(mo.getUTCDate() + 6);
+    const von = mo.toISOString().slice(0, 10), bis = so.toISOString().slice(0, 10);
+    return arr.filter((x) => { const k = String(x.datum || "").slice(0, 10); return k >= von && k <= bis; });
+  }
+  return arr.filter((x) => String(x.datum || "").slice(0, 10) === t);
 }
 
 // ------------------------------------------------------------
@@ -1521,5 +1570,92 @@ export function fgFehler(fg) {
   if (!Array.isArray(fg.mitfahrer) || !fg.mitfahrer.length) return "Mindestens ein Mitfahrer";
   if (fg.plaetze != null && (+fg.plaetze || 0) < fg.mitfahrer.length)
     return "Mehr Mitfahrer als Plätze — Kapazität prüfen (Regel 8)";
+  return fgPersonenFehler(fg); // 27.10.2026 · audit FG n°6 : personne deux fois dans la voiture
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · audit FG n°6 — PERSONNE N'EST DEUX FOIS DANS LA VOITURE.
+//  `fgFehler` acceptait un conducteur aussi inscrit parmi les passagers (une
+//  place mangée, deux cloches pour un homme) et un même passager deux fois.
+//  L'identité se juge par l'id quand les deux en portent un — deux homonymes
+//  ne sont pas un doublon —, sinon par le nom (n°321, `gleicherName`).
+// ------------------------------------------------------------
+export function gleichePerson(a, b) {
+  if (!a || !b) return false;
+  if (a.maId && b.maId) return a.maId === b.maId;
+  return !!clean(a.name) && !!clean(b.name) && gleicherName(a.name, b.name);
+}
+
+function fgPersonenFehler(fg) {
+  const mf = (fg && fg.mitfahrer) || [];
+  if (mf.some((m) => gleichePerson(m, fg.fahrer)))
+    return "Der Fahrer sitzt nicht zugleich als Mitfahrer im Auto";
+  if (mf.some((m, i) => mf.some((n, j) => j < i && gleichePerson(m, n))))
+    return "Mitfahrer doppelt eingetragen";
+  return null;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · audit FG n°7 — « BEENDET » N'EFFACE PAS CE QUI A ROULÉ.
+//  Konzept §11 : « Beendet = Schicht/période terminée ». Un équipage
+//  durchgeführt puis clos a RÉELLEMENT évité ses kilomètres (§15) : il
+//  compte à l'estimé et au réel, comme un « Bestätigt » durchgeführt. Un
+//  « Beendet » sans trajet (dissous par un Storno) ne compte toujours rien.
+// ------------------------------------------------------------
+function beendetErsparnisZaehlen(st, fg, R2_) {
+  if (!fg || fg.kmErsparnis == null) return;
+  for (const topf of [st.geschaetzt, st.bestaetigtReal]) {
+    topf.km = R2_(topf.km + fg.kmErsparnis);
+    topf.liter = R2_(topf.liter + (fg.liter || 0));
+    topf.betrag = R2_(topf.betrag + (fg.betrag || 0));
+  }
+}
+
+// ============================================================
+//  EXT-02 · 28.10.2026 (Koordinator, PR #11 : « (a) + Anzeige ») —
+//  « PLAN GEÄNDERT, FAHRT WIRD GEPRÜFT ».
+//
+//  Seule l'annulation a sa cascade à la porte (`stornoKaskade`). Un homme
+//  UMGEPLANT ou retiré du plan laissait sa Fahrgemeinschaft « Bestätigt »
+//  jusqu'au passage §14 de la Dispo, et les deux cartes (MA, « Entschieden »)
+//  continuaient de dire « du fährst mit ». Ce n'est pas une écriture : une
+//  LECTURE, faite par `fgAktualitaet` restreinte aux motifs du PLAN (ni la
+//  capacité, ni le véhicule, ni le permis, ni la Schicht en « Problem »).
+//  `nur` : la carte du MA ne juge que lui — sa vue du plan peut ne porter
+//  que ses propres Schichten. `eintraege` null = plan pas chargé : on ne
+//  conclut rien (« un trou n'est pas une absence », S132-7).
+// ============================================================
+export function fgPlanGeaendert(fg, { eintraege = null, nur = null } = {}) {
+  if (!fg || !Array.isArray(eintraege) || !["Bestätigt", "Problem"].includes(fg.status)) return [];
+  const gemeint = (p) => !!p && (!nur
+    || (!!nur.maId && p.maId === nur.maId) || (!!clean(nur.name) && gleicherName(p.name, nur.name)));
+  const nurPlan = { ...fg, plaetze: null, fahrzeugId: null,
+    fahrer: gemeint(fg.fahrer) ? fg.fahrer : null,
+    mitfahrer: (fg.mitfahrer || []).filter(gemeint) };
+  return fgAktualitaet(nurPlan, { eintraege })
+    .filter((p) => p.typ === "fahrer_ausgefallen" || p.typ === "passagier_offen");
+}
+
+/** Les Schichten d'un jour, lues dans les semaines du plan (même lecture du
+ *  jour que `baustellenMitBedarf`). `null` tant que les semaines ne sont pas
+ *  là : l'appelant ne doit rien en conclure. */
+export function planEintraegeAm(weeks, datumIso) {
+  if (!Array.isArray(weeks) || !datumIso) return null;
+  const out = [];
+  for (const w of weeks) for (const e of weekEinsaetze(w)) {
+    const d = dayDate(w && w.monday, e.tag);
+    if (!d || berlinTag(d) !== datumIso || !clean(e.name)) continue;
+    out.push({ name: e.name, maId: e.maId || null, baustelle: e.baustelle || "", status: e.status || "" });
+  }
+  return out;
+}
+
+/** 04.11.2026 · AUD-D13-001 — « durchgeführt » se constate le jour même ou
+ *  après (Europe/Berlin), jamais avant : une Fahrt future n'a pas eu lieu.
+ *  `heute` : le jour de Berlin (AAAA-MM-JJ). Rend le motif, ou null. */
+export function fgDurchfuehrungFehler(fg, heute) {
+  const d = String((fg && fg.datum) || "").slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d) && /^\d{4}-\d{2}-\d{2}$/.test(String(heute || "")) && d > heute)
+    return "Eine Fahrt in der Zukunft kann nicht als durchgeführt markiert werden.";
   return null;
 }

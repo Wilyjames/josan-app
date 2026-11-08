@@ -1,0 +1,3926 @@
+{
+ "chat": {
+  "key": "chat:konv:b_test_b1",
+  "a": {
+   "messages": [
+    {
+     "id": "c-1",
+     "ts": "2026-10-27T08:00:00Z",
+     "text": "Hallo",
+     "vonId": "ma1",
+     "vonName": "A",
+     "gelesenVon": []
+    },
+    {
+     "id": "c-2",
+     "ts": "2026-10-27T08:01:00Z",
+     "text": "Ja",
+     "vonId": "ma2",
+     "vonName": "B",
+     "gelesenVon": [
+      "ma1"
+     ]
+    }
+   ]
+  },
+  "b": {
+   "messages": [
+    {
+     "id": "c-1",
+     "ts": "2026-10-27T08:00:00Z",
+     "text": "Hallo",
+     "vonId": "ma1",
+     "vonName": "A",
+     "gelesenVon": [
+      "ma2"
+     ]
+    }
+   ]
+  }
+ },
+ "msgs": {
+  "key": "state:msgs",
+  "a": [
+   {
+    "id": "m1",
+    "maId": "ma1",
+    "name": "A",
+    "from": "dispo",
+    "text": "x",
+    "ts": "1"
+   },
+   {
+    "id": "m2",
+    "maId": "ma2",
+    "text": "y"
+   }
+  ],
+  "b": [
+   {
+    "id": "m1",
+    "maId": "ma1",
+    "name": "A",
+    "from": "dispo",
+    "text": "x2",
+    "ts": "1"
+   }
+  ]
+ },
+ "dispomsgs": {
+  "key": "state:dispomsgs",
+  "a": [
+   {
+    "id": "d1",
+    "text": "intern"
+   },
+   {
+    "id": "d2",
+    "text": "post"
+   }
+  ],
+  "b": [
+   {
+    "id": "d2",
+    "text": "post!"
+   }
+  ]
+ },
+ "ln": {
+  "key": "state:ln",
+  "a": {
+   "19.10-25.10.26|8|1": {
+    "st": "neu",
+    "anr": "A1",
+    "baustelle": "X",
+    "fileId": "f1",
+    "tage": [
+     1
+    ]
+   },
+   "19.10-25.10.26|8|2": {
+    "st": "geprueft",
+    "anr": "A1"
+   }
+  },
+  "b": {
+   "19.10-25.10.26|8|1": {
+    "st": "geprueft",
+    "anr": "A1",
+    "baustelle": "X",
+    "fileId": "f1",
+    "tage": [
+     1
+    ]
+   }
+  }
+ },
+ "lnanfragen": {
+  "key": "state:lnanfragen",
+  "a": [
+   {
+    "id": "q1",
+    "key": "19.10-25.10.26|8",
+    "status": "offen",
+    "mahnungen": 1,
+    "empfaenger": [
+     {
+      "id": "ma1"
+     }
+    ]
+   },
+   {
+    "id": "q2",
+    "key": "19.10-25.10.26|9",
+    "status": "offen",
+    "mahnungen": 0
+   }
+  ],
+  "b": [
+   {
+    "id": "q1",
+    "key": "19.10-25.10.26|8",
+    "status": "erledigt",
+    "mahnungen": 1,
+    "empfaenger": [
+     {
+      "id": "ma1"
+     }
+    ]
+   }
+  ]
+ },
+ "akten": {
+  "key": "state:akten",
+  "a": {
+   "eintraege": [
+    {
+     "nummer": "AKTE-2026-0001",
+     "schluessel": [
+      "n:x"
+     ],
+     "baustelle": "X",
+     "kunde": "K",
+     "angelegtAm": "2026-10-01T00:00:00Z",
+     "ausgegangen": false
+    },
+    {
+     "nummer": "AKTE-2026-0002",
+     "schluessel": [],
+     "baustelle": "Y",
+     "ausgegangen": true
+    }
+   ]
+  },
+  "b": {
+   "eintraege": [
+    {
+     "nummer": "AKTE-2026-0001",
+     "schluessel": [
+      "n:x",
+      "a:1"
+     ],
+     "baustelle": "X",
+     "kunde": "K",
+     "angelegtAm": "2026-10-01T00:00:00Z",
+     "ausgegangen": true
+    }
+   ]
+  }
+ },
+ "qualis": {
+  "key": "state:qualis",
+  "a": [
+   {
+    "id": "q1",
+    "maId": "ma1",
+    "name": "SAKRA",
+    "ablauf": "2027-01-01",
+    "fileId": "f"
+   },
+   {
+    "id": "q2",
+    "maId": "ma2",
+    "name": "Sipo"
+   }
+  ],
+  "b": [
+   {
+    "id": "q1",
+    "maId": "ma1",
+    "name": "SAKRA",
+    "ablauf": "2028-01-01",
+    "fileId": "f"
+   }
+  ]
+ },
+ "psaq": {
+  "key": "state:psaq",
+  "a": {
+   "19.10-25.10.26_8_1_1": {
+    "ts": "2026-10-20T07:00:00Z",
+    "name": "A"
+   },
+   "19.10-25.10.26_8_1_2": {
+    "ts": "kein Datum",
+    "name": "B"
+   }
+  },
+  "b": {
+   "19.10-25.10.26_8_1_1": {
+    "ts": "2026-10-20T07:05:00Z",
+    "name": "A"
+   }
+  }
+ },
+ "wa": {
+  "key": "state:wa",
+  "a": {
+   "19.10-25.10.26_anna probe": "2026-10-18T10:00:00Z",
+   "19.10-25.10.26_bert probe": "2026-10-18T10:01:00Z"
+  },
+  "b": {
+   "19.10-25.10.26_anna probe": "2026-10-19T10:00:00Z"
+  }
+ },
+ "notifstatus": {
+  "key": "state:notifstatus",
+  "a": {
+   "ma:1": {
+    "n1": {
+     "g": "2026-10-27T08:00:00Z"
+    }
+   },
+   "dispo:master": {
+    "n1": {
+     "g": "2026-10-27T08:00:00Z",
+     "b": "2026-10-27T08:10:00Z"
+    }
+   },
+   "altes": {
+    "g": "2026-10-01T00:00:00Z"
+   }
+  },
+  "b": {
+   "ma:1": {
+    "n1": {
+     "g": "2026-10-27T08:00:00Z",
+     "b": "2026-10-27T09:00:00Z"
+    }
+   }
+  }
+ },
+ "dokumentationen": {
+  "key": "state:dokumentationen",
+  "a": {
+   "zaehler": {
+    "2026|EL": 2
+   },
+   "eintraege": [
+    {
+     "id": "DOK-2026-EL-0001-v1",
+     "nummer": "DOK-2026-EL-0001",
+     "version": 1,
+     "schluesselLinie": "einsatzleitung|monat|2026-10||",
+     "abteilungId": "einsatzleitung",
+     "art": "monat",
+     "schluessel": "2026-10",
+     "fingerprint": "f1",
+     "unterschied": [
+      "Version 1"
+     ],
+     "gliederung": {
+      "Kopf": 2
+     },
+     "erstelltAm": "2026-10-27T08:00:00Z",
+     "stand": "vorlaeufig",
+     "titel": "T"
+    },
+    {
+     "id": "DOK-2026-EL-0002-v1",
+     "nummer": "DOK-2026-EL-0002",
+     "version": 1,
+     "schluesselLinie": "einsatzleitung|woche|KW43||",
+     "abteilungId": "einsatzleitung",
+     "art": "woche",
+     "schluessel": "KW43",
+     "fingerprint": "f2"
+    }
+   ]
+  },
+  "b": {
+   "zaehler": {
+    "2026|EL": 2
+   },
+   "eintraege": [
+    {
+     "id": "DOK-2026-EL-0001-v1",
+     "nummer": "DOK-2026-EL-0001",
+     "version": 1,
+     "schluesselLinie": "einsatzleitung|monat|2026-10||",
+     "abteilungId": "einsatzleitung",
+     "art": "monat",
+     "schluessel": "2026-10",
+     "fingerprint": "f1",
+     "unterschied": [
+      "Version 1"
+     ],
+     "gliederung": {
+      "Kopf": 2
+     },
+     "erstelltAm": "2026-10-27T08:00:00Z",
+     "stand": "endgueltig",
+     "titel": "T",
+     "dateiId": "doku-1"
+    }
+   ]
+  }
+ },
+ "lohnkonfig": {
+  "key": "state:lohnkonfig",
+  "a": {
+   "rundung": "viertel",
+   "nurBestaetigt": true,
+   "zielStundenWoche": 40,
+   "ausfallBezahltZuschlaege": false
+  },
+  "b": {
+   "rundung": "halb",
+   "nurBestaetigt": true,
+   "zielStundenWoche": 40,
+   "ausfallBezahltZuschlaege": false
+  }
+ },
+ "lohnabschluss": {
+  "key": "state:lohnabschluss",
+  "a": {
+   "2026-10": {
+    "ma1": "2026-10-30T10:00:00Z",
+    "ma2": "2026-10-30T10:05:00Z"
+   }
+  },
+  "b": {
+   "2026-10": {
+    "ma1": null
+   }
+  }
+ },
+ "lohnklaerung": {
+  "key": "state:lohnklaerung",
+  "a": [
+   {
+    "id": "k1",
+    "nummer": "1",
+    "monat": "2026-10",
+    "name": "Anna Probe",
+    "grund": "Stunden fehlen",
+    "status": "Klärung erforderlich",
+    "frist": "2026-11-05"
+   },
+   {
+    "id": "k2",
+    "nummer": "2",
+    "monat": "2026-10",
+    "name": "Bert Probe",
+    "grund": "Zuschlag"
+   }
+  ],
+  "b": [
+   {
+    "id": "k1",
+    "nummer": "1",
+    "monat": "2026-10",
+    "name": "Anna Probe",
+    "grund": "Stunden fehlen",
+    "status": "Frage gesendet",
+    "frage": "?"
+   }
+  ]
+ },
+ "lohnkosten": {
+  "key": "state:lohnkosten",
+  "a": {
+   "2026-09": {
+    "Baustelle A": 120000,
+    "_ts": "2026-10-01T00:00:00Z"
+   },
+   "2026-10": {
+    "Baustelle A": 5000
+   }
+  },
+  "b": {
+   "2026-10": {
+    "Baustelle A": 7000
+   }
+  }
+ },
+ "erinner": {
+  "key": "state:erinner",
+  "a": {
+   "19.10-25.10.26_Anna Probe": [
+    "2026-10-18T10:00:00Z",
+    "2026-10-19T10:00:00Z"
+   ],
+   "19.10-25.10.26_Bert Probe": [
+    "2026-10-18T10:00:00Z"
+   ]
+  },
+  "b": {
+   "19.10-25.10.26_Anna Probe": [
+    "2026-10-18T10:00:00Z"
+   ]
+  }
+ },
+ "koordination": {
+  "key": "state:koordination",
+  "a": {
+   "todos": [
+    {
+     "id": "t1",
+     "titel": "A",
+     "status": "offen",
+     "besitzerRolle": "lohn"
+    }
+   ],
+   "ziele": [
+    {
+     "id": "z1",
+     "text": "Z"
+    }
+   ],
+   "berichte": [],
+   "entscheidungen": [
+    {
+     "id": "e1",
+     "grund": "g"
+    }
+   ],
+   "entscheidungAufschuebe": [
+    {
+     "lfd": "e1|vertagt|2026-11-01",
+     "id": "e1"
+    },
+    {
+     "lfd": "e1|vertagt|2026-11-08",
+     "id": "e1"
+    },
+    {
+     "id": "alt"
+    }
+   ]
+  },
+  "b": {
+   "todos": [
+    {
+     "id": "t1",
+     "titel": "A",
+     "status": "erledigt",
+     "besitzerRolle": "lohn"
+    }
+   ],
+   "ziele": [],
+   "berichte": [],
+   "entscheidungen": [
+    {
+     "id": "e1",
+     "grund": "g"
+    }
+   ],
+   "entscheidungAufschuebe": [
+    {
+     "lfd": "e1|vertagt|2026-11-01",
+     "id": "e1"
+    }
+   ]
+  }
+ },
+ "notation": {
+  "key": "state:notation",
+  "a": {
+   "regeln": {
+    "schwelle": 3
+   },
+   "stellungnahmen": [],
+   "bewertungEreignisse": [
+    {
+     "id": "b1",
+     "mitarbeiterId": "ma1"
+    }
+   ],
+   "notenVorschlaege": [
+    {
+     "id": "v1",
+     "mitarbeiterId": "ma1",
+     "status": "vorgeschlagen",
+     "delta": -1
+    }
+   ]
+  },
+  "b": {
+   "regeln": null,
+   "stellungnahmen": [],
+   "bewertungEreignisse": [
+    {
+     "id": "b1",
+     "mitarbeiterId": "ma1"
+    }
+   ],
+   "notenVorschlaege": [
+    {
+     "id": "v1",
+     "mitarbeiterId": "ma1",
+     "status": "angenommen",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ "rechnreg": {
+  "key": "state:rechnreg",
+  "a": {
+   "stand": "2026-10-01T00:00:00Z",
+   "rows": [
+    {
+     "nr": "R1",
+     "brutto": 100
+    },
+    {
+     "nr": "R2",
+     "brutto": 50
+    }
+   ]
+  },
+  "b": {
+   "stand": "2026-10-02T00:00:00Z",
+   "rows": [
+    {
+     "nr": "R1",
+     "brutto": 110
+    }
+   ]
+  }
+ },
+ "rechnungzuordnung": {
+  "key": "state:rechnungzuordnung",
+  "a": {
+   "19.10-25.10.26|8": {
+    "nr": "R1",
+    "betrag": 100,
+    "bestaetigt": true
+   },
+   "19.10-25.10.26|9": {
+    "nr": "R2",
+    "bestaetigt": false
+   }
+  },
+  "b": {
+   "19.10-25.10.26|8": {
+    "nr": "R1",
+    "betrag": 90,
+    "bestaetigt": true
+   }
+  }
+ },
+ "bareme": {
+  "key": "state:bareme",
+  "a": {
+   "historie": [
+    {
+     "abIso": "2026-10-20",
+     "wer": "A",
+     "strategie": "ausgewogen",
+     "baremId": "b1",
+     "gewichte": {
+      "x": 1
+     },
+     "ohneWirkung": false
+    },
+    {
+     "abIso": "2026-10-20",
+     "wer": "A",
+     "strategie": "ausgewogen",
+     "baremId": "b1",
+     "gewichte": {
+      "x": 1
+     },
+     "ohneWirkung": true
+    },
+    {
+     "abIso": "2026-10-27",
+     "wer": "B",
+     "strategie": "guenstig",
+     "baremId": "b2",
+     "gewichte": {
+      "x": 2
+     }
+    }
+   ]
+  },
+  "b": {
+   "historie": [
+    {
+     "abIso": "2026-10-20",
+     "wer": "A2",
+     "strategie": "ausgewogen",
+     "baremId": "b1",
+     "gewichte": {
+      "x": 1
+     }
+    }
+   ]
+  }
+ },
+ "dokumentregister": {
+  "key": "state:dokumentregister",
+  "a": [
+   {
+    "wurzel": "dr:datei:1",
+    "name": "A",
+    "richtung": "eingang",
+    "versionen": [
+     {
+      "versionId": "v1"
+     }
+    ],
+    "zustand": {
+     "bearbeitung": "neu"
+    },
+    "herkunft": {
+     "modul": "x"
+    },
+    "modellVersion": 1
+   },
+   {
+    "wurzel": "dr:datei:2",
+    "name": "B",
+    "richtung": "ausgang",
+    "versionen": []
+   }
+  ],
+  "b": [
+   {
+    "wurzel": "dr:datei:1",
+    "name": "A",
+    "richtung": "eingang",
+    "versionen": [
+     {
+      "versionId": "v1"
+     }
+    ],
+    "zustand": {
+     "bearbeitung": "bearbeitet"
+    },
+    "herkunft": {
+     "modul": "x"
+    },
+    "modellVersion": 1
+   }
+  ]
+ },
+ "dokumentregister_zeiger": {
+  "key": "state:dokumentregister_zeiger",
+  "a": [
+   {
+    "id": "dr:datei:1>person:7>betrifft",
+    "wurzel": "dr:datei:1",
+    "ziel": {
+     "art": "person",
+     "id": "7"
+    },
+    "rolle": "betrifft",
+    "bestaetigt": true
+   },
+   {
+    "id": "dr:datei:1>akte:A>anlageZu",
+    "wurzel": "dr:datei:1",
+    "ziel": {
+     "art": "akte",
+     "id": "A"
+    },
+    "rolle": "anlageZu",
+    "sids": [
+     "s1"
+    ]
+   }
+  ],
+  "b": [
+   {
+    "id": "dr:datei:1>person:7>betrifft",
+    "wurzel": "dr:datei:1",
+    "ziel": {
+     "art": "person",
+     "id": "7"
+    },
+    "rolle": "betrifft",
+    "bestaetigt": false
+   }
+  ]
+ },
+ "geo": {
+  "key": "geo:0766eb320b6a12e6",
+  "a": {
+   "lat": 49,
+   "lon": 8.4
+  },
+  "b": {
+   "lat": 49.1,
+   "lon": 8.4
+  }
+ },
+ "geoadr": {
+  "key": "geoadr:bda36b0d",
+  "a": {
+   "strasse": "Weg",
+   "hausnummer": "1",
+   "plz": "76131",
+   "ort": "K",
+   "punkt": {
+    "lat": 49,
+    "lon": 8
+   }
+  },
+  "b": {
+   "strasse": "Weg",
+   "plz": "76131"
+  }
+ },
+ "route": {
+  "key": "route:44b874df",
+  "a": 12.5,
+  "b": 13
+ },
+ "ist": {
+  "key": "state:ist",
+  "a": {
+   "19.10-25.10.26_8_1_0": {
+    "von": "07:00",
+    "bis": "15:30",
+    "st": "ok",
+    "ts": "2026-10-20T16:00:00Z",
+    "plan": 480,
+    "pause": 30
+   },
+   "19.10-25.10.26_8_1_1": {
+    "von": "07:00",
+    "bis": "15:00"
+   }
+  },
+  "b": {
+   "19.10-25.10.26_8_1_0": {
+    "von": "07:00",
+    "bis": "16:00",
+    "st": "ok",
+    "ts": "2026-10-20T17:00:00Z",
+    "plan": 480,
+    "pause": 30
+   }
+  }
+ },
+ "elkontrolle": {
+  "key": "state:elkontrolle",
+  "a": {
+   "19.10-25.10.26|8|1": {
+    "status": "bestaetigt",
+    "wer": "EL",
+    "ts": "2026-10-20T16:00:00Z"
+   },
+   "19.10-25.10.26|8|2": {
+    "status": "abgeschlossen",
+    "wer": "EL",
+    "bemerkung": "ok"
+   }
+  },
+  "b": {
+   "19.10-25.10.26|8|1": {
+    "status": "abgeschlossen",
+    "wer": "EL",
+    "ts": "2026-10-21T16:00:00Z",
+    "ersetzt": {
+     "status": "bestaetigt"
+    }
+   }
+  }
+ },
+ "warueck": {
+  "key": "state:warueck",
+  "a": [
+   {
+    "id": "wr1",
+    "tag": "19.10-25.10.26",
+    "name": "Anna Probe",
+    "antwort": "ja",
+    "status": "offen"
+   },
+   {
+    "id": "wr2",
+    "tag": "19.10-25.10.26",
+    "name": "Bert Probe"
+   }
+  ],
+  "b": [
+   {
+    "id": "wr1",
+    "tag": "19.10-25.10.26",
+    "name": "Anna Probe",
+    "antwort": "ja",
+    "status": "angewendet"
+   }
+  ]
+ },
+ "hinweise": {
+  "key": "state:hinweise",
+  "a": {
+   "0_3": "Schlüssel beim Pförtner",
+   "1_0": "Zufahrt Tor 2"
+  },
+  "b": {
+   "0_3": "Schlüssel beim Pförtner holen"
+  }
+ },
+ "verf": {
+  "key": "state:verf",
+  "a": {
+   "vf1": {
+    "2026-11-02": "ja",
+    "2026-11-03": "nein"
+   }
+  },
+  "b": {
+   "vf1": {
+    "2026-11-02": "nein"
+   }
+  }
+ },
+ "fuelwk": {
+  "key": "state:fuelwk",
+  "a": {
+   "19.10-25.10.26": {
+    "km": 120.5,
+    "l": 9.6,
+    "eur": 17.28,
+    "n": 3,
+    "fails": 1,
+    "proTag": {
+     "2026-10-20": {
+      "km": 40
+     }
+    },
+    "proTagVollstaendig": true,
+    "undatiert": 0,
+    "ts": "2026-10-26T08:00:00Z"
+   },
+   "26.10-01.11.26": {
+    "km": 10,
+    "l": 1,
+    "eur": 1.8,
+    "n": 1,
+    "fails": 0
+   }
+  },
+  "b": {
+   "19.10-25.10.26": {
+    "km": 130,
+    "l": 10.4,
+    "eur": 18.72,
+    "n": 3,
+    "fails": 0,
+    "proTagVollstaendig": false,
+    "undatiert": 1,
+    "ts": "2026-10-27T08:00:00Z"
+   }
+  }
+ },
+ "fuelreq": {
+  "key": "state:fuelreq",
+  "a": {
+   "anfragen": [
+    {
+     "id": "fa1",
+     "status": "eingereicht",
+     "mitarbeiterId": "ma1"
+    }
+   ],
+   "transaktionen": [
+    {
+     "id": "tx1"
+    }
+   ],
+   "belege": [],
+   "bewegungen": [],
+   "konten": {
+    "ma1": {
+     "saldo": 10
+    }
+   },
+   "chats": [],
+   "rueckzahlungen": [],
+   "lohnabzuege": [],
+   "belegverluste": [],
+   "verbrauchRegeln": {
+    "schwelleProzent": 20
+   }
+  },
+  "b": {
+   "anfragen": [
+    {
+     "id": "fa1",
+     "status": "beleg_erhalten",
+     "mitarbeiterId": "ma1"
+    }
+   ],
+   "transaktionen": [],
+   "belege": [],
+   "bewegungen": [],
+   "konten": {
+    "ma1": {
+     "saldo": 10
+    }
+   },
+   "chats": [],
+   "rueckzahlungen": [],
+   "lohnabzuege": [],
+   "belegverluste": [],
+   "verbrauchRegeln": {
+    "schwelleProzent": 20
+   }
+  }
+ },
+ "tankbelegzuordnung": {
+  "key": "state:tankbelegzuordnung",
+  "a": {
+   "b1": {
+    "baustelleKey": "19.10-25.10.26|8",
+    "modus": "direkt"
+   },
+   "b2": {
+    "ziele": [
+     {
+      "baustelleKey": "19.10-25.10.26|9"
+     }
+    ]
+   }
+  },
+  "b": {
+   "b1": {
+    "baustelleKey": "19.10-25.10.26|8",
+    "modus": "manuell"
+   }
+  }
+ },
+ "antraege": {
+  "key": "state:antraege",
+  "a": [
+   {
+    "id": "an1",
+    "typ": "urlaub",
+    "maId": "ma1",
+    "von": "2026-11-02",
+    "bis": "2026-11-06",
+    "status": "beantragt"
+   },
+   {
+    "id": "an2",
+    "typ": "gespraech",
+    "name": "B"
+   }
+  ],
+  "b": [
+   {
+    "id": "an1",
+    "typ": "urlaub",
+    "maId": "ma1",
+    "von": "2026-11-02",
+    "bis": "2026-11-06",
+    "status": "genehmigt"
+   }
+  ]
+ },
+ "sonstige_antraege": {
+  "key": "state:sonstige_antraege",
+  "a": {
+   "antraege": [
+    {
+     "id": "sa1",
+     "typ": "vorschuss",
+     "mitarbeiterId": "ma1",
+     "betrag": 100
+    }
+   ],
+   "checkins": [
+    {
+     "id": "ci1",
+     "mitarbeiterId": "ma1"
+    }
+   ]
+  },
+  "b": {
+   "antraege": [
+    {
+     "id": "sa1",
+     "typ": "vorschuss",
+     "mitarbeiterId": "ma1",
+     "betrag": 150
+    }
+   ],
+   "checkins": []
+  }
+ },
+ "personalakte": {
+  "key": "state:personalakte",
+  "a": {
+   "dokumente": {
+    "d1": {
+     "dateiId": "f1",
+     "fname": "a.pdf"
+    },
+    "d2": {
+     "dateiId": "f2",
+     "notiz": "x"
+    }
+   },
+   "medizinischZugriffe": [
+    {
+     "id": "mz1",
+     "dokumentId": "d1",
+     "mitarbeiterId": "ma1",
+     "akteur": "Verwaltung",
+     "ts": "2026-10-27T08:00:00Z"
+    }
+   ]
+  },
+  "b": {
+   "dokumente": {
+    "d1": {
+     "dateiId": "f1",
+     "fname": "a.pdf",
+     "pruefungNotiz": "geprüft"
+    }
+   },
+   "medizinischZugriffe": []
+  }
+ },
+ "fuhrpark": {
+  "key": "state:fuhrpark",
+  "a": {
+   "fahrzeuge": [
+    {
+     "id": "fz1",
+     "kennzeichen": "KA-AB 1",
+     "typ": "bus",
+     "verbrauch": 9.5,
+     "tuevBis": "2027-03-01",
+     "status": "verfuegbar"
+    },
+    {
+     "id": "fz2",
+     "kennzeichen": "KA-AB 2"
+    }
+   ],
+   "versicherungen": [
+    {
+     "id": "v1",
+     "fahrzeugId": "fz1"
+    }
+   ],
+   "fuehrerscheine": {
+    "ma1": {
+     "klasse": "B"
+    }
+   },
+   "einstellungen": {
+    "verbrauchBus": 10
+   },
+   "zuordnungen": [],
+   "ereignisse": [],
+   "kfzKosten": [],
+   "protokolle": [],
+   "dokumente": [],
+   "fahrzeugAnfragen": []
+  },
+  "b": {
+   "fahrzeuge": [
+    {
+     "id": "fz1",
+     "kennzeichen": "KA-AB 1",
+     "typ": "bus",
+     "verbrauch": 10,
+     "tuevBis": "2027-03-01",
+     "status": "werkstatt"
+    }
+   ],
+   "versicherungen": [
+    {
+     "id": "v1",
+     "fahrzeugId": "fz1"
+    }
+   ],
+   "fuehrerscheine": {},
+   "einstellungen": {
+    "verbrauchBus": 10
+   },
+   "zuordnungen": [],
+   "ereignisse": [],
+   "kfzKosten": [],
+   "protokolle": [],
+   "dokumente": [],
+   "fahrzeugAnfragen": []
+  }
+ },
+ "dokumente": {
+  "key": "state:dokumente",
+  "a": [
+   {
+    "id": "dok-b",
+    "wurzel": "dok-b",
+    "vorgaenger": null,
+    "version": 1,
+    "modellVersion": 1,
+    "vorlage": "JOS-QM-CL-BAU-001",
+    "vorlageVersion": "3",
+    "akte": "AK-1",
+    "baustelle": "0|1",
+    "sids": [
+     "s1"
+    ],
+    "zeitraum": {
+     "von": "2026-10-26"
+    },
+    "felder": {
+     "a": {
+      "wert": 1
+     }
+    },
+    "tabellen": null,
+    "zuErgaenzen": [],
+    "zustand": "Entwurf",
+    "erstelltAm": "2026-10-26T08:00:00.000Z",
+    "erstelltVon": "X",
+    "geaendertAm": null,
+    "ausgabe": null,
+    "rueckgabe": null,
+    "verlauf": [],
+    "verteilt": [],
+    "umlauf": [],
+    "unterschriften": []
+   },
+   {
+    "id": "dok-a",
+    "wurzel": "dok-a",
+    "vorgaenger": null,
+    "version": 1,
+    "modellVersion": 1,
+    "vorlage": "JOS-QM-CL-BAU-001",
+    "vorlageVersion": "3",
+    "akte": "AK-1",
+    "baustelle": "0|1",
+    "sids": [
+     "s1"
+    ],
+    "zeitraum": {
+     "von": "2026-10-26"
+    },
+    "felder": {
+     "a": {
+      "wert": 1
+     }
+    },
+    "tabellen": null,
+    "zuErgaenzen": [],
+    "zustand": "gesendet",
+    "erstelltAm": "2026-10-26T08:00:00.000Z",
+    "erstelltVon": "X",
+    "geaendertAm": null,
+    "ausgabe": null,
+    "rueckgabe": null,
+    "verlauf": [],
+    "verteilt": [],
+    "umlauf": [],
+    "unterschriften": []
+   }
+  ]
+ },
+ "dossiers": {
+  "key": "state:dossiers",
+  "a": [
+   {
+    "id": "do-2",
+    "nr": "D-2"
+   },
+   {
+    "id": "do-1",
+    "nr": "D-1",
+    "woche": "KW44",
+    "version": 2,
+    "stand": "offen"
+   }
+  ]
+ },
+ "praesenz": {
+  "key": "plan:praesenz:26.10-01.11.2026",
+  "a": {
+   "sz-a": {
+    "name": "A",
+    "kasten": "0|1",
+    "seit": "2026-10-26T10:00:00.000Z",
+    "bis": 1893456000000
+   },
+   "sz-b": {
+    "name": "B",
+    "kasten": "",
+    "seit": null,
+    "bis": 1893456000000
+   }
+  }
+ },
+ "dispoprofile": {
+  "key": "state:dispoprofiles",
+  "a": {
+   "a@x.invalid": {
+    "email": "a@x.invalid",
+    "drole": "chefin",
+    "name": "A"
+   },
+   "b@x.invalid": {
+    "email": "b@x.invalid",
+    "drole": "dispo",
+    "name": "B"
+   }
+  }
+ },
+ "zeitbefunde": {
+  "key": "state:zeitbefunde",
+  "a": {
+   "s:sid-1|p:Max": {
+    "sid": "sid-1",
+    "tag": "2026-10-26",
+    "person": {
+     "maId": "m1",
+     "name": "Max"
+    },
+    "ort": {
+     "weekTag": "26.10-01.11.2026",
+     "d": 0,
+     "bi": 2,
+     "pi": 1
+    },
+    "quellen": {
+     "ist": {
+      "von": "07:00"
+     }
+    },
+    "korrekturen": []
+   }
+  }
+ },
+ "unterkunft_entscheidungen": {
+  "key": "state:unterkunft_entscheidungen",
+  "a": {
+   "entscheidungen": [
+    {
+     "id": "ue-1",
+     "mitarbeiterId": "sp-uk",
+     "mitarbeiterName": "Probe Person",
+     "baustelle": "B-1",
+     "von": "2026-11-02",
+     "bis": "2026-11-06",
+     "wahl": "hotel",
+     "zurueckgenommen": false,
+     "schritte": []
+    }
+   ],
+   "kandidaten": [
+    {
+     "id": "uk-2",
+     "mitarbeiterId": "sp-uk",
+     "mitarbeiterName": "Probe Person",
+     "baustelle": "B-1",
+     "von": "2026-11-02",
+     "bis": "2026-11-06",
+     "entfernt": false,
+     "grund": "km"
+    },
+    {
+     "id": "uk-1",
+     "mitarbeiterId": "sp-uk",
+     "mitarbeiterName": "Probe Person",
+     "baustelle": "B-1",
+     "von": "2026-11-02",
+     "bis": "2026-11-06",
+     "entfernt": false,
+     "grund": "km"
+    }
+   ]
+  }
+ },
+ "bestaetigungen": {
+  "key": "state:conf2",
+  "a": {
+   "20.10-26.10.26_Anna Muster": {
+    "gedeckt": true,
+    "schichten": {
+     "s1": "ok",
+     "s2": "abgelehnt"
+    },
+    "ts": "2026-10-19T08:00:00Z"
+   },
+   "20.10-26.10.26_Bert Beispiel": {
+    "gedeckt": false,
+    "schichten": {},
+    "ts": "2026-10-19T09:00:00Z"
+   }
+  },
+  "b": {
+   "20.10-26.10.26_Anna Muster": {
+    "gedeckt": true,
+    "schichten": {
+     "s1": "ok",
+     "s2": "ok"
+    },
+    "ts": "2026-10-20T08:00:00Z"
+   }
+  }
+ },
+ "bestaetigungen_v1": {
+  "key": "state:conf",
+  "a": {
+   "13.10-19.10.26_Anna Muster": "2026-10-12T18:00:00Z",
+   "13.10-19.10.26_Bert Beispiel": "2026-10-12T19:00:00Z|whatsapp"
+  },
+  "b": {
+   "13.10-19.10.26_Anna Muster": "2026-10-12T18:00:00Z"
+  }
+ },
+ "material": {
+  "key": "state:material",
+  "a": {
+   "inventar": [
+    {
+     "id": "m1",
+     "name": "Warnweste",
+     "kategorie": "PSA",
+     "einheit": "Stk",
+     "bestand": 40
+    },
+    {
+     "id": "m2",
+     "name": "Helm",
+     "kategorie": "PSA",
+     "bestand": 12
+    }
+   ],
+   "bewegungen": [
+    {
+     "id": "b1",
+     "typ": "ausgabe",
+     "artikelId": "m1",
+     "menge": 2,
+     "maId": "ma-1",
+     "datum": "2026-10-20"
+    }
+   ],
+   "rueckgaben": [
+    {
+     "id": "r1",
+     "artikelId": "m1",
+     "menge": 1,
+     "maId": "ma-1"
+    }
+   ],
+   "verbrauch": [
+    {
+     "id": "v1",
+     "artikelId": "m2",
+     "menge": 1,
+     "baustelle": "B-1"
+    }
+   ],
+   "nichtErhalten": [],
+   "audit": [
+    {
+     "id": "a1",
+     "art": "bewegung",
+     "ts": "2026-10-20T10:00:00Z",
+     "text": "Ausgabe"
+    }
+   ],
+   "vorschlagEntscheidungen": {
+    "m1|m2": "getrennt"
+   },
+   "qrEinzelKategorien": {
+    "PSA": true
+   },
+   "geloeschteStammdaten": [
+    "m9"
+   ]
+  },
+  "b": {
+   "inventar": [
+    {
+     "id": "m1",
+     "name": "Warnweste",
+     "kategorie": "PSA",
+     "einheit": "Stk",
+     "bestand": 38
+    }
+   ],
+   "bewegungen": [
+    {
+     "id": "b1",
+     "typ": "ausgabe",
+     "artikelId": "m1",
+     "menge": 2,
+     "maId": "ma-1",
+     "datum": "2026-10-20"
+    },
+    {
+     "id": "b2",
+     "typ": "rueckgabe",
+     "artikelId": "m1",
+     "menge": 1
+    }
+   ],
+   "rueckgaben": [],
+   "verbrauch": [],
+   "nichtErhalten": [
+    {
+     "id": "n1",
+     "artikelId": "m2"
+    }
+   ],
+   "audit": [],
+   "vorschlagEntscheidungen": {},
+   "qrEinzelKategorien": {},
+   "geloeschteStammdaten": [
+    "m9",
+    "m2"
+   ]
+  }
+ },
+ "kaskaden": {
+  "key": "state:kaskade_journal",
+  "a": [
+   {
+    "id": "k1",
+    "art": "baustelle_geloescht",
+    "wer": "ma-1",
+    "drole": "teamleiter",
+    "grund": "krank",
+    "offen": true,
+    "versuche": 1,
+    "begonnenAm": "2026-10-20T06:00:00Z",
+    "zweige": [
+     {
+      "an": "ma-2",
+      "status": "offen"
+     }
+    ]
+   },
+   {
+    "id": "k2",
+    "art": "baustelle_geloescht",
+    "wer": "ma-3",
+    "offen": false,
+    "begonnenAm": "2026-10-19T06:00:00Z",
+    "beendetAm": "2026-10-19T07:00:00Z",
+    "zweige": []
+   }
+  ],
+  "b": [
+   {
+    "id": "k1",
+    "art": "baustelle_geloescht",
+    "wer": "ma-1",
+    "drole": "teamleiter",
+    "grund": "krank",
+    "offen": false,
+    "versuche": 2,
+    "begonnenAm": "2026-10-20T06:00:00Z",
+    "beendetAm": "2026-10-20T08:00:00Z",
+    "zweige": [
+     {
+      "an": "ma-2",
+      "status": "angenommen"
+     }
+    ]
+   }
+  ]
+ },
+ "sentinelle": {
+  "key": "state:sentinelle",
+  "a": {
+   "konstate": [
+    {
+     "am": "2026-10-20T06:00:00Z",
+     "art": "schreiben_beim_laden",
+     "schluessel": "state:fuelreq",
+     "was": "409"
+    },
+    {
+     "am": "2026-10-20T06:05:00Z",
+     "art": "schreiben_beim_laden",
+     "schluessel": "state:notation",
+     "was": "409"
+    }
+   ]
+  },
+  "b": {
+   "konstate": [
+    {
+     "am": "2026-10-20T06:05:00Z",
+     "art": "schreiben_beim_laden",
+     "schluessel": "state:notation",
+     "was": "409"
+    },
+    {
+     "am": "2026-10-20T07:00:00Z",
+     "art": "lohn_cent",
+     "schluessel": "state:ist",
+     "was": "timeout"
+    }
+   ]
+  }
+ },
+ "unterkunft": {
+  "key": "state:unterkunft",
+  "a": {
+   "unterkuenfte": [
+    {
+     "id": "uk-3",
+     "name": "Pension Bahnblick",
+     "adresse": "Bahnhofstr. 12, 67346 Speyer",
+     "betten": 4,
+     "preisNacht": 32.5,
+     "baustelle": "Baustelle Süd",
+     "belegungen": [
+      {
+       "id": "ub-uk-3",
+       "maId": "milan-alder",
+       "name": "Milan Älder",
+       "von": "2026-10-20",
+       "bis": ""
+      }
+     ],
+     "zahlungen": [],
+     "notiz": null
+    },
+    {
+     "id": "uk-1",
+     "name": "Monteurwohnung Rheinhafen",
+     "adresse": "Bahnhofstr. 12, 67346 Speyer",
+     "betten": 6,
+     "preisNacht": 32.5,
+     "baustelle": "Baustelle Süd",
+     "belegungen": [
+      {
+       "id": "ub-uk-1",
+       "maId": "milan-alder",
+       "name": "Milan Älder",
+       "von": "2026-10-20",
+       "bis": ""
+      }
+     ],
+     "zahlungen": [],
+     "notiz": null
+    },
+    {
+     "id": "uk-2",
+     "name": "Zimmer Ölweg",
+     "adresse": "Bahnhofstr. 12, 67346 Speyer",
+     "betten": 4,
+     "preisNacht": 28.75,
+     "baustelle": "Baustelle Süd",
+     "belegungen": [
+      {
+       "id": "ub-uk-2",
+       "maId": "milan-alder",
+       "name": "Milan Älder",
+       "von": "2026-10-20",
+       "bis": ""
+      }
+     ],
+     "zahlungen": [],
+     "notiz": null
+    }
+   ]
+  },
+  "b": {
+   "unterkuenfte": [
+    {
+     "id": "uk-4",
+     "name": "Gästehaus Mühle",
+     "adresse": "Bahnhofstr. 12, 67346 Speyer",
+     "betten": 4,
+     "preisNacht": 32.5,
+     "baustelle": "Baustelle Süd",
+     "belegungen": [
+      {
+       "id": "ub-uk-4",
+       "maId": "milan-alder",
+       "name": "Milan Älder",
+       "von": "2026-10-20",
+       "bis": ""
+      }
+     ],
+     "zahlungen": [],
+     "notiz": null
+    },
+    {
+     "id": "uk-1",
+     "name": "Monteurwohnung Rheinhafen",
+     "adresse": "Bahnhofstr. 12, 67346 Speyer",
+     "betten": 5,
+     "preisNacht": 32.5,
+     "baustelle": "",
+     "belegungen": [
+      {
+       "id": "ub-uk-1",
+       "maId": "milan-alder",
+       "name": "Milan Älder",
+       "von": "2026-10-20",
+       "bis": ""
+      }
+     ],
+     "zahlungen": [],
+     "notiz": null
+    }
+   ]
+  }
+ },
+ "unterkunft_regeln": {
+  "key": "state:unterkunft_regeln",
+  "a": {
+   "bedarfAbStufe": "fern",
+   "warnAuslastung": 0.85,
+   "vertragWarnTage": 30
+  },
+  "b": {
+   "bedarfAbStufe": "mittel",
+   "warnAuslastung": 0.9,
+   "vertragWarnTage": 14,
+   "notiz": "geändert"
+  }
+ },
+ "unterkunft_entscheidung_regeln": {
+  "key": "state:unterkunft_entscheidung_regeln",
+  "a": {
+   "fahrzeitSchwelleMin": 60,
+   "kmPauschale": 0.3,
+   "plafondNacht": null
+  },
+  "b": {
+   "fahrzeitSchwelleMin": 75,
+   "kmPauschale": 0.35,
+   "plafondNacht": 45.5
+  }
+ },
+ "unterkunft_vertraege": {
+  "key": "state:unterkunft_vertraege",
+  "a": {
+   "vertraege": [
+    {
+     "id": "uv-2",
+     "unterkunftId": "uk-1",
+     "von": "2026-10-01",
+     "bis": "2027-03-31",
+     "miete": 1350,
+     "status": "aktiv",
+     "vermieter": "Frau Weiß"
+    },
+    {
+     "id": "uv-1",
+     "unterkunftId": "uk-3",
+     "von": "2026-09-01",
+     "bis": null,
+     "miete": 980.5,
+     "status": "aktiv"
+    }
+   ]
+  },
+  "b": {
+   "vertraege": [
+    {
+     "id": "uv-2",
+     "unterkunftId": "uk-1",
+     "von": "2026-10-01",
+     "bis": "2026-12-31",
+     "miete": 1350,
+     "status": "beendet",
+     "vermieter": "Frau Weiß"
+    },
+    {
+     "id": "uv-1",
+     "unterkunftId": "uk-3",
+     "von": "2026-09-01",
+     "bis": null,
+     "miete": 980.5,
+     "status": "aktiv"
+    }
+   ]
+  }
+ },
+ "unterkunft_zahlungen": {
+  "key": "state:unterkunft_zahlungen",
+  "a": {
+   "zahlungen": [
+    {
+     "id": "uz-2",
+     "vertragId": "uv-2",
+     "monat": "2026-11",
+     "soll": 1350,
+     "ist": null,
+     "status": "offen"
+    },
+    {
+     "id": "uz-1",
+     "vertragId": "uv-2",
+     "monat": "2026-10",
+     "soll": 1350,
+     "ist": 1349.99,
+     "status": "teilbezahlt",
+     "notiz": "Überweisung"
+    }
+   ]
+  },
+  "b": {
+   "zahlungen": [
+    {
+     "id": "uz-1",
+     "vertragId": "uv-2",
+     "monat": "2026-10",
+     "soll": 1350,
+     "ist": 1350,
+     "status": "bezahlt",
+     "notiz": "Überweisung"
+    }
+   ]
+  }
+ },
+ "unterkunft_zuordnungen": {
+  "key": "state:unterkunft_zuordnungen",
+  "a": {
+   "zuordnungen": [
+    {
+     "id": "uzo-2",
+     "baustelle": "Baustelle Süd",
+     "unterkunftId": "uk-1",
+     "von": "2026-10-26",
+     "bis": "2026-11-30",
+     "personen": 3,
+     "quelle": "einsatzplanung",
+     "notiz": "",
+     "beendet": false
+    },
+    {
+     "id": "uzo-1",
+     "baustelle": "Gleis Nord",
+     "unterkunftId": "uk-3",
+     "von": "2026-10-01",
+     "bis": null,
+     "anteilProzent": 50,
+     "quelle": "manuell",
+     "notiz": "Größere Gruppe",
+     "beendet": false
+    }
+   ]
+  },
+  "b": {
+   "zuordnungen": [
+    {
+     "id": "uzo-1",
+     "baustelle": "Gleis Nord",
+     "unterkunftId": "uk-3",
+     "von": "2026-10-01",
+     "bis": "2026-10-31",
+     "anteilProzent": 50,
+     "quelle": "manuell",
+     "notiz": "Größere Gruppe",
+     "beendet": true
+    }
+   ]
+  }
+ },
+ "unterkunft_elmarke": {
+  "key": "state:unterkunft:elmarke",
+  "a": {
+   "marken": [
+    {
+     "id": "elm:ma2:baustelle-sud",
+     "baustelle": "Baustelle Süd",
+     "mitarbeiterId": "ma2",
+     "mitarbeiterName": "B",
+     "gesetztVon": "Dispo",
+     "am": "2026-10-29T08:00:00.000Z"
+    },
+    {
+     "id": "elm:ma1:baustelle-sud",
+     "baustelle": "Baustelle Süd",
+     "mitarbeiterId": "ma1",
+     "mitarbeiterName": "Jürgen",
+     "gesetztVon": null,
+     "am": "2026-10-29T07:00:00.000Z"
+    }
+   ]
+  },
+  "b": {
+   "marken": [
+    {
+     "id": "elm:ma1:baustelle-sud",
+     "baustelle": "Baustelle Süd",
+     "mitarbeiterId": "ma1",
+     "mitarbeiterName": "Jürgen",
+     "gesetztVon": null,
+     "am": "2026-10-29T07:00:00.000Z"
+    }
+   ]
+  }
+ },
+ "fahrgemeinschaft": {
+  "key": "state:fahrgemeinschaft",
+  "a": {
+   "fahrten": [
+    {
+     "id": "fa-2",
+     "datum": "2026-10-30",
+     "baustelle": "Baustelle Süd",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitfahrer": [
+      {
+       "maId": "ma2",
+       "name": "B"
+      }
+     ],
+     "km": 41.7,
+     "notiz": null
+    },
+    {
+     "id": "fa-1",
+     "datum": "2026-10-30",
+     "baustelle": "Baustelle Süd",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitfahrer": [
+      {
+       "maId": "ma2",
+       "name": "B"
+      }
+     ],
+     "km": 12.25,
+     "notiz": null
+    },
+    {
+     "id": "fa-3",
+     "datum": "2026-10-30",
+     "baustelle": "Baustelle Süd",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitfahrer": [],
+     "km": 41.7,
+     "notiz": null
+    }
+   ]
+  },
+  "b": {
+   "fahrten": [
+    {
+     "id": "fa-1",
+     "datum": "2026-10-30",
+     "baustelle": "Baustelle Süd",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitfahrer": [
+      {
+       "maId": "ma2",
+       "name": "B"
+      }
+     ],
+     "km": 13,
+     "notiz": "Umweg über Öhringen"
+    },
+    {
+     "id": "fa-4",
+     "datum": "2026-10-30",
+     "baustelle": "Baustelle Süd",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitfahrer": [
+      {
+       "maId": "ma2",
+       "name": "B"
+      }
+     ],
+     "km": 41.7,
+     "notiz": null
+    }
+   ]
+  }
+ },
+ "fahrgemeinschaft_papierkorb": {
+  "key": "state:fahrgemeinschaft_papierkorb",
+  "a": [
+   {
+    "id": "fa-9",
+    "datum": "2026-10-30",
+    "baustelle": "Baustelle Süd",
+    "fahrer": {
+     "maId": "ma1",
+     "name": "Jürgen"
+    },
+    "mitfahrer": [
+     {
+      "maId": "ma2",
+      "name": "B"
+     }
+    ],
+    "km": 41.7,
+    "notiz": null,
+    "geloescht": true,
+    "deletedAt": "2026-10-28T10:00:00.000Z",
+    "geloeschtVon": "Dispo",
+    "geloeschtGrund": "doppelt"
+   },
+   {
+    "id": "fa-8",
+    "datum": "2026-10-30",
+    "baustelle": "Baustelle Süd",
+    "fahrer": {
+     "maId": "ma1",
+     "name": "Jürgen"
+    },
+    "mitfahrer": [
+     {
+      "maId": "ma2",
+      "name": "B"
+     }
+    ],
+    "km": 41.7,
+    "notiz": null,
+    "geloescht": true,
+    "deletedAt": "2026-10-27T10:00:00.000Z",
+    "geloeschtVon": null,
+    "geloeschtGrund": null
+   }
+  ],
+  "b": [
+   {
+    "id": "fa-9",
+    "datum": "2026-10-30",
+    "baustelle": "Baustelle Süd",
+    "fahrer": {
+     "maId": "ma1",
+     "name": "Jürgen"
+    },
+    "mitfahrer": [
+     {
+      "maId": "ma2",
+      "name": "B"
+     }
+    ],
+    "km": 41.7,
+    "notiz": null,
+    "geloescht": true,
+    "deletedAt": "2026-10-28T10:00:00.000Z",
+    "geloeschtVon": "Dispo",
+    "geloeschtGrund": "doppelt – Größe"
+   }
+  ]
+ },
+ "fahrgemeinschaft_probleme": {
+  "key": "state:fahrgemeinschaft_probleme",
+  "a": {
+   "probleme": [
+    {
+     "id": "fp-2",
+     "fgId": "fg-1",
+     "maId": "ma2",
+     "text": "Fahrer zu spät – Ärger",
+     "status": "offen",
+     "am": "2026-10-29T06:30:00.000Z"
+    },
+    {
+     "id": "fp-1",
+     "fgId": "fg-1",
+     "maId": "ma1",
+     "text": "Auto voll",
+     "status": "offen",
+     "am": "2026-10-28T06:30:00.000Z"
+    }
+   ]
+  },
+  "b": {
+   "probleme": [
+    {
+     "id": "fp-1",
+     "fgId": "fg-1",
+     "maId": "ma1",
+     "text": "Auto voll",
+     "status": "geklaert",
+     "am": "2026-10-28T06:30:00.000Z",
+     "geklaertAm": "2026-10-29T09:00:00.000Z"
+    }
+   ]
+  }
+ },
+ "fahrgemeinschaft_regeln": {
+  "key": "state:fahrgemeinschaft_regeln",
+  "a": {
+   "maxUmwegKm": 15,
+   "maxMitfahrer": 4,
+   "kmSatz": 0.2
+  },
+  "b": {
+   "maxUmwegKm": 12.5,
+   "maxMitfahrer": 3,
+   "kmSatz": 0.25,
+   "hinweis": "Führerschein prüfen"
+  }
+ },
+ "fahrgemeinschaft_vorschlaege": {
+  "key": "state:fahrgemeinschaft_vorschlaege",
+  "a": {
+   "vorschlaege": [
+    {
+     "id": "fgv:2026-10-30:baustelle-sud:ma1",
+     "datum": "2026-10-30",
+     "baustelle": "Baustelle Süd",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitfahrer": [
+      "ma2"
+     ]
+    },
+    {
+     "id": "fgv:2026-10-29:baustelle-sud:x",
+     "datum": "2026-10-29",
+     "baustelle": "Baustelle Süd",
+     "fahrer": null,
+     "mitfahrer": []
+    }
+   ],
+   "stand": "2026-10-29T08:00:00.000Z"
+  },
+  "b": {
+   "vorschlaege": [
+    {
+     "id": "fgv:2026-10-30:baustelle-sud:ma1",
+     "datum": "2026-10-30",
+     "baustelle": "Baustelle Süd",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitfahrer": [
+      "ma2",
+      "ma3"
+     ]
+    }
+   ],
+   "stand": "2026-10-29T09:00:00.000Z"
+  }
+ },
+ "fahrgemeinschaften": {
+  "key": "state:fahrgemeinschaften",
+  "a": {
+   "fahrgemeinschaften": [
+    {
+     "id": "fg-2",
+     "name": "FG Süd – fg-2",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitglieder": [
+      "ma1",
+      "ma2"
+     ],
+     "baustelle": "Baustelle Süd",
+     "gueltigAb": "2026-10-26",
+     "status": "aktiv"
+    },
+    {
+     "id": "fg-1",
+     "name": "FG Süd – fg-1",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitglieder": [
+      "ma1",
+      "e-f2u"
+     ],
+     "baustelle": "Baustelle Süd",
+     "gueltigAb": "2026-10-26",
+     "status": "aktiv"
+    },
+    {
+     "id": "fg-3",
+     "name": "FG Süd – fg-3",
+     "fahrer": null,
+     "mitglieder": [
+      "ma1",
+      "ma2"
+     ],
+     "baustelle": "Baustelle Süd",
+     "gueltigAb": "2026-10-26",
+     "status": "pausiert"
+    }
+   ]
+  },
+  "b": {
+   "fahrgemeinschaften": [
+    {
+     "id": "fg-1",
+     "name": "FG Süd – fg-1",
+     "fahrer": {
+      "maId": "ma1",
+      "name": "Jürgen"
+     },
+     "mitglieder": [
+      "ma1",
+      "e-f2u",
+      "ma3"
+     ],
+     "baustelle": "Baustelle Süd",
+     "gueltigAb": "2026-10-26",
+     "status": "aktiv"
+    }
+   ]
+  }
+ },
+ "ketten": {
+  "key": "state:ketten",
+  "a": [
+   {
+    "id": "k1",
+    "art": "abwesenheit",
+    "titel": "Ersatz für Müller",
+    "schritte": [
+     {
+      "id": "s1",
+      "stand": "offen"
+     }
+    ],
+    "betrag": 12.5
+   },
+   {
+    "id": "k2",
+    "art": "baustellenende",
+    "titel": "Übergabe",
+    "schritte": [],
+    "notiz": null
+   }
+  ],
+  "b": [
+   {
+    "id": "k2",
+    "art": "baustellenende",
+    "titel": "Übergabe ✓",
+    "schritte": [
+     {
+      "id": "s9",
+      "stand": "erledigt"
+     }
+    ],
+    "notiz": null
+   }
+  ]
+ },
+ "planungsfaelle": {
+  "key": "state:planungsfaelle",
+  "a": [
+   {
+    "id": "pf1",
+    "name": "Jörg Bäcker",
+    "status": "offen",
+    "woche": "26.10-01.11.26"
+   },
+   {
+    "id": "pf2",
+    "name": "Anna",
+    "status": "geklaert",
+    "grund": null
+   }
+  ],
+  "b": [
+   {
+    "id": "pf1",
+    "name": "Jörg Bäcker",
+    "status": "geklaert",
+    "woche": "26.10-01.11.26"
+   }
+  ]
+ },
+ "steuerfaelle": {
+  "key": "state:steuerfaelle",
+  "a": {
+   "faeden": {
+    "fall:unterkunft:B1:2026-10-27": [
+     {
+      "wer": "chefin",
+      "text": "Zimmer gebucht",
+      "am": "2026-10-27T08:00:00Z"
+     }
+    ],
+    "fall:distanz:B2:2026-10-28": [
+     {
+      "wer": "einsatzleiter",
+      "text": "Fahrt über Köln",
+      "am": "2026-10-28T09:30:00Z"
+     }
+    ]
+   }
+  },
+  "b": {
+   "faeden": {
+    "fall:distanz:B2:2026-10-28": []
+   }
+  }
+ },
+ "lehren": {
+  "key": "state:lehren",
+  "a": [
+   {
+    "id": "l1",
+    "titel": "Prüfung vor Übergabe",
+    "geltung": "alle",
+    "quelle": {
+     "art": "aufgabe"
+    }
+   },
+   {
+    "id": "l2",
+    "titel": "Zweite",
+    "geltung": null
+   }
+  ],
+  "b": [
+   {
+    "id": "l1",
+    "titel": "Prüfung vor Übergabe (neu)",
+    "geltung": "alle",
+    "quelle": {
+     "art": "aufgabe"
+    }
+   }
+  ]
+ },
+ "finanzen": {
+  "key": "state:finanzen",
+  "a": {
+   "rechnungen": [
+    {
+     "id": "r1",
+     "nr": "M-77",
+     "betrag": 850.25,
+     "baustelle": "Kaiserslautern Hbf"
+    }
+   ],
+   "ausgaben": [
+    {
+     "id": "a1",
+     "typ": "Miete",
+     "betrag": 800,
+     "monatlich": true
+    }
+   ],
+   "margeZiel": 20,
+   "matpreise": {
+    "Kegel": 3.75
+   },
+   "kostenmodell": [
+    {
+     "id": "km1",
+     "kat": "PSA/Kleidung",
+     "betrag": 12.5
+    }
+   ],
+   "reglinks": {
+    "R-1": "A-2291"
+   },
+   "regZeit": {}
+  },
+  "b": {
+   "rechnungen": [],
+   "ausgaben": [
+    {
+     "id": "a1",
+     "typ": "Miete",
+     "betrag": 820.5,
+     "monatlich": true
+    }
+   ],
+   "margeZiel": 18.5,
+   "matpreise": {},
+   "kostenmodell": [],
+   "reglinks": {},
+   "regZeit": {
+    "R-1": "2026-10-28"
+   }
+  }
+ },
+ "distanzmatrix": {
+  "key": "state:distanzmatrix",
+  "a": {
+   "eintraege": {
+    "dist:auto:Mainz:Köln": {
+     "km": 182.4,
+     "min": 115,
+     "quelle": "osrm"
+    },
+    "dist:bahn:Mainz:Fulda": {
+     "km": 145,
+     "min": null
+    }
+   }
+  },
+  "b": {
+   "eintraege": {
+    "dist:auto:Mainz:Köln": {
+     "km": 183,
+     "min": 117,
+     "quelle": "manuell"
+    }
+   }
+  }
+ },
+ "aufgabenerinnerung": {
+  "key": "state:aufgabenerinnerung",
+  "a": {
+   "t-1": "2026-10-27",
+   "t-2": "2026-10-28"
+  },
+  "b": {
+   "t-2": "2026-10-29"
+  }
+ },
+ "aufgabenerinnerung_zurueck": {
+  "key": "state:aufgabenerinnerung-zurueck",
+  "a": {
+   "t-1": "2026-10-27"
+  },
+  "b": {}
+ },
+ "chatindex": {
+  "key": "state:chatindex",
+  "a": [
+   "konv-1",
+   "konv-2",
+   "konv-ü"
+  ],
+  "b": [
+   "konv-2"
+  ]
+ },
+ "sakrakanal": {
+  "key": "state:sakrakanal",
+  "a": {
+   "messages": [
+    {
+     "id": "sm1",
+     "text": "Bitte LN hochladen",
+     "vonName": "Büro",
+     "ts": "2026-10-27T08:00:00Z",
+     "an": []
+    },
+    {
+     "id": "sm2",
+     "text": "Erledigt",
+     "vonName": "Sakra Jürgen",
+     "ts": "2026-10-27T09:00:00Z",
+     "dateien": [
+      {
+       "fileId": "f1",
+       "fname": "ln.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "messages": [
+    {
+     "id": "sm2",
+     "text": "Erledigt",
+     "vonName": "Sakra Jürgen",
+     "ts": "2026-10-27T09:00:00Z",
+     "gelesenVon": [
+      "lnb"
+     ]
+    }
+   ]
+  }
+ },
+ "lnklaerung": {
+  "key": "state:lnklaerung",
+  "a": [
+   {
+    "id": "kl1",
+    "ref": {
+     "weekTag": "26.10-01.11.26",
+     "bi": 3,
+     "tag": 1
+    },
+    "status": "offen",
+    "text": "Zeit fehlt",
+    "verlauf": []
+   },
+   {
+    "id": "kl2",
+    "ref": {
+     "weekTag": "26.10-01.11.26",
+     "bi": 4,
+     "tag": 2
+    },
+    "status": "geklaert",
+    "text": null
+   }
+  ],
+  "b": [
+   {
+    "id": "kl1",
+    "ref": {
+     "weekTag": "26.10-01.11.26",
+     "bi": 3,
+     "tag": 1
+    },
+    "status": "geklaert",
+    "text": "Zeit fehlt",
+    "verlauf": [
+     {
+      "am": "2026-10-28",
+      "wer": "lnb"
+     }
+    ]
+   }
+  ]
+ },
+ "smart_bilanz": {
+  "key": "state:smart-bilanz",
+  "a": {
+   "v": 1,
+   "wochen": [
+    {
+     "woche": "2026-W43",
+     "file": [
+      {
+       "art": "x",
+       "n": 2
+      }
+     ],
+     "wer": "chefin"
+    },
+    {
+     "woche": "2026-W44",
+     "file": [],
+     "wer": "qm"
+    }
+   ]
+  },
+  "b": {
+   "v": 1,
+   "wochen": [
+    {
+     "woche": "2026-W44",
+     "file": [
+      {
+       "art": "y",
+       "n": 0.5
+      }
+     ],
+     "wer": "qm"
+    }
+   ]
+  }
+ },
+ "statistik": {
+  "key": "state:statistik",
+  "a": {
+   "zuordnungen": {
+    "k-2": {
+     "baustelle": "Baustelle Süd",
+     "anteil": 0.5
+    },
+    "k-1": {
+     "baustelle": "Nord",
+     "anteil": 1
+    }
+   },
+   "eigeneKosten": [
+    {
+     "id": "ek-3",
+     "betrag": 12.75,
+     "kategorie": "Büro",
+     "datum": "2026-10-03"
+    },
+    {
+     "id": "ek-1",
+     "betrag": 1200,
+     "kategorie": "Miete",
+     "datum": "2026-10-01",
+     "notiz": null
+    }
+   ],
+   "papierkorb": [
+    {
+     "id": "ek-9",
+     "betrag": 3.5,
+     "geloescht": true,
+     "deletedAt": "2026-10-20T12:00:00.000Z"
+    }
+   ],
+   "einstellungen": {
+    "kostenmodell": {
+     "stunde": 31.4,
+     "gemein": "prozent"
+    }
+   },
+   "_feld": {
+    "ausserhalb": true
+   }
+  },
+  "b": {
+   "zuordnungen": {
+    "k-1": {
+     "baustelle": "Nord",
+     "anteil": 0.25
+    }
+   },
+   "eigeneKosten": [
+    {
+     "id": "ek-1",
+     "betrag": 1250,
+     "kategorie": "Miete",
+     "datum": "2026-10-01",
+     "notiz": "Erhöhung"
+    }
+   ],
+   "papierkorb": [],
+   "einstellungen": {
+    "kostenmodell": {}
+   },
+   "_feld": {
+    "ausserhalb": true
+   }
+  }
+ },
+ "statistik_befunde": {
+  "key": "state:statistik_befunde",
+  "a": {
+   "befunde": [
+    {
+     "id": "bef-2",
+     "status": "offen",
+     "betrag": 99.99,
+     "monat": "2026-10",
+     "text": "Überstunden ungeklärt",
+     "aufgabe": null
+    },
+    {
+     "id": "bef-1",
+     "status": "in_arbeit",
+     "betrag": 1500,
+     "monat": "2026-09",
+     "text": "Kraftstoff über Plan"
+    }
+   ]
+  },
+  "b": {
+   "befunde": [
+    {
+     "id": "bef-1",
+     "status": "abgeschlossen",
+     "betrag": 1500,
+     "monat": "2026-09",
+     "text": "Kraftstoff über Plan",
+     "abschluss": {
+      "am": "2026-10-29"
+     }
+    }
+   ]
+  }
+ },
+ "statistik_entscheidungen": {
+  "key": "state:statistik_entscheidungen",
+  "a": {
+   "entscheidungen": [
+    {
+     "id": "ent-2",
+     "bereich": "kraftstoff",
+     "status": "Vorgeschlagen",
+     "titel": "Tankkarte bündeln",
+     "wirkung": null
+    },
+    {
+     "id": "ent-1",
+     "bereich": "unterkunft",
+     "status": "Entschieden",
+     "titel": "Pension Süd kündigen",
+     "wirkung": {
+      "soll": 420.5
+     }
+    }
+   ]
+  },
+  "b": {
+   "entscheidungen": [
+    {
+     "id": "ent-1",
+     "bereich": "unterkunft",
+     "status": "Umgesetzt",
+     "titel": "Pension Süd kündigen",
+     "wirkung": {
+      "soll": 420.5,
+      "ist": 380.25
+     }
+    }
+   ]
+  }
+ },
+ "statistik_wirtschaftregeln": {
+  "key": "state:statistik_wirtschaftregeln",
+  "a": {
+   "margeGruen": 12,
+   "margeOrange": 5,
+   "qualitaetMin": 70,
+   "verwaltungMethode": "prozent_erloes",
+   "verwaltungWert": 2.5,
+   "prognoseHorizontTage": 30
+  },
+  "b": {
+   "margeGruen": 15,
+   "margeOrange": 7.5,
+   "qualitaetMin": null,
+   "verwaltungMethode": "fest",
+   "verwaltungWert": 0,
+   "prognoseHorizontTage": 14
+  }
+ },
+ "projekte": {
+  "key": "state:projekte",
+  "a": [
+   {
+    "id": "p-3",
+    "name": "Gleiserneuerung Süd",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": 120.25,
+    "status": "aktiv"
+   },
+   {
+    "id": "p-1",
+    "name": "Brücke Nord",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": null,
+    "status": "geplant"
+   }
+  ],
+  "b": [
+   {
+    "id": "p-1",
+    "name": "Brücke Nord – Bauabschnitt 2",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": 120.25,
+    "status": "aktiv"
+   },
+   {
+    "id": "p-4",
+    "name": "Weiche Ost",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": 120.25,
+    "status": "aktiv"
+   }
+  ]
+ },
+ "nachtraege": {
+  "key": "state:nachtraege",
+  "a": [
+   {
+    "id": "n-2",
+    "projektId": "p-1",
+    "nr": "N-002",
+    "typ": "material",
+    "betreff": "2 × Funkgerät zusätzlich",
+    "menge": 2,
+    "einheit": "Stk",
+    "betrag": 180.5,
+    "begruendung": null,
+    "status": "erfasst",
+    "verlauf": [
+     {
+      "am": "2026-10-28T09:00:00.000Z",
+      "wer": "Projektmanager",
+      "was": "erfasst"
+     }
+    ]
+   },
+   {
+    "id": "n-1",
+    "projektId": "p-1",
+    "nr": "N-001",
+    "typ": "stunden",
+    "betreff": "2 × Funkgerät zusätzlich",
+    "menge": 7.5,
+    "einheit": "h",
+    "betrag": 180.5,
+    "begruendung": null,
+    "status": "erfasst",
+    "verlauf": [
+     {
+      "am": "2026-10-28T09:00:00.000Z",
+      "wer": "Projektmanager",
+      "was": "erfasst"
+     }
+    ]
+   }
+  ],
+  "b": [
+   {
+    "id": "n-1",
+    "projektId": "p-1",
+    "nr": "N-001",
+    "typ": "material",
+    "betreff": "2 × Funkgerät zusätzlich",
+    "menge": 2,
+    "einheit": "Stk",
+    "betrag": 175.25,
+    "begruendung": null,
+    "status": "freigegeben",
+    "verlauf": [
+     {
+      "am": "2026-10-28T09:00:00.000Z",
+      "wer": "Projektmanager",
+      "was": "erfasst"
+     }
+    ]
+   }
+  ]
+ },
+ "kundenkataloge": {
+  "key": "state:kundenkataloge",
+  "a": {
+   "InfraGo|150": {
+    "kunde": "InfraGo",
+    "funktion": "150",
+    "satz": 52,
+    "von": "Projektmanager"
+   },
+   "InfraGo|100": {
+    "kunde": "InfraGo",
+    "funktion": "100",
+    "satz": 48.5,
+    "von": null
+   }
+  },
+  "b": {
+   "InfraGo|100": {
+    "kunde": "InfraGo",
+    "funktion": "100",
+    "satz": 49.75,
+    "von": "Projektmanager"
+   },
+   "DB Netz|300": {
+    "kunde": "DB Netz",
+    "funktion": "300",
+    "satz": 61
+   }
+  }
+ },
+ "nichtkonformitaeten": {
+  "key": "state:nichtkonformitaeten",
+  "a": [
+   {
+    "id": "nk-3",
+    "herkunft": "kontrolle",
+    "titel": "Absperrung unvollständig – Gleis 2",
+    "baustelle": "Baustelle Süd",
+    "status": "offen",
+    "massnahmen": [
+     {
+      "id": "nk-3-m1",
+      "titel": "Nachschulung",
+      "ziel": null
+     }
+    ],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   },
+   {
+    "id": "nk-1",
+    "herkunft": "reklamation",
+    "titel": "Absperrung unvollständig – Gleis 2",
+    "baustelle": null,
+    "status": "offen",
+    "massnahmen": [
+     {
+      "id": "nk-1-m1",
+      "titel": "Nachschulung",
+      "ziel": null
+     }
+    ],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   }
+  ],
+  "b": [
+   {
+    "id": "nk-1",
+    "herkunft": "kontrolle",
+    "titel": "Absperrung unvollständig – Gleis 2",
+    "baustelle": "Baustelle Süd",
+    "status": "wirksam",
+    "massnahmen": [],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   },
+   {
+    "id": "nk-4",
+    "herkunft": "meldung",
+    "titel": "Schutzausrüstung fehlte (Größe XL)",
+    "baustelle": "Baustelle Süd",
+    "status": "offen",
+    "massnahmen": [
+     {
+      "id": "nk-4-m1",
+      "titel": "Nachschulung",
+      "ziel": null
+     }
+    ],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   }
+  ]
+ },
+ "qm_freigaben": {
+  "key": "state:qm_freigaben",
+  "a": {
+   "qf-2": {
+    "status": "freigegeben",
+    "wer": "QM",
+    "am": "2026-10-28T10:00:00.000Z",
+    "bogen": "B-7"
+   },
+   "qf-1": {
+    "status": "offen",
+    "wer": null,
+    "am": null
+   }
+  },
+  "b": {
+   "qf-1": {
+    "status": "zurückgewiesen",
+    "wer": "Teamleiter",
+    "am": "2026-10-29T07:30:00.000Z",
+    "grund": "Foto fehlt"
+   }
+  }
+ },
+ "auditmappen": {
+  "key": "state:auditmappen",
+  "a": [
+   {
+    "id": "AM-20261027-0002",
+    "titel": "Audit Q4 – Nord",
+    "erstellt": {
+     "wer": "QM",
+     "am": "2026-10-26T10:00:00.000Z"
+    },
+    "umfang": {
+     "von": "2026-10-01",
+     "bis": "2026-10-31",
+     "kunde": null,
+     "stichprobe": 3,
+     "graine": 42,
+     "baustellen": [
+      "B-1",
+      "B-2"
+     ]
+    },
+    "konstate": [],
+    "gleissicherung": {},
+    "version": 1,
+    "versionen": [
+     {
+      "v": 1,
+      "wer": "QM",
+      "geste": "angelegt"
+     }
+    ]
+   },
+   {
+    "id": "AM-20261026-0001",
+    "titel": "Audit Süd – Stichprobe",
+    "erstellt": {
+     "wer": "QM",
+     "am": "2026-10-26T10:00:00.000Z"
+    },
+    "umfang": {
+     "von": "2026-10-01",
+     "bis": "2026-10-31",
+     "kunde": null,
+     "stichprobe": 3,
+     "graine": 42,
+     "baustellen": [
+      "B-1",
+      "B-2"
+     ]
+    },
+    "konstate": [],
+    "gleissicherung": {},
+    "version": 1,
+    "versionen": [
+     {
+      "v": 1,
+      "wer": "QM",
+      "geste": "angelegt"
+     }
+    ],
+    "zurueckgezogen": null
+   }
+  ],
+  "b": [
+   {
+    "id": "AM-20261026-0001",
+    "titel": "Audit Q4 – Nord",
+    "erstellt": {
+     "wer": "QM",
+     "am": "2026-10-26T10:00:00.000Z"
+    },
+    "umfang": {
+     "von": "2026-10-01",
+     "bis": "2026-10-31",
+     "kunde": null,
+     "stichprobe": 3,
+     "graine": 42,
+     "baustellen": [
+      "B-1",
+      "B-2"
+     ]
+    },
+    "konstate": [
+     {
+      "baustelle": "B-1",
+      "text": "Sicherungsplan ok",
+      "am": "2026-10-29"
+     }
+    ],
+    "gleissicherung": {},
+    "version": 2,
+    "versionen": [
+     {
+      "v": 1
+     },
+     {
+      "v": 2,
+      "wer": "QM",
+      "geste": "konstat"
+     }
+    ]
+   }
+  ]
+ },
+ "nachfassen": {
+  "key": "state:nachfassen",
+  "a": {
+   "eintraege": {
+    "nf-b": {
+     "wer": "QM",
+     "am": "2026-10-28T09:00:00.000Z",
+     "letzterRegard": "Rückfrage gestellt"
+    },
+    "nf-a": {
+     "wer": "QM",
+     "am": "2026-10-27T15:00:00.000Z",
+     "letzterRegard": null
+    }
+   }
+  },
+  "b": {
+   "eintraege": {
+    "nf-a": {
+     "wer": "Qualitätsmanagement",
+     "am": "2026-10-29T08:00:00.000Z",
+     "letzterRegard": "erledigt"
+    }
+   }
+  }
+ },
+ "lohn": {
+  "key": "state:lohn",
+  "a": [
+   {
+    "id": "la-3",
+    "maId": "m2",
+    "monat": "2026-09",
+    "fname": "Abrechnung 2026-09 – Müller.pdf",
+    "fileId": "f-la-3",
+    "ts": "2026-10-28T09:00:00.000Z"
+   },
+   {
+    "id": "la-1",
+    "maId": "m1",
+    "monat": "2026-09",
+    "fname": "Abrechnung 2026-09 – Müller.pdf",
+    "fileId": "f-la-1",
+    "ts": "2026-10-28T09:00:00.000Z",
+    "notiz": null
+   }
+  ],
+  "b": [
+   {
+    "id": "la-1",
+    "maId": "m1",
+    "monat": "2026-09",
+    "fname": "Abrechnung 2026-09 – Müller (korr.).pdf",
+    "fileId": "f-la-1",
+    "ts": "2026-10-28T09:00:00.000Z"
+   },
+   {
+    "id": "la-4",
+    "maId": "m1",
+    "monat": "2026-10",
+    "fname": "Abrechnung 2026-10 – Müller.pdf",
+    "fileId": "f-la-4",
+    "ts": "2026-10-28T09:00:00.000Z"
+   }
+  ]
+ },
+ "lohnexporte": {
+  "key": "state:lohnexporte",
+  "a": {
+   "items": [
+    {
+     "id": "lx-2",
+     "schluessel": "2026-10|fwd",
+     "kanal": "fwd",
+     "monat": "2026-10",
+     "fileId": "fx-lx-2",
+     "status": "aktuell",
+     "akteur": "Lohnbüro",
+     "rolle": "lohn",
+     "ts": "2026-10-28T10:00:00.000Z",
+     "ersetzt": null,
+     "ersetztAm": null,
+     "ersetztDurch": null
+    },
+    {
+     "id": "lx-1",
+     "schluessel": "2026-10|fwd",
+     "kanal": "fwd",
+     "monat": "2026-10",
+     "fileId": "fx-lx-1",
+     "status": "archiviert",
+     "akteur": "Lohnbüro",
+     "rolle": "lohn",
+     "ts": "2026-10-28T10:00:00.000Z",
+     "ersetzt": null,
+     "ersetztAm": null,
+     "ersetztDurch": "lx-2"
+    }
+   ],
+   "_feld": {
+    "ausserhalb": true
+   }
+  },
+  "b": {
+   "items": [
+    {
+     "id": "lx-3",
+     "schluessel": "2026-10|fwd",
+     "kanal": "fwd",
+     "monat": "2026-10",
+     "fileId": "fx-lx-3",
+     "status": "aktuell",
+     "akteur": "Lohnbüro",
+     "rolle": "lohn",
+     "ts": "2026-10-28T10:00:00.000Z",
+     "ersetzt": "lx-2",
+     "ersetztAm": null,
+     "ersetztDurch": null
+    }
+   ],
+   "_feld": {
+    "ausserhalb": true
+   }
+  }
+ },
+ "lohnfreigabe": {
+  "key": "state:lohnfreigabe",
+  "a": {
+   "2026-10|m2": {
+    "status": "freigegeben",
+    "freigegebenVon": "Lohnbüro",
+    "freigabeTs": "2026-10-28T12:00:00.000Z"
+   },
+   "2026-10|m1": {
+    "status": "zurückgenommen",
+    "grund": null
+   }
+  },
+  "b": {
+   "2026-10|m1": {
+    "status": "freigegeben",
+    "freigegebenVon": "Geschäftsführung",
+    "freigabeTs": "2026-10-29T08:00:00.000Z"
+   }
+  }
+ },
+ "lohnkonditionen": {
+  "key": "state:lohnkonditionen",
+  "a": [
+   {
+    "id": "k-2",
+    "maId": "m2",
+    "std": 15.1234,
+    "gueltigAb": "2026-10-01",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z"
+   },
+   {
+    "id": "k-1",
+    "maId": "m1",
+    "std": 14.5,
+    "gueltigAb": "2026-10-01",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z",
+    "notiz": null
+   }
+  ],
+  "b": [
+   {
+    "id": "k-1",
+    "maId": "m1",
+    "std": 14.75,
+    "gueltigAb": "2026-11-01",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z"
+   }
+  ]
+ },
+ "lohnsonderfall": {
+  "key": "state:lohnsonderfall",
+  "a": {
+   "Jürgen Weiß|2026-10-12": {
+    "grund": "Krank ohne AU",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-13T08:00:00.000Z"
+   },
+   "Anna|2026-10-03": {
+    "grund": "Feiertag",
+    "akteur": null,
+    "ts": null
+   }
+  },
+  "b": {
+   "Anna|2026-10-03": {
+    "grund": "Feiertag (Brückentag)",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-29T08:00:00.000Z"
+   }
+  }
+ },
+ "nachweis": {
+  "key": "state:nachweis",
+  "a": {
+   "m2|2026-10": {
+    "azkVormonat": 12.25
+   },
+   "m1|2026-10": {
+    "azkVormonat": -3.5,
+    "autor": "Lohnbüro",
+    "datum": "2026-10-28",
+    "grund": "Übertrag"
+   }
+  },
+  "b": {
+   "m1|2026-10": {
+    "azkVormonat": 0,
+    "autor": "Lohnbüro",
+    "datum": "2026-10-29",
+    "grund": null
+   }
+  }
+ },
+ "azkkorrektur": {
+  "key": "state:azkkorrektur",
+  "a": [
+   {
+    "id": "az-2",
+    "maId": "m2",
+    "monat": "2026-10",
+    "stunden": 1.75,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z"
+   },
+   {
+    "id": "az-1",
+    "maId": "m1",
+    "monat": "2026-10",
+    "stunden": -2,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z"
+   }
+  ],
+  "b": [
+   {
+    "id": "az-1",
+    "maId": "m1",
+    "monat": "2026-10",
+    "stunden": -2,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z",
+    "zurueckgenommen": {
+     "grund": "doppelt",
+     "akteur": "Lohnbüro",
+     "ts": "2026-10-29T09:00:00.000Z"
+    }
+   },
+   {
+    "id": "az-3",
+    "maId": "m1",
+    "monat": "2026-10",
+    "stunden": 0.5,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z"
+   }
+  ]
+ },
+ "buero": {
+  "key": "state:buero",
+  "a": [
+   {
+    "id": "b-2",
+    "maId": "m2",
+    "datum": "2026-10-28",
+    "von": "08:00",
+    "bis": "16:30",
+    "stunden": 8.5,
+    "notiz": null,
+    "akteur": "Büro",
+    "ts": "2026-10-28T17:00:00.000Z"
+   },
+   {
+    "id": "b-1",
+    "maId": "m1",
+    "datum": "2026-10-27",
+    "von": "08:00",
+    "bis": "16:30",
+    "stunden": 9.75,
+    "notiz": "Überstunden – Inventur",
+    "akteur": "Büro",
+    "ts": "2026-10-27T17:00:00.000Z"
+   }
+  ],
+  "b": [
+   {
+    "id": "b-1",
+    "maId": "m1",
+    "datum": "2026-10-27",
+    "von": "08:00",
+    "bis": "16:30",
+    "stunden": 8.5,
+    "notiz": null,
+    "akteur": "Büro",
+    "ts": "2026-10-27T17:00:00.000Z",
+    "geprueft": {
+     "von": "Lohnbüro",
+     "ts": "2026-10-29T08:00:00.000Z"
+    }
+   }
+  ]
+ },
+ "bueroabschluss": {
+  "key": "state:bueroabschluss",
+  "a": {
+   "2026-09": {
+    "von": "Lohnbüro",
+    "ts": "2026-10-02T08:00:00.000Z"
+   },
+   "2026-08": {
+    "von": null,
+    "ts": "2026-09-01T08:00:00.000Z"
+   }
+  },
+  "b": {
+   "2026-09": {
+    "von": "Geschäftsführung",
+    "ts": "2026-10-03T08:00:00.000Z"
+   }
+  }
+ },
+ "buerokonfig": {
+  "key": "state:buerokonfig",
+  "a": {
+   "m2": {
+    "modus": "fix",
+    "fixgehalt": 2450.5,
+    "stundenTag": null,
+    "stundenWoche": 40,
+    "stundenMonat": 173.33,
+    "notiz": "Teilzeit ab Nov.",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z"
+   },
+   "m1": {
+    "modus": "stunden",
+    "fixgehalt": null,
+    "stundenTag": 8
+   }
+  },
+  "b": {
+   "m1": {
+    "modus": "stunden",
+    "fixgehalt": null,
+    "stundenTag": 7.5,
+    "notiz": "Änderung"
+   }
+  }
+ },
+ "dateien_archiv": {
+  "key": "state:dateien_archiv",
+  "a": {
+   "ln:2026-10-20|1|0": {
+    "id": "ln:2026-10-20|1|0",
+    "dokId": "entfallen:ln:2026-10-20|1|0",
+    "dateiId": "f-a1",
+    "name": "LN Süd",
+    "kategorie": "ln",
+    "bezug": "",
+    "datum": "2026-10-20",
+    "wer": "Bärbel",
+    "herkunft": {
+     "vue": "plan"
+    },
+    "quelleBleibt": false,
+    "entfalleneBaustelle": "Baustelle Süd",
+    "quellKey": "weeks",
+    "entfallenAm": "2026-10-21T08:00:00Z",
+    "entfallenGrund": "",
+    "archiviertVon": "chefin"
+   },
+   "foto:bs|f1": {
+    "id": "foto:bs|f1",
+    "dokId": "entfallen:foto:bs|f1",
+    "dateiId": "f-a2",
+    "name": "Foto",
+    "kategorie": "foto",
+    "bezug": "",
+    "datum": null,
+    "wer": "",
+    "herkunft": null,
+    "quelleBleibt": false,
+    "entfalleneBaustelle": "Baustelle Süd",
+    "quellKey": "state:baustellenfotos",
+    "entfallenAm": "2026-10-21T08:00:00Z",
+    "entfallenGrund": "",
+    "archiviertVon": "chefin"
+   }
+  },
+  "b": {
+   "ln:2026-10-20|1|0": {
+    "id": "ln:2026-10-20|1|0",
+    "dokId": "entfallen:ln:2026-10-20|1|0",
+    "dateiId": "f-a1",
+    "name": "LN Süd (korrigiert)",
+    "kategorie": "ln",
+    "bezug": "",
+    "datum": "2026-10-20",
+    "wer": "Bärbel",
+    "herkunft": {
+     "vue": "plan"
+    },
+    "quelleBleibt": false,
+    "entfalleneBaustelle": "Baustelle Süd",
+    "quellKey": "weeks",
+    "entfallenAm": "2026-10-21T08:00:00Z",
+    "entfallenGrund": "Baustelle entfallen",
+    "archiviertVon": "chefin"
+   }
+  }
+ },
+ "dateien_status": {
+  "key": "state:dateien_status",
+  "a": {
+   "f-1": {
+    "status": "neu",
+    "ts": "2026-10-27T08:00:00Z",
+    "bearbeiter": "Meike"
+   },
+   "entfallen:ln:x": {
+    "status": "archiviert",
+    "ts": "2026-10-27T09:00:00Z",
+    "bearbeiter": "",
+    "notiz": "Verlängerung angefordert"
+   }
+  },
+  "b": {
+   "f-1": {
+    "status": "in_bearbeitung",
+    "ts": "2026-10-28T08:00:00Z",
+    "bearbeiter": "Meike",
+    "notiz": "Prüfung läuft"
+   }
+  }
+ },
+ "datencenter": {
+  "key": "state:datencenter",
+  "a": {
+   "sortFeld": "datum",
+   "sortRichtung": "desc",
+   "kategorien": null,
+   "dokumente": {
+    "d-1": {
+     "name": "Führerschein",
+     "kategorie": "ma_dokument"
+    },
+    "d-2": {
+     "name": "Rechnung 12",
+     "kategorie": "rechnung",
+     "geloescht": true
+    }
+   }
+  },
+  "b": {
+   "sortFeld": "name",
+   "sortRichtung": "asc",
+   "kategorien": [
+    "ln",
+    "rechnung"
+   ],
+   "dokumente": {
+    "d-2": {
+     "name": "Rechnung 12",
+     "kategorie": "rechnung",
+     "geloescht": false
+    }
+   }
+  }
+ },
+ "dokumentkatalog": {
+  "key": "state:dokumentkatalog",
+  "a": [
+   {
+    "version": "k-a",
+    "beobachtetAb": "2026-10-01T00:00:00Z",
+    "beobachtetBis": "2026-10-10T00:00:00Z",
+    "anforderungen": [
+     {
+      "code": "sakra",
+      "familie": "ma_dokument",
+      "gilt": null
+     }
+    ],
+    "vorwarnung": 30,
+    "fehlendeQuellen": []
+   },
+   {
+    "version": "k-b",
+    "beobachtetAb": "2026-10-10T00:00:00Z",
+    "beobachtetBis": null,
+    "anforderungen": [],
+    "vorwarnung": 14,
+    "fehlendeQuellen": []
+   }
+  ],
+  "b": [
+   {
+    "version": "k-a",
+    "beobachtetAb": "2026-10-01T00:00:00Z",
+    "beobachtetBis": "2026-10-10T00:00:00Z",
+    "anforderungen": [
+     {
+      "code": "sakra",
+      "familie": "ma_dokument",
+      "gilt": null
+     }
+    ],
+    "vorwarnung": 30,
+    "fehlendeQuellen": []
+   },
+   {
+    "version": "k-b",
+    "beobachtetAb": "2026-10-10T00:00:00Z",
+    "beobachtetBis": "2026-10-20T00:00:00Z",
+    "anforderungen": [],
+    "vorwarnung": 14,
+    "fehlendeQuellen": []
+   },
+   {
+    "version": "k-a",
+    "beobachtetAb": "2026-10-20T00:00:00Z",
+    "beobachtetBis": null,
+    "anforderungen": [
+     {
+      "code": "sakra",
+      "familie": "ma_dokument",
+      "gilt": null
+     }
+    ],
+    "vorwarnung": 30,
+    "fehlendeQuellen": []
+   }
+  ]
+ },
+ "dokumentation_regeln": {
+  "key": "state:dokumentation_regeln",
+  "a": {
+   "schwellen": {
+    "abschlussTage": 3,
+    "fotoMin": 2
+   },
+   "ts": "2026-10-27T08:00:00Z",
+   "akteur": "Geschäftsführung"
+  },
+  "b": {
+   "schwellen": {
+    "abschlussTage": 5,
+    "fotoMin": 2.5
+   },
+   "ts": "2026-10-28T08:00:00Z",
+   "akteur": null
+  }
+ },
+ "baustellenfotos": {
+  "key": "state:baustellenfotos",
+  "a": {
+   "2026-10-27|0": [
+    {
+     "id": "p1",
+     "fileId": "f-p1",
+     "name": "Absperrung",
+     "note": "Süd",
+     "ts": "2026-10-27T07:00:00Z",
+     "von": "Jörg"
+    },
+    {
+     "id": "p2",
+     "fileId": "f-p2",
+     "name": "Lieferung",
+     "note": "",
+     "ts": "2026-10-27T07:05:00Z",
+     "von": "Jörg"
+    }
+   ],
+   "2026-10-28|1": []
+  },
+  "b": {
+   "2026-10-27|0": [
+    {
+     "id": "p2",
+     "fileId": "f-p2",
+     "name": "Lieferung",
+     "note": "geprüft",
+     "ts": "2026-10-27T07:05:00Z",
+     "von": "Jörg"
+    }
+   ]
+  }
+ },
+ "baustellenfotos_papierkorb": {
+  "key": "state:baustellenfotos_papierkorb",
+  "a": [
+   {
+    "id": "p1",
+    "baustelleKey": "2026-10-27|0",
+    "fileId": "f-p1",
+    "name": "Absperrung",
+    "geloescht": true,
+    "deletedAt": "2026-10-28T07:00:00Z",
+    "geloeschtVon": "Jörg",
+    "geloeschtGrund": null
+   },
+   {
+    "id": "p1",
+    "baustelleKey": "2026-10-28|1",
+    "fileId": "f-p9",
+    "name": "Zweiter Kasten, gleiche id",
+    "geloescht": true,
+    "deletedAt": "2026-10-28T08:00:00Z",
+    "geloeschtVon": null,
+    "geloeschtGrund": "doppelt"
+   }
+  ],
+  "b": [
+   {
+    "id": "p1",
+    "baustelleKey": "2026-10-28|1",
+    "fileId": "f-p9",
+    "name": "Zweiter Kasten, gleiche id",
+    "geloescht": true,
+    "deletedAt": "2026-10-28T08:00:00Z",
+    "geloeschtVon": null,
+    "geloeschtGrund": "doppelt"
+   }
+  ]
+ },
+ "ln_postfach": {
+  "key": "state:ln_postfach",
+  "a": {
+   "kwAbschluesse": [
+    {
+     "id": "kwa:2026-W43:2026-10-26T10:00:00Z",
+     "kw": "2026-W43",
+     "jahr": 2026,
+     "woche": 43,
+     "am": "2026-10-26T10:00:00Z",
+     "von": "lnb",
+     "grund": null,
+     "ausnahmen": [],
+     "mitAusnahmen": false,
+     "wiedereroeffnetAm": null,
+     "wiedereroeffnetVon": null,
+     "wiedereroeffnetGrund": null
+    }
+   ],
+   "erwartungen": [
+    {
+     "id": "erw:s1:2026-10-26T11:00:00Z",
+     "sid": "s1",
+     "art": "bestaetigt",
+     "datum": "2026-10-20",
+     "baustelleKey": null,
+     "am": "2026-10-26T11:00:00Z",
+     "von": "lnb",
+     "grund": "Schicht fällt aus"
+    }
+   ]
+  },
+  "b": {
+   "kwAbschluesse": [
+    {
+     "id": "kwa:2026-W43:2026-10-26T10:00:00Z",
+     "kw": "2026-W43",
+     "jahr": 2026,
+     "woche": 43,
+     "am": "2026-10-26T10:00:00Z",
+     "von": "lnb",
+     "grund": null,
+     "ausnahmen": [],
+     "mitAusnahmen": false,
+     "wiedereroeffnetAm": "2026-10-27T09:00:00Z",
+     "wiedereroeffnetVon": "chefin",
+     "wiedereroeffnetGrund": "Nachtrag"
+    }
+   ],
+   "erwartungen": []
+  }
+ },
+ "fileindex": {
+  "key": "state:fileindex",
+  "a": [
+   "f-1",
+   "f-2",
+   "f-ä"
+  ],
+  "b": [
+   "f-2"
+  ]
+ },
+ "anwesen": {
+  "key": "state:anwesen",
+  "a": {
+   "26.10-01.11.2026_0_1_0": {
+    "st": "anwesend",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "von": "Jörg Müller"
+   },
+   "26.10-01.11.2026_0_1_1": {
+    "st": "abwesend",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "grund": "Stau auf der A3 — Köln",
+    "stunden": 7.75
+   }
+  },
+  "b": {
+   "26.10-01.11.2026_0_1_1": {
+    "st": "anwesend",
+    "ts": "2026-10-27T15:30:00.000Z",
+    "grund": null
+   },
+   "26.10-01.11.2026_1_2_0": {
+    "st": "abwesend",
+    "ts": "2026-10-27T15:30:00.000Z",
+    "grund": "krank (Ärztin)"
+   }
+  }
+ },
+ "brett": {
+  "key": "state:brett",
+  "a": [
+   {
+    "id": "b-demo",
+    "text": "Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "von": "Geschäftsführung",
+    "wichtig": true
+   },
+   {
+    "id": "b-2",
+    "text": "Ölwechsel Fahrzeug 3",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "von": "Fuhrpark",
+    "wichtig": false,
+    "km": 12500.5
+   }
+  ],
+  "b": [
+   {
+    "id": "b-2",
+    "text": "Ölwechsel Fahrzeug 3 erledigt",
+    "ts": "2026-10-27T15:30:00.000Z",
+    "von": "Fuhrpark",
+    "wichtig": false,
+    "km": 12500.5
+   },
+   {
+    "id": "b-3",
+    "text": null,
+    "ts": "2026-10-27T15:30:00.000Z",
+    "von": "Büro"
+   }
+  ]
+ },
+ "brettack": {
+  "key": "state:brettack",
+  "a": {
+   "b-demo": {
+    "dorian-hellmann": "2026-10-26T07:00:00.000Z"
+   },
+   "b-2": {}
+  },
+  "b": {
+   "b-demo": {
+    "dorian-hellmann": "2026-10-26T07:00:00.000Z",
+    "jörg-müller": "2026-10-27T15:30:00.000Z"
+   }
+  }
+ },
+ "durchfuehrung": {
+  "key": "state:durchfuehrung",
+  "a": {
+   "26.10-01.11.2026_mueller_joerg": {
+    "schichten": {
+     "b0:t1:p0": {
+      "st": "durchgefuehrt",
+      "von": "teamleiter",
+      "ts": "2026-10-26T07:00:00.000Z"
+     },
+     "b0:t2:p0": {
+      "st": "nicht_durchgefuehrt",
+      "grund": "Gleissperre aufgehoben",
+      "ts": "2026-10-26T07:00:00.000Z"
+     }
+    }
+   },
+   "26.10-01.11.2026_oezdemir_ayse": {
+    "schichten": {
+     "b1:t1:p2": {
+      "st": "offen"
+     }
+    }
+   }
+  },
+  "b": {
+   "26.10-01.11.2026_mueller_joerg": {
+    "schichten": {
+     "b0:t1:p0": {
+      "st": "durchgefuehrt",
+      "von": "teamleiter",
+      "ts": "2026-10-27T15:30:00.000Z",
+      "stunden": 8.25
+     }
+    }
+   }
+  }
+ },
+ "anschlaege": {
+  "key": "state:anschlaege",
+  "a": {
+   "items": [
+    {
+     "id": "a-1",
+     "titel": "Wichtig",
+     "text": "PSA tragen — Größe XL liegt im Lager",
+     "von": "Disposition",
+     "zielgruppe": "alle",
+     "ts": "2026-10-26T07:00:00.000Z",
+     "gueltigBis": null
+    },
+    {
+     "id": "a-2",
+     "titel": "Aushang",
+     "text": "Grillfest",
+     "von": "Büro",
+     "zielgruppe": "alle",
+     "ts": "2026-10-26T07:00:00.000Z",
+     "migriert": true
+    }
+   ],
+   "rufe": [
+    "r-1"
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "a-2",
+     "titel": "Aushang",
+     "text": "Grillfest fällt aus",
+     "von": "Büro",
+     "zielgruppe": "alle",
+     "ts": "2026-10-27T15:30:00.000Z",
+     "migriert": true
+    },
+    {
+     "id": "a-3",
+     "titel": "Wichtig",
+     "text": "Neue Arbeitszeiten ab 1.11.",
+     "von": "Geschäftsführung",
+     "zielgruppe": "alle",
+     "ts": "2026-10-27T15:30:00.000Z"
+    }
+   ],
+   "rufe": [
+    "r-1",
+    "r-2"
+   ]
+  }
+ },
+ "anschlag_lesungen": {
+  "key": "state:anschlag_lesungen",
+  "a": {
+   "a-1": {
+    "ma1": "2026-10-26T07:00:00.000Z",
+    "ma2": "2026-10-26T07:00:00.000Z"
+   },
+   "a-2": {
+    "ma1": "2026-10-26T07:00:00.000Z"
+   }
+  },
+  "b": {
+   "a-1": {
+    "ma1": "2026-10-26T07:00:00.000Z"
+   },
+   "a-3": {
+    "jörg-müller": "2026-10-27T15:30:00.000Z"
+   }
+  }
+ }
+}

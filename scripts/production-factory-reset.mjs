@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
+import { historischGesperrt } from "./lib/historisch.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..");
@@ -21,6 +22,52 @@ export const RETAINED_STATE_KEYS = [
   "state:fuhrpark",
   "state:material",
 ];
+
+// ===========================================================================
+//  C16 (Inhaber, QCM 30.10.2026, réponse a) — « Confirmation supplémentaire en
+//  production, texte « données réelles », un seul droit commun ».
+// ===========================================================================
+//  Ce script N'EXISTE QUE pour la production (jeton de management + ref du
+//  projet) et ne crée AUCUNE sauvegarde (voir printPlan). Jusqu'ici
+//  `--anwenden` suffisait. Désormais tout passage destructeur exige en plus le
+//  texte exact de l'Inhaber, mot pour mot.
+//
+//  Le « seul droit commun » est DÉJÀ en place et n'est pas rebâti ici :
+//  `sonder.werksreset` (src/lib/rechteKatalog.js:140, standard ["master"])
+//  garde les trois chemins — la graine/réinitialisation
+//  (src/modules/einsatzsteuerung/saat.js:694), le monde de démo
+//  (src/modules/demo/global.js:58) et le retour d'une sauvegarde
+//  (src/lib/backup.js:1043).
+//
+//  ENTSCHIEDEN : le texte est comparé au caractère près, sans rogner les
+//  espaces ni ignorer la casse ou les accents. L'Inhaber a nommé des mots
+//  précis ; exiger exactement ces mots est la direction sûre, et une faute de
+//  frappe doit arrêter un effacement de production, pas le laisser passer.
+export const BESTAETIGUNG_FLAG = "--bestaetigung";
+export const BESTAETIGUNG_TEXT = "données réelles";
+export const ZERSTOEREND_FLAGS = ["--anwenden", "--finaliser", "--fahrzeuge-finalisieren"];
+
+/** Rend null si le passage est permis, sinon la phrase à afficher (et rien
+ *  n'est écrit). `--pruefen` seul reste libre : il ne touche à rien. */
+export function bestaetigungPruefen(args) {
+  const liste = (Array.isArray(args) ? args : []).map((a) => String(a));
+  const zerstoerend = liste.filter((a) => ZERSTOEREND_FLAGS.includes(a));
+  if (!zerstoerend.length) return null;
+  const treffer = liste.filter((a) => a === BESTAETIGUNG_FLAG || a.startsWith(`${BESTAETIGUNG_FLAG}=`));
+  if (treffer.length === 0) {
+    return `${zerstoerend.join(" ")} touche la PRODUCTION et ne crée aucune sauvegarde.`
+      + ` Confirmation requise (C16) : ${BESTAETIGUNG_FLAG}="${BESTAETIGUNG_TEXT}". Rien n'a été écrit.`;
+  }
+  if (treffer.length > 1) {
+    return `${BESTAETIGUNG_FLAG} une seule fois, pas ${treffer.length}. Rien n'a été écrit.`;
+  }
+  const wert = treffer[0] === BESTAETIGUNG_FLAG ? null : treffer[0].slice(`${BESTAETIGUNG_FLAG}=`.length);
+  if (wert !== BESTAETIGUNG_TEXT) {
+    return `${BESTAETIGUNG_FLAG} attend exactement « ${BESTAETIGUNG_TEXT} »`
+      + ` (au caractère près). Rien n'a été écrit.`;
+  }
+  return null;
+}
 
 const MANUAL_RESET_STATE_KEYS = [
   ...RETAINED_STATE_KEYS,
@@ -372,9 +419,13 @@ async function main() {
   const finalizeVehicles = args.includes("--fahrzeuge-finalisieren");
   if (args.some((arg) => ![
     "--pruefen", "--anwenden", "--finaliser", "--fahrzeuge-finalisieren",
-  ].includes(arg))) {
-    throw new Error("accepted flags: --pruefen, --anwenden, --finaliser or --fahrzeuge-finalisieren");
+  ].includes(arg) && arg !== BESTAETIGUNG_FLAG && !arg.startsWith(`${BESTAETIGUNG_FLAG}=`))) {
+    throw new Error("accepted flags: --pruefen, --anwenden, --finaliser, --fahrzeuge-finalisieren"
+      + ` or ${BESTAETIGUNG_FLAG}="${BESTAETIGUNG_TEXT}"`);
   }
+  // C16 : en production, une confirmation de plus avant tout passage destructeur.
+  const fehlt = bestaetigungPruefen(args);
+  if (fehlt) throw new Error(fehlt);
   const token = managementToken();
   const ref = projectRef();
   const serviceKey = await serviceRoleKey(token, ref);
@@ -465,6 +516,7 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  historischGesperrt("production-factory-reset");   // 06.11.2026 : fermé (décision du coordinateur) — rouvert le jour d'une remise à zéro décidée explicitement
   main().catch((error) => {
     console.error(`RESET FAILED: ${error.message}`);
     process.exitCode = 1;

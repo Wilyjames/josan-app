@@ -21,9 +21,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 105,
-    "gesten_ms": 6118,
-    "gesamt_ms": 6222
+    "aufbau_ms": 159,
+    "gesten_ms": 12811,
+    "gesamt_ms": 12970
   },
   "klassen": {
     "FAIL": 2,
@@ -35,21 +35,21 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe gesperrt: Jonas Weber — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+      "zitat": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)) ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
     },
     {
       "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-2iafq7k : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-37yhixs : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-40u2qrz : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "relecture en échec : lohnauto › MONATSABSCHLUSS (7 ligne(s) au registre des Abzüge, aucune ne porte « décembre fermé, novembre toujours fermé » (états vus : kraftstoff, vorschuss-genehmigt)) ; rentab (0 ligne(s) au Rentabilität je Baustelle, aucune ne porte « décembre verrouillé »)"
     },
     {
       "id": "2027-01-06|lohn|datev-dezember|export#regression",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »"
+      "zitat": "5 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » (états vus : vorschuss-genehmigt) ; 1 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »"
     }
   ],
   "injouables": {
@@ -58,10 +58,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 1,
+    "A": 2,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 1,
     "OFFEN": 0

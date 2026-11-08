@@ -31,6 +31,8 @@ import { ROLLEN_DEF } from "../lib/roles.js";
 import { UNTERKUNFT_PROBLEM_EMPFAENGER } from "../modules/unterkunft/repository.js";
 import { FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js";
 import { KRAFTSTOFF_FREIGABE_UEBERWACHUNG } from "../modules/kraftstoff/repository.js";
+// r34 · A10 : qm steht jetzt in ROLLEN_DEF — seine Glocke läutet bei der QM-Freigabe (qmFreigabe.js).
+import { QM_FREIGABE_MELDEN_AN } from "../modules/projekte/qmFreigabe.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 
@@ -55,6 +57,7 @@ function tousLesDestinataires() {
     ...UNTERKUNFT_PROBLEM_EMPFAENGER,
     ...FG_PROBLEM_EMPFAENGER,
     ...KRAFTSTOFF_FREIGABE_UEBERWACHUNG,
+    ...QM_FREIGABE_MELDEN_AN,
   ]);
   for (const f of fichiers(SRC)) {
     const src = fs.readFileSync(f, "utf8");

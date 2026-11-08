@@ -154,7 +154,7 @@ describe("R21 rejoue · l'identite economique et la porte du Datencenter", () =>
     expect(g[0].dateien.map((d) => d.id)).toEqual([`re:${TAG}|0`, `re:${TAG}|1`]);
     // Le montant remonte au groupe : la liste se lit par l'argent en jeu.
     expect(g[0].betragCt).toBe(124050);
-    expect(g[0].text).toContain("1240,50 €");
+    expect(g[0].text).toContain("1.240,50 €");
   });
 
   // …et le niveau ③ prend le relais quand la piece n'a PAS de numero : meme
@@ -231,3 +231,8 @@ describe("R21 rejoue · l'identite economique et la porte du Datencenter", () =>
     ]))).toEqual([]);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

@@ -49,7 +49,7 @@
 //    2. `datev()` — l'export du LOHNBÜRO : `hSum+=r.net` remplissait la colonne
 //       « Stunden » avec le plan pendant que « Betrag » venait du réel.
 //    3. la ligne de détail du Lohn-Monat (celle qui a trahi le manque).
-//    4. « MONAT IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN ».
+//    4. « MONAT im Detail — jeder Einsatz mit Zuschlägen ».
 //    5. les deux agrégats déjà corrigés.
 //
 //  Le CSV, lui, lit l'agrégat (`v.net`) : il suit sans être touché.
@@ -289,7 +289,8 @@ describe("n°195 · KETTE — la fiche de paie et le DATEV se refont à la main"
       // mieux tenue qu'avant, pas moins : deux sommes des mêmes minutes
       // peuvent s'écarter dès que l'une change de filtre, et c'était le
       // fichier du Lohnbüro qui aurait arbitré.
-      ["DATEV", "hSum=v.net;"],
+      // 06.11.2026 · AUDIT L-B3 : le DATEV Grundlage lit l'agrégat du module (`einheit.res` → datevZeilen, `A.netMin`).
+      ["DATEV", "datevGrundlageCsv(einheit.res,sd,{vermerk:vm})"],
       // Même raison qu'au cas ⑪ : la table ne compose plus son agrégat, elle
       // lit celui que le module a fait, et c'est la valeur payée qui y est.
       ["table · agrégat lu, plus composé", "const rows=einheit.karte;"],

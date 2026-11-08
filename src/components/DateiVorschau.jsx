@@ -6,6 +6,11 @@ import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
 import { downloadDataUrl } from "../lib/files.js";
 import { dataUrlZuBlob } from "../lib/data-url.js";
+import PdfSeiten from "./PdfSeiten.jsx";
+// 02.11.2026 · HOTFIX : le PDF est peint par pdf.js (`PdfSeiten`), plus par
+// le lecteur du navigateur dans un cadre — refusé en production par
+// `object-src 'none'`, absent de Chrome Android et de l'APK. Le cadre ne
+// reste qu'en secours. Le pourquoi au long : l'en-tête de PdfSeiten.jsx.
 
 function dateiTyp(file) {
   const typ = String((file && file.type) || "").toLowerCase();
@@ -47,6 +52,30 @@ export default function DateiVorschau({ file, name, onClose }) {
     return () => URL.revokeObjectURL(objektUrl);
   }, [objektUrl]);
 
+  const neuerTab = () => {
+    if (!objektUrl) return;
+    const w = window.open(objektUrl, "_blank");
+    if (!w) downloadDataUrl(titel, file.data);
+  };
+
+  // 03.11.2026 — « Teilen » (WhatsApp, E-Mail …) là où l'appareil sait
+  // partager un FICHIER ; sinon le bouton ne s'offre pas.
+  const teilenDatei = useMemo(() => {
+    try {
+      const blob = file && file.data ? dataUrlZuBlob(file.data) : null;
+      if (!blob || typeof File === "undefined") return null;
+      const f = new File([blob], titel, { type: blob.type || typ });
+      return typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [f] }) ? f : null;
+    } catch { return null; }
+  }, [file, titel, typ]);
+  const teilen = async () => {
+    try { await navigator.share({ files: [teilenDatei], title: titel }); }
+    catch (e) { if (!e || e.name !== "AbortError") downloadDataUrl(titel, file.data); }
+  };
+  // Un appareil sans lecteur PDF intégré (Android, l'APK) montre un cadre
+  // vide : là, le secours est un panneau qui dit quoi faire, pas un cadre.
+  const ohnePdfLeser = typeof navigator !== "undefined" && navigator.pdfViewerEnabled === false;
+
   useEffect(() => {
     const taste = (e) => { if (e.key === "Escape") onClose && onClose(); };
     window.addEventListener("keydown", taste);
@@ -83,8 +112,18 @@ export default function DateiVorschau({ file, name, onClose }) {
         <div className="datei-vorschau-h">
           <b title={titel}>{titel}</b>
           <span className="grow" />
-          <button className="btn-ghost sm" onClick={() => downloadDataUrl(titel, file.data)}>
-            ⬇ {tt("Herunterladen")}
+          {teilenDatei && (
+            <button className="btn-ghost sm dv-knopf" data-anker="datei-vorschau-teilen" onClick={teilen} title={tt("Teilen")}>
+              <span aria-hidden="true">⤴</span><span className="dv-txt">{tt("Teilen")}</span>
+            </button>
+          )}
+          {istPdf && objektUrl && (
+            <button className="btn-ghost sm dv-knopf" data-anker="datei-vorschau-neuer-tab" onClick={neuerTab} title={tt("In neuem Tab öffnen")}>
+              <span aria-hidden="true">↗</span><span className="dv-txt">{tt("In neuem Tab öffnen")}</span>
+            </button>
+          )}
+          <button className="btn-ghost sm dv-knopf" data-anker="datei-vorschau-laden" onClick={() => downloadDataUrl(titel, file.data)} title={tt("Herunterladen")}>
+            <span aria-hidden="true">⬇</span><span className="dv-txt">{tt("Herunterladen")}</span>
           </button>
           <button className="m-x" aria-label={tt("Schließen")} onClick={onClose}>{tt("×")}</button>
         </div>
@@ -99,7 +138,19 @@ export default function DateiVorschau({ file, name, onClose }) {
             </div>
           )}
           {istPdf && !objektUrl && <div className="datei-mini-hinweis"><span>⏳</span><b>{tt("PDF wird geladen …")}</b></div>}
-          {istPdf && objektUrl && <iframe src={objektUrl} title={titel} />}
+          {istPdf && objektUrl && (
+            <PdfSeiten data={file.data} titel={titel} className="datei-vorschau-seiten"
+              ersatz={ohnePdfLeser
+                ? <div className="empty" data-anker="datei-vorschau-ersatz">
+                    <span className="empty-ic" aria-hidden="true">📄</span>
+                    <div>{tt("Die Vorschau lässt sich auf diesem Gerät nicht anzeigen.")}</div>
+                    <div className="rowbtns" style={{ justifyContent: "center" }}>
+                      <button className="btn-dark" onClick={() => downloadDataUrl(titel, file.data)}>⬇ {tt("Herunterladen")}</button>
+                      <button className="btn-ghost" onClick={neuerTab}>↗ {tt("In neuem Tab öffnen")}</button>
+                    </div>
+                  </div>
+                : <iframe src={objektUrl} title={titel} />} />
+          )}
           {!istBild && !istPdf && (
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">📄</span><div>{tt("Für diesen Dateityp ist keine Vorschau verfügbar.")}</div>

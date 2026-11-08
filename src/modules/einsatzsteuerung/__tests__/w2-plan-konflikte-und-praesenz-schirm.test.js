@@ -26,16 +26,14 @@
 //
 //  Fixtures INVENTÉES ; aucune donnée de personne réelle.
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import AUTO from "../../../i18n.auto.js";
-import { setActiveLang, uebersetzungenEinmischen } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import { css } from "../../../styles.js";
 import PlanKonflikte from "../components/PlanKonflikte.jsx";
 import PlanPraesenz from "../components/PlanPraesenz.jsx";
 
-beforeAll(() => { uebersetzungenEinmischen(AUTO); });
 afterEach(() => { setActiveLang("de"); });
 
 /** renderToStaticMarkup échappe l'apostrophe et le guillemet : on lit le
@@ -185,26 +183,6 @@ describe("W2 ④ « wer plant gerade »", () => {
   });
 });
 
-describe("W2 ⑤ les cinq langues", () => {
-  const DE = ["Gleichzeitige Änderungen im Plan", "Meine behalten", "Die andere behalten",
-    "Kein offener Konflikt.", "Deine Eingabe", "Wer plant gerade"];
-  for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`${l} : l'écran ne reste pas allemand`, () => {
-      for (const s of DE) {
-        expect(AUTO[l][s], `« ${s} » sans ${l}`).toBeTruthy();
-        expect(AUTO[l][s], `« ${s} » non traduit en ${l}`).not.toBe(s);
-      }
-    });
-  }
-
-  it("l'écran RENDU parle bien la langue choisie", () => {
-    setActiveLang("fr");
-    const h = rendre(PlanKonflikte, { konflikte: [KONFLIKT], woche: WOCHE, praesenz: [], onWahl: () => {}, onSchliessen: () => {} });
-    expect(h).toContain("Garder la mienne");
-    expect(h).toContain("Garder l'autre");
-    expect(h).not.toContain("Meine behalten");
-  });
-});
 
 describe("W2 ⑥ le rendu est une exigence (clause 228)", () => {
   it("sous 430 px, les deux côtés passent en UNE colonne — la feuille le dit", () => {

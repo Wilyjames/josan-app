@@ -22,9 +22,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 419,
-    "gesten_ms": 2243,
-    "gesamt_ms": 2662
+    "aufbau_ms": 739,
+    "gesten_ms": 545,
+    "gesamt_ms": 1284
   },
   "klassen": {
     "FAIL": 1
@@ -35,7 +35,7 @@
       "tor": "lohnRepository.freigabeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »"
+      "zitat": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « refus affiché avec son motif ; la Freigabe de M01 reste en place » (états vus : kraftstoff, vorschuss-genehmigt))"
     }
   ],
   "injouables": {

@@ -1,0 +1,112 @@
+{
+ "schema": "sim5-s5-x12-stable-v1",
+ "ligne": "S5",
+ "crosscut": "X12-PERSIST",
+ "ferme": "BL-X12-01",
+ "mesure_le": "2026-10-24T18:09:50.902Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "niveau_preuve": "BROWSER_STAGING",
+ "methode": "trois relevés consecutifs au meme nombre de lignes, a une seconde d'intervalle, AVANT et APRES le rechargement. Un ecran qui ne se stabilise pas en 60 s le dit.",
+ "ecrans": {
+  "p-rolle-unterkunft /unterkunft": {
+   "avant_rechargement": {
+    "stable": true,
+    "lignes": 460,
+    "chemin": [
+     {
+      "t": 0.3,
+      "lignes": 460
+     },
+     {
+      "t": 1.7,
+      "lignes": 460
+     },
+     {
+      "t": 3.1,
+      "lignes": 460
+     }
+    ]
+   },
+   "apres_rechargement": {
+    "stable": true,
+    "lignes": 460,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 5
+     },
+     {
+      "t": 2.3,
+      "lignes": 460
+     },
+     {
+      "t": 3.9,
+      "lignes": 460
+     },
+     {
+      "t": 5.2,
+      "lignes": 460
+     }
+    ]
+   },
+   "memes_lignes": true,
+   "meme_texte_de_la_maison": true,
+   "nb_textes_de_la_maison": {
+    "avant": 80,
+    "apres": 80
+   },
+   "seulement_avant": [],
+   "seulement_apres": []
+  },
+  "p-rolle-unterkunft /fahrgemeinschaft": {
+   "avant_rechargement": {
+    "stable": true,
+    "lignes": 18,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 18
+     },
+     {
+      "t": 1,
+      "lignes": 18
+     },
+     {
+      "t": 2,
+      "lignes": 18
+     }
+    ]
+   },
+   "apres_rechargement": {
+    "stable": true,
+    "lignes": 18,
+    "chemin": [
+     {
+      "t": 0.2,
+      "lignes": 5
+     },
+     {
+      "t": 1.2,
+      "lignes": 18
+     },
+     {
+      "t": 2.3,
+      "lignes": 18
+     },
+     {
+      "t": 3.3,
+      "lignes": 18
+     }
+    ]
+   },
+   "memes_lignes": true,
+   "meme_texte_de_la_maison": true,
+   "nb_textes_de_la_maison": {
+    "avant": 6,
+    "apres": 6
+   },
+   "seulement_avant": [],
+   "seulement_apres": []
+  }
+ }
+}

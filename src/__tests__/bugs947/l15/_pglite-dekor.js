@@ -18,36 +18,11 @@ import process from "node:process";
 export const MIG = path.join(process.cwd(), "supabase", "migrations");
 export const SEED = path.join(process.cwd(), "supabase", "seed.sql");
 
-export const DECOR = `
-  create schema if not exists extensions;
-  create extension if not exists pgcrypto schema extensions;
-  create schema if not exists vault;
-  create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique,
-    description text, secret text not null, created_at timestamptz default now());
-  create view vault.decrypted_secrets as select id, name, description, secret as decrypted_secret from vault.secrets;
-  create function vault.create_secret(new_secret text, new_name text default null,
-    new_description text default '', new_key_id uuid default null) returns uuid language sql as $$
-    insert into vault.secrets (name, description, secret) values (new_name, new_description, new_secret) returning id $$;
-  create schema if not exists cron;
-  create table cron.job (jobid bigserial primary key, jobname text unique, schedule text, command text, active boolean default true);
-  create table cron.job_run_details (runid bigserial primary key, end_time timestamptz);
-  create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
-    insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
-    on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command
-    returning jobid $$;
-  create schema if not exists net;
-  create table net.aufrufe (id bigserial primary key, url text, body jsonb, headers jsonb, timeout int);
-  create table net._http_response (id bigint primary key, status_code int, timed_out boolean, error_msg text);
-  create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',
-    headers jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language sql as $$
-    insert into net.aufrufe (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning id $$;
-  create schema if not exists supabase_migrations;
-  create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
-`;
-export const ohneSupabaseExtension = (sql) =>
-  sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
-export const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
-
+// 26.10.2026 (M01/M04) : décor et ordre viennent de la procédure officielle,
+// scripts/lib/migrations-bootstrap.mjs — la même que db-test, db-apply et
+// db-manifest. Une seule copie : deux bancs mesurent la même base.
+export { SUPABASE_DEKOR as DECOR, ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
+import { ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
 
 /** Les migrations, dans l'ordre, avec les deux que `VORHER` reordonne. */
 export function migrationsListe() {

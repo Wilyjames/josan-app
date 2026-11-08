@@ -24,6 +24,7 @@
 //      --von="Demeuni Prado Dimitri" --nach="Dimitri Deumeni" --maId=0pufre4 [--anwenden]
 //    node scripts/dispo/kw42-name-korrigieren.mjs --welt=prod --wiederherstellen=<ts> --anwenden
 // ============================================================
+import { historischGesperrt } from "../lib/historisch.mjs";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
@@ -143,4 +144,5 @@ async function main() {
   } catch (e) { console.log(`ATTENTION — trace au Verlauf non posée (${e && e.message ? e.message : e}) ; la semaine EST écrite.`); }
   console.log(`Retour possible : node ${WERKZEUG} --welt=${welt} --wiederherstellen=${ts} --anwenden`);
 }
+historischGesperrt("kw42-name-korrigieren");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });

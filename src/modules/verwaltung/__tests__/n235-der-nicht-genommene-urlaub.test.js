@@ -30,7 +30,7 @@ import { kategorienAusDaten, KATEGORIE_VORRANG } from "../../lohn/nachweis.js";
 const MA = { id: "3r9br6e", name: "T14-MA-B" };
 const ANTRAEGE = [
   { typ: "urlaub", status: "genehmigt", name: "T14-MA-B", von: "2026-08-24", bis: "2026-08-28" },
-  { typ: "krank", status: "genehmigt", name: "T14-MA-B", von: "2026-08-25", bis: "2026-08-27" },
+  { typ: "krank", status: "genehmigt", fileId: "AU-T14-B" /* 27.10.2026 (R3.2) : AVEC AU — sans elle le jour reste Urlaub */, name: "T14-MA-B", von: "2026-08-25", bis: "2026-08-27" },
 ];
 // 5 jours ouvrés réservés le 24.08 : c'est ce que `urlaubVerbuchen` a écrit.
 const KONTO = {
@@ -102,7 +102,7 @@ describe("n°235 · UNIT — le compteur d'Urlaub apprend ce qu'un fait plus for
 
   it("un congé d'un AUTRE Mitarbeiter ne déclasse rien chez celui-ci", () => {
     const autres = [...ANTRAEGE,
-      { typ: "krank", status: "genehmigt", name: "T14-MA-C", von: "2026-08-28", bis: "2026-08-28" }];
+      { typ: "krank", status: "genehmigt", fileId: "AU-T14-C", name: "T14-MA-C", von: "2026-08-28", bis: "2026-08-28" }];
     const belegt = belegteTageAusFakten({ ma: MA, antraege: autres });
     expect(belegt["2026-08-28"]).toBe("Urlaub");
     expect(urlaubGenommenEffektiv(KONTO, belegt).effektiv).toBe(2);

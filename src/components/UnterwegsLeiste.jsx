@@ -25,7 +25,7 @@
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
-import { kontoAktuell, frischGelesen, gelesenVersion } from "../lib/storage.js";
+import { kontoAktuell, gelesenVersion } from "../lib/storage.js"; import { dokumenteFrisch } from "../lib/dokument/dokumenteFrisch.js";   // R3638 : lecture KV OU portes serveur
 import {
   GESTE_STATUS, GESTE_STATUS_TEXT, GESTE_STATUS_CHIP, GESTE_ART_LABEL, MAPPE_GRUND_TEXT,
   UNTERWEGS_EREIGNIS, mappeVorbereiten, gestenLesen, fremdeGestenZahl, verworfeneGesten, zeitText,
@@ -126,7 +126,7 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
   const quelle = unterwegs && typeof unterwegs === "object" ? unterwegs.quelle : null;
   const liveDokumente = quelle === "live" ? unterwegs.dokumente : null;
   useEffect(() => {
-    if (quelle !== "live" || !Array.isArray(liveDokumente) || !frischGelesen(DOKUMENTE_KEY)) return;
+    if (quelle !== "live" || !Array.isArray(liveDokumente) || !dokumenteFrisch()) return;
     const r = mappeVorbereiten({
       mappe, dokumente: liveDokumente, konto: kontoAktuell(), name, maId,
       jetzt: new Date(), revision: gelesenVersion(DOKUMENTE_KEY),
@@ -166,6 +166,19 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
     window.addEventListener("online", an);
     return () => { if (start) clearTimeout(start); window.removeEventListener("online", an); };
   }, [sync, uebertragen]);
+
+  // R3638 (NOTFALL Prod) — LE TROISIÈME DÉCLENCHEUR : une NOUVELLE lecture
+  // fraîche de l'hôte relance la file qui attend, une fois par file
+  // (`nachFrischerLesung`, unterwegs-sync.js). Le passage relit lui-même.
+  const nachLesung = useRef("");
+  useEffect(() => {
+    if (!sync || typeof sync.nachFrischerLesung !== "function") return;
+    const sig = sync.nachFrischerLesung({ quelle, dokumente: liveDokumente, frisch: dokumenteFrisch(),
+      gesten: gestenLesen({ konto: kontoAktuell() }), zuletzt: nachLesung.current });
+    if (!sig) return;
+    nachLesung.current = sig;
+    uebertragen();
+  }, [sync, quelle, liveDokumente, uebertragen]);
 
   // BUGS-947 · S010-4 — CES DEUX PORTES-CI N'AVAIENT PAS LE FILET DE LEUR
   // VOISINE. `uebertragen`, juste au-dessus, attrape la panne, la montre et

@@ -54,6 +54,14 @@ async function erfassen(extra = {}) {
   });
 }
 
+// AUD-D15-002 (04.11.2026) : la clôture attend les étapes R13 (Bewertung, Sofortmaßnahme, cinq Warum) —
+// les dossiers que ce banc mène à la clôture les portent ; ce qu'il mesure (réouverture, refus) ne change pas.
+async function sechsSchritte(id, jetzt) {
+  await REG.bewerten({ id, schwere: "gering", wesentlich: false, jetzt });
+  await REG.sofortmassnahme({ id, text: "Sofort gesichert", jetzt });
+  await REG.ursacheFesthalten({ id, warum: ["W1", "W2", "W3", "W4", "W5"], ergebnis: "Ursache", jetzt });
+}
+
 beforeEach(async () => {
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -251,6 +259,7 @@ describe("CHAÎNE · la saisie, d'où qu'elle vienne", () => {
 
   it("UNE RÉCIDIVE APRÈS CLÔTURE EST UN FAIT NEUF : elle s'ouvre", async () => {
     const { nichtkonformitaet: n } = await erfassen();
+    await sechsSchritte(n.id, T(1));
     const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "x", verantwortlich: "Theo Muster", frist: "2026-10-10" });
     await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id });
     await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto" });
@@ -302,6 +311,7 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
 
   it("LA CLÔTURE SE REFUSE QUATRE FOIS, et chaque refus dit pourquoi", async () => {
     const { nichtkonformitaet: n } = await erfassen();
+    await sechsSchritte(n.id, T(1));
     // ① sans aucune mesure
     expect((await REG.schliessen({ id: n.id })).refus.code).toBe("wirksamkeit_offen");
     expect((await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto" })).refus.code).toBe("ohne_massnahme");
@@ -407,6 +417,7 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
 
   it("un dossier fermé se rouvre, avec son motif, et jamais sans", async () => {
     const { nichtkonformitaet: n } = await erfassen();
+    await sechsSchritte(n.id, T(1));
     const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "x", verantwortlich: "Theo Muster", frist: "2026-10-10" });
     await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id });
     await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto" });

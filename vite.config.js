@@ -1,13 +1,40 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5.5 EXT-27 P18 : les commentaires CSS de styles.js restent au dépôt, pas au paquet
+import { maVorrat } from './scripts/lib/ma-vorrat.mjs'   // FAUL-HORS-LIGNE 06.11 : les écrans faul du MA, précachés par le SW (branché sur PLAN.plugin, hors des lignes de LENTEUR)
 import { fileURLToPath } from 'node:url'
+import fs from 'node:fs'
+import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
+import { faulKarte } from './scripts/lib/faul-karte.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
 
+// 28.10.2026 (EXT-34) : les bancs de coût (millisecondes mesurées) — voir `projects` plus bas.
+const ZEITBAENKE = [
+  'src/__tests__/**/*-perf-pglite.test.js',
+  'src/__tests__/ext19/dokumente-schrumpf-wache-pglite.test.js',
+  'src/__tests__/ext17/dokumente-koepfe-ein-parse-pglite.test.js',
+  'src/__tests__/w4/r332-spiegel-inkrementell-pglite.test.js',
+  'src/__tests__/ext03/dokumente-wache-kosten-pglite.test.js',
+  'src/__tests__/r3638/tempo-mat-*.test.{js,jsx}',   // r3638 TEMPO-MAT : CPU-Zeit-Bänke Material/Konditionen
+  'src/__tests__/perf-0511/*-zeit.test.{js,jsx}',   // PERF 05.11 (revue train 16) : les gains chronométrés de perf-0511
+]
+const AUSSCHLUSS = [
+      '**/node_modules/**', '**/dist/**', '**/cypress/**',
+      '**/.{idea,git,cache,output,temp}/**',
+      '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
+      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**'
+]
+
+// 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
+const PLAN = chunkPlan()
+PLAN.plugin = [].concat(PLAN.plugin, maVorrat())   // FAUL-HORS-LIGNE 06.11 : scripts/lib/ma-vorrat.mjs écrit la liste dans dist/sw.js
+const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8'))
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cssKommentarePlugin()].concat(PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
@@ -28,6 +55,35 @@ export default defineConfig({
     watch: { ignored: ['.claude', '_staging-prod-mirror-*', '.codex_*', 'dist', 'docs'].map((d) => `${RACINE}/${d}/**`) },
   },
   optimizeDeps: { entries: ['index.html'] },
+
+  // ----------------------------------------------------------------
+  //  R3.5 · 28.10.2026 (perf login, Staging : menu à 7–9 s, banc à 2,5 s).
+  //  Mesuré (boot-bank, statiques sous le modèle réseau 250 ms / 2 Mo/s /
+  //  6 connexions) : le découpage par défaut servait 134 morceaux AVANT le
+  //  menu (177 jusqu'au repos, 4,0 Mo gz) — chacun un aller-retour, en
+  //  cascade d'imports. Menu à 8,7–9,6 s. Trois groupes :
+  //    · start   — ce que l'entrée charge d'office ($initial) ;
+  //    · vendor  — node_modules partagés par ≥ 2 morceaux ;
+  //    · geteilt — src partagé par ≥ 2 morceaux (l'app, que AuthGate
+  //                précharge déjà pendant la connexion).
+  //  Mesuré après : 13 requêtes statiques, même 4,0 Mo gz, menu à 2,6 s,
+  //  formulaire de connexion inchangé (0,99 s). Les écrans à la demande
+  //  restent à la demande ; `chunkFehler.js` ne dépend d'aucun nom.
+  //  Banc : src/__tests__/r35-chunk-gruppen.test.js
+  // ----------------------------------------------------------------
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // 30.10.2026 (K4-GPT-PERF-BUNDLE, audit 34 n° 1/3/4) : six groupes, calculés depuis
+          // le graphe des modules — voir scripts/lib/chunk-plan.mjs (start = $initial + rechte.js ;
+          // vendor-start et stil gardent leur empreinte d'un train à l'autre ; geteilt-spaet =
+          // le partagé que seuls les écrans à la demande chargent). Banc : k4-chunk-plan.test.js
+          groups: PLAN.gruppen,
+        },
+      },
+    },
+  },
 
   // ----------------------------------------------------------------
   //  DEFAUT n°271 — le banc rougissait sous contention, sur un fichier
@@ -110,12 +166,8 @@ export default defineConfig({
     testTimeout: 20000,
     hookTimeout: 20000,
     maxWorkers: 4,
-    // 13.09.2026 — les traductions ne partent plus au démarrage de l'app (841 ko
-    // sur le fil, cinq langues dont chacun n'en lit qu'une, et zéro pour un
-    // lecteur allemand). Dans un navigateur elles arrivent par
-    // `uebersetzungenLaden(langue)` ; ici elles sont posées d'avance, par la
-    // MÊME fonction et dans le MÊME ordre, pour que les quarante-huit bancs qui
-    // appellent `ttFor("fr", …)` mesurent ce que l'écran affiche vraiment.
+    // 26.10.2026 — plus de fichier de traductions à poser d'avance : la maison ne
+    // parle qu'allemand (`setup-uebersetzungen.mjs` et `i18n.auto.js` sont supprimés).
     // 22.10.2026 (SIM5, lot A) — LA SERRURE DU RESEAU, posee AVANT tout banc.
     // R26 ⒣ etait « instable sous charge » : une passe de ce seul banc emettait
     // SEIZE requetes HTTP reelles vers l'hote que `src/supabase.js` l.40 nomme
@@ -125,17 +177,22 @@ export default defineConfig({
     // mot pour mot ce que rendait la machine ou ces bancs paraissaient sains.
     // Elle ne touche ni localhost ni les bancs qui posent leur propre bouchon
     // (le leur vient APRES le setup). Sentinelle : src/__tests__/netzsperre.test.js.
-    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs",
+    setupFiles: ["./src/__tests__/setup-vorlagen.mjs",
       "./src/__tests__/setup-netzsperre.mjs"],
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).
     // La liste par défaut de vitest est reprise telle quelle, puis étendue.
-    exclude: [
-      '**/node_modules/**', '**/dist/**', '**/cypress/**',
-      '**/.{idea,git,cache,output,temp}/**',
-      '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
-      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
+    exclude: AUSSCHLUSS,
+    // 28.10.2026 (EXT-34, 3.5.5) — LES BANCS DE COÛT NE TOURNENT PLUS EN PARALLÈLE D'AUTRES FICHIERS.
+    // Dans un seul `vitest run` (suite complète, shard) les 4 workers jouent d'autres fichiers pendant que ces bancs
+    // mesurent des millisecondes : ext19 ④, ext13 ①, r332, ext17 rougissaient en collectif, verts seuls. Un projet à
+    // part les joue APRÈS le reste (groupOrder), un fichier à la fois (maxWorkers 1, fileParallelism false). Aucun
+    // banc n'est retiré ni sauté : le projet `baenke` exclut exactement ce que `zeitbaenke` inclut. Sans effet entre
+    // PLUSIEURS processus `vitest run` simultanés (c'est le noyau qui partage alors le processeur).
+    projects: [
+      { extends: true, test: { name: 'baenke', exclude: [...AUSSCHLUSS, ...ZEITBAENKE] } },
+      { extends: true, test: { name: 'zeitbaenke', include: ZEITBAENKE, exclude: AUSSCHLUSS, fileParallelism: false, maxWorkers: 1, sequence: { groupOrder: 1 } } },
     ],
   },
 })

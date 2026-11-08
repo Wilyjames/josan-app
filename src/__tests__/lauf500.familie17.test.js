@@ -98,7 +98,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // atteignaient — master, chefin, lohn : le compte monte, les droits ne
   // bougent pas. Deux domaines et non un, parce que retenir sur la paie d'UN
   // homme et faire sortir la paie de TOUS ne sont pas le meme acte.
-  it("les cinquante et un domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  it("les cinquante-sept domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {   // 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 30.10.2026 QCM A1 (K1-ERLOES) : + erloes_zuordnung (Rechnung → Schicht), après `kosten` dans roles.js ; 56
     const b = Object.keys(SCHREIB_BEREICHE);
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
     // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
@@ -164,12 +164,19 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // l Audit-Mappe, parce que l ordre nomme le QM. Il prend la place que lui
     // donne roles.js, apres qm_freigabe ; 51.
     //
+    // 27.10.2026 (W4, A14 — coordination : Inhaber « QM behält seine Kontrollen » + Note 29
+    // « la personne qui a contrôlé peut cocher elle-même ») : + checkliste_abzeichnen — cocher un
+    // point de la Checkliste ; les porteurs de projekte + qm. Il suit `projekte` dans roles.js ; 52.
+    //
+    // 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage — l agregat state:lohnkosten par son droit nomme (master, chefin, lohn), migration 20261029140000 ; il suit `kosten` dans roles.js ; 53. 28.10.2026 r35 Inhaber : + stammdaten_import (le Teamleiter garde l import, seul qm le perd), il suit `verwaltung` ; 54.
+    // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen (20261030280000) ; les quatorze profils sans qm, il suit `audit_mappe` dans roles.js ; 55.
+    //
     // ET LE TITRE DE CETTE CLAUSE DERIVAIT DEJA AVANT MOI : il disait
     // « quarante-neuf » quand la premisse en portait cinquante (audit_mappe
     // avait ete ajoute au tableau et au motif « ; 50 », pas au titre). Il dit
     // maintenant le nombre que la premisse mesure, et c est la seule facon
     // qu un titre serve a quelque chose.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","nachfassen","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","kette","erfahrung","verlauf","verwaltung","meldungen","lesequittung"]);
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","erloes_zuordnung","lohnkosten_ablage","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","checkliste_abzeichnen","akte","dokument-senden","qm_freigabe","nachfassen","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","dossier","kette","erfahrung","verlauf","verwaltung","urlaubkonto","stammdaten_import","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);
@@ -317,7 +324,8 @@ describe("S417 · modification du rôle CÔTÉ CLIENT · S422 · policy trop lar
     expect(schreibRollen("plan", { plan: ["master", "lohn"] })).toEqual(["master", "lohn"]);
   });
   it("changer les droits est lui-même un droit RESTREINT", () => {
-    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN).toEqual(["master"]);
     for (const d of ["lohn", "material", "kraftstoff", "projektmanager"])
       expect(DARF_RECHTE_AENDERN, d).not.toContain(d);
   });

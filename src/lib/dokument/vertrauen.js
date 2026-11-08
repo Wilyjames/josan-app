@@ -758,7 +758,7 @@ export function korrekturAnfrageAusEntscheidung(e) {
   const a = ANFRAGE_ARTEN.includes(n.anfrageArt) ? n.anfrageArt : null;
   if (!a || !n.grund) return null;
   return {
-    art: a, von: n.von, am: n.am, version: n.version, grund: n.grund,
+    art: a, von: n.von, am: n.am, version: n.version, grund: n.grund, ...(n.grundCode ? { grundCode: n.grundCode } : {}),   // B-06 (K1E-08) : le code du motif choisi, s'il y en a un
     // `null` = le demandeur n'a nommé AUCUNE cellule (il parle du document) ;
     // `[]` = il a ouvert la liste et n'en a coché aucune. Les deux ne se lisent
     // pas pareil, et une demande sans cellule reste une demande.

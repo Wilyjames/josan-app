@@ -1,0 +1,11 @@
+-- =============================================================================
+-- W4 « RLS-Lesen » (27.10.2026) — ARMEMENT de app:stammdaten
+-- =============================================================================
+-- Après 20261027040750 ET après la sortie du client qui lit app:stammdaten
+-- par app_state_eigen_lesen (src/lib/kvEigen.js). Effet : la ligne entière
+-- pour config.write ; les autres reçoivent la valeur sans PIN et sans la part
+-- personnelle des AUTRES fiches ; l'écriture entière garde ce qu'elle ne voit pas.
+-- ROLLBACK : update public.app_state_lesematrix set scharf = false
+--             where grundschluessel = 'app:stammdaten';
+-- =============================================================================
+update public.app_state_lesematrix set scharf = true where grundschluessel = 'app:stammdaten';

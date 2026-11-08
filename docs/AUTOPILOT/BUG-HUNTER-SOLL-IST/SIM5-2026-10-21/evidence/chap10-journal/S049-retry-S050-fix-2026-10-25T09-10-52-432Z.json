@@ -1,0 +1,51 @@
+{
+  "quand": "2026-10-25T09:09:12.712Z",
+  "S049": {
+    "M02": {
+      "id": "M02",
+      "build_servi": "index-CYE75cJk.js",
+      "champ_betrag_present": true,
+      "bouton_senden_present": true,
+      "toast": "✓ Antrag gesendet",
+      "montant_visible": true
+    },
+    "M03": {
+      "id": "M03",
+      "build_servi": "index-CYE75cJk.js",
+      "champ_betrag_present": true,
+      "bouton_senden_present": true,
+      "toast": "✓ Antrag gesendet",
+      "montant_visible": true
+    },
+    "M04": {
+      "id": "M04",
+      "build_servi": "index-CYE75cJk.js",
+      "champ_betrag_present": true,
+      "bouton_senden_present": true,
+      "toast": "✓ Antrag gesendet",
+      "montant_visible": true
+    },
+    "M05": {
+      "id": "M05",
+      "build_servi": "index-CYE75cJk.js",
+      "champ_betrag_present": true,
+      "bouton_senden_present": true,
+      "toast": "✓ Antrag gesendet",
+      "montant_visible": true
+    }
+  },
+  "S049_decision_chefin_et_S050_sonstige": {
+    "carte_trouvee": false,
+    "nb_cartes_vorschuss_benoit_320": 0,
+    "texte_apres_reload": "💶 Vorschuss — Benoit Muster\n320,00 €\nBEANTRAGT\n➜ zuständig: Geschäftsführung / Teamleiter\n📅 25.10.26\nT15 SIM5 25.10 — S049, cas complet (décision + Lohn Abzüge vérifiés)\nEINGEREICHT\nIN PRÜFUNG\nGENEHMIGT\nUMGESETZT\nNOTIZ (DOKUMENTATION)\n👁 In Prüfung nehmen\n✓ Genehmigen\n✕ Ablehnen",
+    "sonstige_ligne_trouvee": true,
+    "piece_jointe_presente": true,
+    "sonstige_verrou_avant": false,
+    "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"teamleiter-antrag-urlaub\"][data-typ=\"sonstige\"]').filter({ hasText: 'Alice Muster' }).first().getByRole('button', { name: /^Genehmigen$/ })\u001b[22m\n\u001b[2m    - locator resolved to <button title=\"\" class=\"ok\">Genehmigen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"datei-vorschau-bg\" aria-label=\"sonstige-exercice.pdf\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"datei-vorschau-bg\" aria-label=\"sonstige-exercice.pdf\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"dialog\" aria-modal=\"true\" class=\"datei-vorschau-bg\" aria-label=\"sonstige-exercice.pdf\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+  },
+  "S049_lohn_abzuege": {
+    "benoit_vorschuss_visible": false,
+    "ligne_trouvee": false,
+    "ligne_texte": "Benoit Muster\t320,00 €\t10:09\t—\t—\tT15 SIM5 25.10 — S049, cas complet (décision + Lohn Abzüge vérifiés)\t—\t⏳ WARTET AUF ENTSCHEIDUNG\t"
+  }
+}

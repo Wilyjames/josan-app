@@ -1,0 +1,96 @@
+{
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:22:59.819Z",
+ "essais": [
+  {
+   "konto": "p-rolle-kraftstoff",
+   "interdits": [
+    "/lohnmonat",
+    "/loehne",
+    "/lohn"
+   ],
+   "tables": [
+    "lohn",
+    "lohnsaetze",
+    "lohnsatz"
+   ],
+   "ecrans": [
+    {
+     "demande": "/lohnmonat",
+     "nav": {
+      "ok": false,
+      "ursache": "schirm",
+      "grund": "l'adresse /lohnmonat n'a pas tenu (l'app est sur /lage) : « Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Kraftstoff) » — rien par-dessus l'écran"
+     },
+     "pfad": "/lage",
+     "texte": "Lage 99+ 🔎 🌙 Deutsch ▾ 🔑 SMART › Lage ☆ 🔗 Link kopieren Guten Morgen, p-rolle-kraftstoff@josan-test.invalid Dein Assistent für den Kraftstoff KOMPASS 2 2 Keine Frist bekannt 🧾 Tankbeleg fehlt 2 VERANTWORTLICH Kraftstoff FRIST Keine Frist bekannt ABGESCHLOSSEN, WENN Der Tankbeleg ist nachgereicht und am Vorgang abgelegt. Öffnen Vertagen ⛽ Kraftstoff-Anfrage offen 9 VERANTWORTLICH Kraftstoff FRIST Keine Frist bekannt ABGESCHLOSSEN, WENN Die Kraftstoff-Anfrage ist entschieden. Öffnen Vertagen NICHT GEMESSEN Einweisung fehlt vor Schicht — nicht gemessen Auffälligkeit in den Dokumenten des Datencenters — nicht gemessen Heute 0 Diese Woche 0 Dieser Monat 0 Später 0 Ohne Datum 2 Für diesen Horizont steht nichts an. DEINE DOSSIERS 0 OFFEN 0 AUFGESCHOBEN 0 ERLEDIGT DIE SIEBEN DIMENSIONEN 🪞 Zwilling 1 Warum? Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. Öffnen 🔭 Vorschau 0 Warum? Was in den nächsten Tagen fehlen wird, bevor es fehlt. Öffnen 💬 Assistent 0 Warum? Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. Öffnen 📚 Erfahrung 0 Warum? Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. Ö",
+     "refus": [],
+     "lignes_tableau": 0,
+     "euros": []
+    },
+    {
+     "demande": "/loehne",
+     "nav": {
+      "ok": false,
+      "ursache": "schirm",
+      "grund": "l'adresse /loehne n'a pas tenu (l'app est sur /lage) : « Stundenlöhne — Diese Ansicht ist für dein Profil nicht freigegeben (Kraftstoff) » — rien par-dessus l'écran"
+     },
+     "pfad": "/lage",
+     "texte": "Lage 99+ 🔎 🌙 Deutsch ▾ 🔑 SMART › Lage ☆ 🔗 Link kopieren Guten Morgen, p-rolle-kraftstoff@josan-test.invalid Dein Assistent für den Kraftstoff KOMPASS 2 2 Keine Frist bekannt 🧾 Tankbeleg fehlt 2 VERANTWORTLICH Kraftstoff FRIST Keine Frist bekannt ABGESCHLOSSEN, WENN Der Tankbeleg ist nachgereicht und am Vorgang abgelegt. Öffnen Vertagen ⛽ Kraftstoff-Anfrage offen 9 VERANTWORTLICH Kraftstoff FRIST Keine Frist bekannt ABGESCHLOSSEN, WENN Die Kraftstoff-Anfrage ist entschieden. Öffnen Vertagen NICHT GEMESSEN Einweisung fehlt vor Schicht — nicht gemessen Auffälligkeit in den Dokumenten des Datencenters — nicht gemessen Heute 0 Diese Woche 0 Dieser Monat 0 Später 0 Ohne Datum 2 Für diesen Horizont steht nichts an. DEINE DOSSIERS 0 OFFEN 0 AUFGESCHOBEN 0 ERLEDIGT DIE SIEBEN DIMENSIONEN 🪞 Zwilling 1 Warum? Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. Öffnen 🔭 Vorschau 0 Warum? Was in den nächsten Tagen fehlen wird, bevor es fehlt. Öffnen 💬 Assistent 0 Warum? Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. Öffnen 📚 Erfahrung 0 Warum? Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. Ö",
+     "refus": [],
+     "lignes_tableau": 0,
+     "euros": []
+    },
+    {
+     "demande": "/lohn",
+     "nav": {
+      "ok": false,
+      "ursache": "schirm",
+      "grund": "l'adresse /lohn n'a pas tenu (l'app est sur /lage) : « Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Kraftstoff) » — rien par-dessus l'écran"
+     },
+     "pfad": "/lage",
+     "texte": "Lage 99+ 🔎 🌙 Deutsch ▾ 🔑 SMART › Lage ☆ 🔗 Link kopieren Guten Morgen, p-rolle-kraftstoff@josan-test.invalid Dein Assistent für den Kraftstoff KOMPASS 2 2 Keine Frist bekannt 🧾 Tankbeleg fehlt 2 VERANTWORTLICH Kraftstoff FRIST Keine Frist bekannt ABGESCHLOSSEN, WENN Der Tankbeleg ist nachgereicht und am Vorgang abgelegt. Öffnen Vertagen ⛽ Kraftstoff-Anfrage offen 9 VERANTWORTLICH Kraftstoff FRIST Keine Frist bekannt ABGESCHLOSSEN, WENN Die Kraftstoff-Anfrage ist entschieden. Öffnen Vertagen NICHT GEMESSEN Einweisung fehlt vor Schicht — nicht gemessen Auffälligkeit in den Dokumenten des Datencenters — nicht gemessen Heute 0 Diese Woche 0 Dieser Monat 0 Später 0 Ohne Datum 2 Für diesen Horizont steht nichts an. DEINE DOSSIERS 0 OFFEN 0 AUFGESCHOBEN 0 ERLEDIGT DIE SIEBEN DIMENSIONEN 🪞 Zwilling 1 Warum? Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. Öffnen 🔭 Vorschau 0 Warum? Was in den nächsten Tagen fehlen wird, bevor es fehlt. Öffnen 💬 Assistent 0 Warum? Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. Öffnen 📚 Erfahrung 0 Warum? Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. Ö",
+     "refus": [],
+     "lignes_tableau": 0,
+     "euros": []
+    }
+   ],
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "reseau": [
+    {
+     "methode": "GET",
+     "chemin": "/rest/v1/app_state??select=value%2Cversion&key=eq.state%3Alohnsaetze",
+     "statut": 200,
+     "lignes_rendues": 0
+    },
+    {
+     "methode": "GET",
+     "chemin": "/rest/v1/app_state??select=value%2Cversion&key=eq.state%3Alohn",
+     "statut": 200,
+     "lignes_rendues": 0
+    },
+    {
+     "methode": "GET",
+     "chemin": "/rest/v1/app_state??select=value%2Cversion&key=eq.state%3Alohnabschluss",
+     "statut": 200,
+     "lignes_rendues": 0
+    },
+    {
+     "methode": "GET",
+     "chemin": "/rest/v1/app_state??select=value%2Cversion&key=eq.state%3Alohnkonditionen",
+     "statut": 200,
+     "lignes_rendues": 0
+    },
+    {
+     "methode": "GET",
+     "chemin": "/rest/v1/app_state??select=value%2Cversion&key=eq.state%3Alohnkonfig",
+     "statut": 200,
+     "lignes_rendues": 0
+    }
+   ]
+  }
+ ]
+}

@@ -24,6 +24,7 @@ import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
 import { ankommen, voletOeffnen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
+import { schritteAufloesen, pruefeSchritte } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 
 const BASIS = "http://lauf4.staging.localhost:4609";
 
@@ -369,6 +370,44 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     expect(r3.statut).toBe("BLOCKED");
     expect(r3.verbot.portae).toMatchObject({ zahlAnker: 0, zahlFamilie: 0 });
     await c.spieler.pool.alleSchliessen();
+
+    // ③ bis (relecture E2) LE MÊME ESSAI SANS VALEURS (k10, gabarit à trou
+    // `${eingabe.id}`) et AUCUNE LIGNE : la famille ne doit pas devenir l'ancre
+    // nue, sinon l'absence passe pour un refus PROUVÉ et le banc ③ est contourné.
+    const TROU = { ...VERBOT, id: "2026-11-26|statistiker|ereignis-loeschen|trou", eingabe: {},
+      rezept: { ...VERBOT.rezept, schritte: [{ klick: '[data-fuhrpark-key="${eingabe.id}"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]' }, VERBOT.rezept.schritte[1]] } };
+    const d = buehne({ szenen: { "p-rolle-statistiker": scene([]) } });
+    const r4 = await d.spieler.geste(TROU);
+    expect(r4.statut).not.toBe("PASS");
+    expect(r4.verbot.ui.verweigert).toBe(null);
+    expect(r4.verbot.ui.art).toBe("aktion-fehlt-szene-leer");
+    expect(r4.verbot.portae).toMatchObject({ familie: "[data-fuhrpark-key]", zahlFamilie: 0 });
+    await d.spieler.pool.alleSchliessen();
+  });
+
+  it("verif2 ① l'essai df k10 SANS VALEURS sur une scène qui a d'autres ancres mais AUCUNE df.zeile : non concluant, jamais un refus prouvé", async () => {
+    // familienWaehler retire les `:has-text("${…}")` : il reste `[data-anker="df.zeile"]
+    // [data-anker="df.nicht-durchgefuehrt"]`. La famille doit garder le NOM de
+    // l'ancre du cadre ; dépouillée en `[data-anker]`, les ancres du menu
+    // « prouvaient » le refus sur une page sans aucune ligne.
+    const DF = '[data-anker="df.zeile"]:has-text("${eingabe.name}"):has-text("${eingabe.datumLabel}") [data-anker="df.nicht-durchgefuehrt"]';
+    const g = {
+      ...GESTE, id: "2026-11-26|qm|falscher-akteur|durchfuehrungRepository.setzen#k10",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "durchfuehrungRepository.setzen", eingabe: {},
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "fuhrpark", schritte: [{ klick: DF }, { fuelle: ".frage-box .frage-voll", wert: "LÖSCHEN" }] },
+      lesen: [], kontrollen: [],
+    };
+    const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["fuhrpark"], anker: {
+      "fp.fahrzeug": [{ text: "Fahrzeug 1" }, { text: "Fahrzeug 2" }], "verlauf.liste": [{ text: "Liste" }],
+    } }) } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.portae).toMatchObject({ familie: '[data-anker="df.zeile"]', zahlFamilie: 0 });
+    expect(r.verbot.ui.verweigert).toBe(null);
+    expect(r.verbot.ui.art).toBe("aktion-fehlt-szene-leer");
+    expect(r.statut).not.toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
   });
 
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
@@ -572,5 +611,445 @@ describe("LAUF 4 · K9 · la porte D : un PASS exige une trace mesurée du geste
     expect(r.grund).toMatch(/recette sans geste/);
     // et la preuve ne pose AUCUNE couverture
     expect(beweisZeile(sansGeste, r).be).toEqual([]);
+  });
+});
+
+// ⑫ 05.11.2026 — rz-el-schicht JOUÉ TEL QU'IL EST ÉCRIT, sur un Kasten
+// RÉUTILISÉ. Défaut relevé en relecture : une ANCIENNE ligne du Kasten peut
+// déjà porter le même homme, le même jour, le même chantier ; la relecture
+// finale se satisfaisait d'elle, et `data-ma=""` visait la première ligne
+// vide, peut-être une ancienne. Le geste devait être lié à LA ligne ajoutée.
+describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et elle seule", () => {
+  const D = "2026-11-27", B = "VT2609-B01 Frankfurt";
+  const EINGABE = { datum: D, baustelleName: B, von: "06:00", bis: "16:00", funktion: "150 SA", maId: "m03", maName: "Camille Perrin" };
+  const FUNKTIONEN = ["", "150 SA", "100 SI"];
+
+  /** Le Kasten du chantier existe déjà : une ancienne ligne de m03 ce jour-là,
+   *  une ancienne ligne vide, et une ligne d'un autre jour (indice 2) que la
+   *  carte de ce jour ne rend pas. « + » pousse la ligne d'indice pers.length (addP). */
+  function kasten({ nameLoest = true, plusWirkt = true } = {}) {
+    const st = { offen: false, pers: 3, zeilen: [{ zeile: 0, ma: "m03", funktion: "150 SA" }, { zeile: 1, ma: "", funktion: "" }] };
+    const sz = neueSzene({ menue: ["plan"], anker: {} });
+    const zeile = (z) => {
+      const kennung = { "data-zeile": String(z.zeile), "data-ma": z.ma, "data-baustelle": B };
+      return [
+        { tag: "select", anker: "k2-funktion", attrs: kennung, value: z.funktion,
+          kinder: FUNKTIONEN.map((f) => ({ tag: "option", text: f || "— Funktion —", value: f })),
+          onWahl: (_s, i) => { z.funktion = FUNKTIONEN[i]; bau(); } },
+        { tag: "div", anker: "k2-gemeldet", attrs: kennung, kinder: [
+          { tag: "input", anker: "k2-gemeldet-feld", value: "", onFill: (_s, v) => { if (nameLoest && v === "Camille Perrin") z.ma = "m03"; bau(); } },
+        ] },
+      ];
+    };
+    function bau() {
+      sz.anker = {
+        "wochenplan.raster": [{ tag: "div", text: "Raster" }],
+        "wochenplan.zeile": [{ tag: "div", titel: B, text: B, stil: { cursor: "pointer" }, onClick: () => { st.offen = true; bau(); } }],
+        ...(st.offen ? { "k2-detail-huelle": [{ tag: "div", attrs: { id: "k2-detail" }, kinder: [
+          { anker: "kasten-titel", tag: "input", value: B },
+          { anker: "kasten.tag", attrs: { "data-datum": D }, klassen: ["on"], text: "Fr" },
+          { tag: "div", klassen: ["k2-day"], kinder: [
+            { anker: "kasten-uhrzeit", tag: "input", value: "" },
+            { anker: "kasten.mitarbeiter-plus", attrs: { "data-datum": D }, text: "+ Mitarbeiter",
+              onClick: () => { if (plusWirkt) st.zeilen.push({ zeile: st.pers++, ma: "", funktion: "" }); bau(); } },
+            ...st.zeilen.flatMap(zeile),
+          ] },
+        ] }] } : {}),
+      };
+    }
+    bau();
+    return { sz, st };
+  }
+
+  async function spielen(opts) {
+    const { sz, st } = kasten(opts);
+    const browser = new FakeBrowser({ szenen: { "p-rolle-einsatzleiter": sz } });
+    const ctx = await browser.newContext({ storageState: fakeState("p-rolle-einsatzleiter") });
+    const page = await ctx.newPage();
+    await page.goto(`${BASIS}/plan/kw48-2026`);
+    page.vmCtx.__josanInFlight = 0;               // aucune écriture en vol
+    const spieler = new Spieler({ browser, basis: BASIS, dir: "/tmp/lauf4-state-doublure", timeoutMs: 250, haltenMs: 0, log: () => {} });
+    const rezept = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "..", "scripts", "v10", "lauf4", "ecran", "rezepte", "rz-el-schicht.json"), "utf8"));
+    const schritte = schritteAufloesen(rezept.schritte, EINGABE);
+    expect(pruefeSchritte(schritte, EINGABE)).toEqual([]);
+    const r = await spieler.schritteSpielen({ page }, { eingabe: EINGABE }, schritte);
+    return { r, st, journal: browser.journal };
+  }
+
+  it("le nom ne se résout pas : ROUGE, même si une ancienne ligne porte déjà l'homme, le jour et le chantier", async () => {
+    const { r, st } = await spielen({ nameLoest: false });
+    expect(r.ok).toBe(false);
+    const rot = r.log.find((x) => x.ok === false);
+    expect(rot.art).toBe("warte");
+    expect(rot.anker).toContain('[data-zeile="3"]');
+    // la Funktion est allée à la ligne NEUVE (indice 3), pas à l'ancienne ligne vide
+    expect(st.zeilen.find((z) => z.zeile === 3).funktion).toBe("150 SA");
+    expect(st.zeilen.find((z) => z.zeile === 1)).toEqual({ zeile: 1, ma: "", funktion: "" });
+  });
+
+  it("le nom se résout : VERT, et c'est la ligne ajoutée qui porte l'homme", async () => {
+    const { r, st } = await spielen({ nameLoest: true });
+    expect(r.ok, r.grund).toBe(true);
+    expect(r.mess).toEqual({ zeilenVorher: 2, maVorher: 1, neueZeile: 3 });
+    expect(st.zeilen.find((z) => z.zeile === 3)).toEqual({ zeile: 3, ma: "m03", funktion: "150 SA" });
+    expect(st.zeilen.find((z) => z.zeile === 1)).toEqual({ zeile: 1, ma: "", funktion: "" });
+  });
+
+  it("« + » n'ajoute rien : ROUGE à la mesure, avant tout choix", async () => {
+    const { r, st } = await spielen({ plusWirkt: false });
+    expect(r.ok).toBe(false);
+    const rot = r.log.find((x) => x.ok === false);
+    expect(rot.art).toBe("miss");
+    expect(rot.grund).toMatch(/vaut 2, attendu 3/);
+    expect(st.zeilen.every((z) => z.zeile !== 1 || z.funktion === "")).toBe(true);
+  });
+
+  // ------------------------------------------------------------
+  //  JOURNAL DU 26.11 (copie figée de la prod, train 17) : les essais
+  //  interdits que le lecteur jugeait mal. Chaque test est rouge sur
+  //  df6d4b4cd et vert après la correction du joueur.
+  // ------------------------------------------------------------
+  const REFUS = (extra) => ({
+    ...GESTE, akteur: { profil: "fuhrpark", konto: "p-rolle-fuhrpark" }, lesen: [], kontrollen: [],
+    erwartet: { ergebnis: "refus", motif: "fährt bereits" }, ...extra,
+  });
+
+  it("26.11 ① l'essai interdit RÉSOUT ${eingabe.*} comme le passage (fuhrpark ohne-grund)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|fuhrpark|ohne-grund|fuhrparkRepository.zuordnen#kontrolle", tor: "fuhrparkRepository.zuordnen",
+      eingabe: { fahrzeugId: "vt2609-fz-02", mitarbeiterId: "m03", grund: "" },
+      rezept: { schirm: "fuhrpark", schritte: [{ klick: '[data-anker="fuhrpark-zuordnen-sofort"][data-id="${eingabe.fahrzeugId}"] .jw-knopf' }] },
+    });
+    const sz = neueSzene({ menue: ["fuhrpark"], anker: {
+      "fuhrpark-zuordnen-sofort": [{ tag: "div", attrs: { "data-id": "vt2609-fz-02" }, kinder: [{ klassen: ["jw-knopf"], text: "Zuordnen",
+        onClick: (s2) => { s2.toastsJetzt = [{ typ: "err", text: "Emre fährt bereits KA-VT 101 — dort zuerst freigeben oder Grund angeben" }]; } }] }],
+    } });
+    const b = buehne({ szenen: { "p-rolle-fuhrpark": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.angebot).not.toContain("${");
+    expect(r.angebot).toContain('[data-id="vt2609-fz-02"]');
+    expect(r.verbot.ui.art).toBe("meldung");
+    expect(r.statut).toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ② le BOUTON GRIS de l'action est un refus prouvé, pas « ancre absente » (M10, Schicht refusée sans motif)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung", tor: "bestaetigungRepository.antwort",
+      akteur: { profil: "mitarbeiter", konto: "p-vt2609-m10" }, eingabe: { grund: "" },
+      erwartet: { ergebnis: "refus", motif: "Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "bestaetigung.nein" }, { klick: ".bst-form button.bst-nein.solid" }] },
+    });
+    const sz = neueSzene({ menue: ["statistik"], anker: {
+      "bestaetigung.nein": [{ text: "✕ Ablehnen", onClick: (s2) => { s2.anker["bst-form"] = [{ tag: "div", klassen: ["bst-form"], kinder: [{ klassen: ["bst-nein", "solid"], text: "Ablehnen senden", aus: true, titel: "Bitte kurz sagen, warum — die Einsatzleitung muss Ersatz finden" }] }]; } }],
+    } });
+    const b = buehne({ szenen: { "p-vt2609-m10": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.art).toBe("aktion-deaktiviert");
+    expect(r.verbot.ui.motif).toMatch(/Bitte kurz sagen/);
+    expect(r.statut).toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ② bis la boîte de question au champ obligatoire, validation grise : refus prouvé (lnb ohne-grund)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|lnb|ohne-grund|rechnungRepository.ablehnen#kontrolle", tor: "rechnungRepository.ablehnen",
+      akteur: { profil: "lnb", konto: "p-rolle-lnb" }, eingabe: { grund: "" },
+      erwartet: { ergebnis: "refus", motif: "Pflichtfeld" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    const sz = neueSzene({ menue: ["statistik"], anker: {
+      "kondition.aktionen": [{ text: "Vorschlag ablehnen", onClick: (s2) => { s2.modal = { titel: "Ablehnen?", frage: true, knopfAus: true, knopfTitel: "Bitte das Pflichtfeld ausfüllen" }; } }],
+    } });
+    const b = buehne({ szenen: { "p-rolle-lnb": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.art).toBe("aktion-deaktiviert");
+    expect(r.verbot.ui.motif).toMatch(/Pflichtfeld/);
+    expect(r.statut).toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif2 ③ un bouton GRIS au dernier pas d'un essai WRONG ACTOR, title sans rapport avec le motif : non concluant, pas PASS", async () => {
+    // le bouton est gris parce qu'un champ obligatoire est vide, pas parce que
+    // le rôle n'a pas le droit : ce n'est PAS le refus de droit attendu.
+    const g = REFUS({
+      id: "2026-11-26|statistiker|falscher-akteur|zeitbefundRepository.melden#kontrolle", tor: "zeitbefundRepository.melden",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: { grund: "" }, kontrollen: ["WRONG ACTOR"],
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "bestaetigung.nein" }, { klick: ".bst-form button.bst-nein.solid" }] },
+    });
+    const sz = (titel) => neueSzene({ menue: ["statistik"], anker: {
+      "bestaetigung.nein": [{ text: "✕ Ablehnen", onClick: (s2) => { s2.anker["bst-form"] = [{ tag: "div", klassen: ["bst-form"], kinder: [{ klassen: ["bst-nein", "solid"], text: "Senden", aus: true, titel }] }]; } }],
+    } });
+    const b = buehne({ szenen: { "p-rolle-statistiker": sz("Bitte kurz sagen, warum") } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.verweigert).toBe(null);
+    expect(r.verbot.ui.art).toBe("aktion-deaktiviert-ohne-motif");
+    expect(r.statut).not.toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+    // le title DIT le motif attendu : là, le gris est le refus de droit
+    const b2 = buehne({ szenen: { "p-rolle-statistiker": sz("Keine Berechtigung für diesen Bereich") } });
+    const r2 = await b2.spieler.geste(g);
+    expect(r2.verbot.ui.art).toBe("aktion-deaktiviert");
+    expect(r2.verbot.ui.verweigert).toBe(true);
+    await b2.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ③ l'essai interdit sans les valeurs du gabarit : jugé sur la FAMILLE, jamais BLOCKED « rezept » à la porte (k10 #deckung)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|k10-statistiker-refus-kondition#deckung", tor: "bueroRepository.konditionEntfernen",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: {},
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: '[data-anker="kondition.aktionen"][data-id="${eingabe.id}"]' }, { fuelle: ".frage-box .frage-voll", wert: "$eingabe.grund" }] },
+    });
+    // l'écran n'offre l'action sur AUCUNE ligne. Relecture E2 : la famille garde
+    // son filtre (`[data-id]`), jamais l'ancre nue ; l'ancre est visée sous un
+    // filtre collé à elle, sans cadre distinct à interroger : non concluant,
+    // jamais un refus « prouvé » par une absence qui peut n'être qu'une scène vide.
+    const leer = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.zeile": [{ text: "Kondition 1" }] } }) } });
+    const r = await leer.spieler.geste(g);
+    expect(r.grund || "").not.toMatch(/exige des valeurs|pas non résolus|ancre d'action non résolue/);
+    expect(r.angebot).toBe('[data-anker="kondition.aktionen"][data-id]');
+    expect(r.verbot.ui.art).toBe("aktion-fehlt-ankre-unter-filter");
+    expect(r.verbot.ui.verweigert).toBe(null);
+    expect(r.statut).not.toBe("PASS");
+    await leer.spieler.pool.alleSchliessen();
+    // l'écran l'OFFRE : on ne clique pas une ligne au hasard, non concluant et dit
+    const voll = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Entfernen", attrs: { "data-id": "k1" } }] } }) } });
+    const r2 = await voll.spieler.geste(g);
+    expect(r2.statut).toBe("BLOCKED");
+    expect(r2.verbot.ui.art).toBe("werte-fehlen");
+    expect(r2.verbot.ui.motif).toMatch(/id/);
+    await voll.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ④ un clic de navigation sous la coque qui tourne en fond : non concluant, jamais « angenommen » (k10-unterkunft-refus-kosten)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|k10-unterkunft-refus-kosten#deckung", tor: "befundRepository.aufgabeTrennen",
+      akteur: { profil: "unterkunft", konto: "p-rolle-unterkunft" }, eingabe: {},
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    const fond = (page) => { const f = page.context().__lauf4.schreibungen; for (const pfad of ["/rest/v1/rpc/glocke_meldungen", "/rest/v1/rpc/waechter_uhr_stand", "/rest/v1/rpc/verlauf_nutzung", "/auth/v1/token"]) f.push({ methode: "POST", pfad }); };
+    const sz = neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Lage", onClick: (s2, page) => fond(page) }] } });
+    const b = buehne({ szenen: { "p-rolle-unterkunft": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.art).toBe("geklickt-ohne-schreiben");
+    expect(r.statut).not.toBe("FAIL");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif3 ③ basis plan_woche_schreiben, le clic interdit écrit par la JUMELLE plan_woche_schreiben_zeile : FAIL « angenommen », pas BLOCKED", async () => {
+    const g = REFUS({
+      id: "2026-11-26|statistiker|falscher-akteur|planungRepository.planKonfliktWahlSetzen#kontrolle", tor: "planungRepository.planKonfliktWahlSetzen",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: { basis: { art: "rpc", rpc: "plan_woche_schreiben" } },
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    const schreib = (pfad) => (s2, page) => { page.context().__lauf4.schreibungen.push({ methode: "POST", pfad }); };
+    const spiel = async (pfad) => {
+      const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Übernehmen", onClick: schreib(pfad) }] } }) } });
+      const r = await b.spieler.geste(g);
+      await b.spieler.pool.alleSchliessen();
+      return r;
+    };
+    const r = await spiel("/rest/v1/rpc/plan_woche_schreiben_zeile");
+    expect(r.verbot.ui.art).toBe("angenommen");
+    expect(r.statut).toBe("FAIL");
+    // témoin : une écriture ÉTRANGÈRE à la porte ne compte pas
+    const t = await spiel("/rest/v1/rpc/lohnsatz_schreiben");
+    expect(t.verbot.ui.art).toBe("geklickt-ohne-schreiben");
+    expect(t.statut).not.toBe("FAIL");
+  });
+
+  it("verif4 ③bis basis admin_accounts_invite, le clic ne fait qu'un « list » sur /functions/v1/admin-accounts : NON CONCLUANT, pas FAIL « angenommen »", async () => {
+    const g = REFUS({
+      id: "2026-11-26|statistiker|falscher-akteur|adminAccounts.invite#kontrolle", tor: "adminAccounts.invite",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: { basis: { art: "rpc", rpc: "admin_accounts_invite" } },
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    // leseAufrufe.js:45 : la liste des comptes est un POST sur la même fonction ; le fil n'en garde pas le corps
+    const list = (s2, page) => { page.context().__lauf4.schreibungen.push({ methode: "POST", pfad: "/functions/v1/admin-accounts" }); };
+    const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Konten", onClick: list }] } }) } });
+    const r = await b.spieler.geste(g);
+    await b.spieler.pool.alleSchliessen();
+    expect(r.verbot.ui.art).toBe("geklickt-ohne-schreiben");
+    expect(r.statut).not.toBe("FAIL");
+    expect(r.statut).toBe("BLOCKED");
+  });
+
+  it("verif5 ③ter basis GÉNÉRIQUE app_state, le clic ne fait qu'une lecture (admin-accounts list, ou eigene_mitarbeiter_id) : NON CONCLUANT, pas FAIL « angenommen »", async () => {
+    for (const pfad of ["/functions/v1/admin-accounts", "/rest/v1/rpc/eigene_mitarbeiter_id"]) {
+      const g = REFUS({
+        id: `2026-11-26|statistiker|falscher-akteur|stammdaten#lecture-${pfad}`, tor: "stammdaten.speichern",
+        akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+        eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH", filter: { key: "eq.state:x" }, body: { value: {} } } },
+        erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+        rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+      });
+      const lesen = (s2, page) => { page.context().__lauf4.schreibungen.push({ methode: "POST", pfad }); };
+      const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Stammdaten", onClick: lesen }] } }) } });
+      const r = await b.spieler.geste(g);
+      await b.spieler.pool.alleSchliessen();
+      expect(r.verbot.ui.art, pfad).toBe("geklickt-ohne-schreiben");
+      expect(r.statut, pfad).not.toBe("FAIL");
+    }
+  });
+
+  it("26.11 ⑤ la cloche : on OUVRE le panneau, et l'avis s'y lit « contenu dans » (rechte-entzug|anschlaege|projektmanager)", async () => {
+    const glocke = () => neueSzene({ menue: ["statistik"], anker: {
+      "schale-glocke": [{ tag: "div", text: "3", kinder: [{ anker: "schale-glocke-knopf", text: "🔔",
+        onClick: (s2) => { const w = s2.anker["schale-glocke"][0]; if (!w.kinder.some((k) => k.anker === "schale-glocke-panel")) w.kinder.push({ anker: "schale-glocke-panel", tag: "div", text: "Schreibrecht entzogen Schwarzes Brett (Aushänge) — Du darfst hier nicht mehr schreiben." }); } }] }],
+    } });
+    // le constat : panneau fermé, l'enveloppe ne dit que « 3 », et le volet passait pour ouvert
+    const b = buehne({ szenen: { "p-rolle-projektmanager": glocke() } });
+    const e = await b.spieler.eintrag("p-rolle-projektmanager");
+    await ankommen(e.page, BASIS, "/statistik");
+    const leser = { profil: "projektmanager", schirm: "glocke", anker: "glocke", wert: "Schreibrecht entzogen" };
+    const v = await voletOeffnen(e.page, leser, { timeoutMs: 300, voletAnker: ["schale-glocke-knopf"] });
+    expect(v).toMatchObject({ ok: true, grund: "volet ouvert par schale-glocke-knopf" });
+    const { lesenPruefen } = await import("../../../scripts/v10/lauf4/ecran/seite.mjs");
+    const w = await lesenPruefen(e.page, leser, { timeoutMs: 300 });
+    expect(w.ok).toBe(true);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ⑥ une page qui plante : BLOCKED « umgebung » sans attendre, et le geste suivant a un contexte NEUF", async () => {
+    const sz = szenen();
+    sz["p-vt2609-m03"].absturz = true;
+    const b = buehne({ szenen: sz });
+    b.spieler.ersteMs = 60000;                       // sans la garde, on sonderait la page morte une minute
+    const t0 = Date.now();
+    const r1 = await b.spieler.geste(GESTE);
+    expect(Date.now() - t0).toBeLessThan(10000);
+    expect(r1.statut).toBe("BLOCKED");
+    expect(r1.ursache).toBe("umgebung");
+    expect(r1.grund).toMatch(/planté/);
+    // la machine se calme : le contexte mort n'est PAS rendu au geste suivant
+    sz["p-vt2609-m03"].absturz = false;
+    const vorher = b.spieler.pool.offen.get("p-vt2609-m03");
+    const e = await b.spieler.pool.fuer("p-vt2609-m03");
+    expect(e).not.toBe(vorher);
+    expect(e.page.isClosed()).toBe(false);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ⑦ la ligne du Verlauf tombée dans l'ARCHIVE (horloge avancée) : le lecteur déplie l'archive et relit", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: {
+      "verlauf.liste": [{ tag: "section", text: "0+ Einträge (aktuell) · 25732 im Archiv", kinder: [{ tag: "button", klassen: ["btn-ghost", "sm"], text: "🗄 Archiv einblenden (25732)",
+        onClick: (s2) => { s2.anker["verlauf-zeile"] = [{ tag: "div", wert: "bestaetigt", text: "26.11.2026 05:40 · Bestätigung · M03" }]; } }] }],
+    } });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r = await b.spieler.geste(g);
+    const l = r.gelesen.find((x) => x.anker === "verlauf-zeile");
+    // une ligne trouvée SEULEMENT dans l'archive ne prouve pas que CE geste
+    // a écrit (l'archive porte tout l'historique, même code) : non concluant.
+    expect(l.ok).toBe(false);
+    expect(l.ursache).toBe("verlauf-archiv");
+    expect(l.archiv).toMatch(/archive du Verlauf dépliée/);
+    expect(r.statut).toBe("BLOCKED");
+    expect(r.ursache).toBe("verlauf-archiv");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  // L'archive est un BASCULEMENT (VerlaufView.jsx:241 useState mitArchiv,
+  // :488-490 « Archiv einblenden » ↔ « Archiv ausblenden ») : déplié par un
+  // lecteur, il le reste au lecteur suivant du même compte, que zumSchirm
+  // rejoint sans remount (« schon »). La doublure rejoue ce basculement.
+  function verlaufMitArchiv(alteZeile, { frisch = null } = {}) {
+    const einblenden = () => ({ tag: "button", klassen: ["btn-ghost", "sm"], text: "🗄 Archiv einblenden (3)",
+      onClick: (s2) => { s2.anker["verlauf-zeile"] = [...(frisch ? [frisch] : []), alteZeile]; s2.anker["verlauf.liste"] = [liste(ausblenden())]; } });
+    const ausblenden = () => ({ tag: "button", klassen: ["btn-ghost", "sm", "on"], text: "🗄 Archiv ausblenden",
+      onClick: (s2) => { if (frisch) s2.anker["verlauf-zeile"] = [frisch]; else delete s2.anker["verlauf-zeile"]; s2.anker["verlauf.liste"] = [liste(einblenden())]; } });
+    const liste = (knopf) => ({ tag: "section", text: "0+ Einträge (aktuell) · 3 im Archiv", kinder: [knopf] });
+    return { "verlauf.liste": [liste(einblenden())], ...(frisch ? { "verlauf-zeile": [frisch] } : {}) };
+  }
+
+  it("verif3 ① deux gestes de suite, MÊME compte, une vieille ligne d'archive seule : les DEUX sont BLOCKED verlauf-archiv", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: verlaufMitArchiv({ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · alt" }) });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r1 = await b.spieler.geste(g);
+    const r2 = await b.spieler.geste({ ...g, id: `${g.id}#2` });
+    expect([r1.statut, r1.ursache]).toEqual(["BLOCKED", "verlauf-archiv"]);
+    expect([r2.statut, r2.ursache]).toEqual(["BLOCKED", "verlauf-archiv"]);
+    // et l'archive est repliée après chaque lecteur
+    expect(sz["p-rolle-master"].anker["verlauf-zeile"]).toBeUndefined();
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif3 ①bis la vue arrive DÉJÀ dépliée (état laissé par un autre lecteur) : le lecteur la replie d'abord, BLOCKED verlauf-archiv", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: verlaufMitArchiv({ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · alt" }) });
+    sz["p-rolle-master"].anker["verlauf.liste"][0].kinder[0].onClick(sz["p-rolle-master"]);   // dépliée avant le geste
+    expect(sz["p-rolle-master"].anker["verlauf-zeile"]).toHaveLength(1);
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r = await b.spieler.geste(g);
+    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "verlauf-archiv"]);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif3 ② témoin : une ligne FRAÎCHE hors archive donne PASS, deux fois de suite, sans déplier l'archive", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: verlaufMitArchiv({ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · alt" }, { frisch: { tag: "div", wert: "bestaetigt", text: "26.11.2026 05:40 · frisch" } }) });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r1 = await b.spieler.geste(g);
+    const r2 = await b.spieler.geste({ ...g, id: `${g.id}#2` });
+    expect(r1.statut).toBe("PASS");
+    expect(r2.statut).toBe("PASS");
+    expect(r1.gelesen.find((x) => x.anker === "verlauf-zeile").archiv).toBeUndefined();
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif2 ② une VIEILLE ligne d'archive du même code, sans écriture du geste, ne donne PAS PASS", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: {
+      "verlauf.liste": [{ tag: "section", text: "0+ Einträge (aktuell) · 3 im Archiv", kinder: [{ tag: "button", klassen: ["btn-ghost", "sm"], text: "🗄 Archiv einblenden (3)",
+        onClick: (s2) => { s2.anker["verlauf-zeile"] = [{ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · Bestätigung · M03 (ancienne course)" }]; } }] }],
+    } });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r = await b.spieler.geste(g);
+    expect(r.statut).not.toBe("PASS");
+    expect(r.statut).toBe("BLOCKED");
+    expect(r.grund).toMatch(/verlauf-archiv/);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  // RELECTURE ADVERSE DE 435cd262e : un sélecteur à la Playwright
+  // (`:has-text`) évalué DANS la page lève comme dans Chrome ; la doublure
+  // est fidèle, et les lectures de seite.mjs passent par un localisateur.
+  it("verif4 ① la doublure est FIDÈLE : dans la page, :has-text / :visible / >> lèvent ; un localisateur les comprend", async () => {
+    const b = buehne({ szenen: { "p-rolle-master": neueSzene({ menue: ["verlauf"], anker: { "verlauf.liste": [{ tag: "section", kinder: [{ tag: "button", text: "🗄 Archiv ausblenden" }] }] } }) } });
+    const e = await b.spieler.eintrag("p-rolle-master");
+    await ankommen(e.page, BASIS, "/verlauf");
+    for (const sel of ['button:has-text("Archiv")', "button:visible", "section >> button", 'button:text("Archiv")']) {
+      const r = await e.page.evaluate((s) => { try { document.querySelectorAll(s); return "ok"; } catch (x) { return x.name; } }, sel);
+      expect([sel, r]).toEqual([sel, "SyntaxError"]);
+    }
+    expect(await e.page.evaluate(() => document.querySelectorAll('[data-anker="verlauf.liste"] button').length)).toBe(1);
+    expect(await e.page.locator('[data-anker="verlauf.liste"] button:has-text("Archiv ausblenden")').count()).toBe(1);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif4 ② une ancre écrite à la Playwright (:has-text) se LIT : sichtbarDa, ankerLesen, messen, befundLesen", async () => {
+    const { sichtbarDa, ankerLesen, messen, befundLesen } = await import("../../../scripts/v10/lauf4/ecran/seite.mjs");
+    const b = buehne({ szenen: { "p-rolle-master": neueSzene({ menue: ["statistik"], anker: { "k.liste": [{ tag: "div", kinder: [{ tag: "button", text: "Veröffentlichen", attrs: { "data-n": "7" } }, { tag: "button", text: "Löschen" }] }] } }) } });
+    const e = await b.spieler.eintrag("p-rolle-master");
+    await ankommen(e.page, BASIS, "/statistik");
+    const sel = '[data-anker="k.liste"] button:has-text("Veröffentlichen")';
+    expect(await sichtbarDa(e.page, sel, { timeoutMs: 0 })).toBe(true);
+    expect(await sichtbarDa(e.page, '[data-anker="k.liste"] button:has-text("Archivieren")', { timeoutMs: 0 })).toBe(false);
+    const r = await ankerLesen(e.page, sel);
+    expect([r.anzahl, r.fehler]).toEqual([1, undefined]);
+    expect((await messen(e.page, sel, { attr: "data-n" })).wert).toBe(7);
+    expect((await befundLesen(e.page, { objektSel: sel })).objekt).toMatchObject({ da: true });
+    await b.spieler.pool.alleSchliessen();
   });
 });

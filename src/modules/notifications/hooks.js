@@ -3,12 +3,14 @@
 //  (PLAN-V2 §4.1 : invalidations par broadcast debouncé, jamais
 //  de polling). En démo/local le broadcast est un no-op propre.
 // ============================================================
+import { alsGelesenVorStichtag } from "./stichtag.js";
 import { useEffect, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, replaceEqualDeep } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { kanalZustand } from "../../lib/kanalstatus.js";
-import { notificationsRepository, notifKey } from "./repository.js";
+import { notificationsRepository, notifKey, glockenNachholen } from "./repository.js"; import { ANRUFEN_MA } from "./anrufMa.js";   // anrufen-glocke (B) tour 3
+import { lesemarkierungAbfrage } from "./lesemarkierungOffen.js"; import { erinnerungMarkieren } from "./logic.js";
 
 // ------------------------------------------------------------
 //  09.10.2026 · Wortlaut 526 ② — « la cloche n est pas echtzeit ».
@@ -41,22 +43,126 @@ export async function glockeVorab(qc, key, patch, nur = null) {
     ? alt.map((n) => (n && (nur === null || n.id === nur) ? { ...n, ...patch(n) } : n)) : alt));
 }
 
-/**
- * Liste de notifications du destinataire `who` ({art:'dispo'} ou
- * {art:'ma', id}) + actions. `userId` (uuid profil) branche le topic
- * Broadcast privé `user:{id}` → invalidation debouncée 500 ms.
- */
-export function useNotifications(who, { userId } = {}) {
+// ------------------------------------------------------------
+//  05.11.2026 · Lot E5 (décision 4a) — LA CLOCHE SE LISAIT 72 FOIS AU DÉMARRAGE.
+//  Chaque `sende` d'une sentinelle, chaque rafale du temps réel invalidait la
+//  racine `["notifications"]` ; TanStack ANNULE alors la lecture en vol et en
+//  relance une (`cancelRefetch`), et la lecture annulée court quand même
+//  (`list` n'écoute pas le signal) : une lecture par invalidation. La règle
+//  « un résultat TERMINÉ ne se réutilise pas » reste intacte. Ici seulement :
+//   · une lecture EN VOL se partage — tout appel qui arrive pendant qu'elle
+//     court reçoit la même promesse, une seule requête part ;
+//   · une invalidation arrivée PENDANT le vol est retenue (`nochmal`) : la
+//     lecture terminée en commande UNE seule de plus, qui part neuve. Au plus
+//     deux lectures par rafale, et aucune écriture faite pendant le vol ne
+//     se perd ;
+//   · une invalidation arrivée APRÈS relance une lecture neuve, comme avant.
+// ------------------------------------------------------------
+const glockeImFlug = new Map();   // key -> { p, nochmal }
+/** Pour les bancs : le nombre de lectures en vol. */
+export function _glockeImFlug() { return glockeImFlug.size; }
+export function glockeGeteiltLesen(key, lesen, { qc = queryClient } = {}) {
+  const lauf = glockeImFlug.get(key);
+  if (lauf) { lauf.nochmal = true; return lauf.p; }
+  const neu = { p: null, nochmal: false };
+  neu.p = Promise.resolve().then(lesen).finally(() => {
+    if (glockeImFlug.get(key) === neu) glockeImFlug.delete(key);
+    // Un tour de boucle plus tard : TanStack doit d'abord avoir rangé le
+    // résultat (sinon la relance retomberait sur la lecture qui finit).
+    if (neu.nochmal) setTimeout(() => { Promise.resolve(qc.invalidateQueries({ queryKey: ["notifications", key] })).catch(() => {}); }, 0);
+  });
+  glockeImFlug.set(key, neu);
+  return neu.p;
+}
+// La première lecture (pas encore de données) : TanStack ne rappelle pas la
+// fonction, il rend la promesse en cours, et l'invalidation serait perdue.
+// Le cache le dit : on retient l'invalidation sur la lecture en vol.
+let glockeHorcher = null;
+export function glockeHorcherSetzen(qc = queryClient) {
+  if (glockeHorcher) return glockeHorcher;
+  if (!qc || typeof qc.getQueryCache !== "function") return () => {};   // client simulé (bancs de rendu) : rien à écouter
+  const ab = qc.getQueryCache().subscribe((ev) => {
+    if (!ev || ev.type !== "updated" || !ev.action || ev.action.type !== "invalidate") return;
+    const qk = ev.query && ev.query.queryKey;
+    if (!Array.isArray(qk) || qk[0] !== "notifications") return;
+    const lauf = glockeImFlug.get(qk[1]);
+    if (lauf) lauf.nochmal = true;
+  });
+  // E5 : un push arrivé pendant que l'app est OUVERTE relit la cloche tout
+  // de suite (sw.js, « push-eingang ») — sans attendre le temps réel ni le
+  // filet de 20 s. La relecture passe par la même porte partagée.
+  const sw = typeof navigator !== "undefined" && navigator && navigator.serviceWorker;
+  const hoere = (e) => { if (e && e.data && e.data.typ === "push-eingang") qc.invalidateQueries({ queryKey: ["notifications"] }); };
+  try { if (sw && typeof sw.addEventListener === "function") sw.addEventListener("message", hoere); } catch { /* pas de worker */ }
+  // notif-bout-en-bout A5 : les cloches gardées sans réseau repartent — une
+  // fois au montage, puis à chaque retour du réseau.
+  const nachholen = () => { glockenNachholen().catch((e) => console.warn("[notifications] Glocken nachholen", e)); };
+  const fenster = typeof window !== "undefined" && window && typeof window.addEventListener === "function" ? window : null;
+  try { if (fenster) fenster.addEventListener("online", nachholen); } catch { /* pas de fenêtre */ }
+  nachholen();
+  glockeHorcher = () => { ab(); try { if (sw && sw.removeEventListener) sw.removeEventListener("message", hoere); } catch { /* déjà parti */ } try { if (fenster) fenster.removeEventListener("online", nachholen); } catch { /* déjà parti */ } glockeHorcher = null; };
+  return glockeHorcher;
+}
+// ------------------------------------------------------------
+//  06.11.2026 · anrufen-glocke tour 3 (n1, n2 de PREUVE-B2) — LE PARTAGE
+//  STRUCTUREL GARDE LE MELDER.
+//  `replaceEqualDeep` (le partage par défaut de TanStack) reconstruit un avis
+//  changé avec `Object.keys` : la clé du Melder, sous Symbol (anrufMa.js),
+//  tombait. `structuralSharing: false` (tour 2) la gardait, mais chaque
+//  relecture identique rendait un `data` neuf (coque Dispo et cloche
+//  re-rendues). `glockeTeilen` garde le partage et recopie le Symbol : un
+//  avis dont les clés ET le Melder sont égaux garde sa référence ; sinon on
+//  prend l'avis neuf, Symbol compris.
+//  n2 : posé AUSSI en défaut de requête sur la racine ["notifications"]
+//  (setQueryDefaults) : un autre lecteur de la même clé, avec les options
+//  par défaut, ne fait plus tomber le Symbol.
+// ------------------------------------------------------------
+export function glockeTeilen(alt, neu) {
+  const r = replaceEqualDeep(alt, neu);
+  if (!Array.isArray(r) || !Array.isArray(neu)) return r;
+  let anders = false;
+  const aus = r.map((x, i) => {
+    const n = neu[i];
+    if (x === n || !n || typeof n !== "object" || !x || typeof x !== "object") return x;
+    if (x[ANRUFEN_MA] === n[ANRUFEN_MA]) return x;
+    anders = true;
+    return n;
+  });
+  return anders ? aus : r;
+}
+try { queryClient.setQueryDefaults(["notifications"], { structuralSharing: glockeTeilen }); }
+catch (e) { console.warn("[glocke] structuralSharing par défaut non posé", e); }   // bancs avec un queryClient factice
+
+/** Les options de LA requête de la cloche — une seule clé par destinataire,
+ *  partagée par la cloche, la coque Dispo et l'assistant. */
+export function glockeAbfrage(who) {
   const key = notifKey(who);
-  const q = useQuery({
+  glockeHorcherSetzen();
+  return {
     queryKey: ["notifications", key],
-    queryFn: () => notificationsRepository.list(who),
+    queryFn: () => glockeGeteiltLesen(key, () => notificationsRepository.list(who)),
+    select: alsGelesenVorStichtag,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
+    // 06.11.2026 · anrufen-glocke : M1 (tour 2) puis n1 (tour 3) — le partage
+    // structurel qui garde la clé du Melder (voir `glockeTeilen`).
+    structuralSharing: glockeTeilen,
     enabled: !!who,
     // Wortlaut 526 ② — voir `glockeNetzIntervall` plus haut.
     refetchOnWindowFocus: true,
     refetchInterval: () => glockeNetzIntervall(),
     refetchIntervalInBackground: false,
-  });
+  };
+}
+
+/**
+ * Liste de notifications du destinataire `who` ({art:'dispo'} ou
+ * {art:'ma', id}) + actions. `userId` (uuid profil) branche le topic
+ * Broadcast privé `user:{id}` → invalidation debouncée 500 ms.
+ */
+export function useNotifications(who, { userId, lesemarkierung = false } = {}) {
+  const key = notifKey(who);
+  // r33 · Etappe 3 — gibt es einen „Alle gelesen“-Lot zum Zurücknehmen? (lesemarkierungOffen.js)
+  const lm = useQuery(lesemarkierungAbfrage(who, lesemarkierung));
+  const q = useQuery(glockeAbfrage(who));
 
   useEffect(() => {
     if (!userId) return undefined;
@@ -64,7 +170,8 @@ export function useNotifications(who, { userId } = {}) {
   }, [userId, key]);
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notifications", key] }).then(() => {}, (e) => console.warn("[glocke] Auffrischung", e));
+    const refresh = () => Promise.all([queryClient.invalidateQueries({ queryKey: ["notifications", key] }),
+      queryClient.invalidateQueries({ queryKey: ["notifications", "lesemarkierung-offen"] })]).then(() => {}, (e) => console.warn("[glocke] Auffrischung", e));
     // Wortlaut 532 : en mode table, la relecture de la liste part au serveur
     // (3 162 avis pour l'Administrator du staging, quatre pages) ; le magasin
     // la rendait de sa mémoire. Sans ceci, « Zur Kenntnis genommen » restait
@@ -77,11 +184,12 @@ export function useNotifications(who, { userId } = {}) {
     };
     const jetzt = () => new Date().toISOString();
     return {
-      list: q.data || [],
+      list: erinnerungMarkieren(q.data || [], who),   // K3-FIX-BEISEITE 29.10 : « Erinnerung » seulement là où le serveur prend la Frist (logic.js)
       laedt: q.isLoading,
       // Wortlaut 531 : une liste vraiment LUE (pas le vide du chargement ni
       // celui d'une erreur) — la cloche ne juge une arrivée que sur elle.
       bereit: q.data !== undefined,
+      lesemarkierungOffen: lm.data === true,
       fehler: q.error || null,
       refresh,
       markGelesen: (id) => geste((n) => ({ gelesen_am: n.gelesen_am || jetzt() }), id,
@@ -120,7 +228,7 @@ export function useNotifications(who, { userId } = {}) {
     };
     // key résume `who` (art+id) — l'objet inline peut changer d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, q.error, key]);
+  }, [q.data, q.isLoading, q.error, key, lm.data]);
 }
 
 // `useUnreadCount` a été RETIRÉ le 08.08 (inventaire des fonctions jamais

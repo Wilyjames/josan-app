@@ -19,13 +19,13 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (S59) — la garde de rôle de ce module trace ses REFUS, comme
 // toutes celles de la maison : `zugriffVerweigert` (lib/verlauf.js).
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 // 04.09.2026 — LE RETOUR : voir le bloc « TOUTE DÉCISION TRANCHÉE RESTE
 // REVISABLE » plus bas. La reprise d'une Freigabe est jugée comme la clôture
 // du mois qu'elle débloque : même domaine « abschluss », même surcharge lue.
@@ -180,11 +180,11 @@ export function nummeriert(liste) {
 //  n'a pas pu être lu ne bloque personne ; le bandeau rouge de l'écran, lui,
 //  continue de parler.
 // ============================================================
-export async function offeneFaelleLesen(monat) {
+export async function offeneFaelleLesen(monat, name = null) {
   let l;
   try { l = await sGet(LOHN_KLAERUNG_KEY, []); }
   catch (e) { console.warn("[lohn-klaerung] Fälle unlesbar", e); return []; }
-  return offeneFaelleImMonat(nummeriert(Array.isArray(l) ? l : []), monat);
+  return offeneFaelleFuerPerson(nummeriert(Array.isArray(l) ? l : []), monat, name);
 }
 
 /** Le numéro qu'un cas NEUF de ce mois recevra, la liste courante étant celle-ci. */
@@ -296,7 +296,7 @@ export function klaerungsKandidaten(einsaetze = [], monat = null) {
   const out = [];
   const unlesbar = [];
   for (const e of einsaetze || []) {
-    if (!e || !clean(e.name)) continue;
+    if (!e || !clean(e.name) || istKeinName(e.name)) continue;   // 04.11.2026 · AUD-D16-G5-008 : « Kein Bestellung » est une remarque de la Dispo (lib/dispo/wocheErsetzenPlan.js), pas un homme à clarifier — même garde que bestaetigung/rueck.js:47
     const iso = isoTag(e);
     if (!iso) {
       // Q1 — le mois n'est pas connu : ni filtre de mois, ni date affichable.
@@ -516,14 +516,32 @@ const _roh = {
   },
 
   /** DEPUIS le cas : la question part à l'Einsatzleitung — « Frage gesendet ». */
-  async fragen(id, frage, akteur) {
+  async fragen(id, frage, akteur, clientRequestId = null) {
     if (!clean(frage)) throw new Error("Die Frage ist Pflicht");
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben");
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LA MÊME QUESTION REJOUÉE RÉÉCRIVAIT SON
+    //  HEURE. L'id déterministe de la cloche (plus bas) empêchait le second
+    //  avis ; le MONDE, lui, changeait quand même : `frageTs` repartait à
+    //  l'instant du rejeu, et le Verlauf prenait une seconde ligne
+    //  « lohnklaerung_gefragt ». Or cet horodatage EST la date de départ du
+    //  délai de réponse (`frist`, S12 bord 4) : le rejouer repoussait
+    //  l'échéance d'un cas que personne n'avait reposé.
+    //
+    //  LA CLEF VIENT DE L'ÉMETTEUR (`clientRequestId`, l'idiome de la maison
+    //  — `zeitbefundRepository.abrechnungNachtragen`, zeitbefund/repository.js
+    //  l.992-999) et se lit APRÈS les gardes (question Pflicht, cas trouvé,
+    //  Freigabe) : elle ne transforme jamais un geste refusé en geste
+    //  accepté. Une question CORRIGÉE est un envoi neuf, donc une clef neuve
+    //  — elle s'écrit, et sa cloche remplace la précédente comme avant.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && f.frageRuf === ruf) return f;
     const neu = { ...f, frage: clean(frage), frageTs: new Date().toISOString(),
-      status: "Frage gesendet" };
+      status: "Frage gesendet", ...(ruf ? { frageRuf: ruf } : {}) };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await klaerungSpur("lohnklaerung_gefragt", neu, { akteur, vorher: f.status, details: { frage: neu.frage } });
     // 18.10.2026 · train 4 — id DÉTERMINISTE (règle 19 des notifications) : la
@@ -749,3 +767,15 @@ export const lohnKlaerungRepository = seriellesRepository(LOHN_KLAERUNG_KEY, _ro
     je: { antworten: "durchfuehrung" },
   }),
 });
+
+// AUDIT 15-H2 (30.10.2026) — en fin de fichier : les lignes au-dessus sont citées par numéro
+// (LAUF-4/drehbuch), rien ne se décale.
+/** AUDIT 15-H2 (30.10.2026) — die offenen Fälle des Monats, die DIESE Person
+ *  halten : ihre eigenen, und die ohne Person (die halten den ganzen Monat).
+ *  Ohne Person in der Frage hält jeder offene Fall — im Zweifel geht kein
+ *  Geld raus. Dieselbe Autorität (`offeneFaelleImMonat`), nur enger gelesen. */
+export const offeneFaelleFuerPerson = (liste, monat, name) => {
+  const offen = offeneFaelleImMonat(liste, monat);
+  if (!clean(name)) return offen;
+  return offen.filter((f) => !clean(f.name) || gleicherName(f.name, name));
+};

@@ -5,7 +5,7 @@
 //  Verursacher → baisse la note) et bandeau de rappel à la planification.
 //  Visible Disposition/direction — jamais le Mitarbeiter (§3.4 DSGVO).
 // ============================================================
-export { default as StellungnahmeBereich } from "./components/StellungnahmeBereich.jsx";
+// 26.10.2026 · P20 : StellungnahmeBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { default as StellungnahmeBanner } from "./components/StellungnahmeBanner.jsx";
 // 05.09.2026 (ÉCART ABBILDUNG) — L'ÉCRAN DU TÉLÉPHONE : le Mitarbeiter répond
 // lui-même, par une lecture ÉTROITE qui ne charge PAS le magasin des notes

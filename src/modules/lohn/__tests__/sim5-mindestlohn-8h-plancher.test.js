@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) :
 //  « pour le lohn tu dois comprendre que on bezahlt tjr 8 stunden (pour

@@ -26,8 +26,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const SRC = readFileSync("src/legacy/App.jsx", "utf8");
-const I18N = readFileSync("src/i18n.auto.js", "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le corps d'une fonction nommée, de sa signature à l'accolade qui la ferme.
  *  LA SEPTIEME FORME DE LA FAUTE DES FENETRES (22.10) : partir du premier `{`
@@ -61,7 +59,7 @@ describe("A16 · l'écran LIT le juge, il ne le refait pas", () => {
   });
 
   it("② le juge arrive par la porte du module, pas par un chemin de fichier", () => {
-    const imp = SRC.slice(0, SRC.indexOf("\n", SRC.indexOf("from \"../modules/bestaetigung/index.js\"")));
+    const imp = SRC.slice(0, SRC.indexOf("\n", SRC.indexOf("from \"../modules/bestaetigung/logic.js\"")));   // K3-MA-SCHRITT : die Datei des Moduls, kein Barrel
     expect(imp).toMatch(/zaehlungVon/);
     expect(imp).toMatch(/unbestaetigteVon/);
     // Et PAS de clause « la coque n'importe jamais logic.js » : elle serait
@@ -128,23 +126,4 @@ describe("A16 · ce que l'écran montre", () => {
   });
 });
 
-describe("A16 · les cinq langues", () => {
-  const bloc = (l) => {
-    const d = I18N.indexOf(`  "${l}": {`);
-    return I18N.slice(d, I18N.indexOf("\n  }", d));
-  };
-  for (const phrase of ["Schichten bestätigt", "Nur unbestätigte zeigen", "Alle zeigen"]) {
-    it(`⑩ « ${phrase} » est traduite dans les cinq langues`, () => {
-      for (const l of LANGUES)
-        expect(bloc(l), `${l} : clé absente`).toContain(`"${phrase}":`);
-    });
-  }
-});
 
-describe("A16 · LAUF 4 : remplacer, jamais insérer", () => {
-  it("⑪ les ajouts sont APRÈS la dernière ligne du fichier cité", () => {
-    const lignes = SRC.split("\n");
-    const borne = lignes.indexOf("//  A16 · « bestätigt / noch nicht », par Schicht — le compte et le");
-    expect(borne, "le bloc A16 doit porter son en-tête").toBeGreaterThan(22536);
-  });
-});

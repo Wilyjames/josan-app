@@ -5,11 +5,11 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js";
 import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
@@ -17,13 +17,13 @@ import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../l
 import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
-import { bueroRepository } from "../buero.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
+import { nachweisQuellenLesen } from "../nachweisQuellen.js"; import { monatsendeSchichten, NACHTSCHICHT_MONATSENDE_TEXT } from "../monatsgrenze.js";   // 15-K4
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung, zuschlagSatzLabel } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
-import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js";
+import { azkKorrekturRepository, azkKorrekturenFuer } from "../azk.js"; import { azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarSchirm, azkKetteSchirm } from "../azkAuszahlungMonat.js"; import { azkVormonatGrundFragen, azkVormonatVerlaufGrund, AZK_VORMONAT_GRUND_FEHLT } from "../azkVormonatGrund.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
-import { vmaLabel } from "../nachweisVorlage.js";
+import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx";   // 15-M4 (W2-e)
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -34,7 +34,7 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  imprime une PLAGE HORAIRE à côté d'un EURO ; les deux doivent venir de la
  *  même durée. La porte de paie lisait déjà le réel, ce Nachweis lisait le
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
-export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null }) {
+export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined }) {
   const [name, setName] = useState("");
   const [monat, setMonat] = useState(monthKey(new Date()));
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
@@ -47,14 +47,14 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
 
   const q = useQuery({
     queryKey: ["nachweis", "quellen"],
-    queryFn: async () => ({
-      antraege: await sGet("state:antraege", []),
-      verwaltung: await sGet("state:verwaltung", {}),
-      merk: await sGet(NACHWEIS_KEY, {}), azkKorrekturen: await sGet(AZK_KORREKTUR_KEY, []),
-      buero: await bueroRepository.liste(),   // n°71 : jour après jour
-      // n°143 : le Soll du bureau vient de SES Konditionen, pas du contrat.
-      bkonfig: await bueroRepository.konfigListe(),
-    }),
+    // R3.4 Lohn-Perf : les six lectures partent ENSEMBLE (en file : 6 allers-retours, 1,9 s à RTT 250).
+    // 04.11.2026 · AUD-D16-G5-016 : les cinq clés nues en UNE lecture groupée (../nachweisQuellen.js) — 7 allers-retours → 3.
+    // Mesuré au staging : l'onglet 3,4 s, 15 requêtes au clic ; sept de ces
+    // lectures partaient d'ici, en parallèle, au-delà des 6 connexions par
+    // hôte. `nachweisQuellenLesen` rend LA MÊME forme qu'avant (mêmes défauts :
+    // [] et {}), et le dépôt Büro garde sa porte. Les autres requêtes du clic
+    // (AZK, Konfig) sont des clés de cache partagées avec Lohn-Monat.
+    queryFn: nachweisQuellenLesen,
   });
   const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [] }, [q.data]);
 
@@ -77,7 +77,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // CHANTIER. Un férié travaillé est payé par ses heures + le FZ (① — déjà
       // le n°111) ; un férié chômé au chantier ne vaut RIEN (②) ; seul le côté
       // BÜRO en reçoit une, marquée `buero:true` (③, règle propre du n°143).
-      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze,
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
     });
   }, [ma, monat, quellen, sd, einsaetze]);
 
@@ -119,23 +119,23 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
       // Chaque chaîne remonte le temps avec SES seules sources.
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
     return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
       kategorienVon, merk: quellen.merk || {}, maId: ma.id, bereich: aktiv,
-      sollStunden: sollAktiv,
+      sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, handWert, aktiv, nurBuero, sollAktiv]);
-  const azkVormonat = handWert != null ? handWert : (autoWert || 0);
+  const azkKetteLn = useMemo(() => (!ma || aktiv === "buero") ? { vormonatAufbau: 0, bezahlbar: 0 } : azkKetteSchirm({ monat, ma, sd, einsaetze, ist, merk: quellen.merk || {}, antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [], azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) }), [ma, monat, sd, einsaetze, ist, quellen, aktiv]); const azkVormonatAufbau = azkKetteLn.vormonatAufbau, azkBezahlbar = azkKetteLn.bezahlbar;   /* LN-ABGLEICH 04.11.2026 : der Aufbau des Vormonats (in diesem Monat ausgezahlt) und der bezahlbare Saldo — nur Baustelle */ const azkVormonat = handWert != null ? handWert : (autoWert || 0); const azkGuthaben = useMemo(() => azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze, ist, merk: quellen.merk || {}, bereich: aktiv, nurBuero, sollStunden: sollAktiv, azkEinstellungen: ma ? azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }) : [], azkKorrekturen: ma ? azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) : [], antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [] }), [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);   // 31.10.2026 · B-13 (K1E-17) : das bezahlbare AZK-Guthaben (nur wenn der Lohn-Manager den Abbau bezahlen lässt ; sonst null, keine Rechnung)
 
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
   // main ») vit dans `azkMerkSchreiben` — l'écran ne fait que l'appliquer.
   // Bloc 12 : une correction manuelle est un MOUVEMENT du journal (Verlauf).
-  const setVormonat = async (v) => {
-    if (!merkKey) return;
+  const setVormonat = async (v) => {   // B-13 Folge (r363.6) : ist der Vormonat Geldquelle, fragt die Tür zuerst den Pflichtgrund (azkVormonatGrund.js) — ohne Grund wird nichts geschrieben
+    if (!merkKey) return; const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (!g.ok) { if (!g.unveraendert) toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; } const grundHand = g.grund;
     const alt = await sGet(NACHWEIS_KEY, {});
     // 03.09.2026, agents (R02 ③) — LA RELECTURE TOMBÉE RÉÉCRIVAIT TOUT LE MAGASIN.
     // `state:nachweis` porte les corrections AZK de TOUS les Mitarbeiter, et ces
@@ -163,14 +163,14 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     }
     const wer = akteurPerson(verlaufAkteur()) || "Lohnbüro";
     const r = azkMerkSchreiben({ merk: alt, key: merkKey, eingabe: v,
-      autoWert, akteur: wer, datum: isoDay(new Date()) });
+      autoWert, akteur: wer, datum: isoDay(new Date()), ...(String(grundHand || "").trim() ? { grund: String(grundHand).trim() } : {}) });
     await sSet(NACHWEIS_KEY, r.merk);
-    logEreignis({ domaene: "lohn", aktion: "azk_korrektur",
+    logEreignis({ domaene: "lohn", aktion: "azk_korrektur", ...(grundHand ? { akteur: wer } : {}),
       vorher: r.ereignis.vorher, nachher: r.ereignis.nachher,
       ref: { maId: ma.id, monat },
-      grund: r.zurueck
-        ? `AZK Vormonat ${ma.name} · ${monat} wieder automatisch (Kette)`
-        : `AZK Vormonat ${ma.name} · ${monat} von Hand gesetzt`,
+      grund: azkVormonatVerlaufGrund({ name: ma.name, monat, zurueck: r.zurueck, grund: grundHand }),
+      details: grundHand ? { monat, grund: String(grundHand).trim(), geldquelle: true } : null,
+      // Wortlaut des Grundes : `azkVormonatVerlaufGrund` (wie bisher, + Pflichtgrund dahinter)
     }).catch(() => {});
     queryClient.invalidateQueries({ queryKey: ["nachweis"] });
   };
@@ -201,24 +201,24 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     // I1 · update 16 : le Stundenzettel imprime le DECOMPTE du Lohn-Manager quand
     // il en existe un (clause 222 : « le decompte commande la paie, le Nachweis… »).
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
-      kategorien: aufteilung.baustelleKategorien, azkVormonat,
+      kategorien: aufteilung.baustelleKategorien, azkVormonat, azkVormonatAufbau, azkBezahlbar, azkGuthabenBezahlbar: aktiv !== "buero" ? azkGuthaben : null, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen]);
+  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, azkVormonatAufbau, azkBezahlbar, aktiv, azkGuthaben, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
     // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant —
     // et se juge contre son propre Soll.
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze: [],
-      kategorien: aufteilung.bueroKategorien, azkVormonat,
+      kategorien: aufteilung.bueroKategorien, azkVormonat, azkGuthabenBezahlbar: aktiv === "buero" ? azkGuthaben : null,
       // n°63 : sans Konditionen Büro, ce document ne se juge contre RIEN — et
       // surtout pas contre le contrat de chantier.
       // n°276 : la question se pose UNE fois, dans `ohneEigenenSollFuer` — le
       // panneau, la chaîne et le journal y lisent tous la même réponse.
       sollStunden: bueroSollMonat,
-      ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat),
+      ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat), azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "buero" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) });
-  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen]);
+  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben]);
 
   const n = aktiv === "buero" ? nBuero : nBaustelle;
   // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
@@ -234,13 +234,13 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
     return azkJournalFuer({ name: ma.name, sd, einsaetze, ist, kategorienVon,
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,
-      bereich: aktiv, sollStunden: sollAktiv,
+      bereich: aktiv, sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);
 
@@ -253,10 +253,10 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   return (
     <div className="kf-lt">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📄</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📄")}</span>
           <span className="sec-t">{tt("STUNDENZETTEL – ZUSAMMENSTELLUNG")}</span>
           <span className="grow" />
-          {n && <button className="btn-ghost sm no-print" title={tt("Bloc 15b: das PDF auf DER Vorlage — der neue Template ersetzt den alten vollständig")}
+          {n && <button data-anker="lohn-nachweis-pdf" className="btn-ghost sm no-print" title={tt("Bloc 15b: das PDF auf DER Vorlage — der neue Template ersetzt den alten vollständig")}
             onClick={async () => {
               try { const { nachweisPdfErzeugen } = await import("../nachweisPdf.js");
                 // n°143 : le PDF porte la marque du document qu'il est —
@@ -277,7 +277,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               }
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
-          {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
+          {n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-excel" title={tt("Abrechnung Büro (Code 999, 08:00–16:30, Pause 0:30) auf der Excel-Vorlage « Stundenzettel - Zusammenstellung » — ohne Zuschläge und ohne VMA")} onClick={async () => { try { const { bueroNachweisExcelHerunterladen } = await import("../bueroNachweisExcel.js"); await bueroNachweisExcelHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("Excel erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "Excel fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (Excel)")}</button>}{n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-pdf" title={tt("Abrechnung Büro als PDF, auf der Seite der Excel-Vorlage « Stundenzettel - Zusammenstellung » (A4, eine Seite je Monat)")} onClick={async () => { try { const { bueroNachweisPdfHerunterladen } = await import("../bueroNachweisPdf.js"); await bueroNachweisPdfHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("PDF erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (PDF)")}</button>}{n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}<NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} />{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
           {/* Wortlaut 229 (29.09.2026) : le gabarit VIERGE se télécharge ici,
               avec une case et une ligne pour chaque fonction active — les
               treize officielles et celles que la maison a ajoutées. */}
@@ -290,7 +290,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
             }}>⬇ {tt("Leere Vorlage (PDF)")}</button>
         </div>
         <div className="sec-b">
-          <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>
+          <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>{ma && monatsendeSchichten(einsaetze, monat, ma.name).length > 0 && <div className="hint no-print" data-anker="lohn.nachweis-monatsende">⏱ {tt(NACHTSCHICHT_MONATSENDE_TEXT)}</div>}{/* 15-K4 */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <JosanWahl className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
               <option value="">{tt("— Mitarbeiter wählen —")}</option>
@@ -316,12 +316,12 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                 pour qui fait RÉELLEMENT les deux — sinon il n'y a rien à
                 choisir, et un onglet vide ferait douter d'un document manquant. */}
             {hatBeides && (
-              <span className="anw-btns">
+              <span data-anker="lohn-nachweis-buero-baustelle" className="anw-btns">
                 {[["baustelle", "🛠", "Nachweis Baustelle"], ["buero", "🏢", "Nachweis Büro"]].map(([b, ic, lbl]) => (
                   <button key={b} className={"anw" + (aktiv === b ? " on" : "")}
                     onClick={() => setBereich(b)}>{ic} {tt(lbl)}</button>))}
               </span>)}
-            {nurBuero && <span className="wchip blue">🏢 {tt("Nachweis Büro")}</span>}
+            {nurBuero && <span className="wchip blue">🏢 {tt("Nachweis Büro")}</span>}{ma && <span className="fns" data-testid="nachweis-abrechnung-art">{aktiv === "buero" ? tt("Abrechnung Büro: Code 999 · 08:00–16:30, Pause 0:30 · ohne Zuschläge und VMA") : tt("Abrechnung Baustelle: Zuschläge · VMA · AZK")}</span>}
           </div>
 
           {hatBeides && <div className="hint no-print" style={{ marginTop: 6 }}>
@@ -427,16 +427,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     const x = n.lohnkosten.kategorien[z.id];
                     return (<tr key={z.id}><td data-lbl={tt("Funktion")}>{z.kuerzel}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.bezahlt ? euro(x.satz) : "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Summe")}>{x.bezahlt ? euro(x.summe) : "—"}</td></tr>);
+                      <td className="r tnum" data-lbl={tt("Summe")} title={x.bezahlt && x.summe ? euro(x.summe) : undefined}>{x.bezahlt && x.summe ? tt("im Grundlohn") : "—"}</td></tr>);   /* ÉCRAN G1 : l'euro est déjà dans la ligne Grundlohn */
                   })}
-                  {["uez", "nz", "sz", "fz"].map((k) => {
+                  {["uez", "nz", "sz", "fz", ...(n.lohnkosten.zuschlaege.sonst ? ["sonst"] : [])].map((k) => {   /* L-M3 : « SONST » = les règles sans colonne du gabarit, comptées au total */
                     const x = n.lohnkosten.zuschlaege[k];
-                    return (<tr key={k}><td data-lbl={tt("Funktion")}>{k.toUpperCase()} – {x.prozent} %</td>
+                    return (<tr key={k}><td data-lbl={tt("Funktion")}>{k.toUpperCase()} – {zuschlagSatzLabel(x).replace(/%$/, " %")}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>—</td>
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
-                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>
+                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>{n.lohnkosten.mindest ? <tr><td data-lbl={tt("Funktion")}>{mindestLabel(n.lohnkosten)}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{n.lohnkosten.mindestMin ? fh(n.lohnkosten.mindestMin / 60) : "—"}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>—</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.mindest)}</td></tr> : null}
                   {/* BEFUND LNS-005 : la MÊME étiquette qu'au PDF (`vmaLabel`),
                       donc la même vérité sur les deux surfaces — en régime
                       « hinweis » la ligne s'annonce comme information et le
@@ -445,7 +445,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     <td className="r tnum" data-lbl={tt("Total (h)")}>{n.lohnkosten.vmaTage || "—"}</td>
                     <td className="r tnum" data-lbl={tt("Menge (€)")}>{n.lohnkosten.vmaSatz ? euro(n.lohnkosten.vmaSatz) : "—"}</td>
                     <td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.vma)}</td></tr>
-                  <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Gesamt")}</td><td /><td />
+                  {n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.art === "folgemonat" && n.lohnkosten.azkAuszahlung.aufbauStunden > 0 && <tr data-testid="nachweis-azk-aufbau-einbehalten"><td data-lbl={tt("Funktion")}>{tt("AZK Aufbau (einbehalten, Auszahlung im Folgemonat)")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung.aufbauStunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.azkAuszahlung.grundlohn)}</td><td className="r tnum" data-lbl={tt("Summe")}>−{euro(n.lohnkosten.azkAuszahlung.aufbauEuro)}</td></tr>}{n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.art === "folgemonat" && n.lohnkosten.azkAuszahlung.nichtEinbehaltenStunden > 0 && <tr data-testid="nachweis-azk-nicht-einbehalten"><td data-lbl={tt("Funktion")} title={tt(n.lohnkosten.azkAuszahlung.nichtEinbehaltenGrund || "")}>{tt("AZK Aufbau nicht einbehalten (Brutto nie unter 0) — mit dem Lohn des Monats bezahlt, nicht im Folgemonat")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung.nichtEinbehaltenStunden)}</td><td /><td className="r tnum" data-lbl={tt("Summe")}>—</td></tr>}{n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.art === "folgemonat" && n.lohnkosten.azkAuszahlung.vormonatStunden > 0 && <tr data-testid="nachweis-azk-aufbau-vormonat"><td data-lbl={tt("Funktion")}>{tt("AZK Aufbau Vormonat (ausgezahlt)")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung.vormonatStunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.azkAuszahlung.grundlohn)}</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.azkAuszahlung.vormonatEuro)}</td></tr>}{n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.abbauStunden > 0 && <tr data-testid="nachweis-azk-bezahlt-abbau"><td data-lbl={tt("Funktion")}>{tt("AZK Abbau (bezahlt)")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung.abbauStunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.azkAuszahlung.grundlohn)}</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.azkAuszahlung.abbauEuro)}</td></tr>}{/* 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag die BEZAHLTE AZK-Bewegung, Stunden × Grundlohn — sie zählt in Lohnkosten-Gesamt */}<tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Gesamt")}</td><td /><td />
                     <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.gesamt)}</td></tr>
                 </tbody></table>
                 </div>
@@ -488,7 +488,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       un « Soll 0 » et une « Überschreitung 7,5 » se lisent comme
                       des mesures — ce sont des vides. On les montre comme tels ;
                       seules les heures FAITES restent un fait. */}
-                  <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r tnum">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
+                  <tr><td>{n.azk.sollQuelle === "azk-einstellung" ? tt("Sollstunden (AZK-Einstellung)") : n.azk.sollQuelle === "standard-referenz" ? tt("Sollstunden (Standard-Referenz)") : tt("Sollstunden (Vertrag)")}</td><td className="r tnum">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
                   <tr><td>{tt("Iststunden")}</td><td className="r tnum">{fs(n.azk.ist)}</td></tr>
                   <tr><td>{tt("Überschreitung")}</td><td className="r tnum">{ohneBezug ? "—" : fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
                   {/* n°228 : un solde 0 est une information (règle de `fs`),
@@ -496,19 +496,19 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       s'affichait « — », identique à « rien ». Aufbau/Abbau
                       gardent le « — » du template : là, 0 = pas de mouvement. */}
                   <tr><td>{tt("AZK Vormonat")}</td><td className="r tnum">{fs(n.azk.vormonat)}</td></tr>
-                  <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r tnum">{fh(n.azk.aufbau)}</td></tr>
-                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}</td></tr>
-                  <tr><td className="b">{tt("AZK NEU")}</td><td className={"r tnum b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr>
-                </tbody></table>
-                </div>
+                  <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r tnum">{fh(n.azk.aufbau)}{n.azk.aufbauEuro ? <><br /><span className="fns">{euro(n.azk.aufbauEuro)}</span></> : null}</td></tr>{/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : Aufbau/Abbau tragen den Betrag mit dem Grundlohn (nachweis.js) */}
+                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}{n.azk.abbauEuro ? <><br /><span className="fns">{euro(n.azk.abbauEuro)}</span></> : null}</td></tr>{n.azk.ausgezahlt > 0 && <tr><td>{tt("AZK Aufbau nicht ins Konto (−)")}</td><td className="r tnum">{fh(n.azk.ausgezahlt)}</td></tr>}{n.azk.auszahlung && n.azk.auszahlung.abbauUnbezahlt > 0 && <tr data-testid="nachweis-azk-abbau-grund"><td colSpan={2} className="fns">{fh(n.azk.auszahlung.abbauUnbezahlt)} {tt("h Abbau nicht bezahlt")}: {tt(n.azk.auszahlung.grund)}</td></tr>}{/* B-13 : „Aufbau ausgezahlt“ nimmt die Mehrstunden aus dem Konto, ohne zweites Geld ; nicht bezahlter Abbau nennt seinen Grund */}
+                </tbody>{/* Foto 2 : la cellule « b » en tête de ligne devenait une colonne collante BLANCHE (styles.js, .table-scroll td.b:first-child) plus étroite que la carte, la valeur dehors. La ligne de solde est un pied de tableau (kos-sum) : toute la largeur. */}
+                <tfoot><tr className="kos-sum"><td><b>{tt("AZK NEU")}</b></td><td className={"r tnum b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr></tfoot></table>
+                </div>{n.azk.grundlohn > 0 && (n.azk.aufbau > 0 || n.azk.abbau > 0) && <div className="fns">{tt("Aufbau/Abbau bewertet mit dem Grundlohn")} {euro(n.azk.grundlohn)}/h {tt("(ohne Zuschläge)")}</div>}
                 {n.azk.nichtGefuehrt &&
                   <div className="hint">{tt("Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.")}</div>}
                 {n.azk.ohneVertrag &&
-                  <div className="hint">{tt("Kein Vertrag hinterlegt — das AZK rechnet erst, wenn die Vertragsart (Konditionen/Stundenlöhne) gesetzt ist.")}</div>}
+                  <div className="hint">{tt("Kein Vertrag hinterlegt — das AZK rechnet erst, wenn die Vertragsart (Konditionen/Stundenlöhne) gesetzt ist.")}</div>}{n.azk.standardReferenz && <div className="hint orange">{tt("Vertragsart fehlt — gerechnet mit der Standard-Referenz")} {fs(n.azk.standardReferenz.sollMonat)} h ({fs(n.azk.standardReferenz.wochenstunden)} h/{tt("Woche")}); {tt("bitte Vertrag setzen.")}</div>}
                 {n.azk.ohneBueroSoll &&
                   <div className="hint">{tt("Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.")}</div>}
                 {n.azk.unterdeckung &&
-                  <div className="hint rot">{tt("Unterdeckung: das Konto ist im Minus.")}</div>}
+                  <div className="hint rot">{tt("Unterdeckung: das Konto ist im Minus.")}</div>}{n.azk.ueberObergrenze && <div className="hint rot" data-testid="azk-ueber-obergrenze">{tt("Über der Obergrenze")} ({fs(n.azk.obergrenze)})</div>}{n.azk.unterUntergrenze && <div className="hint rot" data-testid="azk-unter-untergrenze">{tt("Unter der Untergrenze")} ({fs(n.azk.untergrenze)})</div>}
               </div>
             </div>
 
@@ -527,7 +527,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     {journal.map((b, i) => (
                       <tr key={i}>
                         <td className="tnum" data-lbl={tt("Datum")}>{b.datum}</td>
-                        <td className="b" data-lbl={tt("Bewegung")}>{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : tt("Korrektur (Hand)")}</td>
+                        <td className="b" data-lbl={tt("Bewegung")}>{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : b.art === "startsaldo" ? tt("AZK-Startsaldo") : tt("Korrektur (Hand)")}</td>
                         <td className="r tnum b" data-lbl={tt("Std.")}>{b.richtung}{fs(b.stunden)}</td>
                         <td className="fns" data-lbl={tt("Grund")}>{b.grund}</td>
                         <td data-lbl={tt("Schicht")}>{b.schicht || "—"}</td><td data-lbl={tt("Autor")}>{b.autor}</td>

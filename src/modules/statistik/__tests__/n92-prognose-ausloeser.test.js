@@ -97,6 +97,9 @@ describe("n°92 · la Prognose a enfin un déclencheur", () => {
     // 800 € en 11 jours, 20 restants → 800 + 800/11×20 ≈ 2254,55
     const pr = prognoseRechnen({ erloesIst: 1000, kostenIst: 800, tageGelaufen: 11, tageRest: 20 });
     expect(pr.kostenEnde).toBe(2254.55);
-    expect(pr.ergebnis, "une prévision qui vire au rouge, et le dit").toBe(-1254.55);
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2): Prognose symmetrisch — der Erlös läuft im selben Tagesrhythmus weiter wie die Kosten.
+    // vorher −1254,55 (Kosten hochgerechnet, Erlös nicht) ; jetzt Erlös 1000 + 1000/11×20 = 2818,18 → +563,63.
+    expect(pr.erloesEnde).toBe(2818.18);
+    expect(pr.ergebnis, "même rythme des deux côtés : la marge d'aujourd'hui se prolonge").toBe(563.63);
   });
 });

@@ -43,11 +43,14 @@ import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
+import { BefundRueckwege } from "./BefundRueckwege.jsx";
+import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
-  ursacheArt, befundFehler, doppelVerdacht, nennerWert,
+  ursacheArt, befundFehler, doppelVerdacht, nennerWert, DEFIZIT_SEL, startBaustelle, kostenBewegungen,
+  erloesBewegungen,   // 04.11.2026 · AUD-D17-005
 } from "../wirtschaft.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
@@ -145,8 +148,8 @@ function WirtschaftInhalt({ ctx }) {
   const akteur = drole || "Statistiker";
 
   const [sel, setSel] = useState(() => {
-    const defizit = zeilen.find((r) => r.defizit) || zeilen.find((r) => r.erloesFehlt);
-    return (defizit || zeilen[0] || { baustelle: "" }).baustelle;
+    let gemerkt = ""; try { gemerkt = sessionStorage.getItem(DEFIZIT_SEL) || ""; } catch { /* noop */ }   // 27.10.2026 : « Analysieren » de la Rentabilität
+    return startBaustelle(zeilen, gemerkt);
   });
   const [nenner, setNenner] = useState("einsatztag");
   const [achse, setAchse] = useState("monat");
@@ -170,8 +173,9 @@ function WirtschaftInhalt({ ctx }) {
 
   /* ---------- ③ LES TROIS NIVEAUX ---------- */
   const stufen = useMemo(
-    () => erloesStufenJeBaustelle({ zeile, forderungen }),
-    [zeile, forderungen]);
+    // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la PÉRIODE ; les Forderungen à part.
+    () => erloesStufenJeBaustelle({ zeile, forderungen, periode: ctx.periode, anker: ctx.anker }),
+    [zeile, forderungen, ctx.periode, ctx.anker]);
 
   /* ---------- ⑤ LA RÉFÉRENCE COMPARABLE ---------- */
   const vergleich = useMemo(
@@ -258,27 +262,19 @@ function WirtschaftInhalt({ ctx }) {
     //  absente de la série. La réparation complète demande le registre
     //  entier, qui est hors du périmètre de ce lot — signalé au rapport.
     // ============================================================
-    for (const f of forderungen) {
-      if (clean(f.baustelle) !== clean(selEff) || !f.von) continue;
-      const datum = String(f.von).slice(0, 10);
-      const fakturiert = f.netto != null ? +f.netto
-        : (f.betrag != null ? +f.betrag : +f.offen || 0);
-      if (fakturiert > 0)
-        bew.push({ datum, art: "erloes_fakturiert",
-          betrag: Math.round(fakturiert * 100) / 100, id: f.nr,
-          quelle: "rechnungsregister" });
-      const eingegangen = +f.eingNetto || 0;
-      if (eingegangen > 0)
-        bew.push({ datum, art: "erloes_eingegangen",
-          betrag: Math.round(eingegangen * 100) / 100, id: f.nr,
-          quelle: "rechnungsregister" });
-    }
-    for (const k of kostenPositionen)
-      if (clean(k.baustelle) === clean(selEff) && k.datum)
-        bew.push({ datum: String(k.datum).slice(0, 10), art: "kosten",
-          betrag: k.betrag, id: k.id, quelle: "kostenposition" });
+    // 04.11.2026 · AUD-D17-005 — LA RÉPARATION COMPLÈTE. Staging, VT2609-B04 :
+    // « fakturiert 18500,00 € » au total, 0,00 € chaque mois — la série ne
+    // lisait que les créances OUVERTES, datées par `von` (souvent vide).
+    // `geld.rechnungen` porte le registre ENTIER, payé ou non, avec la part
+    // de chaque Baustelle (`anteile`, la même affectation que l'Erlös de la
+    // Rentabilité) : le mois est celui de la facture (datum, sinon von).
+    bew.push(...erloesBewegungen(geld, forderungen, selEff));
+    // R3.4 S1 : TOUTES les Kosten de la ligne, au jour où le moteur les a
+    // rangées — Σ des mois (+ « ohne Datum ») = Kosten de la ligne. Avant :
+    // les seules Kosten-Positionen directes (1,26 € sur 431,45 €, test d'écran).
+    bew.push(...kostenBewegungen(zeile));
     return reihen({ bewegungen: bew, achse });
-  }, [forderungen, kostenPositionen, selEff, achse]);
+  }, [geld, forderungen, zeile, selEff, achse]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
@@ -302,6 +298,15 @@ function WirtschaftInhalt({ ctx }) {
   const befunde = useMemo(
     () => (Array.isArray(qB.data) ? qB.data : []).filter((b) => clean(b.baustelle) === clean(selEff)),
     [qB.data, selEff]);
+  // Les mois des Befunde affichés, et lesquels sont CLOS (lecture seule) : les
+  // boutons de retour se grisent là où la porte refuserait. Inconnu = ouvert.
+  const befundMonate = useMemo(() => [...new Set(befunde.map((b) => clean(b.monat)).filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort(), [befunde]);
+  const qZu = useQuery({ queryKey: ["abschluss", "befundMonateZu", befundMonate.join(",")], enabled: befundMonate.length > 0,
+    queryFn: async () => {
+      const zu = {};
+      for (const m of befundMonate) { try { zu[m] = !!(await abschlussRepository.istGeschlossen(m)); } catch { zu[m] = false; } }
+      return zu;
+    } });
   const [form, setForm] = useState({ titel: "", besitzerRolle: "verwaltung", frist: "",
     nachweis: "", ausVergleich: false, belege: [], betrag: null });
   const [nachher, setNachher] = useState({});
@@ -417,6 +422,10 @@ function WirtschaftInhalt({ ctx }) {
           <StufenKarte summe={stufen.fakturiert} ton="eins" anker="wirtschaft.erloes.fakturiert" />
           <StufenKarte summe={stufen.eingegangen} ton="zwei" anker="wirtschaft.erloes.eingegangen" />
           <StufenKarte summe={stufen.erbrachtOffen} ton="drei" anker="wirtschaft.erloes.erbracht" />
+          <StufenKarte summe={stufen.forderung} ton="eins" anker="wirtschaft.erloes.forderung" />
+          {/* 04.11.2026 · AUD-D17-001 : la facture que le Rechnungsabgleich ne rapproche pas se NOMME. */}
+          {stufen.nichtZugeordnet && stufen.nichtZugeordnet.teile.length > 0 &&
+            <StufenKarte summe={stufen.nichtZugeordnet} ton="drei" anker="wirtschaft.erloes.nicht-zugeordnet" />}
         </div>
         <div className="wis-gegen" data-anker="wirtschaft.kosten">
           <span>{tt("Kosten")}</span><b>{euro(zeile.kosten)}</b>
@@ -517,12 +526,19 @@ function WirtschaftInhalt({ ctx }) {
               <tbody>
                 {serie.punkte.map((p) => (
                   <tr key={p.key} data-anker="wirtschaft.reihen.punkt" data-punkt={p.key}>
-                    <td>{p.key}</td>
+                    <td>{/^\d{4}-\d{2}$/.test(p.key) ? `${p.key.slice(5)}.${p.key.slice(0, 4)}` : p.key}</td>
                     <td className="num">{p.fakturiert.fest ? euro(p.fakturiert.wert) : tt("nicht gemessen")}</td>
                     <td className="num">{p.kosten.fest ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
                     <td className="num">{p.ergebnis == null ? tt("nicht berechenbar") : euro(p.ergebnis)}</td>
                   </tr>
                 ))}
+                {serie.ohneDatum > 0 && serie.ohneDatumSumme &&
+                  <tr data-anker="wirtschaft.reihen.ohne-tagesbezug">
+                    <td>{tt("ohne Tagesbezug")}</td>
+                    <td className="num">{euro(serie.ohneDatumSumme.fakturiert)}</td>
+                    <td className="num">{euro(serie.ohneDatumSumme.kosten)}</td>
+                    <td className="num">—</td>
+                  </tr>}
               </tbody>
             </table>
           </div>}
@@ -649,7 +665,18 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {befunde.length === 0
+        {/* Relecture K3-t4 : une relecture qui échoue AVEC une liste en cache (React
+            Query v5 garde `data`) ne la masque pas — elle le dit, au-dessus. */}
+        {qB.isError && qB.data !== undefined &&
+          <p className="wis-hinweis" role="alert" data-anker="wirtschaft.befunde.veraltet">
+            {tt("Neu laden fehlgeschlagen — die Liste zeigt den zuletzt gelesenen Stand.")}</p>}
+        {qB.isError && qB.data === undefined
+          ? <div className="wis-leer" role="alert" data-anker="wirtschaft.befunde.fehler">
+            {tt("Befunde nicht gelesen — die Liste konnte nicht geladen werden.")}</div>
+          : qB.isPending
+          ? <div className="wis-leer" role="status" data-anker="wirtschaft.befunde.laedt">
+            {tt("Befunde werden geladen …")}</div>
+          : befunde.length === 0
           ? <div className="wis-leer" data-anker="wirtschaft.befunde.leer">
             {tt("Noch kein Befund auf dieser Baustelle.")}</div>
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">
@@ -709,6 +736,10 @@ function WirtschaftInhalt({ ctx }) {
                         "Befund abgeschlossen.")}
                       data-anker="wirtschaft.befund.abschliessen">{tt("Abschließen")}</button>
                   </>}
+                  <BefundRueckwege befund={b} akteur={akteur} drole={drole}
+                    schreibRechte={ctx.schreibRechte} ruf={ruf}
+                    monatZu={!!(qZu.data && qZu.data[clean(b.monat)])}
+                    monatLaedt={/^\d{4}-\d{2}$/.test(clean(b.monat)) && qZu.isPending} />
                 </div>
               </li>
             ))}

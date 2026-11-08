@@ -41,7 +41,7 @@ export const probe = {
     const roleVW = await profilWechseln(page, o, "Verwaltung");
     o.ok(roleVW.ok, `role « Verwaltung » actif${roleVW.ok ? "" : ` — ${roleVW.grund}`}`);
     if (roleVW.ok) {
-      const navDok = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navDok = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navDok.ok, `ecran « PERSONAL & KOSTEN > Dokumente & Scheine » atteint (role Verwaltung)${navDok.ok ? "" : ` — ${navDok.grund}`}`);
       if (navDok.ok) {
         await o.attendre(1500);

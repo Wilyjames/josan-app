@@ -97,8 +97,18 @@ beforeEach(() => {
 });
 
 describe("dokumentAblage · la garde de l'export et la garde interne sont la même garde", () => {
-  it("① ablage.js construit EXACTEMENT deux gardes : l'interne d'abord, celle de l'export ensuite, sous « dateien »", () => {
-    expect(ausAblage.length, "une troisième garde dans ablage.js doit être comparée elle aussi").toBe(2);
+  // 05.11.2026 (af7328f98) — UNE TROISIÈME GARDE, ET ELLE EST VOULUE. La
+  // demande de correction du MANAGER passait par `wache("korrekturAnfordern")`,
+  // qui rendait toujours null (la porte est dans `ohneWache`, pour les
+  // destinataires du document) : la garde de l'art « manager » était inerte.
+  // `wacheManager` la juge sous « dateien », SANS exemption ni « je ». Elle se
+  // construit entre l'interne et celle de l'export ; ② compare toujours les
+  // deux autres, et cette épingle-ci fixe la forme de la troisième.
+  it("① ablage.js construit EXACTEMENT trois gardes : l'interne, celle du manager (sans exemption), puis celle de l'export, toutes sous « dateien »", () => {
+    expect(ausAblage.length, "une quatrième garde dans ablage.js doit être comparée elle aussi").toBe(3);
+    const MANAGER = ausAblage[1];
+    expect(MANAGER.bereich).toBe("dateien");
+    expect(MANAGER.opt, "la garde du manager n'a ni ohneWache ni je").toBeUndefined();
     expect(INNEN.bereich).toBe("dateien");
     expect(AUSSEN.bereich).toBe("dateien");
     for (const n of NUR_LESEN) expect(typeof dokumentAblage[n], `lecture ${n}`).toBe("function");

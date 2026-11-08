@@ -288,7 +288,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <GeduldigesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+              <GeduldigesFeld value={fiche.vorlageVersion || ""} className="inp" disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
                 data-anker="kunden.version" ankerName="kunden.version"
                 pruefen={(v) => feldUrteil("vorlageVersion", v)}
@@ -308,6 +308,15 @@ export default function KundenStammdaten({
                 <option value="">{tt("Standardregel des Hauses")}</option>
                 {PERIODIZITAETEN.map((p) => <option key={p} value={p}>{tt(PERIODIZITAET_LABEL[p])}</option>)}
               </JosanWahl>
+            </label>{/* 26.10.2026 — Wilfrid : le LN suit les heures du Wochenplan ; l'Ist n'y entre que si on le veut. */}<label className="kst-feld"><span>{tt("Zeiten im Leistungsnachweis")}</span><JosanWahl value={fiche.lnwMitIstzeiten === true ? "ist" : ""} disabled={!darfSchreiben} title={ohneRecht} onChange={(e) => feldSetzen("lnwMitIstzeiten", e.target.value === "ist")} data-anker="kunden.lnw-istzeiten" data-testid="kst-lnw-istzeiten"><option value="">{tt("Aus dem Wochenplan (Standard)")}</option><option value="ist">{tt("Mit bestätigten Ist-Zeiten verbinden")}</option></JosanWahl></label>
+
+            {/* LN-ZUSCHLAG 30.10.2026 (Inhaber) : la ÜZ du LNW InfraGO = heures nettes au-delà de ce seuil, par Schicht ; vide = 8 h. Règle du LN, distincte de la ÜZ de la paie. */}
+            <label className="kst-feld">
+              <span>{tt("ÜZ im Leistungsnachweis ab (Stunden je Schicht)")}</span>
+              <GeduldigesFeld value={fiche.lnwUezAb != null ? String(fiche.lnwUezAb).replace(".", ",") : ""} className="inp" disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+                placeholder={tt("8 (Standard)")} inputMode="decimal" data-testid="kst-lnw-uez-ab"
+                pruefen={(v) => feldUrteil("lnwUezAb", v)}
+                onCommit={(v) => feldSetzen("lnwUezAb", v)} />
             </label>
 
             <label className="kst-feld kst-breit">

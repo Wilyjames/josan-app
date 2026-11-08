@@ -1,0 +1,152 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 24,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:48:38.564Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : aucune Stellungnahme saisie, aucune Schuldfrage tranchee, aucune attribution posee ni corrigee.",
+  "instances": [
+    {
+      "id": "S118-M01",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S118.P01": null,
+        "S118.P02": null,
+        "S118.P03": null,
+        "S118.N01": null,
+        "S118.N02": "OBSERVE VRAI : p-rolle-qm n a PAS l entree menue-eintrag-notation dans son menu - aucun acces a l ecran de notation, tandis que Teamleiter et Geschaeftsfuehrung l ont. Absence d acces, pas bouton grise."
+      },
+      "mecanisme_observe": "/notation porte STELLUNGNAHMEN (3 offen), 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN, le bouton + Erfassen (porte du contrat), 💬 Antwort erfassen par dossier, ⚖ Schuldfrage entscheiden, et les ancres notation.notation.stellungnahme-status / -loeschen / ereignis-entscheiden.",
+      "motif": "Les trois Stellungnahmen ouvertes concernent Jonas Weber et BE-Probe Verwaltung sur des chantiers VT2609/BE : aucune ne concerne M01..M05. Les cinq salaries existent au registre mais sans demande les visant. P01/P02/P03/N01 exigent de saisir une demande puis de recueillir deux reponses d origines differentes.",
+      "preuve": [
+        "evidence/CH23-CH24/chap23-24.json",
+        "evidence/CH23-CH24/tl-notation.png",
+        "evidence/S113-bestaetigungen/sonde.json"
+      ]
+    },
+    {
+      "id": "S118-M02",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S118.P01": null,
+        "S118.P02": null,
+        "S118.P03": null,
+        "S118.N01": null,
+        "S118.N02": "OBSERVE VRAI : p-rolle-qm n a PAS l entree menue-eintrag-notation dans son menu - aucun acces a l ecran de notation, tandis que Teamleiter et Geschaeftsfuehrung l ont. Absence d acces, pas bouton grise."
+      },
+      "mecanisme_observe": "/notation porte STELLUNGNAHMEN (3 offen), 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN, le bouton + Erfassen (porte du contrat), 💬 Antwort erfassen par dossier, ⚖ Schuldfrage entscheiden, et les ancres notation.notation.stellungnahme-status / -loeschen / ereignis-entscheiden.",
+      "motif": "Les trois Stellungnahmen ouvertes concernent Jonas Weber et BE-Probe Verwaltung sur des chantiers VT2609/BE : aucune ne concerne M01..M05. Les cinq salaries existent au registre mais sans demande les visant. P01/P02/P03/N01 exigent de saisir une demande puis de recueillir deux reponses d origines differentes.",
+      "preuve": [
+        "evidence/CH23-CH24/chap23-24.json",
+        "evidence/CH23-CH24/tl-notation.png",
+        "evidence/S113-bestaetigungen/sonde.json"
+      ]
+    },
+    {
+      "id": "S118-M03",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S118.P01": null,
+        "S118.P02": null,
+        "S118.P03": null,
+        "S118.N01": null,
+        "S118.N02": "OBSERVE VRAI : p-rolle-qm n a PAS l entree menue-eintrag-notation dans son menu - aucun acces a l ecran de notation, tandis que Teamleiter et Geschaeftsfuehrung l ont. Absence d acces, pas bouton grise."
+      },
+      "mecanisme_observe": "/notation porte STELLUNGNAHMEN (3 offen), 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN, le bouton + Erfassen (porte du contrat), 💬 Antwort erfassen par dossier, ⚖ Schuldfrage entscheiden, et les ancres notation.notation.stellungnahme-status / -loeschen / ereignis-entscheiden.",
+      "motif": "Les trois Stellungnahmen ouvertes concernent Jonas Weber et BE-Probe Verwaltung sur des chantiers VT2609/BE : aucune ne concerne M01..M05. Les cinq salaries existent au registre mais sans demande les visant. P01/P02/P03/N01 exigent de saisir une demande puis de recueillir deux reponses d origines differentes.",
+      "preuve": [
+        "evidence/CH23-CH24/chap23-24.json",
+        "evidence/CH23-CH24/tl-notation.png",
+        "evidence/S113-bestaetigungen/sonde.json"
+      ]
+    },
+    {
+      "id": "S118-M04",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S118.P01": null,
+        "S118.P02": null,
+        "S118.P03": null,
+        "S118.N01": null,
+        "S118.N02": "OBSERVE VRAI : p-rolle-qm n a PAS l entree menue-eintrag-notation dans son menu - aucun acces a l ecran de notation, tandis que Teamleiter et Geschaeftsfuehrung l ont. Absence d acces, pas bouton grise."
+      },
+      "mecanisme_observe": "/notation porte STELLUNGNAHMEN (3 offen), 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN, le bouton + Erfassen (porte du contrat), 💬 Antwort erfassen par dossier, ⚖ Schuldfrage entscheiden, et les ancres notation.notation.stellungnahme-status / -loeschen / ereignis-entscheiden.",
+      "motif": "Les trois Stellungnahmen ouvertes concernent Jonas Weber et BE-Probe Verwaltung sur des chantiers VT2609/BE : aucune ne concerne M01..M05. Les cinq salaries existent au registre mais sans demande les visant. P01/P02/P03/N01 exigent de saisir une demande puis de recueillir deux reponses d origines differentes.",
+      "preuve": [
+        "evidence/CH23-CH24/chap23-24.json",
+        "evidence/CH23-CH24/tl-notation.png",
+        "evidence/S113-bestaetigungen/sonde.json"
+      ]
+    },
+    {
+      "id": "S118-M05",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S118.P01": null,
+        "S118.P02": null,
+        "S118.P03": null,
+        "S118.N01": null,
+        "S118.N02": "OBSERVE VRAI : p-rolle-qm n a PAS l entree menue-eintrag-notation dans son menu - aucun acces a l ecran de notation, tandis que Teamleiter et Geschaeftsfuehrung l ont. Absence d acces, pas bouton grise."
+      },
+      "mecanisme_observe": "/notation porte STELLUNGNAHMEN (3 offen), 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN, le bouton + Erfassen (porte du contrat), 💬 Antwort erfassen par dossier, ⚖ Schuldfrage entscheiden, et les ancres notation.notation.stellungnahme-status / -loeschen / ereignis-entscheiden.",
+      "motif": "Les trois Stellungnahmen ouvertes concernent Jonas Weber et BE-Probe Verwaltung sur des chantiers VT2609/BE : aucune ne concerne M01..M05. Les cinq salaries existent au registre mais sans demande les visant. P01/P02/P03/N01 exigent de saisir une demande puis de recueillir deux reponses d origines differentes.",
+      "preuve": [
+        "evidence/CH23-CH24/chap23-24.json",
+        "evidence/CH23-CH24/tl-notation.png",
+        "evidence/S113-bestaetigungen/sonde.json"
+      ]
+    },
+    {
+      "id": "S119",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S119.P01": null,
+        "S119.P02": null,
+        "S119.P03": null
+      },
+      "mecanisme_observe": "L ecran enonce la regle du step : Genannt zu sein senkt KEINE Note ; die Schuldfrage wird fuer jeden einzeln von Hand entschieden - und eine Entscheidung laesst sich zuruecknehmen. Chaque dossier porte SCHULDFRAGE OFFEN, ANTWORT STEHT AUS et le geste Schuldfrage entscheiden par personne nommee. Un Notenpunkt vorgeschlagen (PUENKTLICHKEIT CHECK-IN, -5) attend Annehmen/Ablehnen ; NOTEN-UEBERSICHT annotee Nur fuer Disposition & Leitung sichtbar.",
+      "motif": "Trancher une Schuldfrage est une ecriture ; les trois cas ouverts appartiennent aux sondes BE/VT2609, pas au fait du scenario.",
+      "preuve": [
+        "evidence/CH23-CH24/tl-notation.png"
+      ]
+    },
+    {
+      "id": "S120",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S120.P01": null,
+        "S120.P02": null,
+        "S120.P03": null
+      },
+      "mecanisme_observe": "L ecran annonce qu une decision peut etre reprise, et un dossier porte la trace d une correction reellement jouee par la direction : BE-Lauf 07.10 - Korrektur-Tuer geschlossen, die Feststellung wird zurueckgenommen (chefin-note-korrektur, chefin, 07.10.26). Le geste de reprise existe et a deja servi.",
+      "motif": "Mesurer S120 demanderait de POSER une attribution erronee puis de la corriger : deux ecritures et la fabrication deliberee d une donnee fausse.",
+      "preuve": [
+        "evidence/CH23-CH24/tl-notation.png"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 0,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 7,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  },
+  "acquis_ferme": "S118.N02 (le QM n a aucun acces a Notation & Stellungnahme) - ferme pour les cinq instances S118"
+}

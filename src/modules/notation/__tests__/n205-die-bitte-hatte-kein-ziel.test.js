@@ -45,6 +45,9 @@ vi.mock("../../../lib/storage.js", () => ({
   sGet: async (k, d) => (MEM.has(k) ? MEM.get(k) : d),
   sSet: async (k, v) => { MEM.set(k, v); return v; },
   seriellesRepository: (_key, roh) => roh,
+  // 31.10.2026 (FEHLER 130) : lib/verlauf.js meldet beim Import die eventlog-Tür am KERN an
+  // (U1 c52, zeilenTuerSetzen). Ohne sie im Mock fällt die Datei beim Import (« no tests »).
+  zeilenTuerSetzen: () => {},
 }));
 
 const { notationRepository } = await import("../repository.js");

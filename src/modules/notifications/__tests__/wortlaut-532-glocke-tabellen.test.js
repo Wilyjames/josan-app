@@ -8,7 +8,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-const faux = vi.hoisted(() => ({ aufrufe: [], tabelle: [], fehler: null, uid: "u-532", rpc: {}, updateLeer: false }));
+const faux = vi.hoisted(() => ({ aufrufe: [], tabelle: [], fehler: null, uid: "u-532", rpc: {}, rpcFehler: {}, updateLeer: false }));
 
 vi.mock("../../../data/backendFlag.js", async (orig) => {
   const echt = await orig();
@@ -36,16 +36,18 @@ function anfrage(tabelle) {
 }
 vi.mock("../../../supabase.js", () => ({
   supabase: {
-    auth: { getUser: async () => ({ data: { user: faux.uid ? { id: faux.uid } : null } }) },
+    // 26.10.2026 (perf WP1) : `eigeneId` lit la session LOCALE (getSession), plus `getUser()` (réseau).
+    auth: { getSession: async () => ({ data: { session: faux.uid ? { user: { id: faux.uid } } : null } }) },
     from: (t) => anfrage(t),
     rpc: async (nom, args) => {
       faux.aufrufe.push({ art: "rpc", nom, args, kvVorher: JSON.parse(globalThis.localStorage.getItem("state:notifv2") || "[]").length });
+      if (faux.rpcFehler[nom]) return { data: null, error: faux.rpcFehler[nom] };
       return { data: faux.rpc[nom] ?? null, error: null };
     },
   },
 }));
 
-import { notificationsRepository, zeileAlsMeldung } from "../repository.js";
+import { notificationsRepository, zeileAlsMeldung, _lesestandZuruecksetzen } from "../repository.js";
 
 let store;
 beforeEach(() => {
@@ -53,7 +55,8 @@ beforeEach(() => {
   globalThis.localStorage = {
     getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; },
   };
-  faux.aufrufe = []; faux.tabelle = []; faux.fehler = null; faux.uid = "u-532"; faux.rpc = {}; faux.updateLeer = false;
+  faux.aufrufe = []; faux.tabelle = []; faux.fehler = null; faux.uid = "u-532"; faux.rpc = {}; faux.rpcFehler = {}; faux.updateLeer = false;
+  _lesestandZuruecksetzen();
 });
 afterEach(() => { delete globalThis.localStorage; });
 
@@ -125,8 +128,20 @@ describe("532 domaine 2 · statut et retours", () => {
     expect(store["state:notifstatus"]).toBeTruthy();
   });
 
-  it("une cloche de la table se lit sur SA ligne (update sur quelle_id, seulement si non lue)", async () => {
+  // r33 · Inhaber-Entscheid : le « lu » vaut PAR PROFIL (glocke_lesestand,
+  // migration 20261029130200), sur les seules lignes du compte.
+  it("une cloche de la table se lit pour le PROFIL actif (glocke_lesestand), sans toucher la ligne", async () => {
     faux.tabelle = [ZEILE];
+    faux.rpc.glocke_lesestand = [{ quelle_id: "dokument-zurueck-d1-lnb", geaendert: true }];
+    await notificationsRepository.markGelesen(WHO, "dokument-zurueck-d1-lnb");
+    const r = faux.aufrufe.find((x) => x.art === "rpc" && x.nom === "glocke_lesestand");
+    expect(r.args).toEqual({ p_profil: "dispo:lnb", p_quelle_ids: ["dokument-zurueck-d1-lnb"], p_gelesen: true, p_an: null });
+    expect(faux.aufrufe.some((x) => x.art === "from" && x.schritte.some((s) => s[0] === "update"))).toBe(false);
+  });
+
+  it("serveur sans la migration 130200 : une cloche de la table se lit sur SA ligne (update sur quelle_id, seulement si non lue)", async () => {
+    faux.tabelle = [ZEILE];
+    faux.rpcFehler.glocke_lesestand = { code: "PGRST202", message: "Could not find the function public.glocke_lesestand" };
     await notificationsRepository.markGelesen(WHO, "dokument-zurueck-d1-lnb");
     const u = faux.aufrufe.find((x) => x.art === "from" && x.schritte.some((s) => s[0] === "update"));
     expect(u.schritte.find((s) => s[0] === "update")[1]).toHaveProperty("gelesen_am");
@@ -140,7 +155,11 @@ describe("532 domaine 2 · statut et retours", () => {
     expect(r.ok).toBe(true);
     const u = faux.aufrufe.find((x) => x.art === "from" && x.schritte.some((s) => s[0] === "update"));
     const patch = u.schritte.find((s) => s[0] === "update")[1];
-    expect(patch).toMatchObject({ deadline: r.bis, gelesen_am: null });
+    expect(patch).toMatchObject({ deadline: r.bis });
+    expect(u.schritte).toContainEqual(["eq", "quelle_id", "dokument-zurueck-d1-lnb"]);
+    // r33 : non lue pour le PROFIL actif
+    const l = faux.aufrufe.find((x) => x.art === "rpc" && x.nom === "glocke_lesestand");
+    expect(l.args).toEqual({ p_profil: "dispo:lnb", p_quelle_ids: ["dokument-zurueck-d1-lnb"], p_gelesen: false, p_an: null });
   });
 
   it("corriger le motif d'un refus : comparaison-échange sur la phrase lue, collision refusée", async () => {

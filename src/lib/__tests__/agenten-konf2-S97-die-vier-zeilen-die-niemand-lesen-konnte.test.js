@@ -68,7 +68,7 @@ const leereMem = () => { for (const k of Object.keys(MEM)) delete MEM[k]; };
 
 /** Le bloc de `persistAll`, tel qu'il est écrit dans l'écran. */
 const persistAllQuelle = () => APP.slice(
-  APP.indexOf("const persistAll=async(d)=>{"),
+  APP.indexOf("const persistAll=async(d,nur)=>{"),   // 30.10.2026 · W1-h 05-H1 : persistAll(d,nur) n'écrit que les semaines nommées (planTeilSchreiben.js).
   APP.indexOf("const saveWeekDebounced="));
 /** Le corps de `WarteschlangeFuss`, tel qu'il est écrit dans l'écran. */
 const fussQuelle = () => APP.slice(
@@ -134,7 +134,7 @@ describe("① S97/KONF2 · ce qui n'est pas parti se nomme, avec SON motif", () 
   it("et l'écran écrit bien CETTE règle-là (`repariert[0]`/`[1]`, le branchement)", () => {
     const bloc = persistAllQuelle();
     expect(bloc, "la boucle des semaines reste sous try/catch")
-      .toMatch(/for\(const w of d\.weeks\)\{\s*try\{await planungRepository\.writeWeek/);
+      .toMatch(/for\(const w of teil\.wochen\)\{\s*try\{await planungRepository\.writeWeek/);
     expect(bloc, "les refus sont toujours ramassés").toMatch(/fehler\.push/);
     expect(bloc, "et ce qui n'est pas parti se NOMME").toMatch(/fehler\.map\(f=>f\.was\)/);
     // Le neuf : la cause n'est plus prise sur `fehler[0]` quand elles diffèrent.
@@ -142,9 +142,10 @@ describe("① S97/KONF2 · ce qui n'est pas parti se nomme, avec SON motif", () 
     expect(bloc).toMatch(/fehler\.map\(f=>`\$\{f\.was\} — \$\{satzFuer\(f\)\}`\)/);
     expect(bloc, "les objets d'erreur restent disponibles").toMatch(/err\.teile=fehler/);
     // Les deux appelants qui ne pouvaient pas attendre gardent leur voix.
-    const alle = (APP.match(/persistAll\(nd\)/g) || []).length;
+    // 30.10.2026 · W1-h 05-H1 : addWeek/copyWeek passent `nur` (persistAll(nd,{…})).
+    const alle = (APP.match(/persistAll\(nd[,)]/g) || []).length;
     const bewacht = (APP.match(/await persistAll\(nd\)/g) || []).length;
-    const gefangen = (APP.match(/persistAll\(nd\)\.catch\(/g) || []).length;
+    const gefangen = (APP.match(/persistAll\(nd(?:,\{[^}]*\})?\)\.catch\(/g) || []).length;
     expect(gefangen, "addWeek ET copyWeek").toBe(2);
     expect(bewacht + gefangen, "aucun `persistAll(nd)` nu").toBe(alle);
     expect(APP).toMatch(/\[plan\] Woche nicht angelegt/);
@@ -284,7 +285,7 @@ describe("④ S97/KONF2 · la file se garnit au SECOND geste — et jamais ne re
     const file = ausstehendeSchreibungen().filter((x) => x.key === K2);
     expect(file.length, "LA RECETTE DE LA PROCHAINE SONDE : deux gestes, pas un").toBe(1);
     expect(file[0].grund).toBe("kollision");
-    expect(file[0].wartetAufBestaetigung, "`repariert[5]` : 0 envoi automatique").toBe(true);
+    expect(file[0].wartetAufBestaetigung, "22.10 : plus aucun OK à donner").toBe(false);
 
     // Ce que le bandeau AFFICHE de cette entrée — la cellule du tableau
     // d'impact, lue là où le scénario la lit.
@@ -292,14 +293,18 @@ describe("④ S97/KONF2 · la file se garnit au SECOND geste — et jamais ne re
     expect(z.was).toContain("12.10-18.10.26");
     expect(z.was, "jamais la clef de magasin").not.toMatch(/plan:week:/);
     expect(z.warum, "jamais le jeton").not.toBe("kollision");
-    expect(z.warum).toMatch(/nicht gesendet/);
+    expect(z.warum).toMatch(/automatisch zusammengeführt/);
     expect(z.wann, "et QUAND").toBeTruthy();
 
-    // `repariert[5]`, joué : un rejeu complet de la file ne l'envoie PAS.
+    // `repariert[5]` RELU LE 22.10 (Wilfrid : « tout automatiquement, sans
+    // OK »). Le rejeu ne renvoie pas la valeur refusée TELLE QUELLE : il relit
+    // le serveur et fusionne. Ici, le même champ des deux côtés : la saisie de
+    // Marlène, faite APRÈS celle de Krzysztof, gagne (doctrine B), et la valeur
+    // de Krzysztof est écrite au Verlauf (storage.js, fin du fichier).
+    expect(JSON.parse(daten.get(K2).value).mo, "avant le rejeu, Krzysztof tient sa case").toBe("Krzysztof");
     const r = await ausstandSenden();
-    expect(r.gesendet, "la valeur refusée n'est jamais renvoyée seule").toBe(0);
-    expect(ausstehendeSchreibungen().filter((x) => x.key === K2).length,
-      "elle attend toujours un geste humain").toBe(1);
-    expect(JSON.parse(daten.get(K2).value).mo, "et Krzysztof tient toujours sa case").toBe("Krzysztof");
+    expect(r.gesendet, "réglée sans geste").toBe(1);
+    expect(ausstehendeSchreibungen().filter((x) => x.key === K2).length, "plus rien n'attend").toBe(0);
+    expect(JSON.parse(daten.get(K2).value).mo, "la saisie la plus récente tient la case").toBe("Marlène");
   });
 });

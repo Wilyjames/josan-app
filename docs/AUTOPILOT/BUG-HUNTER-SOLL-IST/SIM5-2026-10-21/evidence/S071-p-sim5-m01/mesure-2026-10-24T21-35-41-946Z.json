@@ -1,0 +1,104 @@
+{
+  "quand": "2026-10-24T21:35:03.041Z",
+  "compte": "p-sim5-m01",
+  "build_servi": "index-Biw7pYda.js",
+  "nav": {
+    "ok": true,
+    "attente_ms": 5714
+  },
+  "texte_avant": "📦 MEIN MATERIAL\nAlles im Blick. Alles sauber zurück.\n\nScanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.\n\n📷\nQR-Code scannen\nMitnehmen oder zurückbringen\n1\noffene Positionen\n3\nTeile bei dir\n1\nBaustellen\n0\nin Prüfung\n📦\nNOCH BEI MIR (1)\nDiese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.\n📦\nMAT-DUR-01\nSonstiges\n3\n🚧 Musterstadt A - déroulement nominal\n🕒 seit 22.10.2026, 15:24\n📦M-EB63BB\nMaterial-QR-Code\nAntippen zum Öffnen oder Zurückbringen\n↩ Ins Lager zurückbringen\n🕓\nMEIN VERLAUF (3)\n➡\nMAT-DUR-01\nmitgenommen · Musterstadt A - déroulement nominal\nZustand: einsatzbereit\n3\n22.10.2026, 15:24\n↩\nMAT-DUR-01\nzurückgebracht · VT2609-B04 Saarbrücken\nZustand: einsatzbereit\n3\n22.10.2026, 12:17\n➡\nMAT-DUR-01\nmitgenommen · VT2609-B04 Saarbrücken\nZustand: einsatzbereit\n3\n21.10.2026, 23:13",
+  "carte_presente": true,
+  "erreur_fatale": "locator.setInputFiles: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal-bg .modal').first().locator('input[type=file]')\u001b[22m\n",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-24T21:35:07.044Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.048Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.276Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.278Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.279Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.291Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.305Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.308Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.312Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.312Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.316Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:07.317Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:38.745Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:40.292Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T21:35:40.716Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    }
+  ]
+}

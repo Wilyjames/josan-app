@@ -12,9 +12,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1010)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1010",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Petra Sommer",
@@ -122,7 +122,7 @@
    }
   },
   {
-   "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+   "id": "2026-12-15|verwaltung|monat-zu|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T18:02",
    "akteur": {
@@ -130,17 +130,17 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1010)",
-   "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1010",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
+   "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
    "eingabe": {
-    "mitarbeiterId": "m14",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Stefan Huber",
-    "grund": "Austritt"
+    "maId": "m14",
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
-    "ergebnis": "ok"
+    "ergebnis": "ok",
+    "zaehlt": "train 25 · 07.11.2026 (A.t24) : la porte ÉCARTE désormais les trajets d'un mois clos au lieu de lever (h3MonateZu, src/modules/fahrgemeinschaft/monateZu.js, garde H3 tour 3 du lot serene-H3 t6b 472d66bba) : appelée en cascade par l'Austritt déjà écrit, lever abandonnerait les voisins. Le FAIT à mesurer : un trajet Bestätigt de novembre (m14 conducteur, clos le 03.12) garde son fahrer et aucune marque weg après la cascade ; un trajet d'un mois ouvert, lui, est marqué",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1049"
    },
    "lesen": [],
    "kontrollen": [
@@ -150,12 +150,10 @@
     {
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M3",
-     "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
-     "ergebnis": "ok",
-     "erwartung": "M3 : l'Austritt emporte aussi les Fahrgemeinschaften Bestätigt de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces trajets et pose ses lignes de Verlauf (personne conductrice d'un trajet de novembre, par exemple m14, B06)",
-     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+     "stand": "gruen",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1049",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -169,10 +167,10 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
-   "text": "CLOSED MONTH (M3) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : M3 : l'Austritt emporte aussi les Fahrgemeinschaften Bestätigt de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces trajets et pose ses lignes de Verlauf (personne conductrice d'un trajet de novembre, par exemple m14, B06)"
+   "text": "Petra Sommer écrit fahrgemeinschaftenRepository.mitarbeiterEntfernt daté de novembre après la clôture : le mois clos est écarté, pas refusé"
   },
   {
-   "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+   "id": "2026-12-15|verwaltung|monat-zu|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T18:03",
    "akteur": {
@@ -181,16 +179,16 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:393)",
-   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "tor": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:393",
    "eingabe": {
-    "mitarbeiterId": "m01",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Jonas Weber",
-    "grund": "Austritt"
+    "maId": "m01",
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
-    "ergebnis": "ok"
+    "ergebnis": "ok",
+    "zaehlt": "train 25 · 07.11.2026 (A.t24) : la porte ÉCARTE désormais les Fahrten d'un mois clos au lieu de lever (h3MonateZu, src/modules/fahrgemeinschaft/monateZu.js, garde H3 tour 3 du lot serene-H3 t6b 472d66bba) : appelée en cascade par l'Austritt déjà écrit, lever abandonnerait les voisines. Le FAIT à mesurer : une Fahrt de novembre (m01 conducteur, clos le 03.12) garde fahrerId et aucun fahrerFehlt après la cascade ; une Fahrt d'un mois ouvert, elle, perd le lien",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:397"
    },
    "lesen": [],
    "kontrollen": [
@@ -200,12 +198,10 @@
     {
      "porte": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
      "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M3",
-     "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
-     "ergebnis": "ok",
-     "erwartung": "M3 : l'Austritt emporte aussi les Fahrten manuelles de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces Fahrten et pose ses lignes de Verlauf (personne conductrice d'une Fahrt de novembre, par exemple m01, B05 du 29.11)",
-     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+     "stand": "gruen",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:397",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -219,7 +215,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
-   "text": "CLOSED MONTH (M3) de fahrgemeinschaftRepository.mitarbeiterEntfernt : M3 : l'Austritt emporte aussi les Fahrten manuelles de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces Fahrten et pose ses lignes de Verlauf (personne conductrice d'une Fahrt de novembre, par exemple m01, B05 du 29.11)"
+   "text": "Petra Sommer écrit fahrgemeinschaftRepository.mitarbeiterEntfernt daté de novembre après la clôture : le mois clos est écarté, pas refusé"
   },
   {
    "id": "2026-12-15|gf|veraltet|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
@@ -230,9 +226,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1010)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
    "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1010",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
    "eingabe": {
     "maId": "u310-b",
     "akteur": "Bettina Rau",
@@ -246,7 +242,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -264,12 +260,12 @@
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1042",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1075",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -301,9 +297,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1010)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1010",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Marek Wolf",
@@ -374,7 +370,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -396,8 +392,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },

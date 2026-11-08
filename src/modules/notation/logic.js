@@ -17,6 +17,7 @@
 //      qu'une note trop douce.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export const NOTE_START = 100;
 
@@ -282,7 +283,7 @@ export const STELLUNGNAHME_STATUS = ["offen", "erledigt"];
 export function stellungnahmeFehler(s) {
   const x = s || {};
   if (!clean(x.baustelle)) return "Baustelle ist Pflicht";
-  if (!clean(x.betreff)) return "Betreff ist Pflicht";
+  if (!clean(x.betreff)) return "Betreff ist Pflicht"; if (x.status && !STELLUNGNAHME_STATUS.includes(x.status)) return "Unbekannter Status";   // E8 (AUD-BACK-G6-013) : le CHECK notation_kv_eintraege_status_liste
   return null;
 }
 
@@ -545,7 +546,7 @@ export const NOTATION_KORREKTUR_ROLLEN = ["master", "chefin", "teamleiter", "ein
 
 /** Ce rôle peut-il reprendre un point de note ? */
 export function darfNoteKorrigieren(drole) {
-  return NOTATION_KORREKTUR_ROLLEN.includes(String(drole || ""));
+  return rechtOderStandard("sonder.note_korrigieren", String(drole || ""), NOTATION_KORREKTUR_ROLLEN);   // W4 · 27.10.2026 : `sonder.note_korrigieren`
 }
 
 /** Le refus, ou null quand la reprise est recevable. Rend un MOTIF, jamais

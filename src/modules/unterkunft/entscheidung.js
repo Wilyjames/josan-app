@@ -52,7 +52,7 @@
 //  sort jamais (Wilfrid, update 13 : « Ne pas exposer l'adresse privée du
 //  salarié au destinataire d'un lien externe »).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 import { isoDay, revDate, heuteIso, berlinDatum } from "../../lib/dates.js";
 // DÉCISION 37 : la garde « qui confirme a un NOM » compare aux libellés de
 // rôle, et les lit de leur seule source. Un tableau recopié ici divergerait au
@@ -381,8 +381,8 @@ export function naechteRechnen({ tage = 0, nachtSchicht = false,
   const teile = [];
   const grund = nachtSchicht ? n : n - 1;
   teile.push({ was: nachtSchicht ? "Nachtschicht" : "Tagschicht",
-    formel: nachtSchicht ? `${n} Nächte (Nachtschicht: der Folgetag wird geschlafen)`
-      : `${n} Tage − 1 = ${n - 1} Nächte`, naechte: grund });
+    formel: nachtSchicht ? `${anzahlText(n, "Nacht", "Nächte")} (Nachtschicht: der Folgetag wird geschlafen)`
+      : `${anzahlText(n, "Tag", "Tage")} − 1 = ${anzahlText(n - 1, "Nacht", "Nächte")}`, naechte: grund });
   let summe = grund;
   if (anreiseVorabend) { teile.push({ was: "Anreise am Vorabend", formel: "+ 1 Nacht", naechte: 1 }); summe += 1; }
   if (abreiseFolgetag) { teile.push({ was: "Abreise am Folgetag", formel: "+ 1 Nacht", naechte: 1 }); summe += 1; }
@@ -481,12 +481,21 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
   // « Tankgeld OU coût kilométrique, jamais les deux » : UNE seule de ces
   // deux lignes produit le montant, et la formule dit laquelle.
   const nachKm = stand.regel === "km_satz";
+  // ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
+  // AUSSI à ce comparatif — la règle Kraftstoff, INJECTÉE à la lecture des
+  // Regeln (unterkunft/repository.js#lesen), jamais stockée ici, jamais un
+  // second chiffre. Absente (ancien appel, test d'hier) : 0, la formule
+  // d'hier. La branche km_satz ne porte pas de Verbrauch : pas de tolérance.
+  const wegToleranz = +P.wegToleranzProzent > 0 ? +P.wegToleranzProzent : 0;
   const betrag = nachKm
     ? rund2(kmGesamt * Number(P.kmSatzEuro))
-    : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL));
+    : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL), wegToleranz);
+  // La formule ne ment pas : ce que le montant contient, elle le dit.
+  const tolText = !nachKm && wegToleranz > 0
+    ? ` × ${String(1 + wegToleranz / 100).replace(".", ",")} (Weg-Toleranz +${String(wegToleranz).replace(".", ",")} %)` : "";
   let formel = nachKm
     ? `${kmGesamt} km × ${euro(P.kmSatzEuro)}/km`
-    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l`;
+    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l${tolText}`;
   if (betrag == null)
     return { betrag: null, grund: "regel_fehlt", regel: stand.regel, formel: "Regel fehlt",
       annahmen, kmGesamt, fehlt: stand.fehlt };
@@ -669,7 +678,7 @@ export function dringlichkeit({ abfahrtDatum = "", heute = "", tageInFolge: tif 
   // place, et ne doit donc pas monter l'urgence.
   if (freiePlaetze === 0) gruende.push("kein freier Platz in den eigenen Unterkünften");
   const ers = ersparnis && ersparnis.empfehlung === "unterkunft" ? ersparnis : null;
-  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${ers.ersparnisProzent} %)`);
+  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${String(ers.ersparnisProzent).replace(".", ",")} %)`); // R33 : la virgule allemande
   const nah = tageBis <= vorlauf;
   const stufe = !gruende.length ? "keine"
     : (nah && gruende.length >= 3 ? "hoch" : (gruende.length >= 2 ? "mittel" : "niedrig"));
@@ -860,6 +869,7 @@ const FEHLT_TEXT = { entfernung: "Entfernung", preis_pro_nacht: "Preis pro Nacht
 
 /** L'orientation, le motif et la prochaine action d'un dossier. `signal`
  *  vient de `planSignal` (tankgeld.js) : { aktiv, stark, gruende }. */
+export const EL_MOTIV = "Einsatzleitung: Unterkunft nötig";
 export function orientierungVon(dossier, signal = null) {
   const d = dossier || {};
   const s = signal && signal.aktiv ? signal : null;
@@ -867,12 +877,18 @@ export function orientierungVon(dossier, signal = null) {
   if (d.stand === "vorhanden")
     return { orientierung: "unterkunft_vorhanden", motiv: [d.grundText].filter(Boolean),
       naechsteAktion: "Belegung prüfen: deckt sie den ganzen Einsatz?", signalStark: false };
-  if (d.stand === "kandidat" || s) {
-    const motiv = [...(d.stand === "kandidat" ? (d.kandidat && d.kandidat.gruende) || [] : []),
+  // R34 · U1 — LA CASE 🏠 DE L'EINSATZLEITUNG EST UN PRÜFBEDARF. Une source :
+  // `elBerechtigt` (elPrime.js — la marque OU le dossier du plan). Le cas
+  // apparaissait sous SUCHEN et ici en « Kein Prüfbedarf » : deux écrans, deux
+  // vérités. La décision de l'Einsatzleitung suffit à ouvrir l'examen.
+  const el = d.elBerechtigt === true;
+  if (d.stand === "kandidat" || s || el) {
+    const motiv = [...(el ? [EL_MOTIV] : []),
+      ...(d.stand === "kandidat" ? (d.kandidat && d.kandidat.gruende) || [] : []),
       ...signalGruende];
     return { orientierung: "unterkunft_pruefen", motiv,
       naechsteAktion: "Unterkunft suchen, oder tägliche Fahrt mit Grund festhalten",
-      signalStark: !!(s && s.stark) || d.stand === "kandidat" };
+      signalStark: !!(s && s.stark) || d.stand === "kandidat" || el };
   }
   // MESURÉ À L'ÉCRAN LE 30.09 (démo, 21 dossiers) : 17 tombaient en
   // « Angaben fehlen » pour la seule raison que la règle de trajet n'est pas
@@ -909,7 +925,7 @@ export function orientierungVon(dossier, signal = null) {
 
 export function entscheidungFuerMitarbeiter(args = {}) {
   const d = entscheidungKern(args);
-  const o = orientierungVon(d, args.signal || null);
+  const o = orientierungVon({ ...d, elBerechtigt: args.elBerechtigt === true }, args.signal || null);
   // Un candidat né du SIGNAL (et non de la distance) reçoit la même
   // recommandation chiffrée que les autres, dès que l'économie est connue.
   const empfehlung = o.orientierung === "unterkunft_pruefen" && d.stand === "kein_kandidat"

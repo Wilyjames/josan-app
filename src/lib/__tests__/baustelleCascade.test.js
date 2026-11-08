@@ -74,7 +74,7 @@ describe("Baustelle cascade", () => {
     expect(await sGet("state:ist",{})).toEqual({"KW1_1_0_0":{von:"08:00"}});
     expect(await sGet("state:anwesen",{})).toEqual({"KW1_1_0_0":{st:"spaet"}});
     expect(await sGet("state:psaq",{})).toEqual({"KW1_1_0_0":{name:"Eva"}});
-    expect(await sGet("state:wa",{})).toEqual({});
+    expect(await sGet("state:wa",{})).toEqual({"KW1_Max":"2026-07-20"});   // 07.11 (Wilfrid) : la cascade ne retire plus l'envoi
     expect(await sGet("state:erinner",{})).toEqual({});
     expect(await sGet("state:warueck",[])).toEqual([{id:"wr2",tag:"KW9",name:"Eva"}]);
     expect(await sGet("state:finanzen",{})).toEqual({rechnungen:[{id:"fr2",baustelle:"Sued"}],ausgaben:[{id:"fa1",notiz:"allgemein"}]});
@@ -127,7 +127,7 @@ describe("Baustelle cascade — les semaines non affectées survivent", () => {
     const r = await baustelleSidecarsLoeschen(plan,{wer:"Test"});
     // KW1 (affectée) purgée, KW2 intacte.
     expect(await sGet("state:conf",{})).toEqual({"KW2_Eva":"ok"});
-    expect(await sGet("state:wa",{})).toEqual({"KW2_Eva":"2026-07-21"});
+    expect(await sGet("state:wa",{})).toEqual({"KW1_Max":"2026-07-20","KW2_Eva":"2026-07-21"});   // 07.11 : envoi gardé
     expect(await sGet("state:erinner",{})).toEqual({"KW2_Eva":2});
     expect((await sGet("state:warueck",[])).map((x)=>x.id)).toEqual(["w2"]);
     expect(r.bereiche).toBeGreaterThan(10); // compteur honnête, plus de 25 en dur
@@ -178,6 +178,31 @@ describe("Baustelle cascade — les semaines non affectées survivent", () => {
     await baustelleSidecarsLoeschen(plan,{wer:"Test"});
     expect((await sGet("state:msgs",[])).map((x)=>x.id)).toEqual(["m1"]);
     expect((await sGet("state:antraege",[])).map((x)=>x.id)).toEqual(["a1"]);
+  });
+});
+
+// ============================================================
+//  MJ-C (dispoteam-modern, reprise 3) — state:dispomsgs est gardée par
+//  150400 : seule la voie master écrit la ligne entière. La cascade d'un
+//  autre rôle ne la touche donc plus (sinon refus serveur et cascade
+//  partielle) ; celle du master la purge toujours.
+// ============================================================
+describe("cascade — state:dispomsgs suit la garde 150400 (MJ-C)", () => {
+  beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k)=>delete MEM[k]); });
+  const msgs = [{ id:"d1", baustelle:"Mainz", text:"Material Mainz" }, { id:"d2", text:"Tor 3" }];
+  const lauf = async (drole) => {
+    const weeks = [{ tag:"KW1", blocks:[block("Nord"),block("Mainz")] }];
+    const plan = baustellenLoeschplan(weeks,{weekTag:"KW1",bi:1,baustelle:"Mainz"});
+    await sSet("state:dispomsgs", msgs);
+    await sSet("state:msgs",[{ id:"m2", baustelle:"Mainz" }]);
+    await baustelleSidecarsLoeschen(plan,{ wer:"Test", drole });
+    return { dispo: (await sGet("state:dispomsgs",[])).map((x)=>x.id), msgs: (await sGet("state:msgs",[])).map((x)=>x.id) };
+  };
+  it("le master purge les messages Dispo du chantier", async () => {
+    expect(await lauf("master")).toEqual({ dispo:["d2"], msgs:[] });
+  });
+  it("un autre rôle (chefin) : la cascade passe, state:dispomsgs n'est pas écrite", async () => {
+    expect(await lauf("chefin")).toEqual({ dispo:["d1","d2"], msgs:[] });
   });
 });
 

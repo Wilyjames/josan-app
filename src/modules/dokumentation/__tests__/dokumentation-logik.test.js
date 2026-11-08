@@ -98,7 +98,8 @@ describe("② Rechte — chacun SON Abteilung, la direction toutes", () => {
   it("le domaine `dokumentation` existe dans la matrice, et il est réglable", () => {
     expect(SCHREIB_BEREICHE.dokumentation).toBeTruthy();
     // Q9 : ceux qui règlent les droits gardent le leur là où le standard les porte.
-    expect(unentziehbar("dokumentation").sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    expect(unentziehbar("dokumentation").sort()).toEqual(["chefin", "master"]);
   });
 
   it("master et chefin documentent TOUTES les Abteilungen", () => {

@@ -72,9 +72,9 @@ describe("n°88 · le CSV s'ouvre et s'additionne", () => {
     expect(csvFeld('Bau "Nord"')).toBe('"Bau ""Nord"""');
   });
 
-  it("⑧ l'en-tête garde ses onze colonnes, dans l'ordre de l'écran", () => {
+  it("⑧ l'en-tête garde ses douze colonnes (R3.4 S2 : + Unterkunft), dans l'ordre de l'écran", () => {
     expect(lignes()[0].split(";")).toEqual(["Baustelle", "Kunde", "Erloes", "Lohn",
-      "Kraftstoff", "Material", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"]);
+      "Kraftstoff", "Material", "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"]);
   });
 
   it("⑨ chaque ligne porte autant de champs que l'en-tête", () => {

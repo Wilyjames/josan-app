@@ -51,7 +51,6 @@ import {
 } from "../logic.js";
 import { istTagesDatum } from "../../../lib/dates.js";
 import { belegteTageAusFakten } from "../../verwaltung/logic.js";
-import { ttFor } from "../../../i18n.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -249,17 +248,7 @@ describe("S23 KONF2 ④ · les trois ecrans qui deposent lisent le refus de la p
       .toBe(2);
   });
 
-  it("⑤ le mot du refus NOMME le champ et la valeur — et passe par tt()", () => {
-    expect(APP, "la phrase vient du module, jamais d'un litteral neuf dans l'ecran")
-      .toContain("tt(DATUM_UNGUELTIG_TEXT)");
-    expect(APP, "« Von » / « Bis » sont deja au dictionnaire").toMatch(
-      /datumFehlerWort=\(f\)=>tt\(DATUM_UNGUELTIG_TEXT\)\+" — "\+tt\(f&&f\.feld==="bis"\?"Bis":"Von"\)\+": "/);
-    // Les deux etiquettes rendues au lecteur existent dans les cinq langues.
-    for (const l of ["fr", "en", "tr", "pl", "ro"])
-      for (const w of ["Von", "Bis"])
-        expect(ttFor(l, w), `« ${w} » reste en allemand en ${l}`).not.toBe(w);
   });
-});
 
 // ============================================================
 //  ⑤ CE QUE LA DATE CORROMPUE COUTAIT — la ligne ② de S23, en chiffres

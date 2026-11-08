@@ -1,0 +1,89 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 27,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:56:32.316Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : aucun dossier differe ni resolu, aucune question posee a l Assistent (une question laisse un fil de conversation = ecriture), aucune decision appliquee.",
+  "instances": [
+    {
+      "id": "S132",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S132.P01": "structure observee (les cartes josan-satz portent vue + objet + periode : KOMPASS / Material nicht bereit / VT2609-B04 Saarbruecken / 2026-10-13) mais pas sur B : la carte de B n existe pas",
+        "S132.P02": "VRAI : sept dimensions (Zwilling, Vorschau, Assistent, Erfahrung, Kompass, Kette, Radar), chacune avec son compteur, son geste Warum? et une phrase disant d ou elle tire ce qu elle montre",
+        "S132.P03": "non mesuree : pas releve depuis un compte salarie",
+        "S132.N01": "VRAI : le Kompass se definit comme la part du travail que ton profil peut resoudre, et le contenu est borne par le profil (Kompass 52 / Vorschau 19 chez la direction, 33 / 0 chez le QM, Lage pauvre chez le Statistiker avec lage.horizont.leer et sans lage.bilanz)",
+        "S132.N02": "NON ETABLI - correction d une lecture hative : un comptage brut trouvait nicht gemessen 14 fois, mais verification element par element, les sept dimensions ne contiennent le mot 0 fois. L expression vient du pied du menu, a cote de Nach Nutzung ordnen (l ordre d affichage du menu n est pas mesure). Il faudrait une dimension reellement non mesuree pour observer l assertion."
+      },
+      "preuve": [
+        "evidence/CH27/chap27.json",
+        "evidence/CH27/chap27-nicht-gemessen.json",
+        "evidence/CH27/lage-p-rolle-chefin.png"
+      ]
+    },
+    {
+      "id": "S133",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S133.P01": null,
+        "S133.P02": null,
+        "S133.P03": null,
+        "S133.N01": null
+      },
+      "mecanisme_observe": "lage.dossiers et lage.dossiers.oeffnen existent ; les deux etats du contrat sont nommes (Offen, Aufgeschoben) ; gestes par carte Erledigen et Spaeter (josan-erledigen, josan-spaeter). Chez le Statistiker : Spaeter 0, 0 OFFEN, 0 ERLEDIGT.",
+      "motif": "Differer puis reprendre, et verifier que la resolution annoncee correspond a l objet metier reellement modifie, sont des ecritures.",
+      "preuve": [
+        "evidence/CH27/chap27.json"
+      ]
+    },
+    {
+      "id": "S134",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S134.P01": null,
+        "S134.P02": null,
+        "S134.P03": null,
+        "S134.N01": null,
+        "S134.N02": null
+      },
+      "mecanisme_observe": "/assistent porte assistent.feld, .buehne, les onglets .reiter-heute/-gespraech/-auftraege/-favoriten/-verlauf, .faden, .briefing, .antwort, .quelle et .kennzahl.quelle (citation de source de P01), .hinweise, .grenze (la limite annoncee, matiere de N02), .gesten avec geste-wochenplan_oeffnen (action preparee de P02), .rueckmeldung, .eingabe, .mikro, .fragen.",
+      "motif": "Mesurer P01 demanderait de poser une question, ce qui laisse un fil de conversation (ecriture) ; P03 irait jusqu a accepter ou rejeter un Auftrag, donc jusqu a une modification de source. Je ne deguise pas l inventaire des ancres en preuve de comportement.",
+      "preuve": [
+        "evidence/CH27/assistent-p-rolle-chefin.png"
+      ]
+    },
+    {
+      "id": "S135",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S135.P01": null,
+        "S135.P02": null,
+        "S135.P03": null,
+        "S135.N01": "VRAI : trois profils, trois situations sur le meme ecran - chefin a /entscheidungen AVEC des dossiers (ancre entscheidungen.dossier), le QM a l ecran SANS aucun dossier (seul mobbar-entscheidungen), le Statistiker n a pas l entree du tout"
+      },
+      "motif": "P01, P02 et P03 demandent de proposer, decider, appliquer puis reprendre : ecritures non jouees.",
+      "preuve": [
+        "evidence/CH27/chap27.json",
+        "evidence/CH27/entscheidungen-p-rolle-chefin.png",
+        "evidence/CH27/entscheidungen-p-rolle-qm.png"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 2,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 2,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  },
+  "correction_en_cours_de_route": "S132.N02 : nicht gemessen n est pas l etat des dimensions de la Lage mais le pied du menu. Un comptage de mots ne vaut pas preuve."
+}

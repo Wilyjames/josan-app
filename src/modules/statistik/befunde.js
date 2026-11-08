@@ -268,8 +268,17 @@ const _befunde = {
     await monatsTor(b.monat, "keine neue Aufgabe mehr");
     if (b.aufgabeId) return b;                    // ⑧ idempotence : déjà liée
     const entwurf = aufgabeAusBefund(b);
+    // 05.11.2026 · LOT D2 — LA TÂCHE NAÎT AVANT LE BEFUND. Si `sSet(BEFUND_KEY)`
+    // tombe sur une collision, `seriellesRepository` rejoue cette méthode
+    // entière : le Befund relu n'a toujours pas d'`aufgabeId`, et la porte
+    // fabriquait une SECONDE tâche (la première restait orpheline dans
+    // state:koordination). Une clé stable par lien (`clientRequestId`,
+    // l'idiome de `todoSpeichern`) fait rendre au rejeu la tâche déjà née.
+    // Après un Trennen, `getrennteAufgabe` change la clé : un nouveau lien
+    // reste une nouvelle tâche.
     const aufgabe = await koordinationRepository.todoSpeichern({ ...entwurf,
-      zugewiesenVon: akteur || null });
+      zugewiesenVon: akteur || null,
+      clientRequestId: `befund:${b.id}` + (b.getrennteAufgabe ? `:nach:${b.getrennteAufgabe}` : "") });
     const neu = { ...b, status: "in_arbeit",
       aufgabeId: (aufgabe && aufgabe.id) || null,
       // 18.10.2026 · train 4 — L'ID SORT DE LA PROSE. « Aufgabe verknüpft

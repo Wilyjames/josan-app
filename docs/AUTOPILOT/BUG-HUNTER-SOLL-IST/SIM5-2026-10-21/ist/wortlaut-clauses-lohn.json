@@ -1,0 +1,109 @@
+{
+  "schema": "sim5-wortlaut-clauses-v1",
+  "mission": "Ordre de Wilfrid (22.10.2026 14h15, relaye par le coordinateur cloud 22.10 16h49) : 'tout le Wortlaut doit etre seme a l'ecran'. Clauses du domaine Lohn sans instance au Soll (verdict AUCUNE_INSTANCE / MODULE_HORS_TRAIN dans docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/COUVERTURE-WORTLAUT.md), listees par le coordinateur : 37, 38, 46, 50, 64, 65, 143, 152, 153, 154, 159, 222, 227, 229. Chaque texte de clause est copie mot a mot depuis docs/ANFORDERUNGEN-WORTLAUT.md (via scripts/wortlaut-registre.mjs, jamais recopie a la main).",
+  "contrainte_de_cette_passe": "Depuis ~16h35, le staging est sous une congestion backend confirmee et independante du compte (ABW-CPU-SIGNAL-FANOUT, COORDINATION.md) : chaque ecriture devient N lectures REST que le staging ne peut pas montrer dans un delai raisonnable. S1-bureau a mesure que ce blocage est stable sur ~25 min et ne decroit pas. Une repose de nuit est prevue (fix/PLAN-REPOSE-NUIT.md) pour y repondre. Par discipline de campagne (ne pas ajouter de charge a un symptome deja mesure et route), je n'insiste pas en boucle sur /loehne pendant cette fenetre : les clauses qui exigent une interaction fraiche a l'ecran sont marquees BLOQUE_CONGESTION ci-dessous, a rejouer des que le signal s'ameliore.",
+  "RAPPEL_20h30": "CONSIGNES-SIM5.md §0 bis, 22.10 20h30, decision du coordinateur cloud (commit 42e5667c0, relayant sim5/couverture-wortlaut 93a00d0c0) : les 43 'AUCUNE_INSTANCE' de l'outil de couverture etaient un DEFAUT DE L'OUTIL (domaines ln/lohn/ma sans etape rattachee), corrige -- il n'en reste ZERO de reel. Pour le domaine Lohn, sont RAPPELEES (ne pas semer en plus du Soll, deja portees par les etapes existantes type S078-M01..M05 etc.) : 37, 38, 46, 50, 64, 65, 152, 153, 154, 159, 222, 227, 229. SEULE LA CLAUSE 143 RESTE A SEMER (elle fait partie des 24 vrais trous listes par le coordinateur). Chaque fiche recalee ci-dessous est marquee 'statut': 'RAPPELEE_20H30' sans effacer son texte/preuve/reserve d'origine, conformement a l'instruction recue ('ne les efface pas'). Ne pas rejouer ces 13 clauses a l'ecran : elles sont deja mesurees par le Soll.",
+  "compte": "p-rolle-lohn",
+  "clauses": [
+    {
+      "numero": 37,
+      "texte": "LES MONTANTS SE RÈGLENT DANS L'APP, PAR MITARBEITER. Le Grundlohn est INDIVIDUEL : un écran de réglage par Mitarbeiter, dans l'app, tenu par le Lohn-Manager. Le Funktionszusatz se règle par CODE de fonction (250 BE +1 €, 400 ATWS B +2 €, …) et s'ajoute au Grundlohn individuel de celui qui exerce la fonction. Aucun montant n'est codé en dur : la mécanique vit dans le code, les chiffres vivent dans les réglages. Bloc 2.1 du plan.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : PASS)",
+      "preuve": "Deja mesure et prouve a l'ecran cet apres-midi (mission 1, avant la congestion) : le Grundlohn de M01-M05 est saisi et verifie individuellement sur /loehne (20/18/19/17/20 EUR/h, exactement la fixture), et le Funktionszusatz par code (150 SA, 100 SI) s'ajoute par-dessus (ist/kapitel-02.json, S008.P01/P03). Aucun montant n'est code en dur cote ecran : le catalogue global (Kombinationen, hors de mon compte) et le reglage individuel (mon compte) sont deux couches distinctes, toutes deux vues a l'ecran.",
+      "reserve": "Rappelee 20h30 : deja portee par le Soll (S078 etc.), ne pas semer en plus -- mais la preuve ci-dessus reste valable et n'est pas remise en cause."
+    },
+    {
+      "numero": 38,
+      "texte": "LE TEMPLATE VIDE EST LIVRÉ — LE GÉNÉRATEUR N'A PLUS D'EXCUSE. Le PDF vide est archivé dans docs/vorlagen/Vorlage_Nachweis_leer.pdf et décodé cellule par cellule dans docs/VORLAGE-NACHWEIS.md (...). Bloc 2.4 du plan.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "Fichier verifie present sans toucher au staging (lecture de depot, pas un geste ecran) : docs/vorlagen/Vorlage_Nachweis_leer.pdf et docs/VORLAGE-NACHWEIS.md existent bien dans le depot. Reste a verifier A L'ECRAN que le generateur (bouton PDF sur /lohnmonat ou Mitarbeiterverlauf) produit EFFECTIVEMENT ce gabarit : tente deux fois cet apres-midi (chap2-balayage-approfondi-loehne.mjs), /loehne reste bloque sur 'wird geladen' (46 tentatives, 90s, meme symptome que la congestion documentee par S1-bureau). A rejouer des que la congestion s'allege.",
+      "reserve": "Rappelee 20h30 : NE PAS rejouer a l'ecran pour cette raison -- deja portee par le Soll. Le geste ecran reste neanmoins a verifier un jour, mais via les etapes du Soll qui la portent, pas par ce fichier."
+    },
+    {
+      "numero": 46,
+      "texte": "L'ÜBERZEIT SE RÈGLE PAR MITARBEITER. (...) Deux régimes : « AZK » (défaut) et « Zuschlag » (...) Le réglage vit dans l'app (écran Stundenlöhne), par personne, tenu par le Lohn-Manager.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "AUCUNE preuve a l'ecran obtenue cette passe (meme blocage que 38). IMPORTANT pour la verification a venir : cette clause est explicitement MODIFIEE par la clause 154 (plus bas) — le regime 'Zuschlag' N'EXISTE PLUS depuis la decision de Wilfrid du 19-20.08 ; seul AZK doit rester visible sur Stundenlöhne. Le test a faire des que l'ecran repond : verifier qu'AUCUNE option 'Zuschlag' n'est plus proposee (ce serait un ecart direct contre la clause 154, pas juste un manque).",
+      "reserve": "Rappelee 20h30 : ne pas semer en plus du Soll. ATTENTION cependant -- le point 'priorite Zuschlag vs 154' garde sa valeur d'alerte : si une etape du Soll qui porte cette clause tombe un jour sur Zuschlag encore visible, c'est un ecart direct contre 154, a signaler quelle que soit la source de la mesure."
+    },
+    {
+      "numero": 50,
+      "texte": "NOUVEAU BLOC 29 — LE PDF DU MITARBEITERVERLAUF UTILISE LE TEMPLATE. Dans Mitarbeiterverlauf : quand on télécharge le PDF du Lohn d'un Mitarbeiter, ce PDF doit utiliser CE template (Vorlage_Nachweis_leer.pdf).",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "Necessite une visite a /verlauf (Mitarbeiterverlauf) et un telechargement de PDF, non tentee cette passe (congestion, priorite donnee a ne pas ajouter de charge). A rejouer avec 38/65 (meme famille de preuve : le template).",
+      "reserve": "Rappelee 20h30 : ne pas rejouer pour cette raison, deja portee par le Soll."
+    },
+    {
+      "numero": 64,
+      "texte": "KRANK PAYÉ UNIQUEMENT EN VOLLZEIT — URLAUB 12/24 JOURS. TRÈS IMPORTANT. 1. La catégorie Krank n'est BERÜCKSICHTIGT (payée) que pour la Vertragsart VOLLZEIT (...). 2. Droit aux congés : TEILZEIT = 12 jours, VOLLZEIT = 24 jours (...). 3. Les statuts des Schichten jouent dans le Lohn (déjà en place).",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : PARTIEL)",
+      "preuve": "Point 1 (Krank/Vollzeit) : REGLE VUE A L'ECRAN cet apres-midi, avant la congestion (mission 3, ist/absences-paie-lohn.json) — la matrice ABSENZEN & LOHN de /lohnauto (onglet Konditionen) affiche mot pour mot : 'Krank wird NUR bei Vollzeit bezahlt ; Urlaub, Feiertag, UP und Büro immer'. CONCORDANT avec cette clause. Point 2 (12/24 jours) : PAS ENCORE VERIFIE A L'ECRAN cette passe (le chiffre exact du contingent Urlaub par Vertragsart n'a pas ete lu sur un ecran de reglage de contrat) — a chercher sur /loehne (reglage contrat) ou /abwesenheiten (Urlaubskonto), des que la congestion le permet. Point 3 : deja confirme par le code (statusWirkung) dans une passe anterieure a cette session, non re-verifie ici.",
+      "reserve": "Rappelee 20h30 : deja portee par le Soll (S078 etc.), ne pas semer en plus pour cette raison. MAIS le blanc BLANC-LOHN-ABSENCES-KRANK-VERTRAG-01 reste ouvert independamment de ce rappel (le Vertragsart de M04 est non defini sur /loehne) -- ce blanc suit son propre cycle (BLANCS.jsonl), pas celui du Wortlaut."
+    },
+    {
+      "numero": 65,
+      "texte": "LE NOUVEAU TEMPLATE DE LOHN REMPLACE COMPLÈTEMENT L'ANCIEN. Renforce le (38)/(50) (...) l'ancien gabarit ne doit plus servir pour ces documents.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "Meme famille que 38/50 : necessite un telechargement PDF reel pour comparer au gabarit archive. Non tente cette passe.",
+      "reserve": "Rappelee 20h30 : ne pas rejouer pour cette raison, deja portee par le Soll."
+    },
+    {
+      "numero": 143,
+      "texte": "LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU CHANTIER. (...) Un Mitarbeiter peut faire les DEUX (...) deux Nachweise INDÉPENDANTS l'un de l'autre.",
+      "statut": "PARTIEL",
+      "preuve": "La fixture (paket/03-FIXTURE-5-MA.json) donne un cas REEL pour cette clause parmi nos 5 sujets : M05 (Elena Beispiel) porte un reglage contrat 'buero_rate_cents':2000 (=20 EUR/h) ET un enregistrement Büro distinct ('office': {id: BUERO-M05, date: 2026-11-06, 4h, gross_cents: 8000, requires_review:true}). Le reglage contrat (taux Büro de M05) est en principe visible des maintenant sur /loehne, mais non re-confirme a l'ecran cette passe (congestion). L'effet complet (deux Nachweise separes, le jour Büro du 06.11 traite independamment du Baustelle) reste BLOCKED_CALENDAR : le 06.11.2026 est futur au 22.10, comme les autres instances du chapitre 26 deja nommees BLOCKED_CALENDAR dans ist/kapitel-26.json. Pas d'horloge truquee.",
+      "reserve": "SEULE CLAUSE NON RAPPELEE 20h30 -- confirmee comme un vrai trou par le coordinateur (parmi les 24 restants). A rejouer en DEUX temps : (a) des que la congestion s'allege, verifier le taux Büro de M05 sur /loehne ; (b) au 06.11.2026 reel, verifier les deux Nachweise independants."
+    },
+    {
+      "numero": 152,
+      "texte": "FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. (...) ① Chantier travaille → payé + Zuschlag. ② Chantier pas travaille → RIEN. ③ Büro → PAYÉ, travaillé ou non.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLANC_AUCUNE_INSTANCE_FIXTURE)",
+      "preuve": "Recherche faite dans paket/03-FIXTURE-5-MA.json (lecture de depot, aucun geste ecran) : AUCUNE mention de 'feiertag'/'holiday' pour nos 5 sujets, aucune date de jour ferie semee dans le scenario de cette campagne. Cette clause N'A DONC AUCUN CAS DE TEST DANS LE MONDE A 5 SUJETS DE SIM5 : ce n'est pas un refus d'ecran, ni une congestion, c'est l'absence totale de scenario a jouer. Reste un vrai blanc, a signaler a la coordination si un jour ferie devait etre ajoute au calendrier de jeu pour le tester.",
+      "reserve": "Rappelee 20h30 : deja portee par le Soll, ne pas semer en plus. Le constat 'aucun ferie dans la fixture' reste vrai et utile pour qui mesure les etapes du Soll qui portent cette clause."
+    },
+    {
+      "numero": 153,
+      "texte": "URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. (...) les sept surcharges urlaub:false sont VOULUES, pas une dérive. (...) Cette entrée ne touche QUE le Feiertag : le défaut n°223 crée une journée payée pour chaque férié NON travaillé sans distinguer chantier/Büro — à défaire côté chantier, à garder côté Büro, TEST 45 rouvert.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : PARTIEL)",
+      "preuve": "Meme famille que 64 : la regle Krank/Vollzeit vue a l'ecran (mission 3) concorde avec 'seul Vollzeit a droit'. Le chiffrage exact des sept Vertragsarten sans droit (geringfuegig_36/40, teilzeit_80/_80_oz/_100/_100_oz, werkstudent_80) correspond au catalogue de src/lib/vertrag.js deja lu (code seulement, pas re-verifie a l'ecran pour chaque Vertragsart cette passe). La partie Feiertag/TEST 45 de cette clause (clause 223 a re-verifier) n'a aucune instance dans la fixture (voir 152 : aucun ferie seme) : non testable actuellement.",
+      "reserve": "Rappelee 20h30 : deja portee par le Soll, ne pas semer en plus. Le risque Vertragsart/M04 (cf 64) reste ouvert independamment, via BLANCS.jsonl."
+    },
+    {
+      "numero": 154,
+      "texte": "ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. (...) le régime « Zuschlag » (...) N'EXISTE PLUS. Il ne reste qu'un régime, l'AZK (...) CONSÉQUENCE DIRECTE : le défaut n°229 (...) doit être RÉTRACTÉ. (...) le NEU d'un mois est le Vormonat du suivant.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "Meme blocage que 46 (ecran Stundenlöhne inatteignable cette passe). Cette clause est LA PRIORITE de la reprise sur ce groupe : elle MODIFIE 46 et exige de retracter un defaut deja remonte (n°229, voir plus bas) — un ecran Stundenlöhne qui proposerait encore 'Zuschlag' serait un ecart direct, pas un manque de couverture.",
+      "reserve": "Rappelee 20h30 : ne pas semer en plus du Soll pour cette raison. L'ALERTE Zuschlag/229 garde sa valeur : si une mesure du Soll (quelle qu'elle soit) croise un jour Stundenlöhne avec Zuschlag encore visible, c'est un ecart direct a signaler, independamment de ce rappel."
+    },
+    {
+      "numero": 159,
+      "texte": "LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR DÉFAUT. (...) ① numéro propre par règle. ② défaut par rang : Nacht=8100, Sonntag=8101, Feiertag=8102, Samstag=8103. ③ saisissable. ④ FIXE : ne bouge plus une fois pose, meme si l'ordre change ou qu'une regle est desactivee/supprimee.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "Necessite une visite a l'ecran de reglage des Zuschläge (Konditionen, /loehne ou /lohnauto) pour lire les numeros Lohnart actuels et, idealement, tester qu'ils ne bougent pas apres desactivation d'une regle — non tentee cette passe (congestion, et un test de desactivation/reactivation ajouterait des ecritures sur un ecran deja fragile sous charge : prudence justifiee, pas seulement la congestion).",
+      "reserve": "Rappelee 20h30 : ne pas rejouer pour cette raison, deja portee par le Soll."
+    },
+    {
+      "numero": 222,
+      "texte": "LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART S'EXPLIQUE SOUS LE REGARD DE TROIS PERSONNES. DEUX VALEURS, JAMAIS UNE (...) L'ÉCART EXIGE SON MOTIF (...) QUI CORRIGE : le rôle Lohnbuchhaltung, la Geschäftsführung et l'Administrator ; personne d'autre.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "Necessite une visite a /durchfuehrung ou /lohnmonat pour chercher l'affichage a deux valeurs (proposition systeme vs decompte Lohn-Manager) et tenter un ecart sans motif (s'attendre a un refus). Non tentee cette passe. Note : le dossier Büro de M05 (06.11, requires_review:true dans la fixture) est un candidat naturel pour ce test, une fois le 06.11 reel atteint -- mais la MECANIQUE de l'ecran (deux colonnes, refus sans motif) devrait deja etre visible aujourd'hui sur n'importe quelle ligne, meme hors Büro.",
+      "reserve": "Rappelee 20h30 : ne pas rejouer pour cette raison, deja portee par le Soll. La parente avec le chantier Istzeiten-central (CONSIGNES-SIM5.md §0 bis 15h05) reste notee dans ist/ordre-reprise-staging-pret.json, independamment de ce rappel."
+    },
+    {
+      "numero": 227,
+      "texte": "UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. (...) un panneau VISUEL où il choisit les jours où le salarié de bureau n'était PAS là ; le reste vaut selon le contrat (...) les deux options écrivent la même donnée (state:buero).",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "A chercher sur l'onglet 'buero' de /lohnauto (LohnBereich.jsx, deja repere dans une passe anterieure comme portant la saisie jour-par-jour 'Büro-Tag erfassen') pour voir si le panneau-calendrier par exception existe EN PLUS. Non tentee cette passe (congestion). M05 (seul sujet Büro de la fixture) est le cas naturel a utiliser.",
+      "reserve": "Rappelee 20h30 : ne pas rejouer pour cette raison, deja portee par le Soll."
+    },
+    {
+      "numero": 229,
+      "texte": "LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À L'IDENTIQUE, ET UNE DOUBLE FONCTION SE DÉCOMPTE SELON LA PREMIÈRE. (...) FLAPO 450, Einweisungen 301/376/326, 302 SAS/BE se décompte comme 300 SAS.",
+      "statut": "RAPPELEE_20H30 (statut avant rappel : BLOQUE_CONGESTION)",
+      "preuve": "A verifier sur le catalogue de fonctions de /loehne (colonnes du tableau Stundenlöhne) : presence des codes 301/326/376/450, et pour un sujet en double-fonction, confirmation que le taux applique est celui de la PREMIERE fonction seule. Non tentee cette passe (congestion). Aucun de nos 5 sujets n'a de double-fonction visible dans la fixture a ma lecture (chacun porte une seule fonction, 150 SA ou 100 SI) -- a confirmer a l'ecran, le cas echeant ce point precis de la clause restera BLANC_AUCUNE_INSTANCE_FIXTURE comme 152.",
+      "reserve": "Rappelee 20h30 : ne pas rejouer pour cette raison, deja portee par le Soll. La note de lecture conjointe avec 154 (retractation) garde sa valeur si une mesure du Soll croise un jour cette clause."
+    }
+  ],
+  "compte_statuts": { "RAPPELEE_20H30": 13, "PARTIEL_actif_143": 1 },
+  "prochaine_action_exacte": "La SEULE clause encore a semer dans ce fichier est 143 : (a) des que la congestion s'allege (ou que STAGING PRET est signale), verifier le taux Büro de M05 sur /loehne ; (b) au 06.11.2026 reel, verifier les deux Nachweise independants (Baustelle et Büro). Les 13 autres clauses sont RAPPELEES (20h30) : ne pas les rejouer pour la seule raison du Wortlaut -- elles restent mesurees par les etapes du Soll qui les portent deja. Les alertes croisees notees dans leurs reserves (Zuschlag vs 154/229, parente avec Istzeiten-central pour 222) gardent leur valeur si une mesure du Soll tombe dessus un jour, independamment de ce rappel."
+}

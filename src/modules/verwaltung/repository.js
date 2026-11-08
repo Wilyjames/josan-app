@@ -20,19 +20,19 @@
 //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
+import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
-import { backendFuer } from "../../data/backendFlag.js";
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
-import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; // W4 · 27.10.2026
 // n°473 : la MEME garde du catalogue que `funktionenBestaetigen` et que
 // l ecran de la Zuordnung — une fonction ecrite ici part au miroir SQL,
 // qui ne connait pas les anciennes graphies (voir le banc n°473).
@@ -42,7 +42,7 @@ import { normCodes } from "../../lib/funktionsliste.js"; import { hausScheineNac
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
 // est déjà importé plus bas dans ce même fichier — une seconde déclaration
 // du même nom casse le module entier ; corrigé le 05.09 pendant S22.)
-import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisFuerJeden, schwesternRaeumen, schulungKonflikteLesen, sdLesen } from "./schulungPose.js"; // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose. T6-G : la Gruppenschulung s eclate en avis nominatifs (chacun sa langue), `melde` les envoie, et le menage retire les soeurs perimees — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
+import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisFuerJeden, schwesternRaeumen, schulungKonflikteLesen, sdLesen, angekuendigtZurueckziehen } from "./schulungPose.js"; /* AUD-D03-G1-004 (04.11.2026) : l annulation retire l annonce */ // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose. T6-G : la Gruppenschulung s eclate en avis nominatifs (chacun sa langue), `melde` les envoie, et le menage retire les soeurs perimees — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
@@ -113,7 +113,7 @@ async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
  *  et elles ne se déguisent pas en refus. Trace n°158 : une ligne par demande,
  *  avec son avant → après et son motif. Rend le nombre de demandes fermées. */
 async function freigabenEntfallen(mitarbeiterId, akteur, jetzt) {
-  const S = norm(await sGet(VERWALTUNG_KEY, null));
+  const S = norm(await sGet(VERWALTUNG_KEY, null));   if (!h3SicherGelesen(VERWALTUNG_KEY)) return 0;   // H3 · tour 3 : au milieu de la cascade du départ, une lecture pas sûre ne réécrit rien (la demande reste « offen », visible)
   const alle = S.urlaubFreigaben || {};
   const betroffen = Object.values(alle)
     .filter((f) => f && f.maId === mitarbeiterId && f.status === "offen");
@@ -226,7 +226,7 @@ import { tt } from "../../i18n.js";
 // 04.09 (ENTSCHEIDUNGEN §« ce qui manque », transversal) :
 // `abschlussRepository.istGeschlossen` n'avait que DEUX appelants dans tout le
 // dépôt, tous deux dans `durchfuehrung`. Toute reprise écrite ici le consulte.
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { abwesenheitMonatsWache } from "../zeitbefund/repository.js";
 // 04.09.2026, ronde 7 — LE DROIT SE LIT, IL NE SE RECOPIE PAS. `darfSchreiben`
 // est la seule autorité de la maison sur « qui écrit où » ; les portes de
 // retour ci-dessous la consultent au lieu de porter leur propre liste en dur.
@@ -278,7 +278,7 @@ export const VERWALTUNG_RUECKWEG_ROLLEN = ["master", "chefin", "verwaltung"];
 
 /** Le refus de rôle des portes de retour — une seule phrase, un seul endroit. */
 function rueckwegRolleWache(drole) {
-  if (!VERWALTUNG_RUECKWEG_ROLLEN.includes(clean(drole)))
+  if (!rechtOderStandard("sonder.verwaltung_rueckweg", clean(drole), VERWALTUNG_RUECKWEG_ROLLEN))   // W4 · 27.10.2026 : `sonder.verwaltung_rueckweg`
     throw new Error("Keine Berechtigung — die Verwaltung entscheidet darüber");
 }
 
@@ -318,7 +318,7 @@ async function monatsWache(datum) {
 const kategorieOderSonstiges = (k) =>
   (DOKUMENT_KATEGORIEN.includes(k) ? k : "sonstiges");
 
-export const VERWALTUNG_KEY = "state:verwaltung";
+export const VERWALTUNG_KEY = "state:verwaltung"; const zeitraumDe = (von, bis) => { const a = von ? berlinDatum(String(von).slice(0, 10)) : "?"; const b = bis ? berlinDatum(String(bis).slice(0, 10)) : a; return a === b ? a : `${a} – ${b}`; };   // 04.11.2026 · AUD-D05-G2-001 — un texte de cloche dit la date comme l'écran (TT.MM.JJJJ, Berlin), jamais l'ISO du magasin ; un seul jour se dit une fois. (Une seule ligne : ce fichier est cité par numéro de ligne.)
 // n°403 (K-0166, 29.08 ; décision de Wilfrid du 02.09) — LA PORTE ÉCRAN N'EST
 // PAS LA PORTE RÉSEAU. Un rôle kraftstoff lisait et écrivait state:verwaltung
 // par REST alors que le menu lui cache « Dokumente & Scheine » et « Medizin.
@@ -528,7 +528,7 @@ const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
 const kv = {
   async uebersicht() {
     // n°403 : la Personalakte complète la lecture quand elle est lisible.
-    return zusammenfuehren(norm(await sGet(VERWALTUNG_KEY, null)), await akteLesen());
+    const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteLesen()]); return zusammenfuehren(norm(roh), akte);   // R3.4 Lohn-Perf : les deux lectures ensemble
   },
 
   /** n°403 — LE DÉMÉNAGEMENT, idempotent : ce que state:verwaltung porte
@@ -537,11 +537,11 @@ const kv = {
    *  montage de l'écran Verwaltung (rôles habilités) ; la migration SQL fait le
    *  même geste côté serveur pour ce qui dormait déjà en production. */
   async personalakteTrennen() {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { verschoben: 0, abgebrochen: "verwaltung_unlesbar" };   // H3 (fin du fichier) : rien ne se déménage depuis un repli
     const sensibleDocs = (S.maDokumente || []).filter((d) => d && (SENSIBEL.some((k) => d[k] != null) || (d.pruefung && d.pruefung.notiz != null)));
     const zugriffe = Array.isArray(S.medizinischZugriffe) ? S.medizinischZugriffe : [];
     if (!sensibleDocs.length && !zugriffe.length) return { verschoben: 0 };
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await h3AkteZumTrennen(); if (!A) return { verschoben: 0, abgebrochen: "personalakte_unlesbar" };   // H3 : la Personalakte VIDE seulement si le serveur dit qu'elle n'existe pas ; lue en échec → rien n'est écrit
     const dokumente = { ...A.dokumente };
     for (const d of sensibleDocs) {
       const teil = {};
@@ -561,7 +561,7 @@ const kv = {
 
   // ---------- Dokumenttypen (catalogue) ----------
   async dokumentTypSpeichern(typ) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     // DÉFAUT 21.08, deuxième moitié. Une catégorie déjà ENREGISTRÉE et
     // inconnue du catalogue condamnait sa fiche : toute réécriture repassait
     // par la validation, qui la refusait, et l'écran n'offre aucun moyen de
@@ -618,7 +618,7 @@ const kv = {
       warnungTage: warnungTage.length ? warnungTage : [...WARNUNG_STANDARD],
     };
     const alt = typ.id && S.dokumentTypen.find((t) => t.id === typ.id);
-    const neu = alt ? { ...alt, ...felder } : { id: typ.id || uid(), ...felder };
+    const neu = alt ? { ...alt, ...felder } : { id: typ.id || uid(), ...felder, ...(typ.ausNachweis ? { ausNachweis: true } : {}) };   // Dokumente & Befähigungen : un type né d'un Nachweis le reste
     await sSet(VERWALTUNG_KEY, {
       ...S,
       dokumentTypen: alt ? S.dokumentTypen.map((t) => (t.id === neu.id ? neu : t)) : [...S.dokumentTypen, neu],
@@ -659,22 +659,22 @@ const kv = {
    *  `t` et écrivaient la même valeur — un seul bascule net sur deux gestes.
    *  Ici, la valeur cible se calcule sur ce que le magasin porte à l'instant
    *  de l'écriture (le repository est sérialisé par clé) : deux bascules
-   *  font deux bascules. */
-  async dokumentTypPflichtUmschalten(id, akteur) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+   *  font deux bascules — SAUF cible `pflicht` donnée (05.11.2026, ci-dessous). */
+  async dokumentTypPflichtUmschalten(id, akteur, pflicht) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();   // H3 · tour 4 : sinon l'écran disait « nicht gefunden » d'une lecture tombée
     const typ = S.dokumentTypen.find((t) => t.id === id);
     if (!typ) throw new Error("Dokumenttyp nicht gefunden");
-    // La même lecture que dokumentTypSpeichern. 11.09.2026 : la bascule porte
-    // sur le SEUL drapeau « exigé de tout le monde » — la liste de fonctions
-    // vit à côté, et deux clics ne doivent pas l'effacer ni la contredire.
-    return kv.dokumentTypSpeichern({ ...typ, pflicht: !typ.pflicht, akteur });
+    // 05.11.2026 (GO coordinateur 15:10, délégation Wilfrid) : l'écran passe sa CIBLE ; le clic rejoué la trouve posée et n'écrit rien.
+    const ziel = typeof pflicht === "boolean" ? pflicht : !typ.pflicht, schon = !!typ.pflicht === ziel;
+    if (schon) return typ; // la liste de fonctions vit à côté (11.09.2026) : seul le drapeau change
+    return kv.dokumentTypSpeichern({ ...typ, pflicht: ziel, akteur });
   },
 
   /** n°70 : le registre est FREI programmierbar — löschen inclus. Un typ
    *  encore porté par des Dokumente ne part pas en silence : on refuse,
    *  l'humain retire d'abord les documents (rien ne s'orphelinise). */
   async dokumentTypLoeschen(id, akteur, grund) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const typ = S.dokumentTypen.find((t) => t.id === id);
     if (!typ) throw new Error("Dokumenttyp nicht gefunden");
     const traeger = (S.maDokumente || []).filter((d) => d.typId === id && !d.deletedAt).length;
@@ -718,11 +718,11 @@ const kv = {
   async dokumentTypWiederherstellen({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Dokumenttyp nicht im Papierkorb");
-    if (S.dokumentTypen.some((t) => t.id === id)) throw new Error("Dokumenttyp ist bereits wiederhergestellt");
+    if (S.dokumentTypen.some((t) => t.id === id)) throw new Error("Dokumenttyp ist bereits wiederhergestellt");   if (d5SchreibZeile("verwaltung") && S.dokumentTypen.some((t) => t && clean(t.name).toLowerCase() === clean(alt.name).toLowerCase())) throw new Error(`Ein aktiver Dokumenttyp heißt schon „${clean(alt.name)}“ — erst umbenennen, dann wiederherstellen`);   // K1-UMZUG-D5 (Regel R-V1 des Servers) : même ligne
     const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, ...rein } = alt;
     void geloescht; void geloeschtVon; void geloeschtGrund;
     const neu = { ...rein, wiederhergestelltVon: akteur || null,
@@ -751,7 +751,7 @@ const kv = {
   async dokumentTypEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Dokumenttyp nicht im Papierkorb");
@@ -772,7 +772,7 @@ const kv = {
 
   // ---------- Documents d'un MA (status dérivé par la logic) ----------
   async dokumentSpeichern(dok) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const fehler = dokumentFehler(dok);
     if (fehler) throw new Error(fehler);
     // n°403 : ce qui sert à planifier reste ici ; le fichier, son nom et la
@@ -781,7 +781,7 @@ const kv = {
       mitarbeiterId: dok.mitarbeiterId,
       typId: dok.typId,
       ausgestelltAm: dok.ausgestelltAm || null,
-      ablaufAm: dok.ablaufAm || null,
+      ablaufAm: dok.ablaufAm || null, ...befaehigungsFelder(dok),   // Dokumente & Befähigungen : le permis (nummer, klasse, privatAuto) et l'origine d'une pièce reprise
     };
     const sensibel = {
       dateiId: dok.dateiId || null,
@@ -823,7 +823,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.maDokumente.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
     // BUGS-947 · S205-2 — LE VIEUX « GEPRÜFT » SURVIVAIT AU DOCUMENT QU'IL
     // AVAIT CONTRÔLÉ. `ohneSensibles(alt)` reporte TOUT ce qui n'est pas
     // sensible, `pruefung` comprise : remplacer le fichier (nouveau `dateiId`)
@@ -868,8 +868,8 @@ const kv = {
     const medTyp = (S.dokumentTypen || []).find((t) => t.id === neu.typId) || null;
     const heikel = medTyp ? istMedizinisch(medTyp.kategorie) : false;
     await spure({ aktion: alt ? "dokument_geaendert" : "dokument_erfasst", ref: neu.id,
-      vorher: alt ? (alt.ablaufAm || "—") : null, nachher: neu.ablaufAm || "—",
-      details: { mitarbeiterId: neu.mitarbeiterId, typId: neu.typId,
+      vorher: heikel ? null : (alt ? (alt.ablaufAm || "—") : null), nachher: heikel ? "Nachweis erfasst" : (neu.ablaufAm || "—"),   // DROITS-FUITES B2 tour 2 : une pièce médicale ne dit au journal ni son échéance ni son type
+      details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
         ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } });
     return { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) };
@@ -900,7 +900,7 @@ const kv = {
   //  qu'elle sait sans inventer un nom.
   // ------------------------------------------------------------
   async dokumentLoeschen(id, { akteur = null, grund = "" } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const altD = S.maDokumente.find((d) => d.id === id) || null;
     // 17.09.2026 (Gate Sweep ⑤ / ⑦) — le motif est dû, et un document déjà
     // archivé ne s'archive pas une seconde fois (ni sa cloche, ni sa ligne).
@@ -968,7 +968,7 @@ const kv = {
   async dokumentEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = S.maDokumente.find((d) => d.id === id) || null;
     if (!alt) throw new Error("Dokument nicht gefunden");
     if (!alt.deletedAt)
@@ -979,7 +979,7 @@ const kv = {
     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || null;
     // Le sensible part AVEC la pièce : fichier, nom de fichier, note de
     // contrôle. C'est là que vivait `g25-frei-2025.pdf` (n°403).
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
     const dokumente = { ...(A.dokumente || {}) };
     const sensibelWeg = !!dokumente[id];
     const dateiId = clean((dokumente[id] || {}).dateiId) || null;
@@ -1048,10 +1048,10 @@ const kv = {
     rueckwegRolleWache(drole);
     void schreibRechte;      // la Verwaltung n'a pas (encore) son domaine SCHREIB_BEREICHE
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = S.maDokumente.find((d) => d.id === id) || null;
     if (!alt) throw new Error("Dokument nicht gefunden");
-    if (!alt.deletedAt) throw new Error("Dokument ist nicht entfernt — nichts wiederherzustellen");
+    if (!alt.deletedAt) throw new Error("Dokument ist nicht entfernt — nichts wiederherzustellen");   if (d5SchreibZeile("verwaltung") && !S.dokumentTypen.some((t) => t && t.id === alt.typId)) throw new Error("Der Dokumenttyp dieses Dokuments ist nicht aktiv — erst den Dokumenttyp wiederherstellen, dann das Dokument");   // K1-UMZUG-D5 (Regel R-V2 des Servers bei schreib_zeile.verwaltung = ein) : même ligne
     await monatsWache(alt.deletedAt);
     const neu = { ...alt, deletedAt: null,
       wiederhergestelltVon: akteur || null,
@@ -1090,15 +1090,15 @@ const kv = {
     // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
     // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
     if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
-      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 };
+      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 };
     // 17.09.2026 (Gate Sweep ⑤) — CE RETRAIT EMPORTE UN DOSSIER ENTIER :
     // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
     // nomme, la porte l'exige, et chaque ligne de Verlauf la porte.
     if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepository: uk } = await import("../unterkunft/repository.js"); if (uk && uk.mitarbeiterEntfernt) await uk.mitarbeiterEntfernt(mitarbeiterId, akteur, null, { nurPruefen: true }); } catch (err) { if (err && err.monatGeschlossen) throw err; } if (arguments[4] && arguments[4].nurPruefen) return { geprueft: true }; // T6-U · cascade ⑯ (décision de Wilfrid, 23.10) : un séjour qui touche un mois clos REFUSE le retrait avec son motif, AVANT toute écriture — tout ou rien ; seul le refus du verrou remonte, une panne reste best-effort (l.1216-1223) ; `{ nurPruefen }` (5e argument) : la question de l'écran, rien n'est écrit
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); const h3DokumenteAus = !h3SicherGelesen(VERWALTUNG_KEY); if (h3DokumenteAus) austrittDokumenteMelden(mitarbeiterId, akteur, clean(mitarbeiterName) || null);   // H3 · tour 5 (austrittDokumente.js) : registre pas sûr → SEULE la branche des Dokumente passe son tour, annoncée ; la cascade se fait
     const jetzt = new Date().toISOString();
-    const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
+    const betroffen = h3DokumenteAus ? [] : (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
     if (betroffen.length) {
       const ids = new Set(betroffen.map((d) => d.id));
       await sSet(VERWALTUNG_KEY, {
@@ -1228,6 +1228,33 @@ const kv = {
         material = (r && r.positionen) || 0;
       }
     } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); }
+    // ------------------------------------------------------------
+    //  T11 · 24.10.2026 — LA NEUVIÈME BRANCHE : LES CLOCHES DU PARTANT.
+    //
+    //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : un grep de
+    //  `notificationsRepository` sur l'intégralité de cette cascade ne
+    //  trouvait RIEN. Les huit branches ci-dessus emportent le dossier d'un
+    //  homme — documents archivés, Nachweise, véhicules rendus, lits libérés,
+    //  matériel marqué — et laissaient debout toutes ses cloches
+    //  personnelles, adressées `an:"ma:<maId>"`. Deux des cinq cloches
+    //  orphelines de production en viennent : `funktionen-bestaetigt:<maId>`
+    //  et `schicht-zuweisung:<maId>:…`, le même salarié parti. Elles ne
+    //  pouvaient plus partir par aucun chemin : le destinataire n'a plus
+    //  d'écran, et le balayage générique ne connaissait pas leurs familles.
+    //
+    //  Best-effort et tracée comme ses huit voisines : un retrait de cloche
+    //  qui tombe ne fait pas échouer un départ que l'homme a demandé — et la
+    //  porte appelée écrit SA ligne de Verlauf (`notifications_zurueckgezogen`),
+    //  donc ce qui est parti se relit, nommément.
+    // ------------------------------------------------------------
+    let glocken = 0;
+    try {
+      const { notificationsRepository } = await import("../notifications/repository.js");
+      if (notificationsRepository && notificationsRepository.mitarbeiterEntfernt) {
+        const r = await notificationsRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        glocken = (r && r.glocken) || 0;
+      }
+    } catch (err) { console.warn("[verwaltung] Notifications des entfernten Mitarbeiters", err); }
     // 18.10.2026 · train 4 — L'ACTE LUI-MÊME A SA LIGNE. Le retrait écrivait
     // ses pièces (documents archivés, Nachweise, lits, matériel), jamais le
     // FAIT : « Untel est retiré, voici pourquoi » — et le motif que la porte
@@ -1236,11 +1263,11 @@ const kv = {
     await spure({ aktion: "mitarbeiter_entfernt", akteur: akteur || null, ref: mitarbeiterId,
       grund: clean(grund),
       vorher: clean(mitarbeiterName) || mitarbeiterId, nachher: null,
-      details: { mitarbeiterId, name: clean(mitarbeiterName) || null,
+      details: { mitarbeiterId, name: clean(mitarbeiterName) || null, ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}),
         archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige,
-        fahrzeuge, fahrgemeinschaften, betten, material } });
-    return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
-      fahrgemeinschaften, betten, material };
+        fahrzeuge, fahrgemeinschaften, betten, material, glocken } });
+    return { ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}), archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
+      fahrgemeinschaften, betten, material, glocken };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
@@ -1251,13 +1278,13 @@ const kv = {
       throw new Error("Unbekannter Prüf-Status");
     if (status !== "geprueft" && !clean(notiz))
       throw new Error("Motiv fehlt — warum ist das Dokument " + status + "?");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = S.maDokumente.find((d) => d.id === id && !d.deletedAt);
     if (!alt) throw new Error("Dokument nicht gefunden");
     const pruefung = { status, wer: clean(akteur) || null, am: new Date().toISOString() };
     // n°403 : le motif du contrôle est une note — il suit le fichier, dans la Personalakte.
     const pruefungNotiz = clean(notiz) || null;
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
     // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME VERDICT RE-SIGNE N'EST
     // PAS UNE DECISION (la regle de checkinKorrigieren) : meme statut, meme
     // note, et le second clic rend le verdict deja pose — pas de nouvelle
@@ -1326,7 +1353,7 @@ const kv = {
     const tId = clean(typId);
     if (!maId) throw new Error("Mitarbeiter wählen");
     if (!tId) throw new Error("Dokumenttyp wählen");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();   // H3 · tour 4 : sinon l'écran disait « nicht gefunden » d'une lecture tombée
     const typ = (S.dokumentTypen || []).find((x) => x && x.id === tId && !x.deletedAt);
     // On ne réclame pas un papier que le catalogue ne connaît pas : l'homme
     // recevrait une demande qu'aucun écran ne sait lui montrer.
@@ -1372,7 +1399,7 @@ const kv = {
    *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
    *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
   async standardTypenSicherstellen() {
-    let S = norm(await sGet(VERWALTUNG_KEY, null));
+    let S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { angelegt: 0, abgebrochen: "verwaltung_unlesbar" };   // H3 : un registre tombé n'est pas un registre neuf — pas de semis par-dessus
     // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
     // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
     const siglen = scheinSiglenNachziehen(S.dokumentTypen); const haus = hausScheineNachziehen(siglen.dokumentTypen, S.dokumentTypenPapierkorb, { name: pruefungsscheinName, fusionen: PRUEFUNGSSCHEIN_FUSIONEN, uid }); // 23.10 T5 Scheibensteller : une fonction maison recoit son Prüfungsschein, meme place que les sigles, avant la garde de version
@@ -1677,7 +1704,7 @@ const kv = {
   //  retirés vont à la corbeille des types, jamais effacés (chemin de retour).
   //  Joué UNE fois (`dokumentTypenDublettenVersion`), tracé au Verlauf.
   async dokumentTypenDublettenZusammenfuehren() {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { zusammengefuehrt: 0, fusionen: [], abgebrochen: "verwaltung_unlesbar" };   // H3 : lecture tombée → rien n'est écrit
     if (+S.dokumentTypenDublettenVersion >= DOKUMENT_TYPEN_DUBLETTEN_VERSION) return { zusammengefuehrt: 0, fusionen: [] };
     const typen = (S.dokumentTypen || []).filter((t) => t && !t.deletedAt);
     const maDoks = Array.isArray(S.maDokumente) ? S.maDokumente : [];
@@ -1715,7 +1742,7 @@ const kv = {
           geloeschtGrund: `Dublette — zusammengeführt mit ${neu.id}` }))];
       fusionen.push({ name: neu.name, behalten: neu.id, entfernt: andere.map((t) => t.id), pflicht, dokumenteUmgehaengt: umgehaengt });
     }
-    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,
+    if (!fusionen.length) return { zusammengefuehrt: 0, fusionen }; await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,   // H3 : sans fusion, RIEN n'est écrit (la marque seule réécrivait tout le registre)
       dokumentTypenDublettenVersion: DOKUMENT_TYPEN_DUBLETTEN_VERSION });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     if (fusionen.length) await spure({ aktion: "dokumenttypen_dubletten_zusammengefuehrt", akteur: "Systemmigration", details: { fusionen } });
@@ -1726,7 +1753,7 @@ const kv = {
   //  Miroir de dokument_medizinisch_oeffnen : chaque lecture est tracée
   //  (medizinischZugriffe) — le cadenas de l'UI n'ouvre QUE par ce chemin.
   async medizinischOeffnen({ dokumentId, akteur }) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();   // H3 · tour 4 : sinon l'écran disait « nicht gefunden » d'une lecture tombée
     const d = S.maDokumente.find((x) => x.id === dokumentId && !x.deletedAt);
     if (!d) throw new Error("Dokument nicht gefunden");
     const typ = S.dokumentTypen.find((t) => t.id === d.typId);
@@ -1738,7 +1765,7 @@ const kv = {
     };
     // n°403 : le journal des accès médicaux vit dans la Personalakte, et le
     // fichier qu'on ouvre aussi — un rôle qui ne la lit pas n'ouvre rien.
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
     const s = A.dokumente[dokumentId] || {};
     await sSet(PERSONALAKTE_KEY, { ...A, medizinischZugriffe: [zugriff, ...A.medizinischZugriffe] });
     // 03.09.2026 — WILFRID TRANCHE : LA TRACE MUETTE SE POSE. Ce chemin
@@ -1761,7 +1788,7 @@ const kv = {
 
   // ---------- Schulungen ----------
   async schulungSpeichern(s) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const fehler = schulungFehler(s, s.id && S.schulungen.find((x) => x && x.id === s.id)); // 23.10 (lot C ⑤) : `S` est deja lu a la ligne du dessus, donc l'ancien se trouve ICI sans rien deplacer. Le `alt` de la l.1833 reste le sien (verrou du mois, fusion) : deux lectures du meme tableau, aucune seconde autorite.
     if (fehler) throw new Error(fehler);
     // 17.09.2026 (Gate Sweep ④) — une Schulung porte son coût (`kosten`) : il
@@ -1862,7 +1889,7 @@ const kv = {
     // nomme. `vorher/nachher` portent alors le STATUT, la seule chose qui
     // change ce jour-là.
     const wirdBezahlt = !!alt && alt.bezahlt !== neu.bezahlt && neu.bezahlt === "bezahlt";
-    await spure({ aktion: !alt ? "schulung_angelegt" : wirdBezahlt ? "schulung_bezahlt" : "schulung_geaendert",
+    const spurLauf = spure({ aktion: !alt ? "schulung_angelegt" : wirdBezahlt ? "schulung_bezahlt" : "schulung_geaendert",   // AUD-D03-G1-003 : lancée ici, attendue avec sdLesen (ligne de l avis)
       ref: neu.id,
       vorher: !alt ? null : wirdBezahlt ? (alt.bezahlt || "offen") : alt.thema,
       nachher: wirdBezahlt ? neu.bezahlt : neu.thema,
@@ -1881,8 +1908,8 @@ const kv = {
     // d'origine quand rien du message n'a bougé — passer la fiche à
     // « bezahlt » ne refait donc sonner personne, tandis qu'une période
     // DÉPLACÉE, elle, prévient à nouveau : c'est le même fait, changé.
-    const sdPose = await sdLesen(); const avisBasis = schulungAngekuendigtMitOrt(neu); const avisLot = await avisFuerJeden(avisBasis, sdPose); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); // T6-G : un groupe s eclate en avis nominatifs, chacun sa langue. T5 #8 : le titre (celui du push) dans la langue de SA fiche. 23.10 : `schulungAngekuendigtNotif` n est pas reecrite — elle est ENVELOPPEE pour y ajouter le lieu (schulungAvis.js)
-    return { ...neu, avis, konflikte: await schulungKonflikteLesen(neu, sdPose) }; // T5 #8 : les Schichten DEJA planifiees sur la periode, nommees a qui pose — rien n'est bloque ; `null` = plan illisible. 23.10 : l emetteur voit si l avis est parti (ou pourquoi pas). `felder` etant un litteral explicite, ce champ ne retourne JAMAIS au magasin.
+    const [sdPose] = await Promise.all([sdLesen(), spurLauf]); const avisBasis = schulungAngekuendigtMitOrt(neu); const [avis, konflikte] = await Promise.all([(async () => { const avisLot = await avisFuerJeden(avisBasis, sdPose); const a = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, a); return a; })(), schulungKonflikteLesen(neu, sdPose)]); /* AUD-D03-G1-003 (04.11.2026) : 5,3 s mesurés jusqu a la ligne — la trace, la fiche, l avis et la lecture du plan partaient L UN APRES L AUTRE ; la trace et la fiche, puis l avis et le plan, partent ensemble (la trace reste due AVANT l avis : un echec de trace leve comme avant) */ // T6-G : un groupe s eclate en avis nominatifs, chacun sa langue. T5 #8 : le titre (celui du push) dans la langue de SA fiche. 23.10 : `schulungAngekuendigtNotif` n est pas reecrite — elle est ENVELOPPEE pour y ajouter le lieu (schulungAvis.js)
+    return { ...neu, avis, konflikte }; // T5 #8 : les Schichten DEJA planifiees sur la periode, nommees a qui pose — rien n'est bloque ; `null` = plan illisible. 23.10 : l emetteur voit si l avis est parti (ou pourquoi pas). `felder` etant un litteral explicite, ce champ ne retourne JAMAIS au magasin.
   },
 
   // ------------------------------------------------------------
@@ -1905,7 +1932,7 @@ const kv = {
   //  Il est demandé par l'écran, et le RETOUR, lui, l'exige (règle du 04.09).
   // ------------------------------------------------------------
   async schulungLoeschen(id, { grund = "", akteur = null } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = S.schulungen.find((x) => x.id === id) || null;
     // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — le motif est dû ; une Schulung déjà
     // partie ne repart pas ; et son coût appartient à un mois : clos, il ne
@@ -1928,7 +1955,7 @@ const kv = {
       vorher: alt ? alt.thema : null, nachher: null, grund: g,
       details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten,
         papierkorb: true } : null });
-    const avisBasis = schulungAbgesagtNotif(alt, g); const avisLot = await avisFuerJeden(avisBasis, await sdLesen()); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { id, avis }; // T6-G : groupe eclate, chacun sa langue. T5 #8 : dans sa langue. // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
+    const avisBasis = schulungAbgesagtNotif(alt, g); const [sdWeg] = await Promise.all([sdLesen(), angekuendigtZurueckziehen(id)]); const avisLot = await avisFuerJeden(avisBasis, sdWeg); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { id, avis }; /* AUD-D03-G1-004 (04.11.2026) : « Schulung angelegt » restait dans la cloche a cote de « Schulung abgesagt » — l annonce (et ses soeurs de groupe) est retiree */ // T6-G : groupe eclate, chacun sa langue. T5 #8 : dans sa langue. // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
   },
 
   /** 04.09.2026, ronde 7 — LE RETOUR DE LA SCHULUNG (et de son coût).
@@ -1940,7 +1967,7 @@ const kv = {
   async schulungWiederherstellen({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const korb = Array.isArray(S.schulungenPapierkorb) ? S.schulungenPapierkorb : [];
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Schulung nicht im Papierkorb");
@@ -1974,7 +2001,7 @@ const kv = {
     if (!maId) throw new Error("Mitarbeiter wählen");
     const fehler = urlaubFehler(konto);
     if (fehler) throw new Error(fehler);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     // AUDIT 06.08 (JOSAN-P1-026) — ce bloc reconstruisait le compte À NEUF avec
     // quatre champs, et EFFAÇAIT donc `gebuchteAntraege` : le registre de quels
     // Anträge ont déjà été décomptés, et de combien de jours chacun.
@@ -2049,18 +2076,37 @@ const kv = {
     //  et sans seconde ligne au Verlauf. Une repetition DELIBEREE du meme
     //  chiffre ne change rien non plus : il y est deja.
     // ------------------------------------------------------------
+    // 25.10.2026 · LOT GATE-SWEEP-0 (D3) — UN CHAMP INTOUCHE DESARMAIT LA GARDE
+    // POUR LES TROIS. Mesure du rejeu (BEWEIS-BANC-2026-11-27.jsonl:354, deux
+    // cellules) : anspruch 30 -> 32, le defaut que la garde ci-dessus visait,
+    // encore vivant. La cause est que les deux fonctions lisent la MEME saisie
+    // autrement : `feld` la lit comme une DIFFERENCE (avec basis, un champ
+    // intouche laisse passer la valeur fraiche — le dessin du 03.09, et il est
+    // juste), `zielErreicht` la lisait comme un ABSOLU. Pour le geste du 27.11
+    // (`genommen: 6`, `basis.genommen: 6`, compte frais a 0), `feld` ecrit 0 et
+    // `zielErreicht` comparait 6 a 0 : jamais atteint, donc la garde ne fermait
+    // jamais, donc la difference des AUTRES champs se re-appliquait a chaque
+    // depart du meme formulaire — deux jours de conge par clic.
+    // UN CHAMP AUQUEL PERSONNE N'A TOUCHE N'A AUCUNE CIBLE A ATTEINDRE : il est arrive par construction. Un champ vraiment modifie continue d'etre juge
+    // sur la valeur fraiche, donc deux onglets qui changent deux champs
+    // differents gardent chacun le sien.
     const zielErreicht = (name, frisch) => {
       const saisie = zahlOderNull(konto[name]);
+      if (basis && saisie != null) {
+        const b = zahlOderNull(basis[name]);
+        if (b != null && saisie === b) return true;
+      }
       return (saisie == null ? 0 : saisie) === (+frisch || 0);
     };
+    const anspruchStandard = konto.anspruch != null && String(konto.anspruch).trim() === "";   // 30.10.2026 · W1-e (19-H2) : `anspruch: ""` heißt „aus Stammdaten/Vertrag“ und wird als "" gespeichert, nicht als 0 (sonst wird der Rest negativ)
     if (bisher.jahr === zielJahr && !ueb.uebernommen
-      && zielErreicht("anspruch", bisher.anspruch)
+      && (anspruchStandard ? (bisher.anspruch == null || String(bisher.anspruch).trim() === "") : zielErreicht("anspruch", bisher.anspruch))
       && zielErreicht("genommen", bisher.genommen)
       && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
       ...(ueb.uebernommen ? { genommenJahre: ueb.konto.genommenJahre } : {}),
-      anspruch: feld("anspruch", bisher.anspruch),
+      anspruch: anspruchStandard ? "" : feld("anspruch", bisher.anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
       genommen: ueb.uebernommen
@@ -2074,7 +2120,7 @@ const kv = {
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
       ref: { mitarbeiterId: maId, jahr: k.jahr },
       vorher: `${+bisher.anspruch || 0}/${+bisher.genommen || 0}/${+bisher.uebertrag || 0}`,
-      nachher: `${k.anspruch}/${k.genommen}/${k.uebertrag}`,
+      nachher: `${k.anspruch === "" ? "Standard" : k.anspruch}/${k.genommen}/${k.uebertrag}`,
       details: { mitarbeiterId: maId, jahr: k.jahr,
         anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag } });
     // n°158 : le passage d'année DÉPLACE des jours de congé — c'est un fait
@@ -2098,7 +2144,7 @@ const kv = {
   async urlaubJahrUebernehmen(maId, jahr, akteur) {
     if (!maId) throw new Error("Mitarbeiter wählen");
     const ziel = +jahr || new Date().getFullYear();
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const bisher = (S.urlaubKonto || {})[maId] || null;
     if (!bisher) return { uebernommen: 0, konto: null };
     const ueb = jahresUebergang(bisher, ziel);
@@ -2141,10 +2187,10 @@ const kv = {
   // VIDE : ce registre est celui des jours PAYÉS, et une Fortbildung n'en
   // consomme aucun — un vrai congé posé sur les mêmes jours doit donc encore
   // pouvoir les compter.
-  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null }) {
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [] }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
     if (!maId) throw new Error("Mitarbeiter fehlt");
     if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     if (antragId && gebucht[antragId]) return { tage: 0, konto, schonGebucht: true };
@@ -2165,7 +2211,7 @@ const kv = {
       return { tage: 0, konto: antragId ? ohne : konto, nichtAngerechnet: true,
         art: clean(String(art)) };
     }
-    const tageListe = neueUrlaubstage(gebucht, von, bis);
+    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis).filter((t) => !ferien.has(t));
     const tage = tageListe.length;
     if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis,
       ...(clean(String(art == null ? "" : art)) ? { art: clean(String(art)) } : {}) };
@@ -2176,7 +2222,7 @@ const kv = {
     // SES jours ; les autres attendent dans `genommenJahre`, prêts à être
     // repris quand le compte passera à cette année-là (le report du 30.03 part
     // sinon d'un solde faux).
-    const jahrKonto = +konto.jahr || +String(von).slice(0, 4) || new Date().getFullYear();
+    const jahrKonto = +konto.jahr || new Date().getFullYear();   // r33 (V2) : sans année posée, le compte est celui de l année EN COURS — plus l année du premier congé, qui faisait disparaître les jours de l année courante
     const jeJahr = jahreVonTagen(tageListe);
     const eigene = jeJahr[String(jahrKonto)] || 0;
     const fremdeJahre = { ...(konto.genommenJahre || {}) };
@@ -2216,7 +2262,7 @@ const kv = {
   /** Le congé approuvé demande sa libération à l'Einsatzleitung. */
   async einsatzFreigabeAnfordern({ antragId, maId, maName, von, bis, schichten = [] }) {
     if (!antragId) throw new Error("Antrag fehlt");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const offen = { ...(S.urlaubFreigaben || {}) };
     if (offen[antragId] && offen[antragId].status !== "offen") return offen[antragId];
     // 03.09.2026 — REJEU n°158 : on retient l'état d'AVANT pour ne pas
@@ -2251,7 +2297,7 @@ const kv = {
       await melde({ an: "dispo:einsatzleiter", typ: "einsatz_freigabe_angefordert",
         id: `einsatz-freigabe:${antragId}`, prioritaet: "wichtig",
         titel: "Einsatz-Freigabe angefordert",
-        text: `${offen[antragId].maName || "—"} · ${offen[antragId].von || "?"} → ${offen[antragId].bis || "?"}`
+        text: `${offen[antragId].maName || "—"} · ${zeitraumDe(offen[antragId].von, offen[antragId].bis)}`
           + ` — ${(schichten || []).length} Schicht(en) betroffen.`,
         ziel: { view: "abwesenheiten" } });
     }
@@ -2289,7 +2335,7 @@ const kv = {
     if (status !== "freigegeben" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     if (drole != null && !darfEinsatzFreigabe(drole, schreibRechte))
       throw new Error("Keine Berechtigung — die Einsatzleitung entscheidet über die Freigabe");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = (S.urlaubFreigaben || {})[antragId];
     if (!alt) throw new Error("Freigabe nicht gefunden");
     if (alt.status !== "offen") throw new Error("Bereits entschieden");
@@ -2310,9 +2356,9 @@ const kv = {
       id: `einsatz-freigabe:${antragId}`,
       prioritaet: status === "abgelehnt" ? "wichtig" : "info",
       titel: status === "freigegeben" ? "Einsatz-Freigabe erteilt" : "Einsatz-Freigabe abgelehnt",
-      text: `${alt.maName || "—"} · ${alt.von || "?"} → ${alt.bis || "?"}`
+      text: `${alt.maName || "—"} · ${zeitraumDe(alt.von, alt.bis)}`
         + (neu.grund ? ` — ${neu.grund}` : ""),
-      ziel: { view: "abwesenheiten" } });
+      ziel: { view: "abwesenheiten" } }); if (alt.maId) { try { await melde({ an: "ma:" + alt.maId, typ: "einsatz_freigabe_" + status, id: `einsatzfreigabe-ma:${antragId}`, prioritaet: status === "abgelehnt" ? "wichtig" : "normal", titel: status === "freigegeben" ? "Urlaub: du bist aus deinen Schichten freigegeben" : "Urlaub: deine Schichten bleiben bestehen", text: `${zeitraumDe(alt.von, alt.bis)} · ${(alt.schichten || []).length} Schicht(en)` + (status === "freigegeben" ? " — du musst diese Schichten nicht bestätigen." : " — bitte melde dich bei der Einsatzleitung.") + (neu.grund ? ` ${neu.grund}` : ""), ziel: { tab: "antr" } }); } catch (err) { console.warn("[verwaltung] Glocke Freigabe an Mitarbeiter", err); } }   // 04.11.2026 · AUD-D06-G2-002 — la boîte promettait « Der Mitarbeiter und die Verwaltung werden benachrichtigt » (AbwesenheitenView.jsx) : seule la Verwaltung l'était. Le salarié apprend ici s'il sort de ses Schichten (« freigegeben » : deckung.js les couvre) ou s'il y reste (« abgelehnt ») ; même identifiant que la cloche de retour, une seule par affaire ; best-effort, la décision est déjà écrite et tracée ; cloche ma:<id> → onglet « antr ». (Une seule ligne : ce fichier est cité par numéro de ligne.)
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },
@@ -2354,7 +2400,7 @@ const kv = {
     if (!darfEinsatzFreigabe(drole, schreibRechte))
       throw new Error("Keine Berechtigung — die Einsatzleitung entscheidet über die Freigabe");
     if (!clean(grund)) throw new Error("Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = (S.urlaubFreigaben || {})[antragId];
     if (!alt) throw new Error("Freigabe nicht gefunden");
     if (alt.status === "offen") throw new Error("Noch nicht entschieden — nichts zurückzunehmen");
@@ -2404,7 +2450,7 @@ const kv = {
    *  télécharge, remplit et re-téléverse avec sa demande. Tracé. */
   async urlaubVorlageSetzen({ fileId, fname, akteur }) {
     if (!fileId) throw new Error("Datei fehlt");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = S.urlaubVorlage || null;
     // 17.09.2026 (Gate Sweep ⑦) — le même fichier redéposé n'est pas un
     // nouveau modèle : on rend celui qui est en place.
@@ -2439,7 +2485,7 @@ const kv = {
   async urlaubVorlageEntfernen({ grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = S.urlaubVorlage || null;
     // 17.10.2026 (BUGS-947 · train 4, D1) — le retrait d'un singleton se
     // garde par CE QUE le premier clic a change : le champ lui-meme. La
@@ -2463,12 +2509,12 @@ const kv = {
    *  anti-double dans le magasin. */
   async uebertragVerfallBuchen({ jahr, betroffene = [], akteur } = {}) {
     const j = +jahr || new Date().getFullYear();
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const marken = S.uebertragVerfallGebucht || {};
     if (marken[j]) return { schonGebucht: true, jahr: j };
     await sSet(VERWALTUNG_KEY, { ...S, uebertragVerfallGebucht: { ...marken, [j]: new Date().toISOString() } });
     await spure({ aktion: "urlaub_uebertrag_verfallen", akteur: akteur || "System",
-      nachher: "verfallen", grund: "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)",
+      nachher: "verfallen", grund: "Restanspruch des Vorjahres verfällt nach dem 31.03 (automatisch)",
       details: { jahr: j, betroffene } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { schonGebucht: false, jahr: j };
@@ -2491,7 +2537,7 @@ const kv = {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
     const j = +jahr || new Date().getFullYear();
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const marken = S.uebertragVerfallGebucht || {};
     if (!marken[j]) throw new Error("Für dieses Jahr ist kein Verfall gebucht");
     await monatsWache(`${j + 1}-03-30`);
@@ -2571,32 +2617,32 @@ const kv = {
     // cloche déjà posée EST la marque : son identifiant est déterministe
     // (document + échéance + palier), donc il se relit. Conséquence : un
     // palier ne sonne qu'UNE fois — pas une par rendu, pas une par jour.
-    let schonDa = new Set();
-    try {
-      const alt = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });
-      schonDa = new Set((alt || []).map((m) => String(m.id || "")));
-    } catch (e) { console.warn("[verwaltung] Ablauf-Meldungen lesen", e); }
+    // 26.10.2026 (perf WP1) — LE BESTAND SE LIT UNE FOIS POUR TOUS (ablaufBestand.js).
+    // Mesure staging : 168 `list()` par passe, un par homme, chacun ~1 700 lignes du
+    // compte connecté (le backend tables ignore `who`) ; la cloche du porteur n'y
+    // figurait jamais et repartait à chaque passe. Désormais : UNE lecture d'émetteur
+    // (`meldungenVomTyp`), la même règle de livraison, bureau et porteurs ensemble.
+    // Et une passe déjà jouée pour ce compte, ce jour, ce Datenstand ne se rejoue pas
+    // dans cet onglet (drossel) — hors session, rien ne change.
+    const drossel = ablaufDrosselSchluessel(liste, S.maDokumente, now);
+    if (ablaufGedrosselt(drossel)) return { geprueft: liste.length, gesendet: 0, meldungen: [],
+      anMitarbeiter: 0, maMeldungen: [], zurueckgezogen: 0, gedrosselt: true };
     // S22 — la même lecture, chez le PORTEUR : une liste par homme concerné,
     // lue une seule fois (pas une par document), et jamais écrite.
-    const maSchonDa = new Map();
-    for (const maId of new Set(liste.map((d) => d.mitarbeiterId).filter(Boolean))) {
-      try {
-        const alt = await notificationsRepository.list({ art: "ma", id: maId });
-        maSchonDa.set(maId, new Set((alt || []).map((m) => String(m.id || ""))));
-      } catch (e) {
-        console.warn("[verwaltung] Ablauf-Meldungen des Mitarbeiters lesen", e);
-        maSchonDa.set(maId, new Set());
-      }
-    }
+    const bestand = await ablaufBestandLesen([...new Set(liste.map((d) => d.mitarbeiterId).filter(Boolean))]);
+    const schonDa = bestand.schonDa;
+    const maSchonDa = bestand.maSchonDa;
+    // Une passe qui a trébuché (lecture, envoi, retrait) n'est pas « jouée » :
+    let gestolpert = bestand.fehler;              // elle se rejoue au prochain appel.
     // 09.10.2026 : l'avis dont le document a changé de date (ou a disparu) part
     // de la cloche, chez le bureau et chez le porteur. Sans cela, un Schein
     // prolongé gardait « bis <ancienne date> » à la cloche pour toujours.
-    const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente);
+    const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente, { unbekanntBleibt: medizinVerdeckt() });   // B2 tour 2 : pièce invisible = état inconnu, la cloche reste
     // `zurueckziehenAlle` prend au plus 50 identifiants par appel : on découpe.
     const inPaketen = async (ids, was) => {
       for (let i = 0; i < ids.length; i += 50) {
         try { await notificationsRepository.zurueckziehenAlle(ids.slice(i, i + 50)); }
-        catch (e) { console.warn(`[verwaltung] veraltete Ablauf-Meldungen zurückziehen (${was})`, e); }
+        catch (e) { gestolpert = true; console.warn(`[verwaltung] veraltete Ablauf-Meldungen zurückziehen (${was})`, e); }
       }
     };
     if (veraltet.length) {
@@ -2605,7 +2651,7 @@ const kv = {
       for (const v of veraltet) schonDa.delete(v.id);
     }
     const gesendet = [];
-    const anMitarbeiter = [];
+    const anMitarbeiter = []; const lot = [];   // 26.10.2026 perf WP1c : tout part en UN lot (voir la fin)
     for (const d of liste) {
       const weg = d.status === "abgelaufen";
       const stufe = d.stufe == null ? (weg ? "abgelaufen" : "0") : String(d.stufe);
@@ -2615,15 +2661,15 @@ const kv = {
       const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
       if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
         gesendet.push({ id, dokumentId: d.id, stufe });
-        try {
-          await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
+        {
+          lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id,
             titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
             text: weg
               ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
               : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
             ziel: { view: "dokumente" } });
-        } catch (e) { console.warn("[verwaltung] Ablauf-Meldung", e); }
+        }
       }
       // ---- et le PORTEUR, sur SA cloche (S22) ----
       // BESTANDSSCHUTZ (S22, 22.fix.json ①) : un palier FRANCHI AVANT le
@@ -2640,8 +2686,8 @@ const kv = {
         maGehabt.add(maBellId);
         anMitarbeiter.push({ id: maBellId, dokumentId: d.id, stufe, an: maId });
         const datum = d.ablaufAm ? berlinDatum(d.ablaufAm) : "—";
-        try {
-          await notificationsRepository.sende({ an: "ma:" + maId, typ: "dokument_ablauf",
+        {
+          lot.push({ an: "ma:" + maId, typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id: maBellId,
             // ALLEMAND de source — traduit chez le lecteur (n°163, S22).
             titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
@@ -2654,13 +2700,13 @@ const kv = {
               : [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },
                 { v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],
             ziel: { tab: "profil" } });
-        } catch (e) { console.warn("[verwaltung] Ablauf-Meldung an den Mitarbeiter", e); }
+        }
       }
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
-    // C'est ce qui la rend appelable au chargement d'un écran sans qu'un
-    // simple regard devienne une écriture.
-    return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
+    // C'est ce qui la rend appelable au chargement d'un écran sans qu'un simple regard devienne une écriture.
+    for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(lot.slice(i, i + ABLAUF_LOT_MAX)); if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
+    if (!gestolpert) ablaufDrosselMerken(drossel); return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
       anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },
 
@@ -2676,12 +2722,12 @@ const kv = {
    *  encore ne se libère pas — il se transfère à cet Antrag (le jour reste
    *  pris). Un jour qu'une entrée restante compte déjà disparaît sans rendre
    *  (double historique). Le plan est calculé en pur par `urlaubStornoPlan`. */
-  async urlaubStornieren({ maId, antragId, akteur, grund = "" }) {
+  async urlaubStornieren({ maId, antragId, akteur, grund = "", korrektur = null }) {   // 27.10.2026 (R3.2) : `korrektur` { rolle, grund } — le mois clos se corrige avec un motif, comme les Ist-Zeiten
     // 17.09.2026 (Gate Sweep ⑤) — ANNULER UN CONGE DEJA COMPTE, c'est rendre
     // des jours et remettre un homme dans ses Schichten : le journal dit
     // pourquoi. L'ecran des Antraege pose la question avant d'appeler.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     const eintrag = antragId && gebucht[antragId];
@@ -2702,8 +2748,8 @@ const kv = {
     // rendrait sinon des jours à un mois fermé par sa seule date de fin.
     const stornoVon = (eintrag && eintrag.von) || (offenJetzt && offenJetzt.von) || null;
     const stornoBis = (eintrag && eintrag.bis) || (offenJetzt && offenJetzt.bis) || null;
-    await monatsWache(stornoVon);
-    if (stornoBis && String(stornoBis).slice(0, 7) !== String(stornoVon || "").slice(0, 7))
+    if (korrektur) await abwesenheitMonatsWache({ von: stornoVon, bis: stornoBis || stornoVon, rolle: korrektur.rolle, grund: korrektur.grund }); else await monatsWache(stornoVon);
+    if (!korrektur && stornoBis && String(stornoBis).slice(0, 7) !== String(stornoVon || "").slice(0, 7))
       await monatsWache(stornoBis);
     // 03.09.2026, agents (REJEU de R04 ④) — LA FILE DE L'EINSATZLEITUNG AVAIT
     // ENCORE SA POCHE D'ORPHELINS. La réparation du 02.09 retire la demande de
@@ -2758,7 +2804,7 @@ const kv = {
     // Wilfrid) : ce qui revient revient à l'ANNÉE d'où c'était parti. Les
     // jours d'une autre année rentrent dans leur propre poche, pas dans le
     // droit du compte.
-    const jahrKonto = +konto.jahr || +String(eintrag.von || "").slice(0, 4) || new Date().getFullYear();
+    const jahrKonto = +konto.jahr || new Date().getFullYear();   // r33 (V2) : la même année que la réservation
     // les jours qui reviennent VRAIMENT au compte : ceux de l'entrée annulée
     // qu'aucun Antrag restant n'a hérités (`plan.umbuchung`).
     const umgebucht = new Set(Object.values(plan.umbuchung).flat());
@@ -2826,7 +2872,7 @@ const kv = {
   },
 
   async kostenSpeichern(k) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const fehler = kostenFehler(k);
     if (fehler) throw new Error(fehler);
     // 17.09.2026 (Gate Sweep ④) — un coût s'inscrit dans un mois ; clos, il
@@ -2842,7 +2888,7 @@ const kv = {
       mitarbeiterId: k.mitarbeiterId || null,
       fahrzeugId: k.fahrzeugId || null,
       verteilungsregel: k.verteilungsregel || "direkt",
-      erstelltRolle: k.erstelltRolle || "verwaltung",
+      erstelltRolle: k.erstelltRolle || "verwaltung", ...(k.dateiId !== undefined || k.fname !== undefined ? { dateiId: k.dateiId || null, fname: clean(k.fname) || null } : {}), /* 30.10.2026 · FEHLER 29 (QCM K19.8b = a) — UN JUSTIFICATIF EST POSSIBLE, ET IL N'EST PAS OBLIGATOIRE. Mesuré au navigateur (Cockpit K19, staging r363) : ni le formulaire ni cette liste de champs n'en avaient un ; un justificatif n'était donc pas « facultatif », il était IMPOSSIBLE, alors que la réponse tranchée dit « possible, pas obligatoire ». Ce n'est pas une régression : le champ n'a jamais existé. IL N'ENTRE QUE S'IL EST NOMMÉ : `felder` écrase ce qu'il touche (`{ ...alt, ...felder }`), et posé en dur `dateiId: null` DÉCROCHERAIT la pièce d'une position qu'on rouvre pour corriger un montant — une écriture qui retire ce que personne n'a demandé de retirer (R1). Qui n'en parle pas ne la touche pas ; qui l'efface explicitement (`dateiId: null`) l'efface. Tout tient sur CETTE ligne parce que trois bancs voisins épinglent le compte de lignes de ce fichier (« LES FICHIERS CITÉS NE BOUGENT PAS ») : le correctif ne le fait pas bouger. */
     };
     const alt = k.id && S.kostenPositionen.find((x) => x.id === k.id);
     // BUGS-947 · S204-6 — LA GARDE NE JUGEAIT QUE LA NOUVELLE DATE. Un coût
@@ -2862,7 +2908,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.kostenPositionen.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
-    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
+    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), dateiId: null, fname: null, ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       kostenPositionen: alt ? S.kostenPositionen.map((x) => (x.id === neu.id ? neu : x)) : [...S.kostenPositionen, neu],
@@ -2890,7 +2936,7 @@ const kv = {
   //  ses `kostenPositionen` : deux corbeilles, deux clés, aucun recouvrement.)
   // ------------------------------------------------------------
   async kostenLoeschen(id, { grund = "", akteur = null } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const altK = S.kostenPositionen.find((x) => x.id === id) || null;
     // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — une position de coût est de
     // l'argent : elle ne part pas sans motif, ni deux fois, ni d'un mois clos
@@ -2941,7 +2987,7 @@ const kv = {
   async kostenWiederherstellen({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const korb = Array.isArray(S.kostenPapierkorb) ? S.kostenPapierkorb : [];
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Kostenposition nicht im Papierkorb");
@@ -2980,7 +3026,7 @@ const kv = {
   // ---------- Funktionen d'un MA (pilotent le blocage planbar) ----------
   async funktionenSetzen(maId, funktionen, akteur) {
     if (!maId) throw new Error("Mitarbeiter wählen");
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = Array.isArray(S.maFunktionen[maId]) ? S.maFunktionen[maId] : [];
     // n°473 (constat VT2609 n°56) — LA ZUORDNUNG PART AU MIROIR, ELLE SE
     // NORMALISE DONC ICI. `normCodes` ramène « HIBA » sur « 375 HIB », la
@@ -3021,7 +3067,7 @@ const kv = {
 
   // ---------- PSA & Kleidung : stock EPI ----------
   async psaArtikelSpeichern(a) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const fehler = psaArtikelFehler(a);
     if (fehler) throw new Error(fehler);
     const felder = {
@@ -3077,7 +3123,7 @@ const kv = {
    *  quantité en magasin disparaissait des comptes sans qu'une seule ligne
    *  d'inventaire ne le dise. La pièce déménage, motif à l'appui. */
   async psaArtikelLoeschen(id, { grund = "", akteur = null } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const alt = S.psaArtikel.find((x) => x.id === id) || null;
     // 17.09.2026 (Gate Sweep ⑤ / ⑦) — le motif est dû, et un article déjà
     // retiré ne se retire pas une seconde fois.
@@ -3103,7 +3149,7 @@ const kv = {
   async psaArtikelWiederherstellen({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const korb = Array.isArray(S.psaArtikelPapierkorb) ? S.psaArtikelPapierkorb : [];
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("PSA-Artikel nicht im Papierkorb");
@@ -3132,7 +3178,7 @@ const kv = {
 
   // ---------- PSA & Kleidung : Bestellungen (commandes) ----------
   async psaBestellungSpeichern(b) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const fehler = psaBestellungFehler(b);
     if (fehler) throw new Error(fehler);
     await monatsWache(b && b.datum);
@@ -3148,7 +3194,7 @@ const kv = {
       status: PSA_STATUS_SET.has(b.status) ? b.status : "offen",
       notiz: clean(b.notiz) || null,
     };
-    const alt = b.id && S.psaBestellungen.find((x) => x.id === b.id);
+    const bestRuf = !b.id ? (clean(b.clientRequestId) || null) : null; const gleicherRuf = bestRuf && S.psaBestellungen.find((x) => x && x.clientRequestId === bestRuf); if (gleicherRuf) return gleicherRuf; const alt = b.id && S.psaBestellungen.find((x) => x.id === b.id);   // 29.10.2026 · K4-PLUS — la clef de cet envoi (D-IDEM, forme (a), comme le PSA-Artikel) : mesuré, un double clic posait DEUX Bestellungen (deux montants, deux coûts après « geliefert ») ; même clef → la Bestellung déjà écrite, sans second effet
     // BUGS-947 · S204-8 — LA GARDE NE JUGEAIT QUE LA NOUVELLE DATE : une
     // commande posée dans un mois CLOS pouvait en sortir. Même moitié
     // manquante que S204-1 et S204-6.
@@ -3158,7 +3204,7 @@ const kv = {
     if (alt && alt.status === "geliefert") throw new Error("Gelieferte Bestellung kann nicht geändert werden");
     const neu = alt
       ? { ...alt, ...felder, status: alt.status }
-      : { id: b.id || uid(), ...felder, geliefertAm: null, kostenId: null, createdAt: new Date().toISOString() };
+      : { id: b.id || uid(), ...felder, geliefertAm: null, kostenId: null, clientRequestId: bestRuf, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       psaBestellungen: alt ? S.psaBestellungen.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaBestellungen, neu],
@@ -3173,7 +3219,7 @@ const kv = {
    *  défini) ET crée une kosten_position « psa_kleidung » (→ Statistiker).
    *  Idempotent : sans effet si déjà livrée. */
   async psaBestellungLiefern(id) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const b = S.psaBestellungen.find((x) => x.id === id);
     if (!b) throw new Error("Bestellung nicht gefunden");
     if (b.status === "geliefert") return b;
@@ -3217,7 +3263,7 @@ const kv = {
   async psaLieferungStornieren({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const b = S.psaBestellungen.find((x) => x.id === id);
     if (!b) throw new Error("Bestellung nicht gefunden");
     if (b.status !== "geliefert") throw new Error("Nicht geliefert — nichts zurückzunehmen");
@@ -3251,7 +3297,7 @@ const kv = {
   },
 
   async psaBestellungLoeschen(id, { grund = "", akteur = null } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const b = S.psaBestellungen.find((x) => x.id === id);
     // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — la commande porte un montant et une
     // livraison : motif dû, pas deux fois, et pas dans un mois clos.
@@ -3315,7 +3361,7 @@ const kv = {
   async psaBestellungWiederherstellen({ id, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const korb = Array.isArray(S.psaBestellungenPapierkorb) ? S.psaBestellungenPapierkorb : [];
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Bestellung nicht im Papierkorb");
@@ -3392,7 +3438,7 @@ const _verwaltungRepositoryRoh = {
 
   async dokumentTypSpeichern(typ) {
     const neu = await kv.dokumentTypSpeichern(typ);
-    if (dualSchreiben())
+    if (dualSchreiben() && !d5EinSchreiber("verwaltung"))
       await tUpsert("dokument_typen", {
         source_key: neu.id, name: neu.name, kategorie: neu.kategorie,
         voraussetzung_fuer_funktionen: neu.voraussetzungFuerFunktionen, warnung_tage: neu.warnungTage,
@@ -3408,23 +3454,23 @@ const _verwaltungRepositoryRoh = {
   // n°70 : le registre est frei programmierbar — löschen inclus.
   async dokumentTypLoeschen(id, akteur, grund) {
     const r = await kv.dokumentTypLoeschen(id, akteur, grund);
-    if (dualSchreiben()) await tAktivSetzen("dokument_typen", id, false);
+    if (dualSchreiben() && !d5EinSchreiber("verwaltung")) await tAktivSetzen("dokument_typen", id, false);
     return r;
   },
   async dokumentTypWiederherstellen(a) {
     const r = await kv.dokumentTypWiederherstellen(a);
-    if (dualSchreiben()) await tAktivSetzen("dokument_typen", r.id, true);
+    if (dualSchreiben() && !d5EinSchreiber("verwaltung")) await tAktivSetzen("dokument_typen", r.id, true);
     return r;
   },
   async dokumentTypEndgueltigLoeschen(a) {
     const r = await kv.dokumentTypEndgueltigLoeschen(a);
-    if (dualSchreiben()) await tEndgueltigLoeschen("dokument_typen", r.id);
+    if (dualSchreiben() && !d5EinSchreiber("verwaltung")) await tEndgueltigLoeschen("dokument_typen", r.id);
     return r;
   },
   // n°402 : la bascule Pflicht se calcule sur l'état écrit, jamais sur l'écran.
-  async dokumentTypPflichtUmschalten(id, akteur) {
-    const neu = await kv.dokumentTypPflichtUmschalten(id, akteur);
-    if (dualSchreiben())
+  async dokumentTypPflichtUmschalten(id, akteur, pflicht) {
+    const neu = await kv.dokumentTypPflichtUmschalten(id, akteur, pflicht);
+    if (dualSchreiben() && !d5EinSchreiber("verwaltung"))
       await tUpsert("dokument_typen", {
         source_key: neu.id, name: neu.name, kategorie: neu.kategorie,
         voraussetzung_fuer_funktionen: neu.voraussetzungFuerFunktionen, warnung_tage: neu.warnungTage,
@@ -3544,7 +3590,7 @@ const _verwaltungRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"],
+export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"], still: ["uebertragVerfallBuchen"],   // R3.3 P2 : le constat de fin de report, posé à l'ouverture de « Urlaub » — sauté sans trace sans le droit
   // 17.09.2026 — LE DOSSIER DU PERSONNEL, D'UN SEUL TENANT. Le domaine
   // `verwaltung` est EXACTEMENT la liste des profils qui ouvrent aujourd'hui
   // « dokumente », « schulungen », « urlaubverw », « psakleidung »,
@@ -3559,7 +3605,7 @@ export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwalt
   // DEUX GESTES SYSTEME restent dehors (le catalogue standard, la fusion des
   // doublons) et une LECTURE (`einsatzFreigaben`).
   wache: torWache("verwaltung", {
-    je: { einsatzFreigabeAnfordern: "abwesenheit", einsatzFreigabeEntscheiden: "einsatz_freigabe", einsatzFreigabeZurueckziehen: "einsatz_freigabe", dokumentAblaufMelden: "meldungen" },
+    je: { einsatzFreigabeAnfordern: "antraege" /* 24.10.2026 — la saisine suit le DECIDEUR de l Antrag, pas le domaine abwesenheit : elle ecrit urlaubFreigaben (le flux d Antrag), et le Teamleiter, decideur nomme (S30, antraege rendu), declenchait cette suite en silence-echec depuis le retrait d abwesenheit (App.jsx urlaubGenehmigtWirkung, catch avale). Mesure : droits-pass. */, einsatzFreigabeEntscheiden: "einsatz_freigabe", einsatzFreigabeZurueckziehen: "einsatz_freigabe", dokumentAblaufMelden: "meldungen", urlaubSpeichern: "urlaubkonto", urlaubJahrUebernehmen: "urlaubkonto" /* 30.10.2026 QCM B7 b : le compte de congés a son domaine (roles.js `urlaubkonto`) */ },
     // `personalakteTrennen` (17.09) : le demenagement des donnees sensibles
     // vers `state:personalakte` (n^o403) tourne au CHARGEMENT de l'ecran, pour
     // le profil qui se trouve la, et il est idempotent — il ne decide rien et

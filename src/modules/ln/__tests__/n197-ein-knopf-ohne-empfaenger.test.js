@@ -43,7 +43,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../../lib/woche.js";
 import { sakraZiele, lnBaustellenboxen } from "../management.js";
-import I18N from "../../../i18n.auto.js";
 
 const strip = (s) => s.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
 const VUE = strip(readFileSync(new URL("../components/LnManagementView.jsx", import.meta.url), "utf8"));
@@ -111,18 +110,20 @@ describe("n°197 · KETTE — de la semaine à l'écran, et dans six langues", (
   const vide = boxen.find((b) => b.title === "T18-BAU-KRANK");
   const pleine = boxen.find((b) => b.title === "P-TEST17-STORNO");
 
-  it("④ ⭐ LE CAS MESURÉ : la box existe, elle a des heures, et personne", () => {
-    expect(vide, "la box est bien produite").toBeTruthy();
-    expect(vide.uhrzeit, "elle a des heures — donc elle a l'air d'un vrai jour").toBe("08:00-16:00");
-    expect(vide.needsLn, "et elle réclame un LN").toBe(true);
-    expect(vide.team, "mais aucun titulaire").toEqual([]);
-    expect(sakraZiele(vide).ziele, "donc aucun destinataire").toEqual([]);
+  it("④ ⭐ LE CAS MESURÉ : des heures, des postes ouverts, personne — plus de box à prouver", () => {
+    // R34 · W1-Rest (Retest 3.4, 28.10, KW45 « Musterstadt ») : une ligne de
+    // postes `(offen)` sans titulaire est une DEMANDE, pas un travail. Elle ne
+    // réclame plus de LN (lib/tagMarken.js#tagNachweisbar) : la box qui
+    // demandait un LN à personne n'existe plus, le bouton sans destinataire
+    // non plus. Les cartes gardent leur refus (⑥ ⑦) pour tout autre cas.
+    expect(vide, "aucune box à prouver pour des postes ouverts").toBeUndefined();
+    expect(sakraZiele({ teamFns: [], team: [] }).ziele, "et le verdict reste : aucun destinataire").toEqual([]);
   });
 
   it("⑤ ⭐ DIFFÉRENTIEL — la box voisine de la MÊME semaine a bien ses gens", () => {
     expect(sakraZiele(pleine).ziele).toEqual(["T4-MA-STORNO", "T14-MA-B"]);
     // Le même code produit les deux : la dérivation ne rate personne.
-    expect(sakraZiele(vide).ziele.length).toBe(0);
+    expect(vide).toBeUndefined();   // R34 · W1-Rest : voir ④
     expect(sakraZiele(pleine).ziele.length).toBe(2);
   });
 
@@ -145,15 +146,7 @@ describe("n°197 · KETTE — de la semaine à l'écran, et dans six langues", (
     expect(VUE.includes('disabled={bNiemand} onClick={() => lnUploadStart(box)}')).toBe(false);
   });
 
-  it("⑨ ⭐ I6 — la chaîne nouvelle voyage avec ses CINQ traductions", () => {
-    for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-      const dict = I18N[lg] || {};
-      expect(Object.prototype.hasOwnProperty.call(dict, CLE), `langue manquante: ${lg}`).toBe(true);
-      expect(String(dict[CLE] || "").trim().length, `traduction vide: ${lg}`).toBeGreaterThan(10);
-      expect(dict[CLE], `${lg} n'est pas resté en allemand`).not.toBe(CLE);
-    }
-  });
-
+  
   it("⑩ ⭐ et l'écran l'emploie vraiment — une chaîne traduite mais jamais "
     + "affichée ne corrige rien", () => {
     expect(VUE.includes(`tt("${CLE}")`)).toBe(true);

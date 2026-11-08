@@ -16,19 +16,29 @@
 //  est ouverte en lecture ET en écriture à tout compte connecté.
 // ============================================================
 import { PGlite } from "@electric-sql/pglite";
-import { readdir, readFile } from "node:fs/promises";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "./lib/migrations-bootstrap.mjs";
 
-const ROOT = "C:/Users/wilfr/josan-app";
+// AUD-BACK-G6-035 (04.11.2026) : le dépôt depuis l'emplacement du script (avant :
+// « C:/Users/wilfr/josan-app » écrit en dur — le script ne tournait nulle part
+// ailleurs). Et la procédure officielle (décor Supabase, ordre VORHER, pg_cron/
+// pg_net retirés), comme db-test / db-apply / db-manifest : sans elle, des
+// dizaines de migrations tombaient et l'audit mesurait une base incomplète.
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MIGRATIONS = path.join(ROOT, "supabase", "migrations");
 
-const db = new PGlite();
+const db = new PGlite({ extensions: { pgcrypto } });
+await db.exec(SUPABASE_DEKOR);
+await db.exec(SUPABASE_STANDARDRECHTE);
 let echecs = 0;
 
-const fichiers = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort();
+const fichiers = await migrationsReihenfolge(MIGRATIONS);
 for (const f of fichiers) {
   try {
-    await db.exec(await readFile(path.join(MIGRATIONS, f), "utf8"));
+    await db.exec(ohneSupabaseExtension(await readFile(path.join(MIGRATIONS, f), "utf8")));
   } catch (e) {
     echecs++;
     console.error(`  x ${f} : ${String(e.message || e).split("\n")[0]}`);

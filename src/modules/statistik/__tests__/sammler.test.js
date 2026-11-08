@@ -254,7 +254,8 @@ describe("LE GARDE-FOU : aucun euro compté deux fois", () => {
     const k = abgeleiteteKosten(quellen);
     const panne = k.find((x) => x.quelle === "fuhrpark_ereignis");
     expect(wirkungFuer(panne), "① par défaut : pauschalisée sur tous").toBe("pauschal_tage");
-    const m = kostenmodell({ kostenmodell: { steuern: "nicht_umlegen" } });
+    // F1-4 (06.11.2026) : la panne est « frei · Kfz-Reparatur », plus « steuern » ; on règle SA catégorie.
+    const m = kostenmodell({ kostenmodell: { [panne.kategorie]: "nicht_umlegen" } });
     expect(kostenVorschlag(panne, m).nichtUmlegen,
       "② réglée en Gemeinkosten, elle ne pèse plus sur aucun chantier").toBe(true);
     const mat = k.find((x) => x.quelle === "material_ausgabe");

@@ -27,7 +27,7 @@
 //  déclare, il ne se devine pas.
 // ============================================================
 import { befehlDefinieren, OHNE } from "./befehle.js";
-import { clean } from "./format.js";
+import { clean } from "./format.js"; import { rechtOderStandard } from "./rechteSpeicher.js";   // K3-FIX-BEISEITE 29.10 : Nachtrag genehmigen/ablehnen = nachtrag.entscheiden (RLS)
 import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js";
 import { fahrgemeinschaftenRepository } from "../modules/fahrgemeinschaft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
@@ -241,14 +241,14 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     //  ICI, dans la commande, et pas seulement dans le formulaire : un
     //  garde-fou que l'écran est seul à tenir n'en est pas un (S-098).
     // ============================================================
-    if (status === "abgelehnt" && !String(notiz || "").trim())
-      return "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
+    if ((status === "abgelehnt" || status === "storniert") && !String(notiz || "").trim())   // AUD-D14-005 (04.11.2026) : un storno porte son motif, comme un refus
+      return status === "storniert" ? "Eine Stornierung braucht ihren Grund — er steht im Verlauf des Nachtrags" : "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
     return nachtragUebergangFehler(nachtrag.status, status,
-      { istGf: ["master", "chefin"].includes(drole) });
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) });
   },
   schreiben: ({ nachtrag, status, akteur, notiz, drole }) =>
     projekteRepository.nachtragStatus(nachtrag.id, status, akteur, notiz || "",
-      { istGf: ["master", "chefin"].includes(drole) }),
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) }),
   // §9.3 : « Erlös seulement si genehmigt » — l'impact le dit à voix haute.
   auswirkungen: ({ status, nachtrag }) => [
     { was: "erloes",
@@ -304,11 +304,17 @@ export const kostenZuordnen = befehlDefinieren("kostenZuordnen", {
   // règle vit dans `lib/lohn.js#lohnMonatSperrtKosten`.
   schreiben: ({ kostenId, status, baustelle, akteur, datum, drole, kategorie }) =>
     statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur, datum, drole, kategorie }),
-  auswirkungen: ({ baustelle }) => [
-    { was: "rentabilitaet", baustelle: baustelle || null,
-      text: baustelle ? `Die Rentabilität von ${baustelle} ändert sich`
-        : "Die Position verlässt die Rentabilität dieser Baustelle" },
-  ],
+  // 04.11.2026 · AUD-D17-003 — « Vorschlag annehmen » ne transporte que
+  // kostenId/status : sans Baustelle, le message disait « verlässt die
+  // Rentabilität » alors que la position Y ENTRAIT (simulation s.185). La
+  // Baustelle du Vorschlag voyage désormais (`vorschlagBaustelle`) ; seul un
+  // refus (pauschal) ou un Vorschlag sans chantier fait quitter la position.
+  auswirkungen: ({ baustelle, status, vorschlagBaustelle }) => {
+    const ziel = baustelle || (status !== "abgelehnt" ? vorschlagBaustelle : null) || null;
+    return [{ was: "rentabilitaet", baustelle: ziel,
+      text: ziel ? `Die Rentabilität von ${ziel} ändert sich`
+        : "Die Position verlässt die Rentabilität dieser Baustelle" }];
+  },
   verlauf: OHNE("écrit par le repository, avec l'affectation avant/après"),
   meldungen: OHNE("aucune : une affectation de coût n'attend personne"),
   invalidieren: () => [["statistik"]],

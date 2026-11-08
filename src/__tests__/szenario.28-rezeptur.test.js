@@ -103,7 +103,7 @@ describe("3 · les permissions", () => {
 
   it("3.2 · les cloisonnements décidés tiennent", () => {
     // Diagnose : Administrator seul (CORRECTION 3)
-    expect(Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"))).toEqual(["master"]);
+    expect(Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"))).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
     // Verlauf : Admin, GF, Teamleiter (n°99) — et, depuis le 07.10, le
     // Qualitätsmanagement. Son Aufgabe 7 est l'analyse de cause, et une
     // cause se cherche dans l'historique des actes ; le §12 de son concept

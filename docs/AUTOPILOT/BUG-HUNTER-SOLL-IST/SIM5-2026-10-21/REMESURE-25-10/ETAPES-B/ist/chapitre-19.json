@@ -1,0 +1,95 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 19,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:22:11.486Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule. Aucun Nachtrag cree, aucun statut soumis, aucun PDF produit.",
+  "instances": [
+    {
+      "id": "S096",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S096.P01": null,
+        "S096.P02": null,
+        "S096.P03": null,
+        "S096.N01": null,
+        "S096.N02": null
+      },
+      "mecanisme_observe": {
+        "projet_SIM_C_ouvert": true,
+        "panneau_nachtrag_kandidaten": "NACHTRAG-KANDIDATEN (0)",
+        "panneau_nachtraege": "NACHTRAEGE (0)",
+        "bouton_nachtrag_frei_erfassen": "present, actif",
+        "bouton_pdf": "present, actif",
+        "cycle_decrit_par_l_ecran": "Abweichungen werden zu Nachtrags-Kandidaten - erfasst, eingereicht, entschieden, abgerechnet"
+      },
+      "motif": "Le mecanisme du contrat est entierement a l ecran (les deux portes + PDF) mais la matiere manque : SIM-C porte 0 Schichten / 0,0 h et aucun chantier rattache, donc 0 candidat et 0 Nachtrag. Saisir un Nachtrag libre fabriquerait la matiere du scenario (interdit) et S096.P01 exige un Nachtrag unique conforme a la fixture.",
+      "prealables": [
+        "vacations jouees sur SIM-C",
+        "chantier C rattache au projet",
+        "Abweichung => candidats Nachtrag"
+      ],
+      "preuve": [
+        "evidence/S096-S097/chap19-projekte.json",
+        "evidence/S096-S097/chap19-simc.json",
+        "evidence/S096-S097/chap19-simc-panneaux.json",
+        "evidence/S096-S097/pm-simc.png"
+      ]
+    },
+    {
+      "id": "S097",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S097.P01": null,
+        "S097.P02": null,
+        "S097.P03": null,
+        "S097.N01": "partiellement observe (Prognose et Rechnung nommes sur /rentab ; Zahlung absent de cette vue, present sur /monat)",
+        "S097.N02": null
+      },
+      "mecanisme_observe": {
+        "ecran": "/rentab (Rentabilitaet je Baustelle)",
+        "mots": {
+          "Rentabilitaet": 4,
+          "je_Baustelle": 5,
+          "Prognose": 2,
+          "Rechnung": 2,
+          "Zahlung": 0,
+          "Erloes": 6,
+          "Kosten": 11,
+          "Ergebnis": 1
+        },
+        "chantiers_vus": {
+          "Muster A": 2,
+          "Muster B": 0,
+          "Muster C": 0
+        }
+      },
+      "motif": "Aucun Nachtrag sur SIM-C (0) : pas de statut, de piece ni de contribution a relire. L ecran Rentabilitaet je Baustelle existe et offre la lecture prevision/facture, mais aucun chantier B ou C n y figure et C ne porte ni recette ni cout.",
+      "prealables": [
+        "S096 joue (Nachtrag de C decide)",
+        "recettes et couts portes par C"
+      ],
+      "preuve": [
+        "evidence/S096-S097/chap19.json",
+        "evidence/S096-S097/stat-renta.png"
+      ]
+    }
+  ],
+  "observations_hors_instances": [
+    "Projets SIM-* dupliques : SIM-A x4, SIM-B x3, SIM-C x3 (dix pour trois attendus), budgets differents selon l exemplaire. Heurte identity_rule de la fixture.",
+    "/rentab dresse une liste de couts DOPPELT? sur les chantiers VT2609-B01..B07 : detecteur de l app au travail sur les donnees du cahier VT2609, pas un defaut mesure ici."
+  ],
+  "bilan": {
+    "PASS": 0,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 2,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  }
+}

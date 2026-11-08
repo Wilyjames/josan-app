@@ -168,7 +168,9 @@ describe("SIM5 · Schulung ① et ④ — l'écran", () => {
 
   it("⑪ LE 1:1 — les fichiers cités par ligne ne bougent toujours pas d'une ligne", () => {
     const n = (p) => lies(p).split("\n").length;
-    expect(n("../repository.js"), "verwaltung/repository.js (2605 citations)").toBe(3901);
+    // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
+    // branche de l'Austritt (les cloches du partant) et son pourquoi. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi.
+    expect(n("../repository.js"), "verwaltung/repository.js (2605 citations)").toBe(3947);
     expect(n("../logic.js"), "verwaltung/logic.js (85)").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx (6291)").toBe(3114);
     expect(n("../components/RueckwegKnopf.jsx"), "RueckwegKnopf.jsx (18) — PAS TOUCHÉ").toBe(77);

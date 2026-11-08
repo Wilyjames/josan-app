@@ -18,14 +18,15 @@
 //
 //  Fonctions pures et testables sans React.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant, tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 import { dayDate } from "../../lib/dates.js";
+import { lnRecMitInhalt } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js";
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -97,7 +98,7 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
         // devant un chantier qui est bien au plan. C'est exactement la
         // divergence qui avait fait le n°262, et le commentaire de
         // `postfachLn` la nomme dix lignes plus bas.
-        if (!D || !tagGeplant(D)) continue;
+        if (!D || !tagGeplant(D)) continue;   // R34 · W1 : une CIBLE de dépôt, pas un jour à prouver — tagGeplant reste la règle ici
         // 16.10.2026 · BUGS-947 S101-5 — UNE SEULE BORNE DESARMAIT LE FILTRE
         // ENTIER. `von && bis && monday` : avec un `von` sans `bis` (ou
         // l'inverse), la periode ne filtrait RIEN et tous les jours du
@@ -126,6 +127,24 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
 export function zielBaustellen(weeks, kriterien) {
   return zielBefund(weeks, kriterien).ziele;
 }
+
+// EXT-26 · 28.10.2026 — Inhaber-Entscheid 18:5xZ (#28 6477775685), option (a).
+// 19-FINAL reste : même nom + même A-Nr. + période = le même LN. Mais deux
+// Kästen de la MÊME semaine qui travaillent le MÊME jour (Original et Kopie
+// d'un « Duplizieren ») le reçoivent tous deux, et le dépôt doit le DIRE avant
+// le clic, avec leur nombre. Rend le plus grand nombre de cibles qui partagent
+// une semaine et un jour (0 quand aucune ne partage).
+export function gleicherTagZiele(ziele) {
+  const zahl = new Map();
+  for (const z of ziele || []) for (const d of (z && z.tage) || []) {
+    const k = `${z.weekTag}|${d}`;
+    zahl.set(k, (zahl.get(k) || 0) + 1);
+  }
+  const max = Math.max(0, ...zahl.values());
+  return max >= 2 ? max : 0;
+}
+export const GLEICHER_TAG_HINWEIS = (n, tt = (x) => x) =>
+  `${n} ${tt("Kästen am selben Tag: Original und Kopie erhalten dasselbe LN")}`;
 
 // ------------------------------------------------------------
 //  Cycle de vie d'un fichier reçu (PLAN-V2 §2.9). L'archivage ne déplace
@@ -180,7 +199,7 @@ export function postfachBaustellen(weeks) {
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
         if (tagStorniert(D)) continue;
-        if (tagGeplant(D)) tage.push(d);
+        if (tagNachweisbar(b, d)) tage.push(d);
         if (D.anr) anrs.add(clean(D.anr));
         if (D.pnr) pnrs.add(clean(D.pnr));
         if (D.shareId) shareIds.add(clean(D.shareId));
@@ -217,8 +236,8 @@ export function postfachLn(week, bi, lnState = {}, dokumente = null) {
   const tage = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
-    const rec = lnState[`${week.tag}|${bi}|${d}`] || null;
+    if (!(tagNachweisbar(b, d))) continue;
+    const rec = lnRecMitInhalt(lnState[`${week.tag}|${bi}|${d}`]);   // la coquille vide = pas de rec
     const abg = abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d));
     const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert")) || !!abg;
     tage.push({
@@ -365,7 +384,7 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
 
 /** Volet Ereignisse : timeline dérivée des statuts de Schicht + Stellungnahmen.
  *  `stellungnahmen` = liste déjà filtrée pour cette Baustelle (passée par l'UI). */
-export function postfachEreignisse(week, bi, stellungnahmen = []) {
+export function postfachEreignisse(week, bi, stellungnahmen = [], nks = []) {   // EXT-04 · PF2 : + les Abweichungen (NK) du chantier
   const b = week && week.blocks && week.blocks[bi];
   const out = [];
   if (b) {
@@ -388,7 +407,7 @@ export function postfachEreignisse(week, bi, stellungnahmen = []) {
     out.push({ dd: s.erstellt ? new Date(s.erstellt) : null, art: "warn",
       text: "Stellungnahme: " + (s.text || s.beschreibung || "").slice(0, 120) });
   }
-  return out.sort((a, b2) => ((b2.dd && b2.dd.getTime()) || 0) - ((a.dd && a.dd.getTime()) || 0));
+  return [...out, ...nkEreignisse(nks)].sort((a, b2) => ((b2.dd && b2.dd.getTime()) || 0) - ((a.dd && a.dd.getTime()) || 0));
 }
 
 /** Équipe (dédupliquée) de la Baustelle sur toute la semaine — pour la
@@ -400,4 +419,32 @@ export function postfachTeam(week, bi, einsaetze) {
     if (!seen.has(e.name)) seen.set(e.name, { name: e.name, funktion: e.funktion || "" });
   }
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ------------------------------------------------------------
+//  EXT-04 · PF2 (28.10.2026) — LES ÉCARTS DU CHANTIER SONT DES ÉREIGNISSE.
+//  Écran-Test Staging : le Baustellen-Postfach montrait le statut des jours
+//  et les Stellungnahmen, jamais une Nichtkonformität (Abweichung) pourtant
+//  rangée sous ce chantier. `nks` = les dossiers du registre déjà filtrés
+//  par l'appelant (chantier + ce que le profil a le droit de voir). Un écart
+//  clos ou vérifié efficace se lit « ok », tout autre reste « warn ».
+//  Posé en FIN de fichier : les lignes citées au-dessus ne bougent pas.
+// ------------------------------------------------------------
+const NK_ERLEDIGT = ["geschlossen", "wirksamkeit_geprueft"];
+function nkEreignisse(nks) {
+  return (Array.isArray(nks) ? nks : []).filter((n) => n && n.id).map((n) => {
+    const t = Date.parse(n.erfasstAm || "");
+    const erledigt = NK_ERLEDIGT.includes(n.status);
+    return { dd: Number.isFinite(t) ? new Date(t) : null, art: erledigt ? "ok" : "warn", nk: n.id,
+      text: "Abweichung: " + String(n.titel || "").slice(0, 120) + (erledigt ? " · erledigt" : " · offen") };
+  });
+}
+
+/** Les dossiers NK de CE chantier que CE profil peut voir : la règle de
+ *  visibilité du registre (`nkSichtbarFuer`), puis le chantier
+ *  (`nkFuerBaustellen`, la même autorité que l'Audit-Probe de l'Akte). */
+export function postfachNks(alle, { titel = "", drole = "", person = null, schreibRechte = null } = {}) {
+  const sichtbar = nkSichtbarFuer(Array.isArray(alle) ? alle : [], { drole, person, schreibRechte });
+  const ids = new Set(nkFuerBaustellen(sichtbar, { namen: [titel] }).map((x) => x.id));
+  return sichtbar.filter((n) => n && ids.has(n.id));
 }

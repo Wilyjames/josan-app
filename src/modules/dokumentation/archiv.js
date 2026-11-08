@@ -88,7 +88,7 @@ export function letzteVersion(archiv, schluessel) {
  *  pièce existe, on la rend telle quelle. Sinon la version suivante, avec ce
  *  qui a changé depuis la précédente (ou « Version 1 »).
  */
-export function archivEintragBauen(archiv, { abteilungId, art, schluessel, fokus = "", variante = "", dok, erstelltVon = null, stand = "vorlaeufig", jetzt = new Date() } = {}) {
+export function archivEintragBauen(archiv, { abteilungId, art, schluessel, fokus = "", variante = "", dok, erstelltVon = null, stand = "vorlaeufig", jetzt = new Date(), betraege = false } = {}) {
   const A = normArchiv(archiv);
   const linie = archivSchluessel({ abteilungId, art, schluessel, fokus, variante });
   const fp = inhaltsEmpreinte(dok);
@@ -106,6 +106,9 @@ export function archivEintragBauen(archiv, { abteilungId, art, schluessel, fokus
     erstelltAm: jetzt.toISOString(), von: erstelltVon ? clean(erstelltVon.name) : "", rolle: erstelltVon ? clean(erstelltVon.rolle) : "",
     stand: stand || "vorlaeufig", titel: dok && dok.titel ? String(dok.titel) : "", dateiName: dok && dok.dateiname ? String(dok.dateiname) : "",
     dateiId: null,
+    // R33 : la pièce porte-t-elle des montants de paie par personne ? (elle a
+    // une fassung sans montants à côté) — l'archive la tait à qui ne les lit pas.
+    betraege: !!betraege,
   };
   const zaehler = { ...A.zaehler };
   if (nummer.zaehlerKey) zaehler[nummer.zaehlerKey] = nummer.n;
@@ -157,9 +160,17 @@ export function mitNummer(dok, eintrag) {
   return { ...dok, meta: [...meta, ["Nummer", eintrag.nummer], ["Version", String(eintrag.version)]] };
 }
 
-/** Les entrées d'archive d'une ou plusieurs Abteilungen, les plus récentes d'abord. */
-export function archivFuer(archiv, abteilungIds = null) {
+/** Les entrées d'archive d'une ou plusieurs Abteilungen, les plus récentes d'abord.
+ *  R33 · 27.10.2026 : `siehtBetraege === false` (le lecteur n'a pas
+ *  `sonder.verdienst_je_person`) tait les pièces qui portent des montants de
+ *  paie par personne. Une entrée d'avant ce drapeau (`betraege` absent) d'une
+ *  Mitarbeiter-Chronik se juge sur le profil qui l'a produite : tirée par un
+ *  profil qui lit ces montants, elle les porte. */
+export function archivFuer(archiv, abteilungIds = null, { siehtBetraege = true, betraegeRollen = [] } = {}) {
   const A = normArchiv(archiv);
   const ids = abteilungIds ? new Set(abteilungIds) : null;
-  return A.eintraege.filter((e) => !ids || ids.has(e.abteilungId)).slice().sort((a, b) => String(b.erstelltAm).localeCompare(String(a.erstelltAm)));
+  const mitBetraegen = (e) => e.betraege === true
+    || (e.betraege === undefined && e.abteilungId === "mitarbeiter" && clean(e.variante) !== "ohneBetraege" && betraegeRollen.includes(clean(e.rolle)));
+  return A.eintraege.filter((e) => (!ids || ids.has(e.abteilungId)) && (siehtBetraege || !mitBetraegen(e)))
+    .slice().sort((a, b) => String(b.erstelltAm).localeCompare(String(a.erstelltAm)));
 }

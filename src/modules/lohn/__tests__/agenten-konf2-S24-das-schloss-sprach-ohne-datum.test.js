@@ -128,7 +128,7 @@ const rendre = ({ mitarbeiter, dokumente, gemeldet = "", drole = "lohn" }) => {
   const sd = SD(mitarbeiter);
   queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
   queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-  queryClient.setQueryData(["verwaltung", "lohnsperre"], VW(mitarbeiter, dokumente));
+  queryClient.setQueryData(["verwaltung", "uebersicht"], VW(mitarbeiter, dokumente));
   queryClient.setQueryData(["antraege", "lohn"], []);
   return renderToStaticMarkup(createElement(
     QueryClientProvider, { client: queryClient },

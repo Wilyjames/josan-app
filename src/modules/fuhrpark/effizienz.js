@@ -12,7 +12,7 @@
 //  Rien n'est décidé ici : chaque constat porte une EMPFEHLUNG, et
 //  l'attribution reste validée par le Fuhrpark (§4.1 in fine).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -25,6 +25,8 @@ export const EFFIZIENZ_REGELN_STANDARD = {
   verbrauchAbweichung: 0.25,  // +25 % au-dessus de sa norme : à vérifier
   kostenProKmHoch: 1.2,       // 1,20 €/km : cher
   pannenViel: 2,              // 2 pannes ou plus sur la période
+  // AUD-D10-304 (04.11.2026) : sous 7 jours observés, aucun verdict.
+  mindestTage: 7,
 };
 export const effizienzRegelnMitStandard = (r) => ({ ...EFFIZIENZ_REGELN_STANDARD, ...(r || {}) });
 
@@ -94,9 +96,18 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
 
   const stillstand = +d.stillstandTage || 0;
   if (stillstand > 0 && periodeTage > 0 && stillstand / periodeTage > 0.2)
-    add(-15, `${stillstand} Tage stillgelegt oder in der Werkstatt`);
+    add(-15, `${anzahlText(stillstand, "Tag", "Tage")} stillgelegt oder in der Werkstatt`);
 
   const summe = punkte.reduce((s, x) => s + x.p, 0);
+  // AUD-D10-304 (04.11.2026) — UN VÉHICULE CRÉÉ À L'INSTANT N'EST PAS
+  // « UNWIRTSCHAFTLICH ». Mesuré : « −25 Punkte · kaum genutzt (0 % der Tage) »
+  // sur la carte d'une voiture saisie une minute plus tôt. Sous `mindestTage`
+  // jours observés (création → aujourd'hui), le score n'a pas de quoi juger :
+  // il le dit (« Noch keine Bewertung ») au lieu de condamner.
+  if (periodeTage > 0 && periodeTage < R.mindestTage)
+    return { fahrzeugId: fahrzeug && fahrzeug.id, kennzeichen: (fahrzeug && fahrzeug.kennzeichen) || "",
+      punkte: [{ p: 0, grund: `erst ${anzahlText(periodeTage, "Tag", "Tage")} im Bestand` }], summe: 0, stufe: "neu",
+      auslastung: null, kmProTag: null, verbrauchEcht: null, kostenProKm: null, sitzQuote: null };
   const stufe = summe >= 40 ? "wirtschaftlich" : summe >= 10 ? "in_ordnung"
     : summe >= -20 ? "pruefen" : "unwirtschaftlich";
   return { fahrzeugId: fahrzeug && fahrzeug.id, kennzeichen: (fahrzeug && fahrzeug.kennzeichen) || "",
@@ -106,6 +117,7 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
 export const EFFIZIENZ_WORT = {
   wirtschaftlich: "Wirtschaftlich", in_ordnung: "In Ordnung",
   pruefen: "Prüfen", unwirtschaftlich: "Unwirtschaftlich",
+  neu: "Noch keine Bewertung",   // AUD-D10-304 (04.11.2026)
 };
 
 /**
@@ -124,8 +136,14 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
     const eff = fahrzeugEffizienz(f, d, R, { sitzeFn });
     const label = clean(f.kennzeichen) || f.id;
 
+    // R33 — un vehicule A L'ATELIER ne roule pas parce qu'on le repare : ni
+    // « kaum genutzt » ni « Kosten ohne Aktivität ». Sa facture de reparation
+    // devenait une « economie » mensuelle (5 360 €/Monat dans la demo) et la
+    // recommandation « abziehen » visait la voiture qu'on remet en etat.
+    const inWerkstatt = f.status === "werkstatt";
+
     // ① affecté mais peu utilisé
-    if (eff.auslastung != null && eff.auslastung <= R.auslastungNiedrig && (+d.kostenMonat || 0) > 0)
+    if (!inWerkstatt && eff.auslastung != null && eff.auslastung <= R.auslastungNiedrig && (+d.kostenMonat || 0) > 0)
       out.push({ typ: "kaum_genutzt", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
         text: `${label}: ${Math.round(eff.auslastung * 100)} % genutzt, ${euro(R2(d.kostenMonat))}/Monat`,
@@ -145,7 +163,7 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
         empfehlung: "kleineres Fahrzeug einsetzen" });
 
     // ⑤ coûteux sans activité suffisante
-    if ((+d.kostenMonat || 0) > 0 && d.km != null && (+d.km || 0) === 0)
+    if (!inWerkstatt && (+d.kostenMonat || 0) > 0 && d.km != null && (+d.km || 0) === 0)
       out.push({ typ: "kosten_ohne_aktivitaet", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
         text: `${label}: ${euro(R2(d.kostenMonat))}/Monat ohne gefahrene Kilometer`,
@@ -243,7 +261,9 @@ export function fahrzeugEmpfehlung(fahrzeuge = [], bedarf = {}, { sperreFn = nul
 /** Les criteres que le Fuhrpark ne mesure pas : le mot que l ecran affiche. */
 export const EFFIZIENZ_LUECKEN = Object.freeze({
   km: "Kilometer",
-  liter: "Verbrauch",
+  // AUD-D10-304 (04.11.2026) : « Verbrauch » nicht gemessen à côté d'un Verbrauch saisi —
+  // ce qui manque, ce sont les LITRES réellement tankés, pas la norme de la fiche.
+  liter: "getankte Liter",
   personenSchnitt: "besetzte Plätze",
   stillstandTage: "Stillstand",
 });
@@ -287,11 +307,15 @@ export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) 
   const belegt = new Set();
   for (const z of zuordnungen || []) {
     if (!z || z.fahrzeugId !== fahrzeugId) continue;
-    const von = String(z.von || "");
+    // R33 — le JOUR, pas l'horodatage : `von`/`bis` sont stockes en ISO
+    // complet (`toISOString`), et "2026-10-15T00:00:00.000Z" > "2026-10-15"
+    // ecartait le premier jour de chaque Zuordnung (meme lecture que `dtag`,
+    // logic.js).
+    const von = String(z.von || "").slice(0, 10);
     // Une Zuordnung sans debut ne dit pas quand elle commence : on n invente
     // pas une couverture qu elle n affirme pas.
     if (!von) continue;
-    const bis = String(z.bis || "");
+    const bis = String(z.bis || "").slice(0, 10);
     for (let d = 1; d <= tageImMonat; d++) {
       const iso = `${monat}-${String(d).padStart(2, "0")}`;
       if (von > iso) continue;
@@ -307,19 +331,37 @@ export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) 
  *  @returns {Object<string, {periodeTage, einsatzTage, kostenMonat, pannen}>}
  */
 export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzKosten = [],
-  zuordnungen = [], monat = "", periodeTage = 30 } = {}) {
+  zuordnungen = [], monat = "", periodeTage = 30, heute = "" } = {}) {
   const daten = {};
   const tageImMonat = monatsTage(monat);
+  // AUD-D10-308 (04.11.2026) : un Ereignis repris au ledger Kfz-Kosten (ereignisId)
+  // ne compte pas une seconde fois — même règle que la Statistik (sammler.js, VT10F-G4-002).
+  const imLedger = new Set((kfzKosten || []).map((k) => k && k.ereignisId).filter(Boolean));
+  // AUD-D10-304 (04.11.2026) — LES JOURS OBSERVÉS, PAS LE MOIS ENTIER. La
+  // période va du 1er (ou du jour de création du véhicule, s'il tombe dans le
+  // mois) jusqu'à aujourd'hui (`heute`, ISO de Berlin) quand le mois est en
+  // cours. Sans `heute`, le mois entier (lecture d'hier).
+  const beobachtet = (f) => {
+    if (!tageImMonat) return null;
+    let von = 1, bis = tageImMonat;
+    const heuteMonat = String(heute || "").slice(0, 7);
+    if (heuteMonat === monat) bis = Math.min(bis, +String(heute).slice(8, 10) || bis);
+    const ab = String((f && f.createdAt) || "").slice(0, 10);
+    if (ab.slice(0, 7) === monat) von = Math.max(von, +ab.slice(8, 10) || 1);
+    else if (ab && ab.slice(0, 7) > monat) return 0;
+    return Math.max(0, bis - von + 1);
+  };
   for (const f of fahrzeuge || []) {
     const eig = (ereignisse || []).filter((e) => e.fahrzeugId === f.id
       && String(e.datum || "").slice(0, 7) === monat);
+    const eigKosten = eig.filter((e) => !imLedger.has(e.id));
     const kfz = (kfzKosten || []).filter((k) => k.fahrzeugId === f.id
       && String(k.datum || "").slice(0, 7) === monat);
-    const kostenMonat = eig.reduce((s, e) => s + (+e.kosten || 0), 0)
+    const kostenMonat = eigKosten.reduce((s, e) => s + (+e.kosten || 0), 0)
       + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
     const pannen = eig.filter((e) => e.typ === "panne").length;
     daten[f.id] = tageImMonat
-      ? { periodeTage: tageImMonat,
+      ? { periodeTage: beobachtet(f),
         einsatzTage: einsatzTageImMonat(zuordnungen, f.id, monat, tageImMonat),
         kostenMonat, pannen }
       // Sans mois lisible on ne sait rien des jours : le repli d avant.

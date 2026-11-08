@@ -1,0 +1,14 @@
+{
+  "chapitre": 4,
+  "sous_partie": "S017",
+  "statut_global": "CANDIDAT NON ARBITRÉ — contre-épreuve nécessaire avant tout verdict",
+  "source": "T15, 25.10.2026 — lecture de chap3-s013-s022.mjs#s017 (déjà rejoué sous p-rolle-verwaltung, résultat dans evidence/chap3-journal/S013-S022-2026-10-25T05-55-32-883Z.json, clé S017) + lecture de code (VerwaltungBereich.jsx:1669, l'ancre de ligne `verwaltung-schulung-anlegen` est correcte, pas un bug de sélecteur)",
+  "constat": "Le formulaire « ＋ Schulung » est rempli (sujet, Cem Muster sélectionné, deux dates, heures/jour, coût, note) et le bouton Speichern cliqué, SANS exception JS. Résultat : aucun toast lu, aucune ligne visible ensuite sous l'ancre correcte (`verwaltung-schulung-anlegen`, vérifiée au code — pas un sélecteur périmé). Deux lectures possibles, non départagées : (a) un champ requis non rempli par le script (p. ex. Baustelle, absente à ce stade de la campagne — le chantier B n'existe qu'au chapitre 5/6) bloque silencieusement l'enregistrement — ce serait alors X05 MISSING REASON (un refus qui ne se dit pas) ; (b) un défaut d'instrument (champ mal ciblé par index, ex. `input[type=date]` ou `input[type=number]` dans un ordre différent de celui attendu).",
+  "instances": [
+    { "id": "S017-M01", "statut": "NOT_RUN", "note": "non tenté — dépend de l'issue de la contre-épreuve S017-M03 (ci-dessous) avant de rejouer sur les quatre instances restantes.", "preuve": null },
+    { "id": "S017-M02", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S017-M04", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S017-M05", "statut": "NOT_RUN", "note": "idem.", "preuve": null }
+  ],
+  "a_faire": "Rejouer la création d'une Schulung pour M03 SEULE (hors de mon périmètre d'instance mais nécessaire pour départager la cause) avec une capture immédiatement après le clic Speichern (avant tout autre geste) pour lire un éventuel message d'erreur hors toast, et vérifier au DOM le nombre réel de input[type=date]/input[type=number] dans .fp-form au moment du remplissage. Si la cause (a) est confirmée (champ requis manquant, refus silencieux), router vers la correction comme écart candidat ; si (b), corriger le script et rejouer."
+}

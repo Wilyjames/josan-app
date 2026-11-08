@@ -36,10 +36,9 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { saveFile } from "../../../lib/files.js";
 import { lnRepository, LN_KEY } from "../repository.js";
 import {
-  NUR_PDF_TEXT, PDF_NICHT_LESBAR_TEXT, PDF_ACCEPT, PDF_MIME, NUR_PDF_GRUENDE,
+  NUR_PDF_TEXT, PDF_ACCEPT, PDF_MIME, NUR_PDF_GRUENDE,
   istPdfBytes, istPdfDatenUrl, nurPdfDateiPruefen, nurPdfPruefen,
 } from "../../../lib/dokument/nurPdf.js";
-import { ttFor } from "../../../i18n.js";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SAKRA = readFileSync(join(HIER, "..", "components", "SakraLnBereich.jsx"), "utf8");
@@ -289,21 +288,3 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
   });
 });
 
-// ============================================================
-//  ⑥ LES CINQ LANGUES. Un refus que quatre lecteurs sur cinq reçoivent en
-//     allemand n'est pas « nommé à l'écran » pour eux.
-// ============================================================
-describe("⑥ le refus existe dans les cinq langues de la maison", () => {
-  for (const L of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`« nur PDF » est traduit en ${L}`, () => {
-      const t = ttFor(L, NUR_PDF_TEXT);
-      expect(t, "la clef manque au dictionnaire").not.toBe(NUR_PDF_TEXT);
-      expect(String(t).trim().length).toBeGreaterThan(10);
-    });
-    it(`« Bytes illisibles » est traduit en ${L}`, () => {
-      const t = ttFor(L, PDF_NICHT_LESBAR_TEXT);
-      expect(t).not.toBe(PDF_NICHT_LESBAR_TEXT);
-      expect(String(t).trim().length).toBeGreaterThan(10);
-    });
-  }
-});

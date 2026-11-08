@@ -1,0 +1,137 @@
+{
+  "quand": "2026-10-25T12:10:48.932Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "lecture_seule": true,
+  "ecritures_spontanees": 28,
+  "build_debut": "index-D4ndsxHK.js",
+  "types": [
+    {
+      "type": "🔒 Psychologische Untersuchung",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "🔒 Bahnarzt-Untersuchung",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Aufenthaltstitel und Arbeitserlaubnis",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 100 SI Sicherungsposten",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 150 SA Sakra",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 200 HELFER Helfer",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 250 BAE Bahnerder",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 275 MO LF Monteur / Lokführer",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 300 SAS Schaltantragsteller",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 325 BÜP Bahnübergangsposten",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 375 HIB Hilfsbediener",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 400 ATWS BED ATWS-Bediener",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE",
+      "pflicht": true,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 BE-Probe Nachweis",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 BE-Probe Papierkorb",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Qualifikation ATWS Planprüfer",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Qualifikation Schweizer Electronic",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Qualifikation TH-BÜP B + M",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Qualifikation NWS B + M",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Qualifikation Sicherungsüberwacher",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 Qualifikation Bauüberwacher",
+      "pflicht": false,
+      "voraussetzung_fuer": null
+    },
+    {
+      "type": "📄 SIM5 — Pièce de jeu (exercice S010)",
+      "pflicht": false,
+      "voraussetzung_fuer": "⚙ Voraussetzung für 100 SI"
+    }
+  ],
+  "types_total": 24,
+  "pflicht_total": 15,
+  "non_pflicht_total": 9,
+  "non_pflicht_sans_fonction": 8,
+  "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/temps8-pflicht/A-dokumenttypen.png",
+  "build_fin": "index-D4ndsxHK.js",
+  "bundle_stable": true,
+  "verdict_passe": "passe VALIDE"
+}

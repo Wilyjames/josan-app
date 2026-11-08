@@ -79,7 +79,7 @@ describe("format · Unterkunft ▸ Übersicht — (a) les décimales parlent all
 
   it("les montants restent en euro allemand, à côté des pourcentages", () => {
     const html = schirm();
-    expect(html, "2300 + 800").toMatch(/3100,00 €/);
+    expect(html, "2300 + 800").toMatch(/3\.100,00 €/);
     expect(html, "un montant à point décimal").not.toMatch(/\d\.\d{2}\s*€/);
   });
 });
@@ -96,7 +96,7 @@ describe("format · Unterkunft ▸ Übersicht — (b) un chiffre-clé = SA ligne
     expect(html, "la sous-ligne n'est pas un élément distinct")
       .toMatch(/<div class="fns kpi-sub">3,6 % genutzt/);
     expect(html, "le loyer du mois et son « pro Mitarbeiter und Nacht » soudés")
-      .toMatch(/<div class="kv"[^>]*>3100,00 €<\/div><div class="fns kpi-sub">/);
+      .toMatch(/<div class="kv"[^>]*>3\.100,00 €<\/div><div class="fns kpi-sub">/);
   });
 
   it("aucun grand chiffre ne porte sa phrase avec lui (le collage de la capture)", () => {
@@ -116,10 +116,10 @@ describe("format · Unterkunft ▸ Übersicht — (b) un chiffre-clé = SA ligne
 
   it("un montant trop long prend `.kv.long` — `.kv` ne se coupe pas, il déborderait", () => {
     const html = schirm({ vertraege: [vertrag("v1", "fmt-h1", 1234567.89)] });
-    expect(html, "1234567,89 € tiendrait sous le bord de la tuile")
-      .toMatch(/<div class="kv long"[^>]*>1234567,89 €<\/div>/);
+    expect(html, "1.234.567,89 € tiendrait sous le bord de la tuile")
+      .toMatch(/<div class="kv long"[^>]*>1\.234\.567,89 €<\/div>/);
     expect(schirm(), "un montant court garde la grande taille")
-      .toMatch(/<div class="kv"[^>]*>3100,00 €<\/div>/);
+      .toMatch(/<div class="kv"[^>]*>3\.100,00 €<\/div>/);
   });
 });
 
@@ -134,7 +134,7 @@ describe("format · Unterkunft ▸ Übersicht — (c) les familles de la maison"
   });
 
   it("le jeton d'économie du titre reste dans le `.sec-h`, jamais dans la liste", () => {
-    expect(schirm()).toMatch(/<span class="sec-t"[^>]*>OPTIMIERUNG \(3\)<\/span><span class="grow"><\/span><span class="wchip green">bis zu 2300,00 €\/Monat<\/span>/);
+    expect(schirm()).toMatch(/<span class="sec-t"[^>]*>OPTIMIERUNG \(3\)<\/span><span class="grow"><\/span><span class="wchip green">bis zu 2\.300,00 €\/Monat<\/span>/);
   });
 
   it("le texte d'aide de la section est un `.hint`", () => {
@@ -163,18 +163,19 @@ describe("format · Unterkunft ▸ Übersicht — (d) ni px ni couleur dans le J
 });
 
 describe("format · Unterkunft ▸ Übersicht — (e) une ligne d'alerte, trois colonnes", () => {
+  // 04.11.2026 · AUD-D12-005 : le mois de l'échéance s'affiche MM.JJJJ (PROMPT §5.3).
   it("chip en colonne fixe · nom en gras · détail qui replie · valeur à droite", () => {
     const html = schirm();
     expect(html, "la ligne d'échéance n'a pas ses trois colonnes").toMatch(
-      /<span class="w150"><span class="wchip red">Überfällig<\/span><\/span><span class="grow"><b>FORMAT-HAUS-EINS<\/b> <span class="fns">2026-08<\/span><\/span><span class="mono b">2300,00 € offen<\/span>/);
+      /<span class="w150"><span class="wchip red">Überfällig<\/span><\/span><span class="grow"><b>FORMAT-HAUS-EINS<\/b> <span class="fns">08.2026<\/span><\/span><span class="mono b">2.300,00 € offen<\/span>/);
   });
 
   it("l'économie quitte la phrase et devient la valeur de droite, en tabular", () => {
     const html = schirm();
-    expect(html, "« (spart 2300,00 €/Monat) » est resté dans le détail")
+    expect(html, "« (spart 2.300,00 €/Monat) » est resté dans le détail")
       .not.toMatch(/\(spart /);
     expect(html, "la proposition de regroupement n'a pas sa valeur à droite")
-      .toMatch(/<span class="fns">1\/14 · FORMAT-HAUS-ZWEI: 0\/14 — 1 Mitarbeiter passen in FORMAT-HAUS-ZWEI<\/span><\/span><span class="mono b">2300,00 €\/Monat<\/span>/);
+      .toMatch(/<span class="fns">1\/14 · FORMAT-HAUS-ZWEI: 0\/14 — 1 Mitarbeiter passen in FORMAT-HAUS-ZWEI<\/span><\/span><span class="mono b">2\.300,00 €\/Monat<\/span>/);
   });
 
   it("le nom ne se lit pas deux fois : il a sa colonne, il quitte le détail", () => {
@@ -208,3 +209,8 @@ describe("format · Unterkunft ▸ Übersicht — (e) une ligne d'alerte, trois 
       .toMatch(/\{\.\.\.drowProps\(/);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

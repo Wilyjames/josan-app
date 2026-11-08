@@ -159,7 +159,8 @@ const LIB = readFileSync(new URL("../lib/profil-laden.js", import.meta.url), "ut
 // 03.09.2026 — le portail d'entrée : c'est LUI qui relit les droits, et sa
 // relecture est le seul chemin par lequel un retrait pourrait devenir vivant.
 const GATE = readFileSync(new URL("../AuthGate.jsx", import.meta.url), "utf8");
-const RT = readFileSync(new URL("../data/realtimeTabellen.js", import.meta.url), "utf8");
+// 29.10.2026 · EGRESS-TOUT : la carte a déménagé dans realtimeTabellenKarte.js (module pur) ; les deux fichiers sont lus.
+const RT = readFileSync(new URL("../data/realtimeTabellen.js", import.meta.url), "utf8") + readFileSync(new URL("../data/realtimeTabellenKarte.js", import.meta.url), "utf8");
 
 /** Le corps de `saveRollen`, du mot-clé jusqu'au `return(` du composant. */
 const SAVE_ROLLEN = (() => {
@@ -174,9 +175,13 @@ describe("R06 · garde-fou du banc — on lit bien le vrai panneau des rôles", 
     expect(SAVE_ROLLEN).toContain('action:"setDroles"');
   });
   it("SAIN — le changement de rôle est tracé, avec l'avant et l'après", () => {
-    expect(SAVE_ROLLEN).toContain('aktion:"rollen_geaendert"');
-    expect(SAVE_ROLLEN).toContain("vorher:alt");
-    expect(SAVE_ROLLEN).toContain("nachher:rollenSel.join");
+    // 04.11.2026 · AUD-D01-G1-009 : la trace est écrite par le SERVEUR
+    // (admin-accounts → verlauf_anhaengen) ; la trace client doublait la sienne.
+    const SRV = readFileSync(new URL("../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
+    expect(SAVE_ROLLEN).not.toContain('logEreignis({domaene:"zugaenge"');
+    expect(SAVE_ROLLEN).toContain("AUD-D01-G1-009");
+    expect(SRV).toContain('setDroles: "rollen_geaendert"');
+    expect(SRV).toMatch(/await spur\("setDroles", userId,\s*Array\.isArray\(vorZiel\.droles\)[^\n]*vorZiel\.drole, uniq/);
   });
   it("SAIN — on ne se retire pas à soi-même l'accès administrateur", () => {
     expect(SAVE_ROLLEN).toContain('mine(rollenEdit)&&!rollenSel.some(r=>r==="master"||r==="chefin")');
@@ -315,10 +320,15 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // monte parce qu'un droit lui a été DONNÉ — celui de dire qu'elle a vu
     // quelque chose qui ne va pas. Les deux autres sont absents de cette liste,
     // et leur absence est la preuve que le cloisonnement tient.
+    // 27.10.2026 R3.3 Inhaber-Entscheid : + « lohnkosten_ablage » — le droit de DÉPOSER l agregat des
+    // coûts salariaux par chantier (state:lohnkosten) lui est DONNÉ ; un domaine neuf, rien d autre ne bouge.
+    // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei
+    // Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen. La Lohnbuchhaltung tenait DÉJÀ ses
+    // dossiers (dossierRepository, jugé « est-ce un profil ») : un droit déjà exercé entre dans le tableau.
     expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
-      "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
+      "lohnkosten_ablage", "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
       "antraege", "abwesenheit", "nachrichten", "koordination", "akte", "dokument-senden",
-      "nichtkonformitaet_melden", "meldungen", "lesequittung"]);
+      "nichtkonformitaet_melden", "dossier", "urlaubkonto", "meldungen", "lesequittung"]);   // + urlaubkonto : QCM B7 b (Inhaber 30.10.2026, « la paie … peut lire et écrire » les congés) — un domaine neuf DONNÉ, rien d autre ne bouge
     for (const eng of ["nichtkonformitaet", "nichtkonformitaet_abschluss"]) {
       expect(schreibt, `la Lohnbuchhaltung ne doit pas pouvoir « ${eng} »`).not.toContain(eng);
     }
@@ -354,7 +364,8 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     expect(APP).toContain("const allow=sitzung.menu;");
     expect(APP).toContain("const view=sitzung.ansicht;");
     // (1) le menu latéral traverse enfin `go()`.
-    expect(APP).toContain("onClick={()=>{if(go(id))setMenuOpen(false);}}");
+    // AUDIT-2 G1 (07.11, jeton A ld37) : la tête comptée ouvre l'écran qui porte le compte (zentraleZiel) ; toujours par go(), le menu se ferme seulement si go() a ouvert.
+    expect(APP).toContain("onClick={()=>{if(go(zk?zentraleZiel(zk.glieder,zaehler,id):id))setMenuOpen(false);}}");
     expect(APP).not.toContain("onClick={()=>{setView(id);setMenuOpen(false);}}");
     // (3) l'état ne porte plus que le CHOIX de l'onglet.
     expect(APP).toContain("const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));");
@@ -473,21 +484,21 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
     //     plus au moment de le comparer.
     expect(SAVE_ROLLEN).toContain("const entzogen=altListe.filter(d=>!rollenSel.includes(d));");
     expect(SAVE_ROLLEN).toContain("const altListe=droleListe(rollenEdit);");
-    // …et `alt`, la capture que le banc n°169 ⑥ épingle, n'a pas bougé d'un
-    // mot : ce banc-là découpe le handler au DERNIER `const ` avant l'appel
-    // admin, donc la ligne neuve se range AVANT elle, jamais entre elle et
-    // `callAdmin`. Deux gardes qui se croisent sans se gêner, et on le mesure.
-    expect(SAVE_ROLLEN).toContain('const ziel=rollenEdit, alt=droleListe(rollenEdit).join(", ");');
+    // …et `ziel`, la ligne que le banc n°169 ⑥ épingle : ce banc-là découpe
+    // le handler au DERNIER `const ` avant l'appel admin, donc la ligne neuve
+    // se range AVANT elle. (04.11.2026 · AUD-D01-G1-009 : `alt` est parti avec
+    // la trace client ; l'avant/après est tracé par le serveur.)
+    expect(SAVE_ROLLEN).toContain("const ziel=rollenEdit;");
     expect(SAVE_ROLLEN.indexOf("const altListe=droleListe(rollenEdit);"))
-      .toBeLessThan(SAVE_ROLLEN.indexOf("const ziel=rollenEdit, alt="));
+      .toBeLessThan(SAVE_ROLLEN.indexOf("const ziel=rollenEdit;"));
     expect(SAVE_ROLLEN.indexOf("const altListe=droleListe(rollenEdit);"))
       .toBeLessThan(SAVE_ROLLEN.indexOf('callAdmin({action:"setDroles"'));
     // (4) le domaine d'écriture n'est nommé que s'il est VRAIMENT perdu — un
     //     profil restant peut encore l'ouvrir.
     expect(SAVE_ROLLEN).toContain("darfSchreiben(b,d,srMatrix)&&!rollenSel.some(r=>darfSchreiben(b,r,srMatrix))");
-    // (5) après l'écriture ET après la trace n158 : une cloche perdue se
-    //     rattrape, un enregistrement annulé par une cloche, non.
-    expect(SAVE_ROLLEN.indexOf('aktion:"rollen_geaendert"'))
+    // (5) après l'écriture (dont la trace serveur fait partie, AUD-D01-G1-009) :
+    //     une cloche perdue se rattrape, un enregistrement annulé par une cloche, non.
+    expect(SAVE_ROLLEN.indexOf('callAdmin({action:"setDroles"'))
       .toBeLessThan(SAVE_ROLLEN.indexOf("rechtEntzogenNotif({"));
     expect(SAVE_ROLLEN).toContain('.catch(e=>console.warn("[rollen] notification",e))');
   });

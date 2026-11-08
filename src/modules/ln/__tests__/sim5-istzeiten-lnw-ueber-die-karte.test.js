@@ -38,7 +38,7 @@ const K = eKey(TAG, 0, 0, 0);
 const SID = emptyBlock().days[0].sid;
 
 const KUNDE = normKunde({
-  name: "Muster Bahn Nord GmbH", lnwTyp: LNW_FWD,
+  name: "Muster Bahn Nord GmbH", lnwTyp: LNW_FWD, lnwMitIstzeiten: true, /* 26.10.2026 — le LN suit le Wochenplan ; ce banc mesure la liaison à l'Ist, qui ne vit plus que sous le réglage du Kunde `lnwMitIstzeiten`. */
   vorlageVersion: "FB B1-02-01 (erfunden)", ausfallRegel: AUSFALL_NACH_STATUS,
 });
 const KOPF = { auftraggeber: "Muster Bahn Nord GmbH",

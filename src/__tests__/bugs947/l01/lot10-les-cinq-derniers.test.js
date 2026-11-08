@@ -25,7 +25,7 @@ describe("S027-2 — copier une semaine ne peut plus la copier deux fois", () =>
 
   it("et la garde precede TOUS les effets, pas seulement le premier", () => {
     const iGarde = corps.indexOf("if(kopierRef.current===tag)return nd;");
-    for (const effet of ["persistAll(nd)", "logEreignis({domaene:\"plan\",aktion:\"woche_kopiert\"",
+    for (const effet of ["persistAll(nd,", "logEreignis({domaene:\"plan\",aktion:\"woche_kopiert\"",
       "setWi(weeks.findIndex", "toast(\"Woche kopiert → \""]) {
       expect(corps.indexOf(effet), effet).toBeGreaterThan(iGarde);
     }
@@ -64,17 +64,29 @@ describe("S027-2 — copier une semaine ne peut plus la copier deux fois", () =>
 
 describe("S027-8 — les regles d'heure du menu ne restent plus figees", () => {
   it("le memo qui lit l'instant a une dependance qui avance toute seule", () => {
-    const i = APP.indexOf("const menueWelt=useMemo(()=>weltFuerKoordination({");
+    // PERF 03.11 : le memo appelle le bâtisseur `menueWeltBau`, que le tic
+    // rejoue avec l'heure neuve ; sans heure donnée, il lit l'instant.
+    const i = APP.indexOf("const menueWeltBau=(jetztIso)=>weltFuerKoordination({");
     expect(i).toBeGreaterThan(0);
-    expect(koerperAb(APP, i)).toContain("jetzt:new Date().toISOString(),");
+    expect(koerperAb(APP, i)).toContain("jetzt:jetztIso||new Date().toISOString(),");
+    expect(APP).toContain("const menueWelt=useMemo(()=>menueWeltBau(),[week,");
     const deps = APP.slice(APP.indexOf("koSchale.gelesen,koSchale.entscheidungen", i));
     expect(deps.slice(0, 80)).toContain("minuteTick");
   });
 
-  it("et le battement est bien une minute, nettoye au demontage", () => {
-    const l = ligneAvec(/^.*const\[minuteTick,setMinuteTick\]=useState\(0\);.*$/m);
-    expect(l).toContain("setInterval(()=>setMinuteTick(x=>x+1),60000)");
-    expect(l).toContain("return()=>clearInterval(t);");
+  it("et le battement est bien une minute, nettoye au demontage", async () => {
+    // PERF 03.11 : l'horloge vit dans `useMinutenTakt` ; elle n'avance que si
+    // l'heure neuve change la file du menu (une question qui tombe vaut oui).
+    const l = ligneAvec(/^.*const minuteTick=useMinutenTakt\(.*$/m);
+    expect(l).toContain("menueTaktFrage.current?menueTaktFrage.current():true");
+    const HOOK = fs.readFileSync(new URL("../../../hooks/useMinutenTakt.js", import.meta.url), "utf8");
+    expect(HOOK).toContain("intervall = 60000");
+    expect(HOOK).toContain("return () => clearInterval(t);");
+    const { minutenTaktPruefen } = await import("../../../hooks/useMinutenTakt.js");
+    expect(minutenTaktPruefen(() => true)).toBe(true);
+    expect(minutenTaktPruefen(() => false)).toBe(false);
+    expect(minutenTaktPruefen(() => { throw new Error("x"); })).toBe(true);
+    expect(minutenTaktPruefen(null)).toBe(true);
   });
 });
 
@@ -119,7 +131,7 @@ describe("S030-1 — le Saldo ne compte plus des factures hors de la semaine", (
 describe("S030-5 — le tableau par Mitarbeiter montre le NOM, pas la clef", () => {
   it("l'agregat retient un nom d'affichage", () => {
     const l = ligneAvec(/^.*const A=perMA\[nK\]=perMA\[nK\].*$/m);
-    expect(l).toContain("{count:0,net:0,eur:0,name:\"\"}");
+    expect(l).toContain("{count:0,net:0,name:\"\"}");   // 27.10.2026 (liste des modules n°5, Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant
     expect(l).toContain("if(!A.name&&clean(e.name))A.name=e.name;");
   });
 
@@ -136,24 +148,24 @@ describe("S030-5 — le tableau par Mitarbeiter montre le NOM, pas la clef", () 
   });
 
   it("l'avertissement ne ment plus sur ce que le chiffre contient", () => {
-    const l = ligneAvec(/^.*Verdienst = Netto-Stunden.*$/m);
+    const l = ligneAvec(/^.*Verdienst und Lohnsumme berechnet nur der Lohn.*$/m);   // 27.10.2026 (liste des modules n°5, Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant — la note dit où est l'argent
     // La valeur vient de `lohnVoll(...).total`, qui INCLUT les Zuschlaege.
-    expect(APP).toContain("const v=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).total;");
-    expect(l).toContain("+ Zuschläge");
-    expect(l).toContain("ohne Abzüge");
+    expect(APP).not.toContain("const v=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).total;");
+    expect(l).toContain("Stunden aus dem Plan");
+    expect(l).toContain("Lohn (automatisch)");
     expect(l).not.toContain("ohne Zuschläge/Abzüge");
   });
 });
 
 describe("S030-8 — « Vormonat » designe enfin le mois precedent", () => {
   it("les deux lectures passent par la clef du mois civil precedent", () => {
-    expect(APP.split("proMonat[vorMonatSchluessel(selM)]").length - 1).toBe(2);
+    expect(APP.split("proMonat[vorMonatSchluessel(selM)]").length - 1).toBe(1); expect(APP).toContain("anker:vorMonatSchluessel(selM)+\"-15\"");   // n°6 (27.10.2026) : la marge du radar lit le mois civil précédent dans la Statistik
     expect(APP).not.toContain("proMonat[mks[i-1]]");
   });
 
   it("un mois sans donnees n'est pas un mois a zero : on ne compare pas", () => {
     expect(APP).toContain("prev=proMonat[vorMonatSchluessel(selM)]||null;");
-    expect(APP).toContain("const m0=prev&&prev.ein>0?");
+    expect(APP).toContain("const m0=SV&&SV.marge!=null?");   // n°6 : sans Erlös, la Statistik rend marge null — pas de comparaison
     expect(APP).toContain("if(prev&&mode!==\"woche\")");
   });
 

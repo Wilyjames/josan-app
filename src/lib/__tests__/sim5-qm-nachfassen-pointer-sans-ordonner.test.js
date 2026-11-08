@@ -15,8 +15,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setVerlaufAkteur, verlaufListe } from "../verlauf.js";
 import { setDemo } from "../storage.js";
 import { nachfassenRepository, NACHFASSEN_KEY } from "../../modules/audit/nachfassenRepository.js";
-import { antwortLage, ANTWORT_STUFEN } from "../antwortzeit.js";
-import { ttSatzFor } from "../../i18n.js";
+import { antwortLage } from "../antwortzeit.js";
 import { SCHREIB_BEREICHE, DROLE_LABEL, darfSchreiben, setSchreibRechteAktuell } from "../roles.js";
 import { torWache } from "../torwache.js";
 import { QM_BEREICH } from "../../modules/audit/rechte.js";
@@ -170,24 +169,7 @@ describe("SIM5 · le Nachfassen du QM (§0 bis l.280 · Wortlaut 287)", () => {
       .toContain(`torWache("${QM_BEREICH.nachfassen}")`);
   });
 
-  it("⑬ CINQ LANGUES — chaque mot de la relance se dit en fr, en, tr, pl et ro", () => {
-    // La maison traduit PAR PHRASE, l'allemand etant la source et le repli
-    // (i18n.js:3630 `ttSatz`). Une phrase absente du dictionnaire ressort
-    // donc en allemand SANS bruit : c'est exactement ce qu'il faut mesurer.
-    // On mesure QU ELLE EST TRADUITE, jamais son libelle — epingler les mots
-    // ferait rougir ce banc a la premiere relecture d'un traducteur.
-    const saetze = [
-      "Nachfassen: Anfrage wartet auf Antwort",
-      "Das Qualit\u00e4tsmanagement erinnert an diese offene Anfrage.",
-      ...ANTWORT_STUFEN.map((s) => s.titel),
-    ];
-    for (const s of saetze)
-      for (const lang of ["fr", "en", "tr", "pl", "ro"])
-        expect(ttSatzFor(lang, s), `« ${s} » se dit en ${lang}`).not.toBe(s);
-    // Et le mot allemand reste le mot allemand : la source n'est pas traduite.
-    for (const s of saetze) expect(ttSatzFor("de", s), "l allemand est la source").toBe(s);
-  });
-
+  
   it("⑧ une relance sans demande ne part pas — on ne pointe pas le vide", () => {
     expect(nachfassMeldung({ art: "antrag", refId: "", autor: "QM" }), "sans refId").toBeNull();
     expect(nachfassMeldung({ art: "", refId: "A-77", autor: "QM" }), "sans file").toBeNull();

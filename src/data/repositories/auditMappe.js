@@ -122,7 +122,7 @@ export function mappeNormalisieren(m) {
  *  art }` ou un refus. La TRACE se pose dans chaque porte, avec son code
  *  écrit en clair (`spure({ aktion: "auditmappe_…" })`) : c'est ainsi que le
  *  balayage du Verlauf voit qu'un libellé de la table a son émetteur. */
-async function schreiben({ id, basis = null, von = null, jetzt = null, geste, auchZurueckgezogen = false }, aendern) {
+async function schreiben({ id, basis = null, von = null, jetzt = null, geste, auchZurueckgezogen = false, ruf = null }, aendern) {
   const alle = nurListe(await sGet(AUDIT_MAPPE_KEY, null));
   const i = alle.findIndex((m) => txt(m.id) === txt(id));
   if (i < 0) return amRefus("unbekannt");
@@ -133,10 +133,17 @@ async function schreiben({ id, basis = null, von = null, jetzt = null, geste, au
   const am = jetzt || new Date().toISOString();
   const r = aendern(alt, { person, rolle, am });
   if (!r || r.refus) return r;
+  // LE MÊME ÉTAT REPOSÉ N'EST PAS UNE VERSION : rien n'est écrit, l'acte se nomme.
+  if (r.unveraendert) return { art: r.art, mappe: alt, unveraendert: true };
   const version = alt.version + 1;
   const neu = {
     ...r.neu, version,
-    versionen: [...alt.versionen, { version, am, von: person, geste }],
+    // 24.10.2026 · GATE SWEEP ① — LA CLEF DE L'ENVOI VIT DANS LA VERSION
+    // QU'ELLE A POSÉE. C'est la seule trace qui survit à la montée de
+    // `version` : `basis` est périmée dès le premier appel, le contenu peut
+    // être reposé légitimement, mais la clef dit « cet envoi-ci est déjà
+    // atterri ». Un geste sans clef garde le comportement d'hier.
+    versionen: [...alt.versionen, { version, am, von: person, geste, ...(ruf ? { ruf } : {}) }],
   };
   const naechste = alle.slice();
   naechste[i] = neu;
@@ -157,7 +164,8 @@ async function schreiben({ id, basis = null, von = null, jetzt = null, geste, au
 }
 
 /** Ce que la porte rend à l'écran : l'acte et la Mappe, sans la trace. */
-const ergebnis = (r) => (r && r.refus ? r : { art: r.art, mappe: r.mappe });
+const ergebnis = (r) => (r && r.refus ? r
+  : { art: r.art, mappe: r.mappe, ...(r.unveraendert ? { unveraendert: true } : {}) });
 
 const _roh = {
   /** Toutes les Mappen, de la plus récente à la plus ancienne. */
@@ -194,7 +202,8 @@ const _roh = {
    *  demande ; le tirage se fait ICI, par `umfangWaehlen`, et son résultat
    *  est gardé avec sa graine. Sans graine, pas de tirage : le refus de la
    *  logique remonte tel quel. */
-  async umfangSetzen({ id, basis = null, baustellen = [], auswahl = {}, von = null, jetzt = null } = {}) {
+  async umfangSetzen({ id, basis = null, baustellen = [], auswahl = {}, von = null, jetzt = null,
+    clientRequestId = null } = {}) {
     const a = auswahl && typeof auswahl === "object" ? auswahl : {};
     const r = umfangWaehlen(baustellen, {
       zeitraum: a.zeitraum || null, kunde: a.kunde || "", aNummern: a.aNummern || null,
@@ -219,18 +228,40 @@ const _roh = {
     // `versionen` de plus à chaque appel (mesuré au banc : le rejeu change
     // `state:auditmappen[0].versionen`). Une Mappe qui porte déjà exactement
     // cette auswahl, cet umfang et ces chantiers se rend telle quelle.
+    //
+    // 24.10.2026 · GATE SWEEP ① (groupe « garde de rejeu absente ») — ET LA
+    // GARDE DE CONTENU CI-DESSUS NE TENAIT PAS LE DOUBLE CLIC. Elle ne
+    // s'arme que si `basis` est encore la version courante ; or l'écran
+    // envoie la version qu'il a LUE, et le PREMIER appel la périme. Mesuré au
+    // banc : le second départ du même clic ne reposait pas le périmètre — il
+    // se faisait REFUSER « veraltet ». Deux appels en vol n'égalaient donc
+    // pas un appel, et l'écran annonçait un échec pour un geste réussi.
+    // LA CLEF DE L'ENVOI PARLE AVANT `basis` (`clientRequestId`, l'idiome de
+    // la maison : `zeitbefundRepository.abrechnungNachtragen`, l.992-999 de
+    // `zeitbefund/repository.js`). Elle est frappée par l'ÉMETTEUR, elle
+    // survit à la montée de version parce qu'elle vit DANS la version
+    // qu'elle a posée, et elle rend la Mappe déjà écrite — sans refus, sans
+    // seconde version, sans seconde ligne au Verlauf. Elle ne transforme
+    // jamais un geste refusé en geste accepté : les deux refus de forme
+    // (`ohne_graine`, `ohne_baustellen`) ont parlé plus haut. Et deux envois
+    // DÉLIBÉRÉS restent deux actes : ils portent deux clefs.
+    const ruf = txt(clientRequestId) || null;
     {
       const alleM = nurListe(await sGet(AUDIT_MAPPE_KEY, null));
       const altM = alleM.find((m) => txt(m.id) === txt(id));
-      if (altM && (basis == null || Number(basis) === mappeNormalisieren(altM).version)) {
+      if (altM) {
         const an = mappeNormalisieren(altM);
-        if (JSON.stringify(an.auswahl) === JSON.stringify(neueAuswahl)
-          && JSON.stringify(an.baustellen) === JSON.stringify(gewaehlt)
-          && JSON.stringify(an.umfang) === JSON.stringify(r.umfang))
+        if (ruf && (an.versionen || []).some((v) => v && v.ruf === ruf))
           return { art: "umfang", mappe: an, unveraendert: true };
+        if (basis == null || Number(basis) === an.version) {
+          if (JSON.stringify(an.auswahl) === JSON.stringify(neueAuswahl)
+            && JSON.stringify(an.baustellen) === JSON.stringify(gewaehlt)
+            && JSON.stringify(an.umfang) === JSON.stringify(r.umfang))
+            return { art: "umfang", mappe: an, unveraendert: true };
+        }
       }
     }
-    const r1 = await schreiben({ id, basis, von, jetzt, geste: "umfang" }, (alt) => ({
+    const r1 = await schreiben({ id, basis, von, jetzt, geste: "umfang", ruf }, (alt) => ({
       neu: {
         ...alt,
         // une seule autorité sur la forme : celle que le no-op ci-dessus compare
@@ -259,6 +290,11 @@ const _roh = {
     const r1 = await schreiben({ id, basis, von, jetzt, geste: "befund" }, (alt, { person, am }) => {
       if (!alt.baustellen.some((b) => b.aNummer === an)) return amRefus("ausser_umfang");
       const jeBaustelle = { ...(alt.hand[an] || {}) };
+      const bisher = jeBaustelle[g] || null;
+      // Un constat identique (même état, même hinweis) ne fait pas de version.
+      const schon = s === MAILLON_STAND.UNGEMESSEN ? !bisher
+        : !!bisher && bisher.stand === s && (bisher.hinweis || null) === (txt(hinweis) || null);
+      if (schon) return { unveraendert: true, art: "befund" };
       const vorher = jeBaustelle[g] ? jeBaustelle[g].stand : MAILLON_STAND.UNGEMESSEN;
       if (s === MAILLON_STAND.UNGEMESSEN) delete jeBaustelle[g];
       else jeBaustelle[g] = { stand: s, hinweis: txt(hinweis) || null, von: person, am };
@@ -270,7 +306,7 @@ const _roh = {
         art: "befund",
       };
     });
-    if (r1 && !r1.refus) await spure({ aktion: "auditmappe_befund", ...r1.spur });
+    if (r1 && !r1.refus && !r1.unveraendert) await spure({ aktion: "auditmappe_befund", ...r1.spur });
     return ergebnis(r1);
   },
 
@@ -302,6 +338,9 @@ const _roh = {
         sicherungsplan: { erwartet: form(sp.erwartet) || null, vorhanden: form(sp.vorhanden) || null },
         posten: liste,
       };
+      // Une Gleissicherung identique à celle au dossier ne fait pas de version.
+      const schon = !!vorher && JSON.stringify(vorher) === JSON.stringify(neu);
+      if (schon) return { unveraendert: true, art: "gleis" };
       const kurz = (x) => (x
         ? `SiPla ${(x.sicherungsplan && x.sicherungsplan.vorhanden) || "?"}/${(x.sicherungsplan && x.sicherungsplan.erwartet) || "?"} · ${(x.posten || []).length}`
         : null);
@@ -313,7 +352,7 @@ const _roh = {
         art: "gleis",
       };
     });
-    if (r1 && !r1.refus) await spure({ aktion: "auditmappe_gleis", ...r1.spur });
+    if (r1 && !r1.refus && !r1.unveraendert) await spure({ aktion: "auditmappe_gleis", ...r1.spur });
     return ergebnis(r1);
   },
 

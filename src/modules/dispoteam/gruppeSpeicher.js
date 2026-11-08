@@ -1,0 +1,45 @@
+// ============================================================
+//  06.11.2026 · DISPO-TEAM — die Gruppe « Dispo » im Speicher des Tabs.
+//  Geladen beim Aufbau der Dispo-Schale (DispoTeamKopf), nach jedem eigenen
+//  Senden, bei einem Signal « gruppe » im Präsenzkanal (ein anderer hat
+//  geschrieben) und wenn der Tab wieder sichtbar wird. Nach jeder Lesung :
+//  EIN Vermerk « zugestellt » für alles Neue (die Haken der anderen).
+// ============================================================
+import { useSyncExternalStore } from "react";
+import { dispoGruppeRepository, gruppeZuzustellen } from "./gruppe.js";
+
+const LEER = Object.freeze({ nachrichten: Object.freeze([]), mitglieder: Object.freeze([]), stumm: false, bereit: false });
+let stand = LEER;
+const hoerer = new Set();
+let melder = null;     // der Kanal setzt ihn : « gruppe » an alle
+let laeuft = null, nochmal = false, kontext = null;
+const melden = () => { for (const f of [...hoerer]) { try { f(); } catch { /* nie den Speicher brechen */ } } };
+
+export const gruppeJetzt = () => stand;
+export const gruppeAbonnieren = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
+export const useDispoGruppe = () => useSyncExternalStore(gruppeAbonnieren, gruppeJetzt, gruppeJetzt);
+export function gruppeSetzen(r) { stand = r ? { ...r, bereit: true } : LEER; melden(); }
+export function gruppeLeeren() { stand = LEER; kontext = null; melden(); }
+export function gruppeMelderSetzen(f) { melder = typeof f === "function" ? f : null; }
+/** Nach meinem Senden : die anderen laden neu (best-effort). */
+export function gruppeAnkuendigen() { try { if (melder) Promise.resolve(melder()).catch(() => {}); } catch { /* best-effort */ } }
+
+/** Neu laden (zusammengelegt : läuft eine Lesung, folgt GENAU eine weitere). */
+export async function gruppeLaden(ich = kontext && kontext.ich, dispoProfiles = kontext && kontext.dispoProfiles) {
+  if (!ich || !ich.email) return null;
+  kontext = { ich, dispoProfiles };
+  if (laeuft) { nochmal = true; return laeuft; }
+  laeuft = (async () => {
+    try {
+      const r = await dispoGruppeRepository.lesen(ich, dispoProfiles);
+      gruppeSetzen(r);
+      const neu = r ? gruppeZuzustellen(r.nachrichten, ich) : [];
+      if (neu.length) { await dispoGruppeRepository.vermerken(ich, neu, false); gruppeAnkuendigen(); gruppeSetzen(await dispoGruppeRepository.lesen(ich, dispoProfiles)); }
+      return stand;
+    } finally {
+      laeuft = null;
+      if (nochmal) { nochmal = false; gruppeLaden(); }
+    }
+  })();
+  return laeuft;
+}

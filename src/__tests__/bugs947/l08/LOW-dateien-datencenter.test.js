@@ -259,7 +259,9 @@ describe("S102-x — ce que les ecrans du centre disent", () => {
   it("la corbeille ne change plus le Stand d'une piece retiree (S102-7)", () => {
     const i = DC_VIEW.indexOf('data-anker={"datencenter.stand." + d.id}');
     expect(i).toBeGreaterThan(0);
-    expect(bisMarke(DC_VIEW, i, "/>")).toContain("disabled={!!dz.papierkorb}");
+    // R3.3 : le Papierkorb désactive TOUJOURS ; s'y ajoute le droit « dateien »
+    // (un profil qui ne l'a pas ne pose aucun Stand).
+    expect(bisMarke(DC_VIEW, i, "/>")).toMatch(/disabled=\{!!dz\.papierkorb(?: \|\| !darfDateien)?\}/);
   });
 
   it("la boite de Pruefung lit la liste du DROIT, pas celle de la recherche (S102-8)", () => {

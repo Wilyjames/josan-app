@@ -196,7 +196,7 @@ export const probe = {
     });
 
     // ---- Acte 3 : Dokumente & Scheine — Unterlagenkasten de Daniel Frei, Archivierte Dokumente.
-    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(navD.ok, `Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
     let archiveOuverte = null, archiveTexte = null;
     if (navD.ok) {

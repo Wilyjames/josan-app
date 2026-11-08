@@ -58,11 +58,22 @@ export const KUNDENMODUS_KEY = "josan:kundenmodus";
  *  monde choisi à travers un rechargement ; chaque départ, voulu ou subi,
  *  l'efface. Pas du cache : vider le cache ne change pas de monde. */
 export const ANMELDE_WELT_KEY = "josan:anmelde-welt";
+/** 30.10.2026 · K3-FIX-W1M-RECHTE (Audit 20-K4) — la table des droits lue en
+ *  dernier, liée au COMPTE qui l'a lue. Une COPIE, comme le profil hors ligne :
+ *  le serveur garde l'original (`role_permissions`). Elle ne sert que hors
+ *  ligne ou quand la lecture échoue — sans elle, chaque porte reprenait le
+ *  standard du code, c'est-à-dire des menus que le propriétaire a retirés. */
+export const RECHTE_STAND_KEY = "josan:rechte-stand";
 /** 07.10.2026 · Wortlaut 374 (concept §7.4) — la densité du Wochenplan en
  *  lignes (Übersicht, Normal, Detail), choisie sur CET appareil : un écran de
  *  bureau et un téléphone n'ont pas la même. Une préférence d'affichage, pas
  *  du cache, et rien qu'un autre appareil doive voir. */
 export const WOCHENPLAN_DICHTE_KEY = "josan:wochenplan:dichte";
+/** 31.10.2026 · r363.6 (Wochenplan am Telefon) — die Ansicht am Telefon :
+ *  « tag » (ein Tag im Fokus, die Schichten untereinander) oder « woche »
+ *  (die sieben Tage nebeneinander, wie vorher). Eine Anzeige-Vorliebe dieses
+ *  Geräts wie die Dichte, kein Cache. */
+export const WOCHENPLAN_ANSICHT_KEY = "josan:wochenplan:ansicht";
 /** 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU. Trois
  *  clés de nature différente, et c'est pourquoi elles ne sont PAS du cache :
  *    · la Mappe du jour est une COPIE de lecture, mais datée et liée à un

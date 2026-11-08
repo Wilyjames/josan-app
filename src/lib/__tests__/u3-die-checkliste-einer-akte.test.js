@@ -336,7 +336,8 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
     expect(e.tabellen.b4.every((z) => z.ist === null), "la section qui s'applique : à compléter").toBe(true);
     expect(e.tabellen.a4.every((z) => z.ist === ENTFAELLT), "celle qui tombe : entfällt").toBe(true);
     const ist = e.zuErgaenzen.find((z) => z.feld === "ist");
-    expect(ist.grund).toContain("Update 12");
+    expect(ist.grund).toContain("bestätigten Verbrauch");
+    expect(ist.grund, "pas de jargon interne (Audit 14-M4)").not.toContain("Update 12");
     expect(ist.grund, "une sortie de stock n'est pas une consommation").toContain("Lagerausgabe");
   });
 
@@ -459,13 +460,19 @@ describe("U3 · le rapprochement se montre, il ne se tranche pas", () => {
     expect(r.akte, "un rapprochement ambigu ne choisit pas").toBeNull();
   });
 
-  it("« jamais consulté » et « consulté, rien trouvé » ne se confondent pas", () => {
+  // R35 · 27.10.2026 — INHABER-ENTSCHEID : « la checklist, c'est par Baustelle ». L'état
+  // « ohne_projekt » a disparu ; un projet n'est qu'une information en plus (checkliste.js ⑧).
+  it("R35 : sans projet, le rapprochement reste OK ; un projet trouvé s'ajoute, jamais exigé", () => {
     const k = akteKonsolidieren(normAktenRegister(null), { gruppe: grappe(), jahr: "2026" });
-    expect(checklisteAbgleich(k.register, grappe(), null).projektBekannt,
+    expect(checklisteAbgleich(k.register, grappe(), null).projekt,
       "null : la liste des projets n'a pas été donnée").toBeNull();
-    expect(checklisteAbgleich(k.register, grappe(), []).stand,
-      "[] : elle l'a été, et le projet n'y est pas").toBe(ABGLEICH.OHNE_PROJEKT);
-    expect(checklisteAbgleich(k.register, grappe(), [{ pnr: "", anrs: [ANR] }]).stand).toBe(ABGLEICH.OK);
+    const leer = checklisteAbgleich(k.register, grappe(), []);
+    expect(leer.stand, "[] : aucun projet, et la Baustelle a son Akte").toBe(ABGLEICH.OK);
+    expect(leer.projekt).toBeNull();
+    const mit = checklisteAbgleich(k.register, grappe(), [{ pnr: "", titel: "P-Projekt", anrs: [ANR] }]);
+    expect(mit.stand).toBe(ABGLEICH.OK);
+    expect(mit.projekt && mit.projekt.titel).toBe("P-Projekt");
+    expect(Object.values(ABGLEICH)).not.toContain("ohne_projekt");
   });
 });
 

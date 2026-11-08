@@ -44,6 +44,31 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 const EVENTLOG_KEY = "state:eventlog";
 const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
 const TAG_PRAEFIX = "state:eventlog_archiv_tag_";
+// ============================================================
+//  25.10.2026 · SIM5 FILE-CLIENTE — LA TRANCHE PORTE AUSSI SON HEURE.
+//
+//  Mesuré au staging (temps 5 bis, sim5-kw45-deblocage@d0e6fd054) : la
+//  tranche du 25.10 pesait ~2,9 Mo et repartait ENTIERE a chaque debordement
+//  (129,2 Mo sur les 133,0 Mo emis pour un seul geste). L'hypothese de la
+//  clause 480 — « 590 par jour, un jour est donc une borne » — a ete
+//  depassee d'un facteur vingt. La tranche porte desormais l'HEURE UTC de
+//  l'entree en plus de son jour (`archivScheibeKey`, lib/verlauf.js).
+//
+//  CE QUE CE BANC GARDE EST INTACT, et c'est pour cela qu'il ne change que
+//  de LECTURE : l'entree va dans la tranche de son PROPRE horodatage, jamais
+//  dans celle de l'instant d'archivage, et rien d'un autre jour n'y tombe.
+//  On lit donc la FAMILLE par prefixe au lieu d'une clef nommee — ce qui est
+//  plus severe, pas moins : une entree rangee dans une mauvaise tranche se
+//  verrait toujours, et le jour reste verifie entree par entree.
+// ============================================================
+/** Toutes les entrees des tranches d'archive dont la clef commence par
+ *  `praefix` — la clef nue comme ses tranches horaires. */
+const trancheFamille = (praefix) => [...daten.keys()]
+  .filter((k) => k.startsWith(praefix))
+  .sort()
+  .flatMap((k) => JSON.parse(daten.get(k).value));
+/** Les clefs de ces tranches, pour dire laquelle a ete ecrite. */
+const trancheKeys = (praefix) => [...daten.keys()].filter((k) => k.startsWith(praefix)).sort();
 const STAND_KEY = "state:eventlog_archiv_stand";
 
 // La semence copie l'etat REEL de la production au 08.10 : la fenetre vive
@@ -210,10 +235,15 @@ describe("clause 480 — les octets ecrits par cent actes", () => {
     await logEreignis({ aktion: "probe", akteur: "Banc", domaene: "system" });
     // n°484 : par paquets de cinquante, et c'est toujours le `ts` de l'entree
     // qui nomme sa tranche — ce que ce cas garde.
-    const tranche = lire(TAG_PRAEFIX + "2026-11-26");
+    const tranche = trancheFamille(TAG_PRAEFIX + "2026-11-26");
     expect(tranche.length, "la tranche du jour de l'entree").toBeGreaterThan(0);
     expect(tranche.every((e) => String(e.ts).startsWith("2026-11-26")),
       "et rien d'un autre jour n'y est tombe").toBe(true);
+    // FILE-CLIENTE (25.10) : et la tranche porte l'HEURE de l'entree. Les
+    // entrees de la semence sont datees de 08 h ; c'est donc la tranche de
+    // 08 h qui les recoit, et la clef nue du jour n'est pas touchee.
+    expect(trancheKeys(TAG_PRAEFIX + "2026-11-26"))
+      .toEqual([TAG_PRAEFIX + "2026-11-26__08"]);
   });
 });
 
@@ -270,7 +300,7 @@ describe("clause 480 — le seuil d'alerte survit au changement de forme", () =>
     serveur(EVENTLOG_ARCHIV_KEY, []);
     serveur(STAND_KEY, { anzahl: 4000 });   // la ligne d'avant le seuil
     await logEreignis({ aktion: "probe", akteur: "Banc", domaene: "system" });
-    const tranche = lire(TAG_PRAEFIX + "2026-10-07");
+    const tranche = trancheFamille(TAG_PRAEFIX + "2026-10-07");
     const marke = tranche.filter((e) => e.aktion === "verlauf_archiv_grenze_ueberschritten");
     expect(marke, "le journal se dit a lui-meme qu'il a franchi le seuil").toHaveLength(1);
     expect(marke[0].details.grenze).toBe(4000);

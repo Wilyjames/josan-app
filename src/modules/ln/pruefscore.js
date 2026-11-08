@@ -84,7 +84,7 @@ export function lnPruefscore(ln, ist = {}) {
   const istP = new Set((I.personen || []).map(norm).filter(Boolean));
   const fehlen = [...istP].filter((p) => !lnP.has(p));
   const zuviel = [...lnP].filter((p) => !istP.has(p));
-  pruef(istP.size > 0, !fehlen.length && !zuviel.length, "team",
+  pruef(istP.size > 0 && lnP.size > 0, !fehlen.length && !zuviel.length, "team",   // R35 L4 : un LN dont l'équipe n'est pas lue ne « manque » personne
     [fehlen.length ? `${fehlen.length} im Einsatz, nicht im LN` : "",
       zuviel.length ? `${zuviel.length} im LN, nicht im Einsatz` : ""].filter(Boolean).join(" · "),
     true);
@@ -206,4 +206,42 @@ export function mehrerloesPotenzial(schichten = [], lns = [], { stundensatz = 0 
       text: `${g.baustelle}: ${gruende.join(" · ")}`
         + (stundensatz > 0 ? ` — ca. ${euro(R2(stunden * stundensatz))} nicht fakturiert` : "") };
   }).sort((a, b) => (b.betrag || b.stunden) - (a.betrag || a.stunden));
+}
+
+// ============================================================
+//  R3.3 — WAS DAS PANEL IN DAS MEHRERLÖSPOTENZIAL GIBT.
+//  Gemessen am Schirm « WOMIT ANFANGEN » :
+//   · `lnManagementListe` trägt KEIN Feld `stunden` — jedes Potenzial las
+//     « 0 h » ; die Stunden kommen jetzt aus der Planzeit (`uhrzeit`) ;
+//   · `|| e.zaehlt` ließ jede GEPLANTE, noch nicht gearbeitete Schicht als
+//     erbracht zählen ; erbracht ist nur « Erfolgreich » ;
+//   · nur ein « akzeptiertes » LN deckte : ein eingereichtes, gerade geprüftes
+//     LN erschien als verlorener Erlös. Es deckt jetzt, mit seinem Zeitraum.
+// ============================================================
+export function stundenAusUhrzeit(uhrzeit) {
+  const m = String(uhrzeit || "").match(/(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/);
+  if (!m) return 0;
+  const a = (+m[1]) * 60 + (+m[2]);
+  let b = (+m[3]) * 60 + (+m[4]);
+  if (b <= a) b += 24 * 60;
+  return Math.round(((b - a) / 60) * 100) / 100;
+}
+
+const LN_DECKT = ["eingereicht", "akzeptiert", "unterschrieben"];
+
+export function potenzialEingaben(alleWochen = [], isoTag = (d) => d) {
+  const liste = Array.isArray(alleWochen) ? alleWochen : [];
+  const schichten = liste
+    .filter((e) => e && clean(e.statusLabel) === "Erfolgreich")
+    .map((e) => ({ baustelle: e.title, status: "Erfolgreich",
+      datum: e.dd ? isoTag(new Date(e.dd)) : "",
+      stunden: +e.stunden || stundenAusUhrzeit(e.uhrzeit) }));
+  const lns = liste.filter((e) => e && LN_DECKT.includes(e.lnStatus))
+    .map((e) => {
+      const zr = e.rec && e.rec.zeitraum;
+      const tag = e.dd ? isoTag(new Date(e.dd)) : "";
+      return { baustelle: e.title,
+        zeitraumVon: (zr && zr.von) || tag, zeitraumBis: (zr && zr.bis) || tag };
+    });
+  return { schichten, lns };
 }

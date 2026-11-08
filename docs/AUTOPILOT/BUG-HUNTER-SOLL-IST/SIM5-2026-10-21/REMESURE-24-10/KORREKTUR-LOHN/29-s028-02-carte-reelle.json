@@ -1,0 +1,559 @@
+{
+ "schema": "sim5-korrektur-lohn-s028-02-carte-reelle-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto_ouvert": "p-rolle-einsatzleiter",
+ "konto_habituel": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T09:00:36.823Z",
+ "ma_correction_de_selecteur": "ma passe précédente a rendu « 0 carte d'exercice » : c'était mon sélecteur de titre, pas le terrain. Le nom de la Baustelle vit dans `b.wm-zl-name` (App.jsx:6814). Septième relevé de gabarit de la campagne",
+ "fonctions_de_mes_sujets": {
+  "Alice Muster": "150 SA",
+  "Benoit Muster": "100 SI",
+  "Cem Muster": "150 SA",
+  "Daria Muster": "100 SI",
+  "Elena Beispiel": "150 SA"
+ },
+ "mes_sujets": [
+  "Alice Muster",
+  "Benoit Muster",
+  "Cem Muster",
+  "Daria Muster",
+  "Elena Beispiel"
+ ],
+ "build_servi": "index-CYE75cJk.js",
+ "carte_du_terrain": {
+  "nb_lignes_de_plan": 39,
+  "nb_lignes_d_exercice": 33,
+  "lignes_d_exercice": [
+   {
+    "li": 0,
+    "baustelle": "Musterstadt A - déroulement nominal",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": false,
+      "postes": [
+       {
+        "fonction": "SI",
+        "occupant": "offen",
+        "libre": true
+       },
+       {
+        "fonction": "SA",
+        "occupant": "offen",
+        "libre": true
+       }
+      ],
+      "confirmations": "0/0",
+      "lacunes": "7"
+     }
+    ]
+   },
+   {
+    "li": 1,
+    "baustelle": "Musterstadt A - déroulement nominal",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": false,
+      "postes": [
+       {
+        "fonction": "SA",
+        "occupant": "offen",
+        "libre": true
+       },
+       {
+        "fonction": "SI",
+        "occupant": "offen",
+        "libre": true
+       }
+      ],
+      "confirmations": "0/0",
+      "lacunes": "8"
+     }
+    ]
+   },
+   {
+    "li": 2,
+    "baustelle": "Musterstadt A - déroulement nominal",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 3,
+    "baustelle": "Musterstadt A - déroulement nominal",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 4,
+    "baustelle": "Musterstadt A - déroulement nominal",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 5,
+    "baustelle": "Musterstadt B - imprévus",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 6,
+    "baustelle": "Musterstadt B - imprévus",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 7,
+    "baustelle": "Musterstadt B - imprévus",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "ohne Uhrzeit",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "7"
+     }
+    ]
+   },
+   {
+    "li": 8,
+    "baustelle": "Musterstadt B - imprévus",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "7"
+     }
+    ]
+   },
+   {
+    "li": 9,
+    "baustelle": "Musterstadt B - imprévus",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "ohne Uhrzeit",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "7"
+     }
+    ]
+   },
+   {
+    "li": 10,
+    "baustelle": "Musterstadt C - évolution de commande",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "5"
+     }
+    ]
+   },
+   {
+    "li": 11,
+    "baustelle": "Musterstadt C - évolution de commande",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 12,
+    "baustelle": "Musterstadt C - évolution de commande",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "08:00-16:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 13,
+    "baustelle": "Musterstadt C - évolution de commande",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "ohne Uhrzeit",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "8"
+     }
+    ]
+   },
+   {
+    "li": 14,
+    "baustelle": "Musterstadt C - évolution de commande",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "ohne Uhrzeit",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "7"
+     }
+    ]
+   },
+   {
+    "li": 16,
+    "baustelle": "Musterstadt D - essai reseau",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "07:00-15:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 18,
+    "baustelle": "Musterstadt D - essai reseau",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "07:00-15:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "5"
+     }
+    ]
+   },
+   {
+    "li": 19,
+    "baustelle": "Musterstadt D - essai reseau",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "07:00-15:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 21,
+    "baustelle": "Musterstadt D - essai reseau",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "07:00-15:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 23,
+    "baustelle": "Musterstadt D - essai reseau",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "07:00-15:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 24,
+    "baustelle": "Musterstadt E - essai materiel",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "09:00-17:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 25,
+    "baustelle": "Musterstadt E - essai materiel",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "09:00-17:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 27,
+    "baustelle": "Musterstadt E - essai materiel",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "09:00-17:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 28,
+    "baustelle": "Musterstadt E - essai materiel",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "09:00-17:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 29,
+    "baustelle": "Musterstadt E - essai materiel",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "09:00-17:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 30,
+    "baustelle": "Musterstadt F - essai qm",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "06:30-15:00",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 31,
+    "baustelle": "Musterstadt F - essai qm",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "06:30-15:00",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 32,
+    "baustelle": "Musterstadt G - essai fuhrpark",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "10:00-18:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 33,
+    "baustelle": "Musterstadt G - essai fuhrpark",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "10:00-18:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 34,
+    "baustelle": "Musterstadt G - essai fuhrpark",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "10:00-18:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 35,
+    "baustelle": "Musterstadt G - essai fuhrpark",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "10:00-18:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 36,
+    "baustelle": "Musterstadt G - essai fuhrpark",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "10:00-18:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   },
+   {
+    "li": 37,
+    "baustelle": "Musterstadt G - essai fuhrpark",
+    "est_exercice": true,
+    "nb_cartes": 1,
+    "cartes": [
+     {
+      "heure": "10:00-18:30",
+      "equipe_vide": true,
+      "postes": [],
+      "confirmations": "0/0",
+      "lacunes": "6"
+     }
+    ]
+   }
+  ],
+  "autres_lignes": {
+   "nombre": 6,
+   "cartes_au_total": 5
+  },
+  "postes_libres_d_exercice": 4
+ },
+ "requetes_d_ecriture_observees": 16,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

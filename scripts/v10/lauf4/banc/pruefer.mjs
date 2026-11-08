@@ -53,12 +53,14 @@ import { akteurAus, akteurVonDrole, alsSitzung, falscherProfil, ALLE_PROFILE } f
 import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs";
 import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
-import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie } from "./sandkasten.mjs";
+import { teamAn, serverAlsMem, fileLeeren } from "./teamspeicher.mjs";
+import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie, kopieDerArgumente, rechteVon, JOURNAL } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
 // 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
 // AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
 // table) ne s'exige pas d'un essai qui n'a pas joué la condition.
 import { FAKTEN } from "../kontrollen.mjs";
+import { lnMonatAusKey } from "../../../../src/modules/ln/logic.js";
 
 /** Ce que les lecteurs du geste relisent dans l'état courant (pour le Rückweg). */
 async function ablesen(lesen, ctx) {
@@ -137,7 +139,87 @@ function standVon(k, kontrolle) {
   return s.stand === "gruen" ? { text: "gruen", code: null, gruen: true } : { text: `ohne:${s.grund}`, code: s.grund, gruen: false };
 }
 
+// 05.11.2026 — UN SECOND CLIC DÉCIDÉ SE COMPTE, IL NE SE ROUGIT PAS (GO
+//  coordinateur 05.11.2026 15:10, délégation Wilfrid). Même règle que
+//  `monat` (CLOSED MONTH, Inhaber-Entscheid du 28.10) : le Gate Sweep lit
+//  « gruen » sur un refus du corps (medizinischOeffnen : « Dokument nicht
+//  gefunden »), mais la maison a DÉCIDÉ qu'une ouverture tracée est un fait
+//  par ouverture, sans dédoublonnage. La fiche le dit sous `doppel` :
+//  ergebnis « ok », `zweiteSortie: true`, la décision citée dans `zaehlt`.
+//  Le contrôle se juge alors en D3 (`zweiteSortie`) : deux sorties réelles,
+//  CHACUNE sa ligne `audit.aktion` — une ligne manquante reste un FAIL. Sans
+//  décision citée, rien ne change.
+function doppelStand(k) {
+  const s0 = standVon(k, "DOUBLE CLICK");
+  const d = (FAKTEN[k.torName] || {}).doppel;
+  return s0.gruen && d && d.ergebnis === "ok" && d.zweiteSortie === true
+    && /Entscheid|GO coordinateur/.test(String(d.zaehlt || ""))
+    ? { text: "entscheid:D3", code: "D3", gruen: false } : s0;
+}
+
 /** Attendre que les écritures non attendues (trace de refus, cloche) se posent. */
+// ------------------------------------------------------------
+//  05.11.2026 · STALE VERSION/CAS mesuré sur le magasin d'équipe simulé.
+// ------------------------------------------------------------
+const NEBENSCHLUESSEL = /^(state:notifv2|state:eventlog|state:verlauf|verlauf:|notif)/;
+async function kasMessen(k, b2, zweiter) {
+  const SEED = 0x5eed2609, SEED_B = 0x0b0b2609;
+  // ① L'AUTRE ONGLET, seul, depuis l'état d'avant : ce qu'il écrit.
+  await zustandSetzen(k.vor);
+  const hB = await mitZufall(SEED_B, () => alsSitzung(zweiter, async () => { const h = await rufenRoh(k.tor, b2); await ruhe(); return h; }));
+  if (hB.ergebnis !== "ok") return { ns: `l'écriture de l'autre onglet est refusée seule (${hB.motif}) : il n'y a pas de version concurrente à poser` };
+  const SB = await zustandNehmen();
+  const vorMem = k.vor.mem || {};
+  const kb = Object.keys(SB.mem).filter((x) => !NEBENSCHLUESSEL.test(x) && JSON.stringify(SB.mem[x]) !== JSON.stringify(vorMem[x]));
+  for (const x of Object.keys(vorMem)) if (!(x in SB.mem) && !NEBENSCHLUESSEL.test(x)) kb.push(x);
+  if (!kb.length) return { ns: "l'écriture de l'autre onglet ne change aucune clé : il n'y a pas de version concurrente à poser" };
+  // ② LA RÉFÉRENCE : l'autre onglet d'abord, puis le mien, en série.
+  const hBA = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
+    const v = await vorlaufSpielen(k.built); if (v) return v;
+    const h = await rufenRoh(k.tor, k.built, { ohneVorlauf: true }); await ruhe(); return h; }));
+  const SBA = await zustandNehmen();
+  // ③ LE CONFLIT, sur le serveur à versions : je lis l'état d'avant, l'autre
+  //    onglet écrit, puis j'écris.
+  await zustandSetzen(k.vor);
+  const wert = {}; for (const x of kb) wert[x] = SB.mem[x];
+  const team = teamAn(vorMem, { schluessel: kb, wert });
+  let hT;
+  try {
+    hT = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
+      const v = await vorlaufSpielen(k.built); if (v) return v;
+      const h = await rufenRoh(k.tor, k.built, { ohneVorlauf: true }); await fileLeeren(); return h; }));
+    await fileLeeren();
+    if (!team.stats.falleGezogen.length) team.falleNachholen();
+  } finally { await team.aus(); }
+  const fin = serverAlsMem(team.server);
+  const mesure = { cles: kb.slice(0, 8), piege: team.stats.falleGezogen, kollisionen: team.stats.kollisionen,
+    moi: hT.ergebnis, motif: hT.motif || null, reference: hBA.ergebnis };
+  if (!team.stats.falleGezogen.length)
+    return { verdict: PASS, motif: `aucune clé commune : mon écriture ne touche aucune des clés que l'autre onglet écrit (${kb.slice(0, 3).join(", ")}), une perte est impossible`, mesure };
+  // L'écriture de l'autre onglet doit survivre, clé par clé.
+  const verloren = kb.filter((x) => {
+    const b = SB.mem[x]; const f = fin[x];
+    if (hT.ergebnis !== "ok") return JSON.stringify(kanonisch(f)) !== JSON.stringify(kanonisch(b));
+    return false;
+  });
+  if (hT.ergebnis !== "ok") {
+    if (verloren.length) return { verdict: FAIL, motif: `mon écriture est refusée (${hT.motif}), mais l'écriture de l'autre onglet n'est plus au serveur : ${verloren.slice(0, 3).join(", ")}`, mesure };
+    return istKollisionsMotif(hT)
+      ? { verdict: PASS, motif: `collision nommée (${hT.motif}) ; l'écriture de l'autre onglet est intacte`, mesure }
+      : { verdict: PASS, motif: `mon écriture est refusée sur l'état frais (${hT.motif}) ; l'écriture de l'autre onglet est intacte`, mesure };
+  }
+  // Mon écriture est passée : le serveur doit porter les DEUX, comme en série.
+  if (hBA.ergebnis !== "ok") return { ns: `en série, mon écriture après l'autre onglet est refusée (${hBA.motif}) alors qu'en conflit elle passe : la référence manque`, mesure };
+  const pruefKeys = new Set(kb);
+  for (const x of Object.keys(SBA.mem)) if (!NEBENSCHLUESSEL.test(x) && JSON.stringify(SBA.mem[x]) !== JSON.stringify(SB.mem[x])) pruefKeys.add(x);
+  const a = { mem: {}, meldungen: [] }, b = { mem: {}, meldungen: [] };
+  for (const x of pruefKeys) { a.mem[x] = SBA.mem[x]; b.mem[x] = fin[x]; }
+  const ab = abweichung(a, b, { mitMeldungen: false });
+  if (!ab.keys.length) return { verdict: PASS, motif: `collision ${team.stats.kollisionen ? "détectée, mutation rejouée sur l'état frais" : "absorbée"} : le serveur porte les deux écritures, comme en série`, mesure };
+  if (globalThis.process && process.env.BANC_KAS_DEBUG) { const { writeFileSync } = await import("node:fs"); writeFileSync(process.env.BANC_KAS_DEBUG + "-" + String(k.torName).replace(/\W/g, "_") + ".json", JSON.stringify({ reference: a.mem, conflit: b.mem, vor: Object.fromEntries([...pruefKeys].map((x) => [x, vorMem[x]])), sb: Object.fromEntries([...pruefKeys].map((x) => [x, SB.mem[x]])) }, null, 1)); }
+  return { verdict: FAIL, motif: `après la collision, le serveur ne porte pas les deux écritures : ${ab.details.join(" ; ")}`, mesure: { ...mesure, ecart: ab.keys } };
+}
+
 export async function ruhe() { for (let i = 0; i < 3; i++) await new Promise((res) => setImmediate(res)); }
 
 /** Les portes que l'écran appelle avant celle du bouton (adaptateur, `vorlauf`). */
@@ -218,6 +300,94 @@ function abweichung(z1, z2, { mitMeldungen = true } = {}) {
 //     faute.
 // ------------------------------------------------------------
 /** Le motif que `ohneWirkung` rend, ou null quand le geste a bien ecrit. */
+// 05.11.2026 — D3/D5 SE MESURE : « UN SECOND CLIC EST UNE SECONDE SORTIE
+//  RÉELLE, QUI DOIT SA LIGNE ». Le contrôle se déclarait injouable sur ces
+//  codes ; or l'affirmation se compte. La ligne est celle que la fiche
+//  déclare (`audit.aktion`) ; l'appel principal en écrit n. Deux appels
+//  (en vol pour DOUBLE CLICK, l'un après l'autre pour IDEMPOTENCE, avec la
+//  MÊME soumission `k.built`) doivent aboutir tous deux et en écrire 2n. Une
+//  sortie sans sa ligne, ou une seconde sortie refusée, contredit le code.
+async function zweiteSortie(k, s, name) {
+  if (k.haupt.ergebnis !== "ok") return r(name, NS, s.text, "le geste est refusé : il n'y a pas de sortie à doubler");
+  const aktion = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+  if (!aktion) return r(name, NS, s.text, `code ${s.code} : la fiche ne déclare pas la ligne (audit.aktion) que chaque sortie doit, rien à compter`);
+  const zaehlen = (vor, nach) => neueJournalEintraege(vor, nach).filter((e) => e.aktion === aktion).length;
+  const einmal = zaehlen(k.vor, k.nach);
+  if (!einmal) return r(name, NS, s.text, `code ${s.code} : l'appel principal n'écrit pas sa ligne « ${aktion} » (c'est AUDIT qui le juge), rien à compter`);
+  await zustandSetzen(k.vor);
+  const hs = await alsSitzung(k.akteur, async () => {
+    const v = await vorlaufSpielen(k.built);
+    if (v) return [v, v];
+    const b = () => ({ ...k.built, args: kopieDerArgumente(k.built.args) });
+    const both = name === "DOUBLE CLICK"
+      ? await Promise.all([rufenRoh(k.tor, b(), { ohneVorlauf: true }), rufenRoh(k.tor, b(), { ohneVorlauf: true })])
+      : [await rufenRoh(k.tor, b(), { ohneVorlauf: true }), await rufenRoh(k.tor, b(), { ohneVorlauf: true })];
+    await ruhe();
+    return both;
+  });
+  const nach = await zustandNehmen();
+  await zustandSetzen(k.nach);
+  const zwei = zaehlen(k.vor, nach);
+  const mesure = { erste: hs[0].ergebnis, zweite: hs[1].ergebnis, motif: hs[1].motif || hs[0].motif, aktion, einmal, zweimal: zwei };
+  if (hs.some((h) => h.ergebnis !== "ok")) return r(name, FAIL, s.text, `code ${s.code} : la seconde sortie est refusée (${mesure.motif})`, mesure);
+  if (zwei !== 2 * einmal) return r(name, FAIL, s.text, `code ${s.code} : deux sorties, ${zwei} ligne(s) « ${aktion} » au lieu de ${2 * einmal}`, mesure);
+  return r(name, PASS, s.text, `code ${s.code} : deux sorties réelles, chacune sa ligne « ${aktion} » (${zwei})`, mesure);
+}
+// ------------------------------------------------------------
+//  05.11.2026 · GO coordinateur 05.11.2026 15:10 — UNE CLOCHE PAR PIÈCE
+//  (`glocke[].einmalJeStueck`, lohnRepository.nachweisErzeugt).
+//
+//  Décision : le MÊME Stundenzettel ne sonne pas une seconde fois ; la cloche
+//  est dédoublonnée sur l'identité de la pièce (id déterministe
+//  `nachweis-erzeugt:<mois|homme|bereich>`, et `meldungUnveraendert` rend
+//  l'avis d'origine). Le juge mesure les deux moitiés :
+//    · la première pièce : l'avis déclaré part, et il arrive à sa cloche ;
+//    · la même pièce regénérée sur le monde d'après : AUCUN avis neuf.
+//  Quand la pièce était déjà remise avant le geste, le geste EST la
+//  regénération : aucun avis neuf, et la cloche de la pièce est toujours là.
+// ------------------------------------------------------------
+const anVon = (an) => {
+  const m = /^(ma|dispo):(.+)$/.exec(String(an || ""));
+  return !m ? null : m[1] === "ma" ? { art: "ma", id: m[2] } : { art: "dispo", drole: m[2] };
+};
+async function glockeJeStueck(k, s, jeStueck) {
+  const typen = new Set(jeStueck.map((g) => String(g.typ || "")));
+  const neu = neueMeldungen(k.vor, k.nach);
+  const mesure = { avis: neu.map((n) => ({ id: n.id, an: n.an, typ: n.typ, ...(n.wieder ? { wieder: true } : {}) })) };
+  const fremd = neu.filter((n) => !typen.has(String(n.typ || "")));
+  if (fremd.length) return r("NOTIFICATION", FAIL, s.text, `un avis non déclaré part : ${fremd.map((n) => `${n.typ} → ${n.an}`).join(", ")}`, mesure);
+  const seine = neu.filter((n) => typen.has(String(n.typ || "")));
+  if (!seine.length) {
+    // la pièce était déjà remise : sa cloche doit être là, inchangée
+    const vorIds = new Set((k.vor.meldungen || []).filter(Boolean).map((n) => n.id));
+    const da = (k.nach.meldungen || []).filter((n) => n && typen.has(String(n.typ || "")) && vorIds.has(n.id));
+    mesure.vorhanden = da.map((n) => n.id);
+    return da.length
+      ? r("NOTIFICATION", PASS, s.text, `pièce regénérée à l'identique : aucun avis neuf, la cloche de la pièce est déjà là (${da.map((n) => n.id).join(", ")}) — une cloche par pièce (GO coordinateur 05.11.2026 15:10)`, mesure)
+      : r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti, et aucune cloche de la pièce n'est au monde", mesure);
+  }
+  if (seine.some((n) => n.wieder)) return r("NOTIFICATION", FAIL, s.text, `la cloche de la pièce sonne de nouveau : ${seine.filter((n) => n.wieder).map((n) => n.id).join(", ")}`, mesure);
+  // la première pièce : l'avis arrive à la cloche de son destinataire
+  const pas = [];
+  for (const n of seine) {
+    const who = anVon(n.an);
+    const liste = who ? await notificationsRepository.list(who) : [];
+    if (!liste.some((x) => x && x.id === n.id)) pas.push(n.an);
+  }
+  if (pas.length) return r("NOTIFICATION", FAIL, s.text, `l'avis de la pièce n'arrive pas à la cloche de ${pas.join(", ")}`, mesure);
+  // la même pièce, regénérée sur le monde d'après : aucun avis neuf
+  await zustandSetzen(k.nach);
+  const h = await alsSitzung(k.akteur, async () => {
+    const x = await rufenRoh(k.tor, { ...k.built, args: kopieDerArgumente(k.built.args) }, { ohneVorlauf: true });
+    await ruhe(); return x; });
+  const nach2 = await zustandNehmen();
+  await zustandSetzen(k.nach);
+  const neu2 = neueMeldungen(k.nach, nach2);
+  mesure.regeneriert = { ergebnis: h.ergebnis, motif: h.motif || null, avis: neu2.map((n) => ({ id: n.id, an: n.an, typ: n.typ, ...(n.wieder ? { wieder: true } : {}) })) };
+  if (h.ergebnis !== "ok") return r("NOTIFICATION", FAIL, s.text, `la pièce regénérée est refusée (${h.motif})`, mesure);
+  if (neu2.length) return r("NOTIFICATION", FAIL, s.text, `la pièce regénérée à l'identique sonne de nouveau : ${neu2.map((n) => `${n.typ} → ${n.an}`).join(", ")}`, mesure);
+  return r("NOTIFICATION", PASS, s.text, `avis « ${seine[0].typ} » à ${[...new Set(seine.map((n) => n.an))].join(", ")} ; la même pièce regénérée ne sonne pas une seconde fois (GO coordinateur 05.11.2026 15:10)`, mesure);
+}
 function ohneWirkung(k) {
   if (k.haupt.ergebnis !== "ok") return null;
   const ab = abweichung(k.vor, k.nach, { mitMeldungen: false });
@@ -296,10 +466,43 @@ function motifGefordert(torName) {
   return !!(s && s.stand === "gruen");
 }
 
-const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund"];
-const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
+// 05.11.2026 — `blockGrund` : le motif du blocage d'une Aufgabe (aufgabe.js:270,
+// « Ohne Grund wird keine Aufgabe blockiert ») ; la porte l'exige sous ce nom.
+const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund", "blockGrund"];
+// 05.11.2026 : le mois que l'essai ferme est celui de l'ACTE. Une porte qui
+// prend son mois en paramètre (`monat`) ou dans une clé LN (« 23.11-29.11.26|0|4 »)
+// parle de CE mois ; fermer celui du jour joué (le 03.12 → décembre) éprouvait
+// un verrou que l'acte ne touche pas.
+const monatDes = (k) => {
+  const e = k.geste.eingabe || {};
+  if (e.datum) return String(e.datum).slice(0, 7);
+  // le jour de l'acte sous `tag` (Zeitbefund : « tag: 2026-11-26 ») — la forme
+  // ISO seulement ; un `tag` de semaine (« 23.11-29.11.26 ») n'est pas un jour
+  if (/^\d{4}-\d{2}-\d{2}/.test(String(e.tag || ""))) return String(e.tag).slice(0, 7);
+  if (/^\d{4}-\d{2}$/.test(String(e.monat || ""))) return e.monat;
+  const ausKey = typeof e.key === "string" ? lnMonatAusKey(e.key) : null;
+  return ausKey || String(k.tag).slice(0, 7);
+};
 const folgeMonat3 = (monat) => { const [y, m] = monat.split("-").map(Number); return new Date(y, m, 3, 9, 0); };
 const MASTER = () => akteurVonDrole("master");
+
+/** Joue `fn` sous un hasard FIXÉ (xorshift32 sur Math.random et
+ *  crypto.randomUUID), puis rend le hasard d'avant, quoi qu'il arrive. */
+export async function mitZufall(seed, fn) {
+  let x = (seed >>> 0) || 1;
+  const naechste = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  const altRandom = Math.random;
+  const c = globalThis.crypto;
+  const altUuid = c && c.randomUUID;
+  Math.random = naechste;
+  const hex = () => Math.floor(naechste() * 16).toString(16);
+  try { if (altUuid) c.randomUUID = () => "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, hex); } catch { /* lecture seule : on garde l'original */ }
+  try { return await fn(); }
+  finally {
+    Math.random = altRandom;
+    try { if (altUuid) c.randomUUID = altUuid; } catch { /* idem */ }
+  }
+}
 
 // ------------------------------------------------------------
 //  Les exécuteurs
@@ -364,11 +567,13 @@ export const PRUEFER = {
     if (!bereich) return r("LIVE RIGHT REMOVED", NS, s.text, "domaine de la garde inconnu");
     if (unentziehbar(bereich).includes(a.drole) || a.drole === "master")
       return r("LIVE RIGHT REMOVED", NS, s.text, `« ${a.drole} » garde son droit dans « ${bereich} » (src/lib/roles.js, unentziehbar, Q9)`);
-    const rest = schreibRollen(bereich, null).filter((x) => x !== a.drole);
     await zustandSetzen(k.vor);
-    setSchreibRechteAktuell({ [bereich]: rest.length ? rest : ["master"] });
+    // 05.11.2026 : le retrait part de la surcharge EN VIGUEUR (le magasin), pas du standard
+    const geltend = rechteVon(k.vor.mem);
+    const rest = schreibRollen(bereich, geltend).filter((x) => x !== a.drole);
+    setSchreibRechteAktuell({ ...(geltend || {}), [bereich]: rest.length ? rest : ["master"] });
     const h = await rufen(k.tor, a, k.built);
-    setSchreibRechteAktuell(null);
+    setSchreibRechteAktuell(geltend);
     const nach = await zustandNehmen();
     const ab = abweichung(k.vor, nach, { mitMeldungen: false });
     await zustandSetzen(k.vor);
@@ -400,7 +605,20 @@ export const PRUEFER = {
   },
 
   async "CLOSED MONTH"(k) {
-    const s = standVon(k, "CLOSED MONTH");
+    // 05.11.2026 — UNE DÉCISION ÉCRITE PASSE AVANT L'IDIOME. Le registre dit
+    //  « gruen » dès que le corps de la porte LIT la clôture
+    //  (`lnLohnMonatZu`, `abschlussRepository.istGeschlossen`). Mais onze
+    //  portes LN et Rechnung ne refusent plus : l'Inhaber-Entscheid du 28.10
+    //  (L-B1-neu, L-B1-rück, EXT-05b) veut que l'écriture PASSE après la
+    //  clôture et se NOTE (lohnVermerk, nachAbschluss). Leur fait le dit sous
+    //  `monat` : ergebnis « ok », la décision citée dans `zaehlt`. Jugées
+    //  comme un verrou, elles rougissaient d'obéir à la décision ; elles sont
+    //  jugées en M2, « elle écrit encore après la clôture », ce que la
+    //  décision a voulu. Sans décision citée, rien ne change.
+    const entscheid = (FAKTEN[k.torName] || {}).monat;
+    const s0 = standVon(k, "CLOSED MONTH");
+    const s = s0.gruen && entscheid && entscheid.ergebnis === "ok" && /Entscheid/.test(String(entscheid.zaehlt || ""))
+      ? { text: "entscheid:M2", code: "M2", gruen: false } : s0;
     if (["M0", "M3"].includes(s.code)) return r("CLOSED MONTH", NS, s.text, `code ${s.code} : la porte est le verrou, ou le verrou appartient à la porte qui l'appelle`);
     const monat = k.param("CLOSED MONTH").monat || monatDes(k);
     await zustandSetzen(k.vor);
@@ -412,6 +630,18 @@ export const PRUEFER = {
       const b = await aufrufen((...x) => bueroRepository.monatSchliessen(...x), [monat, m.name, "master"]);
       return { abschluss: a, buero: b };
     });
+    // 05.11.2026 — UN MOIS DÉJÀ CLOS EST L'ÉTAT QUE L'ESSAI DEMANDE. Les
+    //  essais du 03.12 et du 04.12 se jouent APRÈS la clôture de novembre par
+    //  Lohn (le monde la porte) : la porte de clôture refuse alors « Monat ist
+    //  bereits geschlossen » (abschluss/repository.js:204), et le banc se
+    //  déclarait injouable sur l'état même qu'il cherchait à poser. On relit
+    //  le verrou par la question de la maison (`istGeschlossen`) : clos, on
+    //  joue ; pas clos, le refus reste un injouable nommé.
+    //  (Lot A, même remède, mesuré : 29 cellules — dokumentation, statistik, azk —
+    //  le 06.12 et après ; une seule implantation est gardée.)
+    const dejaZu = zu.abschluss.ergebnis !== "ok"
+      && await alsSitzung(m, () => abschlussRepository.istGeschlossen(monat)).catch(() => false) === true;
+    if (dejaZu) zu.abschluss = { ...zu.abschluss, ergebnis: "ok", schon: true };
     if (zu.abschluss.ergebnis !== "ok") {
       vi.setSystemTime(new Date(k.geste.uhr));
       await zustandSetzen(k.vor);
@@ -446,6 +676,11 @@ export const PRUEFER = {
     await zustandSetzen(k.vor);
     const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
     if (s.code === "M2") {
+      // 05.11.2026 — l'acte d'une porte de téléchargement est sa ligne
+      // déclarée au journal (voir AUDIT) : parue après la clôture, M2 est vu.
+      const aktM2 = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+      if (h.ergebnis === "ok" && passageOhneSchrift(ab.keys) && aktM2 && neueJournalEintraege(geschlossen, nach).some((x) => x.aktion === aktM2))
+        return r("CLOSED MONTH", PASS, s.text, `M2 : l'acte (sa ligne « ${aktM2} » au journal) passe encore après la clôture de ${monat}`, { ...mesure, aktion: aktM2 });
       if (h.ergebnis === "ok") return passageOhneSchrift(ab.keys)
         ? r("CLOSED MONTH", NS, s.text, `M2 : ${passageOhneSchrift(ab.keys)}`, mesure)
         : r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure);
@@ -554,9 +789,45 @@ export const PRUEFER = {
             : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${k.haupt.motif}) : G0 n'est ni confirmé ni démenti`);
         const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
         const leer = passageOhneSchrift(abH.keys);
+        // 05.11.2026 — l'acte d'une porte de téléchargement est sa ligne
+        // déclarée au journal (voir AUDIT) : parue sans motif, G0 est vu.
+        const akt = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+        if (leer && akt && neueJournalEintraege(k.vor, k.nach).some((x) => x.aktion === akt))
+          return r("MISSING REASON", PASS, s.text, `G0 : l'acte du geste (sa ligne « ${akt} » au journal), sans motif, est passé`, { geschrieben: abH.keys, aktion: akt });
         return leer
           ? r("MISSING REASON", NS, s.text, `G0 : ${leer}`, { geschrieben: abH.keys })
           : r("MISSING REASON", PASS, s.text, "G0 : l'écriture du geste, sans motif, est passée", { geschrieben: abH.keys });
+      }
+      // 05.11.2026 — LE GESTE « ohne-grund » EST L'ESSAI LUI-MÊME. Il porte
+      //  son champ de motif VIDE (`grund: ""`) : l'appel principal a donc déjà
+      //  été joué sans motif, il n'y a rien à retirer. On le juge tel quel,
+      //  avec la même règle que la voie qui retire le motif : un refus qui
+      //  parle du motif est la règle tenue ; une écriture qui passe la dément ;
+      //  un refus qui ne parle pas du motif ne prouve rien.
+      const leer = MOTIF_FELDER.find((f) => Object.prototype.hasOwnProperty.call(e, f) && typeof e[f] === "string" && !e[f].trim());
+      if (leer) {
+        const mesureH = { feld: leer, ergebnis: k.haupt.ergebnis, motif: k.haupt.motif || null, vide: true };
+        if (k.haupt.ergebnis === "ok") {
+          const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
+          const leerH = passageOhneSchrift(abH.keys);
+          return leerH
+            ? r("MISSING REASON", NS, s.text, `sans « ${leer} », la porte rend ok mais n'écrit rien : ${leerH}`, mesureH)
+            : r("MISSING REASON", FAIL, s.text, `sans « ${leer} » (vide), l'écriture passe`, { ...mesureH, geschrieben: abH.keys });
+        }
+        // 05.11.2026 — LE MOTIF QUE LA SOURCE ATTACHE AU CHAMP VIDE. Certaines
+        //  portes nomment le motif dans LEUR langue (« Ohne genannten Mangel
+        //  wird keine Korrektur angefordert · ohne_genannten_mangel »,
+        //  dokument/ablage.js:1103 : `if (!grund) return refus(...)`), que
+        //  MOTIF_WORT ne lit pas. La fiche en relève le code à sa ligne
+        //  (vérifié par kontrollen.test ⑦) et la pruefung le porte : un refus
+        //  qui rend CE code est la règle tenue, mesurée — pas un mot deviné.
+        const pM = (Array.isArray(k.geste.pruefungen) ? k.geste.pruefungen : []).find((p) => p && p.kontrolle === "MISSING REASON");
+        const codeAttendu = pM && typeof pM.motif === "string" && /^[a-z][a-z0-9_]{3,}$/.test(pM.motif) ? pM.motif : null;
+        if (codeAttendu && String(k.haupt.motif || "").split(/\s*·\s*/).includes(codeAttendu))
+          return r("MISSING REASON", PASS, s.text, `sans « ${leer} » (vide), refus au code que la source attache au motif vide (${codeAttendu}, ${pM.quelle || "fiche"}) : ${k.haupt.motif}`, mesureH);
+        return MOTIF_WORT.test(k.haupt.motif || "")
+          ? r("MISSING REASON", PASS, s.text, `sans « ${leer} » (vide), refus qui parle du motif : ${k.haupt.motif}`, mesureH)
+          : r("MISSING REASON", NS, s.text, `sans « ${leer} » (vide), refus qui ne parle pas du motif (${k.haupt.motif}) : la règle du motif n'a pas pu être éprouvée`, mesureH);
       }
       return r("MISSING REASON", NS, s.text, "aucun champ de motif dans l'eingabe du geste");
     }
@@ -614,25 +885,53 @@ export const PRUEFER = {
     // En démo, le magasin ne tient pas de version (src/lib/storage.js:691 : `if(DEMO){…return;}`
     // avant `window.storage.set(key, json, version)`) : la collision du magasin ne se
     // produit qu'en mode équipe. Le banc le dit au lieu de le colorer.
-    return r("STALE VERSION/CAS", NS, s.text,
-      `la seconde écriture ${h2.ergebnis === "ok" ? "passe" : `est refusée sans collision (${h2.motif})`} : en MEM la version du magasin est inerte (storage.js:691), l'essai se juge à l'écran`, mesure);
+    // 05.11.2026 — LA VERSION SE MESURE AU BANC, SUR UN MAGASIN D'ÉQUIPE
+    //  SIMULÉ (teamspeicher.mjs). En démo la version est inerte : on ne
+    //  pouvait que se déclarer injouable. Désormais : l'autre onglet (la
+    //  seconde écriture, `b2` sous `zweiter`) écrit ENTRE la lecture et
+    //  l'écriture du premier ; le magasin de la maison, en mode équipe, doit
+    //  soit refuser en nommant la collision, soit rejouer sa mutation sur
+    //  l'état frais. Une écriture de l'autre onglet qui DISPARAÎT est la
+    //  perte que ce contrôle existe pour attraper.
+    const kas = await kasMessen(k, b2, zweiter);
+    await zustandSetzen(k.vor);
+    if (kas.ns) return r("STALE VERSION/CAS", NS, s.text, kas.ns, { ...mesure, kas: kas.mesure || null });
+    return r("STALE VERSION/CAS", kas.verdict, s.text, kas.motif, { ...mesure, kas: kas.mesure });
   },
 
   async "DOUBLE CLICK"(k) {
-    const s = standVon(k, "DOUBLE CLICK");
-    if (["D3", "D5"].includes(s.code)) return r("DOUBLE CLICK", NS, s.text, `code ${s.code} : un second clic est une seconde sortie réelle, qui doit sa ligne`);
+    const s = doppelStand(k);
+    if (["D3", "D5"].includes(s.code)) return zweiteSortie(k, s, "DOUBLE CLICK");
     if (k.haupt.ergebnis !== "ok") return r("DOUBLE CLICK", NS, s.text, "le geste est refusé : il n'y a pas d'écriture à doubler");
+    // 05.11.2026 — LA RÉFÉRENCE EST REJOUÉE, AVEC LE MÊME HASARD. On comparait
+    //  le double appel à `k.nach`, l'état laissé par l'appel PRINCIPAL : une
+    //  autre exécution, donc un autre tirage. Toute porte qui tire un jeton
+    //  ou un id au hasard rougissait sans défaut (baustellenQrErzeugen :
+    //  « token rcfje7nka5 → d2ewe6qk3n », alors que la porte est sérialisée
+    //  et que son second clic rend l'entrée en vigueur). On rejoue donc UN
+    //  appel depuis `k.vor`, puis les DEUX en vol depuis `k.vor`, chacun sous
+    //  la même graine : ce qui diffère encore est l'effet du second clic.
+    const SEED = 0x5eed2609;
     await zustandSetzen(k.vor);
-    const [h1, h2] = await alsSitzung(k.akteur, async () => {
+    const ref = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
+      const v = await vorlaufSpielen(k.built);
+      if (v) return v;
+      const h = await rufenRoh(k.tor, k.built, { ohneVorlauf: true });
+      await ruhe();
+      return h;
+    }));
+    const einmal = await zustandNehmen();
+    await zustandSetzen(k.vor);
+    const [h1, h2] = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
       // Le double clic porte sur le bouton, pas sur la création de la semaine qui le précède.
       const v = await vorlaufSpielen(k.built);
       if (v) return [v, v];
       const both = await Promise.all([rufenRoh(k.tor, k.built, { ohneVorlauf: true }), rufenRoh(k.tor, k.built, { ohneVorlauf: true })]);
       await ruhe();
       return both;
-    });
+    }));
     const nach = await zustandNehmen();
-    const ab = abweichung(k.nach, nach);
+    const ab = ref.ergebnis === "ok" ? abweichung(einmal, nach) : abweichung(k.nach, nach);
     await zustandSetzen(k.nach);
     const mesure = { erste: h1.ergebnis, zweite: h2.ergebnis, motif: h2.motif || h1.motif, abweichung: ab.keys };
     if (h1.ergebnis !== "ok" && h2.ergebnis !== "ok") return r("DOUBLE CLICK", FAIL, s.text, "deux appels en vol, aucun n'écrit", mesure);
@@ -643,6 +942,10 @@ export const PRUEFER = {
   async IDEMPOTENCE(k) {
     const s = standVon(k, "IDEMPOTENCE");
     if (k.haupt.ergebnis !== "ok") return r("IDEMPOTENCE", NS, s.text, "le geste est refusé : rien à rejouer");
+    // 05.11.2026 — une porte qui VERSIONNE par dessein (D3/D5 au DOUBLE CLICK) :
+    // un rejeu est une seconde sortie réelle, pas un doublon.
+    const dcI = doppelStand(k);
+    if (["D3", "D5"].includes(dcI.code)) return zweiteSortie(k, { ...s, code: dcI.code }, "IDEMPOTENCE");
     await zustandSetzen(k.nach);
     // ------------------------------------------------------------
     //  18.10.2026 · train 4 — LE REJEU EST LE MÊME APPEL, PAS UN APPEL REFAIT.
@@ -667,8 +970,21 @@ export const PRUEFER = {
     //  le geste depuis un écran frais est un second acte délibéré, pas une
     //  idempotence. Copie profonde : une porte qui annote son entrée ne doit
     //  pas transmettre ses annotations au rejeu.
+    //
+    //  31.10.2026 · GS-0 — ET C'EST LA COPIE DES ARGUMENTS, PAS CELLE D'UN
+    //  MONDE. `tiefeKopie` rend délibérément une fonction à `structuredClone`
+    //  pour que la copie d'un MONDE portant une fonction lève. Appliquée ici,
+    //  elle retirait `schreibe` — l'unique écrivain que la porte EXIGE
+    //  (`src/modules/abwesenheit/repository.js:68-69`) — et le rejeu levait
+    //  « could not be cloned » : un FAIL qui nommait le code source d'un
+    //  argument, pas un état du monde. `kopieDerArgumente` partage les
+    //  fonctions et copie tout le reste, donc l'annotation reste gardée ; la
+    //  garde du MONDE, elle, reste armée dans `tiefeKopie`. Laisser TOMBER la
+    //  fonction aurait été la fausse réparation : la porte aurait dit « der
+    //  Schreiber fehlt » et le banc l'aurait accusée de ce que sa propre copie
+    //  avait retiré.
     // ------------------------------------------------------------
-    const b = { ...k.built, args: tiefeKopie(k.built.args) };
+    const b = { ...k.built, args: kopieDerArgumente(k.built.args) };
     const h = await rufen(k.tor, k.akteur, b);
     const nach = await zustandNehmen();
     const ab = abweichung(k.nach, nach);
@@ -683,9 +999,16 @@ export const PRUEFER = {
     if (s.code) return r("AUDIT", NS, s.text, `code ${s.code} : la porte n'écrit pas elle-même au journal`);
     const refuse = refusAbgelehnt(k);
     if (refuse) return r("AUDIT", NS, s.text, refuse);
-    const rien = ohneWirkung(k);
-    if (rien) return r("AUDIT", NS, s.text, rien);
+    // 05.11.2026 — UN ACTE SANS ÉCRITURE D'ÉTAT PEUT ÊTRE UN ACTE TRACÉ. Les
+    //  portes de téléchargement (archivMitBelegen, postfachArchiv : un ZIP rendu
+    //  à l'écran) n'écrivent rien dans l'état, mais leur acte EST le
+    //  téléchargement, et la fiche déclare sa ligne (`audit.aktion`). Quand
+    //  cette ligne même paraît au journal, il y a un acte à juger : on le juge
+    //  (au nom de qui, avec quel motif). Sans elle, rien ne change.
     const neu = neueJournalEintraege(k.vor, k.nach);
+    const auditAktion = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+    const rien = ohneWirkung(k) && !(auditAktion && neu.some((e) => e.aktion === auditAktion)) ? ohneWirkung(k) : null;
+    if (rien) return r("AUDIT", NS, s.text, rien);
     const mesure = { eintraege: neu.map((e) => ({ domaene: e.domaene, aktion: e.aktion, akteur: e.akteur, rolle: e.rolle, grund: e.grund || null })) };
     if (k.erwartet === "refus") {
       const spur = neu.filter((e) => e.aktion === "zugriff_verweigert");
@@ -694,6 +1017,13 @@ export const PRUEFER = {
     }
     const wer = k.param("AUDIT").akteur || k.akteur.name;
     const treffer = neu.filter((e) => personeDesLibelles(e.akteur, wer));
+    // 05.11.2026 — LA TRACE CONDITIONNELLE, comme l'avis conditionnel de
+    // NOTIFICATION : la fiche déclare quand la porte écrit au journal
+    // (`audit.wenn`). Un essai qui n'a pas joué la condition n'a rien éprouvé ;
+    // celui qui la joue (mesuré : 2026-12-09, une fusion réelle) est jugé.
+    const auditFakt = (FAKTEN[k.torName] || {}).audit;
+    if (!neu.length && auditFakt && auditFakt.wenn)
+      return r("AUDIT", NS, s.text, `la trace de cette porte est conditionnelle (${auditFakt.wenn}) : la condition n'est pas jouée par ce geste, rien d'éprouvé`, mesure);
     if (!neu.length) return r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure);
     if (!treffer.length) return r("AUDIT", FAIL, s.text, `aucune entrée au nom de « ${wer} » (vus : ${[...new Set(neu.map((e) => e.akteur))].join(", ")})`, mesure);
     const grund = (k.geste.eingabe || {}).grund;
@@ -706,6 +1036,13 @@ export const PRUEFER = {
     const s = standVon(k, "NOTIFICATION");
     const refuse = refusAbgelehnt(k);
     if (refuse) return r("NOTIFICATION", NS, s.text, refuse);
+    // 05.11.2026 · GO coordinateur 05.11.2026 15:10 — UNE CLOCHE PAR PIÈCE.
+    // Une fiche qui déclare `glocke[].einmalJeStueck` dit que l'avis est
+    // l'effet même de la porte (elle ne tient aucun état : `ohneWirkung`, qui
+    // ne regarde pas la cloche, la disait « sans effet » et le contrôle restait
+    // BLOCKED) et que la MÊME pièce ne sonne qu'une fois. Le juge le mesure.
+    const jeStueck = [].concat((FAKTEN[k.torName] || {}).glocke || []).filter((g) => g && g.einmalJeStueck);
+    if (jeStueck.length && !s.code && k.haupt.ergebnis === "ok") return glockeJeStueck(k, s, jeStueck);
     const rien = s.code === "N0" ? null : ohneWirkung(k);
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
@@ -733,6 +1070,23 @@ export const PRUEFER = {
         : r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure))
       : r("NOTIFICATION", PASS, s.text, "refus : aucun avis", mesure);
     if (!neu.length) {
+      // 05.11.2026 — LA PORTE DE RETRAIT. Une porte dont toutes les cloches
+      // déclarées sont un RETRAIT (`wirkung: "retrait …"`) n'émet pas : elle
+      // retire. On juge donc ce qui a DISPARU du monde, pas ce qui est apparu.
+      const fakt = FAKTEN[k.torName] || {};
+      const retraits = [].concat(fakt.glocke || []).filter((g) => g && /^retrait/i.test(String(g.wirkung || "")));
+      if (retraits.length && retraits.length === [].concat(fakt.glocke || []).length) {
+        const typen = new Set(retraits.map((g) => String(g.typ || "*").split(/[\s(]/)[0]));
+        const nachIds = new Set((k.nach.meldungen || []).filter(Boolean).map((n) => n.id));
+        const weg = (k.vor.meldungen || []).filter((n) => n && !nachIds.has(n.id) && (typen.has("*") || typen.has(n.typ)));
+        mesure.retire = weg.map((n) => ({ id: n.id, an: n.an, typ: n.typ }));
+        return weg.length
+          ? r("NOTIFICATION", PASS, s.text, `porte de retrait : ${weg.length} cloche(s) retirée(s) (${[...new Set(weg.map((n) => n.typ))].join(", ")}), aucun avis neuf`, mesure)
+          : r("NOTIFICATION", NS, s.text, "porte de retrait : aucune cloche de ce type dans le monde d'avant, rien à retirer, rien d'éprouvé", mesure);
+      }
+      // la fiche déclare EXPRESSÉMENT qu'aucune cloche ne part (`glocke: []`)
+      if (Array.isArray(fakt.glocke) && fakt.glocke.length === 0)
+        return r("NOTIFICATION", PASS, s.text, "la fiche déclare glocke: [] et aucun avis ne part", mesure);
       // La fiche déclare parfois l'avis AVEC sa condition (« delta ≠ 0 »,
       // « une Anfrage ouverte nomme le véhicule ») : un essai qui n'a pas
       // joué la condition n'a rien éprouvé. Une glocke déclarée SANS
@@ -778,8 +1132,16 @@ export const PRUEFER = {
   async "RÜCKWEG"(k) {
     const s = standVon(k, "RÜCKWEG");
     const p = k.param("RÜCKWEG");
+    // 05.11.2026 — une fiche qui DÉCLARE qu'aucun inverse n'existe
+    //  (`ohne.RÜCKWEG.keinInverse`, p. ex. les purges : GO coordinateur
+    //  05.11.2026 15:10, délégation Wilfrid) le dit à la place d'une consigne.
+    const kein = ((((FAKTEN[k.torName] || {}).ohne || {})["RÜCKWEG"]) || {}).keinInverse === true;
+    if (!p.tor && s.code && kein) return r("RÜCKWEG", NS, s.text, `code ${s.code} : aucun inverse, déclaré par la fiche (ohne.RÜCKWEG.keinInverse) — irréversible par dessein`);
     if (!p.tor && s.code) return r("RÜCKWEG", NS, s.text, `code ${s.code} : le geste inverse se nomme dans kontrollParameter`);
     if (k.haupt.ergebnis !== "ok") return r("RÜCKWEG", NS, s.text, "le geste est refusé : rien à défaire");
+    // 05.11.2026 — un aller qui n'a rien écrit n'a rien à défaire.
+    const rienR = ohneWirkung(k);
+    if (rienR) return r("RÜCKWEG", NS, s.text, `${rienR} : rien à défaire`);
     const inverse = p.tor || rueckwegTor(k.torName);
     if (!inverse) return r("RÜCKWEG", NS, s.text, "aucune porte de Rückweg nommée");
     const eingabe = { ...(p.eingabe || k.geste.eingabe || {}) };
@@ -789,8 +1151,41 @@ export const PRUEFER = {
     let tor;
     try { tor = await torAufloesen(inverse, { torDatei: p.torDatei || k.geste.torDatei || null }); }
     catch (e) { await zustandSetzen(k.nach); return r("RÜCKWEG", NS, s.text, `porte du Rückweg introuvable : ${e.message}`); }
-    const b = await alsSitzung(wer, () => argumenteBauen(inverse, eingabe, k.ctx));
-    if (b.monde) { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `l'objet à défaire est introuvable : ${b.monde}`); }
+    // 24.10.2026 · LOT GS③ — ET VOICI LA CAUSE LA PLUS LARGE DES « nicht
+    // gefunden » DU RÜCKWEG : L'INVERSE ÉTAIT CONSTRUIT SUR LA PORTE DU GESTE.
+    // `k.ctx.tor` est la porte du GESTE, posée par le joueur
+    // (`spieler.mjs:283`, « la porte, dans le ctx : l'adaptateur par défaut y
+    // lit sa signature »). Cette ligne passait ce même ctx pour bâtir l'appel
+    // de l'INVERSE, et `argumenteBauen` y lit deux choses :
+    //   · la SIGNATURE, pour ranger l'entrée aux bonnes positions
+    //     (`ctx.tor.objekt[ctx.tor.methode]`, aufrufer.mjs) — donc celle du
+    //     geste, appliquée à une autre porte ;
+    //   · la LISTE où résoudre une phrase qui décrit un identifiant
+    //     (`listeDerTor(ctx.tor)`) — donc le magasin du geste.
+    // Mesuré le 24.10 : `unterkunftVertragRepository.anlegen` a pour retour
+    // `beenden(id, bis, akteur, grund)`, quatre positions ; le banc rangeait
+    // l'entrée selon `anlegen(daten, akteur)`, `id` recevait l'objet `daten`
+    // et la porte répondait « Vertrag nicht gefunden » — un refus fabriqué par
+    // le banc, compté comme un défaut de la porte. La porte de l'inverse est
+    // déjà résolue trois lignes plus haut (`tor`) : c'est elle qu'il faut
+    // donner. Le reste du ctx (le jour, l'acteur, le geste) ne change pas.
+    const b = await alsSitzung(wer, () => argumenteBauen(inverse, eingabe, { ...k.ctx, tor }));
+    // 24.10.2026 · LOT GS③ — LA MÊME RÈGLE, UNE LIGNE PLUS HAUT. « L'objet à
+    // défaire est introuvable » se mesure sur ce qui a été JOUÉ : sans recette
+    // nommée, c'est l'entrée du geste ALLER qu'on a donnée à l'inverse, et un
+    // objet que cette entrée ne désigne pas est un trou de l'ESSAI. Mesuré le
+    // 24.10 sur les 16 jours : `fuhrparkRepository.mitarbeiterEntfernt` passait
+    // `{mitarbeiterId}` à un constructeur qui lit `eingabe.mitarbeiter`, d'où
+    // « aucun Mitarbeiter « undefined » dans le monde » — le banc accusait la
+    // porte de son propre trou de recette. Avec une recette NOMMÉE, un objet
+    // introuvable reste un rouge : c'est alors la recette, ou le monde, qui est
+    // à reprendre, et le relevé le dit.
+    if (b.monde) {
+      await zustandSetzen(k.nach);
+      return p.eingabe
+        ? r("RÜCKWEG", FAIL, s.text, `l'objet à défaire est introuvable : ${b.monde}`)
+        : r("RÜCKWEG", NS, s.text, `l'eingabe du geste aller ne désigne aucun objet devant l'inverse (${b.monde}) : sans recette d'inverse nommée, le trou est celui de l'essai, pas de la porte`);
+    }
     // 18.10.2026 · train 4 — UNE ENTRÉE QUI NE SE CONSTRUIT PAS NE JUGE
     // PERSONNE. `argumenteBauen` rend aussi `{ unspielbar }` SANS `args` ; ce
     // chemin ne testait que `monde` et appelait alors la porte avec `args`
@@ -855,7 +1250,44 @@ export const PRUEFER = {
       await zustandSetzen(k.nach);
       mesure.relu = { vorher, nachher };
       const anders = vorher.map((v, i) => [v, nachher[i]]).filter(([v, n]) => JSON.stringify(v) !== JSON.stringify(n));
-      if (anders.length) return r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas ce que l'écran relit : ${anders.map(([v, n]) => `${v.schirm} ${JSON.stringify(v.zustand ?? v.wert)} avant, ${JSON.stringify(n.zustand ?? n.wert)} après`).join(" ; ")}`, mesure);
+    // 24.10.2026 · LOT GS③ (fichier de M4/K12 — écrit avec l'ordre « corrige
+    // tous les rouges », et signalé à la coordination) : LES QUATRE ISSUES DU
+    // JUGE SUR UNE ENTRÉE NON NOMMÉE N'EN FAISAIENT QUE TROIS.
+    //
+    // Ce fichier a déjà tranché deux fois que, sans `kontrollParameter.eingabe`,
+    // ce qui est joué devant l'inverse est l'entrée du geste ALLER (:785) et que
+    // l'essai, pas la porte, en répond : une entrée qui ne se construit pas est
+    // NON STATUÉE (:803, « une entrée qui ne se construit pas ne juge
+    // personne ») et un refus de l'inverse est NON STATUÉ (:849, « le refus
+    // juge l'essai, pas la porte »). La quatrième issue — l'inverse PASSE et ne
+    // remet pas l'état — restait FAIL, aux lecteurs comme au magasin. Or c'est
+    // le MÊME cas : rejouer l'écriture de l'aller ne ramène évidemment pas
+    // l'état d'avant, et la cellule accusait la porte d'un retour que l'essai
+    // n'avait pas tenté. Une recette NOMMÉE qui ne remet pas l'état reste un
+    // rouge, et c'est le seul rouge que ce contrôle sait prouver.
+      if (anders.length) {
+        // 24.10.2026 · LOT GS③ — UN RELEVÉ QUI N'AFFICHE PAS L'ÉCART NE SE
+        // RELIT PAS. La phrase ne montrait que `zustand ?? wert`, et la
+        // comparaison porte sur l'objet ENTIER : d'où des relevés
+        // « entscheidungen "entscheidung" avant, "entscheidung" après »
+        // (koordinationRepository.entscheidungZuruecknehmen, 28.11), où rien
+        // de ce qui est affiché ne diffère. On nomme donc les CHAMPS qui
+        // diffèrent quand les deux faces affichées sont égales.
+        const champsAnders = (v, n) => {
+          const cles = [...new Set([...Object.keys(v || {}), ...Object.keys(n || {})])];
+          return cles.filter((c) => JSON.stringify(v && v[c]) !== JSON.stringify(n && n[c]))
+            .map((c) => `${c} ${JSON.stringify(v && v[c])} → ${JSON.stringify(n && n[c])}`);
+        };
+        const ecart = anders.map(([v, n]) => {
+          const face = [v.zustand ?? v.wert, n.zustand ?? n.wert];
+          return JSON.stringify(face[0]) !== JSON.stringify(face[1])
+            ? `${v.schirm} ${JSON.stringify(face[0])} avant, ${JSON.stringify(face[1])} après`
+            : `${v.schirm} (${champsAnders(v, n).join(", ") || "écart hors des champs lus"})`;
+        }).join(" ; ");
+        return p.eingabe
+          ? r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas ce que l'écran relit : ${ecart}`, mesure)
+          : r("RÜCKWEG", NS, s.text, `${inverse} a rejoué l'eingabe du geste aller et l'écran relit autre chose (${ecart}) : sans recette d'inverse nommée, c'est l'essai qui ne remet pas l'état, pas la porte`, mesure);
+      }
       return r("RÜCKWEG", PASS, s.text, `${inverse} remet ce que les ${lesen.length} lecteur(s) relisaient avant${ab.keys.length ? ` (le magasin garde une trace dans ${ab.keys.join(", ")})` : ""}`, mesure);
     }
     await zustandSetzen(k.nach);
@@ -870,9 +1302,13 @@ export const PRUEFER = {
       : "";
     // La phrase d'origine ne bouge PAS quand rien n'a été perdu : un relevé
     // se relit, et changer un mot sans changer un fait coûte à qui le relit.
+    // Même règle qu'au chemin des lecteurs, vingt lignes plus haut : sans
+    // recette nommée, l'écart du magasin mesure l'essai, pas la porte.
     if (ab.keys.length) return ohneLeser.length
       ? r("RÜCKWEG", NS, s.text, `${inverse} ne remet pas l'état du magasin : ${ab.details.join(" ; ")}${perdu}`, mesure)
-      : r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure);
+      : p.eingabe
+        ? r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure)
+        : r("RÜCKWEG", NS, s.text, `${inverse} a rejoué l'eingabe du geste aller et le magasin garde l'écart (${ab.details.join(" ; ")}) : sans recette d'inverse nommée, c'est l'essai qui ne remet pas l'état, pas la porte`, mesure);
     return r("RÜCKWEG", PASS, s.text, `${inverse} remet l'état d'avant${ohneLeser.length ? ` (jugé au magasin : aucun lecteur pour ${ohneLeser.join(", ")})` : ""}`, mesure);
   },
 };
@@ -880,3 +1316,99 @@ export const PRUEFER = {
 /** L'ordre de jeu : d'abord les essais sur l'état d'avant, puis le geste, puis ceux d'après. */
 export const VOR = ["WRONG ACTOR", "LIVE RIGHT REMOVED", "CLOSED MONTH", "MISSING REASON", "STALE VERSION/CAS"];
 export const NACH = ["GOOD ACTOR", "AUDIT", "NOTIFICATION", "DOUBLE CLICK", "IDEMPOTENCE", "RÜCKWEG"];
+
+// ------------------------------------------------------------
+//  LE JUGE D'UNE PORTE DE LECTURE (05.11.2026, LAUF 4 S1)
+// ------------------------------------------------------------
+//  Le registre dit « L : Nur Lesen, dieses Tor schreibt nichts in den
+//  Speicher » pour ses onze contrôles. Ce juge MESURE cette phrase, sur l'appel
+//  réel de la porte au monde du jour, et rend l'un des trois verdicts :
+//
+//  ① ELLE N'ÉCRIT RIEN ET REND UNE VALEUR : la ligne est PASS et ne NOMME
+//    aucun contrôle. Le registre (register-spalten.mjs, règle 4) range alors
+//    les onze cases en « ohne Objekt » en citant CETTE ligne : une lecture n'a
+//    ni mauvais acteur à refuser, ni mois à clore, ni motif à exiger, ni
+//    cloche, ni Rückweg. Nommer un contrôle PASS ici serait peindre en vert
+//    onze essais qu'on n'a pas joués : « nommer n'est pas repeindre ».
+//  ② ELLE ÉCRIT (le magasin, la cloche ou le journal ont bougé) : c'est un
+//    défaut, la phrase « L » est fausse. La ligne est FAIL et NOMME les onze
+//    contrôles FAIL, avec les clefs écrites : nommé vaut mesuré, et le rouge
+//    se pose sur les cases mêmes que « L » prétendait sans objet.
+//  ③ ELLE NE REND RIEN (exception, refus, `undefined`) sans rien écrire : la
+//    question « rend-elle une valeur ? » n'a pas de réponse. La ligne nomme
+//    les onze contrôles NICHT_SPIELBAR avec le motif : un BLOCKED nommé,
+//    jamais un « ohne Objekt » emprunté.
+//
+//  Le relevé compte TOUT : le magasin (journaux exclus de l'empreinte, donc
+//  comptés à part), les avis (mitMeldungen: true — une lecture ne sonne pas),
+//  et le journal `state:eventlog`.
+// ------------------------------------------------------------
+const INTROUVABLE = /unbekannt|introuvable|nicht gefunden|not found|unknown/i;
+const LESUNG_KONTROLLEN = Object.freeze([...VOR, ...NACH].sort((a, b) => a.localeCompare(b)));
+const wertForm = (w) => (w === null ? "null" : Array.isArray(w) ? `liste de ${w.length}` : typeof w === "object" ? `objet de ${Object.keys(w).length} clef(s)` : typeof w);
+
+/** Les onze contrôles NOMMÉS d'une lecture qui n'a pas pu être mesurée (monde,
+ *  banc, porte introuvable) : un BLOCKED avec son motif, jamais un « ohne
+ *  Objekt » emprunté à une ligne qui n'a rien mesuré. */
+export const lesungNichtGemessen = (verdict, motif) => LESUNG_KONTROLLEN.map((k) => r(k, verdict, "L", motif));
+
+/** { verdict, motif, kontrollen, messung } pour un appel de lecture mesuré entre `vor` et `nach`. */
+export function lesungPruefen({ vor, nach, haupt, wirkung = null, zeugen = [] }) {
+  const ab = abweichung(vor, nach, { mitMeldungen: true });
+  const journal = neueJournalEintraege(vor, nach);
+  // Les clefs que l'empreinte tient pour des TÉMOINS (journal, marques de
+  //  lecture des avis : state:notifstatus, notifv2, kaskade_journal) sont
+  //  hors de `abweichung` par construction. Pour une lecture, elles comptent :
+  //  marquer un avis lu, c'est écrire. On les compare donc ici, une à une.
+  const jk = new Set([...Object.keys(vor.mem || {}), ...Object.keys(nach.mem || {})].filter((k) => JOURNAL.test(k)));
+  const zeugen_ = [...jk].filter((k) => k !== "state:eventlog" || !journal.length)
+    .filter((k) => JSON.stringify((vor.mem || {})[k]) !== JSON.stringify((nach.mem || {})[k])).sort();
+  // Les avis se comparent ICI tels quels : l'empreinte canonique écarte ce
+  //  qu'elle tient pour du bruit (horodatages, marques du lecteur), et une
+  //  marque « lu » posée par une lecture est justement ce qu'on cherche.
+  const avisRoh = (z) => JSON.stringify([...(z.meldungen || [])].filter(Boolean).sort((a, b) => String(a.id).localeCompare(String(b.id))));
+  if (!ab.keys.includes("<meldungen>") && avisRoh(vor) !== avisRoh(nach)) zeugen_.push("<meldungen> (champs bruts : marques de lecture, horodatages)");
+  for (const z of zeugen) if (z.vor !== z.nach) zeugen_.push(`témoin ${z.tor} : ${String(z.vor).slice(0, 60)} → ${String(z.nach).slice(0, 60)}`);
+  const geschrieben = [...ab.keys, ...(journal.length ? [`state:eventlog (+${journal.length})`] : []), ...zeugen_];
+  const messung = {
+    abweichung: geschrieben,
+    details: [...ab.details, ...journal.slice(0, 3).map((e) => `journal : ${e.aktion || e.typ || "?"}${e.ref ? ` (${e.ref})` : ""}`)],
+    ergebnis: haupt.ergebnis, art: haupt.art || null,
+    wert: haupt.wert === undefined ? "undefined" : wertForm(haupt.wert),
+    ...(zeugen.length ? { zeugen } : {}),
+  };
+  const alle = (verdict, motif) => LESUNG_KONTROLLEN.map((k) => r(k, verdict, "L", motif, messung));
+  if (geschrieben.length) {
+    const motif = `la porte rangée « L » (lecture) ÉCRIT : ${geschrieben.join(", ")}${ab.details.length ? ` — ${ab.details.join(" ; ")}` : ""}`;
+    return { verdict: FAIL, motif, kontrollen: alle(FAIL, motif), messung };
+  }
+  // ④ UN NOM D'ÉCRITURE QUI N'A RIEN ÉCRIT NE PROUVE PAS « L ». La recette
+  //  d'une porte dont le nom dit un acte (`wirkung`, posé par lesungen.mjs)
+  //  vise cet acte ; s'il n'a pas eu lieu, l'affirmation « L » n'est ni
+  //  confirmée ni démentie — même règle que `passageOhneSchrift` plus haut.
+  if (wirkung) {
+    const motif = `la porte porte un nom d'écriture (${wirkung}) et l'appel n'a RIEN écrit sur ce monde (${haupt.ergebnis}${haupt.motif ? ` : ${haupt.motif}` : ""}) : « L » n'est ni confirmé ni démenti`;
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  // Une EXCEPTION n'est pas une valeur ; un refus RENDU (`{ refus }`,
+  // `{ ok: false }`) en est une : la lecture a répondu, sans écrire.
+  if (haupt.ergebnis !== "ok" && (haupt.art === "exception" || haupt.art === "kollision" || haupt.wert == null)) {
+    const motif = `la lecture ne rend pas de valeur (${haupt.ergebnis}${haupt.art ? `, ${haupt.art}` : ""}) : ${haupt.motif || "sans motif"}`;
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  // ⑤ (relecture adverse du 05.11) UN « INTROUVABLE » N'EST PAS UNE LECTURE.
+  //  Sur un id que le monde ne porte pas, la porte sort par sa première ligne
+  //  (`kette_unbekannt`, `holen` → null) sans que son corps tourne : rien n'est
+  //  mesuré de ce qu'elle fait d'un VRAI objet. Un refus « unbekannt /
+  //  introuvable / nicht gefunden », ou une valeur nulle même rendue « ok »,
+  //  est donc un BLOCKED nommé, jamais un PASS « ohne Objekt ».
+  if (haupt.ergebnis !== "ok" && INTROUVABLE.test(`${haupt.motif || ""} ${haupt.art === "refus" || haupt.art === "ok-false" || haupt.art === "fehler" ? JSON.stringify(haupt.wert) : ""}`)) {
+    const motif = `la porte sort par « introuvable » (${haupt.motif || haupt.ergebnis}) : son corps n'a pas tourné sur un objet du monde, rien n'est mesuré`;
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  if (haupt.wert == null) {
+    const motif = `la lecture rend « ${haupt.wert === undefined ? "undefined" : "null"} » : aucun objet lu, rien n'est mesuré`;
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  return { verdict: PASS, motif: `lecture mesurée : rien d'écrit (magasin, avis, journal), valeur rendue (${messung.wert})`, kontrollen: [], messung };
+}

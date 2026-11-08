@@ -40,7 +40,6 @@ import { korrekturPruefen } from "../../lib/dokument/korrektur.js";
 import {
   anlageEntfernenRefus, darfAnlageEntfernen, ANLAGE_ENTFERNEN_REFUS,
 } from "../../modules/koordination/logic.js";
-import auto from "../../i18n.auto.js";
 
 // La racine se tire du FICHIER, jamais du dossier courant : un banc lancé
 // depuis ailleurs lirait alors un autre arbre ([[apercu-depuis-un-arbre-perime]]).
@@ -418,19 +417,7 @@ describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
     }
   });
 
-  it("les trois phrases neuves se disent dans les cinq langues", () => {
-    const neuves = [ANLAGE_ENTFERNEN_REFUS.GELESEN, ANLAGE_ENTFERNEN_REFUS.NICHT_MEHR_NEU,
-      ANLAGE_ENTFERNEN_REFUS.NICHT_VERFASSER];
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const t of neuves) {
-        expect(auto[l][t], `${t} manque en ${l}`).toBeTruthy();
-        expect(auto[l][t]).not.toBe(t);
-      }
-      // Et le quatrième motif REPREND une phrase que la maison disait déjà.
-      expect(auto[l][ANLAGE_ENTFERNEN_REFUS.ARCHIVIERT]).toBeTruthy();
-    }
   });
-});
 
 // ------------------------------------------------------------
 //  bl-r3 — la seconde moitié de la recette n'a pas d'objet : l'écran

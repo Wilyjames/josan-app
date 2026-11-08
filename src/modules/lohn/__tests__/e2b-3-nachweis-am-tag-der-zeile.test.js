@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  01.10.2026 · MISSION E2b, APPELANT 3 : `modules/lohn/nachweis.js`
 //  (`nachweisMonat`, le Stundenzettel signé, et son compte AZK).
@@ -59,7 +60,15 @@ describe("E2b ③ KETTE : le Stundenzettel et la paie, le même euro, mois par m
     expect(mit.lohnkosten.zuschlaege.sz.summe, "Sonntag 5 h × 18,50 × 50 %").toBe(46.25);
     expect(mit.lohnkosten.zuschlaege.nz.summe, "Nacht au taux d'octobre").toBe(6.31);
     expect(mit.lohnkosten.kategorien.urlaub.summe, "Urlaub du 05.10 × 16,50").toBe(132);
-    expect(mit.azk, "les heures ne dépendent pas du taux").toEqual(ohne.azk);
+    // 31.10.2026 · Inhaber « l azk ab/aufbau c est par rapport au grundlohn » : les HEURES de
+    // l'AZK ne dépendent pas du taux ; sa BEWERTUNG (grundlohn, aufbauEuro, abbauEuro) suit le
+    // Grundlohn du mois, donc le taux d'octobre (16,50).
+    const stunden = ({ grundlohn, aufbauEuro, abbauEuro, ...h }) => h;   // eslint-disable-line no-unused-vars
+    expect(stunden(mit.azk), "les heures ne dépendent pas du taux").toEqual(stunden(ohne.azk));
+    expect(mit.azk.grundlohn, "AZK bewertet mit dem Grundlohn d'octobre").toBe(16.5);
+    expect(mit.azk.grundlohn).toBe(mit.lohnkosten.grundlohn.satz);
+    expect(mit.azk.abbauEuro, "Abbau × 16,50").toBe(Math.round(mit.azk.abbau * 16.5 * 100) / 100);
+    expect(mit.azk.aufbauEuro).toBe(Math.round(mit.azk.aufbau * 16.5 * 100) / 100);
   });
 
   it("octobre : le Stundenzettel dit l'euro du Lohn-Monat, au centime", () => {

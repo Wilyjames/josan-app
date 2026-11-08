@@ -94,7 +94,10 @@ describe("S165-3/2/5 · ③ ce que l'ecran passe vraiment a ses trois appels", (
     expect(LOHN).toContain("kategorienJeMa: kategorienJeMaFuer(m)");
   });
   it("plus un seul appel a berechneLohnMonat sans carte dans cet ecran", () => {
-    const appels = LOHN.split("berechneLohnMonat({").length - 1;
+    // 04.11.2026 · AUD-D16-G5-012 : le mois affiché passe par `lohnMonatArgumente`
+    // (lohn/lohnMonatQuelle.js), qui reçoit `kategorienJeMaFuer` et le rend en
+    // `kategorienJeMa` — compté avec les deux autres appels.
+    const appels = LOHN.split("berechneLohnMonat({").length - 1 + LOHN.split("berechneLohnMonat(lohnMonatArgumente({").length - 1;
     const mitKarte = LOHN.split("kategorienJeMa").length - 1;
     expect(appels, "trois : le mois, le mois d'avant, la memoire").toBe(3);
     expect(mitKarte >= appels, "chaque appel nomme la carte").toBe(true);

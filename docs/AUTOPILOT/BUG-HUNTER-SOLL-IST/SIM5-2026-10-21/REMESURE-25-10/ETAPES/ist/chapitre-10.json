@@ -1,0 +1,147 @@
+{
+  "chapitre": 10,
+  "sous_parties": ["S048", "S049", "S050"],
+  "source": "T15, 25.10.2026 — t15-chap10-s048-diag.mjs, t15-chap10-diag.mjs, t15-chap10-s049-s050.mjs, t15-chap10-s049-retry-s050-fix.mjs, t15-chap10-decisions-finales.mjs, t15-chap10-vorschuss-final.mjs, t15-chap10-vorschuss-final2.mjs. Comptes p-sim5-m01..m05 (MA), p-rolle-chefin, p-rolle-lohn.",
+  "build_servi_note": "Un déploiement a eu lieu PENDANT cette passe (index-C6paDQ0l.js → index-CYE75cJk.js). Simple constat de session, pas un défaut en soi : il a changé l'attribut HTML type du champ Betrag de l'espace Vorschuss (plus de type=\"number\" explicite, résolu \"text\" côté DOM mais invisible à un sélecteur CSS [type=\"...\"]) — corrigé en ciblant le placeholder (\"z. B. 300\"). Les décisions GENEHMIGT/Lohn Abzüge ont été rejouées et vérifiées APRÈS ce déploiement, sur le build index-CYE75cJk.js.",
+  "constat_methode_s049": {
+    "titre": "La décision du Vorschuss de Benoit (M02, 320€) a échoué 3 fois avant de réussir à la 4ᵉ tentative — trois causes distinctes, toutes du côté script, aucune n'est restée un défaut non élucidé.",
+    "detail": "(1) Premier essai (dans t15-chap10-s049-s050.mjs) : la carte n'a même pas été trouvée car le DÉPÔT lui-même avait échoué avant (sélecteur Betrag cassé par le déploiement). (2) Deuxième essai (t15-chap10-decisions-finales.mjs, après le dépôt corrigé) : carte trouvée après attente patiente, bouton Genehmigen cliqué, mais aucun toast et aucun changement de statut après rechargement — cause trouvée ensuite en relisant SonstigeAntraegeBereich.jsx (fonction wrap(), lignes 63-86) : Genehmigen/Ablehnen sur CE module passe par une boîte de confirmation frage() distincte (« Diesen Antrag genehmigen? », bouton OK « Genehmigen ») que ce script ne gérait pas — le clic initial ouvrait la boîte, qui restait ouverte sans jamais être confirmée. (3) Troisième essai (t15-chap10-vorschuss-final.mjs, écrit pour gérer frage()) : la LECTURE de la carte avant clic n'utilisait pas d'attente patiente (contrairement à decisions-finales.mjs) — carte_trouvee est revenu false et le bloc de décision n'a jamais été exécuté, donc la correction frage() n'a jamais été mise à l'épreuve. (4) Quatrième essai (t15-chap10-vorschuss-final2.mjs, combinant attente patiente ET gestion frage()) : carte trouvée, bouton cliqué, boîte frage() détectée et confirmée, toast « ✓ Antrag bearbeitet » obtenu, statut GENEHMIGT confirmé après rechargement (bouton « ↩ Entscheidung zurücknehmen » remplaçant Genehmigen/Ablehnen). PAS de candidat_defaut_non_arbitre retenu pour la décision elle-même : les 3 échecs s'expliquent intégralement par des défauts de script, et le round trip complet a fini par réussir proprement.",
+    "a_refaire": "Pour toute future mesure touchant ce module (Tausch/Vorschuss, SonstigeAntraegeBereich.jsx) : TOUJOURS prévoir la boîte frage() après le clic initial sur Genehmigen/Ablehnen, et TOUJOURS attendre patiemment (wiederholtPruefen) avant de juger une carte absente."
+  },
+  "instances": [
+    {
+      "id": "S048-M01",
+      "statut": "BLOQUE_ENV",
+      "note": "Alice Muster. Diagnostic unique avant tout verdict (lu dans App.jsx, modal tausch, shifts={nextShifts(data,name).slice(0,15)}) : l'espace « Schicht-Tausch beantragen » s'ouvre bien (pas de modale ni de refus), mais le sélecteur « Welche Schicht? » n'affiche qu'une seule option (le placeholder « — Schicht wählen — »), donc zéro vacation réelle disponible à échanger. Même cause transverse que le chapitre 7 (0 Einsatz constaté pour KW45 sur les 5 identités de jeu dans ce staging) — ce n'est pas un défaut propre à S048, mais un blocage d'environnement qui empêche de dérouler la suite (réponse du collègue, reprise responsable, application au plan).",
+      "preuve": "evidence/chap10-journal/S048-diag-2026-10-25T09-09-23-714Z.json",
+      "assertions": {
+        "S048.P01": { "actual": null, "raison": "aucune Schicht réelle disponible à sélectionner — la demande ne peut même pas être composée, voir note" },
+        "S048.P02": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S048.P03": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S048.P04": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S048.P05": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S048.N01": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S048.N02": { "actual": null, "raison": "dépend de P01, jamais atteint" }
+      }
+    },
+    { "id": "S048-M02", "statut": "NOT_RUN", "note": "Aucun cas joué pour ce sujet — la cause transverse constatée sur M01 (0 Einsatz réel) est une forte présomption, pas une preuve pour M02 : non testé, non affirmé.", "preuve": null },
+    { "id": "S048-M03", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S048-M04", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S048-M05", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    {
+      "id": "S049-M02",
+      "statut": "PASS_PARTIEL",
+      "note": "Benoit Muster — cas complet visé (320€, « T15 SIM5 25.10 — S049, cas complet (décision + Lohn Abzüge vérifiés) »). Dépôt confirmé (toast « ✓ Antrag gesendet », montant visible). Décision chefin confirmée au 4ᵉ essai (voir constat_methode_s049) : bouton Genehmigen → boîte frage() confirmée → toast « ✓ Antrag bearbeitet » → statut GENEHMIGT après rechargement. Lohn → Abzüge : ligne retrouvée aussitôt après la décision, AVANT l'échéance réelle (affichée au 15.11.26, hors fenêtre du test) — « ✓ ABZUZIEHEN », mention « Teilbetrag » distincte, aucune mention de virement bancaire associée à l'approbation.",
+      "preuve": "evidence/chap10-journal/S049-retry-S050-fix-2026-10-25T09-10-52-432Z.json ; evidence/chap10-journal/vorschuss-final2-2026-10-25T09-19-33-921Z.json ; evidence/chap10-journal/lohn-abzuege-final3-2026-10-25T09-19-44-429Z.json",
+      "assertions": {
+        "S049.P01": { "actual": true, "note": "dépôt confirmé, toast + montant visible" },
+        "S049.P02": { "actual": true, "note": "chefin a examiné puis décidé (Genehmigen, via la boîte frage()) — statut GENEHMIGT confirmé après rechargement" },
+        "S049.P03": { "actual": true, "note": "la ligne apparaît dans Lohn → Abzüge immédiatement après GENEHMIGT, avec son échéance affichée à l'avance (15.11.26) ; l'échéance elle-même n'était pas atteinte pendant la fenêtre du test, donc le décompte réel au jour J n'a pas pu être observé — seule la visibilité anticipée de la ligne est confirmée" },
+        "S049.P04": { "actual": null, "raison": "le champ « Teilbetrag » existe dans l'interface mais la retenue effective n'a pas eu lieu pendant la fenêtre du test (échéance au 15.11.26) — non vérifiable en pratique à cette date" },
+        "S049.N01": { "actual": true, "note": "aucune mention de virement bancaire n'accompagne l'approbation ; l'app ne prétend à aucun moment effectuer un virement" },
+        "S049.N02": { "actual": true, "note": "le statut passe de « ⏳ WARTET AUF ENTSCHEIDUNG » à « ✓ ABZUZIEHEN » (programmé, pas déjà prélevé) lors de la seule approbation — pas de consommation immédiate de la retenue" }
+      }
+    },
+    {
+      "id": "S049-M03",
+      "statut": "PASS_PARTIEL",
+      "note": "Cem Muster, 150€. Dépôt seul confirmé (toast « ✓ Antrag gesendet », montant visible). Pas de décision individuelle jouée sur ce cas (le mécanisme de décision a été vérifié sur M02).",
+      "preuve": "evidence/chap10-journal/S049-retry-S050-fix-2026-10-25T09-10-52-432Z.json",
+      "assertions": {
+        "S049.P01": { "actual": true },
+        "S049.P02": { "actual": null, "raison": "non joué pour ce sujet — voir S049-M02 pour le mécanisme de décision" },
+        "S049.P03": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.P04": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.N01": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.N02": { "actual": null, "raison": "non joué pour ce sujet" }
+      }
+    },
+    {
+      "id": "S049-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "Daria Muster, 210€. Dépôt seul confirmé (toast « ✓ Antrag gesendet », montant visible). Pas de décision individuelle jouée sur ce cas.",
+      "preuve": "evidence/chap10-journal/S049-retry-S050-fix-2026-10-25T09-10-52-432Z.json",
+      "assertions": {
+        "S049.P01": { "actual": true },
+        "S049.P02": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.P03": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.P04": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.N01": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.N02": { "actual": null, "raison": "non joué pour ce sujet" }
+      }
+    },
+    {
+      "id": "S049-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel, 175€. Dépôt seul confirmé (toast « ✓ Antrag gesendet », montant visible). Pas de décision individuelle jouée sur ce cas.",
+      "preuve": "evidence/chap10-journal/S049-retry-S050-fix-2026-10-25T09-10-52-432Z.json",
+      "assertions": {
+        "S049.P01": { "actual": true },
+        "S049.P02": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.P03": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.P04": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.N01": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S049.N02": { "actual": null, "raison": "non joué pour ce sujet" }
+      }
+    },
+    { "id": "S049-M01", "statut": "NOT_RUN", "note": "Aucun cas Vorschuss préparé pour ce sujet dans cette passe.", "preuve": null },
+    {
+      "id": "S050-M01",
+      "statut": "PASS_PARTIEL",
+      "note": "Alice Muster — cas le plus complet : les DEUX chemins (Gespräch ET Sonstiger Antrag avec pièce jointe) ont été déposés ET décidés par la chefin. Gespräch : dépôt confirmé (toast de dépôt, « eingereicht » visible), décision confirmée (toast « Antrag genehmigt »). Sonstiger Antrag (pièce « sonstige-exercice.pdf », fichier d'exercice sans donnée réelle) : dépôt confirmé avec pièce jointe ; décision a d'abord échoué deux fois sur le même défaut d'interaction déjà rencontré au chapitre 9/S042 (la prévisualisation `.datei-vorschau-bg`, ouverte pour vérifier la pièce avant de décider, reste au-dessus de tout et intercepte le clic sur Genehmigen — confirmé ici par le verrou `title=\"📎 zuerst öffnen\"` sur le bouton avant ouverture de la pièce) — corrigée en fermant explicitement la prévisualisation avant de cliquer Genehmigen : toast « Antrag genehmigt » obtenu, statut GENEHMIGT confirmé après rechargement. Achat PSA (P04/N01/N02) non abordé — hors de portée sans module d'achat exploré.",
+      "preuve": "evidence/chap10-journal/S049-S050-2026-10-25T09-07-19-781Z.json ; evidence/chap10-journal/S049-retry-S050-fix-2026-10-25T09-10-52-432Z.json ; evidence/chap10-journal/decisions-finales-2026-10-25T09-12-43-438Z.json",
+      "assertions": {
+        "S050.P01": { "actual": true, "note": "Gespräch déposé et décidé (Antrag genehmigt)" },
+        "S050.P02": { "actual": true, "note": "Sonstiger Antrag déposé avec besoin décrit ET pièce jointe (pdf d'exercice), conservés jusqu'à la décision" },
+        "S050.P03": { "actual": true, "note": "la chefin a traité les deux (Genehmigen), avec confirmation visible du statut GENEHMIGT après rechargement pour les deux types" },
+        "S050.P04": { "actual": null, "raison": "aucun module d'achat/PSA exploré dans cette passe" },
+        "S050.N01": { "actual": null, "raison": "non vérifié directement (aucune Bestellung PSA recherchée) — aucun indice contraire observé non plus" },
+        "S050.N02": { "actual": null, "raison": "non vérifié directement — aucun module d'achat exploré" }
+      }
+    },
+    {
+      "id": "S050-M02",
+      "statut": "PASS_PARTIEL",
+      "note": "Benoit Muster — dépôt seul d'un Sonstiger Antrag, SANS pièce jointe (texte seul). Dépôt confirmé (« eingereicht » visible). Pas de décision individuelle jouée sur ce cas.",
+      "preuve": "evidence/chap10-journal/S049-S050-2026-10-25T09-07-19-781Z.json",
+      "assertions": {
+        "S050.P01": { "actual": null, "raison": "non joué pour ce sujet (seul Sonstiger Antrag testé ici, pas Gespräch)" },
+        "S050.P02": { "actual": true, "note": "besoin décrit conservé ; aucune pièce jointe pour ce dépôt (texte seul) — la partie « pièce » de l'assertion n'est donc pas démontrée pour CE cas précis" },
+        "S050.P03": { "actual": null, "raison": "non joué pour ce sujet — voir S050-M01 pour le mécanisme de décision" },
+        "S050.P04": { "actual": null, "raison": "non joué" },
+        "S050.N01": { "actual": null, "raison": "non joué" },
+        "S050.N02": { "actual": null, "raison": "non joué" }
+      }
+    },
+    {
+      "id": "S050-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "Daria Muster — dépôt seul d'un Gespräch. Dépôt confirmé (« eingereicht » visible). Pas de décision individuelle jouée sur ce cas.",
+      "preuve": "evidence/chap10-journal/S049-S050-2026-10-25T09-07-19-781Z.json",
+      "assertions": {
+        "S050.P01": { "actual": true, "note": "dépôt confirmé ; décision non jouée pour ce sujet" },
+        "S050.P02": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S050.P03": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S050.P04": { "actual": null, "raison": "non joué" },
+        "S050.N01": { "actual": null, "raison": "non joué" },
+        "S050.N02": { "actual": null, "raison": "non joué" }
+      }
+    },
+    {
+      "id": "S050-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel — dépôt seul d'un Sonstiger Antrag, SANS pièce jointe. Dépôt confirmé (« eingereicht » visible). Pas de décision individuelle jouée sur ce cas.",
+      "preuve": "evidence/chap10-journal/S049-S050-2026-10-25T09-07-19-781Z.json",
+      "assertions": {
+        "S050.P01": { "actual": null, "raison": "non joué pour ce sujet (seul Sonstiger Antrag testé ici)" },
+        "S050.P02": { "actual": true, "note": "besoin décrit conservé ; aucune pièce jointe pour ce dépôt" },
+        "S050.P03": { "actual": null, "raison": "non joué pour ce sujet" },
+        "S050.P04": { "actual": null, "raison": "non joué" },
+        "S050.N01": { "actual": null, "raison": "non joué" },
+        "S050.N02": { "actual": null, "raison": "non joué" }
+      }
+    },
+    { "id": "S050-M03", "statut": "NOT_RUN", "note": "Aucun cas Gespräch/Sonstiger Antrag préparé pour ce sujet dans cette passe.", "preuve": null }
+  ],
+  "a_refaire": "S048 : rejouer sur M02-M05 pour confirmer individuellement le même blocage (0 Einsatz réel), et — si un futur jeu de données donne des vacations réelles — dérouler la chaîne complète (réponse collègue, reprise responsable, geste d'application, distinction genehmigt≠umgesetzt). S049 : jouer une décision individuelle sur M03/M04/M05 (P02-N02), et revenir sur la ligne Lohn Abzüge de M02 après le 15.11.26 pour vérifier le décompte réel (P04) une fois l'échéance atteinte. S050 : compléter M02/M05 avec leur second chemin (Gespräch pour les deux) et une décision individuelle, jouer un cas M03, et — seulement si un module d'achat/PSA est repéré et cadré au préalable (anchors, scope de capture) — vérifier P04/N01/N02 (non-création automatique de Bestellung PSA)."
+}

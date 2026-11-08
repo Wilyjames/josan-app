@@ -4,7 +4,7 @@
 //  Chaque opération passe par la trace universelle (cahier §1) : quoi,
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -30,8 +30,13 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   hausKonflikte, hausWarnungText,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN } from "./logic.js";
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
+// Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
+// Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
+// une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
+import { kraftstoffRepository } from "../kraftstoff/repository.js";
+import { wegToleranzWert } from "../kraftstoff/wegToleranz.js";
 // 05.09.2026 · S98 — la relance 168 h a sa garde À LA PORTE. Six profils
 // ouvrent l'écran Unterkunft (DISPO_ALLOW), cinq seulement écrivent le
 // domaine (SCHREIB_BEREICHE) : la matrice, jamais une liste en dur.
@@ -73,16 +78,16 @@ const rid = () =>
     ? crypto.randomUUID()
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const invalidiere = () => {
-  try {
-    // La racine LITTÉRALE — le banc interaktion.invalidation-clefs vérifie le
-    // contrat lecture↔invalidation sur les littéraux (n°39 : « immédiatement »).
-    queryClient.invalidateQueries({ queryKey: ["unterkunft"] });
-    // Konzept 07.08, pas ⑥ : la Statistik lit les loyers, Zuordnungen et
-    // Verträge — une écriture ici doit s'y refléter sans attendre.
-    queryClient.invalidateQueries({ queryKey: ["statistik"] });
-  } catch { /* hors React */ }
-};
+// 04.11.2026 · AUD-D12-011 — « Anlegen » 5,0 s : le PRÉFIXE relisait les neuf lectures du module pour UNE clé écrite. La porte relit la clé ÉCRITE (bus `aufSchreiben`) ;
+// sans trace de ce qui a été écrit, elle retombe sur la racine LITTÉRALE ["unterkunft"] (contrat du banc interaktion.invalidation-clefs, n°39 : « immédiatement »).
+const UK_GESCHRIEBEN = new Set(); try { aufSchreiben((k) => { if (typeof k === "string" && k.includes("state:unterkunft")) UK_GESCHRIEBEN.add(k.slice(k.indexOf("state:unterkunft"))); }); } catch { /* banc sans bus */ }
+const ukQks = (k) => ({ "state:unterkunft": [UNTERKUNFT_QK], "state:unterkunft_zuordnungen": [["unterkunft", "zuordnungen"]], "state:unterkunft_vertraege": [["unterkunft", "vertraege"]], "state:unterkunft_zahlungen": [["unterkunft", "zahlungen"]], "state:unterkunft_regeln": [["unterkunft", "regeln"]], "state:unterkunft_entscheidungen": [["unterkunft", "entscheidungen"], ["unterkunft", "entscheidung-kandidaten"]], "state:unterkunft_entscheidung_regeln": [["unterkunft", "entscheidung-regeln"]], "state:unterkunft:elmarke": [["unterkunft", "el-marke"]] })[k] || null;
+const invalidiere = () => { try {
+    const je = [...UK_GESCHRIEBEN].map(ukQks); UK_GESCHRIEBEN.clear();
+    if (!je.length || je.some((q) => !q)) queryClient.invalidateQueries({ queryKey: ["unterkunft"] });
+    else for (const qk of je.flat()) queryClient.invalidateQueries({ queryKey: qk, exact: true });
+    queryClient.invalidateQueries({ queryKey: ["statistik"] });   // Konzept 07.08, pas ⑥ : la Statistik lit loyers, Zuordnungen et Verträge
+  } catch { /* hors React */ } };
 
 const _roh = {
   async liste() {
@@ -131,7 +136,7 @@ const _roh = {
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
     const neu = { ...u, ...patch, id: u.id, belegungen: u.belegungen, zahlungen: u.zahlungen || [] };
-    const fehler = unterkunftFehler(neu); if (!fehler) { let bekannt = {}; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
+    const fehler = unterkunftFehler(neu); if (!fehler) { let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
     if (fehler) throw new Error(fehler);
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "geaendert", akteur, ref: id,
@@ -278,7 +283,7 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null }, akteur) {
+  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" }, akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     // ============================================================
     //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
@@ -353,7 +358,7 @@ const _roh = {
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
       details: { wer: name || maId, von, bis: bis || "offen", bett: b.bett || null,
-        bettKonflikt: konflikte.length || 0 } });
+        bettKonflikt: konflikte.length || 0 }, ...(clean(grund) ? { grund: clean(grund) } : {}) });
     if (warnung) {
       await logEreignis({ domaene: "unterkunft", aktion: "bett_doppelt_belegt", akteur, ref: id,
         vorher: null, nachher: warnung,
@@ -440,7 +445,7 @@ const _roh = {
     const b = u && (u.belegungen || []).find((x) => x.id === belegungId);
     if (!b) throw new Error("Belegung nicht gefunden.");
     const nb = { ...b, ...patch, id: b.id };
-    if (!nb.von) throw new Error("Beginn (von) ist Pflicht.");
+    if (!nb.von) throw new Error("Beginn (von) ist Pflicht."); if (b.bis && patch && patch.bis !== undefined && !clean(patch.bis)) throw new Error("Auszug zurücknehmen nur über „↺ Auszug zurücknehmen“ — mit Grund."); // R33 : vider « bis » rouvrait le séjour SANS motif, sans trace « wieder geöffnet » et sans prévenir l'homme — la porte de retour (`belegungWiederOeffnen`) est la seule
     if (nb.bis && nb.bis < nb.von) throw new Error("Ende liegt vor dem Beginn.");
     // 18.10.2026 · train 4 — LE ✎ FAIT LA MÊME ÉCRITURE QUE LA PORTE DE
     // SORTIE, IL PASSE PAR LE MÊME VERROU. Un patch qui déplace von ou bis
@@ -465,6 +470,8 @@ const _roh = {
       vorher: `${b.von}→${b.bis || "offen"}${b.bett ? " · " + b.bett : ""}`,
       nachher: `${nb.von}→${nb.bis || "offen"}${nb.bett ? " · " + nb.bett : ""}`,
       details: { wer: nb.name || nb.maId, bett: clean(nb.bett) || null } });
+    // AUDIT-KOSTEN K10 — l'homme ne lisait que les ANCIENNES dates : sa cloche (même id) les remplace.
+    if (nb.maId && (nb.von !== b.von || (nb.bis || "") !== (b.bis || ""))) await meldeBelegungMa(u, nb, "Unterkunft geändert");
     // 04.09.2026, décision C1 : déplacer un séjour (dates OU lit) peut créer
     // le même chevauchement que la saisie initiale. Même avertissement, même
     // absence de refus — sinon le contrôle ne tiendrait que sur `belegen` et
@@ -530,6 +537,7 @@ const _roh = {
     // compte (leur cloche sonne, par la même fabrique que `belegen`).
     const wegBelegungen = [];
     const neuOhneKonto = [];
+    const mitKonto = []; // AUDIT-KOSTEN K10b : l'homme AVEC compte déplacé ne recevait aucune cloche
     const neu = alt.map((u) => {
       let belegungen = u.belegungen || [];
       // dans les AUTRES maisons : la journée s'en va — période d'un jour
@@ -558,9 +566,11 @@ const _roh = {
             // ============================================================
             if (b.bis === datum) { wegBelegungen.push(b.id); return []; }
             const morgen = new Date(datum + "T12:00:00"); morgen.setDate(morgen.getDate() + 1);
+            if (b.maId) mitKonto.push({ u, b: { ...b, von: morgen.toISOString().slice(0, 10) }, titel: "Unterkunft geändert" }); // K10b
             return [{ ...b, von: morgen.toISOString().slice(0, 10) }];
           }
           aktionen.push({ aktion: "umgezogen", haus: u.name, vorher: `${b.von}→${b.bis || "offen"}`, nachher: `${b.von}→${tagVorher(datum)}` });
+          if (b.maId) mitKonto.push({ u, b: { ...b, bis: tagVorher(datum) }, titel: "Unterkunft geändert" }); // K10b
           return [{ ...b, bis: tagVorher(datum) }];
         });
       }
@@ -569,13 +579,14 @@ const _roh = {
         const nb = { id: rid(), maId, name: name || "", von: datum, bis: datum };
         belegungen = [...belegungen, nb];
         aktionen.push({ aktion: "tag_gesetzt", haus: u.name });
-        if (!maId) neuOhneKonto.push({ u, b: nb });
+        if (!maId) neuOhneKonto.push({ u, b: nb }); else mitKonto.push({ u, b: nb, titel: "Unterkunft zugewiesen" }); // K10b
       }
       return belegungen === u.belegungen ? u : { ...u, belegungen };
     });
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: neu });
     await zieheBelegungOhneKontoZurueck(wegBelegungen);
     for (const { u, b } of neuOhneKonto) await meldeBelegungOhneKonto(u, b);
+    for (const { u, b, titel } of mitKonto) await meldeBelegungMa(u, b, titel);
     await logEreignis({ domaene: "unterkunft",
       aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt", akteur,
       ref: unterkunftId, details: { wer: name || maId, datum, schritte: aktionen } });
@@ -832,12 +843,13 @@ const _roh = {
     const offen = [];
     for (const u of alt)
       for (const b of u.belegungen || [])
-        if (b && b.maId === maId && !b.bis) offen.push({ u, b });
+        if (b && b.maId === maId && (!b.bis || b.bis > ende)) offen.push({ u, b }); // AUDIT-KOSTEN K14 : un séjour DATÉ qui dépasse le départ se borne aussi
     if (!offen.length) return { belegungen: 0, haeuser: 0 };
     const bisFuer = (b) => (ende < tagVon(b) ? tagVon(b) : ende);
-    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
+    const kuenftig = (b) => tagVon(b) > ende; // K14 : il n'a pas eu lieu — il se retire (tracé), il ne se raccourcit pas à une nuit fantôme
+    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: kuenftig(b) ? tagVon(b) : bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
-      ? { ...u, belegungen: (u.belegungen || []).map((b) => ((b && b.maId === maId && !b.bis)
+      ? { ...u, belegungen: (u.belegungen || []).filter((b) => !(b && offen.some((o) => o.b === b) && kuenftig(b))).map((b) => ((b && offen.some((o) => o.b === b))
         ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
             beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
             beendetAm: new Date().toISOString() }
@@ -846,7 +858,7 @@ const _roh = {
     for (const { u, b } of offen)
       await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
         ref: u.id, grund: "Mitarbeiter entfernt",
-        vorher: `${tagVon(b)}→offen`, nachher: `${tagVon(b)}→${bisFuer(b)}`,
+        vorher: `${tagVon(b)}→${b.bis || "offen"}`, nachher: kuenftig(b) ? "entfernt (künftig)" : `${tagVon(b)}→${bisFuer(b)}`,
         details: { wer: b.name || b.maId, mitarbeiterId: maId, haus: u.name,
           bett: b.bett || null, freiAb: bisFuer(b) } });
     invalidiere();
@@ -855,7 +867,7 @@ const _roh = {
       typ: "unterkunft_belegung_beendet", prioritaet: "wichtig",
       titel: "Bett frei — Mitarbeiter entfernt",
       text: offen.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
-        + ` frei ab ${bisFuer(b)}`).join(" · ")
+        + (kuenftig(b) ? ` künftiger Aufenthalt ${tagVon(b)}→${b.bis || "offen"} gestrichen` : ` frei ab ${bisFuer(b)}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
     return { belegungen: offen.length, haeuser: betroffeneHaeuser.size };
@@ -927,11 +939,16 @@ export const UNTERKUNFT_REGELN_KEY = "state:unterkunft_regeln";
 export const UNTERKUNFT_ENTSCHEIDUNG_KEY = "state:unterkunft_entscheidungen";
 export const UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY = "state:unterkunft_entscheidung_regeln";
 
-/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
- *  de cloche ne doit jamais faire échouer l'action métier. */
+/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec de cloche ne doit jamais faire échouer l'action métier. */
+async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[unterkunft] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[unterkunft] notification", e); }
+}
+/** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
+async function meldeBelegungMa(u, b, titel) {
+  await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId, typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
+    titel, text: `${[u.name, clean(u.adresse)].filter(Boolean).join(" · ")} — ${b.von} → ${b.bis || "offen"}.`, ziel: { view: "unterkunft" } });
 }
 
 /** ============================================================
@@ -1191,18 +1208,40 @@ const _zuordnungen = {
     if (fehler) throw new Error(fehler);
     if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
       throw new Error("Unterkunft nicht gefunden.");
-    const z = { id: rid(), unterkunftId: daten.unterkunftId, baustelle: clean(daten.baustelle),
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LA CLEF DE L'ENVOI, MOITIÉ MAGASIN.
+    //  Même idiome que `belegen` (l.281) et `zahlungErfassen` (l.587) de ce
+    //  fichier, lui-même recopié de `zeitbefundRepository.abrechnungNachtragen`
+    //  (zeitbefund/repository.js:992-999) : la clef vient de l'APPELANT, une
+    //  clef déjà vue rend l'écriture déjà faite — sans erreur rendue, sans
+    //  second effet, sans seconde cloche. Elle se lit APRÈS les gardes de
+    //  forme et AVANT le verrou du mois : un non-geste ne se demande pas.
+    //  Deux envois DÉLIBÉRÉS restent deux actes : ils portent deux clefs.
+    // ============================================================
+    //  CE QUE LE SECOND CLIC POSAIT ICI : une SECONDE affectation de la même
+    //  Baustelle sur la même maison, donc une seconde clé de répartition du
+    //  loyer sur les mêmes nuits — la capacité se croyait dépassée contre
+    //  elle-même (`pruefeKapazitaet`), et Q24 refusait ensuite tout crayon
+    //  manuel parce que les parts ne faisaient plus 100 %. La clef se lit
+    //  AVANT la somme des parts : rejuger Q24 contre un monde qui porte déjà
+    //  l'affectation refuserait un geste qui a déjà réussi.
+    const ruf = clean(daten && daten.clientRequestId) || null;
+    const alt = await _zuordnungen.liste();
+    if (ruf) {
+      const schon = alt.find((x) => x && x.clientRequestId === ruf);
+      if (schon) return schon;
+    }
+    const z = { id: rid(), clientRequestId: ruf, unterkunftId: daten.unterkunftId, baustelle: clean(daten.baustelle),
       von: daten.von, bis: daten.bis || "", geplant: +daten.geplant || 0,
       tatsaechlich: +daten.tatsaechlich || 0,
       anteilProzent: daten.anteilProzent != null ? +daten.anteilProzent : null,
       quelle: daten.quelle === "einsatzplanung" ? "einsatzplanung" : "manuell",
       notiz: daten.notiz || "", beendet: false, ts: new Date().toISOString() };
-    const alt = await _zuordnungen.liste();
     // Q24 — 02.09.2026, agents · WILFRID A TRANCHÉ : les parts « manuell »
     // sont des pourcentages ABSOLUS du loyer, et une maison dont elles ne font
     // pas 100 % ne s'enregistre pas. Le calcul ne les étire plus ; sans ce
     // refus, la moitié d'un loyer resterait non imputée sans décision.
-    const anteilFehler = anteilSummeFehler(alt, z);
+    const gleich = zuordnungDoppel([...alt, z]).find((d) => d.doppel === z); if (gleich) throw new Error(`Diese Zuordnung besteht bereits (${gleich.original.baustelle || "—"}, ${gleich.original.von} → ${gleich.original.bis || "offen"}, ${+gleich.original.geplant || 0} geplant) — bitte die bestehende ändern statt eine zweite anzulegen.`); const anteilFehler = anteilSummeFehler(alt, z); // 04.11.2026 · AUD-D12-002 — la clef d'envoi ne couvre que le double clic ; deux envois DÉLIBÉRÉS de la même affectation (maison, Baustelle, von, bis) posaient deux clés de répartition sur les mêmes nuits (staging 49409da8… : 168,75 € de Leerstand passés au chantier). Garde métier : la copie est refusée, l'existante nommée. Sur une ligne existante : le compte de lignes de ce fichier est épinglé (sim5-t6u).
     if (anteilFehler) throw new Error(anteilFehler); for (const m of anlegenMonate({ von: z.von, bis: z.bis })) await monatSperrePruefen(m, "Zuordnung anlegen", ZEITRAUM_RAT); // TRAIN 5 · famille de la porte ⑨ : une affectation qui NAÎT pose la clé de répartition du loyer dans chacun de ses mois — ses jumelles beenden (l.1258) et wiederOeffnen (l.1306) demandent déjà ; derrière la forme ET Q24
     const neu = [...alt, z];
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
@@ -1247,6 +1286,8 @@ const _zuordnungen = {
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zuordnung nicht gefunden.");
     const ende = bis || heuteIso();
+    // 05.11.2026 (W6, sonde LAUF 4 du 10.12) — LE REJEU NE MANGE PLUS LE TERME D'AVANT : une Zuordnung déjà close à cette date est rendue telle quelle (même règle que `_vertraege.beenden`, Gate Sweep ①).
+    if (z.beendet && clean(z.bis) === ende) return z;
     // 03.09.2026, agents (R13 · A5 / T-integrite) — meme asymetrie que
     // `freigeben` : `zuordnungFehler` refuse une fin avant le debut a
     // `anlegen` et a `aendern`, et `beenden` ecrivait `bis` en direct. Une
@@ -1271,6 +1312,36 @@ const _zuordnungen = {
     // ne pose jamais d'avis neuf, il n'en retire que. C'est ici que le fait
     // se règle le plus souvent, et c'est ici qu'on n'appelait rien.
     await pruefeKapazitaet(z.unterkunftId, neu);
+    // ------------------------------------------------------------
+    //  24.10.2026 · LOT T10 (gate sweep ⑩) — LA CLÔTURE DÉPLAÇAIT LE LOYER
+    //  SANS PRÉVENIR PERSONNE.
+    //
+    //  Mesuré : BEWEIS-BANC-2026-11-28.jsonl:472, `avis: []`. Et c'est la
+    //  DOCTRINE DE CE BLOC qui réclame la correction : la porte de retour
+    //  (`wiederOeffnen`, plus bas) pose en condition ④ du 04.09 « la cloche
+    //  aux mêmes profils que la clôture avait prévenus » — une clôture qui ne
+    //  prévenait personne. Le retour sonnait, l'aller non.
+    //
+    //  CE QUE LA CLÔTURE FAIT, dans les mots de ce fichier : « une Zuordnung
+    //  bornée sort des actives : sa part du loyer cesse d'être imputée au
+    //  chantier, la maison bascule en Leerstand sur les nuits suivantes, et
+    //  le coût retombe sur le compte général ». C'est de l'argent, et le seul
+    //  avis qui partait d'ici était un RETRAIT : `pruefeKapazitaet` ne peut,
+    //  sur ce chemin, que retirer l'alerte de débordement (n°315, juste au-
+    //  dessus) — aucun lecteur n'était donc atteint par le fait lui-même.
+    //
+    //  MÊME LISTE que son retour (`UNTERKUNFT_ZUORDNUNG_EMPFAENGER`) : ce qui
+    //  se dit à l'aller se dit au retour, aux mêmes. L'identifiant porte la
+    //  Zuordnung ET le destinataire — sans le destinataire, le second avis
+    //  écraserait le premier et un seul profil recevrait quoi que ce soit
+    //  (la leçon de `uk-kap:`, n°60).
+    // ------------------------------------------------------------
+    for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
+      await melde({ id: `uk-zuordnung-beendet:${drole}:${nz.id}`, an: "dispo:" + drole,
+        typ: "unterkunft_zuordnung_beendet", prioritaet: "wichtig",
+        titel: `Unterkunft-Zuordnung beendet: ${nz.baustelle}`,
+        text: `${nz.von} → ${ende}${clean(grund) ? " — " + clean(grund) : ""}.`,
+        ziel: { view: "unterkunft" } });
     return nz;
   },
 
@@ -1353,7 +1424,27 @@ const _vertraege = {
     if (fehler) throw new Error(fehler);
     if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
       throw new Error("Unterkunft nicht gefunden.");
-    for (const m of anlegenMonate({ von: daten.von, bis: daten.bis })) await monatSperrePruefen(m, "Vertrag anlegen", ZEITRAUM_RAT); const v = { id: rid(), unterkunftId: daten.unterkunftId, // TRAIN 5 · famille de la porte ⑩ : monatsKostenAm lit betrag+nebenkosten DU CONTRAT ACTIF, le repli kostenMonat seulement sans contrat — un bail qui NAÎT change le coût de chaque mois recouvert, même à 0 €
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LA CLEF DE L'ENVOI, MOITIÉ MAGASIN.
+    //  Même idiome que `belegen` (l.281) et `zahlungErfassen` (l.587) de ce
+    //  fichier, lui-même recopié de `zeitbefundRepository.abrechnungNachtragen`
+    //  (zeitbefund/repository.js:992-999) : la clef vient de l'APPELANT, une
+    //  clef déjà vue rend l'écriture déjà faite — sans erreur rendue, sans
+    //  second effet, sans seconde cloche. Elle se lit APRÈS les gardes de
+    //  forme et AVANT le verrou du mois : un non-geste ne se demande pas.
+    //  Deux envois DÉLIBÉRÉS restent deux actes : ils portent deux clefs.
+    // ============================================================
+    //  CE QUE LE SECOND CLIC SIGNAIT ICI : un SECOND BAIL sur la même maison,
+    //  aux mêmes dates. Et le terme fait autorité sur le montant (n°253) :
+    //  `monatsKostenAm` lit le contrat ACTIF, donc deux contrats actifs font
+    //  deux loyers possibles pour un même mois, et la règle 13 (« un contrat
+    //  ne se supprime pas ») interdit même d'effacer le double.
+    const ruf = clean(daten && daten.clientRequestId) || null;
+    if (ruf) {
+      const schon = (await _vertraege.liste()).find((x) => x && x.clientRequestId === ruf);
+      if (schon) return schon;
+    }
+    for (const m of anlegenMonate({ von: daten.von, bis: daten.bis })) await monatSperrePruefen(m, "Vertrag anlegen", ZEITRAUM_RAT); const v = { id: rid(), clientRequestId: ruf, unterkunftId: daten.unterkunftId, // TRAIN 5 · famille de la porte ⑩ : monatsKostenAm lit betrag+nebenkosten DU CONTRAT ACTIF, le repli kostenMonat seulement sans contrat — un bail qui NAÎT change le coût de chaque mois recouvert, même à 0 €
       partner: daten.partner || "", von: daten.von, bis: daten.bis || "",
       betrag: +daten.betrag || 0, nebenkosten: +daten.nebenkosten || 0,
       kaution: +daten.kaution || 0,
@@ -1362,21 +1453,23 @@ const _vertraege = {
       status: "Aktiv", notiz: daten.notiz || "",
       dateien: Array.isArray(daten.dateien) ? daten.dateien : [],
       ts: new Date().toISOString() };
-    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: [...(await _vertraege.liste()), v] });
+    const vorher = await _vertraege.liste(); await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: [...vorher, v] });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_angelegt", akteur, ref: v.id,
       details: { partner: v.partner, betrag: v.betrag, von: v.von, bis: v.bis || "offen" } });
     invalidiere();
-    return v;
+    Object.defineProperty(v, "ueberschneidung", { value: vertraegeImZeitraum(vorher, v.unterkunftId, v.von, v.bis || monatsEnde("9999-12")), enumerable: false }); return v; // 04.11.2026 · AUD-D12-001 — un second bail qui touche un mois déjà tenu par un autre contrat de la même maison : le plan posera DEUX échéances, le Soll du mois n'en compte qu'UN (sollKostenMonat, règle de la simulation). Le geste reste permis (la prolongation d'un séjour en est un, s.164) mais l'écran le DIT au moment où il se fait : `ueberschneidung` nomme les contrats touchés, comme `planErzeugen` nomme ses `uebersprungen`.
   },
 
   async aendern(id, patch, akteur) {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
+    if (patch && patch.status !== undefined && (clean(patch.status) === "Storniert") !== vertragStorniert(v)) throw new Error("Stornieren nur über „Stornieren“ (vor Beginn, mit Grund) — nicht über den Stift."); // AUDIT-KOSTEN K17
     const nv = vertragGeldNorm({ ...v, ...patch, id: v.id, unterkunftId: v.unterkunftId }); // LOT C ⑨⑩ (train 5) : « 900,00 » se range 900 — l'argent en nombre, comme anlegen le range
     const fehler = vertragFehler(nv);
     if (fehler) throw new Error(fehler); for (const m of vertragPatchMonate({ alt: v, neu: nv, patch })) await monatSperrePruefen(m, "Vertrag ändern"); // VERROU ABSENT 23.10 : ce crayon change les DATES mais aussi le MONTANT, et `monatsKostenAm` lit betrag+nebenkosten pour CHAQUE mois recouvert — le coût d'un mois clos changeait sans que rien ne le demande
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await _zahlungenNeu.planAbgleichen(nv, akteur); // AUDIT-KOSTEN F2-3 : le plan suit le loyer
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
       vorher: `${euro(v.betrag)} · ${v.von}→${v.bis || "offen"}`,
       nachher: `${euro(nv.betrag)} · ${nv.von}→${nv.bis || "offen"}`,
@@ -1435,10 +1528,11 @@ const _vertraege = {
   },
 
   /** @rueckweg wiederOeffnen — un contrat clos se rouvre. */
-  async beenden(id, bis, akteur, grund) {
+  async beenden(id, bis, akteur, grund, clientRequestId = null) {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
+    if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag wird nicht beendet.");
     const ende = bis || heuteIso();
     // 03.09.2026, agents (R13 · A5 / T-integrite) — la troisieme porte de la
     // meme famille. `vertragFehler` refuse une fin avant le debut ; `beenden`
@@ -1447,13 +1541,40 @@ const _vertraege = {
     // a 0 pour tous ses mois, et la dette deja planifiee cesse d'etre
     // reclamee. Un loyer ne s'efface pas parce qu'on ferme mal un contrat.
     const vFehler = vertragFehler({ ...v, bis: ende });
-    if (vFehler) throw new Error(vFehler); for (const m of auszugMonate({ alt: v, ende })) await monatSperrePruefen(m, "Vertrag beenden"); // VERROU ABSENT 23.10 : cette porte ETEIGNAIT du loyer dans un mois clos sans rien demander, alors que sa jumelle wiederOeffnen (l.1412) refuse de le RALLUMER — le terme fait autorite sur le montant (n°253)
+    if (vFehler) throw new Error(vFehler);
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LE REJEU MANGEAIT LE CHEMIN DE RETOUR.
+    //
+    //  Cette porte n'EMPILE rien : elle POSE un état. Rejouée, elle ne signait
+    //  donc pas une seconde clôture — elle faisait pire, en silence. Le
+    //  second passage relit un contrat dont `bis` vaut DÉJÀ `ende`, et
+    //  recopie cette valeur dans `beendetVorherBis` : le terme d'AVANT, la
+    //  seule chose que `wiederOeffnen` (l.1412) a pour défaire la clôture,
+    //  était remplacé par la clôture elle-même. Mesuré au banc : un bail au
+    //  31.10.2027 clos au 31.12.2026 puis rejoué rend `beendetVorherBis =
+    //  2026-12-31` — rouvrir le contrat ne rendait plus les dix mois de loyer
+    //  dû, et c'est de l'argent (n°253 : le terme fait autorité sur le
+    //  montant). Le Verlauf prenait de surcroît une seconde ligne
+    //  « vertrag_beendet » et l'équipage une seconde cloche.
+    //
+    //  LA CLEF VIENT DE L'APPELANT, comme pour les deux `anlegen` de ce
+    //  fichier, et elle vit SUR LA PIÈCE : la pièce porte déjà la décision,
+    //  on la rend telle quelle. Elle se lit après les gardes de forme et
+    //  avant le verrou du mois — un non-geste ne se demande pas. Une clôture
+    //  DÉLIBÉRÉE à une autre date est un acte neuf : clef neuve, et
+    //  `beendetVorherBis` se repose depuis le `bis` courant, comme avant.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && v.beendetClientRequestId === ruf) return v;
+    for (const m of auszugMonate({ alt: v, ende })) await monatSperrePruefen(m, "Vertrag beenden"); // VERROU ABSENT 23.10 : cette porte ETEIGNAIT du loyer dans un mois clos sans rien demander, alors que sa jumelle wiederOeffnen (l.1412) refuse de le RALLUMER — le terme fait autorite sur le montant (n°253)
     // 04.09.2026, constructeur R7 : le terme d'AVANT est gardé sur la pièce —
     // sans lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé.
-    const nv = { ...v, status: "Beendet", bis: ende, beendetVorherBis: v.bis || "" };
+    const nv = { ...v, status: "Beendet", bis: ende, beendetVorherBis: v.bis || "",
+      ...(ruf ? { beendetClientRequestId: ruf } : {}) };
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
       grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
+    await _zahlungenNeu.planAbgleichen(nv, akteur); // AUDIT-KOSTEN F2-2 : pas d'échéance après le terme
     invalidiere();
     // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
     // l'UUID quand il est vide — alors que la maison, elle, est toujours là.
@@ -1462,6 +1583,32 @@ const _vertraege = {
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_beendet", prioritaet: "info",
         titel: "Unterkunft-Vertrag beendet",
         text: `${vertragBezeichnung(v, haus)}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
+    return nv;
+  },
+
+  /** R33 · décision du 27.10 — L'ANNULATION AVANT LE DÉBUT. Rien ne se
+   *  supprime (règle 13) : le contrat reste lisible, « Storniert », sans Soll
+   *  (`vertragAktivAm` l'écarte), motif Pflicht, trace et avis. */
+  async stornieren(id, grund, akteur, clientRequestId = null) {
+    const alt = await _vertraege.liste();
+    const v = alt.find((x) => x.id === id);
+    const ruf = clean(clientRequestId) || null;
+    if (v && ruf && v.storniertClientRequestId === ruf) return v;
+    if (!clean(grund)) throw new Error("Grund der Stornierung ist Pflicht.");
+    const fehler = vertragStornoFehler(v, heuteIso(), await _zahlungenNeu.liste());
+    if (fehler) throw new Error(fehler);
+    const nv = { ...v, status: VERTRAG_STORNIERT, storniertAm: heuteIso(), storniertGrund: clean(grund),
+      storniertVorherStatus: v.status || "Aktiv", ...(ruf ? { storniertClientRequestId: ruf } : {}) };
+    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "vertrag_storniert", akteur,
+      grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
+    invalidiere();
+    const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
+    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
+        titel: "Unterkunft-Vertrag storniert",
+        text: `${vertragBezeichnung(v, haus)}: vor Beginn (${v.von}) storniert — ${clean(grund)}.`,
+        ziel: { view: "unterkunft" } });
     return nv;
   },
 };
@@ -1505,13 +1652,41 @@ const _zahlungenNeu = {
     return z;
   },
 
+  /** AUDIT-KOSTEN F2-2/F2-3 — le plan suit le CONTRAT (n°253 : le terme et le
+   *  montant font autorité). Une échéance OUVERTE (rien versé, pas « In Klärung »,
+   *  mois non clos) hors du terme se retire, tracée ; dans le terme, son Soll
+   *  reprend betrag+nebenkosten, même payée d'avance (le Soll suit, l'Ist reste).
+   *  Une échéance déjà payée ne se retire jamais : l'argent encaissé reste lisible. */
+  async planAbgleichen(v, akteur) {
+    if (!v || !v.id) return;
+    const alt = await _zahlungenNeu.liste();
+    const von = String(v.von || "").slice(0, 7); const bis = String(v.bis || "").slice(0, 7);
+    const imTerm = { has: (m) => !!m && (!von || m >= von) && (!bis || m <= bis) };
+    const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
+    const neu = []; const weg = []; const geaendert = [];
+    for (const z of alt) {
+      const eigen = z && z.vertragId === v.id && z.status !== "In Klärung";
+      let frei = eigen;
+      if (eigen) try { await monatSperrePruefen(z.monat, "Zahlungsplan abgleichen"); } catch (e) { if (!e || !e.monatGeschlossen) throw e; frei = false; }
+      if (frei && !(+z.betragIst > 0) && !imTerm.has(z.monat)) { weg.push(z); continue; }
+      if (frei && +z.betragSoll !== soll) { geaendert.push(z); neu.push({ ...z, betragSoll: soll }); continue; }
+      neu.push(z);
+    }
+    if (!weg.length && !geaendert.length) return;
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: neu });
+    await logEreignis({ domaene: "unterkunft", aktion: "zahlungsplan_abgeglichen", akteur, ref: v.id,
+      details: { entfernt: weg.map((z) => z.monat), sollNeu: soll, angepasst: geaendert.map((z) => z.monat) } });
+    invalidiere();
+  },
+
   /** Le plan d'échéances d'un contrat, mois par mois jusqu'à `bisMonat` —
    *  idempotent grâce aux ids déterministes : les mois déjà plantés restent. */
   /** @rueckweg loeschen — une échéance du plan se retire. */
   async planErzeugen(vertragId, bisMonat, akteur) {
     const v = (await _vertraege.liste()).find((x) => x.id === vertragId);
-    if (!v) throw new Error("Vertrag nicht gefunden.");
+    if (!v) throw new Error("Vertrag nicht gefunden."); if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag hat keinen Zahlungsplan.");
     const proxy = { vertragsBeginn: v.von, vertragsEnde: v.bis, belegungen: [], zahlungen: [] };
+    await _zahlungenNeu.planAbgleichen(v, akteur); // AUDIT-KOSTEN F2-3 : « l'existante fait foi » sauf contre le contrat
     // LOT 524 (09.10.2026, audit LAUF 3, classe B) : LE MOIS CLOS EST SAUTE,
     // PAS LA SUITE. Mesure au code : `planen` refuse un mois clos (verrou du
     // mois, juste), et ce refus sortait de la boucle ; les mois OUVERTS qui
@@ -1637,6 +1812,21 @@ const _zahlungenNeu = {
     if (monat !== z.monat) await monatSperrePruefen(monat, "Zahlung korrigieren");
     const fehler = zahlungFehler({ ...nz, betragSoll: nz.betragSoll, faelligAm: nz.faelligAm });
     if (fehler) throw new Error(fehler);
+    // AUDIT-KOSTEN F2-4 — l'id d'une échéance de contrat NOMME son mois
+    // (uz:<v>:<mois>). Corriger le mois, c'est porter le VERSEMENT sur l'échéance
+    // du mois visé ; celle d'origine reste due (le contrat la réclame).
+    const zielId = z.vertragId && monat !== z.monat ? `uz:${z.vertragId}:${monat}` : null;
+    if (zielId) {
+      const ziel = alt.find((x) => x.id === zielId);
+      const nziel = ziel ? { ...ziel, betragIst: Math.round(((+ziel.betragIst || 0) + betragIst) * 100) / 100,
+        bezahltAm: bezahltAm || ziel.bezahltAm || "", korrigiertVon: nz.korrigiertVon, korrigiertGrund: nz.korrigiertGrund,
+        korrigiertTs: nz.korrigiertTs } : { ...nz, id: zielId, faelligAm: `${monat}-01` };
+      const quelle = { ...z, betragIst: 0, bezahltAm: "", korrigiertVon: nz.korrigiertVon,
+        korrigiertGrund: nz.korrigiertGrund, korrigiertTs: nz.korrigiertTs };
+      const rest = alt.filter((x) => x.id !== zielId).map((x) => (x.id === id ? quelle : x));
+      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: ziel ? [...rest, nziel] : rest.filter((x) => x.id !== id).concat(nziel) });
+      Object.assign(nz, nziel);
+    } else
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_korrigiert", akteur,
       grund: clean(grund), ref: id,
@@ -2009,14 +2199,14 @@ const _entscheidungen = {
         angebot: e.angebotName, quelle: e.quelle, von: e.von, bis: e.bis || "offen",
         kosten: e.kostenEuro == null ? "unbekannt" : euro(e.kostenEuro) } });
     invalidiere();
-    for (const drole of UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_entscheidung",
-        prioritaet: "info", id: "uk-entscheidung:" + e.id,
+    await meldeAlle(UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER.map((drole) => ({   // 26.10 : UN lot, et un id PAR profil — avec un id commun, chaque avis écrasait le précédent : seul l'Einsatzleiter recevait
+      an: "dispo:" + drole, typ: "unterkunft_entscheidung",
+        prioritaet: "info", id: "uk-entscheidung:" + e.id + ":" + drole,
         titel: `Unterkunft-Entscheidung: ${e.baustelle}`,
         text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${e.wahl}`
           + (e.kostenEuro == null ? "" : `, ${euro(e.kostenEuro)}`)
           + `, ab ${e.von}. Entschieden von ${e.entschiedenVon}.`,
-        ziel: { view: "unterkunft" } });
+        ziel: { view: "unterkunft" } })));
     return e;
   },
 
@@ -2044,12 +2234,12 @@ const _entscheidungen = {
       akteur, ref: id, vorher: e.wahl, nachher: "zurueckgenommen", grund: clean(grund),
       details: { baustelle: e.baustelle, person: e.mitarbeiterName, von: e.von } });
     invalidiere();
-    for (const drole of UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_entscheidung",
-        prioritaet: "wichtig", id: "uk-entscheidung-zurueck:" + id,
+    await meldeAlle(UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER.map((drole) => ({   // 26.10 : un lot, un id par profil (même défaut qu'au festhalten)
+      an: "dispo:" + drole, typ: "unterkunft_entscheidung",
+        prioritaet: "wichtig", id: "uk-entscheidung-zurueck:" + id + ":" + drole,
         titel: `Unterkunft-Entscheidung zurückgenommen: ${e.baustelle}`,
         text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${clean(grund)}`,
-        ziel: { view: "unterkunft" } });
+        ziel: { view: "unterkunft" } })));
     return neu;
   },
 };
@@ -2074,7 +2264,19 @@ export const unterkunftEntscheidungRepository =
 // ------------------------------------------------------------
 const _entscheidungRegeln = {
   async lesen() {
-    return parameterMitStandard(await sGet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, null));
+    const p = parameterMitStandard(await sGet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, null));
+    // ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Tankgeld s'applique
+    // aussi au comparatif « logement contre navette ». La règle vit au module
+    // KRAFTSTOFF (verbrauchRegeln.wegToleranzProzent) et est INJECTÉE ici à
+    // CHAQUE lecture — jamais stockée dans ce magasin (pas de jumeau, pas de
+    // seconde valeur) : `parameterSetzen` la refuse et ne l'écrit pas. Une
+    // lecture Kraftstoff qui échoue ne casse pas les Regeln du logement :
+    // 0 = la formule d'hier, et l'échec se voit en console.
+    try {
+      const ks = await kraftstoffRepository.verbrauchRegeln();
+      p.wegToleranzProzent = wegToleranzWert(ks);
+    } catch (e) { p.wegToleranzProzent = 0; console.warn("[unterkunft] Weg-Toleranz (Kraftstoff) nicht lesbar", e); }
+    return p;
   },
 
   async parameterSetzen(patch, akteur) {
@@ -2136,15 +2338,21 @@ const _entscheidungRegeln = {
       if (!tag || !revDate(tag))
         throw new Error("bestaetigtAm: Tag im Format JJJJ-MM-TT.");
     }
+    // La Weg-Toleranz n'appartient PAS à ce magasin : elle se règle aux
+    // Kraftstoff-Einstellungen, et un refus se nomme — il ne se tait pas.
+    if (p.wegToleranzProzent != null)
+      throw new Error("wegToleranzProzent: wird in den Kraftstoff-Einstellungen eingestellt, nicht hier.");
     const alt = await _entscheidungRegeln.lesen();
-    const neu = parameterMitStandard({ ...alt, ...p });
+    // Le champ injecté à la lecture ne doit JAMAIS s'écrire ici (jumeau).
+    const altOhne = { ...alt }; delete altOhne.wegToleranzProzent;
+    const neu = parameterMitStandard({ ...altOhne, ...p }); delete neu.wegToleranzProzent;
     // LES MÊMES SEUILS, REPOSÉS, NE SONT PAS UN RÉGLAGE (Gate Sweep ⑦, la
     // même leçon que `_regeln.setzen` juste au-dessus).
-    if (JSON.stringify(neu) === JSON.stringify(alt)) return alt;
+    if (JSON.stringify(neu) === JSON.stringify(altOhne)) return alt;
     await sSet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, neu);
     await logEreignis({ domaene: "unterkunft",
       aktion: "unterkunft_entscheidung_regeln_geaendert", akteur,
-      vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),
+      vorher: JSON.stringify(altOhne), nachher: JSON.stringify(neu),
       details: { felder: Object.keys(p) } });
     invalidiere();
     return neu;

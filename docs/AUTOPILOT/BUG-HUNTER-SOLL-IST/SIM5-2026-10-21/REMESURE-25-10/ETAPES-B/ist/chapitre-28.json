@@ -1,0 +1,77 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 28,
+  "lot": "T15-B",
+  "quand": "2026-10-25T09:05:57.528Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : aucun retour confirme, rien d archive, aucun dossier telecharge, aucune rectification posee.",
+  "instances": [
+    {
+      "id": "S136",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S136.P01": null,
+        "S136.P02": "non mesuree : je n ai change ni de semaine ni de mois",
+        "S136.P03": null,
+        "S136.N01": null,
+        "S136.N02": null
+      },
+      "mecanisme_observe": "Les quatre vues de l entree du contrat existent et s ouvrent : Wochen-Uebersicht (/quartal), Wochenbilanz (/bilanz/kw43-2026, URL datee par semaine), Cockpit (/cockpit), Monat & Statistik (/monat, avec un geste Monat wieder oeffnen).",
+      "motif": "Le step demande de comparer A, B et C : sur les quatre vues, Musterstadt A/B/C et Muster A/B/C sont a 0 occurrence. La semaine courante (KW43) et le mois courant ne portent aucun des trois chantiers - leurs dates sont ailleurs (A le 23.09 = KW39, vehicule de C les 04-05.11 = KW45). Voir l addendum du RENDU.",
+      "preuve": [
+        "evidence/CH28/chap28.json",
+        "evidence/CH28/wochenbilanz.png",
+        "evidence/CH28/cockpit.png"
+      ]
+    },
+    {
+      "id": "S139",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S139.P01": "la matiere existe cote salarie (retours de materiel et vehicules en attente, vus dans la cloche) mais l etat FINAL n est pas observable sans confirmer",
+        "S139.P02": "idem : les obligations non terminees sont bien ouvertes et identifiables dans la cloche",
+        "S139.P03": null,
+        "S139.N01": null,
+        "S139.N02": null
+      },
+      "observation": "La cloche de m02/m03/m04/m05 porte Material uebernommen MAT-DUR-01 1 Stueck sur Musterstadt A/B/C avec bitte Rueckgabe im Blick behalten, et celle de m05 Fahrzeug zugeordnet SIM5-VC avec bitte Zustand pruefen und das Uebergabe-Protokoll ausfuellen.",
+      "motif": "Confirmer les retours, les fins de sejour et de trajet, puis archiver, sont des ecritures.",
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH28/chap28.json"
+      ]
+    },
+    {
+      "id": "S140",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S140.P01": null,
+        "S140.P02": "NON EVIDENCEE : /verlauf est atteignable par la direction mais pauvre (Verlauf 3, Entscheidung 1, aucune occurrence de Autor ni de Grund). Ni confirmee ni infirmee : l ecran peut nommer auteur et motif dans des libelles que mes temoins n ont pas captes. A reprendre avec une lecture ciblee.",
+        "S140.P03": null,
+        "S140.N01": null,
+        "S140.N02": null
+      },
+      "mecanisme_observe": "/dokumentation porte le chooser du contrat : ancres dokumentation.schritte/.wahl/.meta/.aktion/.anzeigen/.archiv, avec Abteilung (5) et Zeitraum (4). Le bouton Als PDF herunterladen est present et DESACTIVE, coherent avec un choix departement/periode encore a faire (non pousse plus loin, donc non affirme).",
+      "motif": "Telecharger le dossier et rectifier une ligne sont des ecritures.",
+      "preuve": [
+        "evidence/CH28/dokumentation.png",
+        "evidence/CH28/verlauf.png"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 0,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 3,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  }
+}

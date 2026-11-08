@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  VT-LNS · §11 · §12 — LE NACHWEIS CONTRE LA PAIE, AU CENTIME ET À LA MINUTE
 //
@@ -447,14 +448,19 @@ describe("§11.E · le compte-temps : la même chaîne sur les deux mois, deux f
         const n = dok(m.id, "baustelle", monat);
         const kats = E2(Object.values(n.zaehler.kategorien).reduce((s, h) => s + h, 0));
         const einsatz = E2(n.zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0));
-        expect(E2(n.azk.ist), `${m.id} ${monat}`).toBe(E2(einsatz + kats));
+        // 06.11.2026 · AUDIT L-B1 (décision A) : l'heure non payée COMBLE le Soll, elle ne le DÉPASSE pas.
+        const bezahlt = E2(Object.values(n.lohnkosten.kategorien || {}).filter((k) => k && k.summe > 0).reduce((s, k) => s + (k.stunden || 0), 0));
+        const unbezahlt = E2(kats - bezahlt), basis = E2(einsatz + bezahlt);
+        expect(E2(n.azk.ist), `${m.id} ${monat}`).toBe(E2(basis + Math.min(unbezahlt, Math.max(0, n.azk.soll - basis))));
       }
     }
     const n = dok("nw03", "baustelle", "2026-09");
     const A = zeile("2026-09", "nw03");
-    expect(E2(n.azk.ist)).toBe(190.5);
-    expect(E2(A.einsatzStd + A.katStunden), "la paie, elle, n'en compte que 182,5").toBe(182.5);
-    expect(E2(n.azk.ist - (A.einsatzStd + A.katStunden)), "les 8 h de Krank non payées").toBe(8);
+    // B-05 (K1E-16, 31.10.2026) : septembre/octobre sont avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
+    // 06.11.2026 · AUDIT L-B1 : 182,5 h payées ≫ Soll 100 — les 8 h de Krank non payées restent DOCUMENTÉES (zaehler) mais ne créent pas d'Aufbau.
+    expect(E2(n.azk.ist)).toBe(182.5);
+    expect(E2(A.einsatzStd + A.katStunden), "la paie compte 182,5").toBe(182.5);
+    expect(E2(n.zaehler.kategorien.krank || 0), "les 8 h de Krank non payées, documentées").toBe(8);
   });
 });
 

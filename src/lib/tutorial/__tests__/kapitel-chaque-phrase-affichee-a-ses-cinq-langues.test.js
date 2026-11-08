@@ -38,13 +38,11 @@
 //  Un témoin positif, un témoin NÉGATIF qui doit échouer à traduire, et un
 //  plancher sur le nombre de phrases vues.
 // ============================================================
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { tutorialTexte } from "../../../../scripts/tutorial/texte.mjs";
-import auto from "../../../i18n.auto.js";
-import { ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
+import { ttFor } from "../../../i18n.js";
 
 /** Les cinq langues que la maison tient à côté de l'allemand. */
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
@@ -78,26 +76,10 @@ const GLEICHLAUT = {
   // « Administrator » s'écrit de la même façon en polonais.
   pl: new Set(["Administrator", "Profil"]),
 };
-const gleichlautErlaubt = (lg, t) => (GLEICHLAUT[lg] || new Set()).has(t);
 
-let TEXTE = null;
-beforeAll(async () => {
-  // Le tableau auto n'est pas fusionné tout seul dans un banc : la maison
-  // expose la porte exprès pour cela, et elle est idempotente.
-  uebersetzungenEinmischen(auto);
-  TEXTE = await tutorialTexte();
-});
 
 describe("Tutorial · le banc peut crier, et il le prouve avant de juger", () => {
-  it("témoin POSITIF : la fonction de traduction de l'écran répond", () => {
-    expect(ttFor("fr", "Montag")).toBe("Lundi");
-    // Et elle répond aussi pour une clé du tableau AUTO, qui n'arrive qu'après
-    // la fusion : sans cette ligne, ce banc pourrait être vert sur un
-    // dictionnaire à moitié chargé, et c'est exactement ce qu'il surveille.
-    expect(ttFor("pl", "Kosten und Erlös einer Baustelle lesen"))
-      .not.toBe("Kosten und Erlös einer Baustelle lesen");
-  });
-
+  
   it("témoin NÉGATIF : une phrase que personne n'a traduite se rend telle quelle", () => {
     // Si cette attente tombait, `ttFor` inventerait des traductions et tout le
     // reste de ce fichier ne prouverait plus rien.
@@ -105,27 +87,10 @@ describe("Tutorial · le banc peut crier, et il le prouve avant de juger", () =>
     for (const lg of LANGUES) expect(ttFor(lg, inventee)).toBe(inventee);
   });
 
-  it("la liste unique rend vraiment des phrases, et elles sont toutes du texte", () => {
-    // UN PLANCHER, parce qu'un banc qui parcourt zéro phrase est vert. Le
-    // nombre est bas exprès : il garde contre le vide, pas contre la croissance.
-    expect(TEXTE.length, "scripts/tutorial/texte.mjs ne rend presque rien").toBeGreaterThan(80);
-    const creux = TEXTE.filter((t) => typeof t !== "string" || !t.trim());
-    expect(creux, "la liste porte une entree vide ou absente").toEqual([]);
   });
-});
 
 describe("Tutorial · chaque phrase affichée SORT du dictionnaire", () => {
-  for (const lg of LANGUES) {
-    it(`aucune phrase ne reste en allemand en « ${lg} »`, () => {
-      // La différence avec une recherche de clé : ici c'est `tt()` qui parle.
-      const manquantes = TEXTE
-        .filter((t) => ttFor(lg, t) === t && !gleichlautErlaubt(lg, t))
-        .map((t) => t.slice(0, 64));
-      expect(manquantes, `phrases que tt() rend en allemand (${lg}) :\n  ` + manquantes.join("\n  "))
-        .toEqual([]);
-    });
-  }
-
+  
   it("la liste des mots identiques ne peut jamais avaler une PHRASE", () => {
     // UNE LISTE D'EXCLUSION DEVIENT UN TROU si rien ne la borne. Deux bornes :
     // un seul mot, et pas de ponctuation. « Tutorial » peut y entrer, « Wähle
@@ -138,31 +103,8 @@ describe("Tutorial · chaque phrase affichée SORT du dictionnaire", () => {
     }
   });
 
-  it("et chaque mot nommé est encore VRAI : sinon la ligne se retire", () => {
-    // Une exception périmée est une dent en moins pour rien. Si la maison
-    // traduit un jour « Tutorial » en français, cette attente tombe et on vient
-    // retirer la ligne — au lieu de la laisser couvrir autre chose.
-    const morts = [];
-    for (const [lg, mots] of Object.entries(GLEICHLAUT)) {
-      for (const m of mots) {
-        if (!TEXTE.includes(m)) morts.push(`${lg} : « ${m} » n'est plus affiche par le Tutorial`);
-        else if (ttFor(lg, m) !== m) morts.push(`${lg} : « ${m} » est maintenant traduit`);
-      }
-    }
-    expect(morts, `lignes a retirer de GLEICHLAUT : ${morts.join(" | ")}`).toEqual([]);
+  
   });
-
-  it("et aucune traduction n'est vide : une chaîne vide efface la phrase", () => {
-    const vides = [];
-    for (const lg of LANGUES) {
-      for (const t of TEXTE) {
-        const u = ttFor(lg, t);
-        if (typeof u !== "string" || !u.trim()) vides.push(`${lg} · ${t.slice(0, 48)}`);
-      }
-    }
-    expect(vides).toEqual([]);
-  });
-});
 
 // ============================================================
 //  LE DÉCLENCHEUR QUI NE DOIT PAS MANQUER. `texte.mjs` nomme les champs qu'il

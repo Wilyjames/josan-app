@@ -8,15 +8,15 @@
 //  Backend : 'kv' (sert aussi la démo, en mémoire). Realtime : topic Broadcast
 //  « anschlaege » → invalidation debouncée (§1.3).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { darfSchreiben, istProfil } from "../../lib/roles.js";
+import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../../lib/verlauf.js";
+import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
@@ -24,6 +24,7 @@ export const ANSCHLAEGE_QK = ["anschlaege", "state"];
 export const LESUNGEN_QK = ["anschlaege", "lesungen"];
 export const ANSCHLAEGE_TOPIC = "anschlaege";
 const MAX = 200; // borne de rétention KV
+let migrationWartet = false;   // R3.4 : une seule attente du profil par page (migriereVomLegacy)
 
 function invalidate() {
   try {
@@ -226,8 +227,10 @@ const _anschlaegeRepositoryRoh = {
     const beruehrt = titel !== undefined || text !== undefined;
     if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
     const jetzt = new Date().toISOString();
-    const titelNeu = titel === undefined ? alt.titel : clean(titel) || alt.titel;
     const textNeu = text === undefined ? alt.text : text;
+    // R3.3 — ein geleerter Titel wird wie beim Anlegen aus dem Text gebildet ;
+    // vorher kam der alte still zurück, während die Meldung « geändert » sagte.
+    const titelNeu = titel === undefined ? alt.titel : clean(titel) || clean(textNeu).slice(0, 60) || alt.titel;
     // ------------------------------------------------------------
     //  05.09.2026, S72 — LE FOND A-T-IL BOUGE ?
     //  « la modification remet-elle a zero les accuses de lecture ? Oui, quand
@@ -252,7 +255,7 @@ const _anschlaegeRepositoryRoh = {
       dateiName: dateiName === undefined ? (alt.dateiName || null) : (dateiName || null),
       dateiId: dateiId === undefined ? (alt.dateiId || null) : (dateiId || null),
       geaendertAm: jetzt,
-      geaendertVon: von || null,
+      geaendertVon: von || null, geaendertVonRolle: vonRolle || null,   // AUD-D07-G2-008 : le profil, pour dire « Einsatzleitung » si le nom manque
       geaendertGrund: clean(grund),
       inhaltGeaendertAm: inhaltGeaendert ? jetzt : (alt.inhaltGeaendertAm || null),
     };
@@ -417,7 +420,15 @@ const _anschlaegeRepositoryRoh = {
     if (!id || !leserId) return;
     const les = await sGet(LESUNGEN_KEY, {});
     const fuer = (les && les[id]) || {};
-    if (fuer[leserId]) return { store: les };
+    // R3.3 — eine Signatur auf einem INZWISCHEN GEÄNDERTEN Text gilt nicht
+    // mehr (« Bitte erneut lesen ») : die neue Bestätigung ersetzt sie. Vorher
+    // kehrte die Porte bei jeder vorhandenen Signatur zurück, und der Knopf
+    // « gelesen & verstanden » blieb für immer wirkungslos.
+    if (fuer[leserId]) {
+      const st = await sGet(ANSCHLAEGE_KEY, { items: [] });
+      const anschlag = ((st && st.items) || []).find((a) => a && a.id === id);
+      if (!anschlag || lesungGueltig(anschlag, fuer[leserId])) return { store: les };
+    }
     const neu = { ...(les || {}), [id]: { ...fuer, [leserId]: wann || new Date().toISOString() } };
     await sSet(LESUNGEN_KEY, neu);
     invalidate();
@@ -427,11 +438,46 @@ const _anschlaegeRepositoryRoh = {
   /** Migration unique du legacy Schwarzes Brett vers les Anschläge (idempotent).
    *  Ne touche PAS state:brett/state:brettack (rétrocompat legacy). */
   async migriereVomLegacy() {
-    const brett = await sGet("state:brett", []);
-    const brettAck = await sGet("state:brettack", {});
+    // 27.10.2026 (Release 3.1) — LA BASCULE N'EST FAITE QUE PAR QUI PEUT ÉCRIRE
+    // les Aushänge : le Mitarbeiter n'a pas de règle pour state:anschlaege
+    // (trg_15) et un profil sans `anschlaege` est refusé par la base
+    // (20261027110000). La porte REFUSE donc (WRONG ACTOR, comme rollenSperre) ;
+    // le démarrage (App.jsx, bootVorab) pose la question AVANT, en silence
+    // (logic.js brettMigrationErlaubt) : la session suivante d'un ayant droit migre.
+    // Le refus a le texte de torWache (mêmes surcharges vivantes) ; le
+    // Mitarbeiter, que torWache laisse passer, est refusé ici.
+    const akteur = verlaufAkteur();
+    const drole = clean(akteur && akteur.drole);
+    // R3.4 (27.10.2026, banc Wächter sans Vorlauf) : au démarrage le profil n'est pas
+    // encore là — « acteur inconnu » laissait migrer TOUT le monde, le Mitarbeiter et
+    // les profils sans `anschlaege` compris (POST state:anschlaege refusé à chaque boot
+    // d'un monde non migré). Session annoncée sans profil : la bascule attend le profil
+    // (même régime que lohnsaetze.js#fichenNachDemProfil), puis juge le droit comme avant.
+    if (!drole && akteurWirdErwartet()) {
+      if (!migrationWartet) {
+        migrationWartet = true;
+        // Nach dem Profil dieselbe STILLE Frage wie App.jsx#bootVorab : ein Profil ohne
+        // `anschlaege` (lohn …) fragt die Porte nicht — sonst schreibt ihr Refus eine
+        // `zugriff_verweigert`-Zeile ins eventlog (Wächter ohne Vorlauf, 28.10.2026).
+        const ab = aufAkteur(() => { ab(); migrationWartet = false;
+          if (!brettMigrationErlaubt(verlaufAkteur())) return;
+          anschlaegeRepository.migriereVomLegacy().catch((e) => console.warn("[anschlaege] Migration nach dem Profil", e && e.message)); });
+      }
+      return { migriert: 0, wartet: true };
+    }
+    if (drole === "mitarbeiter")
+      throw new Error("Keine Berechtigung — das Mitarbeiterkonto verwaltet keine Aushänge");
+    if (istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()))
+      throw new Error(torWache("anschlaege")("migriereVomLegacy") || "Diese Rolle darf keine Aushänge verwalten");
+    // R3.3 · Perf P1 (27.10.2026) : UNE lecture groupée, plus quatre en série —
+    // cette porte est sur le chemin critique du démarrage (bootVorab.mig) :
+    // banc scripts/r33/boot-bank, quatre allers-retours avant le menu.
+    const v = await sGetViele(["state:brett", "state:brettack", ANSCHLAEGE_KEY, LESUNGEN_KEY]);
+    const brett = v["state:brett"] ?? [];
+    const brettAck = v["state:brettack"] ?? {};
     if (!brett || !brett.length) return { migriert: 0 };
-    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    const les = await sGet(LESUNGEN_KEY, {});
+    const store = v[ANSCHLAEGE_KEY] ?? { items: [] };
+    const les = v[LESUNGEN_KEY] ?? {};
     const r = migriereBrett(brett, brettAck, store, les);
     if (r.migriert > 0) {
       const vorherAnzahl = ((store && store.items) || []).length;

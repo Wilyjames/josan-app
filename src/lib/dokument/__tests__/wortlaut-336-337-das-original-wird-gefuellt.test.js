@@ -171,7 +171,10 @@ describe("337 · le Leistungsnachweis sur le formulaire officiel", () => {
     expect(o["blatt1.1.gsmr"]).toBe("1");
     expect(o["blatt1.1.bemerkungen"]).toBe("2 x Sh2, 2 x EG, 1 x FA 350 m, Aufbau");
     const k = Object.keys(o);
-    expect(k.filter((x) => /\.(wgh|eb|pkwKm|svs|nk|uez|nz|sz|fz)$/.test(x))).toEqual([]);
+    expect(k.filter((x) => /\.(wgh|eb|pkwKm|nk|sz)$/.test(x))).toEqual([]);
+    // LN-ZUSCHLAG (Inhaber 30.10.2026) : SVS s'écrit sur chaque ligne de
+    // personnel, dans sa colonne du formulaire.
+    expect(o["blatt1.1.svs"]).toMatch(/^\d+(,\d+)?$/);
     expect(k.filter((x) => /lnNr/.test(x))).toEqual([]);
     expect(Math.max(...k.map((x) => Number((/^blatt\d+\.(\d+)\./.exec(x) || [0, 0])[1]))), "jamais au-delà de la dixième ligne")
       .toBeLessThanOrEqual(10);

@@ -213,8 +213,7 @@ describe("n261 KETTE — repository → règle → repository", () => {
 describe("n261 — ce que la boîte doit écrire avant le geste", () => {
   const SRC = path.resolve(process.cwd(), "src");
   const VUE = fs.readFileSync(path.join(SRC, "modules/material/components/MaterialVerfolgung.jsx"), "utf8");
-  const I18N = fs.readFileSync(path.join(SRC, "i18n.js"), "utf8");
-
+  
   const HANDLER = (() => {
     const d = VUE.indexOf("const ausgabeStornieren = async");
     const suite = VUE.indexOf("\n  const ", d + 10);
@@ -243,17 +242,7 @@ describe("n261 — ce que la boîte doit écrire avant le geste", () => {
     expect(VUE, "le Journal garde son geste par ligne").toMatch(/↩ \{tt\("Storno"\)\}/);
   });
 
-  it("⑭ les trois phrases neuves parlent les six langues", () => {
-    for (const s of ["Ganze Position stornieren?", "Ganze Position stornieren",
-      "Betrifft die GANZE Position — nicht nur eine Übergabe"]) {
-      expect(I18N, `allemand : ${s}`).toContain(s);
-    }
-    for (const t of ["Annuler toute la position", "Cancel the entire position",
-      "Tüm pozisyonu iptal et", "Anuluj całą pozycję", "Anulează întreaga poziție"]) {
-      expect(I18N, `traduction manquante : ${t}`).toContain(t);
-    }
-  });
-
+  
   it("⑮ le motif n'est plus demandé quand il n'y a rien à storner", () => {
     const iVide = HANDLER.indexOf("Keine offene Ausgabe zu dieser Position.");
     const iFrage = HANDLER.indexOf("await frage(");

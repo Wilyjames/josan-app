@@ -59,9 +59,11 @@
 //  jamais ouvert la période, il n'y a rien — et l'écran doit le dire, car se
 //  taire reste préférable à afficher zéro.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, istTeamModus, istVerweigert } from "../../lib/storage.js";
+import { rechteGeladen, rechteAbonnieren, liveRollen } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { sortiereRentabilitaet } from "./logic.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
 export const LOHNKOSTEN_QK = ["lohnkosten"];
@@ -174,9 +176,13 @@ const _lohnkostenRepositoryRoh = {
   async hinterlegen(periodeKey, agregat) {
     const p = clean(periodeKey);
     if (!p) return { geschrieben: false, grund: "keine Periode" };
+    // AUD-D19-G1-004 (04.11.2026) : le dépôt d'ouverture partait AVANT tout
+    // geste (Sentinelle, famille i : « state:lohnkosten »). Il attend le premier
+    // geste ou la fin du chargement — puis relit, et n'écrit que s'il a changé.
+    await nachLadefenster();
     const alt = await this.liste();
     if (gleich(alt[p], agregat)) return { geschrieben: false, grund: "unverändert" };
-    await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } });
+    await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } }, { ohneGeste: true });   // R3.5.4 (EXT-25, Zusatz B) : dépôt d'ouverture — refusé, il ne va pas en file (storage.js sSet)
     // 23.09.2026 (Gate Sweep ⑨) — LE DÉPÔT SE DIT. Cet agrégat franchit la
     // frontière de la paie (Q15) : il met les coûts salariaux d'une période à
     // la portée de la Statistik, qui ne lit pas les taux. Une publication
@@ -194,7 +200,77 @@ const _lohnkostenRepositoryRoh = {
 };
 // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui de l'ecran qui
 // depose cet agregat (StatistikBereich.jsx:320).
-export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("kosten"), { nurLesen: ["liste"] });
+// 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt a son PROPRE droit (`schreiben.lohnkosten_ablage` :
+// master, chefin, lohn) — plus celui de la Kosten-Zuordnung, qui refusait la rôle lohn.
+export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("lohnkosten_ablage"), { nurLesen: ["liste"], still: ["hinterlegen"] });   // R3.3 P2 : sans le droit, le dépôt d'ouverture ne se tente pas (pas de ligne « zugriff_verweigert » à chaque ouverture)
+
+/** R3.3 Etappe 2 (1) — LE DÉPÔT NE SE TAIT PLUS. Il rend `{ geschrieben, fehler }`
+ *  et ne jette jamais : un refus (garde `kosten`, réseau) devient un MOT que
+ *  l'écran affiche, au lieu d'un `.catch(() => {})` qui laissait la Statistik
+ *  lire « Lohn fehlt » sans que personne sache pourquoi. Aucun droit ne change. */
+// R3.4 (28.10.2026, Koordinator) — benannte Ausnahme `lohnkosten_ablage` : der
+// Eröffnungs-Dépôt versucht HÖCHSTENS EINMAL je Periode und Seite und Inhalt
+// (Hash des Aggregats), auch wenn der Versuch scheiterte — die Rentabilität
+// rechnet bei jedem Rendern neu, ein gesperrter PATCH kam sonst immer wieder.
+const ABLAGE_VERSUCHT = new Map();
+const ablageHash = (agregat) => JSON.stringify(Object.entries(agregat || {}).filter(([k]) => k !== "_ts").sort(([x], [y]) => x.localeCompare(y)));
+export const _ablageVersuchtLeeren = () => { ABLAGE_VERSUCHT.clear(); ABLAGE_IM_FLUG.clear(); };
+// EXT-38 · 28.10.2026 — « statzuord 2× » : la marque ci-dessus ne se pose qu'APRÈS l'écriture ; deux dépôts
+// simultanés du même agrégat (l'effet repart quand `roh.res` change d'identité) écrivaient donc deux fois
+// (2 × sSet + 2 × Verlauf). Le second attend le premier et reçoit sa réponse.
+const ABLAGE_IM_FLUG = new Map();
+export function lohnkostenAblegen(periodeKey, agregat) {
+  const p = clean(periodeKey), h = ablageHash(agregat), fl = p && ABLAGE_IM_FLUG.get(p);
+  if (fl && fl.h === h) return fl.lauf;
+  const lauf = lohnkostenAblegenEinmal(p, h, periodeKey, agregat);
+  if (p) { ABLAGE_IM_FLUG.set(p, { h, lauf }); lauf.finally(() => { if (ABLAGE_IM_FLUG.get(p)?.lauf === lauf) ABLAGE_IM_FLUG.delete(p); }); }
+  return lauf;
+}
+// K4-LESEN-LOHN · 29.10.2026 — LESEN SCHREIBT NIE, AUCH NICHT IM STARTFENSTER.
+// Gemessen (src/__tests__/k4-lesen-schreibt-nie-lohnkosten.test.js) : master und
+// chefin STARTEN auf der Rentabilität ; ist `role_permissions` dann noch nicht
+// gelesen, urteilte `torWache("lohnkosten_ablage").still` nach dem Code-Standard
+// und der Dépôt schrieb sofort (state:lohnkosten + Verlauf). Im Team-Modus wartet
+// er deshalb auf die Tabelle und urteilt erst nach IHR. Kommt sie nicht (Frist,
+// Lesefehler, abgemeldet), wird NICHTS geschrieben und nichts als « versucht »
+// markiert : der nächste Anstoß fragt neu. Demo und lokaler Modus wie bisher.
+export const LOHNKOSTEN_RECHTE_FRIST_MS = 20000;
+const rechteDa = (frist) => new Promise((fertig) => {
+  if (rechteGeladen()) { fertig(true); return; }
+  let weg = () => {};
+  const uhr = setTimeout(() => { weg(); fertig(rechteGeladen()); }, frist);
+  weg = rechteAbonnieren(() => { if (rechteGeladen()) { clearTimeout(uhr); weg(); fertig(true); } });
+});
+// K4-LESEN-LOHN · 29.10.2026 — Koordinator 12:55 (#43, Option A, Auflage b) : ein ABGELEHNTER
+// Dépôt (403/42501 — Mess-Rundgang mit Schreibwache, Rechte-Entzug) wird nicht bei jeder
+// Seitenladung neu versucht. Die Sperre liegt in sessionStorage (überlebt das Neuladen des Tabs),
+// je Periode mit dem Hash des Aggregats (Stand) und der Rechte-Signatur (Profil + Träger von
+// `schreiben.lohnkosten_ablage` laut Tabelle) : erst ein Stand- oder Rechtewechsel versucht wieder,
+// genau einmal. Ohne sessionStorage (Banc, privat) gilt nur die Seiten-Marke darüber.
+const SPERRE_KEY = "josan.lohnkosten_ablage.abgelehnt";
+const rechteSignatur = () => {
+  const a = verlaufAkteur();
+  const live = liveRollen("schreiben.lohnkosten_ablage");
+  return `${(a && a.drole) || ""}|${live ? [...live].sort().join(",") : "standard"}`;
+};
+const sperreLesen = () => { try { return (typeof sessionStorage !== "undefined" && JSON.parse(sessionStorage.getItem(SPERRE_KEY) || "{}")) || {}; } catch { return {}; } };
+const sperreSchreiben = (m) => { try { if (typeof sessionStorage !== "undefined") sessionStorage.setItem(SPERRE_KEY, JSON.stringify(m)); } catch { /* ohne Platz : nur die Seiten-Marke */ } };
+async function lohnkostenAblegenEinmal(p, h, periodeKey, agregat) {
+  if (p && ABLAGE_VERSUCHT.get(p) === h) return { geschrieben: false, grund: "auf dieser Seite schon versucht", fehler: null };
+  if (!DEMO && istTeamModus() && !(await rechteDa(LOHNKOSTEN_RECHTE_FRIST_MS))) return { geschrieben: false, grund: "Rechte noch nicht gelesen", fehler: null };
+  const sig = rechteSignatur(), alt = p ? sperreLesen()[p] : null;
+  if (alt && alt.h === h && alt.sig === sig) { ABLAGE_VERSUCHT.set(p, h); return { geschrieben: false, grund: "abgelehnt — erst nach Stand- oder Rechtewechsel wieder", fehler: null }; }
+  try {
+    const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
+    // R3.3 P2 : sauté sans trace (`still`) — l'écran garde son MOT, le motif de la garde.
+    if (r && r.still) return { ...r, geschrieben: false, fehler: torWache("lohnkosten_ablage").still("hinterlegen") };
+    if (p) { ABLAGE_VERSUCHT.set(p, h); if (alt) { const m = sperreLesen(); delete m[p]; sperreSchreiben(m); } }
+    return { ...(r || {}), geschrieben: !!(r && r.geschrieben), fehler: null };
+  } catch (e) {
+    if (p) { ABLAGE_VERSUCHT.set(p, h); if (istVerweigert(e)) sperreSchreiben({ ...sperreLesen(), [p]: { h, sig } }); }
+    return { geschrieben: false, fehler: String((e && e.message) || e) };
+  }
+}
 
 
 // ------------------------------------------------------------
@@ -215,7 +291,7 @@ export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache(
 export function mitLohnkosten(res, agregat) {
   if (!res || !agregat) return { res, ergaenzt: 0, fehlend: 0 };
   let ergaenzt = 0, fehlend = 0;
-  const zeilen = (res.zeilen || []).map((z) => {
+  const neu = (res.zeilen || []).map((z) => {
     const lohnCt = agregat[clean(z.baustelle)];
     if (!Number.isFinite(lohnCt)) { fehlend++; return z; }
     ergaenzt++;
@@ -247,6 +323,9 @@ export function mitLohnkosten(res, agregat) {
       erloesFehlt: (c.erloes || 0) === 0 && kostenCt > 0,
       _ct: { ...c, lohn: lohnCt, kosten: kostenCt, gewinn: gewinnCt } };
   });
+  // R3.3 : les Gewinne viennent de changer — le tri choisi se refait sur eux
+  // (sinon « Defizit zuerst » montrait l'ordre calculé avec un Lohn à zéro).
+  const zeilen = res.sortBy ? sortiereRentabilitaet(neu, res.sortBy) : neu;
   const s = zeilen.reduce((a, z) => {
     const c = z._ct || {};
     return { lohn: a.lohn + (c.lohn || 0), kosten: a.kosten + (c.kosten || 0),

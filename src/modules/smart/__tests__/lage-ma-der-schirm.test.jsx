@@ -1,9 +1,9 @@
 // ============================================================
 //  SMART v2 · LOT B — LA LAGE DU MITARBEITER, SECOND ÉTAGE : L'ÉCRAN RENDU.
-//   ① les trois horizons et les sept dimensions portent leurs ancres ;
+//   ① les trois horizons et les instruments MESURABLES portent leurs ancres ;
 //   ② le mot vient de la TABLE de l'hôte, le nombre est hors de la phrase ;
-//   ③ une dimension sans source dit sa raison EN CLAIR (pas seulement au
-//     survol), une seule ligne par raison ;
+//   ③ une dimension NON LUE dit sa raison EN CLAIR (pas seulement au survol),
+//     une ligne par raison ; sans source MA, elle ne se montre plus (T10) ;
 //   ④ sans Lage : « nicht gemessen », jamais un écran vide ;
 //   ⑤ le fichier de classes : chaque classe peinte a sa règle, aucune
 //     couleur en dur, aucun accent grave (il sera posé dans styles.js).
@@ -29,20 +29,20 @@ const lage = lageMitarbeiter({ data: DATA, person: { name: "Erika Muster" },
 const html = renderToStaticMarkup(createElement(LageMitarbeiter, { lage, dimensionen: TABELLE }));
 
 describe("Lage MA · l'écran", () => {
-  it("① les trois horizons et les sept dimensions portent leurs ancres", () => {
+  it("① les trois horizons et les instruments mesurables portent leurs ancres", () => {
     expect((html.match(/data-anker="lage-ma-horizont"/g) || []).length).toBe(3);
-    expect((html.match(/data-anker="lage-ma-dimension"/g) || []).length).toBe(7);
+    expect((html.match(/data-anker="lage-ma-dimension"/g) || []).length, "T10 : les quatre sans source MA sont partis").toBe(3);
     for (const id of ["heute", "woche", "monat"]) expect(html).toContain(`data-horizont="${id}"`);
   });
   it("② le mot vient de la table, le nombre est à côté", () => {
     expect(html).toContain(">Assistent<");
     expect(html).toMatch(/lma-d-z">0</);
   });
-  it("③ la raison d'un compte absent se lit en clair, une ligne par raison", () => {
+  it("③ la raison d'un compte NON LU se lit en clair, une ligne par raison", () => {
     const lignes = html.match(/data-anker="lage-ma-grund"/g) || [];
-    // Deux raisons : la file non lue (Kompass) et l'absence de source (quatre).
-    expect(lignes.length).toBe(2);
-    expect(html).toMatch(/Zwilling, Erfahrung, Kette, Radar/);
+    // T10 : une seule raison reste côté MA — la file non lue (Kompass).
+    expect(lignes.length).toBe(1);
+    expect(html, "l'excuse des quatre sans source MA est partie").not.toMatch(/Zwilling, Erfahrung, Kette, Radar/);
   });
   it("④ sans Lage : « nicht gemessen »", () => {
     const leer = renderToStaticMarkup(createElement(LageMitarbeiter, { lage: null, dimensionen: TABELLE }));

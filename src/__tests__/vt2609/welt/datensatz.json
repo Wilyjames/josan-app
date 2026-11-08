@@ -2,7 +2,7 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-10-13",
+  "erzeugt": "2026-10-31",
   "periode": {
     "von": "2026-11-26",
     "bis": "2026-12-16",
@@ -1420,7 +1420,26 @@
       "spielt": false,
       "datum": "2026-12-10",
       "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
-      "regel": "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre"
+      "regel": "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre",
+      "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
+      "mitarbeiter": {
+        "id": "m16",
+        "testRolle": "M16",
+        "code": "M16",
+        "name": "Nadia Schäfer",
+        "personalnr": "P-VT2609-M16",
+        "startpunkt": "Pirmasenser Str. 12, 67655 Kaiserslautern",
+        "sprache": "de",
+        "vertrag": "vollzeit_168",
+        "steuerklasse": "1",
+        "funktionen": [
+          "150 SA",
+          "200 ARB"
+        ],
+        "eintritt": "2026-12-14",
+        "email": "p-vt2609-m16@josan-test.invalid",
+        "austritt": null
+      }
     },
     "austritt": {
       "spielt": false,
@@ -1516,7 +1535,7 @@
         "porte": "rechnungRepository.bestaetigen",
         "zrVon": "2026-11-02",
         "zrBis": "2026-11-20",
-        "erwartet": "refusé"
+        "erwartet": "accepté et noté (nach_abschluss 2026-11) — Inhaber-Entscheid 28.10.2026"
       },
       "erwartet": "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
       "klasseA": {

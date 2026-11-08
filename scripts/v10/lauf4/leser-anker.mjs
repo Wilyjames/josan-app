@@ -95,13 +95,18 @@ export function leseBaum(racine = RACINE) {
       for (let i = 0; i < zeilen.length; i++) {
         const l = zeilen[i];
         const d2 = RE_DEF.exec(l); if (d2) defs.push({ nom: d2[1] || d2[2], von: i + 1 });
-        const f = RE_FAUL.exec(l); if (f) imports.set(f[1], f[2]);
         const rx = RE_REEXPORT.exec(l);
         if (rx) for (const n of rx[1].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) reexports.set(n, rx[2]);
-        const im = RE_IMPORT.exec(l);
-        if (im) {
-          if (im[1]) imports.set(im[1], im[3]);
-          if (im[2]) for (const n of im[2].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) imports.set(n, im[3]);
+        // 30.10.2026 (K3-MA-SCHRITT) — PLUSIEURS IMPORTS SUR UNE LIGNE. App.jsx importe en direct
+        // (plus de baril) et garde ses 22520 lignes : une ligne porte alors « import A …; import B …;
+        // const C=faul(…) ». Chaque instruction se lit, pas seulement la première.
+        for (const seg of l.startsWith("import") || l.startsWith("const") || l.startsWith("export") ? l.split(/;\s*(?=import\s|const\s|export\s)/) : [l]) {
+          const f = RE_FAUL.exec(seg); if (f) imports.set(f[1], f[2]);
+          const im = RE_IMPORT.exec(seg);
+          if (im) {
+            if (im[1]) imports.set(im[1], im[3]);
+            if (im[2]) for (const n of im[2].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) imports.set(n, im[3]);
+          }
         }
       }
       for (let k = 0; k < defs.length; k++) defs[k].bis = k + 1 < defs.length ? defs[k + 1].von - 1 : zeilen.length;
@@ -145,14 +150,30 @@ export function durchBaril(baum, datei, nom, tiefe = 8) {
   return [d, null];
 }
 
-/** Tout ce qu'un composant racine peut rendre : [{ datei, von, bis }]. */
-export function portee(baum, wurzeln, grenze = 500) {
+/**
+ * Tout ce qu'un composant racine peut rendre : [{ datei, von, bis }].
+ *
+ * PLUS DE BORNE, DONC PLUS DE TRONCATURE MUETTE (06.11.2026,
+ * UEBERGABE-KOORDINATOR.md §13.8 point 7). La borne valait 500 composants (501
+ * en fait : `size > grenze`) et coupait sans rien dire : 7 écrans sur 218 (six
+ * lots du Drehbuch, 0da52d588) s'arrêtaient à 501 composants au lieu de 714.
+ * L'ancre lohn-nachweis-azk-korrektur y perdait des portées. Mesuré sur
+ * 0da52d588, dans les dossiers de preuves, en PAIRES (nom, écran) qui la
+ * portent : V3 27 → 38, K7 5 → 6 ; en ÉCRANS distincts : V3 6 → 12, K7 1 → 2.
+ * (Le « 9 → 4 en V3, 2 → 1 en K7 » du §13.8 vient d'une autre mesure, dont
+ * l'unité n'est pas nommée là-bas ; il ne se compare pas à ces chiffres.)
+ * Couper SOUS-COUVRE, le sens dangereux de l'erreur. Le parcours se termine
+ * seul (chaque composant n'est vu qu'une fois ; 714 au plus aujourd'hui) :
+ * la borne est RETIRÉE, pas rendue optionnelle — aucun appelant n'en passait,
+ * et un signal que personne ne lit ne protège rien (relecture, m-1).
+ */
+export function portee(baum, wurzeln) {
   const vu = new Set(), out = [], vuKomp = new Set();
   const todo = [...wurzeln];
   while (todo.length) {
     const [d, k] = todo.shift();
     const ck = `${d}#${k || "*"}`;
-    if (vuKomp.has(ck) || vuKomp.size > grenze) continue;
+    if (vuKomp.has(ck)) continue;
     vuKomp.add(ck);
     const f = baum.dateien.get(d); if (!f) continue;
     let von = 1, bis = f.zeilen.length;
@@ -646,7 +667,18 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }
-  return { zeilen, fehler, abweichungen, portees, aPoserResolu, gesten: d.gesten, releve: d.releve };
+  return { zeilen, fehler, abweichungen, portees, aPoserResolu, gesten: d.gesten, releve: d.releve, dossier: d };
+}
+
+// LE DOSSIER DES PREUVES, ÉCRIT PAR `--dossier` ET PAR `--tabelle` (24.10.2026,
+//  décision de la coordination). La chaîne ne passe que `--tabelle` : tant que
+//  ce mode sortait avant l'écriture des preuves, les fichiers `*-PREUVES.json`
+//  restaient gelés au 14-15.10, et rien en aval ne le disait.
+function ecrireDossier(d, lots, ziel) {
+  const total = d.out.reduce((s, x) => s + x.n, 0);
+  writeFileSync(ziel, `${JSON.stringify({ erzeugtAm: new Date().toISOString(), lots, gesten: d.gesten, releve: d.releve, noms: d.out.length, citations: total, dossier: d.out }, null, 1)}\n`);
+  console.log(`dossier écrit : ${ziel}`);
+  return total;
 }
 
 /**
@@ -699,7 +731,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
   const DATEIEN = dateienFuer(LOTS);
   if (process.argv.includes("--pruefen") || process.argv.includes("--tabelle")) {
     const signe = JSON.parse(readFileSync(DATEIEN.signe, "utf8"));
-    const { zeilen, fehler, abweichungen, portees, gesten, releve } = pruefeTabelle(signe.decisions || {}, LOTS, signe.encours === true);
+    const { zeilen, fehler, abweichungen, portees, gesten, releve, dossier: dz } = pruefeTabelle(signe.decisions || {}, LOTS, signe.encours === true);
     const par = {};
     for (const z of zeilen) par[z.proposition] = (par[z.proposition] || 0) + 1;
     const cit = {};
@@ -710,6 +742,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
         noms: zeilen.length, citations: zeilen.reduce((s, z) => s + z.n, 0), parProposition: par, citationsParProposition: cit,
         zeilen }, null, 1)}\n`);
       console.log(`table écrite : ${ziel}`);
+      ecrireDossier(dz, LOTS, DATEIEN.preuves);
     }
     for (const x of fehler) console.error(x);
     for (const x of abweichungen) console.log(`(dérive, non bloquante) ${x}`);
@@ -718,11 +751,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
   }
   const d = dossier(LOTS);
   const total = d.out.reduce((s, x) => s + x.n, 0);
-  if (process.argv.includes("--dossier")) {
-    const ziel = DATEIEN.preuves;
-    writeFileSync(ziel, `${JSON.stringify({ erzeugtAm: new Date().toISOString(), lots: LOTS, gesten: d.gesten, releve: d.releve, noms: d.out.length, citations: total, dossier: d.out }, null, 1)}\n`);
-    console.log(`dossier écrit : ${ziel}`);
-  }
+  if (process.argv.includes("--dossier")) ecrireDossier(d, LOTS, DATEIEN.preuves);
   console.log(`LAUF 4 · lecteur : ${d.gesten} gestes, relevé ${d.releve} ancres, ${d.out.length} noms non résolus, ${total} citations (lots ${LOTS.join("+")}), ${d.fehler.length} faute(s) de schéma.`);
   process.exit(d.fehler.length ? 1 : 0);
 }

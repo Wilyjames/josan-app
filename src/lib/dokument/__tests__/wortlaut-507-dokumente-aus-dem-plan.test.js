@@ -129,7 +129,9 @@ describe("③ l'hôte : la Disposition dérive à chaque changement du plan", ()
     // (PIN master compris) dérive, la porte juge le droit.
     expect(app).toMatch(/if\(!session\|\|session\.role!=="dispo"\)return undefined;\s*if\(!data\|\|!Array\.isArray\(data\.weeks\)/);
     expect(app).not.toMatch(/account\.role!=="disposition"\)return undefined;\s*if\(!session\|\|session\.role!=="dispo"\)/);
-    expect(app).toMatch(/planFolgen\(data,\{ablage:dokumentAblage,von\}\)/);
+    // R3.4 · 28.10.2026 (perf boot) : par `planFolgenAufGeraet` (qui appelle
+    // `planFolgen`, sauté seulement à entrées et catalogue inchangés).
+    expect(app).toMatch(/planFolgenAufGeraet\(data,\{ablage:dokumentAblage,von,wer,anlass\}\)/);   // K4 · DOK-BOOT 30.10.2026 : + anlass
     expect(app).toMatch(/tt\("Aus dem Wochenplan abgeleitet"\)/);
   });
   it("App.jsx ne tire pas planFolger.js au démarrage (aucun import statique)", () => {

@@ -1,13 +1,15 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js";   // EXT-33 S03 · 29.10 Kollisions-Spur
 import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
-import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
+import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js";
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js";
+import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+// W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
+import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { sitzungErzwungen } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
 
 // ------------------------------------------------------------
 //  UN SEUL BUILD, DEUX MONDES (10.09.2026).
@@ -55,7 +57,7 @@ if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(welt.url, welt.key);
+export const supabase = createClient(welt.url, welt.key, { global: { fetch: ohneSitzungFetch(() => globalThis.fetch) } }); import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js";   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
 // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
 // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
 // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
@@ -86,7 +88,7 @@ if (typeof window !== "undefined")
 let versionSpalteDa = null;   // null = pas encore su, true/false = constaté
 // Wortlaut 531 : le canal temps réel unique et ses abonnés (voir `subscribe`).
 let echtzeitKanal = null;
-const echtzeitHoerer = new Set();
+const echtzeitHoerer = new Set(); const echtzeitZuletzt = new Map();   // PERF-0311 ② : l'heure du dernier changement annoncé par clé (stillSeit, fin du fichier)
 
 const OHNE_SPALTE = (e) =>
   !!e && /column .*version.* does not exist|42703/i.test(e.message || e.code || "");
@@ -196,27 +198,47 @@ export function sitzungOertlichSchliessen() {
 //  passent par le nom, et non plus par `window.storage`, pour qu'il reste
 //  cohérent avec lui-même même quand il n'est pas celui qui est exposé.
 // ------------------------------------------------------------
+// W4 (27.10.2026) — la part d'une clé partagée que la RLS cache (lib/kvEigen.js).
+const eigenGelesen = eigenGedaechtnis();
+// R3.5 (EXT-14) : le compte du JETON de la session, lu à la source — un changement
+// de compte sans événement (onAuthStateChange muet) ne doit pas hériter des parts
+// du compte d'avant. Sans session lisible : null, donc pas de raccourci.
+async function sitzungsKonto() {
+  try { const { data } = await supabase.auth.getSession(); return (data && data.session && data.session.user && data.session.user.id) || null; }
+  catch { return null; }
+}
+async function eigenTeil(key, sig) {
+  if (!eigenSchluessel(key)) return null;
+  const t = await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto });   // LOT C : gleiche Part, gleiches Konto, schon unterwegs → dieselbe Antwort
+  if (t) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key);
+  return t;
+}
 const SUPABASE_SPEICHER = {
   /** Le compte connecté MAINTENANT (id de session), ou null. Lu par la file
    *  hors ligne de `storage.js` pour signer chaque saisie. Synchrone : une
    *  écriture ne peut pas attendre un aller-retour d'authentification. */
   kontoId() { return aktuellesKonto; },
+  /** r35 (27.10.2026) : la clé a-t-elle été lue EN PART (projection) par ce compte ? La sauvegarde
+   *  le note : une part restaurée écraserait la valeur entière (lib/backup.js#sammleBackup). */
+  alsTeilGelesen(key) { return eigenGelesen.hat(aktuellesKonto, key); }, teilSchluessel(key) { return eigenSchluessel(key); }, async teilVorlesen(key) { if (eigenSchluessel(key) && !eigenGelesen.hat(aktuellesKonto, key)) await SUPABASE_SPEICHER.get(key); },   // r35 : la file relit la part avant de rejouer (storage.js, fin du fichier)
   // Lire une clé -> { value, version, da } ou null
-  async get(key) {
+  async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
+    if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
     if (versionSpalteDa !== false) {
-      const { data, error, status } = await supabase
-        .from("app_state").select("value,version").eq("key", key).maybeSingle();
+      const { data, error, status } = await mitAbbruch(supabase
+        .from("app_state").select("value,version,updated_at").eq("key", key), sig).maybeSingle();
       if (!error) {
         versionSpalteDa = true;
-        return data ? { value: data.value, version: data.version, da: true } : null;
+        if (data) { eigenGelesen.vergessen(aktuellesKonto, key); return { value: data.value, version: data.version, am: data.updated_at || null, da: true }; }   // EGRESS-WEITERE : `am` sert à `sGet` (lib/storage.js) — version ET heure égales, la valeur n'est pas relue
+        return eigenTeil(key, sig);   // W4 : ligne cachée → la part, pour les clés partagées seulement
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
       versionSpalteDa = false;      // base pas encore migrée : on continue sans
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("value").eq("key", key).maybeSingle();
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("value").eq("key", key), sig).maybeSingle();
     if (error) throw mitStatus(error, status);
-    return data ? { value: data.value, version: null, da: true } : null;
+    return data ? { value: data.value, version: null, da: true } : eigenTeil(key, sig);
   },
 
   // ----------------------------------------------------------
@@ -243,6 +265,41 @@ const SUPABASE_SPEICHER = {
   //  celle-là passe par `sGet`/`sSet` comme n'importe quelle clef, avec sa
   //  version, son compare-and-swap et sa garde de lecture fraîche.
   // ----------------------------------------------------------
+  // 26.10.2026 · PERF WP3 — PLUSIEURS CLEFS NOMMÉES EN UN ALLER-RETOUR.
+  // Mesuré au repos : 126 `GET app_state?key=eq.foto:<id>`, un par avatar
+  // monté, la plupart vides. Une seule lecture `key=in.(…)` les rend toutes ;
+  // une clef absente n'est simplement pas dans la réponse. Même forme que
+  // `get` pour chaque ligne ({ value, version, da }), et la même retombée
+  // sans colonne `version`. Le plafond (`VIELE_MAX`) tient l'URL courte.
+  VIELE_MAX: 60,
+  async getViele(keys, opts) { const sig = opts && opts.signal;   // W2 S03
+    let liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
+    if (!liste.length) return {};
+    if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
+    const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
+    if (versionSpalteDa !== false) { const vorab = eigenVorab(supabase, liste, { abbruch: (q) => mitAbbruch(q, sig), mitStatus });   // AUD-D20-G5-003 (04.11.2026) : profil Mitarbeiter → la part démarre AVEC les lignes, prise seulement pour les lignes absentes (lib/eigenVorab.js)
+      const { data, error, status } = await mitAbbruch(supabase
+        .from("app_state").select("key,value,version,updated_at").in("key", liste), sig);
+      if (!error) {
+        versionSpalteDa = true;
+        for (const z of Array.isArray(data) ? data : []) {
+          if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, am: z.updated_at || null, da: true };   // EGRESS-NOTIF-2 : `am` comme dans `get` — `sGetViele` garde notifv2/conf2 (VERSIONS_GEPRUEFT) avec version ET heure
+        }
+        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, vorab }); for (const k of offen) { const t = teile[k]; if (t) { eigenGelesen.merken(aktuellesKonto, k); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
+        return aus;
+      }
+      if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
+      versionSpalteDa = false;
+    }
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("key,value").in("key", liste), sig);
+    if (error) throw mitStatus(error, status);
+    for (const z of Array.isArray(data) ? data : []) {
+      if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: null, da: true };
+    }
+    return aus;
+  },
+
   PRAEFIX_MAX: 20000,
   async getPraefix(praefix) {
     // 08.10.2026 · chaîne 14 : LA PORTE REFUSAIT LE SEUL PRÉFIXE QU'ON LUI
@@ -264,21 +321,36 @@ const SUPABASE_SPEICHER = {
     if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
       throw new Error("getPraefix : préfixe vide ou portant un joker (% ou *) : " + praefix);
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("key,value")
-      .like("key", praefix + "%")
-      .order("key", { ascending: true })
-      .limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+    // 26.10.2026 · D01 (audit Welle 2) — LE LIKE NE PRENAIT PAS L'INDEX SOUS
+    // RLS. `textlike` n'est pas leakproof : pour `authenticated`, Postgres
+    // évalue app_state_lesbar(key) sur TOUTES les lignes avant le filtre
+    // (Seq Scan, 201 ms mesurés sur Staging ; 26 % du temps DB). La RPC
+    // app_state_praefix_lesen borne par les opérateurs de motif, leakproof,
+    // et prend l'index (3,2 ms). Même RLS (SECURITY INVOKER), même famille.
+    // Repli sur l'ancien LIKE tant que la RPC n'est pas posée (PGRST202).
+    let { data, error, status } = typeof supabase.rpc === "function"
+      ? await supabase.rpc("app_state_praefix_lesen", { p_praefix: praefix, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX })
+      : { error: { code: "PGRST202" } };
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) {
+      ({ data, error, status } = await supabase
+        .from("app_state").select("key,value")
+        .like("key", praefix + "%")
+        .order("key", { ascending: true })
+        .limit(SUPABASE_SPEICHER.PRAEFIX_MAX));
+    }
     if (error) throw mitStatus(error, status);
     const roh = Array.isArray(data) ? data : [];
     const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
-    return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
+    return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX, gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };   // P16 : de quoi reprendre la page (voir en fin de fichier)
   },
 
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
    *  inconnue → écriture inconditionnelle (comportement d'avant).
    *  Lève { kollision: true } quand quelqu'un a écrit entre-temps ; un refus de droit (42501) quand la RLS a filtré la ligne (T6-S, lib/nullZeilenRefus.js). */
-  async set(key, value, erwartung) {
+  async set(key, value, erwartung) { const supabase = intentKlient(key, value);   // EXT-33 S03 : en-tête d'intention, Schalter allumé seulement (fin du fichier)
+    // W4 (27.10.2026) — une clé lue « en part » par CE compte s'écrit en part :
+    // le serveur fond ce que l'écran a construit dans la valeur complète.
+    if (eigenGelesen.hat(aktuellesKonto, key)) return eigenSchreiben(supabase, key, value, erwartung, { mitStatus });
     // ----------------------------------------------------------
     //  05.09.2026 · S97 — LA COLLISION SAVAIT DIRE « NON », PAS DIRE
     //  CONTRE QUOI.
@@ -344,10 +416,10 @@ const SUPABASE_SPEICHER = {
       if (error) versionSpalteDa = false;
     }
 
+    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
     const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
-    if (error) throw mitStatus(error, status);
-    return { version: null };
+    if (error) throw mitStatus(error, status); return { version: null };
   },
   // ----------------------------------------------------------
   //  n°339 — LA PORTE DE SORTIE D'UNE SESSION MORTE.
@@ -390,7 +462,7 @@ const SUPABASE_SPEICHER = {
     // déconnecté, et la file repart seule. Seul un refus définitif (4xx, ou
     // « refresh token » / « session » dans le motif) ferme la porte comme avant.
     try {
-      const { data, error } = await supabase.auth.refreshSession();
+      const { data, error } = sitzungErzwungen() ? { data: null, error: { status: 401, message: "session: 401 nach Refresh ohne Wirkung" } } : await mitFrist((async () => await supabase.auth.refreshSession())(), 8000).catch(() => ({ data: null, error: { status: 0, message: "Refresh: Zeitüberschreitung" } }));   // K4-MA-SPINNER : genau EIN Refresh je 401-Welle, mit Frist ; danach Abmeldung
       if (!error && data && data.session) { console.info("[auth] Sitzung erneuert — niemand wird abgemeldet"); return false; }
       const st = error && Number(error.status);
       if (error && !(st >= 400 && st < 500) && !/refresh token|session/i.test(String(error.message || ""))) {
@@ -449,7 +521,7 @@ const SUPABASE_SPEICHER = {
                 || (payload && payload.old && payload.old.key) || null,
               eventType: payload && payload.eventType,
             };
-            for (const h of [...echtzeitHoerer]) {
+            if (change.key) echtzeitZuletzt.set(change.key, Date.now()); for (const h of [...echtzeitHoerer]) {
               try { h(change); } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
             }
           }
@@ -485,6 +557,21 @@ const SUPABASE_SPEICHER = {
     if (error) throw mitStatus(error, status);
     return Array.isArray(data) ? data : [];
   },
+
+  // 26.10.2026 · W2 P05/P09 — LA VERSION D'UNE CLEF, SANS SA VALEUR. Quelques
+  // octets au lieu de la valeur entière (`state:dokumente` : 6 Mo ; un `file:`
+  // relu en entier pour vérifier son dépôt). `da` = une valeur NON NULLE est au
+  // serveur. `updated_at` voyage avec : l'`upsert` inconditionnel (plus haut)
+  // change la valeur SANS toucher `version`, l'heure, elle, bouge toujours.
+  // `null` = on ne sait pas (base sans colonne `version`) : l'appelant relit
+  // alors la valeur comme avant (`sKopf`, lib/storage.js).
+  async kopf(key) {
+    if (versionSpalteDa !== true) return null;
+    const { data, error, status } = await supabase
+      .from("app_state").select("version,updated_at").eq("key", key).not("value", "is", null).maybeSingle();
+    if (error) throw mitStatus(error, status);
+    return data ? { version: data.version, am: data.updated_at || null, da: true } : { version: null, am: null, da: false };
+  },
 };
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
@@ -498,18 +585,22 @@ else if (window.storage !== SUPABASE_SPEICHER) {
 
 console.log("✅ Supabase — Mode Team + Temps réel aktiv");
 
-// Temps réel v2 : abonnements aux TABLES elles-mêmes. COUPÉ par le rollback
-// du 24.07 — tout est redevenu centralisé sur le KV (dont le canal temps réel
-// app_state_rt ci-dessus assure déjà la synchronisation entre navigateurs).
-// Se réactive avec le miroir d'écriture : localStorage v2:write_to = "tables".
+// Temps réel v2 : abonnements aux TABLES elles-mêmes (canal tabellen_rt,
+// src/data/realtimeTabellen.js). COUPÉ par le rollback du 24.07, puis
+// STILLGELEGT — AUD-BACK-G6-022 (Lot E4, 05.11.2026, décision du propriétaire) :
+// la branche qui l'allumait sous la drapeau manuel localStorage
+// v2:write_to = "tables" est retirée, et les onze tables de KARTE quittent la
+// publication (migration 20261105030400_audit_e4_g6_022_realtime_publikation.sql).
+// Le canal app_state_rt ci-dessus synchronise les navigateurs ; rechte_rt plus bas.
+
+// W4 · 27.10.2026 — la table des droits (role_permissions) : lue à la connexion,
+// relue à chaque changement (Realtime). Sans elle, chaque porte garde la règle
+// du code ; un échec de lecture ne retire jamais un droit.
 try {
-  const tabellenModus = (() => {
-    try { return localStorage.getItem("v2:write_to") === "tables"; } catch { return false; }
-  })();
-  if (tabellenModus && !/[?&]dev=/.test(window.location.search)) {
-    import("./data/realtimeTabellen.js")
-      .then((m) => m.starteTabellenRealtime(supabase))
-      .catch((e) => console.warn("[realtime v2]", e));
+  if (!/[?&]dev=/.test(window.location.search)) {
+    import("./lib/rechte.js")
+      .then((m) => m.starteRechte(supabase))
+      .catch((e) => console.warn("[rechte]", e));
   }
 } catch { /* environnement sans window : rien à faire */ }
 
@@ -569,5 +660,481 @@ SUPABASE_SPEICHER.getBereich = async function getBereich(praefix, von, bis) {
   if (error) throw mitStatus(error, status);
   const roh = Array.isArray(data) ? data : [];
   const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
-  return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
+  return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX, gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };   // P16 : de quoi reprendre la page (voir en fin de fichier)
 };
+
+// ============================================================
+//  26.10.2026 · W2 P16 — LE PLAFOND QUI NE SE DIT PAS, ET LA LECTURE CIBLÉE.
+//
+//  ① LA RÉPONSE COUPÉE SANS LE DIRE. `getPraefix`/`getBereich` demandent
+//  `limit(PRAEFIX_MAX = 20000)` et ne se disent coupées qu'à 20 000 lignes.
+//  Or PostgREST plafonne TOUTE réponse à son `max_rows` (1 000 par défaut chez
+//  Supabase), quelle que soit la limite demandée : au-delà de mille tranches,
+//  la réponse s'arrêtait à mille, `abgeschnitten` restait `false`, et les
+//  tranches les PLUS RÉCENTES (l'ordre est croissant) manquaient en silence —
+//  au Verlauf comme à la sauvegarde. L'archive s'écrit par HEURE depuis le
+//  25.10 (verlauf.js#archivScheibeKey) : 24 lignes par jour, mille vers le
+//  début décembre. On REPREND donc la lecture après la dernière clef rendue
+//  (`gt`, même collation que l'`order by`) tant qu'une page est pleine au sens
+//  de ce plafond ; une famille de moins de mille lignes ne paie rien de plus.
+//  Au-delà de `SEITEN_MAX` pages, la réponse reste DITE coupée.
+//
+//  ② LA LECTURE CIBLÉE (`getPraefixMit`). La marque de rectification et la
+//  carte Erfahrung lisaient l'archive ENTIÈRE (≈ 33 Mo logiques) pour n'en
+//  garder qu'une poignée d'entrées. Le serveur ne rend ici que les tranches
+//  dont le texte porte un des jetons (code d'action, identifiant) : un
+//  sur-ensemble, que l'appelant trie au jeton près. Les jetons sont des mots
+//  simples (`[A-Za-z0-9_-]`), vérifiés : aucun métacaractère n'atteint la
+//  regex du serveur.
+// ============================================================
+SUPABASE_SPEICHER.SEITE_MIN = 1000;
+SUPABASE_SPEICHER.SEITEN_MAX = 50;
+SUPABASE_SPEICHER.JETONS_MAX = 40;
+// 03.11.2026 · PERF-0311 ① — la page passe par app_state_praefix_lesen (D01) : `like` n'est pas leakproof, la RLS
+// (app_state_lesbar) tombait sur TOUTE la table avant lui (Prod, chefin : Seq Scan 442 ms ; par la RPC, bornes ~>=~/~<~
+// sur l'index : 26,7 ms). `nach` et `muster` filtrent la sortie de la RPC (même RLS, SECURITY INVOKER : mêmes lignes).
+// La plage `von/bis` reste en REST (text_ge/text_le sont leakproof). RPC absente (PGRST202/42883/404) : le `like` d'avant.
+let praefixSeiteTuerFehlt = false;
+const seiteLesen = async (auftrag) => {
+  const { praefix, von = null, bis = null, nach = null, muster = null } = auftrag;
+  if ((von == null || bis == null) && !praefixSeiteTuerFehlt && typeof supabase.rpc === "function") {
+    let q = supabase.rpc("app_state_praefix_lesen", { p_praefix: praefix, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX });
+    if (nach != null) q = q.gt("key", nach);
+    if (muster) q = q.filter("value", "match", muster);
+    const { data, error, status } = await q.order("key", { ascending: true }).limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+    if (!error) {
+      const roh = Array.isArray(data) ? data : [];
+      return { zeilen: roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix)),
+        gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };
+    }
+    if (error.code === "PGRST202" || error.code === "42883" || status === 404) praefixSeiteTuerFehlt = true;
+    else throw mitStatus(error, status);
+  }
+  return seiteLesenLike(auftrag);
+};
+const seiteLesenLike = async ({ praefix, von = null, bis = null, nach = null, muster = null }) => {
+  let q = supabase.from("app_state").select("key,value");
+  q = von != null && bis != null
+    ? q.gte("key", praefix + von).lte("key", praefix + bis)
+    : q.like("key", praefix + "%");
+  if (nach != null) q = q.gt("key", nach);
+  if (muster) q = q.filter("value", "match", muster);
+  const { data, error, status } = await q.order("key", { ascending: true }).limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+  if (error) throw mitStatus(error, status);
+  const roh = Array.isArray(data) ? data : [];
+  return { zeilen: roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix)),
+    gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };
+};
+/** Reprend après la première page tant que le plafond du serveur a pu couper. */
+const seitenFortsetzen = async (erste, auftrag) => {
+  const zeilen = [...erste.zeilen];
+  let r = erste, seiten = 1;
+  while (r.gelesen >= SUPABASE_SPEICHER.SEITE_MIN && r.letzter != null) {
+    if (seiten >= SUPABASE_SPEICHER.SEITEN_MAX) return { zeilen, abgeschnitten: true };
+    r = await seiteLesen({ ...auftrag, nach: r.letzter });
+    seiten += 1;
+    zeilen.push(...r.zeilen);
+  }
+  return { zeilen, abgeschnitten: false };
+};
+const praefixEinzeln = SUPABASE_SPEICHER.getPraefix;
+const bereichEinzeln = SUPABASE_SPEICHER.getBereich;
+SUPABASE_SPEICHER.getPraefix = async function getPraefixSeitenweise(praefix) {
+  const erste = await praefixEinzeln.call(SUPABASE_SPEICHER, praefix);
+  return seitenFortsetzen(erste, { praefix });
+};
+SUPABASE_SPEICHER.getBereich = async function getBereichSeitenweise(praefix, von, bis) {
+  const erste = await bereichEinzeln.call(SUPABASE_SPEICHER, praefix, von, bis);
+  return seitenFortsetzen(erste, { praefix, von: String(von), bis: String(bis) });
+};
+SUPABASE_SPEICHER.getPraefixMit = async function getPraefixMit(praefix, jetons) {
+  if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
+    throw new Error("getPraefixMit : préfixe vide ou portant un joker (% ou *) : " + praefix);
+  }
+  const liste = [...new Set(Array.isArray(jetons) ? jetons : [])];
+  if (!liste.length) return { zeilen: [], abgeschnitten: false };
+  if (liste.some((j) => typeof j !== "string" || !/^[A-Za-z0-9_-]+$/.test(j))) {
+    throw new Error("getPraefixMit : jeton illisible");
+  }
+  const nachKey = new Map();
+  let abgeschnitten = false;
+  for (let i = 0; i < liste.length; i += SUPABASE_SPEICHER.JETONS_MAX) {
+    const auftrag = { praefix, muster: liste.slice(i, i + SUPABASE_SPEICHER.JETONS_MAX).join("|") };
+    const r = await seitenFortsetzen(await seiteLesen(auftrag), auftrag);
+    abgeschnitten = abgeschnitten || r.abgeschnitten;
+    for (const z of r.zeilen) nachKey.set(z.key, z);
+  }
+  const zeilen = [...nachKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  return { zeilen, abgeschnitten };
+};
+
+// 26.10.2026 · W2 S03 — la borne de lecture (storage.js `mitLeseFrist`) coupe aussi
+// le fetch : le signal descend jusqu'à PostgREST. Une doublure sans `abortSignal`
+// (bancs) passe telle quelle.
+function mitAbbruch(q, sig) {
+  return sig && q && typeof q.abortSignal === "function" ? q.abortSignal(sig) : q;
+}
+
+// 27.10.2026 · R3.2 — getPraefixMit sans regex : la RPC app_state_praefix_marken ne rend que les
+// tranches marquées par un jeton (aktion/id, 20261029150000), même contrat (sur-ensemble), même RLS.
+// Staging : la regex sur l'archive coûtait 808 ms en moyenne. Repli sur la regex si la RPC manque.
+// En fin de fichier : ce fichier est cité par numéro de ligne.
+const praefixMitRegex = SUPABASE_SPEICHER.getPraefixMit;
+SUPABASE_SPEICHER.getPraefixMit = async function getPraefixMitMarken(praefix, jetons) {
+  if (typeof supabase.rpc !== "function" || typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
+    return praefixMitRegex.call(SUPABASE_SPEICHER, praefix, jetons);
+  }
+  const liste = [...new Set(Array.isArray(jetons) ? jetons : [])];
+  if (!liste.length || liste.some((j) => typeof j !== "string" || !/^[A-Za-z0-9_-]+$/.test(j))) {
+    return praefixMitRegex.call(SUPABASE_SPEICHER, praefix, jetons);
+  }
+  const zeilen = [];
+  let nach = null;
+  for (let seite = 0; ; seite += 1) {
+    if (seite >= SUPABASE_SPEICHER.SEITEN_MAX) return { zeilen, abgeschnitten: true };
+    const { data, error, status } = await supabase.rpc("app_state_praefix_marken",
+      { p_praefix: praefix, p_jetons: liste, p_nach: nach, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX });
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) {
+      return praefixMitRegex.call(SUPABASE_SPEICHER, praefix, jetons);
+    }
+    if (error) throw mitStatus(error, status);
+    const roh = Array.isArray(data) ? data : [];
+    zeilen.push(...roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix)));
+    if (roh.length < SUPABASE_SPEICHER.SEITE_MIN || !roh.length) return { zeilen, abgeschnitten: false };
+    nach = roh[roh.length - 1].key;
+  }
+};
+
+// ============================================================
+//  R3.3 · PERF P3 (27.10.2026) — UNE FICHE S'ÉCRIT SEULE.
+//  `storage.sSet(clé, liste, { dok })` passe ici quand UNE fiche de la liste
+//  change (lib/dokument/ablage.js). Le serveur la pose à sa place par
+//  `dokument_setzen` (migration 20261029160200 : SECURITY INVOKER, même RLS,
+//  même compare-and-swap sur la version lue) : 8,7 Ko montent au lieu de la
+//  liste entière, et le miroir range ce seul document.
+//  La clé entière (`set`, ci-dessus) reste le chemin dès que la porte ne
+//  s'applique pas : clé lue en part, version inconnue, clé jamais lue, autre
+//  clé, porte absente (PGRST202/404) — et sur un refus « kollision » de la
+//  porte, que `set` rejoue et NOMME comme aujourd'hui (collision ou refus
+//  de la RLS, lib/nullZeilenRefus.js). Démo et hors ligne n'arrivent jamais
+//  ici : storage.js écrit la mémoire, la file rejoue la clé entière.
+// ============================================================
+const DOK_TEIL_SCHLUESSEL = /^(demo:)?state:dokumente$/;
+let dokTeilTuerFehlt = false;
+SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) {
+  const passt = !dokTeilTuerFehlt && DOK_TEIL_SCHLUESSEL.test(key) && teil && teil.dok && typeof teil.dok === "object"
+    && typeof teil.dok.id === "string" && teil.dok.id && versionSpalteDa === true
+    && erwartung && erwartung.da && erwartung.v != null && !eigenGelesen.hat(aktuellesKonto, key);
+  if (passt) {
+    const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(teil.dok), p_version: erwartung.v });
+    if (!error && data && data.ok) return data.cas === "fiche" ? { version: data.version, cas: "fiche" } : { version: data.version, teil: true };   // EXT-28 D2 : `cas: fiche` = écrite sur la version courante (CAS de la fiche) — storage.js relit
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) dokTeilTuerFehlt = true;
+    else if (error) throw mitStatus(error, status);
+    if (data && data.grund === "kollision") kollisionMerken(key);   // « kollision » (ou ligne cachée par la RLS) : la clé entière rejoue et nomme le cas. 29.10 : la Kollisions-Spur en garde le nom (Schalter AUS = rien)
+  }
+  return SUPABASE_SPEICHER.set(key, value, erwartung);
+}; SUPABASE_SPEICHER.entfernen = async function entfernen(key, ids, erwartung, grund) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("entfernen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokumente_entfernen", { p_key: key, p_ids: ids, p_version: erwartung && erwartung.v != null ? erwartung.v : null, p_grund: grund || null }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; }; SUPABASE_SPEICHER.dokSetzen = async function dokSetzen(key, dok, version) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("dokSetzen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(dok), p_version: version }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; }; SUPABASE_SPEICHER.setMitEntfernen = async function setMitEntfernen(key, value, erwartung, ids, grund) { let v = erwartung && erwartung.v != null ? erwartung.v : null; if (v == null) { if (erwartung && erwartung.da === false) return SUPABASE_SPEICHER.set(key, value, erwartung); const z = await SUPABASE_SPEICHER.get(key, true); if (!z || z.version == null) return SUPABASE_SPEICHER.set(key, value, erwartung); v = z.version; } const { data, error, status } = await supabase.rpc("app_state_setzen_mit_entfernen", { p_key: key, p_wert: value, p_version: v, p_entfernen: ids, p_grund: grund || null }); if (error) throw mitStatus(error, status); if (!data || !data.ok) { const kol = new Error("Kollision: " + key); kol.kollision = true; try { const z = await SUPABASE_SPEICHER.get(key, true); kol.serverStand = z ? { value: z.value, version: z.version == null ? null : z.version } : null; } catch (x) { console.warn("[storage] Serverstand nach Kollision nicht lesbar", x); } throw kol; } return { version: data.version }; };   // EXT-19 (3.5.4, Listen-Wache, ligne neutre) — `setMitEntfernen` : l'écriture entière d'une clé gardée qui RETIRE des entrées nommées (RPC app_state_setzen_mit_entfernen, 290000) ; sans version lue : la version relue (la Wache refuse toute autre perte) · EXT-19 (3.5.2, ligne neutre : liens LAUF 4 citent ce fichier par ligne) — `entfernen` : la geste de suppression (RPC dokumente_entfernen, 250100 ; la Notbremse trg_19 refuse tout autre retrait) ; `dokSetzen` : le rejeu de la file pour state:dokumente, fiche par fiche, sans repli sur l'écriture entière
+/** Banc : la porte comme au premier appel. */
+SUPABASE_SPEICHER._dokTeilFuerBank = () => { dokTeilTuerFehlt = false; };   // propriété, pas `export` (fin du fichier jouée par des bancs)
+
+// ============================================================
+//  R3.3 · PERF P5a (27.10.2026) — UN CHANGEMENT DE VUE NE RETÉLÉCHARGE PAS
+//  CE QUI N'A PAS BOUGÉ.
+//  Mesuré en production 3.2.1 (master, PC normal) : chaque changement de vue
+//  relisait 0,8 à 2,9 Mo, même sans donnée propre à la vue — `sGet` relit la
+//  clé entière à chaque montage (state:dokumente ≈ 2 Mo, plan:week, …).
+//  Ici, l'hôte garde la DERNIÈRE valeur lue de chaque clé avec sa version, et
+//  la relecture demande la ligne « seulement si sa version a changé »
+//  (`version=neq.<lue>`) : même aller-retour, mêmes droits (RLS de
+//  l'appelant), et 0 octet de valeur quand rien n'a bougé. La forme rendue à
+//  `sGet` ne change pas ({ value, version, da }) : CAS, miroir, file d'attente
+//  restent ceux d'avant.
+//  HORS DU TAMPON : les clés lues par la porte des tables (P4), les clés lues
+//  « en part » (eigenGelesen), une base sans colonne version, les petites
+//  valeurs (< PUFFER_MIN : rien à gagner). Changement de compte : vidé.
+//  LIMITE CONNUE : une ligne SUPPRIMÉE au serveur (ou que la RLS cesse de
+//  montrer) pendant la session reste lue depuis le tampon jusqu'au
+//  rechargement — le client ne supprime jamais de ligne app_state.
+// ============================================================
+const PUFFER_MIN = 256;   // PERF-0311 ② (03.11.2026) : 2048 → 256 — la lecture conditionnelle vaut pour presque toute clé (en dessous, rien à gagner) ; 685 k lectures pleines `key=eq` relevées en Prod
+const lesePuffer = new Map();
+let lesePufferKonto;
+const puffer = (konto = aktuellesKonto) => { if (lesePufferKonto !== konto) { lesePuffer.clear(); lesePufferKonto = konto; } return lesePuffer; };   // 03.11 (train 2, rls-lesen-smoke ②) : la lecture passe le compte du JETON (sitzungsKonto, R3.5) — un changement de compte sans événement ne sert plus la copie de l'autre
+const pufferbar = (key) => versionSpalteDa === true && !parTuer(key) && !eigenGelesen.hat(aktuellesKonto, key);   // parTuer (l.10) : la porte des tables (P4)
+const vollGet = SUPABASE_SPEICHER.get;
+// Lectures SIMULTANÉES d'une même clé (staging, master : state:dokumente lu 4×
+// au démarrage, en parallèle — le tampon n'a encore rien) : une seule requête,
+// sa réponse pour tous. Une écriture de la clé coupe le partage (la lecture
+// suivante repart) : personne ne reçoit une réponse partie avant son écriture.
+const laufend = new Map();
+const abgebrochen = (sig) => { const e = new Error("abgebrochen"); e.name = "AbortError"; e.grund = sig && sig.reason; return e; };
+SUPABASE_SPEICHER.get = function get(key, frisch, opts) {
+  const sig = opts && opts.signal;
+  if (sig && sig.aborted) return Promise.reject(abgebrochen(sig));
+  let e = laufend.get(key);
+  if (!e || e.konto !== aktuellesKonto) {
+    // La requête partagée a sa propre borne : elle n'est coupée que quand
+    // TOUS ceux qui l'attendent ont abandonné (chacun garde sa borne à lui).
+    const ctrl = new AbortController();
+    e = { konto: aktuellesKonto, ctrl, warten: 0 };
+    e.p = pufferGet.call(this, key, frisch, { ...(opts || {}), signal: ctrl.signal });
+    laufend.set(key, e);
+    const weg = () => { if (laufend.get(key) === e) laufend.delete(key); };
+    e.p.then(weg, weg);
+  }
+  const eintrag = e;
+  eintrag.warten += 1;
+  if (!sig) return eintrag.p.finally(() => { eintrag.warten -= 1; });
+  return new Promise((ok, nein) => {
+    let fertig = false;
+    const los = () => {
+      if (fertig) return; fertig = true; eintrag.warten -= 1;
+      if (eintrag.warten <= 0) { eintrag.ctrl.abort(sig.reason); if (laufend.get(key) === eintrag) laufend.delete(key); }
+      nein(abgebrochen(sig));
+    };
+    sig.addEventListener("abort", los, { once: true });
+    eintrag.p.then((r) => { if (fertig) return; fertig = true; eintrag.warten -= 1; sig.removeEventListener("abort", los); ok(r); },
+      (x) => { if (fertig) return; fertig = true; eintrag.warten -= 1; sig.removeEventListener("abort", los); nein(x); });
+  });
+};
+async function pufferGet(key, frisch, opts) {
+  const p = puffer((await sitzungsKonto()) || aktuellesKonto || null);
+  const alt = p.get(key);
+  if (alt && pufferbar(key)) {
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("value,version,updated_at").eq("key", key).neq("version", alt.version), opts && opts.signal).maybeSingle();
+    if (error) throw mitStatus(error, status);
+    if (!data) return { value: alt.value, version: alt.version, am: alt.am || null, da: true };   // PERF-0311 ② : `am` voyage aussi depuis le tampon — sans lui, sGet (VERSIONS_GEPRUEFT) oubliait sa copie et ne revenait plus jamais à la tête seule
+    if (typeof data.value === "string" && data.value.length >= PUFFER_MIN && data.version != null) p.set(key, { value: data.value, version: data.version, am: data.updated_at || null });
+    else p.delete(key);
+    return { value: data.value, version: data.version, am: data.updated_at || null, da: true };
+  }
+  const r = await vollGet.call(this, key, frisch, opts);
+  if (r && r.da && r.version != null && typeof r.value === "string" && r.value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value: r.value, version: r.version, am: r.am || null });
+  else p.delete(key);
+  return r;
+}
+// Notre propre écriture devient la valeur connue à sa nouvelle version : la vue
+// suivante ne retélécharge pas ce que cet onglet vient d'envoyer. EXT-19/EXT-18 (3.5.2) : SAUF après `setTeil` — la liste de
+// l'onglet périmée empoisonnait le tampon sous la version neuve (Vorfall 578 → 451) ; après setTeil le tampon est VIDÉ.
+for (const name of ["set", "setTeil", "setMitEntfernen"]) {   // 3.5.4 : la geste des clés gardées vide aussi le tampon
+  const echt = SUPABASE_SPEICHER[name];
+  SUPABASE_SPEICHER[name] = async function (key, value, ...rest) {
+    const p = puffer();
+    p.delete(key);
+    laufend.delete(key);
+    const r = await echt.call(this, key, value, ...rest);
+    if (name === "set" && r && r.version != null && typeof value === "string" && value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value, version: r.version });
+    return r;
+  };
+}
+// Banc : vider le tampon. Propriété et non `export` : la fin de ce fichier est jouée telle quelle par des bancs (new Function).
+SUPABASE_SPEICHER._lesePufferFuerBank = () => { lesePuffer.clear(); return lesePuffer; };
+
+// 28.10.2026 · EXT-33 · S03 — l'intention d'écriture voyage en EN-TÊTE
+// (`x-schreib-intent`, lu par trg_97_schreib_quittung, 20261030400100). L'intention
+// de la clé vient de la file (lib/storage.js → lib/schreibIntent.js) et n'existe
+// que Schalter `v2:schreib_quittung` allumé — sans elle, `intentKlient` rend le
+// client tel quel et la requête part comme avant. `quittung` demande au
+// serveur si l'intention est arrivée. Banc : lib/__tests__/ext33-s03-schreib-quittung.test.js
+function intentKlient(key, wert) {
+  const intent = intentFuer(key, wert);
+  if (!intent) return supabase;
+  const basis = supabase;
+  return Object.assign(Object.create(basis), {
+    from(tabelle) {
+      const b = basis.from(tabelle);
+      for (const m of ["update", "insert", "upsert"]) {
+        const f = b[m].bind(b);
+        b[m] = (...a) => { const r = f(...a); return r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; };
+      }
+      return b;
+    }, rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return fn === "app_state_eigen_schreiben" && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle
+  });
+}
+SUPABASE_SPEICHER.quittung = async function quittung(intent) {
+  const { data, error, status } = await supabase.rpc("schreib_quittung", { p_intent: intent });
+  if (error) throw mitStatus(error, status);
+  return data || null;
+};
+// EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
+// SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
+SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {
+  const { data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys });
+  if (error) throw mitStatus(error, status);
+  return Array.isArray(data) ? data : [];
+};
+// EXT-32 (28.10.2026, audit P10/P11) : le bilan de fils chat:konv:% au serveur (rpc chat_faden_bilanz, SECURITY
+// INVOKER). Un groupe qui contient une part propre (kvEigen) ou une clé lue par une table est dit `unsicher` : la
+// RPC ne voit que app_state, le client le relit comme avant. Lève si la RPC manque (PGRST202).
+SUPABASE_SPEICHER.chatBilanz = async function chatBilanz(gruppen, mich, dedup) {
+  const unsicher = gruppen.map((g, i) => (g.some((k) => eigenSchluessel(k) || parTuer(k)) ? i : null)).filter((i) => i != null);
+  const { data, error, status } = await supabase.rpc("chat_faden_bilanz", { p_gruppen: gruppen, p_mich: mich ?? null, p_dedup: dedup !== false });
+  if (error) throw mitStatus(error, status);
+  return { zeilen: Array.isArray(data) ? data : [], unsicher };
+};
+
+// ============================================================
+//  29.10.2026 · KOLLISIONS-SPUR (Koordinator #20 6491754570) — le COMPTE des
+//  collisions par clé, sans valeur ni id : rpc kollision_zaehlen
+//  (20261031090000), qui plie les clés au serveur et ne fait rien tant que
+//  `app_config.kollision_spur` n'est pas 'an'. Appelé par lib/kollisionSpur.js
+//  seul, au plus une fois par minute, au plus 20 clés ; une erreur remonte à
+//  l'appelant, qui l'avale (fire-and-forget).
+// ============================================================
+SUPABASE_SPEICHER.kollisionZaehlen = async function kollisionZaehlen(keys) {
+  const { data, error, status } = await supabase.rpc("kollision_zaehlen", { p_keys: keys });
+  if (error) throw mitStatus(error, status);
+  return data;
+};
+
+// ============================================================
+//  EXT Domänen E (29.10.2026, K3-DOMAENEN, #20 6492572997 ②) — SCHREIBEN JE
+//  EINTRAG pour state:dossiers, plan:praesenz:<Woche>, state:lohnsaetze.
+//  Derrière `read_from["<d>:cas"] = "eintrag"` (data/backendFlag.js
+//  casJeEintrag), ÉTEINT par défaut : sans lui, `set` est celui d'avant.
+//  Allumé : l'hôte garde la DERNIÈRE valeur lue/écrite de ces clés avec sa
+//  version (la base) ; une écriture dont la version attendue EST celle de la
+//  base envoie seulement les entrées changées (lib/kvEintraege.js) à
+//  rpc kv_eintraege_setzen (migration 20261031070100), qui vérifie chaque
+//  entrée contre ce que l'onglet avait lu (CAS par entrée). Deux comptes sur
+//  deux entrées différentes : plus de collision.
+//  Réponse `cas: "fiche"` (version neuve portant les entrées des autres, ou
+//  texte serveur ≠ texte envoyé) : storage.js relit la clé (même ligne que
+//  EXT-28 D2). Repli sur la clé entière : base inconnue ou d'une autre
+//  version, clé lue « en part », démo, porte absente (PGRST202/404), et sur
+//  « kollision » — que `set` rejoue et NOMME comme aujourd'hui.
+//  Ajouté EN FIN DE FICHIER (supabase.js cité par numéro de ligne, LAUF 4) ;
+//  imports dynamiques : la fin de ce fichier est jouée par des bancs.
+// ============================================================
+let kvEintraegeModul = null; let casJeEintragFn = null; let eintragTuerFehlt = false;
+import("./lib/kvEintraege.js").then((m) => { kvEintraegeModul = m; }).catch((e) => console.warn("[e-eintrag] lib/kvEintraege.js nicht ladbar — die Schlüssel E schreiben ganz, wie heute", e));
+import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; }).catch((e) => console.warn("[e-eintrag] backendFlag nicht ladbar — Schalter <d>:cas gilt als aus", e));
+const eintragBasis = new Map();
+const eintragSpecFuer = (key) => (kvEintraegeModul ? kvEintraegeModul.eintragSpec(key) : null);
+const eintragBasisMerken = (key, r) => {
+  if (r && r.da !== false && typeof r.value === "string" && r.version != null && !eigenGelesen.hat(aktuellesKonto, key)) eintragBasis.set(key, { konto: aktuellesKonto, value: r.value, version: r.version });
+  else eintragBasis.delete(key);
+};
+const eintragGet = SUPABASE_SPEICHER.get;
+SUPABASE_SPEICHER.get = async function get(key, frisch, opts) {
+  const r = await eintragGet.call(this, key, frisch, opts);
+  if (eintragSpecFuer(key)) eintragBasisMerken(key, r);
+  return r;
+};
+const eintragSet = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
+  const spec = eintragSpecFuer(key);
+  if (!spec) return eintragSet.call(this, key, value, erwartung);
+  const b = eintragBasis.get(key);
+  eintragBasis.delete(key);
+  const an = !eintragTuerFehlt && typeof casJeEintragFn === "function" && casJeEintragFn(spec.domaene) && typeof value === "string"
+    && versionSpalteDa === true && erwartung && erwartung.da && erwartung.v != null && b && b.konto === aktuellesKonto
+    && b.version === erwartung.v && !eigenGelesen.hat(aktuellesKonto, key);
+  const plan = an ? kvEintraegeModul.eintragAenderungen(key, b.value, value) : null;
+  if (plan) {
+    const { data, error, status } = await supabase.rpc("kv_eintraege_setzen", { p_key: key, p_aenderungen: plan.aenderungen, p_version: erwartung.v });
+    if (!error && data && data.ok) {
+      if (data.cas !== "fiche" && plan.text === value) { eintragBasis.set(key, { konto: aktuellesKonto, value, version: data.version }); return { version: data.version }; }
+      return { version: data.version, cas: "fiche" };
+    }
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) eintragTuerFehlt = true;
+    else if (error) throw mitStatus(error, status);
+  }
+  const r = await eintragSet.call(this, key, value, erwartung);
+  if (r && r.version != null && typeof value === "string") eintragBasisMerken(key, { value, version: r.version });
+  return r;
+};
+/** Banc : la base et la porte comme au premier appel. */
+SUPABASE_SPEICHER._eintragFuerBank = () => { eintragBasis.clear(); eintragTuerFehlt = false; return eintragBasis; };
+// K3-COCKPIT-08 · K08.3b (30.10.2026, fin de fichier : liens LAUF 4) — la
+// première écriture d'une clé « à part » dont la ligne manque encore part par
+// REST et tombe sur la SELECT-Policy (403) ; après ce refus, la part l'écrit
+// (lib/kvEigen.js#teilRueckfall). Le refus d'une clé lue entière reste un refus.
+const teilRueckfallSet = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
+  try { return await teilRueckfallSet.call(this, key, value, erwartung); }
+  catch (e) {
+    const { teilRueckfall } = await import("./lib/kvEigen.js");   // pas d'import statique ici : la ligne 12 est celle que les trains complètent, et des bancs relisent cette fin de fichier par new Function
+    if (!teilRueckfall(key, e, erwartung)) throw e;
+    const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
+    eigenGelesen.merken(aktuellesKonto, key);
+    return r;
+  }
+};
+// K1-BAU-ZEILE-B (01.11.2026, fin de fichier : liens LAUF 4) — LESEN AUS DEN ZEILEN : read_from["lies_zeile.<d>"] = "ein"
+// (avec schreib_zeile.<d>) → la porte kv_zeilen_lesen (20261101570000) ; réponse « blob », porte absente, réseau : le chemin
+// d'aujourd'hui (lib/liesZeile.js). La part du Mitarbeiter ne passe jamais par les lignes ; la base du CAS je Eintrag est notée.
+import("./lib/liesZeile.js").then((m) => { liesZeileModul = m; if (typeof SUPABASE_SPEICHER.get === "function") m.zeilenLesenUmhuellen(SUPABASE_SPEICHER, { rpc: (n, a) => supabase.rpc(n, a), eigen: (k) => eigenGelesen.hat(aktuellesKonto, k), nachLesen: (k, r) => { if (eintragSpecFuer(k)) eintragBasisMerken(k, r); } }); }).catch((e) => console.warn("[lies-zeile] lib/liesZeile.js nicht ladbar — alles liest den Blob, wie heute", e));
+
+// ============================================================
+//  03.11.2026 · PERF-0311 ② — LA ECHTZEIT ATTESTE CE QUI N'A PAS BOUGÉ.
+//  `stillSeit(key, ab)` : vrai seulement si le canal app_state_rt est ouvert
+//  ET vivant (SUBSCRIBED) depuis avant `ab`, et qu'aucun changement de `key`
+//  n'est arrivé depuis `ab`. Lu par lib/storage.js#echtzeitStill pour servir
+//  une copie confirmée il y a moins de 15 s sans aller-retour. Un canal fermé,
+//  refusé, rouvert après `ab` ou jamais ouvert : faux — on relit comme avant.
+// ============================================================
+SUPABASE_SPEICHER.stillSeit = function stillSeit(key, ab) {
+  if (!echtzeitKanal || !Number.isFinite(ab)) return false;
+  let z = null; try { z = kanalZustand("app_state_rt"); } catch { return false; }
+  if (!z || z.status !== "SUBSCRIBED" || !z.seit || !(Date.parse(z.seit) <= ab)) return false;
+  const zuletzt = echtzeitZuletzt.get(key);
+  return !(zuletzt >= ab);
+};
+let liesZeileModul = null; SUPABASE_SPEICHER.abwesendStillSeit = function abwesendStillSeit(key, ab) { if (typeof key !== "string" || !key || !liesZeileModul) return false; try { if (eigenSchluessel(key) || parTuer(key) || liesZeileModul.liesZeileDomaene(key)) return false; } catch { return false; } return SUPABASE_SPEICHER.stillSeit(key, ab) === true; };   // LOT H (03.11.2026) — L'ABSENCE ATTESTÉE : vrai seulement si la clé est lue de la LIGNE app_state (ni porte de tables kv_tabellen_lesen, ni part du Mitarbeiter, ni lignes kv_zeilen_lesen — leurs écritures ne passent pas toutes par app_state_signal) ET que stillSeit(key, ab) tient ; lu par lib/storage.js#abwesendGilt (une clé lue absente n'est pas relue tant que rien n'a été signalé) ; modules pas encore chargés ou doute : faux, on relit comme avant ; ligne neutre (LAUF 4) /** Banc : la porte paginée comme au premier appel. */
+SUPABASE_SPEICHER._praefixSeiteFuerBank = () => { praefixSeiteTuerFehlt = false; };
+
+// ============================================================
+//  03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) — L'ÉCRITURE SANS
+//  VERSION CONNUE N'ÉCRASE PLUS EN SILENCE.
+//  `set()` retombait sur `upsert` (le dernier qui écrit gagne) dès que
+//  l'appelant n'avait pas de version : clé jamais lue dans cet onglet, lecture
+//  tombée, entrée de file d'avant le 03.09. Désormais : la version est RELUE
+//  (quelques octets), puis
+//   · ligne absente → insert (un autre l'a créée entre-temps : 23505 → collision) ;
+//   · ligne présente → CAS sur la version relue (`version=eq.<v>`, ou
+//     `version=is.null` pour une ligne d'avant la colonne) : deux écrivains
+//     concurrents → un seul passe, l'autre reçoit la collision, que storage.js
+//     traite comme aujourd'hui (oubli de la version, relecture, rejeu de la
+//     mutation par sSeriell, ou retenue en file) ; 0 ligne touchée sur la
+//     version relue = refus de la RLS (lib/nullZeilenRefus.js), comme le CAS.
+//  Rend null quand la base n'a pas la colonne : l'upsert d'avant.
+// ============================================================
+async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, erwartung) {
+  const { data: zeile, error: le, status: ls } = await sb.from("app_state").select("version").eq("key", key).maybeSingle();
+  if (le) { if (OHNE_SPALTE(le)) { versionSpalteDa = false; return null; } throw mitStatus(le, ls); }
+  versionSpalteDa = true;
+  // H2 · supabase.js:1104 (06.11.2026) — FERMÉ EN CAS DE DOUTE. (b) Une attente DONNÉE (la version sur laquelle la
+  // valeur a été composée — p. ex. celle qui date le miroir) vaut contre la ligne, même quand la colonne n'était pas
+  // encore connue de la page (`kannCas` faux) : on ne la remplace jamais par la version relue. (a) Sans attente, une
+  // clé dont la dernière lecture de CETTE session est tombée (`leseGefallen`) n'est pas écrite par-dessus une ligne
+  // existante : la valeur vient d'un miroir ou d'un repli. Collision, nommée par `set` ; storage.js la garde en file.
+  const erw = erwartung && typeof erwartung === "object" ? erwartung : null;
+  const erwV = erw && erw.da && erw.v != null && Number.isFinite(Number(erw.v)) ? Number(erw.v) : null;
+  if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);
+  if (!zeile && erwV != null) throw await kollisionsFehler(key);
+  if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });   // H2 tour 2 : refus « lecture tombée » — personne n'a relu, storage.js garde la saisie en file
+  if (!zeile) {
+    const { data, error, status } = await sb.from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
+    if (!error) return { version: data && data.length && data[0].version != null ? data[0].version : 1 };
+    if (/duplicate key|23505/i.test(error.message || error.code || "")) { const kol = await kollisionsFehler(key); throw kol; }
+    throw mitStatus(error, status);
+  }
+  const v = erwV != null ? erwV : zeile.version == null ? null : Number(zeile.version);
+  let q = sb.from("app_state").update({ value, version: (v == null ? 0 : v) + 1, updated_at: jetzt }).eq("key", key);
+  q = v == null ? q.is("version", null) : q.eq("version", v);
+  const { data, error, status } = await q.select("version");
+  if (error) throw mitStatus(error, status);
+  if (data && data.length) return { version: data[0].version };
+  // 0 ligne : version relue de nouveau égale → la RLS a refusé (T6-S) ; sinon un autre est passé : la collision, nommée par `set`
+  let jetztV = null; try { const r = await sb.from("app_state").select("version").eq("key", key).maybeSingle(); jetztV = r && !r.error && r.data ? r.data : null; } catch { jetztV = null; }
+  if (v != null && nullZeilenIstRefus(jetztV, { da: true, v })) throw nurLesenRefus(key);
+  const kol = await kollisionsFehler(key); throw kol;
+}
+// H2 · supabase.js:1104 (06.11.2026) — les clés dont la DERNIÈRE lecture (get / getViele) de cette session est tombée ;
+// levée par la lecture réussie suivante. Lu par `ohneErwartungSchreiben` et `set` (clé « à part »).
+const leseGefallen = new Set();
+{ const getRoh = SUPABASE_SPEICHER.get, vieleRoh = SUPABASE_SPEICHER.getViele;
+  SUPABASE_SPEICHER.get = async function get(key, ...rest) { try { const r = await getRoh.call(this, key, ...rest); leseGefallen.delete(key); return r; } catch (e) { leseGefallen.add(key); throw e; } };
+  if (typeof vieleRoh === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, ...rest) { try { const r = await vieleRoh.call(this, keys, ...rest); for (const k of Array.isArray(keys) ? keys : []) leseGefallen.delete(k); return r; } catch (e) { for (const k of Array.isArray(keys) ? keys : []) leseGefallen.add(k); throw e; } }; }

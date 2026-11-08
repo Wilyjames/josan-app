@@ -1,0 +1,58 @@
+{
+  "familie": "rz-ma-kraftstoff-anfrage",
+  "schirm": "ma:antr",
+  "braucht": [
+    "ecranBaustelle",
+    "ecranDatum",
+    "startAdresse",
+    "zielAdresse"
+  ],
+  "schritte": [
+    {
+      "klick": "ma-antrag-kraftstoff",
+      "nav": true
+    },
+    {
+      "klick": "kraftstoff.neue-anfrage",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"kraftstoff.schicht\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"]"
+    },
+    {
+      "warte": "[data-anker=\"kraftstoff.schicht\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"].on"
+    },
+    {
+      "klick": ".kfs-weiter",
+      "nav": true
+    },
+    {
+      "fuelle": "kraftstoff.start-adresse",
+      "wert": "$eingabe.startAdresse"
+    },
+    {
+      "fuelle": "kraftstoff.ziel-adresse",
+      "wert": "$eingabe.zielAdresse"
+    },
+    {
+      "klick": ".kfs-weiter",
+      "nav": true
+    },
+    {
+      "klick": ".kfs-weiter",
+      "nav": true
+    },
+    {
+      "klick": ".kfs-weiter",
+      "nav": true
+    },
+    {
+      "klick": "mitarbeiter-kraftstoff-anfrage",
+      "nav": true
+    },
+    {
+      "warte": "[data-anker=\"mitarbeiter-kraftstoff-beleg\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"]"
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep. Le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx), joué pas à pas sur la démo locale (`?dev=ma&mid=dorian-hellmann`, aucune requête sortante) avant d'être écrit ici : l'onglet Anträge › Kraftstoff (`ma-antrag-kraftstoff`) ouvre « Meine Anfragen » ; « + Neue Anfrage » (`kraftstoff.neue-anfrage`, KraftstoffBereich.jsx) ouvre le Stepper. ① la Schicht du geste : chaque bouton de la liste porte `kraftstoff.schicht` + `data-baustelle` + `data-datum` (ISO) ; le pas suivant LIT qu'elle est choisie (classe `on`) — une Schicht non confirmée (Bloc 17) ne se choisit pas et le geste s'arrête là, franchement. ② Start et Ziel (`kraftstoff.start-adresse`, `kraftstoff.ziel-adresse`) : `schrittFehler` exige Straße + Ort avec un NUMÉRO (n°76) ; le sol n'en a pas (« Im Hauptbahnhof, 60329 Frankfurt »), le geste porte donc « Bahnhofstraße 1, <PLZ Ort> » du sol, comme la sonde LAUF-2. ③ Umwege : aucun. ④ Fahrzeug : le type `auto` du brouillon suffit. ⑤ l'envoi (`mitarbeiter-kraftstoff-anfrage`). Le dernier pas LIT la carte de « Meine Anfragen » (MeineAnfragen.jsx, `mitarbeiter-kraftstoff-beleg` + `data-baustelle` + `data-datum` = jour de la Schicht, `anfrageZeitpunkt`). Le Mitarbeiter ne saisit ni montant ni motif : le montant est calculé par l'app (`vorschlagMitRegel`) ; `betragVorschlag`/`grund` du geste ne servent qu'au banc. Limite dite : si l'homme a déjà une demande pour le même chantier et le même jour, la lecture finale la trouve aussi — le nombre de cartes n'est pas compté ici, le banc le compte."
+}

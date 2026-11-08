@@ -23,7 +23,7 @@ import { clean } from "../../lib/format.js";
 // Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
 // (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
 // le même préfixe : une notification adressée à personne, sans un bruit.
-import { kontoAdresse } from "./logic.js";
+import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js";   // A7
 
 // A1 — statuts « la Baustelle n'a plus lieu » (Wortlaut §3 : storniert +
 // les trois variantes Ausfallschicht). Le Mitarbeiter planifié est prévenu.
@@ -435,7 +435,7 @@ export function zuweisungStatusWocheId({ maId, tag }) {
 
 /** Réponse d'un Mitarbeiter → Einsatzplanung (Einsatzleitung). bestätigt = info,
  *  absage/pendeln = wichtig (section « Zu erledigen » de la cloche). */
-export function zuweisungStatusNotif({ name, maId = null, status, baustelle, tag = "", schichtKey = null, grund = null, ziel = {}, woche = false }) {
+export function zuweisungStatusNotif({ name, maId = null, status, baustelle, tag = "", datum = "", schichtKey = null, grund = null, ziel = {}, woche = false }) {
   const lbl = ANTWORT_LABEL[status] || status;
   const id = woche
     ? zuweisungStatusWocheId({ maId, tag })
@@ -446,7 +446,7 @@ export function zuweisungStatusNotif({ name, maId = null, status, baustelle, tag
     typ: "zuweisung_status",
     prioritaet: status === "bestaetigt" ? "info" : "wichtig",
     titel: `${name}: ${lbl}`,
-    text: `${baustelle || "—"}${tag ? " · " + tag : ""} — ${name} hat ${lbl}${grund ? ` (${grund})` : ""}.`,
+    text: `${baustelle || "—"}${datum ? " · " + datum : tag ? " · " + tag : ""} — ${name} ${status === "pendeln" ? "ist" : "hat"} ${lbl}${grund ? ` (${grund})` : ""}.`,   // 04.11.2026 · AUD-D05-G2-002 — « Oliver Grant hat noch unsicher. » : la phrase se construit par statut (« ist noch unsicher »), et le jour de la Schicht passe avant la semaine quand l'appelant le donne. (Une seule ligne : ce fichier est cité par numéro de ligne.)
     ziel: { view: "plan", ...ziel },
   };
 }
@@ -507,7 +507,7 @@ export function schichtAenderungNotif(maId, baustelle, ziel = {}, aenderung = nu
   // — → — » n'apprendrait rien de plus que l'ancienne phrase.
   const sagbar = !!wort && !!(alt || neu);
   const spanne = `${alt || "—"} → ${neu || "—"}`;
-  return {
+  return { ...(schichtZuweisungId(maId, ziel) ? { id: schichtZuweisungId(maId, ziel).replace(SCHICHT_ZUWEISUNG_PRAEFIX, "schicht-aenderung:") } : {}),   // r33 : feste id (Person+Woche+Kasten+Tag) — eine neue Änderung ersetzt die offene Glocke
     an: "ma:" + maId,
     typ: "schicht_aenderung",
     prioritaet: "kritisch",
@@ -632,7 +632,7 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = 
 //  même mot, deux sens.)
 // ============================================================
 export const VERALTET_BEI_STORNO = ["schicht_zuweisung", "schicht_aenderung",
-  "schicht_problem"];
+  "schicht_problem", "schicht_uhrzeit_geaendert"];
 
 /** Les boîtes de la Disposition qui peuvent porter une consigne devenue
  *  sans objet quand une Schicht est annulée. */
@@ -1146,9 +1146,9 @@ export function materialUebergabeAnnahmeNotif({ artikel, menge, mengeAbgelehnt,
 
 /** Une tâche vient d'être ASSIGNÉE à une Abteilung → notif à ce profil :
  *  organiser + tenir la Frist. Ouvre « Meine Aufgaben » au clic. */
-export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null } = {}) {
-  const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : "";
-  return {
+export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null, aufgabeId = null } = {}) {   /* A7 : avec aufgabeId, id stable (aufgabeZugewiesenId.js) */
+  const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : ""; const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
+  return { ...(id ? { id } : {}),
     an: "dispo:" + besitzerRolle,
     typ: "aufgabe_zugewiesen",
     prioritaet: prioritaet === "kritisch" ? "kritisch" : "wichtig",

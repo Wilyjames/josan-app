@@ -344,7 +344,7 @@ export const probe = {
     }
 
     // ---- (5a) Compteur "nicht planbar" AVANT controle documentaire.
-    const navDoc = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const navDoc = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(navDoc.ok, `S21 : PERSONAL & KOSTEN > Dokumente & Scheine atteint${navDoc.ok ? "" : ` — ${navDoc.grund}`}`);
     let compteurAvant = null;
     if (navDoc.ok) {
@@ -382,7 +382,7 @@ export const probe = {
     o.ok(rVw.ok, `S21 : role Verwaltung actif${rVw.ok ? "" : ` — ${rVw.grund}`}`);
     let docsDeposes = 0;
     if (rVw.ok) {
-      const navDoc2 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navDoc2 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navDoc2.ok, `S21 : Dokumente & Scheine atteint (Verwaltung)${navDoc2.ok ? "" : ` — ${navDoc2.grund}`}`);
       if (navDoc2.ok) {
         await o.attendre(1500);
@@ -456,7 +456,7 @@ export const probe = {
     // ---- (5b) Compteur APRES.
     const rAdm2 = await profilWechseln(page, o, "Administrator");
     o.ok(rAdm2.ok, `S21 : retour Administrator${rAdm2.ok ? "" : ` — ${rAdm2.grund}`}`);
-    const navDoc3 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const navDoc3 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     if (navDoc3.ok) {
       await o.attendre(1500);
       const cd2 = await corps(page);

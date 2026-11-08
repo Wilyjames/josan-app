@@ -118,19 +118,19 @@ describe("UNITÉ · la fonction pure prépare la cellule sans rien écrire", () 
 });
 
 describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace", () => {
-  it("écrit la cellule, trace schicht_zugewiesen signé Josan, prévient la personne", async () => {
+  it("écrit la cellule, trace schicht_zugewiesen signé Josan, et se tait jusqu'à « Plan senden » (AUDIT-2 S1)", async () => {
     const { host, w, zaehler } = welt();
     const r = await planSchreibenTuer(host)({ ...ARGS, von: "Wilfrid Nya" });
     expect(r.ok).toBe(true);
     expect(r.spur).toBe(true);
-    expect(r.glocke).toBe(true);
+    expect(r.glocke).toBe(false);   // AUDIT-2 S1 : planification silencieuse (ordre du 24.10)
     expect(zaehler.update).toBe(1);
     // 09.10.2026 · Wilfrid : « abgerechnet als » reçoit le nom posé en « gemeldet als ».
     expect(w.blocks[0].pers[0].perDay[1]).toMatchObject({ gemeldet: "Alain Nguemnang", maId: "m1", abgerechnet: "Alain Nguemnang", abMaId: "m1" });
     const e = zaehler.log[0];
     expect(e).toMatchObject({ domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Josan", nachher: "Alain Nguemnang", ref: "2026-KW41" });
     expect(e.details).toMatchObject({ freigegebenVon: "Wilfrid Nya", ueber: "assistent", maId: "m1", baustelle: "Kandel" });
-    expect(zaehler.sende[0]).toMatchObject({ an: "ma:m1", typ: "schicht_zuweisung" });
+    expect(zaehler.sende).toHaveLength(0);
   });
 
   it("sans « von » (personne n'a dit oui), rien ne s'écrit, la porte n'est même pas consultée", async () => {

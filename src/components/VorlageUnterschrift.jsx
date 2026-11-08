@@ -31,6 +31,7 @@
 //  qui écrit reste celle de l'hôte. Sans feuille ou sans case connue, il rend
 //  le pad seul, comme avant : aucun écran ne régresse.
 // ============================================================
+import { useState } from "react";
 import { tt } from "../i18n.js";
 import SignaturPad from "./SignaturPad.jsx";
 // 07.10.2026 : la case vit dans son propre fichier — un fichier de composant
@@ -39,17 +40,37 @@ import { feldInProzent } from "./vorlageFeld.js";
 
 export default function VorlageUnterschrift({
   seite = null, feld = null, label = "", bild = null, onChange, padHoehe = 180,
+  // FEHLER 21 (Auflage K3-PRÜFER-D 6525085629 Befund 3, Entscheid Leitstand K4
+  // nach R3) : AU TÉLÉPHONE, LA FEUILLE ET LE BOUTON NE TIENNENT PAS ENSEMBLE.
+  // Mesuré dans l'application à 360 × 740 : la bande libre entre l'en-tête et
+  // la barre d'onglets fait 614 px, le bloc « pad + actions » 709 px — donc
+  // « Unterschrift speichern » tombe HORS de l'écran (737..782) et aucune
+  // position de défilement ne montre les deux. La feuille est ce qui prend la
+  // place. `blattFaltbar` la replie derrière UN bouton, et seulement là où le
+  // demandeur le dit : par défaut (false) tout reste exactement comme avant,
+  // dans le lecteur comme ailleurs. RIEN N'EST RETIRÉ — un tap la rouvre, et
+  // le trait se repose alors dans la case comme aujourd'hui.
+  blattFaltbar = false,
   // 07.10.2026 · clause 393 : le mode client passe SON traducteur (l'allemand
   // d'office) ; partout ailleurs, la langue de l'appareil.
   t = tt,
 }) {
+  const [blattOffen, setBlattOffen] = useState(!blattFaltbar);
   const p = feldInProzent(seite, feld);
   const boxStyle = p
     ? { left: p.left + "%", top: p.top + "%", width: p.width + "%", height: p.height + "%" }
     : null;
   return (
     <div className="vu" data-anker="vorlage-unterschrift">
-      {seite && p &&
+      {/* Un vrai <button> : il prend le focus, répond à Entrée et à l'espace, et
+          dit son état par aria-expanded — un <div> cliquable ne fait rien de ça. */}
+      {seite && p && blattFaltbar &&
+        <button type="button" className="btn-ghost sm" aria-expanded={blattOffen ? "true" : "false"}
+          data-anker="vorlage-unterschrift-blatt-schalter"
+          title={t("Das Blatt zeigt, wo die Unterschrift landet.")}
+          onClick={() => setBlattOffen((o) => !o)}>
+          {blattOffen ? t("Blatt ausblenden") : t("Blatt anzeigen")}</button>}
+      {seite && p && blattOffen &&
         <figure className="vu-blatt" data-anker="vorlage-unterschrift-blatt">
           {/* 07.10.2026 — LA CASE SE MESURE SUR LA FEUILLE SEULE. Posée dans la
               figure, ses pourcentages se lisaient sur la figure ENTIÈRE,

@@ -196,7 +196,14 @@ describe("LAUF 4 · K10 · le travail de chaque profil (Wortlaut 545)", () => {
       if (!(e.v3 || []).length && !deck.length) leer.push(`${p} › ${e.view}`);
       for (const id of e.deckung || []) if (!DECKUNG_IDS.has(id)) leer.push(`${p} › ${e.view} : geste annoncé absent ${id}`);
     }
-    expect(leer).toEqual([]);
+    // r35 Q4 (28.10.2026) : QM sieht seit dem Inhaber-Entscheid vom 27.10 (20261028030300) alle Menüs
+    // NUR LESEND ; das K10-Relevé trägt diese 24 Einträge (« offen »), ein Geste je Paar fehlt noch.
+    // GENAU diese Liste — jede weitere Lücke bleibt rot, und ein gespielter Geste muss sie hier streichen.
+    const OFFEN_R35_Q4 = ["gfcockpit", "koord", "todosall", "ziele", "ueberwachung", "cockpit", "finanzen", "rentab",
+      "statzuord", "statkosten", "defizit", "matverfolgung", "notation", "wa", "unbest", "fzpostfach", "urlaubverw",
+      "kosten", "medizinisch", "lohn", "lohnmonat", "speicher", "stamm", "diagnose"].map((v) => `qm › ${v}`);
+    expect(leer.filter((x) => !OFFEN_R35_Q4.includes(x))).toEqual([]);
+    expect(OFFEN_R35_Q4.filter((x) => !leer.includes(x)), "un geste joué ferme une entrée : la retirer de OFFEN_R35_Q4").toEqual([]);
   });
 
   it("⑥ chaque tâche de métier relevée (jour, semaine, mois) a au moins un geste", () => {

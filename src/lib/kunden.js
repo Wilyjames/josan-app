@@ -225,7 +225,33 @@ export const KUNDEN_REFUS = {
   code_unbekannt: "Kein anerkannter Code für dieses Muster",
   kein_funktionscode: "Diese Funktion trägt keinen Code des Katalogs",
   name_doppelt: "Diesen Kunden gibt es in den Stammdaten schon",
+  uez_schwelle_ungueltig: "Die ÜZ-Schwelle ist eine Stundenzahl zwischen 0 und 24",
 };
+
+// ------------------------------------------------------------
+//  LN-ZUSCHLAG (Inhaber-Entscheid 30.10.2026, über Deploy) — DIE ÜZ-SCHWELLE
+//  DES LEISTUNGSNACHWEISES, JE KUNDE.
+//
+//  Die LNW-InfraGO-Vorbereitung füllt ÜZ mit den Nettostunden einer Schicht
+//  über dieser Schwelle. Standard 8 h; am Kunden einstellbar (`lnwUezAb`).
+//  Eine LN-REGEL: sie ist von der ÜZ-Regel der Lohnabrechnung getrennt und
+//  ändert nichts an ihr. Nicht gesetzt = der Standard, und die Fiche trägt
+//  dann kein Feld (bestehende Fiches bleiben Wort für Wort, wie sie waren).
+// ------------------------------------------------------------
+export const LNW_UEZ_AB_STANDARD = 8;
+/** Die Schwelle als Zahl, oder `null` (nicht gesetzt). « 9,5 » = 9.5. Was
+ *  keine Stundenzahl zwischen 0 und 24 ist, ergibt `NaN` (Refus beim Setzen). */
+export function normUezAb(v) {
+  if (v == null || txt(v) === "") return null;
+  const n = Number(txt(v).replace(",", "."));
+  return Number.isFinite(n) && n >= 0 && n <= 24 ? n : NaN;
+}
+/** Die Schwelle, die für diesen Kunden gilt: seine eigene, sonst 8 h. */
+export function lnwUezAbFuer(kunde) {
+  const n = normUezAb(kunde && kunde.lnwUezAb);
+  return n == null || Number.isNaN(n) ? LNW_UEZ_AB_STANDARD : n;
+}
+const uezFeld = (k) => { const n = normUezAb(k && k.lnwUezAb); return n == null || Number.isNaN(n) ? {} : { lnwUezAb: n }; };
 
 export const refusKunde = (code, extra) => ({
   code, text: KUNDEN_REFUS[code] || KUNDEN_REFUS.kein_kunde, ...(extra || {}),
@@ -269,7 +295,8 @@ export function normKunde(k) {
     periodizitaet: PERIODIZITAETEN.includes(per) ? per : null,
     ausfallRegel: AUSFALL_REGELN.includes(aus) ? aus : null,
     ausfallHinweis: txt(k.ausfallHinweis) || null,
-    rollenCodes: normRollenCodes(k.rollenCodes),
+    rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true, // 26.10.2026 : le LN suit le Wochenplan ; l'Ist seulement sur ce réglage
+    ...uezFeld(k), // LN-ZUSCHLAG 30.10.2026 : la ÜZ-Schwelle du LN, seulement si elle est posée
     bemerkung: txt(k.bemerkung) || null,
   };
 }
@@ -301,7 +328,8 @@ export function normKundenStamm(liste) {
       periodizitaet: txt(k.periodizitaet),
       ausfallRegel: txt(k.ausfallRegel),
       ausfallHinweis: txt(k.ausfallHinweis),
-      rollenCodes: normRollenCodes(k.rollenCodes),
+      rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true,
+      ...uezFeld(k),
       bemerkung: txt(k.bemerkung),
     });
   }
@@ -599,6 +627,7 @@ export function kundeSetzen(liste, fiche) {
   if (per && !PERIODIZITAETEN.includes(per)) return { refus: refusKunde("unbekannte_periodizitaet", { periodizitaet: per }) };
   const aus = txt(fiche.ausfallRegel);
   if (aus && !AUSFALL_REGELN.includes(aus)) return { refus: refusKunde("unbekannte_ausfallregel", { ausfallRegel: aus }) };
+  if (Number.isNaN(normUezAb(fiche.lnwUezAb))) return { refus: refusKunde("uez_schwelle_ungueltig", { lnwUezAb: txt(fiche.lnwUezAb) }) };
   const basis = Array.isArray(liste) ? liste.slice() : [];
   const i = basis.findIndex((k) => gross(k && k.name) === gross(name));
   const eintrag = { ...fiche, name };

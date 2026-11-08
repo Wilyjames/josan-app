@@ -164,9 +164,16 @@ describe("n°463 · ce que la trace garde", () => {
     const von = APP.indexOf("const alleEinladen=async");
     expect(von, "l'envoi groupé existe").toBeGreaterThan(0);
     const bloc = APP.slice(von, APP.indexOf("const resetPw=async", von));
-    expect(bloc).toMatch(/aktion:"zugang_eingeladen"/);
-    expect(bloc).toMatch(/sammel:true/);
-    expect(bloc, "et le renvoi ne se confond pas avec une première invitation")
-      .toMatch(/erneut\?"erneut eingeladen":"mitarbeiter"/);
+    // 04.11.2026 · AUD-D01-G1-009 : la ligne est écrite par le SERVEUR
+    // (admin-accounts) — la trace client la doublait. La série passe dans
+    // l'appel (`sammel:true`) et le serveur la garde dans `details`.
+    const SRV = readFileSync(new URL("../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
+    expect(bloc).not.toMatch(/logEreignis\(\{domaene:"zugaenge"/);
+    expect(bloc).toMatch(/action:"invite",[^}]*sammel:true\}/);
+    expect(bloc).toMatch(/action:"reinvite",[^}]*sammel:true\}/);
+    expect(SRV).toMatch(/await spur\("invite"[\s\S]{0,300}body\.sammel === true \? \{ sammel: true \}/);
+    expect(SRV).toMatch(/await spur\("reinvite"[^\n]*body\.sammel === true \? \{ sammel: true \}/);
+    expect(SRV, "et le renvoi ne se confond pas avec une première invitation")
+      .toMatch(/invite: "zugang_eingeladen",\s*reinvite: "einladung_erneut_gesendet"/);
   });
 });

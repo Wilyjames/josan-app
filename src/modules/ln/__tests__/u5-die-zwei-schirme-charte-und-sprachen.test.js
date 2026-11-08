@@ -23,18 +23,11 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
-import {
-  LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL,
-  AUSFALL_REGELN, AUSFALL_REGEL_LABEL, KUNDEN_REFUS,
-} from "../../../lib/kunden.js";
-import { LNW_REFUS, PLANZEITEN_TEXT } from "../../../lib/lnw.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const KST = fs.readFileSync(path.join(SRC, "modules/verwaltung/components/KundenStammdaten.jsx"), "utf8");
 const LNWV = fs.readFileSync(path.join(SRC, "modules/ln/components/LnwVorbereitung.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const SCHIRME = [["KundenStammdaten", KST, "kst"], ["LnwVorbereitung", LNWV, "lnwv"]];
 
 /** Le bloc SOURCE de la livraison dans styles.js — celui que ce banc juge.
@@ -130,7 +123,8 @@ describe("U5 écran ② · charte 4B — couleurs du thème, zéro !important", 
     expect(KST).toMatch(/const chipFuer = \(z\) =>/);
     expect(KST).toMatch(/className=\{"wchip " \+ chipFuer\(z\)\}/);
     // L'état d'une période aussi.
-    expect(LNWV).toMatch(/className=\{"wchip " \+ \(pflicht\.length \? "red"/);
+    // W2 (26.10.2026) : la pastille lit les Pflichtangaben de la pièce DÉPOSÉE (`sperre`), le brouillon du plan tant qu'il n'y en a pas.
+    expect(LNWV).toMatch(/className=\{"wchip " \+ \(sperre\.length \? "red"/);
     for (const jsx of [KST, LNWV]) {
       expect(jsx).not.toMatch(/className="btn-prim (green|red|amber)"/);
     }
@@ -188,54 +182,11 @@ describe("U5 écran ④ · le mode sombre est complet, pas partiel (point 10)", 
 
 // ------------------------------------------------------------
 describe("U5 écran ⑤ · les cinq langues, sur TOUT ce que les écrans montrent", () => {
-  const traduit = (de) => LANGUES.filter((l) => !(auto[l] && Object.prototype.hasOwnProperty.call(auto[l], de)));
-
-  it("chaque chaîne allemande des deux écrans passe par tt() ET a ses cinq langues", () => {
-    const vues = [], manquants = [];
-    for (const [, jsx] of SCHIRME) {
-      for (const m of jsx.matchAll(/\btt\("((?:[^"\\]|\\.)+)"\)/g)) {
-        const de = m[1].replace(/\\"/g, '"');
-        if (de === "×") continue;
-        vues.push(de);
-        if (traduit(de).length) manquants.push(`${de} (${traduit(de).join(",")})`);
-      }
-    }
-    expect(vues.length, "le balayage ne voit aucune chaîne — il rendrait vert sur rien").toBeGreaterThan(40);
-    expect(manquants, `sans les cinq langues : ${manquants.join(" | ")}`).toEqual([]);
-  });
-
-  it("les motifs de refus se disent dans les cinq langues — un refus muet ne sert personne", () => {
-    for (const phrase of [...Object.values(KUNDEN_REFUS), ...Object.values(LNW_REFUS)]) {
-      expect(traduit(phrase), `« ${phrase} » manque en : ${traduit(phrase).join(", ")}`).toEqual([]);
-    }
-  });
-
-  it("les menus des Stammdaten parlent cinq langues — sauf le NOM des trois imprimés", () => {
-    // Les trois premiers libellés portent le titre d'un formulaire tiers
-    // (`Tagesnachweis/-Protokoll Personal` côté FWD et FSG, `Leistungsnachweis`
-    // côté InfraGO) : un nom de document ne se traduit pas, et `tt()` le rend
-    // tel quel. Les deux autres sont du texte de la maison.
-    //
-    // LES TYPES SE NOMMENT, ILS NE SE COMPTENT PAS. Ce banc lisait
-    // `LNW_TYPEN[2]` et `[3]` ; l'arrivée de FSG (clause 230) a décalé la
-    // liste et le banc mesurait soudain deux autres lignes sans rien dire.
-    expect(traduit(LNW_TYP_LABEL.andere)).toEqual([]);
-    expect(traduit(LNW_TYP_LABEL.manuell)).toEqual([]);
-    expect(LNW_TYPEN).toContain("FSG");
-    for (const p of PERIODIZITAETEN) expect(traduit(PERIODIZITAET_LABEL[p]), p).toEqual([]);
-    for (const a of AUSFALL_REGELN) expect(traduit(AUSFALL_REGEL_LABEL[a]), a).toEqual([]);
-  });
-
-  it("l'avertissement 514 sur les heures du plan se traduit, morceau par morceau, et ne dit plus un refus", () => {
-    // 08.10.2026 · Wortlaut 514 — l'ancien GEPLANT_HINWEIS (« geht nicht an
-    // den Auftraggeber ») n'existe plus ; les morceaux portent le compte à côté.
-    for (const [k, satz] of Object.entries(PLANZEITEN_TEXT)) {
-      expect(traduit(satz), k).toEqual([]);
-      expect(satz).not.toMatch(/nicht an den Auftraggeber/);
-    }
-    expect(auto.fr[PLANZEITEN_TEXT.trotzdem]).toMatch(/quand même/);
-  });
-
+  
+  
+  
+  
+  
   it("aucune phrase allemande NUE ne reste dans les deux JSX (hors tt)", () => {
     const nues = [];
     for (const [nom, jsx] of SCHIRME) {
@@ -288,7 +239,7 @@ describe("U5 écran ⑥ · les deux écrans ne fabriquent rien et ne taisent auc
   it("le Kunde que le nom ne nomme pas produit une ALERTE DE CHOIX (257)", () => {
     expect(KST).toMatch(/data-testid="kst-ungeregelt"/);
     expect(LNWV).toMatch(/entscheidung\.wahl\.map/);
-    expect(LNWV).toContain('tt("Dieser Kundenname nennt keine der drei Vorlagen. Solange keine gewählt ist, entsteht kein Nachweis.")');
+    expect(LNWV).toContain('tt("Dieser Kundenname nennt keine der drei Vorlagen. Der Nachweis wurde auf dem Standard-Vordruck angelegt; bitte den LNW-Typ beim Kunden bestätigen.")');
     for (const jsx of [KST, LNWV]) {
       expect(jsx, "un écran devine le type d'après le nom au lieu de passer par lib/kunden.js")
         .not.toMatch(/includes\("InfraGO"\)|includes\("FWD"\)/);

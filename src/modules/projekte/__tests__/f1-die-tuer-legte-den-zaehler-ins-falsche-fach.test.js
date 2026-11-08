@@ -210,7 +210,8 @@ describe("UNITÉ · la porte range le compteur au carnet, et nulle part ailleurs
     const U = welt();
     const { gate } = await laden();
     const { ALLE_PROFILE, darfSchreiben } = await import("../../../lib/roles.js");
-    for (const p of ALLE_PROFILE) expect(darfSchreiben("akte", p, null), p).toBe(true);
+    // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert `akte` (Migration 20261029144000) ; les quatorze autres le gardent.
+    for (const p of ALLE_PROFILE) expect(darfSchreiben("akte", p, null), p).toBe(p !== "qm");
     await expect(gate.konsolidieren({ gruppe: G1, jetzt: JETZT }, { drole: "mitarbeiter", akteur: "MA" }))
       .rejects.toThrow("Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil nicht freigegeben (mitarbeiter)");
     // La Geschäftsführung retire un profil du domaine comme de tout autre.

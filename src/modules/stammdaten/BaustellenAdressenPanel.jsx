@@ -1,0 +1,112 @@
+// ============================================================
+//  K1-UNTERKUNFT-ADRESSEN · 30.10.2026 — LE PANNEAU CENTRAL « BAUSTELLEN-ADRESSEN ».
+//
+//  Inhaber, 30.10 ~22:55 : « il doit aussi pouvoir de son module mettre les
+//  adresses des Baustellen pour que ça marche et cela doit être mis dans un
+//  panel central pour toute l'app ».
+//
+//  UN composant, posé là où l'on en a besoin : les Stammdaten et l'Unterkunft
+//  (le responsable Unterkunft y saisit lui-même). Il lit et écrit la SEULE
+//  source (`stammdaten.baustellenAdr`, plus les champs à côté) par
+//  `mitBaustellenAdresse`, rejouée sur la lecture fraîche
+//  (`mutiereStammdaten`, la file CAS de la clé). Kraftstoff › Adressen écrit le
+//  même texte ; ce panneau le relit tel quel.
+//
+//  Sans le droit `baustellen.adresse_bearbeiten`, le panneau se lit et ne
+//  s'écrit pas — et il le DIT. Le serveur garde la même porte (20261031146100).
+//  Le géocodage est celui de la maison (`adressePruefen`, lib/geo.js) : aucun
+//  service neuf ; un point trouvé est gardé avec l'adresse qu'il mesure.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../i18n.js";
+import { heuteIso } from "../../lib/dates.js";
+import { mitBaustellenAdresse, adresseZusammensetzen } from "../../lib/baustellen-adresse.js";
+import { adressZeilen, adressStand, darfBaustellenAdresseBearbeiten } from "./baustellenAdressen.js";
+
+// r363.6 · K1-CSS-AUDIT-2 (Befund 7 des Koordinators) : neutrale Platzhalter. « Bahnhofstr. 1 /
+// 67655 / Kaiserslautern » in jeder leeren Zeile sah aus wie eine echte Adresse und täuschte.
+const FELDER = [
+  { k: "strasse", label: "Straße Nr.", ph: "Straße Nr." },
+  { k: "plz", label: "PLZ", ph: "PLZ" },
+  { k: "ort", label: "Ort", ph: "Ort" },
+  { k: "land", label: "Land", ph: "Land" },
+];
+const fmtKoord = (x) => (typeof x === "number" ? x.toLocaleString("de-DE", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : "");
+
+function PruefZelle({ zeile, darf, schreiben }) {
+  const [st, setSt] = useState(null); // null | "laeuft" | "geprueft" | "unbekannt"
+  const f = zeile.felder;
+  if (!f.text) return <span className="fns">—</span>;
+  const pruefen = async () => {
+    setSt("laeuft");
+    try {
+      const { adressePruefen } = await import("../../lib/geo.js");
+      const r = await adressePruefen(f.text);
+      setSt(r.status === "geprueft" ? "geprueft" : "unbekannt");
+      if (r.status === "geprueft" && darf && typeof r.lat === "number" && typeof r.lon === "number")
+        await schreiben(zeile.name, { ...f, lat: r.lat, lon: r.lon, geprueft: heuteIso() });
+    } catch { setSt("unbekannt"); }
+  };
+  const gemerkt = f.lat != null && f.lon != null;
+  return (
+    <span className="no-print">
+      {(st === "geprueft" || (st == null && gemerkt)) && <span className="wchip green" title={tt("In der echten Adressbasis (OpenStreetMap) gefunden")}>✓ {tt("geprüft")}</span>}
+      {st === "unbekannt" && <span className="wchip amber" title={tt("Nicht gefunden — Adresse prüfen oder sie ist neuer als die Karte")}>⚠ {tt("nicht gefunden")}</span>}
+      {st === "laeuft" && <span className="fns">…</span>}
+      {st == null && !gemerkt && <button type="button" className="linkbtn" style={{ whiteSpace: "nowrap" }} onClick={pruefen}>🌍 {tt("prüfen")}</button>}
+      {(st === "geprueft" || st === "unbekannt" || (st == null && gemerkt)) && <button type="button" className="linkbtn" style={{ marginLeft: 4 }} onClick={pruefen} aria-label={tt("erneut prüfen")}>↻</button>}
+      {gemerkt && <span className="fns" style={{ display: "block" }} data-anker="baustellen-adressen.koordinaten">{fmtKoord(f.lat)}, {fmtKoord(f.lon)}</span>}
+    </span>
+  );
+}
+
+export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, mutiereStammdaten = null, drole = "", toast = null }) {
+  const zeilen = useMemo(() => adressZeilen({ weeks, stammdaten }), [weeks, stammdaten]);
+  const stand = adressStand(zeilen);
+  const darf = darfBaustellenAdresseBearbeiten(drole) && typeof mutiereStammdaten === "function";
+
+  const schreiben = async (name, felder) => {
+    if (!darf) return;
+    try {
+      await mutiereStammdaten((sd) => mitBaustellenAdresse(sd, name, felder));
+    } catch (e) {
+      if (toast) toast((e && e.message) || tt("Adresse nicht gespeichert."), "warn");
+    }
+  };
+  // Les quatre champs d'une ligne se lisent ensemble au départ du curseur :
+  // une seule écriture, et seulement si le texte change vraiment.
+  const beimVerlassen = (zeile) => (ev) => {
+    const tr = ev.target.closest("tr");
+    if (!tr || (ev.relatedTarget && tr.contains(ev.relatedTarget))) return;   // Tab vers le champ voisin : pas encore
+    const neu = {};
+    for (const { k } of FELDER) neu[k] = (tr.querySelector(`input[data-feld="${k}"]`) || {}).value || "";
+    if (adresseZusammensetzen(neu) === zeilen.find((z) => z.name === zeile.name).felder.text) return;
+    schreiben(zeile.name, neu);
+  };
+
+  return (
+    <div className="stk" data-anker="baustellen-adressen.panel">
+      <div className="hint" data-anker="baustellen-adressen.stand">
+        {stand.vollstaendig}/{stand.gesamt} {tt("Adressen vollständig")}
+        {stand.fehlt ? ` · ${stand.fehlt} ${tt("ohne Adresse")}` : ""}
+        {stand.unvollstaendig ? ` · ${stand.unvollstaendig} ${tt("unvollständig")}` : ""}
+        {" — "}{tt("Eine Adresse je Baustelle, für die ganze App: Unterkunft, Fahrgemeinschaft, Kraftstoff, Leistungsnachweis, Material und Karte lesen sie hier.")}
+      </div>
+      {!darf && <div className="hint" role="note" data-anker="baustellen-adressen.nur-lesen">🔒 {tt("Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>}
+      {/* r363.6 (O4) : am Telefon Karten statt einer quer rollenden 7-Spalten-Tabelle (tbl-karten + data-lbl) */}
+      {zeilen.length ? <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
+        <thead><tr><th>{tt("Baustelle")}</th>{FELDER.map((f) => <th key={f.k}>{tt(f.label)}</th>)}<th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
+        <tbody>{zeilen.map((z) => (
+          <tr key={z.name} data-status={z.status}>
+            <td className="b">{z.name}</td>
+            {FELDER.map((f) => (
+              <td key={f.k} data-lbl={tt(f.label)}><input className="inp cell" data-feld={f.k} aria-label={`${z.name} · ${tt(f.label)}`}
+                defaultValue={z.felder[f.k] || ""} placeholder={f.ph} disabled={!darf}
+                onBlur={beimVerlassen(z)} /></td>))}
+            <td data-lbl={tt("Prüfung")}><PruefZelle zeile={z} darf={darf} schreiben={schreiben} /></td>
+            <td className="r fns" data-lbl={tt("Einsätze")}>{z.einsaetze}</td>
+          </tr>))}</tbody></table></div>
+        : <div className="hint">{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</div>}
+    </div>
+  );
+}

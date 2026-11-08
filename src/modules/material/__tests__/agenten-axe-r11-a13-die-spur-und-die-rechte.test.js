@@ -169,15 +169,17 @@ describe("R11 · A1 — les droits du lieu, lus dans la matrice (frontiere R6)",
     expect(darfSchreiben("material", "chefin"), "la GF ecrit au magasin").toBe(true);
     expect(darfSchreiben("material", "material")).toBe(true);
     expect(darfSchreiben("material", "einsatzleiter")).toBe(true);
-    expect(darfSchreiben("material", "teamleiter")).toBe(true);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire » ; le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) et garde les deux VUES. Clause remplacee 1:1.
+    expect(darfSchreiben("material", "teamleiter"), "il voit le magasin, il ne l ecrit plus").toBe(false);
     // Et personne d'autre par defaut : le magasin n'est pas une place publique.
-    for (const fremd of ["lohn", "kraftstoff", "fuhrpark", "verwaltung", "statistiker", "lnb", "unterkunft"])
+    for (const fremd of ["lohn", "kraftstoff", "fuhrpark", "verwaltung", "statistiker", "lnb", "unterkunft", "teamleiter"])
       expect(darfSchreiben("material", fremd), `${fremd} n'ecrit pas au magasin`).toBe(false);
   });
 
   it("une surcharge ne peut pas fermer la porte a ceux qui la reglent, ni retomber sur personne", () => {
     // La GF et l'Administrator sont indecochables sur ce domaine (Q9).
-    expect(unentziehbar("material").sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    expect(unentziehbar("material").sort()).toEqual(["chefin", "master"]);
     expect(schreibRechteFehler("material", []),
       "une liste vide ne change rien — et ne se laisse plus enregistrer en silence").toBeTruthy();
     expect(schreibRechteFehler("material", ["lohn"])).toBeTruthy();

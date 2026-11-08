@@ -327,7 +327,11 @@ export default function BerichtLeser({
 
   const aufgabeNeu = async () => {
     if (!onAufgabeNeu || !vorlage) return;
-    try { await onAufgabeNeu(vorlage); melde(""); }
+    // R3.3 — le lecteur qui pose la tâche en est le demandeur : sans lui,
+    // la Rückmeldung « erledigt » ne remonterait à personne.
+    const auftrag = clean(drole) && !vorlage.zugewiesenVon
+      ? { ...vorlage, zugewiesenVon: clean(drole) } : vorlage;
+    try { await onAufgabeNeu(auftrag); melde(""); }
     catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); }
   };
   const aufgabeHaengen = async () => {
@@ -430,7 +434,7 @@ export default function BerichtLeser({
           : (
             <ul className="blr-anl-l">
               {anlagen.map((a) => (
-                <li key={a.id} data-anker="bericht-leser-anlage">
+                <li key={a.id} data-anker="bericht-leser-anlage" data-anlage-id={a.dateiId}>
                   <DateiLink dateiId={a.dateiId} name={a.dateiName} />
                   {anlageGroesse(a.groesse) ? <span className="blr-anl-g">{anlageGroesse(a.groesse)}</span> : null}
                   {a.nachgereicht && (
@@ -444,7 +448,7 @@ export default function BerichtLeser({
                       geste — c'est la seule absence qui se justifie. */}
                   {onAnlageEntfernen && (
                     <button type="button" className="btn-ghost sm"
-                      data-anker="bericht-leser-anlage-entfernen"
+                      data-anker="bericht-leser-anlage-entfernen" data-anlage-id={a.dateiId}
                       disabled={!darfEntfernen} title={entfernenRefus ? tt(entfernenRefus) : ""}
                       onClick={() => onAnlageEntfernen(b, a)}>
                       {tt("Anhang entfernen")}

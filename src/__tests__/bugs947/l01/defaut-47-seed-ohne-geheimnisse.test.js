@@ -21,7 +21,6 @@
 //  inadvertance serait prise sur le fait.
 // ============================================================
 import { describe, expect, it } from "vitest";
-import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 import { seedStammdaten, SEED_VERBOTEN, SEED_VERBOTEN_MA, SEED_MITARBEITER_FELDER } from "../../../lib/bugs947/seedAusgabe.js";
 import { ROLLEN_DEF } from "../../../lib/roles.js";
@@ -97,8 +96,8 @@ describe("defaut 47 · ce qui NE PART PLUS", () => {
 
   it("les deux portes de la Disposition restent fermees", () => {
     const s = seed();
-    expect(s.dispoPin).toBe("xabc123");            // jamais le vrai
-    expect(s.dispoPin).not.toBe("2026");
+    // 27.10.2026 (R3.2) : le seed ne porte plus AUCUN dispoPin (connexion PIN éteinte).
+    expect(s.dispoPin).toBeUndefined();
     // ROLLEN_DEF ne porte que des PIN VIDES : aucune role ne s'ouvre.
     expect(Object.values(s.rollen).every((v) => v === "")).toBe(true);
     expect(JSON.stringify(s.rollen)).not.toContain("9999");
@@ -151,26 +150,30 @@ describe("defaut 47 · ce qui part encore, pour que le plan se lise", () => {
 describe("defaut 47 · l'ecran passe bien par la liste blanche", () => {
   it("l'ancien etalement de stammdaten a disparu d'exportSeedApp", () => {
     expect(APP).not.toContain('stammdaten:{...data.stammdaten,dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:{...ROLLEN_DEF}},');
-    expect(APP).toContain('stammdaten:seedStammdaten(data.stammdaten,{dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:ROLLEN_DEF}),');
+    // 30.10.2026 · Audit 19-M1 : exportSeedApp ist entfernt, es gibt keinen Seed-Export mehr.
+    expect(APP).not.toContain('stammdaten:seedStammdaten(');
+    expect(APP).not.toContain('dispoPin:"x"+Math.random()');
   });
 
-  it("le fichier reste bien celui qu'on remet aux employes", () => {
-    const i = APP.indexOf("function exportSeedApp(data,hinweise,toast){");
-    expect(i).toBeGreaterThan(-1);
-    expect(koerperAb(APP, i)).toContain("App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben");
+  // 30.10.2026 · Audit 19-M1 (W1-a) : die App-Datei für Mitarbeiter ist entfernt.
+  it("es gibt keine App-Datei mehr, die man den Mitarbeitern weitergibt", () => {
+    expect(APP.indexOf("function exportSeedApp(")).toBe(-1);
+    expect(APP).not.toContain("App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben");
   });
 });
 
 describe("defaut 47 · un code absent n'est jamais un code universel", () => {
-  it("la connexion d'un salarie refuse une fiche sans PIN", () => {
+  // 27.10.2026 (R3.2) : la porte PIN est éteinte — plus strict que « refuser une fiche sans PIN ».
+  it("la connexion d'un salarie par PIN est eteinte", () => {
     expect(APP).not.toContain('if(!m||pin!==(m.pin||"0000"))return false;');
-    expect(APP).toContain('onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);if(!m||!m.pin)return false;');
-    expect(APP).toContain('if(String(pin||"")!==String(m.pin))return false;setSession({role:"ma",name});');
+    expect(APP).not.toContain('setSession({role:"ma",name})');
+    expect(APP).toContain("      onMA={()=>{");
   });
 
-  it("la porte master refuse quand aucun dispoPin n'est pose", () => {
+  it("la porte master par PIN est eteinte", () => {
     expect(APP).not.toContain('if(p===String(sd?.dispoPin||"2026")){');
-    expect(APP).toContain('if(sd?.dispoPin&&p===String(sd.dispoPin)){');
+    expect(APP).not.toContain("sd.dispoPin");
+    expect(APP).toContain('return "PIN-Anmeldung ist abgeschaltet');
   });
 
   it("CONSEQUENCE ASSUMEE : le fichier remis n'a plus de connexion", () => {
@@ -178,7 +181,7 @@ describe("defaut 47 · un code absent n'est jamais un code universel", () => {
     // les deux faits ensemble ferment l'acces au fichier distribue. C'est
     // une DECISION, ecrite dans RAPPORT-L01.md, pas un oubli.
     for (const m of seed().mitarbeiter) expect(m.pin).toBe(undefined);
-    expect(APP).toContain("if(!m||!m.pin)return false;");
+    expect(APP).toContain("        return false;\n      }}\n      />}");
   });
 });
 

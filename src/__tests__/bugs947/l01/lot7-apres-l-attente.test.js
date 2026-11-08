@@ -25,14 +25,21 @@ const APP = fs.readFileSync(
   new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("S013-4 — l'envoi a tous n'ecrase plus ce qui est arrive pendant la question", () => {
-  const i = APP.indexOf("const sendAll=async()=>{");
-  const corps = koerperAb(APP, i);
+  //  24.10.2026 · ordre de Wilfrid (« le bouton doit etre a cote du
+  //  einsatzplan ») : le corps de l'envoi a demenage A L'IDENTIQUE dans le
+  //  fabricant unique modules/einsatzsteuerung/planSenden.js, que l'ecran
+  //  WhatsApp ET le bouton neuf du Wochenplan appellent. La lecon S013-4 se
+  //  mesure donc LA-BAS ; App.jsx ne garde que la delegation.
+  const SENDEN = fs.readFileSync(
+    new URL("../../../modules/einsatzsteuerung/planSenden.js", import.meta.url), "utf8");
 
   it("la boite et les horloges d'envoi se posent sur la valeur fraiche", () => {
-    expect(corps).toContain("setMsgs(p=>[...(p||[]),...add]);");
-    expect(corps).toContain("setWaState(p=>{const ws={...(p||{})};");
-    expect(corps).not.toContain("setMsgs([...(msgs||[]),...add]);");
-    expect(corps).not.toContain("const ws={...waState};");
+    // AUD-D05-G2-008 (04.11.2026) : le même appel porte en plus les refus de la semaine (statusMap) ; la boîte et les horloges restent celles de planSenden.js.
+    expect(APP).toContain("const sendAll=()=>planAnAlleSenden({week,wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,eins,setMsgs,setWaState,toast,statusMap:best.statusMap});");
+    expect(SENDEN).toContain("setMsgs((p) => msgsOhneGleicheWiederholung(p, add)), \"state:msgs\")");   // W1-f (30.10) : le verdict est attendu
+    expect(SENDEN).toContain("setWaState((p) => { const ws = { ...(p || {}) };");
+    expect(SENDEN).not.toContain("setMsgs([...(msgs");
+    expect(SENDEN).not.toContain("const ws={...waState};");
   });
 
   it("et le composant ne lit plus la valeur perimee du tout", () => {
@@ -63,11 +70,19 @@ describe("S024-6 — le televersement d'un LN n'ecrase plus les jours voisins", 
 });
 
 describe("S025-3 — un fichier orphelin ne passe plus pour un retrait reussi", () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ANCRE DÉPLACÉE, PAS DÉSARMÉE (Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung). L'annonce dit
+  // désormais « nach Abschluss » dans un mois clos :
+  // `toast(zuE?…:tt("LN entfernt"))`. Avant : l'ancre `toast(tt("LN entfernt"))`.
+  const ENDE = "tt(\"LN entfernt\"));}}>";
   const i = APP.indexOf("Leistungsnachweis entfernen?");
-  const corps = APP.slice(i, APP.indexOf("toast(tt(\"LN entfernt\"))", i) + 24);
+  const corps = APP.slice(i, APP.indexOf(ENDE, i) + ENDE.length);
 
   it("l'effacement du fichier est ATTENDU", () => {
-    const appel = "sSet(\"file:\"+rec.fileId,null)";
+    // 30.10.2026 · K1-FILEINDEX (Inhaber « nettoie l'index ») — ANCRE DÉPLACÉE,
+    // PAS DÉSARMÉE : le binaire part par `dateiEntfernen` (lib/files.js), qui
+    // emporte aussi sa ligne de `state:fileindex`. Avant : `sSet("file:"+rec.fileId,null)`.
+    const appel = "dateiEntfernen(rec.fileId)";
     // Un seul appel, et il est attendu : on compte, plutot que de se fier
     // a une negation qui se laisse prendre par « await sSet(… ».
     expect(corps.split(appel).length - 1).toBe(1);
@@ -83,14 +98,27 @@ describe("S025-3 — un fichier orphelin ne passe plus pour un retrait reussi", 
 
   it("et « LN entfernt » ne s'annonce qu'apres l'ecriture", () => {
     expect(corps.indexOf("setLnState(p=>{const nn="))
-      .toBeLessThan(corps.indexOf("toast(tt(\"LN entfernt\"))"));
+      .toBeLessThan(corps.indexOf("toast(zuE?"));
+    expect(corps.indexOf("toast(zuE?")).toBeGreaterThan(-1);
   });
 });
 
 describe("S025-4 — le LN d'un mois clos ne change plus d'etat", () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 11:40Z (« on doit toujours pouvoir envoyer les Leistungsnachweise à
+  // tout moment … mais un Lohn fermé est fermé ») : « digital erfasst » est un
+  // ENVOI de LN, il passe toujours. Il consulte toujours la clôture (même
+  // autorité), mais pour DIRE « Lohnmonat MM/JJJJ geschlossen — keine
+  // Lohnwirkung », plus pour refuser. Seul « entfernen » refuse encore.
+  // Avant : `expect(n).toBe(2)`.
+  // 28.10.2026 · Inhaber-Entscheid 14:5xZ (Rücknahmen erlaubt, ohne
+  // Lohnwirkung) : « entfernen » ne refuse plus non plus ; il consulte la
+  // clôture pour noter « nach Abschluss » (Verlauf + toast). Avant : `toBe(1)`.
   it("les DEUX gestes consultent la cloture du mois, comme saveIst", () => {
     const n = APP.split("if(mkL&&await abschlussRepository.istGeschlossen(mkL))return toast(").length - 1;
-    expect(n).toBe(2);
+    expect(n).toBe(0);
+    expect(APP).toContain("const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);");
+    expect(APP).toContain("const zuE=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);");
   });
 
   it("le geste « digital erfasst » est devenu asynchrone pour pouvoir demander", () => {

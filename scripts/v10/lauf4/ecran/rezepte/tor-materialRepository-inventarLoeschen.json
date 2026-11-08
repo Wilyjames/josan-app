@@ -1,0 +1,28 @@
+{
+  "familie": "tor-materialRepository-inventarLoeschen",
+  "schirm": "material",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.inventarLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "mat-volet-bestand",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"mat.inventar\"] tr:has([data-anker=\"mat-verbrauchsart-${eingabe.id}\"]) button.linkbtn:has-text(\"🗑\")"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund der Löschung (wird protokolliert)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « material » = MaterialView (src/legacy/App.jsx:15411, profils material/gf/…) ; volet « Bestand & Radar » = bouton data-anker=\"mat-volet-bestand\" App.jsx:15618 (nav, setSeg) ; section <Sec anker=\"mat.inventar\"> App.jsx:15828 (seg bestand, :15818) ; table d'inventaire App.jsx:15866-15868 (filtre invLager « alle » par défaut, :15539), une ligne <tr key={a.id}> par article SANS attribut propre, mais chaque ligne porte la cellule MaterialVerbrauchsart (App.jsx:15871) dont le span a data-anker=\"mat-verbrauchsart-\"+artikel.id (src/modules/material/components/MaterialVerbrauchsart.jsx:64, :95), seul usage du composant dans src (vérifié par git grep). La ligne de l'article est donc visée par :has(cellule mat-verbrauchsart-<id>). Bouton 🗑 button.linkbtn (seul 🗑 de la ligne, à côté de ✎) App.jsx:15898, rendu si kannMaterial → invLoeschen App.jsx:15554-15579 : frage(titel « Artikel wirklich aus dem Inventar entfernen? », eingabe label tt(\"Grund der Löschung (wird protokolliert)\") pflicht, :15570-15572, pas de mot ; boîte src/components/Bestaetigen.jsx:115-118, aria-label=tt(label)) → mat.inventarLoeschen(r.id, rep.text, wer) App.jsx:15579 → hooks.js:58. Limite : eingabe.id est aujourd'hui un libellé « {id de l'article de test …} » dans le Drehbuch : tant qu'il n'est pas résolu, la ligne n'est pas trouvée et rien n'est écrit."
+}

@@ -1,5 +1,7 @@
 import { clean, slug } from "./format.js";
-import { sGet, sSet, istKollision } from "./storage.js";
+import { sGet, sGetViele, sSet, istKollision, istVerweigert } from "./storage.js";
+import { verlaufAkteur } from "./verlauf.js";
+import { istProfil } from "./roles.js";
 
 // 24.09.2026 — L'ÉCRITURE D'UN CACHE NE LÈVE JAMAIS SUR LA PAGE. Mesuré sur
 // le staging (Diagnose › Fehler-Journal) : « Kollision: geo:04fe93c3… »,
@@ -9,11 +11,39 @@ import { sGet, sSet, istKollision } from "./storage.js";
 // tableau de santé pour un cache parfaitement rempli. Pour un cache la
 // collision est sans perte (même coordonnée, ou une valeur que le calcul
 // suivant refait) ; toute autre erreur se dit en console, jamais en rejet.
-function cacheSchreiben(key, wert) {
+//
+// 27.10.2026 (Release 3.1, Koordinator) — LE MITARBEITER NE POSE PAS CE CACHE
+// AU SERVEUR. routeKm nourrit km et frais de trajet (le Kraftstoff se compense
+// avec la paie) : un cache écrit par le MA serait de l'argent. trg_15 le
+// refuse (403 mesuré au staging, route:<empreinte>) ; ici la session MA garde
+// la valeur en mémoire (GEO, ADRESSE_CACHE) et n'envoie rien.
+//
+// R3.4 · 27.10.2026 (Koordinator, Prod-3.3-Rundgang : 70 × POST geo:<empreinte>
+// sans geste) — UN ESSAI PAR ADRESSE ET PAR PAGE. Le cache se remplit en
+// lisant ; refusé ou coupé, il repartait à chaque vue. `GEO_VERSUCHT` est posé
+// AVANT l'envoi, que l'écriture réussisse ou non. Le droit suit la base
+// (geo:* = « qui lit écrit » pour un profil Dispo, trg_15 refuse le MA) :
+// une session dont le profil n'est pas un profil Dispo garde la valeur en
+// mémoire ; hors session, la garde se tait (même règle que torWache).
+//
+// R3.5 · 28.10.2026 (Prod-Rundgang 3.4, Schreibsperre : 45 Wiederholungen) —
+// un refus DE DROIT parke la session : plus aucune clé de cache n'est tentée
+// (même règle que `istVerweigerung` des Wächter), rechargement compris
+// (sessionStorage). Le cache reste en mémoire (GEO). storage.js ne met plus
+// ces clés en file (CACHE_WARTET_NICHT) : pas de rejeu, pas de tempête.
+export const GEO_VERSUCHT = new Set(); export const GEO_WARTET = new Map();   // R3.5.5 (EXT-25, Prod-Sweep 3.5.4 : POST geo:… à l'ouverture, 6 rôles Dispo) — le cache reste LOCAL (GEO, ADRESSE_CACHE, GEO_WARTET) jusqu'au premier geste réel dans le contenu (`main.main`, pas le menu) ; alors seulement il part, par le même essai unique.
+const GEPARKT_KEY = "josan:geo:cache-verweigert";
+const geparkt = () => { try { return sessionStorage.getItem(GEPARKT_KEY) === "1"; } catch { return false; } };
+function cacheSchreiben(key, wert) {   // R3.5.5 : ouvrir ne fait que METTRE DE CÔTÉ ; `geoCacheGeste` envoie
+  const akteur = verlaufAkteur();
+  if (akteur && akteur.drole && (akteur.drole === "mitarbeiter" || !istProfil(akteur.drole))) return;
+  if (GEO_VERSUCHT.has(key) || geparkt()) return;
+  GEO_WARTET.set(key, wert); gesteHorchen(); }
+function cacheJetzt(key, wert) { if (GEO_VERSUCHT.has(key) || geparkt()) return; GEO_VERSUCHT.add(key);
   sSet(key, wert).catch((e) => {
+    if (istVerweigert(e)) { try { sessionStorage.setItem(GEPARKT_KEY, "1"); } catch { /* sans disque : GEO_VERSUCHT tient la page */ } }
     if (!istKollision(e)) console.warn("[geo] cache", key, e && e.message);
-  });
-}
+  }); } let gesteHorcht = false; function gesteHorchen() { if (gesteHorcht || typeof document === "undefined" || !document.addEventListener) return; gesteHorcht = true; document.addEventListener("pointerdown", geoCacheGeste, true); document.addEventListener("keydown", geoCacheGeste, true); } export function geoCacheGeste(ev) { const t = ev && ev.target; if (!ev || ev.isTrusted === false || !(t && t.closest && t.closest("main.main"))) return 0; const l = [...GEO_WARTET]; GEO_WARTET.clear(); for (const [k, w] of l) cacheJetzt(k, w); return l.length; }
 
 // ---------- Geo: Distanz Startpunkt → Baustelle (OpenStreetMap) ----------
 export const GEO={};let GEO_LAST=0;
@@ -164,14 +194,14 @@ async function geoFrage(url,lesen){
  *  connait cette adresse », et c est un fait. */
 export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grund:"leer"};
   const key=await cacheSchluessel("geo:",slug(q));
-  if(GEO[key]!==undefined)return{punkt:GEO[key],grund:null};
+  if(GEO[key]!==undefined)return{punkt:GEO[key],grund:null,beantwortet:true};
   const st=await sGet(key,undefined);
-  if(st!==undefined&&st!==null){GEO[key]=st;return{punkt:st,grund:null};}
-  let p,grund=null;
+  if(st!==undefined&&st!==null){GEO[key]=st;return{punkt:st,grund:null,beantwortet:true};}
+  let p,grund=null,beantwortet=false; // AUDIT 10-H1 (delta C) : une source a-t-elle REPONDU (même « rien », même « pas DE ») ? `grund` ne le dit pas
   await geoPause();
   { const a=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q),
       (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
-    p=a.punkt;if(a.grund)grund=a.grund;}
+    p=a.punkt;if(a.grund)grund=a.grund;else beantwortet=true;}
   // ============================================================
   //  14.08 · DÉFAUT n°140 — LE REPLI ROUVRAIT LA FRONTIÈRE.
   //
@@ -201,12 +231,12 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
         let p=null;
         if(f&&land==="DE")p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};
         return p;});
-    p=b.punkt;if(b.grund)grund=b.grund;}
+    p=b.punkt;if(b.grund)grund=b.grund;else beantwortet=true;}
   if(!p){const simp=simplifyAddr(q);
     if(simp&&simp.toLowerCase()!==q.toLowerCase()){await geoPause();
       const c=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp),
         (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
-      p=c.punkt;if(c.grund)grund=c.grund;}}
+      p=c.punkt;if(c.grund)grund=c.grund;else beantwortet=true;}}
   // UN POINT TROUVE EFFACE TOUT MOTIF : une source qui a refuse n a plus rien
   // a dire quand une autre a repondu.
   if(p)grund=null;
@@ -227,10 +257,29 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
   // le faisait ? verifie que rien n a ECRIT cet etat juste avant ». Ici
   // c etait la ligne precedente, et c etait moi.)
   if(!grund){GEO[key]=p;if(p)cacheSchreiben(key,p);}
-  return{punkt:p,grund};}
+  return{punkt:p,grund,beantwortet};}
 
 /** Le geocodage, contrat inchange : le point, ou `null`. */
 export async function geocode(q){return (await geocodeMitGrund(q)).punkt;}
+
+// ============================================================
+//  04.11.2026 · AUD-D12-007 — LE CACHE SE LIT D'UN COUP.
+//  Mesuré à l'ouverture de Fahrgemeinschaft (staging, 7,0–10,0 s) : chaque
+//  adresse en jeu (chantier, domiciles, maisons) partait par SON `sGet` de
+//  cache `geo:<empreinte>` — une requête app_state par adresse, à la file,
+//  avant même de savoir si le point était connu. `geoCacheVorladen` lit TOUTES
+//  les empreintes en un aller-retour (`sGetViele`, la porte de lecture groupée
+//  de la maison) et remplit `GEO` : `geocodeMitGrund` répond ensuite depuis la
+//  mémoire, sans requête, pour chaque adresse déjà connue. Rend le nombre
+//  d'adresses trouvées au cache.
+// ============================================================
+export async function geoCacheVorladen(adressen){
+  const qs=[...new Set((adressen||[]).map((a)=>clean(a)).filter(Boolean))];
+  const keys=[];for(const q of qs){const k=await cacheSchluessel("geo:",slug(q));if(GEO[k]===undefined)keys.push(k);}
+  if(!keys.length)return 0;
+  let werte;try{werte=(await sGetViele(keys,undefined))||{};}catch{return 0;}
+  let n=0;for(const k of keys){const v=werte[k];if(v!==undefined&&v!==null){GEO[k]=v;n++;}}
+  return n;}
 
 // ============================================================
 //  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple
@@ -312,6 +361,30 @@ export async function adresseAusText(text){
   if(adresse)grund=null;
   if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);}
   return{adresse,punkt:adresse?adresse.punkt:null,quelle,grund};}
+// r363.8 · 01.11. (Inhaber, Zusatz ~02:10 Paris : « Le trèffpunkt peut être un
+// lien map ou un point cardinal … trouver … l'adresse correspondante ») — DIE
+// ADRESSE ZU EINEM PUNKT (Rueckwaerts-Geocoding). Dieselben Quellen und Regeln
+// wie `adresseAusText` : Nominatim, dann Photon, Deutschland allein (n°140),
+// Cadence (geoPause), Empreinte als Clef (n°443), ein Refus nie im Cache.
+export async function adresseAusPunkt(p){
+  const lat=p&&+p.lat,lon=p&&+p.lon;
+  if(!Number.isFinite(lat)||!Number.isFinite(lon))return{adresse:null,punkt:null,quelle:null,grund:"leer"};
+  const key=await cacheSchluessel("geoadr:",`punkt:${lat.toFixed(5)},${lon.toFixed(5)}`);
+  if(ADRESSE_CACHE[key]!==undefined){const a=ADRESSE_CACHE[key];
+    return{adresse:a,punkt:a?a.punkt:null,quelle:a?ADRESSE_QUELLE.CACHE:null,grund:null};}
+  const st=await sGet(key,undefined);
+  if(st!==undefined&&st!==null&&typeof st==="object"&&st.anzeige){ADRESSE_CACHE[key]=st;
+    return{adresse:st,punkt:st.punkt||null,quelle:ADRESSE_QUELLE.CACHE,grund:null};}
+  let adresse=null,quelle=null,grund=null;
+  await geoPause();
+  { const a=await geoFrage(`https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&zoom=18&lat=${lat}&lon=${lon}`,
+      (j)=>adresseAusNominatim(j&&!Array.isArray(j)?[j]:j));
+    if(a.punkt){adresse=a.punkt;quelle=ADRESSE_QUELLE.NOMINATIM;}if(a.grund)grund=a.grund;}
+  if(!adresse){const b=await geoFrage(`https://photon.komoot.io/reverse?lang=de&lat=${lat}&lon=${lon}`,adresseAusPhoton);
+    if(b.punkt){adresse=b.punkt;quelle=ADRESSE_QUELLE.PHOTON;}if(b.grund)grund=b.grund;}
+  if(adresse)grund=null;
+  if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);}
+  return{adresse,punkt:adresse?adresse.punkt||{lat,lon}:null,quelle,grund};}
 export function hav(a,b){const R=6371,t=x=>x*Math.PI/180;
   const dA=t(b.lat-a.lat),dO=t(b.lon-a.lon);
   const h=Math.sin(dA/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dO/2)**2;
@@ -366,7 +439,7 @@ export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
 export async function adressePruefen(adresse){
   const q=clean(adresse);
   if(!q)return{status:"leer",grund:null,geprueft:false};
-  const { punkt, grund }=await geocodeMitGrund(q);
+  const { punkt, grund, beantwortet }=await geocodeMitGrund(q);
   if(punkt)return{status:"geprueft",lat:punkt.lat,lon:punkt.lon,grund:null,geprueft:true};
   // S128-6 — LE MOTIF VOYAGE. `status` ne change PAS de vocabulaire : les
   // trois ecrans qui le lisent (KraftstoffAnfrage l.131 et l.359,
@@ -376,5 +449,10 @@ export async function adressePruefen(adresse){
   // `grund` dit donc la difference a cote : `null` = « les sources ont
   // repondu, aucune ne connait cette adresse » (un fait) ; sinon le motif du
   // refus, et `geprueft: false` dit que rien n'a ete mesure.
-  return{status:"unbekannt",grund:grund||null,geprueft:false};
+  return{status:"unbekannt",grund:grund||null,geprueft:false,beantwortet:!!beantwortet}; // 10-H1 delta : `beantwortet` = une source a dit « pas en Allemagne »
 }
+// AUDIT 10-H1 (30.10.2026) — LA REGLE DE REPLI, UNE SEULE. Bloquer seulement
+// ce qui est SU : une adresse vide, ou une adresse que les sources ont
+// declaree inconnue (`grund === null`, ou une source a REPONDU : delta C, n°140 — Nominatim muet et Photon
+// « FR » ne rouvre pas la frontière). Seul le silence de TOUTES les sources continue comme hors ligne.
+export const adresseBlockiert=(r)=>!r||r.status==="leer"||(r.status!=="geprueft"&&(!r.grund||!!r.beantwortet));

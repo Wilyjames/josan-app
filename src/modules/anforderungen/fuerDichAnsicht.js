@@ -1,0 +1,55 @@
+// ============================================================
+//  ma-v22-k4 · k4-1 — « FÜR DICH » DANS HEUTE : le modèle d'affichage.
+//  Pur. Le SERVEUR porte tout (team_fuer_dich_lesen : groupe, étiquette,
+//  surdélai) ; ici on ne fait que mettre en cartes, dans l'ordre du serveur.
+//  Décision de Wilfrid : seules les Anforderungen AVEC Frist entrent (celles
+//  dont `faelligkeit` est posée). Aucune règle d'échéance recopiée, aucun SQL.
+//  Le Mitarbeiter ne lit JAMAIS « Aufgabe » (v23) : le titre est `ma`.
+// ============================================================
+import { ANFORDERUNG_TYP, fuerDichGruppiert } from "./index.js";
+
+/** Où mène chaque flux existant (onglet de l'app MA). `null` = répondre sur place. */
+export const FLUSS_ZIEL = Object.freeze({
+  bestaetigung: "plan",
+  ln: "plan",
+  kraftstoff: "tank",
+  verfuegbarkeit: "profil",
+  anschlaege: "heute",
+  checkliste: null,
+});
+
+const s = (x) => (typeof x === "string" ? x.trim() : "");
+
+export function fuerDichKarte(a) {
+  const t = ANFORDERUNG_TYP[a.typ];
+  const f = a.faelligkeit;   // posé par team_fuer_dich_lesen (team_faelligkeit(frist), migration 20261108203000 l.435) : lu tel quel, aucun objet de remplacement
+  const d = a.details && typeof a.details === "object" ? a.details : {};
+  const von = s(a.von_name);
+  const punkte = a.typ === "checkliste" && Array.isArray(d.punkte) ? d.punkte.map(s).filter(Boolean) : [];
+  const erledigtePunkte = a.antwort && Array.isArray(a.antwort.punkte) ? a.antwort.punkte.filter((n) => Number.isInteger(n)) : [];
+  return {
+    id: a.id,
+    typ: a.typ,
+    titel: (t && t.ma) || s(a.titel) || "Anfrage",
+    von: von ? "Von " + von : "Von der Disposition",
+    text: s(d.text),
+    etikett: s(f?.etikett),
+    ueberfaellig: !!f?.ueberfaellig,
+    dringend: f?.gruppe === "dringend",
+    fluss: a.fluss || (t && t.fluss) || null,
+    ziel: Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, a.fluss) ? FLUSS_ZIEL[a.fluss] : null,
+    punkte,
+    erledigtePunkte,
+    erinnert: Number(a.erinnert_zahl) > 0,
+  };
+}
+
+/** `lesung` = Antwort von team_fuer_dich_lesen (oder null/unlesbar). */
+export function fuerDichAnsicht(lesung) {
+  const gruppen = fuerDichGruppiert(lesung)
+    .map((g) => ({ gruppe: g.gruppe, label: g.label, karten: g.punkte.map(fuerDichKarte) }))
+    .filter((g) => g.karten.length);
+  const n = gruppen.reduce((z, g) => z + g.karten.length, 0);
+  const erledigt = Array.isArray(lesung && lesung.erledigt) ? lesung.erledigt.length : 0;
+  return { gruppen, offen: n, erledigt, ueberfaellig: Number(lesung && lesung.ueberfaellig) || 0 };
+}

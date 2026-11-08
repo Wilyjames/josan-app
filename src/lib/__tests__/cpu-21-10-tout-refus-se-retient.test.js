@@ -250,3 +250,13 @@ describe("CPU 21.10 · KETTE — cent lectures ne font plus cent refus", () => {
     expect(rpcs("stammdaten_fiche_schreiben")).toHaveLength(1);
   });
 });
+
+// 28.10.2026 · EXT-33 · S02 (Koordinator #20, point 6) — la LECTURE n'écrit plus
+// (quellenRegister.js : abgleichBeimLesen aktiv:false pour verwaltung et lohn) ;
+// le rapprochement est devenu le pas explicite `stammdatenAbgleichen`, qui
+// emploie les MÊMES fonctions (fichenAbgleichen / lohnAbgleichen). Ce banc en
+// éprouve la mécanique par `stammdatenLesen` : il rallume donc l'interrupteur
+// pour lui seul. Aucune assertion n'est changée ni affaiblie.
+import { _abgleichFuerBank as _ext33Abgleich } from "../../data/quellenRegister.js";
+beforeEach(() => { _ext33Abgleich("verwaltung", true); _ext33Abgleich("lohn", true); });
+afterEach(() => { _ext33Abgleich("verwaltung", undefined); _ext33Abgleich("lohn", undefined); });

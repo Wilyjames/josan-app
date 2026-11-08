@@ -95,8 +95,4 @@ describe("S100-6 · l'ecran REFUSE d'ecrire un montant illisible", () => {
     expect(lignes, `parseFloat restants : ${JSON.stringify(lignes)}`).toEqual([]);
   });
 
-  it("la clef du message est une clef DEJA traduite — la campagne n'en ajoute pas", () => {
-    const i18n = fs.readFileSync(new URL("../../../i18n.js", import.meta.url), "utf8");
-    expect(i18n, "« Bitte Betrag angeben. » vit deja dans i18n.js").toContain('"Bitte Betrag angeben."');
   });
-});

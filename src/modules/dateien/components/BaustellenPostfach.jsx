@@ -10,7 +10,8 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lesbar } from "../../../lib/farbeLesbar.js";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -26,10 +27,10 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
-import ContactActions from "../../../components/ContactActions.jsx";
+import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
+import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { NOTATION_KEY } from "../../notation/repository.js";
+import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
 // Bloc 8 — les messages du canal Sakra rattaches a cette Baustelle.
@@ -45,8 +46,8 @@ import LnPostfach from "../../ln/components/LnPostfach.jsx";
 // Wortlaut 36 (Bloc 4.6) : l'OSMOSE — les nouveaux modules rejoignent le
 // dossier du chantier sans double saisie.
 import { klaerungRepository, KLAERUNG_QK } from "../../ln/klaerung.js";
-import { unterkunftRepository, UNTERKUNFT_QK, belegungAm } from "../../unterkunft/index.js";
-import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/index.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import { belegungAm } from "../../unterkunft/logic.js";
+import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/repository.js";
 import { rechnungRepository } from "../../ln/rechnungRepository.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
@@ -54,7 +55,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund,
+  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -78,6 +79,7 @@ import { PostfachDownload } from "../../dokumentation/components/DokumentationBe
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
 import { datumVon } from "../../dokumentation/logic.js";
+import { postfachGeordnet, postfachNachbarn } from "../postfachOrdnung.js"; /* K1-AUSGABE-RUECKGABE (31.10.2026) : Baustelle → KW */ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -94,7 +96,7 @@ const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{ic}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
         {chip != null && <span className="sec-act">{chip}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
@@ -263,10 +265,10 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const lnFile = useRef(null);
   const tbFile = useRef(null);
   const fotoFile = useRef(null);
-  const canLn = DARF_LN.includes(drole);
-  const canRech = DARF_RECH.includes(drole);
-  const canTank = DARF_TANK.includes(drole);
-  const canFoto = DARF_FOTO.includes(drole);
+  const canLn = rechtOderStandard("sonder.postfach_ln", drole, DARF_LN);
+  const canRech = rechtOderStandard("sonder.postfach_rechnung", drole, DARF_RECH);
+  const canTank = rechtOderStandard("sonder.postfach_tankbeleg", drole, DARF_TANK);
+  const canFoto = rechtOderStandard("sonder.postfach_foto", drole, DARF_FOTO);
   const tage = (kasten && kasten.tage) || [];
   const ersterTag = tage[0] != null ? tage[0] : 0;
   const letzterTag = tage.length ? tage[tage.length - 1] : 6;
@@ -451,7 +453,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       // — et ce depot a trois maillons (Datei, Beleg, Zuordnung) dont le
       // dernier peut ceder seul : c'est precisement le cas ou l'on reprend, et
       // ou l'on ne doit pas poser un second Beleg.
-      const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
+      const { beleg } = await tankbelegAnlegenMitDoppelFrage(drole, {   // 27.10.2026 (R3.2) : un Tankbeleg déjà envoyé est refusé ; qui en a le droit le libère ici, avec motif
         dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: vD_iso, bis: bD_iso,
         clientRequestId: tankRuf(),
       });
@@ -558,9 +560,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           title={ziele.length ? ziele.map((z) => z.title).join(", ") : keinZielWort()}>
           🎯 {ziele.length} {ziele.length > 1 ? tt("Baustellen") : tt("Baustelle")}
         </span>
-        {/* n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
+        {gleicherTagZiele(ziele) > 0 && (<span className="fns" data-anker="postfach.gleicher-tag" style={{ alignSelf: "center", color: lesbar(C.amber) }}>⚠ {GLEICHER_TAG_HINWEIS(gleicherTagZiele(ziele), tt)}</span>)}{/* EXT-26 · Inhaber-Entscheid (a) : plusieurs Kästen le même jour reçoivent le même LN — dit, avec leur nombre · n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
         {!ziele.length && befund.storniert.length > 0 && (
-          <span className="fns" style={{ alignSelf: "center", color: C.amber }}>
+          <span className="fns" style={{ alignSelf: "center", color: lesbar(C.amber) }}>
             ⚠ {tt("Baustelle im Zeitraum ist storniert — keine Zuordnung möglich")}
           </span>)}
       </div>
@@ -600,7 +602,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
               {!nr && <span className="fns">🚫 {tt("Zuerst eine Rechnungs-Nr. wählen")}</span>}
             </>
-          ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Registre importieren (Finanzen).")}</span>}
+          ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Register importieren (Finanzen).")}</span>}
         </div>
       )}
 
@@ -689,6 +691,13 @@ export default function BaustellenPostfach(props) {
   // porte pousse — une seule source, et c'est elle qui redige le motif.
   const wacheFehler = useSchreibWache("dateien", "fotoHinzufuegen");
   const kannSchreiben = typeof updateWeek === "function" && !wacheFehler;
+  // 27.10.2026 · Release 3.1 (coordination) — REGARDER N'EST PAS ESSAYER. Le
+  // refus s'affichait en orange dès l'ouverture, pour qui ne faisait que lire
+  // (smoke 16 profils : six profils « avertis » sans avoir rien tenté). Les
+  // gestes d'écriture ne sont de toute façon pas offerts sans droit ; le mot
+  // du refus ne paraît plus qu'au moment où un geste d'écriture est TENTÉ.
+  const [schreibVersuch, setSchreibVersuch] = useState(false);
+  const nichtSchreiben = () => { if (!kannSchreiben && wacheFehler) setSchreibVersuch(true); return !kannSchreiben; };
 
   const baustellen = useMemo(() => postfachBaustellen(weeks), [weeks]);
   const [suche, setSuche] = useState("");
@@ -708,8 +717,8 @@ export default function BaustellenPostfach(props) {
   const kasten = useMemo(() => baustelleAusKey(weeks, sel), [weeks, sel]);
   const week = kasten ? weeks[kasten.wi] : null;
 
-  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();
-  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) });
+  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();   // K4-NOTATION-BAU (ROT 6531963988 B2) : kein Riegel — der Server liefert ganz oder die Projektion
+  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
   const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week]);
@@ -750,7 +759,7 @@ export default function BaustellenPostfach(props) {
   };
   // 516 : le volet LN lit aussi les Leistungsnachweise dérivés du plan (507),
   // sous la clé de cache commune `["dokumente"]`.
-  const dokAbgQ = useQuery({ queryKey: ["dokumente"], queryFn: () => import("../../../lib/dokument/ablage.js").then((m) => m.dokumentAblage.liste()) });
+  const dokAbgQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js) — postfachLn ne lit que la tête
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState, dokAbgQ.data || null) : null), [week, kasten, lnState, dokAbgQ.data]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   // Suivi QR : matériel actuellement sorti sur CETTE Baustelle (lien Lager ↔ chantier).
@@ -761,11 +770,11 @@ export default function BaustellenPostfach(props) {
     { inventar: matHook.inventar, bewegungen: matHook.bewegungen, rueckgaben: matHook.rueckgaben }) : []),
   [week, kasten, matHook.inventar, matHook.bewegungen, matHook.rueckgaben]);
   const matVorOrt = useMemo(() => (!kasten ? [] :
-    offeneRueckgaben(matHook.inventar, matHook.bewegungen, weeks)
+    offeneRueckgaben(matHook.inventar, matHook.bewegungen, weeks, undefined, matHook.rueckgaben)   // 11-M2 : les Rückgaben en Prüfung
       .filter((o) => matNormName(o.baustelle) === matNormName(kasten.title))),
-    [matHook.inventar, matHook.bewegungen, weeks, kasten]);
+    [matHook.inventar, matHook.bewegungen, matHook.rueckgaben, weeks, kasten]);
   const stellung = useMemo(() => stellungnahmenFuerBaustelle((notationQ.data && notationQ.data.stellungnahmen) || [], kasten && kasten.title), [notationQ.data, kasten]);
-  const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung) : []), [week, kasten, stellung]);
+  const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung, postfachNks(nkQ.data, { titel: kasten.title, drole, person: verlaufAkteur(), schreibRechte: schreibRechteAktuell() })) : []), [week, kasten, stellung, nkQ.data, drole]);   // EXT-04 · PF2
   const team = useMemo(() => (kasten ? postfachTeam(week, kasten.bi, einsaetze) : []), [kasten, week, einsaetze]);
   // 11.09.2026 — la liste passe maintenant dans un `useMemo` (les pièces du
   // dossier, plus bas) : sans mémo propre, elle changeait d'identité à chaque
@@ -897,17 +906,17 @@ export default function BaustellenPostfach(props) {
   // ---- Suppression (Wortlaut 19.07 : « ce qu'on ajoute, on doit pouvoir le
   // löschen — partout où on upload »). Réutilise les suppressions backend. ----
   const qc = useQueryClient();
-  const canLn = DARF_LN.includes(drole);
-  const canRech = DARF_RECH.includes(drole);
-  const canTank = DARF_TANK.includes(drole);
-  const canFoto = DARF_FOTO.includes(drole);
+  const canLn = rechtOderStandard("sonder.postfach_ln", drole, DARF_LN);
+  const canRech = rechtOderStandard("sonder.postfach_rechnung", drole, DARF_RECH);
+  const canTank = rechtOderStandard("sonder.postfach_tankbeleg", drole, DARF_TANK);
+  const canFoto = rechtOderStandard("sonder.postfach_foto", drole, DARF_FOTO);
   // 04.09.2026, ronde 7 — la corbeille des photos de CE Kasten.
   const [fotoKorb, setFotoKorb] = useState([]);
 
   // n°250 — « ce qu'on ajoute, on doit pouvoir le löschen — partout où on
   // upload » (Wortlaut 19.07, la même clause que les trois autres pièces).
   const delFoto = async (f) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     // 04.09.2026, ronde 7 — LA PHOTO EST UNE PREUVE : elle va au Papierkorb, et
     // la question le DIT au lieu de laisser croire à une destruction. Le motif
     // est obligatoire — c'est lui qu'on relira dans six mois, quand le litige
@@ -958,7 +967,7 @@ export default function BaustellenPostfach(props) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { ladeFotoKorb(); }, [kastenKey]);
   const restoreFoto = async (f) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     const a = await frage({ titel: tt("Foto wieder ins Dossier holen — Grund ist Pflicht"), text: f.name || "",
       details: tt("Das Foto steht wieder im Kasten dieser Baustelle. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Einsatzleitung wird benachrichtigt."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
@@ -993,7 +1002,7 @@ export default function BaustellenPostfach(props) {
     () => baustellen.filter((b) => b.key !== (kasten && kasten.key)),
     [baustellen, kasten]);
   const moveFoto = async (f, zielKey) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     const ziel = baustellen.find((b) => b.key === zielKey) || null;
     if (!ziel) { toast && toast(tt("Bitte Ziel-Baustelle wählen"), "warn"); return; }
     const a = await frage({
@@ -1022,7 +1031,7 @@ export default function BaustellenPostfach(props) {
   // nomme en revanche ce qui, lui, ne revient pas tout seul : les haken LN de
   // chaque jour, à reposer à la main.
   const delLn = async () => {
-    if (!kannSchreiben || !kasten) return;
+    if (nichtSchreiben() || !kasten) return;
     const cur = await sGet("state:ln", {});
     const prefix = `${kasten.weekTag}|${kasten.bi}|`;
     const zuLoeschen = Object.keys(cur).filter((k) => k.indexOf(prefix) === 0 && cur[k] && cur[k].fileId);
@@ -1052,7 +1061,7 @@ export default function BaustellenPostfach(props) {
   // « Bist du sicher ? » ET la phrase qui dit que c'est irréversible — avec le
   // montant NOMMÉ, parce que c'est lui que la Statistik cessera de compter.
   const delRechnung = async () => {
-    if (!kannSchreiben || !kasten) return;
+    if (nichtSchreiben() || !kasten) return;
     const summe = rechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     const nrn = rechnungen.map((r) => r.nr).filter(Boolean).join(", ") || clean(kasten.rechnr) || "—";
     // 16.10.2026 · BUGS-947 S100-8 — LA BOITE NE COMPTAIT QUE LE REGISTRE.
@@ -1118,7 +1127,7 @@ export default function BaustellenPostfach(props) {
   //  et se restaure avec un motif (n°430). La boîte le dit désormais.
   // ------------------------------------------------------------
   const delTankbeleg = async (b) => {
-    if (!kannSchreiben || !b) return;
+    if (nichtSchreiben() || !b) return;
     const belegVor = ((fuelreq && fuelreq.belege) || []).find((x) => x.id === b.belegId);
     const direkt = !!(belegVor && belegVor.direkt);
     const antwortBeleg = await frage({
@@ -1164,10 +1173,11 @@ export default function BaustellenPostfach(props) {
     }
   };
 
-  // 22.10.2026 · SIM5 X05 — le refus A DEMEURE, et AVANT le clic. Il ne depend
-  // PAS de `updateWeek` : un mode de lecture n'est pas un refus de droit, et
-  // dire « pas le droit » a qui n'a demande qu'a regarder serait un mensonge.
-  const refusZeile = wacheFehler
+  // 22.10.2026 · SIM5 X05 — le refus ne depend PAS de `updateWeek` : un mode de
+  // lecture n'est pas un refus de droit. 27.10.2026 (Release 3.1) : il ne
+  // s'affiche plus « a demeure, avant le clic », seulement apres un geste
+  // d'ecriture tente (`nichtSchreiben`, plus haut).
+  const refusZeile = wacheFehler && schreibVersuch
     ? <p className="hint orange" role="status" data-testid="dateien-postfach-schreibwache-refus">🔒 {wacheFehler}</p>
     : null;
 
@@ -1181,7 +1191,7 @@ export default function BaustellenPostfach(props) {
     : "";
 
   const body = (
-    <div className="ln-mgmt" data-anker="postfach">
+    <div className="ln-mgmt rf-dispo-postfach" data-anker="postfach">
       {refusZeile}
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&
@@ -1194,14 +1204,14 @@ export default function BaustellenPostfach(props) {
           <label className="lbl grow">
             🗂 {tt("Baustelle")}
             <JosanWahl className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
-              {gefiltert.map((b) => (
+              {postfachGeordnet(gefiltert).map((b) => (
                 <option key={b.key} value={b.key}>
-                  {b.title}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
+                  {b.title}{b.kw ? ` · KW ${b.kw.kw}` : ""}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
                 </option>))}
               {!gefiltert.length && <option value="">{tt("Keine Treffer")}</option>}
             </JosanWahl>
           </label>
-          {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>}
+          {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>} {(() => { const nb = postfachNachbarn(baustellen, sel); if (!nb.hier) return null; return ( <span className="wm-navi" role="group" aria-label={tt("Kalenderwoche dieser Baustelle")} data-ordnung="postfach-kw" style={{ marginLeft: 0, flexBasis: "100%", flexWrap: "wrap" }}> <button type="button" className="wm-navi-knopf" disabled={!nb.vorige} aria-label={tt("Vorige Woche dieser Baustelle")} title={nb.vorige ? nb.vorige.kwText : tt("Keine frühere Woche dieser Baustelle")} onClick={() => nb.vorige && setSel(nb.vorige.key)}>◀</button> <span className="wm-kw">{nb.hier.kw ? `KW ${nb.hier.kw.kw}` : "—"}</span> <button type="button" className="wm-navi-knopf" disabled={!nb.naechste} aria-label={tt("Nächste Woche dieser Baustelle")} title={nb.naechste ? nb.naechste.kwText : tt("Keine spätere Woche dieser Baustelle")} onClick={() => nb.naechste && setSel(nb.naechste.key)}>▶</button> <button type="button" className="wm-navi-knopf" disabled={!nb.dieseKw || nb.dieseKw.key === sel} title={nb.dieseKw ? tt("Zur laufenden Woche dieser Baustelle") : tt("Diese Baustelle hat in der laufenden Woche keinen Kasten")} onClick={() => nb.dieseKw && setSel(nb.dieseKw.key)}>{tt("Diese KW")}</button> <span className="wm-range">{(nb.hier.kwText.split(" · ")[1] || "")}{` · ${nb.anzahl} ${nb.anzahl === 1 ? tt("Woche") : tt("Wochen")} ${tt("dieser Baustelle")}`}</span> </span>); })()}
           {embedded && onClose && <button className="btn-ghost" style={{ marginLeft: "auto" }} onClick={onClose}>✕ {tt("Schließen")}</button>}
         </div>}
 
@@ -1312,7 +1322,7 @@ export default function BaustellenPostfach(props) {
                   </tr>))}</tbody></table></div>
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
           {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
+            <div style={{ marginTop: 6 }}><button className="linkbtn" data-anker="lnb-datei-loeschen" style={{ color: "var(--st-gefahr)" }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
 
           {/* ============================================================
               30.09.2026 · Wortlaut 266 — LE MÊME DOSSIER, VU D'ICI.
@@ -1331,7 +1341,7 @@ export default function BaustellenPostfach(props) {
               est dedans. Celle-ci nomme le volet de CE chantier. */}
           <h4 className="ln-h4" data-anker="bau-postfach-ln">{tt("LEISTUNGSNACHWEIS-POSTFACH")}</h4>
           <LnPostfach
-            data={data}
+            data={data} stammdaten={data && data.stammdaten}
             /* `lnState` arrive en prop de cet écran avec `{}` pour défaut ;
                `null` rétablit la différence entre « pas lu » et « lu, vide ». */
             lnState={props.lnState != null ? props.lnState : null}
@@ -1379,7 +1389,7 @@ export default function BaustellenPostfach(props) {
               {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
             </div>);})}
           {canRech && kannSchreiben && (kasten.rechnr || rechnungen.length) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
+            <div style={{ marginTop: 6 }}><button className="linkbtn" data-anker="lnb-rechnung-manuel-zeitraum-anr" style={{ color: "var(--st-gefahr)" }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
         </Sec>
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
@@ -1390,7 +1400,7 @@ export default function BaustellenPostfach(props) {
             <div className="kpi"><div className="ka" style={{ background: C.prim }} /><div className="kpi-row"><div className="kv">{Math.round(kraftstoff.km)} km</div></div><div className="kl">{tt("Strecke")}</div></div>
             {kraftstoff.hatLiter && <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{(Math.round(kraftstoff.liter * 10) / 10)} L</div></div><div className="kl">{tt("Verbrauch")}</div></div>}
             <div className="kpi"><div className="ka" style={{ background: C.amber }} /><div className="kpi-row"><div className="kv">{eur(kraftstoff.betrag)}</div></div><div className="kl">{tt("Kosten")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-ausgabe" style={{ marginTop: "var(--sp-3)", justifyContent: "space-between" }}> <h5>{tt("Ausgabe")} ({kraftstoff.anfragenAnzahl || 0})</h5> <span className="lnp-zahl"><b>{eur(kraftstoff.betrag)}</b>{tt("genehmigte Kraftstoff-Anfragen dieser Baustelle")}</span> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-rueckgabe" style={{ margin: "var(--sp-3) 0 var(--sp-2)", justifyContent: "space-between" }}> <h5>{tt("Rückgabe")} ({kraftstoff.belege.length})</h5> <span className="lnp-zahl">{tt("zugeordnete Tankbelege")}</span>
           </div>
           {kraftstoff.belege.length
             ? kraftstoff.belege.map((b) => (
@@ -1411,7 +1421,7 @@ export default function BaustellenPostfach(props) {
                         onClick={() => dl(fid, tt("Tankbeleg"))}>
                         📎 {alle.length > 1 ? `${i + 1}/${alle.length}` : tt("öffnen")}
                       </button>))}
-                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
+                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
         </Sec>
@@ -1441,7 +1451,7 @@ export default function BaustellenPostfach(props) {
               <thead><tr><th>{tt("Material")}</th><th>{tt("Code")}</th><th className="r">{tt("Menge")}</th><th>{tt("seit")}</th></tr></thead>
               <tbody>{matVorOrt.map((o, i) => (
                 <tr key={i}><td className="b" data-l={tt("Material")}>{o.ueberfaellig ? "⏰ " : ""}{o.name}</td>
-                  <td className="mono fns" data-l={tt("Code")}>{o.code}</td><td className="r tnum" data-l={tt("Menge")}>{o.menge}</td>
+                  <td className="mono fns" data-l={tt("Code")}>{o.code}</td><td className="r tnum" data-l={tt("Menge")}>{o.menge}{o.inPruefung > 0 ? ` · ${o.inPruefung} ${tt("in Prüfung")}` : ""}</td>
                   <td className="fns" data-l={tt("seit")}>{o.seit ? dateLabel(new Date(o.seit)) : "—"}</td></tr>))}</tbody>
             </table></div>
           </Sec>
@@ -1569,7 +1579,7 @@ export default function BaustellenPostfach(props) {
 
         {/* ---------- Wortlaut 36 : l'osmose des nouveaux modules ---------- */}
         {kKlaerungen.length > 0 &&
-          <Sec ic="❓" t="KLÄRUNGEN (LN ↔ EINSATZLEITUNG)" chip={<span className="wchip slate">{kKlaerungen.length}</span>}
+          <Sec ic="❓" t="Klärungen (LN ↔ Einsatzleitung)" chip={<span className="wchip slate">{kKlaerungen.length}</span>}
             sub="Fragen des LN-Managements zu dieser Baustelle — Antwort und Entscheidung bleiben hier.">
             {kKlaerungen.map((k) => (
               <div key={k.id} className="drow" style={{ flexDirection: "column", alignItems: "stretch", gap: 2 }}>
@@ -1600,6 +1610,8 @@ export default function BaustellenPostfach(props) {
                 <span className="fns">{f.abfahrtZeit || ""}{f.abfahrtOrt ? " · " + f.abfahrtOrt : ""}</span>
               </div>))}
           </Sec>}
+        {/* QCM C10 · Inhaber 30.10.2026 : « QM et EL voient les blocages de paie d'un chantier — une liste sans montants » */}
+        <LohnSperrenBaustelle week={week} bi={kasten.bi} sd={data && data.stammdaten} drole={drole} />
       </>}
     </div>);
 
@@ -1617,4 +1629,25 @@ export default function BaustellenPostfach(props) {
       </div>);
   }
   return <>{body}{preview}</>;
+}
+
+// ============================================================
+//  27.10.2026 — ORDRE DU INHABER (R3.2) : le Postfach ne pose pas deux fois
+//  le même Tankbeleg. La porte du magasin refuse (`code: "DOPPELBELEG"`) et
+//  dit quand et par qui il a déjà été envoyé. Qui tient le droit
+//  `kraftstoff.doppelbeleg_freigeben` peut, ICI, libérer un vrai second Beleg
+//  — motif obligatoire, gardé avec la libération. Les autres lisent le refus ;
+//  le Kraftstoff-Manager a reçu la cloche et décide au Leitstand.
+// ============================================================
+async function tankbelegAnlegenMitDoppelFrage(drole, args) {
+  try { return await kraftstoffRepository.tankbelegDirektAnlegen(args); }
+  catch (e) {
+    if (!e || e.code !== "DOPPELBELEG" || !darfDoppelbelegFreigeben(drole, schreibRechteAktuell())) throw e;
+    const a = await frage({ titel: tt("Doppelter Tankbeleg"), text: e.message,
+      eingabe: { label: tt("Grund für den zweiten Beleg (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Zweiten Beleg freigeben") });
+    if (!a || !a.ok) throw e;
+    return kraftstoffRepository.tankbelegDirektAnlegen({ ...args,
+      doppelFreigabe: { grund: (a.text || "").trim() }, rolle: drole, schreibRechte: schreibRechteAktuell() });
+  }
 }

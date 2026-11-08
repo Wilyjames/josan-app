@@ -100,6 +100,7 @@
 //          node scripts/v10/balayage/produktion-putzen.mjs --anwenden
 //          [--nur=wochen] ou [--nur=lohn] pour ne jouer qu'une des deux moitiés.
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
@@ -455,5 +456,6 @@ const main = async () => {
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  historischGesperrt("produktion-putzen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
   main().catch((e) => { console.log(`ROUGE · ${e.message}`); process.exit(1); });
 }

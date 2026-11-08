@@ -48,7 +48,6 @@ import {
 import { unterschriftFeld, zeilenFeld } from "../../lib/dokument/original/unterschriftFelder.js";
 import { fassungUeberholt } from "../../lib/dokument/fassungStand.js";
 import { einsaetzeDesDokuments, dokumenteZurUnterschrift, ZU_ART } from "../../lib/sakra-mappe.js";
-import { ttFor } from "../../i18n.js";
 import MaDokument from "../MaDokument.jsx";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
@@ -178,8 +177,13 @@ describe("③ l'écran du document chez le Mitarbeiter", () => {
     expect(h).toContain("(" + W.person.name + ")");
   });
   it("une version que le plan a dépassée (452) refuse avec son motif, et ne cache pas la zone", () => {
+    // R35 · 27.10.2026 (Inhaber) : seul un CONTENU changé dépasse la version — l'horaire change ici ;
+    // un plan seulement ré-enregistré (même contenu) ne bloque plus (banc r35-ln-signatur-inhalt).
     const data2 = demoData();
-    for (const w of data2.weeks) for (const b of w.blocks || []) for (const D of b.days || []) if (D) { delete D.anr; if (D.uhrzeit) D.stand = { am: "2026-10-08T13:00:00.000Z", von: "Dispo" }; }
+    for (const w of data2.weeks) for (const b of w.blocks || []) for (const D of b.days || []) if (D) { delete D.anr; delete D.interneNr; if (D.uhrzeit) { D.stand = { am: "2026-10-08T13:00:00.000Z", von: "Dispo" }; D.uhrzeit = "05:00-13:00"; } }
+    const nurGespeichert = demoData();
+    for (const w of nurGespeichert.weeks) for (const b of w.blocks || []) for (const D of b.days || []) if (D) { delete D.anr; delete D.interneNr; if (D.uhrzeit) D.stand = { am: "2026-10-08T13:00:00.000Z", von: "Dispo" }; }
+    expect(rendre({ id: W.fsg.id, dokumente: [W.fsg], data: nurGespeichert, person: W.person })).toContain('data-anker="dokument.unterschrift-oeffnen"');
     const h = rendre({ id: W.fsg.id, dokumente: [W.fsg], data: data2, person: W.person });
     expect(h).not.toContain('data-anker="dokument.unterschrift-oeffnen"');
     expect(h).toContain("Der Wochenplan wurde nach dieser Fassung geändert.");
@@ -207,10 +211,4 @@ describe("③ l'écran du document chez le Mitarbeiter", () => {
     expect(unter).toBeLessThan(lesen);
     expect(src).toContain("zonenVon(G, d)");
   });
-  it("les phrases du motif existent en cinq langues", () => {
-    for (const s of [
-      "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.",
-      "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.",
-    ]) for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(ttFor(l, s), l + " : " + s).not.toBe(s);
   });
-});

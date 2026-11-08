@@ -188,7 +188,7 @@ try {
   const MA_ID = apresCreationMa.maId;
 
   // -------- 2) DOKUMENTE & SCHEINE : CREER LE TYPE, DEPOSER LE DOCUMENT --------
-  const okNavDok1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNavDok1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNavDok1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 
@@ -271,7 +271,7 @@ try {
   if (apresDepot.docsDuTypeAnzahl !== 1) throw new Error("le document n'a pas ete depose — sonde interrompue");
 
   // -------- 3) BASELINE VIVANTE : LE DOCUMENT EST BIEN DANS L'ECHEANCIER --------
-  const okNavDok2 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNavDok2 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNavDok2) throw new Error("re-navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 500 });
   const tApresDepot = await text(page);
@@ -347,7 +347,7 @@ try {
     && apresSuppressionMa.docsDuTypeArchiviert[0].archiviertGrund === "mitarbeiter_entfernt" });
 
   // -------- 5) L'ALARME REDESCEND-ELLE, LE DOCUMENT CESSE-T-IL D'APPELER ? --------
-  const okNavDok3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNavDok3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNavDok3) throw new Error("re-navigation (2) 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 600 });
   const tApresSuppression = await text(page);
@@ -375,7 +375,7 @@ try {
     && !orphelinConfirme.select_contient_encore_le_ma });
 
   // -------- 6) LE TYPE EST-IL REDEVENU SUPPRIMABLE ? --------
-  const okNavDok4 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNavDok4 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNavDok4) throw new Error("re-navigation (3) 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 

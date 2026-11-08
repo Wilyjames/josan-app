@@ -33,39 +33,106 @@ beforeEach(async () => {
 });
 afterEach(() => { setzeSchreibBeobachter(null); setGlobalDemo(false); });
 
-describe("BUGS-947 L04 · S041-8 · l index du filet part AVANT ses morceaux", () => {
-  it("① l ancien index est invalide des la premiere ecriture, et le nouveau arrive en dernier", async () => {
+// ============================================================
+//  H3 · tour 2 (06.11.2026) — LE BUT RESTE, L ORDRE CHANGE. Les morceaux ne
+//  portent plus de noms fixes : chaque pose écrit sous une GÉNÉRATION neuve
+//  (`…:g:<gen>:t:<clef>`), que l index nomme. Un morceau nommé par l index
+//  debout n est donc plus jamais réécrit avant la bascule : l index n a plus à
+//  être invalidé d abord, et une pose coupée laisse le filet d AVANT entier
+//  (le retour de la restauration précédente n est plus perdu). Ce banc mesure
+//  le but, sans rien relâcher : aucun mélange n est jamais nommé.
+// ============================================================
+describe("BUGS-947 L04 · S041-8 · l index du filet ne nomme jamais un mélange", () => {
+  it("① aucun morceau nommé par l index debout n est écrit avant la bascule, et l index neuf est posé APRÈS tous ses morceaux", async () => {
     const photo = await sammleBackup();
     // Un filet d avant existe deja : c est lui qui mentirait.
     await backupWiederherstellen(photo, { rolle: "master" });
     expect(await vorWiederherstellungVoll(), "le premier filet est bien la").toBeTruthy();
+    const alt = MEM[VOR_WIEDERHERSTELLUNG_KEY];
 
     const ordre = [];
     setzeSchreibBeobachter((k) => { if (String(k).startsWith(FAMILLE)) ordre.push(String(k)); });
     await backupWiederherstellen(photo, { rolle: "master" });
     setzeSchreibBeobachter(null);
 
-    const morceaux = ordre.filter((k) => k !== VOR_WIEDERHERSTELLUNG_KEY);
-    const indexAux = ordre.map((k, i) => (k === VOR_WIEDERHERSTELLUNG_KEY ? i : -1)).filter((i) => i >= 0);
-    expect(morceaux.length, "le filet s ecrit bien en morceaux").toBeGreaterThan(1);
-    expect(indexAux.length, "l index est touche DEUX fois : invalide, puis pose").toBe(2);
-    expect(indexAux[0], "la premiere ecriture du filet est celle de l index").toBe(0);
-    expect(indexAux[1], "et la derniere aussi").toBe(ordre.length - 1);
+    const neu = MEM[VOR_WIEDERHERSTELLUNG_KEY];
+    expect(neu.gen, "le filet neuf a sa génération").toBeTruthy();
+    expect(neu.gen, "et elle n est pas celle d avant").not.toBe(alt.gen);
+    const bascule = ordre.indexOf(VOR_WIEDERHERSTELLUNG_KEY);
+    expect(ordre.filter((k) => k === VOR_WIEDERHERSTELLUNG_KEY).length, "l index est posé UNE fois").toBe(1);
+    const avant = ordre.slice(0, bascule);
+    expect(avant.length, "le filet s ecrit bien en morceaux").toBeGreaterThan(1);
+    expect(avant.every((k) => k.includes(`:g:${neu.gen}:t:`)), "avant la bascule : seulement des morceaux NEUFS").toBe(true);
+    expect(neu.teile.every((t) => avant.includes(`${FAMILLE}:g:${neu.gen}:t:${t}`)), "tous les morceaux de l index sont posés avant lui").toBe(true);
+    expect(ordre.slice(bascule + 1).every((k) => !k.includes(`:g:${neu.gen}:`)), "après : on ne touche plus au filet neuf (seuls les morceaux d avant partent)").toBe(true);
   });
 
-  it("② entre les deux, l index ne nomme rien : un filet coupe se lit comme ABSENT", async () => {
+  it("② entre les deux, l index nomme l ANCIEN filet, entier : un filet coupe se lit comme l ancien, jamais comme un mélange", async () => {
     const photo = await sammleBackup();
     await backupWiederherstellen(photo, { rolle: "master" });
+    const filetAvant = await vorWiederherstellungVoll();
+    await sSet("state:wa", { "KW33|0|0": { gemeldet: "Bernd" } });   // la maison change : le filet neuf DIFFÈRE de l ancien
 
-    let gesehen;   // ce que vaudrait l index au moment ou le premier morceau s ecrit
+    let gesehen;   // ce que nomme l index au moment ou le premier morceau neuf s ecrit
     setzeSchreibBeobachter((k) => {
-      if (gesehen === undefined && String(k).startsWith(FAMILLE + ":t:"))
+      if (gesehen === undefined && String(k).startsWith(FAMILLE + ":g:"))
         gesehen = MEM[VOR_WIEDERHERSTELLUNG_KEY];
     });
-    await backupWiederherstellen(photo, { rolle: "master" });
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master" });
     setzeSchreibBeobachter(null);
 
-    expect(gesehen, "aucun index ne nomme les morceaux pendant qu ils s ecrivent").toBe(null);
+    expect(gesehen, "pendant la pose, l index debout est celui d avant").toBeTruthy();
+    expect(gesehen.gen, "il nomme l ancienne génération").toBe(filetAvant.gen);
     expect(await sGet(VOR_WIEDERHERSTELLUNG_KEY, null), "et le filet entier finit pose").toBeTruthy();
+    expect((await vorWiederherstellungVoll()).keys["state:wa"], "le filet neuf porte la maison d avant la 2e restauration").toEqual({ "KW33|0|0": { gemeldet: "Bernd" } });
   });
 });
+
+describe("BUGS-947 L04 · S041-8 · H3 tour 2 — une pose COUPÉE se lit entière", () => {
+  let LAGER, REFUS, hatteWindow;
+  beforeEach(async () => {
+    setDemo(false);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    LAGER = new Map(); REFUS = null;
+    hatteWindow = typeof globalThis.window !== "undefined";
+    if (!hatteWindow) globalThis.window = {};
+    globalThis.window.storage = {
+      async get(key) { const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
+      async getPraefix(p) {
+        const zeilen = [...LAGER].filter(([k]) => k.startsWith(p)).sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, value]) => ({ key, value }));
+        return { zeilen, abgeschnitten: false };
+      },
+      async set(key, json) {
+        if (REFUS && REFUS(key)) { const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e; }
+        if (json == null || json === "null") LAGER.delete(key); else LAGER.set(key, json); return { version: 2 };
+      },
+    };
+    for (const k of ["plan:index", VOR_WIEDERHERSTELLUNG_KEY]) await sGet(k, null);
+    await sSet("app:stammdaten", { mitarbeiter: [{ id: "m1", name: "Anna" }] });
+    await sSet("plan:index", ["KW33"]);
+    await sSet("plan:week:KW33", { tag: "KW33", monday: MONTAG, blocks: [{ id: "b1", ma: "m1" }] });
+    await sSet("state:wa", { "KW33|0|0": { gemeldet: "Anna" } });
+  });
+  afterEach(() => {
+    REFUS = null;
+    if (globalThis.window) delete globalThis.window.storage;
+    if (!hatteWindow) delete globalThis.window;
+    setDemo(true);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+  });
+  it("③ à quelque morceau que la pose tombe, le filet lu est l'ANCIEN, entier — jamais un mélange, jamais un trou", async () => {
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master" });
+    const filetAvant = await vorWiederherstellungVoll();
+    expect(filetAvant && filetAvant.keys["state:wa"]).toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
+    await sSet("state:wa", { "KW33|0|0": { gemeldet: "Bernd" } });   // la maison change : un mélange se verrait
+    const teile = JSON.parse(LAGER.get(VOR_WIEDERHERSTELLUNG_KEY)).teile;
+    for (let i = 0; i < teile.length; i++) {
+      REFUS = (k) => k.startsWith(FAMILLE + ":g:") && k.endsWith(":t:" + teile[i]);
+      const e = await backupWiederherstellen(await sammleBackup(), { rolle: "master" }).then(() => null, (x) => x);
+      REFUS = null;
+      expect(e, `morceau ${i} refusé : la restauration s'arrête`).toBeTruthy();
+      expect((await vorWiederherstellungVoll()).keys, `morceau ${i} refusé : le filet lu est l'ancien, entier`).toEqual(filetAvant.keys);
+    }
+  });
+});
+

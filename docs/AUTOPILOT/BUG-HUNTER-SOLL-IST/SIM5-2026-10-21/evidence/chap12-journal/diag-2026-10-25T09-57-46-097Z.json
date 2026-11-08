@@ -1,0 +1,19 @@
+{
+  "quand": "2026-10-25T09:57:11.100Z",
+  "pfad": "/unterkunft",
+  "segs": [
+    "unterkunft.seg-entscheidung",
+    "unterkunft.seg-uebersicht",
+    "unterkunft.seg-haeuser",
+    "unterkunft.seg-zuordnungen",
+    "unterkunft.seg-vertraege"
+  ],
+  "nb_logements": 11,
+  "bouton_neu_present": true,
+  "zuordnungen_texte_court": "🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG 177 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinsch",
+  "nb_vertraege": 9,
+  "uebersicht_leer": false,
+  "entscheidung_liste_present": true,
+  "entscheidung_leer": false,
+  "entscheidung_kandidat_neu_present": true
+}

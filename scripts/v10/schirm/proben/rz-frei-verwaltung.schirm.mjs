@@ -440,7 +440,7 @@ async function gesteRadarNachErneuerung(page, o, g) {
         : `la phrase de ce geste ne nomme aucun Mitarbeiter (motif « M<nn> ») : « ${String((g && g.text) || "").slice(0, 110)} ». Ce geste lit le radar POUR des hommes nommés ; sans eux il n'y a rien à mesurer, et la recette n'en invente pas` };
   }
   const noms = fiches.map((x) => x.fiche.wahl.name);
-  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionsTitel(page) }, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };
   const lu = { uhr: await page.evaluate(() => new Date().toISOString()) };
@@ -819,7 +819,7 @@ async function gesteDokumentAbgelaufen(page, o, g, homme) {
   await warten(3400);
 
   // ---------- ① l'homme n'est plus planbar, chez la Verwaltung ----------
-  const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   await warten(2600);
   if (!nav1.ok) return { statut: "BLOCKED", lu, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav1.grund || nav1.aktiv}` };
   lu.uhr = await page.evaluate(() => new Date().toISOString());
@@ -917,7 +917,7 @@ async function gesteAustritt(page, o, g, homme) {
   await page.reload({ waitUntil: "domcontentloaded" });
   await warten(3200);
 
-  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };
 
@@ -1042,7 +1042,7 @@ export const probe = {
         await uhrSetzen(page, berlin(g.tag, (g.params || {}).stunde || "09:00"));
 
         // ---------- ① les dossiers des quinze ----------
-        const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+        const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
         if (!nav1.ok) { gesteErgebnis(o, g, "BLOCKED", null, `écran « Dokumente & Scheine » inatteignable : ${nav1.grund}`); continue; }
         await warten(2000);
         const matrix = await sektion(page, "ÜBERSICHT — ALLE MITARBEITER");

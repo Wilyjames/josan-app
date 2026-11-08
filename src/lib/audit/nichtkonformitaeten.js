@@ -53,7 +53,7 @@
 import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { clean } from "../format.js";
+import { clean, gleicherName } from "../format.js";
 import { berlinTag } from "../dates.js";
 import { DROLE_LABEL, darfSchreiben } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -107,9 +107,14 @@ export const NK_REFUS = {
   schon_gemeldet: "Diese Maßnahme ist bereits als erledigt gemeldet.",
   ohne_massnahme: "Noch keine Maßnahme erfasst: es gibt nichts, dessen Wirksamkeit geprüft werden könnte.",
   keine_korrektur_gemeldet: "Keine Korrektur gemeldet: erst wird die Maßnahme durchgeführt, dann ihre Wirksamkeit geprüft.",
+  // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 3) : la verification
+  //  attend que TOUTES les mesures vivantes soient declarees faites.
+  massnahme_offen: "Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind.",
   ohne_nachweis: "Ohne Nachweis: eine geprüfte Wirksamkeit ohne Beleg ist eine Behauptung.",
   wirksamkeit_offen: "Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts.",
   wirksamkeit_fehlgeschlagen: "Die geprüfte Maßnahme war nicht wirksam: das Dossier bleibt offen, bis eine neue Maßnahme wirkt.",
+  // AUD-D15-002 (04.11.2026) : R13 exige les six étapes (concept DB, Erklärung M6/M7) — la clôture les attend, ou une Ausnahme motivée.
+  schritte_offen: "Es fehlen Schritte des Dossiers (Bewertung, Sofortmaßnahme oder die fünf Warum): geschlossen wird erst, wenn sie festgehalten sind — oder mit begründeter Ausnahme.",
   schon_geschlossen: "Dieses Dossier ist bereits geschlossen.",
   ohne_grund: "Ohne Grund: warum wird das Dossier wieder geöffnet?",
   // S040-2 (BUGS-947) : `wirksamkeitPruefen` rendait `ohne_wesentlich` quand
@@ -229,6 +234,21 @@ export function nkWirksamkeitVeraltet(n) {
     && txt(m.gemeldetAm) > am);
 }
 
+/** 27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 3) : LA VERIFICATION
+ *  D EFFICACITE ATTEND QUE TOUTES LES MESURES SOIENT FAITES.
+ *
+ *  Le bouton de l ecran attendait deja que plus aucune mesure vivante ne soit
+ *  ouverte ; la file (`nk_wirksamkeit_offen`), le filtre « Wirksamkeit offen »
+ *  et la porte `wirksamkeitPruefen` se contentaient d UNE correction declaree.
+ *  Le Qualitaetsmanager etait donc appele a verifier un dossier sur lequel il
+ *  n avait pas de bouton. Une seule regle, ici, pour les quatre.
+ *  Vrai quand le dossier a au moins une mesure vivante et qu elles sont TOUTES
+ *  declarees faites. */
+export function nkAlleMassnahmenGemeldet(n) {
+  const lebend = liste(n && n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
+  return lebend.length > 0 && lebend.every((m) => m.gemeldetAm);
+}
+
 /** Le statut DÉRIVÉ d'un dossier. Il se lit, il ne se pose pas. */
 export function nkStatus(n) {
   if (!n || typeof n !== "object") return null;
@@ -250,6 +270,13 @@ export function nkStatus(n) {
 /** Les étapes de R13 qui manquent encore, nommées. L'écran les montre, et le
  *  bordereau du Nachweis-Paket les reprend : un dossier à moitié rempli ne se
  *  lit pas comme un dossier traité. */
+/** AUD-D15-002 (04.11.2026) : les étapes R13 que la clôture attend — celles de
+ *  nkFehlendeSchritte AVANT les mesures (Bewertung, Sofortmaßnahme, les cinq Warum). */
+const NK_VOR_ABSCHLUSS = ["bewertung", "sofortmassnahme", "ursache", "ursache_unvollstaendig"];
+export function nkSchritteVorAbschluss(n) {
+  return nkFehlendeSchritte(n).filter((k) => NK_VOR_ABSCHLUSS.includes(k));
+}
+
 export function nkFehlendeSchritte(n) {
   const fehlt = [];
   if (!n || typeof n !== "object") return fehlt;
@@ -298,7 +325,8 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
     if (n.wirksamkeit && n.wirksamkeit.wirksam === true) continue;
     // R10 : une verification perimee rouvre la question — sinon une correction
     // declaree apres un NON n attendait plus personne.
-    if ((!n.wirksamkeit || nkWirksamkeitVeraltet(n)) && massnahmen.some((m) => m.gemeldetAm)) {
+    // R3.3 (Etappe 2, point 3) : TOUTES les mesures faites, pas une.
+    if ((!n.wirksamkeit || nkWirksamkeitVeraltet(n)) && nkAlleMassnahmenGemeldet(n)) {
       wirksamkeitOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null });
     }
     for (const m of massnahmen) {
@@ -393,7 +421,10 @@ export function nkSichtbarFuer(alle, { drole = "", person = null, schreibRechte 
   //  le même, au lieu de comparer une forme à une autre.
   const wer = akteurPerson(person);
   if (!wer) return [];
-  return liste0.filter((n) => n && txt(n.erfasstVon) === wer);
+  // R3.3 (Inhaber, Etappe 2 point 5) : celui qui a COMPLETE un dossier par
+  //  sa propre Meldung le voit aussi.
+  return liste0.filter((n) => n && (txt(n.erfasstVon) === wer
+    || liste(n.ergaenzungen).some((e) => e && txt(e.von) === wer)));
 }
 
 export function nkFuerProbe(alle, { ziel = null, zeitraum = null } = {}) {
@@ -471,12 +502,16 @@ export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm", "einsat
  *  lui-même, et le lecteur voit le dossier dont on lui parle. */
 export const NK_ZIEL_VIEW = "abweichungen";
 
+// AUD-D15-008 (04.11.2026) — UN GESTE, TROIS LOTS DE CLOCHES : une
+// `sende` par destinataire, en série (glocke_unveraendert_lesen + glocke_senden
+// chacune, 4,2–4,5 s par geste). Un seul lot (`sendeAlle`) : mêmes avis, mêmes
+// ids, un aller-retour. Un refus du lot reste un avertissement, jamais un échec du geste.
 async function melde(n, rolle) {
-  for (const an of NK_MELDEN_AN) {
-    if (an === rolle) continue;
-    try { await notificationsRepository.sende({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }); }
-    catch (e) { console.warn("[nichtkonformitaet] notification", e); }
-  }
+  const lot = NK_MELDEN_AN.filter((an) => an !== rolle)
+    .map((an) => ({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }));
+  if (!lot.length) return;
+  try { await notificationsRepository.sendeAlle(lot); }
+  catch (e) { console.warn("[nichtkonformitaet] notification", e); }
 }
 
 const _nkRoh = {
@@ -520,6 +555,33 @@ const _nkRoh = {
     const zwilling = alt.find((x) => x && !x.abschluss && txt(x.titel) === txt(titel)
       && x.herkunft && x.herkunft.art === h && txt(x.herkunft.ref) === txt(herkunftRef)
       && x.ziel && x.ziel.art === zArt && x.ziel.id === zId);
+    // 27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 5) : LA SECONDE
+    //  MELDUNG D UN MEME FAIT COMPLETE LE DOSSIER OUVERT. Le refus jetait la
+    //  description, la date et le nom du second Mitarbeiter, qui ne voyait pas
+    //  non plus le cas. Un seul dossier (le compte que la DB lira ne double
+    //  pas) ; le second temoignage s y range comme ERGAENZUNG. Le double clic
+    //  de la meme personne avec le meme texte ne range rien deux fois. Les
+    //  autres origines (Kontrolle, Ereignis …) gardent le refus.
+    if (zwilling && h === "meldung") {
+      const text = txt(beschreibung) || null;
+      const ergaenzungen = liste(zwilling.ergaenzungen);
+      const schon = (txt(zwilling.erfasstVon) === txt(person) && (txt(zwilling.beschreibung) || null) === text)
+        || ergaenzungen.some((e) => e && txt(e.von) === txt(person) && (txt(e.beschreibung) || null) === text);
+      if (schon) return { art: "ergaenzt", unveraendert: true, nichtkonformitaet: { ...zwilling, status: nkStatus(zwilling) } };
+      const e = { von: person, rolle, am, beschreibung: text, ref: txt(herkunftRef) || null };
+      const neu = { ...zwilling, ergaenzungen: [...ergaenzungen, e] };
+      await sSet(NK_KEY, alt.map((x) => (x.id === zwilling.id ? neu : x)));
+      await spure({
+        aktion: "nichtkonformitaet_ergaenzt", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
+        ref: zwilling.id, vorher: null, nachher: text, details: { herkunft: h },
+      });
+      await melde({
+        id: `nk-ergaenzt:${zwilling.id}:${ergaenzungen.length + 1}`, typ: "nichtkonformitaet", prioritaet: "normal",
+        titel: "Meldung ergänzt", text: `${zwilling.titel}${text ? " · " + text : ""}`,
+        ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: zwilling.id },
+      }, rolle);
+      return { art: "ergaenzt", nichtkonformitaet: { ...neu, status: nkStatus(neu) } };
+    }
     if (zwilling) return nkRefus("schon_erfasst", { id: zwilling.id });
     // L'identifiant ne vient PAS de l'horloge seule : deux saisies dans la
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
@@ -577,6 +639,20 @@ const _nkRoh = {
       neu: { ...n, sofortmassnahme: { text: txt(text), am, von: person } },
       spur: { aktion: "nichtkonformitaet_sofortmassnahme", vorher: null, nachher: txt(text) },
       art: "sofortmassnahme", rolleDesAktes: rolle,
+      // 24.10.2026 · LOT T10 (gate sweep ⑩) — CE PAS NE SONNAIT PAS.
+      // Mesuré : BEWEIS-BANC-2026-12-02.jsonl:162, `avis: []`. La cause est
+      // UNE pour les trois pas de ce lot : `aendern` sonne quand la fermeture
+      // pose `meldung` (l. « if (r.meldung) ») et celle-ci n'en posait aucune.
+      // Le registre prévenait à la saisie et à l'efficacité, et se taisait
+      // pendant tout l'instruction du dossier — or ce qui est fait TOUT DE
+      // SUITE, avant l'analyse, est précisément ce que l'Einsatzleitung et la
+      // Geschäftsführung doivent apprendre sans ouvrir l'écran.
+      meldung: {
+        id: `nk-sofort:${n.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
+        titel: "Sofortmaßnahme eingetragen",
+        text: `${n.titel} · ${txt(text)}`,
+        ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
+      },
     }));
   },
 
@@ -596,6 +672,17 @@ const _nkRoh = {
         details: { anzahlWarum: w.length },
       },
       art: "ursache", rolleDesAktes: rolle,
+      // LOT T10 — même cause, même correction (BEWEIS-BANC-2026-12-03.jsonl:187).
+      // L'analyse des causes est la pièce que la Deutsche Bahn lit : son
+      // arrivée, complète ou non, est ce qui dit au cercle que le dossier
+      // avance. Le mot « unvollständig » voyage dans la cloche, sinon elle
+      // annoncerait une analyse finie là où il manque des pourquoi.
+      meldung: {
+        id: `nk-ursache:${n.id}`, typ: "nichtkonformitaet", prioritaet: "normal",
+        titel: "Ursache festgehalten",
+        text: `${n.titel} · ${w.length} Warum${w.length < 5 ? " (unvollständig)" : ""}`,
+        ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
+      },
     }));
   },
 
@@ -630,6 +717,25 @@ const _nkRoh = {
           details: { massnahme: m.id, art: a },
         },
         art: "massnahme", rolleDesAktes: rolle, zusatz: { massnahme: m },
+        // LOT T10 — même cause, même correction
+        // (BEWEIS-BANC-2026-12-04.jsonl:148). C'est le pas qui ENGAGE : une
+        // mesure porte un responsable et un délai, et le cercle qui devra
+        // vérifier son efficacité n'apprenait pas qu'elle existe. La cloche
+        // NOMME les deux — sans eux, le lecteur devrait ouvrir le dossier
+        // pour savoir ce qu'on lui demande de suivre.
+        //
+        // L'IDENTIFIANT PORTE LA MESURE, pas le dossier : deux mesures
+        // VOULUES sur un même écart sont deux promesses, et chacune a sa
+        // ligne. Le double départ d'un seul clic, lui, est déjà arrêté plus
+        // haut par `clientRequestId` (`unveraendert`), qui ne trace ni ne
+        // sonne une seconde fois.
+        meldung: {
+          id: `nk-massnahme:${n.id}:${m.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
+          titel: "Maßnahme eingetragen",
+          text: `${n.titel} · ${a === "korrektur" ? "Korrektur" : "Vorbeugung"}`
+            + ` · ${m.verantwortlich} · ${m.frist}`,
+          ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
+        },
       };
     });
   },
@@ -699,16 +805,16 @@ const _nkRoh = {
       if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
       if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
       if (m.gemeldetAm) return { refus: nkRefus("schon_gemeldet").refus };
-      return {
+      const stellvertretend = !!(txt(m.verantwortlich) && person && !gleicherName(person, m.verantwortlich)); return { // AUD-D15-007 — déclaré pour autrui : le fait se nomme (signaler, pas imposer)
         neu: {
           ...n,
           massnahmen: liste(n.massnahmen).map((x) => (x.id === mid
-            ? { ...x, gemeldetAm: am, gemeldetVon: person, gemeldetText: txt(text) || null } : x)),
+            ? { ...x, gemeldetAm: am, gemeldetVon: person, gemeldetText: txt(text) || null, gemeldetStellvertretend: stellvertretend } : x)),
         },
         spur: {
           aktion: "nichtkonformitaet_korrektur_gemeldet",
-          vorher: "offen", nachher: "Korrektur gemeldet, Wirksamkeit noch nicht geprüft",
-          details: { massnahme: mid },
+          vorher: "offen", nachher: stellvertretend ? `Korrektur gemeldet (stellvertretend für ${txt(m.verantwortlich)}), Wirksamkeit noch nicht geprüft` : "Korrektur gemeldet, Wirksamkeit noch nicht geprüft",
+          details: { massnahme: mid, stellvertretend, verantwortlich: txt(m.verantwortlich) || null },
         },
         art: "korrektur_gemeldet", rolleDesAktes: rolle,
         // ------------------------------------------------------------
@@ -753,6 +859,9 @@ const _nkRoh = {
       if (!massnahmen.length) return { refus: nkRefus("ohne_massnahme").refus };
       const gemeldet = massnahmen.filter((m) => m && m.gemeldetAm && !m.zurueckgezogenAm);
       if (!gemeldet.length) return { refus: nkRefus("keine_korrektur_gemeldet").refus };
+      // R3.3 (Etappe 2, point 3) : la porte attend, comme le bouton, que
+      // toutes les mesures vivantes soient declarees faites.
+      if (!nkAlleMassnahmenGemeldet(n)) return { refus: nkRefus("massnahme_offen").refus };
       // QUATRE YEUX, SIGNALÉS ET NON IMPOSÉS : l'app nomme le fait, l'humain
       // décide. Interdire bloquerait une maison de quatre personnes ; taire
       // rendrait la vérification sans valeur.
@@ -874,8 +983,13 @@ const _nkRoh = {
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       // La personne de la SESSION (`handelnde`), jamais celle qu'un appelant
       // prétend : on ne répond pas à la place d'un autre.
+      // R3.3 : l IDENTIFIANT du Mitarbeiter d abord (`gleichePerson`), le
+      //  nom seulement en repli — et l identifiant vient de la SESSION
+      //  (`setVerlaufAkteur`, App.jsx), jamais de l appelant (Inhaber 27.10,
+      //  Etappe 2 point 6) : une maId passee en argument se choisirait.
+      //  Une correction du nom n empeche plus de repondre.
       const d = darfErklaerungAbgeben(n, erklaerungId,
-        { name: akteurPerson(verlaufAkteur()) || person });
+        { name: akteurPerson(verlaufAkteur()) || person, maId: txt((verlaufAkteur() || {}).maId) });
       if (!d.ok) return { refus: nkRefus(d.code).refus };
       const erklaerungen = liste(n.erklaerungen).map((e) => (e.id === txt(erklaerungId)
         ? { ...e, antwort: txt(antwort), antwortAm: am } : e));
@@ -896,7 +1010,7 @@ const _nkRoh = {
 
   /** LA CLÔTURE. Refusée tant que l'efficacité n'est pas vérifiée ET
    *  confirmée : c'est le point que la lettre de la DB regarde. */
-  async schliessen({ id, text = "", von = null, drole = null, jetzt = null } = {}) {
+  async schliessen({ id, text = "", ausnahme = "", von = null, drole = null, jetzt = null } = {}) {
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
       // R10 : une verification perimee (une mesure declaree faite APRES un NON)
@@ -904,9 +1018,20 @@ const _nkRoh = {
       //  dit avec le mot juste (« offen », non « fehlgeschlagen »).
       if (!n.wirksamkeit || nkWirksamkeitVeraltet(n)) return { refus: nkRefus("wirksamkeit_offen").refus };
       if (n.wirksamkeit.wirksam !== true) return { refus: nkRefus("wirksamkeit_fehlgeschlagen").refus };
+      // AUD-D15-002 (04.11.2026) — LE DOSSIER SE FERMAIT MALGRÉ « Sofortmaßnahme
+      //  fehlt / Ursachenanalyse unvollständig » : seule la Wirksamkeit était
+      //  lue. R13 (concept DB, en-tête de ce fichier) : « les six étapes, sinon
+      //  il ne vaut rien ». Les étapes que l'écran déclare manquantes
+      //  (nkFehlendeSchritte, NK_FEHLT_WORT) bloquent la clôture ; une
+      //  Ausnahme MOTIVÉE la permet et se trace (l'humain décide, son choix
+      //  se lit dans le dossier et le Verlauf).
+      const offen = nkSchritteVorAbschluss(n);
+      if (offen.length && !txt(ausnahme)) return { refus: nkRefus("schritte_offen", { fehlt: offen }).refus };
+      const ausn = offen.length ? { fehlt: offen, grund: txt(ausnahme) } : null;
       return {
-        neu: { ...n, abschluss: { am, von: person, text: txt(text) || null } },
-        spur: { aktion: "nichtkonformitaet_geschlossen", vorher: "offen", nachher: "geschlossen", grund: txt(text) || null },
+        neu: { ...n, abschluss: { am, von: person, text: txt(text) || null, ...(ausn ? { ausnahme: ausn } : {}) } },
+        spur: { aktion: "nichtkonformitaet_geschlossen", vorher: "offen", nachher: "geschlossen", grund: txt(text) || null,
+          ...(ausn ? { details: { ausnahme: ausn } } : {}) },
         art: "geschlossen", rolleDesAktes: rolle,
       };
     });
@@ -1034,3 +1159,74 @@ export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
     //  portes. C'est l'idiome de `lib/dokument/ablage.js`.
     verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
   });
+
+// ------------------------------------------------------------
+//  27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 7) : L AUDIT-PROBE DE
+//  L AKTE LIT LES ECARTS DE SON CHANTIER.
+//
+//  Le registre, la Meldung du Mitarbeiter et la Demo-Welt rangent un ecart
+//  sous `{ art: "baustelle", id: <titre du Kasten> }`. AkteAnsicht demandait
+//  `{ art: "akte", id: <numero> }` : la ligne de la probe restait vide. Ici
+//  la question porte sur TOUS les noms de la grappe (et, en plus, sur le
+//  numero d Akte quand un dossier le porte), sans doublon. Sans nom ni
+//  numero : rien — jamais le registre entier.
+//  Pose en FIN de fichier : les lignes des portes au-dessus ne bougent pas.
+// ------------------------------------------------------------
+export function nkFuerBaustellen(alle, { namen = [], akte = null, zeitraum = null } = {}) {
+  const ziele = [...new Set(liste(namen).map(txt).filter(Boolean))].map((id) => ({ art: "baustelle", id }));
+  if (txt(akte)) ziele.push({ art: "akte", id: txt(akte) });
+  const gesehen = new Set();
+  const aus = [];
+  for (const ziel of ziele) {
+    for (const x of nkFuerProbe(alle, { ziel, zeitraum })) {
+      if (gesehen.has(x.id)) continue;
+      gesehen.add(x.id);
+      aus.push(x);
+    }
+  }
+  return aus;
+}
+
+// ------------------------------------------------------------
+//  EXT-03 · 28.10.2026 — LES MOTS DU DOSSIER, UNE SEULE FOIS.
+//
+//  « Inhalt = Bildschirm » : le registre (NkRegister.jsx) et le livre de
+//  l'Abteilung Qualität (dokumentation/buecher/qualitaet.js), qui part en PDF,
+//  disaient le même dossier avec deux vocabulaires — le livre écrivait les
+//  clés nues (`korrektur_gemeldet`, `hoch`) et ses propres phrases d'étapes.
+//  Les tables vivent ici, hors de l'écran (un fichier de composant n'exporte
+//  que des composants), et les deux les lisent. `tt` les traduit à la lecture.
+//  Pose en FIN de fichier : les lignes des portes au-dessus ne bougent pas.
+// ------------------------------------------------------------
+/** Le mot de chaque état. Le statut est DÉRIVÉ du dossier. */
+export const NK_STATUS_WORT = Object.freeze({
+  erfasst: "Erfasst",
+  bewertet: "Bewertet",
+  massnahmen: "Maßnahmen festgelegt",
+  korrektur_gemeldet: "Korrektur gemeldet",
+  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
+  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
+  geschlossen: "Geschlossen",
+});
+/** Les étapes manquantes, mot à mot ; aucune phrase ne porte de nombre. */
+export const NK_FEHLT_WORT = Object.freeze({
+  bewertung: "Bewertung fehlt",
+  sofortmassnahme: "Sofortmaßnahme fehlt",
+  ursache: "Ursachenanalyse fehlt",
+  ursache_unvollstaendig: "Ursachenanalyse unvollständig",
+  massnahmen: "Maßnahme fehlt",
+  korrektur: "Korrektur noch nicht gemeldet",
+  wirksamkeit: "Wirksamkeit nicht geprüft",
+  abschluss: "Noch nicht geschlossen",
+});
+export const NK_SCHWERE_WORT = Object.freeze({ gering: "Gering", mittel: "Mittel", hoch: "Hoch" });
+export const NK_ART_WORT = Object.freeze({ korrektur: "Korrektur", vorbeugung: "Vorbeugung" });
+/** La Wirksamkeit telle que l'écran la dit. */
+export function nkWirksamkeitWort(n) {
+  if (!n || !n.wirksamkeit) return "Nicht geprüft";
+  return n.wirksamkeit.wirksam === true ? "Bestätigt" : "Nicht wirksam";
+}
+/** Les mesures que l'écran montre : une mesure retirée n'en est plus une. */
+export function nkSichtbareMassnahmen(n) {
+  return (n && Array.isArray(n.massnahmen) ? n.massnahmen : []).filter((m) => m && !m.zurueckgezogenAm);
+}

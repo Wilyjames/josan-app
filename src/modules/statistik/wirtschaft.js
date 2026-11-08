@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek } from "../../lib/dates.js";
-import { median } from "./logic.js";
+import { median, inPeriode } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -267,9 +267,16 @@ export function projektZeitraeume({ projekte = [], zeilen = [], heute = new Date
 
 export function prognoseRechnen({ erloesIst = 0, erloesOffen = 0, kostenIst = 0,
   restKosten = 0, tageGelaufen = 0, tageRest = 0 } = {}) {
-  const lauf = tageGelaufen > 0 && tageRest > 0 ? (kostenIst / tageGelaufen) * tageRest : 0;
+  // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2) : la Prognose est SYMÉTRIQUE.
+  // Le rythme couru se projette sur ce qui reste — pour les coûts ET pour les
+  // Erlöse (§G). Projeter les seuls coûts rougissait toute Baustelle à mi-course
+  // (100k Erlös / 80k Kosten à 50 % : −60 % au lieu de 20 %). Les montants connus
+  // une fois (Forderungen offen, Restkosten) restent chacun de leur côté.
+  const laeuft = tageGelaufen > 0 && tageRest > 0;
+  const lauf = laeuft ? (kostenIst / tageGelaufen) * tageRest : 0;
+  const laufErloes = laeuft ? (erloesIst / tageGelaufen) * tageRest : 0;
   const kostenEnde = R2(kostenIst + restKosten + lauf);
-  const erloesEnde = R2(erloesIst + erloesOffen);
+  const erloesEnde = R2(erloesIst + erloesOffen + laufErloes);
   const ergebnis = R2(erloesEnde - kostenEnde);
   return { erloesEnde, kostenEnde, ergebnis,
     marge: erloesEnde > 0 ? R2(ergebnis / erloesEnde * 100) : null,
@@ -834,6 +841,32 @@ export function reihenKey(iso, achse = "monat") {
   return `${jeudi.getFullYear()}-KW${String(isoWeek(d)).padStart(2, "0")}`;
 }
 
+/** 28.10.2026 · R3.4 S1 — les KOSTEN d'une ligne de Rentabilität comme
+ *  mouvements datés, lus sur `zeile.kostenJeTag` (le moteur range chaque
+ *  centime sous son jour). Le test d'écran mesurait 1,26 € dans la série pour
+ *  431,45 € de Kosten : la série ne lisait que les positions directes.
+ *  INVARIANT : Σ betrag = `zeile.kosten`, au centime. Ce que le moteur n'a pas
+ *  daté (clé "") et l'écart d'un Lohn posé après coup (agrégat serveur,
+ *  `mitLohnkosten`) partent SANS date — la série les compte « ohne Datum »,
+ *  jamais dans un mois inventé. */
+export function kostenBewegungen(zeile) {
+  if (!zeile) return [];
+  const out = [];
+  let summeCt = 0;
+  for (const [tag, betrag] of Object.entries(zeile.kostenJeTag || {})) {
+    const c = Math.round((+betrag || 0) * 100);
+    if (!c) continue;
+    summeCt += c;
+    out.push({ datum: tag || null, art: "kosten", betrag: c / 100,
+      id: tag ? `kosten:${tag}` : "kosten:ohne-tag", quelle: "rentabilitaet" });
+  }
+  const restCt = Math.round((+zeile.kosten || 0) * 100) - summeCt;
+  if (restCt) out.push({ datum: null, art: "kosten", betrag: restCt / 100,
+    id: "kosten:ohne-tagesbezug", label: "Kosten ohne Tagesbezug (z. B. Lohn-Agregat)",
+    quelle: "rentabilitaet" });
+  return out;
+}
+
 /** `bewegungen` : [{ datum, art, betrag?, id?, label?, quelle? }] où `art`
  *  vaut `erloes_fakturiert`, `erloes_eingegangen`, `erbracht` ou `kosten`. */
 export function reihen({ bewegungen = [], achse = "monat" } = {}) {
@@ -876,8 +909,15 @@ export function reihen({ bewegungen = [], achse = "monat" } = {}) {
         ergebnis: rechenbar ? R2(fakturiert.wert - kosten.wert) : null,
         fest: rechenbar };
     });
+  // 04.11.2026 · AUD-D17-005 — Σ des périodes + « ohne Tagesbezug » = total :
+  // la ligne sans date porte ses MONTANTS, plus seulement leur nombre (staging
+  // VT2609-B04 : 8876,91 € de Kosten que le tableau ne montrait nulle part).
+  const summeOhne = (art) => R2(ohneDatum.filter((b) => (art === "kosten"
+    ? !["erloes_fakturiert", "erloes_eingegangen", "erbracht"].includes(b.art) : b.art === art))
+    .reduce((s, b) => s + (+b.betrag || 0), 0));
   return { achse: gewaehlt, punkte, ohneDatum: ohneDatum.length,
-    ohneDatumBelege: ohneDatum.map((b) => clean(b.id) || clean(b.label) || "?") };
+    ohneDatumBelege: ohneDatum.map((b) => clean(b.id) || clean(b.label) || "?"),
+    ohneDatumSumme: { fakturiert: summeOhne("erloes_fakturiert"), kosten: summeOhne("kosten") } };
 }
 
 /* ------------------------------------------------------------
@@ -1255,20 +1295,43 @@ export function abschlussBild({ vorher = null, nachher = null } = {}) {
  *  « Erlöse fakturiert » est `zeile.erloes`, c'est-à-dire l'ENCAISSÉ : il
  *  devient la stufe 2, et la stufe 1 reçoit enfin son vrai contenu.
  * ---------------------------------------------------------- */
-export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [] } = {}) {
+// 27.10.2026 R3.3 INHABER-ENTSCHEID (Etappe 2, Punkt 6) — « fakturiert » mêlait
+// l'encaissé DE LA PÉRIODE et TOUTES les créances ouvertes, de n'importe quelle
+// date : une facture de juin, encore ouverte, gonflait « fakturiert » d'octobre.
+// Avec `periode`/`anker` : « fakturiert (in der Periode) » = encaissé de la
+// période + créances dont la facture (datum, sinon von) tombe dans la période ;
+// « offene Forderungen » reste à part : TOUTES, au jour (Stichtag).
+// Sans période : la lecture d'avant, inchangée.
+export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [], periode = null, anker = null } = {}) {
   const z = zeile || {};
+  const mitPeriode = !!periode && anker != null;
+  const rechnungsTag = (f) => String((f && (f.datum || f.von)) || "").slice(0, 10);
+  const inDerPeriode = (f) => { const t = rechnungsTag(f); return !!t && inPeriode(t, periode, anker); };
   const name = clean(z.baustelle);
   const eingPosten = [betragPosten({
     wert: z.erloes == null || z.erloes === "" ? null : +z.erloes,
     art: "rentabilitaet", id: name || null, quelle: "geld.erloes",
     label: "Zugeordnete Zahlungseingänge",
     grund: z.erloes == null ? "kein Erlös zugeordnet" : "" })];
-  const fordPosten = (Array.isArray(forderungen) ? forderungen : [])
-    .filter((f) => f && clean(f.baustelle).toLowerCase() === name.toLowerCase())
-    .map((f) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : +f.offen,
+  // 04.11.2026 · AUD-D17-001 — la part d'une créance pour CETTE Baustelle vient
+  // de l'affectation de `buildGeld` (`f.anteile`, même base que l'encaissé) ;
+  // le texte `baustelle` du registre ne fait plus foi. Une créance que rien ne
+  // rapproche (`anteile === null`) ne compte pour aucune Baustelle : elle se
+  // NOMME « nicht zugeordnet », sur la Baustelle que son texte désigne.
+  // Sans `anteile` (lecteur ancien), la lecture d'avant, inchangée.
+  const gleich = (a) => clean(a).toLowerCase() === name.toLowerCase();
+  const anteilHier = (f) => rechnungsAnteil(f, name);
+  const alleForderungen = (Array.isArray(forderungen) ? forderungen : []).filter(Boolean);
+  const fordDerBaustelle = alleForderungen
+    .map((f) => ({ f, q: anteilHier(f) })).filter((x) => x.q > 0);
+  const fordOhneAbgleich = alleForderungen.filter((f) => ("anteile" in f) && !f.anteile && gleich(f.baustelle));
+  const alsPosten = (liste) => liste
+    .map(({ f, q }) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : R2(+f.offen * q),
       art: "rechnung", id: clean(f.nr) || null, quelle: "rechnungsregister",
-      label: `${clean(f.nr) || "Rechnung"} offen`,
+      label: `${clean(f.nr) || "Rechnung"} offen${q < 1 ? ` (Anteil ${String(R2(q * 100)).replace(".", ",")} %)` : ""}`,
       grund: f.offen == null ? "Offener Betrag unbekannt" : "" }));
+  const fordPosten = alsPosten(fordDerBaustelle);
+  const fordPeriode = mitPeriode ? alsPosten(fordDerBaustelle.filter((x) => inDerPeriode(x.f))) : fordPosten;
   // Stufe 3 — ce qui est fait et pas encore facturé. Sans liste fournie, on
   // n'INVENTE pas : quand la ligne dit elle-même qu'aucun Erlös n'existe en
   // face de ses coûts (`erloesFehlt`), on pose UN état « facture en attente »
@@ -1287,15 +1350,63 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
       label: "Leistung erbracht, keine Rechnung zugeordnet",
       grund: "Rechnung ausstehend — Betrag unbekannt" }));
   return {
-    fakturiert: betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
-      formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
+    fakturiert: mitPeriode
+      ? betragSumme([...eingPosten, ...fordPeriode], { titel: "Erlöse fakturiert (in der Periode)",
+        formel: "Zahlungseingänge der Periode + offene Rechnungen mit Rechnungsdatum in der Periode" })
+      : betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
+        formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
     eingegangen: betragSumme(eingPosten, { titel: "Erlöse eingegangen",
       formel: "was der Geld-Motor dieser Baustelle an Zahlungseingängen zugeordnet hat" }),
     erbrachtOffen: betragSumme(erbPosten, { titel: "Erbracht, noch nicht fakturiert",
       formel: "Leistungen ohne zugeordnete Rechnung — Schätzung, kein Erlös" }),
-    forderung: betragSumme(fordPosten, { titel: "Offene Forderungen",
+    forderung: betragSumme(fordPosten, { titel: mitPeriode ? "Offene Forderungen (alle, Stichtag)" : "Offene Forderungen",
       formel: "Summe der offenen Beträge im Rechnungsregister" }),
+    // AUD-D17-001 : ce que le registre nomme pour cette Baustelle sans que le
+    // Rechnungsabgleich l'ait rapproché — ni 0 muet, ni Erlös.
+    nichtZugeordnet: betragSumme(fordOhneAbgleich.map((f) => betragPosten({ zustand: "nicht_zugeordnet",
+      schaetzwert: f.offen == null || f.offen === "" ? null : +f.offen, art: "rechnung", id: clean(f.nr) || null,
+      quelle: "rechnungsregister", label: `${clean(f.nr) || "Rechnung"} offen`,
+      grund: "nicht zugeordnet — Rechnungsabgleich offen" })), { titel: "Rechnungen nicht zugeordnet",
+      formel: "offene Rechnungen dieser Baustelle, die der Rechnungsabgleich keinem Einsatz zuordnet" }),
   };
+}
+
+/** 04.11.2026 · AUD-D17-005 — la part d'une facture pour UNE Baustelle : celle
+ *  de l'affectation (`anteile`, buildGeld) ; sans elle (lecteur ancien), le
+ *  texte du registre. `null` = non rapprochée : 0 partout. */
+export function rechnungsAnteil(r, baustelle) {
+  const name = clean(baustelle).toLowerCase();
+  if (!r || !name) return 0;
+  if (!("anteile" in r)) return clean(r.baustelle).toLowerCase() === name ? 1 : 0;
+  if (!r.anteile) return 0;
+  return Object.entries(r.anteile).reduce((s, [b, q]) => s + (clean(b).toLowerCase() === name ? +q || 0 : 0), 0);
+}
+
+/** Les factures d'une série : le registre ENTIER (`geld.rechnungen`) quand le
+ *  moteur le fournit, sinon les seules créances (lecture d'avant). */
+export function serienRechnungen(geld, forderungen = []) {
+  if (geld && Array.isArray(geld.rechnungen)) return geld.rechnungen;
+  return (Array.isArray(forderungen) ? forderungen : []).filter(Boolean).map((f) => ({ ...f,
+    netto: f.netto != null ? +f.netto : (f.betrag != null ? +f.betrag : R2((+f.eingNetto || 0) + (+f.offen || 0))) }));
+}
+
+/** 04.11.2026 · AUD-D17-005 — les mouvements d'Erlös d'UNE Baustelle pour la
+ *  série : chaque facture du registre au jour de la facture (datum, sinon
+ *  von), pour la part que l'affectation lui donne. */
+export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
+  const out = [];
+  for (const r of serienRechnungen(geld, forderungen)) {
+    const q = rechnungsAnteil(r, baustelle);
+    const datum = String(r.datum || r.von || "").slice(0, 10);
+    if (!(q > 0) || !datum) continue;
+    const fakturiert = R2((+r.netto || 0) * q);
+    if (fakturiert > 0)
+      out.push({ datum, art: "erloes_fakturiert", betrag: fakturiert, id: r.nr, quelle: "rechnungsregister" });
+    const eingegangen = R2((+r.eingNetto || 0) * q);
+    if (eingegangen > 0)
+      out.push({ datum, art: "erloes_eingegangen", betrag: eingegangen, id: r.nr, quelle: "rechnungsregister" });
+  }
+  return out;
 }
 
 /* ------------------------------------------------------------
@@ -1322,4 +1433,37 @@ export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = nu
     out.push({ art: "regel_fehlt", ref: null,
       text: `Kein belastbarer Vergleich: ${vergleich.grund}` });
   return out;
+}
+
+// 27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant » : l'ancienne
+// Defizitanalyse (`DefizitTab`) quitte l'écran Wirtschaft qu'elle doublait.
+// La Baustelle que « Analysieren » de la Rentabilität a choisie était lue par
+// elle SEULE : la clé vit désormais ici, et l'écran Wirtschaft la lit.
+export const DEFIZIT_SEL = "statistik:defizit:baustelle";
+/** La Baustelle à ouvrir : celle que la Rentabilität a choisie si elle est
+ *  connue (ou si les lignes ne sont pas encore là), sinon le premier déficit. */
+export function startBaustelle(zeilen = [], gemerkt = "") {
+  if (gemerkt && (!zeilen.length || zeilen.some((r) => r.baustelle === gemerkt))) return gemerkt;
+  const defizit = zeilen.find((r) => r.defizit) || zeilen.find((r) => r.erloesFehlt);
+  return (defizit || zeilen[0] || { baustelle: "" }).baustelle;
+}
+
+// ============================================================
+//  R3.3 — LES HEURES ET LES SCHICHTEN NON CONFIRMÉES D'UNE PÉRIODE.
+//  Le cockpit divisait les coûts DE LA PÉRIODE par les heures de TOUS les
+//  temps (« Kosten je Mitarbeiterstunde »), et comptait les Schichten non
+//  confirmées d'autres mois. Les deux se lisent désormais sur la période
+//  affichée. Clé : le nom de Baustelle en minuscules (celle du cockpit).
+// ============================================================
+export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date() } = {}) {
+  const stunden = Object.create(null);
+  const unbestaetigt = Object.create(null);
+  for (const e of einsaetze || []) {
+    if (!e || !inPeriode(e.date, periode, anker)) continue;
+    const k = clean(e.baustelle).toLowerCase();
+    if (!k) continue;
+    if (e.unbestaetigt) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;
+    if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
+  }
+  return { stunden, unbestaetigt };
 }

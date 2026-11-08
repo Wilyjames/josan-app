@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  RETEST P1 · DÉFAUT n°277 — LA SÉRIE PDF DU MITARBEITER-VERLAUF FUSIONNAIT
 //  LE DOCUMENT DE BUREAU ET CELUI DU CHANTIER SUR UNE SEULE PAGE.

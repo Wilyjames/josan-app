@@ -88,13 +88,21 @@ const VUES = [
   // droit d ecriture, et le banc q1-q4 le mesure domaine par domaine.
   "durchfuehrung",                                         // le CONSTATE (§9 : prevu, constate, confirme)
   "dokumente", "schulungen", "psakleidung",                // les Scheine, les Unterweisungen, l EH&S
-  "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
+  // R33 · 27.10.2026 (décision b de la coordination) : les neuf vues du Fuhrpark, en LECTURE
+  // (fzpostfach reste dehors : une boîte de travail, pas une vue).
+  "material", "fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis",
+  "fzfahrten", "fzversicherung", "fzkosten", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
   "lohnauto", "loehne",                                    // la paie, EN LECTURE
   "berichte", "verlauf",                                   // son Qualitatsbericht (Aufgabe 8), l analyse de cause (Aufgabe 7)
   "msgs", "todos", "konto", "showroom",                    // le socle commun
   // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid lui
   // donne pour « preparer un audit de la DB ». En fin de liste.
   "auditmappe", "antr", "abwesenheiten",  // 22.10.2026 · CONSIGNES-SIM5.md §0 bis l.280 (Wilfrid, 23 h 20) : « le profil QM doit avoir acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; les deux files Urlaub entrent EN FIN DE LISTE (n°156 : allow[0] ne bouge pas). LECTURE seule.
+  // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : les 24 vues de la matrice,
+  // dans son ordre — montants par personne et santé MASQUÉS, aucun droit d'écriture de plus.
+  "cockpit", "gfcockpit", "koord", "todosall", "ziele", "ueberwachung", "finanzen", "rentab", "statzuord",
+  "statkosten", "defizit", "fzpostfach", "matverfolgung", "wa", "unbest", "lohn", "lohnmonat", "speicher",
+  "diagnose", "stamm", "urlaubverw", "kosten", "medizinisch", "notation",
 ];
 
 /** Ce que les quatorze autres avaient AVANT, relevé sur la tête du 01.10 et
@@ -125,7 +133,8 @@ describe("QM1 ① le profil existe de bout en bout", () => {
 
   it("sa fiche COMMENCE par son écran d'accueil (n°156) et nomme ses Aufgaben", () => {
     expect(DROLE_DESC[QM]).toBeTruthy();
-    expect(DROLE_DESC[QM].split("·")[0].trim()).toMatch(/Postfach/);
+    expect(DROLE_DESC[QM].split("·")[0].trim()).toMatch(/QM-Übersicht/);   // 30.10.2026 · QCM C9 : son écran de métier
+    expect(DROLE_DESC[QM], "le Postfach reste nommé").toContain("Baustellen-Postfach");
     for (const mot of ["Audit-Probe", "Baustellenkontrollen", "QM-Freigabe", "Datenqualität"]) {
       expect(DROLE_DESC[QM], mot).toContain(mot);
     }
@@ -146,12 +155,14 @@ describe("QM1 ① le profil existe de bout en bout", () => {
   //  a changer la porte par laquelle il entre.
   //  CE POINT TIENT DONC LES DEUX : l atterrissage est celui de la clause, et
   //  l Ubersicht existe, en TETE de sa liste de vues, a un clic de son menu.
-  it("il atterrit sur son Baustellen-Postfach, et jamais sur le module des Projekte", () => {
-    expect(DROLE_START[QM]).toBe("postfach");
+  it("son écran de métier est la QM-Übersicht (QCM C9), et jamais le module des Projekte", () => {
+    // 30.10.2026 · QCM C9 (Inhaber-Entscheid) : « écran QM comme écran métier » — la décision que
+    // roles.js (DROLE_START.qm) attendait. Avant : le Postfach (clause 287).
+    expect(DROLE_START[QM]).toBe("qmcockpit");
     // 07.10.2026 · clause 384 (réponse 1) : il ARRIVE sur sa Lage ; son écran de
-    // MÉTIER, celui de la clause 287, reste le Postfach et se lit par metierAnsicht.
+    // MÉTIER se lit par metierAnsicht.
     expect(startAnsicht(QM)).toBe(LAGE_ANSICHT);
-    expect(metierAnsicht(QM)).toBe("postfach");
+    expect(metierAnsicht(QM)).toBe("qmcockpit");
     expect(DROLE_START[QM], "projekte signerait ses gestes « Projektmanager »").not.toBe("projekte");
     expect(DISPO_ALLOW[QM], "le Postfach est son plan de travail").toContain("postfach");
     expect(DISPO_ALLOW[QM][0], "et son Ubersicht ouvre sa liste").toBe("qmcockpit");
@@ -183,8 +194,9 @@ describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", ()
     // « durchfuehrung » ferme le trio que le §9 du concept interdit de
     // confondre : le prevu, le constate, le confirme.
     //
-    // CE QUI RESTE FERME, et pour un motif qui tient toujours :
-    medizinisch: "le masque du medical s applique a lui, clause 286 ⑨",
+    // CE QUI RESTAIT FERME (medizinisch, « le masque du medical s applique a
+    // lui, clause 286 ⑨ ») s ouvre EN LECTURE : r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300.
+    // Le masque, lui, reste : la vue s ouvre, les données de santé non.
   };
 
   for (const [vue, raison] of Object.entries(FERMEES)) {
@@ -193,10 +205,12 @@ describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", ()
     });
   }
 
-  it("et les trois écrans que le concept nomme fermés le sont aussi", () => {
+  it("les trois écrans que le concept nommait fermés s'ouvrent EN LECTURE, sans un droit d'écriture", () => {
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
     for (const vue of ["medizinisch", "diagnose", "stamm"]) {
-      expect(DISPO_ALLOW[QM], vue).not.toContain(vue);
+      expect(DISPO_ALLOW[QM], vue).toContain(vue);
     }
+    for (const b of ["stammdaten", "verwaltung", "dateien"]) expect(darfSchreiben(b, QM), b).toBe(false);
   });
 
   // 01.10.2026 · QM3 — LA FILE S OUVRE, ET C EST LA CLAUSE 287 QUI L OUVRE.
@@ -229,9 +243,11 @@ describe("QM1 ④ il lit la paie et il ne l'écrit pas", () => {
     expect(DISPO_ALLOW[QM]).toContain("loehne");
   });
 
-  it("et aucune des deux autres : ni les abrechnungen, ni le mois clos", () => {
-    expect(DISPO_ALLOW[QM]).not.toContain("lohn");
-    expect(DISPO_ALLOW[QM]).not.toContain("lohnmonat");
+  it("les deux autres aussi, EN LECTURE : les abrechnungen et le mois clos", () => {
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 — il voit, il n'écrit pas (montants par personne masqués).
+    expect(DISPO_ALLOW[QM]).toContain("lohn");
+    expect(DISPO_ALLOW[QM]).toContain("lohnmonat");
+    expect(darfSchreiben("lohn", QM)).toBe(false);
   });
 
   it("aucun domaine d'écriture de la paie ne le nomme", () => {
@@ -320,10 +336,14 @@ const SEIT_QM1 = Object.freeze([
   "auditmappe",
 ]);
 
+// 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide) : une vue EXISTANTE donnée à un profil de plus,
+// nommée ici avec sa décision — C5 b (l'Einsatzleitung attribue des tâches), B7 b (la paie voit les congés).
+const GEWAEHRT_QCM = Object.freeze({ einsatzleiter: ["todosall"], lohn: ["urlaubverw"] });
+
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
   for (const [profil, [vues, start]] of Object.entries(AUTRES)) {
     it(`${profil} garde ses ${vues} vues et son accueil « ${start} »`, () => {
-      const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v));
+      const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v) && !(GEWAEHRT_QCM[profil] || []).includes(v));
       expect(avantQM2, `${profil} a gagné ou perdu une vue hors de SEIT_QM1`)
         .toHaveLength(vues);
       // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage pour tous ;

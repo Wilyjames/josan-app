@@ -197,7 +197,9 @@ describe("BUGS-947 L07 — Fuhrpark, les petites portes (S134 / S135 / S136)", (
 
   it("⑧ S135-4 : « Kosten schatzen » refuse un champ vide — l expression rejouee", () => {
     // La garde posee, lue dans la source.
-    const g = korper(SRC, "const panneSchaetzen = (e) => {");
+    // AUD-D10-302 (04.11.2026) : la garde est devenue `async` (Rückfrage au-delà du seuil, après la même porte).
+    const g = korper(SRC, "const panneSchaetzen = async (e) => {");
+    expect(g, "AUD-D10-302 : la Rückfrage vient APRÈS la porte du chiffre").toMatch(/return; \} if \(!await plausibelBestaetigt\(kostenPlausibelFrage\(k\)\)\) return;/);
     expect(g, "S135-4 : le montant est lu AVANT la porte").toMatch(/const k = zahl\(schaetzung\[e\.id\]\);/);
     expect(g, "S135-4 : un non-nombre ou un negatif ne passe pas")
       .toMatch(/if \(!Number\.isFinite\(k\) \|\| k < 0\) \{[\s\S]*?toast[\s\S]*?return; \}/);

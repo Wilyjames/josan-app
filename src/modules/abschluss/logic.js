@@ -19,7 +19,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
-import { lnKey } from "../ln/logic.js";
+import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
@@ -168,7 +168,7 @@ export function abschlussPruefung({
   (nachweisTage || []).forEach((t) => {
     if (!t || !t.key || !t.date || mitNamen.has(t.key)) return;
     if (!monatOk || monatVon(t.date) !== monat) return;
-    const rec = lnState[t.key];
+    const rec = lnRecMitInhalt(lnState[t.key]);   // la coquille vide = pas de rec
     // Pas de rec = personne n'a rien déposé et personne n'a rien promis : on
     // ne fabrique pas un manque là où la maison ne tient rien.
     if (rec && lnOffen(rec)) ohneSchicht.add(t.key);
@@ -243,10 +243,10 @@ const monatVon = (d) => {
  *  On garde les totaux tels qu'ils étaient au moment de fermer : si quelqu'un
  *  corrige une Schicht le mois suivant, on peut MONTRER l'écart au lieu de le
  *  découvrir au contrôle. */
-export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null } = {}) {
+export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null, vorher = null } = {}) {   // LN-ABGLEICH 04.11.2026 : `vorher` = die Photo, die der Monat schon trug (Wieder-Schließen)
   const summe = (lohnRes && lohnRes.summe) || {};
   return {
-    monat,
+    monat, ...(vorher && (vorher.bereitsAusgezahlt || vorher.lohn) ? { bereitsAusgezahlt: bereitsAusgezahltAus(vorher) } : {}),   // LN-ABGLEICH (Inhaber « B ») : was die ERSTE Photo trug, ist ausgezahlt — beim Wieder-Schließen VERERBT, nie überschrieben (lohn/lohnAusgleich.js)
     erstelltAm: new Date().toISOString(),
     lohn: {
       mitarbeiter: summe.mitarbeiter || (lohnRes && lohnRes.rows ? lohnRes.rows.length : 0),
@@ -324,7 +324,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
         brutto: A && A.brutto != null ? r2(A.brutto)
           : (A && A.bruttoGerundet != null ? r2(A.bruttoGerundet) : null),
         abzuege: A && A.abzuege != null ? r2(A.abzuege) : null,
-        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null,
+        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null, ...(A && A.azkAufbauEuro != null ? { azkEinbehalten: r2(A.azkAufbauEuro), azkEinbehaltenStunden: r2(A.azkAufbauStunden) } : {}), ...(A && A.ausgleich ? { ausgleich: r2(A.ausgleich) } : {}),   // LN-ABGLEICH : der einbehaltene AZK-Aufbau und der Ausgleich des Vormonats, wie ausgezahlt
       })),
     },
     rentabilitaet: rentabilitaet && rentabilitaet.summe ? {
@@ -352,7 +352,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
 //     pose déjà pour les retenues quelques lignes plus haut. Un montant
 //     ABSENT, lui, garde le zéro qu'il a toujours eu — ce défaut-là (le brut
 //     à zéro d'un mois jamais calculé) est un autre fait, non tranché ici.
-const r2 = (x) => {
+/** LN-ABGLEICH : der Stand « bereits ausgezahlt » aus einer Photo (vererbt, sonst sie selbst). */ export const bereitsAusgezahltAus = (v) => v.bereitsAusgezahlt || { erstelltAm: v.erstelltAm || null, brutto: v.lohn.brutto != null ? v.lohn.brutto : null, jeMitarbeiter: (v.lohn.jeMitarbeiter || []).map((j) => ({ maId: j.maId || null, name: j.name || "", brutto: j.brutto != null ? j.brutto : null, ausgleich: +j.ausgleich || 0, azkEinbehalten: j.azkEinbehalten != null ? j.azkEinbehalten : null, azkEinbehaltenStunden: j.azkEinbehaltenStunden != null ? j.azkEinbehaltenStunden : null })) }; const r2 = (x) => {
   if (x == null || x === "") return 0;
   const n = +x;
   if (!Number.isFinite(n)) return null;
@@ -541,4 +541,31 @@ export function abschlussFehlerText(e) {
 export function stundenText(min) {
   const m = Number(min) || 0, a = Math.abs(m);
   return `${m < 0 ? "-" : ""}${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`;
+}
+
+// ============================================================
+//  04.11.2026 · AUD-D16-G5-002 (Business-Audit) — UN MOIS SE FERME APRÈS SON
+//  DERNIER JOUR.
+//
+//  Wortlaut (156) : « LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss
+//  se fait par KALENDERMONAT — du 1er au dernier jour du mois civil. »
+//  Mesuré au staging : octobre fermé le 08.10, septembre le 04.10 (erzwungen),
+//  et « 🔒 Trotzdem schließen » offert le 04.11 pour novembre. Un mois fermé
+//  avant sa fin reçoit ensuite ses Schichten : octobre est passé de
+//  9.897,60 € (photo) à 35.203,92 € (AUD-D16-G5-001). `heute` = AAAA-MM-JJ
+//  (Berlin). Un mois illisible rend `false` : la porte n'invente pas de date.
+// ============================================================
+export function monatLaeuftNoch(monat, heute) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat == null ? "" : monat).trim());
+  if (!m || +m[2] < 1 || +m[2] > 12) return false;
+  const h = String(heute || "").slice(0, 7);
+  return /^\d{4}-\d{2}$/.test(h) && h <= m[0];
+}
+
+/** Le premier jour où `monat` peut se fermer (AAAA-MM-01 du mois suivant). */
+export function abschliessbarAb(monat) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat == null ? "" : monat).trim());
+  if (!m) return null;
+  const j = +m[1] + (+m[2] === 12 ? 1 : 0); const mo = +m[2] === 12 ? 1 : +m[2] + 1;
+  return `${j}-${String(mo).padStart(2, "0")}-01`;
 }

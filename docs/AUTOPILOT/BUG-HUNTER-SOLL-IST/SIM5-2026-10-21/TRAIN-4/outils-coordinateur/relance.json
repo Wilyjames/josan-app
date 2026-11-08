@@ -1,0 +1,181 @@
+{
+ "regle": "Toutes les 5 min : relancer chaque agent avec son pas suivant. Agent arrêté/en attente (status_bucket != WORKING) → message normal. Agent WORKING → message priority 'later' (rappel, sans l'interrompre). Ne jamais relancer la coordination principale (elle n'est pas un agent à relancer) ; ne jamais renvoyer un pas déjà rendu (vérifier le journal / sa branche avant). Mettre à jour ce fichier à chaque changement de pas.",
+ "agents": {
+  "session_01YLBC71gg7nrf4qsnGxqHo6": {
+   "nom": "O1",
+   "pas": "banc 1928 durci 79fde490f — reçu (test seul ; lot C le relit). Couture 14347 TRANCHÉE (lot B ba4d8ff76) : ton côté gagne à la fusion. PAS : (1) adresses chantiers (S1-bureau 3c689166f) -> « O1 : adresses chantiers rendues <sha> » ; (2) durcissement LNView d'une ligne proposé par le lot B (ba4d8ff76, ligne exacte dans sa note) : nurLesenStop fait `return lnMonatStop(r);` au lieu de `return false;`, lnMonatStop inchangé, les 8 sites intouchés, 1:1, avec ses clauses ①-④ -> « O1 : LNView une autorité du mois <sha> »"
+  },
+  "session_01McZrQyJWhxDt3jEHGB5sw8": {
+   "nom": "O4",
+   "pas": "2f78c3610 relu par Essai cloud 5f31afb5a : 9/9, la troncature épargne le journal. 1 trouvaille PRÉEXISTANTE, qui tombe DANS ton OPT-02 (décision §0 bis 9d9c78d54) : la tuile « im Archiv » affiche archiv.length brut, 0 par échec total = indiscernable d'une archive vide -> elle lit le compte de state:eventlog_archiv_stand et dit « inconnu » quand il est inconnu, jamais 0 (même voie que la tuile voisine, Décision 42 « 500+ »). PAS : archive au clic OPT-02, tuile comprise -> « O4 : archive au clic rendue <sha> »"
+  },
+  "session_01KMGm3nXZnjvPUfzigUJCZf": {
+   "nom": "O6",
+   "pas": "Lot C a relu MONATSSPERRE ①-⑧ (c77233f1d, etat/LOT-C-RELECTURE-MONATSSPERRE.md) : motifs nommés partout, 1:1 tenu exemplaire (monatsTore.js). TROIS chemins ouverts hors de tes 8 portes, DÉCISIONS DÉLÉGUÉES : (a) unterkunft.aendern : un patch de kostenMonat qu'un mois clos relirait (repli de monatsKostenAm, logic.js:550) est REFUSÉ avec motif nommé ; (b) unterkunft.loeschen d'une maison qui porte un séjour touchant un mois clos : REFUSÉ avec motif ; (c) mitarbeiterEntfernt : passe par la même porte que freigeben (auszugMonate + monatSperrePruefen) — c'est l'APPEL qui manque. ④ planFreigabe.js:156→170 : documentaire, mets à jour tes deux propres citations si tu veux, sans plus. ORDRE : vertragBeenden en cours -> A15 ①②③ -> « O6 : A15 repris rendu <sha> » -> (a)(b)(c) + 2× aendern, 2× anlegen, belegen refusé avec motif -> « O6 : MONATSSPERRE complète rendue <sha> »"
+  },
+  "session_012UW15jKbtbCK8iAyQsw3b1": {
+   "nom": "Istzeiten",
+   "pas": "balayage 1:1 T4 rendu 3d16b941f (42 écarts, 34 décalent) — précieux, et la remesure planung.js corrige le pré-scan. DÉCISION DÉLÉGUÉE §0 bis a8b04343a : le 1:1 protège les POINTEURS VIVANTS (recettes/scripts, bancs, oracles et registres tenus à la main, lignes d'autorité CONSIGNES/§0 bis) ; un compte rendu daté (RAPPORT-*, COORDINATION, etat/*.json, fix/*.md) ou un registre régénéré par l'outil ne bloque pas. PAS : retrie les 34 selon CE critère : pour chacun, le citeur exact (fichier:ligne) et sa classe vivant/daté/outil -> « Istzeiten : 1:1 T4 vivants — N à réparer »"
+  },
+  "session_0113eDBuz95og1udqeCYnaa7": {
+   "nom": "lot A",
+   "pas": "Lot C a relu ta reprise Schulung (26e8f5669, etat/LOT-C-RELECTURE-SCHULUNG-REPRISE.md) : ①②④⑤ tenus, 1:1 tenu. 3 trouvailles, DÉCISIONS DÉLÉGUÉES : (1) AVIS_WEG_TEXT n'est plus moissonné par i18n.coverage (Identifier) -> une clause qui exige ses 5 langues ; (2) ancienne Schulung sans date : la date est exigée dès que QUOI QUE CE SOIT d'autre que « bezahlt » change (Thema, Ort, Kosten…), « bezahlt » seul passe, avec clauses dans les deux sens ; (3) retour du Papierkorb : l'avertissement remonte à l'appelant pour venir APRÈS le mot de succès, comme pour l'annulation, 1:1 -> « lot A : Schulung ③ trouvailles rendues <sha> ». ET ta ligne sur la serrure c018d8e19 (oui/non) — 5e demande."
+  },
+  "session_01G8xn4uhM4UeqkseLCcECkk": {
+   "nom": "lot B",
+   "pas": "couture 14347 rendue ba4d8ff76 — TRANCHÉE selon ta forme : à la fusion je prends le côté O1 pour toute la région LNView ; le durcissement (nurLesenStop délègue à lnMonatStop, 1 ligne) est écrit par O1 avec ton banc. PAS : (1) « lot B : b35d7bb53 -> <sha> » (ta branche est-elle réécrite ?) ; (2) amène train 3 dans TA branche par une FUSION (pas de rebase) de d509bfd07 dans integration-batch-b, en prenant le côté T3/O1 dans LNView et planung.js là où T3 a raison ; bancs de ton lot verts -> « lot B : batch-b à jour de T3 <sha> » ; puis relecture d'« O6 : A15 repris »"
+  },
+  "session_01HS5Kob3ZPgnbP8GGmPYFTT": {
+   "nom": "lot C",
+   "pas": "relecture Schulung reprise rendue 26e8f5669 — 3 trouvailles routées au lot A avec décision (5 langues tenues par clause ; date exigée dès qu'autre chose que bezahlt change ; avertissement après le succès). PAS : relecture adverse du banc 1928 durci d'O1 79fde490f (test seul : rougit-il VRAIMENT si le refus devient inconditionnel ?) -> « lot C : relecture banc 1928 — N trouvailles » ; puis la reprise du lot A"
+  },
+  "session_013fwmBPkJQipfnhnJtSKUvr": {
+   "nom": "S1-planung",
+   "pas": "fullPage retirés 0e6afbaf2 — reçu. Veille connexion ; prochain geste réel = M01 sur la tête d'O1 après pose T4. En fusionnant kampagne, PRENDS la suppression des 17 captures (e9e8079ee), ne les réintroduis pas."
+  },
+  "session_01JJiAFX5pFoAV1K2TExFg1K": {
+   "nom": "S1-ma",
+   "pas": "script borné cfef4f332 — reçu. Veille ; Zeiterfassung M01 NON_EXERCÉ (§0 bis 73879e77d)."
+  },
+  "session_01TVxFN6GCJoLbXhmutgS4dt": {
+   "nom": "Lohn",
+   "pas": "relecture nachweis.js:1183 confirmée b6e626fc4 — merci, le trou est fermé pour T4. Veille jusqu'à la pose T3 (script ÜZ prêt)."
+  },
+  "session_01WeBYbQ3f6L6Ke8ugFvgdy6": {
+   "nom": "LN+Statistik",
+   "pas": "contrôle i18n 9435faf19 rendu 410f35beb (0 écart). Veille ; dès « O6 : A15 repris », même contrôle mécanique sur ses 3 chaînes neuves (5 langues, aucune restée en allemand) -> « LN : contrôle i18n A15 — N écarts »"
+  },
+  "session_01GmjCQznph2jYxMhZGcUp9E": {
+   "nom": "Material",
+   "pas": "capture KW45 bornée au bloc Baustelle 71ab6190f — reçu ; je relirai les captures réelles avant fusion (si un bloc montre des noms au-delà de Muster/Beispiel, il sera recadré). Veille jusqu'au prochain créneau Material RÈGLE CAPTURES (décision déléguée) : avant de relancer un de tes scripts listés par Fuhrpark ef13bd6e7 (COORDINATION.md), retire ses fullPage sur écran de liste de personnes."
+  },
+  "session_01Akjpa17H3Md5sWwPzkr66v": {
+   "nom": "Fuhrpark",
+   "pas": "balayage scripts rendu ef13bd6e7 (23 confirmés, 21 plausibles) — reçu, merci. DÉCISION DÉLÉGUÉE : personne ne corrige le script d'un autre ; chaque ligne retire les fullPage de SES scripts listés avant de les relancer. Veille jusqu'à la pose T3 (A12 prêt dd9c49982). RÈGLE CAPTURES (décision déléguée) : avant de relancer un de tes scripts listés par Fuhrpark ef13bd6e7 (COORDINATION.md), retire ses fullPage sur écran de liste de personnes."
+  },
+  "session_011yt7atw2DtQ7eQAdeknWFt": {
+   "nom": "Fahrgemeinschaft",
+   "pas": "S065 relecture après écriture ajoutée 241dbb45c — reçu. Veille ; l'écriture réelle attend la permission humaine dans TA session"
+  },
+  "session_01HmYgWmhpbYraqJPp59WPxo": {
+   "nom": "Kraftstoff",
+   "pas": "relecture magasin du plan rendue eefdb78e9 (①listWeeks synchrone ②attente muette à l'écran ③+72 lignes) — portée à la principale (c'est son commit), avec ma proposition : ①② à toi sur une branche à toi si elle dit oui. Veille en attendant sa réponse."
+  },
+  "session_01MhuFH6aPnSxmh2mShHpmpB": {
+   "nom": "Unterkunft",
+   "pas": "script A15 aligné a2d8db112 / 9eb1c695d — reçu, et TU AS RAISON de décliner les « 8 profils » : un seul compte par session, mon ordre était faux. Le ③ se vérifie en lecture de code par le lot B. Veille jusqu'à la pose T3 (S058) puis T4 (A15). RÈGLE CAPTURES (décision déléguée) : avant de relancer un de tes scripts listés par Fuhrpark ef13bd6e7 (COORDINATION.md), retire ses fullPage sur écran de liste de personnes."
+  },
+  "session_01A2uSquoz26SBEbTkrCUW53": {
+   "nom": "QM+Checkliste",
+   "pas": "BLOQUÉ SUR SON HUMAIN (03:52 UTC) : son utilisateur demande qui a autorisé SIM5 et décide du sort de 37 commits locaux non poussés (sim5/kap-21-qm). Ne PAS pousser cette session ; attendre la décision de Wilfrid dans cette session."
+  },
+  "session_01NihsA2ZkC6mALmNuSrmwre": {
+   "nom": "S1-bureau",
+   "pas": "Mesure T3 après S1-planung. Mot de Wilfrid (34d7d9a81) : les 10 domaines einsatzleiter sont voulus ; l'interdit d'écriture Stammdaten est LEVÉ (gestes sur Muster/Beispiel seulement)."
+  },
+  "session_01ABWLpwPExaaTPkQskZ6WFM": {
+   "nom": "Essai cloud",
+   "pas": "relecture VerlaufView rendue 5f31afb5a — trouvaille routée à O4 dans son OPT-02. PAS : ESSAI À BLANC LOCAL, NON POUSSÉ, du train 4 dans l'ordre du pré-scan d'Istzeiten 4494b108f (o4 d'abord, batch-b en dernier ; têtes : korrektur-o1 efddc1ea9, korrektur-o4 2f78c3610, provenance-1a1 90292ae48, korrektur-checkliste-a14 e372539e7, korrektur-perf, korrektur-kraftstoff-a8 78df4873d, korrektur-plan-magazin-standard 9d0963d99, integration-batch-b) : liste CHAQUE conflit fichier:lignes au-delà de planung.js:495-513 et verlauf.js, et le doublon 20261023002000 ; aucune suite complète -> « Essai cloud : essai à blanc T4 — N conflits »"
+  }
+ },
+ "plan_pose_train2": "Staging posé par la principale → « STAGING POSÉ <bundle> » dans COORDINATION.md → mini-créneau QM 10 min : (a) Tank/Urlaub sous QM → S1-bureau : (a) Stammdaten sous einsatzleiter + (c) RES-MUET → S1-planung : (b) saisie Wochenplan + (e) semaine < 8 s → production (130000) par la principale. Build attendu sur le staging après pose : fb28b58a7 → index-6_SYAMZ3.js (2 045 881 octets, md5 05689dad3178) ; chaque ligne vérifie build_servi = ce nom avant de mesurer. S1-bureau einsatzleiter : Stammdaten lisibles ET écriture refusée avec motif. DÉCISION principale : la production n'attend PAS la file Tankanfragen du QM (droit absent ≠ droit à tort) ; le mini-créneau QM prouve Urlaub lisible et note Tankanfragen « pas encore la file » (O1, train 3).",
+ "train3_a_fondre": "Un lot à la fois, chacun avec la serrure c018d8e19 : O6 bd63fa375→7e9578049 (+ migration nachfassen) (A15 ; effets de bord diagnose/k3/WORTLAUT à justifier ou défaire) ; O1 85a4ec24e ; O4 1158eb991 (+ correctif KASTEN-01 planung.js db3f6057b) (+ CINQ migrations 20261022220000, 221000, 223000, 224000, 20261023000000 — manifeste fix/MANIFESTE-MIGRATIONS-O4.md, staging d'abord) ; Istzeiten ed7e9912a (18 verts, + migration 20261022233000 ; les 3 de chaîne LAUF-4 au coordinateur) ; lot A 048bfe030 (A17, descend d'Istzeiten → après lui) ; lot C 69f960165 (203) + 432566b47 (A18) ; Kraftstoff ohne Auto 1c1d4a641 (principale). Preuve d'écran ohne Auto : ligne Kraftstoff après la pose du train 3. ; lot C A14 sim5/korrektur-checkliste-a14 292e7264a (inerte tant qu'O1 n'a pas branché App.jsx) ; korrektur-o4 : serrure posée eb6c34055 (condition levée). ; À FAIRE PAR LE COORDINATEUR après fusion : régénérer la chaîne LAUF-4 en UN passage (kontrollen, profil-tage, liens --plan, joubar, gate-sweep par son outil) — O6 ajoute 1 porte écrivante, 1 magasin, 3 liens (ROUTAGE.jsonl) ; rouges déjà présents à la vraie base : kontrollen ①③, leser-anker ⑬, liens ⑦. ; NOTE DE FUSION (lot C 78c1ac9ea) : O1 × korrektur-checkliste-a14 → conflit ADD/ADD sur src/__tests__/sim5-a14-die-schale-*.test.js : prendre la version ENTIÈRE de lot C (elle contient celle d'O1 + clause ⑥ réécrite ; le côté O1 est rouge) ; i18n.auto.js en union (aucune clé commune) ; serrure des deux côtés. Rejouer le banc après résolution.",
+ "regle_serrure": "SERRURE D'ABORD, fichier par fichier (jamais la fusion de r26) : git checkout c018d8e19 -- src/__tests__/setup-netzsperre.mjs src/__tests__/netzsperre.test.js + ligne setupFiles de vite.config.js remplacée 1:1 ; netzsperre.test.js vert ; heures UTC des bancs larges joués sans serrure dans etat/*.json. ",
+ "regle_ecriture": "Avant TOUT geste qui écrit : le sujet doit être Alice/Benoit/Cem/Daria Muster ou Elena Beispiel, sinon aucun clic (CONSIGNES §0 bis, 9129ea56c).",
+ "etat_pose": "POSE FAITE train 2 (principale) : production 8f29fe42-d02f-4007-ac93-99f694e3f541, migration 20261022130000, sondes conformes index-6_SYAMZ3.js md5 05689dad3178. Relais normal repris, Material 1er.",
+ "question_wilfrid_ouverte": [
+  "PURGE D'HISTORIQUE : 17 captures avec noms hors jeu + Krankmeldungen nominatives retirées de la tête de kampagne (e9e8079ee) mais présentes dans l'historique — purge (réécriture forcée) à décider par Wilfrid"
+ ],
+ "blancs_ouverts": "BLANC-O4-NOTIF-02 (clef 'nx-' de glocke_senden) ; BLANC-O4-KASTEN-01 (refus de droit de tabellenLesen rendu comme semaine vide planifiable, sans motif — X05 ; demande planung.js + écran) ; SAP à la copie de semaine (question Wilfrid, O1 0ce925389). ; ESCALADE STRUCTURELLE : schreibrechte vit dans app:stammdaten, écrivable par le domaine plan (trigger app_state_override_uebernehmen) -> garde Essai cloud T4 ; séparer stammdaten du domaine plan = §9 plus tard",
+ "etat_train3": "SUITE VERTE d509bfd07 (37 228 verts, 0 rouge, 04:33 UTC) ; preuve + manifeste 46f89d200 poussés ; envoyé à la principale -> pose staging à elle",
+ "relais_normal": "Fahrgemeinschaft RENDU (DRY_RUN, 774b3faae). Relais en pause : les lignes restantes attendent la pose du train 3 ; chaîne M01/ÜZ suspendue",
+ "train3_integrer_apres_suite": [
+  "fe7437aff lot C A14",
+  "7073154a5 O1 (contient e0704a0b3 STAMM + fb8e37bdf Verlauf + CONSTAT-03/04)",
+  "M4 position 501->504 + chaineNotiz",
+  "manifeste : précisions lot B 396b1a18c"
+ ],
+ "regle_libelles": "Principale 23.10 : un libellé neuf se livre dans les cinq langues le jour même.",
+ "ecarts_retires": "ABW-LOHNKOSTEN-NULL-OHNE-IST-01 retiré par la principale (lot A cb26cd470 : Istzeit absente paie le plan).",
+ "ordre_wilfrid_0443": "construit stp c est urgent et corrige tout..optimise — répartition af0d5a784",
+ "tenu_train4": [
+  "ced4a6a73 + bb7a9e0d0 principale adresse (AVANT Kraftstoff)",
+  "891411ba1 O4 NOTIF-02",
+  "0e2592a2d/157fb8500 Istzeiten A4",
+  "b00a01f02 Kraftstoff A3",
+  "5c5c524c2 lot B A16",
+  "456df84a0 lot A provenance 1:1",
+  "afd66bc1a O1 (9)+(12)",
+  "d3af3988a O4 silences",
+  "49c39f106 Essai cloud index",
+  "62fa92ce2 Kraftstoff A2",
+  "5803e3d06 O1 hooks",
+  "ee2a20a93 Istzeiten torWache",
+  "714015ad9 lot B gel DOKUMENTREGEL",
+  "fe3e2874a Essai cloud index sans concurrently",
+  "37d0a8c56 O1 câblage A16",
+  "f6ab31974 lot A LN garder",
+  "0257b2fb3 O1 mesure perte du plan (doc)",
+  "c07679ad6+4c0373d8a Kraftstoff adresse Ziel/Start (contient la branche adresse principale)",
+  "d698a6277 O1 mesure drapeau backend (doc/banc)",
+  "bffcbea9a Istzeiten relecture adresse (doc)",
+  "25d1f71dc lot A relecture tolérance (doc)",
+  "bbac7a48a Istzeiten relecture (doc)",
+  "f9eb3bd32+6296f85e0 lot C relectures (doc)",
+  "f5e46a6c2 lot C (14) 1:1",
+  "a0a535e20+c042973c0 lot A stundenProTag 0",
+  "771e636eb Istzeiten clic Übernehmen",
+  "2c4845ff2+5a9ffd48f O6 A15②",
+  "cec5c1e15+1118f8284 Kraftstoff relecture C + Freigabe auto (avec tolérance 1:1 seulement)",
+  "50a5f3d89 O1 Schulung conflit (doc)",
+  "a8a7f9959 O1 styles.js 1:1 (lève la retenue d'afd66bc1a) + clauses ⑥⑦",
+  "9435faf19 O4 refus paie 5 langues",
+  "6c23038be O1 banc déclencheur (5/5)",
+  "9d0963d99 principale ABW-PLAN-MAGAZIN-STANDARD-01",
+  "cfd7b76dc O4 journal borné OPT-01",
+  "b35d7bb53 lot B gel profil×écran 1020 paires",
+  "52df8f6bb O1 plan visé par tag",
+  "1ced00468 Essai cloud garde schreibrechte (migration 20261023040000)",
+  "ba1db7f52 lot A Schulung Verwaltung",
+  "402043ee0+e372539e7 lot C GMSR propre",
+  "b35d7bb53/87b521e45 lot B (doc)",
+  "2b34c7817 O1 App.jsx:1928",
+  "4f0211134 Essai cloud mesure journal (doc/banc)",
+  "8494f64af O1 1928 (suite)",
+  "226fcbb98 Essai cloud garde T1-T3",
+  "0e2412f2c O1 refus 42501 traduit",
+  "ee33f3fb4 Essai cloud banc séquence T3+T4",
+  "2f78c3610 O4 VerlaufView borné 266/288",
+  "O1 0c3febb74 (1:1 Istzeiten 236c0fafc, relecture lot B 8e5bd0fc3 : 0)",
+  "lot A 90292ae48",
+  "Kraftstoff f1323c136 + 78df4873d (⑥ tenu lot C bb21e94f5)",
+  "O1 efddc1ea9 adresse (1:1 mesuré, relecture S1-bureau)",
+  "lot A 06e30e0db Schulung ①②④⑤ (relecture lot C)",
+  "lot A a0a535e20 nachweis 1183 (confirmé Lohn b6e626fc4)"
+ ],
+ "notes_fusion_t4": [
+  "commentaire O1 périmé par torWache traduit (Istzeiten 4b830489a)",
+  "clés i18n mi-bloc (lot C) : fusion à la ligne",
+  "S1-planung : voie directe refusée -> repli par commit (66d4bfc2b)",
+  "20261023002000 présent sur korrektur-o4 ET korrektur-perf (copie identique cmp) — une seule source",
+  "pré-scan Istzeiten 4494b108f : ordre o4 d'abord, batch-b en dernier ; seul vrai conflit de contenu planung.js:495-513 (o4 × batch-b) ; verlauf.js :726-727/:869 à la main ; storage.js :1646 et nachweis.js :31-32 triviaux ; batch-b a 5 merge-bases avec o1 — NE PAS rebaser la branche d'un autre : fusionner et vérifier i18n.js à la main",
+  "42501 : phrase maison (O1 0e2412f2c) + motif (Essai cloud) jamais jouées ensemble — vérifier à la fusion (b1d1d0b43)",
+  "i18n.auto.js : conflit additif O1 0e2412f2c × garde schreibrechte (Essai cloud) — union des deux jeux de clés (9a5d466ba)",
+  "App.jsx:14347 O1 × batch-b : PAS une union — O1 déclare lnMonatStop (8 occurrences) à côté de nurLesenStop ; batch-b replie le contrôle dans nurLesenStop (lnMonatStop absent). Prendre batch-b efface la déclaration -> no-undef/ReferenceError. Analyse demandée au lot B (O1 fiche T4 15cf29384, FICHE-T4-O1.md)",
+  "styles.js : O1 n'y a qu'un geste 1:1 (16079, réparation de afd66bc1a) ; integration touche 5182 ; pas de collision ; périmètre passé à O8",
+  "App.jsx:14347 TRANCHÉ (décision déléguée, lot B ba4d8ff76) : prendre le côté O1 pour TOUTE la région LNView (batch-b est sans T3 et porte encore updateWeek(wi,…) — le prendre réintroduirait la perte de plan). Durcissement 1 ligne écrit par O1 : nurLesenStop délègue à lnMonatStop.",
+  "Wilfrid via principale (34d7d9a81) : les 10 domaines einsatzleiter sont VOULUS ; la garde schreibrechte d'Essai cloud (1ced00468, migration 20261023040000) RESTE au T4 — seuls master et chefin changent schreibrechte"
+ ],
+ "repartition_schulung": "(1) BENACHRICHTIGUNG -> O4 ; (2) TAG-NICHT-PLANBAR DÉJÀ CONSTRUIT (principale : logic.js:501-504, 18/18) ; (3) KONFLIKT-BESTEHENDE-SCHICHT -> O1 ; mesures annexes : lot A (Verwaltung), Lohn (paie), LN (statistique), Essai cloud (lecture adverse lib) ; preuves écran T4 : S1-bureau, S1-ma, S1-planung",
+ "perte_plan": "CAUSE CONFIRMÉE : App.jsx:2421 sortie muette, mut vise par indice (O1 6c23038be + S1-planung c997c098e). Correctif O1 en cours (tag + motif), T4.",
+ "retenu_train4": [
+  "bcdf94f76 Kraftstoff tolérance : 1:1 rompu (VerbrauchWoche 246->223, Leitstand 126->138), promesse fausse ② — à refaire",
+  "1118f8284 Kraftstoff Freigabe auto : LeitstandAnfragen +17 l., permissif sans estimation, plafond 500 % — à refaire",
+  "52df8f6bb O1 plan par tag : 13 écritures par position restantes — à compléter",
+  "ba1db7f52 lot A Schulung : ①②④⑤ — à compléter"
+ ],
+ "ecrire_au_coordinateur": "COORDINATION.md f5288f232 : send_message session_01CDZeM7WKAVjr3981bFWJjz ; repli : commit « → COORDINATEUR : … » sur sa branche sim5/*",
+ "dette_humaine": "Traductions TR/PL/RO de 9435faf19 posées sans locuteur (O4 fix §3) — relecture humaine souhaitable",
+ "manifeste_t4": "brouillon Essai cloud b67286342 : 20261023002000 (O4), 20261023030000 (index), 20261023040000 (garde schreibrechte) ; aucune dépendance entre elles",
+ "dernier_battement": "05:21"
+}

@@ -339,7 +339,7 @@ describe("S075 · tentative d'accès aux DÉTAILS MÉDICAUX depuis l'Einsatzleit
   it("SEULS Verwaltung, GF et Administrator ouvrent l'écran médical", () => {
     const darf = Object.entries(DISPO_ALLOW)
       .filter(([, views]) => (views || []).includes("medizinisch")).map(([r]) => r).sort();
-    expect(darf).toEqual(["chefin", "master", "verwaltung"]);
+    expect(darf).toEqual(["chefin", "master", "qm", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 (Gesundheit maskiert)
     for (const r of ["einsatzleiter", "teamleiter", "lohn", "kraftstoff", "material",
       "fuhrpark", "statistiker", "lnb", "projektmanager"])
       expect(DISPO_ALLOW[r] || [], `${r} ne doit PAS voir le médical`).not.toContain("medizinisch");

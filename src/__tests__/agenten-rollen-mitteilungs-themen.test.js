@@ -60,7 +60,8 @@ const SIEHT_MSGS = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].include
 
 describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
   it("la ligne mesurée existe encore telle quelle dans App.jsx", () => {
-    expect(APP).toContain("const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);");
+    // W4 · 27.10.2026 : la ligne lit les thèmes VIVANTS (`lesen.thema.<t>`, themenVon) ; le repli « profil inconnu » de la ligne mesurée est gardé tel quel.
+    expect(APP).toContain("const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);");
     expect(APP).toContain("topics.includes(msgTopic(m))");
   });
 
@@ -114,7 +115,8 @@ describe("ROLLEN · le catalogue des sujets, profil par profil", () => {
     expect(themenFuer("rolle_die_es_nicht_gibt")).toEqual(Object.keys(TOPICS));
     // La correction est un NOM ajouté au catalogue, pas un repli resserré :
     // l'écran calcule toujours la même chose, la ligne d'App.jsx est intacte.
-    expect(APP).toContain("const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);");
+    // W4 · 27.10.2026 : la ligne lit les thèmes VIVANTS (`lesen.thema.<t>`, themenVon) ; le repli « profil inconnu » de la ligne mesurée est gardé tel quel.
+    expect(APP).toContain("const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);");
   });
 
   it("⑥ la porte, pas l'affichage — un fil de paie ne traverse plus l'écran des logements", () => {

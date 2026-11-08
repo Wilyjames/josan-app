@@ -45,7 +45,7 @@
 //  Le test ⑦ referme la dernière maille : il relit la SOURCE des trois
 //  écrans et atteste que ce sont bien CES fabriques-là qu'ils appellent.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, setzeSchreibBeobachter } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
@@ -181,7 +181,13 @@ beforeEach(() => {
   _resetDemo && _resetDemo();
   setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
 });
-afterEach(() => { setzeSchreibBeobachter(null); setVerlaufAkteur(null); });
+afterEach(() => { setzeSchreibBeobachter(null); setVerlaufAkteur(null); vi.useRealTimers(); });
+// 04.11.2026 · AUD-D19-G1-004 — la Sentinelle ne réécrit plus un constat de
+// même art, même clé, même JOUR DE BERLIN (42 recharges = 42 doublons). Les
+// deux chargements de ce banc sont « le 07.10 » puis « le lendemain » : leur
+// horloge l'est aussi désormais, sinon le second constat serait absorbé par
+// le premier du même jour réel et ③ ne mesurerait plus rien. Seul `Date`.
+const horlogeAu = (t) => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(t); };
 
 describe("n°453 · un message ne porte que ce que son identifiant porte", () => {
   it("① UNIT — l'étage bouge avec le temps, le JOUR du fait ne bouge pas", () => {
@@ -205,6 +211,7 @@ describe("n°453 · un message ne porte que ce que son identifiant porte", () =>
   });
 
   it("② KETTE Kraftstoff — deuxième chargement, un jour plus tard : AUCUNE écriture, AUCUN constat", async () => {
+    horlogeAu(J1);
     const tag1 = await seiteLaedt();
     await kraftstoffWaechter(J1);
     const b1 = await bilanz(tag1);
@@ -213,6 +220,7 @@ describe("n°453 · un message ne porte que ce que son identifiant porte", () =>
     const ne = await geburt("ks-beleg-mahnung:ks-1:3");
     expect(ne, "la cloche est posée").toBeTruthy();
 
+    horlogeAu(J2);
     const tag2 = await seiteLaedt();
     await kraftstoffWaechter(J2);
     const b2 = await bilanz(tag2);
@@ -223,11 +231,13 @@ describe("n°453 · un message ne porte que ce que son identifiant porte", () =>
   });
 
   it("③ CONTRE-ESSAI — un compte vivant dans le texte, et la même chaîne écrit, se fait constater, et traîne le Verlauf", async () => {
+    horlogeAu(J1);
     const tag1 = await seiteLaedt();
     await kraftstoffWaechter(J1, { defekt: true });
     await bilanz(tag1);
     const ne = await geburt("ks-beleg-mahnung:ks-1:3");
 
+    horlogeAu(J2);
     const tag2 = await seiteLaedt();
     await kraftstoffWaechter(J2, { defekt: true });
     const b2 = await bilanz(tag2);

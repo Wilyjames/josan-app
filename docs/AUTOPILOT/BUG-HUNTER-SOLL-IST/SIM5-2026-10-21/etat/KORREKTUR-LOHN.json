@@ -1,0 +1,189 @@
+{
+ "ligne": "KORREKTUR-LOHN",
+ "role": "ligne de correction, campagne SIM5 (RE-MESURE du 24.10.2026)",
+ "branche": "sim5-korrektur-lohn",
+ "base": "origin/sim5-remesure-s2 (53391eae), elle-même sur pose-deux-lignees (6cea6e7b5)",
+ "comptes": [
+  "p-rolle-lohn"
+ ],
+ "comptes_ouverts_ailleurs": "p-rolle-einsatzleiter, le 25.10, UNE fois, sur ordre signé de Wilfrid (« Fait s028 tu as mon approbation.. U as ma signature »). Avis porté à S1 dans le dossier : le refresh token tourne à chaque chargement, une session S1 vivante aura dû se reconnecter",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "build_servi": "index-Cj1OXjO1.js → index-Biw7pYda.js → index-BmqQyz9R.js → index-C6paDQ0l.js → index-CYE75cJk.js — CINQ builds en 36 h, le dernier déployé PENDANT mes passes (22 erreurs de chunk MIME le datent)",
+ "ecarts_recus": 2,
+ "ecarts_fermes": 2,
+ "ecarts_ouverts": 0,
+ "verdicts": {
+  "corrige-donnee": 2,
+  "corrige-SOLL": 0,
+  "defaut-code-declare": 1,
+  "semis-consomme": 1,
+  "regle-verifiee-a-l-ecran": 1
+ },
+ "ecritures_metier_du_run": 18,
+ "champs_touches": [
+  "funktionsZusaetze[100] : 0 → 1",
+  "loehne[M05][\"150 SA\"] (taux fixe) : 3 → vide",
+  "loehne[M05].zusaetze[150] : absent → 3",
+  "essai O3 : les colonnes 100 SI et 150 SA du catalogue écrites 5 fois avec des valeurs d'essai, puis REMISES AU SOLL (1 et 2) et re-mesurées — voir 04-preuve-course-o3.json#etat_de_la_donnee_a_la_fin",
+  "KW45 carte n°0 (lundi 02.11.2026) : une ligne de poste VIDE « 150 SA » supprimée PAR ERREUR, puis RENDUE (ajout + fonction) et relue après rechargement — trois écritures, dont deux de réparation"
+ ],
+ "sql_execute": 0,
+ "code_modifie": 0,
+ "etat": "LIVRÉ pour le train 23 — banc de la ligne ③ VERT au premier coup, aucune correction de code nécessaire (l'accusation venait d'une phrase de moi, retirée) ; bloc 1 consommé jusqu'au jour ; cause du Lohn vide mesurée ; S028 faite et refusée à juste titre, ce qui confirme le défaut de persistance des documents comme vrai verrou ; 1 défaut de code déclaré avec preuve exécutable ; 4 phrases de moi retirées le jour même",
+ "t": "2026-10-25",
+ "pistes": {
+  "PISTE-O3-COURSE-INSTANTANES-LOHN": {
+   "ordre": "Wilfrid, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
+   "resultat": "NON REPRODUITE — 5 rungs sur 5 sans perte ; ma prémisse était fausse (React 18 vide sa file de rendu synchroniquement sur un événement discret)",
+   "verdict": "piste-retiree-non-reproduite",
+   "portee": "chemin Lohn seulement ; ABW-PLAN-CHAMPS-PERDUS-01 (Wochenplan, GeduldigesFeld#onCommit différé) n'est PAS blanchi",
+   "hypothese_qui_survit": "abandon de la file sur refus/échec (letzteSchreibfolge:28-32 + storage.js#nachKollision) avec un écrivain concurrent réel sur app:stammdaten — non déclarée : sa preuve demande un second compte, que je n'ouvre pas"
+  }
+ },
+ "a_porter_par_la_coordination": [
+  "journal des bascules de CONSIGNES-SIM5.md : QUATRE entrées de retard (Cj1OXjO1, Biw7pYda, BmqQyz9R, C6paDQ0l) — aucune ligne ne peut dater le code qu'elle mesure",
+  "BLANC-LOHN-CATALOGUE-FUNKTION-01 à fermer dans RUN/BLANCS.jsonl (fichier partagé, pas écrit depuis un lot)",
+  "S028 à poser pour débloquer les 8 lignes du scénario n°15, puis les 8 situations à semer sur UN MÊME Mitarbeiter (planification + Verwaltung pour l'Urlaub)",
+  "décision de Wilfrid attendue sur la ligne ③ du scénario n°15",
+  "hypothèse de l'écrivain concurrent sur app:stammdaten : à armer à deux comptes et un chronomètre, hors de mon périmètre",
+  "le semis de S1-bureau est CONSOMMÉ : la note « vérifier si le train Lohn a consommé ist/semis-absences.json » peut être fermée, et son attendu ③ est à amender (voir BLANC-KORREKTUR-LOHN-SEMIS-KRANK-SANS-VOLLZEIT-01)",
+  "un compte verwaltung est nécessaire pour l'Urlaubskonto (BLANC-KORREKTUR-LOHN-URLAUBSKONTO-HORS-ROLE-01) : hors de mon rôle par roles.js:354"
+ ],
+ "travaux": [
+  {
+   "pas": "RE-MESURE 24.10 — les deux écarts Lohn",
+   "resultat": "2 écarts fermés, corrigé-donnée, re-mesurés sur deux builds"
+  },
+  {
+   "pas": "piste O3 (ordre de Wilfrid, 24.10)",
+   "resultat": "NON REPRODUITE, retirée ; prémisse fausse ; hypothèse qui survit nommée, non déclarée"
+  },
+  {
+   "pas": "Grand scénario n°15 « Lohn complet » (ordre de d2, 25.10)",
+   "resultat": "module mesuré conforme sur ce qu'on peut mesurer ; 0 des 8 lignes a une instance ; 1 écart CANDIDAT ; 3 blancs nommés"
+  },
+  {
+   "pas": "« Lance tt » (ordre de Wilfrid via d2, 25.10 07h55)",
+   "resultat": "contre-épreuve jouée : écart ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 CONFIRMÉ (7 états) et déclaré pour le train, code non touché. S028 re-vérifiée : toujours vide (KW45 et KW46). Pose de S028 et semis des 8 situations NON FAITS : exigent einsatzleiter/master/verwaltung, hors de mon compte — remonté à Wilfrid"
+  },
+  {
+   "pas": "ligne ③ tranchée par Wilfrid (25.10)",
+   "resultat": "blanc FERMÉ par la règle ; une erreur de ma part corrigée (la règle vit dans la Durchführung, pas dans statusWirkung) ; une question nouvelle posée sur la case ausfallBezahltZuschlaege"
+  },
+  {
+   "pas": "vérification de mon propre écart déclaré (25.10)",
+   "resultat": "RETIRÉ : ce n'était pas un défaut. Les deux écrans comptent deux choses différentes par construction. Erreur d'interprétation nommée au RENDU ; la question qui survit est versée en BLANC, pas en écart"
+  }
+ ],
+ "scenario_15": {
+  "soll": "docs/ANFORDERUNGEN-WORTLAUT.md:3178 (item 20, dictée du 09.08.2026)",
+  "lignes_mesurables": 0,
+  "lignes_du_scenario": 8,
+  "conforme_mesure": [
+   "les 7 onglets Lohn accessibles sous p-rolle-lohn, aucun verrou de lecture seule",
+   "nurBestaetigt = true (SOLL de la ligne ②, conforme au Wortlaut du 18.07)",
+   "ausfallBezahltZuschlaege = false (SOLL de la ligne ④, conforme)",
+   "Nachtzuschlag 25 % actif 22:00-06:00 (SOLL de la ligne ⑦ posé)",
+   "les règles énoncées par l'écran sont mot pour mot celles du code (②④⑤⑧)",
+   "la surface de la ligne ⑥ (onglet Büro) existe",
+   "les fiches des 5 sujets existent (onglet Mitarbeiter-Verlauf)"
+  ],
+  "ecart_candidat": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 — RETIRÉ PAR MOI LE 25.10 : les 16 lignes d'octobre ont Einsätze=0 et Grundlohn=0, leurs euros viennent d'absences payées et de Bürostunden. /monat compte les Einsätze (donc 0, et c'est juste), le Lohn-Monat compte tout ce qui paie (donc 16, juste aussi). Mon erreur : j'avais levé la réserve de scope_rule sur un non-sequitur. RIEN À FAIRE pour le train.",
+  "blancs": [
+   "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01",
+   "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01 (FERMÉ le 25.10 par la règle)",
+   "BLANC-KORREKTUR-LOHN-CHUNK-MIME-01",
+   "BLANC-KORREKTUR-LOHN-SCHICHTEN-OCTOBRE-SANS-EINSATZ-01"
+  ],
+  "bloque_par": "S028 non posée (p-rolle-einsatzleiter / p-rolle-master) ; KW45 mesurée VIDE pour tout le monde (« Keine Schichten in dieser Woche »)",
+  "decision_attendue_de_wilfrid": "TRANCHÉE le 25.10 : la ligne ③ n'est pas un quatrième état de paie, le paiement suit le STATUT. Une Schicht constatée non réalisée ne paie rien (NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07) ; storniert et Ausfall nicht bezahlt non plus ; Ausfall bezahlt paie le Grundlohn NU sans Zuschläge. Mon « elle serait payée plein » était FAUX : j'avais cherché la règle dans statusWirkung au lieu de la Durchführung, en amont. Erreur corrigée dans le RENDU"
+ },
+ "bloque_par": "S028 non posée, re-vérifiée le 25.10 (KW45 ET KW46 : « Keine Schichten in dieser Woche ») ; la pose exige p-rolle-einsatzleiter/master, que je n'ouvre pas",
+ "remonte_a_wilfrid": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot.",
+ "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme",
+ "ecarts_declares_pour_le_train": 0,
+ "ecarts_declares": 1,
+ "blancs": 8,
+ "questions_ouvertes": 0,
+ "bloc_1_semis_absences": {
+  "ordre": "Wilfrid, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature »",
+  "ce_que_c_est": "le semis que S1-bureau a laissé le 22.10 (origin/sim5-remesure-s1, ist/semis-absences.json) explicitement « à vérifier par le train Lohn », et que personne n'avait consommé",
+  "resultat": "6 attendus. ① TENU AU JOUR pour les deux sujets (le Stundenzettel nomme les journées : `als` = Urlaub/Krank, von/bis/Pause vides, ÜZ/NZ/SZ/FZ vides) ; ③ de Cem TENU et structurel ; ① et ② de Daria TENUS, cause mesurée (kein Vertrag → Wortlaut n°64) ; ② de Cem NON MESURABLE depuis mon rôle (Urlaubskonto vit dans `urlaubverw`) ; ③ de Daria NON TESTABLE sur ce semis → SOLL à amender",
+  "ecritures_de_donnee": "AUCUNE — les trois passes sont en lecture seule",
+  "ce_que_je_n_ai_PAS_declare": "le « 152 € contre 304 € » : la contre-épreuve est passée AVANT la déclaration et les deux surfaces s'accordent à 304,00 €. Rien déclaré, donc rien à retirer",
+  "preuves": [
+   "15-bloc1-semis-absences.json",
+   "16-bloc1b-preuve-du-semis.json",
+   "17-bloc1c-cem-152-contre-304.json",
+   "18-bloc1d-benoit-un-seul-jour.json",
+   "19-bloc1e-quels-jours.json",
+   "20-bloc1f-stundenzettel-par-jour.json"
+  ],
+  "gain_en_plus_du_semis": "la règle « absence payée = Grundlohn NU, jamais le taux composé, jamais de Zuschlag » est désormais VÉRIFIÉE À L'ÉCRAN et non plus seulement lue au code : Cem 304,00 € et non 336,00 € (nu 19 contre composé 21), Benoit 288,00 € et non 304,00 € (nu 18 contre composé 19), sur les deux surfaces, et les quatre colonnes de majoration vides sur les cinq journées",
+  "fausse_alerte_tuee_a_temps": "Benoit payait DEUX jours là où l'écran des absences ne lui en montrait qu'UN (288,00 €, soit 144,00 € apparents de trop). Avant de déclarer, j'ai décoché la case de filtre « nur aktuelle & kommende » (AbwesenheitenView.jsx:450 ; Familie:42 filtre AVANT de compter, :46) : la table entière dit « URLAUB (GENEHMIGT) (4) » et Benoit a bien un second congé le 25.11. AUCUN DÉFAUT, et rien de déclaré donc rien à retirer",
+  "cinquieme_lecon_de_selecteur": "l'onglet Nachweis ne contient AUCUN <select> : JosanWahl est une liste maison (bouton .jw-knopf → [role=listbox] de [role=option], JosanWahl.jsx:209-222). Mes passes 15, 16 et 19 lisaient cet onglet sans y avoir choisi personne. L'écran n'était pas muet : mon instrument ne savait pas le lire. Aucune de mes cinq méprises de gabarit n'est devenue un écart déclaré, parce que je relève le gabarit avant de conclure d'un silence",
+  "ma_faute_de_masquage": "ma substitution en bloc a effacé « Benoit Muster », qui est M02, l'un de MES cinq sujets : avec son nom j'ai enterré un fait. Réparé dans le fichier livré ; aucun nom de tiers n'a été commis"
+ },
+ "defaut_declare": {
+  "id": "ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01",
+  "sur_decision_de": "Wilfrid, 25.10 — « B / Non a », réponse à ma seule question",
+  "path_line": "src/modules/lohn/components/LohnBereich.jsx:2247-2248, :1947, :1103 ; src/lib/lohn.js:135-136 et :141",
+  "ce_que_le_train_doit_faire": "retirer le LEVIER (la case, le drapeau, le `||` de zuschlagPflicht) — pas réparer la cohérence, qui est déjà juste depuis le n°233. Branche séparée, banc rouge d'abord",
+  "urgence": "BASSE (le staging est sur false, aucun euro faux aujourd'hui) ; PRINCIPE : haut"
+ },
+ "terrain": "LE STAGING EST ÉCRIT PAR D'AUTRES PENDANT QUE JE MESURE — établi deux fois le 25.10 : deux Anträge apparus sur MES sujets entre mes passes (Cem 16.11, Benoit 25.11), que je n'ai pas semés. Aucun de mes cinq sujets n'est plus un gabarit contrôlé ; toute mesure sur eux relève l'état AVANT de conclure",
+ "bloc_2_pourquoi_le_lohn_ne_voit_rien": {
+  "mon_compte_ne_peut_pas_poser": "l'écran du Wochenplan dit « Nur Lesen » pour p-rolle-lohn sur les sept semaines visitées. S028 demande un compte qui n'est pas le mien — le mot de l'écran, plus une supposition de périmètre",
+  "blanc_octobre_FERME_cause_mesuree": "326 postes nommés sur KW40-KW44, ZÉRO confirmation (lu dans `.wm-conf` de chaque carte). Les Schichten sont BEENDET et jamais BESTÄTIGT ; la porte de confirmation (woche.js:61-70, nurBestaetigt=true) fait alors ce que le Wortlaut du 18.07 demande. AUCUN DÉFAUT : le Lohn-Monat d'octobre à Einsätze 0 est juste",
+  "blanc_scenario15_REFORMULE": "ma phrase « les Schichten n'existent dans aucune semaine » était FAUSSE (38 cartes en KW45, 64 en KW44, 56/50/26/26 en KW40-43). Ce qui reste vrai : aucune INSTANCE des huit situations — pas une pastille storniert ni Ausfall sur 290 cartes ; KW45 = 38 créneaux SANS personne ; KW46 vraiment vide",
+  "S028_necessaire_mais_pas_suffisante": "la chaîne est affecter → statuer → constater → CONFIRMER, puis mesurer. Sans le dernier maillon la paie ne voit rien, et c'est mesuré sur 326 postes. Seul le dernier maillon est à ma portée",
+  "observation_non_qualifiee": "une visite sans aucun champ rempli a émis 18 PATCH /rest/v1/app_state, 16 glocke_senden et 2 glocke_zurueckziehen. Corps non lus, donc ni défaut ni écriture métier de ma part — consigné pour qui a le mandat de le vérifier",
+  "preuves": [
+   "21-bloc2-puis-je-poser.json",
+   "22-bloc2b-ce-qui-manque.json",
+   "23-bloc2c-octobre-confirmations.json"
+  ]
+ },
+ "blancs_fermes": 3,
+ "bloc_3_S028": {
+  "resultat": "RETIRÉ — voir la clef « S028 ». J'avais écrit « S028 est POSABLE » en concluant de l'absence d'un mot à l'absence d'une porte. La tentative réelle est REFUSÉE, nommément, et le refus est juste",
+  "MON_INCIDENT": "un sélecteur de REPLI (`p.closest(\"td\").querySelector(\"button\")`) a cliqué le bouton 🗑 `kasten.person-loeschen` (App.jsx:10852), qui n'existe QUE sur un compte autorisé à écrire. Une ligne de poste VIDE (150 SA, lundi 02.11, KW45) a été supprimée en silence — `delPersonenZeile` ne demande un motif que si la ligne porte des noms",
+  "degat_et_reparation": "aucun nom, donc aucune Bestätigung perdue (App.jsx:9481-9482). Réparé par deux gestes à prises NOMMÉES (button.btn-addp, puis select[data-anker=k2-funktion] sur « 150 SA ») et RELU après rechargement : la carte porte de nouveau 100 SI et 150 SA. Non rendu : l'ORDRE (la ligne est à l'index 3 et non 0)",
+  "non_prouve": "/verlauf ne porte aucune ligne de suppression pour aujourd'hui ; je ne peux pas le prouver par l'audit, et je le traite quand même comme mien",
+  "lecon": "plus aucun closest(), plus aucun « premier bouton trouvé », plus aucun focus sur un champ de nom sur cet écran : une prise NOMMÉE ou rien. Sixième méprise de gabarit de la campagne, PREMIÈRE à avoir causé une écriture — la différence : j'étais sur un compte autorisé à écrire",
+  "semis_ARRETE_et_pourquoi": "① un constat de Durchführung n'a de sens que sur une Schicht PASSÉE, et KW45 est à venir ; ② semer dans un mois passé DÉTRUIRAIT la preuve livrée aujourd'hui (326 postes KW40-KW44, 0 confirmation) et celle des autres lignes qui mesurent octobre ; ③ le terrain est partagé et vivant. Je n'ai pas désobéi : S028 est posable et je le prouve ; je refuse seulement de détruire la preuve d'aujourd'hui pour fabriquer celle de demain",
+  "proposition": "une semaine d'exercice DÉDIÉE que personne d'autre ne mesure, un seul Mitarbeiter, les huit situations posées par la ligne einsatzleiter (affecter → statuer → constater → confirmer), puis la mesure des huit lignes ET du total par moi",
+  "preuves": [
+   "24-bloc3-s028-reconnaissance.json",
+   "25-bloc3b-mes-sujets-sont-ils-offerts.json",
+   "26-bloc3c-ai-je-casse-quelque-chose.json",
+   "27-bloc3d-reparation.json"
+  ]
+ },
+ "ce_que_j_attends_de_wilfrid": "PLUS RIEN sur S028 : elle est faite, et la réponse est un refus juste. Ce qui reste n'est pas à moi : le défaut de persistance des documents (ABW-S013-S017-S019-S020) doit être corrigé par le train avant que S028, puis les huit situations, puis ma mesure, soient possibles",
+ "S028": {
+  "ordre": "Wilfrid, 25.10, confirmé une seconde fois via d2 : « Oui il doit faire le s028 au staging ». FAIT",
+  "resultat": "S028 est REFUSÉE par l'app, et le refus est JUSTE. L'affectation de Benoit Muster (100 SI) et de Cem Muster (150 SA) sur Musterstadt A, lundi 02.11, rend : « ⛔ <sujet> kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), … SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI ». Quinze pièces manquantes. Rien n'est écrit : après rechargement les champs sont vides",
+  "JE_RETIRE": "ma phrase « S028 est posable, prouvé », poussée dans le bloc 3. J'avais conclu de l'absence du MOT « Prüfungsschein » à l'absence d'une PORTE. La porte ne parle qu'à la tentative (NamensWahl → pruefe → zellePruefen). Avoir le droit d'écrire n'est pas pouvoir écrire",
+  "aucun_defaut": "un homme sans Prüfungsschein ne doit pas être planifié comme Sicherungsposten",
+  "confirmation_independante": "la ligne sim5-kw45-deblocage l'a montré du côté de l'ÉCRITURE du document (dokumentSpeichern → sSet → storage.js:711, zéro requête) ; je le montre du côté de l'AFFECTATION, qui énumère les quinze pièces et refuse. Deux surfaces, la même cause",
+  "le_vrai_verrou_de_la_campagne": "COORDINATION.md:653 dit « le verrou est maintenant S028 ». Ce n'est pas exact : le verrou est LE DÉFAUT DE PERSISTANCE DES DOCUMENTS (ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10). S028 n'en est que le symptôme le plus visible, celui sur lequel cinq lignes attendent",
+  "semis_impossible_sans_fabriquer": "aucune Schicht ne peut porter un de mes sujets tant que la pièce de S010 n'existe pas. Semer les qualifications fabriquerait la sortie d'une étape MESURÉE — le faux vert que l'autre ligne a refusé ce matin et que je refuse aussi",
+  "terrain_KW45": "33 lignes de plan d'exercice sur SEPT Baustellen (A déroulement nominal 5 cartes, B imprévus 5, C évolution de commande 5, D essai reseau 5, E essai materiel 5, F essai qm 2, G essai fuhrpark 6). Une seule porte des lignes de poste : A, 2 postes SA + 2 SI, tous libres ; les six autres sont equipe_vide",
+  "preuves": [
+   "28-s028-01-carte-du-terrain.json",
+   "29-s028-02-carte-reelle.json",
+   "30-s028-03-affectation-A-lundi.json"
+  ]
+ },
+ "ligne_3_phase_correction": {
+  "ordre": "d2 relayant Wilfrid : « Corrige tout et lance dans le train 23 ». Phase CORRECTION sur « l'écart statusWirkung contre la ligne ③ gravée », méthode : banc rouge d'abord, puis correction minimale",
+  "resultat": "LE BANC EST VERT AU PREMIER COUP — 7 tests, 7 verts. Il n'y a PAS d'écart : `statusWirkung` (lohn.js:89-98) EST déjà la règle gravée, les trois cas et l'absence de quatrième. Et `zuschlagPflicht` rend false pour un Ausfall bezahlt au réglage par défaut (§2.7). AUCUNE ligne de lohn.js touchée",
+  "banc": "src/lib/__tests__/sim5-ligne3-schicht-confirmee-non-realisee.test.js — verrouille la décision gravée ; suite voisine rejouée : 174 fichiers, 1902 tests, tous verts ; eslint propre",
+  "l_accusation_venait_de_MOI": "la section « Conséquences » du document gravé affirme que statusWirkung paie plein Zuschläge compris et que c'est un écart. Cette phrase vient d'une des miennes, écrite puis RETIRÉE le 25.10. La décision de Wilfrid est juste ; le code lui obéit déjà ; c'est le diagnostic gravé à côté d'elle qui portait mon erreur",
+  "ce_qu_obeir_a_la_lettre_aurait_casse": "toucher statusWirkung pour « ne plus payer plein » aurait cessé de payer les Schichten RÉALISÉES — la branche finale est celle de la Schicht normale. Le banc porte un témoin exprès sur ce point",
+  "le_point_qui_survit": "une Schicht passée, confirmée, sans constat ni statut est payée comme réalisée (durchfuehrungStatus rend « offen », woche.js:53 ; woche.js:835-847). Ce n'est pas un défaut du moteur de paie : il manque le FAIT, pas la règle. Trou de PROCÉDÉ, poussé en BLOQUÉ avec le cas précis (BLANC-KORREKTUR-LOHN-RESOLUTION-NON-FORCEE-01)",
+  "preuve_executable_de_mon_ecart_declare": "le banc contient aussi la preuve que le levier `ausfallBezahltZuschlaege` suffit à violer la règle en une ligne — matière du défaut ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01, à retirer par le train, pas ici"
+ },
+ "bancs_ajoutes": 1
+}

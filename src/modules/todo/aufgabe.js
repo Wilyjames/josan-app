@@ -77,9 +77,11 @@ import { clean } from "../../lib/format.js";
 // UTC, « entre 00:00 et 02:00 UTC est encore la veille ».
 import { isoDay } from "../../lib/dates.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
+import { istProfil } from "../../lib/roles.js";
 import {
   TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
   darfAufgabeMelden, darfAufgabePruefen,
+  AUFGABE_ENDZUSTAENDE, AUFGABE_WIEDEROEFFNEN_ZIELE, darfAufgabeWiederoeffnen,
 } from "../koordination/logic.js";
 
 const text = (v) => clean(v == null ? "" : String(v));
@@ -120,6 +122,9 @@ export const REF_TABELLEN = Object.freeze({
   stellungnahmen: Object.freeze({ label: "Stellungnahme", ziel: "notation", anker: null, traegtDateien: false }),
   // La file unique de D1. Son écran n'a pas encore d'ancre au registre.
   entscheidungen: Object.freeze({ label: "Entscheidung", ziel: "todosall", anker: null, traegtDateien: false }),
+  // 07.11.2026 · T2-n (v22) : l'Aufgabe attribuée dans Team. `refId` = l'id du
+  // message ; « im Chat zeigen » ouvre l'onglet Team. Pas d'ancre au registre.
+  team_nachrichten: Object.freeze({ label: "Team-Nachricht", ziel: "showroom", anker: null, traegtDateien: false }),
 });
 
 /** Ce que la maison sait de cette table — ou `null`. JAMAIS un objet vide :
@@ -245,10 +250,22 @@ export function poseurIstTraeger(t) {
  *  fonction reste pure et rejouable au banc. */
 export function aufgabeStatusFehler(t, {
   status, rolle = "", wer = "", nachbesserung = "",
-  blockGrund = undefined, nachweis = undefined, todos = null } = {}) {
+  blockGrund = undefined, nachweis = undefined, todos = null, grund = "" } = {}) {
   if (!TODO_STATUS.includes(status)) return "Unbekannter Status";
   if (!t) return "Aufgabe nicht gefunden";
   const r = text(rolle);
+
+  // — 27.10.2026 · R3.3, INHABER-ENTSCHEID : geprüft, storniert, verworfen
+  //   sont des ÉTATS FINAUX. On n'en sort que par le Wiederöffnen : vers un
+  //   état ouvert, avec motif, par GF ou Administrator (sonder.koordination_ueber).
+  if (AUFGABE_ENDZUSTAENDE.includes(t.status) && status !== t.status) {
+    if (!darfAufgabeWiederoeffnen(r))
+      return "Abgeschlossene Aufgabe — wieder öffnen nur durch Geschäftsführung oder Administrator";
+    if (!AUFGABE_WIEDEROEFFNEN_ZIELE.includes(status))
+      return "Eine abgeschlossene Aufgabe wird nur wieder geöffnet";
+    if (!text(grund)) return "Ohne Grund wird keine abgeschlossene Aufgabe wieder geöffnet";
+    return null;
+  }
 
   // — le blocage dit pourquoi —
   if (status === "blockiert") {
@@ -348,19 +365,53 @@ export function erinnerungsFaellige(todos, now = new Date()) {
   });
 }
 
+// ------------------------------------------------------------
+//  T11 · 24.10.2026 — L'ADRESSE SE VALIDE À L'ÉMISSION.
+//
+//  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : trois cloches de
+//  production portent une adresse `dispo:<drole>` qui n'a jamais existé —
+//  `dispo:ln`, alors que le profil réel de la matrice est `lnb`. Cette ligne
+//  était le chemin nommé par la mesure : l'adresse se fabriquait depuis
+//  `t.besitzerRolle`, un champ STOCKÉ, sans jamais le revalider contre
+//  `DISPO_ALLOW` au moment d'émettre. Un profil renommé ou retiré après coup
+//  y restait figé pour toujours, et la cloche partait « livrée à personne » —
+//  le pire cas, parce que tout paraît fonctionner.
+//
+//  CE N'EST PAS DEVINER UN DESTINATAIRE. La maison interdit de corriger une
+//  adresse en inventant qui elle visait (`pruefeEmpfaenger`). Ici on
+//  n'invente rien : le porteur de la tâche est déjà écrit à côté
+//  (`besitzerId`), et c'est LUI qu'on prévient quand son Abteilung n'existe
+//  pas. Le repli est le chemin que la maison emploie déjà pour une tâche
+//  confiée à une personne plutôt qu'à un métier.
+//
+//  ET SI NI L'UN NI L'AUTRE N'EST ADRESSABLE, la tâche ne sonne plus du tout.
+//  Une cloche qui n'atteint personne est pire qu'une cloche absente : elle
+//  gonfle un compteur, se range dans une liste que personne ne vide, et fait
+//  croire que quelqu'un a été prévenu. Le silence, lui, se NOMME —
+//  `console.warn`, comme `pruefeEmpfaenger` à l'autre bout.
+// ------------------------------------------------------------
+export function erinnerungsAdresse(t) {
+  const rolle = text(t && t.besitzerRolle);
+  if (rolle && istProfil(rolle)) return "dispo:" + rolle;
+  const id = text(t && t.besitzerId);
+  if (id) return "konto:" + id;
+  if (rolle) console.warn(`[aufgabe] Rolle „${rolle}" ist kein Profil und die Aufgabe hat keinen Besitzer — keine Erinnerung`, t && t.id);
+  return null;
+}
+
 /** Les rappels à envoyer — un par tâche, adressé au SEUL porteur.
  *  Le contenu ne bouge pas dans la journée : deux ouvertures de l'app
  *  rendent donc un seul rappel (`meldungUnveraendert`). */
 export function aufgabenErinnerungen(todos, now = new Date()) {
   const heute = isoDay(now instanceof Date ? now : new Date(now));
-  return erinnerungsFaellige(todos, now).map((t) => {
+  return erinnerungsFaellige(todos, now).filter((t) => erinnerungsAdresse(t)).map((t) => {
     const frist = massgeblicheFrist(t);
     const fristTag = isoDay(new Date(frist));
     const spaet = fristTag < heute;
     return {
       id: erinnerungsId(t.id),
       art: "dispo",
-      an: t.besitzerRolle ? "dispo:" + t.besitzerRolle : "konto:" + t.besitzerId,
+      an: erinnerungsAdresse(t),
       typ: "aufgabe_erinnerung",
       prioritaet: spaet ? "warn" : "info",
       // Le TEXTE porte le jour : c'est lui qui change quand le jour change,
@@ -427,9 +478,26 @@ export const BEFEHLE = Object.freeze([
   Object.freeze({ id: "pruefen", label: "Prüfen", anker: "aufgabe-panel-pruefen", braucht: null, status: "geprueft" }),
 ]);
 
+// 27.10.2026 · R3.3, Inhaber-Entscheid — la SEULE commande d'une tâche close
+// (geprüft, storniert, verworfen) : la rouvrir, avec motif, réservée à la GF
+// et à l'Administrator (`darfAufgabeWiederoeffnen`). Hors de `BEFEHLE` : ce
+// n'est pas un pas du cycle, c'est la sortie d'un état final.
+export const WIEDEROEFFNEN_BEFEHL = Object.freeze({ id: "wiederoeffnen",
+  label: "Wieder öffnen", anker: "aufgabe-panel-wiederoeffnen", braucht: "grund", status: "offen" });
+
+/** Les commandes que le panneau offre pour CETTE tâche et CE profil : le cycle
+ *  tant qu'elle est ouverte ; close, seulement le Wiederöffnen, et seulement
+ *  pour qui en a le droit. */
+export function befehleFuer(t, rolle) {
+  if (t && AUFGABE_ENDZUSTAENDE.includes(t.status))
+    return darfAufgabeWiederoeffnen(text(rolle)) ? [WIEDEROEFFNEN_BEFEHL] : [];
+  return BEFEHLE;
+}
+
 /** Ce que la commande enverra à la porte, avec ce que l'écran a saisi. */
 export function befehlsNutzlast(befehl, eingabe) {
   const b = befehl || {};
+  if (b.braucht === "grund") return { grund: text(eingabe) };
   if (b.braucht === "blockGrund") return { blockGrund: text(eingabe) };
   if (b.braucht === "nachbesserung") return { nachbesserung: text(eingabe) };
   if (b.braucht === "nachweis") return { nachweis: text(eingabe) };

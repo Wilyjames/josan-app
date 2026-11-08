@@ -134,7 +134,7 @@ export const probe = {
       o.ok(rV.ok, `role Verwaltung actif${rV.ok ? "" : ` — ${rV.grund}`}`);
       if (rV.ok) {
         // Recherche du reglage sur les ecrans plausibles, dans l'ordre.
-        const candidats = [["VERWALTUNG", "Dokumente & Scheine"], ["PERSONAL & KOSTEN", "Dokumente & Scheine"], ["VERWALTUNG", "Stammdaten"], ["VERWALTUNG", "Einstellungen"]];
+        const candidats = [["VERWALTUNG", "Dokumente & Befähigungen"], ["PERSONAL & KOSTEN", "Dokumente & Befähigungen"], ["VERWALTUNG", "Stammdaten"], ["VERWALTUNG", "Einstellungen"]];
         let navOk = null;
         for (const [g, e] of candidats) {
           const n = await naviZu(page, o, g, e);
@@ -245,7 +245,7 @@ export const probe = {
     try {
       const rA = await profilWechseln(page, o, "Administrator");
       o.ok(rA.ok, `Administrator actif (retour)${rA.ok ? "" : ` — ${rA.grund}`}`);
-      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(nav.ok, `Dokumente & Scheine atteint${nav.ok ? "" : ` — ${nav.grund}`}`);
       if (nav.ok) {
         await o.attendre(2200);

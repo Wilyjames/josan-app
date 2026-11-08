@@ -7,7 +7,7 @@
 import { describe, it, expect } from "vitest";
 import {
   schreibRollen, darfSchreiben, schreibRechteFehler, darfFuhrparkSchreiben,
-  SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, unentziehbar } from "../roles.js";
+  SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../roles.js";
 
 describe("sans surcharge : la règle standard s'applique", () => {
   it("chaque domaine garde sa liste d'origine", () => {
@@ -89,7 +89,8 @@ describe("validation à la saisie — l'erreur est dite AVANT d'enregistrer", ()
 
 describe("qui a le droit de changer ces règles", () => {
   it("Administrator, GF et Teamleiter — personne d'autre (Wortlaut)", () => {
-    expect(DARF_RECHTE_AENDERN.sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect([...DARF_RECHTE_AENDERN].sort()).toEqual(["master"]);
     for (const d of ["kraftstoff", "lohn", "material", "lnb", "fuhrpark", "verwaltung", "statistiker"])
       expect(DARF_RECHTE_AENDERN).not.toContain(d);
   });

@@ -4,7 +4,7 @@
 //  DEPUIS le cas) → Antwort erhalten → geklärt → für Lohn freigegeben.
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -33,7 +33,7 @@ import {
 
 // La clé Schicht d'un candidat = son futur libellé de cas : un cas déjà
 // ouvert ne se repropose pas.
-const schichtLabel = (k) => `${k.baustelle || "—"} · ${k.datum}`;
+const schichtLabel = (k) => `${k.baustelle || "—"} · ${k.datum}`;   // la CLÉ garde l'ISO (cas déjà ouverts) ; l'AFFICHAGE dit TT.MM.JJJJ (04.11.2026 · AUD-D16-G5-007)
 
 // 06.09.2026 — LE JETON D'UN STATUT PORTAIT UNE COULEUR QUI N'EXISTE PAS.
 // La feuille connaît `.wchip.red`, `.amber`, `.blue`, `.green`, `.gold` et
@@ -186,7 +186,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
         <p className="hint orange" role="status" data-testid="lohn-klaerung-schreibwache-refus">🔒 {ohneLohnRecht}</p>
       )}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚖</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
           <span className="sec-t">{tt("LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET")}</span></div>
         <div className="sec-b">
           {/* ============================================================
@@ -233,9 +233,9 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length})</div>
               {kandidaten.map((k, i) => (
                 <div key={i} className="rowbtns klr-kandidat">
-                  <span className="fns"><b>{k.name}</b> · {k.datum}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
+                  <span className="fns"><b>{k.name}</b> · {k.datumUnlesbar ? k.datum : berlinDatum(k.datum)}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
                   <span className="grow" />
-                  {darfSchreibenLohn && <button className="btn-mini" onClick={() =>
+                  {darfSchreibenLohn && <button className="btn-mini" data-anker="lohn-klaerung-anlegen" onClick={() =>
                     anlegen({ name: k.name, schicht: schichtLabel(k), grund: k.grund })}>
                     {tt("Fall anlegen")}</button>}
                 </div>))}
@@ -399,7 +399,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                           }}>📨 {tt("Senden")}</button>
                           <button className="linkbtn" onClick={() => setFrageFuer(null)}>{tt("Abbrechen")}</button>
                         </>
-                      : <button className="btn-mini" onClick={() => { setFrageFuer(f.id); setFrageTxt(""); }}>
+                      : <button data-anker="lohn-klaerung-fragen" className="btn-mini" onClick={() => { setFrageFuer(f.id); setFrageTxt(""); }}>
                           📨 {tt("Frage an Einsatzleitung")}</button>)}
                   {/* 04.09.2026 — LE BOUTON QUI NE COÛTAIT AUCUNE PORTE.
                       `geklaert` (klaerung.js) n'a jamais eu de garde de statut :
@@ -421,7 +421,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                           <label className="lbl klr-form">{tt("Entscheidung")}
                             <textarea className="inp ta" rows={3} value={entschTxt}
                               onChange={(e) => setEntschTxt(e.target.value)} /></label>
-                          <button className="btn-mini" onClick={async () => {
+                          <button className="btn-mini" data-anker="lohn-klaerung-geklaert" onClick={async () => {
                             try { await lohnKlaerungRepository.geklaert(f.id, entschTxt, akteur);
                               setEntschFuer(null); setEntschTxt("");
                               toast && toast(tt("geklärt ✓"));
@@ -445,7 +445,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       « zurücknehmen » plus bas) — mais la question, elle, est
                       obligatoire. Sans `eingabe`, `frage()` rend un BOOLÉEN. */}
                   {darfSchreibenLohn && f.status === "geklärt" &&
-                    <button className="btn-mini" onClick={async () => {
+                    <button data-anker="lohn-klaerung-freigeben" className="btn-mini" onClick={async () => {
                       const ja = await frage({
                         titel: tt("Diesen Fall für den Lohn freigeben?"),
                         text: `${f.name} · ${f.grund || "—"}`,
@@ -468,7 +468,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       de retenir le mois, et garde son dossier entier.
                       ============================================================ */}
                   {darfZuruecknehmen && verwerfFuer !== f.id &&
-                    <button className="linkbtn" onClick={() => { setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
+                    <button data-anker="lohn-klaerung-verwerfen" className="linkbtn" onClick={() => { setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
                       ✕ {tt("Fall verwerfen")}</button>}
                   {verwerfFuer === f.id && <>
                     {/* 04.09 — RÈGLE (3) : étiquette VISIBLE (un placeholder

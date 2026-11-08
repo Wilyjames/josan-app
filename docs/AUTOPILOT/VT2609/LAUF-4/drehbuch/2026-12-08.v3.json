@@ -24,7 +24,9 @@
     "funktion": "375 HIB",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -69,34 +71,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "375 HIB"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Emre Kaya"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -128,7 +103,9 @@
     "funktion": "375 HIB",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -173,34 +150,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "375 HIB"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Andrei Popescu"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -232,7 +182,9 @@
     "funktion": "400 ATWS BED",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -277,34 +229,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "400 ATWS BED"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Léa Martin"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -337,7 +262,9 @@
     "von": "06:00",
     "bis": "17:59",
     "datum": "2026-12-08",
-    "fall": "(Schicht justierbar : -1 min nettes, l'heure de fin ci-dessus en tient compte)"
+    "fall": "(Schicht justierbar : -1 min nettes, l'heure de fin ci-dessus en tient compte)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -382,34 +309,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "350 HBÜP"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Sarah Collins"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "17:59"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -441,7 +341,9 @@
     "funktion": "375 HIB",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -486,34 +388,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "375 HIB"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Ioana Dumitru"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -545,7 +420,9 @@
     "funktion": "425 WS HFE",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -590,34 +467,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "425 WS HFE"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Piotr Zieliński"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1796,7 +1646,9 @@
     "von": "08:00",
     "bis": "11:10",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 190 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 190 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1841,34 +1693,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Jonas Weber"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "11:10"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1901,7 +1726,9 @@
     "von": "08:00",
     "bis": "12:12",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 252 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 252 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1946,34 +1773,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Kamil Nowak"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "12:12"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2006,7 +1806,9 @@
     "von": "08:00",
     "bis": "14:30",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 360 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 360 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2051,34 +1853,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "175 SA W"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Mehmet Yıldız"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "14:30"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2111,7 +1886,9 @@
     "von": "08:00",
     "bis": "16:50",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 500 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 500 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Tobias Reim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2156,34 +1933,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Tobias Reim"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "16:50"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -3142,7 +2892,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-08",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3187,34 +2939,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "275 MO LF"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Stefan Huber"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "13:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "19:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -3966,9 +3691,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m03"
+     "konto": "p-vt2609-m03",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -4075,9 +3801,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m04"
+     "konto": "p-vt2609-m04",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -4362,9 +4089,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m05"
+     "konto": "p-vt2609-m05",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -4638,7 +4366,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-decision",
+     "anker": "chefin-nachtrag",
      "ankerArt": "be"
     },
     {
@@ -4676,7 +4404,7 @@
    },
    "rezept": {
     "anker": [
-     "pm-nachtrag-decision",
+     "chefin-nachtrag",
      "lnb-rechnung-abgleich"
     ],
     "schirm": "projekte",
@@ -4721,7 +4449,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-decision",
+     "anker": "chefin-nachtrag",
      "ankerArt": "be"
     },
     {
@@ -4759,7 +4487,7 @@
    },
    "rezept": {
     "anker": [
-     "pm-nachtrag-decision",
+     "chefin-nachtrag",
      "lnb-rechnung-abgleich"
     ],
     "schirm": "projekte",
@@ -5570,7 +5298,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6032,7 +5760,8 @@
     "datum": "2026-12-08",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6078,27 +5807,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "anker": [
-     "buero-erfassung-tag"
-    ],
-    "schirm": "lohnauto",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": "buero-erfassung-tag",
-      "nav": true
-     },
-     {
-      "fuelle": "input[type='time']",
-      "wert": "08:00"
-     },
-     {
-      "klick": ".uk-karte button.btn-prim, .sec button.btn-prim"
-     }
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -6236,7 +5946,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6535,17 +6245,17 @@
    }
   },
   {
-   "id": "2026-12-08|lohn|buero-pruefen|M14#v3",
+   "id": "2026-12-08|gf|buero-pruefen|M14#v3",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T12:40",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-08/lohn/0",
    "prosa": "Bürotag M14 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M14 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M14 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -6591,23 +6301,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "anker": [
-     "buero-erfassung-tag"
-    ],
-    "schirm": "lohnauto",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": "buero-erfassung-tag",
-      "nav": true
-     },
-     {
-      "klick": ".uk-karte button.btn-ghost, .sec button.btn-ghost"
-     }
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-08|lohn|buero-erfassen|M14#v3"
@@ -6827,7 +6522,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft",
-     "anker": "uu-r1",
+     "anker": "unterkunft.uebersicht.kennzahlen",
      "ankerArt": "be"
     }
    ],
@@ -6844,7 +6539,7 @@
     "familie": "rz-uk-vertrag-zahlung-voll",
     "anker": [
      "unterkunft.seg-vertraege",
-     "uu-r1"
+     "unterkunft.uebersicht.kennzahlen"
     ],
     "schirm": "unterkunft",
     "schritte": [
@@ -6911,7 +6606,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft",
-     "anker": "uu-r2",
+     "anker": "unterkunft.uebersicht.kennzahlen",
      "ankerArt": "be"
     }
    ],
@@ -7032,7 +6727,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7196,7 +6891,7 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "erf-r1",
+     "anker": "erfahrung.statistik",
      "ankerArt": "be"
     }
    ],
@@ -7243,7 +6938,7 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "erf-r2",
+     "anker": "erfahrung.statistik-keine-aussage",
      "ankerArt": "be"
     }
    ],
@@ -7290,7 +6985,7 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "erf-r3",
+     "anker": "erfahrung.lehren",
      "ankerArt": "be"
     }
    ],
@@ -7337,7 +7032,7 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "erf-r4",
+     "anker": "erfahrung.karte",
      "ankerArt": "be"
     }
    ],
@@ -7384,7 +7079,7 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "erf-r5",
+     "anker": "erfahrung.unklar",
      "ankerArt": "be"
     }
    ],
@@ -7522,14 +7217,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -7646,19 +7343,20 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "hoch474-abweichungen",
+     "anker": "abweichungen.tor",
      "ankerArt": "be"
     },
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "hoch474-auditmappe",
+     "anker": "auditmappe.tor",
      "ankerArt": "be"
     }
    ],
@@ -7797,14 +7495,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -7912,19 +7612,20 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "hoch474-abweichungen",
+     "anker": "abweichungen.tor",
      "ankerArt": "be"
     },
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "hoch474-auditmappe",
+     "anker": "auditmappe.tor",
      "ankerArt": "be"
     }
    ],
@@ -8057,14 +7758,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -8172,19 +7875,20 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "hoch474-abweichungen",
+     "anker": "abweichungen.tor",
      "ankerArt": "be"
     },
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "hoch474-auditmappe",
+     "anker": "auditmappe.tor",
      "ankerArt": "be"
     }
    ],
@@ -8418,7 +8122,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8807,7 +8511,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8889,7 +8593,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8971,7 +8675,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9053,7 +8757,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9135,7 +8839,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9217,7 +8921,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9893,7 +9597,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],

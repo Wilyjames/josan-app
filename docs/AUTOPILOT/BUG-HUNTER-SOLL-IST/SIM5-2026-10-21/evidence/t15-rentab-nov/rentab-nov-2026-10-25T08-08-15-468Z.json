@@ -1,0 +1,308 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:07:55.702Z",
+ "passages": [
+  {
+   "passage": "Monat",
+   "pfad": "/rentab",
+   "periodes_vues": [
+    "Oktober 2026"
+   ],
+   "musterstadt": [],
+   "tableaux": [
+    {
+     "entetes": [
+      "BAUSTELLE",
+      "ERLÖSE",
+      "KOSTEN",
+      "ERGEBNIS",
+      "MARGE",
+      "PROGNOSE",
+      "STATUS",
+      "POTENZIAL",
+      "ENTSCHEIDUNG"
+     ],
+     "total_lignes": 25,
+     "lignes_musterstadt": [],
+     "premieres": [
+      [
+       "▸ VT2609-B06 Nürnberg",
+       "0,00 €",
+       "5892,37 €",
+       "-5892,37 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "—"
+      ],
+      [
+       "▸ VT2609-B04 Saarbrücken",
+       "0,00 €",
+       "5045,90 €",
+       "-5045,90 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "2 OFFEN"
+      ],
+      [
+       "▸ VT2609-B03 Karlsruhe",
+       "0,00 €",
+       "3596,96 €",
+       "-3596,96 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "—"
+      ],
+      [
+       "▸ VT2609-B02 Mannheim",
+       "0,00 €",
+       "2698,00 €",
+       "-2698,00 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "—"
+      ]
+     ]
+    },
+    {
+     "entetes": [
+      "BAUSTELLE",
+      "KUNDE",
+      "ERLÖS",
+      "LOHN",
+      "KRAFTSTOFF",
+      "MATERIAL",
+      "SONSTIGE",
+      "PAUSCHAL-UMLAGE",
+      "KOSTEN",
+      "GEWINN",
+      "MARGE",
+      ""
+     ],
+     "total_lignes": 25,
+     "lignes_musterstadt": [],
+     "premieres": [
+      [
+       "VT2609-B06 Nürnberg",
+       "DB InfraGO · RB Süd",
+       "0,00 €",
+       "?",
+       "750,00 €",
+       "22,19 €",
+       "4884,08 €",
+       "236,10 €",
+       "5892,37 € *",
+       "▼ -5892,37 €",
+       "—",
+       "Details"
+      ],
+      [
+       "VT2609-B04 Saarbrücken",
+       "Saarbahn GmbH",
+       "0,00 €",
+       "?",
+       "300,00 €",
+       "16,14 €",
+       "4527,58 €",
+       "202,18 €",
+       "5045,90 € *",
+       "▼ -5045,90 €",
+       "—",
+       "Details"
+      ],
+      [
+       "VT2609-B03 Karlsruhe",
+       "AVG Karlsruhe",
+       "0,00 €",
+       "?",
+       "500,00 €",
+       "19,40 €",
+       "2933,44 €",
+       "144,12 €",
+       "3596,96 € *",
+       "▼ -3596,96 €",
+       "—",
+       "Details"
+      ],
+      [
+       "VT2609-B02 Mannheim",
+       "DB InfraGO · RB Südwest",
+       "0,00 €",
+       "?",
+       "300,00 €",
+       "728,33 €",
+       "1561,57 €",
+       "108,10 €",
+       "2698,00 € *",
+       "▼ -2698,00 €",
+       "—",
+       "Details"
+      ]
+     ]
+    }
+   ],
+   "texte": "Rentabilität je Baustelle 99+ 🔎 🌙 Deutsch ▾ 🔑 STATISTIK › Rentabilität je Baustelle ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🚨 WIRTSCHAFTS-ALARME (15) DOPPELT? frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt? DOPPELT? verpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt? DOPPELT? leasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? steuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? psa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? frei/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern ( + kraftstoff_anfrage) — doppelt? DOPPELT? fremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 30"
+  },
+  {
+   "passage": "avance-1",
+   "pfad": "/rentab",
+   "periodes_vues": [
+    "November 2026"
+   ],
+   "musterstadt": [],
+   "tableaux": [
+    {
+     "entetes": [
+      "BAUSTELLE",
+      "ERLÖSE",
+      "KOSTEN",
+      "ERGEBNIS",
+      "MARGE",
+      "PROGNOSE",
+      "STATUS",
+      "POTENZIAL",
+      "ENTSCHEIDUNG"
+     ],
+     "total_lignes": 11,
+     "lignes_musterstadt": [],
+     "premieres": [
+      [
+       "▸ ( FSG ) Mannheim Bf",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "—"
+      ],
+      [
+       "▸ Karlsruhe West",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "—"
+      ],
+      [
+       "▸ Main KORIDOR",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "—"
+      ],
+      [
+       "▸ (FSG) ESTW Kaiseslautern",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "—",
+       "—",
+       "UNVOLLSTÄNDIG",
+       "—",
+       "—"
+      ]
+     ]
+    },
+    {
+     "entetes": [
+      "BAUSTELLE",
+      "KUNDE",
+      "ERLÖS",
+      "LOHN",
+      "KRAFTSTOFF",
+      "MATERIAL",
+      "SONSTIGE",
+      "PAUSCHAL-UMLAGE",
+      "KOSTEN",
+      "GEWINN",
+      "MARGE",
+      ""
+     ],
+     "total_lignes": 11,
+     "lignes_musterstadt": [],
+     "premieres": [
+      [
+       "( FSG ) Mannheim Bf",
+       "FWD",
+       "0,00 €",
+       "?",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 € *",
+       "▲ 0,00 €",
+       "—",
+       "Details"
+      ],
+      [
+       "Karlsruhe West",
+       "Infrago",
+       "0,00 €",
+       "?",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 € *",
+       "▲ 0,00 €",
+       "—",
+       "Details"
+      ],
+      [
+       "Main KORIDOR",
+       "Arge Stölting",
+       "0,00 €",
+       "?",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 € *",
+       "▲ 0,00 €",
+       "—",
+       "Details"
+      ],
+      [
+       "(FSG) ESTW Kaiseslautern",
+       "Projekt",
+       "0,00 €",
+       "?",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 €",
+       "0,00 € *",
+       "▲ 0,00 €",
+       "—",
+       "Details"
+      ]
+     ]
+    }
+   ],
+   "texte": "Rentabilität je Baustelle 99+ 🔎 🌙 Deutsch ▾ 🔑 STATISTIK › Rentabilität je Baustelle ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🚨 WIRTSCHAFTS-ALARME (15) DOPPELT? frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt? DOPPELT? verpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt? DOPPELT? leasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? steuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? psa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? frei/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern ( + kraftstoff_anfrage) — doppelt? DOPPELT? fremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 30"
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "build": "index-C6paDQ0l.js"
+}

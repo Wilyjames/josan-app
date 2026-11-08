@@ -167,6 +167,11 @@ export function relaisVorschlagen(lesart, opt = {}) {
       text: frage,
       fakten: Array.isArray(o.fakten) ? o.fakten : [],
       von: profil || null,
+      //  AUDIT-2 S2 (07.11) : `auftragAusfuehren` estampille `von` du NOM de
+      //  l'acteur à chaque étape ; la réponse partait alors à « dispo:<nom> »,
+      //  que le serveur range chez le Master. Le profil qui attend la réponse
+      //  voyage dans son propre champ, que l'estampille ne touche pas.
+      antwortAn: profil || null,
       vonLabel: profil ? profilWort(profil) : null,
       ziel: { view: "assistent" },
     },
@@ -184,7 +189,7 @@ export function relaisAntworten(meldung, antwort, opt = {}) {
   const m = meldung && typeof meldung === "object" ? meldung : null;
   const text = txt(antwort);
   if (!m || !text) return null;
-  const an = txt(m.von);
+  const an = txt(m.antwortAn) || txt(m.von);   // AUDIT-2 S2 : le profil demandeur d'abord
   if (!an) return null;
   return {
     //  477 : la réponse porte la clé de la question : une seule réponse par

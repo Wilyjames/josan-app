@@ -1,0 +1,39 @@
+{
+  "quand": "2026-10-22T14:59:44.537Z",
+  "compte": "p-sim5-m01",
+  "build_servi": "index-DDW1eYaE.js",
+  "heute": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45689
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "plan": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45360
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "profil": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45388
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "stunden": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45356
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "onglets_lus": 0,
+  "conclusion": "INCONCLUANT : aucun des quatre onglets n'a pu etre lu (navigation en echec partout) -- l'absence de mot vu ne prouve RIEN ici, ce n'est pas une confirmation."
+}

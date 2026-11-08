@@ -1,0 +1,72 @@
+{
+  "fzpostfach_compteurs": [
+    "(12)"
+  ],
+  "fzpostfach": {
+    "lignesSIM5": [
+      "🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A)",
+      "🚗 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B)",
+      "🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C)"
+    ],
+    "enTetePremiereSection": "FAHRZEUGPOSTFACH — JE FAHRZEUG (12)"
+  },
+  "nav_fzadac": {
+    "ok": true,
+    "grund": "écran /fzadac"
+  },
+  "fzadac_compteurs": [],
+  "fzadac": {
+    "lignesSIM5": [
+      "🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A)",
+      "🛟 ADAC · ADAC-SIM5-VA · BIS 2027-10-31",
+      "🚐 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B)",
+      "🛟 ADAC · ADAC-SIM5-VB · BIS 2027-10-31",
+      "🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C)",
+      "🛟 ADAC · ADAC-SIM5-VC · BIS 2027-10-31"
+    ],
+    "enTetePremiereSection": "ADAC-SCHUTZ — ÜBERSICHT (4/12)"
+  },
+  "nav_fzwartung": {
+    "ok": true,
+    "grund": "écran /fzwartung"
+  },
+  "fzwartung_compteurs": [
+    "(2)",
+    "(12)",
+    "(0)"
+  ],
+  "fzwartung": {
+    "lignesSIM5": [
+      "🚐 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B)\tVERFÜGBAR\t31.12.26\t✓ IN ORDNUNG",
+      "🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C)\tVERFÜGBAR\t31.12.26\t✓ IN ORDNUNG",
+      "🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A)\tVERFÜGBAR\t31.12.27\t✓ IN ORDNUNG"
+    ],
+    "enTetePremiereSection": "TÜV FÄLLIG / DEMNÄCHST (2)"
+  },
+  "nav_fzereignis": {
+    "ok": true,
+    "grund": "écran /fzereignis"
+  },
+  "fzereignis_compteurs": [
+    "(13)"
+  ],
+  "fzereignis": {
+    "lignesSIM5": [],
+    "enTetePremiereSection": "EREIGNISSE (13)"
+  },
+  "nav_fzversicherung": {
+    "ok": true,
+    "grund": "écran /fzversicherung"
+  },
+  "fzversicherung_compteurs": [
+    "(3)"
+  ],
+  "fzversicherung": {
+    "lignesSIM5": [
+      "🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A)\tVERS-SIM5-VA\t01.11.26 → 31.10.27\t120,00 €\t0,00 €\tAKTIV\t✎ 🗑",
+      "🚗 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B)\tVERS-SIM5-VB\t01.11.26 → 31.10.27\t180,00 €\t0,00 €\tAKTIV\t✎ 🗑",
+      "🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C)\tVERS-SIM5-VC\t01.11.26 → 31.10.27\t120,00 €\t0,00 €\tAKTIV\t✎ 🗑"
+    ],
+    "enTetePremiereSection": "FAHRZEUGVERSICHERUNG (3)"
+  }
+}

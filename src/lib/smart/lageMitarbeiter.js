@@ -75,6 +75,17 @@ function plusTage(iso, n) {
   return isoDay(d);
 }
 
+/** Début, fin (ISO) et état de confirmation d'une Schicht de `nextShifts`. */
+function schichtZeiten(e) {
+  const m = /^(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/.exec(txt(e.uhrzeit));
+  const von = m ? `${m[1].padStart(2, "0")}:${m[2]}` : null;
+  const bis = m ? `${m[3].padStart(2, "0")}:${m[4]}` : null;
+  const start = e.start instanceof Date && !isNaN(e.start) ? e.start : null;
+  let ende = null;
+  if (start && bis) { ende = new Date(start); ende.setHours(Number(m[3]), Number(m[4]), 0, 0); if (ende <= start) ende.setDate(ende.getDate() + 1); }
+  return { von, bis, start: start ? start.toISOString() : null, ende: ende ? ende.toISOString() : null, unbestaetigt: !!e.unbestaetigt };
+}
+
 /** Le jour ISO d'une Schicht. */
 const schichtTag = (e) => isoDay(dayDate(e.monday, e.tag));
 
@@ -117,15 +128,21 @@ export function lageMitarbeiter({
     //  personne avait des pièces périmées sous les yeux ailleurs dans l'app.
     //  Les pièces ne dépendent pas du plan ; on les compte comme partout.
     if (!planGelesen) return { id: h.id, wort: h.wort, von: heute, bis, stand: LAGE_STAND.NICHT_GELESEN,
-      schichten: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
+      schichten: 0, unbestaetigt: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
     const drin = schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= bis; });
     const kompass = kompassFuer(welt, drin, name);
     const nachweise = nachweiseBis(meine, bis);
     const etwas = drin.length || kompass.punkte.length || nachweise.liste.length;
+    // R34 · B4 (test d'écran 03.11) — « 1 Schicht · 0 offen » pour une
+    // Schicht que personne n'avait confirmée : le compteur « offen » ne lisait
+    // que le Kompass. Une Schicht non confirmée (la porte de `weekEinsaetze`
+    // la marque `unbestaetigt`) est ce que le Mitarbeiter a de plus ouvert.
+    const unbestaetigt = drin.filter((e) => e.unbestaetigt).length;
     return {
       id: h.id, wort: h.wort, von: heute, bis,
       stand: etwas ? LAGE_STAND.OFFEN : LAGE_STAND.LEER,
-      schichten: drin.length,
+      schichten: drin.length, unbestaetigt,
+      offen: kompass.punkte.length + unbestaetigt,
       kompass,
       nachweise,
     };
@@ -156,6 +173,19 @@ export function lageMitarbeiter({
       ? (horizonte.some((h) => h.stand === LAGE_STAND.OFFEN) ? LAGE_STAND.OFFEN : LAGE_STAND.LEER)
       : LAGE_STAND.NICHT_GELESEN,
     heute, horizonte, dimensionen,
+    // r363.8 · DIE STARTSEITE, WARM : die nächste Schicht, die `nextShifts`
+    // oben schon gelesen hat (die erste ab heute), für die Begrüßung. Nichts
+    // Neues gelesen ; ohne Plan `null` (die Seite sagt dann nichts).
+    naechste: (() => {
+      const e = planGelesen ? schichten.find((x) => schichtTag(x) >= heute) : null;
+      return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null, ...schichtZeiten(e) } : null;
+    })(),
+    // 03.11.2026 (design/lage-real) : seine Schichten der nächsten sieben Tage,
+    // knapp — für « Deine Woche » auf dem Empfang. Nicht gelesen ⇒ null.
+    schichten: planGelesen
+      ? schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= plusTage(heute, 6); })
+        .map((e) => ({ tag: schichtTag(e), baustelle: txt(e.baustelle) || null, ...schichtZeiten(e) }))
+      : null,
   };
 }
 

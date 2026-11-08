@@ -30,7 +30,7 @@
 //      ne gagne aucune case.
 // ============================================================
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
-import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
+import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; import { zuschlagSatzLabel } from "./nachweis.js"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
  *  « Lohnkosten-VMA » quand elle est VERSÉE — le nom du gabarit, inchangé ;
@@ -38,7 +38,7 @@ import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./component
  *  ne la compte pas. UNE fonction pour le PDF et pour l'écran : deux
  *  formulations divergeraient au premier correctif. */
 export const vmaLabel = (lk) => (lk && lk.vmaHinweis
-  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA"));
+  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA")); export const mindestLabel = (lk) => tt("Mindestvergütung 8 h (Aufstockung)") + (lk && lk.mindestTage ? ` · ${lk.mindestTage} ${lk.mindestTage === 1 ? tt("Tag") : tt("Tage")}` : "");   // R3.3 : la ligne du plancher, même mot à l écran et au PDF
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -181,12 +181,12 @@ export function nachweisVorlageDaten(n) {
   for (const id of ["up", "krank", "urlaub", "feiertag", "buero"]) {
     const z = zk(id);
     const x = n.lohnkosten.kategorien[id] || { stunden: 0, satz: 0, summe: 0, bezahlt: false };
-    lz.push({ label: z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name,
-      total: x.stunden, menge: x.bezahlt ? x.satz : 0, summe: x.summe, farbe: VORLAGE_FARBEN[id] });
+    lz.push({ label: z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name, imGrundlohn: !!(x.bezahlt && x.summe),   // 28.10.2026 · ÉCRAN G1 : l'euro d'une catégorie PAYÉE est déjà dans Grundlohn (nachweis.js : grundStunden = Einsatz + kategorieBezahlt) — l'imprimer deux fois faisait 1740,36 € de lignes contre 1385,16 € de Gesamt
+      total: x.stunden, menge: x.bezahlt ? x.satz : 0, summe: x.bezahlt && x.summe ? null : x.summe, farbe: VORLAGE_FARBEN[id] });
   }
-  // AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
-  lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
-  lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
+  const azkSatz = n.azk.grundlohn > 0 ? n.azk.grundlohn : null;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber) : la ligne porte le Grundlohn (Menge) et l'ÉVALUATION en euro (`bewertung`, imprimée entre parenthèses) — la Summe reste vide : ce n'est toujours pas une ligne de paie · AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
+  const azkAus = n.azk.auszahlung || null; lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: azkSatz, summe: null, bewertung: azkSatz != null ? n.azk.aufbauEuro : null, farbe: VORLAGE_FARBEN.azk });   // 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag und nur wenn der Lohn-Manager den Abbau bezahlen lässt, trägt „AZK Ab“ die BEZAHLTEN Stunden × Grundlohn als Summe (in Gesamt), sonst bleibt es Bewertung ; „AZK Auf“ bleibt immer Bewertung (die Stunden sind im Einsatzlohn)
+  lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: azkSatz, summe: azkAus && azkAus.abbauStunden ? azkAus.abbauEuro : null, bewertung: azkSatz != null && !(azkAus && azkAus.abbauStunden && !azkAus.abbauUnbezahlt) ? n.azk.abbauEuro : null, farbe: VORLAGE_FARBEN.azk });
   // ============================================================
   //  06.09.2026 — DÉCISION 39 DE WILFRID : UN MOIS À CHEVAL SUR DEUX VERSIONS
   //  D'UNE RÈGLE DE ZUSCHLAG IMPRIME LES DEUX.
@@ -226,16 +226,16 @@ export function nachweisVorlageDaten(n) {
   //  UN MOIS SANS RELAIS NE BOUGE PAS D'UN POUCE : une seule version (ou
   //  aucune heure majorée) rend exactement la ligne d'hier, au même rang.
   // ============================================================
-  for (const k of ["uez", "nz", "sz", "fz"]) {
+  for (const k of ["uez", "nz", "sz", "fz", ...(n.lohnkosten.zuschlaege.sonst ? ["sonst"] : [])]) {   // L-M3 : « SONST » = les règles sans colonne, comptées au total
     const x = n.lohnkosten.zuschlaege[k];
     const kurz = k === "uez" ? "ÜZ" : k.toUpperCase();
     const versionen = x.versionen || [];
     if (versionen.length > 1) {
       for (const v of versionen)
-        lz.push({ label: `${kurz} - ${v.prozent}%`, total: v.stunden, menge: null, summe: v.summe });
+        lz.push({ label: `${kurz} - ${zuschlagSatzLabel(v)}`, total: v.stunden, menge: null, summe: v.summe });
       continue;
     }
-    lz.push({ label: `${kurz} - ${x.prozent}%`, total: x.stunden, menge: null, summe: x.summe });
+    lz.push({ label: `${kurz} - ${zuschlagSatzLabel(x)}`, total: x.stunden, menge: null, summe: x.summe });
   }
   const lohnkosten = {
     spalten: ["Funktion", "Total", "Menge", "Summe"],
@@ -252,7 +252,7 @@ export function nachweisVorlageDaten(n) {
     vmaSatz: n.lohnkosten.vmaSatz || 0,
     vmaAusgezahlt: n.lohnkosten.vmaAusgezahlt || 0,
     vmaLohnart: n.lohnkosten.vmaLohnart || null,
-    gesamt: n.lohnkosten.gesamt,
+    gesamt: n.lohnkosten.gesamt, ...(n.lohnkosten.mindest ? { mindest: n.lohnkosten.mindest, mindestTage: n.lohnkosten.mindestTage || 0, mindestMin: n.lohnkosten.mindestMin || 0 } : {}),   // R3.3 : le plancher de 8 h, compté dans gesamt, a sa ligne (nachweisPdf.js)
   };
 
   // ---------- L'AZK complet (Bloc 12 : Soll/Ist/Überschreitung inclus) ----------

@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 4
   },
   "dauer": {
-    "aufbau_ms": 372,
-    "gesten_ms": 19534,
-    "gesamt_ms": 19906
+    "aufbau_ms": 497,
+    "gesten_ms": 56113,
+    "gesamt_ms": 56610
   },
   "klassen": {
     "MONDE": 18,
@@ -38,21 +38,21 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles exécutés sur les données chargées » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : neu, offen)"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles exécutés sur les données chargées » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)"
     },
     {
       "id": "2026-12-12|master|datensicherung|vollbackup#woche3",
       "tor": "backupHerunterladen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)) ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
+      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
     },
     {
       "id": "2026-12-12|gf|digest|morgen#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 04.01.2027 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09 et M10 non confirmés pour la KW01 2027 »"
+      "zitat": "15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 04.01.2027 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09 et M10 non confirmés pour la KW01 2027 »"
     },
     {
       "id": "2026-12-12|k10-mitarbeiter-refus-heute-dokumentablage-korrigieren#deckung",
@@ -66,14 +66,14 @@
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (477 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : plan_kasten_uebernommen, backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
+      "zitat": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (476 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 »"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 7 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
@@ -115,7 +115,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucun Beleg en attente » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 gemeldet, lecture seule » ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Tankbelege fehlen : 0 » (états vus : neu, offen)"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucun Beleg en attente » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 gemeldet, lecture seule » (états vus : offen) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Tankbelege fehlen : 0 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)"
     },
     {
       "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
@@ -199,7 +199,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 1,00 €, 7,00 €, 750,00 €, 0,00 €, 6,00 €) ; 3 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 1,00 €, 7,00 €, 750,00 €, 0,00 €, 6,00 €) ; 3 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
     },
     {
       "id": "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
@@ -213,14 +213,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 0 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer »"
+      "zitat": "8 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv) ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 8 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv)"
     },
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan ; 9 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrer de la Fahrt du 04.01 » (états vus : fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan"
+      "zitat": "aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan ; 10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrer de la Fahrt du 04.01 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan"
     },
     {
       "id": "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung",
@@ -234,7 +234,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet · KA-VT 2603 »"
+      "zitat": "5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet · KA-VT 2603 » (états vus : offen)"
     },
     {
       "id": "2026-12-12|mitarbeiter|chat|B08-M09#woche3",
@@ -276,7 +276,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (aucun montant sur ces lignes)"
+      "zitat": "15 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-12|fahrgemeinschaft|fg-b08-lesen|B08#stoerung",
@@ -290,7 +290,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : 6.203,37 €, 12.028,30 €, 5.489,80 €, 0,00 €, 27,93 €, 5.824,93 €)"
     },
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW01-2027#woche3",
@@ -318,28 +318,28 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)"
+      "zitat": "relecture en échec : antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt, genehmigt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt, genehmigt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt, genehmigt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))"
     },
     {
       "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fuehrerschein, fahrgemeinschaft, stamm)"
+      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 10 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "86 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 86 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 66 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 11 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
+      "zitat": "97 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 97 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 81 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 24 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "454 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt)"
+      "zitat": "454 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
     }
   ],
   "injouables": {

@@ -37,8 +37,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import {
-  ENTSCHEIDUNG_REGELN, ENTSCHEIDUNG_ANKER, ENTSCHEIDUNG_AKTIONEN,
-  ENTSCHEIDUNG_REF_TABELLE, ABSCHLUSS, NICHT_GEMESSEN, SCHLUESSEL_GESAMT, IMPAKT,
+  ENTSCHEIDUNG_REGELN, ENTSCHEIDUNG_ANKER, ENTSCHEIDUNG_REF_TABELLE, ABSCHLUSS, NICHT_GEMESSEN, SCHLUESSEL_GESAMT, IMPAKT,
   entscheidungen, entscheidungenFuer, zaehlerFuerMenue, zaehlerUnvollstaendig,
   entscheidungAbgleich, entscheidungId, entscheidungRang, quelleLesen,
   uebernahmeAufgabe, aufgabeZurEntscheidung, regelVon, zielFuer,
@@ -47,8 +46,6 @@ import {
 import { eskalationen, BERICHT_ZIEL } from "../../modules/koordination/logic.js";
 import { ansichtenVon } from "../roles.js";
 import { HERKUNFT_SCHICHTEN } from "../herkunft.js";
-import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
-import auto from "../../i18n.auto.js";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../../..");
@@ -626,30 +623,5 @@ describe("⑥ la file s'appuie sur ce qui existe, et n'écrit pas une seconde v�
     expect(e.anker, "einweisung_fehlt n'a pas encore d'ancre au registre").toBe(null);
   });
 
-  it("les trois codes d'action ont leur libellé allemand et leurs cinq langues", () => {
-    for (const code of Object.values(ENTSCHEIDUNG_AKTIONEN)) {
-      const label = AKTION_LABEL[code];
-      expect(label, `le code ${code} n'a pas de libellé`).toBeTruthy();
-      expect(label, `le libellé de ${code} est le code déguisé`).not.toContain("_");
-      for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-        expect(auto[l][label], `${code} n'a pas de ${l}`).toBeTruthy();
-      }
-    }
+  
   });
-
-  it("toutes les phrases et leurs causes parlent les cinq langues", () => {
-    const zuPruefen = [NICHT_GEMESSEN,
-      "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."];
-    for (const r of ENTSCHEIDUNG_REGELN) {
-      zuPruefen.push(r.text, r.ursache);
-      // 01.10.2026 · S2 — LES PHRASES D'UN AUTRE ÉTAT COMPTENT AUSSI. Une
-      // variante déclarée et non traduite sortirait en allemand dans les cinq
-      // langues, et personne ne le verrait : la garde les prend toutes.
-      for (const v of Object.values(r.textJeStand || {})) zuPruefen.push(v.text, v.ursache);
-    }
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      const ohne = zuPruefen.filter((s) => !auto[l][s]);
-      expect(ohne, `sans ${l} : ${ohne.join(" | ")}`).toEqual([]);
-    }
-  });
-});

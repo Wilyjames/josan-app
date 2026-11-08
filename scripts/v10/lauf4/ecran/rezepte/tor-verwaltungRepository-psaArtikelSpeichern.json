@@ -1,0 +1,16 @@
+{
+  "familie": "tor-verwaltungRepository-psaArtikelSpeichern",
+  "schirm": "psakleidung",
+  "braucht": ["name", "groesse", "einheit", "bestand", "mindest"],
+  "toren": ["verwaltungRepository.psaArtikelSpeichern"],
+  "schritte": [
+    { "klick": "section.sec:has(.sec-t:has-text(\"PSA-BESTAND\")) .sec-h button:has-text(\"PSA-Artikel\")" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"PSA-BESTAND\")) .fp-form label:has-text(\"Bezeichnung\") input", "wert": "$eingabe.name" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"PSA-BESTAND\")) .fp-form label:has-text(\"Größe\") input", "wert": "$eingabe.groesse" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"PSA-BESTAND\")) .fp-form label:has-text(\"Einheit\") input", "wert": "$eingabe.einheit" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"PSA-BESTAND\")) .fp-form label:has-text(\"Bestand\"):not(:has-text(\"Mindest\")) input", "wert": "$eingabe.bestand" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"PSA-BESTAND\")) .fp-form label:has-text(\"Mindestbestand\") input", "wert": "$eingabe.mindest" },
+    { "klick": "section.sec:has(.sec-t:has-text(\"PSA-BESTAND\")) .kf-lt-akt button.btn-prim:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b, src/modules/verwaltung/components/VerwaltungBereich.jsx (PsaKleidungTab, :2694). Porte : artSpeichern :2712-2716 → vw.psaArtikelSpeichern({...artForm, clientRequestId}). Section « PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG) » (.sec-t :2789 ; le radar « PSA UNTER MINDESTBESTAND » ne contient pas « PSA-BESTAND », trait d'union) ; bouton « ＋ PSA-Artikel » sans ancre :2791-2792 (rendu si !artForm && !wacheFehler) ; formulaire .fp-form :2798-2808 : Bezeichnung :2799, Größe :2801, Einheit :2803, Bestand :2805 (visé par :not(:has-text(\"Mindest\")) parce que « Mindestbestand » contient « bestand »), Mindestbestand :2807 ; bouton btn-prim « Speichern » :2811 dans .kf-lt-akt. L'ancre déclarée par les gestes, verwaltung-psa-artikel, est celle du RueckwegKnopf du Papierkorb (:2953), pas de la saisie : non utilisée. DOUTE : l'écran CRÉE un article (id frappé par la porte) ; la variante gf|veraltet porte le même id que la passage (correction de taille) et créerait ici un second article — l'édition passe par le ✎ de la ligne (:2833, sans ancre)."
+}

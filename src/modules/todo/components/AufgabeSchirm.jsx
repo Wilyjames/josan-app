@@ -18,6 +18,7 @@
 //  appelants : c'est `gelesen` qui tranche, et c'est le seul champ neuf.
 // ============================================================
 import AufgabePanel from "./AufgabePanel.jsx";
+import ErinnerungenSenden from "./ErinnerungenSenden.jsx";
 import { useKoordination } from "../../koordination/hooks.js";
 
 export default function AufgabeSchirm({
@@ -27,7 +28,9 @@ export default function AufgabeSchirm({
   // `drole` est le PROFIL — la porte en a besoin pour juger le droit ; `akteur`
   // est la PERSONNE, celle qui sera nommée dans l'historique de la tâche.
   const ko = useKoordination({ drole, akteur, schreibRechte });
-  return (
+  return (<>
+    <ErinnerungenSenden todos={ko.gelesen ? ko.todos : null} drole={drole}
+      akteur={akteur} schreibRechte={schreibRechte} toast={toast} />
     <AufgabePanel
       todos={ko.gelesen ? ko.todos : null}
       profil={drole}
@@ -39,5 +42,5 @@ export default function AufgabeSchirm({
       onGoto={onGoto || undefined}
       toast={toast}
     />
-  );
+  </>);
 }

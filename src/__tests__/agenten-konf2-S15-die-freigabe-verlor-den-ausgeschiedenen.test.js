@@ -1,3 +1,5 @@
+import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  S15 — CONFIRMATION KONF2 · « Export unter Beschuss: Loeschung,
 //  Konkurrenz, Sprache » (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/
@@ -85,13 +87,16 @@ const MONAT = "2026-09";
 const ELENA = "Elena Marin";
 const ID_ELENA = "p-kette-s15-elena";
 const PNR_ELENA = "P-KETTE-S15-EL";
+// 28.10.2026 · EXT-06b (Koordinator #23) — le DATEV ne lit plus que `datevPersonalnr` (1–5 chiffres,
+// aucun repli). La promesse de ce banc — la clé ne bascule pas au 2e tirage — se tient sur CE champ.
+const DATEV_ELENA = "1501";
 
 /** La troupe P-KETTE de S15, réduite à ce que les portes de l'argent lisent.
  *  Elena : Vollzeit (c'est le contrat qui fait payer le Krank — n°64), taux
  *  12,50 €/h, Steuerklasse 1. */
 const SD = () => ({
   mitarbeiter: [
-    { id: ID_ELENA, name: ELENA, personalnr: PNR_ELENA,
+    { id: ID_ELENA, name: ELENA, personalnr: PNR_ELENA, datevPersonalnr: DATEV_ELENA,
       steuerklasse: 1, vertrag: "vollzeit_168" },
   ],
   loehne: { [ID_ELENA]: { std: 12.5 } },
@@ -171,7 +176,7 @@ describe("S15 · KONF2 ② 09:12 — la suppression pendant l'export, et le 2e t
     const zweite = csvMonat(monat(sd2), sd2, null, { istFrei: frage(sd2) });
     expect(zweite).toBe(erste);
     // Et il porte bien l'homme, pas seulement une Summe à zéro.
-    expect(zweite).toContain('"Elena Marin";1;10;80.00;1000.00;50.00;300.00;1350.00;');
+    expect(zweite).toContain('"Elena Marin";1;10;80,00;1000,00;50,00;300,00;1350,00;');
     // La mention de la décision 27 ne paraît PAS : personne n'est resté dehors.
     expect(zweite).not.toContain("teilweise");
   });
@@ -189,7 +194,7 @@ describe("S15 · KONF2 ② 09:12 — la suppression pendant l'export, et le 2e t
     for (const z of zweite) {
       // Ligne (2) de 15.fix.json, tenue ici aussi : la clé sous laquelle le
       // Steuerberater range l'homme ne bascule pas sur son nom.
-      expect(z.personalnr).toBe(PNR_ELENA);
+      expect(z.personalnr).toBe(DATEV_ELENA);   // EXT-06b 28.10 : la colonne lit datevPersonalnr
       expect(z.steuerklasse).toBe(1);
     }
     expect(zweite.find((z) => z.lohnart === 1002)).toMatchObject({ bezeichnung: "Krank", stunden: 8, betrag: 100 });
@@ -351,7 +356,7 @@ describe("S15 · KONF2 ⑥ la ligne (3) — « ohne Zuschläge » sur une Ausfal
   const OZ = "Petru Ionescu";
   const ID_OZ = "p-kette-s15-oz";
   const SD_OZ = (vertrag) => ({
-    mitarbeiter: [{ id: ID_OZ, name: OZ, personalnr: "P-KETTE-S15-PI",
+    mitarbeiter: [{ id: ID_OZ, name: OZ, personalnr: "P-KETTE-S15-PI", datevPersonalnr: "1509",   // EXT-06b 28.10
       steuerklasse: 1, vertrag }],
     loehne: { [ID_OZ]: { std: 12.5 } },
   });
@@ -414,7 +419,7 @@ describe("S15 · KONF2 ⑥ la ligne (3) — « ohne Zuschläge » sur une Ausfal
     expect(zweite).toEqual(erste);
     // Une seule Lohnart : le Grundlohn. Aucune 8100 (Nachtzuschlag).
     expect(zweite.map((z) => z.lohnart)).toEqual([1000]);
-    expect(zweite[0]).toMatchObject({ personalnr: "P-KETTE-S15-PI", steuerklasse: 1, betrag: 100 });
+    expect(zweite[0]).toMatchObject({ personalnr: "1509", steuerklasse: 1, betrag: 100 });   // EXT-06b 28.10 : datevPersonalnr
   });
 
   it("le CSV du 2e tirage est identique au 1er, au centime", () => {

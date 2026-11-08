@@ -36,7 +36,7 @@
 //  SESSION (ce que cet onglet a déjà tenté ne se retente pas), et le refus de
 //  doublon de la PORTE (le dernier mot, même entre deux onglets).
 // ============================================================
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import {
@@ -49,6 +49,11 @@ import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+//  30.10.2026 · QCM Q-143 (W1K.2) : die drei Glocken dieses Wächters sind
+//  genau die, die der Befund 08-B2/B9 beim Namen nennt. Geht eine Familie
+//  an den Server, schweigt sie hier — eine Familie hat einen Besitzer.
+import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
 import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js";
@@ -58,6 +63,7 @@ import { REGELN_STANDARD } from "../logic.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
+import { torWache } from "../../../lib/torwache.js";
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
  *  touche qu'à ses propres avis (§11.1 de la maison). */
@@ -89,7 +95,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => fgVorschlagRepository.liste(), enabled: !!aktiv });
   const qD = useQuery({ queryKey: DISTANZ_QK,
     queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
-  const verbrauch = useVerbrauchEinstellungen();
+  const verbrauch = useVerbrauchEinstellungen({ enabled: !!aktiv });   // W1-k : éteint, il ne lit rien
   // Lot G du 455 : les deux avis du concept §16 (besoin ouvert, Leerstand) lisent
   // les contrats et les réglages du module, sous les MÊMES clés que l'écran.
   const qVt = useQuery({ queryKey: ["unterkunft", "vertraege"],
@@ -100,6 +106,11 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   const qc = useQueryClient();
   const getan = useRef(new Set());
   const zuletzt = useRef("");
+  // 26.10.2026 · PERF WP3 : chaque famille de cloches part sur un soll NEUF,
+  // un tour à la fois. Mesuré au repos : `sendeAlle` + `raeumeAuf` repartaient
+  // à chaque nouvelle référence du plan ou d'une requête, à l'identique.
+  const [tore] = useState(() => ({ pruefung: waechterTor(), leerstand: waechterTor(),
+    bedarf: waechterTor(), freigabe: waechterTor() }));
 
   useEffect(() => {
     if (!aktiv) return;
@@ -148,11 +159,15 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
 
+    // R3.4 (28.10.2026, Wächter ohne Vorlauf) : un profil SANS `unterkunft` (teamleiter, lohn …)
+    // ne tente ni inscription ni retrait — la porte refusait, et son refus écrivait une ligne
+    // `zugriff_verweigert` à chaque ouverture. Question SILENCIEUSE (`still`), sans trace.
+    const ohneRecht = !!torWache("unterkunft").still("kandidatHinzufuegen");
     (async () => {
       // ① LES INSCRIPTIONS. La porte refuse un doublon en levant : c'est son
       // droit, et ce refus n'est pas une panne. On le laisse passer en
       // silence, parce que l'autre onglet (ou le tour précédent) a raison.
-      for (const k of lauf.anlegen) {
+      for (const k of (ohneRecht ? [] : lauf.anlegen)) {
         const s = kandidatSchluessel(k);
         if (getan.current.has(s)) continue;
         getan.current.add(s);
@@ -160,7 +175,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         catch { /* déjà inscrit, ou refusé par la porte : elle a le dernier mot */ }
       }
       // ② LES RETRAITS, et seulement les siens (la couche pure l'a déjà filtré).
-      for (const e of lauf.entfernen) {
+      for (const e of (ohneRecht ? [] : lauf.entfernen)) {
         const s = `weg:${e.id}`;
         if (getan.current.has(s)) continue;
         getan.current.add(s);
@@ -183,15 +198,17 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         prioritaet: "info",
         titel: tt("Unterkunft prüfen"),
         text: `${k.mitarbeiterName} · ${k.baustelle}${k.grund ? ` — ${k.grund}` : ""}`,
-        ziel: { tab: "dispo", bereich: "unterkunft" },
+        ziel: { view: "unterkunft" },   // AUD E6 ⑥ (05.11.2026) : une cloche de la Disposition s'ouvre par `view` (App.jsx oeffneZiel) — l'ancien `tab` « dispo » était la forme du Mitarbeiter, le clic n'ouvrait rien ; le Bereich s'ouvre sur « Entscheidung », où sont les candidats (migration 20261105040500 aligne les lignes vivantes)
       }));
-      if (lot.length) await notificationsRepository.sendeAlle(lot);
-      // ET LA SORTIE, dans le même tour (§11.1) : ce que la règle émettrait
-      // MAINTENANT est la seule liste légitime. Un candidat examiné, écarté ou
-      // disparu du plan emporte sa cloche ; sans cela elle affirmerait un fait
-      // qui n'est plus vrai.
-      await notificationsRepository.raeumeAuf({ praefix: UK_PRUEFUNG_PRAEFIX,
-        typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
+      await tore.pruefung.lauf(sollSignatur(lot), async () => {
+        if (lot.length) await notificationsRepository.sendeAlle(lot);
+        // ET LA SORTIE, dans le même tour (§11.1) : ce que la règle émettrait
+        // MAINTENANT est la seule liste légitime. Un candidat examiné, écarté ou
+        // disparu du plan emporte sa cloche ; sans cela elle affirmerait un fait
+        // qui n'est plus vrai.
+        await notificationsRepository.raeumeAuf({ praefix: UK_PRUEFUNG_PRAEFIX,
+          typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
+      });
     })().catch((e) => console.warn("[unterkunft] Prüfung im Hintergrund", e));
   }, [qc, aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
     qU.isSuccess, qU.data, qZ.isSuccess, qZ.data, qK.isSuccess, qK.data,
@@ -215,20 +232,27 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     const regeln = qRg.isSuccess && qRg.data ? qRg.data : REGELN_STANDARD;
     const heute = heuteIso();
     (async () => {
-      if (unterkuenfte && zuordnungen && vertraege) {
+      const uhr = await waechterUhrLesen();
+      if (unterkuenfte && zuordnungen && vertraege
+        && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_LEERSTAND)) {
         const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
           warnAuslastung: regeln.warnAuslastung, tt });
-        if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
-        await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
-          typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
+        await tore.leerstand.lauf(sollSignatur(l.lot, l.sollIds), async () => {
+          if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
+          await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
+            typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
+        });
       }
-      if (unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)) {
+      if (unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)
+        && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_BEDARF)) {
         const b = bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
           regeln, heute, tt });
-        if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
-        await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,
-          typen: [UK_BEDARF_TYP], sollIds: b.sollIds });
+        await tore.bedarf.lauf(sollSignatur(b.lot, b.sollIds), async () => {
+          if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
+          await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,
+            typen: [UK_BEDARF_TYP], sollIds: b.sollIds });
+        });
       }
     })().catch((e) => console.warn("[unterkunft] Bedarf und Leerstand", e));
   }, [aktiv, weeks, mitarbeiter, baustellenAdr, qU.isSuccess, qU.data, qZ.isSuccess, qZ.data,
@@ -257,9 +281,12 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     if (f.ohneKonto.length)
       console.warn("[unterkunft] freigegeben ohne Mitarbeiter-ID — kein Empfänger:", f.ohneKonto);
     (async () => {
-      if (f.lot.length) await notificationsRepository.sendeAlle(f.lot);
-      await notificationsRepository.raeumeAuf({ praefix: UK_FREIGABE_PRAEFIX,
-        typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
+      if (serverFuehrt(await waechterUhrLesen(), WAECHTER_FAMILIEN.UK_FREIGABE)) return;
+      await tore.freigabe.lauf(sollSignatur(f.lot, f.sollIds), async () => {
+        if (f.lot.length) await notificationsRepository.sendeAlle(f.lot);
+        await notificationsRepository.raeumeAuf({ praefix: UK_FREIGABE_PRAEFIX,
+          typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
+      });
     })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
   }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
 

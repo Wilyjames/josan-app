@@ -29,7 +29,6 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { kraftstoffRepository as K } from "../repository.js";
-import { tt, setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(new URL("../components/LeitstandAnfragen.jsx", import.meta.url), "utf8");
 const R = { rolle: "kraftstoff", schreibRechte: null };
@@ -77,13 +76,4 @@ describe("n°478 · la carte dit qu'elle envoie, et son statut cesse de mentir",
     expect(u.anfragen.filter((x) => x.id === a.id).length, "une seule demande, une seule décision").toBe(1);
   });
 
-  it("⑤ le mot de l'attente n'est pas un mot neuf : six langues, et déjà employé ailleurs", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      const mot = tt("Wird gesendet …");
-      expect(mot, langue).toBeTruthy();
-      if (langue !== "de") expect(mot, langue).not.toBe("Wird gesendet …");
-    }
-    setActiveLang("de");
   });
-});

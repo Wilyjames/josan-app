@@ -78,6 +78,18 @@ function handlerUm(aktion) {
   return APP.slice(start, ende > 0 ? ende : i + 1200);
 }
 
+// 04.11.2026 · AUD-D01-G1-009 — LA TRACE EST DEVENUE SERVEUR. Chaque geste
+// était tracé DEUX fois au Verlauf (le navigateur ET admin-accounts), et un
+// appel direct à l'API n'en laissait aucune. Le FAIT de ce banc — aucun acte
+// sur un accès sans sa trace, sur les DEUX écrans, sans le secret, avec
+// l'avant/après — se lit désormais là où la trace est écrite.
+const SRV = readFileSync(new URL("../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
+const zweig = (action) => {
+  const i = SRV.indexOf(`if (action === "${action}")`);
+  expect(i, `le serveur traite « ${action} »`).toBeGreaterThan(-1);
+  return SRV.slice(i, SRV.indexOf("\n    if (action === ", i + 10));
+};
+
 describe("n°169 · KETTE — aucun acte sur un accès sans sa trace", () => {
   const MUTIERT = [
     { aktion: "invite", verb: "zugang_eingeladen" },
@@ -87,34 +99,17 @@ describe("n°169 · KETTE — aucun acte sur un accès sans sa trace", () => {
     { aktion: "resetPassword", verb: "passwort_zurueckgesetzt" },
   ];
 
-  it("③ chaque appel admin qui MUTE un compte pose son entrée au Verlauf", () => {
+  it("③ chaque appel admin qui MUTE un compte pose son entrée au Verlauf (côté serveur)", () => {
     for (const { aktion, verb } of MUTIERT) {
       const h = handlerUm(aktion);
-      expect(h, `« ${aktion} » agit sans laisser de trace`).toMatch(/logEreignis\(\{/);
-      expect(h, `« ${aktion} » ne pose pas le bon verbe`).toContain(verb);
-      expect(h, `« ${aktion} » doit ranger sa trace dans le domaine des accès`)
-        .toMatch(/domaene:"zugaenge"/);
+      expect(h, `« ${aktion} » : la trace client en double est retirée`).not.toMatch(/logEreignis\(\{domaene:"zugaenge"/);
+      expect(zweig(aktion), `« ${aktion} » agit sans laisser de trace`).toMatch(new RegExp(`await spur\\("${aktion}"`));
+      expect(SRV, `« ${aktion} » ne pose pas le bon verbe`).toMatch(new RegExp(`${aktion}: "${verb}`));
     }
+    expect(SRV, "la trace se range dans le domaine des accès").toContain('domaene: "zugaenge"');
   });
 
-  it("④ les DEUX écrans tracent — pas seulement celui qu'on a corrigé au n°127", () => {
-    // C'est la faute exacte du n°127 : un sweep qui s'arrête à une porte.
-    // ------------------------------------------------------------
-    //  07.10.2026 (n°463) — ON COMPTE DES GESTES, PLUS DES LITTÉRAUX.
-    //
-    //  Le cas comparait le nombre d'occurrences de `action:"invite"` au
-    //  nombre de `aktion:"zugang_eingeladen"`. L'égalité tenait tant qu'un
-    //  geste valait exactement un appel. Elle a cessé de tenir le jour où
-    //  l'envoi groupé est arrivé : UNE fonction, UNE trace, mais DEUX formes
-    //  d'appel selon que l'homme est invité pour la première fois ou relancé
-    //  (`alleEinladen`, le ternaire). Le compte disait « 5 appels, 4
-    //  traces » — et c'était juste.
-    //
-    //  Ce qui compte n'a jamais été le nombre : c'est que PAS UN chemin
-    //  n'ouvre un accès en silence. On nomme donc les gestes et on vérifie
-    //  chacun chez lui. Un cinquième chemin écrit demain sans trace ne passe
-    //  pas non plus : le dernier cas de ce bloc le rattrape par balayage.
-    // ------------------------------------------------------------
+  it("④ les DEUX écrans passent par la même porte — et la porte trace", () => {
     const bloc = (name) => {
       const von = APP.indexOf(`const ${name}=async`);
       expect(von, `${name} existe`).toBeGreaterThan(0);
@@ -122,34 +117,30 @@ describe("n°169 · KETTE — aucun acte sur un accès sans sa trace", () => {
     };
     for (const name of ["inviteRole", "inviteMA", "reinviteMA", "alleEinladen"]) {
       const h = bloc(name);
-      expect(h, `« ${name} » ouvre un accès sans laisser de trace`)
-        .toMatch(/aktion:"zugang_eingeladen"/);
-      expect(h, `« ${name} » doit ranger sa trace dans le domaine des accès`)
-        .toMatch(/domaene:"zugaenge"/);
+      expect(h, `« ${name} » passe par admin-accounts`).toMatch(/action:"(?:in|rein)vite"/);
+      expect(h, `« ${name} » : plus de trace client en double`).not.toMatch(/logEreignis\(\{domaene:"zugaenge"/);
     }
-    // Et AUCUN autre chemin : tout appel à la porte d'invitation vit dans
-    // l'une de ces quatre fonctions, démo mise à part (`demoAdmin` ne fait
-    // qu'imiter le serveur, il n'ouvre aucun accès réel).
+    expect(zweig("reinvite")).toMatch(/await spur\("reinvite"/);
+    // La série « Alle einladen » se dit au Verlauf, comme la trace client le disait.
+    expect(bloc("alleEinladen")).toMatch(/sammel:true/);
+    expect(zweig("invite")).toMatch(/body\.sammel === true/);
+    expect(zweig("reinvite")).toMatch(/body\.sammel === true/);
     const rufe = [...APP.matchAll(/action:"(?:in|rein)vite"/g)].length;
     expect(rufe, "cinq appels pour quatre gestes — le groupé en porte deux").toBe(5);
-    const geloescht = [...APP.matchAll(/action:"delete",userId/g)].length;
-    expect([...APP.matchAll(/aktion:"zugang_geloescht"/g)].length,
-      "chaque écran qui supprime doit tracer").toBe(geloescht);
+    expect([...APP.matchAll(/action:"delete",userId/g)].length, "les deux écrans suppriment").toBe(2);
   });
 
   it("⑤ le mot de passe temporaire n'entre JAMAIS au Verlauf", () => {
-    const h = handlerUm("resetPassword");
-    const log = (h.match(/logEreignis\(\{[\s\S]*?\}\)/) || [""])[0];
-    expect(log).toMatch(/passwort_zurueckgesetzt/);
-    expect(log, "on trace le geste, jamais le secret").not.toMatch(/temp|newPassword/);
+    const appels = [...zweig("resetPassword").matchAll(/await spur\("resetPassword"[^\n]*/g)].map((m) => m[0]);
+    expect(appels.length).toBe(2);
+    for (const a of appels) expect(a, "on trace le geste, jamais le secret").not.toMatch(/\btemp\b|\bnewPassword\b/);
   });
 
   it("⑥ un changement de rôles dit l'AVANT et l'APRÈS", () => {
-    const h = handlerUm("setDroles");
-    expect(h).toMatch(/vorher:alt/);
-    expect(h).toMatch(/nachher:rollenSel\.join/);
-    // la valeur d'avant est capturée AVANT l'appel : après, l'état est perdu
-    expect(h.indexOf("const ziel=rollenEdit, alt="), "l'ancien état se capture avant l'appel")
-      .toBeGreaterThan(-1);
+    const z = zweig("setDroles");
+    // la valeur d'avant est lue AVANT l'écriture : après, l'état est perdu
+    expect(z.indexOf("vorZiel"), "l'ancien état se capture avant l'écriture").toBeGreaterThan(-1);
+    expect(z.indexOf("vorZiel")).toBeLessThan(z.indexOf('await spur("setDroles"'));
+    expect(z).toMatch(/vorZiel\.drole, uniq/);
   });
 });

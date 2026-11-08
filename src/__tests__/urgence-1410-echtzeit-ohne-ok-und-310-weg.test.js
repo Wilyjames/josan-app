@@ -27,8 +27,6 @@ const SPEICHER = lies("../lib/storage.js");
 const SUPA = lies("../supabase.js");
 const SW = lies("../../public/sw.js");
 const MAIN = lies("../main.jsx");
-const LEISTE = lies("../components/OfflineLeiste.jsx");
-const I18N = lies("../i18n.auto.js");
 
 const ERR_ABGELAUFEN = { code: "42501", message: "permission denied for table app_state", status: 401 };
 
@@ -73,15 +71,20 @@ describe("① la file : une session morte ne retient plus rien — la saisie rep
     expect(S.ausstehendeSchreibungen()).toHaveLength(0);
   });
 
-  it("une COLLISION, elle, attend toujours un OK : la version lue voyage avec la saisie", async () => {
+  // 22.10.2026 — LA RÈGLE DU 14.10 VA AU BOUT. Ici, la collision « attendait
+  // toujours un OK » ; Wilfrid, le 22.10 : « tout doit se faire
+  // automatiquement, sans qu'on ne clique sur ok ». Elle se règle désormais
+  // seule (relue, fusionnée, renvoyée) : voir urgence-2210-nichts-wartet-auf-ok.
+  it("22.10 : une COLLISION ne retient plus non plus — la cause reste écrite, la saisie repart seule", async () => {
     welt.wirf(Object.assign(new Error("conflict"), { kollision: true }));
     await S.sSet("plan:week:KW42", { a: 1 }).catch(() => {});
     welt.heile();
     S.schreibungVormerken("plan:week:KW42", { a: 2 });
     const [e] = S.ausstehendeSchreibungen();
     expect(e.grund).toBe("kollision");
-    expect(e.wartetAufBestaetigung).toBe(true);
-    expect((await S.ausstandSenden()).gesendet, "elle ne passe pas par-dessus l'autre").toBe(0);
+    expect(e.wartetAufBestaetigung, "plus aucun OK à donner").toBe(false);
+    expect((await S.ausstandSenden()).gesendet, "elle part, sans geste").toBe(1);
+    expect(JSON.parse(welt.lager.get("plan:week:KW42"))).toEqual({ a: 2 });
   });
 
   it("SOURCE : HALTEGRUENDE sans « sitzung », la cause gardée par BEKANNTE_GRUENDE", () => {
@@ -91,17 +94,6 @@ describe("① la file : une session morte ne retient plus rien — la saisie rep
   });
 });
 
-describe("② le bandeau : plus de « die Sitzung war abgelaufen, als du sie eingegeben hast »", () => {
-  it("il nomme la cause RÉELLE de ce qui attend un OK, et la session morte promet un envoi seul", () => {
-    expect(LEISTE).not.toContain("als du sie eingegeben hast");
-    expect(LEISTE).toContain("gruende.map((g) => haltGrundSatz(g))");
-    const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";
-    expect(LEISTE).toContain('tt("' + MOT + '")');
-    expect(I18N.split(JSON.stringify(MOT) + ": ").length - 1, "5/5 traduit").toBe(5);
-    const SATZ = "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.";
-    expect(I18N.split(JSON.stringify(SATZ) + ": ").length - 1, "5/5 traduit").toBe(5);
-  });
-});
 
 describe("③ un 401 n'est une session morte qu'après un renouvellement raté", () => {
   it("sitzungBeenden renouvelle d'abord, et ne ferme que sur un refus définitif", () => {

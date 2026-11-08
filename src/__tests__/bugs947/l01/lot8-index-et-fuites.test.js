@@ -42,7 +42,7 @@ describe("S022-3 — l'ecriture se designe par le TAG, pas par un indice perime"
       APP.indexOf("const updateWeek=useCallback") + 420);
     // 52df8f6bb : la sortie dit sa perte (toast) puis rend `d` — toujours AVANT la copie profonde.
     expect(suite).toContain("if(!weeks[ix]){toast(");
-    expect(suite).toContain("\"err\");return d;}const w=JSON.parse(JSON.stringify(weeks[ix]));");
+    expect(suite).toContain("\"err\");return d;}const w=wocheAendern(weeks[ix],mut);");   // PERF 03.11 : copie structurelle, toujours APRÈS la garde
     // L'ancienne forme jetait : JSON.parse(JSON.stringify(undefined)).
     expect(() => JSON.parse(JSON.stringify(undefined))).toThrow();
   });
@@ -110,18 +110,29 @@ describe("S024-1 — une vieille notification sans weekTag ne vise plus au hasar
   });
 });
 
+// EXT-02 · 28.10.2026 — ASSERTION DEPLACEE, PAS AFFAIBLIE. Le signalement ne
+// vit plus dans l'ecran : `mitfahrtAbsagen` le pose ELLE-MEME, apres avoir
+// ecrit l'annulation (un seul appel par geste — l'ecran en faisait deux, d'ou
+// deux cloches par profil Dispo et un cas qui pouvait manquer seul). L'ordre
+// S024-2 se lit donc dans la porte : annulation ecrite et attendue, PUIS cas.
+// Banc du comportement : fahrgemeinschaft/__tests__/ext02-eine-geste-ein-schreiben.test.js.
 describe("S024-2 — on ne depose plus un signalement pour une annulation qui n'a pas eu lieu", () => {
-  const i = APP.indexOf("typ:\"passagier_offen\"");
-  const bloc = APP.slice(i - 600, i + 400);
+  const REPO = fs.readFileSync(
+    new URL("../../../modules/fahrgemeinschaft/repository.js", import.meta.url), "utf8");
+  const tuer = REPO.slice(REPO.indexOf("async mitfahrtAbsagen("), REPO.indexOf("async stornoKaskade("));
+  const i = APP.indexOf("fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id");
+  const bloc = APP.slice(i - 600, i + 600);
 
   it("l'annulation passe AVANT le signalement", () => {
-    expect(bloc.indexOf("fahrgemeinschaftenRepository.mitfahrtAbsagen("))
-      .toBeLessThan(bloc.indexOf("fgProblemRepository.melden("));
+    expect(tuer.indexOf("await sSet(FAHRGN_KEY")).toBeGreaterThan(0);
+    expect(tuer.indexOf("await sSet(FAHRGN_KEY"))
+      .toBeLessThan(tuer.indexOf("await fgProblemRepository.melden({ fgId: id, typ: \"passagier_offen\""));
   });
 
-  it("les deux sont attendus, dans cet ordre", () => {
+  it("les deux sont attendus, dans cet ordre — et l'ecran n'en refait pas un second", () => {
     expect(bloc).toContain("await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id,{maId:me?.id,name},text,name);");
-    expect(bloc).toContain("await fgProblemRepository.melden({fgId:f.id,typ:\"passagier_offen\",");
+    expect(tuer).toContain("await fgProblemRepository.melden({ fgId: id, typ: \"passagier_offen\"");
+    expect(bloc).not.toContain("fgProblemRepository.melden({fgId:f.id,typ:\"passagier_offen\",");
   });
 });
 

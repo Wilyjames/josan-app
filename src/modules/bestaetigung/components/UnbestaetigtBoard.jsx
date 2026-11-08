@@ -12,7 +12,7 @@
 //      planungs_fall documenté, volet 3).
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -43,7 +43,8 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
-import { useUnbestaetigt } from "../hooks.js";
+import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
+import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
@@ -68,8 +69,12 @@ const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
 // ------------------------------------------------------------
 const OFFENE_RUFE = new Map();
 
-export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast }) {
+export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast, antraege = [] }) {
   const ub = useUnbestaetigt(week, { waState });
+  // 04.11.2026 · AUD-D05-G2-008 — une Schicht couverte par une absence ACCORDÉE
+  // (AU bestätigt, Urlaub freigegeben) n'attend plus de réponse : on ne relance
+  // pas « bitte bestätigen » un homme malade ou en congé (deckung.js).
+  const abwesend = useAbwesenheitsPruefer(antraege, { monday: week && week.monday });
   const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
   const [grund, setGrund] = useState("");
   const [nurUnbest, setNurUnbest] = useState(false); // A16 — « pointer ce qui traîne »
@@ -172,8 +177,20 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     const abgelehnt = new Set(week ? weekEinsaetze(week)
       .filter((e) => ((ub.statusMap && ub.statusMap.get(e.id)) || {}).st === "abgelehnt")
       .map((e) => namensSchluessel(e.name)) : []);
+    // 04.11.2026 · AUD-D05-G2-005 — « verfügbar: » proposait les six PREMIERS
+    // noms des Stammdaten, toujours les mêmes, quelle que soit la Schicht. Le
+    // remplaçant doit pouvoir TENIR la Funktion de la Schicht à remplacer, ne
+    // pas être déjà planifié ce jour-là, ni absent (absence accordée).
+    const ziel = [...(z.abgelehnt || []), ...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])][0] || null;
+    const code = ziel ? String(ziel.funktion || "").trim().split(/\s+/)[0] : "";
+    const amTag = new Set(ziel && week ? weekEinsaetze(week).filter((e) => e.tag === ziel.tag)
+      .map((e) => namensSchluessel(e.name)) : []);
+    const kann = (m) => !code || !Array.isArray(m.funktionen) || !m.funktionen.length
+      || m.funktionen.some((f) => String(f || "").trim().split(/\s+/)[0] === code);
     return ((sd && sd.mitarbeiter) || [])
-      .map((m) => m.name).filter(Boolean)
+      .filter((m) => m && m.name && kann(m) && !amTag.has(namensSchluessel(m.name))
+        && !(ziel && abwesend({ name: m.name, maId: m.id, tag: ziel.tag })))
+      .map((m) => m.name)
       .filter((n) => !gleicherName(n, z.name) && !busyNamen.has(namensSchluessel(n))
         && !abgelehnt.has(namensSchluessel(n)))
       .slice(0, 6);
@@ -237,15 +254,18 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  (`planErinnerung` = en-tête de rappel + corps du plan), dans la langue de
   //  SA fiche, et il NOMME les jours qui attendent encore sa réponse.
   // ------------------------------------------------------------
+  // AUD-D05-G2-008 : les jours qui attendent ENCORE une réponse — sans ceux
+  // qu'une absence accordée couvre (le « pendeln » posé par le conflit AU en fait partie).
+  const nochWartend = (z) => [...z.offen, ...z.pendeln, ...z.geaendert].filter((e) => !abwesend(e));
   const erinnerText = (z) => planErinnerung({
     name: z.name, week, eins: planEins, wi, hinweise, sd,
-    wartend: [...z.offen, ...z.pendeln, ...z.geaendert],
+    wartend: nochWartend(z),
     stufe: z.stufe, sprache: spracheVon(sd, z.name), wochen: (data && data.weeks) || null,
   });
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
   // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
-  const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0);
+  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0 && nochWartend(z).length > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
   const alleErinnern = async () => {
     if (!zuErinnern.length || busy) return;
     // Un envoi groupé : la boîte NOMME qui va recevoir la relance.
@@ -550,7 +570,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
-  return (<div className="ub">
+  return (<div className="ub rf-komm rf-komm-best">
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>
@@ -558,7 +578,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         {/* Un refus ne se relance pas : il se remplace (versionierung.js:80).
             Le compteur de la relance n'est donc pas celui de la liste. */}
         {darf && zuErinnern.length > 0 && <span className="sec-act">
-          <button className="btn-dark" disabled={busy} onClick={alleErinnern}>
+          <button data-anker="einsatzleiter-unbest-erinnern" className="btn-dark" disabled={busy} onClick={alleErinnern}>
             ⏰ <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
       </div>
       {/* `sec-b` : la respiration commune a toutes les sections. Sans lui,
@@ -656,7 +676,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 matériel pose déjà sur un porteur injoignable
                 (MaterialVerfolgung.jsx l.1034) : traduite dans les cinq
                 langues, et le même manque y porte le même nom. */}
-            {z.wartend > 0 && (tel
+            {z.wartend > 0 && (!frei(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt("Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel
               ? <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
                   onClick={() => rueckRepository.erinnern(week.tag, [z.name])
                     .then(ub.refresh)
@@ -667,7 +687,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               : <span className="fns" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
                   ⚠ {tt("kein Telefon")}</span>)}
             {/* S38 : le bouton NE DISPARAÎT PLUS — il refuse, et il dit pourquoi. */}
-            <button className={"btn-ghost sm" + (offenPanel ? " on" : "")}
+            <button data-anker="einsatzleiter-unbest-rueckmeldung-erfassen" className={"btn-ghost sm" + (offenPanel ? " on" : "")}
               disabled={!darf} title={darf ? "" : tt(REFUS_BEST)}
               onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
               💬 {tt("Rückmeldung erfassen")}</button>
@@ -748,7 +768,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>);
           })()}
         </div>);
-      })}</div> : <div className="hint">✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</div>}
+      })}</div> : <div className="hint">{personen.length ? <>✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</> : tt("Keine Schichten in dieser Woche")}</div>}
       </div>
     </section>
 
@@ -760,7 +780,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         arrière. Les éléments gardent `.ub-hist-i <st>` : les sondes d'écran
         de la VT2609 les lisent sous ce nom. ---------- */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✓</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
         <span className="sec-t">{tt("Entschieden").toLocaleUpperCase(activeLocale())} ({entschiedene.length})</span></div>
       <div className="sec-b">
         <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {stand.bestaetigt.length}</span>
@@ -777,10 +797,12 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             onClick={() => setNurUnbest((v) => !v)}>
             {nurUnbest ? tt("Alle zeigen") : tt("Nur unbestätigte zeigen")}</button>
         </div>}
-        {(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
+        {/* 03.11.2026 · Inhaber : « il faut pouvoir scroller » — la liste de
+            chacun est une liste longue : elle défile dans sa hauteur standard. */}
+        {personen.length > 0 && <div className="ub-personen" data-anker="bestaetigung.personen">{(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
           <div key={p.schluessel} className="ub-meta">
             <span className={"bst-pill " + (p.n === p.m ? "gruen" : "rot")}>{p.n}/{p.m}</span>
-            {" "}{p.name}</div>))}
+            {" "}{p.name}</div>))}</div>}
         {entschiedene.length ? <div className="ub-hist feed-scroll">
           {entschiedene.map((r) => {
             const ja = r.antwort === "bestaetigt";
@@ -806,13 +828,14 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 onClick={() => nimmZurueck(r)}>↩ {tt("Rückgängig")}</button></>}
             </div>);
           })}
-        </div> : <div className="hint">{tt("Noch nichts entschieden.")}</div>}
+        </div> : <div className="hint">{/* AUD-D05-G2-004 (04.11.2026) : « Noch nichts entschieden » sous « Bestätigt: 1 · Abgelehnt: 2 » — les réponses ne sont pas des décisions de l'Einsatzleitung : on le dit */}{stand.bestaetigt.length + stand.abgelehnt.length
+          ? tt("Die Einsatzleitung hat noch nichts entschieden — oben stehen die Antworten der Mitarbeiter.") : tt("Noch nichts entschieden.")}</div>}
       </div>
     </section>
 
     {/* ---------- 2) File de validation Einsatzleiter ---------- */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✓</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
         <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({ub.offeneRueck.length})</span></div>
       <div className="sec-b">
       {ub.offeneRueck.length ? <div className="feed-scroll">{ub.offeneRueck.map((r) => {
@@ -840,7 +863,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
 
     {/* ---------- 3) Planungs-Fälle documentés ---------- */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⚠</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
         <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({ub.offeneFaelle.length})</span></div>
       <div className="sec-b">
       {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>

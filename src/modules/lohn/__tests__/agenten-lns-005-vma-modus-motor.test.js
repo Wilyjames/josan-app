@@ -1,3 +1,5 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  BEFUND LNS-005 — LE VMA EST IMPRIMÉ ET N'EST VERSÉ PAR AUCUNE PORTE.
 //  Banc du MOTEUR, 05.09.2026 (ordre de Wilfrid, 23 h 15 :
@@ -113,7 +115,7 @@ describe("LNS-005 ① · le DÉFAUT de la maison est « hinweis » — aucun eur
     expect(csvMonat(res, sd)).not.toMatch(/VMA/i);
     // L'en-tête du CSV reste intact — les cinq colonnes du n°231 sont les
     // dernières, et aucune colonne neuve ne s'est glissée devant elles.
-    expect(csvMonat(res, sd).split("\n")[0])
+    expect(csvMonat(res, sd).split(/\r?\n/)[0])
       .toContain("Brutto;Abzuege;Auszahlung;Rundung;MonatStatus");
   });
 
@@ -177,7 +179,7 @@ describe("LNS-005 ② · « auszahlung » — la ligne de Lohnart traverse toute
 
   it("CSV : deux colonnes, et seulement parce qu'il y a du VMA à dire", () => {
     const csv = csvMonat(res, sd);
-    const kopf = csv.trim().split("\n")[0].split(";");
+    const kopf = csv.trim().split(/\r?\n/)[0].split(";");
     expect(kopf).toContain("VMATage");
     expect(kopf).toContain("VMA");
     // Les cinq colonnes du n°231 restent les DERNIÈRES (banc n231) : les deux
@@ -185,9 +187,9 @@ describe("LNS-005 ② · « auszahlung » — la ligne de Lohnart traverse toute
     expect(kopf.slice(-5)).toEqual(VERMERK_SPALTEN.split(";"));
     expect(kopf[kopf.length - 6]).toBe("VMA");
     const i = kopf.indexOf("VMA");
-    expect(csv.trim().split("\n")[1].split(";")[i]).toBe("28.00");
+    expect(csv.trim().split(/\r?\n/)[1].split(";")[i]).toBe("28,00");
     // La ligne « Summe » dit la même chose.
-    expect(csv.trim().split("\n")[2].split(";")[i]).toBe("28.00");
+    expect(csv.trim().split(/\r?\n/)[2].split(";")[i]).toBe("28,00");
   });
 
   it("freigabeSumme (décision 27) : la même arithmétique que le mois", () => {

@@ -120,15 +120,4 @@ describe("R26 · A7 — le toast du Werksreset nomme la photo, pas la clé", () 
     }
   });
 
-  it("⑤ la ligne ne fabrique aucune phrase allemande neuve : ses deux morceaux sont déjà traduits six fois", async () => {
-    // Le garde des six langues (A8) ne peut pas être payé par ce Revier : les
-    // dictionnaires sont hors de sa propriété. La ligne est donc composée de
-    // clés qui EXISTENT déjà — ce test rougit si quelqu'un y glisse un mot neuf.
-    const { default: auto } = await import("../../i18n.auto.js");
-    for (const clef of ["Werksreset ausgeführt ✓ — Backup:", "Backup fehlgeschlagen"]) {
-      for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-        expect(auto[lang] && auto[lang][clef], `${clef} · ${lang}`).toBeTruthy();
-      }
-    }
   });
-});

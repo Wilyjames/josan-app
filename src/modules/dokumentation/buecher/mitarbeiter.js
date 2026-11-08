@@ -53,7 +53,15 @@ export function mitarbeiterChronik(welt, { spanne } = {}) {
     { label: "Kraftstoff freigegeben", wert: kz(ks, "Freigegeben") ?? "—" },
     { label: "Belege offen", wert: kz(ks, "Belege offen") ?? "—" },
   ];
-  buch.hinweise.push(`Mitarbeiter-Chronik — ${name}: alles, was diese Person in diesem Zeitraum in allen Abteilungen betrifft.`);
+  // R33 · 27.10.2026 — les livres que le profil n'a pas pu lire (`welt.fehlend`,
+  // repository.js) se NOMMENT : sous le profil Teamleiter, dix Abteilungen sur
+  // douze tombaient, et la chronique se disait pourtant complète.
+  const fehlend = (welt.fehlend || []).filter((f) => f && f.id && CHRONIK_REIHENFOLGE.includes(f.id));
+  if (fehlend.length) {
+    buch.hinweise.push(`Mitarbeiter-Chronik — ${name}: was diese Person in diesem Zeitraum in den lesbaren Abteilungen betrifft.`);
+    buch.hinweise.push(`Nicht enthalten: ${fehlend.map((f) => clean(f.label || labels[f.id] || f.id)).join(", ")}. `
+      + "Diese Abteilungen sind für dieses Profil nicht lesbar oder konnten nicht gelesen werden; ihre Angaben fehlen in dieser Chronik.");
+  } else buch.hinweise.push(`Mitarbeiter-Chronik — ${name}: alles, was diese Person in diesem Zeitraum in allen Abteilungen betrifft.`);
   buch.hinweise.push("Diese Chronik nennt Personen und Vorgänge. Sie gehört zur Personalakte und wird nicht weitergegeben.");
   const objekte = [], auff = [], offen = [], anlagen = [];
   for (const id of CHRONIK_REIHENFOLGE) {

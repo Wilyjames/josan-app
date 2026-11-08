@@ -20,6 +20,7 @@
 //
 //  L'ANCRE EST FIGÉE : cb9541f81, le socle sur lequel je corrige.
 // ============================================================
+import { nachPalette } from "./_palette-v32.js";
 import { describe, it, expect } from "vitest";
 import { kontrast } from "../_kaskade.js";
 import { avantApres, vorkommen, el, pile, BREITEN } from "./_harmonie.js";
@@ -59,10 +60,12 @@ describe("M4 · les pastilles de statut restaient claires en sombre", () => {
   it("LE CLAIR NE BOUGE PAS D'UN POINTILLÉ : les jetons valent les constantes", async () => {
     for (const mod of MODS) {
       const clair = await peinture(mod, "hell");
+      // palette canvas v32 validée par Wilfrid le 05.11.2026 : la constante
+      // d'avant, portée dans la palette validée (_palette-v32.js).
       expect(clair.color.nachher.wert.toUpperCase(), `${mod} : encre claire`)
-        .toBe(clair.color.vorher.wert.toUpperCase());
+        .toBe(nachPalette(clair.color.vorher.wert.toUpperCase()));
       expect(clair.background.nachher.wert.toUpperCase(), `${mod} : fond clair`)
-        .toBe(clair.background.vorher.wert.toUpperCase());
+        .toBe(nachPalette(clair.background.vorher.wert.toUpperCase()));
       expect(kontrast(clair.color.nachher.wert, clair.background.nachher.wert))
         .toBeGreaterThanOrEqual(AA);
     }
@@ -81,7 +84,7 @@ describe("M4 · les pastilles de statut restaient claires en sombre", () => {
 });
 
 describe("M3 · `.linkbtn` rendait 3,75 sur les fonds dorés pâles, en clair", () => {
-  const FONDS = ["#F4EBD6", "#F1ECE2"];
+  const FONDS = ["#F8EFD8", "#EEEAE1"]; // palette canvas v32 validée par Wilfrid le 05.11.2026
 
   it("le lien passe AA sur les deux fonds pâles où il était sous le seuil", async () => {
     const [l] = await avantApres({

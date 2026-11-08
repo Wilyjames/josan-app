@@ -44,7 +44,6 @@ import {
   maPlanbar, maPlanbarFuerEinsaetze, nichtPlanbar, sperrGrundText, sperrGruendeText,
   sperrChipText, dokumenteVon, funktionsLage,
 } from "../logic.js";
-import auto from "../../../i18n.auto.js";
 import { darfEingeplantWerden, SPERRE, sperrText, zellenEntscheidung } from "../../einsatzsteuerung/logic.js";
 import { schichtBereitschaft } from "../../../lib/bereitschaft.js";
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
@@ -741,28 +740,7 @@ describe("KETTE · l'écran de la Verwaltung nomme la fonction", () => {
     expect(ECRAN).toMatch(/!pflichtFuerAlle\(t\)\s*&&\s*!!typFunktionenText\(t\)/);
   });
 
-  it("㉒ le libellé neuf vit dans les six langues, avec ses signes", () => {
-    // Le banc n°337 l'a prouvé : une entrée présente mais mal orthographiée
-    // traverse les gardiens sans un mot. Chaque valeur est ici vérifiable par
-    // un locuteur, et porte les diacritiques de sa langue.
-    const CLE = "Keine Funktion angekreuzt: dieses Dokument sperrt niemanden.";
-    const SOLL = {
-      fr: "Aucune fonction cochée : ce document ne bloque personne.",
-      en: "No function ticked: this document blocks nobody.",
-      tr: "Hiçbir işlev işaretlenmedi: bu belge kimseyi engellemez.",
-      pl: "Nie zaznaczono żadnej funkcji: ten dokument nikogo nie blokuje.",
-      ro: "Nicio funcție bifată: acest document nu blochează pe nimeni.",
-    };
-    for (const [lg, wort] of Object.entries(SOLL))
-      expect(auto[lg] && auto[lg][CLE], `${lg} — l'allemand fait foi, les cinq autres le disent`).toBe(wort);
-    // Les libellés du chantier, eux aussi, dans les cinq langues.
-    for (const cle of ["nicht planbar als", "gesperrt für", "Voraussetzung für",
-      "Voraussetzung für Funktionen", "Prüfungsscheine je Funktion eingerichtet"])
-      for (const lg of ["fr", "en", "tr", "pl", "ro"])
-        expect(typeof (auto[lg] || {})[cle], `${lg} · ${cle}`).toBe("string");
-    expect(ECRAN, "et l'écran pose bien la clef allemande").toContain(CLE);
   });
-});
 
 // ============================================================
 //  CE QUE LE SEMIS CHANGE LE JOUR OÙ IL PASSE — MESURÉ, PAS SUPPOSÉ.

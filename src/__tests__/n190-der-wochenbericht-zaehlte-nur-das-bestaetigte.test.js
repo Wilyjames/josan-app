@@ -210,11 +210,12 @@ describe("n°190 · KETTE — les compteurs et les listes voient enfin la même 
   });
 
   it("⑫ ⭐ les deux écrans demandent bien la base « geplant » dans le source", () => {
-    expect(CODE.includes('computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant"})'),
+    // 04.11.2026 · AUD-D04-G2-008 : même base « geplant », moins les absences accordées.
+    expect(CODE.includes('computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwP})'),
       "la Wochenbilanz").toBe(true);
     expect(CODE.includes("weekEinsaetze(w).filter(geplanteSchicht)"),
       "la Wochen-Übersicht").toBe(true);
-    expect(CODE.includes("weekEinsaetze(week).filter(geplanteSchicht)"),
+    expect(CODE.includes("weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP(e))"),
       "et la liste « alle Einsätze pro Tag » de la Wochenbilanz").toBe(true);
   });
 

@@ -3,6 +3,7 @@
 //  (mobile-first). Affiche les annonces qui ciblent ce Mitarbeiter (Zielgruppe
 //  + validité), avec accusé de lecture « gelesen & verstanden ✓ ».
 // ============================================================
+import { autorAnzeige } from "../autorAnzeige.js";   // AUD-D07-G2-008 : jamais l'adresse comme auteur
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getFile } from "../../../lib/files.js";
@@ -36,6 +37,13 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   // pas de phrase ; efface une signature déjà posée »). Le titre n'était même
   // pas une QUESTION, et rien ne disait ce qu'on retire : « gelesen &
   // verstanden ✓ » est une signature (n°302), pas une case à cocher.
+  // R3.3 — die Bestätigung, die die Porte ablehnt (Recht aus der Matrix
+  // genommen, Kollision erschöpft), sagt es : vorher lief der Fehler
+  // ungefangen ins Leere und der Knopf tat schlicht nichts.
+  const lesen = async (a) => {
+    try { await an.alsGelesen(a.id); }
+    catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
   const zurueckziehen = async (a) => {
     const r = await frage({ titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
       details: tt("Die bereits gegebene Unterschrift „gelesen & verstanden“ wird endgültig entfernt. Sie kann nur durch ein erneutes Bestätigen wieder entstehen — mit dem heutigen Datum, nicht mit dem alten."),
@@ -90,7 +98,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                 ============================================================ */}
             {a.geaendertAm && (
               <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
-                {a.geaendertVon ? " · " + a.geaendertVon : ""}
+                {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                 {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                 {/* Le texte a-t-il bougé APRÈS ma signature ? La marque le dit
                     sans une phrase neuve (qui serait sans ses cinq traductions,
@@ -112,7 +120,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
             )}
             {a.dateiName && <button className="linkbtn" onClick={() => oeffnen(a)}>📎 {a.dateiName}</button>}
             <div className="ma-an-f">
-              <span className="fns">{a.von}</span>
+              <span className="fns">{autorAnzeige(a.von, a.vonRolle)}</span>
               <span className="grow" />
               {gelesen
                 ? <>
@@ -137,7 +145,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                     )}
                   </>
                 : quittiert
-                  ? <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>
+                  ? <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>
                   : null}
             </div>
           </div>

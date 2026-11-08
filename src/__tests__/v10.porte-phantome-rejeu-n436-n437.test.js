@@ -191,6 +191,8 @@ describe("n437 ③ le rouge de P2 NOMME le banc, et un banc a processus se rejou
 
   it("un banc qui ne lance RIEN n'obtient pas de reprise — la garde reste etroite", () => {
     expect(startetProzess(RACINE, "src/__tests__/porte-lintet-keine-einwegsonden.test.js")).toBe(false);
+    // 06.11.2026 : un banc PGlite appelle `db.exec(` et ne lance AUCUN processus.
+    expect(startetProzess(RACINE, "src/__tests__/k3-wiedervorlage-geteilt-pglite.test.js")).toBe(false);
   });
 
   it("ne pas savoir se DIT : un chemin hors du depot ou illisible rend null, jamais false", () => {

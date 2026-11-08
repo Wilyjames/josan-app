@@ -67,8 +67,23 @@ export function supabaseHosts({ lire = (p) => readFileSync(p, "utf8"), racine = 
 /** Ressources statiques EXTERNES mesurées comme nécessaires à l'app. Mesure
  *  du 21.10.2026 (lot 0) : aucune — pas de police Google Fonts chargée hors
  *  tests (grep de src/**.css/js/jsx). Liste tenue à jour ici si une mesure
- *  ultérieure en trouve une (préciser le motif dans le commentaire). */
-export const STATIQUES_EXTERNES = Object.freeze([]);
+ *  ultérieure en trouve une (préciser le motif dans le commentaire).
+ *
+ *  Ajout du 25.10.2026 (S1B remesure, S073 Kraftstoff) : `nominatim.
+ *  openstreetmap.org` et `photon.komoot.io` sont les deux services de
+ *  géocodage que l'assistant Kraftstoff interroge pour valider Startadresse
+ *  et Ziel-Adresse (étape START). Sans eux dans l'allowlist, l'écran rend
+ *  honnêtement « Adressdienst: Kein Netz » puis bloque l'envoi avec
+ *  « Anfrage blockiert — Adresse prüfen » sur une adresse pourtant réelle et
+ *  exacte (preuve : evidence/s1b-S073-fix-p-sim5-m01/apres-correction.png,
+ *  log `[GARDE] ABANDONNÉ : GET nominatim.openstreetmap.org/search` /
+ *  `GET photon.komoot.io/api/`) — un manque du harnais, pas un défaut de
+ *  Josan : l'app elle-même dit honnêtement l'échec réseau au lieu de le
+ *  taire. Lecture seule (GET /search, GET /api/) : aucune écriture. */
+export const STATIQUES_EXTERNES = Object.freeze([
+  "nominatim.openstreetmap.org",
+  "photon.komoot.io",
+]);
 
 export const originVonUrl = (url) => { try { const u = new URL(String(url)); return `${u.protocol}//${u.host}`; } catch { return null; } };
 

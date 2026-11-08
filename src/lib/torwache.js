@@ -61,7 +61,7 @@ import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js"; import { tt } f
  */
 export function torWache(bereich, { ohneWache = [], je = null } = {}) {
   const ausnahmen = new Set(ohneWache);
-  return function wache(porte) {
+  return Object.assign(function wache(porte) {
     if (ausnahmen.has(porte)) return null;
     const b = (je && je[porte]) || bereich;
     const a = verlaufAkteur();
@@ -82,7 +82,7 @@ export function torWache(bereich, { ohneWache = [], je = null } = {}) {
     try { zugriffVerweigert({ domaene: b, porte, rolle: drole, grund: text }); }
     catch { /* une trace qui échoue ne change pas un refus */ }
     return text;
-  };
+  }, { still: (porte) => stillesUrteil(bereich, ausnahmen, je, porte) });   // W4 · 27.10.2026 : voir fin de fichier
 }
 
 /** Le même verrou pour un repository qui n'est PAS sérialisé (objet nu).
@@ -90,7 +90,7 @@ export function torWache(bereich, { ohneWache = [], je = null } = {}) {
  *  `nurLesen` se déclare ici comme là-bas : une LECTURE ne se refuse pas —
  *  le droit de regarder vit dans les vues (DISPO_ALLOW), pas dans la
  *  matrice d'écriture, et un refus posé ici viderait des écrans entiers. */
-export function mitWache(repo, wache, { nurLesen = [] } = {}) {
+export function mitWache(repo, wache, { nurLesen = [], still = [] } = {}) {   // W4 · 27.10.2026 : `still`, voir fin de fichier
   if (!wache) return repo;
   const lesen = new Set(nurLesen);
   const raus = {};
@@ -130,7 +130,7 @@ export function mitWache(repo, wache, { nurLesen = [] } = {}) {
     // rougir le banc au lieu de rendre un refus de la mauvaise forme.
     const istAsync = wert.constructor && wert.constructor.name === "AsyncFunction";
     raus[name] = (...a) => {
-      const fehler = wache(name);
+      if (still.includes(name) && wache.still && wache.still(name)) return istAsync ? Promise.resolve({ gesetzt: false, still: true }) : { gesetzt: false, still: true }; const fehler = wache(name);
       if (fehler) {
         const e = new Error(fehler);
         if (istAsync) return Promise.reject(e);
@@ -154,3 +154,28 @@ export function mitWache(repo, wache, { nurLesen = [] } = {}) {
 //  ne décaler AUCUNE ligne citée (68, 77-81, 93).
 //  Banc : src/lib/__tests__/sim5-torwache-motif-uebersetzt.test.js.
 // ============================================================
+
+
+// ============================================================
+//  W4 · 27.10.2026 — LE JUGEMENT SILENCIEUX DES GESTES DE FOND.
+//  Smoke Staging des 16 rôles (Deploy-Agent) : un écran ouvert en lecture
+//  (Präsenz du plan, planFolger du Postfach, Aktualität des FG) tentait une
+//  écriture de fond ; la garde la refusait, l'inscrivait au Verlauf
+//  (« zugriff_verweigert ») et l'écran disait « Keine Berechtigung ». Un geste
+//  de fond qui n'a pas le droit ne se TENTE pas : `wache.still(porte)` rend le
+//  même verdict et le même motif que `wache(porte)`, sans trace au Verlauf.
+//  L'écran qui grise ses champs à l'ouverture (`useSchreibWache`) le prend
+//  aussi : un lecteur qui OUVRE n'a rien tenté. Le geste de la main garde la
+//  garde pleine (trace + motif).
+// ============================================================
+function stillesUrteil(bereich, ausnahmen, je, porte) {
+  if (ausnahmen.has(porte)) return null;
+  const b = (je && je[porte]) || bereich;
+  const a = verlaufAkteur();
+  const drole = a && a.drole ? String(a.drole).trim() : "";
+  if (!drole || !istProfil(drole)) return null;
+  if (darfSchreiben(b, drole, schreibRechteAktuell())) return null;
+  const label = (SCHREIB_BEREICHE[b] && SCHREIB_BEREICHE[b].label) || b;
+  return tt("Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben")
+    .replace("{rolle}", DROLE_LABEL[drole] || drole).replace("{bereich}", label);
+}

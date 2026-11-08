@@ -19,6 +19,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
+import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
+import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 
@@ -33,6 +35,9 @@ export default function ErsatzKetteHost({
   // de la fin de chantier, inchangé.
   oeffnenLabel = "Abschluss vorbereiten",
   darfEingeplant = null, onWoche = null, onSchliessen = null, toast = null,
+  // AUD-D06-G2-006 (04.11.2026) : les déclarations de disponibilité que le Planungsassistent lit
+  // déjà (state:verf) — sans elles chaque candidat restait « nicht bewertet · Quelle nicht gelesen ».
+  verfuegbarGelesen = false, meldung = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
   const [kette, setKette] = useState(null);
@@ -40,10 +45,10 @@ export default function ErsatzKetteHost({
   const [fehler, setFehler] = useState("");
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
-  // La disponibilité déclarée n est pas lue ici : elle se dit non évaluée.
+  // La disponibilité déclarée vient de l hôte (AUD-D06-G2-006) ; sans elle, elle se dit non évaluée.
   const ende = ketteCode !== KETTE_ABWESENHEIT;
   // La fin de chantier n a pas de candidat : elle n en cherche aucun.
-  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund)), [ende, befund]);
+  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung })), [ende, befund, verfuegbarGelesen, meldung]);
 
   const sag = useCallback((r) => {
     const t = refusText(r);
@@ -106,7 +111,7 @@ export default function ErsatzKetteHost({
     let lebt = true;
     (async () => {
       const v = await kettenRepository.vorschau({ kette: ketteCode, drole });
-      if (lebt) setVorschau(v && !v.refus ? v : null);
+      if (lebt) setVorschau(v && !v.refus ? (v.vorschau || v) : null);   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
       const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
@@ -133,15 +138,21 @@ export default function ErsatzKetteHost({
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
   const [laeuft, setLaeuft] = useState(false);
   const mitVerrou = (fn) => (fn ? async (...a) => {
-    if (laeuft) return;
+    if (laeuft) return false;
     setLaeuft(true);
-    try { await fn(...a); } finally { setLaeuft(false); }
+    // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
+    try { return await fn(...a); }
+    catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
+    finally { setLaeuft(false); }
   } : null);
 
+  // Rend `true` si le geste est passé, `false` sur un refus (la boîte du geste
+  // reste alors ouverte, motif gardé).
   const nachGeste = async (r) => {
-    if (!sag(r)) { if (r && r.kette) setKette(r.kette); return; }
+    if (!sag(r)) { if (r && r.kette) setKette(r.kette); return false; }
     if (r && r.kette) { setKette(r.kette); await dossierLesen(r.kette.id); }
     if (r && r.woche && typeof onWoche === "function") onWoche(r.woche);
+    return true;
   };
 
   const id = kette ? kette.id : null;
@@ -162,6 +173,13 @@ export default function ErsatzKetteHost({
             onClick={mitVerrou(async () => nachGeste(await kettenRepository.vorbereiten({
               kette: ketteCode, kontext, von, drole })))}>{tt(oeffnenLabel)}</button>
         </div>)}
+      {/* K3/fn-kette : arrêter la chaîne — confirmation + motif, Verlauf par la porte. */}
+      <KetteAbbrechen kette={kette} drole={drole} laeuft={laeuft}
+        onAbbrechen={id ? mitVerrou(async (grund) => nachGeste(await abbrechenGeste({
+          kette, grund, bestaetigt: true, von, drole }))) : null} />
+      <FehlgeschlageneSchritte kette={kette} drole={drole} laeuft={laeuft}
+        onWiederholen={id ? mitVerrou(async (code) => nachGeste(await wiederholenGeste({
+          kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }))) : null} />
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}

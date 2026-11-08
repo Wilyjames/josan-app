@@ -39,7 +39,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 let APPELE = [];
 vi.mock("../storage.js", async (orig) => {
   const echt = await orig();
-  return { ...echt, sSet: async (key, val) => { APPELE.push(String(key)); return echt.sSet(key, val); } };
+  // HOTFIX 06.11.2026 : `{ ...echt }` FIGEAIT `DEMO` à false pour les modules qui l'importent —
+  //  ce banc, qui dit `setDemo(true)`, jouait la cascade HORS démo, sans client et sans rôle, et ne
+  //  passait que parce qu'un rôle inconnu valait un droit et que le verrou des mois clos et la sonde
+  //  rendaient `[]` sans client. Les trois sont désormais fermés hors DEMO (incident staging, point 1 ;
+  //  audit prod H1.1, H1.2) : le getter rend au banc le monde qu'il déclare.
+  return { ...echt, get DEMO() { return echt.DEMO; }, sSet: async (key, val) => { APPELE.push(String(key)); return echt.sSet(key, val); } };
 });
 
 // La voie KV, en clair. `notificationsBackend()` rend « demo » sous

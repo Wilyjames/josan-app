@@ -1,0 +1,90 @@
+// ============================================================
+//  30.10.2026 · K4-L-FEHLERTEXTE (Audit G6, 37-2) — EIN LESEFEHLER IST KEINE
+//  LEERE LISTE.
+//
+//  `sGet` wirft nie : fällt eine Lesung (Netz, Zeitüberschreitung 408, 5xx,
+//  Absage), gibt es den Spiegel oder den Standardwert `[]` zurück. Das bleibt
+//  so (sehr viele Aufrufer verlassen sich darauf). Neu ist nur, dass `sGet`
+//  den Ausfall HIER meldet und eine gelungene Lesung ihn wieder löscht.
+//  Schirme fragen diesen Stand ab (`leseFehlerFuer`, `aufLeseFehler`, der
+//  Hook in `components/LeseFehler.jsx`) und zeigen statt « Keine Einträge »
+//  den Fehler mit « Erneut laden ».
+//
+//  Zusätzlich speist der Ausfall das vorhandene Band « Quelle fehlt »
+//  (`kvEigen.js#quelleFehltMelden`, OfflineLeiste) — nur online : offline
+//  sagt das Band « Offline » es schon. Gelöscht wird dort nur, was DIESES
+//  Modul gemeldet hat ; eine leere Projektion (kvEigen selbst) bleibt stehen.
+//
+//  Kein Import von `storage.js` (Kreis) : `storage.js` reicht seinen Leser
+//  über `leseFehlerLeserSetzen` herein.
+// ============================================================
+import { quelleFehltMelden, quelleWiederDa } from "./kvEigen.js";
+import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis) : le signal collant
+
+const FEHLER = new Map();          // key → { key, am, status, roh }
+const HOERER = new Set();
+const VON_UNS_IM_BAND = new Set();
+let leser = null;
+
+const grund = (key) => String(key || "").replace(/^demo:/, "");
+const melden = () => { const l = leseFehlerListe(); for (const f of HOERER) { try { f(l); } catch { /* ein Hörer bricht nichts */ } } };
+const online = () => { try { return typeof navigator === "undefined" || navigator.onLine !== false; } catch { return true; } };
+
+/** Eine Lesung von `key` ist gefallen. Der Originaltext bleibt für die Diagnose. */
+export function leseFehlerMelden(key, e) {
+  const k = grund(key);
+  if (!k) return;
+  lesungGefallenMerken();
+  const neu = !FEHLER.has(k);
+  FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || "") });
+  if (online() && !VON_UNS_IM_BAND.has(k)) { VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } }
+  if (neu) melden();
+}
+
+/** Eine Lesung von `key` ist gelungen : der Fehler ist vorbei. */
+export function leseFehlerFrei(key) {
+  const k = grund(key);
+  if (VON_UNS_IM_BAND.delete(k)) { try { quelleWiederDa(k); } catch { /* Band fehlt */ } }
+  if (FEHLER.delete(k)) melden();
+}
+
+export const leseFehlerListe = () => [...FEHLER.values()];
+
+/** Der Fehler zu einem der Schlüssel (`string` oder Liste ; `*` am Ende = Familie), sonst `null`. */
+export function leseFehlerFuer(keys) {
+  const liste = (Array.isArray(keys) ? keys : [keys]).filter((k) => typeof k === "string" && k).map(grund);
+  if (!liste.length || !FEHLER.size) return null;
+  for (const f of FEHLER.values())
+    if (liste.some((k) => (k.endsWith("*") ? f.key.startsWith(k.slice(0, -1)) : f.key === k))) return f;
+  return null;
+}
+
+/** Hört auf Änderungen ; gibt die Abmeldung zurück. */
+export function aufLeseFehler(f) { HOERER.add(f); return () => HOERER.delete(f); }
+
+/** Die App setzt hier ihre gezielte Neulesung ein (`refresh({keys})`, App.jsx :
+ *  Zustand UND Abfragen). Ohne sie entscheidet `danach` allein. */
+let relesen = null;
+export function leseFehlerRelesenSetzen(fn) { relesen = typeof fn === "function" ? fn : null; }
+
+/** `storage.js` setzt hier `sGet` ein (kein Importkreis). */
+export function leseFehlerLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }
+
+/** « Erneut laden » : die gefallenen Schlüssel neu lesen (eine gelungene Lesung
+ *  löscht den Fehler) und `danach` aufrufen (z. B. die Abfragen invalidieren).
+ *  Gibt zurück, ob danach noch ein Fehler für diese Schlüssel besteht. */
+export async function leseFehlerErneut(keys, danach) {
+  const muster = keys == null ? null : (Array.isArray(keys) ? keys : [keys]).filter((k) => typeof k === "string" && k).map(grund);
+  const passt = (fk) => !muster || muster.some((g) => (g.endsWith("*") ? fk.startsWith(g.slice(0, -1)) : fk === g));
+  const ziel = leseFehlerListe().map((f) => f.key).filter(passt);
+  if (leser) await Promise.all(ziel.map((k) => Promise.resolve().then(() => leser(k, null)).catch(() => null)));
+  if (relesen && ziel.length) { try { await relesen(ziel); } catch { /* der Stand bleibt sichtbar */ } }
+  if (typeof danach === "function") { try { await danach(ziel); } catch { /* der Schirm entscheidet */ } }
+  return leseFehlerListe().some((f) => passt(f.key));
+}
+
+/** Nur für Bänke. */
+export function _leseFehlerVergessen() {
+  for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
+  VON_UNS_IM_BAND.clear(); FEHLER.clear(); melden();
+}

@@ -1,0 +1,2825 @@
+{
+  "quand": "2026-10-25T10:04:12.124Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "geste": "S022 — retrait motivé du doublon M01 (décision de coordination), instrumenté",
+  "doublons_avant": 2,
+  "dialogue_retrait": true,
+  "chronique": [
+    {
+      "t": 31.2,
+      "exemplaires": 2,
+      "toast": null
+    },
+    {
+      "t": 135.2,
+      "exemplaires": 1,
+      "toast": "Dokument entfernt"
+    }
+  ],
+  "attente_s": 135.2,
+  "toast": "Dokument entfernt",
+  "trafic": [
+    {
+      "clef": "state:notifv2",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 0,
+      "t_arrivee": 0.5,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": null,
+      "t_arrivee": 0.6,
+      "duree_s": null,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 0.6,
+      "t_arrivee": 0.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 0.8,
+      "t_arrivee": 2.1,
+      "duree_s": 1.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 2.3,
+      "t_arrivee": 2.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 2.3,
+      "t_arrivee": 2.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 2.4,
+      "t_arrivee": 2.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 2.7,
+      "t_arrivee": 3.1,
+      "duree_s": 0.4,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 2.2,
+      "t_arrivee": 3.6,
+      "duree_s": 1.4,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 3.6,
+      "t_arrivee": 3.7,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 3.7,
+      "t_arrivee": 3.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 3.9,
+      "t_arrivee": 4.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 6.3,
+      "t_arrivee": 7.5,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 7.5,
+      "t_arrivee": 7.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 7.7,
+      "t_arrivee": 7.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 7.9,
+      "t_arrivee": 8,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 10.1,
+      "t_arrivee": 11.3,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 11.3,
+      "t_arrivee": 11.4,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 11.4,
+      "t_arrivee": 11.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 11.6,
+      "t_arrivee": 11.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 13.9,
+      "t_arrivee": 14.6,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 14.6,
+      "t_arrivee": 14.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 14.8,
+      "t_arrivee": 14.9,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 15,
+      "t_arrivee": 15.1,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 17.3,
+      "t_arrivee": 18.6,
+      "duree_s": 1.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 19,
+      "t_arrivee": 19.1,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 19.1,
+      "t_arrivee": 19.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 19.3,
+      "t_arrivee": 19.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 19,
+      "t_arrivee": 19.5,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 20.6,
+      "t_arrivee": 21.3,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 21.9,
+      "t_arrivee": 23.4,
+      "duree_s": 1.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 23.4,
+      "t_arrivee": 23.5,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 23.5,
+      "t_arrivee": 23.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 23.7,
+      "t_arrivee": 24,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 26.2,
+      "t_arrivee": 26.8,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 26.8,
+      "t_arrivee": 26.9,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 26.9,
+      "t_arrivee": 27.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 27.1,
+      "t_arrivee": 27.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 29.5,
+      "t_arrivee": 30.1,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 30.2,
+      "t_arrivee": 30.3,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 30.3,
+      "t_arrivee": 30.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 30.5,
+      "t_arrivee": 30.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 32.9,
+      "t_arrivee": 33.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 32.7,
+      "t_arrivee": 33.4,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 33.6,
+      "t_arrivee": 33.7,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 34.3,
+      "t_arrivee": 34.4,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 34.9,
+      "t_arrivee": 35.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 35.7,
+      "t_arrivee": 36.2,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 36.7,
+      "t_arrivee": 36.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 36.8,
+      "t_arrivee": 36.9,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 36.2,
+      "t_arrivee": 37,
+      "duree_s": 0.8,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 37,
+      "t_arrivee": 37.1,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 37.1,
+      "t_arrivee": 37.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 37.4,
+      "t_arrivee": 37.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:notifv2",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 37.7,
+      "t_arrivee": 38.1,
+      "duree_s": 0.4,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 38.7,
+      "t_arrivee": 38.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 38.7,
+      "t_arrivee": 38.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 39.5,
+      "t_arrivee": 40,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 40.5,
+      "t_arrivee": 40.6,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 40,
+      "t_arrivee": 41.2,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 41.1,
+      "t_arrivee": 41.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 41.2,
+      "t_arrivee": 41.3,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 41.3,
+      "t_arrivee": 41.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 41.5,
+      "t_arrivee": 41.8,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 41.8,
+      "t_arrivee": 42,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 42.5,
+      "t_arrivee": 42.6,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 43.1,
+      "t_arrivee": 43.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 43.9,
+      "t_arrivee": 44.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 43.9,
+      "t_arrivee": 44.6,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 44.6,
+      "t_arrivee": 44.7,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 44.6,
+      "t_arrivee": 44.7,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 44.7,
+      "t_arrivee": 44.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 45,
+      "t_arrivee": 45.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 45.2,
+      "t_arrivee": 45.3,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 45.8,
+      "t_arrivee": 46,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 46.5,
+      "t_arrivee": 46.6,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 47.4,
+      "t_arrivee": 47.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 48.1,
+      "t_arrivee": 48.2,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 47.4,
+      "t_arrivee": 48.6,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 49,
+      "t_arrivee": 49.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 49,
+      "t_arrivee": 49.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 49.2,
+      "t_arrivee": 49.4,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 49,
+      "t_arrivee": 49.5,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 49.4,
+      "t_arrivee": 49.5,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 49.6,
+      "t_arrivee": 49.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 50.8,
+      "t_arrivee": 51.1,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 50.8,
+      "t_arrivee": 51.6,
+      "duree_s": 0.8,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 51.6,
+      "t_arrivee": 52.1,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 52.6,
+      "t_arrivee": 52.7,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 52.1,
+      "t_arrivee": 52.9,
+      "duree_s": 0.8,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 52.9,
+      "t_arrivee": 53,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 53,
+      "t_arrivee": 53.3,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 53.3,
+      "t_arrivee": 53.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 53.3,
+      "t_arrivee": 53.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 54,
+      "t_arrivee": 54.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 54.6,
+      "t_arrivee": 54.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 55.3,
+      "t_arrivee": 55.8,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 55.8,
+      "t_arrivee": 56.3,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 56.3,
+      "t_arrivee": 56.4,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 56.3,
+      "t_arrivee": 56.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 56.5,
+      "t_arrivee": 56.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 56.7,
+      "t_arrivee": 56.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 57,
+      "t_arrivee": 57.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 57.7,
+      "t_arrivee": 57.8,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 58.3,
+      "t_arrivee": 58.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 59.1,
+      "t_arrivee": 59.2,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 59.7,
+      "t_arrivee": 59.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 59.1,
+      "t_arrivee": 60.2,
+      "duree_s": 1.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 60.4,
+      "t_arrivee": 60.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 62.9,
+      "t_arrivee": 64.1,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 66.9,
+      "t_arrivee": 68,
+      "duree_s": 1.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 69,
+      "t_arrivee": 70.1,
+      "duree_s": 1.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 71.2,
+      "t_arrivee": 71.7,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 72.7,
+      "t_arrivee": 73.3,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 76.2,
+      "t_arrivee": 76.7,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 79.8,
+      "t_arrivee": 80.5,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 83.3,
+      "t_arrivee": 84,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 84,
+      "t_arrivee": 84.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 84.2,
+      "t_arrivee": 84.4,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 84.4,
+      "t_arrivee": 84.7,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 86.8,
+      "t_arrivee": 87.4,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 87.4,
+      "t_arrivee": 87.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 87.6,
+      "t_arrivee": 87.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 87.8,
+      "t_arrivee": 88,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 90.2,
+      "t_arrivee": 90.8,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 90.8,
+      "t_arrivee": 90.9,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 90.9,
+      "t_arrivee": 91.2,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 91.2,
+      "t_arrivee": 91.4,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 93.5,
+      "t_arrivee": 94.1,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 94.1,
+      "t_arrivee": 94.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 94.3,
+      "t_arrivee": 94.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 94.5,
+      "t_arrivee": 94.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 97.1,
+      "t_arrivee": 97.8,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 97.8,
+      "t_arrivee": 97.9,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 97.9,
+      "t_arrivee": 98.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 98.1,
+      "t_arrivee": 98.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 98.3,
+      "t_arrivee": 98.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 98.7,
+      "t_arrivee": 98.8,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 99.9,
+      "t_arrivee": 100.6,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 101.1,
+      "t_arrivee": 101.2,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 100.6,
+      "t_arrivee": 101.8,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 101.7,
+      "t_arrivee": 101.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 101.8,
+      "t_arrivee": 102,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 102,
+      "t_arrivee": 102.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 102.4,
+      "t_arrivee": 102.5,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 103,
+      "t_arrivee": 103.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 103.7,
+      "t_arrivee": 103.8,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 104.5,
+      "t_arrivee": 104.6,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 105.1,
+      "t_arrivee": 105.2,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 104.5,
+      "t_arrivee": 105.6,
+      "duree_s": 1.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 105.7,
+      "t_arrivee": 105.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 106.3,
+      "t_arrivee": 106.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 106.4,
+      "t_arrivee": 106.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 106.6,
+      "t_arrivee": 106.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 107,
+      "t_arrivee": 107.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 107,
+      "t_arrivee": 107.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 107.4,
+      "t_arrivee": 107.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 107.7,
+      "t_arrivee": 107.8,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 107.7,
+      "t_arrivee": 107.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 108.4,
+      "t_arrivee": 108.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 108.7,
+      "t_arrivee": 108.8,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 108.8,
+      "t_arrivee": 109,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 109.2,
+      "t_arrivee": 109.3,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 109.3,
+      "t_arrivee": 109.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 108.4,
+      "t_arrivee": 109.6,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 109.5,
+      "t_arrivee": 109.9,
+      "duree_s": 0.4,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 110,
+      "t_arrivee": 110.1,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 109.9,
+      "t_arrivee": 110.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 110.1,
+      "t_arrivee": 110.4,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 110.1,
+      "t_arrivee": 110.4,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 110.4,
+      "t_arrivee": 110.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 110.6,
+      "t_arrivee": 110.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 110.6,
+      "t_arrivee": 110.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 109.9,
+      "t_arrivee": 111,
+      "duree_s": 1.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 110.9,
+      "t_arrivee": 111.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 110.9,
+      "t_arrivee": 111.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 111.1,
+      "t_arrivee": 111.2,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 111.3,
+      "t_arrivee": 111.4,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 111.3,
+      "t_arrivee": 111.4,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 112.5,
+      "t_arrivee": 112.8,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 112.8,
+      "t_arrivee": 113,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 112.9,
+      "t_arrivee": 113.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 112.9,
+      "t_arrivee": 113.2,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 112.5,
+      "t_arrivee": 113.3,
+      "duree_s": 0.8,
+      "statut": 200
+    },
+    {
+      "clef": "state:notifv2",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 114.2,
+      "t_arrivee": 114.6,
+      "duree_s": 0.4,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 115.2,
+      "t_arrivee": 115.3,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 115.2,
+      "t_arrivee": 115.3,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 114.1,
+      "t_arrivee": 115.8,
+      "duree_s": 1.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 115.8,
+      "t_arrivee": 116,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 116,
+      "t_arrivee": 116.3,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 116.3,
+      "t_arrivee": 116.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:notifv2",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 116.5,
+      "t_arrivee": 117,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 116.8,
+      "t_arrivee": 117,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 117,
+      "t_arrivee": 117.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 117.5,
+      "t_arrivee": 117.6,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 117.5,
+      "t_arrivee": 117.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 119.1,
+      "t_arrivee": 119.7,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 120.1,
+      "t_arrivee": 120.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 119.6,
+      "t_arrivee": 120.8,
+      "duree_s": 1.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 120.8,
+      "t_arrivee": 121,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 121,
+      "t_arrivee": 121.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 121,
+      "t_arrivee": 121.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 121.2,
+      "t_arrivee": 121.4,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 121.7,
+      "t_arrivee": 121.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 121.8,
+      "t_arrivee": 122,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 122,
+      "t_arrivee": 122.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 122.4,
+      "t_arrivee": 122.5,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 123,
+      "t_arrivee": 123.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 123.8,
+      "t_arrivee": 124.4,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 124.4,
+      "t_arrivee": 125,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 124.9,
+      "t_arrivee": 125.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 125,
+      "t_arrivee": 125.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 125.2,
+      "t_arrivee": 125.3,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 125.3,
+      "t_arrivee": 125.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 125.6,
+      "t_arrivee": 125.7,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 125.9,
+      "t_arrivee": 126.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 126.1,
+      "t_arrivee": 126.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 126.4,
+      "t_arrivee": 126.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 127,
+      "t_arrivee": 127.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 127.7,
+      "t_arrivee": 127.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 128.4,
+      "t_arrivee": 128.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 129,
+      "t_arrivee": 129.2,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 128.4,
+      "t_arrivee": 129.7,
+      "duree_s": 1.3,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 129.7,
+      "t_arrivee": 130.1,
+      "duree_s": 0.4,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 130.1,
+      "t_arrivee": 130.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 130.3,
+      "t_arrivee": 130.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 130.5,
+      "t_arrivee": 130.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 130.6,
+      "t_arrivee": 130.7,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 130.1,
+      "t_arrivee": 131.2,
+      "duree_s": 1.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 131.1,
+      "t_arrivee": 131.2,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 131.2,
+      "t_arrivee": 131.4,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:verwaltung",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 131.7,
+      "t_arrivee": 132.3,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 132.3,
+      "t_arrivee": 132.5,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 132.3,
+      "t_arrivee": 133,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:notifv2",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 133.2,
+      "t_arrivee": 133.7,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 134.3,
+      "t_arrivee": 135.1,
+      "duree_s": 0.8,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 135.2,
+      "t_arrivee": 135.5,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 135.5,
+      "t_arrivee": 137,
+      "duree_s": 1.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 137.6,
+      "t_arrivee": 137.9,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 138.5,
+      "t_arrivee": 138.7,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 138.7,
+      "t_arrivee": 138.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 141,
+      "t_arrivee": 141.7,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 141.7,
+      "t_arrivee": 141.9,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 141.9,
+      "t_arrivee": 142.1,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 142.1,
+      "t_arrivee": 142.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 142.6,
+      "t_arrivee": 142.8,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 142.8,
+      "t_arrivee": 142.9,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 145.2,
+      "t_arrivee": 145.9,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 146,
+      "t_arrivee": 146.1,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 146.1,
+      "t_arrivee": 146.3,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.5,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.5,
+      "duree_s": 0.1,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "t_depart": 148.4,
+      "t_arrivee": 148.6,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 150.2,
+      "t_arrivee": 150.5,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 150.5,
+      "t_arrivee": 150.8,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 150.7,
+      "t_arrivee": 151.4,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 150.7,
+      "t_arrivee": 151.4,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 150.7,
+      "t_arrivee": 151.4,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 150.7,
+      "t_arrivee": 151.4,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 150.8,
+      "t_arrivee": 151.4,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 150.8,
+      "t_arrivee": 151.4,
+      "duree_s": 0.6,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 150.7,
+      "t_arrivee": 151.4,
+      "duree_s": 0.7,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 152.7,
+      "t_arrivee": 153.2,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": null,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "t_depart": 153.3,
+      "t_arrivee": 153.6,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 153.3,
+      "t_arrivee": 153.6,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:sentinelle",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 153.4,
+      "t_arrivee": 153.7,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:notifv2",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 153.6,
+      "t_arrivee": 154.4,
+      "duree_s": 0.8,
+      "statut": 200
+    },
+    {
+      "clef": "state:sentinelle",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 154.2,
+      "t_arrivee": 154.4,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:sentinelle",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 154.7,
+      "t_arrivee": 155.2,
+      "duree_s": 0.5,
+      "statut": 200
+    },
+    {
+      "clef": "state:notifv2",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 156.6,
+      "t_arrivee": 158.8,
+      "duree_s": 2.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_tag_2026-10-25",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 157.2,
+      "t_arrivee": 158.8,
+      "duree_s": 1.6,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_archiv_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 159.2,
+      "t_arrivee": 159.4,
+      "duree_s": 0.2,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 159.4,
+      "t_arrivee": 159.7,
+      "duree_s": 0.3,
+      "statut": 200
+    },
+    {
+      "clef": "state:eventlog_stand",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 159.7,
+      "t_arrivee": 160.2,
+      "duree_s": 0.5,
+      "statut": 200
+    }
+  ],
+  "console_avertissements": [
+    {
+      "t": 3.7,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 7.7,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 11.4,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 14.8,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 19.1,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 23.5,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 26.9,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 30.3,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 37.1,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 41.3,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 44.7,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 49.2,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 53,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 56.5,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 72.4,
+      "type": "warning",
+      "texte": "[storage] Kollision beim Nachsenden — wartet auf Bestaetigung: state:eventlog_archiv_tag_2026-10-25"
+    },
+    {
+      "t": 84.2,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 87.6,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 90.9,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 94.3,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 97.9,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 102,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 110.1,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 110.9,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 116,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 116.8,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 121,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 121.8,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 125.2,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 125.9,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 130.3,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 131.1,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 135.5,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 138.5,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 141.9,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 142.6,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 146.1,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 152.7,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "t": 159.4,
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    }
+  ],
+  "ecritures_state_verwaltung": [
+    {
+      "clef": "state:verwaltung",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "t_depart": 131.7,
+      "t_arrivee": 132.3,
+      "duree_s": 0.6,
+      "statut": 200
+    }
+  ],
+  "decoupage": {
+    "avant_le_depart_de_la_requete_s": 131.7,
+    "duree_de_la_requete_s": 0.6,
+    "apres_la_reponse_s": 2.9,
+    "lecture": "avant = file locale (sSeriell, reprises, collisions des clefs voisines) ; durée = réseau ; après = rendu"
+  },
+  "trafic_par_clef": {
+    "state:notifv2": {
+      "n": 5,
+      "duree_totale_s": 2.3
+    },
+    "state:eventlog_archiv_tag_2026-10-25": {
+      "n": 45,
+      "duree_totale_s": 39.7
+    },
+    "state:eventlog_archiv_stand": {
+      "n": 26,
+      "duree_totale_s": 4
+    },
+    "state:eventlog": {
+      "n": 33,
+      "duree_totale_s": 8
+    },
+    "state:eventlog_stand": {
+      "n": 32,
+      "duree_totale_s": 6.2
+    },
+    "/rest/v1/rpc/glocke_senden": {
+      "n": 81,
+      "duree_totale_s": 16.4
+    },
+    "/rest/v1/rpc/plan_woche_lesen": {
+      "n": 13,
+      "duree_totale_s": 2.7
+    },
+    "state:verwaltung": {
+      "n": 1,
+      "duree_totale_s": 0.6
+    }
+  },
+  "exemplaires_apres": 1,
+  "exemplaires_apres_rechargement": 1,
+  "verdict": "RETRAIT FAIT — un seul exemplaire reste, comme la source le prescrit"
+}

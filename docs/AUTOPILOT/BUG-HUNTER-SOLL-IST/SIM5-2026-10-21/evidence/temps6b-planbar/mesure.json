@@ -1,0 +1,42 @@
+{
+  "quand": "2026-10-25T11:43:50.549Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mitarbeiter": "Alice Muster",
+  "ecritures": 4,
+  "ecritures_spontanees_par_clef": {
+    "state:notifv2": 2,
+    "state:eventlog": 1,
+    "state:eventlog_stand": 1
+  },
+  "build_debut": "index-BpVJWF4F.js",
+  "ligne_trouvee": true,
+  "jeton_gesperrt": true,
+  "jeton_texte": "GESPERRT",
+  "aufnahme_schirm_present": true,
+  "planbar": false,
+  "fonctions": "🧩 Funktionen: 100 SI · 150 SA · 250 BAE",
+  "controle": "✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 25.10.2026, 12:31 ? unklar✕ ungültig📨 Dokument anfordern",
+  "lage_presente": true,
+  "lage": [
+    {
+      "fonction": "🧩 100 SI",
+      "etat": "GESPERRT",
+      "motifs": "🔒 Psychologische Untersuchung (fehlt) · Bahnarzt-Untersuchung (fehlt) · Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 100 SI Sicherungsposten (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 250 BAE Bahnerder (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt) · SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI"
+    },
+    {
+      "fonction": "🧩 150 SA",
+      "etat": "GESPERRT",
+      "motifs": "🔒 Psychologische Untersuchung (fehlt) · Bahnarzt-Untersuchung (fehlt) · Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 100 SI Sicherungsposten (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 250 BAE Bahnerder (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+    },
+    {
+      "fonction": "🧩 250 BAE",
+      "etat": "GESPERRT",
+      "motifs": "🔒 Psychologische Untersuchung (fehlt) · Bahnarzt-Untersuchung (fehlt) · Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 100 SI Sicherungsposten (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 250 BAE Bahnerder (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+    }
+  ],
+  "lage_total": 3,
+  "aufnahme_texte": "⛓️ Aufnahme starten",
+  "build_fin": "index-BpVJWF4F.js",
+  "bundle_stable": true,
+  "verdict_passe": "passe VALIDE"
+}

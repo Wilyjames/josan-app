@@ -41,7 +41,7 @@ const FUELLER = Object.freeze({
  *   · `protokoll`  `{ geschrieben, gekuerzt }` : chaque texte posé, et ceux
  *                  qui n'ont pas tenu dans leur case.
  */
-export async function fuelleOriginal({ gabarit, dokument, vorlage }) {
+export async function fuelleOriginal({ gabarit, dokument, vorlage, pruefungen = null }) {
   const schluessel = originalSchluessel(gabarit);
   if (!schluessel) throw new Error("Für diese Vorlage ist kein Original hinterlegt");
   const D = normDokument(dokument);
@@ -64,7 +64,7 @@ export async function fuelleOriginal({ gabarit, dokument, vorlage }) {
     fett: await pdf.embedFont(StandardFonts.HelveticaBold),
   };
   const protokoll = { geschrieben: [], gekuerzt: [] };
-  const beiblatt = await FUELLER[schluessel]({ pdf, leer, fonts, G: gabarit, D, protokoll });
+  const beiblatt = await FUELLER[schluessel]({ pdf, leer, fonts, G: gabarit, D, protokoll, pruefungen });
   return { pdf, schluessel, seiten: pdf.getPageCount(), beiblatt, protokoll };
 }
 

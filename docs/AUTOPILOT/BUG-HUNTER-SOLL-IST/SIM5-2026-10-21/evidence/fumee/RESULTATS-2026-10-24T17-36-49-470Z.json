@@ -1,0 +1,18 @@
+{
+  "quand": "2026-10-24T17:36:49.470Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-rolle-unterkunft",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "connexion refusée pour p-rolle-rolle-unterkunft : le formulaire a repondu : « E-Mail oder Passwort falsch. » (identifiants refuses, mauvais monde, compte non active, ou trop d'essais)"
+    },
+    {
+      "konto": "p-rolle-rolle-fahrgemeinschaft",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "connexion refusée pour p-rolle-rolle-fahrgemeinschaft : le formulaire a repondu : « E-Mail oder Passwort falsch. » (identifiants refuses, mauvais monde, compte non active, ou trop d'essais)"
+    }
+  ]
+}

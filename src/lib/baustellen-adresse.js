@@ -52,3 +52,116 @@ export function baustellenAdresse(buch, baustelle) {
 }
 
 export default baustellenAdresse;
+
+// ============================================================
+//  30.10.2026 · K1-UNTERKUNFT-ADRESSEN — L'ADRESSE EN CHAMPS, À UNE SEULE PLACE.
+//
+//  Inhaber, 30.10 ~22:55 : « il doit aussi pouvoir de son module mettre les
+//  adresses des Baustellen pour que ça marche et cela doit être mis dans un
+//  panel central pour toute l'app ».
+//
+//  BESTANDSAUFNAHME (mesurée) : UNE seule source existe déjà, le carnet
+//  `stammdaten.baustellenAdr` (nom → texte), écrit par Kraftstoff › Adressen et
+//  par la cascade des Baustellen (renommer, supprimer). La Kasten-Adresse d'une
+//  semaine (`week.blocks[].addr`) n'est pas une copie : elle prime pour SA
+//  semaine, par décision. Deux lecteurs indexaient le carnet à la main, sans la
+//  norme du nom : `zielAdresseVon` (kraftstoff/hooks.js) et la fusion des
+//  chantiers proches (fahrgemeinschaft/logic.js) — ils passent désormais ici.
+//
+//  ADDITIF : le texte reste la vérité que TOUS lisent (`baustellenAdresse`). Les
+//  champs (Straße, PLZ, Ort, Land, coordonnées facultatives) vivent à côté dans
+//  `stammdaten.baustellenAdrFelder` ; une adresse ancienne, texte seul, se lit
+//  en champs par `adresseZerlegen` sans être réécrite. Rien n'est supprimé.
+// ============================================================
+
+/** Le pays par défaut : le géocodeur de la maison ne cherche qu'en Allemagne
+ *  (`geocodeMitGrund`, countrycodes=de). */
+export const LAND_STANDARD = "Deutschland";
+const IST_DE = (land) => !String(land ?? "").trim() || /^(de|deu|deutschland|germany|allemagne)$/i.test(String(land).trim());
+const sauber = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
+
+/** Un texte « Straße Nr, PLZ Ort[, Land] » → ses champs. Ce qui ne se reconnaît
+ *  pas reste dans `strasse` : on ne jette jamais un mot saisi. */
+export function adresseZerlegen(text) {
+  const t = sauber(text);
+  const leer = { strasse: "", plz: "", ort: "", land: "" };
+  if (!t) return leer;
+  const teile = t.split(",").map(sauber).filter(Boolean);
+  let land = "";
+  if (teile.length > 1 && !/\d/.test(teile[teile.length - 1]) && teile.length >= 3) land = teile.pop();
+  const idx = teile.findIndex((x) => /^\d{4,5}\b/.test(x));
+  if (idx >= 0) {
+    const m = /^(\d{4,5})\s*(.*)$/.exec(teile[idx]);
+    return { strasse: teile.slice(0, idx).join(", "), plz: m[1], ort: sauber(m[2]) || teile.slice(idx + 1).join(", "), land };
+  }
+  // « Straße 1 67655 Kaiserslautern » sans virgule
+  const m = /^(.*?)[\s,]+(\d{5})\s+(.+)$/.exec(t);
+  if (m) return { strasse: sauber(m[1]), plz: m[2], ort: sauber(m[3]), land };
+  return { ...leer, strasse: teile.join(", "), land };
+}
+
+/** Les champs → le texte que tous les lecteurs lisent. Le pays ne s'écrit que
+ *  s'il n'est pas l'Allemagne, pour que le texte d'hier reste le texte d'aujourd'hui. */
+export function adresseZusammensetzen(felder) {
+  const f = felder || {};
+  const strasse = sauber(f.strasse), plz = sauber(f.plz), ort = sauber(f.ort), land = sauber(f.land);
+  const ortTeil = sauber(`${plz} ${ort}`);
+  return [strasse, ortTeil, IST_DE(land) ? "" : land].filter(Boolean).join(", ");
+}
+
+/** La clé du carnet sous laquelle ce chantier est DÉJÀ écrit (même norme que
+ *  la lecture), sinon le nom tel quel : une écriture ne crée pas de doublon. */
+export function adressSchluessel(sd, baustelle) {
+  const name = sauber(baustelle);
+  if (!name) return "";
+  const buch = (sd && sd.baustellenAdr) || {};
+  const felder = (sd && sd.baustellenAdrFelder) || {};
+  if (Object.prototype.hasOwnProperty.call(buch, name)) return name;
+  const g = norm(name);
+  for (const k of [...Object.keys(buch), ...Object.keys(felder)]) if (norm(k) === g) return k;
+  return name;
+}
+
+/** L'adresse d'un chantier EN CHAMPS, lue dans les Stammdaten.
+ *  `quelle` : « felder » (saisie en champs), « text » (adresse ancienne, texte
+ *  seul, lue sans la réécrire) ou « leer ».
+ *  @returns {{text:string, strasse:string, plz:string, ort:string, land:string, lat:number|null, lon:number|null, geprueft:string, quelle:string}} */
+export function baustellenAdresseFelder(sd, baustelle) {
+  const text = baustellenAdresse((sd && sd.baustellenAdr) || {}, baustelle);
+  const k = adressSchluessel(sd, baustelle);
+  const f = (sd && sd.baustellenAdrFelder && sd.baustellenAdrFelder[k]) || null;
+  const koord = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+  if (f && text && adresseZusammensetzen(f) === text)
+    return { text, strasse: sauber(f.strasse), plz: sauber(f.plz), ort: sauber(f.ort), land: sauber(f.land) || LAND_STANDARD,
+      lat: koord(f.lat), lon: koord(f.lon), geprueft: sauber(f.geprueft), quelle: "felder" };
+  if (!text) return { text: "", strasse: "", plz: "", ort: "", land: LAND_STANDARD, lat: null, lon: null, geprueft: "", quelle: "leer" };
+  // Le texte a changé ailleurs (Kraftstoff d'hier, import) : le TEXTE gagne,
+  // les champs se relisent depuis lui, et des coordonnées d'un autre texte ne valent plus.
+  const z = adresseZerlegen(text);
+  return { text, ...z, land: z.land || LAND_STANDARD, lat: null, lon: null, geprueft: "", quelle: "text" };
+}
+
+/** ÉCRIRE une adresse, à un seul endroit. Pur : rend les Stammdaten nouvelles.
+ *  Le texte (`baustellenAdr`) ET les champs (`baustellenAdrFelder`) changent
+ *  ensemble ; des coordonnées ne survivent qu'au même texte.
+ *  @param {object} sd les Stammdaten
+ *  @param {string} baustelle le nom du chantier
+ *  @param {{strasse?:string, plz?:string, ort?:string, land?:string, lat?:number, lon?:number, geprueft?:string}|string} eingabe */
+export function mitBaustellenAdresse(sd, baustelle, eingabe) {
+  const k = adressSchluessel(sd, baustelle);
+  if (!k) return sd;
+  const alt = baustellenAdresseFelder(sd, k);
+  const roh = typeof eingabe === "string" ? adresseZerlegen(eingabe) : (eingabe || {});
+  const felder = { strasse: sauber(roh.strasse), plz: sauber(roh.plz), ort: sauber(roh.ort), land: sauber(roh.land) };
+  const text = typeof eingabe === "string" ? sauber(eingabe) : adresseZusammensetzen(felder);
+  const gleich = text === alt.text;
+  const lat = typeof roh.lat === "number" ? roh.lat : (gleich ? alt.lat : null);
+  const lon = typeof roh.lon === "number" ? roh.lon : (gleich ? alt.lon : null);
+  const geprueft = sauber(roh.geprueft) || (gleich ? alt.geprueft : "");
+  const buch = { ...((sd && sd.baustellenAdr) || {}), [k]: text };
+  const fb = { ...((sd && sd.baustellenAdrFelder) || {}) };
+  if (!text) delete fb[k];
+  else fb[k] = { ...felder, land: felder.land || LAND_STANDARD,
+    ...(lat != null && lon != null ? { lat, lon } : {}), ...(geprueft ? { geprueft } : {}) };
+  return { ...(sd || {}), baustellenAdr: buch, baustellenAdrFelder: fb };
+}

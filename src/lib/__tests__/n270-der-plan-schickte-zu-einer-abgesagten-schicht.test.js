@@ -126,7 +126,7 @@ describe("n°270 · UNIT — le message ne donne plus de consigne pour un jour a
     expect(nachricht("").split("\n").find((l) => l.startsWith("*Deine Woche im Überblick:*")))
       .toBe("*Deine Woche im Überblick:* 2 Einsätze · 15:00 h netto");
     expect(nachricht("Ausfallschicht bezahlt").split("\n").find((l) => l.startsWith("*Deine Woche im Überblick:*")))
-      .toBe("*Deine Woche im Überblick:* 1 Einsätze · 7:30 h netto · 1× Ausfall");
+      .toBe("*Deine Woche im Überblick:* 1 Einsatz · 7:30 h netto · 1× Ausfall"); // R34 : singulier
   });
 
   it("⑤ le VOISIN reste intact : le jour qui a lieu garde toutes ses consignes", () => {

@@ -203,33 +203,6 @@
      "deckung": []
     },
     {
-     "view": "fuel",
-     "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-06|k10-master-fuel#deckung"
-     ]
-    },
-    {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
-     "v3": [
-      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
-     ],
-     "deckung": []
-    },
-    {
-     "view": "matverfolgung",
-     "label": "Material-QR",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-07|k10-master-matverfolgung#deckung"
-     ]
-    },
-    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -246,6 +219,42 @@
      "deckung": [
       "2026-12-09|k10-master-notation#deckung"
      ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-master-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "KRAFTSTOFF",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-master-fuel#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/0"
+     ],
+     "deckung": []
     },
     {
      "view": "wa",
@@ -493,7 +502,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
      ],
@@ -502,7 +511,7 @@
     {
      "view": "lohn",
      "label": "Lohnabrechnungen",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
      ],
@@ -511,7 +520,7 @@
     {
      "view": "lohnmonat",
      "label": "Lohn-Monat",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-13|k10-master-lohnmonat#deckung"
@@ -520,7 +529,7 @@
     {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
      ],
@@ -615,15 +624,6 @@
      "deckung": [
       "2026-11-27|k10-master-konto#deckung"
      ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [
-      "DREHBUCH-14-TAGE.json#2026-11-29/master/0"
-     ],
-     "deckung": []
     }
    ],
    "ohneMenue": [],
@@ -1511,33 +1511,6 @@
      ]
     },
     {
-     "view": "fuel",
-     "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-15|k10-gf-fuel#deckung"
-     ]
-    },
-    {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-16|k10-gf-material#deckung"
-     ]
-    },
-    {
-     "view": "matverfolgung",
-     "label": "Material-QR",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-11-26|k10-gf-matverfolgung#deckung"
-     ]
-    },
-    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -1554,6 +1527,42 @@
       "DREHBUCH-14-TAGE.json#2026-12-06/gf/0"
      ],
      "deckung": []
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-gf-material#deckung"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-gf-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "KRAFTSTOFF",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-gf-fuel#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-gf-showroom#deckung"
+     ]
     },
     {
      "view": "wa",
@@ -1801,7 +1810,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-03|k10-gf-lohnauto#deckung"
@@ -1810,7 +1819,7 @@
     {
      "view": "lohn",
      "label": "Lohnabrechnungen",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-04|k10-gf-lohn#deckung"
@@ -1819,7 +1828,7 @@
     {
      "view": "lohnmonat",
      "label": "Lohn-Monat",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-05|k10-gf-lohnmonat#deckung"
@@ -1828,7 +1837,7 @@
     {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-06|k10-gf-loehne#deckung"
@@ -1913,15 +1922,6 @@
      "v3": [],
      "deckung": [
       "2026-12-15|k10-gf-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-16|k10-gf-showroom#deckung"
      ]
     }
    ],
@@ -2621,43 +2621,6 @@
      ]
     },
     {
-     "view": "fuel",
-     "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-09|k10-teamleiter-fuel#deckung"
-     ],
-     "verweigert": [
-      {
-       "tor": "kraftstoffRepository.ablehnen",
-       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kraftstoff“ nicht schreiben"
-      },
-      {
-       "tor": "lnManagementRepository.tankbelegZuordnen",
-       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
-      }
-     ]
-    },
-    {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-10|k10-teamleiter-material#deckung"
-     ]
-    },
-    {
-     "view": "matverfolgung",
-     "label": "Material-QR",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-11|k10-teamleiter-matverfolgung#deckung"
-     ]
-    },
-    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -2679,6 +2642,52 @@
      "v3": [],
      "deckung": [
       "2026-12-13|k10-teamleiter-notation#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-teamleiter-material#deckung"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-teamleiter-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "KRAFTSTOFF",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-teamleiter-fuel#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kraftstoff“ nicht schreiben"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+      }
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-teamleiter-showroom#deckung"
      ]
     },
     {
@@ -2832,15 +2841,6 @@
      "v3": [],
      "deckung": [
       "2026-12-06|k10-teamleiter-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-07|k10-teamleiter-showroom#deckung"
      ]
     }
    ],
@@ -3424,6 +3424,16 @@
      ]
     },
     {
+     "view": "todosall",
+     "label": "Alle Aufgaben",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-einsatzleiter-todosall#deckung"
+     ],
+     "qcm": "QCM C5 b (Inhaber 30.10.2026) : « Seulement attribuer des tâches » — l'EL voit « Alle Aufgaben » (LOS-R1)"
+    },
+    {
      "view": "cockpit",
      "label": "Cockpit",
      "gruppe": "STEUERUNG",
@@ -3493,9 +3503,18 @@
      ]
     },
     {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-einsatzleiter-notation#deckung"
+     ]
+    },
+    {
      "view": "material",
      "label": "Material",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "v3": [],
      "deckung": [
       "2026-12-16|k10-einsatzleiter-material#deckung"
@@ -3504,19 +3523,19 @@
     {
      "view": "matverfolgung",
      "label": "Material-QR",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "v3": [],
      "deckung": [
       "2026-11-26|k10-einsatzleiter-matverfolgung#deckung"
      ]
     },
     {
-     "view": "notation",
-     "label": "Notation & Stellungnahme",
-     "gruppe": "PLANUNG",
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
      "v3": [],
      "deckung": [
-      "2026-11-27|k10-einsatzleiter-notation#deckung"
+      "2026-11-27|k10-einsatzleiter-showroom#deckung"
      ]
     },
     {
@@ -3690,7 +3709,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-14|k10-einsatzleiter-lohnauto#deckung"
@@ -3764,15 +3783,6 @@
      "v3": [],
      "deckung": [
       "2026-11-26|k10-einsatzleiter-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-11-27|k10-einsatzleiter-showroom#deckung"
      ]
     }
    ],
@@ -5452,7 +5462,7 @@
     {
      "view": "fuel",
      "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
+     "gruppe": "KRAFTSTOFF",
      "komponente": "KraftstoffFuelView, repli sur KraftstoffView (sans le Leitstand)",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5677",
@@ -5460,6 +5470,20 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "Le Leitstand (Anfragen & Belege, Zuordnung des Tankbelegs) n'est monté que pour master, chefin, kraftstoff (kann, App.jsx:14488 et 14520). Le Lohn voit l'Auswertung: onglets Woche, Verlauf & Bericht, Adressen (App.jsx:14625-14840): les semaines avec Auto-Einsätze, le bouton « berechnen » / « ↻ neu » par semaine (calcFuelWeek, écrit dans fuelwk par setFuelwk, état sans porte), le WhatsApp-Bericht à la Chefin, l'état du Kraftstoff-Konto. Les paramètres (canParam) lui sont fermés (App.jsx:14752). Sa tâche de paie sur le carburant, la retenue, est dans Abzüge (lohnauto).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe de toute la Disposition (« alle Zugänge sehen alles »), messages épinglés, messages privés par personne ou par fonction avec copie, réponses (App.jsx:17623-17750). Écrit dans showroom et dispoMsgs (état App), sans porte de tore.json.",
      "verweigert": [],
      "v3": []
     },
@@ -5688,9 +5712,19 @@
      "v3": []
     },
     {
+     "view": "urlaubverw",
+     "label": "Urlaub",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-lohn-urlaubverw#deckung"
+     ],
+     "qcm": "QCM B7 b (Inhaber 30.10.2026) : « la paie voit les jours des congés et peut lire et écrire » (LOS-R1/R1B)"
+    },
+    {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnBereich (sept onglets: Lohn-Monat, Mitarbeiter-Verlauf, Nachweis, Büro, Abzüge, Klärung, Konditionen)",
      "datei": "src/modules/lohn/components/LohnBereich.jsx",
      "renderZeile": "src/legacy/App.jsx:5821",
@@ -5902,7 +5936,7 @@
     {
      "view": "lohn",
      "label": "Lohnabrechnungen",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnView",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5808",
@@ -5921,7 +5955,7 @@
     {
      "view": "lohnmonat",
      "label": "Lohn-Monat",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnMonatView (version historique du Lohn-Monat)",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5809",
@@ -5943,7 +5977,7 @@
     {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnSaetzeView (LohnZustaendig + LohnSaetze)",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5810",
@@ -6037,20 +6071,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang »: nom, téléphone, anniversaire, photo, mot de passe, choix du profil quand le compte en porte plusieurs (onProfilwahl); « Benachrichtigungen »: push sur cet appareil (PushOptIn, App.jsx:17518-17520). Les sections « ANZEIGE, STANDARD FÜR ALLE » (master seul, App.jsx:17525) et « TEAM & ROLLEN » (istAdmin, App.jsx:17548) ne sont pas rendues. Le profil s'écrit dans dispoProfiles (état App), sans porte de tore.json; la seule porte de l'écran (notificationsRepository.sende, App.jsx:17454) sert à l'Administrator quand il retire un rôle.",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe de toute la Disposition (« alle Zugänge sehen alles »), messages épinglés, messages privés par personne ou par fonction avec copie, réponses (App.jsx:17623-17750). Écrit dans showroom et dispoMsgs (état App), sans porte de tore.json.",
      "verweigert": [],
      "v3": []
     }
@@ -7084,6 +7104,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-verwaltung-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -7276,15 +7305,6 @@
       "DREHBUCH-14-TAGE.json#2026-12-09/verwaltung/2"
      ],
      "deckung": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-11-29|k10-verwaltung-showroom#deckung"
-     ]
     }
    ],
    "ohneMenue": [],
@@ -8073,7 +8093,7 @@
     {
      "view": "material",
      "label": "Material",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "komponente": "MaterialView",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5678",
@@ -8172,7 +8192,7 @@
     {
      "view": "matverfolgung",
      "label": "Material-QR",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "komponente": "MatVerfolgungStandalone (rend MaterialVerfolgung)",
      "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
      "renderZeile": "src/legacy/App.jsx:5680",
@@ -8271,6 +8291,20 @@
       "DREHBUCH-14-TAGE.json#2026-12-03/material/2",
       "DREHBUCH-14-TAGE.json#2026-12-03/material/3"
      ]
+    },
+    {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
     },
     {
      "view": "msgs",
@@ -8470,20 +8504,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
      "verweigert": [],
      "v3": []
     }
@@ -9533,6 +9553,20 @@
      "v3": []
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -10141,20 +10175,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
      "verweigert": [],
      "v3": []
     }
@@ -11128,7 +11148,7 @@
     {
      "view": "fuel",
      "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
+     "gruppe": "KRAFTSTOFF",
      "komponente": "KraftstoffFuelView (KraftstoffLeitstand + KraftstoffView)",
      "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
      "renderZeile": "src/legacy/App.jsx:5677",
@@ -11306,6 +11326,20 @@
       "DREHBUCH-14-TAGE.json#2026-12-07/kraftstoff/0",
       "DREHBUCH-14-TAGE.json#2026-12-08/kraftstoff/0"
      ]
+    },
+    {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
     },
     {
      "view": "msgs",
@@ -11806,20 +11840,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
      "verweigert": [],
      "v3": []
     }
@@ -12924,9 +12944,9 @@
     },
     {
      "view": "chat",
-     "label": "Chat",
+     "label": "Team",
      "gruppe": "MA-TABBAR",
-     "komponente": "MaChat (avec MaChatSchichten pour le segment Schichten et MaAnschlaege pour le Schwarzes Brett)",
+     "komponente": "MaChat (onglet « Team » : MaChatSchichten avec MaEinreichen — « Einreichen » Häufig / Nach Abteilung, « Meine Anträge » — pour le segment Schichten, et MaAnschlaege)",
      "datei": "src/legacy/App.jsx (MaChat ligne 20771) ; src/modules/chat/components/MaChatSchichten.jsx ; src/modules/anschlaege/components/MaAnschlaege.jsx",
      "renderZeile": "src/legacy/App.jsx:19515",
      "funktionell": true,
@@ -13006,6 +13026,92 @@
      ]
     },
     {
+     "view": "tank",
+     "label": "Tank",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaAntraege avec nur=\"kraftstoff\" : KraftstoffBereich (Neue Anfrage, Meine Anfragen, solde, Belege, VerbrauchMeineWoche)",
+     "datei": "src/legacy/App.jsx (MaAntraege, montage commun antr/tank) ; src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:20023",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "was": "Neue Kraftstoff-Anfrage (Stepper 5 étapes, Schicht du jour proposée ou motif hors planning de la liste fermée) : KraftstoffAnfrage.jsx:377"
+      },
+      {
+       "tor": "kraftstoffRepository.tuevAbweisen",
+       "was": "Procès-verbal du refus d'un véhicule sans TÜV valable, cloche au Fuhrpark : KraftstoffAnfrage.jsx:262"
+      },
+      {
+       "tor": "kraftstoffRepository.belegEinreichen",
+       "was": "Tankbeleg einreichen (photo, montant) : MeineAnfragen.jsx:413 (BelegUpload)"
+      },
+      {
+       "tor": "kraftstoffRepository.belegErgaenzen",
+       "was": "Tankbeleg nachreichen, un second ticket ne remplace jamais le premier : MeineAnfragen.jsx:454"
+      },
+      {
+       "tor": "kraftstoffRepository.chatSenden",
+       "was": "Répondre dans le fil du Tankbeleg : MeineAnfragen.jsx:419 → TransaktionsChat.jsx:45"
+      }
+     ],
+     "nurLesen": "Solde et Belege Kraftstoff (Meine Anfragen), ligne « Meine Woche » (estimation, décaissé, reste, hors planning). Brouillon Kraftstoff gardé sur l'appareil (KraftstoffAnfrage.jsx:74).",
+     "verweigert": [
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "bereich": "kraftstoff",
+       "motif": "Kraftstoff-Anfrage ohne Mitarbeiter, es gibt niemanden, an den ausgezahlt wird (src/modules/kraftstoff/repository.js:535) ; la liste fermée des motifs hors planning et « Sonstiges » exigent un mot (motivFehler :550-551)"
+      },
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "bereich": "kraftstoff",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : onglet « Neue Anfrage » `disabled={nurLesen}` src/modules/kraftstoff/components/KraftstoffBereich.jsx:29"
+      },
+      {
+       "tor": "kraftstoffRepository.belegEinreichen",
+       "bereich": "kraftstoff",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : « Beleg fehlt » sans upload src/modules/kraftstoff/components/MeineAnfragen.jsx:414"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/27",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/34",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/12"
+     ]
+    },
+    {
      "view": "material",
      "label": "Material",
      "gruppe": "MA-TABBAR",
@@ -13076,16 +13182,18 @@
       "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/20",
       "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
      ]
-    },
+    }
+   ],
+   "ohneMenue": [
     {
      "view": "antr",
      "label": "Anträge",
-     "gruppe": "MA-TABBAR",
+     "gruppe": "MA-OHNE-REITER",
      "komponente": "MaAntraege (avec AntragModal, KraftstoffBereich, MaSonstigeAntraege, SakraLnBereich, MaStellungnahme, MaNkErklaerungen)",
      "datei": "src/legacy/App.jsx (MaAntraege ligne 20853, AntragModal 21301, submit 19160) ; src/modules/kraftstoff/components/KraftstoffBereich.jsx ; src/modules/antraege/components/MaSonstigeAntraege.jsx ; src/modules/ln/components/SakraLnBereich.jsx ; src/modules/notation/components/MaStellungnahme.jsx ; src/modules/audit/components/MaNkErklaerungen.jsx",
      "renderZeile": "src/legacy/App.jsx:19526",
      "funktionell": true,
-     "befund": "",
+     "befund": "07.11 T2-a v20 : sorti de la barre ; écran et adresse /ma/antr gardés. Entrée visible : « Meine Anträge » en tête de Team (data-anker ma-meine-antraege) ; notifications tab:\"antr\".",
      "kannSchreiben": [
       {
        "tor": "abwesenheitTor.erfassen",
@@ -13306,12 +13414,12 @@
     {
      "view": "profil",
      "label": "Profil",
-     "gruppe": "MA-TABBAR",
+     "gruppe": "MA-OHNE-REITER",
      "komponente": "MaProfil (avec MaFahrzeugPanel, MaUnterkunftPanel, MaFahrgemeinschaftPanel, PushOptIn)",
      "datei": "src/legacy/App.jsx (MaProfil ligne 20944, MaFahrzeugPanel 19775, MaUnterkunftPanel 19590, MaFahrgemeinschaftPanel 19653) ; src/modules/notifications/components/PushOptIn.jsx ; src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
      "renderZeile": "src/legacy/App.jsx:19548",
      "funktionell": true,
-     "befund": "",
+     "befund": "07.11 T2-a v20 : sorti de la barre ; écran et adresse /ma/profil gardés. Entrée visible : l'avatar de l'en-tête (data-anker ma-avatar).",
      "kannSchreiben": [
       {
        "tor": "fuhrparkRepository.protokollAnlegen",
@@ -13410,7 +13518,6 @@
      ]
     }
    ],
-   "ohneMenue": [],
    "tore": {
     "offen": 0,
     "zu": 20,
@@ -16086,6 +16193,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-unterkunft-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -16191,15 +16307,6 @@
      "v3": [],
      "deckung": [
       "2026-12-14|k10-unterkunft-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-15|k10-unterkunft-showroom#deckung"
      ]
     }
    ],
@@ -16810,6 +16917,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-fahrgemeinschaft-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -16939,15 +17055,6 @@
      "v3": [],
      "deckung": [
       "2026-12-11|k10-fahrgemeinschaft-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-12|k10-fahrgemeinschaft-showroom#deckung"
      ]
     }
    ],
@@ -17427,6 +17534,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-statistiker-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -17502,15 +17618,6 @@
      "v3": [],
      "deckung": [
       "2026-12-08|k10-statistiker-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-09|k10-statistiker-showroom#deckung"
      ]
     }
    ],
@@ -18127,6 +18234,16 @@
      "verweigert": []
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-lnb-showroom#deckung"
+     ],
+     "verweigert": []
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -18201,16 +18318,6 @@
      "v3": [],
      "deckung": [
       "2026-12-02|k10-lnb-konto#deckung"
-     ],
-     "verweigert": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-03|k10-lnb-showroom#deckung"
      ],
      "verweigert": []
     }
@@ -18992,6 +19099,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-projektmanager-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -19067,15 +19183,6 @@
      "v3": [],
      "deckung": [
       "2026-11-27|k10-projektmanager-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-11-28|k10-projektmanager-showroom#deckung"
      ]
     }
    ],
@@ -19396,6 +19503,14 @@
      ]
     },
     {
+     "view": "gfcockpit",
+     "label": "Zahlen-Cockpit",
+     "gruppe": "GESCHÄFTSFÜHRUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "berichte",
      "label": "Berichte",
      "gruppe": "GESCHÄFTSFÜHRUNG",
@@ -19403,6 +19518,46 @@
      "deckung": [
       "2026-12-02|k10-qm-berichte#deckung"
      ]
+    },
+    {
+     "view": "koord",
+     "label": "Koordination",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "todosall",
+     "label": "Alle Aufgaben",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "ziele",
+     "label": "Ziele",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "ueberwachung",
+     "label": "Überwachung",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "cockpit",
+     "label": "Cockpit",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "monat",
@@ -19418,6 +19573,46 @@
        "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben"
       }
      ]
+    },
+    {
+     "view": "finanzen",
+     "label": "Kosten & Erlöse",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "rentab",
+     "label": "Rentabilität je Baustelle",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "statzuord",
+     "label": "Kosten-Zuordnung",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "statkosten",
+     "label": "Kostenmodell",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "defizit",
+     "label": "Wirtschaft",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "plan",
@@ -19487,9 +19682,55 @@
      ]
     },
     {
+     "view": "ln",
+     "label": "Leistungsnachweise",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-qm-ln#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "klaerungRepository.abschliessen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+      }
+     ]
+    },
+    {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-qm-material#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "materialRepository.ausgabeStornieren",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben"
+      }
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "fuel",
      "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
+     "gruppe": "KRAFTSTOFF",
      "v3": [],
      "deckung": [
       "2026-12-09|k10-qm-fuel#deckung"
@@ -19506,34 +19747,29 @@
      ]
     },
     {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
      "v3": [],
      "deckung": [
-      "2026-12-10|k10-qm-material#deckung"
-     ],
-     "verweigert": [
-      {
-       "tor": "materialRepository.ausgabeStornieren",
-       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben"
-      }
+      "2026-12-07|k10-qm-showroom#deckung"
      ]
     },
     {
-     "view": "ln",
-     "label": "Leistungsnachweise",
-     "gruppe": "PLANUNG",
+     "view": "wa",
+     "label": "WhatsApp",
+     "gruppe": "KOMMUNIKATION",
      "v3": [],
-     "deckung": [
-      "2026-12-11|k10-qm-ln#deckung"
-     ],
-     "verweigert": [
-      {
-       "tor": "klaerungRepository.abschliessen",
-       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
-      }
-     ]
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "unbest",
+     "label": "Bestätigungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "durchfuehrung",
@@ -19626,6 +19862,95 @@
      ]
     },
     {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzzuord#deckung"
+     ]
+    },
+    {
+     "view": "fzprotokoll",
+     "label": "Übergabe-Protokolle",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzprotokoll#deckung"
+     ]
+    },
+    {
+     "view": "fzpostfach",
+     "label": "Fahrzeugpostfach",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "fzfuehrerschein",
+     "label": "Führerscheine",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzfuehrerschein#deckung"
+     ]
+    },
+    {
+     "view": "fzadac",
+     "label": "ADAC",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzadac#deckung"
+     ]
+    },
+    {
+     "view": "fzwartung",
+     "label": "TÜV & Wartung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzwartung#deckung"
+     ]
+    },
+    {
+     "view": "fzereignis",
+     "label": "Ereignisse",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzereignis#deckung"
+     ]
+    },
+    {
+     "view": "fzfahrten",
+     "label": "Fahrten je Fahrzeug",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzfahrten#deckung"
+     ]
+    },
+    {
+     "view": "fzversicherung",
+     "label": "Versicherung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzversicherung#deckung"
+     ]
+    },
+    {
+     "view": "fzkosten",
+     "label": "Kfz-Kosten",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzkosten#deckung"
+     ]
+    },
+    {
      "view": "dokumente",
      "label": "Dokumente & Scheine",
      "gruppe": "PERSONAL & KOSTEN",
@@ -19644,6 +19969,14 @@
      ]
     },
     {
+     "view": "urlaubverw",
+     "label": "Urlaub",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "bestaetigungen",
      "label": "Bestätigungen",
      "gruppe": "PERSONAL & KOSTEN",
@@ -19651,6 +19984,14 @@
      "deckung": [
       "2026-11-29|k10-qm-bestaetigungen#deckung"
      ]
+    },
+    {
+     "view": "kosten",
+     "label": "Kosten",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "psakleidung",
@@ -19662,9 +20003,17 @@
      ]
     },
     {
+     "view": "medizinisch",
+     "label": "Medizin. Unterlagen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-01|k10-qm-lohnauto#deckung"
@@ -19685,13 +20034,45 @@
      ]
     },
     {
+     "view": "lohn",
+     "label": "Lohnabrechnungen",
+     "gruppe": "LOHN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "lohnmonat",
+     "label": "Lohn-Monat",
+     "gruppe": "LOHN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-02|k10-qm-loehne#deckung"
      ]
+    },
+    {
+     "view": "speicher",
+     "label": "Speicher",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "stamm",
+     "label": "Stammdaten",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "projekte",
@@ -19770,21 +20151,20 @@
      ]
     },
     {
+     "view": "diagnose",
+     "label": "System-Health",
+     "gruppe": "SYSTEM",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "konto",
      "label": "Mein Konto",
      "gruppe": "TEAM",
      "v3": [],
      "deckung": [
       "2026-12-06|k10-qm-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-07|k10-qm-showroom#deckung"
      ]
     }
    ],

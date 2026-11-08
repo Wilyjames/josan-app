@@ -1,0 +1,176 @@
+// ============================================================
+//  HYGIÈNE BASE · C — 20261106150330 : le compteur du journal sans table de
+//  transition. DEUX mondes PGlite, la même chaîne, l'un SANS 150330 (l'ancien
+//  comportement), l'autre AVEC 150330 jouée DEUX fois. Le même scénario dans les
+//  deux ; à chaque pas, state:eventlog_stand doit porter le même `anzahl`, le
+//  même marqueur `server` et la même version :
+//   ① une tranche du jour, puis des tranches de jours ; une autre clé ne bouge rien ;
+//   ② 2 000 tranches en UNE instruction : UN recomptage (version + 1) ;
+//   ③ suppression d'une tranche, recomptée ;
+//   ④ le chemin incrémental (josan.eventlog_stand_inkrementell = txid) : aucun
+//     recomptage, et rien ne traîne jusqu'à l'instruction suivante ;
+//   ⑤ structure : aucune table de transition sur app_state, 59 déclencheurs (53 + 6 du train 24) ;
+//     écrire une autre clé ne pose aucune marque ; la marque d'une tranche est
+//     consommée dans la même instruction.
+//   c8 un UPDATE qui renomme une clé en tranche est compté ; c9 un recomptage en panne
+//     retire le marqueur server, comme avant.
+//  Seule différence voulue, mesurée en ⑥ : un upsert qui insère ET met à jour des
+//  tranches dans la même instruction recomptait deux fois (une par événement) ;
+//  il recompte une fois. Même `anzahl`.
+//  DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
+
+const C = "20261106150330_hygiene_c_eventlog_stand_ohne_transition.sql";
+let alt, neu;
+async function welt(mitC) {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  const liste = migrationsListe();
+  expect(liste).toContain(C);
+  for (const f of liste) if (mitC || f !== C) await spielen(db, f);
+  if (mitC) await spielen(db, C);   // ZWEITES Mal
+  return db;
+}
+const tranche = (n, p) => JSON.stringify(Array.from({ length: n }, (_, i) => ({ id: `${p}${i}`, ts: "2026-11-06T10:00:00.000Z", aktion: "t" })));
+const stand = async (db) => {
+  const r = (await db.query("select value, version from public.app_state where key = 'state:eventlog_stand'")).rows;
+  if (!r.length) return null;
+  const v = JSON.parse(r[0].value);
+  return { anzahl: v.anzahl, server: v.server === true, version: Number(r[0].version) };
+};
+async function beide(sql, params) {
+  for (const db of [alt, neu]) await db.query(sql, params);
+  const a = await stand(alt); const b = await stand(neu);
+  expect(b).toEqual(a);
+  return b;
+}
+const setze = "insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1";
+
+beforeAll(async () => { alt = await welt(false); neu = await welt(true); }, 900000);
+afterAll(async () => { for (const db of [alt, neu]) if (db) await db.close(); });
+
+describe("C · même compteur, sans table de transition", () => {
+  it("① tranches et autres clés", async () => {
+    const s0 = await stand(neu);
+    expect(await stand(alt)).toEqual(s0);
+    const s1 = await beide(setze, ["state:eventlog", tranche(3, "a")]);
+    expect(s1.anzahl).toBe((s0 ? s0.anzahl : 0) + 3);
+    expect(s1.server).toBe(true);
+    const s2 = await beide(setze, ["state:eventlog_tag_2026-11-05", tranche(4, "b")]);
+    expect(s2.anzahl).toBe(s1.anzahl + 4);
+    const s3 = await beide(setze, ["state:anderes", '{"x":1}']);
+    expect(s3).toEqual(s2);
+    const s4 = await beide(setze, ["state:eventlog_stand_nicht_tranche", "[1,2]"]);
+    expect(s4).toEqual(s2);
+  });
+
+  it("② 2 000 tranches en une instruction : un seul recomptage", async () => {
+    const vorher = await stand(neu);
+    const s = await beide(`insert into public.app_state (key, value, version)
+      select 'state:eventlog_tag_2025-' || lpad(g::text, 5, '0'), '[{"id":"m' || g || '","ts":"2025-01-01T00:00:00Z"}]', 1
+      from generate_series(1, 2000) g`);
+    expect(s.anzahl).toBe(vorher.anzahl + 2000);
+    expect(s.version).toBe(vorher.version + 1);
+  }, 120000);
+
+  it("③ suppression recomptée", async () => {
+    const vorher = await stand(neu);
+    const s = await beide("delete from public.app_state where key = 'state:eventlog_tag_2026-11-05'");
+    expect(s.anzahl).toBe(vorher.anzahl - 4);
+    const s2 = await beide("delete from public.app_state where key = 'state:anderes'");
+    expect(s2).toEqual(s);
+  });
+
+  it("④ chemin incrémental : pas de recomptage, rien ne traîne", async () => {
+    const vorher = await stand(neu);
+    for (const db of [alt, neu]) {
+      await db.exec("begin");
+      await db.query("select set_config('josan.eventlog_stand_inkrementell', txid_current()::text, true)");
+      await db.query(setze, ["state:eventlog", tranche(5, "i")]);
+      await db.query("select set_config('josan.eventlog_stand_inkrementell', '', true)");
+      await db.query(setze, ["state:anderes2", '{"y":2}']);
+      await db.exec("commit");
+    }
+    const a = await stand(alt); const b = await stand(neu);
+    expect(b).toEqual(a);
+    expect(b).toEqual(vorher);   // le rattrapage incrémental, non simulé ici, aurait tenu le compteur
+  });
+
+  it("⑤ structure : 0 table de transition, 66 déclencheurs ; une autre clé ne pose aucune marque", async () => {
+    const t = (await neu.query(`select count(*)::int n, count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr,
+      count(*) filter (where tgtype & 1 = 0)::int instr from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
+    // Train 26 · 07.11.2026 : 64 → 66, deux déclencheurs de gf-projekte (dfb1b45ba, ACCEPTÉ C.aud-gf 4w4h ; sorti du train 25, repris en train 26) : trg_18_gf03_koordination_zuweisen (20261108209800) et trg_18_pj02_nachtrag_schreiben (20261108209810).
+    // Train 25 · 07.11.2026 : 62 → 64, deux déclencheurs du lot lohn-droits (cf8270e47, ACCEPTÉ) : trg_17_lohndroits_kraftstoff_konto (20261107152700) et trg_17_lohndroits_lohnabzug_monat (20261107152900).
+    // Train 24 · 07.11.2026 : 53 → 62. Trois viennent de la prod (dispoteam 20261106150400, garde dispomsgs, ligne sans transition) :
+    // trg_00_dispomsgs_garde, trg_00_dispomsgs_garde_neu, trg_00_dispomsgs_garde_weg ; et six déclencheurs posés par des lots acceptés, chacun nommé :
+    // trg_13_notifv2_ohne_stueck (droits-fuites 20261106120500), trg_16_d4_datei_autor et
+    // trg_16_d4_datei_fremd (doku-d123 20261107115100), trg_14n_notation_ma_vorschlag (notation-brett
+    // 20261107132500), trg_15y_conf_v1 (ps01 20261107180000), trg_15w_app_state_ln_ma_inhalt (ln-l123 20261107192500).
+    expect(t).toEqual({ n: 66, tr: 0, instr: 1 });
+    const ta = (await alt.query(`select count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr
+      from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
+    expect(ta.tr).toBe(3);   // l'ancien monde, pour que ⑤ prouve quelque chose
+    for (const f of ["eventlog_stand_markieren()", "eventlog_stand_nach_markierung()"]) {
+      for (const r of ["anon", "authenticated", "public"]) {
+        const sql = r === "public"
+          ? `select exists (select 1 from aclexplode((select proacl from pg_proc where oid = 'public.${f}'::regprocedure)) a where a.grantee = 0) h`
+          : `select has_function_privilege('${r}', 'public.${f}', 'execute') h`;
+        expect((await neu.query(sql)).rows[0].h, `${r} ${f}`).toBe(false);
+      }
+    }
+    await neu.exec("begin");
+    await neu.query(setze, ["state:anderes3", "{}"]);
+    const m1 = (await neu.query("select coalesce(current_setting('josan.eventlog_stand_offen', true), '') m")).rows[0].m;
+    await neu.query(setze, ["state:eventlog", tranche(1, "z")]);
+    const m2 = (await neu.query("select coalesce(current_setting('josan.eventlog_stand_offen', true), '') m")).rows[0].m;
+    await neu.exec("rollback");
+    expect(m1).toBe("");
+    expect(m2).toBe("");   // consommée dans l'instruction même
+  });
+
+  it("c8 · un UPDATE qui RENOMME une clé ordinaire en tranche est compté (WHEN sur new.key)", async () => {
+    for (const db of [alt, neu]) await db.query(setze, ["state:wird_tranche", tranche(3, "r")]);
+    const vorher = await stand(neu);
+    const s = await beide("update public.app_state set key = 'state:eventlog_tag_2026-11-07' where key = 'state:wird_tranche'");
+    // un recomptage COMPLET a eu lieu (version + 1) ; il rattrape aussi ce que ④ (incrémental) n'avait pas compté
+    expect(s.version).toBe(vorher.version + 1);
+    expect(s.anzahl).toBeGreaterThanOrEqual(vorher.anzahl + 3);
+    await beide("update public.app_state set key = 'state:war_tranche' where key = 'state:eventlog_tag_2026-11-07'");   // le sens inverse : même compteur que l'ancien
+  });
+
+  it("c9 · si le recomptage échoue, le marqueur server part (le client reprend son compte)", async () => {
+    const defs = [];
+    for (const db of [alt, neu]) {
+      const d = (await db.query("select pg_get_functiondef('public.eventlog_stand_setzen()'::regprocedure) d")).rows[0].d;
+      defs.push(d);
+      await db.exec(`create or replace function public.eventlog_stand_setzen() returns void language plpgsql as $f$ begin raise exception 'c9 : recomptage en panne'; end $f$;`);
+    }
+    try {
+      const s = await beide(setze, ["state:eventlog_tag_2026-11-08", tranche(2, "c")]);
+      expect(s.server).toBe(false);
+      const roh = (await neu.query("select value from public.app_state where key = 'state:eventlog_stand'")).rows[0].value;
+      expect(JSON.parse(roh)).not.toHaveProperty("server");
+    } finally {
+      await alt.exec(defs[0]); await neu.exec(defs[1]);
+    }
+    const s3 = await beide(setze, ["state:eventlog_tag_2026-11-08", tranche(3, "c")]);
+    expect(s3.server).toBe(true);   // réparé : le compteur reprend son marqueur
+  });
+
+  it("⑥ upsert tranche neuve + tranche existante : même anzahl, un recomptage au lieu de deux", async () => {
+    const va = await stand(alt); const vn = await stand(neu);
+    const sql = `insert into public.app_state (key, value, version) values
+      ('state:eventlog', $1, 1), ('state:eventlog_tag_2026-11-04', $2, 1)
+      on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1`;
+    for (const db of [alt, neu]) await db.query(sql, [tranche(2, "u"), tranche(6, "v")]);
+    const a = await stand(alt); const b = await stand(neu);
+    expect(b.anzahl).toBe(a.anzahl);
+    expect(b.server).toBe(true);
+    expect(a.version - va.version).toBe(2);
+    expect(b.version - vn.version).toBe(1);
+  });
+});

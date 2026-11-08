@@ -1,0 +1,68 @@
+[
+  {
+    "etape": "S052.P04-lecture-verbrauch",
+    "ok": true,
+    "detail": "Einstellungen — Verbrauch (Auto & Bus) relues : [\"8\",\"12\"]",
+    "t": "2026-10-21T21:17:22.680Z"
+  },
+  {
+    "etape": "S052.P01-cree-V-A",
+    "ok": true,
+    "detail": "SIM5-VA présent dans la liste",
+    "t": "2026-10-21T21:17:29.364Z"
+  },
+  {
+    "etape": "S052.P01-cree-V-B",
+    "ok": true,
+    "detail": "SIM5-VB présent dans la liste",
+    "t": "2026-10-21T21:17:39.387Z"
+  },
+  {
+    "etape": "S052.P01-cree-V-C",
+    "ok": true,
+    "detail": "SIM5-VC présent dans la liste",
+    "t": "2026-10-21T21:17:42.439Z"
+  },
+  {
+    "etape": "S052.P01-persiste-V-A",
+    "ok": true,
+    "detail": "persiste après rechargement complet",
+    "t": "2026-10-21T21:17:47.586Z"
+  },
+  {
+    "etape": "S052.P01-persiste-V-B",
+    "ok": true,
+    "detail": "persiste après rechargement complet",
+    "t": "2026-10-21T21:17:47.632Z"
+  },
+  {
+    "etape": "S052.P01-persiste-V-C",
+    "ok": true,
+    "detail": "persiste après rechargement complet",
+    "t": "2026-10-21T21:17:47.656Z"
+  },
+  {
+    "etape": "S052.P02-FS-SIM5-M01",
+    "ok": false,
+    "detail": "colonne Nr. lue : « — », attendu « FS-SIM5-M01 »",
+    "t": "2026-10-21T21:17:52.078Z"
+  },
+  {
+    "etape": "S052.P02-FS-SIM5-M03",
+    "ok": false,
+    "detail": "colonne Nr. lue : « — », attendu « FS-SIM5-M03 »",
+    "t": "2026-10-21T21:17:53.955Z"
+  },
+  {
+    "etape": "S052.P02-FS-SIM5-M05",
+    "ok": false,
+    "detail": "colonne Nr. lue : « — », attendu « FS-SIM5-M05 »",
+    "t": "2026-10-21T21:17:55.923Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"fuhrpark-zuordnen-periode\"]').filter({ hasText: 'SIM5-VA' }).first().locator('label.lbl').filter({ hasText: 'Fahrer für Periode' }).first().locator('.jw-knopf').first() to be visible\u001b[22m\n\n    at choisirParLabel (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-outils.mjs:51:15)\n    at main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s052-s053.mjs:153:13)",
+    "t": "2026-10-21T21:18:06.875Z"
+  }
+]

@@ -62,7 +62,7 @@ export const probe = {
     // (4) Verwaltung > Dokumente & Scheine — Braun deja seme ? compteur permis ?
     await profilWechseln(page, o, "Administrator");
     const rV = await profilWechseln(page, o, "Verwaltung");
-    const navDok = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const navDok = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(navDok.ok, `diag : Dokumente & Scheine atteint${navDok.ok ? "" : ` — ${navDok.grund}`}`);
     if (navDok.ok) {
       await o.attendre(1200);

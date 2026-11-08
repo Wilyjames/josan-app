@@ -4,125 +4,49 @@
   "gemessenAm": "2026-12-03T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-02.json",
   "banc": {
-    "gesamt": 466,
-    "spielbar": 466,
+    "gesamt": 497,
+    "spielbar": 497,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 372,
+    "spielbar": 407,
     "ausgeschlossen": 9,
-    "fehlerhaft": 85,
+    "fehlerhaft": 81,
     "ursachen": {
-      "essai interdit sans ancre": 83,
+      "essai interdit sans ancre": 72,
+      "aucune recette": 7,
+      "autre": 1,
       "basis fautif": 1,
-      "WRONG ACTOR sans basis": 1,
-      "aucune recette": 2
+      "WRONG ACTOR sans basis": 1
     }
   },
-  "gespielt": 466,
+  "gespielt": 497,
   "summe": {
-    "PASS": 198,
-    "FAIL": 167,
-    "MONDE": 13,
-    "NICHT_SPIELBAR": 85,
+    "PASS": 294,
+    "FAIL": 108,
+    "MONDE": 10,
+    "NICHT_SPIELBAR": 82,
     "FEHLER": 3
   },
   "dauer": {
-    "aufbau_ms": 81,
-    "gesten_ms": 223143,
-    "gesamt_ms": 223224
+    "aufbau_ms": 86,
+    "gesten_ms": 304518,
+    "gesamt_ms": 304604
   },
   "klassen": {
-    "FAIL": 167,
-    "MONDE": 13,
-    "NICHT_SPIELBAR": 85,
+    "FAIL": 108,
+    "MONDE": 10,
+    "NICHT_SPIELBAR": 82,
     "FEHLER": 3
   },
   "ecarts": [
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M01#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M02#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M04#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M05#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M06#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M07#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M08#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M10#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
     {
       "id": "2026-12-03|material|ausgabe-qr|M02-absperrmaterial#v3",
       "tor": "materialRepository.bewegungBuchen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Bewegung"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M11#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M12#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M13#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-03|material|ausgabe-qr|M14-warnmittel#v3",
@@ -132,74 +56,60 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Bewegung"
     },
     {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M15#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M01#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M02#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M04#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr19#v3",
-      "tor": "kraftstoffRepository.einreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 200 € » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M05#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M06#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M07#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M08#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M10#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr22#v3",
@@ -213,14 +123,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M12#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr23#v3",
@@ -234,14 +144,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M15#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr29#v3",
@@ -269,7 +179,7 @@
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:antr › Kraftstoff (1 ligne(s) au écran des Anträge, aucune ne porte « geprüft » (états vus : genehmigt))"
+      "zitat": "relecture en échec : ma-tab:antr › Kraftstoff (2 ligne(s) au écran des Anträge, aucune ne porte « geprüft » (états vus : genehmigt, beantragt))"
     },
     {
       "id": "2026-12-03|lohn|klaerung-fragen|2026-11#v3",
@@ -325,14 +235,14 @@
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:antr › Kraftstoff (0 ligne(s) au écran des Anträge, aucune ne porte « geprüft »)"
+      "zitat": "relecture en échec : ma-tab:antr › Kraftstoff (1 ligne(s) au écran des Anträge, aucune ne porte « geprüft » (états vus : genehmigt))"
     },
     {
       "id": "2026-12-03|kraftstoff|anfrage-ablehnen|nr29#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 29 » (états vus : eingereicht)"
+      "zitat": "5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 29 » (états vus : eingereicht, beleg_erhalten)"
     },
     {
       "id": "2026-12-03|material|verlust|M13-funkgeraet#v3",
@@ -340,13 +250,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Bewegung"
-    },
-    {
-      "id": "2026-12-03|lohn|lohn-freigeben|M01#v3",
-      "tor": "lohnRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak"
     },
     {
       "id": "2026-12-03|lohn|lohn-freigeben-gesperrt|M06#v3",
@@ -367,35 +270,7 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (4 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « wartet auf Klärung »)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M05#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M11#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M13#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M01#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (15 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « wartet auf Klärung »)"
     },
     {
       "id": "2026-12-03|lohn|lohnsatz-gueltig-ab|M03#v3",
@@ -403,13 +278,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M07#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-03|mitarbeiter|fg-antworten|M15#v3",
@@ -475,27 +343,6 @@
       "zitat": "Chat : « undefined » ne nomme ni le fil de groupe ni un privé"
     },
     {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M03#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-03|lohn|t8-3-lohnmonat-schliessen|2026-11#v3",
-      "tor": "abschlussRepository.schliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-08gycmq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-17kie9p : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-262phgq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|schicht-planen|M14#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
       "id": "2026-12-03|lohn|t8-4-bueromonat-schliessen|2026-11#v3",
       "tor": "bueroRepository.monatSchliessen",
       "verdict": "FAIL",
@@ -507,14 +354,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M14#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-03|mitarbeiter|chat-bearbeiten-zu-spaet|M04#v3",
@@ -531,32 +378,18 @@
       "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (1 en tout)"
     },
     {
-      "id": "2026-12-03|mitarbeiter|material-rueckgabe|M06-be-set#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|material-rueckgabe|M11-atws-set#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
-    },
-    {
       "id": "2026-12-03|material|rueckgabe-annehmen|M06-be-set#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 BE-Set » de Andrei Popescu au registre (0 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
     },
     {
       "id": "2026-12-03|material|rueckgabe-annehmen|M11-atws-set#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 ATWS-Set » de Sarah Collins au registre (0 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
     },
     {
       "id": "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle",
@@ -564,13 +397,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Monat ist bereits geschlossen"
-    },
-    {
-      "id": "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
-      "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -585,41 +411,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung"
-    },
-    {
-      "id": "2026-12-03|master|rechte-entzug|abschluss|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
-      "tor": "abschlussRepository.oeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Monatsabschluss“ nicht schreiben », obtenu « Monat ist nicht geschlossen »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|abschlussRepository.schliessen#kontrolle",
-      "tor": "abschlussRepository.schliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Monatsabschluss“ nicht schreiben », obtenu « Monat ist bereits geschlossen »"
-    },
-    {
-      "id": "2026-12-03|master|rechte-rueckgabe|abschluss|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.ablehnen#kontrolle",
@@ -641,13 +432,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
-    },
-    {
-      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
-      "tor": "kraftstoffRepository.aufrechnungFreischalten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegEinreichen#kontrolle",
@@ -713,11 +497,32 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
+      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
+      "tor": "kraftstoffRepository.doppelbelegFreigeben",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : versuchId = {versuchId}"
+    },
+    {
+      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+      "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : versuchId = {versuchId}"
+    },
+    {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.einreichen#kontrolle",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : clientRequestId = {clientRequestId} ; schichtId = {schichtId}"
+    },
+    {
+      "id": "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "21 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 120,00 €, 150,00 €)"
     },
     {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle",
@@ -734,20 +539,6 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
-      "id": "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
-    },
-    {
-      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
-      "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben », obtenu « Keine offene Differenz — nichts abzuziehen »"
-    },
-    {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
       "tor": "kraftstoffRepository.pruefungWiederOeffnen",
       "verdict": "NICHT_SPIELBAR",
@@ -760,6 +551,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
+    },
+    {
+      "id": "2026-12-03|gf|abschluss-lesen|2026-11#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »"
     },
     {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
@@ -776,46 +574,11 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {rueckzahlungId}"
     },
     {
-      "id": "2026-12-03|gf|abschluss-lesen|2026-11#stoerung",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »"
-    },
-    {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
-    },
-    {
-      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
-      "tor": "kraftstoffRepository.tuevAbweisen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-      "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.vorschussFehlend#kontrolle",
-      "tor": "kraftstoffRepository.vorschussFehlend",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
-    },
-    {
-      "id": "2026-12-03|master|rechte-rueckgabe|kraftstoff|kraftstoff#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-03|statistiker|fuhrpark-quelle-lesen|B04-november#stoerung",
@@ -825,18 +588,18 @@
       "zitat": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Kfz-Steuer 50,00 € → VT2609-B04 Saarbrücken » (états vus : abgelehnt)"
     },
     {
-      "id": "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
+      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.vorschussFehlend#kontrolle",
+      "tor": "kraftstoffRepository.vorschussFehlend",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.anlegen#kontrolle",
-      "tor": "lohnKlaerungRepository.anlegen",
-      "verdict": "FAIL",
+      "id": "2026-12-03|kraftstoff|kfzkosten-lesen|SB-VT2604#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "21 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 120,00 €, 150,00 €)"
     },
     {
       "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fallVerwerfen#kontrolle",
@@ -846,25 +609,11 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>"
     },
     {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle",
-      "tor": "lohnKlaerungRepository.fragen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
       "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du cas au statut « für Lohn freigegeben »>"
-    },
-    {
-      "id": "2026-12-03|kraftstoff|kfzkosten-lesen|SB-VT2604#stoerung",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
     },
     {
       "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigeben#kontrolle",
@@ -881,85 +630,15 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du cas au statut « Antwort erhalten »>"
     },
     {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
-      "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Fall ist nicht verworfen »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
-      "tor": "lohnRepository.freigabeZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Dieser Lohn ist nicht freigegeben »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle",
-      "tor": "lohnRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle",
-      "tor": "lohnRepository.konditionenSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle",
-      "tor": "lohnRepository.konditionenZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle",
-      "tor": "lohnRepository.konfigSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.nachweisErzeugt#kontrolle",
-      "tor": "lohnRepository.nachweisErzeugt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.vmaRegelSetzen#kontrolle",
-      "tor": "lohnRepository.vmaRegelSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-03|master|abschluss-lesen|2026-11#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »"
-    },
-    {
-      "id": "2026-12-03|master|rechte-rueckgabe|lohn|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »"
     },
     {
       "id": "2026-12-03|einsatzleiter|monat-zu|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
       "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|teamleiter|monat-zu|durchfuehrungRepository.setzen#kontrolle",
-      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
@@ -1021,32 +700,11 @@
       "zitat": "aucun conducteur « undefined » dans le monde"
     },
     {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M01#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.einsteigen#kontrolle",
       "tor": "fahrgemeinschaftRepository.einsteigen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M02#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M04#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-03|fahrgemeinschaft|monat-zu|fgVorschlagRepository.speichern#kontrolle",
@@ -1056,39 +714,11 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M05#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M06#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M07#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-03|mitarbeiter|monat-zu|fuhrparkRepository.panneMelden#kontrolle",
       "tor": "fuhrparkRepository.panneMelden",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M08#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.panneStatusSetzen#kontrolle",
@@ -1098,32 +728,11 @@
       "zitat": "refus attendu pour « Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen. », obtenu « Ereignis nicht gefunden »"
     },
     {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M10#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M11#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.annehmen#kontrolle",
       "tor": "kraftstoffRepository.annehmen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M12#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.belegEinreichen#kontrolle",
@@ -1133,25 +742,11 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId} ; dateiId = {dateiId}"
     },
     {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M13#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.belegErgaenzen#kontrolle",
       "tor": "kraftstoffRepository.belegErgaenzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId} ; dateiId = {dateiId2}"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|durchfuehrung|M15#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.belegPruefen#kontrolle",
@@ -1179,7 +774,7 @@
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen », obtenu « Keine offene Differenz — nichts abzuziehen »"
+      "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen », obtenu « Lohnabzug bereits vorgeschlagen »"
     },
     {
       "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
@@ -1238,20 +833,6 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : fileId = <fileId du document depose>"
     },
     {
-      "id": "2026-12-03|mitarbeiter|monat-zu|lnRepository.einreichen#kontrolle",
-      "tor": "lnRepository.einreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.bestaetigen#kontrolle",
-      "tor": "rechnungRepository.bestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-03|lohn|monat-zu|bueroRepository.bearbeiten#kontrolle",
       "tor": "bueroRepository.bearbeiten",
       "verdict": "FAIL",
@@ -1259,7 +840,14 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle",
+      "id": "2026-12-03|lohn|monat-zu|bueroRepository.konditionSetzen#kontrolle",
+      "tor": "bueroRepository.konditionSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle",
       "tor": "bueroRepository.pruefen",
       "verdict": "FEHLER",
       "klasse": null,
@@ -1268,23 +856,16 @@
     {
       "id": "2026-12-03|material|monat-zu|materialRepository.rueckgabeEntscheiden#kontrolle",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe au registre (0 en tout)"
+      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Nur die Materialverwaltung darf eine Buchung korrigieren »"
     },
     {
       "id": "2026-12-03|material|monat-zu|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
       "tor": "materialRepository.rueckgabeNeuEntscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Rückgabe nicht gefunden »"
-    },
-    {
-      "id": "2026-12-03|lohn|ohne-m3|notationRepository.bewertungEinmalig#kontrolle",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Ungültige Entscheidung »"
     },
     {
       "id": "2026-12-03|einsatzleiter|monat-zu|notationRepository.ereignisEntscheiden#kontrolle",
@@ -1292,13 +873,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'un notenVorschlag en statut angenommen, dont le point a été posé le 27.11>"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|ohne-m3|notationRepository.puenktlichkeitBuchen#kontrolle",
-      "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : checkinId = {id du check-in de m09}"
     },
     {
       "id": "2026-12-03|gf|monat-zu|notationRepository.schuldEntscheiden#kontrolle",
@@ -1333,7 +907,7 @@
       "tor": "statistikRepository.zuordnungSetzen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune position de coûts «  » au registre (1 en tout)"
+      "zitat": "aucune position de coûts «  » au registre (13 en tout)"
     },
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -1341,6 +915,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung wahl unterkunft dont le von tombe en novembre, posée par entscheidungFesthalten>"
+    },
+    {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.aendern#kontrolle",
+      "tor": "unterkunftRepository.aendern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Unterkunft nicht gefunden. »"
     },
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungAendern#kontrolle",
@@ -1354,7 +935,21 @@
       "tor": "unterkunftRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Monat 2026-11 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
+      "zitat": "refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « Monat 2026-11 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
+    },
+    {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.aendern#kontrolle",
+      "tor": "unterkunftVertragRepository.aendern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.beenden#kontrolle",
+      "tor": "unterkunftVertragRepository.beenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Vertrag nicht gefunden. »"
     },
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -1366,9 +961,30 @@
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planErzeugen#kontrolle",
       "tor": "unterkunftZahlungRepository.planErzeugen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id d'un contrat de vt2609-uk-04 commençant le 2026-11-01, posé par unterkunftVertragRepository.anlegen>"
+    },
+    {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.aendern#kontrolle",
+      "tor": "unterkunftZuordnungRepository.aendern",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Zuordnung B02 de vt2609-uk-01>"
+    },
+    {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.anlegen#kontrolle",
+      "tor": "unterkunftZuordnungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Vertrag nicht gefunden. »"
+      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Diese Zuordnung besteht bereits (VT2609-B07 Kaiserslautern, 2026-11-28 → 2026-12-09, 1 geplant) — bitte die bestehende ändern statt eine zweite anzulegen. »"
+    },
+    {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.beenden#kontrolle",
+      "tor": "unterkunftZuordnungRepository.beenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Zuordnung nicht gefunden. »"
     },
     {
       "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
@@ -1376,13 +992,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen », obtenu « Freigabe nicht gefunden »"
-    },
-    {
-      "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungLiefern#kontrolle",
-      "tor": "verwaltungRepository.psaBestellungLiefern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen », obtenu « Bestellung nicht gefunden »"
     },
     {
       "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.istSetzen#kontrolle",
@@ -1448,25 +1057,11 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}"
     },
     {
-      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.ereignisLoeschen#kontrolle",
-      "tor": "fuhrparkRepository.ereignisLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
-      "tor": "fuhrparkRepository.kfzKostenLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.protokollWiderrufen#kontrolle",
       "tor": "fuhrparkRepository.protokollWiderrufen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Protokoll nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'un PV signé en novembre, le plus récent de son véhicule>"
     },
     {
       "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.ablehnen#kontrolle",
@@ -1539,11 +1134,18 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.aufheben#kontrolle",
-      "tor": "rechnungRepository.aufheben",
+      "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+      "tor": "azkEinstellungenRepository.zuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-03|lohn|monat-zu|azkKorrekturRepository.zuruecknehmen#kontrolle",
+      "tor": "azkKorrekturRepository.zuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Diese Korrektur ist bereits zurückgenommen »"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|bueroRepository.loeschen#kontrolle",
@@ -1567,25 +1169,11 @@
       "zitat": "l'eingabe ne se construit pas : Cannot read properties of undefined (reading 'id')"
     },
     {
-      "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.fallVerwerfen#kontrolle",
-      "tor": "lohnKlaerungRepository.fallVerwerfen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
       "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Der Fall ist nicht für Lohn freigegeben »"
-    },
-    {
-      "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabeZuruecknehmen#kontrolle",
-      "tor": "lohnRepository.freigabeZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -1602,11 +1190,11 @@
       "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Ausgabe nicht gefunden »"
     },
     {
-      "id": "2026-12-03|material|monat-zu|materialRepository.bewegungMengeKorrigieren#kontrolle",
-      "tor": "materialRepository.bewegungMengeKorrigieren",
+      "id": "2026-12-03|material|monat-zu|materialRepository.bewegungLoeschen#kontrolle",
+      "tor": "materialRepository.bewegungLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Buchung nicht gefunden »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-03|material|monat-zu|materialRepository.fehlschlagAufheben#kontrolle",
@@ -1627,7 +1215,7 @@
       "tor": "materialRepository.verbrauchZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Diesen Verbrauch gibt es nicht — er wurde bereits entfernt oder nie erfasst »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-03|gf|monat-zu|notationRepository.bewertungLoeschen#kontrolle",
@@ -1642,13 +1230,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|einsatzleiter|ohne-m3|notationRepository.puenktlichkeitStornieren#kontrolle",
-      "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : checkinId = {id du check-in de m09}"
     },
     {
       "id": "2026-12-03|gf|monat-zu|notationRepository.stellungnahmeLoeschen#kontrolle",
@@ -1697,6 +1278,13 @@
       "tor": "unterkunftRepository.belegungWiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
+      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Belegung nicht gefunden. »"
+    },
+    {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.loeschen#kontrolle",
+      "tor": "unterkunftRepository.loeschen",
+      "verdict": "FAIL",
+      "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
@@ -1728,25 +1316,11 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungLoeschen#kontrolle",
-      "tor": "verwaltungRepository.psaBestellungLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaLieferungStornieren#kontrolle",
       "tor": "verwaltungRepository.psaLieferungStornieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen », obtenu « Bestellung nicht gefunden »"
-    },
-    {
-      "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungLoeschen#kontrolle",
-      "tor": "verwaltungRepository.schulungLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen », obtenu « Nicht geliefert — nichts zurückzunehmen »"
     },
     {
       "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
@@ -1805,13 +1379,6 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.vorschlagWiederherstellen#kontrolle",
-      "tor": "rechnungRepository.vorschlagWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-03|lohn|monat-zu|bueroRepository.wiederherstellen#kontrolle",
       "tor": "bueroRepository.wiederherstellen",
       "verdict": "FAIL",
@@ -1823,7 +1390,7 @@
       "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Der Fall ist nicht verworfen »"
     },
     {
       "id": "2026-12-03|material|monat-zu|materialRepository.stornoAufheben#kontrolle",
@@ -1861,25 +1428,11 @@
       "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen », obtenu « Kostenposition nicht im Papierkorb »"
     },
     {
-      "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen », obtenu « Bestellung nicht im Papierkorb »"
-    },
-    {
-      "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.schulungWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen », obtenu « Schulung nicht im Papierkorb »"
-    },
-    {
       "id": "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
       "tor": "abschlussRepository.oeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Monat ist nicht geschlossen »"
+      "zitat": "refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « Monat ist nicht geschlossen »"
     },
     {
       "id": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
@@ -1900,14 +1453,7 @@
       "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
-      "tor": "lohnRepository.konditionenZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kondition ist bereits zurückgenommen"
+      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « nichtkonformitaet » (états vus : ungelesen))"
     },
     {
       "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -1923,12 +1469,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 145,
+    "A": 108,
     "B": 0,
     "C": 0,
-    "K": 22,
+    "K": 0,
     "I": 3,
-    "M": 13,
-    "OFFEN": 283
+    "M": 10,
+    "OFFEN": 376
   }
 }

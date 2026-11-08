@@ -117,8 +117,10 @@ describe("n275 UNIT — le Stundenzettel compte les heures RÉELLEMENT constaté
     // première. Elle porte désormais son propre total (docs/VORLAGE-NACHWEIS.md
     // §5 : Grundlohn-Stunden + Zus.-Stunden). Les 4 h réelles sont à Zulage —
     // code 100, Funktionszusatz 7 €/h — donc elles comptent des deux côtés.
+    // 28.10.2026 · Inhaber : les Zulage-Stunden n'entrent plus dans Ges. Lohn
+    // (heures payées) — elles gardent leur case, la durée réelle reste la même.
     expect(n.kopf.zusLohnkStunden).toBe(IST_STD);
-    expect(n.kopf.gesLohnStunden).toBe(2 * IST_STD);
+    expect(n.kopf.gesLohnStunden).toBe(IST_STD);
     expect(n.zaehler.funktionen["100"]).toBe(IST_STD);
     expect(n.kontrollen.zeilenGleichZaehler).toBe(true);   // contrôle n°1 du décodage
     expect(n.kontrollen.azkKette).toBe(true);              // contrôle n°3

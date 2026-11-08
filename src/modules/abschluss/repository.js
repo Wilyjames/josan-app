@@ -194,7 +194,7 @@ const kv = {
   // signature que l'argument peut être omis — exactement ce que la garde
   // interdit. Le paramètre RESTE (il est lu), il n'a plus de défaut : la
   // signature dit désormais la même chose que le corps.
-  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null }) {
+  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null, hintergrund = false }) {
     const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
@@ -285,12 +285,12 @@ const kv = {
     // mois de CHAQUE Abteilung se produit et s'archive de lui-même. Import
     // dynamique (dokumentation lit abschluss : pas de cycle au chargement) ;
     // une Abteilung qui échoue est nommée dans la trace, la clôture tient.
-    let dokumentationen;
-    try {
-      const { dokumentationRepository } = await import("../dokumentation/repository.js");
-      dokumentationen = await dokumentationRepository.monatArchivieren({ monat, akteur, drole: rolle || "master" });
-    } catch (e) { console.warn("[abschluss] Dokumentationen des Monats", e); dokumentationen = { archiviert: [], fehler: [{ abteilung: "alle", fehler: String((e && e.message) || e).slice(0, 160) }] }; }
-    return { ...neu, dokumentationen };
+    // AUDIT 17-H2 (30.10.2026) — avec `hintergrund`, le mois est clos dès le verrou écrit ; les livres
+    // suivent (`archivLaeuft`), toujours EN SÉRIE (même clé), et ne rejettent jamais (`monatsBuecher`, fin de fichier).
+    const archiv = monatsBuecher({ monat, akteur, rolle });
+    if (hintergrund) return { ...neu, dokumentationen: null, archivLaeuft: archiv };
+    return { ...neu, dokumentationen: await archiv };
+    // (ligne neutre : les numéros de ligne de ce fichier sont cités par LAUF-4/drehbuch)
   },
 
   /** ROUVRIR — jamais en silence : un motif est exigé. Rouvrir un mois
@@ -405,3 +405,34 @@ export const abschlussRepository = seriellesRepository(ABSCHLUSS_KEY, kv,
   // le demande maintenant elle-meme, et plus seulement l'ecran.
   wache: torWache("abschluss"),
 });
+
+// ============================================================
+//  AUDIT 17-H2 (30.10.2026) — EN FIN DE FICHIER : les lignes au-dessus sont
+//  citées par numéro (LAUF-4/drehbuch), rien ne se décale.
+// ============================================================
+/** Les livres du mois de chaque Abteilung (décision ⑤, Wortlaut 197). Import
+ *  dynamique (dokumentation lit abschluss : pas de cycle au chargement). Une
+ *  Abteilung qui échoue est nommée ; la promesse ne rejette JAMAIS. */
+async function monatsBuecher({ monat, akteur, rolle }) {
+  try {
+    const { dokumentationRepository } = await import("../dokumentation/repository.js");
+    return await dokumentationRepository.monatArchivieren({ monat, akteur, drole: rolle || "master" });
+  } catch (e) {
+    console.warn("[abschluss] Dokumentationen des Monats", e);
+    return { archiviert: [], fehler: [{ abteilung: "alle", fehler: String((e && e.message) || e).slice(0, 160) }] };
+  }
+}
+
+/** AUDIT 17-H2 — LE RÉSULTAT DES LIVRES DU MOIS, EN UNE PHRASE. Avant, personne
+ *  ne lisait `dokumentationen.fehler` : le toast disait toujours « geschlossen ».
+ *  `null` quand il n'y a rien à dire (rien lu). */
+export const archivMeldung = (d) => {
+  if (!d) return null;
+  const ok = (d.archiviert || []).length;
+  const fehler = d.fehler || [];
+  if (fehler.length) {
+    return { typ: "err", text: `${tt("Monatsbücher:")} ${fehler.length} ${tt("nicht archiviert")}`
+      + ` (${fehler.map((f) => f.abteilung).join(", ")}) — ${ok} ${tt("archiviert")}` };
+  }
+  return { typ: "ok", text: `${tt("Monatsbücher archiviert:")} ${ok}` };
+};

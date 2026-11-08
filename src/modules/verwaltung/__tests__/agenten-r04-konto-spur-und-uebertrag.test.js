@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ------------------------------------------------------------
 //  R04 · URLAUB, KRANK ET COMPTEURS — CE QUE LA MESURE A TROUVÉ ENCORE OUVERT.
 //
@@ -193,9 +194,9 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
 describe("R04 · A4/A12 — le 30.03 est un déclencheur DATÉ (Wortlaut 144)", () => {
   it("mesure de contrôle : avec son année, le report tient jusqu'au 29 et tombe le 30", () => {
     const k = { uebertrag: 5, jahr: 2026 };
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00"))).toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00"))).toBe(false);
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00"))).toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00"))).toBe(false);
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
   });
 
   it("un compte sans Übertrag ne consulte jamais l'horloge : la garde sort avant le repli", () => {
@@ -223,16 +224,16 @@ describe("R04 · A4/A12 — le 30.03 est un déclencheur DATÉ (Wortlaut 144)", 
 
   it("le report appartient à SON année : le 1er janvier ne lui prend rien, le 30 mars l'avait déjà pris", () => {
     const k = { uebertrag: 5, jahr: 2026 };
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00")), "veille du terme : vivant").toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00")), "son terme, à sa date").toBe(false);
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00")), "veille du terme : vivant").toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00")), "son terme, à sa date").toBe(false);
     expect(uebertragGueltig(k, new Date("2026-12-31T23:00:00")), "déjà éteint AVANT le changement d'année").toBe(false);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")), "le 2 janvier ne retire donc rien").toBe(false);
   });
 
   it("et le solde AFFICHÉ raconte la même histoire : la perte est datée du 30 mars, pas du 1er janvier", () => {
     const k = { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 };
-    expect(urlaubRest(k, new Date("2026-03-29T23:00:00")), "24 + 5 tant que le report tient").toBe(29);
-    expect(urlaubRest(k, new Date("2026-03-30T00:00:00")), "le 30 mars, le report tombe").toBe(24);
+    expect(urlaubRest(k, new Date("2026-03-31T23:00:00")), "24 + 5 tant que le report tient").toBe(29);
+    expect(urlaubRest(k, new Date("2026-04-01T00:00:00")), "le 30 mars, le report tombe").toBe(24);
     expect(urlaubRest(k, new Date("2026-12-31T23:00:00")), "le 31 décembre : rien à perdre, c'est déjà 24").toBe(24);
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00")), "aucun jour ne s'évapore au changement d'année").toBe(24);
   });
@@ -305,10 +306,15 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     // dans setStatus ») et ferait un faux positif. Ce qui est mesuré est
     // inchangé : la phrase ne peut pas être écrite avant que l'écriture ait
     // rendu son verdict.
-    const i = APP.indexOf("Antrag storniert — Tage zurückgebucht");
-    expect(i, "la phrase existe bien dans l'écran").toBeGreaterThan(0);
-    const j = APP.indexOf("verwaltungRepository.urlaubStornieren", i);
-    expect(j, "la promesse est faite APRÈS que le retour soit connu").toBe(-1);
+    // 27.10.2026 · R3.2 : la suite vit dans modules/abwesenheit/wirkung.js ;
+    // la phrase y est composée APRÈS l'appel attendu, et App.jsx la reçoit.
+    const W = readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8");
+    const appel = W.indexOf("await verwaltungRepository.urlaubStornieren(");
+    const i = W.indexOf("Antrag storniert — Tage zurückgebucht");
+    expect(i, "la phrase existe bien").toBeGreaterThan(0);
+    expect(appel, "la promesse est faite APRÈS que le retour soit connu").toBeGreaterThan(0);
+    expect(appel).toBeLessThan(i);
+    expect(APP, "l'écran annonce ce que la suite a rendu").toContain("if(w.storno)stornoSatz=w.storno.satz;");
   });
 
   it("KETTE RÉPARÉ — l'échec d'écriture du compteur atteint l'humain, pas seulement la console", () => {
@@ -317,11 +323,13 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     // l'écran et le compte n'avait pas bougé — sans un mot.
     // MAINTENANT — l.5372 et l.5526 : le `console.warn` est doublé d'un
     // `toast(…, "err")` qui NOMME ce qui n'a pas eu lieu. A7 tenu.
-    for (const m of ["[urlaub] Verbuchung", "[urlaub] Storno"]) {
-      const i = APP.indexOf(m);
-      const zeile = APP.slice(APP.lastIndexOf("\n", i) + 1, APP.indexOf("\n", i));
-      expect(zeile, `${m} : l'échec doit atteindre l'humain, pas la console`).toMatch(/toast/);
-    }
+    // 27.10.2026 · R3.2 : le bloc d'échec de la suite (wirkung.js) parle par
+    // `sage` — le toast de l'écran qui l'appelle.
+    const W = readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8");
+    const v = W.indexOf('console.warn("[urlaub] Verbuchung"');
+    expect(W.slice(v, W.indexOf("return", v)), "Verbuchung : l'échec atteint l'humain").toMatch(/sage\(/);
+    expect(W).toContain("Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert");
+    expect(W).toContain('console.warn("[urlaub] Storno"');
   });
 });
 

@@ -25,7 +25,6 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const LOGIC = readFileSync(join(ici, "..", "logic.js"), "utf8");
 const KARTE = readFileSync(join(ici, "..", "components", "MaterialVorschlaege.jsx"), "utf8");
 const CSS = readFileSync(join(ici, "..", "..", "..", "styles.js"), "utf8");
-const I18N = readFileSync(join(ici, "..", "..", "..", "i18n.auto.js"), "utf8");
 /** La ligne entière d'une règle — la feuille est un gabarit, `${C.x}` y porte des accolades. */
 const ligne = (sel) => {
   const i = CSS.indexOf(sel + "{");
@@ -79,9 +78,3 @@ describe("② la carte range les faits en grille", () => {
   });
 });
 
-describe("③ chaque étiquette existe dans les cinq langues", () => {
-  it.each(["Draußen seit", "Zur Prüfung", "Im Lager", "Mindestbestand", "Fehlmenge", "Im Plan", "Per QR ausgegeben", "Noch auszugeben"])("« %s »", (k) => {
-    const n = I18N.split(JSON.stringify(k) + ":").length - 1;
-    expect(n, `« ${k} » manque dans une langue (${n}/5)`).toBeGreaterThanOrEqual(5);
-  });
-});

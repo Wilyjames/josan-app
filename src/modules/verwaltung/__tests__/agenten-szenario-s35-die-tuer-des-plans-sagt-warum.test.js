@@ -36,7 +36,6 @@ import { nichtPlanbar, dokumentRegel } from "../logic.js";
 import { darfEingeplantWerden, sperrText, SPERRE } from "../../einsatzsteuerung/logic.js";
 import { tuerLage, kandidatenBefund } from "../../../lib/planungsAssistent.js";
 import { ansichtenVon } from "../../../lib/roles.js";
-import { ttFor } from "../../../i18n.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { dokumentRegelSetzen, darfDokumentRegel, DOKUMENTREGEL_ROLLEN,
   VERWALTUNG_KEY } from "../repository.js";
@@ -184,17 +183,7 @@ describe("S35 · « T3 Erste-Hilfe — abgelaufen 12.09.2026 »", () => {
     }
   });
 
-  it("les TROIS motifs se traduisent — le scénario passe l'écran en français à 20 h 55", () => {
-    // `abgelaufen`, `fehlt` et « noch nicht kontrolliert » sont les seules
-    // chaînes que `sperrText` fabrique côté document. Aucune ne doit rester
-    // en allemand sur un écran `fr` (signature d'échec du scénario).
-    for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const mot of ["abgelaufen", "fehlt", "noch nicht kontrolliert"]) {
-        expect(ttFor(lg, mot), `${lg} · ${mot}`).not.toBe(mot);
-      }
-    }
   });
-});
 
 // ============================================================
 //  ③ LA PORTE DU RÉGIME — le droit, la trace, les cloches

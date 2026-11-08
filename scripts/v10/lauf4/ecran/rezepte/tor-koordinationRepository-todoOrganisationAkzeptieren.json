@@ -1,0 +1,16 @@
+{
+  "familie": "tor-koordinationRepository-todoOrganisationAkzeptieren",
+  "schirm": "ueberwachung",
+  "braucht": [
+    "titel"
+  ],
+  "toren": [
+    "koordinationRepository.todoOrganisationAkzeptieren"
+  ],
+  "schritte": [
+    {
+      "klick": ".kf-item:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) [data-anker=\"teamleiter-aufgabe-organisation\"]"
+    }
+  ],
+  "anmerkung": "Vue ueberwachung (Koordination › Überwachung, App.jsx:3444 ; src/modules/koordination/components/TeamleiterBereich.jsx:1845 case \"ueberwachung\" → UeberwachungTab, :1478). Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. Le bouton : src/modules/koordination/components/TeamleiterBereich.jsx:1731, <button data-anker=\"teamleiter-aufgabe-organisation\" onClick={() => akzeptieren(t.id)}> ; akzeptieren (:1547-1550) appelle ko.todoOrganisationAkzeptieren({ id }) sans boîte de question : UN SEUL PAS. Carte de contrôle (kontrollen.mjs) : ansicht ueberwachung, anker teamleiter-aufgabe-organisation — la même. LA LIGNE SE DÉSIGNE PAR SON TITRE : la carte (src/modules/koordination/components/TeamleiterBereich.jsx:1707, <div key={t.id} className={\"kf-item \" + st.farbe}>) ne sérialise pas l’id, et l’id du geste est de la prose (« <id de la tâche « … » …> »), jamais écrivable d’avance — la forme de 732e86269. Titre : src/modules/koordination/components/TeamleiterBereich.jsx:1709 (<b className=\"kf-item-t\">📌 {t.titel}</b>) ; le sélecteur descend par > pour ne pas prendre une carte englobante. BRAUCHT titel : tant que la table FAKTEN (kontrollen.mjs, lot K4) ne donne pas eingabe.titel à ces gestes, ils sont REFUSÉS, cause rezept, clef titel nommée — cause (ii), à K4."
+}

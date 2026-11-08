@@ -13,7 +13,7 @@
 //    · escalations & Anfragen-Radar : ce que le Teamleiter überwacht.
 //  Réutilise periodenKey/periodenLabel du module kraftstoff (Tag/Woche/Monat).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 // 04.09.2026 (17 h 45) — la SEMAINE d'un Bericht se nomme par sa KW, et le
 // calcul de la KW existe depuis toujours dans la maison des dates (`isoWeek`,
 // l'année ISO du jeudi). On ne le réécrit pas ici : une seconde arithmétique
@@ -30,6 +30,7 @@ import { isoWeek, berlinTag } from "../../lib/dates.js";
 // `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
 import { schreibRollen } from "../../lib/roles.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { periodenKey, periodenLabel };
 
 // ---------- Rôles-cibles d'une tâche / d'un rapport (= Abteilungen Dispo) ----------
@@ -517,8 +518,8 @@ export function zielPoseur(z) {
 export function darfZielMelden(z, rolle) {
   const r = String(rolle || "");
   if (!r || !z) return false;
-  if (KOORD_UEBER.includes(r)) return true;
-  return !!z.rolle && z.rolle === r;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
+  return (!!z.rolle && z.rolle === r) || z.an === "dispo";   // HOTFIX Nr. 3 : un Ziel à tout le Dispo-Personal se melde par tout profil Dispo
 }
 
 /** Ce rôle peut-il PRÜFEN ce Ziel (abschließen / rendre / juger) ? — celui
@@ -527,7 +528,7 @@ export function darfZielMelden(z, rolle) {
 export function darfZielPruefen(z, rolle) {
   const r = String(rolle || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   return zielPoseur(z) === r;
 }
 
@@ -545,6 +546,35 @@ export function zieleDerPeriode(ziele, periode, ankerIso) {
   return (ziele || [])
     .filter((z) => z.periode === periode && (key == null || periodenKey(z.datum, periode) === key))
     .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+}
+
+// ------------------------------------------------------------
+//  R3.3 · 27.10.2026 — LES ZIELE HORS DE LA PÉRIODE COURANTE ÉTAIENT
+//  INVISIBLES PARTOUT.
+//
+//  Les deux écrans (Teamleiter `ZieleTab`, Abteilung `MeineZiele`) ne
+//  montraient que `zieleDerPeriode(…, heute)`. Conséquences mesurées :
+//   · un Tagesziel posé pour DEMAIN (le formulaire le permet) disparaissait
+//     dès l'enregistrement — « Ziel gespeichert », et la liste restait vide ;
+//   · une Rückmeldung arrivée à 23:30 (`gemeldet`) sortait de l'écran du
+//     poseur à minuit : plus aucun bouton « Abschließen / Unzureichend »,
+//     l'objectif attendait sa Prüfung pour toujours ;
+//   · un Ziel `unzureichend` d'hier ne pouvait plus être remeldé.
+//  Ce qui attend encore un geste (ni erreicht ni verfehlt) et tombe hors de
+//  la période courante se lit donc ici, dans son propre bac.
+// ------------------------------------------------------------
+/** Ziele encore OUVERTS (ni erreicht ni verfehlt) hors de la période
+ *  courante de leur type (jour pour « tag », semaine pour « woche »). */
+export function zieleAusserhalbDerPeriode(ziele, ankerIso) {
+  const anker = ankerIso || new Date().toISOString();
+  return (ziele || [])
+    .filter((z) => z && z.status !== "erreicht" && z.status !== "verfehlt")
+    .filter((z) => {
+      const p = z.periode === "woche" ? "woche" : "tag";
+      const k = periodenKey(z.datum, p);
+      return k == null || k !== periodenKey(anker, p) || z.periode !== p;
+    })
+    .sort((a, b) => String(a.datum || "").localeCompare(String(b.datum || "")));
 }
 
 /** Taux d'atteinte d'un lot d'objectifs (pour le suivi « atteints ? »). */
@@ -641,7 +671,12 @@ export function montagVon(iso) {
 export function berichtPeriode(b) {
   const x = b || {};
   const periode = x.periode === "tag" ? "tag" : "woche";
-  const iso = String(x.datum || x.createdAt || "").slice(0, 10);
+  // 27.10.2026 · R3.3 — un rapport ANCIEN sans `datum` se date par son
+  // `createdAt`, qui est un INSTANT UTC : le trancher rendait le jour UTC, et
+  // un rapport tapé entre 00:00 et 02:00 à Berlin se rangeait la veille (et,
+  // un lundi, dans la semaine d'avant). On lit le jour de BERLIN.
+  const iso = x.datum ? String(x.datum).slice(0, 10)
+    : (x.createdAt ? (berlinTag(x.createdAt) || String(x.createdAt).slice(0, 10)) : "");
   const d = tagAusIso(iso);
   let zeitraum = "—";
   if (d && periode === "tag") {
@@ -1324,12 +1359,19 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
  *  connaît champ pour champ, et RIEN de plus. `beschreibung` reste nulle :
  *  la tâche RENVOIE au rapport, elle ne le recopie pas. `null` quand le
  *  rapport n'a pas d'identité — on ne fabrique pas une référence. */
+// R3.3 · 27.10.2026 — LA VORLAGE N'AVAIT PAS DE PORTEUR. Sans `besitzerRolle`
+// ni `besitzerId`, `todoFehler` rendait « Empfänger (Rolle) wählen » : le
+// bouton « Als Aufgabe übernehmen » du lecteur échouait À CHAQUE CLIC, chez la
+// GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
+// l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
+// devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
 export function berichtAufgabeVorlage(b) {
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
   return {
     titel: clean(x.titel) || "Bericht",
+    besitzerRolle: KOORD_ROLLEN.includes(x.abteilung) ? x.abteilung : null,
     beschreibung: null,
     refTabelle: "berichte",
     refId: x.id,
@@ -1646,7 +1688,7 @@ export function abteilungsKacheln(d = {}) {
   const ez = d.einsatz || {};
   K.push({
     rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
-    haupt: `${num(ez.schichten)} Schichten`,
+    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"),
     metriken: [
       { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
       { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },
@@ -1735,7 +1777,9 @@ export function abteilungsKacheln(d = {}) {
   const st = d.statistiker || {};
   K.push({
     rolle: "statistiker", ic: abteilungIc("statistiker"), titel: "Statistiker",
-    haupt: euro(num(st.gewinn)),
+    // GF-02 (07.11.2026) : sans le Lohn, le Gewinn n'est pas mesuré (R3.3, `ohneLohnKeinGewinn`) —
+    // `gewinn: null` se dit, il ne se chiffre pas à zéro.
+    haupt: st.gewinn == null ? "nicht gemessen" : euro(num(st.gewinn)),
     metriken: [
       { label: "Baustellen +", wert: num(st.plus) },
       { label: "Baustellen −", wert: num(st.minus), alarm: num(st.minus) > 0 },
@@ -1744,7 +1788,7 @@ export function abteilungsKacheln(d = {}) {
       ...(num(st.ohneErloes) > 0
         ? [{ label: "ohne Erlös (Rechnung fehlt)", wert: num(st.ohneErloes) }] : []),
     ],
-    farbe: st.gewinn < 0 ? "rot" : "gruen",
+    farbe: st.gewinn == null ? "" : st.gewinn < 0 ? "rot" : "gruen",
   });
 
   // 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-14 : « une carte par Abteilung
@@ -1922,8 +1966,68 @@ export const KOORD_UEBER = ["chefin", "master"];
 export function darfOrganisationZuruecknehmen(todo, wer) {
   const r = String(wer || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   return !!(todo && todo.zugewiesenVon && todo.zugewiesenVon === r);
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · R3.3 — INHABER-ENTSCHEID : `geprueft`, `storniert` et
+//  `verworfen` sont des ÉTATS FINAUX. La porte `todoStatus` refuse d'en
+//  sortir ; le seul chemin est le WIEDERÖFFNEN, avec motif obligatoire, par
+//  la Geschäftsführung ou l'Administrator — le droit nommé
+//  `sonder.koordination_ueber` (role_permissions : geschaeftsfuehrung,
+//  administrator ; repli KOORD_UEBER), le même que le retrait d'une
+//  organisation acceptée.
+// ------------------------------------------------------------
+export const AUFGABE_ENDZUSTAENDE = Object.freeze(["geprueft", "storniert", "verworfen"]);
+/** Les états vers lesquels une tâche close se rouvre. */
+export const AUFGABE_WIEDEROEFFNEN_ZIELE = Object.freeze(["offen", "zugewiesen", "in_arbeit"]);
+export const istEndzustand = (t) => !!t && AUFGABE_ENDZUSTAENDE.includes(t.status);
+/** Qui rouvre une tâche close : GF ou Administrator (droit nommé). */
+export function darfAufgabeWiederoeffnen(wer) {
+  const r = String(wer || "");
+  if (!r) return false;
+  return rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER);
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · R3.3 (Entscheid du coordinateur) — UNE TÂCHE STORNIERT OU
+//  VERWORFEN QUI REVIENT SE DIT. Ceux qui l'avaient (l'Abteilung porteuse,
+//  `zugewiesenVon`) et celui qui l'a posée (`gesetztVon`) apprennent qu'elle
+//  est rouverte, avec le motif. UNE cloche par destinataire et par VORGANG :
+//  l'id porte le numéro du Wiederöffnen (`nr`), si bien qu'un double clic ne
+//  sonne pas deux fois et qu'un second Wiederöffnen, plus tard, sonne de
+//  nouveau.
+// ------------------------------------------------------------
+/** Le numéro du prochain Wiederöffnen de cette tâche (1, 2, …), lu dans son
+ *  histoire : chaque sortie d'un état final y a laissé sa ligne. */
+export function wiederoeffnenNr(t) {
+  const lauf = (t && Array.isArray(t.statusVerlauf)) ? t.statusVerlauf : [];
+  return lauf.filter((e) => e && AUFGABE_ENDZUSTAENDE.includes(e.von)
+    && !AUFGABE_ENDZUSTAENDE.includes(e.nach)).length + 1;
+}
+/** Les cloches d'un Wiederöffnen depuis storniert/verworfen. */
+export function aufgabeWiedergeoeffnetNotifs(t, { nr = 1, grund = "", wer = "", status = "offen" } = {}) {
+  const x = t || {};
+  const aid = clean(x.id);
+  if (!aid) return [];
+  const an = [];
+  for (const r of [x.besitzerRolle, x.zugewiesenVon, x.gesetztVon]) {
+    const k = clean(r);
+    if (k && !an.includes(k)) an.push(k);
+  }
+  const g = clean(grund);
+  const vorher = x.status === "verworfen" ? "verworfen" : "storniert";
+  return an.map((r) => ({
+    id: `aufgabe:${aid}:wiedergeoeffnet:${nr}:${r}`,
+    an: "dispo:" + r,
+    typ: "aufgabe_wiedergeoeffnet",
+    prioritaet: "wichtig",
+    titel: "Aufgabe wieder geöffnet",
+    text: `Aufgabe „${clean(x.titel) || "Aufgabe"}“ war ${vorher} und ist wieder offen (jetzt: ${status})`
+      + (g ? ` — ${g}` : "") + (clean(wer) ? ` · ${clean(wer)}` : "") + ".",
+    ziel: { view: "todos" },
+  }));
 }
 
 /** L'Endabnahme se défait par CELUI QUI L'A POSÉE (`geprueftVon`), ou plus
@@ -1933,7 +2037,7 @@ export function darfOrganisationZuruecknehmen(todo, wer) {
 export function darfPruefungAufheben(todo, wer) {
   const r = String(wer || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r) || r === "teamleiter") return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER) || rechtOderStandard("sonder.pruefung_aufheben", r, ["teamleiter", "master"])) return true;   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M5) : le Teamleiter par un DROIT (20261031121300, standard = teamleiter), plus par son nom
   return !!(todo && todo.geprueftVon && todo.geprueftVon === r);
 }
 
@@ -1995,6 +2099,24 @@ export const AUFGABE_ESKALATION_STUNDEN = 24;
  *  poseur l'a laissée. Tout autre statut ouvert est une réponse. */
 const AUFGABE_UNBERUEHRT = ["offen", "zugewiesen"];
 
+/** R3.3 · 27.10.2026 — L'INSTANT OÙ LA PROCHAINE ESCALADE DEVIENT DUE.
+ *  Le garde (`KoordinationWaechter`) ne recalculait qu'au changement des
+ *  tâches : une Aufgabe qui franchissait ses 24 h app ouverte, sans qu'aucune
+ *  donnée ne bouge, n'escaladait qu'au prochain rechargement. Cette fonction
+ *  dit QUAND réveiller le garde (ms epoch), ou `null` si rien n'attend. */
+export function naechsteEskalationsZeit(todos, now = new Date(),
+  stunden = AUFGABE_ESKALATION_STUNDEN) {
+  const jetzt = (now instanceof Date ? now : new Date(now)).getTime();
+  const dauer = Math.max(0, +stunden || 0) * 3600 * 1000;
+  let min = null;
+  // Les mêmes conditions que l'escalade, l'heure mise à part.
+  for (const t of eskalationsFaelligeAufgaben(todos, new Date(8.64e15), stunden)) {
+    const faellig = new Date(t.createdAt).getTime() + dauer;
+    if (faellig > jetzt && (min == null || faellig < min)) min = faellig;
+  }
+  return min;
+}
+
 /** Une Aufgabe donnée, ouverte, sans la moindre réponse depuis `stunden`
  *  heures. `now` et `stunden` sont explicites : un banc doit pouvoir poser
  *  l'heure au lieu d'attendre 24 h réelles. */
@@ -2018,7 +2140,7 @@ export function eskalationsFaelligeAufgaben(todos, now = new Date(),
 export function darfAufgabeMelden(t, rolle) {
   const r = String(rolle || "");
   if (!r || !t) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   // Une tâche confiée à une PERSONNE et à personne d'autre (`besitzerId`
   // seul — `todoFehler` l'autorise explicitement : « un destinataire NOMMÉ
   // suffit, même sans rôle ») n'a pas d'Abteilung à protéger. La refuser ici
@@ -2035,7 +2157,134 @@ export function darfAufgabeMelden(t, rolle) {
 export function darfAufgabePruefen(t, rolle) {
   const r = String(rolle || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   const p = aufgabePoseur(t);
   return !!p && p === r;
 }
+
+// ============================================================
+//  30.10.2026 · HOTFIX Nr. 3 (#43) — EIN ZIEL AN MEHRERE EMPFÄNGER.
+//
+//  LE TORT MESURÉ (base r363) : le formulaire du ZieleTab était une sélection
+//  UNIQUE, et son entrée « — alle — » écrivait `rolle: null` — un Ziel qui ne
+//  sonne chez personne (`zielSpeichern` : `if (neu.rolle)`) et qu'aucune
+//  Abteilung ne voit (`zieleMeinerAbteilung` : `z.rolle === drole`). La GF
+//  devait donc poser le même Ziel N fois : N écritures concurrentes sur
+//  `state:koordination`, N lignes au Verlauf, N écritures de cloches.
+//
+//  LES EMPFÄNGER (Nachträge 1 + 2 du propriétaire) — une, plusieurs ou
+//  toutes les Abteilungen, un ou plusieurs MA, « Alle Mitarbeiter »,
+//  « Gesamtes Dispo-Personal ». Chaque cible est une ADRESSE du vocabulaire
+//  des cloches (`notifications/logic.js#passtZuWho`), pas une liste écrite ici :
+//    · Abteilung      → un Ziel par rolle (`rolle`, `dispo:<rolle>`) : chacune
+//                       sa Rückmeldung et son verdict, comme posé seul ;
+//    · MA nommé       → un Ziel par MA-ID (`an: "ma:<id>"`) ;
+//    · Alle MA        → UN Ziel `an: "ma:*"` — chaque salarié le reçoit une
+//                       fois, par la même dérivation que toute cloche `ma:*` ;
+//    · Dispo-Personal → UN Ziel `an: "dispo"` — le tronc commun, que reçoit
+//                       toute session `role === "dispo"`, quel que soit son
+//                       nombre de profils (dérivé de la session, pas d'une liste).
+//  DÉDOUBLONNAGE : par clef stable (rolle, MA-ID). Une adresse de groupe
+//  ABSORBE ses membres nommés : « Alle MA » + Max → Max ne reçoit qu'une fois ;
+//  « Dispo-Personal » + Abteilungen → une seule fois par compte Dispo.
+//
+//  « ALLE ABTEILUNGEN » = `KOORD_ROLLEN` (la liste des cibles, tenue au pas de
+//  la matrice) sans la Leitung (`KOORD_UEBER`) et sans le poseur. Ce n'est
+//  PAS un droit : le droit d'envoyer reste le domaine « ziele » de la
+//  matrice, jugé par la garde de la porte, et rien ici n'en accorde un.
+//
+//  DOUBLE CLIC / REJEU : chaque Ziel porte la clef de l'envoi suffixée de sa
+//  cible (`<clef>:<cible>`). Une clef déjà vue n'est pas reposée.
+// ============================================================
+export const ZIEL_AN_ALLE = "__alle_abteilungen__";
+export const ZIEL_AN_DISPO = "dispo";
+export const ZIEL_AN_ALLE_MA = "ma:*";
+
+/** Les Abteilungen qu'un Ziel « an alle » atteint (sans Leitung, sans poseur). */
+export function zielAnAlleEmpfaenger(poseur) {
+  const p = clean(poseur);
+  return KOORD_ROLLEN.filter((r) => !KOORD_UEBER.includes(r) && r !== p);
+}
+
+const einmal = (liste) => [...new Set((Array.isArray(liste) ? liste : []).map((x) => clean(x)).filter(Boolean))];
+
+/** La sélection du formulaire → les cibles, dédoublonnées, dans un ordre stable.
+ *  Rend `{ fehler }` si la sélection est vide ou nomme une Abteilung inconnue. */
+export function zielEmpfaengerAufloesen(auswahl, poseur) {
+  const a = auswahl || {};
+  const ziele = [];
+  if (a.dispoPersonal) ziele.push({ schluessel: ZIEL_AN_DISPO, rolle: null, an: ZIEL_AN_DISPO });
+  else {
+    const rollen = einmal([...(a.alleAbteilungen ? zielAnAlleEmpfaenger(poseur) : []), ...einmal(a.rollen)]);
+    const fremd = rollen.filter((r) => !KOORD_ROLLEN.includes(r));
+    if (fremd.length) return { fehler: "Unbekannte Abteilung: " + fremd.join(", ") };
+    for (const r of rollen) ziele.push({ schluessel: r, rolle: r, an: null });
+  }
+  if (a.alleMitarbeiter) ziele.push({ schluessel: ZIEL_AN_ALLE_MA, rolle: null, an: ZIEL_AN_ALLE_MA });
+  else for (const id of einmal(a.ma)) ziele.push({ schluessel: "ma:" + id, rolle: null, an: "ma:" + id,
+    name: clean((a.maNamen || {})[id]) || null });
+  if (!ziele.length) return { fehler: "Empfänger wählen" };
+  return { ziele };
+}
+
+/** Ce que l'écran envoie : la voie d'avant (une seule Abteilung ou aucune)
+ *  reste mot pour mot la voie d'avant ; toute sélection plus large part en
+ *  `empfaenger`, que la porte déplie. */
+export function zielSendung(form) {
+  const f = form || {};
+  const e = f.empfaenger || {};
+  const alleAbteilungen = f.rolle === ZIEL_AN_ALLE || !!e.alleAbteilungen;
+  const rollen = einmal([...(f.rolle && f.rolle !== ZIEL_AN_ALLE ? [f.rolle] : []), ...einmal(e.rollen)]);
+  const ma = einmal(e.ma);
+  const gruppe = alleAbteilungen || !!e.alleMitarbeiter || !!e.dispoPersonal || ma.length > 0 || rollen.length > 1;
+  if (!gruppe) return { rolle: rollen[0] || null, empfaenger: undefined };
+  return { rolle: null, empfaenger: { rollen, ma, alleAbteilungen,
+    alleMitarbeiter: !!e.alleMitarbeiter, dispoPersonal: !!e.dispoPersonal,
+    maNamen: Object.fromEntries(ma.map((id) => [id, clean((e.maNamen || {})[id]) || null])) } };
+}
+
+/** Le libellé d'une adresse qui n'est pas une Abteilung (chip de la liste). */
+export function zielAdresseLabel(z) {
+  const an = String((z && z.an) || "");
+  if (an === ZIEL_AN_DISPO) return "Gesamtes Dispo-Personal";
+  if (an === ZIEL_AN_ALLE_MA) return "Alle Mitarbeiter";
+  if (an.startsWith("ma:")) return clean(z.anName) || "Mitarbeiter";
+  return "";
+}
+
+/** Le plan PUR du dépliage : quels Ziele existent déjà pour cette clef,
+ *  lesquels sont à poser, et la liste complète à écrire en une fois.
+ *  `felder` = les champs déjà validés par la porte (titel, periode, …). */
+export function zielAnAllePlan(ziele, felder, { clientRequestId = null, neueId, jetztIso = null,
+  auswahl = { alleAbteilungen: true } } = {}) {
+  const aufgeloest = zielEmpfaengerAufloesen(auswahl, felder && felder.gesetztVon);
+  if (aufgeloest.fehler) throw new Error(aufgeloest.fehler);
+  const liste = Array.isArray(ziele) ? ziele : [];
+  const clef = clean(clientRequestId) || null;
+  const gruppe = clef || neueId();
+  const alle = [];
+  const angelegt = [];
+  for (const ziel of aufgeloest.ziele) {
+    const schluessel = clef ? `${clef}:${ziel.schluessel}` : null;
+    const da = schluessel && liste.find((x) => x && x.clientRequestId === schluessel);
+    if (da) { alle.push(da); continue; }
+    const neu = { id: neueId(), ...felder, rolle: ziel.rolle, ...(ziel.an ? { an: ziel.an } : {}),
+      ...(ziel.name ? { anName: ziel.name } : {}),
+      zielGruppe: gruppe, clientRequestId: schluessel, createdAt: jetztIso };
+    alle.push(neu);
+    angelegt.push(neu);
+  }
+  return { gruppe, alle, angelegt, ziele: angelegt.length ? [...liste, ...angelegt] : liste };
+}
+
+// ============================================================
+//  07.11.2026 · AUDIT GF-03 — QUI DONNE UNE AUFGABE. Wortlaut 287 : « le
+//  Qualitätsmanager n'est pas un Teamleiter, il ne donne pas d'ordre, il
+//  PROPOSE ». Wortlaut 82/149 : la Geschäftsführung et le Teamleiter
+//  assignent. Le Zahlen-Cockpit est ouvert au qm (en lecture, roles.js) : sa
+//  ZuweisenBox et la porte `todoSpeichern` (quelle « zugewiesen ») lisent CE
+//  prédicat, pour que l'écran et le magasin ne puissent pas diverger.
+// ============================================================
+export const NUR_VORSCHLAG_ROLLEN = Object.freeze(["qm"]);
+export const darfAufgabeZuweisen = (rolle) => !NUR_VORSCHLAG_ROLLEN.includes(String(rolle || ""));
+

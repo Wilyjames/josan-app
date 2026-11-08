@@ -5,25 +5,25 @@
 //  N véhicules qui dépose plus de N demandes. La machine montre,
 //  l'homme regroupe (Wortlaut 34).
 // ============================================================
-import { useEffect } from "react";
+import { useEffect, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { konfliktGlocken, FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-04
 
 export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = [],
-  erkannt = [], konflikte = [], onFahrtAusVorschlag }) {
-
+  erkannt = [], konflikte = [], onFahrtAusVorschlag, darfIchSchreiben = false }) {
+  const gesendet = useRef("");   // 07-B-04 : la signature du dernier lot parti
   // §16 — l'alerte carburant part chez Kraftstoff, id déterministe :
-  // elle se remplace au fil des jours, elle ne s'empile pas.
+  // elle se remplace au fil des jours, elle ne s'empile pas. 07-B-04 : et seulement d'une session qui ÉCRIT, une fois par contenu.
   useEffect(() => {
-    if (!konflikte.length) return;
+    const { senden, signatur } = konfliktGlocken(konflikte, { darf: darfIchSchreiben, zuletzt: gesendet.current }); if (!senden) return; gesendet.current = signatur;
     // Un LOT : une lecture pour tous les conflits, pas une par conflit.
     notificationsRepository.sendeAlle(konflikte.map((k) => ({
       id: `fg-kstoff:${k.datum}:${String(k.baustelle).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
       an: "dispo:kraftstoff", typ: "fahrgemeinschaft_kraftstoff_konflikt",
       prioritaet: "warnung", titel: tt("Kraftstoff-Anfragen prüfen"),
       text: k.text, ziel: { view: "fuel" },
-    }))).catch(() => {});
-  }, [konflikte]);
+    }))).catch(() => { gesendet.current = ""; });
+  }, [konflikte, darfIchSchreiben]);
 
   const nichts = !zusammen.length && !leer.length && !doppel.length && !erkannt.length && !konflikte.length;
 
@@ -37,7 +37,7 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
      laquelle. Ce fichier ne portait aucune ancre. */
   return (
     <section className="sec" data-anker="fg-nicht-optimiert">
-      <div className="sec-h"><span className="sec-n">🧐</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🧐")}</span>
         {/* BUGS-947 S131-6 : le compte du titre oubliait `erkannt`, alors
             que ces cartes sont listees juste en dessous. Le titre annonçait
             « 3 » et l oeil en comptait cinq — et un etat vide se juge sur les
@@ -111,9 +111,9 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
                   <span key={"os" + f.maId} className="wchip red">
                     🚫 {f.name} — {f.grund}</span>))}
               </div>}
-            <div className="uk-akt kf-lt-akt no-print">
+            {darfIchSchreiben ? <div className="uk-akt kf-lt-akt no-print">
               <button className="btn-dark" onClick={() => onFahrtAusVorschlag(v)}>➕ {tt("Fahrt anlegen")} ({v.mitglieder.length} 👥)</button>
-            </div>
+            </div> : <div className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</div>}
           </div>))}
 
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}

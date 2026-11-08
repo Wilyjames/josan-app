@@ -34,13 +34,51 @@
 // maison. Les deux portes qui ecrivent passent par le meme plafond de 300.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
+//  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
+//  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
+//  (josan-cockpit.de, www), Staging (workers.dev), die iOS-Schale
+//  (capacitor://localhost, https://localhost) und die Entwicklung
+//  (http://localhost / 127.0.0.1, jeder Port). Ein anderer Ursprung erhält
+//  keinen Allow-Origin-Kopf (der Browser gibt die Antwort nicht heraus), seine
+//  Vorab-Anfrage (OPTIONS) ein 403. Aufrufe ohne Origin (Server, Skripte)
+//  bleiben, wie sie waren : der JWT entscheidet.
+//  Dieser Block steht wortgleich in jeder Funktion, die der Browser ruft
+//  (der Deploy lädt nur index.ts hoch) ; die Bank src/__tests__/s2/s2-edge-funktionen vergleicht sie.
+const CORS_URSPRUENGE = [
+  "https://josan-cockpit.de",
+  "https://www.josan-cockpit.de",
+  "https://josan-app-staging.josan-cockpit.workers.dev",
+  "capacitor://localhost",
+  "https://localhost",
+];
+function ursprungErlaubt(origin: string | null): boolean {
+  const o = String(origin || "");
+  return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
+}
+function corsKoepfe(origin: string | null): Record<string, string> {
+  const k: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
+  return k;
+}
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
+      { status: ursprungErlaubt(origin) ? 200 : 403, headers: corsKoepfe(origin) });
+  }
+  const antwort = await behandeln(req);
+  const h = new Headers(antwort.headers);
+  for (const [k, v] of Object.entries(corsKoepfe(origin))) h.set(k, v);
+  return new Response(antwort.body, { status: antwort.status, statusText: antwort.statusText, headers: h });
+}
+// ---- /s2:cors
 const json = (obj: unknown, status = 200) =>
-  new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+  new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
 const clean = (s: unknown) => String(s ?? "").trim();
 const PRIOS = ["info", "wichtig", "kritisch"];
@@ -71,9 +109,132 @@ const KONTO_PRAEFIX = "konto:";
 // (À retirer le jour où `profiles.id` cesserait d'être un uuid.)
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+// ---- s2:notifyRegeln — LOT S2 (03.11.2026) · M2.
+//  ① EIN MITARBEITER ADRESSIERT NUR DIE DISPOSITION UND DIE SEINEN. Vorher
+//     durfte jedes aktive Konto jedes Konto (`konto:<id>`) und jeden
+//     Mitarbeiter (`ma:<id>`) mit beliebigem Titel anschreiben — auch auf das
+//     Telefon (push-dispatch). Jetzt, für role = mitarbeiter :
+//       · die Disposition (`dispo`, `dispo:<profil>`) : ja ;
+//       · eine Person (`konto:<id>` / `ma:<id>`) : nur sich selbst oder wer
+//         mit ihm in einer Unterhaltung steht (chat_kv_nachrichten : ein
+//         Faden, in dem beide geschrieben haben) ;
+//       · alles andere : 403. Die Disposition bleibt, wie sie war.
+//     Gemessen (Prod 03.11.2026, 1 409 Avise von Mitarbeiter-Konten) : 4 gingen
+//     an einen ANDEREN Mitarbeiter (dokument_ablauf), alle übrigen an die
+//     Disposition oder an sich selbst.
+//  ② DIE TYPEN SIND GESCHLOSSEN. Ein `typ` ausserhalb der Liste
+//     (aus src/ gelesen + jeder in Prod/Staging je geschriebene Typ) oder der
+//     Präfixe wird `nachricht` : das Avis kommt an, aber es gibt sich nicht für
+//     einen anderen aus (z. B. `recht_geaendert`).
+//  ③ GRENZEN : titel 200, text 600, id 160 (wie bisher), ziel höchstens
+//     2 000 Zeichen JSON (sonst ohne ziel).
+//  Der Block ist rein (keine Abfrage) ; die Bank src/__tests__/s2/s2-edge-funktionen spielt ihn.
+const NOTIFY_TYPEN: string[] = [
+  "abwesenheit_konflikt", "adresse_pruefen", "anfrage", "anschlag", "antrag_entfallen", "antrag_entschieden",
+  "antrag_geloescht", "antrag_krank", "antrag_neu", "antrag_rueckfrage", "antrag_wiederhergestellt",
+  "assistent_relais", "assistent_wache_eingetreten", "au_eingegangen", "au_fehlt", "aufgabe_erinnerung",
+  "aufgabe_eskaliert", "aufgabe_geloescht", "aufgabe_geprueft", "aufgabe_organisation",
+  "aufgabe_organisation_ok", "aufgabe_organisation_zurueckgezogen", "aufgabe_pruefung_aufgehoben",
+  "aufgabe_rueckmeldung", "aufgabe_unzureichend", "aufgabe_wiedergeoeffnet", "aufgabe_zugewiesen",
+  "azk_einstellung", "azk_korrektur", "backup_erstellt", "baustelle_geloescht", "baustelle_storniert",
+  "beleg_fehlt", "bericht_anlage_nachgereicht", "bericht_gelesen", "bericht_gemeldet", "bestaetigung_offen",
+  "bestaetigung_zurueckgenommen", "buero_geprueft", "buero_pruefung", "chat_nachricht", "checkin_korrigiert",
+  "dashboards_zurueckgesetzt", "dispo_nachricht", "dokument_ablauf", "dokument_angefordert",
+  "dokument_geloescht", "dokument_gesendet", "dokument_unklar", "dokument_unterschrieben",
+  "dokument_unterschrieben_zurueck", "dokument_wiederhergestellt", "dokumentation",
+  "dokumenttyp_wiederhergestellt", "dossier_entschieden", "dossier_weitergegeben",
+  "einsatz_freigabe_angefordert", "einsatz_freigabe_neu_offen", "entscheidung_abgelehnt",
+  "entscheidung_aufschub_zurueckgenommen", "entscheidung_geoeffnet", "entscheidung_geschlossen",
+  "entscheidung_vertagt", "erinnerung", "ersatz_information", "fahrgemeinschaft_abgelehnt",
+  "fahrgemeinschaft_adresse_pruefen", "fahrgemeinschaft_empfang", "fahrgemeinschaft_fahrer_ausgefallen",
+  "fahrgemeinschaft_fahrer_fehlt", "fahrgemeinschaft_fahrzeug_problem", "fahrgemeinschaft_geaendert",
+  "fahrgemeinschaft_kraftstoff_konflikt", "fahrgemeinschaft_storno", "fahrgemeinschaft_vorschlag",
+  "fahrzeug_entzogen", "fahrzeug_tuev", "fahrzeug_zugeordnet", "funktionen_bestaetigt", "fz_anfrage",
+  "fz_panne", "fz_protokoll", "fz_tuev", "ist_abweichung", "kette_freigabe_noetig",
+  "kosten_wiederhergestellt", "kraftstoff_anfrage", "kraftstoff_anfrage_abgelehnt",
+  "kraftstoff_anfrage_angenommen", "kraftstoff_anfrage_revision", "kraftstoff_aufrechnung",
+  "kraftstoff_belegverlust", "kraftstoff_bewegung_storno", "kraftstoff_fehlendes_geld", "kraftstoff_freigabe",
+  "kraftstoff_freigabe_korrigiert", "kraftstoff_lohnabzug", "kraftstoff_nachricht", "kraftstoff_rueckzahlung",
+  "kraftstoff_ueber_schaetzung", "krank_aus_durchfuehrung", "krank_im_urlaub", "ln_abgelehnt",
+  "ln_abgelehnt_eskalation", "ln_aktualisieren", "ln_akzeptanz_zurueck", "ln_akzeptiert", "ln_angefordert",
+  "ln_eingereicht", "ln_entkoppelt", "ln_erwartung_bestaetigt", "ln_erwartung_zurueckgenommen",
+  "ln_eskalation", "ln_klaerung", "ln_kw_geoeffnet", "ln_kw_geschlossen", "ln_phase",
+  "ln_unterschrift_angefordert", "ln_unterwegs_reexamen", "lohn_abrechnung", "lohn_freigabe", "lohn_klaerung",
+  "lohn_kondition", "lohn_regel", "lohn_sonderfall", "lohn_verfuegbar", "ma_notfall",
+  "machbarkeit_angenommen", "material_ausgegeben", "material_baustelle_entfallen", "material_bestand_niedrig",
+  "material_geplant", "material_mitgenommen", "material_nicht_erhalten",
+  "material_nicht_erhalten_zurueckgezogen", "material_offen_nach_austritt", "material_rueckgabe_akzeptiert",
+  "material_rueckgabe_faellig", "material_rueckgabe_pruefung", "material_storno",
+  "material_uebergabe_fehlgeschlagen", "material_verbrauch_abweichend", "material_verbrauch_zurueckgenommen",
+  "material_vorschlag_entschieden", "mitteilung", "nachricht", "nachtrag_abrechenbar", "nachtrag_eingereicht",
+  "nachtrag_entschieden", "nachweis_erzeugt", "nicht_planbar", "nichtkonformitaet", "notenvorschlag_offen",
+  "plan_import", "postfach_eingang", "psa_artikel_wiederhergestellt", "psa_bestellung_wiederhergestellt",
+  "psa_lieferung_storniert", "push_probe", "qm_freigabe", "rechnung_bezahlt", "rechnung_zugeordnet",
+  "recht_geaendert", "schicht_aenderung", "schicht_bestaetigung", "schicht_entfernt", "schicht_erfasst",
+  "schicht_kritisch", "schicht_nicht_durchgefuehrt", "schicht_problem", "schicht_uhrzeit_geaendert",
+  "schicht_zuweisung", "schulung_abgesagt", "schulung_angekuendigt", "schulung_wieder_angesetzt",
+  "schulung_wiederhergestellt", "sonstiges", "statistik_befund", "statistik_daten_unvollstaendig",
+  "statistik_entscheidung", "statistik_kosten_zurueck", "statistik_regeln", "statistik_stunden_ohne_ln",
+  "statistik_zeitraum_geaendert", "statistik_zeitraum_zurueck", "statistik_zuordnungen_entschieden",
+  "statistik_zuordnungen_zurueck", "stellungnahme_beantwortet", "stellungnahme_entschieden",
+  "stellungnahme_offen", "tankbeleg_differenz", "tankbeleg_doppelt", "tankbeleg_doppelt_freigegeben",
+  "tankbeleg_doppelt_verworfen", "tankbeleg_eingereicht", "tankbeleg_ergaenzt", "tankbeleg_fehlt",
+  "tankbeleg_korrektur", "tankbeleg_mahnung", "tankbeleg_wiederhergestellt",
+  "tankbeleg_zuordnung_freigegeben", "tausch", "tausch_anfrage", "tausch_entscheiden", "tausch_kollege",
+  "tausch_umgesetzt", "tausch_umsetzen", "tausch_zurueckgezogen", "ueberstunden", "unterkunft_abgewaehlt",
+  "unterkunft_bedarf_offen", "unterkunft_beendet", "unterkunft_belegung_beendet",
+  "unterkunft_belegung_ohne_konto", "unterkunft_bett_doppelt", "unterkunft_entscheidung",
+  "unterkunft_freigegeben", "unterkunft_haus_doppelt", "unterkunft_kapazitaet_unzureichend",
+  "unterkunft_leerstand_warnung", "unterkunft_nachfass", "unterkunft_problem", "unterkunft_pruefung_kandidat",
+  "unterkunft_suche_offen", "unterkunft_vertrag_beendet", "unterkunft_vertrag_storniert",
+  "unterkunft_vertrag_wieder_geoeffnet", "unterkunft_zugewiesen", "unterkunft_zuordnung_beendet",
+  "unterkunft_zuordnung_geaendert", "unterkunft_zuordnung_wieder_geoeffnet", "unterlage_angefordert",
+  "urlaub_freigabe", "urlaub_storniert", "urlaub_uebertrag_verfall_aufgehoben", "verfuegbarkeit_anfrage",
+  "verlauf_richtiggestellt", "vorschuss", "vorschuss_abgezogen", "vorschuss_genehmigt", "werksreset",
+  "whatsapp_rueckmeldung", "woerterbuch_entschieden", "zeitbefund_gemeldet", "ziel_bewertet",
+  "ziel_rueckmeldung", "ziel_unzureichend", "ziel_zugewiesen", "zuweisung_status"
+];
+const NOTIFY_TYP_PRAEFIXE: string[] = ["dokument_", "statistik_", "einsatz_freigabe_", "fahrgemeinschaft_"];
+function typNorm(typ: unknown): string {
+  const t = String(typ ?? "").trim().slice(0, 60);
+  if (NOTIFY_TYPEN.includes(t)) return t;
+  if (NOTIFY_TYP_PRAEFIXE.some((p) => t.startsWith(p) && /^[a-z0-9_]{1,60}$/.test(t) && t.length > p.length)) return t;
+  return "nachricht";
+}
+const ZIEL_MAX = 2000;
+function zielBegrenzt(ziel: unknown): Record<string, unknown> | null {
+  if (!ziel || typeof ziel !== "object" || Array.isArray(ziel)) return null;
+  try { return JSON.stringify(ziel).length <= ZIEL_MAX ? ziel as Record<string, unknown> : null; } catch { return null; }
+}
+/** Die Adresse, wie ein Mitarbeiter sie benutzen darf : `art` (konto | ma |
+ *  dispo), `wer` (die Person) — oder null (gesperrt / unbekannt). */
+function maAdresse(an: string): { art: string; wer: string } | null {
+  const m = /^(konto|ma|dispo)(?::(.*))?$/.exec(String(an || ""));
+  if (!m) return null;
+  return { art: m[1], wer: m[2] ?? "" };
+}
+/** ① : darf dieser Mitarbeiter diese Adresse benutzen ? `teilnehmer` = die ids
+ *  (Konto-ids und Mitarbeiter-ids) seiner Gesprächspartner ; `zielMa` = die
+ *  mitarbeiter_id des Kontos hinter `konto:<id>` (falls bekannt). */
+function maDarf(an: string, ich: { id: string; mitarbeiter_id?: string | null },
+  teilnehmer: Set<string>, zielMa: string | null = null): boolean {
+  const a = maAdresse(an);
+  if (!a) return false;
+  if (a.art === "dispo") return true;
+  if (!a.wer || a.wer === "*") return false;
+  if (a.art === "konto") return a.wer === ich.id || teilnehmer.has(a.wer) || (!!zielMa && teilnehmer.has(zielMa));
+  return (!!ich.mitarbeiter_id && a.wer === ich.mitarbeiter_id) || teilnehmer.has(a.wer);
+}
+/** Braucht die Entscheidung die Gesprächspartner ? (eine Person, nicht man selbst) */
+function maBrauchtTeilnehmer(an: string, ich: { id: string; mitarbeiter_id?: string | null }): boolean {
+  const a = maAdresse(an);
+  if (!a || a.art === "dispo" || !a.wer || a.wer === "*") return false;
+  return a.art === "konto" ? a.wer !== ich.id : a.wer !== (ich.mitarbeiter_id || "");
+}
+// ---- /s2:notifyRegeln
+
+const behandeln = async (req: Request): Promise<Response> => {
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);   // AUD-BACK-G6-027 (04.11.2026) : deutsch
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -85,7 +246,7 @@ Deno.serve(async (req) => {
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
     const { data: absender } = await admin.from("profiles")
-      .select("id,aktiv,role").eq("id", u.user.id).maybeSingle();
+      .select("id,aktiv,role,mitarbeiter_id").eq("id", u.user.id).maybeSingle();
     if (!absender || absender.aktiv === false) return json({ error: "Keine Berechtigung" }, 403);
 
     const b = await req.json().catch(() => null);
@@ -113,17 +274,37 @@ Deno.serve(async (req) => {
     // cloche, NotificationCenter « Erledigte aufraeumen », atteignable sous la
     // coquille Mitarbeiter) ou ce qu il a lui-meme emis. `absender.id` sort de
     // `profiles.id` (uuid) : rien d autre n entre dans le filtre.
+    // AUDIT-DROITS m-2 (07.11.2026) — LE CRITÈRE DU RETRAIT EST CELUI DE LA
+    // RPC. glocke_zurueckziehen (droits-fuites 120100/120500, glocke-droits
+    // 170100) borne une session SANS AUCUN DROIT (app_state_ma_sitzung : un
+    // Mitarbeiter, OU un profil Dispo dont les rôles n'ont aucune ligne
+    // role_permissions). Cette porte-ci bornait sur `role` seul : un profil
+    // Dispo sans droit retirait encore toute cloche d'autrui par quelle_id.
+    // Même mesure ici, pour l'uid du demandeur : rollen_von(uid), puis une
+    // ligne role_permissions au moins. Toute erreur = « sans droit » (borné).
+    if (b?.aktion === "zurueckziehen" && absender.role === "disposition") {
+      let ohneRecht = true;
+      const { data: rollen, error: rErr } = await admin.rpc("rollen_von", { p_uid: absender.id });
+      if (!rErr && Array.isArray(rollen) && rollen.length) {
+        const { data: rp, error: pErr } = await admin.from("role_permissions").select("rolle").in("rolle", rollen).limit(1);
+        ohneRecht = !!pErr || !Array.isArray(rp) || rp.length === 0;
+      }
+      absender.ohne_recht = ohneRecht;
+    }
     if (b?.aktion === "zurueckziehen") {
       const ids = (Array.isArray(b?.ids) ? b.ids : []).map((x: unknown) => clean(x).slice(0, 120)).filter(Boolean).slice(0, 50);
       if (!ids.length) return json({ ok: true, zurueckgezogen: 0 });
       let qz = admin.from("notifications")
         .update({ zurueckgezogen_am: new Date().toISOString() })
         .in("quelle_id", ids).is("zurueckgezogen_am", null);
-      if (absender.role !== "disposition") {
+      if (absender.role !== "disposition" || absender.ohne_recht === true) {
         qz = qz.or(`empfaenger_id.eq.${absender.id},absender_id.eq.${absender.id}`);
       }
       const { data: weg, error: wErr } = await qz.select("id");
-      if (wErr) return json({ error: "zurueckziehen: " + wErr.message }, 500);
+      if (wErr) {   // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll
+        console.error("notify zurueckziehen:", wErr.message);
+        return json({ error: "Zurückziehen fehlgeschlagen (Details im Server-Protokoll)." }, 500);
+      }
       return json({ ok: true, zurueckgezogen: (weg || []).length });
     }
 
@@ -145,6 +326,30 @@ Deno.serve(async (req) => {
     // (Ne pas recopier ici un litteral de code du bloc : le meme banc juge des
     // POSITIONS par indexOf — une citation en commentaire deplace la mesure.)
     if (an === "ma:*" && absender.role !== "disposition") return json({ error: "Keine Berechtigung" }, 403);
+
+    // S2 · M2 ① : ein Mitarbeiter adressiert die Disposition und die Seinen
+    // (s2:notifyRegeln). Hier, VOR dem Routage, aus demselben Grund wie die
+    // Garde darüber : der Routage-Block bleibt eine reine Funktion der Adresse.
+    if (absender.role !== "disposition") {
+      const ich = { id: absender.id as string, mitarbeiter_id: (absender.mitarbeiter_id as string | null) || null };
+      const teilnehmer = new Set<string>();
+      let zielMa: string | null = null;
+      if (maBrauchtTeilnehmer(an, ich)) {
+        const meine = [ich.id, ich.mitarbeiter_id].filter(Boolean) as string[];
+        const { data: faeden } = await admin.from("chat_kv_nachrichten").select("konv_id").in("von_id", meine).limit(1000);
+        const konvIds = [...new Set((faeden || []).map((f: { konv_id: string }) => f.konv_id).filter(Boolean))];
+        if (konvIds.length) {
+          const { data: mit } = await admin.from("chat_kv_nachrichten").select("von_id").in("konv_id", konvIds).limit(10000);
+          for (const z of mit || []) if (z.von_id) teilnehmer.add(String(z.von_id));
+        }
+        const zielKonto = maAdresse(an);
+        if (zielKonto && zielKonto.art === "konto" && UUID_RE.test(zielKonto.wer)) {
+          const { data: zp } = await admin.from("profiles").select("mitarbeiter_id").eq("id", zielKonto.wer).maybeSingle();
+          zielMa = zp?.mitarbeiter_id || null;
+        }
+      }
+      if (!maDarf(an, ich, teilnehmer, zielMa)) return json({ error: "Keine Berechtigung" }, 403);
+    }
 
     // ---- Routage an: → profils destinataires ----
     let q = admin.from("profiles").select("id").eq("aktiv", true);
@@ -168,23 +373,39 @@ Deno.serve(async (req) => {
       q = q.eq("role", "disposition");
     } else if (an.startsWith("dispo:")) {
       const drole = an.slice(6);
+      // C15 · E22/38-15 (K1E-03) : `drole` ist ein PARAMETER, kein Filtertext.
+      // In den Filter kommt nur ein einzelnes Profil-Token (Buchstaben,
+      // Ziffern, `_`, `-`) ; `,` `.` `(` `)` `{` `}` `"` und Leerzeichen können
+      // das `or` nicht mehr erweitern, und ein leeres Token (`droles.cs.{}`
+      // traf JEDES Dispo-Konto) ist ein Fehler des Absenders wie das nackte `konto:`.
+      // Jeder Profilname hat diese Form ; der Client prüft dasselbe Token
+      // (notifyForm.js DROLE_TOKEN), mit demselben Wort.
+      if (!/^[A-Za-z0-9_-]{1,60}$/.test(drole)) return json({ error: "an: unbekanntes Format" }, 400);
       q = q.eq("role", "disposition").or(`drole.eq.${drole},droles.cs.{${drole}}`);
     } else {
       return json({ error: "an: unbekanntes Format" }, 400);
     }
     const { data: empfaenger, error: eErr } = await q;
-    if (eErr) return json({ error: "profiles: " + eErr.message }, 500);
+    if (eErr) {   // AUD-BACK-G6-026
+      console.error("notify profiles:", eErr.message);
+      return json({ error: "Empfänger konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
+    }
 
+    // 06.11.2026 (relecture P2C, MJ3) : nur die Disposition plant (sichtbarAb) ; jeder andere : sofort.
+    const sichtbarRoh = absender.role === "disposition" ? clean(b?.sichtbarAb) : "";
+    const sichtbarAb = sichtbarRoh && Number.isFinite(Date.parse(sichtbarRoh)) ? new Date(sichtbarRoh).toISOString() : null;
     let n = 0;
     for (const p of empfaenger || []) {
-      const { error } = await admin.rpc("notification_upsert", {
+      // 06.11.2026 · Dispo-Team, Erinnerung (Migration 20261106140000) : mit
+      // einer Zeit die geplante Pforte ; ohne, die von gestern, unverändert.
+      const { error } = await admin.rpc(sichtbarAb ? "notification_upsert_geplant" : "notification_upsert", {
         p_empfaenger: p.id,
-        p_typ: clean(b?.typ).slice(0, 60) || "nachricht",
+        p_typ: typNorm(b?.typ),
         p_prioritaet: PRIOS.includes(prioNorm(clean(b?.prioritaet)))
           ? prioNorm(clean(b?.prioritaet)) : "info",
         p_titel: titel,
         p_text: clean(b?.text).slice(0, 600) || null,
-        p_ziel: b?.ziel && typeof b.ziel === "object" ? b.ziel : null,
+        p_ziel: zielBegrenzt(b?.ziel),
         // ABW-NOTIF-FZ-TUEV-DOPPELT-01 — 120 ETAIT UNE SECONDE REGLE POUR LA
         // MEME CLEF. `glocke_senden` coupe `quelle_id` a 160
         // (20261010110000, l.168) ; ici on coupait a 120. Un avis dont l id
@@ -197,11 +418,16 @@ Deno.serve(async (req) => {
         // CODE ECRIT, JAMAIS DEPLOYE.
         p_quelle_id: clean(b?.id).slice(0, 160) || null,
         p_absender: absender.id,
+        ...(sichtbarAb ? { p_sichtbar_ab: sichtbarAb } : {}),
       });
       if (!error) n++;
     }
     return json({ ok: true, empfaenger: n });
   } catch (e) {
-    return json({ error: String((e as Error)?.message || e) }, 500);
+    // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
+    console.error("notify error:", e);
+    return json({ error: "Interner Fehler — Details im Server-Protokoll." }, 500);
   }
-});
+};
+
+Deno.serve((req) => mitCors(req, behandeln));

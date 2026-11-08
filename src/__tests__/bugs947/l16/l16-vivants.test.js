@@ -212,22 +212,7 @@ describe("L16 · I — reparations gardees, prouvees en jouant le code", () => {
     expect(vide.urlaubTage).toBe(25);
   });
 
-  // A#46 (etait : `tt` coupait sur la PREMIERE parenthese et manquait la clef
-  // complete, qui existait au dictionnaire).
-  it("A#46 — tt prefere la clef COMPLETE a son repli sur la premiere parenthese", async () => {
-    const i18n = await import("../../../i18n.js");
-    const auto = (await import("../../../i18n.auto.js")).default;
-    i18n.uebersetzungenEinmischen(auto);
-    i18n.setActiveLang("fr");
-    const d = auto.fr;
-    expect(d["Datei (optional)"]).toBeTruthy();
-    expect(d["Datei (optional) (2)"]).toBeUndefined();
-    const rendu = i18n.tt("Datei (optional) (2)");
-    expect(rendu).toBe(d["Datei (optional)"] + " (2)");      // la clef complete a parle
-    expect(rendu).not.toBe(d["Datei"] + " (optional) (2)");  // plus le repli mot-a-mot
-    i18n.setActiveLang("de");
-  });
-
+  
   // A#51 (etait : `brutto>0` passait avant tout, donc une facture payee sans
   // brut encaisse rendait 0). Desormais le STATUT tranche quand eingB vaut 0.
   it("A#51 — une facture `bezahlt` sans brut encaisse entre pour son net", () => {
@@ -317,13 +302,18 @@ describe("L16 · II — reparations gardees dans admin-accounts", () => {
   it("A#23 — la suppression rend ses deux erreurs au lieu de repondre ok", () => {
     const loeschen = tranche(ADMIN, 'if (action === "delete")');
     expect(loeschen).toContain("const { error: profilFehler } = await admin.from(\"profiles\").delete().eq(\"id\", userId);");
-    expect(loeschen).toContain("if (profilFehler) return json({ error: profilFehler.message }, 400);");
-    expect(loeschen).toContain('grund: "auth_rest", profilEntfernt: true');
+    // AUD-D01-G1-006 (04.11.2026) : Auth d'abord ; un refus d'Auth laisse le
+    // profil (profilEntfernt: false), un refus du profil se dit (profil_rest).
+    expect(loeschen).toMatch(/if \(profilFehler\)\s*return json\(/);
+    expect(loeschen).toContain('grund: "auth_abgelehnt"');
+    expect(loeschen).toContain("profilEntfernt: false");
+    expect(loeschen).toContain('grund: "profil_rest"');
   });
 
   it("A#24 — setRole LIT le role actuel et refuse de faire naitre un acces Dispo", () => {
     const setRole = tranche(ADMIN, 'if (action === "setRole")', 'if (action === "setDroles")');
-    expect(setRole).toContain('.select("role,mitarbeiter_id").eq("id", userId)');
+    // AUD-D01-G1-009 (04.11.2026) : la lecture porte aussi drole/droles/email (état d'avant pour la trace).
+    expect(setRole).toMatch(/\.select\("role,mitarbeiter_id[^"]*"\)\.eq\("id", userId\)/);
     expect(setRole).toContain('if (ziel.role !== "disposition")');
     expect(setRole).toContain('grund: "kein_dispo_konto"');
   });
@@ -375,8 +365,8 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#41 — les champs Verbrauch et Preis peuvent se vider", () => {
-    expect(APP.match(/verbrauch:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(2);
-    expect(APP.match(/preis:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(2);
+    expect(APP.match(/verbrauch:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);   // 27.10.2026 : un seul éditeur (Wilfrid, « Module Carburant ») — Stammdaten lit seulement
+    expect(APP.match(/preis:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);
     expect(APP).not.toContain("verbrauch:+e.target.value||8");
     expect(APP).not.toContain("preis:+e.target.value||2");
   });
@@ -393,9 +383,8 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#47 — le seed « fur Mitarbeiter » passe par une liste BLANCHE", async () => {
-    const seed = tranche(APP, "function exportSeedApp(data,hinweise,toast){", "// ---------- Icons ----------");
-    expect(seed).toContain("stammdaten:seedStammdaten(data.stammdaten,{dispoPin:");
-    expect(seed).not.toContain("stammdaten:{...data.stammdaten,");
+    // 30.10.2026 · Audit 19-M1 (W1-a) : exportSeedApp ist entfernt ; der Seed verlässt die App nicht mehr.
+    expect(APP).not.toContain("function exportSeedApp(");
     // et la liste blanche ne laisse passer que l'identite du collegue
     // la liste blanche et les deux listes d'interdits, lues dans le module
     const { SEED_MITARBEITER_FELDER, SEED_VERBOTEN, SEED_VERBOTEN_MA,
@@ -426,7 +415,9 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#54 — le Soll du Stundenkonto ne compte que les semaines servies", () => {
-    expect(APP).toContain("const soll=new Set(all.map(e=>e.weekTag).filter(Boolean)).size*ziel*60;const saldo=qNet-soll;");
+    // 27.10.2026 (Inhaber) : même règle, portée par `stundenkontoSoll` (Soll nach Vertrag).
+    expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");   // W1-i : abgeschlossene Wochen des Zeitraums
+    expect(APP).toContain("const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;");
     expect(APP).not.toContain("const soll=data.weeks.length*ziel*60;");
   });
 

@@ -43,7 +43,7 @@ import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 import { niemandVorOrt, ruheVerstoesse } from "../../lib/woche.js";
 import { bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "./logic.js";
-import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter,
+import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter, tageInFolge,
   AUSWAHL_GRUENDE, auswahlGruendeVon, nieKandidatVon } from "./entscheidung.js";
 import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
 import { verbundSignal } from "./verbund.js";
@@ -73,9 +73,16 @@ function tageAusPlan(weeks) {
           const pd = p.perDay && p.perDay[d];
           const name = pd && (pd.abgerechnet || pd.gemeldet);
           if (!name) continue;
-          const schluessel = `${titel}\u0000${name}`;
+          // R33 — UN HOMME, UN CHANTIER, UN DOSSIER. La clé était le texte BRUT :
+          // « Alzey » / « Anton Muster » et « Alzey  » / « anton  muster » (deux
+          // saisies de la même semaine à l'autre) faisaient deux dossiers, deux
+          // séjours coupés en deux, deux candidats. La clé suit l'autorité des
+          // noms (`namensSchluessel`) et le titre nettoyé, sans casse — comme
+          // `planTageAufBaustelle` (tankgeld.js) ; l'affichage garde la première
+          // écriture vue.
+          const schluessel = `${clean(titel).toLowerCase()}\u0000${namensSchluessel(name)}`;
           const eintrag = je.get(schluessel)
-            || { baustelle: titel, name, tage: new Set(), nacht: null,
+            || { baustelle: clean(titel), name: clean(name), tage: new Set(), nacht: null,
               kastenAdr: "", kastenAdrTag: "" };
           eintrag.tage.add(iso);
           // L'ADRESSE DU KASTEN VOYAGE AVEC L'ENTRÉE (App.jsx l. 10282, et le
@@ -776,7 +783,12 @@ export function signalFuerFall({ fall = null, regeln = null } = {}) {
   const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
   const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm,
     regeln, nurMitfahrer });
-  const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
+  // R33 — « TAGE IN FOLGE » SE COMPTE EN JOURS QUI SE SUIVENT. Le dossier
+  // passait TOUS ses jours planifiés (lundi, mercredi, vendredi sur deux
+  // semaines = « 6 Tage in Folge », famille « ruhe », stufe « hoch »), là où
+  // le repère du Wochenplan (`wochenplanSignal`) et le repli S200-1 comptent
+  // le BLOC. Même règle ici : le plus long bloc du séjour.
+  const signal = planSignal({ proTag: kosten.proTag, planTage: tageInFolge(f.tage || []).laenge,
     nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
     // Le lit d'un AUTRE chantier ne tait pas le signal : il dit seulement d'où
     // part la route.
@@ -931,5 +943,10 @@ export function erholungGrund(fall) {
   if (!e || !e.gemessen || !e.anzahl || e.kleinsteStunden == null) return "";
   // Le nombre d'heures porte UNE décimale, comme la pastille du Wochenplan.
   const h = String(Math.round(e.kleinsteStunden * 10) / 10).replace(".", ",");
+  // R33 — UN REPOS NÉGATIF EST UN CHEVAUCHEMENT. `ruheVerstoesse` rend le
+  // `gap` tel quel quand deux Schichten du même homme se recouvrent (BUGS-947
+  // A.2) ; l'écran écrivait alors « Ruhezeit … nur -8 h ». Le fait se nomme.
+  if (e.kleinsteStunden < 0)
+    return `Zwei Schichten überschneiden sich um ${h.replace("-", "")} h (Doppeleinsatz)`;
   return `Ruhezeit zwischen zwei Schichten nur ${h} h (ArbZG: 11 h)`;
 }

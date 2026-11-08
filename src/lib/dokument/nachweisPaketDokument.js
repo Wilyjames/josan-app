@@ -98,7 +98,7 @@ export function zielText(z) {
  *  DIT, au lieu d'imprimer une période vide qui se lirait comme « tout ». */
 export function zeitraumText(z) {
   if (!z || (!txt(z.von) && !txt(z.bis))) return "ohne Zeitraum-Eingrenzung";
-  return `${oder(z.von, "offen")} bis ${oder(z.bis, "offen")}`;
+  return `${txt(z.von) ? paketDatum(z.von) : "offen"} bis ${txt(z.bis) ? paketDatum(z.bis) : "offen"}`; // R34 : « 01.10.2026 », pas l'ISO brut
 }
 
 const EMPREINTE_WORT = {

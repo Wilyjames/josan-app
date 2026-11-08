@@ -5703,11 +5703,11 @@
       "rattache": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
       "code": [
         "src/legacy/App.jsx:1816",
-        "src/modules/antraege/hooks.js:44"
+        "src/modules/antraege/aktionen.js:39"
       ],
       "symbole": [
         {
-          "datei": "src/modules/antraege/hooks.js",
+          "datei": "src/modules/antraege/aktionen.js",
           "symbol": "antragBearbeiten"
         }
       ],
@@ -15078,7 +15078,6 @@
       "rattache": "funktion:BE|master|master-dashboards-zuruecksetzen",
       "code": [
         "src/modules/diagnose/components/DiagnoseView.jsx:2",
-        "src/__tests__/audit-sprache-schluessel.test.js:1",
         "src/legacy/App.jsx:698"
       ],
       "symbole": [
@@ -15129,7 +15128,6 @@
       "rattache": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/40",
       "fonction": "funktion:BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner",
       "code": [
-        "src/i18n.auto.js:1",
         "src/legacy/App.jsx:524",
         "src/legacy/App.jsx:515"
       ],
@@ -19643,8 +19641,7 @@
       "fonction": "funktion:BE|fahrgemeinschaft|fg-problem-klaeren",
       "code": [
         "src/i18n.js:2831",
-        "src/i18n.js:2461",
-        "src/i18n.auto.js:11503"
+        "src/i18n.js:2461"
       ],
       "symbole": [
         {
@@ -25118,8 +25115,6 @@
       "rattache": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/40",
       "fonction": "funktion:BE|einsatzleiter|einsatzleiter-plan-material-auto",
       "code": [
-        "src/i18n.auto.js:35367",
-        "src/i18n.auto.js:62455",
         "src/modules/koordination/logic.js:1750"
       ],
       "pruefen": "À l'écran, sous einsatzleiter ; ancre einsatzleiter-plan-material-auto : L'escalade des non planifiables s'écrit « Planlanamayan çalışanlar » en turc et « Angajați neplanificabili » en roumain, comme la tuile voisine, et le nombre de valeurs sans signes ne dépasse pas le plafond.",
@@ -25524,7 +25519,6 @@
       "rattache": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/40",
       "fonction": "funktion:BE|einsatzleiter|einsatzleiter-plan-material-auto",
       "code": [
-        "src/i18n.auto.js:8221",
         "src/modules/fuhrpark/repository.js:1292",
         "src/modules/notifications/components/NotificationCenter.jsx:205"
       ],
@@ -25551,7 +25545,6 @@
       "rattache": "DREHBUCH-14-TAGE.json#2026-11-26/master/4",
       "fonction": "funktion:BE|master|master-auto-pruefungen",
       "code": [
-        "src/i18n.auto.js:8199",
         "src/modules/antraege/logic.js:222",
         "src/lib/diagnose.js:319"
       ],
@@ -27278,7 +27271,7 @@
       "symbole": [
         {
           "datei": "src/lib/baustelleCascade.js",
-          "symbol": "baustelleKaskadenWiederaufnehmen"
+          "symbol": "baustelleKaskadeWiederaufnehmen"
         },
         {
           "datei": "src/lib/kaskade-journal.js",
@@ -27286,7 +27279,7 @@
         },
         {
           "datei": "src/components/OfflineLeiste.jsx",
-          "symbol": "kaskadenNachholen"
+          "symbol": "kaskadenLesen"
         }
       ],
       "pruefen": "À l'écran, sous mitarbeiter ; ancre einsatzleiter-plan-baustelle-supprimer : Après plusieurs chargements de page de suite, l'audit des suppressions et le journal des cascades ne gagnent plus une ligne par chargement, et la garde de chargement (S1) ne constate plus d'écriture au chargement sous des profils qui n'ont rien supprimé.",
@@ -27320,7 +27313,7 @@
         },
         {
           "datei": "src/lib/baustelleCascade.js",
-          "symbol": "baustelleKaskadenWiederaufnehmen"
+          "symbol": "baustelleKaskadeWiederaufnehmen"
         }
       ],
       "pruefen": "À l'écran, sous einsatzleiter ; ancre einsatzleiter-plan-fuhrpark-lecture : Après suppression d'un chantier, la liste des véhicules du Fuhrpark compte exactement les mêmes véhicules qu'avant, y compris quand le magasin est encore au format tableau nu ; l'audit continue de nommer state:fuhrpark parmi les clés traversées mais inchangées.",
@@ -27613,14 +27606,14 @@
       "profil": "lnb",
       "pruefen": "Au banc puis à l'écran, le 07.12 : un Leistungszeitraum qui commence dans un mois ouvert et finit dans un mois clos PASSE bestaetigen et zeitraumZuordnen : l'app l'accepte aujourd'hui, et le test le montre sans le réparer (décision de Wilfrid du 12.10 : traité après le LAUF 4). Témoin : une période qui commence dans le mois clos est refusée avec son motif.",
       "code": [
-        "src/modules/ln/rechnungRepository.js:122",
-        "src/modules/ln/rechnungRepository.js:163",
-        "src/modules/ln/rechnungRepository.js:79"
+        "src/modules/ln/rechnungRepository.js:206",
+        "src/modules/ln/rechnungRepository.js:257",
+        "src/modules/ln/rechnungRepository.js:108"
       ],
       "symbole": [
         {
           "datei": "src/modules/ln/rechnungRepository.js",
-          "symbol": "rechnungMonatVerriegelt"
+          "symbol": "geschlosseneMonate"
         }
       ],
       "kontrolle": {

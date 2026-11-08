@@ -273,13 +273,21 @@ const _entscheidungen = {
   /** §K — la mesure du résultat : obtenu contre prévu, jugé par la règle
    *  (≥60 % du prévu = Wirkung bestätigt). Le chiffre ne se maquille pas. */
   /** @rueckweg korrigieren — un effet mesuré se corrige. */
-  async wirkungErfassen(id, erreicht, akteur, notiz, { erreichtKosten = null, erreichtErloes = null } = {}) {
+  async wirkungErfassen(id, erreicht, akteur, notiz, { erreichtKosten = null, erreichtErloes = null, clientRequestId = null } = {}) {
     // Un OK sur un champ vide n'est pas un zéro mesuré — il ne clôt rien.
     if (erreicht == null || String(erreicht).trim() === "" || !isFinite(+erreicht) || +erreicht < 0)
       throw new Error("Erreichter Betrag: Zahl ≥ 0 — leer ist keine Messung.");
     const alt = await _entscheidungen.liste();
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Entscheidung nicht gefunden.");
+    // 05.11.2026 (LAUF 4, lot 11, Drehbuch 11.12) — UNE MESURE ENVOYÉE DEUX
+    // FOIS N'EST PAS DEUX MESURES. Deux appels en vol (sérialisés) ou un rejeu
+    // ajoutaient une seconde ligne « Korrektur » au verlauf. L'envoi porte sa
+    // clef (`clientRequestId`, l'idiome de la maison), rangée sur la ligne du
+    // verlauf : une clef déjà vue rend la décision telle que le premier envoi
+    // l'a laissée, sans rien écrire ni tracer.
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && (e.verlauf || []).some((v) => v && v.clientRequestId === ruf)) return e;
     // ============================================================
     //  BUGS-947 · S191-2 / S191-3 — ON MESURAIT L'EFFET D'UNE MESURE QUI
     //  N'AVAIT PAS EU LIEU.
@@ -327,7 +335,7 @@ const _entscheidungen = {
       erreichtErloes: erreichtErloes != null ? +erreichtErloes : null,
       wirkung: w, status: w.urteil,
       verlauf: [...(e.verlauf || []), { status: w.urteil, ts: new Date().toISOString(),
-        von: akteur || null, notiz: clean(notiz) || null }] };
+        von: akteur || null, notiz: clean(notiz) || null, ...(ruf ? { clientRequestId: ruf } : {}) }] };
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
     // 04.09.2026 — la MESURE peut désormais être RECTIFIÉE à l'écran
     // (`Messung korrigieren`). Une rectification sans état d'avant serait un

@@ -1,0 +1,56 @@
+{
+  "quand": "2026-10-22T14:58:08.220Z",
+  "texte_ecran": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+  "requetes_encore_en_vol": [],
+  "requetes_terminees_ou_echouees": [
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792681089570,
+      "duree_ms": 5032,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792681095606,
+      "duree_ms": 2155,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "depart": 1792681098315,
+      "duree_ms": 2618,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792681099767,
+      "duree_ms": 2152,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "depart": 1792681101937,
+      "duree_ms": 2284,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792681105924,
+      "duree_ms": 774,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "depart": 1792681106225,
+      "duree_ms": 2005,
+      "statut": "fini"
+    }
+  ]
+}

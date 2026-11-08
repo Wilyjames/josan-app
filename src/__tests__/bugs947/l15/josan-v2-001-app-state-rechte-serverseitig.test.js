@@ -29,7 +29,7 @@ import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SCHREIB_BEREICHE, ALLE_PROFILE } from "../../../lib/roles.js";
-import { matrixAusDemCode } from "./_matrix-aus-dem-code.js";
+import { matrixAusDemCode, KASKADE_GEDECKT } from "./_matrix-aus-dem-code.js";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./_pglite-dekor.js";
 
 const ROOT = process.cwd();
@@ -65,6 +65,13 @@ const einfuegenAls = (rolle, sub, key, wert) => als(rolle, sub, () =>
 const geschrieben = (zeilen) => Array.isArray(zeilen) && zeilen.length > 0;
 
 const vorher = {};
+/** La matrice derivee du code. 06.11.2026 (lot rouges-charge) : elle est
+ *  CALCULEE UNE FOIS, dans le beforeAll, et lue par les trois bancs qui
+ *  l'interrogent. Avant, chacun la recalculait (≈ 7 s seul : lecture et
+ *  balayage de src/), et sous la charge de la suite entiere chacun depassait
+ *  les 20 s du testTimeout par defaut. La fonction est pure sur un depot fige :
+ *  la calculer trois fois ne verifiait rien de plus. Aucune borne n'a bouge. */
+let AUS;
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -105,7 +112,11 @@ beforeAll(async () => {
 
   await spielen(db, NEU);
   for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
-});
+  AUS = matrixAusDemCode(ROOT);
+  // 04.11.2026 (train 5) : le décor rejoue TOUTES les migrations (≈ 40 s seul,
+  // davantage sous la suite) — le délai de 20 s de vite.config ne suffit plus.
+  // Même délai que les autres décors PGlite de la maison ; aucune clause changée.
+}, 300000);
 
 describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () => {
   it("AVANT la migration, un profil kraftstoff ecrivait le materiel et les logements", () => {
@@ -211,7 +222,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
   });
 
   it("⑥ le semis du SQL ne peut pas deriver du code : il est recalcule et compare", async () => {
-    const aus = matrixAusDemCode(ROOT);
+    const aus = AUS;
 
     const semeeM = await q("select grundschluessel, bereich from public.app_state_schreibmatrix");
     const istM = semeeM.map((r) => `${r.grundschluessel}|${r.bereich}`).sort();
@@ -235,7 +246,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     // L'invariant de construction : le serveur ne refuse JAMAIS plus que la
     // porte. S'il se casse, une cle gardee est ecrite par un chemin que la
     // matrice ne connait pas, et cet ecran se met a echouer en production.
-    const aus = matrixAusDemCode(ROOT);
+    const aus = AUS;
     const gardee = new Set(aus.paare.map(([k]) => k));
     const verletzt = [...aus.offen.entries()].filter(([k]) => gardee.has(k));
     expect(verletzt.map(([k, f]) => `${k} <- ${[...f].join(" ")}`)).toEqual([]);
@@ -262,19 +273,29 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
   //  fermeture demande d'abord que `uebersicht` cesse d'ecrire.
   // ============================================================
   it("une cle dont une methode HORS PORTE ecrit reste hors matrice, et la base le montre", async () => {
-    const aus = matrixAusDemCode(ROOT);
+    const aus = AUS;
     const gardee = new Set(aus.paare.map(([k]) => k));
     const verletzt = [...aus.ausnahmen.keys()].filter((k) => gardee.has(k));
     expect(verletzt, `cles gardees malgre une methode hors porte : ${verletzt.join(", ")}`).toEqual([]);
 
-    // Le temoin, nomme et mesure : `state:material` est hors matrice, et un
-    // profil sans le domaine `material` l'ecrit donc encore.
-    expect([...aus.ausnahmen.get("state:material") || []].join(" "))
-      .toMatch(/uebersicht/);
-    const dans = await q("select 1 from public.app_state_schreibmatrix where grundschluessel = 'state:material'");
-    expect(dans.length, "state:material doit rester hors matrice tant que uebersicht ecrit").toBe(0);
+    // R33 · 27.10.2026 : `uebersicht` n'ecrit plus (catalogue derive dans
+    // `norm`). La cascade de l'Austritt (`mitarbeiterEntfernt`, ohneWache) est
+    // COUVERTE par la porte de son seul appelant, `torWache("verwaltung")` :
+    // declaree (KASKADE_GEDECKT, coordination variante A, 27.10.2026) et
+    // verifiee a la source. state:material entre donc dans la matrice
+    // (20261029120200) avec material ∪ verwaltung ∪ plan.
+    expect(aus.ausnahmen.has("state:material"), "plus aucune methode hors porte non couverte").toBe(false);
+    const g = KASKADE_GEDECKT.find((x) => x.schluessel === "state:material");
+    expect(g && g.seit, "la couverture est datee").toMatch(/27\.10\.2026/);
+    const dans = (await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:material' order by 1"))
+      .map((r) => r.bereich);
+    expect(dans).toEqual(["material", "plan", "verwaltung"]);
+    // 27.10.2026 (Release 3.1, Befund A1) — le trou est FERME hors matrice :
+    // uebersicht ne persiste plus que sous darfSchreiben("material"), et
+    // app_state_luecken_urteil (20261027110000) couvre la porte ET les
+    // chemins hors porte. kraftstoff n'a aucun de ces domaines.
     await db.exec("insert into public.app_state (key, value) values ('state:material', '{}') on conflict (key) do nothing");
     const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["trou-ouvert"]}');
-    expect(geschrieben(u), "le trou de state:material reste ouvert, et il est nomme dans le rapport").toBe(true);
+    expect(geschrieben(u), "le trou de state:material est ferme par la table des lacunes").toBe(false);
   });
 });

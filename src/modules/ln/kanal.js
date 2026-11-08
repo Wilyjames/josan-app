@@ -149,6 +149,17 @@ export function nachrichtenFuerLeser(store, { michId = null, michName = "" } = {
   });
 }
 
+/** R3.3 — CE QUE CE LECTEUR VOIT, en entier : ses messages, les épinglés et
+ *  le badge se calculent sur la MÊME liste filtrée. Les épinglés et le compte
+ *  « non lus » lisaient le magasin entier : un message adressé nommément à un
+ *  seul Sakra, une fois épinglé, s'affichait en tête du canal de tous, et
+ *  chacun comptait comme non lu ce qu'il ne pourrait jamais lire. */
+export function kanalSichtFuerLeser(store, { michId = null, michName = "" } = {}) {
+  const nachrichten = nachrichtenFuerLeser(store, { michId, michName });
+  const sicht = { messages: nachrichten };
+  return { nachrichten, gepinnt: gepinnteNachrichten(sicht), bilanz: kanalBilanz(sicht, michId) };
+}
+
 /** Les RAPPORTS d'une Schicht précise — archivés, retrouvables par sa réf. */
 export function berichteFuer(store, ref) {
   if (!ref) return [];

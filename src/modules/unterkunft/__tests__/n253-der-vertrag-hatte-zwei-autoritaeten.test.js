@@ -161,7 +161,7 @@ describe("n°253 · UNIT — ce qui compte l'argent suit le contrat", () => {
       .find((f) => f.typ === "vertrag_endet");
     expect(sans, "une maison sans contrat garde son avertissement").toBeTruthy();
     expect(sans.tage, "18.08 → 15.09").toBe(28);
-    expect(sans.text).toContain("Vertrag endet in 28 Tagen (2026-09-15)");
+    expect(sans.text).toContain("Vertrag endet in 28 Tagen (15.09.2026)");   // 04.11.2026 · AUD-D12-005 : la date s'affiche TT.MM.JJJJ (PROMPT §5.3)
   });
 });
 

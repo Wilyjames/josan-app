@@ -106,13 +106,19 @@ describe("S40 ① et ② — les deux portes du mois sont sur l'écran « Lohn (
     expect([aFreigabe, aAbschluss],
       "la mesure du 05.09 les cherchait sur `lohnmonat` (V1) : elles sont sur `lohnauto`")
       .toEqual([true, true]);
+    // Le témoin de la garde ci-dessous : ici, le BOUTON de clôture est bien là.
+    expect(html).toMatch(/data-anker="lohn-abschluss-(?:schliessen|erzwungen)"/);
   });
 
   it("un rôle sans le domaine ne voit NI la Freigabe NI la clôture — la garde tient", () => {
     const html = rendre("verwaltung");
     expect(html, "la ligne se LIT quand même").toContain("P-KETTE-S40 Muster");
     expect(html).not.toContain("Lohn freigeben");
-    expect(html).not.toMatch(/Monat schließen|Trotzdem schließen/);
+    // AUD-D16-G5-002 (04.11.2026) : le Prüfassistent NOMME désormais le bouton
+    // dans sa phrase (« nur erzwungen („Trotzdem schließen“) ») — un texte lu,
+    // pas une porte. La garde porte sur les BOUTONS de clôture : aucun.
+    expect(html).not.toMatch(/data-anker="lohn-abschluss-(?:schliessen|erzwungen)"/);
+    expect(html).not.toMatch(/🔒 (?:Monat schließen|Trotzdem schließen)<\/button>/);
   });
 });
 

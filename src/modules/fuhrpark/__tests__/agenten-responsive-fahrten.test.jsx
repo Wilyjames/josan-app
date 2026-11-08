@@ -292,8 +292,9 @@ describe("⑤ les règles existent dans src/styles.js", () => {
     // 11.09.2026 (mesure d'écran, rz-el-css-pastille-und-side-nav) : un overflow-x hidden sur html ET body
     // faisait de body un conteneur de défilement et cassait le sticky de la barre latérale ; html garde
     // hidden (le viewport reste le seul à défiler), body coupe par clip. Le corps ne déborde toujours pas.
-    expect(STYLES, "le corps de page peut déborder").toContain("html{max-width:100vw;overflow-x:hidden}");
-    expect(STYLES, "le corps de page peut déborder").toContain("body{max-width:100vw;overflow-x:clip}");
+    // 29.10.2026, EXT-51 (APK = TWA, décision du propriétaire) : html et body portent aussi overscroll-behavior-y:none — le tirer-pour-recharger est coupé ; le reste de la règle ne change pas.
+    expect(STYLES, "le corps de page peut déborder").toContain("html{max-width:100vw;overflow-x:hidden;overscroll-behavior-y:none}");
+    expect(STYLES, "le corps de page peut déborder").toContain("body{max-width:100vw;overflow-x:clip;overscroll-behavior-y:none}");
   });
 
   it("les règles NEUVES de cette ronde sont posées", () => {

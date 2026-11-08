@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  03.09.2026 · R01 — LA BATTERIE JOUEE EN MACHINE.
 //  RUBRIQUES A2 (un chiffre suivi de bout en bout), A11 (l'argent),
@@ -38,7 +39,7 @@ const MONAT = "2026-08";
 const NAME = "Max Mustermann";
 
 const SD = {
-  mitarbeiter: [{ id: "ma-1", name: NAME, personalnr: "P-4711", steuerklasse: 1,
+  mitarbeiter: [{ id: "ma-1", name: NAME, personalnr: "P-4711", datevPersonalnr: "4711", steuerklasse: 1,   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     vertrag: "vollzeit_168" }],
   loehne: { "ma-1": { std: 11 } },   // 11,00 EUR/h — 8 h nettes = 88,00 EUR
 };
@@ -59,7 +60,7 @@ const ABZUEGE = () => new Map([[namensSchluessel(NAME), 6.98]]);
 const monat = (einsaetze = [SCHICHT], konfig = {}) =>
   mitAbzuegen(berechneLohnMonat({ einsaetze, sd: SD, konfig, monat: MONAT }), ABZUEGE());
 
-const felder = (csv, i) => csv.split("\n")[i].split(";");
+const felder = (csv, i) => csv.split(/\r?\n/)[i].split(";");
 const summeDerLohnarten = (res) =>
   rund2(datevZeilen(res, SD).reduce((s, z) => s + z.betrag, 0));
 
@@ -100,14 +101,14 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
     const csv = csvMonat(res, SD, null);
     const l = felder(csv, 1);
     expect(l[0]).toBe(`"${NAME}"`);
-    expect(+l[7]).toBe(88);      // Brutto
-    expect(+l[8]).toBe(6.98);    // Abzuege
-    expect(+l[9]).toBe(81.02);   // Auszahlung
-    expect(+l[10]).toBe(0);      // Rundung — mode 'none' par defaut
+    expect(+l[7].replace(",", ".")).toBe(88);      // Brutto
+    expect(+l[8].replace(",", ".")).toBe(6.98);    // Abzuege
+    expect(+l[9].replace(",", ".")).toBe(81.02);   // Auszahlung
+    expect(+l[10].replace(",", ".")).toBe(0);      // Rundung — mode 'none' par defaut
 
     // (5) CSV du Verlauf — la meme somme, l'autre porte.
     const cv = csvVerlauf(v);
-    expect(cv).toContain("88.00");
+    expect(cv).toContain("88,00");
 
     // (6) Somme des Lohnarten DATEV — doctrine du n°230.
     expect(summeDerLohnarten(res)).toBe(81.02);
@@ -115,7 +116,7 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
     expect(dz.map((z) => z.lohnart)).toEqual([1000, 2000]);
     expect(dz[0].betrag).toBe(88);
     expect(dz[1].betrag).toBe(-6.98);   // n°113 : la retenue part en NEGATIF
-    expect(csvDatev(res, SD, null)).toContain("P-4711");
+    expect(csvDatev(res, SD, null)).toContain("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   });
 
   it("③ la sixieme surface (ecran legacy) : le seul point de contact est la table des Lohnarten", async () => {
@@ -140,7 +141,10 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
     //     C'est exactement ce que la phrase du banc promettait (« importee et
     //     non recopiee ») et que la chaîne exacte ne vérifiait pas.
     const importLigne = /import\s*\{[^}]*\bKATEGORIE_LOHNART\b[^}]*\}\s*from\s*"\.\.\/modules\/lohn\/logic\.js"/;
-    expect(app).toMatch(importLigne);
+    // 06.11.2026 · AUDIT L-B3 : App.jsx n'écrit plus aucune ligne de Lohnart (le DATEV Grundlage naît du module) ;
+    // la table, si elle y revient, doit être importée — et le module qui écrit les lignes l'importe.
+    if (/\bKATEGORIE_LOHNART\b/.test(app)) expect(app).toMatch(importLigne);
+    expect(readFileSync(new URL("../logic.js", import.meta.url), "utf8")).toMatch(/KATEGORIE_LOHNART\[id\]/);
     // ② la table n'est pas réécrite à la main dans l'écran legacy.
     for (const [kat, la] of Object.entries(KATEGORIE_LOHNART)) {
       expect(app).not.toMatch(new RegExp(`${kat}\\s*:\\s*${la}\\b`));

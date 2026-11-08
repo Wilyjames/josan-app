@@ -131,6 +131,7 @@ describe("n223 KETTE — des vraies sources jusqu'au vrai document", () => {
     expect(n.zaehler.kategorien.feiertag || 0).toBe(0);
     expect(n.lohnkosten.kategorien.feiertag).toBeUndefined();
     // 3 journées payées (UP + 2 Urlaub) × 8 h × 18 € — et pas la 4ᵉ du n°223.
+    // B-05 (K1E-16, 31.10.2026) : août 2026 est avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
     expect(n.lohnkosten.grundlohn.summe).toBe(3 * 8 * 18);
     expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
   });

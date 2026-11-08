@@ -216,7 +216,7 @@ export function DAUER_EINE_AUTORITAET(welt, G) {
     const liste = messungen.get(`dauer:${e.id}`);
     if (!liste || !liste.length) continue;
     geprueft++;
-    const soll = G.istEinsatz(e, istObjekt(I[e.id]) ? I[e.id] : null);
+    const soll = G.istEinsatz(e, istObjekt(I[e.id]) ? I[e.id] : null, datum);   // LN-KONFORMITÄT 05.11.2026 : der Tag der Schicht — die Pausenregel ist datiert (6 h ohne Pause ab 01.09.2026), ohne Tag rechnete das Soll die alte
     const sollMin = Number((soll && soll.e && soll.e.net) || 0);
     for (const m of liste) {
       if (Number(m.wert) === sollMin) continue;

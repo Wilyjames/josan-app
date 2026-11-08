@@ -25,7 +25,7 @@
 //     pas d'API de listage — c'est precisement la raison d'etre de l'index
 //     (audit 23.07). D'ou deux portes distinctes, et aucune illusion.
 // ============================================================
-import { sGet } from "./storage.js";
+import { sGet, sDateiMeta, istTeamModus, DEMO } from "./storage.js";   // r363.8 TEMPO-ARCH : sDateiMeta = Köpfe ohne Octets (Ende der Datei)
 
 export const FILEINDEX_KEY = "state:fileindex";
 export const DATEI_PRAEFIX = "file:";
@@ -99,4 +99,52 @@ export function verwaisteDateien(index = [], gelesene = []) {
   const verwaist = alle.filter((id) => !beansprucht.has(id));
   return { alle: alle.length, beansprucht: beansprucht.size, verwaist,
     text: verwaist.length ? `${verwaist.length} verwaiste Datei(en)` : "keine verwaisten Dateien" };
+}
+
+// ============================================================
+//  r363.8 · TEMPO-ARCH (Deploy-Messung r363.7.1, 01.11.2026) — DIE DIAGNOSE
+//  PRÜFT DIE DATEIEN ÜBER IHRE KÖPFE, NICHT ÜBER IHRE OCTETS.
+//
+//  GEMESSEN (Prod, master, warm) : Diagnose öffnen = 14,9 MB in 79 Requests,
+//  `file:*`-Blobs bis 2,2 MB. Leser : `fileindexZeilenPruefen` (Datei-
+//  Integrität, SystemLupe), das JEDE Datei ganz liest, nur um `data` zu sehen.
+//
+//  `fileindexKoepfePruefen` stellt dieselbe Frage über `sDateiMeta`
+//  (RPC app_state_datei_meta, SECURITY INVOKER : dieselbe RLS wie ein GET) :
+//  `groesse > 0` ⇔ `data` nicht leer — dasselbe Urteil wie `!!f.data`. Eine
+//  Datei, die der Server nicht nennt (fehlt, verborgen, wartet in der
+//  Schlange), liest der alte Weg einzeln — eine fehlende Datei kostet keine
+//  Octets. Kann der Server keine Köpfe geben (Tür fehlt, Fehler), wird
+//  NICHTS geladen : das Ergebnis sagt `ungeprueft` (kein « stimmt », keine
+//  « tote Zeile »), und die volle Prüfung (`fileindexZeilenPruefen`, lädt
+//  Inhalte) bleibt ein Klick. Demo und Einzelplatz : der Speicher ist im
+//  Gerät — der alte Weg, unverändert.
+// ============================================================
+export const KOEPFE_GRUPPE = 200;   // die RPC nimmt höchstens 200 Schlüssel
+export async function fileindexKoepfePruefen() {
+  if (DEMO || !istTeamModus()) return { ...(await fileindexZeilenPruefen()), quelle: "inhalte" };
+  const index = await sGet(FILEINDEX_KEY, []);
+  const eindeutig = [...new Set(fileindexIds(index))];
+  const vorhanden = [], einzeln = [];
+  let bytes = 0;
+  for (let i = 0; i < eindeutig.length; i += KOEPFE_GRUPPE) {
+    const teil = eindeutig.slice(i, i + KOEPFE_GRUPPE);
+    const meta = await sDateiMeta(teil.map((id) => DATEI_PRAEFIX + id));
+    if (meta == null) {
+      const a = fileindexAbgleich(index, eindeutig);
+      return { ...a, dateien: null, stimmt: null, ungeprueft: true, geprueft: 0, quelle: "koepfe",
+        text: "Dateien nicht geprüft — Kopf-Lesung nicht verfügbar" };
+    }
+    for (const id of teil) {
+      const m = meta[DATEI_PRAEFIX + id];
+      if (!m) einzeln.push(id);
+      else if (m.groesse != null && m.groesse > 0) { vorhanden.push(id); bytes += m.groesse; }
+    }
+  }
+  const nachgelesen = await Promise.all(einzeln.map(async (id) => {
+    const f = await sGet(DATEI_PRAEFIX + id, null);
+    return [id, !!(f && f.data)];
+  }));
+  for (const [id, ok] of nachgelesen) if (ok) vorhanden.push(id);
+  return { ...fileindexAbgleich(index, vorhanden), geprueft: fileindexIds(index).length, quelle: "koepfe", bytes };
 }

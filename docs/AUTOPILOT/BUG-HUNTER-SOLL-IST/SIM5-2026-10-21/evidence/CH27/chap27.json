@@ -1,0 +1,612 @@
+{
+  "chapitre": 27,
+  "quand": "2026-10-25T08:52:39.867Z",
+  "lot": "T15-B",
+  "profils": {
+    "p-rolle-chefin": {
+      "lage": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/lage",
+        "mots": {
+          "nicht gemessen": 14,
+          "Dossier": 1,
+          "Offen": 2,
+          "Aufgeschoben": 1,
+          "aufschieben": 0,
+          "Erledigen": 5,
+          "Später": 6,
+          "Warum": 12,
+          "Dimension": 1,
+          "Entscheidung": 2,
+          "Entscheidungen": 1,
+          "Vorschlag": 0,
+          "Assistent": 3,
+          "Auftrag": 0,
+          "annehmen": 0,
+          "ablehnen": 0,
+          "Keine": 16,
+          "Lage": 23,
+          "Quelle": 1,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-lage",
+          "lage.tor",
+          "lage.schirm",
+          "lage.kopf",
+          "lage.kompass",
+          "lage.horizonte",
+          "lage.horizont",
+          "josan-satz",
+          "josan-dimension",
+          "josan-warum",
+          "josan-erledigen",
+          "josan-spaeter",
+          "lage.dossiers",
+          "lage.dossiers.oeffnen",
+          "lage.dimensionen",
+          "lage.dimension",
+          "lage.dimension.zahl",
+          "lage.dimension.oeffnen",
+          "lage.bilanz",
+          "lage.bilanz-tor",
+          "lage.auftraege",
+          "josan-tiroir.tor",
+          "josan-knopf",
+          "josan-knopf-zahl",
+          "mobbar-lage"
+        ],
+        "boutons": [
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          }
+        ],
+        "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Now"
+      },
+      "a_entscheidungen": true,
+      "entscheidungen": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/entscheidungen",
+        "mots": {
+          "nicht gemessen": 66,
+          "Dossier": 443,
+          "Offen": 544,
+          "Aufgeschoben": 0,
+          "aufschieben": 0,
+          "Erledigen": 0,
+          "Später": 0,
+          "Warum": 0,
+          "Dimension": 0,
+          "Entscheidung": 9,
+          "Entscheidungen": 4,
+          "Vorschlag": 0,
+          "Assistent": 1,
+          "Auftrag": 0,
+          "annehmen": 0,
+          "ablehnen": 0,
+          "Keine": 0,
+          "Lage": 4,
+          "Quelle": 10,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-entscheidungen",
+          "entscheidungen.dossier",
+          "mobbar-entscheidungen"
+        ],
+        "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk "
+      },
+      "assistent": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/assistent",
+        "mots": {
+          "nicht gemessen": 1,
+          "Dossier": 0,
+          "Offen": 9,
+          "Aufgeschoben": 0,
+          "aufschieben": 0,
+          "Erledigen": 0,
+          "Später": 0,
+          "Warum": 2,
+          "Dimension": 0,
+          "Entscheidung": 4,
+          "Entscheidungen": 2,
+          "Vorschlag": 3,
+          "Assistent": 4,
+          "Auftrag": 102,
+          "annehmen": 2,
+          "ablehnen": 1,
+          "Keine": 4,
+          "Lage": 5,
+          "Quelle": 2,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-assistent",
+          "josan-band",
+          "josan-band-kopf",
+          "josan-anderswo",
+          "josan-anderswo-zahl",
+          "assistent.tor",
+          "assistent.feld",
+          "assistent.buehne",
+          "assistent.reiter",
+          "assistent.reiter-heute",
+          "assistent.reiter-gespraech",
+          "assistent.reiter-auftraege",
+          "assistent.reiter-favoriten",
+          "assistent.reiter-verlauf",
+          "assistent.faden",
+          "assistent.briefing",
+          "assistent.antwort",
+          "assistent.vorlesen",
+          "assistent.verstanden",
+          "assistent.verstanden-verb",
+          "assistent.verstanden-zeit",
+          "assistent.satz",
+          "assistent.block",
+          "assistent.mehr",
+          "assistent.quelle",
+          "assistent.hinweise",
+          "assistent.grenze",
+          "assistent.gesten",
+          "assistent.geste-wochenplan_oeffnen",
+          "assistent.rueckmeldung",
+          "assistent.rueckmeldung.hilfreich",
+          "assistent.rueckmeldung.nicht",
+          "assistent.kennzahl",
+          "assistent.kennzahl.ohne",
+          "assistent.kennzahl.quelle",
+          "assistent.beispiele",
+          "assistent.beispiel",
+          "assistent.eingabe",
+          "assistent.mikro",
+          "assistent.fragen",
+          "josan-tiroir.tor",
+          "josan-knopf",
+          "mobbar-assistent"
+        ],
+        "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk "
+      }
+    },
+    "p-rolle-statistiker": {
+      "lage": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/lage",
+        "mots": {
+          "nicht gemessen": 4,
+          "Dossier": 1,
+          "Offen": 2,
+          "Aufgeschoben": 1,
+          "aufschieben": 0,
+          "Erledigen": 0,
+          "Später": 1,
+          "Warum": 7,
+          "Dimension": 1,
+          "Entscheidung": 0,
+          "Entscheidungen": 0,
+          "Vorschlag": 0,
+          "Assistent": 3,
+          "Auftrag": 0,
+          "annehmen": 0,
+          "ablehnen": 0,
+          "Keine": 0,
+          "Lage": 3,
+          "Quelle": 0,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-lage",
+          "lage.tor",
+          "lage.schirm",
+          "lage.kopf",
+          "lage.kompass",
+          "lage.horizonte",
+          "lage.horizont",
+          "lage.horizont.leer",
+          "lage.dossiers",
+          "lage.dossiers.oeffnen",
+          "lage.dimensionen",
+          "lage.dimension",
+          "lage.dimension.zahl",
+          "lage.dimension.oeffnen",
+          "lage.auftraege",
+          "josan-tiroir.tor",
+          "josan-knopf",
+          "mobbar-lage"
+        ],
+        "boutons": [
+          {
+            "t": "Später\n0",
+            "off": false
+          },
+          {
+            "t": "0\nOFFEN",
+            "off": false
+          },
+          {
+            "t": "0\nERLEDIGT",
+            "off": false
+          },
+          {
+            "t": "Warum?",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Warum?",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Warum?",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Warum?",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Warum?",
+            "off": false
+          },
+          {
+            "t": "Warum?",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          }
+        ],
+        "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nLage\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nSMART\n›\nLage\n☆\n🔗\nLink kopieren\nGuten Morgen, p-rolle-statistiker@josan-test.invalid\nDein Assistent für die Auswertung\nKOMPASS\nDie Warteschlange wurde gelesen: für diese Rolle steht nichts offen.\nNICHT GEMESSEN\nEinweisung fehlt vor Schicht — nicht gemessen\nAuffälligkeit in den Dokumenten des Datencenters — nicht gemessen\nHeute\n0\nDiese Woche\n0\nDieser Monat\n0\nSpäter\n0\nOhne Datum\n0\nFür diesen Horizont steht nichts an.\nDEINE DOSSIERS\n0\nOFFEN\n0\nAUFGESCHOBEN\n0\nERLEDIGT\nDIE SIEBEN DIMENSIONEN\n🪞\nZwilling\n1\nWarum?\nDas lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird.\nÖffnen\n🔭\nVorschau\n0\nWarum?\nWas in den nächsten Tagen fehlen wird, bevor es fehlt.\nÖffnen\n💬\nAssistent\n0\nWarum?\nJosan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja.\nÖffnen\n📚\nErfahrung\n0\nWarum?\nWas beim letzten Mal schiefging, kommt bei der Planung wieder hoch.\nÖffnen\n🧭\nKompass\n0\nWarum?\nDer Teil der Arbeit, den dein Profil lösen kann — mit Verantwortlichem, Frist und Abschlussbedingung.\n⛓️\nKette\n0\nWarum?\nEin Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt.\nÖffnen\n🛡️\nRadar\n0\nWarum?\nWas ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat.\nÖffnen\nDEINE AUFTRÄGE AN JOSAN\nAufträge\n0\nNoch nichts aufgetragen.\n⚠ STAGING · TEST"
+      },
+      "a_entscheidungen": false,
+      "assistent": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/assistent",
+        "mots": {
+          "nicht gemessen": 1,
+          "Dossier": 0,
+          "Offen": 9,
+          "Aufgeschoben": 0,
+          "aufschieben": 0,
+          "Erledigen": 0,
+          "Später": 0,
+          "Warum": 2,
+          "Dimension": 0,
+          "Entscheidung": 3,
+          "Entscheidungen": 1,
+          "Vorschlag": 1,
+          "Assistent": 4,
+          "Auftrag": 102,
+          "annehmen": 1,
+          "ablehnen": 0,
+          "Keine": 4,
+          "Lage": 1,
+          "Quelle": 2,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-assistent",
+          "assistent.tor",
+          "assistent.feld",
+          "assistent.buehne",
+          "assistent.reiter",
+          "assistent.reiter-heute",
+          "assistent.reiter-gespraech",
+          "assistent.reiter-auftraege",
+          "assistent.reiter-favoriten",
+          "assistent.reiter-verlauf",
+          "assistent.faden",
+          "assistent.briefing",
+          "assistent.antwort",
+          "assistent.vorlesen",
+          "assistent.verstanden",
+          "assistent.verstanden-verb",
+          "assistent.verstanden-zeit",
+          "assistent.satz",
+          "assistent.block",
+          "assistent.mehr",
+          "assistent.quelle",
+          "assistent.hinweise",
+          "assistent.grenze",
+          "assistent.gesten",
+          "assistent.geste-wochenplan_oeffnen",
+          "assistent.rueckmeldung",
+          "assistent.rueckmeldung.hilfreich",
+          "assistent.rueckmeldung.nicht",
+          "assistent.kennzahl",
+          "assistent.kennzahl.ohne",
+          "assistent.kennzahl.quelle",
+          "assistent.beispiele",
+          "assistent.beispiel",
+          "assistent.eingabe",
+          "assistent.mikro",
+          "assistent.fragen",
+          "josan-tiroir.tor",
+          "josan-knopf",
+          "mobbar-assistent"
+        ],
+        "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nJosan-Assistent\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nSMART\n›\nJosan-Assistent\n☆\n🔗\nLink kopieren\nJ\nGuten Morgen, p-rolle-statistiker@josan-test.invalid\nDEIN ASSISTENT FÜR DIE AUSWERTUNG\nHeute\nUnterhaltung\nAufträge\nFavoriten\nVerlauf\nDAS WICHTIGSTE FÜR HEUTE\nJ\nJOSAN\n09:53\n🔊\nVerstanden\nGEMEINT: wer\nZEIT: 2026-10-25\nAm Sonntag, 25. Oktober ist in den geladenen Wochen niemand eingeplant.\nFREI\n125\nAbdel Rahman Karche\nAbdulkader Alhoumadi\nAbel Zéphyrin Moffo\nAchile Colins Feunou Fotsing\nAhmed Mohamoud Abdullahi\nAlain Pierre Nguemnang\nAlex Bolzano Nguefack\nAlice Muster\nAlparslan Kolbasar\nAmer Bervary\nAmir Reza Hashemi\nAndrei Popescu\nAlle zeigen (+113)\nQuelle: Mitarbeiterliste\nABWESENDE\nFür diesen Tag liegt keine Abwesenheit vor.\nQuelle: Abwesenheiten\nZU BEACHTEN\nFrei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft.\nWochenplan öffnen\nWar das hilfreich?\nJa\nNein\nNoch nichts beurteilt.\nDiese Zahl zählt dieses Gerät.\nWas fehlt für meine Schicht?\nWelche Abweichungen sind offen?\nWer arbeitet am 2. Oktober?\n🎤\nFragen\nDie Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.\nWas kann ich dich"
+      }
+    },
+    "p-rolle-qm": {
+      "lage": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/lage",
+        "mots": {
+          "nicht gemessen": 10,
+          "Dossier": 1,
+          "Offen": 2,
+          "Aufgeschoben": 1,
+          "aufschieben": 0,
+          "Erledigen": 1,
+          "Später": 2,
+          "Warum": 8,
+          "Dimension": 1,
+          "Entscheidung": 2,
+          "Entscheidungen": 1,
+          "Vorschlag": 0,
+          "Assistent": 3,
+          "Auftrag": 0,
+          "annehmen": 0,
+          "ablehnen": 0,
+          "Keine": 16,
+          "Lage": 22,
+          "Quelle": 1,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-lage",
+          "lage.tor",
+          "lage.schirm",
+          "lage.kopf",
+          "lage.kompass",
+          "lage.horizonte",
+          "lage.horizont",
+          "josan-satz",
+          "josan-dimension",
+          "josan-warum",
+          "josan-erledigen",
+          "josan-spaeter",
+          "lage.dossiers",
+          "lage.dossiers.oeffnen",
+          "lage.dimensionen",
+          "lage.dimension",
+          "lage.dimension.zahl",
+          "lage.dimension.oeffnen",
+          "lage.bilanz",
+          "lage.bilanz-tor",
+          "lage.auftraege",
+          "josan-tiroir.tor",
+          "josan-knopf",
+          "josan-knopf-zahl",
+          "mobbar-lage"
+        ],
+        "boutons": [
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          },
+          {
+            "t": "Öffnen",
+            "off": false
+          }
+        ],
+        "extrait": "\n▾\n1 Änderung wartet\nAbmelden\nLage\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nSMART\n›\nLage\n☆\n🔗\nLink kopieren\nGuten Morgen, p-rolle-qm@josan-test.invalid\nDein Assistent für die Qualität\nKOMPASS\n33\n14 Keine Frist bekannt\n📦\nMaterial nicht bereit\nVT2609-B04 Saarbrücken · 2026-10-13 · VT2609 BE · Probe 20260917T060623\nVERANTWORTLICH\nMaterialwirtschaft\nFRIST\n2026-10-13\nABGESCHLOSSEN, WENN\nDie Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.\nÖffnen\nVertagen\n📦\nMaterial nicht bereit\nLudwigsburg · 2026-10-26 · EL6 Signal\nVERANTWORTLICH\nMaterialwirtschaft\nFRIST\n2026-10-26\nABGESCHLOSSEN, WENN\nDie Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.\nÖffnen\nVertagen\n📦\nMaterial nicht bereit\n( FSG ) Mannheim Bf · 2026-10-26 · Erdungsgarnitur\nVERANTWORTLICH\nMaterialwirtschaft\nFRIST\n2026-10-26\nABGESCHLOSSEN, WENN\nDie Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.\nÖffnen\nVertagen\n📦\nMaterial nicht bereit\nLudwigsburg · 2026-10-26 · Erdungsgarnitur\nVERANTWORTLICH\nMaterialwirtschaft\nFRIST\n2026-10-26\nABGESCHLOSSEN, WENN\nDie Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Be"
+      },
+      "a_entscheidungen": true,
+      "entscheidungen": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/entscheidungen",
+        "mots": {
+          "nicht gemessen": 1,
+          "Dossier": 0,
+          "Offen": 0,
+          "Aufgeschoben": 0,
+          "aufschieben": 0,
+          "Erledigen": 0,
+          "Später": 0,
+          "Warum": 0,
+          "Dimension": 0,
+          "Entscheidung": 6,
+          "Entscheidungen": 4,
+          "Vorschlag": 0,
+          "Assistent": 1,
+          "Auftrag": 0,
+          "annehmen": 0,
+          "ablehnen": 0,
+          "Keine": 0,
+          "Lage": 3,
+          "Quelle": 2,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-entscheidungen",
+          "mobbar-entscheidungen"
+        ],
+        "extrait": "\n▾\nAbmelden\nEntscheidungen\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nSMART\n›\nEntscheidungen\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n33\nLage öffnen\nEntscheidungenⓘ\nAlle\n439\nKritisch\n334\nMeine\n0\nnicht gemessen\n7\nUnvollständig gezählt — mindestens eine Quelle schweigt: plan\nNichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.\nEin Fakt schließt sich durch das gelöste Ereignis oder durch eine benannte Entscheidung — nie dadurch, dass ein Zähler verschwindet.\n⚠ STAGING · TEST"
+      },
+      "assistent": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/assistent",
+        "mots": {
+          "nicht gemessen": 0,
+          "Dossier": 0,
+          "Offen": 9,
+          "Aufgeschoben": 0,
+          "aufschieben": 0,
+          "Erledigen": 0,
+          "Später": 0,
+          "Warum": 2,
+          "Dimension": 0,
+          "Entscheidung": 4,
+          "Entscheidungen": 2,
+          "Vorschlag": 1,
+          "Assistent": 4,
+          "Auftrag": 102,
+          "annehmen": 1,
+          "ablehnen": 0,
+          "Keine": 4,
+          "Lage": 3,
+          "Quelle": 2,
+          "Herkunft": 0
+        },
+        "ancres": [
+          "menue-eintrag-assistent",
+          "josan-band",
+          "josan-band-kopf",
+          "josan-anderswo",
+          "josan-anderswo-zahl",
+          "assistent.tor",
+          "assistent.feld",
+          "assistent.buehne",
+          "assistent.reiter",
+          "assistent.reiter-heute",
+          "assistent.reiter-gespraech",
+          "assistent.reiter-auftraege",
+          "assistent.reiter-favoriten",
+          "assistent.reiter-verlauf",
+          "assistent.faden",
+          "assistent.briefing",
+          "assistent.antwort",
+          "assistent.vorlesen",
+          "assistent.verstanden",
+          "assistent.verstanden-verb",
+          "assistent.verstanden-zeit",
+          "assistent.satz",
+          "assistent.block",
+          "assistent.mehr",
+          "assistent.quelle",
+          "assistent.hinweise",
+          "assistent.grenze",
+          "assistent.gesten",
+          "assistent.geste-wochenplan_oeffnen",
+          "assistent.rueckmeldung",
+          "assistent.rueckmeldung.hilfreich",
+          "assistent.rueckmeldung.nicht",
+          "assistent.kennzahl",
+          "assistent.kennzahl.ohne",
+          "assistent.kennzahl.quelle",
+          "assistent.beispiele",
+          "assistent.beispiel",
+          "assistent.eingabe",
+          "assistent.mikro",
+          "assistent.fragen",
+          "josan-tiroir.tor",
+          "josan-knopf",
+          "mobbar-assistent"
+        ],
+        "extrait": "\n▾\n1 Änderung wartet\nAbmelden\nJosan-Assistent\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nSMART\n›\nJosan-Assistent\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n33\nLage öffnen\nJ\nGuten Morgen, p-rolle-qm@josan-test.invalid\nDEIN ASSISTENT FÜR DIE QUALITÄT\nHeute\nUnterhaltung\nAufträge\nFavoriten\nVerlauf\nDAS WICHTIGSTE FÜR HEUTE\nJ\nJOSAN\n09:53\n🔊\nVerstanden\nGEMEINT: wer\nZEIT: 2026-10-25\nAm Sonntag, 25. Oktober ist in den geladenen Wochen niemand eingeplant.\nFREI\n125\nAbdel Rahman Karche\nAbdulkader Alhoumadi\nAbel Zéphyrin Moffo\nAchile Colins Feunou Fotsing\nAhmed Mohamoud Abdullahi\nAlain Pierre Nguemnang\nAlex Bolzano Nguefack\nAlice Muster\nAlparslan Kolbasar\nAmer Bervary\nAmir Reza Hashemi\nAndrei Popescu\nAlle zeigen (+113)\nQuelle: Mitarbeiterliste\nABWESENDE\nFür diesen Tag liegt keine Abwesenheit vor.\nQuelle: Abwesenheiten\nZU BEACHTEN\nFrei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft.\nWochenplan öffnen\nWar das hilfreich?\nJa\nNein\nNoch nichts beurteilt.\nDiese Zahl zählt dieses Gerät.\nBereite den LN der KW 40 für Musterbahn vor\nWas fehlt für meine Schicht?\nWelche Abweichungen sind offen?\n"
+      }
+    }
+  }
+}

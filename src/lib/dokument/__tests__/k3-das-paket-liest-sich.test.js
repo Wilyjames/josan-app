@@ -63,7 +63,7 @@ describe("n°K3 · le document porte le manifeste, sans rien perdre", () => {
     const dok = nachweisPaketDokument(m);
     expect(dok.titel).toBe("Nachweis-Paket");
     expect(dok.untertitel).toContain("Kaiserslautern Hbf");
-    expect(dok.untertitel).toContain("2026-10-05");
+    expect(dok.untertitel).toContain("05.10.2026"); // R34 : la période se rend lisible, comme « Erstellt am »
     const meta = Object.fromEntries(dok.meta);
     expect(meta["Prüfsumme des Manifests"]).toBe("b".repeat(64));
     expect(meta["Erstellt von"]).toBe("Romuald Wilfrid Nya");

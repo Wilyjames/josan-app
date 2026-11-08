@@ -77,7 +77,7 @@ function woche() {
 const rendre = () => {
   queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
   queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-  queryClient.setQueryData(["verwaltung", "lohnsperre"], VW);
+  queryClient.setQueryData(["verwaltung", "uebersicht"], VW);
   queryClient.setQueryData(["antraege", "lohn"], []);
   return renderToStaticMarkup(createElement(
     QueryClientProvider, { client: queryClient },
@@ -191,7 +191,7 @@ describe("DÉCISION 43 ④ · `folgeMonat` franchit décembre sans se tromper d'
     vi.setSystemTime(new Date("2026-12-29T09:00:00.000Z"));
     queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
     queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-    queryClient.setQueryData(["verwaltung", "lohnsperre"], VW);
+    queryClient.setQueryData(["verwaltung", "uebersicht"], VW);
     queryClient.setQueryData(["antraege", "lohn"], []);
     const html = renderToStaticMarkup(createElement(
       QueryClientProvider, { client: queryClient },

@@ -188,8 +188,10 @@ describe("S63 ③ LA PORTE — le cadenas refuse le silence, avant toute écritu
   it("« ✓ Situation bestätigen » et « ↩ wieder öffnen » ne sont PAS bloqués — seul le cadenas l'est", () => {
     // Le verrou (n°95) est ce qui rend la contradiction irrattrapable ; confirmer
     // une situation ou rouvrir n'enferme rien et ne promet pas le Lohn.
+    // 04.11.2026 · AUD-D07-G2-007 : « bestätigt » a désormais SA garde (début de Schicht, liste des
+    // non-contrôlés) — à part ; le cadenas, lui, ne bloque toujours ni bestätigt ni offen.
     const garde = PORTE.slice(PORTE.indexOf('if (status === "abgeschlossen")'),
-      PORTE.indexOf("const dd = dayDate"));
+      PORTE.indexOf('if (status === "bestaetigt")'));
     expect(garde).not.toMatch(/bestaetigt/);
     expect(garde).not.toMatch(/"offen"/);
   });

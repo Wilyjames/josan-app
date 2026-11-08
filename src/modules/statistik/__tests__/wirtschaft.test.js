@@ -76,9 +76,11 @@ describe("§G — la Prognose zum Projektende, marquée geschaetzt", () => {
     const p = prognoseRechnen({ erloesIst: 90000, erloesOffen: 10000,
       kostenIst: 60000, restKosten: 5000, tageGelaufen: 60, tageRest: 30 });
     expect(p.kostenEnde).toBe(95000);
-    expect(p.erloesEnde).toBe(100000);
-    expect(p.ergebnis).toBe(5000);
-    expect(p.marge).toBe(5);
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2): Prognose symmetrisch — der Erlös läuft im selben Tagesrhythmus weiter wie die Kosten.
+    // vorher erloesEnde 100000 / ergebnis 5000 / marge 5 ; jetzt 90000 + 10000 + 90000/60×30.
+    expect(p.erloesEnde).toBe(145000);
+    expect(p.ergebnis).toBe(50000);
+    expect(p.marge).toBe(34.48);
     expect(p.art, "une projection assumée, jamais un fait").toBe("geschaetzt");
   });
   it("sans jours restants : pas d'extrapolation inventée", () => {
@@ -221,7 +223,7 @@ describe("§P — les alertes mènent quelque part", () => {
     expect(typen).toContain("rot_ohne_entscheidung");
     expect(typen).toContain("erloes_offen");
     expect(typen).toContain("daten_unvollstaendig");
-    expect(a.find((x) => x.typ === "nicht_zugeordnet").text).toContain("18400");
+    expect(a.find((x) => x.typ === "nicht_zugeordnet").text).toContain("18.400");   // AUD-D17-301 (04.11.2026) : euro() de-DE « 18.400,00 € »
     expect(a.find((x) => x.typ === "stunden_ohne_ln").text).toContain("62 Stunden");
     expect(a[0].prio, "les wichtig d'abord").toBe("wichtig");
   });

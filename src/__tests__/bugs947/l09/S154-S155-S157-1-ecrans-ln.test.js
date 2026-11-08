@@ -43,7 +43,7 @@ import { lnManagementListe } from "../../../modules/ln/management.js";
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const VUE = lies("../../../modules/ln/components/LnManagementView.jsx");
 const POSTFACH_VUE = lies("../../../modules/ln/components/LnPostfach.jsx");
-const LNW = lies("../../../modules/ln/components/LnwTab.jsx");
+// LnwTab.jsx : le bloc S157-1 vit dans lib/lnwPlanEingaben.js (W2, lu au cas S157-1).
 const HOOKS = lies("../../../modules/ln/hooks.js");
 
 function korpus(src, deklaration) {
@@ -229,7 +229,9 @@ describe("S155-5 / S155-6 — la clôture d'une semaine se mesure sur la SEMAINE
     expect(POSTFACH_VUE).toMatch(/const abschlussErwartungen = useMemo\(/);
     expect(POSTFACH_VUE).toMatch(/const sp = kwSpanneVonTag\(clean\(von\)\);/);
     expect(POSTFACH_VUE).toMatch(/return e\.filter\(\(x\) => x\.datum >= sp\.von && x\.datum <= sp\.bis\);/);
-    expect(POSTFACH_VUE).toMatch(/const abschlussDeck = useMemo\(\(\) => deckung\(abschlussErwartungen, lesung\.dossiers/);
+    // R3.3 : « sans filtre de chantier » vaut aussi pour les DOSSIERS — la
+    // lecture filtrée par Kasten (`lesung`) bloquait la clôture encastrée.
+    expect(POSTFACH_VUE).toMatch(/const abschlussDeck = useMemo\(\(\) => deckung\(abschlussErwartungen, \(lesungAlle \|\| lesung\)\.dossiers/);
     expect(POSTFACH_VUE).toMatch(/const schliessbar = useMemo\(\(\) => kwSchliessbar\(abschlussDeck\), \[abschlussDeck\]\);/);
   });
 
@@ -284,6 +286,9 @@ describe("S155-2 — l'infobulle ne promet plus la clôture pendant une écritur
 // ------------------------------------------------------------
 describe("S157-1 — la fusion des lignes ne déborde plus sur les lignes « alt »", () => {
   it("le Kasten entre dans la clé d'une ligne « alt », jamais dans celle du plan", () => {
+    // W2 · 26.10.2026 : le bloc a déménagé, mot pour mot, dans la routine
+    // commune de l'écran et du planFolger (lib/lnwPlanEingaben.js).
+    const LNW = lies("../../../lib/lnwPlanEingaben.js");
     expect(LNW).toMatch(/for \(const \[kIdx, nw\] of \(proKasten\.length \? proKasten : \[null\]\)\.entries\(\)\)/);
     expect(LNW).toMatch(/const k = \(z\.quelle === "plan" \? "plan\|" : `alt\|\$\{kIdx\}\|`\)/);
     expect(LNW, "c'était exactement le relevé S157-1")

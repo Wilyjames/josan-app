@@ -1,0 +1,12 @@
+{
+  "familie": "tor-verwaltungRepository-urlaubStornieren",
+  "schirm": "antr",
+  "braucht": ["antragId", "grund"],
+  "toren": ["verwaltungRepository.urlaubStornieren"],
+  "schritte": [
+    { "klick": ".antrag-row[data-anker=\"teamleiter-antrag-urlaub\"][data-id=\"${eingabe.antragId}\"] .antrag-btns button:has-text(\"stornieren\")" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b. src/legacy/App.jsx (écran Anträge) : ligne <div className=\"antrag-row\" data-anker=\"teamleiter-antrag-urlaub\" data-id={a.id}> :13534 ; pour un Antrag genehmigt, bouton linkbtn « → stornieren » :13621-13636 (rendu si darfEntscheiden(a.typ), :13602 ; seul bouton de la ligne qui contient « stornieren ») → frage({titel:\"Genehmigten Antrag stornieren?\", eingabe:{label:\"Grund (Pflicht)\", pflicht:true}, okLabel:\"Ja, stornieren\"}) :13622-13634 → setStatus(a.id,\"storniert\", grund) :13636 → abwesenheitWirkung (:13437) → src/modules/abwesenheit/wirkung.js:214 urlaubStornoWirkung → :136 verwaltungRepository.urlaubStornieren({maId: m.id, antragId: a.id, akteur, grund}). Champ de la boîte : src/components/Bestaetigen.jsx:115 (input.inp.frage-voll ; boîte .frage-box :78), bouton principal btn-prim :150. maId est lu sur l'Antrag (maVonAntrag), jamais saisi."
+}

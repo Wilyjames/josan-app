@@ -31,7 +31,7 @@
 //  le constat vient du magasin qu'on lui passe, et de lui seul. Sans cela, la
 //  pureté serait une façade et le banc mesurerait un décor.
 // ============================================================
-import { clean, namensSchluessel } from "../../lib/format.js";
+import { clean, namensSchluessel } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { wKey, sKey } from "../bestaetigung/logic.js";
@@ -80,7 +80,7 @@ export function istBrancheVon(roh) {
   return { von: clean(roh.von) || null, bis: clean(roh.bis) || null,
     pause: roh.pause == null ? null : roh.pause,
     abgleich: clean(roh.st) || null, planNetto: roh.plan == null ? null : roh.plan,
-    ts: clean(roh.ts) || null, quelle: null };
+    ts: clean(roh.ts) || null, quelle: null, ...(roh.geprueft && typeof roh.geprueft === "object" ? { geprueft: roh.geprueft } : {}), ...(roh.meldung && typeof roh.meldung === "object" ? { meldung: roh.meldung } : {}) };   // EXT-20 : la Prüfung du Lohn-Manager et la Meldung du Sakra voyagent avec — le miroir les repose
 }
 
 /** Le jour ISO d'un Einsatz dans sa semaine — "" quand la semaine n'a pas de
@@ -323,7 +323,7 @@ const tagVonAntrag = (x) => String(x || "").slice(0, 10);
  *  `krankOhneAU`, `urlaubstageImKrank`) ; un cinquième ici en aurait fait
  *  cinq. Un jour où l'un d'eux aurait accepté « bestaetigt » et pas les
  *  autres, la paie et le bandeau auraient dit deux choses du même homme. */
-export const antragInKraft = (a) => !!(a && a.status === "genehmigt");
+export const antragInKraft = (a) => abwesenheitInKraft(a);   // 27.10.2026 (R3.2, F8) : une absence archivée n'est plus en vigueur — la règle vit dans abwesenheit/regeln.js
 
 /** Cet Antrag recouvre-t-il CE jour ? Le statut n'est PAS jugé ici : la
  *  question « est-il en vigueur » a son propre nom (`antragInKraft`), et deux
@@ -345,6 +345,27 @@ function antragEintrag(a, t) {
   return { art: clean(a.typ) || null, von: tagVonAntrag(a.von),
     bis: tagVonAntrag(a.bis || a.von), antragId: a.id || null,
     status: clean(a.status) || null, tag: t };
+}
+
+/** r35 · E9 — les Anträge tels que le MITARBEITER les lit (sa part,
+ *  `app_state_eigen_lesen`, migration 20261029180600) : le sien ENTIER, celui
+ *  d'un collègue réduit à {id, name, maId, von, bis, status} et `typ:
+ *  "abwesend"` — le motif (krank, urlaub…) d'un autre ne le regarde pas.
+ *  L'écran MA l'applique lui-même, pour que la vue empruntée (`viewAs`, la
+ *  Dispo qui lit TOUT) montre exactement ce que montre la session du MA.
+ *  Même clé que le serveur : `maId` s'il est posé, sinon le nom. Idempotent. */
+export function antraegeMaTeil(antraege, { maId = "", name = "" } = {}) {
+  if (!Array.isArray(antraege)) return antraege;
+  const id = clean(maId); const schl = name ? namensSchluessel(name) : "";
+  return antraege.map((a) => {
+    if (!a || typeof a !== "object") return a;
+    const aId = clean(a.maId);
+    const eigen = aId ? (!!id && aId === id) : (!!schl && namensSchluessel(a.name) === schl);
+    if (eigen) return a;
+    const r = {};
+    for (const k of ["id", "name", "maId", "von", "bis", "status"]) if (a[k] !== undefined) r[k] = a[k];
+    return { ...r, typ: "abwesend" };
+  });
 }
 
 /** L'absence approuvée d'une personne un jour donné — `null` quand le jour
@@ -447,7 +468,7 @@ export function zurueckInAlteSchluessel(zb) {
       ...(i.abgleich ? { st: i.abgleich } : {}),
       ...(i.ts ? { ts: i.ts } : {}),
       ...(i.planNetto == null ? {} : { plan: i.planNetto }),
-      ...(i.pause == null ? {} : { pause: i.pause }) } };
+      ...(i.pause == null ? {} : { pause: i.pause }), ...(i.geprueft ? { geprueft: i.geprueft } : {}), ...(i.meldung ? { meldung: i.meldung } : {}) } };
 
   // ③ LE CONSTAT. Sa clé a sa propre forme, et le magasin ne range RIEN pour
   //    un `offen` (durchfuehrung/repository.js l. 263 : `delete schichten[…]`).

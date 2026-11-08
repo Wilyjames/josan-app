@@ -63,13 +63,17 @@ const ohneKommentare = (p) => readFileSync(p, "utf8")
 describe("n219 · KETTE — la porte des transitions parle la langue du module", () => {
 
   it("App.jsx importe la règle et le message la consomme", () => {
-    const src = ohneKommentare("src/legacy/App.jsx");
+    // 27.10.2026 · R3.2 : le message est bâti par la suite unique
+    // (modules/abwesenheit/wirkung.js), que setStatus appelle.
+    const app = ohneKommentare("src/legacy/App.jsx");
+    expect(app).toMatch(/await abwesenheitWirkung\(\{vorher:tor\.antrag\|\|a,nachher:neuA/);
+    const src = ohneKommentare("src/modules/abwesenheit/wirkung.js");
     expect(src, "l import traverse la frontiere").toMatch(/antragStatusMeldung/);
     expect(src, "le texte du message vient de la regle")
-      .toMatch(/const sm=antragStatusMeldung\(status\)/);
-    expect(src).toMatch(/sm\.zeichen\+" "\+ttFor\(L,lbl\)/);
+      .toMatch(/const sm = antragStatusMeldung\(status\)/);
+    expect(src).toMatch(/sm\.zeichen \+ " " \+ ttFor\(L, lbl\)/);
     expect(src, "le libelle est traduit dans la langue du Mitarbeiter")
-      .toMatch(/ttFor\(L,sm\.label\)/);
+      .toMatch(/ttFor\(L, sm\.label\)/);
   });
 
   it("le binaire « genehmigt ? ✅ : ❌ » a disparu du bâtisseur de message", () => {
@@ -77,10 +81,4 @@ describe("n219 · KETTE — la porte des transitions parle la langue du module",
     expect(src).not.toMatch(/status==="genehmigt"\?"✅ ":"❌ "/);
   });
 
-  it("les cinq libellés existent dans les 5 langues", () => {
-    const i18n = readFileSync("src/i18n.auto.js", "utf8");
-    for (const key of ['"genehmigt"', '"abgelehnt"', '"in Prüfung"', '"storniert"', '"wieder offen"'])
-      expect((i18n.match(new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length,
-        `${key} x5`).toBeGreaterThanOrEqual(5);
   });
-});

@@ -1,0 +1,35 @@
+{
+  "familie": "rz-ks-freigabe",
+  "schirm": "fuel",
+  "braucht": [
+    "maId",
+    "ecranBaustelle",
+    "ecranDatum",
+    "betragFreigegeben",
+    "notiz"
+  ],
+  "schritte": [
+    {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+    },
+    {
+      "warte": "[data-anker=\"kraftstoff.anfrage\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"] [data-anker=\"kraftstoff.anfrage.annehmen\"]"
+    },
+    {
+      "fuelle": "[data-anker=\"kraftstoff.anfrage\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"] input.kf-betrag",
+      "wert": "$eingabe.betragFreigegeben"
+    },
+    {
+      "klick": "[data-anker=\"kraftstoff.anfrage\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"] [data-anker=\"kraftstoff.anfrage.annehmen\"]"
+    },
+    {
+      "fuelle": "[data-anker=\"kraftstoff.anfrage\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"] .kf-lt-form textarea",
+      "wert": "$eingabe.notiz"
+    },
+    {
+      "klick": "[data-anker=\"kraftstoff.anfrage\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.ecranBaustelle}\"][data-datum=\"${eingabe.ecranDatum}\"] .kf-lt-form button.bst-ok"
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep. Le Leitstand des Anfragen (src/modules/kraftstoff/components/LeitstandAnfragen.jsx). L'ancien motif « non jouable » était juste : le bouton `kraftstoff.anfrage.annehmen` (:533) est le MÊME sur chaque carte, et 2 à 7 Anfragen sont ouvertes à la fois dans la fenêtre — cliquer la première visait presque toujours la mauvaise. Le 05.11, la racine de la carte (`kraftstoff.anfrage`, :283) porte, sur sa ligne existante, `data-ma` (a.maId), `data-baustelle` (schichtInfo.baustelle) et `data-datum` (le jour ISO de la Schicht, `anfrageZeitpunkt` de logic.js — indépendant de la langue d'affichage, contrairement à `schichtInfo.datum`). Chaque pas vise donc un enfant de CETTE carte. Ordre de l'écran : le montant « Freigegeben » (ZahlFeld `kf-betrag`, :417, visible tant que l'Anfrage est ouverte), puis « Annehmen » qui ouvre le formulaire, la note (Pflicht, :565), puis « Annehmen & senden » (`bst-ok`, :586). Doute nommé : si la carte exige la vérification Unterkunft (`kraftstoff.anfrage.unterkunft-pruefung.wahl`) ou une justification de Fahrer-Hinweis, le bouton final est désactivé et le geste échoue à ce pas, visiblement — ce sont des cas que ce gabarit ne joue pas."
+}

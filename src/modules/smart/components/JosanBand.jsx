@@ -26,8 +26,8 @@
 //  QUAND ELLE NE REND RIEN. Sur l'écran du Kompass, et quand il n'y a rien
 //  nulle part : `null`. Le silence est une phrase du concept.
 // ============================================================
-import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 
@@ -53,7 +53,7 @@ export function JosanSatz({ s, onGehZu = null, onSpaeter = null, onDossier = nul
 
 function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
   const d = dimension(s.dimension);
-  const namen = [...s.namen];
+  const namen = s.namen.map((n) => anzeigeTag(n));
   if (s.wochentag && !s.namen.length) namen.push(tt(s.wochentag));
   return (
     <li className={"jd-satz jd-" + (s.schwere || "info")} data-anker="josan-satz"
@@ -109,10 +109,41 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
  * @param {Function} [p.onLage]   () => void — ouvre la Lage (ou l'écran du Kompass)
  * @param {Function} [p.onDossier] (satz) => void — ouvre la page du dossier (lot F) ; sans porte, pas de bouton
  */
-export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null }) {
-  const [offen, setOffen] = useState(null);
+export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null, kompakt = false, anfangsAuf = false }) {
+  const [offen, setOffen] = useState(null); const listeRef = useKeinAnschnitt(); // r363.6 : die Kante des Rollkastens schneidet keinen Knopf (O3)
+  // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : `kompakt` = auf dem
+  // Plan-Reiter des Mitarbeiters EINE dezente Zeile unter der Schichtkarte.
+  // Antippen klappt die ganze Bande auf (Warum?, Erledigen) : nichts entfernt.
+  const [auf, setAuf] = useState(!!anfangsAuf); // anfangsAuf : nur der Anfangszustand (Bank, Render ohne DOM)
   const b = beifahrer || null;
   if (!b) return null;
+  // r363.7.2 (R56 #43 6549778142, Auflagen 1 und 4) : auch « noch nicht gelesen »
+  // ist kompakt EINE Zeile ; aufgeklappt lässt sich die Bande wieder einklappen.
+  // Der Satz ohne Schlusspunkt (die Ellipse setzt nur das CSS, einmal), die Art
+  // (urlaub, tausch …) als kleines Etikett vor dem Pfeil.
+  if (kompakt && auf) {
+    return (
+      <div className="jd-band-auf" data-anker="josan-band-auf">
+        <JosanBand beifahrer={b} onGehZu={onGehZu} onSpaeter={onSpaeter} onLage={onLage} onDossier={onDossier} />
+        <button type="button" className="jd-einklappen" data-anker="josan-band-einklappen" aria-expanded="true" onClick={() => setAuf(false)}>{tt("Einklappen")} <span aria-hidden="true">‹</span></button>
+      </div>
+    );
+  }
+  if (kompakt && (!b.gelesen || (b.saetze && b.saetze.length))) {
+    const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? b.saetze.length - 1 + (b.weitere || 0) : 0;
+    const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
+    const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)) : [];
+    return (
+      <section className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+        <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
+          <JosanMarke /><span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{text}</span>
+          {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{arten[0]}</span> : null}
+          {mehr > 0 ? <span className="sm-chip" data-anker="josan-band-weitere">+{mehr}</span> : null}
+          <span className="warn-zeile-pfeil" aria-hidden="true">›</span>
+        </button>
+      </section>
+    );
+  }
 
   if (!b.gelesen) {
     return (
@@ -132,7 +163,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
         {b.weitere > 0 ? <span className="sm-chip" data-anker="josan-band-weitere" title={tt("Weitere Punkte auf diesem Bildschirm")}>+{b.weitere}</span> : null}
       </div>
       {b.saetze.length
-        ? <ul className="jd-liste">
+        ? <ul className="jd-liste" ref={listeRef}>
           {b.saetze.map((s) => (
             <Satz key={s.id} s={s} offen={offen === s.id} onWarum={setOffen}
               onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />

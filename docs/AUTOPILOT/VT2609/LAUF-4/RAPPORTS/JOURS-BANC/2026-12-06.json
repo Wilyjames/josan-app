@@ -22,99 +22,22 @@
   },
   "gespielt": 249,
   "summe": {
-    "FAIL": 113,
-    "NICHT_SPIELBAR": 12,
-    "MONDE": 8,
-    "PASS": 116
+    "PASS": 178,
+    "NICHT_SPIELBAR": 6,
+    "FAIL": 58,
+    "MONDE": 7
   },
   "dauer": {
-    "aufbau_ms": 257,
-    "gesten_ms": 142377,
-    "gesamt_ms": 142634
+    "aufbau_ms": 346,
+    "gesten_ms": 331483,
+    "gesamt_ms": 331828
   },
   "klassen": {
-    "FAIL": 113,
-    "NICHT_SPIELBAR": 12,
-    "MONDE": 8
+    "NICHT_SPIELBAR": 6,
+    "FAIL": 58,
+    "MONDE": 7
   },
   "ecarts": [
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M01#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M02#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M03#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M05#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M06#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M07#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M08#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M09#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M10#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M11#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M12#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
     {
       "id": "2026-12-06|mitarbeiter|mitfahrt-absagen-ohne-grund|B05-M02#stoerung",
       "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
@@ -130,13 +53,6 @@
       "zitat": "Covoiturage : le geste ne nomme aucun identifiant de Fahrgemeinschaft"
     },
     {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M13#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
       "id": "2026-12-06|mitarbeiter|glocke-lesen|absage-M02-M01#stoerung",
       "tor": null,
       "verdict": "FAIL",
@@ -144,18 +60,11 @@
       "zitat": "relecture en échec : ma:plan (valeur lue \"06:00-18:00\", attendue \"Absage - Fahrgemeinschaft zu überarbeiten - du fährst\")"
     },
     {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M14#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M01#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|fuhrpark|glocke-lesen|absage-M02#stoerung",
@@ -165,18 +74,11 @@
       "zitat": "9 ligne(s) au parc des véhicules, aucune ne porte « Fahrzeug DA-VT 2605 » (états vus : verfuegbar)"
     },
     {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M15#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M02#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|fahrgemeinschaft|problem-lesen|B05#stoerung",
@@ -190,21 +92,21 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « Problem » (états vus : offen) ; 14 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « M02 06:00-18:00 » (états vus : offen)"
+      "zitat": "14 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « Problem » (états vus : bestätigt, offen) ; 14 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « M02 06:00-18:00 » (états vus : bestätigt, offen)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M03#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M05#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|fahrgemeinschaft|status-bestaetigt|B05#stoerung",
@@ -218,35 +120,28 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M07#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg-bestaetigt#stoerung",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "14 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « Bestätigt » (états vus : offen)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M08#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M09#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|kraftstoff|fg-konflikt-lesen|M02#stoerung",
@@ -260,77 +155,49 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-06|mitarbeiter|fg-antworten|M09#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M11#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M12#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-06|mitarbeiter|fg-antworten|M11#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M13#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|kraftstoff-anfrage|nr12#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 500 € » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : fuel › Anfragen (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 500 € » (montants vus : 335,00 €, 300,00 €))"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M14#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-06|mitarbeiter|fg-antworten|M01#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M15#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-06|mitarbeiter|fg-antworten|M14#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|mitarbeiter|fg-antworten|M15#v3",
@@ -347,18 +214,11 @@
       "zitat": "aucune Anfrage « nr 24 » de Burak Şahin au monde (1 au Leitstand)"
     },
     {
-      "id": "2026-12-06|einsatzleiter|schicht-planen|M04#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M04#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; plan (statut lu « offen », attendu « bestätigt »)"
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
       "id": "2026-12-06|kraftstoff|anfrage-freigeben|nr12#v3",
@@ -386,21 +246,21 @@
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (2 au Leitstand)"
     },
     {
       "id": "2026-12-06|kraftstoff|korrektur-lohnabzug-november|M03#v3",
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen oder den Abzug auf 2026-12 buchen », obtenu « Keine offene Differenz — nichts abzuziehen »"
+      "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen oder den Abzug auf 2026-12 buchen », obtenu « Lohnabzug bereits vorgeschlagen »"
     },
     {
       "id": "2026-12-06|kraftstoff|beleg-pruefen|nr16#v3",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (2 au Leitstand)"
     },
     {
       "id": "2026-12-06|statistiker|korrektur-rechnung-zeitraum|RE-VT2609-9002#v3",
@@ -435,7 +295,7 @@
       "tor": "abschlussRepository.oeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « offen »)"
+      "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (15 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « offen »)"
     },
     {
       "id": "2026-12-06|master|bueromonat-oeffnen|2026-11#v3",
@@ -443,13 +303,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Büro-Monat 2026-11 ist nicht geschlossen."
-    },
-    {
-      "id": "2026-12-06|lohn|t8-8-freigabe-zuruecknehmen|M01#v3",
-      "tor": "lohnRepository.freigabeZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Lohn ist nicht freigegeben"
     },
     {
       "id": "2026-12-06|lohn|korrektur-quelle|M01#v3",
@@ -470,28 +323,7 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak"
-    },
-    {
-      "id": "2026-12-06|master|t8-9-monat-schliessen|2026-11#v3",
-      "tor": "abschlussRepository.schliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1q86w0y : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4lrsumy : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-6o0if90 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
-    },
-    {
-      "id": "2026-12-06|lohn|t8-10-datev-november|2026-11#v3",
-      "tor": "lohnExportRepository.hinterlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:lohnexporte.items : [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e → [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M04#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-06|k10-mitarbeiter-refus-profil-notificationsrepository-savepushsubscrip#deckung",
@@ -499,13 +331,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-06|mitarbeiter|t11-5-stellungnahme|M13#v3",
-      "tor": "notationRepository.stellungnahmeSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Baustelle ist Pflicht"
     },
     {
       "id": "2026-12-06|qm|t7-6-wirksamkeit|nk#v3",
@@ -554,21 +379,21 @@
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-8rs994d : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-wqy2nrg : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-wxbusds : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hodqcgk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
     },
     {
-      "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
-      "tor": "dokumentationRepository.archivMitBelegen",
+      "id": "2026-12-06|gf|veraltet|dokumentationRepository.archivieren#kontrolle",
+      "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (24 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (mon écriture est refusée (Kollision : Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.), mais l'écriture de l'autre onglet n'est plus au serveur : state:fileindex)"
     },
     {
       "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle",
       "tor": "dokumentationRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-52wxik3 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-bz1pudl : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-ee6o1e1 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hodqcgk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
     },
     {
       "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -592,34 +417,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kein Dokument zum Archivieren"
     },
     {
-      "id": "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle",
-      "tor": "dokumentationRepository.postfachArchiv",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (55 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-    },
-    {
-      "id": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle",
-      "tor": "dokumentationRepository.regelnSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (78 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M01#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M02#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-06|gf|veraltet|dokumentationRepository.regelnSpeichern#kontrolle",
       "tor": "dokumentationRepository.regelnSpeichern",
       "verdict": "FAIL",
@@ -627,32 +424,11 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M03#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle",
       "tor": "dokumentationRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-3ape7se : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-7rlgfij : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent ; file:doku-jcrqrhr : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M05#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M06#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
     },
     {
       "id": "2026-12-06|kraftstoff|ohne-s3|dokumentationRepository.senden#kontrolle",
@@ -662,270 +438,60 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kein Dokument zum Archivieren"
     },
     {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M07#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle",
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M08#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M09#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen"
     },
     {
       "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M10#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
     },
     {
       "id": "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M11#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M12#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
       "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M13#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
-      "tor": "qmFreigabeRepository.freigabeErteilen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 qm · p-rolle-qm » (vus : Qualitätsmanagement VT2609))"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M14#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|durchfuehrung|M15#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivieren#kontrolle",
-      "tor": "dokumentationRepository.archivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivMitBelegen#kontrolle",
-      "tor": "dokumentationRepository.archivMitBelegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.erstellen#kontrolle",
-      "tor": "dokumentationRepository.erstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.monatArchivieren#kontrolle",
-      "tor": "dokumentationRepository.monatArchivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben », obtenu « [] »"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.postfachArchiv#kontrolle",
-      "tor": "dokumentationRepository.postfachArchiv",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.regelnSpeichern#kontrolle",
-      "tor": "dokumentationRepository.regelnSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben », obtenu « Nur Geschäftsführung und Administrator dürfen die Schwellen regeln »"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.senden#kontrolle",
-      "tor": "dokumentationRepository.senden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben », obtenu « Nur die eigene Abteilung — Einsatzleitung dokumentiert nicht Kraftstoff »"
-    },
-    {
-      "id": "2026-12-06|master|rechte-rueckgabe|dokumentation|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.bewerten#kontrolle",
-      "tor": "nichtkonformitaetenRepository.bewerten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
-      "tor": "nichtkonformitaetenRepository.erklaerungAnfordern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
       "tor": "nichtkonformitaetenRepository.korrekturMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Maßnahme ist bereits als erledigt gemeldet. · schon_gemeldet »"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Maßnahme ist bereits zurückgezogen. · schon_zurueckgezogen »"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
       "tor": "nichtkonformitaetenRepository.sofortmassnahme",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
-      "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
-      "id": "2026-12-06|master|rechte-rueckgabe|nichtkonformitaet|qm#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeErteilen#kontrolle",
-      "tor": "qmFreigabeRepository.freigabeErteilen",
-      "verdict": "FAIL",
-      "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
-      "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-06|master|rechte-rueckgabe|qm_freigabe|qm#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-06|master|ohne-m2|dokumentationRepository.monatArchivieren#kontrolle",
@@ -939,14 +505,14 @@
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen"
     },
     {
       "id": "2026-12-06|qm|ohne-m2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
       "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
@@ -960,14 +526,14 @@
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
     },
     {
       "id": "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     }
   ],
   "injouables": {
@@ -1002,12 +568,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 88,
+    "A": 53,
     "B": 0,
     "C": 0,
-    "K": 25,
+    "K": 5,
     "I": 0,
-    "M": 8,
-    "OFFEN": 145
+    "M": 7,
+    "OFFEN": 201
   }
 }

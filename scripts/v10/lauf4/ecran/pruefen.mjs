@@ -78,6 +78,29 @@ export function schirmArt(id, inventar) {
 }
 
 /**
+ * LA PORTE SILENCIEUSE EST ÉCARTÉE AVEC MOTIF, PAS JUGÉE (r35, Inhaber
+ * 28.10.2026 ; décision R3 de la coordination, 31.10.2026).
+ * `still` est une CLASSE D'ISSUE à part entière : la porte marquée silencieuse
+ * (R3.3 P2) est SAUTÉE faute de droit — elle n'écrit rien et ne rend ni « ok »
+ * ni « refus » (`{ gesetzt: false, still: true }`, lu par banc/ergebnis.mjs,
+ * art « still »). `geste-schema.mjs` l'accepte depuis ce jour-là et
+ * `kontrollen.mjs` la produit par son oracle de garde ; SEULS LES DEUX
+ * COMPTEURS D'ÉCRAN l'ignoraient.
+ *
+ * Elle se compte donc comme un geste ÉCARTÉ AVEC MOTIF : ni jouable, ni une
+ * faute. « La porte se tait exprès » n'est pas un constat à reprendre, et la
+ * juger lui réclamerait la recette d'un geste que personne ne jouera.
+ *
+ * LA RÈGLE VIT ICI, UNE SEULE FOIS, parce que DEUX compteurs la lisent :
+ * `pruefeTag` ci-dessous et la boucle de `joubar.mjs`. Recopier le test aurait
+ * laissé les deux dériver — c'est exactement le défaut qui a fait manquer la
+ * première mesure de ce poste.
+ */
+export function stillErwartet(g) {
+  return !!(g && g.erwartet && g.erwartet.ergebnis === "still");
+}
+
+/**
  * Les fautes d'UN geste, du point de vue de l'écran. Rend une liste de
  * phrases ; vide = l'exécuteur générique sait le jouer.
  */
@@ -251,7 +274,9 @@ export function pruefeTag(gesten, tag, opts = {}) {
   // vert avec. Le compte le dit au lieu de le laisser croire.
   const ohne = { lecteurs: 0, ohneZeuge: 0 };
   for (const g of plan) {
-    if (g.ecran && g.ecran.spielbar === false) { uebersprungen++; continue; }
+    // r35 / R3 : écarté avec motif — le geste non jouable déclaré tel, et la
+    // porte silencieuse, qui ne rend ni ok ni refus (stillErwartet).
+    if ((g.ecran && g.ecran.spielbar === false) || stillErwartet(g)) { uebersprungen++; continue; }
     const warum = [];                      // ce que seul l'écran peut fermer, pour CE geste
     const f = pruefeGesteAmSchirm(g, opts);
     if (f.length) {

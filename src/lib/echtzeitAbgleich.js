@@ -24,6 +24,8 @@
 //     ce que l'app vient de charger n'est pas un changement.
 // ============================================================
 
+import { ECHTZEIT_KARTE, ECHTZEIT_KARTE_PRAEFIX, ECHTZEIT_OHNE_LESER, ECHTZEIT_OHNE_LESER_PRAEFIX } from "./echtzeitKarte.js";   // W2 P04 — données pures, sans client
+
 export const ABGLEICH_MS = 20_000;
 export const ABGLEICH_MARGE_MS = 10 * 60_000;
 
@@ -57,6 +59,14 @@ export function relesenAuftrag(arg) {
   }
   const k = arg && typeof arg.key === "string" ? arg.key : "";
   return k ? { tout: false, keys: [k] } : { tout: true, keys: [] };
+}
+
+/** 26.10.2026 · W2 P03 — deux demandes de relecture fusionnées en une
+ *  (`einzelLauf`, lib/refreshLauf.js) : « tout » l'emporte, sinon l'union des clés. */
+export function relesenVereinen(a, b) {
+  const x = relesenAuftrag(a), y = relesenAuftrag(b);
+  if (x.tout || y.tout) return { tout: true, keys: [] };
+  return { tout: false, keys: [...new Set([...x.keys, ...y.keys])] };
 }
 
 /** ② Le relevé est-il dû ? Seulement onglet visible ET canal pas vivant. */
@@ -137,14 +147,32 @@ export const ECHTZEIT_LEISE = [
 ];
 
 /** Les clés dont les lecteurs TanStack sont connus : seules leurs requêtes. */
+// 26.10.2026 · PERF WP3 : l'union du Postfach (`["postfach","union"]`,
+// notifications/postfach.js) a quitté la racine `notifications` — ces deux
+// clés, ses seules sources, la relancent nommément.
 export const ECHTZEIT_ZIELE = {
   "state:eventlog": [["eventlog"]],
-  "state:notifv2": [["notifications"]],
-  "state:notifstatus": [["notifications"]],
+  "state:notifv2": [["notifications"], ["postfach", "union"]],
+  "state:notifstatus": [["notifications"], ["postfach", "union"]],
   // 22.10 · ABW-CPU-SIGNAL-FANOUT : écrite à CHAQUE geste journalisé
   // (verlauf.js), elle n'est pas couverte par le préfixe `state:eventlog_archiv`
   // et passait pour inconnue — chaque geste relançait toutes les requêtes.
   "state:eventlog_stand": [["eventlog"]],
+  // 26.10.2026 · W2 P04 : la cloche dérivée du planning — lue par la liste
+  // des notifications (et l'union du Postfach qui la reprend), pas par les
+  // modules qui ne font qu'ENVOYER une cloche (la carte générée les y met).
+  "state:hinweise": [["notifications"], ["postfach"]],
+};
+
+/** Les FAMILLES de clés dont les lecteurs sont connus (préfixe → requêtes).
+ *  26.10.2026 · PERF WP3 — `state:eventlog_tag_<jour>` (les tranches vives du
+ *  Verlauf, n°484) n'était couverte ni par `state:eventlog_archiv` ni par une
+ *  cible : chaque rotation et chaque paquet de cinquante sorti de la fenêtre
+ *  vive (toutes les ~65 s au repos, sous l'écriture d'une session MA) passait
+ *  pour INCONNU et relançait TOUTES les requêtes de tous les navigateurs. Ses
+ *  seuls lecteurs sont ceux du Verlauf. */
+export const ECHTZEIT_PRAEFIX_ZIELE = {
+  "state:eventlog_tag_": [["eventlog"]],
 };
 
 /** ③ Ce qu'une rafale `{ tout, keys }` fait relancer : `{ alle }` ou `{ alle:false, queryKeys }`.
@@ -152,19 +180,75 @@ export const ECHTZEIT_ZIELE = {
  *  inconnue ne part qu'une fois par intervalle : entre-temps on relance les
  *  lecteurs connus et on rend `aufgeschoben: true`, à l'appelant de la
  *  reporter (`drossel.nachholen`). Sans drossel, la règle d'avant, mot pour mot. */
+// ============================================================
+//  26.10.2026 · W2 P04 — LA CARTE EST COMPLÈTE, ET UN BANC LA TIENT.
+//  Après les cibles écrites à la main (ci-dessus, prioritaires), la carte
+//  GÉNÉRÉE (`echtzeitKarte.js`, scripts/echtzeit-karte.mjs) dit pour chaque
+//  clé nommée par le code les racines des requêtes qui la lisent, ou qu'aucune
+//  requête ne la lit. Seule une clé que le code ne nomme NULLE PART reste
+//  « inconnue » : relecture totale freinée comme avant, et un diagnostic
+//  (`unbekannteSchluessel`) pour qu'elle entre dans la carte.
+// ============================================================
+const laengster = (liste, k) => {
+  let best = null;
+  for (const p of liste) if (k.startsWith(p) && (!best || p.length > best.length)) best = p;
+  return best;
+};
+const UNBEKANNT_GESEHEN = new Set();
+/** Les clés inconnues vues par cet onglet (diagnostic). */
+export function unbekannteSchluessel() { return [...UNBEKANNT_GESEHEN]; }
+/** Les lecteurs d'une clé : `[queryKey…]`, `[]` (personne), ou `null` (inconnue). */
+export function zieleFuer(k) {
+  if (typeof k !== "string" || !k) return null;
+  if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) return [];
+  if (ECHTZEIT_ZIELE[k]) return ECHTZEIT_ZIELE[k];
+  const pz = laengster(Object.keys(ECHTZEIT_PRAEFIX_ZIELE), k);
+  if (pz) return ECHTZEIT_PRAEFIX_ZIELE[pz];
+  if (ECHTZEIT_KARTE[k]) return ECHTZEIT_KARTE[k];
+  const pk = laengster(Object.keys(ECHTZEIT_KARTE_PRAEFIX), k);
+  if (pk) return ECHTZEIT_KARTE_PRAEFIX[pk];
+  if (ECHTZEIT_OHNE_LESER.includes(k) || laengster(ECHTZEIT_OHNE_LESER_PRAEFIX, k)) return [];
+  return null;
+}
+
+// 28.10.2026 · EXT-31 · Audit P04 (Entscheid Koordinator #38, 19:49Z) — une
+// clé INCONNUE ne relit plus tout : seulement les lecteurs de sa FAMILLE (les
+// deux premiers segments, `state:eventlog_neu` → `state:eventlog`), ou rien ;
+// elle reste nommée au log. Le filet de 120 s et le retour au premier plan
+// (`tout`) relisent tout, comme avant : rien n'est perdu, c'est retardé.
+const familieVon = (k) => k.split(/[:_]/).slice(0, 2).join(":");
+// Les cibles écrites à la main priment sur la carte générée, comme dans `zieleFuer`.
+const familienAus = (karten) => {
+  const aus = new Map();   // famille → Map(queryKey sérialisé → queryKey)
+  for (const m of karten) for (const [schl, ziele] of Object.entries(m)) {
+    const f = familieVon(schl);
+    if (!aus.has(f)) aus.set(f, new Map());
+    for (const z of ziele) aus.get(f).set(JSON.stringify(z), z);
+  }
+  return aus;
+};
+let FAMILIEN = null;   // [handgeschrieben, generiert], construit une fois
+function familienZiele(k) {
+  if (!FAMILIEN) FAMILIEN = [familienAus([ECHTZEIT_ZIELE, ECHTZEIT_PRAEFIX_ZIELE]), familienAus([ECHTZEIT_KARTE, ECHTZEIT_KARTE_PRAEFIX])];
+  const f = familieVon(k);
+  const g = FAMILIEN[0].get(f) || FAMILIEN[1].get(f);
+  return g ? [...g.values()] : [];
+}
+
 export function invalidierungFuer({ tout = false, keys = [] } = {}, drossel = null) {
   if (tout) { if (drossel) drossel.merken(); return { alle: true, queryKeys: [] }; }
   const qk = new Map();
-  let unbekannt = false;
   for (const k of keys) {
-    if (typeof k !== "string" || !k) { unbekannt = true; continue; }
-    if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) continue;
-    const ziele = ECHTZEIT_ZIELE[k];
-    if (!ziele) { unbekannt = true; continue; }   // inconnue : tout relire, comme avant
+    let ziele = zieleFuer(k);
+    if (!ziele) {   // inconnue : sa famille, ou rien — et on la nomme
+      ziele = typeof k === "string" && k ? familienZiele(k) : [];
+      if (typeof k === "string" && k && !UNBEKANNT_GESEHEN.has(k)) {
+        UNBEKANNT_GESEHEN.add(k);
+        try { console.info("[echtzeit] Schlüssel ohne Zuordnung (nur seine Familie):", k, ziele.length); } catch { /* sans console */ }
+      }
+    }
     for (const z of ziele) qk.set(JSON.stringify(z), z);
   }
-  if (unbekannt && (!drossel || drossel.darf())) return { alle: true, queryKeys: [] };
-  if (unbekannt) return { alle: false, queryKeys: [...qk.values()], aufgeschoben: true };
   return { alle: false, queryKeys: [...qk.values()] };
 }
 

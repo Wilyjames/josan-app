@@ -1,0 +1,35 @@
+{
+  "familie": "tor-kraftstoffRepository-ablehnen",
+  "schirm": "fuel",
+  "braucht": [
+    "anfrageId",
+    "grund"
+  ],
+  "toren": [
+    "kraftstoffRepository.ablehnen"
+  ],
+  "schritte": [
+    {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+    },
+    {
+      "klick": "kraftstoff.reiter-anfragen",
+      "nav": true
+    },
+    {
+      "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] [data-anker=\"kraftstoff.anfrage.ablehnen\"]"
+    },
+    {
+      "fuelle": "[data-anfrage=\"${eingabe.anfrageId}\"] .kf-lt-form textarea",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] .bst-nein.solid"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Lu à la tête 39f14f7cc (train 24 déployé), 07.11.2026. modules/kraftstoff/components/LeitstandAnfragen.jsx:284 clef de rangée data-anfrage ; modules/kraftstoff/components/LeitstandAnfragen.jsx:536 ouvre modus=ablehnen ; modules/kraftstoff/components/LeitstandAnfragen.jsx:603 bouton qui appelle tuAblehnen ; modules/kraftstoff/components/LeitstandAnfragen.jsx:198 tuAblehnen puis frage() sans champ : un plain confirm, d'où bestaetige seul. RÉSERVE : annehmen/ablehnen sont grisés tant que le fichier joint n'a pas été ouvert (dateiGeprueft, disabled sur data-anker ablehnen) ; un geste dont la demande porte un fichier non ouvert est refusé par le bouton, pas par la porte. RÉSERVE (id prose) : sur les gestes #kontrolle la clef d'id d'eingabe est une phrase de remplacement entre accolades, jamais un id réel — le sélecteur ne trouve alors pas la ligne et le geste est refusé honnêtement ; le gabarit est correct dans sa forme, il attend que K4 pose l'id réel (même règle que les gabarits CET-S3 du 15.10)."
+}

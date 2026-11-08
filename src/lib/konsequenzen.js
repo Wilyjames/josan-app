@@ -15,7 +15,7 @@
 //  PAS. Une correction crée un nouvel événement qui pointe l'ancien.
 // ============================================================
 import { clean, euro } from "../lib/format.js";
-import { berlinTag } from "../lib/dates.js";
+import { berlinTag, isoTageLesbar, DAYS } from "../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -125,9 +125,33 @@ export function refText(ref) {
   if (typeof ref === "string") return ref;
   return Object.entries(ref)
     .filter(([, v]) => v != null && v !== "")
-    .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`)
+    .map(([k, v]) => paarLesbar(k, v, ref))
     .join(" · ");
 }
+
+// ============================================================
+//  AUD-D19-G1-009 (04.11.2026) — LE VERLAUF MONTRAIT LA CELLULE MACHINE.
+//  « bi: 6 · tag: 3 · datum: 2026-11-26 · weekTag: 23.11-29 » : l'index du
+//  Kasten (base 0), l'index du jour, le jour ISO et le nom de champ de la
+//  semaine. Ces quatre clés sont celles de la cellule du Wochenplan ; elles
+//  se lisent désormais « Kasten 7 · Donnerstag · Datum 26.11.2026 · Woche
+//  23.11-29… ». `tag` n'est traduit QUE s'il est un index 0–6 (une semaine
+//  « 10.08-16.08.26 » rangée sous `tag` reste telle quelle, n°136). Tout
+//  autre jour ISO d'une valeur passe en TT.MM.JJJJ. Les autres clés gardent
+//  leur nom : la recherche libre (`verlaufSuchen`) les atteint toujours.
+// ============================================================
+const ZELLE_WORT = Object.freeze({ bi: "Kasten", datum: "Datum", weekTag: "Woche" });
+function paarLesbar(k, v, alle) {
+  if (v !== null && typeof v === "object") return `${k}: ${JSON.stringify(v)}`;
+  const s = String(v);
+  if (k === "bi" && /^\d+$/.test(s)) return `${ZELLE_WORT.bi} ${Number(s) + 1}`;
+  if (k === "tag" && /^[0-6]$/.test(s) && alle && ("bi" in alle || "datum" in alle || "weekTag" in alle)) return DAYS[Number(s)];
+  if (ZELLE_WORT[k]) return `${ZELLE_WORT[k]} ${isoTageLesbar(s)}`;
+  return `${k}: ${isoTageLesbar(s)}`;
+}
+/** Une clé technique « art:id:…:… » (zuweisung:m04:23,
+ *  material-rg-faellig:…:2026-09-24:ma:m03) : un identifiant, pas un sujet. */
+const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·]+:[^\s·]+$/i;
 
 // ============================================================
 //  14.08 · DÉFAUT n°136 — LE JOURNAL DISAIT « b5df3f5b-b1f3-4ab9… ».
@@ -160,13 +184,18 @@ const NUR_ID = /^[0-9a-z]{6,12}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4
  *  qui se lit — et l'identifiant reste, raccourci, pour retrouver le dossier. */
 export function bezugText(ereignis) {
   const e = ereignis || {};
-  if (typeof e.ref !== "string" || !NUR_ID.test(e.ref)) return refText(e.ref);
+  // AUD-D19-G1-009 : une clé technique se traite comme un identifiant — le
+  // sujet se lit dans `details` quand il y est ; sans `details`, la clé reste
+  // (rien n'est caché sans remplaçant).
+  const technisch = typeof e.ref === "string" && TECHNISCHER_SCHLUESSEL.test(e.ref);
+  if (typeof e.ref !== "string" || (!NUR_ID.test(e.ref) && !technisch)) return refText(e.ref);
   const d = e.details && typeof e.details === "object" && !Array.isArray(e.details)
     ? Object.entries(e.details)
         .filter(([k, v]) => v != null && v !== "" && typeof v !== "object" && k !== "wirkung")
-        .map(([k, v]) => `${k}: ${v}`)
+        .map(([k, v]) => paarLesbar(k, v, e.details))
         .join(" · ")
     : "";
+  if (technisch) return d || e.ref;
   return d ? `${d} · #${e.ref.slice(0, 8)}` : e.ref;
 }
 

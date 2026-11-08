@@ -372,6 +372,21 @@ function posen(gew, ctx) {
   };
 }
 
+// AUD-D04-G2-001 (04.11.2026) — LE REFUS SE REJUGE QUAND LA LIGNE CHANGE.
+// Mesuré à l'écran (Wochenplan, EL) : « ⛔ … nicht planbar als SI », puis la
+// Funktion passe à 250 BAE — le motif restait celui de SI et la cellule restait
+// vide (« Name fehlt ») sous un nom affiché. Le refus était MÉMORISÉ. Quand le
+// contexte de la ligne change (fonction, paire), le nom refusé repasse par la
+// MÊME porte (`posen`, donc `ctx.pruefe`) : accepté → il se pose (SETZEN),
+// refusé → le motif est celui de la nouvelle fonction. Sans refus en cours :
+// rien (KEINE). Banc : __tests__/aud-d04-g2-001-refus-neu-bewerten.test.js
+export function refusNeuBewerten(z, abgelehnt, ctx) {
+  if (!z || z.refus !== WIRKUNG.VERWEIGERT || !abgelehnt || !clean(abgelehnt.wert) || clean(z.text) !== clean(abgelehnt.wert)) {
+    return { zustand: z, wirkung: KEINE };
+  }
+  return posen({ wert: abgelehnt.wert, name: abgelehnt.name || abgelehnt.wert, maId: abgelehnt.maId || "" }, ctx);
+}
+
 /** Ce que la perte de focus, Entrée et Tab font tous les trois : résoudre.
  *  Une seule implémentation — trois auraient trois comportements. */
 function abschliessen(z, ctx) {
@@ -385,6 +400,13 @@ function abschliessen(z, ctx) {
       zustand: { text: "", offen: false, markiert: -1, refus: "", refusGrund: "" },
       wirkung: hatte ? { art: WIRKUNG.LEEREN } : KEINE,
     };
+  }
+  // 27.10.2026 · R3.3 — UNVERAENDERT IST KEINE EINGABE. Wer nur durch die
+  // Zelle geht (blur, Tab, Enter ohne Markierung), hat nichts gewaehlt: ein
+  // alter Name (« Ali », nicht mehr im Stamm) wurde sonst per Teiltreffer
+  // still auf eine andere Person (« Alina Schmidt ») umgeschrieben.
+  if (clean(z.text) === clean(c.aktuell)) {
+    return { zustand: { text: z.text, offen: false, markiert: -1, refus: "", refusGrund: "" }, wirkung: KEINE };
   }
   if (r.eindeutig) return posen(r.eindeutig, c);
   if (r.mehrdeutig) {

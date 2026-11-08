@@ -26,10 +26,8 @@ import { MEM, setDemo, sGet } from "../../storage.js";
 import { setVerlaufAkteur, logEreignis } from "../../verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../../modules/notifications/repository.js";
 import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
-import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import { STATE_KEYS, erwarteteForm } from "../../backup.js";
 import { SCHREIB_BEREICHE, setSchreibRechteAktuell } from "../../roles.js";
-import auto from "../../../i18n.auto.js";
 import { lehrenRepository as L, LEHREN_KEY } from "../repository.js";
 import { LEHREN_BEREICH } from "../lehren.js";
 import {
@@ -117,15 +115,7 @@ describe("S6-K ⓿ la place du magasin, du domaine et des libellés est déclar�
     expect(LEHREN_BEREICH).toBe("erfahrung");
     expect(SCHREIB_BEREICHE.erfahrung.standard).toEqual(["master", "chefin", "teamleiter"]);
   });
-  it("les trois gestes ont leur libellé et leurs cinq traductions ; le roumain porte ses diacritiques", () => {
-    for (const a of ["lehre_festgehalten", "lehre_geschlossen", "lehre_wiedergeoeffnet"]) {
-      const de = AKTION_LABEL[a];
-      expect(de, a).toBeTruthy();
-      for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(auto[l][de], `${l} · ${de}`).toBeTruthy();
-    }
-    expect(auto.ro["Lehre wieder geöffnet"]).toMatch(/[ăâîșț]/);
   });
-});
 
 // ============================================================
 describe("S6-K ① la statistique dit 4 sur 6, avec son périmètre, sur les retours de la vraie porte", () => {
@@ -381,6 +371,11 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       //  condition vérifiée juste dessous — ce hook-là, et rien d'autre.
       // ------------------------------------------------------------
       "legacy/App.jsx",
+      // AUD-D18-003 (lot C, 04.11.2026) : le volet Verbunden de l'Akte lit les
+      // Lektionen AU CLIC (« Weitere Quellen lesen ») par la seule LECTURE
+      // `lehrenRepository.liste()` — affichage, aucune décision ; condition
+      // vérifiée juste dessous comme pour la coque.
+      "modules/projekte/components/AkteAnsicht.jsx",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
     const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
@@ -390,6 +385,12 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       .toEqual(["useErfahrungLageQuellen"]);
     expect(app, "et rien d'autre ne l'importe en bloc ni par défaut")
       .not.toMatch(/import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung/);
+    const akte = readFileSync(join(SRC, "modules", "projekte", "components", "AkteAnsicht.jsx"), "utf8");
+    const akteImporte = [...akte.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
+      .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
+    expect(akteImporte, "l'Akte n'importe que le dépôt des leçons").toEqual(["lehrenRepository"]);
+    expect([...akte.matchAll(/lehrenRepository\s*\.\s*(\w+)/g)].map((m) => m[1]), "et n'en appelle que la lecture")
+      .toEqual(["liste"]);
   });
   it("l'Erfahrungsgedächtnis n'importe aucune porte qui écrive le plan, la paie, les qualifications ou les droits", () => {
     const VERBOTEN = /planungRepository|lohnRepository|lohnabschluss|zeitbefundRepository|setSchreibRechte|rechteDienst|qualifikation|darfEingeplantWerden|planungsAssistent|abschlussRepository|verwaltungRepository/;

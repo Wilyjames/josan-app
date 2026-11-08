@@ -18,6 +18,8 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush, pushProbeSenden } from "../push.js";
+import { pushAbdeckungLesen, abdeckungSatz } from "../pushAbdeckung.js";   // 06.11. rappels-push P4
+import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast, NICHT_STOEREN_AUSNAHMEN } from "../nichtStoeren.js";   // 07.11. ma-checkin-ns (g)
 
 const HINWEIS = {
   verweigert: "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.",
@@ -27,7 +29,7 @@ const HINWEIS = {
   nicht_bereit: "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.",
 };
 
-export default function PushOptIn({ toast }) {
+function PushOptInKern({ toast }) {
   const [status, setStatus] = useState("laedt");
   const [busy, setBusy] = useState(false);
 
@@ -82,6 +84,7 @@ export default function PushOptIn({ toast }) {
         <button type="button" className="linkbtn" style={{ marginTop: "var(--sp-2)", display: "block" }} disabled={busy} onClick={testen}>
           {tt("Testbenachrichtigung senden")}
         </button>
+        <NichtStoerenZeile toast={toast} />
       </div>
     );
   }
@@ -100,4 +103,53 @@ export default function PushOptIn({ toast }) {
       </button>
     </div>
   );
+}
+
+// 06.11.2026 · rappels-push P4 (Wilfrid : « ok fait p3 et p4 ») — DIE ZAHL FÜR
+// DIE VERWALTUNG. Der Server (push_abdeckung, 20261106150350) gibt die Zahlen
+// aller aktiven Konten nur administrator und geschaeftsfuehrung (config.write) ;
+// alle anderen bekommen `alle: null` und sehen hier nichts. Nur Zahlen.
+function PushAbdeckungZeile() {
+  const [satz, setSatz] = useState(null);
+  useEffect(() => {
+    let lebt = true;
+    pushAbdeckungLesen().then((a) => { if (lebt) setSatz(abdeckungSatz(a && a.alle)); }, () => {});
+    return () => { lebt = false; };
+  }, []);
+  if (!satz) return null;
+  return <div className="hint" data-anker="push.abdeckung" style={{ marginTop: "var(--sp-3)" }}>👥 {tt(satz)}</div>;
+}
+
+// 07.11.2026 · Lot ma-checkin-ns (g) — « Nicht stören außerhalb meiner
+// Schichten ». Seulement pour un compte rattaché à une fiche Mitarbeiter
+// (le serveur le dit : moeglich) ; rien en démo ni en panne.
+function NichtStoerenZeile({ toast }) {
+  const [st, setSt] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let lebt = true;
+    nichtStoerenLesen().then((r) => { if (lebt) setSt(r); }, () => {});
+    return () => { lebt = false; };
+  }, []);
+  if (!st || !st.moeglich) return null;
+  const umschalten = async () => {
+    setBusy(true);
+    const r = await nichtStoerenSetzen(!st.an);
+    setBusy(false);
+    if (r.ok) { setSt({ ...st, an: r.an }); if (toast) toast(tt(nichtStoerenToast(r.an))); }
+    else if (toast) toast(tt("Speichern fehlgeschlagen"), "warn");
+  };
+  return (
+    <div data-anker="push.nicht-stoeren" style={{ marginTop: "var(--sp-3)" }}>
+      <label className="drow" style={{ cursor: busy ? "default" : "pointer" }}>
+        <input type="checkbox" checked={st.an} disabled={busy} onChange={umschalten} />
+        <span className="grow">🌙 {tt("Nicht stören außerhalb meiner Schichten")}</span>
+      </label>
+      <div className="hint">{tt(NICHT_STOEREN_AUSNAHMEN)}</div>
+    </div>
+  );
+}
+
+export default function PushOptIn({ toast }) {
+  return (<><PushOptInKern toast={toast} /><PushAbdeckungZeile /></>);
 }

@@ -1,0 +1,25 @@
+{
+  "chapitre": 2,
+  "source": "T15, 25.10.2026, après correctif de la porte (fonte-train16@d632ecee8)",
+  "build_servi": "index-CYSAOpSH.js (lu sur l'écran lors de ces deux mesures)",
+  "instances": [
+    {
+      "id": "S006-M01", "statut": "PASS",
+      "note": "Script existant chap2-s006-s007-s009.mjs rejoué tel quel sous p-rolle-verwaltung. Les cinq fiches (Alice/Benoit/Cem/Daria/Elena) vues par filtre « Muster » puis « Beispiel », aucun nom étranger dans les filtres (S006.P01, vérifié par LECTURE TEXTE des attributs data-ma, correctement séquencée filtre→lecture). Renommage de Benoit Muster (M02) par le parcours prévu : pris à l'écran, persisté après rechargement complet, ID conservé (aucune seconde fiche créée), puis restauré et revérifié après un second rechargement (S006.P02, N02). S006.N01 non testé directement (fonction/facturation/rémunération restent des champs distincts par construction du formulaire, non contredit par cette mesure) : actual=null. BUG D'INSTRUMENT TROUVÉ (pas un défaut Josan) : dans chap2-s006-s007-s009.mjs, les deux captures table-filtre-muster.png/table-filtre-beispiel.png sont prises APRÈS les deux lectures de texte (muster puis beispiel) au lieu d'une capture immédiatement après chaque filtre — les deux fichiers montrent donc la même ligne (Elena Beispiel, dernier filtre posé), pas la table filtrée « Muster ». Le verdict P01 ci-dessus repose sur les lectures texte (correctement séquencées), pas sur ces deux captures. À corriger dans le script avant le prochain réemploi : capture immédiatement après chaque `fill`, avant le filtre suivant.",
+      "preuve": "evidence/S006-M0x/table-filtre-muster.png, table-filtre-beispiel.png, table-apres-rename-filtre.png, table-apres-restauration-filtre.png"
+    },
+    { "id": "S006-M02", "statut": "PASS", "note": "même mesure que S006-M01 — le renommage a porté spécifiquement sur M02 (Benoit Muster), assertion S006.P02 nommément vérifiée pour cette instance.", "preuve": "idem S006-M01" },
+    { "id": "S006-M03", "statut": "PASS", "note": "même mesure que S006-M01 (fiche Cem Muster vue, stable, filtrée).", "preuve": "idem S006-M01" },
+    { "id": "S006-M04", "statut": "PASS", "note": "même mesure que S006-M01 (fiche Daria Muster vue, stable, filtrée).", "preuve": "idem S006-M01" },
+    { "id": "S006-M05", "statut": "PASS", "note": "même mesure que S006-M01 (fiche Elena Beispiel vue, stable, filtrée).", "preuve": "idem S006-M01" },
+    {
+      "id": "S008-M01", "statut": "NOT_RUN",
+      "note": "BLOQUÉ PAR PRÉCAUTION, pas par l'app. L'onglet Lohn (automatisch) → Konditionen ouvert sous p-rolle-lohn rend d'abord une liste « Funktion attribuée » qui porte LA TOTALITÉ du personnel réel du staging (des dizaines de noms hors des cinq salariés du jeu), et le champ de recherche globale de cet écran (« Mitarbeiter suchen … ») ne s'applique explicitement PAS à l'onglet Konditionen (lu dans LohnBereich.jsx:2666, sa liste de portée). Une capture ou un relevé de texte plein écran y aurait montré des personnes réelles hors des cinq salariés — interdit par CONSIGNES-SIM5.md §7. Deux captures prises par erreur dans cette passe (table complète + texte brut) ont été détruites avant tout commit, rien n'a été poussé. Reste à trouver : la grille « Stundensätze je Funktion » (par fonction, ~16 lignes, pas par salarié — `sd.loehne[id]`, vue à `src/modules/lohn/components/LohnBereich.jsx` autour de `setLohnSatz`), et une capture SCOPÉE à l'élément de la seule fonction testée, jamais la liste entière.",
+      "preuve": null
+    },
+    { "id": "S008-M02", "statut": "NOT_RUN", "note": "même blocage que S008-M01.", "preuve": null },
+    { "id": "S008-M03", "statut": "NOT_RUN", "note": "même blocage que S008-M01.", "preuve": null },
+    { "id": "S008-M04", "statut": "NOT_RUN", "note": "même blocage que S008-M01.", "preuve": null },
+    { "id": "S008-M05", "statut": "NOT_RUN", "note": "même blocage que S008-M01.", "preuve": null }
+  ]
+}

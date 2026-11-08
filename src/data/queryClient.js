@@ -23,3 +23,49 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+// ============================================================
+//  26.10.2026 · W2 A04 — LE CACHE APPARTIENT À UNE IDENTITÉ.
+//  Le client est un singleton au-dessus d'AuthGate et les queryKeys ne portent
+//  pas le compte (`dokumente`, `verwaltung/uebersicht` …) : après un changement
+//  de compte dans le même onglet, B pouvait recevoir le cache (staleTime 30 s,
+//  gcTime 5 min) ou une réponse en vol de A. AuthGate annonce chaque identité
+//  vue (user.id, ou null au départ) ; seul un CHANGEMENT annule les lectures en
+//  vol et vide le cache. Le renouvellement horaire du jeton (même user.id) ne
+//  touche à rien : l'app n'est pas démontée sous les doigts.
+// ============================================================
+let identitaetDesCaches;   // undefined = encore aucune identité vue
+export function cacheIdentitaet(neu, client = queryClient) {
+  const wer = neu || null;
+  const vorher = identitaetDesCaches;
+  identitaetDesCaches = wer;
+  if (vorher === wer) return false;
+  // Première identité vue ET cache vide : rien à protéger.
+  if (vorher === undefined && client.getQueryCache().getAll().length === 0) return false;
+  client.cancelQueries().catch(() => {});
+  client.clear();
+  return true;
+}
+// Pour les bancs : repartir d'une page neuve.
+export function cacheIdentitaetVergessen() { identitaetDesCaches = undefined; }
+
+// ============================================================
+//  28.10.2026 · EXT-33 A04 (reste « backend ») — LE CACHE SUIT AUSSI LA SOURCE.
+//  Les queryKeys ne portent pas le backend : quand une valeur de `read_from`
+//  change (relecture des 5 min ou bascule System-Health, data/backendFlag.js),
+//  une vue pouvait rendre jusqu'à 30 s la réponse de l'ANCIENNE source. Même
+//  règle que cacheIdentitaet : la première carte vue ne vide rien, seule une
+//  carte DIFFÉRENTE annule les lectures en vol et vide le cache. L'ordre des
+//  clés ne compte pas. Banc : __tests__/ext33-a04-backend-wechsel.test.js
+// ============================================================
+let quelleDesCaches;   // undefined = encore aucune carte vue
+const quellenSchluessel = (k) => JSON.stringify(Object.keys(k || {}).sort().map((d) => [d, k[d]]));
+export function cacheQuelle(karte, client = queryClient) {
+  const neu = quellenSchluessel(karte);
+  const vorher = quelleDesCaches;
+  quelleDesCaches = neu;
+  if (vorher === undefined || vorher === neu) return false;
+  client.cancelQueries().catch(() => {});
+  client.clear();
+  return true;
+}

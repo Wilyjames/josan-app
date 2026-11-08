@@ -1,0 +1,304 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc1-semis-absences-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:01:39.016Z",
+ "build_servi": "index-C6paDQ0l.js",
+ "ordre": "Wilfrid, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature ». Bloc 1 = le semis DÉJÀ EN TERRE, qui ne demande aucun compte d'une autre ligne",
+ "source_du_semis": "origin/sim5-remesure-s1 — docs/.../ist/semis-absences.json (S1-bureau, 22.10), explicitement laissé « à vérifier par le train Lohn » et jamais consommé",
+ "semis_a_verifier": {
+  "INC-B-LEAVE": {
+   "sujet": "Cem Muster (M03)",
+   "type": "Urlaub",
+   "jour": "2026-11-10",
+   "attendus": [
+    "le jour n'apparaît PAS en heures travaillées",
+    "le solde Urlaubskonto affiche un jour de moins (Genommen)",
+    "aucune ligne de Lohn négative ce jour-là"
+   ]
+  },
+  "INC-B-SICK": {
+   "sujet": "Daria Muster (M04)",
+   "type": "Krankmeldung",
+   "jour": "2026-11-11",
+   "attendus": [
+    "le jour n'apparaît PAS en heures travaillées normales",
+    "aucun montant ajouté à BASE",
+    "si la Lohnfortzahlung est modélisée, elle apparaît pour M04 ce jour-là"
+   ]
+  }
+ },
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "barre_des_mois_relevee": [
+  {
+   "i": 2,
+   "tag": "button",
+   "type": null,
+   "texte": "SMART›",
+   "valeur": "",
+   "titre": "SMART",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 6,
+   "tag": "button",
+   "type": null,
+   "texte": "STEUERUNG›",
+   "valeur": "",
+   "titre": "STEUERUNG",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 8,
+   "tag": "button",
+   "type": null,
+   "texte": "Monat & Statistik",
+   "valeur": "",
+   "titre": "Monat & Statistik",
+   "aria": "Monat & Statistik",
+   "desactive": false,
+   "classe": ""
+  },
+  {
+   "i": 9,
+   "tag": "button",
+   "type": null,
+   "texte": "PLANUNG188›",
+   "valeur": "",
+   "titre": "PLANUNG",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 17,
+   "tag": "button",
+   "type": null,
+   "texte": "KOMMUNIKATION14›",
+   "valeur": "",
+   "titre": "KOMMUNIKATION",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 24,
+   "tag": "button",
+   "type": null,
+   "texte": "MEINE AUFGABEN›",
+   "valeur": "",
+   "titre": "MEINE AUFGABEN",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 27,
+   "tag": "button",
+   "type": null,
+   "texte": "VERWALTUNG›",
+   "valeur": "",
+   "titre": "VERWALTUNG",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 31,
+   "tag": "button",
+   "type": null,
+   "texte": "Lohn-Monat",
+   "valeur": "",
+   "titre": "Lohn-Monat",
+   "aria": "Lohn-Monat",
+   "desactive": false,
+   "classe": ""
+  },
+  {
+   "i": 33,
+   "tag": "button",
+   "type": null,
+   "texte": "QUALITÄT›",
+   "valeur": "",
+   "titre": "QUALITÄT",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 36,
+   "tag": "button",
+   "type": null,
+   "texte": "PROTOKOLL›",
+   "valeur": "",
+   "titre": "PROTOKOLL",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 39,
+   "tag": "button",
+   "type": null,
+   "texte": "TEAM›",
+   "valeur": "",
+   "titre": "TEAM",
+   "aria": null,
+   "desactive": false,
+   "classe": "side-grp-h"
+  },
+  {
+   "i": 57,
+   "tag": "button",
+   "type": "button",
+   "texte": "‹VERWALTUNG",
+   "valeur": "",
+   "titre": null,
+   "aria": null,
+   "desactive": false,
+   "classe": "nav-faden-zurueck"
+  },
+  {
+   "i": 62,
+   "tag": "button",
+   "type": null,
+   "texte": "Lohn-Monat",
+   "valeur": "",
+   "titre": null,
+   "aria": null,
+   "desactive": false,
+   "classe": "on"
+  },
+  {
+   "i": 69,
+   "tag": "input",
+   "type": null,
+   "texte": "",
+   "valeur": "",
+   "titre": "Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge",
+   "aria": null,
+   "desactive": false,
+   "classe": "inp search w-text"
+  },
+  {
+   "i": 70,
+   "tag": "button",
+   "type": null,
+   "texte": "‹",
+   "valeur": "",
+   "titre": null,
+   "aria": null,
+   "desactive": true,
+   "classe": ""
+  },
+  {
+   "i": 71,
+   "tag": "button",
+   "type": null,
+   "texte": "›",
+   "valeur": "",
+   "titre": "November 2026",
+   "aria": "November 2026",
+   "desactive": false,
+   "classe": ""
+  },
+  {
+   "i": 93,
+   "tag": "button",
+   "type": null,
+   "texte": "Monat wieder öffnen",
+   "valeur": "",
+   "titre": null,
+   "aria": null,
+   "desactive": false,
+   "classe": "linkbtn"
+  }
+ ],
+ "mois_a_l_arrivee": {
+  "pruefassistent": "PRÜFASSISTENT · 2026-10",
+  "abschluss": "MONATSABSCHLUSS — Oktober 2026",
+  "toutes": [
+   "PRÜFASSISTENT · 2026-10",
+   "LOHN-MONAT — AUTOMATISCH",
+   "MONATSABSCHLUSS — Oktober 2026"
+  ]
+ },
+ "navigation_vers_novembre": [
+  {
+   "essai": 1,
+   "fleche": {
+    "ok": true,
+    "titre": "November 2026",
+    "aria": "November 2026"
+   },
+   "mois_apres": {
+    "pruefassistent": "PRÜFASSISTENT · 2026-11",
+    "abschluss": null,
+    "toutes": [
+     "PRÜFASSISTENT · 2026-11",
+     "LOHN-MONAT — AUTOMATISCH"
+    ]
+   },
+   "en_novembre": true
+  }
+ ],
+ "en_novembre": true,
+ "par_sujet_novembre": {
+  "Cem Muster": {
+   "ok": true,
+   "agregat": {
+    "Einsätze": "0",
+    "Netto h": "0:00",
+    "Grundlohn": "0,00 €",
+    "Zuschläge": "–",
+    "Brutto €": "152,00 €",
+    "Abzüge": "–",
+    "Auszahlung €": "152,00 €"
+   },
+   "chevron_apres": "ouvert",
+   "lignes_de_detail": [],
+   "nb_detail": 0
+  },
+  "Daria Muster": {
+   "ok": true,
+   "agregat": {
+    "Einsätze": "0",
+    "Netto h": "0:00",
+    "Grundlohn": "0,00 €",
+    "Zuschläge": "–",
+    "Brutto €": "0,00 €",
+    "Abzüge": "–",
+    "Auszahlung €": "0,00 €"
+   },
+   "chevron_apres": "ouvert",
+   "lignes_de_detail": [],
+   "nb_detail": 0
+  }
+ },
+ "onglet_nachweis_novembre": {
+  "sections": [
+   "STUNDENZETTEL – ZUSAMMENSTELLUNG"
+  ],
+  "mes_sujets_cites": [],
+  "categories_citees": [
+   "Büro",
+   "AZK"
+  ],
+  "nb_lignes": 0
+ },
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

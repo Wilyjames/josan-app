@@ -22,7 +22,7 @@ import { kategorienAusDaten, einTagEineKategorie, KATEGORIE_VORRANG } from "../n
 
 const ma = { id: "m1", name: "FINALTEST-MA-01" };
 const urlaub = { typ: "urlaub", status: "genehmigt", name: ma.name, von: "2026-08-17", bis: "2026-08-19" };
-const krank = { typ: "krank", status: "genehmigt", name: ma.name, von: "2026-08-18", bis: "2026-08-18" };
+const krank = { typ: "krank", status: "genehmigt", fileId: "AU-1" /* 27.10.2026 (R3.2) : Krank AVEC AU */, name: ma.name, von: "2026-08-18", bis: "2026-08-18" };
 
 const kat = (antraege, extra = {}) =>
   kategorienAusDaten({ monat: "2026-08", ma, antraege, ...extra });

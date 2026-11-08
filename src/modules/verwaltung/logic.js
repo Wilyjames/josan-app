@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
@@ -19,16 +19,16 @@ import { funktionsCode, funktionsKuerzel, funktionsLabel } from "../../lib/funkt
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
 // pur (aucun magasin, aucun réseau).
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { medizinVerdeckt, maPlanbarVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le oui / non du serveur
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
-import { einTagEineKategorie } from "../lohn/nachweis.js";
+import { einTagEineKategorie } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
 
 // ---------- Jours restants avant une échéance (00:00 local) ----------
 export function tageBis(iso, now = new Date()) {
   if (!iso) return null;
-  const d = new Date(iso);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  const d0ms = mitternachtMs(iso);
+  if (d0ms === null) return null;
+  const d0 = new Date(d0ms);
   const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
   return Math.round((d0 - n0) / 86400000);
 }
@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null) {
+export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -351,7 +351,7 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
 //  fonction à produire, mais son Bahnarzt reste dû.
 // ============================================================
 export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
-  einstellungen = null, jetzt = new Date()) {
+  einstellungen = null, jetzt = new Date(), opt = null) {   // B2 : opt.maId, pour le oui / non du serveur
   // Une seule mesure par couple (fonction, jour) : vingt Schichten de Sipo le
   // même jour posent la même question vingt fois.
   const paare = new Map();
@@ -361,12 +361,12 @@ export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
     const d = (e && e.datum) || jetzt;
     paare.set(`${fnSchluessel(fn)}§${isoDay(new Date(d)) || String(d)}`, { fn, d });
   }
-  if (!paare.size) return maPlanbar(maDokumente, dokumentTypen, [], jetzt, einstellungen);
+  if (!paare.size) return maPlanbar(maDokumente, dokumentTypen, [], jetzt, einstellungen, opt);
 
   const gesehen = new Set();
   const gruende = [];
   for (const { fn, d } of paare.values()) {
-    for (const g of maPlanbar(maDokumente, dokumentTypen, [fn], d, einstellungen).gruende) {
+    for (const g of maPlanbar(maDokumente, dokumentTypen, [fn], d, einstellungen, opt).gruende) {
       // n°483 : la clef de dédoublonnage suit l'ID du type quand il est là —
       // deux types portant le même nom sont deux papiers.
       const k = [g.typId || g.typName, g.ablaufAm || "", g.pruef || "", g.fehlt ? 1 : 0,
@@ -463,7 +463,7 @@ export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktion
     .map((m) => {
       const fn = funktionenVon(m, maFunktionen);
       const docs = (maDokumente || []).filter((d) => d.mitarbeiterId === m.id && !d.deletedAt);
-      const p = maPlanbar(docs, dokumentTypen, fn, now, einstellungen);
+      const p = maPlanbar(docs, dokumentTypen, fn, now, einstellungen, { maId: m.id });   // B2 : la personne, pour le oui / non du serveur
       return { id: m.id, name: m.name, funktionen: fn, planbar: p.planbar, gruende: p.gruende,
         gesperrteFunktionen: p.gesperrteFunktionen || [], alleFunktionen: !!p.alleFunktionen };
     })
@@ -509,9 +509,9 @@ export const sperrChipText = (eintrag) => {
 /** L'état de chaque fonction d'un homme : `[{ funktion, label, planbar,
  *  gruende }]`, dans l'ordre de son registre. Une fonction que le catalogue
  *  ne connaît pas garde son écriture nue plutôt que de disparaître. */
-export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null) {
+export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
   return funktionsSchluessel(funktionen).map((code) => {
-    const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen);
+    const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen, opt);
     return { funktion: code, label: funktionsLabel(code),
       planbar: p.planbar, gruende: p.gruende };
   });
@@ -524,7 +524,7 @@ export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new 
 // document disparaît, l'avis restait à la cloche avec la date d'avant : « bis
 // 2026-11-07 » pour un Schein valable jusqu'au 31.12. Rend les identifiants à
 // retirer — côté bureau et, pour le même document, chez le Mitarbeiter.
-export function veralteteAblaufMeldungen(ids, maDokumente) {
+export function veralteteAblaufMeldungen(ids, maDokumente, opt = null) { const unbekanntBleibt = !!(opt && opt.unbekanntBleibt);   // DROITS-FUITES B2 tour 2 : un profil qui ne lit pas le médical ne voit pas toutes les pièces — une pièce ABSENTE est un état inconnu, pas une pièce disparue
   const docs = new Map((maDokumente || []).map((d) => [String(d.id), d]));
   const weg = [];
   for (const raw of ids || []) {
@@ -533,7 +533,7 @@ export function veralteteAblaufMeldungen(ids, maDokumente) {
     if (!m) continue;
     const [, dokId, datum, stufe] = m;
     const d = docs.get(dokId);
-    if (!d || d.deletedAt || String(d.ablaufAm || "") !== datum) {
+    if ((!d && !unbekanntBleibt) || (d && (d.deletedAt || String(d.ablaufAm || "") !== datum))) {
       weg.push({ id, maId: `dok-ablauf-ma:${dokId}:${datum}:${stufe}`, mitarbeiterId: d ? d.mitarbeiterId : null });
     }
   }
@@ -598,12 +598,12 @@ export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new
     // (n°180). Quand AUCUN ne couvre, celui qui ALARME parle — sinon un
     // exemplaire non contrôlé, valable sur le papier, masquerait le périmé —
     // et entre deux qui alarment, le plus récent (n°180 ④).
-    const besser = !bisher
-      || (deckt && !bisher.deckt)
-      || (deckt === bisher.deckt && !deckt && alarmiert && !bisher.alarmiert)
-      || (deckt === bisher.deckt && alarmiert === bisher.alarmiert
-        && reichweite > bisher.reichweite);
-    if (besser) massgeblich.set(k, { dok: d, deckt, alarmiert, reichweite });
+    const neu = d.createdAt ? String(d.createdAt) : "", kennung = d.id ? String(d.id) : "", juenger = !bisher ? false : neu > bisher.neu || (neu === bisher.neu && kennung > bisher.kennung);   // 05.11.2026, audit E6 (migration 20261105050000, même règle dans dok_ablauf_ma_soll) : entre deux exemplaires qui COUVRENT, le plus loin l'emporte, à portée égale le plus récent (createdAt, puis id) — un renouvellement placé APRÈS l'ancien qui alarmait ne laissait pas l'alarme se taire ; le résultat ne dépend plus de l'ordre de la liste
+    const besser = !bisher || (deckt && !bisher.deckt)
+      || (deckt && bisher.deckt && (reichweite > bisher.reichweite || (reichweite === bisher.reichweite && juenger)))
+      || (!deckt && !bisher.deckt && alarmiert && !bisher.alarmiert)
+      || (!deckt && !bisher.deckt && alarmiert === bisher.alarmiert && (reichweite > bisher.reichweite || (reichweite === bisher.reichweite && juenger)));
+    if (besser) massgeblich.set(k, { dok: d, deckt, alarmiert, reichweite, neu, kennung });
   }
   return [...massgeblich.values()]
     .map(({ dok: d }) => {
@@ -1035,7 +1035,7 @@ export function urlaubAnspruchAnzeige(konto, standard = null) {
 //  (`einTagEineKategorie`, venu de `../lohn/nachweis.js`), et `antraege/logic.js`
 //  ne lit rien de la Verwaltung : aucun cycle.
 // ------------------------------------------------------------
-export { URLAUB_ARTEN } from "../antraege/logic.js";
+export { URLAUB_ARTEN } from "../antraege/logic.js"; import { krankVerdraengtUrlaub, abwesenheitInKraft } from "../abwesenheit/regeln.js";
 const URLAUB_NICHT_ANGERECHNET = new Set([
   "unbezahlt frei", "unbezahlt", "unbezahlter urlaub",
   "fortbildung", "weiterbildung", "schulung",
@@ -1160,9 +1160,9 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     // `Genommen 2026` remontait de 2 à 5 jours et la puce
     // « GEBUCHT 5 · −3 VERDRÄNGT » s'éteignait. C'est le n°235 ressuscité par
     // une espace — un solde de congés faux, donc de l'argent.
-    if (!a || a.status !== "genehmigt" || !gleicherName(a.name, ma.name)) continue;
+    if (!a || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;   // r33 (V3) : l identifiant d abord, le nom en repli
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
-    if (!kuerzel) continue;
+    if (!kuerzel || (a.typ === "krank" && !krankVerdraengtUrlaub(a))) continue;   // 27.10.2026 (R3.2) : le jour revient au compte AVEC l'AU (§ 9 BUrlG)
     for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
   }
   for (const s of schulungen || []) {
@@ -1208,7 +1208,7 @@ export function gebuchteUrlaubstage(konto) {
 export function verdraengteUrlaubstage(konto, belegtDurch) {
   const b = belegtDurch || {};
   const out = [];
-  for (const tag of gebuchteUrlaubstage(konto)) {
+  for (const tag of gebuchteUrlaubstage(konto).filter((t) => t.slice(0, 4) === String(+(konto && konto.jahr) || new Date().getFullYear()))) {   // r33 (V1) : seuls les jours de l ANNÉE DU COMPTE se rendent à ce compte — un Krank de 2026 ne rend rien au droit de 2027
     const kat = b[tag];
     if (kat && kat !== "Urlaub") out.push({ tag, statt: kat });
   }
@@ -1329,13 +1329,13 @@ export function jahresUebergang(konto, jahr) {
 /** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
  *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
  *  prend jusqu'au 29 inclus. */
-export function uebertragVerfaelltAm(jahr) { return `${jahr}-03-30`; }
-/** Le Übertrag est-il encore valable (avant le 30.03 du Jahr du compte) ? */
+export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.10.2026 (R3.2, F3, décision du propriétaire) : le report vaut JUSQU'AU 31.03 inclus — le 01.04, c'est zéro
+/** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? */
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
   const jahr = k.jahr || now.getFullYear();
-  return new Date(now) < new Date(`${jahr}-03-30T00:00:00`);
+  return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
 }
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {
@@ -1397,10 +1397,10 @@ export function kostenFehler(k) {
   if (!KOSTEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";
   if (x.kategorie === "frei" && !clean(x.kategorieFrei)) return "Freie Kategorie: Bezeichnung ist Pflicht";
   if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
-  if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
+  if (+x.betrag < 0) return "Betrag darf nicht negativ sein"; if (x.kategorie === "verpflegung" && !(+x.betrag > 0)) return "Verpflegung: Betrag muss größer als 0 € sein";   // 04.11.2026 · AUD-D17-002 : une Verpflegung à 0,00 € n'est pas un coût (elle s'enregistrait, `betrag >= 0`)
   if (x.verteilungsregel && !KOSTEN_VERTEILUNG.includes(x.verteilungsregel)) return "Unbekannte Verteilungsregel";
   return null;
-}
+} /** 04.11.2026 · AUD-D17-002 — la Verpflegung porte le JOUR DE LA PRESTATION : le panneau posait `datum: heuteIso()`, une Verpflegung de la KW 46 saisie le 16.11 tombait en KW 47 (simulation, ANOMALIEN « Kosten »). Le jour se choisit ; sans lui, rien ne s'enregistre. Tient sur une ligne existante : trois bancs voisins épinglent le compte de lignes de ce fichier. */ export function verpflegungFehler({ betrag, datum } = {}) { if (!(Number(betrag) > 0)) return "Betrag angeben (größer als 0 €)"; if (!/^\d{4}-\d{2}-\d{2}$/.test(String(datum || ""))) return "Datum der Verpflegung angeben (Tag der Leistung)"; return null; }
 export function kostenSumme(positionen) {
   return (positionen || []).reduce((s, x) => s + (+x.betrag || 0), 0);
 }

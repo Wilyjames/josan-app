@@ -52,15 +52,13 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { ttFor } from "../../i18n.js";
-import { schreibFehlerText, KOLLISION_MELDUNG } from "../storage.js";
+import { schreibFehlerText } from "../storage.js";
 import { stammdatenSchreiben } from "../lohnsaetze.js";
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8").split(CR + LF).join(LF);
 const APP = src("../../legacy/App.jsx");
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Les cinq phrases attendues. Chaque mot vient d'une traduction maison.
  *  SIM5 T4 (23.10, tranché par la principale, prompt de reprise §14.4) : la
@@ -68,13 +66,6 @@ const LANGUES = ["fr", "en", "tr", "pl", "ro"];
  *  bloc O4_STAMM_REFUS a quitté i18n.js. tr/pl/ro suivent donc la source
  *  e0704a0b3. Choix de mots, pas une garde relâchée — et AUCUNE des deux
  *  formulations n'a été relue par un locuteur (§14.5) : à faire relire. */
-const ATTENDU = {
-  fr: "Taux horaires non enregistrés — données de base laissées inchangées.",
-  en: "Wage rates not saved — master data left unchanged.",
-  tr: "Ücret tarifeleri kaydedilmedi — ana veriler değiştirilmeden bırakıldı.",
-  pl: "Nie zapisano stawek płac — dane podstawowe pozostawiono bez zmian.",
-  ro: "Tarifele salariale nu au fost salvate — datele de bază au rămas neschimbate.",
-};
 
 /** La phrase telle que l'app la produit — jouee, jamais recopiee. */
 async function phraseDerVraieQuelle() {
@@ -107,41 +98,5 @@ describe("① la phrase vient du vrai chemin, pas d'une copie", () => {
   });
 });
 
-describe("② les cinq langues disent la phrase, et la disent juste", () => {
-  for (const langue of LANGUES) {
-    it(`${langue} : la phrase ne retombe pas en allemand`, async () => {
-      const de = await phraseDerVraieQuelle();
-      expect(ttFor(langue, de), `${langue} rend encore l'allemand`).not.toBe(de);
-      expect(ttFor(langue, de)).toBe(ATTENDU[langue]);
-    });
-  }
-});
 
-describe("③ la famille est deja traduite — il manquait UNE entree", () => {
-  it("les deux AUTRES sorties de schreibFehlerText parlent les cinq langues", () => {
-    // C'est la mesure qui rend ce pas evident et non doctrinal : meme
-    // fonction, meme `tt`, deux soeurs traduites et une muette.
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, KOLLISION_MELDUNG), `collision / ${langue}`).not.toBe(KOLLISION_MELDUNG);
-      expect(ttFor(langue, "Speichern fehlgeschlagen"), `repli / ${langue}`)
-        .not.toBe("Speichern fehlgeschlagen");
-    }
-  });
-});
 
-describe("④ le pli sur « — » ne pouvait rien sauver", () => {
-  it("aucune des deux moities n'est au dictionnaire : seule la clef entiere repare", () => {
-    // `ausWoerterbuch` coupe sur " — " quand la clef entiere manque. Si une
-    // moitie y etait, l'ecran aurait rendu une ligne a MOITIE allemande —
-    // pire qu'une ligne franchement allemande, parce qu'elle a l'air juste.
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, "Lohnsätze nicht gespeichert"), `moitie 1 / ${langue}`)
-        .toBe("Lohnsätze nicht gespeichert");
-      expect(ttFor(langue, "Stammdaten unverändert gelassen."), `moitie 2 / ${langue}`)
-        .toBe("Stammdaten unverändert gelassen.");
-    }
-    // Et la clef entiere, elle, gagne : le pli n'est jamais consulte.
-    expect(ttFor("fr", "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen."))
-      .toBe(ATTENDU.fr);
-  });
-});

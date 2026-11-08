@@ -1,0 +1,119 @@
+{
+ "schema": "sim5-ist-crosscut-v1",
+ "ligne": "S5",
+ "crosscuts": ["X18-DST", "X15-EMPTY"],
+ "mesure_le": "2026-10-21T15:35:00+02:00",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "comptes": ["p-rolle-unterkunft"],
+ "preuves": ["evidence/s5-transversaux/brut.json", "evidence/s5-transversaux/x18.json"],
+ "horloge": "AUCUNE horloge n'a été touchée (CONSIGNES §6). T0 réel = 21.10.2026, Europe/Berlin. Le passage à l'heure d'hiver de Berlin tombe le DIMANCHE 25.10.2026 à 03:00 (l'horloge recule à 02:00) : il est dans la semaine courante 19–25.10.2026. La période réelle porte donc le cas, et il n'a fallu falsifier ni Date ni page.clock.",
+
+ "X18-DST": {
+  "titre": "Périodes et DST",
+  "soll": "Dates de début/fin, minuit, mois/année, DST : règle d'heures civiles/écoulées explicite ; aucune tolérance inventée.",
+  "statut": "FAILED",
+  "ecarts": [
+   {
+    "id": "ABW-X18-DST-01",
+    "instance": "X18-DST/regle-explicite",
+    "assertion": "la règle d'heures civiles ou écoulées est explicite",
+    "soll": "sur une période qui contient le passage à l'heure d'hiver, l'écran dit comment les heures sont comptées — en heures CIVILES (un jour reste un jour) ou en heures ÉCOULÉES (24 h), et ce que devient la nuit de 23 heures",
+    "ist": "aucun écran n'en dit rien. Le Wochenplan de la semaine 19–25.10.2026 affiche bien le dimanche 25.10 et porte des heures, mais n'énonce AUCUNE règle de comptage (0 phrase de règle relevée sur /plan). /bilanz et /monat énoncent des règles — « Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge. » — qui disent comment on PAYE une heure, jamais ce qu'est une heure cette nuit-là. Et le mot même du changement d'heure n'apparaît nulle part : zéro occurrence à l'écran, et zéro dans tout src/ (grep « Zeitumstellung », « Sommerzeit », « Winterzeit », hors tests).",
+    "impact": "la nuit du 24 au 25.10.2026 dure 25 heures civiles à Berlin ; la nuit de fin mars en dure 23. Une vacation qui l'enjambe vaut un nombre d'heures différent selon la règle retenue, et c'est de la paie. Rien à l'écran ne dit laquelle s'applique : ni le salarié, ni la Lohnbuchhaltung, ni Wilfrid ne peuvent le vérifier sans lire le code.",
+    "bloquant": false,
+    "ce_qui_n_est_PAS_affirme": "cette fiche ne dit PAS que le calcul est faux. Elle dit que la RÈGLE n'est pas explicite, ce que le contrat exige. Aucune tolérance n'est inventée, et aucun nombre n'est jugé.",
+    "repro": "1. Ouvrir p-rolle-unterkunft sur le staging en allemand. 2. Aller sur /plan : la semaine courante est 19–25.10.2026 et contient le dimanche 25.10. 3. Relever innerText de <main> : chercher « Zeitumstellung », « Sommerzeit », « Winterzeit », « Kalendertag », ou toute phrase qui dise comment les heures sont comptées. 4. Recommencer sur /bilanz et /monat. 5. En complément, hors écran : grep de src/ (hors tests) sur les mêmes mots.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/x18.json → regle"
+   }
+  ],
+  "pass": [
+   {
+    "id": "X18-DST/periode-atteignable",
+    "constat": "la semaine qui porte le passage à l'heure d'hiver (19–25.10.2026) s'ouvre et se quitte par les boutons réels « Vorherige Woche » / « Nächste Woche » ; trois semaines consécutives ont été lues d'affilée sans que la période se perde.",
+    "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X18-DST/bord-de-mois",
+    "constat": "le bord de mois est présent à l'écran : /quartal affiche 21 dates dont des dates de part et d'autre du 31.10 → 01.11.",
+    "niveau_preuve": "BROWSER_STAGING"
+   }
+  ],
+  "blancs": [
+   {
+    "id": "BL-X18-01",
+    "instance": "X18-DST/vacation-qui-enjambe-le-changement-d-heure",
+    "quoi": "une vacation réelle qui enjambe la nuit du 24 au 25.10.2026 (donc l'heure doublée de 02:00 à 03:00), et le nombre d'heures que l'app lui donne",
+    "cause": "objet pas encore créé : le plan de la semaine 19–25.10.2026 tel qu'il est sur le staging ne porte aucune vacation de nuit qui enjambe 02:00–03:00. Sans elle, il n'y a rien à compter, et en créer une serait écrire dans le monde que S1 bâtit, hors du chapitre qui le prévoit.",
+    "ferme_quand": "S1 (ou la fixture) pose une vacation de nuit sur le 24→25.10, ou la coordination décide de porter le cas sur une période passée qui en contient une"
+   },
+   {
+    "id": "BL-X18-02",
+    "instance": "X18-DST/minuit",
+    "quoi": "le comportement à MINUIT — une vacation qui passe de 23:59 à 00:00",
+    "cause": "cas absent de l'écran : aucune des trois semaines lues n'affiche 00:00 ni 24:00, et aucune phrase ne parle de minuit. Le cas n'est donc ni réussi ni échoué : il n'a pas été présenté.",
+    "ferme_quand": "une vacation qui enjambe minuit existe dans le plan mesuré"
+   },
+   {
+    "id": "BL-X18-03",
+    "instance": "X18-DST/bord-d-annee",
+    "quoi": "le bord d'année (31.12.2026 → 01.01.2027)",
+    "cause": "date pas encore atteinte, et période non peuplée : /quartal ne montre aucune date du 31.12 ni du 01.01 dans l'horizon affiché. Avancer jusque-là ne montrerait qu'un calendrier vide, ce qui ne prouverait rien sur le comptage.",
+    "ferme_quand": "le monde de jeu porte des faits de fin décembre, ou la coordination accepte une mesure au moteur (niveau ENGINE) en le disant"
+   },
+   {
+    "id": "BL-X18-04",
+    "instance": "X18-DST/passage-a-l-heure-d-ete",
+    "quoi": "le passage à l'heure d'ÉTÉ (la nuit de 23 heures, fin mars)",
+    "cause": "date pas encore atteinte : le prochain est le 28.03.2027. ⚠ Il ne peut PAS être mesuré en truquant l'horloge (CONSIGNES §6 : une fausse date casse aussi supabase-js, qui rafraîchit son jeton en boucle jusqu'au 429).",
+    "ferme_quand": "une période réelle qui le porte est jouée, ou la coordination accepte une mesure au moteur en le disant"
+   }
+  ]
+ },
+
+ "X15-EMPTY": {
+  "titre": "Inconnu/vide/zéro",
+  "soll": "Source non lue ou indisponible reste non évaluée, distincte de collection vide et de montant nul.",
+  "statut": "PASS_PARTIEL",
+  "ecarts": [],
+  "pass": [
+   {
+    "id": "X15-EMPTY/lage",
+    "ecran": "/lage",
+    "constat": "les trois états sont distincts et nommés, sur le même écran. NON ÉVALUÉ : « nicht gemessen » sur chaque dimension, et « Die Dossiers wurden noch nicht gelesen. », et « Keine Quelle liest diese Dimension noch. » VIDE : « Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen. » — la file a bien été LUE et elle est vide, ce qui est dit. « Für diesen Horizont steht nichts an. » ZÉRO : une valeur nulle affichée comme telle. Le contraste « lu et vide » contre « pas encore lu » est écrit, pas déduit.",
+    "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X15-EMPTY/unterkunft",
+    "ecran": "/unterkunft",
+    "constat": "les trois états sont distincts. NON ÉVALUÉ : « unbekannt », « Entfernung unbekannt », « Preis pro Nacht unbekannt », « Fahrt oder Unterkunft unbekannt », et la phrase qui tranche explicitement : « Nicht gelesen — das ist nicht „keine Lehre“ ». VIDE / ZÉRO : « Kein Prüfbedarf · 0 » — une collection comptée à zéro, qui n'est pas la même chose qu'une source non lue. Le compteur « Bilgi eksik · 7 » (information manquante) est encore un troisième état, compté à part.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "remarque": "c'est le meilleur cas vu par S5 : l'app y écrit elle-même la distinction que le contrat demande."
+   }
+  ],
+  "blancs": [
+   {
+    "id": "BL-X15-01",
+    "instance": "X15-EMPTY/fahrgemeinschaft",
+    "quoi": "la distinction inconnu / vide / zéro sur /fahrgemeinschaft",
+    "cause": "cas absent : l'écran ne présente aucune source non lue (0 mention d'inconnu relevée). Il dit bien le VIDE (« Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »), mais sans un cas inconnu en regard, la distinction ne peut pas être observée. Non évalué n'est pas réussi.",
+    "ferme_quand": "une source du module est indisponible ou non lue — par exemple après le chapitre 13, ou sur un trajet dont la distance n'est pas calculée"
+   },
+   {
+    "id": "BL-X15-02",
+    "instance": "X15-EMPTY/monat-bilanz",
+    "quoi": "la distinction sur /monat et /bilanz, là où les montants sont",
+    "cause": "cas absent : les deux écrans montrent le VIDE (« Keine Daten. », « Keine Status gesetzt. », « Keine Doppelschichten. ») et le ZÉRO (0 €), mais aucun état « source non lue » n'y apparaît. La paire vide/zéro est donc distincte, le triplet ne l'est pas.",
+    "ferme_quand": "une source économique est indisponible sur ces écrans (chapitres 23-25, ligne S4)"
+   },
+   {
+    "id": "BL-X15-03",
+    "instance": "X15-EMPTY/source-indisponible",
+    "quoi": "une source réellement INDISPONIBLE (et non simplement pas encore lue) : un service coupé, une réponse en erreur",
+    "cause": "moyen manquant : la garde réseau du jeu réel laisse passer tout le staging et n'interdit que la production. Couper une source pour voir ce que l'écran en dit serait fabriquer une panne, pas la mesurer.",
+    "ferme_quand": "X13 (offline, porté par S1) traverse ce cas, ou une panne réelle survient pendant une mesure"
+   }
+  ]
+ }
+}

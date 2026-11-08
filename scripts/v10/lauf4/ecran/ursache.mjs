@@ -37,7 +37,13 @@ export const URSACHEN = Object.freeze(["sitzung", "schirm", "schicht", "objekt",
 // paraît fonctionner. » Un geste dont le contrôle est NOTIFICATION ne peut pas
 // être vert dans un monde qui perd ses avis en silence — et sa classe est M,
 // comme `objekt` : ce n'est pas l'instrument qui faute, c'est le monde.
-const KLASSE = { sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", objekt: "M", welt: "M", wert: "ecart" };
+// `umgebung` (journal du 26.11) : la page Chrome a planté sous la pression
+// mémoire de la machine. Ni l'app ni la recette : classe I, BLOCKED, et le
+// contexte est rouvert au geste suivant (konten.mjs). 06.11.2026 : l'horloge
+// du geste qui ne se pose pas dans la page (uhrSetzen) est aussi `umgebung` —
+// l'outillage de la page manque, la session n'est pas morte, et seule une
+// session morte (le formulaire de connexion à l'écran) se reconnecte.
+const KLASSE = { sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", umgebung: "I", "verlauf-archiv": "I", objekt: "M", welt: "M", wert: "ecart" };
 
 /**
  * La cause d'un échec, à partir du relevé de la page (voir `befundQuelle`).

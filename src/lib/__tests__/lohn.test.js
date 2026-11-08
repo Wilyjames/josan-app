@@ -1,3 +1,4 @@
+import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // Tests de CARACTÉRISATION : comportement ACTUEL de src/lib/lohn.js.
 // Pauses, Zuschläge (nuit/dimanche/férié), statuts et taux — valeurs dérivées du code.
 import { describe, it, expect, beforeEach } from "vitest";

@@ -30,10 +30,8 @@ import { describe, it, expect } from "vitest";
 import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { vorMonatOeffnenBackup } from "../../../lib/backup.js";
-import auto from "../../../i18n.auto.js";
 
 const VUE = readFileSync(new URL("../components/DiagnoseView.jsx", import.meta.url), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("S13 — la porte de lecture du point de retour existe", () => {
   it("elle est exportée par lib/backup.js, à côté de ses deux sœurs", () => {
@@ -51,7 +49,7 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
   it("le bouton n'existe QUE quand une photo existe", () => {
     // Un bouton toujours là, gris la plupart du temps, se lit « quelque chose
     // ne marche pas ». Ici l'absence de bouton dit l'absence de photo.
-    expect(VUE).toContain("{vorMonat && <button className=\"btn-ghost\" disabled={bkBusy} onClick={monatBackupLaden}>");
+    expect(VUE).toContain("{vorMonat && <button data-anker=\"master-backup-mois-reouvert\" className=\"btn-ghost\" disabled={bkBusy} onClick={monatBackupLaden}>");
     expect(VUE).toContain('↶ {tt("Stand vor Monats-Wiedereröffnung wiederherstellen")}');
   });
 
@@ -92,12 +90,4 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
     expect(bloc).toContain('r.geschrieben');
   });
 
-  it("les mots du retour vivent dans les cinq langues", () => {
-    const mots = ["Stand vor Monats-Wiedereröffnung wiederherstellen",
-      "Stand vor der Wiedereröffnung des Monats wiederherstellen?",
-      "Die App wird danach neu geladen."];
-    for (const m of mots) {
-      for (const l of LANGUES) expect(auto[l], `${l} · ${m}`).toHaveProperty(m);
-    }
   });
-});

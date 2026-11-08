@@ -10,8 +10,8 @@
 //  Surface publique : deux écrans view-routés, hooks, repository, seed,
 //  logic pure.
 // ============================================================
-export { default as TeamleiterBereich } from "./components/TeamleiterBereich.jsx";
-export { default as GfCockpit } from "./components/GfCockpit.jsx";
+// 26.10.2026 · P20 : TeamleiterBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
+// 26.10.2026 · P20 : GfCockpit non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 // 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
 // dans les DEUX écrans (Geschäftsführung et Teamleiter). Il prend le rapport
 // et ses gestes en PROP ; il ne connaît aucun magasin.

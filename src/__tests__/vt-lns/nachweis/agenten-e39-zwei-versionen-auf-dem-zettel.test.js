@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  DÉCISION 39 DE WILFRID — 06.09.2026, 02 h 30
 //  (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md)

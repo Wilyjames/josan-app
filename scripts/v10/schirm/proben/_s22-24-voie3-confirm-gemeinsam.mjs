@@ -168,7 +168,7 @@ const s22 = {
   joue: async (page, o) => {
     if (!(await preambule(page, o, "S22confirm"))) return;
     const rV = await roleOuAdmin(page, o, "s22c", "Verwaltung");
-    const navD = await atteindre(page, o, "s22c", "PERSONAL & KOSTEN", "Dokumente & Scheine", rV.role);
+    const navD = await atteindre(page, o, "s22c", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", rV.role);
     if (!navD.ok) { o.mesure("s22c_arret", "ecran Dokumente & Scheine injoignable"); return; }
     await o.attendre(800);
 
@@ -448,7 +448,7 @@ const s24 = {
   joue: async (page, o) => {
     if (!(await preambule(page, o, "S24confirm"))) return;
     const rV = await roleOuAdmin(page, o, "s24c", "Verwaltung");
-    const navD = await atteindre(page, o, "s24c", "PERSONAL & KOSTEN", "Dokumente & Scheine", rV.role);
+    const navD = await atteindre(page, o, "s24c", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", rV.role);
     if (navD.ok) {
       await o.attendre(800);
       const ouvert = await ouvrirDossier(page, o, FREI);

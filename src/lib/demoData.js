@@ -35,6 +35,8 @@ import { AUSFALL_NACH_STATUS, AUSFALL_NIE } from "./kunden.js";
 // fichier de données reste importable partout, y compris au banc.
 import { VORLAGE, MATERIAL_STATUS, OHNE_STATUS } from "./lnwMaterial.js";
 import { planStatusSetzen } from "./nachweis.js";
+import { demoSchichtenDev } from "./demoSchichtenDev.js";
+import { wKey } from "../modules/bestaetigung/logic.js";
 
 export function demoData(){
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
@@ -86,6 +88,7 @@ export function demoData(){
   // le Kasten le dit au lieu d'en supposer un. C'est un état que l'écran sait
   // montrer, et la démo doit le montrer aussi.
   const nwMA=planStatusSetzen({kunde:"DB Netz"},"Absperrbake",jw1(1),MATERIAL_STATUS.AUFBAU_UND_ABBAU);
+  const demoDev=demoSchichtenDev(monday,new Date());   // instants absolus : une Schicht peut tomber dans la semaine voisine (minuit)
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
       0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Warnweste","4","auf Baustelle","LKW"]],
@@ -143,7 +146,10 @@ export function demoData(){
     // avec une fonction pourvue et trois qui attendent un nom.
     B("Germersheim Bf",{
       5:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",tp:"Empfangsgebäude, Bahnsteig 1",ap:"Hr. Beispiel · 0170 0000000 · beispiel@infrago.de",p:[["100 SI","Fabian Nack",1],["150 SA",""],["200 ARB",""]]},
-      6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim")]};
+      6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim"),
+    // Démo dev : les trois états d'une Schicht (à venir / en cours / finie) pour
+    // le compte démo MA, calés sur l'heure de Berlin — EN DERNIER, aucun index bouge.
+    ...demoDev.filter(x=>x.woche===0).map(x=>B(x.name,x.acts,x.addr))]};
   w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
   w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
   w1.blocks[6].rechnr="26005";
@@ -162,6 +168,8 @@ export function demoData(){
     B("BÜ Wiesloch",{4:{u:"22:00-06:00",k:"Fwd",a:"A-2280",st:"Ausfallschicht bezahlt",p:[["325 BÜP","Bertil Bornemann",1]]},
       5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Timon Neuber"],["100 SI","Timon Neuber"]]}},"Bahnübergang Wiesloch")]};
   w0.blocks[0].rechnr="26001";
+  demoDev.filter(x=>x.woche===-1).forEach(x=>w0.blocks.push(B(x.name,x.acts,x.addr)));
+  demoDev.filter(x=>x.woche===1).forEach(x=>w2.blocks.push(B(x.name,x.acts,x.addr)));
   const doNext=new Date(nm);doNext.setDate(nm.getDate()+3);
   const iso2=(d)=>d.toISOString();
   const heute=new Date();
@@ -202,7 +210,13 @@ export function demoData(){
       sKm+=k;sL=Math.round((sL+l)*10)/10;sEur=Math.round((sEur+eur)*100)/100;});
     return {km:sKm,l:sL,eur:sEur,n:Object.keys(proTag).length,fails:0,
       proTag,proTagVollstaendig:true,undatiert:0,ts:iso2(heute)};})();
+  // PLAN SENDEN pour le compte démo MA : depuis le hotfix du 07.11, `weltFuerMa` cache toute
+  // case jamais envoyée à l'homme (state:wa). Sans cet envoi, Dorian Hellmann ouvrait ?dev=ma sur
+  // « Keine Schicht geplant ». L'envoi date d'il y a trois jours : rien n'est « nach l'envoi ».
+  const waGesendet=iso2(new Date(Date.now()-3*86400000));
+  const demoWa={};[w0,w1,w2].forEach(w=>{demoWa[wKey(w.tag,"Dorian Hellmann")]=waGesendet;});
   const demoStates={
+   wa:demoWa,
    rechnreg:{stand:iso2(heute),rows:[
     {nr:"26001",anr:"A-2270",von:null,bis:null,netto:2400,brutto:2856,eingB:2856,eingNetto:2400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
     {nr:"26005",anr:"A-2280",von:null,bis:null,netto:900,brutto:1071,eingB:0,eingNetto:0,offen:1071,status:"offen",kunde:"Fwd",baustelle:"BÜ Wiesloch",datum:iso2(new Date(heute.getTime()-45*86400000)),faellig:iso2(new Date(heute.getTime()-38*86400000)),jahr:heute.getFullYear(),blatt:"Demo"},
@@ -265,7 +279,18 @@ export function demoData(){
     "leo.ln@josan.app":{email:"leo.ln@josan.app",drole:"lnb",name:"Leo"},
     "leo.fuel@josan.app":{email:"leo.fuel@josan.app",drole:"kraftstoff",name:"Leo"}},
    dispomsgs:[
-    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]}],
+    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]},
+    // 03.11.2026 · Dispo-Team : ein Gespräch zu zweit und eine Empfehlung (Demo).
+    {id:"dm-demo2",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],text:"Guten Morgen! Die Abrechnung für Oktober ist durch — schaust du bitte noch auf die offenen Stunden?",ts:iso2(new Date(heute.getTime()-2700000)),readBy:["annie@josan.app","master@josan.local"]},
+    {id:"dm-demo3",from:"master@josan.local",fromName:"Wilfrid",to:["annie@josan.app"],cc:[],text:"Mache ich bis Mittag. Danke dir!",ts:iso2(new Date(heute.getTime()-2400000)),readBy:["master@josan.local","annie@josan.app"]},
+    {id:"dm-demo4",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],art:"empfehlung",titel:"Freitag doppelt besetzen",text:"Am Freitag fehlen zwei Fahrer für Kaiserslautern. Ich empfehle, Timon und Dorian dort einzuplanen.",bezug:{view:"plan",titel:"Einsatzplanung"},ts:iso2(new Date(heute.getTime()-600000)),readBy:["annie@josan.app"]}],
+   // 03.11.2026 · Dispo-Team : drei Kolleginnen « verbunden » — NUR die Demo. Die
+   // Präsenz hat keinen Schlüssel (Realtime-Kanal) : die Demo sät sie in den
+   // Speicher des Tabs, ohne Netz (hostMagazine.demodata.js#demoDispoTeamVersen).
+   dispopraesenz:[
+    {email:"annie@josan.app",name:"Annie",kontoId:"demo-konto-annie",ansicht:"cockpit",seit:iso2(new Date(heute.getTime()-3600000))},
+    {email:"thierry@josan.app",name:"Thierry",kontoId:"demo-konto-thierry",ansicht:"plan",seit:iso2(new Date(heute.getTime()-1500000))},
+    {email:"medard@josan.app",name:"Medard",kontoId:"demo-konto-medard",ansicht:"lohnmonat",seit:iso2(new Date(heute.getTime()-600000))}],
    showroom:[
     {id:"sr-demo1",from:"annie@josan.app",fromName:"Annie",drole:"chefin",text:"Willkommen im neuen Showroom! Hier tauschen wir uns als ganzes Dispo-Team aus. 👋",ts:iso2(new Date(heute.getTime()-5400000)),pinned:true,replies:[]},
     {id:"sr-demo2",from:"thierry@josan.app",fromName:"Thierry",drole:"einsatzleiter",text:"Wer kann Freitag früh die Baustelle Kaiserslautern übernehmen?",ts:iso2(new Date(heute.getTime()-1800000)),pinned:false,replies:[{id:"sr-r1",from:"medard@josan.app",fromName:"Medard",text:"Ich frage nach — melde mich gleich.",ts:iso2(new Date(heute.getTime()-900000))}]}]

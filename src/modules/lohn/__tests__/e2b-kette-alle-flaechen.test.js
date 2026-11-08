@@ -1,3 +1,5 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  01.10.2026 · MISSION E2b — LA CHAÎNE : UN HOMME, DEUX SCHICHTEN DE PART
 //  ET D'AUTRE DU 1er OCTOBRE, ET TOUTES LES SURFACES.
@@ -29,8 +31,8 @@ const VERSION = [{ id: "g1", mitarbeiterId: MA_A.id, art: "grundlohn", wert: 16.
 const ZWEI = ["28.09-04.10.26_0_1_0", "28.09-04.10.26_0_3_0"];
 const EINS = einsaetzeVon(welt()).filter((e) => ZWEI.includes(e.id));
 const ERWARTET = { "2026-09": 136, "2026-10": 148 };
-const kopf = (csv) => csv.split("\n")[0].split(";");
-const wert = (csv, col) => +csv.trim().split("\n").find((l) => l.includes(MA_A.name)).split(";")[kopf(csv).indexOf(col)];
+const kopf = (csv) => csv.split(/\r?\n/)[0].split(";");
+const wert = (csv, col) => +csv.trim().split(/\r?\n/).find((l) => l.includes(MA_A.name)).split(";")[kopf(csv).indexOf(col)].replace(",", ".");
 
 afterEach(() => { konditionenAnwenden(null); });
 
@@ -50,7 +52,7 @@ const flaechen = (monat) => {
     Nachweis: nw.lohnkosten.gesamt,
     CSV: wert(csvMonat(res, SD, null), "Brutto"),
     DATEV: geldLinie(datevZeilen(res, SD).filter((z) => z.name === MA_A.name).reduce((s, z) => s + (+z.betrag || 0), 0)),
-    "DATEV-Datei": csvDatev(res, SD, null).includes(ERWARTET[monat].toFixed(2)) ? ERWARTET[monat] : null,
+    "DATEV-Datei": csvDatev(res, SD, null).includes(ERWARTET[monat].toFixed(2).replace(".", ",")) ? ERWARTET[monat] : null,
     Gesamt: wert(csvLohnGesamt(res, SD, null, { abgerechnet: {} }), "Brutto"),
     Statistik: geld.lohnBy[e.id],
     "Planung (Satz × 8 h)": geldLinie(plan * 8),

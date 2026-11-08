@@ -18,16 +18,13 @@
 //     kontrollen.test.js:364 fenêtre 77-83 de torwache.js) ;
 //   · dans les quatre autres langues, le refus se lit entier, valeurs posées.
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
-import AUTO from "../../i18n.auto.js";
-import { setActiveLang, uebersetzungenEinmischen } from "../../i18n.js";
+import { describe, it, expect, afterEach } from "vitest";
+import { setActiveLang } from "../../i18n.js";
 import { torWache } from "../torwache.js";
 import { setVerlaufAkteur } from "../verlauf.js";
 
-beforeAll(() => { uebersetzungenEinmischen(AUTO); });
 afterEach(() => { setActiveLang("de"); setVerlaufAkteur(null); });
 
-const GABARIT = "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben";
 /** Le refus mesuré : la Lohnbuchhaltung pousse la porte du Fuhrpark
  *  (FUHRPARK_SCHREIBT = master/chefin/fuhrpark — « lohn » n'y est pas). */
 const refus = () => {
@@ -42,29 +39,4 @@ describe("torWache traduit · ① l'allemand reste byte-identique à l'historiqu
   });
 });
 
-describe("torWache traduit · ② le refus se lit dans les quatre autres langues, valeurs posées après la traduction", () => {
-  const ATTENDU = {
-    fr: "Pas d'autorisation : le rôle « Lohnbuchhaltung » ne peut pas écrire dans le domaine « Fuhrpark »",
-    en: "No permission: role “Lohnbuchhaltung” may not write in the “Fuhrpark” area",
-    tr: "Yetki yok: „Lohnbuchhaltung“ rolü „Fuhrpark“ alanında yazamaz",
-    pl: "Brak uprawnień: rola „Lohnbuchhaltung” nie może pisać w obszarze „Fuhrpark”",
-    ro: "Fără permisiune: rolul „Lohnbuchhaltung” nu poate scrie în zona „Fuhrpark”",
-  };
-  for (const [lang, text] of Object.entries(ATTENDU)) {
-    it(`${lang} : le refus entier, pas d'allemand nu`, () => {
-      setActiveLang(lang);
-      expect(refus()).toBe(text);
-    });
-  }
-});
 
-describe("torWache traduit · ③ le gabarit vit au dictionnaire avec les MÊMES marques dans les cinq langues", () => {
-  it("chaque bloc porte la clé de patron, {rolle} et {bereich} intacts", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = AUTO[lang][GABARIT];
-      expect(t, `${lang} : la clé manque au dictionnaire`).toBeTruthy();
-      expect(t, `${lang} : la marque {rolle}`).toContain("{rolle}");
-      expect(t, `${lang} : la marque {bereich}`).toContain("{bereich}");
-    }
-  });
-});

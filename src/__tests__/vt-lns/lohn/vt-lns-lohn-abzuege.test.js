@@ -1,3 +1,5 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  VT-LNS · LOHN ② — LES ABZÜGE (cahier §9)
 //
@@ -219,14 +221,14 @@ describe("③ Abzüge · le fichier comptable porte UNE ligne 2000 par homme (d�
   });
 
   it("le CSV du mois se referme sur les mêmes trois nombres", () => {
-    const lignes = csvMonat(MONAT["2026-09"], Q.sd).split("\n");
+    const lignes = csvMonat(MONAT["2026-09"], Q.sd).split(/\r?\n/);
     for (const m of DATENSATZ.mitarbeiter) {
       const c = lignes.find((l) => l.includes(m.name)).split(";");
       const o = ORAKEL_LOHN.abzuege[m.id.toUpperCase()];
-      expect(+c[7], `${m.name} Brutto`).toBe(o.brutto);
-      expect(+c[8], `${m.name} Abzüge`).toBe(o.abzuege);
-      expect(+c[9], `${m.name} Auszahlung`).toBe(o.auszahlung);
-      expect(E2(+c[7] - +c[8] + +c[10])).toBe(+c[9]);
+      expect(+c[7].replace(",", "."), `${m.name} Brutto`).toBe(o.brutto);
+      expect(+c[8].replace(",", "."), `${m.name} Abzüge`).toBe(o.abzuege);
+      expect(+c[9].replace(",", "."), `${m.name} Auszahlung`).toBe(o.auszahlung);
+      expect(E2(+c[7].replace(",", ".") - +c[8].replace(",", ".") + +c[10].replace(",", "."))).toBe(+c[9].replace(",", "."));
     }
   });
 });

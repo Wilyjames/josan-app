@@ -1,0 +1,57 @@
+{
+  "quand": "2026-10-25T08:39:03.977Z",
+  "S042_decision_complement": {
+    "ligne_trouvee": true,
+    "verrou_avant": true,
+    "previsu_ouverte_apres_clic": true,
+    "previsu_fermee": true,
+    "verrou_apres_ouverture_et_fermeture": false,
+    "toast": "Antrag genehmigt",
+    "statut_apres_reload": "🤒\nAlice Muster · Krankmeldung (AU)\nKrank 2026-12-01 – 2026-12-02 · T15 SIM5 25.10 — S042, AU jointe, cas complet (décision + AU-gate testés)\n25.10.2026 · 2026-12-01 → 2026-12-02\n📎 AU-Bescheinigung herunterladen (au-exercice.pdf)\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+  },
+  "S044_chefin_krank": {
+    "section_presente": true,
+    "bouton_ouvrir_present": true,
+    "choix_nom": {
+      "ok": true
+    },
+    "choix_art": {
+      "ok": true
+    },
+    "bouton_erfassen_present": true,
+    "bouton_erfassen_disabled": false,
+    "toast": "Erfasst — gilt sofort und fließt in die Planung ein",
+    "ligne_trouvee": true,
+    "statut_immediat": "🤒\nDaria Muster · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Geschäftsführung · T15 SIM5 S044.P03 — Chefin (GF), krank\n25.10.2026 · 2026-12-14 → 2026-12-14\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+  },
+  "S044_chefin_urlaub": {
+    "section_presente": true,
+    "bouton_ouvrir_present": true,
+    "choix_nom": {
+      "ok": true
+    },
+    "choix_art": {
+      "ok": true
+    },
+    "bouton_erfassen_present": true,
+    "bouton_erfassen_disabled": false,
+    "toast": "Erfasst — gilt sofort und fließt in die Planung ein",
+    "ligne_trouvee": true,
+    "statut_immediat": "🏖\nDaria Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Geschäftsführung · T15 SIM5 S044.P03 — Chefin (GF), urlaub\n25.10.2026 · 2026-12-15 → 2026-12-15\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+  },
+  "S044_teamleiter_krank_diag": {
+    "section_presente": true,
+    "bouton_ouvrir_present": true,
+    "choix_nom": {
+      "ok": true
+    },
+    "choix_art": {
+      "ok": true
+    },
+    "bouton_erfassen_present": true,
+    "bouton_erfassen_disabled": false,
+    "toast": null,
+    "ligne_trouvee": false,
+    "statut_immediat": null
+  }
+}

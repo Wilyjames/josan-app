@@ -1,0 +1,97 @@
+// ============================================================
+//  30.10.2026 · QCM B5 (Inhaber) — « Absence non payée ; maladie de plus de
+//  6 semaines : a) Réduction au prorata pour l'absence non payée ; alerte à la
+//  Paie dès la 7e semaine, sans réduction automatique ».
+//
+//  DEUX FAITS, DEUX LECTEURS PURS (aucune écriture, aucune horloge devinée :
+//  `heute` est fourni) :
+//
+//   ① `krankAbSiebterWoche` — une maladie CONTINUE (Krankmeldungen en vigueur
+//     qui se touchent ; un week-end entre deux ne coupe pas la chaîne) qui
+//     atteint sa 7e semaine (> 42 jours calendaires, § 3 EFZG) dans le mois
+//     regardé. La Paie reçoit l'ALERTE ; rien n'est réduit : les journées
+//     Krank se paient comme aujourd'hui, la décision reste humaine.
+//
+//   ② `urlaubKuerzungUnbezahlt` — la part du droit annuel qui tombe au
+//     prorata des jours ouvrés (lun–ven) d'absence NON PAYÉE de l'année
+//     (« Unbezahlt frei », `urlaubUnbezahlt`). Arrondi au centième de jour :
+//     le chiffre se lit, l'arrondi au demi-jour reste au Lohnmanager.
+//     Le droit lui-même (`verwaltung/logic.js#urlaubRest`) n'est pas touché
+//     ici : deux zweige en cours le réécrivent (Jahreswechsel U1–U3, Panel
+//     B4 1/12). Le Lohn-Monat MONTRE la réduction par personne ; l'inscription
+//     au compte suit après leur fusion (voir le RENDU LOS-B1).
+// ============================================================
+import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js";
+
+const TAG_MS = 86400000;
+const tagMs = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").slice(0, 10)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+const isoVon = (ms) => new Date(ms).toISOString().slice(0, 10);
+const R2 = (x) => Math.round(x * 100) / 100;
+
+/** Le week-end seul entre deux arrêts ne coupe pas la maladie : le lendemain
+ *  de `bis` est-il, en sautant samedi et dimanche, au plus `von` ? */
+function schliesstAn(bisMs, vonMs) {
+  let n = bisMs + TAG_MS;
+  while ([0, 6].includes(new Date(n).getUTCDay()) && n < vonMs) n += TAG_MS;
+  return vonMs <= n;
+}
+
+/** Les chaînes de maladie d'UNE personne : [{ von, bis, tage }] (calendaires). */
+export function krankKetten(antraege = [], name) {
+  const st = (antraege || [])
+    .filter((a) => a && a.typ === "krank" && abwesenheitInKraft(a) && gleicherName(a.name, name))
+    .map((a) => ({ v: tagMs(a.von), b: tagMs(a.bis || a.von) }))
+    .filter((x) => Number.isFinite(x.v) && Number.isFinite(x.b) && x.b >= x.v)
+    .sort((x, y) => x.v - y.v);
+  const out = [];
+  for (const x of st) {
+    const l = out[out.length - 1];
+    if (l && (x.v <= l.b || schliesstAn(l.b, x.v))) l.b = Math.max(l.b, x.b);
+    else out.push({ v: x.v, b: x.b });
+  }
+  return out.map((k) => ({ von: isoVon(k.v), bis: isoVon(k.b), tage: Math.round((k.b - k.v) / TAG_MS) + 1 }));
+}
+
+/** ① L'alerte de la Paie : qui entre (ou est) dans sa 7e semaine de maladie
+ *  pendant `monat` (« AAAA-MM »), au plus tard `heute`. */
+export function krankAbSiebterWoche({ antraege = [], monat, heute } = {}) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat || ""));
+  const hMs = tagMs(heute);
+  if (!m || !Number.isFinite(hMs)) return [];
+  const anfang = Date.UTC(+m[1], +m[2] - 1, 1), ende = Math.min(Date.UTC(+m[1], +m[2], 0), hMs);
+  const namen = new Map();
+  for (const a of antraege || []) if (a && a.typ === "krank" && a.name) namen.set(namensSchluessel(a.name), a.name);
+  const out = [];
+  for (const name of namen.values()) {
+    for (const k of krankKetten(antraege, name)) {
+      const ab = tagMs(k.von) + 42 * TAG_MS;              // premier jour de la 7e semaine
+      if (ab > tagMs(k.bis) || ab > ende || tagMs(k.bis) < anfang) continue;
+      out.push({ name, seit: k.von, bis: k.bis, siebteWocheAb: isoVon(ab), tage: k.tage });
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+const werktage = (vMs, bMs) => { let n = 0; for (let d = vMs; d <= bMs; d += TAG_MS) if (![0, 6].includes(new Date(d).getUTCDay())) n++; return n; };
+
+/** ② La part du droit annuel qui tombe pour l'absence non payée de `jahr`.
+ *  `{ tage, werktageJahr, kuerzung, anspruch, anspruchNachher }` ; `kuerzung` = 0 sans
+ *  absence non payée ou sans droit connu. */
+export function urlaubKuerzungUnbezahlt({ antraege = [], name, jahr, anspruch } = {}) {
+  const j = +jahr;
+  if (!Number.isInteger(j)) return { tage: 0, werktageJahr: 0, kuerzung: 0, anspruch: anspruch ?? null, anspruchNachher: anspruch ?? null };
+  const jv = Date.UTC(j, 0, 1), jb = Date.UTC(j, 11, 31);
+  const wj = werktage(jv, jb);
+  const gesehen = new Set();
+  for (const a of antraege || []) {
+    if (!a || !abwesenheitInKraft(a) || !urlaubUnbezahlt(a) || !gleicherName(a.name, name)) continue;
+    const v = Math.max(tagMs(a.von), jv), b = Math.min(tagMs(a.bis || a.von), jb);
+    if (!Number.isFinite(v) || !Number.isFinite(b)) continue;
+    for (let d = v; d <= b; d += TAG_MS) if (![0, 6].includes(new Date(d).getUTCDay())) gesehen.add(d);
+  }
+  const tage = gesehen.size;
+  const A = Number.isFinite(+anspruch) && anspruch !== null && anspruch !== "" ? +anspruch : null;
+  const kuerzung = A == null || !tage ? 0 : R2(A * tage / wj);
+  return { tage, werktageJahr: wj, kuerzung, anspruch: A, anspruchNachher: A == null ? null : R2(A - kuerzung) };
+}

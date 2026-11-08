@@ -33,44 +33,45 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 
 const konto = { uebertrag: 5, anspruch: 24, genommen: 0, jahr: 2026 };
 
-describe("n°132 · une seule date, et c'est le 30.03", () => {
-  it("① le 29.03 le report compte encore", () => {
-    expect(uebertragGueltig(konto, new Date("2026-03-29T12:00:00"))).toBe(true);
-    expect(urlaubRest(konto, new Date("2026-03-29T12:00:00"))).toBe(29);
+// 27.10.2026 · R3.2 F3 — DÉCISION DU PROPRIÉTAIRE (QCM, via le coordinateur) : le
+// report vaut JUSQU'AU 31.03 inclus et tombe le 01.04 (avant : le 30.03 à 00:00).
+// Le n°132 reste la même règle — UNE date, la même à l'écran et dans la logique —
+// seule la date a changé.
+describe("n°132 · une seule date, et c'est le 31.03 (bascule le 01.04)", () => {
+  it("① le 31.03 le report compte encore", () => {
+    expect(uebertragGueltig(konto, new Date("2026-03-31T12:00:00"))).toBe(true);
+    expect(urlaubRest(konto, new Date("2026-03-31T12:00:00"))).toBe(29);
   });
 
-  it("② le 30.03 AU MATIN il est échu — la bascule est là, pas le 31", () => {
-    expect(uebertragGueltig(konto, new Date("2026-03-30T00:00:00"))).toBe(false);
-    expect(urlaubRest(konto, new Date("2026-03-30T09:00:00")),
+  it("② le 01.04 AU MATIN il est échu — la bascule est là", () => {
+    expect(uebertragGueltig(konto, new Date("2026-04-01T00:00:00"))).toBe(false);
+    expect(urlaubRest(konto, new Date("2026-04-01T09:00:00")),
       "24 jours de droit courant, sans le report").toBe(24);
   });
 
-  it("③ le 31.03 aussi, évidemment — mais ce n'est PAS la date de bascule", () => {
-    expect(uebertragGueltig(konto, new Date("2026-03-31T12:00:00"))).toBe(false);
+  it("③ le 30.03 n'est plus une date de bascule", () => {
+    expect(uebertragGueltig(konto, new Date("2026-03-30T12:00:00"))).toBe(true);
   });
 
-  it("④ l'écran du Mitarbeiter n'annonce plus 31.03", () => {
+  it("④ l'écran du Mitarbeiter annonce le dernier jour : 31.03", () => {
     const ligne = (APP.match(/\{tt\("Übertrag aus"\)\}[^\n]*/) || [""])[0];
-    expect(ligne, "la ligne du report").toContain("30.03");
-    expect(ligne).not.toContain("31.03");
+    expect(ligne, "la ligne du report").toContain("31.03");
+    expect(ligne).not.toContain("30.03");
   });
 
   it("⑤ …et il dit la même chose que la note en dessous", () => {
-    expect(APP).toMatch(/Resturlaub aus dem Vorjahr verfällt am 30\.03\./);
-    // Les deux textes sont à quatre lignes l'un de l'autre : c'est ce
-    // voisinage qui rendait la contradiction indéfendable.
+    expect(APP).toMatch(/Resturlaub aus dem Vorjahr gilt bis 31\.03\./);
     const i = APP.indexOf('{tt("Übertrag aus")}');
-    const j = APP.indexOf("Resturlaub aus dem Vorjahr verfällt am 30.03.");
+    const j = APP.indexOf("Resturlaub aus dem Vorjahr gilt bis 31.03.");
     expect(j - i, "les deux mentions sont bien sur le même écran").toBeLessThan(1200);
   });
 
-  it("⑥ aucune date 31.03 ne subsiste ailleurs qu'en récit de la correction", () => {
-    // On tolère les mentions qui RACONTENT le défaut (elles portent 30.03
-    // dans la même phrase) ; on refuse une date 31.03 servie comme règle.
+  it("⑥ aucune date 30.03 n'est plus servie comme règle à l'écran", () => {
+    // Les commentaires qui RACONTENT l'histoire (n°132, 04.08) restent ; un
+    // texte d'écran (tt) ne porte plus 30.03.
     for (const l of APP.split("\n")) {
-      if (!l.includes("31.03")) continue;
-      expect(l, `ligne suspecte : ${l.trim().slice(0, 90)}`)
-        .toMatch(/30\.03|disait|tombait|annonçait|Cahier|SON écran/);
+      if (!l.includes("30.03") || l.trim().startsWith("//")) continue;
+      expect(l, `ligne suspecte : ${l.trim().slice(0, 90)}`).not.toMatch(/tt\("[^"]*30\.03/);
     }
   });
 });

@@ -29,14 +29,15 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
-import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
+import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
+import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
-const tag = (iso) => (iso ? String(iso).slice(0, 10) : null);
+const tag = (iso) => (iso ? (/^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? String(iso) : (berlinTag(iso) || String(iso).slice(0, 10))) : null);   // 27.10.2026 : le jour de BERLIN d'un instant (00:30 le 01.10 n'est pas septembre) ; une date sans heure reste la sienne
 
 // ------------------------------------------------------------
 //  MATÉRIEL — la consommation réelle d'un chantier
@@ -66,6 +67,9 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   const inventar = material.inventar || [];
   const bewegungen = material.bewegungen || [];
   const preisVon = new Map(inventar.map((a) => [a.id, zahl(a.preis)]));
+  // 06.11.2026 (AUDIT-KOSTEN K05) : le prix FIGÉ sur le mouvement au changement de prix
+  // (material/repository.js `preisEinfrieren`) fait foi ; sinon le prix actuel de l'article.
+  const preisDer = (x) => { const f = zahl(x && x.preis); return f > 0 ? f : (preisVon.get(x && x.artikelId) || 0); };
   const nameVon = new Map(inventar.map((a) => [a.id, a.name || "Artikel"]));
   const zurueck = rueckgabenJeSchluessel(bewegungen);
   const out = [];
@@ -90,7 +94,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
 
   for (const b of nachZeit) {
     if (!b || b.typ !== "ausgabe") continue;
-    const preis = preisVon.get(b.artikelId) || 0;
+    const preis = preisDer(b);
     if (nurMitPreis && !(preis > 0)) continue;
     const k = `${b.artikelId}|${clean(b.baustelle).toLowerCase()}`;
     const offen = zurueck.get(k) || 0;
@@ -115,7 +119,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   for (const b of bewegungen) {
     if (!b || b.typ !== "rueckgabe") continue;
     if (clean(b.zustand).toLowerCase() !== "defekt") continue;
-    const preis = preisVon.get(b.artikelId) || 0;
+    const preis = preisDer(b);
     if (nurMitPreis && !(preis > 0)) continue;
     const menge = zahl(b.menge);
     if (!(menge > 0)) continue;
@@ -131,23 +135,23 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
     });
   }
 
-  // Les Rückgaben REFUSÉES : la pièce n'est pas revenue en état.
+  // 27.10.2026 · AUDIT MATERIAL ① — UNE PIÈCE NON RENDUE NE COÛTE QU'UNE FOIS.
+  // La sortie non rendue est déjà un coût, juste au-dessus ; le refus d'une
+  // Rückgabe la recomptait (mesuré : 1 ATWS à 3 200 € → 6 400 €, et 3 200 €
+  // restaient après son retour intact). Là où la SORTIE est connue, elle fait
+  // seule foi ; le refus ne compte que pour une pièce dont aucune sortie n'est
+  // enregistrée (reprise, import) — sinon cet euro-là disparaîtrait.
+  const mitAusgabe = new Set(bewegungen.filter((b) => b && b.typ === "ausgabe").map((b) => `${b.artikelId}|${clean(b.baustelle).toLowerCase()}`));
   for (const r of material.rueckgaben || []) {
-    if (!r || r.status !== "abgelehnt") continue;
-    const preis = preisVon.get(r.artikelId) || 0;
+    if (!r || r.status !== "abgelehnt" || mitAusgabe.has(`${r.artikelId}|${clean(r.baustelle).toLowerCase()}`)) continue;
+    const preis = preisDer(r);
     if (nurMitPreis && !(preis > 0)) continue;
     const menge = zahl(r.menge);
     if (!(menge > 0)) continue;
-    out.push({
-      id: "material:verlust:" + r.id,
-      kategorie: "material",
-      bezeichnung: `${nameVon.get(r.artikelId) || "Material"} ×${menge} — Rückgabe abgelehnt`,
-      betrag: r2(menge * preis),
-      datum: tag(r.entschiedenAm || r.createdAt),
-      baustelle: clean(r.baustelle) || null,
-      quelle: "material_verlust", quelleId: r.id,
-      erstelltRolle: "material", eigen: false, abgeleitet: true,
-    });
+    out.push({ id: "material:verlust:" + r.id, kategorie: "material",
+      bezeichnung: `${nameVon.get(r.artikelId) || "Material"} ×${menge} — Rückgabe abgelehnt`, betrag: r2(menge * preis),
+      datum: tag(r.entschiedenAm || r.createdAt), baustelle: clean(r.baustelle) || null,
+      quelle: "material_verlust", quelleId: r.id, erstelltRolle: "material", eigen: false, abgeleitet: true });
   }
   return out;
 }
@@ -282,6 +286,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
   // Un Tankbeleg attribué à un Kasten désigne le chantier de façon définitive :
   // c'est le lien le plus fort dont on dispose.
   const baustelleVonAnfrage = new Map();
+  const zieleVonAnfrage = new Map();   // ST-01 : anfrageId → les Baustellen (≥ 2) d'un Beleg multi-cible
   for (const [belegId, z] of Object.entries(tankbelegZuordnung || {})) {
     // Wortlaut (34) : une attribution PROPOSÉE par la machine ne rattache
     // aucun euro à un chantier tant qu'un humain ne l'a pas libérée.
@@ -292,6 +297,8 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
     if (!tx || !tx.anfrageId) continue;
     const name = clean(ziele[0].baustelle);
     if (name) baustelleVonAnfrage.set(tx.anfrageId, name);
+    const namen = zielNamen(ziele);
+    if (namen.length > 1) zieleVonAnfrage.set(tx.anfrageId, namen);
   }
 
   for (const a of anfragen) {
@@ -316,11 +323,14 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       vorschuss,
       belegBetrag: kontrolliert,
       belegDifferenz: differenz,
-      datum: tag(a.createdAt),
+      datum: tag(anfrageZeitpunkt(a)),   // R3.4 K2 : le jour de la SCHICHT (sinon du dépôt), jamais celui de l'envoi
       // Sans chantier identifié, la dépense est pauschale (Wortlaut §64).
       baustelle,
+      // R3.4 S3 : le chantier est décidé À LA SOURCE (Zuordnung du Tankbeleg libérée, sinon la Schicht de la
+      // demande) — la Kosten-Zuordnung le dit « automatisch zugeordnet » au lieu d'un « Vorschlag offen ».
+      zuordnung: baustelle ? "automatisch" : null,
       anr: clean(a.anr) || null,
-      quelle: "kraftstoff_anfrage", quelleId: a.id,
+      quelle: "kraftstoff_anfrage", quelleId: a.id, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : Flottenkraftstoff sans chantier → réparti par jours du véhicule (fuhrpark/kostenAnteil.js)
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
     // DÉCISION 33 — LA CORRECTION EST UNE POSITION À ELLE, DATÉE DU CONTRÔLE.
@@ -337,14 +347,18 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       belegDifferenz: differenz,
       // LE JOUR DU CONTRÔLE, jamais celui de l'Anfrage : c'est toute la
       // décision 33.
-      datum: pruefTag(a.id) || tag(a.createdAt),
+      datum: pruefTag(a.id) || tag(anfrageZeitpunkt(a)),
       baustelle,
+      zuordnung: baustelle ? "automatisch" : null,   // R3.4 S3
       anr: clean(a.anr) || null,
-      quelle: "kraftstoff_belegdifferenz", quelleId: a.id,
+      quelle: "kraftstoff_belegdifferenz", quelleId: a.id, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }
-  return out;
+  // ST-01 (LAUF 4) : la Rückzahlung se calcule sur l'Anfrage ENTIÈRE (plafond, net), puis chaque
+  // position d'une Anfrage multi-cible se partage entre ses Baustellen.
+  const teilen = (p) => (p && zieleVonAnfrage.has(p.quelleId) ? aufZieleTeilen(p, zieleVonAnfrage.get(p.quelleId)) : [p]);
+  return [...[...out, ...rueckzahlungsPositionen(fuelreq, out)].flatMap(teilen), ...postfachPositionen(fuelreq, tankbelegZuordnung)];   // 27.10.2026 : l'avance remboursée quitte le chantier (décision 34, le net) ; les Postfach-Belege libérés comptent (Inhaber 27.10, 2)
 }
 
 /** Les chantiers pour lesquels on connaît le carburant RÉEL. Pour eux,
@@ -352,7 +366,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
  *  comptée deux fois, une fois vraie et une fois devinée. */
 export function baustellenMitEchtemKraftstoff(positionen = []) {
   return new Set(positionen
-    .filter((p) => p && p.quelle === "kraftstoff_anfrage" && clean(p.baustelle))
+    .filter((p) => p && (p.quelle === "kraftstoff_anfrage" || p.quelle === "kraftstoff_postfach") && clean(p.baustelle))
     .map((p) => clean(p.baustelle)));
 }
 
@@ -405,7 +419,10 @@ export function kostenAusEreignissen(fuhrpark = {}) {
       const kfz = f ? `${f.kennzeichen || ""}${f.name ? " · " + f.name : ""}`.trim() : "";
       return {
         id: "ereignis:" + e.id,
-        kategorie: "steuern",     // même famille que les autres coûts de parc
+        // 06.11.2026 · LAUF 4, F1-4 — même famille que la même dépense posée
+        // au ledger (`hooks.js#kostenAusFuhrpark`, art « reparatur ») : une
+        // panne réparée n'est pas un impôt. Le TÜV reste avec Steuer/Versicherung.
+        ...(e.typ === "tuev" ? { kategorie: "steuern" } : { kategorie: "frei", kategorieFrei: "Kfz-Reparatur" }),
         bezeichnung: `${EREIGNIS_LABEL[e.typ] || "Ereignis"}${kfz ? " " + kfz : ""}`
           + (clean(e.beschreibung) ? ` — ${clean(e.beschreibung)}` : ""),
         betrag: r2(zahl(e.kosten)),
@@ -414,6 +431,11 @@ export function kostenAusEreignissen(fuhrpark = {}) {
         fahrzeugId: e.fahrzeugId || null,
         quelle: "fuhrpark_ereignis", quelleId: e.id,
         erstelltRolle: "fuhrpark", eigen: false, abgeleitet: true,
+        // 06.11.2026 · LAUF 4, K13 (audit-kosten) — une panne dont le cycle
+        // n'est pas « erledigt » ne porte qu'une ESTIMATION : elle se dit
+        // provisoire, comme l'avance de carburant non contrôlée (l.315). Un
+        // Ereignis hors cycle (sans panneStatus) reste une dépense faite.
+        vorlaeufig: !!e.panneStatus && e.panneStatus !== "erledigt",
       };
     });
 }
@@ -442,6 +464,33 @@ function monateImBereich(von, bis, bisMonat) {
     m++; if (m > 12) { m = 1; j++; }
   }
   return out;
+}
+
+// R3.4 S2 : import séparé, loin de la ligne 34 que le lot Kraftstoff touche.
+import { naechteImMonat } from "../unterkunft/logic.js";
+
+// ------------------------------------------------------------
+//  28.10.2026 · R3.4 S2 — LE LOYER DE NOVEMBRE N'EXISTAIT PAS.
+//  Test d'écran (Staging) : maison 600 €/Monat, versement de novembre saisi,
+//  Andrei deux nuits sur ECRAN-TEST le 03.11 — et AUCUN euro d'Unterkunft
+//  dans la Rentabilität 2026. `bisMonat` valait le mois COURANT (2026-10) :
+//  un mois futur ne naissait jamais, même documenté. L'horizon s'étend
+//  désormais au dernier mois qu'une Zuordnung (von/bis) ou un versement
+//  touche — un mois futur entre seulement quand une donnée le nomme.
+// ------------------------------------------------------------
+export function unterkunftHorizont({ heute = new Date(), zuordnungen = [], zahlungen = [], unterkunft = null } = {}) {
+  const d = heute instanceof Date ? heute : new Date(heute);
+  let max = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const nimm = (x) => {
+    const m = clean(x).slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(m) && m > max) max = m;
+  };
+  for (const z of zuordnungen || []) if (z) { nimm(z.von); nimm(z.bis); }
+  // …et les Belegungen legacy, la forme qu'écrit « + einquartieren ».
+  for (const u of (unterkunft && unterkunft.unterkuenfte) || [])
+    for (const b of (u && u.belegungen) || []) if (b) { nimm(b.von); nimm(b.bis); }
+  for (const z of zahlungen || []) if (z && zahl(z.betragIst) > 0) nimm(z.monat);
+  return max;
 }
 
 export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
@@ -475,6 +524,20 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     const je = istJeHaus.get(z.unterkunftId);
     je.set(monat, r2((je.get(monat) || 0) + ist));
   }
+  // AUDIT-KOSTEN F2-1 (Wortlaut 45) — la porte legacy `zahlungErfassen` écrit
+  // `u.zahlungen[].betrag` (Pension sans contrat ni échéance) : même argent sorti,
+  // même règle — il ne parle que là où le Soll se tait. Le mois que la clé sœur
+  // tient déjà lui échappe (doublon, cf. unterkunft/logic.js offeneZahlungen).
+  const neuGehalten = new Set((unterkunftZahlungen || []).filter((z) => z && z.unterkunftId && z.monat)
+    .map((z) => z.unterkunftId + "|" + String(z.monat).slice(0, 7)));
+  for (const u of haeuser) for (const z of u.zahlungen || []) {
+    const monat = z && String(z.monat || "").slice(0, 7);
+    if (!monat || !/^\d{4}-\d{2}$/.test(monat) || monat > bisMonat || !(zahl(z.betrag) > 0)) continue;
+    if (neuGehalten.has(u.id + "|" + monat)) continue;
+    if (!istJeHaus.has(u.id)) istJeHaus.set(u.id, new Map());
+    const je = istJeHaus.get(u.id);
+    je.set(monat, r2((je.get(monat) || 0) + zahl(z.betrag)));
+  }
 
   /** Les positions d'UN mois pour UN logement, à partir d'un montant donné.
    *  `art` dit d'où vient le montant : "soll" (le loyer dû, l'autorité) ou
@@ -486,7 +549,11 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     // Konzept 07.08 §14 : des Zuordnungen actives ce mois-ci ? Le coût
     // s'éclate PAR BAUSTELLE (part stable par zuordnungId), et le
     // Leerstand reste une position VISIBLE, jamais répartie en douce.
-    const teilung = aufteilungJeBaustelle({ unterkunft: u,
+    // R3.4 S2 (28.10.2026) : la part de chaque Baustelle suit ses NUITS-
+    // PLACES du mois (têtes × nuits), plus le seul nombre de têtes — deux
+    // nuits sur ECRAN-TEST ne pèsent pas autant qu'un mois plein ailleurs.
+    // La part utilisée (nuits-places ÷ capacité × nuits du mois) ne change pas.
+    const teilung = aufteilungJeBaustelle({ unterkunft: u, methode: "naechte",
       zuordnungen: unterkunftZuordnungen, monat, vertraege, kosten: betrag });
     if (teilung.teile.length) {
       for (const t of teilung.teile) {
@@ -496,8 +563,8 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
           kategorie: "unterkunft",
           bezeichnung: `Unterkunft ${name} · ${monat} (${clean(t.baustelle)})${zusatz}`,
           betrag: t.betrag,
-          datum: monat + "-01",
-          baustelle: clean(t.baustelle) || null,
+          datum: monat + "-01", monatsposten: true,
+          baustelle: clean(t.baustelle) || null, zuordnung: clean(t.baustelle) ? "automatisch" : null,   // R34 S3 : la Zuordnung nomme la Baustelle
           quelle: "unterkunft", quelleId: u.id,
           erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
         });
@@ -508,7 +575,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
           kategorie: "unterkunft",
           bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
           betrag: teilung.leerstand.betrag,
-          datum: monat + "-01",
+          datum: monat + "-01", monatsposten: true,
           // Konzept Statistik §B.4 : le Leerstand se CLASSE (Gemeinkosten),
           // il ne se répartit pas en douce sur les chantiers — et depuis la
           // revue 07.08, « nicht umgelegt » reste un chiffre VISIBLE du
@@ -519,15 +586,81 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         });
       return;
     }
-    // Sans Zuordnung : le regard historique — une position par mois,
+    // ------------------------------------------------------------
+    //  28.10.2026 · R3.4 S2 — LES NUITS D'ANDREI ÉTAIENT DES BELEGUNGEN.
+    //  « + einquartieren » / « Haus zuordnen » n'écrivent qu'une Belegung
+    //  legacy {maId, name, von, bis} sur la maison, SANS Baustelle (lot
+    //  Écran-Fixes, 28.10). Le mois partait donc ENTIER sur le chantier de la
+    //  fiche (ou en pauschal). Désormais, un mois qui porte des Belegungen se
+    //  partage comme le §13 le dit pour les Zuordnungen : chaque Belegung
+    //  prend ses NUITS-PLACES (nuits ÷ (places × nuits du mois)), le reste est
+    //  Leerstand, VISIBLE et non réparti. La Baustelle de chaque Belegung se
+    //  déduit des Schichten de la personne dans la période
+    //  (`unterkunftBelegungenAufloesen`, au calcul de la Rentabilität) ; à
+    //  défaut, celle de la fiche ; à défaut, le modèle décide.
+    //  Sans capacité connue, les Belegungen se partagent le loyer entier.
+    // ------------------------------------------------------------
+    const monatsBelegungen = ((u && u.belegungen) || [])
+      .map((b) => ({ b, n: b ? naechteImMonat(b.von, b.bis, monat) : 0 })).filter((x) => x.n > 0);
+    if (monatsBelegungen.length) {
+      const kap = zahl(u.plaetze);
+      const nMonat = naechteImMonat(`${monat}-01`, null, monat) || 30;
+      const summeN = monatsBelegungen.reduce((a, x) => a + x.n, 0);
+      const nenner = kap > 0 ? Math.max(kap * nMonat, summeN) : summeN;
+      const gesamtCt = Math.round(zahl(betrag) * 100);
+      let kumN = 0, verteiltCt = 0;
+      const tageMonat = String(nMonat).padStart(2, "0");
+      for (const { b, n } of monatsBelegungen) {
+        const vorher = Math.round(gesamtCt * kumN / nenner);
+        kumN += n;
+        const teilCt = Math.round(gesamtCt * kumN / nenner) - vorher;
+        verteiltCt += teilCt;
+        if (!(teilCt > 0)) continue;
+        const von = clean(b.von).slice(0, 10), bis = clean(b.bis).slice(0, 10);
+        out.push({
+          id: `${vorsatz}belegung:${clean(b.id) || clean(b.maId) || clean(b.name)}:${monat}`,
+          kategorie: "unterkunft",
+          bezeichnung: `Unterkunft ${name} · ${monat} · ${n} ${n === 1 ? "Nacht" : "Nächte"}${zusatz}`,
+          betrag: teilCt / 100,
+          datum: monat + "-01", monatsposten: true,
+          baustelle: clean(u.baustelle) || null,
+          belegung: { maId: clean(b.maId) || null, name: clean(b.name) || null, naechte: n,
+            von: von && von > `${monat}-01` ? von : `${monat}-01`,
+            bis: bis && bis < `${monat}-${tageMonat}` ? bis : `${monat}-${tageMonat}` },
+          quelle: "unterkunft", quelleId: u.id,
+          erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+        });
+      }
+      const leerCt = gesamtCt - verteiltCt;
+      if (leerCt > 0)
+        out.push({
+          id: `${vorsatz}leerstand:${u.id}:${monat}`,
+          kategorie: "unterkunft",
+          bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+          betrag: leerCt / 100,
+          datum: monat + "-01", monatsposten: true,
+          baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
+          quelle: "unterkunft", quelleId: u.id,
+          erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+        });
+      return;
+    }
+    // Sans Zuordnung ni Belegung : le regard historique — une position par mois,
     // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
+    // 04.11.2026 · AUD-D17-009 — L'ÉCART EST DIT, LE MONTANT NE BOUGE PAS.
+    // L'Übersicht chiffre cette maison 100 % Leerstand (`aufteilungJeBaustelle`,
+    // `leerstand.anteil = 1`) ; ici le Wortlaut 45 (« Zuordnung au chantier de
+    // rattachement ») garde la main. `leerstandLautUebersicht` le nomme sur la
+    // position ; la règle unique (simulation vs Wortlaut 45) est une
+    // proposition à part (branche audit/vorschlag-g4a-leerstand).
     out.push({
       id: `${vorsatz}${u.id}:${monat}`,
       kategorie: "unterkunft",
       bezeichnung: `Unterkunft ${name} · ${monat}${zusatz}`,
       betrag: r2(betrag),
-      datum: monat + "-01",
+      datum: monat + "-01", monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       baustelle: clean(u.baustelle) || null,
+      leerstandLautUebersicht: teilung.leerstand.anteil === 1,
       quelle: "unterkunft", quelleId: u.id,
       erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
     });
@@ -593,6 +726,76 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
 }
 
 // ------------------------------------------------------------
+//  R3.4 S2 — LA BAUSTELLE D'UNE BELEGUNG, LUE DANS LES SCHICHTEN.
+//  Une position `belegung` (ci-dessus) se partage entre les Baustellen où la
+//  personne a travaillé pendant sa Belegung, au prorata de ses Schichten ;
+//  la position garde son Baustelle de repli quand aucune Schicht ne la nomme.
+//  La part trouvée est `zuordnung: "automatisch"` : la source l'a fixée.
+//  Pur : l'appelant passe les Einsätze (buildGeld().all).
+// ------------------------------------------------------------
+const einsatzTag = (d) => {
+  if (typeof d === "string") return d.slice(0, 10);
+  const x = d instanceof Date ? d : null;
+  return x && !isNaN(x) ? `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}` : "";
+};
+// PERF 03.11.2026 (audit : connexion Statistiker 12,1 s, 8 s de long tasks).
+// Chaque Belegung parcourait TOUS les Einsätze, et la Statistik le refait par
+// période (le Cockpit : 12 semaines). L'index range une fois par appel les
+// Einsätze qui comptent, par `maId` et par nom (minuscules), dans leur ordre ;
+// `wer` reste la même règle : le maId égal, ou — Einsatz sans maId, ou
+// Belegung sans maId — le nom égal. Banc : src/__tests__/perf-0311/statistik-cockpit.test.js
+function einsatzIndex(einsaetze) {
+  const maId = new Map(), name = new Map();
+  for (const e of einsaetze || []) {
+    if (!e || (e.wirk && e.wirk.zaehlt === false)) continue;
+    let tag;
+    const x = { maId: clean(e.maId), bs: clean(e.baustelle),
+      tag: () => (tag !== undefined ? tag : (tag = einsatzTag(e.date || (e.monday ? dayDate(e.monday, e.tag) : null)))) };
+    const n = clean(e.name).toLowerCase();
+    if (x.maId) { if (!maId.has(x.maId)) maId.set(x.maId, []); maId.get(x.maId).push(x); }
+    if (n) { if (!name.has(n)) name.set(n, []); name.get(n).push(x); }
+  }
+  return { maId, name };
+}
+export function unterkunftBelegungenAufloesen(positionen = [], einsaetze = []) {
+  const out = [];
+  let idx = null;
+  for (const kp of positionen || []) {
+    const b = kp && kp.belegung;
+    if (!b) { out.push(kp); continue; }
+    const name = clean(b.name).toLowerCase();
+    const je = new Map();
+    // PERF 03.11.2026 : la même règle qu'avant (« wer »), lue dans l'index par
+    // personne au lieu de tous les Einsätze à chaque Belegung — voir `einsatzIndex`.
+    if (!idx) idx = einsatzIndex(einsaetze);
+    const kandidaten = b.maId
+      ? [...(idx.maId.get(b.maId) || []), ...(name ? (idx.name.get(name) || []).filter((x) => !x.maId) : [])]
+      : (name ? idx.name.get(name) || [] : []);
+    for (const x of kandidaten) {
+      const t = x.tag();   // R34 S3 : aussi allEinsaetze (écran Zuordnung)
+      if (!t || t < b.von || t > b.bis) continue;
+      const bs = x.bs;
+      if (!bs || bs === "—") continue;
+      je.set(bs, (je.get(bs) || 0) + 1);
+    }
+    if (!je.size) { out.push(kp); continue; }
+    const ziele = [...je.keys()].sort();
+    const gesamt = ziele.reduce((a, k) => a + je.get(k), 0);
+    const gesamtCt = Math.round(zahl(kp.betrag) * 100);
+    let kum = 0;
+    for (const bs of ziele) {
+      const vorher = Math.round(gesamtCt * kum / gesamt);
+      kum += je.get(bs);
+      const teilCt = Math.round(gesamtCt * kum / gesamt) - vorher;
+      out.push({ ...kp, id: ziele.length > 1 ? `${kp.id}:${bs}` : kp.id, betrag: teilCt / 100,
+        baustelle: bs, zuordnung: "automatisch",
+        bezeichnung: `${kp.bezeichnung} (${bs})` });
+    }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
 //  TOUT, D'UN COUP
 // ------------------------------------------------------------
 /** Les positions dérivées de tous les domaines. `quellen` = les états bruts
@@ -621,4 +824,115 @@ export function herkunftsBilanz(positionen = []) {
     z[k].summe = r2(z[k].summe + zahl(p.betrag));
   }
   return Object.values(z).sort((a, b) => b.summe - a.summe);
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT KRAFTSTOFF ③ — L'AVANCE REMBOURSÉE QUITTE LE CHANTIER.
+//  Une Schicht entfallen, une Rückzahlung demandée puis SOLDÉE (rendue, prise
+//  sur la paie, ou portée au compte du Mitarbeiter comme fehlendes Geld) :
+//  l'argent n'est plus une dépense du chantier, c'est une créance réglée. La
+//  position reste, et une position NÉGATIVE la compense, datée du jour de
+//  Berlin où la Rückzahlung est soldée — jamais rétroactive (décision 33),
+//  au même chantier que l'avance (décision 34 : le chantier porte le net).
+//  Plafond : ce que l'Anfrage coûte encore — un remboursement ne fabrique
+//  jamais un gain. Une Rückzahlung rouverte (`offen`) ou stornée ne compte pas.
+// ============================================================
+function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
+  const jeAnfrage = new Map();
+  for (const p of positionen) {
+    if (!p || !p.quelleId) continue;
+    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung, fahrzeugId: p.fahrzeugId || null };   // EXT-01 : le véhicule de l'Anfrage
+    alt.betrag = r2(alt.betrag + zahl(p.betrag));
+    jeAnfrage.set(p.quelleId, alt);
+  }
+  const erstattet = new Map();
+  for (const r of fuelreq.rueckzahlungen || []) {
+    if (!r || r.status !== "erledigt" || !r.anfrageId || !jeAnfrage.has(r.anfrageId)) continue;
+    const alt = erstattet.get(r.anfrageId) || { betrag: 0, tag: null, ids: [] };
+    alt.betrag = r2(alt.betrag + zahl(r.betrag));
+    const t = tag(r.erledigtAm || r.createdAt);
+    if (t && (!alt.tag || t > alt.tag)) alt.tag = t;
+    alt.ids.push(r.id);
+    erstattet.set(r.anfrageId, alt);
+  }
+  const out = [];
+  for (const [anfrageId, e] of erstattet) {
+    const a = jeAnfrage.get(anfrageId);
+    const betrag = r2(Math.min(e.betrag, Math.max(0, a.betrag)));
+    if (!(betrag > 0)) continue;
+    out.push({
+      id: "kraftstoff:rueckzahlung:" + anfrageId,
+      kategorie: "kraftstoff",
+      bezeichnung: `Kraftstoff-Rückzahlung${a.bezeichnung ? " — " + String(a.bezeichnung).replace(/^Kraftstoff\s*/, "").replace(/ \(Vorschuss\)$/, "") : ""}`,
+      betrag: -betrag, vorlaeufig: false,
+      datum: e.tag, baustelle: a.baustelle || null, anr: a.anr || null,
+      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
+      erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
+    });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — ENTSCHEID DES INHABERS (2) : les Tankbelege du Baustellen-
+//  Postfach COMPTENT dans la Bilanz dès qu'ils sont libérés, comme ceux de
+//  l'app. Un tel Beleg n'a ni transaction ni Anfrage (`tankbelegDirektAnlegen`)
+//  — `belegPruefen` ne le connaît pas — : sa libération est son ATTRIBUTION au
+//  chantier, à la main ou proposée puis libérée (`zuordnungZieleFreigegeben`,
+//  Wortlaut 34). Le chantier est le premier visé, comme pour l'Anfrage plus
+//  haut ; le jour est celui du plein (`von`), à défaut celui du dépôt.
+// ------------------------------------------------------------
+function postfachPositionen(fuelreq = {}, tankbelegZuordnung = {}) {
+  const out = [];
+  for (const b of fuelreq.belege || []) {
+    if (!b || b.geloescht || !b.direkt || b.transaktionId || b.belegBetrag == null) continue;
+    const ziele = zuordnungZieleFreigegeben((tankbelegZuordnung || {})[b.id]);
+    const baustelle = ziele.length ? clean(ziele[0].baustelle) : "";
+    if (!baustelle || !(zahl(b.belegBetrag) > 0)) continue;
+    const namen = zielNamen(ziele);
+    out.push(...aufZieleTeilen({
+      id: "kraftstoff:postfach:" + b.id,
+      kategorie: "kraftstoff",
+      bezeichnung: `Kraftstoff Postfach-Tankbeleg — ${baustelle}`,
+      betrag: r2(b.belegBetrag),
+      vorlaeufig: false,
+      vorschuss: null, belegBetrag: r2(b.belegBetrag), belegDifferenz: null,
+      datum: tag(b.von) || tag(b.createdAt),
+      baustelle, anr: null,
+      quelle: "kraftstoff_postfach", quelleId: b.id,
+      erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
+    }, namen));
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  ST-01 (LAUF 4, audit Statistik) — UN TANKBELEG POUR PLUSIEURS CHANTIERS.
+//  La Zuordnung multi-cible (`ziele[]`, dépôt du Mitarbeiter ou
+//  tankbelegMehrfachZuordnen) mettait 100 % sur `ziele[0]` et 0 sur les autres,
+//  qui gardaient en plus leur estimation. Le montant se partage désormais à
+//  PARTS ÉGALES entre les Baustellen distinctes (la Zuordnung ne porte aucun
+//  poids ; hypothèse la plus sûre, notée au RENDU), au centime par les plus
+//  grands restes. La première part garde l'id d'origine (les décisions déjà
+//  posées la retrouvent) ; les suivantes portent `#ziel:<n>`. Chaque part
+//  nomme son chantier → baustellenMitEchtemKraftstoff les marque toutes.
+// ------------------------------------------------------------
+function zielNamen(ziele = []) {
+  const namen = [];
+  for (const z of ziele || []) { const n = clean(z && z.baustelle); if (n && !namen.includes(n)) namen.push(n); }
+  return namen;
+}
+function aufZieleTeilen(p, namen = []) {
+  if (!p || namen.length < 2) return p ? [p] : [];
+  const n = namen.length;
+  const teile = groessteResteCt(namen.map(() => (+p.betrag || 0) / n));
+  const alt = clean(p.baustelle);
+  return namen.map((name, i) => ({
+    ...p,
+    id: i === 0 ? p.id : `${p.id}#ziel:${i}`,
+    bezeichnung: `${alt ? String(p.bezeichnung || "").split(" — " + alt).join(" — " + name) : p.bezeichnung || ""} · Anteil ${i + 1}/${n}`,
+    betrag: teile[i] / 100,
+    baustelle: name, zuordnung: "automatisch",
+    anteilVonZielen: n,
+  }));
 }

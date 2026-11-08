@@ -1,0 +1,13 @@
+{
+  "familie": "tor-erloesSchichtRepository-entfernen",
+  "schirm": "defizit",
+  "braucht": ["keys", "grund"],
+  "toren": ["erloesSchichtRepository.entfernen"],
+  "schritte": [
+    { "warte": "erloes-schirm" },
+    { "waehle": "[data-anker=\"erloes-schicht-${eingabe.keys.0}\"] .jw-knopf", "wert": "" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même écran et même ligne que tor-erloesSchichtRepository-zuordnen (ErloesSchirm.jsx:82, :102 data-anker erloes-schicht-<s.key>, :107-112 JosanWahl). Choisir l'option « — keine — » (value \"\" , :108) appelle setzen(s, \"\") qui, sans nr, ouvre une frage « Rechnung von der Schicht entfernen » (gefahr, champ Begründung Pflicht, SANS mehrzeilig : input.frage-voll, :69-71) puis, seulement après sa confirmation, erloesSchichtRepository.entfernen({keys:[s.key], grund: a.text}) (:73). Pas ② = le changement ; ③ remplit le motif ($eingabe.grund) ; ④ confirme. Précondition (une Rechnung est posée sur la Schicht) non garantie par le geste : sans elle, la valeur « \"\" » n'est pas un changement et la frage ne s'ouvre pas, le pas ④ échoue franchement (rien n'est écrit). Semaine : voir la remarque de zuordnen."
+}

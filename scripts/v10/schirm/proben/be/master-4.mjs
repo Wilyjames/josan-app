@@ -255,7 +255,7 @@ import { stagingWache, photoAusStand, standSchreiben, standLesen, standSchritt, 
  *  libelle, qui se traduit et qui existe en double (« Bestätigungen »). */
 const SCHIRM = {
   lohnauto: { gruppe: "VERWALTUNG", eintrag: "Lohn (automatisch)", vue: "lohnauto" },
-  dokumente: { gruppe: "PERSONAL & KOSTEN", eintrag: "Dokumente & Scheine", vue: "dokumente" },
+  dokumente: { gruppe: "PERSONAL & KOSTEN", eintrag: "Dokumente & Befähigungen", vue: "dokumente" },
   verlauf: { gruppe: "PROTOKOLL", eintrag: "Verlauf (wer hat was getan)", vue: "verlauf" },
 };
 

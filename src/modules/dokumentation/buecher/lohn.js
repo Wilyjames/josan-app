@@ -15,7 +15,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, fmtH, clean, rund2, summe,
   korrekturenAus, monateDer, monatLabelDe, schwelle,
-} from "./_gemeinsam.js";
+} from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js";
 
 export const LOHN_DOMAENEN = ["lohn", "abschluss", "buero"];
 
@@ -140,7 +140,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
         ["Einsatztage", A.count != null ? A.count : (A.rows || []).length], ["Stunden (Einsätze)", fmtH(A.netMin || 0) + " h"],
         ["Ausfall bezahlt", A.ausfallMin ? fmtH(A.ausfallMin) + " h" : "—"], ["Kategorien (Urlaub, Krank, Feiertag, UP)", A.katStunden ? fmtH(A.katStunden) + " h" : "—"],
         ["Büro-Stunden (separate Abrechnung)", bueroStd ? bueroStd + " h" : "—"],
-        ...(mitBetraegen ? [["Grundlohn", euro(A.grund || 0)], ["Zuschläge", euro(A.zuschlagSum || 0)], ["Kategorien (Betrag)", euro(A.katBetrag || 0)], ["VMA", A.vmaTage ? `${A.vmaTage} Tage · ${euro(A.vma || 0)}` : "—"], ["Abzüge", euro(abzuege)], ["Brutto", euro(brutto)]] : []),
+        ...(mitBetraegen ? [["Grundlohn", euro(A.grund || 0)], ["Zuschläge", euro(A.zuschlagSum || 0)], ["Kategorien (Betrag)", euro(A.katBetrag || 0)], ["VMA", A.vmaTage ? `${anzahlText(A.vmaTage, "Tag", "Tage")} · ${euro(A.vma || 0)}` : "—"], ["Abzüge", euro(abzuege)], ["Brutto", euro(brutto)]] : []),
         ["Freigabe", monatsZeilen[monatsZeilen.length - 1].freigabe],
         ["Klärungsfälle", kl.length ? `${kl.length} (${kl.filter((k) => !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length} offen)` : "keine"],
       ];

@@ -629,6 +629,35 @@ export async function stammdatenSatzLesen({ heute = null } = {}) {
   };
 }
 
+/** 06.11.2026 · LOT notfall-sakra — LES COLONNES DU CHEMIN NOTFALL.
+ *  Seulement des colonnes que 20260718400000_p5 (§11) accorde à
+ *  `authenticated` : un Mitarbeiter qui appuie sur Notfall n'a pas le droit
+ *  de lire pin, geburtstag, personalnr… et la lecture entière
+ *  (`stammdatenSatzLesen`) lui répondait 403 (42501) — l'alerte partait sans
+ *  Sakra. Le banc `notfall-sakra-spalten-pglite` tient cette liste dans le grant. */
+export const NOTFALL_MA_SPALTEN = "id,source_key,name,tel,funktionen,aktiv,deleted_at";
+
+/** La lecture DÉDIÉE du chemin Notfall : ce dont `sakraOf`/`maByName` ont
+ *  besoin (nom, téléphone, fonctions), sous la forme d'un `sd` —
+ *  `id` = la clé de la fiche (`source_key`), comme les cellules du plan
+ *  (`maId`) et l'adresse `ma:<id>` de la Glocke. Les vivants seulement,
+ *  comme `sd.mitarbeiter`. Jette en cas d'erreur. */
+export async function notfallMitarbeiterLesen() {
+  const rows = await tabelleLesen("mitarbeiter", NOTFALL_MA_SPALTEN);
+  const mitarbeiter = [];
+  for (const r of rows) {
+    if (!r || !r.source_key || r.deleted_at || r.aktiv === false) continue;
+    mitarbeiter.push({
+      // Une clé reprise avec le préfixe « ma: » (même tolérance que
+      // `ma_von_source`) : sans ce retrait, l'adresse devenait « ma:ma:… »
+      // et la glocke n'atteignait personne.
+      id: String(r.source_key).replace(/^ma:/, ""), uuid: r.id || null, name: r.name || "", tel: r.tel || "",
+      funktionen: Array.isArray(r.funktionen) ? r.funktionen : [],
+    });
+  }
+  return { mitarbeiter };
+}
+
 /** LE MIROIR D'ECRITURE, ligne par ligne, derrière `dualSchreiben()` —
  *  l'appelant décide, ce module n'interroge aucun drapeau. Best-effort au
  *  sens strict : une ligne qui échoue est NOMMÉE dans le compte rendu, elle
@@ -741,12 +770,12 @@ export const satzGerundet = (v) => (typeof v === "number" && Number.isFinite(v) 
  *  elle ne refuse pas) : l'appelant ne doit pas y lire « aucun taux ». */
 export async function lohnZeilenLesen() {
   const saetze = new Map();
-  for (const r of await tabelleLesen("lohn_stundensaetze", "source_key,mitarbeiter_ref,art,funktion,satz,gueltig_ab"))
-    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER) === SEIT_IMMER)
+  for (const r of await alleZeilenLesen("lohn_stundensaetze", "source_key,mitarbeiter_ref,art,funktion,satz,gueltig_ab"))   // K3-STUNDENLOHN : toutes les pages (voir en fin de fichier)
+    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER).slice(0, 10) === SEIT_IMMER)
       saetze.set(r.source_key, { ref: r.mitarbeiter_ref, art: r.art, funktion: r.funktion || null, satz: Number(r.satz) });
   const zusaetze = new Map();
-  for (const r of await tabelleLesen("lohn_funktionszusaetze", "source_key,funktion,zusatz,gueltig_ab"))
-    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER) === SEIT_IMMER)
+  for (const r of await alleZeilenLesen("lohn_funktionszusaetze", "source_key,funktion,zusatz,gueltig_ab"))
+    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER).slice(0, 10) === SEIT_IMMER)
       zusaetze.set(r.source_key, { funktion: r.funktion, zusatz: Number(r.zusatz) });
   return { saetze, zusaetze };
 }
@@ -765,4 +794,47 @@ export async function lohnSchreiben(liste) {
     throw e;
   }
   return data || { ok: true, geschrieben: 0 };
+}
+
+/** R354 (a') · 28.10.2026 — die Zeilen dieser BÜRO-Fiches aus dem KV nachziehen
+ *  (`stammdaten_buero_zeilen_nachziehen`, 20261030310000 : lohn.write, der Inhalt
+ *  kommt vom Server aus app:stammdaten, Baustellen-Fiches → 42501). Jette en cas d'erreur. */
+export async function bueroZeilenNachziehen(refs) {
+  const liste = [...new Set((refs || []).map(String))];
+  if (!liste.length) return { ok: true, fichen: [] };
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("stammdaten_buero_zeilen_nachziehen", { p_refs: liste });
+  if (error) {
+    const e = new Error("stammdaten_buero_zeilen_nachziehen: " + error.message);
+    if (error.code === "42501") e.code = "kein_recht";
+    throw e;
+  }
+  return data || { ok: true, fichen: [] };
+}
+
+// ============================================================
+//  K3-STUNDENLOHN · 30.10.2026 (Meldung Nr. 12) — LES BARÈMES SE LISENT EN
+//  ENTIER. PostgREST coupe une sélection sans `range` à `max_rows` (1000 par
+//  défaut chez Supabase) ; la production porte 1549 taux (docs/EXT-DOMAENEN-EF.md:194).
+//  `lohnZeilenLesen` rendait donc une table tronquée, et chaque taux au-delà
+//  de la coupe partait avec `alt: null` — refusé (`satz_geaendert`) par une
+//  ligne qui existe. Une réponse plus courte qu'une page est la table entière :
+//  c'est EXACTEMENT la lecture d'avant (une requête). Une page pleine peut être
+//  coupée : on relit alors par pages, dans un ordre stable (`source_key`,
+//  unique), jusqu'à une page incomplète. Le jour est comparé sur ses dix
+//  premiers caractères : une date rendue avec son heure reste « depuis toujours ».
+// ============================================================
+const SEITE = 1000;
+async function alleZeilenLesen(tabelle, spalten) {
+  const erste = await tabelleLesen(tabelle, spalten);
+  if (erste.length < SEITE) return erste;
+  const supabase = await sb();
+  const aus = [];
+  for (let ab = 0; ; ab += SEITE) {
+    const { data, error } = await supabase.from(tabelle).select(spalten).order("source_key").range(ab, ab + SEITE - 1);
+    if (error) throw new Error(tabelle + ": " + error.message);
+    const seite = data || [];
+    aus.push(...seite);
+    if (seite.length < SEITE) return aus;
+  }
 }

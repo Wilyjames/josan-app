@@ -104,6 +104,11 @@ export const SCHRITT_REFUS = Object.freeze({
   kette_abgebrochen: "Diese Kette ist abgebrochen.",
 });
 
+/** Le refus de droit de la porte `abbrechen` : il s'agit d'interrompre la
+ *  CHAÎNE, pas de valider une étape — même code `falsche_rolle`, autre texte
+ *  (le même que l'écran, `steuerung.js`). */
+export const KETTE_ABBRECHEN_VERBOTEN = "Dieses Profil darf diese Kette nicht abbrechen.";
+
 export const schrittRefus = (code, extra) => ({
   refus: { code, text: SCHRITT_REFUS[code], ...(extra || null) },
 });

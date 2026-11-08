@@ -1,0 +1,58 @@
+SIM5 — TRAIN 2 — SUITE COMPLÈTE SOUS SERRURE RÉSEAU
+====================================================
+Écrit par : coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz), seul intégrateur du train.
+Branche : origin/sim5/train-2
+Tête de pose : cc61e6dc6  (== fb28b58a7 + 1 fichier de banc, 2 lignes)
+Serrure : setup-netzsperre.mjs dans vite.config.js setupFiles (lot A, c018d8e19, fusionnée dans fb28b58a7 par sim5/korrektur-r26)
+Commande : npx vitest run --shard=N/4 --maxWorkers=1, dans un worktree propre de la tête jouée.
+Conteneur : cloud, proxy non sélectif — d'où la serrure (règle 9015f749d).
+
+1. PASSE COMPLÈTE SUR fb28b58a7 (22.10, 20:30:03 → 21:34:28 UTC)
+   shard 1/4 : 687 fichiers passés | 1 sauté ; 8553 tests verts | 2 sautés ; EXIT=0 (20:47:29)
+   shard 2/4 : 687 fichiers ; 9105 verts | 2 sautés ; EXIT=0 (21:01:29)
+   shard 3/4 : 687 fichiers ; 9113 verts | 4 sautés ; EXIT=0 (21:19:19)
+   shard 4/4 : 686 fichiers | 1 en échec ; 9369 verts | 1 ROUGE | 2 sautés ; EXIT=1 (21:34:28)
+   Total : 36 140 verts, 1 rouge, 10 sautés.
+
+   LE ROUGE, confronté à BEFUNDE-M4.jsonl (docs/AUTOPILOT/VT2609/LAUF-4/, 6 entrées) : ABSENT.
+     src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js
+     « I2 · W7 — la liste des fonctions est atteignable, sans un droit de plus >
+       elle est montée DANS les Stammdaten — donc vue par les profils qui ont déjà la vue `stamm` »
+     Cause : la clause figeait les porteurs de `stamm` à [chefin, master, teamleiter, verwaltung],
+     avant le droit DONNÉ par Wilfrid (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les
+     stammdaten », roles.js e225035cc, porté par ce train). Prémisse périmée, pas un défaut.
+     Correctif cc61e6dc6 : deux lignes remplacées 1:1 (fichier à 332 lignes), liste attendue
+     = [chefin, einsatzleiter, master, teamleiter, verwaltung], source citée sur la ligne ;
+     la garde (toEqual exact : la liste des fonctions n'ouvre AUCUN droit) est conservée.
+
+2. REJEU SUR cc61e6dc6
+   diff fb28b58a7..cc61e6dc6 : 1 fichier (le banc ci-dessus), 2 lignes. Les fichiers des shards 1-3
+   sont identiques entre les deux têtes ; décision de la principale : le shard 4/4 rejoué suffit.
+   ciblé : le banc + netzsperre.test.js, 2 fichiers, 27/27 verts.
+   shard 4/4 sur cc61e6dc6 : 687 fichiers passés (687) ; 9370 tests verts | 2 sautés ; 0 rouge ; EXIT=0 (21:35:19 → 21:50:05 UTC)
+   Effet de bord de ce rejeu remis par git checkout : docs/AUTOPILOT/VT10F/WELT-DUMP.json
+   Gate Sweep relu après le rejeu : portes 673, gruen 4206, rot 0, ohne 3197.
+
+3. GATE SWEEP (src/diagnose/gate-sweep.json réécrit par la suite elle-même, erzeugtAm 2026-10-22T20:48:03.604Z)
+   summe : portes 673, gruen 4206, rot 0, ohne 3197 — identique au fichier commité.
+
+4. EFFETS DE BORD DE LA SUITE, remis à la tête par git checkout (la tête jouée reste la tête posée) :
+   docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json
+   docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+   docs/AUTOPILOT/VT10F/WELT-DUMP.json
+   src/diagnose/flex-zeilen.json
+   src/diagnose/gate-sweep.json
+   src/diagnose/seiten-abdeckung.json
+
+5. BANC LAUF 4 : compris dans la suite (src/__tests__/lauf4/), 0 rouge.
+
+6. MANIFESTE DES MIGRATIONS (depuis la pose 9fc703d83)
+   staging    : rien (20261022130000 déjà jouée par le terminal de Wilfrid, journal « STAGING PRÊT »)
+   production : supabase/migrations/20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql, seule.
+   Aucune function.
+
+7. BUILD (relevé par la principale) : cc61e6dc6 → index-6_SYAMZ3.js, 2 045 881 octets, md5 05689dad3178
+   — identique à fb28b58a7 (un fichier de banc n'entre pas dans le bundle).
+
+VERDICT : SUITE VERTE sur cc61e6dc6 — shards 1-3 (fb28b58a7, fichiers identiques) + shard 4 rejoué = 36 141 verts, 0 rouge,
+10 sautés ; Gate Sweep rot 0 ; arbre propre ; tête poussée sur origin/sim5/train-2.

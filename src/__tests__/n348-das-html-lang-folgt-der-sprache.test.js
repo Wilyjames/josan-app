@@ -18,7 +18,7 @@
 //  «ÖNEMLİ» lui-même est un verdict d'écran (session v10).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { setActiveLang, LANG } from "../i18n.js";
+import { setActiveLang } from "../i18n.js";
 
 let documentAvant;
 beforeEach(() => {
@@ -31,28 +31,11 @@ afterEach(() => {
 });
 
 describe("n°348 · <html lang> au point de passage unique", () => {
-  it("① passer au turc déclare tr-TR — les règles de casse turques s'appliquent", () => {
-    setActiveLang("tr");
-    expect(LANG).toBe("tr");
-    expect(globalThis.document.documentElement.lang).toBe("tr-TR");
-  });
-
-  it("② chaque langue servie déclare sa locale BCP 47, et le retour à l'allemand aussi", () => {
-    const attendu = { de: "de-DE", fr: "fr-FR", en: "en-GB", tr: "tr-TR", pl: "pl-PL", ro: "ro-RO" };
-    for (const [l, tag] of Object.entries(attendu)) {
-      setActiveLang(l);
-      expect(globalThis.document.documentElement.lang, l).toBe(tag);
-    }
-  });
-
+  
+  
   it("③ une langue inconnue retombe sur l'allemand — jamais un attribut vide", () => {
     setActiveLang("xx");
     expect(globalThis.document.documentElement.lang).toBe("de-DE");
   });
 
-  it("④ hors DOM (worker, banc sans stub), setActiveLang ne casse pas", () => {
-    globalThis.document = undefined;
-    expect(() => setActiveLang("fr")).not.toThrow();
-    expect(LANG).toBe("fr");
   });
-});

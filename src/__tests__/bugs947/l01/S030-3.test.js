@@ -16,8 +16,13 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfragen", () => {
   it("la Bilanz recoit les Fahrtanfragen", () => {
     expect(APP).not.toContain("    {showSec(\"04\")&&<FuelSec week={week} sd={sd}/>}");
-    expect(APP).toContain("    {showSec(\"04\")&&<FuelSec week={week} sd={sd} anfragen={anfragen}/>}");
-    expect(APP).toContain("function Bilanz({week,sd,drole,anfragen}){");
+    // B-07 C15 E23 (31.10.2026, Nachzug) : derselbe Aufruf, jetzt im Zweig ohne den Hinweis
+    // « Keine Berechtigung » (Schalter read_from["c15:e23"], Standard AUS) — anfragen bleibt dabei.
+    expect(APP).toContain("    {showSec(\"04\")&&(bilanz04OhneBerechtigung(drole)?<Sec n=\"04\" t=\"AUTO · KRAFTSTOFF\"><Empty>{tt(BILANZ04_HINWEIS)}</Empty></Sec>:<FuelSec week={week} sd={sd} anfragen={anfragen}/>)}");
+    // R3.4 S5 : la Bilanz reçoit aussi `lnState` (LN accepté = LN).
+    // AUD-D07-G2-005 (04.11.2026, lot G2) : la Bilanz reçoit EN PLUS les
+    // `antraege` (absence accordée) — `anfragen` et `lnState` restent.
+    expect(APP).toContain("function Bilanz({week,sd,drole,anfragen,lnState,antraege}){");
   });
 
   it("elles arrivent par la MEME clef de requete que l ecran Kraftstoff", () => {
@@ -28,7 +33,8 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
     // ouvrait la Bilanz recevait une file VIDE. Le FAIT de cette clause (meme
     // clef de requete que l ecran Kraftstoff, donc aucune requete de plus) est
     // intact ; c etait sa MESURE qui datait d avant le droit de regard.
-    expect(APP).toContain('const bilanzLt=useLeitstand({enabled:ansichtenVon(drole||"").includes("fuel")});');
+    // 30.10.2026 · QCM LOS-R1 C6 (Inhaber a) : la garde vit dans src/lib/bilanzKraftstoff.js — « fuel » OU le bloc 04.
+    expect(APP).toContain('const bilanzLt=useLeitstand({enabled:bilanzBrauchtKraftstoff(drole)});');
     expect(APP).toContain("anfragen={bilanzLt.anfragen}");
     // la clef est unique, donc React Query ne refait aucune requete
     const H=readFileSync(new URL("../../../modules/kraftstoff/hooks.js",import.meta.url),"utf8");
@@ -44,10 +50,12 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
     // `siehtLeitstand=ansichtenVon(drole||"").includes("fuel")`). Ce qui a
     // change, c est que la garde partagee est celle du droit de VOIR — ce
     // qu un chargement est — et non plus celle du droit d AGIR.
-    expect(l).toContain('ansichtenVon(drole||"").includes("fuel")');
+    expect(l).toContain("bilanzBrauchtKraftstoff(drole)");   // QCM C6 : la même lecture de la matrice (« fuel »), plus le bloc 04 de la Bilanz
+    expect(readFileSync(new URL("../../../lib/bilanzKraftstoff.js",import.meta.url),"utf8")).toContain('ansichtenVon(d).includes("fuel")');
     expect(APP).toContain('const siehtLeitstand=ansichtenVon(drole||"").includes("fuel")');
     // et le droit d AGIR, lui, n a pas bouge d un profil.
-    expect(APP).toContain('const kann=["master","chefin","kraftstoff"].includes(drole||"");');
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
+    expect(APP).toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
   });
 
   it("FuelSec lit bien anfragen pour ses deux calculs", () => {

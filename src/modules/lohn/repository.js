@@ -56,13 +56,13 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 11.09.2026 — la paie juge le mois TRAVAILLÉ, fonction par fonction et jour
 // par jour : `maPlanbarFuerEinsaetze` est cette règle, et elle vit chez la
 // Verwaltung comme tout le reste du dossier.
-import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";
-import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsaetze.js";
+import { medizinVerdeckt, medizinAbwarten } from "../verwaltung/medizinUrteil.js"; import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";   /* DROITS-FUITES B2 : le oui / non du serveur */ import { mitStandardFunktion } from "../../lib/funktionen.js";
+import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetzePflegen } from "../../lib/lohnsaetze.js";
 // 30.09.2026 · MISSION E2 (Wortlaut 219) — la règle du taux daté vit dans son
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
 // `maPlanbar` pour les documents et `offeneFaelleLesen` pour la Klärung).
 import { KONDITION_ART_LABEL, konditionFehler, normKondition, konditionSchluessel,
-  konditionAm, konditionMonat, konditionenAnwenden, konditionGeschlossenerMonat } from "./konditionen.js";
+  konditionAm, konditionMonat, konditionenAnwenden, konditionGeschlossenerMonat, geschlosseneFuerBueroMa } from "./konditionen.js";
 // E2b : la liste des mois fermés, lue par la MÊME autorité que l'écran de
 // clôture (`geschlosseneMonate`), jamais recomptée ici.
 import { geschlosseneMonate } from "../abschluss/logic.js";
@@ -163,10 +163,17 @@ export const freigabeSchluessel = (monat, mitarbeiterId) =>
 
 /** Lecture PURE (l'écran l'utilise sur la liste qu'il a déjà) : cet homme
  *  est-il libéré sur ce mois ? */
-export const istFreigegeben = (liste, monat, mitarbeiterId) => {
+export const istFreigegeben = (liste, monat, mitarbeiterId, zeile = null) => {
   const f = (liste || {})[freigabeSchluessel(monat, mitarbeiterId)];
-  return !!(f && f.status === FREIGEGEBEN);
+  return !!(f && f.status === FREIGEGEBEN) && !freigabeVeraltet(f, zeile);
 };
+// 06.11.2026 · AUDIT L-M8 (ECR-3) : UNE FREIGABE LIBÈRE UN MONTANT. Elle garde le Brutto qu'elle a libéré
+// (`brutto`, au centime) ; quand la ligne recalculée du mois (`zeile`, celle de berechneLohnMonat) dit un autre
+// Brutto, la Freigabe est PÉRIMÉE : la ligne ne sort plus comme « freigegeben » et une nouvelle Freigabe est
+// possible. Une Freigabe d'avant cette règle (sans `brutto`) ou une lecture sans ligne : rien ne change.
+const centime = (x) => Math.round(Number(((+x || 0) * 100).toPrecision(15)));
+export const freigabeVeraltet = (f, zeile) => !!(f && f.status === FREIGEGEBEN && f.brutto != null && zeile && zeile.brutto != null
+  && centime(zeile.brutto) !== centime(f.brutto));
 
 // ============================================================
 //  05.09.2026 · S24 — « UNE FREIGABE ACCORDÉE AVEC LE CADENAS AFFICHÉ »
@@ -407,7 +414,7 @@ export const normVmaRegel = (r) => {
     schwelle: Number.isFinite(schwelle) && schwelle > 0 ? schwelle : VMA_DEF.schwelle,
     gueltigAb: gueltigAbVon(roh),
   };
-  if (+roh.lohnart > 0) out.lohnart = Math.trunc(+roh.lohnart);
+  if (+roh.lohnart > 0) out.lohnart = Math.trunc(+roh.lohnart); if (Array.isArray(roh.versionen) && roh.versionen.length) out.versionen = roh.versionen;   // K3-ZUSCHLAG-SAETZE 30.10.2026 : l'historique « ab Datum » du Satz (zuschlagSaetze.js) traverse la porte intact
   return out;
 };
 
@@ -455,7 +462,7 @@ export const KONDITION_AENDERT_GESCHLOSSENEN_MONAT =
 export const RUECKNAHME_AENDERT_GESCHLOSSENEN_MONAT =
   "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.";
 
-const monatZu = async (monat) => {
+export const monatZu = async (monat) => {
   if (!clean(monat)) return null;
   const zu = await abschlussRepository.istGeschlossen(clean(monat));
   return zu
@@ -514,15 +521,15 @@ const _lohnRepositoryRoh = {
     let vw;
     try {
       const { verwaltungRepository } = await import("../verwaltung/repository.js");
-      vw = await verwaltungRepository.uebersicht();
+      vw = await verwaltungRepository.uebersicht(); verwaltungCacheNachfuehren(vw);   // 15-M2 (W2-e) : la porte lit FRAIS (décision 13, K3-PRÜFER-E 6524703398) et rend sa lecture au cache de l'écran
     } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
     const typen = (vw && vw.dokumentTypen) || [];
-    const p = lohnRes
+    const urteil = () => (lohnRes
       ? maPlanbarFuerEinsaetze(docs, typen,
-        gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date())
-      : maPlanbar(docs, typen, funktionenVon(ma, vw && vw.maFunktionen), jetzt || new Date(), sd);
+        gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date(), { maId: ma.id })
+      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd, { maId: ma.id })); let p = urteil(); if (medizinVerdeckt()) { await medizinAbwarten(); p = urteil(); }   // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la question part au serveur ; la porte attend sa réponse avant de juger — une réponse qui manque ferme (« Prüfung nicht möglich »). Une seule ligne : ce fichier est cité par numéro de ligne.
     if (!p || p.planbar) return null;
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },
@@ -530,11 +537,11 @@ const _lohnRepositoryRoh = {
   /** LE VERROU DE LA KLÄRUNG (BEFUND LNS-L01) — la phrase du refus, ou `null`.
    *  Une seule autorité sur le fait (`klaerung.js#offeneFaelleImMonat`, lue par
    *  `offeneFaelleLesen`) ; ici on ne fait que la POSER. Sans mois, rien à
-   *  juger : c'est `freigeben` qui exige le mois, pas cette lecture. */
-  async klaerungSperre({ monat } = {}) {
+   *  juger : c'est `freigeben` qui exige le mois, pas cette lecture. AUDIT 15-H2 : avec `name`, seuls les cas de CET homme (et ceux sans personne) retiennent. */
+  async klaerungSperre({ monat, name = null } = {}) {
     const m = clean(monat);
     if (!m) return null;
-    const offen = await offeneFaelleLesen(m);
+    const offen = await offeneFaelleLesen(m, name);
     return offen.length ? lohnKlaerungSperrText(offen) : null;
   },
 
@@ -580,7 +587,7 @@ const _lohnRepositoryRoh = {
     // que l'argent ne parte : ce mois a-t-il encore un point contesté ? Elle
     // vient APRÈS les trois autres pour que les refus déjà mesurés gardent leur
     // phrase (le mois clos et le document périmé nomment toujours leur cause).
-    const ks = await _lohnRepositoryRoh.klaerungSperre({ monat });
+    const ks = await _lohnRepositoryRoh.klaerungSperre({ monat, name });
     if (ks) throw new Error(ks);
     // 06.09.2026 — LA CINQUIÈME, et la dernière : cette ligne dit-elle un euro
     // vrai ? Elle vient APRÈS les quatre autres pour que les refus déjà mesurés
@@ -591,13 +598,15 @@ const _lohnRepositoryRoh = {
     const alle = await _lohnRepositoryRoh.freigaben();
     const k = freigabeSchluessel(monat, mitarbeiterId);
     const alt = alle[k] || null;
-    if (alt && alt.status === FREIGEGEBEN) throw new Error(tt("Der Lohn ist bereits freigegeben"));
+    const zeileJetzt = ((lohnRes && lohnRes.rows) || []).find((A) => A && (A.maId === clean(mitarbeiterId) || (name && gleicherName(A.name, name)))) || null;   // L-M8
+    if (alt && alt.status === FREIGEGEBEN && !freigabeVeraltet(alt, zeileJetzt)) throw new Error(tt("Der Lohn ist bereits freigegeben"));
     const rec = {
       monat: clean(monat), mitarbeiterId: clean(mitarbeiterId),
       name: clean(name) || (alt && alt.name) || "",
       status: FREIGEGEBEN,
       freigegebenVon: clean(akteur) || tt("Lohnbuchhaltung"),
       freigabeTs: new Date().toISOString(),
+      ...(zeileJetzt && zeileJetzt.brutto != null ? { brutto: centime(zeileJetzt.brutto) / 100 } : {}),   // L-M8 : le montant libéré
       // Une reprise PASSÉE reste au dossier : la ligne raconte son histoire.
       freigabeZurueckVon: (alt && alt.freigabeZurueckVon) || null,
       freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
@@ -608,9 +617,22 @@ const _lohnRepositoryRoh = {
       { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen" });
     // La cloche part au MITARBEITER : c'est son salaire qu'on arrête.
     // `id` déterministe — libérer deux fois le même mois ne sonne pas deux fois.
+    // 05.11.2026 — mais une Freigabe APRÈS une reprise est un fait neuf : la
+    // cloche de la reprise et l'ancienne cloche de Freigabe se retirent, sinon
+    // `sende` reconnaissait l'avis identique et l'homme n'apprenait rien.
+    if (alt && alt.status === ZURUECKGENOMMEN) {
+      try {
+        await notificationsRepository.zurueckziehen(`lohn-freigabe-zurueck:${k}`);
+        await notificationsRepository.zurueckziehen(`lohn-freigabe:${k}`);
+      } catch { /* retirer une cloche ne défait pas la Freigabe */ }
+    }
+    // 05.11.2026 (banc LAUF 4, 06.12) — la cloche reposée portait le MÊME avis
+    // que celle d'avant la reprise : pour `meldungUnveraendert`, rien de neuf.
+    // La Freigabe rétablie le dit dans son texte.
+    const erneut = !!(alt && alt.status === ZURUECKGENOMMEN);
     await freigabeMelde({ an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe",
       prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
-      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`,
+      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}` + (erneut ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""),
       ziel: { tab: "stunden" } });
     freigabeInvalidiere();
     return rec;
@@ -712,7 +734,7 @@ const _lohnRepositoryRoh = {
   //  s'endort quand personne ne lui passe le fichier n'est pas une porte.
   // ============================================================
   async vmaRegelSetzen({ regel, akteur, drole = null, schreiben = null } = {}) {
-    if (!darfLohnsaetze(drole)) throw new Error(vmaRechtText());
+    if (!darfLohnsaetzePflegen(drole)) throw new Error(vmaRechtText());
     const ls = (await sGet(LOHNSAETZE_KEY, null)) || {};
     const neu = normVmaRegel({ ...(ls.vma || {}), ...(regel || {}) });
     // 18.10.2026 · train 4 (famille Q20, reconnue avant le verrou — n°465) —
@@ -813,21 +835,29 @@ const _lohnRepositoryRoh = {
     return liste;
   },
 
-  async konditionenSetzen({ kondition, akteur, drole = null } = {}) {
-    if (!darfLohnsaetze(drole)) throw new Error(konditionRechtText());
+  async konditionenSetzen({ kondition, akteur, drole = null, buero = false } = {}) {
+    if (!darfLohnsaetzePflegen(drole)) throw new Error(konditionRechtText());
     // ① le refus dit POURQUOI, et il le dit avec les mots de l'écran : une
     //    seule autorité (`konditionFehler`) pour le title du bouton et pour
     //    ce throw — les deux ne peuvent plus se contredire.
     const fehler = konditionFehler(kondition);
     if (fehler) throw new Error(tt(fehler));
     const neu = normKondition(kondition);
+    // K3-FIX-BUERO (ii) : le Grundlohn d'une personne du BUREAU (`buero`, la porte de Büro-Personal) se juge sur
+    // les mois clos qui portent SON chiffre — `geschlosseneFuerBueroMa` (konditionen.js). Ailleurs, inchangé.
+    const bueroZu = buero && neu.art === "grundlohn"
+      ? geschlosseneFuerBueroMa(await abschlussRepository.list(), await sGet("state:bueroabschluss", {}), neu.mitarbeiterId) : null;
     // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
-    const zu = await monatZu(konditionMonat(neu.gueltigAb));
+    const zu = bueroZu ? (bueroZu.includes(konditionMonat(neu.gueltigAb))
+      ? `${tt("Der Monat")} ${konditionMonat(neu.gueltigAb)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : null)
+      : await monatZu(konditionMonat(neu.gueltigAb));
     if (zu) throw new Error(zu);
     const alle = await _lohnRepositoryRoh.konditionen();
     // ② bis (E2b) : ni dans un mois clos, ni AVANT lui quand elle vaudrait
     //    encore pendant ce mois. Un mois clos garde la photo de sa clôture.
-    const getroffen = await geschlossenGetroffen(alle, neu, KONDITION_AENDERT_GESCHLOSSENEN_MONAT);
+    const bueroM = bueroZu ? konditionGeschlossenerMonat(alle, neu, bueroZu) : "";
+    const getroffen = bueroZu ? (bueroM ? tt(KONDITION_AENDERT_GESCHLOSSENEN_MONAT).replace("{monat}", bueroM) : null)
+      : await geschlossenGetroffen(alle, neu, KONDITION_AENDERT_GESCHLOSSENEN_MONAT);
     if (getroffen) throw new Error(getroffen);
     const schluessel = konditionSchluessel(neu);
     // ③ DOUBLE CLIC : la même version, au même jour, ne se pose pas deux
@@ -850,23 +880,28 @@ const _lohnRepositoryRoh = {
     try { konditionenAnwenden(neuListe); } catch { /* hors app */ }
     konditionenInvalidiere();
     // ④ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
-    try {
-      await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt",
-        akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
-        vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
-        details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
-          funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
-    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     // ⑤ la cloche dit l'ANCIEN et le NOUVEAU : un taux se lit par contraste.
     //    Son `id` est déterministe (série + jour) : reposer la même version
     //    REMPLACE l'avis, il ne s'empile pas.
-    for (const wer of ["chefin", "lohn"]) {
-      await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
-        id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
-        titel: tt("Kondition geändert"),
-        text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`,
-        ziel: { view: "loehne" } });
-    }
+    // K3-FIX-BUERO (d) : sur la porte de Büro-Personal (`buero`), témoin et cloche partent en NEBENWEG — dans le
+    // même ordre, sans être attendus ; ailleurs, inchangé.
+    const nachher = async () => {
+      try {
+        await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt",
+          akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
+          vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
+          details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
+            funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
+      } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+      for (const wer of ["chefin", "lohn"]) {
+        await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
+          id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
+          titel: tt("Kondition geändert"),
+          text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`,
+          ziel: { view: "loehne" } });
+      }
+    };
+    if (buero) nachher().catch((e) => console.warn("[büro-nebenweg]", e)); else await nachher();
     return rec;
   },
 
@@ -874,7 +909,7 @@ const _lohnRepositoryRoh = {
    *  reste au magasin, marquée, avec son motif et son auteur, et cesse de
    *  payer. On n'efface pas une ligne d'argent (doctrine n°430). */
   async konditionenZuruecknehmen({ id, grund, akteur, drole = null } = {}) {
-    if (!darfLohnsaetze(drole)) throw new Error(konditionRechtText());
+    if (!darfLohnsaetzePflegen(drole)) throw new Error(konditionRechtText());
     if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
     const alle = await _lohnRepositoryRoh.konditionen();
     const alt = alle.find((k) => k && clean(k.id) === clean(id)) || null;
@@ -993,6 +1028,25 @@ export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnReposito
   }),
 });
 
+/** 31.10.2026 · FEHLER 70 / B-02 — DER EINZEL-RÜCKWEG IN SEINER ROHEN FORM,
+ *  für die Sammel-Rücknahme (`sammelfreigabe.js#sammelZuruecknehmen`), die
+ *  SCHON in der Schlange dieser Datei läuft : `lohnSammelRepository` hängt an
+ *  derselben `seriellesRepository(LOHN_KONFIG_KEY, …)`, und der umwickelte
+ *  `lohnRepository.freigabeZuruecknehmen` würde sich auf den eigenen Abschluss
+ *  einreihen und stillstehen (`storage.js:1648`, `sSeriell` kettet auf
+ *  `schlangen.get(key)`). Das Recht wird dadurch nicht schwächer : die Tür
+ *  prüft `lohnRolleFehler("lohn", …)` selbst, je Mann, und die
+ *  `torWache("lohn")` steht an der Sammel-Tür.
+ *
+ *  WARUM EINE EINZELNE TÜR UND NICHT DIE ROHE KARTE ALS OBJEKT : gemessen am
+ *  31.10. — `const _lohnRepositoryRoh` zu `export const` zu machen nimmt dem
+ *  Gate Sweep das GANZE Repository, weil `g8-bildschirm-je-tuer.mjs:251` mit
+ *  `^(?:const|let|var)` verankert ist ; die Schreib-Türen fielen von 538 auf
+ *  531, und `lohnRepository.freigeben` samt sechs Geschwistern verschwand aus
+ *  allen elf Kontrollen. Die Deklaration bleibt darum unverändert, und nur
+ *  diese eine Tür geht nach draußen. */
+export const freigabeZuruecknehmenRoh = (args) => _lohnRepositoryRoh.freigabeZuruecknehmen(args);
+
 // ============================================================
 //  Seed DÉMO — banc de recette. La configuration par défaut suffit
 //  (Ausfall bezahlt OHNE Zuschläge = règle §2.7, calcul sur toutes les
@@ -1043,4 +1097,19 @@ export function seedeDemoLohn(jetztD = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["lohn"] });
     queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M2 — « JEDE FREIGABE LÄDT DIE
+//  GESAMTE VERWALTUNGS-ÜBERSICHT NEU ». La Dokument-Sperre est la SEULE
+//  autorité du verrou (décision 13) : elle lit TOUJOURS frais — un document
+//  retiré sur un autre appareil doit bloquer la Freigabe à l'instant
+//  (K3-PRÜFER-E 6524703398 : un cache de 30 s l'ouvrait). Le gain va donc à
+//  l'écran : la lecture fraîche de la porte remplace la donnée du cache
+//  `["verwaltung","uebersicht"]` (W2 P12) — l'écran n'a pas à relire derrière
+//  elle. Banc : __tests__/k3-lohn-monatsende-m2-m4-m6.test.js
+// ============================================================
+function verwaltungCacheNachfuehren(vw) {
+  try { if (vw) queryClient.setQueryData(["verwaltung", "uebersicht"], vw); }
+  catch { /* hors React */ }
 }

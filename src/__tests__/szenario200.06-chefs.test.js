@@ -106,7 +106,7 @@ describe("⑥ les cloisons — qui voit quoi", () => {
 
   it("176 · seule la Verwaltung ouvre le médical", () => {
     const avec = Object.entries(DISPO_ALLOW).filter(([, v]) => v.includes("medizinisch")).map(([r]) => r);
-    expect(avec.sort()).toEqual(["chefin", "master", "verwaltung"]);
+    expect(avec.sort()).toEqual(["chefin", "master", "qm", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 (Gesundheit maskiert)
   });
 
   it("177 · le master et la GF voient tout — c'est leur rôle", () => {
@@ -205,8 +205,10 @@ describe("⑥ le Projektmanager — budget, Ist, avenants", () => {
   it("190 · le circuit d'un avenant a six états nommés", () => {
     // §9.3 (08.08.2026) : « Prüfung » s'insère entre erfasst et eingereicht —
     // on ne soumet pas au client ce que personne n'a relu.
+    // 04.11.2026 · AUD-D14-005 : « storniert » — le retrait d'un Nachtrag saisi par erreur (erfasst/Prüfung,
+    // avec motif), annoncé par la porte (`@rueckweg nachtragStatus … (storniert)`). La liste reste fermée.
     expect(NACHTRAG_STATUS).toEqual(["erfasst", "pruefung", "eingereicht",
-      "genehmigt", "abgelehnt", "abgerechnet"]);
+      "genehmigt", "abgelehnt", "abgerechnet", "storniert"]);
   });
 
   it("191 · le registre fusionne un chantier saisi AVEC et SANS client (n°111)", () => {

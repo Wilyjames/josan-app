@@ -1,0 +1,107 @@
+{
+  "konto": "p-rolle-master",
+  "quand": "2026-10-22T12:56:12.234Z",
+  "site": {
+    "id": "E",
+    "ref": "SIM-E",
+    "title": "Musterstadt E - essai materiel",
+    "kunde": "KUNDE-OST (assume)",
+    "start": "09:00",
+    "end": "17:30"
+  },
+  "jour_index": 3,
+  "build_servi": "index-DDW1eYaE.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 99
+  },
+  "assurer_semaine": {
+    "wp_avant": "‹\nKW 43 · 19.10-25.10.26\n▾\n›",
+    "deja_dessus_avant_selection": false,
+    "choix_explicite": {
+      "ok": true,
+      "art": "hauswahl",
+      "treffer": "enthalten-alle",
+      "text": "KW 45 · 02.11-08.11.26",
+      "wert": "7"
+    },
+    "wp_apres": "‹\nKW 45 · 02.11-08.11.26\n▾\n›",
+    "sur_kw45": true
+  },
+  "jour": {
+    "site": "E",
+    "ref": "SIM-E",
+    "titre": "Musterstadt E - essai materiel",
+    "jour_index": 3,
+    "horaire_assume": "09:00-17:30",
+    "boutons_avant": 7,
+    "kasten_ouvert_playwright_click": true,
+    "kasten_ouvert": true,
+    "kunde_fuellen": {
+      "ok": true,
+      "art": "feld"
+    },
+    "uhrzeit_fuellen": {
+      "ok": true,
+      "art": "feld"
+    },
+    "pnr_fuellen": {
+      "ok": true,
+      "art": "feld"
+    },
+    "adresse_fuellen": {
+      "ok": true,
+      "art": "feld"
+    },
+    "refus_apres_saisie": null,
+    "nom_apres": "Musterstadt E - essai materiel",
+    "kunde_apres": "KUNDE-OST (assume)",
+    "uhrzeit_apres": "09:00-17:30",
+    "pnr_apres": "SIM-E",
+    "adresse_apres": "Musterstadt"
+  },
+  "maison_posee_apres_reload": true,
+  "verif_apres_reload": [
+    {
+      "on_jours": [],
+      "porte_ce_jour": false
+    },
+    {
+      "on_jours": [],
+      "porte_ce_jour": false
+    },
+    {
+      "on_jours": [],
+      "porte_ce_jour": false
+    },
+    {
+      "on_jours": [],
+      "porte_ce_jour": false
+    },
+    {
+      "on_jours": [],
+      "porte_ce_jour": false
+    }
+  ],
+  "n_lignes_portant_ce_jour": 0,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:57:18.740Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:57:18.740Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

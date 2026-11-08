@@ -1,0 +1,11 @@
+{
+  "familie": "tor-verwaltungRepository-mitarbeiterEntfernt",
+  "schirm": "stamm",
+  "braucht": ["mitarbeiterId"],
+  "toren": ["verwaltungRepository.mitarbeiterEntfernt"],
+  "schritte": [
+    { "klick": "tr[data-ma-id=\"${eingabe.mitarbeiterId}\"] button.edp-del" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b, src/legacy/App.jsx (Stammdaten, view « stamm », :6019). Ligne du Mitarbeiter <tr data-ma={m.name} data-ma-id={m.id}> :19326 (data-ma-id = eingabe.mitarbeiterId, ex. m15) ; bouton « × » <button className=\"edp-del\" onClick={()=>del(i)}> :19369 (désactivé sans maDarf). del :18578 → frage({titel:\"Mitarbeiter entfernen?\", wort:\"LÖSCHEN\"}) :18640-18645 (le pas bestaetige tape le mot demandé puis valide) → verwaltungRepository.mitarbeiterEntfernt(m.id, verlaufAkteur(), m.name, \"Austritt\", {nurPruefen:true}) :18646, puis, l'homme retiré, la vraie porte verwaltungRepository.mitarbeiterEntfernt(m.id, verlaufAkteur(), m.name, \"Austritt\") :18716. L'ancre déclarée par les gestes, verwaltung-stamm-mitarbeiter-entfernen, N'EST PAS dans le bundle déployé (absente de App.jsx à 1b043f71b) : la ligne est visée par data-ma-id, le bouton par sa classe. DOUTE : le motif est fixe à l'écran (« Austritt ») — eingabe.grund (« Austritt, second onglet », « LAUF 4, essai M3… ») n'est pas saisissable et ne part pas."
+}

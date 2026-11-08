@@ -16,15 +16,12 @@
 //
 //  Fixtures inventees, aucune donnee personnelle.
 // ============================================================
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import AUTO from "../../../i18n.auto.js";
-import { uebersetzungenEinmischen } from "../../../i18n.js";
 import PlanKonflikte from "../../../modules/einsatzsteuerung/components/PlanKonflikte.jsx";
 import { planZusammenfuehren } from "../../../lib/planMerge.js";
 
-beforeAll(() => { uebersetzungenEinmischen(AUTO); });
 
 const lisbar = (html) => String(html)
   .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");

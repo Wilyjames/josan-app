@@ -33,6 +33,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung } from "../../modules/abwesenheit/logic.js";
+import { siehtAltAntrag } from "../../modules/antraege/logic.js";   // 29.10.2026 · Koordinator #36 6493013719
 
 // Le texte de l'écran, commentaires ôtés — même lecture que le banc S26 :
 // un commentaire qui NOMME une règle ne prouve pas qu'elle est branchée.
@@ -125,7 +126,12 @@ describe("S37 · ce qui ne doit PAS bouger — et c'est la preuve", () => {
   });
 
   it("⑩ l'Einsatzleiter ne voit toujours que Urlaub et Krank — le « sonstige » est au Teamleiter", () => {
-    expect(APP).toMatch(/return limited\?\(a\.typ==="urlaub"\|\|a\.typ==="krank"\):true;/);
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : seesAntrag und sees rufen beide siehtAltAntrag (antraege/logic.js), abgeleitet aus sonder.antrag_urlaub/_krank/_sonstige ; Standard wie vorher.
+    expect(APP).toContain("return siehtAltAntrag(drole,a.typ);");
+    expect(siehtAltAntrag("einsatzleiter", "sonstige")).toBe(false);
+    expect(siehtAltAntrag("einsatzleiter", "urlaub")).toBe(true);
+    expect(siehtAltAntrag("einsatzleiter", "krank")).toBe(true);
+    expect(siehtAltAntrag("teamleiter", "sonstige")).toBe(true);
   });
 });
 

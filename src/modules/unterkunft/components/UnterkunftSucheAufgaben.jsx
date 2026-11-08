@@ -34,24 +34,99 @@
 //  que la lecture n'a pas abouti, on ne dit rien du tout, on ne dit pas
 //  « aucune recherche en cours » (la règle de l'écran voisin, l.236-238).
 // ============================================================
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
+import { darfSchreiben } from "../../../lib/roles.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { hausKonflikte, hausKonfliktSatz } from "../logic.js";
+import { hausZuordnenAblauf, schonUntergebrachtText, sucheUnterbringung } from "../sucheUnterbringung.js";   // RETEST 3.5 · B1
+
+/** Le corps déplié d'une tâche : les liens, la fiche — ou ce qui manque. */
+// R34 · U2 — « Haus zuordnen » DEPUIS la ligne : le même Befehl que
+// « + einquartieren » (unterkunftZuordnen, droits et effets compris), le
+// séjour pris au dossier. Une clef par geste : un double clic ne pose pas
+// deux séjours (même garde que la carte de la maison, 26.10).
+const neuerRuf = () => "r-uk-suche-" + Math.random().toString(36).slice(2, 12);
+function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
+  const aktive = (Array.isArray(haeuser) ? haeuser : []).filter((u) => u && u.id
+    && !["Beendet", "Nicht verfügbar"].includes(u.status || ""));
+  const [haus, setHaus] = useState("");
+  const ruf = useRef("");
+  if (!suche || !suche.belegung || !darfSchreiben("unterkunft", drole)) return null;
+  if (!aktive.length)
+    return <span className="hint" data-anker="unterkunft.uebersicht.suche.kein-haus">{tt("Noch kein Haus angelegt — unter „Häuser“ anlegen.")}</span>;
+  const schon = hausKonflikte(haeuser, suche.belegung, haus ? { ausserHaus: haus } : {});
+  const zuordnen = async () => {
+    if (!haus) return;
+    if (!ruf.current) ruf.current = neuerRuf();
+    try {
+      const r = await hausZuordnenAblauf({ suche, haus, haeuser, akteur, drole, ruf: ruf.current });
+      if (!r.zugeordnet) return;
+      ruf.current = "";
+      if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${suche.belegung.von} → ${suche.belegung.bis}`);
+    } catch (e) { ruf.current = ""; if (toast) toast(e.message, "err"); }
+  };
+  return (
+    <span data-anker="unterkunft.uebersicht.suche.haus">
+      <JosanWahl className="inp sm" aria-label={tt("Haus")} value={haus}
+        data-anker="unterkunft.uebersicht.suche.haus-wahl" onChange={(ev) => { ruf.current = ""; setHaus(ev.target.value); }}>
+        <option value="">{tt("Haus wählen …")}</option>
+        {aktive.map((u) => <option key={u.id} value={u.id}>{u.name || u.adresse || u.id}</option>)}
+      </JosanWahl>
+      {schon.length > 0 && <span className="wchip red" data-anker="unterkunft.uebersicht.suche.schon-untergebracht"
+        title={hausKonfliktSatz(schon)}>⚠ {schonUntergebrachtText(schon)}</span>}
+      <button type="button" className="btn-prim sm" disabled={!haus} title={!haus ? tt("Erst ein Haus wählen.") : ""}
+        data-anker="unterkunft.uebersicht.suche.haus-zuordnen" onClick={zuordnen}>
+        🏠 {schon.length && haus ? tt("trotzdem zuordnen") : tt("Haus zuordnen")}</button>
+    </span>
+  );
+}
+
+function SucheKoerper({ suche, ...zuordnung }) {
+  if (!suche) return null;
+  return (
+    <div className="uke-suche" data-anker="unterkunft.uebersicht.suche.start">
+      <span className="uke-wert">{suche.ziel || tt("unbekannt")}
+        {suche.anreise ? ` · ${suche.anreise} → ${suche.abreise}` : ""}</span>
+      {suche.fehlt
+        ? <span className="hint" data-anker={"unterkunft.uebersicht.suche.fehlt-" + suche.fehlt}>{tt(suche.fehltText)}</span>
+        : suche.links.map((l) => (
+          <a key={l.key} className="btn-ghost" href={l.url} target="_blank" rel="noreferrer noopener"
+            data-anker={"unterkunft.uebersicht.suche." + l.key}>{`${tt("Suchen bei")} ${l.name}`}</a>))}
+      <span className="hint">{tt("Die Privatadresse des Mitarbeiters wird nie mitgegeben.")}</span>
+      <HausZuordnen suche={suche} {...zuordnung} />
+      <details data-anker="unterkunft.uebersicht.suche.fiche">
+        <summary className="uke-fiche-auf">{tt("Suchfiche")}</summary>
+        <pre className="uke-fiche">{suche.fiche}</pre>
+      </details>
+    </div>
+  );
+}
 
 /** LE PANNEAU, PUR : les tâches en props, du balisage en retour. Rien à lire,
  *  rien à calculer — et donc mesurable sans navigateur. */
-export function SucheAufgabenTafel({ aufgaben = [] }) {
+export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", drole = "", toast = null }) {
   const liste = Array.isArray(aufgaben) ? aufgaben.filter(Boolean) : [];
   if (!liste.length) return null;
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🔎</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t" data-anker="unterkunft.uebersicht.suche">
           {tt("UNTERKUNFT SUCHEN")} ({liste.length})</span>
         <span className="grow" /></div>
       <div className="sec-b">
         <div className="hint">{tt("Die Einsatzplanung hat eine Unterkunft freigegeben. Gesucht ist sie noch nicht — wer, welche Nächte, welche Baustelle.")}</div>
         {liste.map((a) => (
-          <div key={a.id} className="drow" data-anker="unterkunft.uebersicht.suche.zeile">
-            <span className="w150"><span className="wchip amber">{tt("suchen")}</span></span>
+          // R34 · UNTERKUNFT — LA LIGNE OUVRE SA RECHERCHE. Le propriétaire :
+          // « on remplissait les infos et on était redirigé vers Airbnb ou
+          // Booking ». La ligne se déplie (un <details> : aucun état, l'écran
+          // reste pur) sur les liens et la fiche que `sucheStart` a préparés
+          // avec les fonctions de l'onglet Entscheidung.
+          <details key={a.id} data-anker="unterkunft.uebersicht.suche.eintrag">
+          <summary className="drow" data-anker="unterkunft.uebersicht.suche.zeile">
+            <span className="w150"><span className="wchip amber">{tt("suchen")}</span>
+              {a.suche && sucheUnterbringung(haeuser, a.suche.belegung).voll &&
+                <span className="wchip green" data-anker="unterkunft.uebersicht.suche.untergebracht">{tt("untergebracht")}</span>}</span>
             {/* LE NOM EN TETE, LE LIEU EN DETAIL, LES NUITS DANS LEUR
                 COLONNE — et chacun UNE SEULE FOIS. `text` les porte tous les
                 trois d'un bloc pour la cloche ; l'ecran lit les morceaux que
@@ -61,7 +136,9 @@ export function SucheAufgabenTafel({ aufgaben = [] }) {
             <span className="mono b">{a.naechte == null
               ? tt("offen")
               : `${a.naechte} ${tt("Nächte")}`}</span>
-          </div>))}
+          </summary>
+          <SucheKoerper suche={a.suche} haeuser={haeuser} akteur={akteur} drole={drole} toast={toast} />
+          </details>))}
       </div>
     </section>
   );

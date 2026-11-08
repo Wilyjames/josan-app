@@ -52,12 +52,12 @@
 //  rien) et avec son `okLabel` — banc n°145 : une boîte sans libellé de
 //  bouton laisse l'utilisateur devant un « OK » qui ne dit pas ce qu'il fait.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { useKoordination } from "../hooks.js";
 import {
-  zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar,
+  zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar, zieleAusserhalbDerPeriode,
   // 04.09.2026 (19 h 55) — la règle PURE du droit de melden : l'écran refuse
   // ce que la porte refuse, et il ne le réécrit pas à sa façon (A1).
   darfZielMelden, ZIEL_MELDBAR,
@@ -74,7 +74,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
  *  propre : on ne l'affiche pas comme SON objectif. */
 export function zieleMeinerAbteilung(ziele, periode, drole, anker) {
   if (!drole) return [];
-  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && z.rolle === drole);
+  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && (z.rolle === drole || z.an === "dispo"));   // HOTFIX Nr. 3 : « Gesamtes Dispo-Personal » (an: "dispo") vise chaque profil Dispo
 }
 
 /** Le texte de la boîte de lecture — tout ce qu'un Ziel porte, sans troncature.
@@ -147,7 +147,7 @@ function ZielBlock({ titel, ziele, drole, melden }) {
   const p = zielFortschritt(ziele);
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🎯</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
         <span className="sec-t">{tt(titel)} ({ziele.length})</span>
         <span className="grow" />
         {p.quote != null &&
@@ -215,11 +215,15 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
   const heute = anker || new Date().toISOString();
   const tagZiele = zieleMeinerAbteilung(ziele, "tag", drole, heute);
   const wochenZiele = zieleMeinerAbteilung(ziele, "woche", drole, heute);
+  // R3.3 — un objectif rendu `unzureichend` hier, ou posé pour demain, reste
+  // lisible (et remeldable) au lieu de disparaître : voir logic.js.
+  const weitereZiele = drole
+    ? zieleAusserhalbDerPeriode(ziele, heute).filter((z) => z.rolle === drole || z.an === "dispo") : [];   // HOTFIX Nr. 3 : comme l.77
   const nichts = () => {};
   return (
     <>
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🎯</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("MEINE ZIELE")}</span>
         </div>
         <div className="sec-b">
@@ -230,6 +234,8 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
       </section>
       <ZielBlock titel="TAGESZIELE HEUTE" ziele={tagZiele} drole={drole} melden={melden || nichts} />
       <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} drole={drole} melden={melden || nichts} />
+      {weitereZiele.length > 0 &&
+        <ZielBlock titel="WEITERE OFFENE ZIELE (ANDERER ZEITRAUM)" ziele={weitereZiele} drole={drole} melden={melden || nichts} />}
     </>
   );
 }

@@ -1,0 +1,7 @@
+{
+  "menu_charge": true,
+  "build_servi": "index-6_SYAMZ3.js",
+  "ligne_trouvee": true,
+  "valeur_tel_apres_reload": "",
+  "verdict": "CONFIRME : le champ est revenu VIDE apres rechargement complet -- l'ecriture tentee par einsatzleiter n'a PAS persiste (refus reel, cote serveur, sans toast visible cote client -- refus SILENCIEUX, pas 'avec motif' comme annonce)."
+}

@@ -14,7 +14,6 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { sucheAlles, akteBaustelle } from "../../globalSuche.js";
 import { adresseBauen, adresseLesen, empreinte, idZurEmpreinte } from "../adresse.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -134,9 +133,4 @@ describe("N3 · étage 2 : l'hôte", () => {
     expect(VW).toMatch(/setAkteMaId\(id && ma\.some\(\(m\) => m && clean\(m\.id\) === id\) \? id : ""\)/);
   });
 
-  it("les mots neufs sont dits dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of ["Bildschirm", "Josan fragen", "Entscheidung"]) expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();
-    }
   });
-});

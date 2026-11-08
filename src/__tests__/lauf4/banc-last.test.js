@@ -42,6 +42,7 @@ function gestenAusDemSol(soll) {
   const basis = (x) => ({ tag: TAG, quelle: "v3", herkunft: `datensatz.json (sol), engendré par banc-last`, banc: { spielbar: true }, ecran: { spielbar: true }, ...x });
   const EL = { profil: "einsatzleiter", konto: "p-vt2609-einsatzleiter" };
   const LOHN = { profil: "lohn", konto: "p-vt2609-lohn" };
+  const GF = { profil: "gf", konto: "p-vt2609-gf" };
   schichten.forEach((s, i) => {
     const ref = { maId: s.maId, baustelle: s.baustelle };
     const schicht = `${s.von}-${s.bis}`;
@@ -78,13 +79,13 @@ function gestenAusDemSol(soll) {
       lesen: [{ profil: "lohn", schirm: "buero", anker: "buero-erfassung-kalender", zustand: "erfasst", ref: { maId: b.maId } }],
       kontrollen: ["GOOD ACTOR", "WRONG ACTOR", "AUDIT", "CLOSED MONTH"], deckt: ["tor:bueroRepository.eintragen"],
       text: `Bürotag ${M(b.maId)} ${b.von}-${b.bis}, saisi` }));
-    g.push(basis({ id: `${TAG}|lohn|buero-pruefen|${M(b.maId)}`, uhr: `${TAG}T${hm(12 * 60 + 30 + i)}`, akteur: LOHN,
+    g.push(basis({ id: `${TAG}|gf|buero-pruefen|${M(b.maId)}`, uhr: `${TAG}T${hm(12 * 60 + 30 + i)}`, akteur: GF,   // QCM B6 : quatre yeux, la GF valide la saisie de la Lohn
       tor: "bueroRepository.pruefen", eingabe: { maId: b.maId },
       erwartet: { ergebnis: "ok" },
       lesen: [{ profil: "lohn", schirm: "buero", anker: "buero-erfassung-kalender", zustand: "geprüft", ref: { maId: b.maId } }],
       kontrollen: ["GOOD ACTOR", "AUDIT", "NOTIFICATION"], kontrollParameter: { NOTIFICATION: { an: `ma:${b.maId}` } },
       deckt: ["tor:bueroRepository.pruefen"], nach: [`${TAG}|lohn|buero-eintragen|${M(b.maId)}`],
-      text: `Bürotag ${M(b.maId)}, contrôlé` }));
+      text: `Bürotag ${M(b.maId)}, contrôlé par la GF (quatre yeux)` }));
   });
   const leute = [...new Set(schichten.map((s) => s.maId))].sort();
   leute.forEach((maId, i) => {

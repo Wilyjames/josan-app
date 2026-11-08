@@ -110,9 +110,25 @@ describe("CHAT · ABC ① — le fil Dispo est le fil du Mitarbeiter", () => {
 //  ② LE DROIT — il vient de la matrice, et la porte le tient.
 // ------------------------------------------------------------
 describe("CHAT · ABC ② — qui écrit depuis la Disposition", () => {
-  it("les trois profils nommés écrivent, la Geschäftsführung aussi", () => {
-    for (const r of ["einsatzleiter", "material", "teamleiter", "master", "chefin"])
+  it("les profils nommés écrivent, la Geschäftsführung aussi", () => {
+    for (const r of ["einsatzleiter", "material", "master", "chefin"])
       expect(darfDispoChatSchreiben(r), r).toBe(true);
+  });
+
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+  // CONSEQUENCE RAPPORTEE, PAS CHOISIE : ce droit est DERIVE — il n a pas de
+  // domaine a lui, `darfDispoChatSchreiben` le deduit de `DISPO_CHAT_BEREICHE`
+  // = ["plan", "material"] (logic.js l.417), les deux que l ordre lui retire.
+  // C est exactement la dette que roles.js nomme l.1547-1555 : la clef `chat`
+  // reste libre « pour le jour ou Wilfrid tranchera le fil de chantier », et
+  // la creer ici ouvrirait le fil aux quinze sans que personne l ait decide.
+  // IL N EST PAS RENDU MUET : le Sakra-Kanal, les Nachrichten, le Postfach
+  // d Abteilung et le Schwarzes Brett lui restent (banc SIM5 ⑴). Seul ce fil
+  // de chantier-ci se ferme. Porte a Wilfrid dans RENDU.md.
+  it("le Teamleiter n écrit plus sur le fil de chantier — droit DERIVE de plan+material", () => {
+    expect(darfDispoChatSchreiben("teamleiter")).toBe(false);
+    // et il le retrouve des que l Administrateur recoche l un des deux Bereiche
+    expect(darfDispoChatSchreiben("teamleiter", { plan: ["master", "teamleiter"] })).toBe(true);
   });
 
   it("les autres ne écrivent PAS — et « aucun rôle » n'est pas un droit", () => {

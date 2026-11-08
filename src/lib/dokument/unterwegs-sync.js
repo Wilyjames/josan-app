@@ -26,6 +26,8 @@
 //     Leiste au geste humain ; reçues par la Leiste et le Verlauf.
 // ============================================================
 import { frischGelesen, gelesenVersion, ausstehendeSchreibungen, kontoAktuell } from "../storage.js";
+import { kettenDerIdsLesen } from "./dokumentKetten.js";   // r363.8 Datenschutz : die Ketten der Gesten, nicht die ganze Liste
+import { dokumenteServerGelesen } from "./dokumenteFrisch.js";
 import { logEreignis as verlaufSchreiben } from "../verlauf.js";
 import { profileMitAnsicht } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -189,6 +191,7 @@ export function reexamenMeldungen(geste, grund, { drolen = [], betreff = "" } = 
 const STANDARD = () => ({
   ablage: dokumentAblage,
   frisch: () => frischGelesen(DOKUMENTE_KEY),
+  kettenLesen: (ids) => kettenDerIdsLesen(ids),   // r363.8 : null = kein Server-Weg (Demo, Poste seul, Tür fehlt, Panne) → Weg von heute
   revisionLesen: () => gelesenVersion(DOKUMENTE_KEY),
   warteschlange: () => ausstehendeSchreibungen(),
   konto: kontoAktuell(),
@@ -229,14 +232,24 @@ async function intern(o) {
   // LA LECTURE D'ABORD, ET ELLE DOIT ÊTRE FRAÎCHE. Sur une lecture tombée,
   // `sGet` sert le miroir ou la mémoire : juger dessus, ce serait comparer le
   // geste à ce que l'appareil croit, pas à ce que le serveur porte.
-  let dokumente = await o.ablage.liste();
-  if (!o.frisch()) return { gelaufen: false, grund: "nicht_frisch_gelesen", offen: offen.length };
+  // r363.8 (Datenschutz) : zuerst die KETTEN der wartenden Gesten über die
+  // Server-Tür (dokumente_ketten_der_ids) — frisch per Definition, mit der
+  // Version der Zeile ; die ganze Liste (sGet) nur noch ohne diesen Weg.
+  const kette = typeof o.kettenLesen === "function"
+    ? await o.kettenLesen([...new Set(offen.flatMap((g) => [txt(g.dokumentId), txt(g.wurzel)]).filter(Boolean))])
+    : null;
+  let dokumente;
+  if (kette) { dokumente = kette.liste; dokumenteServerGelesen(true); }
+  else {
+    dokumente = await o.ablage.liste();
+    if (!o.frisch()) return { gelaufen: false, grund: "nicht_frisch_gelesen", offen: offen.length };
+  }
   // UNE ÉCRITURE P8 DES DOCUMENTS EN ATTENTE : la lecture rend alors la valeur
   // locale en file, pas celle du serveur. On attend qu'elle soit partie.
   if (wartetAufNetz(o.warteschlange(), DOKUMENTE_KEY) === true) {
     return { gelaufen: false, grund: "warteschlange_haelt_dokumente", offen: offen.length };
   }
-  let revision = o.revisionLesen();
+  let revision = kette ? { da: true, v: kette.version } : o.revisionLesen();
   const blockiert = new Set();
   const ergebnisse = [];
   const zaehler = { bestaetigt: 0, reexamen: 0, abgelehnt: 0 };
@@ -267,7 +280,7 @@ async function intern(o) {
     if (r.status === GESTE_STATUS.BESTAETIGT) {
       zaehler.bestaetigt += 1;
       if (r.dokument) dokumente = dokumente.map((d) => (d && d.id === r.dokument.id ? r.dokument : d));
-      revision = o.revisionLesen();
+      revision = kette ? null : o.revisionLesen();   // r363.8 : nach der Tür ohne bekannte Version → das Dokument selbst urteilt
     } else {
       blockiert.add(g.dokumentId);
       if (r.status === GESTE_STATUS.ABGELEHNT) zaehler.abgelehnt += 1;
@@ -396,4 +409,22 @@ export async function gesteWiederherstellenMitSpur(ereignisId, { konto = kontoAk
     });
   } catch { /* idem */ }
   return r;
+}
+
+// ============================================================
+//  R3638 · 01.11.2026 (NOTFALL Prod, #20) — LA FILE SE RELANCE À LA LECTURE
+//  FRAÎCHE SUIVANTE. `synchronisieren` ne partait qu'au montage de la bande,
+//  à l'événement `online` et au bouton : un geste mis en file pendant que le
+//  réseau était là (ou juste avant) attendait, réseau présent, jusqu'au
+//  prochain montage. Désormais chaque NOUVELLE lecture fraîche que l'hôte
+//  passe à la bande relance la file — une fois par file : la même liste de
+//  gestes en attente ne repart pas à chaque relecture (sinon un geste qui
+//  reste en attente ferait boucler lecture → passage → lecture).
+//  Pure. Rend la signature de la file à relancer, ou `null`.
+//  Banc : src/__tests__/r3638/dokumente-frisch.test.jsx (c).
+// ============================================================
+export function nachFrischerLesung({ quelle = null, dokumente = null, frisch = false, gesten = null, zuletzt = "" } = {}) {
+  if (quelle !== "live" || !Array.isArray(dokumente) || frisch !== true || !Array.isArray(gesten)) return null;
+  const sig = gesten.filter((g) => g && g.status === GESTE_STATUS.AUSSTEHEND).map((g) => txt(g.ereignisId)).sort().join("|");
+  return sig && sig !== zuletzt ? sig : null;
 }

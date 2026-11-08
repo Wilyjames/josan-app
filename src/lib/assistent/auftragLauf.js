@@ -44,7 +44,17 @@ export const LAUF_REFUS = Object.freeze({
   nichts_zu_widerrufen: { code: "nichts_zu_widerrufen", text: "An diesem Schritt gibt es nichts zu widerrufen." },
   schon_gesendet: { code: "schon_gesendet", text: "Die Nachricht ist unterwegs: sie wird nicht gelöscht, eine zweite wird vorgeschlagen." },
   tuer_nein: { code: "tuer_nein", text: "Die Tür hat den Schritt abgelehnt." },
+  ohne_kennung: { code: "ohne_kennung", text: "Ohne Personalkennung lässt sich niemand benachrichtigen." },
 });
+
+//  AUDIT-2 S3 (07.11) : « Erinnere / Schick … » passait le NOM lu dans la
+//  phrase comme adresse (`an: "Jan Kowalski"`) ; le serveur ne connaît que
+//  `ma:<id>`, `ma:*`, `konto:<id>`, `dispo`, `dispo:<profil>`
+//  (glocke_empfaenger), la cloche n'atterrissait chez personne et l'étape
+//  disait « erledigt ». Même doctrine que `faktenraum.frageGeste` : sans
+//  identifiant, l'étape se refuse en le disant.
+const ADRESSE = /^(ma:\S+|konto:\S+|dispo(:[a-z0-9_-]+)?)$/;
+export const istGlockenAdresse = (an) => ADRESSE.test(txt(an));
 
 // ============================================================
 //  08.10.2026 · Wortlaut 456 ⑤ — UNE PORTE QUI REFUSE SANS LEVER EST UN REFUS.
@@ -131,8 +141,29 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
       gefallen = true;
       continue;
     }
+    let args = s.args || {};
+    if (s.porte === "sende" && !istGlockenAdresse(args.an)) {
+      //  L'hôte qui connaît les Stammdaten traduit le nom en adresse
+      //  (`empfaengerFuer(name)` → `ma:<id>`) ; sans lui, ou sans réponse,
+      //  l'étape se refuse en le disant.
+      let adresse = null;
+      if (typeof tueren.empfaengerFuer === "function") {
+        try { adresse = await tueren.empfaengerFuer(txt(args.an)); } catch { adresse = null; }
+      }
+      if (!istGlockenAdresse(adresse)) {
+        bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT, refus: LAUF_REFUS.ohne_kennung });
+        gefallen = true;
+        continue;
+      }
+      args = { ...args, an: txt(adresse), anName: txt(args.an) || null };
+    }
+    //  AUDIT-2 S3 : une cloche sans titre ne dit rien ; l'ordre n'a que son
+    //  `betreff` (la phrase d'origine), qui devient titre et texte.
+    if (s.porte === "sende" && !txt(args.titel) && txt(args.betreff)) {
+      args = { ...args, titel: txt(args.betreff), text: txt(args.text) || txt(args.betreff) };
+    }
     try {
-      const ergebnis = await tuer({ ...(s.args || {}), von: name });
+      const ergebnis = await tuer({ ...args, von: name });
       const nein2 = tuerAntwortRefus(ergebnis);
       if (nein2) {
         bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT, refus: nein2, ergebnis });
@@ -140,7 +171,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
         continue;
       }
       bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.DURCH, ergebnis: ergebnis == null ? null : ergebnis });
-      getan.push({ porte: s.porte, args: s.args || {}, text: s.text, ergebnis: ergebnis == null ? null : ergebnis });
+      getan.push({ porte: s.porte, args, text: s.text, ergebnis: ergebnis == null ? null : ergebnis });
     } catch (err) {
       bericht.push({
         porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT,

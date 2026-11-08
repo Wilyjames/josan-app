@@ -28,15 +28,24 @@ import { describe, it, expect } from "vitest";
 
 const APP = readFileSync(`${process.cwd()}/src/legacy/App.jsx`, "utf8");
 // le chargement initial : du drapeau de la demo globale jusqu'a setLoaded(true)
-const deb = APP.indexOf("const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);");
+// 28.10.2026 · R3.5.5 EXT-27 H3 — Anker angepasst : Flagge und Index lesen jetzt in EINER Welle
+// (lib/ladeplan.js#flaggeUndIndex, Banc r355-flagge-index-parallel). Der Boot beginnt weiter mit der Flagge.
+const deb = APP.indexOf("const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,");
 const fin = APP.indexOf("setLoaded(true);", deb);
 const BOOT = APP.slice(deb, fin);
 
 describe("le demarrage part en une vague (03.09.2026)", () => {
   it("① la fenetre de semaines et les clefs d'etat se lisent en Promise.all", () => {
     expect(deb).toBeGreaterThan(0); expect(fin).toBeGreaterThan(deb);
-    expect(BOOT).toMatch(/weeks\.push\(\.\.\.\(await Promise\.all\(fenster\.sofort\.map/);
-    expect(BOOT).toMatch(/=await Promise\.all\(\[\s*sGet\("state:antraege"/);
+    // 27.10.2026 · R3.3 perf P1 : plus groupé encore — la fenêtre en DEUX lectures
+    // (`wochenLesen` : plan_wochen_lesen + copies KV groupées) et les clefs
+    // d'état en UNE lecture groupée, partie AVEC les semaines (`bootVorab`,
+    // `bootZustandLesen(sGetViele)`, liste BOOT_ZUSTAND) puis attendue à sa place.
+    expect(BOOT).toMatch(/weeks\.push\(\.\.\.\(await wochenLesen\(fenster\.sofort\)\)/);
+    expect(BOOT).toMatch(/const vorab=bootVorab\(\{[^\n]*zust:\(\)=>bootZustandLesen\(sGetViele\)/);
+    expect(BOOT).toMatch(/const \[vAntraege,[^\]]*\]=await vorab\.zust\(\);/);
+    expect(BOOT.indexOf("const vorab=bootVorab("), "la vague part AVANT les semaines")
+      .toBeLessThan(BOOT.indexOf("await wochenLesen(fenster.sofort)"));
   });
 
   it("② plus une seule lecture d'etat en serie dans le chargement initial", () => {
@@ -50,8 +59,10 @@ describe("le demarrage part en une vague (03.09.2026)", () => {
   });
 
   it("③ le filet de securite attend au moins 60 s et se tait dans un onglet cache", () => {
-    const m = APP.match(/const t=setInterval\(\(\)=>\{if\(typeof document!=="undefined"&&document\.hidden\)return;refresh\(\{\}\);\},(\d+)\);/);
-    expect(m, "le filet garde sa forme : hidden -> return, puis refresh({})").toBeTruthy();
+    // 29.10.2026 · EGRESS-TOUT (#36 6498385156 ①) — Anker angepasst : le filet passe par `toutTick`
+    // (lib/versionsTout.js, banc egress-tout-version) ; il se tait toujours dans un onglet cache (`versteckt`).
+    const m = APP.match(/const toutTick=versionsTout\(\{[^}]*versteckt:\(\)=>typeof document!=="undefined"&&document\.hidden[,}][^;]*\);const t=setInterval\(toutTick,(\d+)\);/);
+    expect(m, "le filet garde sa forme : versteckt = document.hidden, puis toutTick").toBeTruthy();
     expect(Number(m[1])).toBeGreaterThanOrEqual(60000);
     expect(APP).not.toMatch(/setInterval\(\(\)=>refresh\(\{\}\),15000\)/);
   });

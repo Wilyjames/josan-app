@@ -136,6 +136,8 @@ describe("§5 · Offline/Account-Isolation — le téléphone de chantier, T04 p
     await S.ausstandBeimStart(); // T01 : rien à envoyer
 
     welt.connecter(KONTO_T04);   // T04 reprend le téléphone
+    expect((await S.ausstandSenden()).gesendet, "rien ne repart seul au retour").toBe(0);   // H2-ter · 1 (06.11.2026, plan accepté, gate-sweep §13.8) : au retour du compte, rien ne repart seul — « Prüfen & senden » d'abord
+    for (const x of S.ausstehendeSchreibungen()) expect(S.ausstandBestaetigen(x.key)).toBe(true);
     const r = await S.ausstandSenden();
 
     expect(r.gesendet, "la saisie de T04 part enfin, sous son propre retour").toBe(1);

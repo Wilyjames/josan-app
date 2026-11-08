@@ -1,6 +1,6 @@
 {
- "erzeugtAm": "2026-10-24T07:26:30.624Z",
- "source": "7345 gestes lus par liesDrehbuch()",
+ "erzeugtAm": "2026-11-07T19:39:55.230Z",
+ "source": "7873 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
   "bis": "2026-12-16",
@@ -15,21 +15,21 @@
   ]
  },
  "totalParJour": {
-  "2026-11-26": 1007,
-  "2026-11-27": 549,
-  "2026-11-28": 820,
-  "2026-11-29": 820,
-  "2026-11-30": 727,
-  "2026-12-01": 227,
-  "2026-12-02": 206,
-  "2026-12-03": 484,
-  "2026-12-04": 548,
-  "2026-12-05": 210,
-  "2026-12-06": 266,
-  "2026-12-07": 236,
-  "2026-12-08": 222,
-  "2026-12-09": 235,
-  "2026-12-10": 117,
+  "2026-11-26": 1047,
+  "2026-11-27": 558,
+  "2026-11-28": 917,
+  "2026-11-29": 848,
+  "2026-11-30": 779,
+  "2026-12-01": 238,
+  "2026-12-02": 354,
+  "2026-12-03": 504,
+  "2026-12-04": 599,
+  "2026-12-05": 228,
+  "2026-12-06": 262,
+  "2026-12-07": 247,
+  "2026-12-08": 221,
+  "2026-12-09": 277,
+  "2026-12-10": 119,
   "2026-12-11": 129,
   "2026-12-12": 80,
   "2026-12-13": 74,
@@ -42,22 +42,22 @@
   "2026-12-31": 1,
   "2027-01-04": 2,
   "2027-01-06": 3,
-  "2027-01-07": 15
+  "2027-01-07": 19
  },
  "profils": {
   "master": {
    "jours": {
     "2026-11-26": {
      "akteur": 50,
-     "lecteur": 210
+     "lecteur": 215
     },
     "2026-11-27": {
-     "akteur": 53,
-     "lecteur": 111
+     "akteur": 55,
+     "lecteur": 114
     },
     "2026-11-28": {
-     "akteur": 79,
-     "lecteur": 179
+     "akteur": 85,
+     "lecteur": 206
     },
     "2026-11-29": {
      "akteur": 41,
@@ -65,26 +65,26 @@
     },
     "2026-11-30": {
      "akteur": 27,
-     "lecteur": 60
+     "lecteur": 70
     },
     "2026-12-01": {
      "akteur": 10,
-     "lecteur": 17
+     "lecteur": 18
     },
     "2026-12-02": {
-     "akteur": 15,
+     "akteur": 163,
      "lecteur": 12
     },
     "2026-12-03": {
-     "akteur": 14,
+     "akteur": 13,
      "lecteur": 22
     },
     "2026-12-04": {
-     "akteur": 65,
-     "lecteur": 68
+     "akteur": 71,
+     "lecteur": 70
     },
     "2026-12-05": {
-     "akteur": 7,
+     "akteur": 9,
      "lecteur": 9
     },
     "2026-12-06": {
@@ -100,7 +100,7 @@
      "lecteur": 3
     },
     "2026-12-09": {
-     "akteur": 11,
+     "akteur": 13,
      "lecteur": 22
     },
     "2026-12-10": {
@@ -157,63 +157,63 @@
     },
     "2027-01-07": {
      "akteur": 5,
-     "lecteur": 20
+     "lecteur": 23
     }
    }
   },
   "gf": {
    "jours": {
     "2026-11-26": {
-     "akteur": 139,
-     "lecteur": 180
+     "akteur": 149,
+     "lecteur": 194
     },
     "2026-11-27": {
-     "akteur": 48,
-     "lecteur": 65
+     "akteur": 56,
+     "lecteur": 58
     },
     "2026-11-28": {
-     "akteur": 129,
-     "lecteur": 172
+     "akteur": 150,
+     "lecteur": 196
     },
     "2026-11-29": {
      "akteur": 90,
      "lecteur": 124
     },
     "2026-11-30": {
-     "akteur": 78,
-     "lecteur": 95
+     "akteur": 80,
+     "lecteur": 96
     },
     "2026-12-01": {
-     "akteur": 15,
-     "lecteur": 31
+     "akteur": 16,
+     "lecteur": 32
     },
     "2026-12-02": {
      "akteur": 18,
      "lecteur": 13
     },
     "2026-12-03": {
-     "akteur": 15,
-     "lecteur": 23
+     "akteur": 30,
+     "lecteur": 26
     },
     "2026-12-04": {
      "akteur": 38,
-     "lecteur": 40
+     "lecteur": 39
     },
     "2026-12-05": {
      "akteur": 7,
      "lecteur": 9
     },
     "2026-12-06": {
-     "akteur": 14,
+     "akteur": 15,
      "lecteur": 35
     },
     "2026-12-07": {
-     "akteur": 26,
-     "lecteur": 30
+     "akteur": 25,
+     "lecteur": 26
     },
     "2026-12-08": {
-     "akteur": 19,
-     "lecteur": 22
+     "akteur": 17,
+     "lecteur": 17
     },
     "2026-12-09": {
      "akteur": 11,
@@ -272,32 +272,32 @@
      "lecteur": 1
     },
     "2027-01-07": {
-     "akteur": 2,
-     "lecteur": 9
+     "akteur": 3,
+     "lecteur": 12
     }
    }
   },
   "teamleiter": {
    "jours": {
     "2026-11-26": {
-     "akteur": 43,
-     "lecteur": 80
+     "akteur": 54,
+     "lecteur": 94
     },
     "2026-11-27": {
-     "akteur": 25,
-     "lecteur": 50
+     "akteur": 27,
+     "lecteur": 54
     },
     "2026-11-28": {
-     "akteur": 18,
-     "lecteur": 41
+     "akteur": 20,
+     "lecteur": 43
     },
     "2026-11-29": {
-     "akteur": 33,
-     "lecteur": 67
+     "akteur": 35,
+     "lecteur": 71
     },
     "2026-11-30": {
-     "akteur": 13,
-     "lecteur": 13
+     "akteur": 20,
+     "lecteur": 22
     },
     "2026-12-01": {
      "akteur": 6,
@@ -312,8 +312,8 @@
      "lecteur": 7
     },
     "2026-12-04": {
-     "akteur": 25,
-     "lecteur": 30
+     "akteur": 24,
+     "lecteur": 29
     },
     "2026-12-05": {
      "akteur": 5,
@@ -324,19 +324,19 @@
      "lecteur": 19
     },
     "2026-12-07": {
-     "akteur": 7,
-     "lecteur": 8
+     "akteur": 9,
+     "lecteur": 12
     },
     "2026-12-08": {
-     "akteur": 30,
-     "lecteur": 43
+     "akteur": 56,
+     "lecteur": 72
     },
     "2026-12-09": {
      "akteur": 3,
      "lecteur": 5
     },
     "2026-12-10": {
-     "akteur": 10,
+     "akteur": 12,
      "lecteur": 26
     },
     "2026-12-11": {
@@ -396,60 +396,60 @@
   "einsatzleiter": {
    "jours": {
     "2026-11-26": {
-     "akteur": 113,
-     "lecteur": 297
+     "akteur": 119,
+     "lecteur": 304
     },
     "2026-11-27": {
-     "akteur": 55,
-     "lecteur": 176
+     "akteur": 56,
+     "lecteur": 177
     },
     "2026-11-28": {
-     "akteur": 111,
-     "lecteur": 255
+     "akteur": 148,
+     "lecteur": 310
     },
     "2026-11-29": {
-     "akteur": 222,
-     "lecteur": 411
+     "akteur": 241,
+     "lecteur": 435
     },
     "2026-11-30": {
-     "akteur": 63,
-     "lecteur": 175
+     "akteur": 55,
+     "lecteur": 169
     },
     "2026-12-01": {
-     "akteur": 26,
-     "lecteur": 87
+     "akteur": 32,
+     "lecteur": 92
     },
     "2026-12-02": {
      "akteur": 42,
      "lecteur": 93
     },
     "2026-12-03": {
-     "akteur": 49,
-     "lecteur": 153
+     "akteur": 50,
+     "lecteur": 154
     },
     "2026-12-04": {
-     "akteur": 99,
-     "lecteur": 160
+     "akteur": 120,
+     "lecteur": 179
     },
     "2026-12-05": {
-     "akteur": 35,
-     "lecteur": 135
+     "akteur": 57,
+     "lecteur": 159
     },
     "2026-12-06": {
      "akteur": 50,
      "lecteur": 153
     },
     "2026-12-07": {
-     "akteur": 9,
+     "akteur": 10,
      "lecteur": 70
     },
     "2026-12-08": {
-     "akteur": 50,
-     "lecteur": 131
+     "akteur": 26,
+     "lecteur": 108
     },
     "2026-12-09": {
-     "akteur": 40,
-     "lecteur": 145
+     "akteur": 60,
+     "lecteur": 161
     },
     "2026-12-10": {
      "akteur": 10,
@@ -513,11 +513,11 @@
    "jours": {
     "2026-11-26": {
      "akteur": 75,
-     "lecteur": 147
+     "lecteur": 154
     },
     "2026-11-27": {
-     "akteur": 31,
-     "lecteur": 66
+     "akteur": 21,
+     "lecteur": 67
     },
     "2026-11-28": {
      "akteur": 13,
@@ -540,27 +540,27 @@
      "lecteur": 25
     },
     "2026-12-03": {
-     "akteur": 103,
-     "lecteur": 183
+     "akteur": 98,
+     "lecteur": 189
     },
     "2026-12-04": {
-     "akteur": 21,
+     "akteur": 20,
      "lecteur": 56
     },
     "2026-12-05": {
-     "akteur": 20,
-     "lecteur": 75
+     "akteur": 10,
+     "lecteur": 63
     },
     "2026-12-06": {
      "akteur": 12,
      "lecteur": 86
     },
     "2026-12-07": {
-     "akteur": 3,
+     "akteur": 2,
      "lecteur": 22
     },
     "2026-12-08": {
-     "akteur": 3,
+     "akteur": 2,
      "lecteur": 41
     },
     "2026-12-09": {
@@ -593,7 +593,7 @@
     },
     "2026-12-16": {
      "akteur": 12,
-     "lecteur": 25
+     "lecteur": 24
     },
     "2026-12-24": {
      "akteur": 0,
@@ -628,24 +628,24 @@
   "verwaltung": {
    "jours": {
     "2026-11-26": {
-     "akteur": 74,
-     "lecteur": 133
+     "akteur": 87,
+     "lecteur": 135
     },
     "2026-11-27": {
-     "akteur": 45,
-     "lecteur": 83
+     "akteur": 49,
+     "lecteur": 88
     },
     "2026-11-28": {
-     "akteur": 18,
-     "lecteur": 36
+     "akteur": 19,
+     "lecteur": 37
     },
     "2026-11-29": {
-     "akteur": 28,
-     "lecteur": 62
+     "akteur": 32,
+     "lecteur": 68
     },
     "2026-11-30": {
-     "akteur": 11,
-     "lecteur": 41
+     "akteur": 25,
+     "lecteur": 44
     },
     "2026-12-01": {
      "akteur": 11,
@@ -660,8 +660,8 @@
      "lecteur": 22
     },
     "2026-12-04": {
-     "akteur": 37,
-     "lecteur": 55
+     "akteur": 43,
+     "lecteur": 57
     },
     "2026-12-05": {
      "akteur": 5,
@@ -672,8 +672,8 @@
      "lecteur": 3
     },
     "2026-12-07": {
-     "akteur": 60,
-     "lecteur": 96
+     "akteur": 65,
+     "lecteur": 93
     },
     "2026-12-08": {
      "akteur": 6,
@@ -685,7 +685,7 @@
     },
     "2026-12-10": {
      "akteur": 8,
-     "lecteur": 13
+     "lecteur": 15
     },
     "2026-12-11": {
      "akteur": 7,
@@ -737,7 +737,7 @@
     },
     "2027-01-07": {
      "akteur": 6,
-     "lecteur": 6
+     "lecteur": 5
     }
    }
   },
@@ -745,23 +745,23 @@
    "jours": {
     "2026-11-26": {
      "akteur": 44,
-     "lecteur": 80
+     "lecteur": 81
     },
     "2026-11-27": {
      "akteur": 13,
      "lecteur": 19
     },
     "2026-11-28": {
-     "akteur": 11,
-     "lecteur": 27
+     "akteur": 15,
+     "lecteur": 39
     },
     "2026-11-29": {
      "akteur": 5,
      "lecteur": 11
     },
     "2026-11-30": {
-     "akteur": 64,
-     "lecteur": 100
+     "akteur": 65,
+     "lecteur": 101
     },
     "2026-12-01": {
      "akteur": 2,
@@ -772,12 +772,12 @@
      "lecteur": 16
     },
     "2026-12-03": {
-     "akteur": 17,
-     "lecteur": 26
+     "akteur": 19,
+     "lecteur": 28
     },
     "2026-12-04": {
      "akteur": 14,
-     "lecteur": 12
+     "lecteur": 13
     },
     "2026-12-05": {
      "akteur": 2,
@@ -860,11 +860,11 @@
   "fuhrpark": {
    "jours": {
     "2026-11-26": {
-     "akteur": 10,
+     "akteur": 11,
      "lecteur": 21
     },
     "2026-11-27": {
-     "akteur": 1,
+     "akteur": 2,
      "lecteur": 11
     },
     "2026-11-28": {
@@ -876,8 +876,8 @@
      "lecteur": 31
     },
     "2026-11-30": {
-     "akteur": 58,
-     "lecteur": 82
+     "akteur": 62,
+     "lecteur": 84
     },
     "2026-12-01": {
      "akteur": 18,
@@ -888,7 +888,7 @@
      "lecteur": 1
     },
     "2026-12-03": {
-     "akteur": 14,
+     "akteur": 15,
      "lecteur": 24
     },
     "2026-12-04": {
@@ -968,32 +968,32 @@
      "lecteur": 0
     },
     "2027-01-07": {
-     "akteur": 0,
-     "lecteur": 0
+     "akteur": 1,
+     "lecteur": 2
     }
    }
   },
   "kraftstoff": {
    "jours": {
     "2026-11-26": {
-     "akteur": 39,
-     "lecteur": 57
+     "akteur": 38,
+     "lecteur": 56
     },
     "2026-11-27": {
      "akteur": 8,
      "lecteur": 28
     },
     "2026-11-28": {
-     "akteur": 54,
-     "lecteur": 87
+     "akteur": 58,
+     "lecteur": 92
     },
     "2026-11-29": {
      "akteur": 22,
      "lecteur": 43
     },
     "2026-11-30": {
-     "akteur": 26,
-     "lecteur": 50
+     "akteur": 28,
+     "lecteur": 54
     },
     "2026-12-01": {
      "akteur": 8,
@@ -1004,12 +1004,12 @@
      "lecteur": 10
     },
     "2026-12-03": {
-     "akteur": 50,
-     "lecteur": 58
+     "akteur": 52,
+     "lecteur": 60
     },
     "2026-12-04": {
-     "akteur": 17,
-     "lecteur": 26
+     "akteur": 21,
+     "lecteur": 32
     },
     "2026-12-05": {
      "akteur": 15,
@@ -1100,32 +1100,32 @@
      "lecteur": 21
     },
     "2026-11-28": {
-     "akteur": 37,
-     "lecteur": 60
+     "akteur": 39,
+     "lecteur": 63
     },
     "2026-11-29": {
      "akteur": 7,
      "lecteur": 11
     },
     "2026-11-30": {
-     "akteur": 38,
-     "lecteur": 64
+     "akteur": 43,
+     "lecteur": 67
     },
     "2026-12-01": {
-     "akteur": 14,
-     "lecteur": 23
+     "akteur": 17,
+     "lecteur": 28
     },
     "2026-12-02": {
      "akteur": 6,
      "lecteur": 9
     },
     "2026-12-03": {
-     "akteur": 27,
-     "lecteur": 26
+     "akteur": 28,
+     "lecteur": 27
     },
     "2026-12-04": {
-     "akteur": 9,
-     "lecteur": 10
+     "akteur": 11,
+     "lecteur": 12
     },
     "2026-12-05": {
      "akteur": 3,
@@ -1136,8 +1136,8 @@
      "lecteur": 5
     },
     "2026-12-07": {
-     "akteur": 44,
-     "lecteur": 49
+     "akteur": 48,
+     "lecteur": 53
     },
     "2026-12-08": {
      "akteur": 10,
@@ -1200,16 +1200,16 @@
      "lecteur": 0
     },
     "2027-01-07": {
-     "akteur": 0,
-     "lecteur": 1
+     "akteur": 1,
+     "lecteur": 3
     }
    }
   },
   "fahrgemeinschaft": {
    "jours": {
     "2026-11-26": {
-     "akteur": 19,
-     "lecteur": 53
+     "akteur": 18,
+     "lecteur": 50
     },
     "2026-11-27": {
      "akteur": 9,
@@ -1224,8 +1224,8 @@
      "lecteur": 71
     },
     "2026-11-30": {
-     "akteur": 54,
-     "lecteur": 73
+     "akteur": 58,
+     "lecteur": 79
     },
     "2026-12-01": {
      "akteur": 2,
@@ -1236,8 +1236,8 @@
      "lecteur": 9
     },
     "2026-12-03": {
-     "akteur": 23,
-     "lecteur": 34
+     "akteur": 24,
+     "lecteur": 35
     },
     "2026-12-04": {
      "akteur": 8,
@@ -1324,24 +1324,24 @@
   "statistiker": {
    "jours": {
     "2026-11-26": {
-     "akteur": 74,
-     "lecteur": 118
+     "akteur": 61,
+     "lecteur": 104
     },
     "2026-11-27": {
-     "akteur": 30,
-     "lecteur": 63
+     "akteur": 23,
+     "lecteur": 55
     },
     "2026-11-28": {
      "akteur": 27,
-     "lecteur": 56
+     "lecteur": 59
     },
     "2026-11-29": {
      "akteur": 46,
      "lecteur": 98
     },
     "2026-11-30": {
-     "akteur": 68,
-     "lecteur": 109
+     "akteur": 62,
+     "lecteur": 102
     },
     "2026-12-01": {
      "akteur": 20,
@@ -1352,8 +1352,8 @@
      "lecteur": 23
     },
     "2026-12-03": {
-     "akteur": 34,
-     "lecteur": 52
+     "akteur": 30,
+     "lecteur": 48
     },
     "2026-12-04": {
      "akteur": 18,
@@ -1440,16 +1440,16 @@
   "lnb": {
    "jours": {
     "2026-11-26": {
-     "akteur": 30,
-     "lecteur": 48
+     "akteur": 26,
+     "lecteur": 42
     },
     "2026-11-27": {
      "akteur": 17,
      "lecteur": 27
     },
     "2026-11-28": {
-     "akteur": 68,
-     "lecteur": 128
+     "akteur": 71,
+     "lecteur": 132
     },
     "2026-11-29": {
      "akteur": 58,
@@ -1468,12 +1468,12 @@
      "lecteur": 3
     },
     "2026-12-03": {
-     "akteur": 22,
-     "lecteur": 22
+     "akteur": 26,
+     "lecteur": 26
     },
     "2026-12-04": {
-     "akteur": 81,
-     "lecteur": 74
+     "akteur": 82,
+     "lecteur": 75
     },
     "2026-12-05": {
      "akteur": 5,
@@ -1556,12 +1556,12 @@
   "projektmanager": {
    "jours": {
     "2026-11-26": {
-     "akteur": 30,
+     "akteur": 31,
      "lecteur": 45
     },
     "2026-11-27": {
-     "akteur": 20,
-     "lecteur": 30
+     "akteur": 21,
+     "lecteur": 33
     },
     "2026-11-28": {
      "akteur": 26,
@@ -1588,8 +1588,8 @@
      "lecteur": 2
     },
     "2026-12-04": {
-     "akteur": 14,
-     "lecteur": 14
+     "akteur": 15,
+     "lecteur": 15
     },
     "2026-12-05": {
      "akteur": 3,
@@ -1664,56 +1664,56 @@
      "lecteur": 0
     },
     "2027-01-07": {
-     "akteur": 0,
-     "lecteur": 0
+     "akteur": 1,
+     "lecteur": 2
     }
    }
   },
   "qm": {
    "jours": {
     "2026-11-26": {
-     "akteur": 73,
-     "lecteur": 73
+     "akteur": 90,
+     "lecteur": 90
     },
     "2026-11-27": {
-     "akteur": 20,
-     "lecteur": 23
+     "akteur": 28,
+     "lecteur": 31
     },
     "2026-11-28": {
-     "akteur": 49,
-     "lecteur": 52
+     "akteur": 57,
+     "lecteur": 60
     },
     "2026-11-29": {
-     "akteur": 48,
+     "akteur": 50,
      "lecteur": 55
     },
     "2026-11-30": {
-     "akteur": 48,
-     "lecteur": 46
+     "akteur": 51,
+     "lecteur": 49
     },
     "2026-12-01": {
-     "akteur": 19,
-     "lecteur": 33
+     "akteur": 20,
+     "lecteur": 34
     },
     "2026-12-02": {
      "akteur": 13,
      "lecteur": 18
     },
     "2026-12-03": {
-     "akteur": 10,
-     "lecteur": 15
+     "akteur": 13,
+     "lecteur": 18
     },
     "2026-12-04": {
-     "akteur": 15,
-     "lecteur": 20
+     "akteur": 18,
+     "lecteur": 23
     },
     "2026-12-05": {
-     "akteur": 9,
-     "lecteur": 12
+     "akteur": 13,
+     "lecteur": 18
     },
     "2026-12-06": {
-     "akteur": 26,
-     "lecteur": 39
+     "akteur": 22,
+     "lecteur": 35
     },
     "2026-12-07": {
      "akteur": 7,
@@ -1789,23 +1789,23 @@
    "jours": {
     "2026-11-26": {
      "akteur": 184,
-     "lecteur": 310
+     "lecteur": 312
     },
     "2026-11-27": {
-     "akteur": 165,
+     "akteur": 164,
      "lecteur": 217
     },
     "2026-11-28": {
-     "akteur": 134,
-     "lecteur": 201
+     "akteur": 143,
+     "lecteur": 214
     },
     "2026-11-29": {
-     "akteur": 126,
-     "lecteur": 192
+     "akteur": 127,
+     "lecteur": 193
     },
     "2026-11-30": {
-     "akteur": 105,
-     "lecteur": 171
+     "akteur": 129,
+     "lecteur": 197
     },
     "2026-12-01": {
      "akteur": 64,
@@ -1817,31 +1817,31 @@
     },
     "2026-12-03": {
      "akteur": 77,
-     "lecteur": 150
+     "lecteur": 151
     },
     "2026-12-04": {
-     "akteur": 71,
-     "lecteur": 105
+     "akteur": 80,
+     "lecteur": 114
     },
     "2026-12-05": {
      "akteur": 78,
      "lecteur": 141
     },
     "2026-12-06": {
-     "akteur": 68,
+     "akteur": 67,
      "lecteur": 125
     },
     "2026-12-07": {
-     "akteur": 21,
-     "lecteur": 29
+     "akteur": 22,
+     "lecteur": 30
     },
     "2026-12-08": {
      "akteur": 48,
      "lecteur": 80
     },
     "2026-12-09": {
-     "akteur": 64,
-     "lecteur": 124
+     "akteur": 84,
+     "lecteur": 147
     },
     "2026-12-10": {
      "akteur": 14,
@@ -1897,23 +1897,23 @@
     },
     "2027-01-07": {
      "akteur": 0,
-     "lecteur": 0
+     "lecteur": 1
     }
    },
    "comptes": {
     "p-vt2609-m01": {
      "2026-11-26": 55,
-     "2026-11-27": 21,
-     "2026-11-28": 29,
-     "2026-11-29": 22,
-     "2026-11-30": 11,
+     "2026-11-27": 20,
+     "2026-11-28": 39,
+     "2026-11-29": 20,
+     "2026-11-30": 12,
      "2026-12-01": 6,
      "2026-12-02": 4,
      "2026-12-03": 9,
      "2026-12-04": 13,
      "2026-12-05": 14,
      "2026-12-06": 11,
-     "2026-12-07": 2,
+     "2026-12-07": 3,
      "2026-12-08": 6,
      "2026-12-09": 10,
      "2026-12-10": 2,
@@ -1926,25 +1926,47 @@
      "2026-12-25": 1
     },
     "p-vt2609-m03": {
-     "2026-11-26": 16,
+     "2026-11-26": 17,
      "2026-11-27": 49,
-     "2026-11-28": 18,
+     "2026-11-28": 17,
      "2026-11-29": 12,
-     "2026-11-30": 8,
+     "2026-11-30": 23,
      "2026-12-01": 1,
      "2026-12-02": 9,
      "2026-12-03": 6,
-     "2026-12-04": 14,
+     "2026-12-04": 19,
      "2026-12-05": 5,
      "2026-12-06": 4,
      "2026-12-07": 4,
      "2026-12-08": 1,
-     "2026-12-09": 4,
+     "2026-12-09": 20,
      "2026-12-10": 1,
      "2026-12-12": 1,
      "2026-12-14": 1,
      "2026-12-15": 1,
      "2026-12-16": 1
+    },
+    "p-vt2609-m06": {
+     "2026-11-26": 5,
+     "2026-11-27": 6,
+     "2026-11-28": 4,
+     "2026-11-29": 4,
+     "2026-11-30": 1,
+     "2026-12-01": 5,
+     "2026-12-02": 2,
+     "2026-12-03": 4,
+     "2026-12-04": 4,
+     "2026-12-05": 4,
+     "2026-12-06": 4,
+     "2026-12-07": 1,
+     "2026-12-08": 3,
+     "2026-12-09": 4,
+     "2026-12-10": 1,
+     "2026-12-11": 2,
+     "2026-12-12": 1,
+     "2026-12-13": 3,
+     "2026-12-14": 2,
+     "2026-12-15": 1
     },
     "p-vt2609-m05": {
      "2026-11-26": 14,
@@ -1967,12 +1989,12 @@
      "2026-11-26": 22,
      "2026-11-27": 18,
      "2026-11-28": 4,
-     "2026-11-29": 37,
+     "2026-11-29": 39,
      "2026-11-30": 5,
      "2026-12-01": 2,
      "2026-12-02": 4,
      "2026-12-03": 8,
-     "2026-12-04": 9,
+     "2026-12-04": 10,
      "2026-12-05": 4,
      "2026-12-06": 4,
      "2026-12-07": 1,
@@ -1986,8 +2008,8 @@
      "2026-11-26": 14,
      "2026-11-27": 5,
      "2026-11-28": 4,
-     "2026-11-29": 6,
-     "2026-11-30": 5,
+     "2026-11-29": 7,
+     "2026-11-30": 10,
      "2026-12-01": 2,
      "2026-12-02": 1,
      "2026-12-03": 4,
@@ -1996,7 +2018,7 @@
      "2026-12-06": 6,
      "2026-12-07": 1,
      "2026-12-08": 3,
-     "2026-12-09": 5,
+     "2026-12-09": 9,
      "2026-12-10": 2,
      "2026-12-11": 1,
      "2026-12-14": 1,
@@ -2007,10 +2029,10 @@
      "2026-11-27": 8,
      "2026-11-28": 5,
      "2026-11-29": 5,
-     "2026-11-30": 1,
+     "2026-11-30": 4,
      "2026-12-01": 2,
      "2026-12-02": 1,
-     "2026-12-03": 5,
+     "2026-12-03": 6,
      "2026-12-04": 4,
      "2026-12-05": 5,
      "2026-12-06": 5
@@ -2037,24 +2059,6 @@
      "2026-12-14": 1,
      "2026-12-15": 2,
      "2026-12-16": 1
-    },
-    "p-vt2609-m13": {
-     "2026-11-26": 7,
-     "2026-11-27": 6,
-     "2026-11-28": 5,
-     "2026-11-29": 4,
-     "2026-11-30": 4,
-     "2026-12-01": 4,
-     "2026-12-02": 3,
-     "2026-12-03": 7,
-     "2026-12-04": 2,
-     "2026-12-05": 3,
-     "2026-12-06": 4,
-     "2026-12-07": 1,
-     "2026-12-08": 4,
-     "2026-12-09": 3,
-     "2026-12-11": 1,
-     "2026-12-14": 1
     },
     "p-vt2609-m10": {
      "2026-11-26": 7,
@@ -2095,28 +2099,6 @@
      "2026-12-12": 1,
      "2026-12-13": 2,
      "2026-12-14": 1,
-     "2026-12-15": 1
-    },
-    "p-vt2609-m06": {
-     "2026-11-26": 4,
-     "2026-11-27": 6,
-     "2026-11-28": 4,
-     "2026-11-29": 4,
-     "2026-11-30": 1,
-     "2026-12-01": 5,
-     "2026-12-02": 2,
-     "2026-12-03": 4,
-     "2026-12-04": 4,
-     "2026-12-05": 4,
-     "2026-12-06": 4,
-     "2026-12-07": 1,
-     "2026-12-08": 3,
-     "2026-12-09": 4,
-     "2026-12-10": 1,
-     "2026-12-11": 2,
-     "2026-12-12": 1,
-     "2026-12-13": 3,
-     "2026-12-14": 2,
      "2026-12-15": 1
     },
     "p-vt2609-m08": {
@@ -2178,6 +2160,24 @@
      "2026-12-11": 1,
      "2026-12-14": 1,
      "2026-12-15": 1
+    },
+    "p-vt2609-m13": {
+     "2026-11-26": 5,
+     "2026-11-27": 6,
+     "2026-11-28": 5,
+     "2026-11-29": 4,
+     "2026-11-30": 4,
+     "2026-12-01": 4,
+     "2026-12-02": 3,
+     "2026-12-03": 6,
+     "2026-12-04": 5,
+     "2026-12-05": 3,
+     "2026-12-06": 3,
+     "2026-12-07": 1,
+     "2026-12-08": 4,
+     "2026-12-09": 3,
+     "2026-12-11": 1,
+     "2026-12-14": 1
     },
     "p-vt2609-m14": {
      "2026-11-26": 7,
@@ -2301,7 +2301,7 @@
   {
    "profil": "teamleiter",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "einsatzleiter",
@@ -2396,7 +2396,7 @@
   {
    "profil": "material",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "fuhrpark",
@@ -2427,11 +2427,6 @@
    "profil": "fuhrpark",
    "tag": "2027-01-06",
    "motif": "aucun geste acteur ce jour, alors que 3 gestes d'autres profils y sont posés"
-  },
-  {
-   "profil": "fuhrpark",
-   "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "kraftstoff",
@@ -2466,7 +2461,7 @@
   {
    "profil": "kraftstoff",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "unterkunft",
@@ -2497,11 +2492,6 @@
    "profil": "unterkunft",
    "tag": "2027-01-06",
    "motif": "aucun geste acteur ce jour, alors que 3 gestes d'autres profils y sont posés"
-  },
-  {
-   "profil": "unterkunft",
-   "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "fahrgemeinschaft",
@@ -2536,7 +2526,7 @@
   {
    "profil": "fahrgemeinschaft",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "statistiker",
@@ -2571,7 +2561,7 @@
   {
    "profil": "statistiker",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "lnb",
@@ -2606,7 +2596,7 @@
   {
    "profil": "lnb",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "projektmanager",
@@ -2637,11 +2627,6 @@
    "profil": "projektmanager",
    "tag": "2027-01-06",
    "motif": "aucun geste acteur ce jour, alors que 3 gestes d'autres profils y sont posés"
-  },
-  {
-   "profil": "projektmanager",
-   "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "qm",
@@ -2676,7 +2661,7 @@
   {
    "profil": "qm",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "mitarbeiter",
@@ -2706,7 +2691,7 @@
   {
    "profil": "mitarbeiter",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   }
  ],
  "droitsDeLecture": "inconnu : PROFILE-LAUF-4.json (menue et droits de lecture par profil, lot K10) n'est pas encore pousse ; un profil jamais lecteur d'un module qu'il a le droit de lire ne peut pas encore se dire"

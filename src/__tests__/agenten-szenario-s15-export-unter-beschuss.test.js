@@ -1,3 +1,5 @@
+import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  S15 — « Export unter Beschuss: Loeschung, Konkurrenz, Sprache »
 //  (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md, ligne 638)
@@ -69,9 +71,10 @@ const ALI = "Ali Demir";
 // Elena : Werkstudentin, contrat AVEC Zuschläge, taux 12,50 €/h.
 const SD = () => ({
   mitarbeiter: [
-    { id: "p-kette-s15-elena", name: ELENA, personalnr: "P-KETTE-S15-EL",
+    // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV ne lit que `datevPersonalnr` (1–5 chiffres).
+    { id: "p-kette-s15-elena", name: ELENA, personalnr: "P-KETTE-S15-EL", datevPersonalnr: "1501",
       steuerklasse: 1, vertrag: "vollzeit_168" },
-    { id: "p-kette-s15-ali", name: ALI, personalnr: "P-KETTE-S15-AL",
+    { id: "p-kette-s15-ali", name: ALI, personalnr: "P-KETTE-S15-AL", datevPersonalnr: "1502",
       steuerklasse: 3, vertrag: "vollzeit_168" },
   ],
   loehne: { "p-kette-s15-elena": { std: 12.5 }, "p-kette-s15-ali": { std: 18 } },
@@ -115,9 +118,9 @@ describe("S15 ① 09:00 — le 1er tirage, avant que la cascade ne parte", () =>
 
   it("le fichier DATEV porte sa Personalnummer, sa Steuerklasse et la Lohnart 2001", () => {
     const datei = csvDatev(monat(SD()), SD(), null);
-    expect(datei).toContain("P-KETTE-S15-EL");
-    expect(datei).toMatch(/P-KETTE-S15-EL;Elena Marin;1;2026-09;1000;/);
-    expect(datei).toMatch(/2001;Rundung \(Auszahlung\);0\.00;0\.49;/);
+    expect(datei).toContain("1501");   // EXT-06b 28.10 : datevPersonalnr, plus personalnr
+    expect(datei).toMatch(/1501;Elena Marin;1;2026-09;1000;/);
+    expect(datei).toMatch(/2001;Rundung \(Auszahlung\);0,00;0,49;/);
   });
 });
 
@@ -184,9 +187,9 @@ describe("S15 ③ 09:05 — Irina compare l'ancien et le nouveau fichier", () =>
     // Et l'on nomme ce que la comparaison brute couvre : la Personalnummer
     // (qui basculait sur le nom), la Steuerklasse (qui tombait à vide) et
     // l'ordre des lignes, que S15 exige inchangé.
-    expect(zweite).toContain("P-KETTE-S15-EL;Elena Marin;1;2026-09;1000;");
-    expect(zweite).toMatch(/2001;Rundung \(Auszahlung\);0\.00;0\.49;/);
-    const namen = (t) => t.trim().split("\n").slice(1).map((l) => l.split(";")[1]);
+    expect(zweite).toContain("1501;Elena Marin;1;2026-09;1000;");   // EXT-06b 28.10 : datevPersonalnr (registre des départs)
+    expect(zweite).toMatch(/2001;Rundung \(Auszahlung\);0,00;0,49;/);
+    const namen = (t) => t.trim().split(/\r?\n/).slice(1).map((l) => l.split(";")[1]);
     expect(namen(zweite)).toEqual(namen(erste));
   });
 

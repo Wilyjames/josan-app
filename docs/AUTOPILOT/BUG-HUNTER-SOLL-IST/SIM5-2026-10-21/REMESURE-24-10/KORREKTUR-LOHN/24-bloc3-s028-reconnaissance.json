@@ -1,0 +1,217 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc3-s028-reconnaissance-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto_ouvert": "p-rolle-einsatzleiter",
+ "konto_habituel": "p-rolle-lohn",
+ "mandat": "Wilfrid, 25.10 : « Fait s028 tu as mon approbation.. u dois faire tt ce que u as a faire / U as ma signature ». Sans ce mot je n'ouvre aucun compte qui n'est pas le mien",
+ "avis_a_S1": "j'ai ouvert p-rolle-einsatzleiter le 25.10 (voir t0). Le refresh token Supabase tourne à chaque chargement (porte-s3.mjs:63) : si une session S1 était vivante sur ce compte, elle devra se reconnecter. Ma session a été la plus courte possible et n'a RIEN écrit",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:44:06.879Z",
+ "ce_que_cette_passe_fait": "une RECONNAISSANCE, sans aucune écriture : le droit d'écrire, les prises de la ligne de poste, et le mur des qualifications s'il se dit à l'affectation",
+ "ce_que_cette_passe_ne_fait_pas": "elle ne pose aucune Schicht, ne remplit aucun champ, ne clique aucun Speichern. La décision de semer vient APRÈS, en connaissance de ce qui est posable",
+ "le_fait_nouveau_que_je_signale": "à 09:03 ce matin la ligne sim5-kw45-deblocage a rendu que la KW45 blanche est le symptôme du défaut de persistance DÉJÀ DÉCLARÉ et a arrêté son semis pour ne pas fabriquer un faux vert ; et ma mesure du bloc 2 montre que S028 ne suffirait pas (326 postes nommés, 0 confirmation)",
+ "build_servi": "index-C6paDQ0l.js",
+ "q1_droit_d_ecrire": {
+  "nur_lesen_present": false,
+  "mots_de_refus": [],
+  "cartes": 38,
+  "boutons_d_ecriture": [
+   {
+    "t": "⛔ 38 Schichten unvollständig",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   },
+   {
+    "t": "＋ Schicht",
+    "off": false
+   }
+  ]
+ },
+ "q2_prises_du_kasten": {
+  "prises_k2": 17,
+  "ancres": [
+   "k2-eigentum",
+   "k2-kunde",
+   "k2-kunde-feld",
+   "k2-funktion",
+   "k2-gemeldet",
+   "k2-gemeldet-feld",
+   "k2-abgerechnet",
+   "k2-abgerechnet-feld",
+   "k2-material",
+   "k2-material-feld",
+   "k2-einheit",
+   "k2-einheit-feld"
+  ],
+  "nb_selects_sur_la_page": 2,
+  "selects_proposant_un_de_mes_sujets": 0,
+  "mes_sujets_proposes": [],
+  "k2_funktion": {
+   "desactive": false,
+   "nb_options": 20,
+   "valeur": "150 SA"
+  },
+  "combien_k2_desactives": 0
+ },
+ "q3_mur_des_qualifications": {
+  "mots_trouves": [
+   "fehlt"
+  ],
+  "extraits": {
+   "fehlt": "prechpartner, Treffpunkt, 150 SA · Name fehlt, 100 SI · Name fehlt, Personal, Fahrzeug (oder „Ohne Fahrzeug“) Kein Material nötig "
+  },
+  "avertissements_de_carte": 0
+ },
+ "ecritures_reseau_de_ma_main": [
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  }
+ ],
+ "nb_ecritures": 26,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

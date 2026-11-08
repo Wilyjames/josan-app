@@ -170,7 +170,7 @@ let TYP_RANG = 0;
 async function versDokumente(page, o) {
   await klickText(page, "PERSONAL & KOSTEN");
   await o.attendre(400);
-  await klickText(page, "Dokumente & Scheine", { genau: true });
+  await klickText(page, "Dokumente & Befähigungen", { genau: true });
   let sur = false;
   for (let i = 0; i < 15 && !sur; i++) {
     await o.attendre(500);

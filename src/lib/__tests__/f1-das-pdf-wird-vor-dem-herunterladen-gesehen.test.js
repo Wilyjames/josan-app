@@ -37,8 +37,9 @@ const Q = vi.hoisted(() => ({ gelesen: [], viewports: [], absichten: [] }));
 // pdf.js, la VRAIE bibliothèque (build legacy, celle que node sait lire) :
 // seule la peinture est doublée, parce qu'il n'y a pas de canvas hors
 // navigateur. Le banc garde la trace des octets que pdf.js a reçus.
-vi.mock("pdfjs-dist", async () => {
-  const echt = await import("pdfjs-dist/legacy/build/pdf.mjs");
+// 03.11.2026 : `pdfjsLaden` charge la version legacy (polyfills) — c'est elle qu'on double.
+vi.mock("pdfjs-dist/legacy/build/pdf.mjs", async () => {
+  const echt = await vi.importActual("pdfjs-dist/legacy/build/pdf.mjs");
   return {
     GlobalWorkerOptions: {},
     getDocument: (opts) => {
@@ -61,7 +62,7 @@ vi.mock("pdfjs-dist", async () => {
     },
   };
 });
-vi.mock("pdfjs-dist/build/pdf.worker.min.mjs?url", () => ({ default: "pdf.worker.min.mjs" }));
+vi.mock("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url", () => ({ default: "pdf.worker.min.mjs" }));
 
 // L'arbre des modules se paie AVANT la montre (jspdf, pdf.js).
 await import("../dokument/pdf.js");
@@ -216,7 +217,7 @@ describe("HÔTES · Wortlaut 258 — le geste est CÂBLÉ, et il fabrique la mê
   it("PhaseCSchirme porte `ansehenGeste`, et il passe par `pdfErzeugen` comme le téléchargement", async () => {
     const src = await lire("modules/phasec/PhaseCSchirme.jsx");
     expect(src).toMatch(/const ansehenGeste = async \(id\) => \{/);
-    expect(src).toMatch(/const \{ plan, datei \} = await pdfErzeugen\(dok, gab\);\s*\n\s*return \{ \.\.\.\(await pdfAnsehen\(datei\)\), plan \};/);
+    expect(src).toMatch(/const \{ plan, datei, gekuerzt \} = await pdfErzeugen\(dok, gab\);\s*\n\s*return \{ \.\.\.\(await pdfAnsehen\(datei\)\), plan, gekuerzt \};/); // R34 : + `gekuerzt`
     // Le refus nommé du contrat, mot pour mot celui du téléchargement.
     expect(src).toContain('if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };');
   });

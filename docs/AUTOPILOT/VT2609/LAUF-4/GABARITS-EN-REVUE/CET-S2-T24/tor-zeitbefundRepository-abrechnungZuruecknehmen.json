@@ -1,0 +1,14 @@
+{
+  "familie": "tor-zeitbefundRepository-abrechnungZuruecknehmen",
+  "schirm": "lohnmonat",
+  "braucht": ["id", "grund"],
+  "toren": ["zeitbefundRepository.abrechnungZuruecknehmen"],
+  "schritte": [
+    { "klick": "lm-volet-zeit", "nav": true },
+    { "warte": "ze-schirm" },
+    { "klick": "tr:has([data-zelle=\"${eingabe.id}::durchfuehrung\"]) [data-anker=\"ze-abr-zurueck\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Repris de l'ancienne proposition de CET-S2 (origin/l4c-cets2, GABARITS-EN-REVUE/CET-S2/PAQUET-1), RELU contre la tête 39f14f7cc, les numéros de ligne ayant bougé. Chemin : App.jsx:16678 (data-anker=\"lm-volet-zeit\", vue lohnmonat) -> Zeiterfassung (sicht lohn) ; ze-schirm = src/modules/zeitbefund/components/Zeiterfassung.jsx:807. LA LIGNE SE VISE PAR SON ID RÉEL : eingabe.id = z.id (« t:2026-11-26|p:jonas weber ») et la cellule Durchführung de la MÊME <tr data-anker=ze-zeile> porte data-zelle={zellId(z.id,\"durchfuehrung\")} = « <z.id>::durchfuehrung » (:1254), donc tr:has([data-zelle=...]) désigne exactement la ligne, sans texte ni position. Le bouton « Zurücknehmen » du décompte (data-anker=ze-abr-zurueck, :1654-1659, rendu seulement si abr) appelle onAbrechnungZurueck(z) -> abrechnungZurueck (:471-481) : frage « Abrechnung zurücknehmen » (motif Pflicht, mehrzeilig -> textarea.frage-voll) -> zeitbefundRepository.abrechnungZuruecknehmen({id: z.id, abrechnungId: a.id (lu dans la ligne, jamais cité : la valeur du Drehbuch est une marque de remplacement), grund}). abrechnungId n'est donc pas dans braucht. DOUTES : la période affichée par défaut peut ne pas contenir le jour de l'id (ligne absente : échec franc, rien n'est écrit) ; la précondition (un décompte posé) n'est pas garantie : sans elle le bouton n'existe pas, même échec franc."
+}

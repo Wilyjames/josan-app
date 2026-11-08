@@ -72,6 +72,24 @@ const hooksPath = (dir) => {
   try { return git(dir, ["config", "--get", "core.hooksPath"]); } catch { return ""; }
 };
 
+/** LA RACINE DU DÉPÔT DONT GIT LIT LA CONFIGURATION.
+ *
+ *  24.10.2026 — DANS UN WORKTREE, CE N'EST PAS CELLE DE L'ARBRE OÙ L'ON EST.
+ *  Un worktree PARTAGE la configuration de son dépôt principal : `core.hooksPath`
+ *  y désigne les crochets du dépôt d'à côté, et c'est eux que git joue. Mesuré
+ *  chez la pose : `core.hooksPath` = `C:\Users\wilfr\josan-app\scripts\githooks`
+ *  pendant que sa racine de travail était `…/AppData/Local/Temp/josan-train2`.
+ *  Le dépôt est armé exactement pareil ; c'est la question qui était mal posée.
+ *
+ *  `git rev-parse --git-common-dir` rend le `.git` PARTAGÉ (celui du dépôt
+ *  principal depuis un worktree, le sien dans un clone ordinaire) : son dossier
+ *  parent est donc la racine qu'il faut pour juger un chemin de crochets. */
+const depotWurzel = (dir) => {
+  try {
+    return dirname(resolve(dir, git(dir, ["rev-parse", "--git-common-dir"]).replace(/\\/g, "/")));
+  } catch { return dir; }
+};
+
 describe("n°486 · l'armage vit DANS le dépôt, plus seulement dans la chaîne de déploiement", () => {
   it("① le `prepare` du package appelle l'armage — donc `npm install` et `npm ci` l'exécutent", () => {
     const pkg = JSON.parse(readFileSync(join(RACINE, "package.json"), "utf8"));
@@ -165,7 +183,43 @@ describe("n°486 · l'armage vit DANS le dépôt, plus seulement dans la chaîne
   });
 
   it("⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de quoi se fermer", () => {
-    expect(hooksPath(RACINE)).toBe("scripts/githooks");
-    expect(existsSync(join(RACINE, "scripts", "githooks", "pre-commit"))).toBe(true);
+    //  24.10.2026 — CETTE CLAUSE MESURAIT L'ENVIRONNEMENT, PAS LE DÉPÔT, et
+    //  c'est pour ça qu'elle rougissait chez l'une et restait verte chez
+    //  l'autre. Elle exigeait la CHAÎNE `"scripts/githooks"`, alors que
+    //  `git config --get core.hooksPath` rend selon la machine un chemin
+    //  ABSOLU — chez Wilfrid `C:\Users\wilfr\josan-app\scripts\githooks`.
+    //  Le dépôt y est pourtant armé exactement pareil. Un banc qui rougit
+    //  chez quiconque travaille en worktree, ou sous un autre système, ne
+    //  mesure plus le dépôt : il accuse un lot innocent.
+    //
+    //  CE QU'ELLE VOULAIT DIRE, et qu'elle mesure maintenant : le dépôt
+    //  DÉSIGNE bien son dossier de crochets, quel que soit le chemin que git
+    //  imprime — relatif ou absolu, barres obliques ou inverses.
+    //
+    //  SECONDE PASSE, 24.10 AU SOIR — ET LA PREMIÈRE NE SUFFISAIT PAS. Résoudre
+    //  contre la racine de TRAVAIL laissait la clause rouge dans un worktree,
+    //  parce qu'un worktree partage la configuration de son dépôt principal :
+    //  `core.hooksPath` y pointe légitimement ailleurs. On résout donc contre la
+    //  racine du dépôt dont git LIT la configuration (`--git-common-dir`), qui
+    //  est la même dans un clone ordinaire. La règle gardée ne bouge pas d'un
+    //  mot ; c'est la racine de référence qui était fausse.
+    //
+    //  ⚠ CE QUE CETTE CLAUSE NE JUGE PAS, ET NE DOIT PAS JUGER. La pose a
+    //  trouvé qu'en worktree le crochet JOUÉ n'est pas celui de l'arbre qu'on
+    //  commite : chez elle, un `pre-commit` du 29 août travaillait sur un arbre
+    //  d'octobre, et c'est ce qui réécrivait `WORTLAUT-ABDECKUNG.md` à chacun de
+    //  ses commits. C'est un fait d'OUTILLAGE, vrai et utile — et il n'a pas sa
+    //  place ici : un banc sur le CONTENU du dépôt qui se met à juger
+    //  l'installation de celui qui le joue redevient exactement ce qu'on vient
+    //  de réparer, une clause qui accuse un lot innocent. Elle est nommée ici
+    //  pour être lue, pas mesurée ici pour rougir.
+    const WURZEL = depotWurzel(RACINE);
+    const dit = hooksPath(RACINE);
+    expect(dit, "le dépôt doit DÉSIGNER un dossier de crochets").toBeTruthy();
+    expect(resolve(WURZEL, dit.replace(/\\/g, "/")),
+      "et ce dossier est `scripts/githooks` du dépôt dont git lit la config — relatif ou absolu")
+      .toBe(resolve(WURZEL, "scripts", "githooks"));
+    //  et le crochet que git jouera existe, là où git le cherchera
+    expect(existsSync(join(resolve(WURZEL, "scripts", "githooks"), "pre-commit"))).toBe(true);
   });
 });

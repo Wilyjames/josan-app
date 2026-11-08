@@ -1,0 +1,97 @@
+{
+  "etape": "S066",
+  "quand": "2026-10-25T11:38:20.542Z",
+  "build_servi_debut": "index-BpVJWF4F.js",
+  "build_servi_fin": "index-BpVJWF4F.js",
+  "jour_corrige": "2026-11-02",
+  "jour_temoin": "2026-11-03",
+  "assertions": {
+    "temoin_avant": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 T15 SIM5 — Trajet d'exercice\n🕓 07:30\n2 PLATZ/PLÄTZE FREI\n👤 Fahrer: Benoit Muster\n🚙 Privatauto\n📍 Abfahrtsort: Sammelplatz Témoin 3\n🧑‍🤝‍🧑 noch niemand\n+ Mitfahrer\n🗑\n✎ Fahrt bearbeiten",
+    "avant_correction": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 T15 SIM5 — Trajet d'exercice\n🕓 06:15\n2 PLATZ/PLÄTZE FREI\n👤 Fahrer: Benoit Muster\n🚙 Privatauto\n📍 Abfahrtsort: Sammelplatz Musterweg 1, Gelsenkirchen\n👷 Alice Muster\n+ Mitfahrer\n↩ Alice Muster\n🗑\n✎ Fahrt bearbeiten",
+    "P03_refus_sans_permis": {
+      "texte": "Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170).",
+      "refuse": true
+    },
+    "P02_toast": "Fahrt geändert ✓",
+    "apres_correction": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 T15 SIM5 — Trajet d'exercice\n🕓 05:45\n1 PLATZ/PLÄTZE FREI\n👤 Fahrer: Cem Muster\n🚙 Privatauto\n📍 Abfahrtsort: Sammelplatz Bahnhof 2, Gelsenkirchen\n👷 Alice Muster\n👷 Daria Muster\n+ Mitfahrer\n↩ Alice Muster\n↩ Daria Muster\n🗑\n✎ Fahrt bearbeiten",
+    "temoin_apres": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 T15 SIM5 — Trajet d'exercice\n🕓 07:30\n2 PLATZ/PLÄTZE FREI\n👤 Fahrer: Benoit Muster\n🚙 Privatauto\n📍 Abfahrtsort: Sammelplatz Témoin 3\n🧑‍🤝‍🧑 noch niemand\n+ Mitfahrer\n🗑\n✎ Fahrt bearbeiten",
+    "N02_temoin_intact": true,
+    "P01_probleme_pour_notre_fahrt": 0
+  },
+  "instances": {
+    "S066-M03": {
+      "role_dans_le_trajet": "remplaçant (conducteur)",
+      "panneau_present": true,
+      "trajet_visible": false,
+      "nouvelle_abfahrt_lisible": false,
+      "problem_melden_disponible": 0,
+      "texte_panneau": "🚗\nMEINE FAHRGEMEINSCHAFT\nMit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.\nAktuell bist du in keiner bestätigten Fahrgemeinschaft."
+    },
+    "S066-M04": {
+      "role_dans_le_trajet": "passagère ajoutée",
+      "panneau_present": true,
+      "trajet_visible": false,
+      "nouvelle_abfahrt_lisible": false,
+      "problem_melden_disponible": 0,
+      "texte_panneau": "🚗\nMEINE FAHRGEMEINSCHAFT\nMit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.\nAktuell bist du in keiner bestätigten Fahrgemeinschaft."
+    },
+    "S066-M01": {
+      "role_dans_le_trajet": "passagère d'origine",
+      "panneau_present": true,
+      "trajet_visible": false,
+      "nouvelle_abfahrt_lisible": false,
+      "problem_melden_disponible": 0,
+      "texte_panneau": "🚗\nMEINE FAHRGEMEINSCHAFT\nMit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.\nAktuell bist du in keiner bestätigten Fahrgemeinschaft."
+    }
+  },
+  "journal": [
+    {
+      "jour_temoin_regle": "2026-11-03"
+    },
+    {
+      "toast_fahrt_temoin": null
+    },
+    {
+      "jour_corrige_regle": "2026-11-02"
+    },
+    {
+      "fahrt_du_02_11_presente": true
+    },
+    {
+      "conducteur_sans_permis_selectionnable": true
+    },
+    {
+      "toast_tentative_sans_permis": "Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170)."
+    },
+    {
+      "remplacant_selectionne": true
+    },
+    {
+      "toast_remplacement": "Fahrt geändert ✓"
+    },
+    {
+      "passager_ajoute_selectionne": true
+    },
+    {
+      "toast_passager_ajoute": null
+    },
+    {
+      "carte_relue_02_11": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 T15 SIM5 — Trajet d'exercice\n🕓 05:45\n1 PLATZ/PLÄTZE FREI\n👤 Fahrer: Cem Muster\n🚙 Privatauto\n📍 Abfahrtsort: Sammelplatz Bahnhof 2, Gelsenkirchen\n👷 Alice Muster\n👷 Daria Muster\n+ Mitfahrer\n↩ Alice Muster\n↩ Daria Muster\n🗑\n✎ Fahrt bearbeiten"
+    },
+    {
+      "N02_temoin_intact": true
+    },
+    {
+      "probleme_total_et_pour_notre_fahrt": {
+        "total": 9,
+        "pour_notre_fahrt": 0
+      }
+    }
+  ],
+  "refus": [
+    {
+      "geste": "Fahrer wechseln vers un conducteur sans permis",
+      "texte": "Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170)."
+    }
+  ]
+}

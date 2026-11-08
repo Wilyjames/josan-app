@@ -15,7 +15,7 @@ import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
   hinfaelligeUebernommenIds, uebernommenId,
   hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
 
 export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
   const mat = useMaterial();
@@ -204,7 +204,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // meme que ce lot a defendue ailleurs : ne pas faire dependre sa
       // propre justesse de la garantie d'un module voisin quand deux mots
       // suffisent a s'en passer.
-      if (zuletzt.current === signatur) zuletzt.current = null;
+      if (zuletzt.current === signatur && !istVerweigerung(e)) zuletzt.current = null;   // R3.4 : un refus de droit ne se rejoue pas sans geste
       console.warn("[material] waechter", e);
     });
     // n°269 — `weeks`, `vorschlagEntscheidungen` et `rueckgaben` entrent dans

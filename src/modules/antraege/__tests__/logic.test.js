@@ -57,14 +57,16 @@ describe("n°115 — le Vorschuss se coupe au salaire du 15", () => {
 });
 
 describe("routage & compétence (n°96 : GF/Teamleiter tranchent, les Abteilungen voient)", () => {
-  it("Tausch → Einsatzleiter ; Vorschuss → GF/Teamleiter (n°96 mot à mot)", () => {
+  // 27.10.2026 — Inhaber (§6.17 ①) remplace n°96 pour le Vorschuss : GF et Lohn.
+  it("Tausch → Einsatzleiter ; Vorschuss → GF/Lohn (Inhaber 27.10)", () => {
     expect(zustaendigFuer("tausch")).toEqual(["einsatzleiter"]);
-    expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "teamleiter"]);
+    expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "lohn"]);
   });
-  it("kannBearbeiten : le Lohn ne DÉCIDE plus le Vorschuss — GF/TL/Master oui", () => {
+  it("kannBearbeiten : le Teamleiter ne DÉCIDE plus le Vorschuss — GF/Lohn/Master oui", () => {
     expect(kannBearbeiten("einsatzleiter", "tausch")).toBe(true);
     expect(kannBearbeiten("einsatzleiter", "vorschuss")).toBe(false);
-    expect(kannBearbeiten("lohn", "vorschuss")).toBe(false);
+    expect(kannBearbeiten("teamleiter", "vorschuss")).toBe(false);
+    expect(kannBearbeiten("lohn", "vorschuss")).toBe(true);
     expect(kannBearbeiten("chefin", "vorschuss")).toBe(true);
     expect(kannBearbeiten("teamleiter", "tausch")).toBe(true);
     expect(kannBearbeiten("master", "vorschuss")).toBe(true);

@@ -8,7 +8,6 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { isoDay } from "../../../lib/dates.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
 // 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
@@ -26,16 +25,16 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js";
 // S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
-import { LN_STATUS_META } from "../logic.js";
-import { useSakraLn } from "../hooks.js";
-import SakraKanal from "./SakraKanal.jsx";
+import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
+import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
+import SakraKanal from "./SakraKanal.jsx"; import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
 import DatumFeld from "../../../components/DatumFeld.jsx";
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
 //  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
-export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false }) {
-  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
+export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false, antraege = null }) {
+  const { laedt, eintraege, nichtMoeglich = [], bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync, antraege });   // E5 4b : les Anträge du salarié, comme « Heute »
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
   const [busy, setBusy] = useState("");      // key en cours d'upload
@@ -67,12 +66,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   // couverte par le Nachweis, par défaut le jour de la Schicht. À
   // l'acceptation, le LN-Management pose le haken sur TOUT ce Zeitraum.
   const [zr, setZr] = useState({}); // { key: { von, bis } }
-  const zeitraumVon = (e) => {
-    const v = zr[e.key] || {};
-    const std = e.dd ? isoDay(e.dd) : null;
-    const von = v.von || std, bis = v.bis || std;
-    return von && bis ? { von, bis } : null;
-  };
+  const zeitraumVon = (e) => sakraZeitraum(e, zr[e.key]);
 
   const dateiWaehlen = async (ev) => {
     const fs = Array.from(ev.target.files || []);
@@ -86,8 +80,8 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       // Et le nom ne juge rien — un `.jpg` renommé `.pdf` arrive ici AVEC le
       // type MIME d'un PDF (voir l'en-tête de `lib/dokument/nurPdf.js`).
       await nurPdfPruefen(fs);
-      await einreichen(ziel, fs, zeitraumVon(ziel));
-      toast && toast(fs.length > 1
+      const ein = await einreichen(ziel, fs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
+      toast && toast(zu ? `${tt("Leistungsnachweis hochgeladen")} · ${tt(zu)}` : fs.length > 1
         ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
         : tt("Leistungsnachweis hochgeladen — danke!"));
     } catch (err) {
@@ -168,6 +162,9 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               : tt("Alles erledigt — keine offenen Leistungsnachweise.")}
           </span>
         </div>
+        {/* 04.11.2026 · AUD-D08-422 : la règle d'unité, dite comme au LN-Management — un Nachweis peut couvrir
+            plusieurs Schichten (son Zeitraum ci-dessous) ; seules les Schichten passées ou du jour sont demandées. */}
+        <p className="kf-saldo-h" data-anker="ln-sakra.einheit">{tt(LN_EINHEIT_REGEL)}</p>
       </div>
 
       <div className="kf-liste">
@@ -175,7 +172,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         {!laedt && !eintraege.length &&
           <div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div>}
 
-        {eintraege.map((e) => {
+        {sakraLnGruppen(eintraege).map((g) => <section key={g.key} className="kf-gruppe" data-anker="ln-sakra.periode"><div className="kf-gruppe-h fns"><b>🛠 {g.baustelle || tt("Schicht")}</b> · {sakraLnGruppenTitel(g)} · {g.eintraege.length} {tt(g.eintraege.length === 1 ? "Schicht" : "Schichten")}{g.offen ? ` · ${g.offen} ${tt("offen")}` : ""}</div>{g.eintraege.map((e) => {   // AUD-D08-418 (05.11.2026) : un Nachweis je Baustelle und Zeitraum — le groupe dit la période, chaque carte garde son geste
           const meta = LN_STATUS_META[e.status] || LN_STATUS_META.angefordert;
           const laueft = busy === e.key;
           return (
@@ -209,11 +206,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
                 <div className="kf-item-z no-print">
                   <span className="fns">{tt("Zeitraum des Nachweises")}:</span>
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                    value={(zr[e.key] && zr[e.key].von) || (e.dd ? isoDay(e.dd) : "")}
+                    value={(zr[e.key] && zr[e.key].von) || (zeitraumVon(e) || {}).von || ""}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), von: ev.target.value } }))}/>
                   <span className="fns">→</span>
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                    value={(zr[e.key] && zr[e.key].bis) || (e.dd ? isoDay(e.dd) : "")}
+                    value={(zr[e.key] && zr[e.key].bis) || (zeitraumVon(e) || {}).bis || ""}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), bis: ev.target.value } }))}/>
                   {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
                 </div>}
@@ -246,8 +243,21 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               </div>
             </div>
           );
-        })}
+        })}</section>)}
       </div>
+
+      {/* 07.11 « ln-nur-bestaetigt » (Wilfrid, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
+          ET bestätigt. Les autres se DISENT, avec leur raison — jamais un bouton qui échoue. */}
+      {!laedt && nichtMoeglich.length > 0 &&
+        <section className="kf-gruppe" data-anker="ln-sakra.nicht-moeglich">
+          <div className="kf-gruppe-h fns"><b>⛔ {tt("Nicht möglich")}</b> · {nichtMoeglich.length} {tt(nichtMoeglich.length === 1 ? "Schicht" : "Schichten")}</div>
+          {nichtMoeglich.map((n) => (
+            <div key={n.key} className="kf-item grau" data-anker={"ln-sakra.nicht-moeglich." + n.grund}>
+              <div className="kf-item-h"><b>{n.baustelle || tt("Schicht")}</b> <span className="fns">{n.datum}{n.uhrzeit ? " · " + n.uhrzeit : ""}</span></div>
+              <div className="fns">{tt(n.text)}</div>
+            </div>
+          ))}
+        </section>}
 
       {/* Wortlaut 57 : `multiple` — plusieurs PDF pour UN Leistungsnachweis.
           23.10.2026 — et PLUS DE PHOTO : « uniquement et exclusivement en

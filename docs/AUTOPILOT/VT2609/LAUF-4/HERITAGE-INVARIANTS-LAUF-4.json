@@ -3813,8 +3813,8 @@
     "Lohn-Monat"
    ],
    "code": [
-    "src/i18n.auto.js:1"
-   ],
+"src/i18n.js:1"
+],
    "quand": "chaque soir au banc ; à l'écran au geste qui change le fait, puis chez chacun de ses lecteurs aux jalons",
    "note": "aucune valeur d'août n'est reprise comme attendu : les nombres viennent de l'oracle dérivé (lot K3) et du code d'aujourd'hui"
   },

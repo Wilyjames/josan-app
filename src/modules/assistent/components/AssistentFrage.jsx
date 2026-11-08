@@ -25,12 +25,12 @@
 //  où la question part. La mémoire (historique, favoris) et l'accord de la
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
-import { tt, ttFor } from "../../../i18n.js";
+import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { tt, ttFor } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
-import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js";
+import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
 import { heuteLage } from "../../../lib/assistent/heute.js";
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
@@ -205,7 +205,7 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
                 title={tt("Falsch verstanden? Hier ändern.")}
                 onClick={() => { setOffen(i); setWert(String(x.text || "")); }}>
                 <span className="ja-vst-wort">{tt(FELD_WORT[x.feld] || x.feld)}</span>
-                {": "}{String(x.text || "")}
+                {": "}{x.feld === "zeit" ? anzeigeTag(String(x.text || "")) : String(x.text || "")}
               </button>
             )}
           </span>
@@ -312,7 +312,7 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
 }
 
 export default function AssistentFrage({
-  kontext = null, welt = null, sprache = "de", tueren = null,
+  kontext = null, welt = null, sprache = "de", tueren = null, ki = null,   // 27.10.2026 : `ki` = kiUmschreiben (modules/assistent/ki.js), posé par l'hôte ; sans lui, l'assistant reste local
   // Les questions que CET hôte propose en exemple : la Disposition n'a pas
   // à lire celle de la Mappe, et l'inverse.
   beispiele = null, startText = "",
@@ -388,7 +388,7 @@ export default function AssistentFrage({
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbar() === true;
 
-  const stellen = (frage, { dauerId = null } = {}) => {
+  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null } = {}) => {
     const q = String(frage == null ? text : frage).trim();
     if (!q) return;
     const w0 = weltJetzt();
@@ -399,19 +399,26 @@ export default function AssistentFrage({
     const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() });
     if (befehl) {
       zaehler.current += 1;
-      const eintragB = { id: `a${zaehler.current}`, text: q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString() };
+      const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
+      //  FEHLER 26 (30.10.2026) — « ÖFFNEN UND ZEIGEN » NE RESTE PLUS SEUL.
+      //  Cette branche rendait la main AVANT la ligne qui interroge les
+      //  manuels : une question « Wie … ? » lue comme le verbe « zeig » ne
+      //  recevait donc jamais de citation. Quand les manuels ont une section,
+      //  elle est posée À CÔTÉ de l'ordre, qui ne change pas d'un mot
+      //  (`kiFluss.js` tient la règle et son banc).
+      const mitHandbuch = befehlEintrag(eintragB, handbuchNebenBefehl(befehl, q, e, sprache));
       setErgebnis(null);
-      setFaden((alt) => (gross ? [...alt, eintragB] : [eintragB]));
+      setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? mitHandbuch : x)) : gross ? [...alt, mitHandbuch] : [mitHandbuch]));
       setText("");
       setReiter("gespraech");
       return;
     }
     if (dauerId) dauerGetan(dauerId);
-    const f = formulieren(e, sprache);
+    const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki)) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt: () => handbuchAntwort(q, e, sprache) }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
     zaehler.current += 1;
-    const eintrag = { id: `a${zaehler.current}`, text: q, e, f, zeit: (jetzt || new Date()).toISOString() };
+    const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || f, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
     setErgebnis(null);
-    setFaden((alt) => (gross ? [...alt, eintrag] : [eintrag]));
+    setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag]));
     setText("");
     setReiter("gespraech");
     vorlesenStoppen(); setSpricht(null);
@@ -602,7 +609,7 @@ export default function AssistentFrage({
   // a le droit de poser. Un profil sans aucune question le lit en clair.
   const erlaubt = Object.values(FRAGEN).filter((q) => !q.darf(kontext)).map((q) => q.id);
   const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
-  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …");
+  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
 
   return (
@@ -722,7 +729,10 @@ export default function AssistentFrage({
                 <AuftragKarte befehl={x.befehl} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft}
                   onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onZurueck={() => befehlZurueck(x)} />
               ) : null}
-              {x.befehl ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
+              {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la
+                  citation des manuels quand il y en a une (`x.f`). Un ordre
+                  sans citation reste exactement ce qu'il était. */}
+              {x.befehl && !x.f ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
                 onKorrektur={(neu) => stellen(neu)}
                 relais={relaisFuer(x)} onRelais={relaisSenden} />}
@@ -793,7 +803,7 @@ export default function AssistentFrage({
 
       <div className="ja-eingabe">
         <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe"
-          value={text} placeholder={hoert ? tt("Ich höre zu …") : platzhalter}
+          value={text} placeholder={hoert ? tt("Ich höre zu …") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}
           aria-label={tt("Frage an Josan")}
           onChange={(ev) => setText(ev.target.value)}
           onKeyDown={(ev) => { if (ev.key === "Enter") stellen(); }} />
@@ -818,7 +828,7 @@ export default function AssistentFrage({
         </p>
       ) : null}
       <p className="ja-fuss">
-        {tt("Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.")}
+        {tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}
       </p>
     </section>
   );

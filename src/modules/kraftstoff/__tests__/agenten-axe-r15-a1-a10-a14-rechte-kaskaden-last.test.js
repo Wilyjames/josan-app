@@ -70,7 +70,7 @@ describe("R15 · A1 — qui demande, qui accepte, qui verse, qui cloture", () =>
     const txB = await kraftstoffRepository.annehmen({
       anfrageId: a2.id, betragFreigegeben: 10, notiz: "ok", bearbeiter: CHEF });
     await kraftstoffRepository.belegEinreichen({ maId: "P-A", transaktionId: txA.transaktionId, dateiId: "d", belegBetrag: 6 });
-    await kraftstoffRepository.belegEinreichen({ maId: "P-B", transaktionId: txB.transaktionId, dateiId: "d", belegBetrag: 4 });
+    await kraftstoffRepository.belegEinreichen({ maId: "P-B", transaktionId: txB.transaktionId, dateiId: "d-b", belegBetrag: 4 });   // 27.10.2026 (R3.2) : deux salariés ne déposent pas le MÊME fichier — un fichier commun est désormais refusé comme doublon
     await kraftstoffRepository.chatSenden({ transaktionId: txB.transaktionId, von: "dispo", name: CHEF, text: "nur fuer Bruno" });
 
     const anna = await kraftstoffRepository.uebersicht("P-A");

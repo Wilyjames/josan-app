@@ -48,11 +48,12 @@ describe("Wortlaut 527 · les noms selon la règle de l'application", () => {
     expect(r[0].art).toBe("mehrdeutig");
   });
   it("le nom tranché par Wilfrid (clause 432) est appliqué et gardé par le rattachement", () => {
-    expect(NAMEN_ENTSCHIEDEN[0]).toMatchObject({ von: "Demeuni Prado Dimitri", nach: "Dimitri Deumeni", maId: "0pufre4" });
+    //  06.11.2026 (okt-entscheidungen) : la clause 432 vise désormais « Prado Koungoue » (uv0sq6l) ; 0pufre4 n'existe plus.
+    expect(NAMEN_ENTSCHIEDEN[0]).toMatchObject({ von: "Demeuni Prado Dimitri", nach: "Prado Koungoue", maId: "uv0sq6l", klausel: 432 });
     const w = woche([{ titel: "Kirch Göns", tage: [[2, "22:00-05:00", "A791657"]], personen: [{ 2: "Demeuni Prado Dimitri" }] }]);
     expect(namenAnwenden(w)).toHaveLength(2);
     const r = namenZuordnen(w, MA);
-    expect(w.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Dimitri Deumeni", maId: "0pufre4", abMaId: "0pufre4" });
+    expect(w.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Prado Koungoue", maId: "uv0sq6l", abMaId: "uv0sq6l" });
     expect(r[0].art).toBe("schon-entschieden");
   });
   it("l'identifiant survit à l'aller-retour de la forme de la base", () => {
@@ -116,8 +117,9 @@ describe("Wortlaut 528 · les six noms tranchés et la fiche « Frau von Juri »
     expect(w.blocks[0].pers[0].perDay[0]).toMatchObject({ gemeldet: "Lutrin Keitchoum Nzouabet", maId: "ijjn63x", abMaId: "ijjn63x" });
   });
   it("la fiche naît comme à l'écran, une seule fois, et la case qui la nomme la désigne", () => {
-    expect(fichenPlanen([], () => "neu1234")).toEqual([{ id: "neu1234", name: "Frau von Juri", start: "", tel: "", email: "" }]);
-    expect(fichenPlanen([{ id: "a", name: "frau von juri" }], () => "x")).toEqual([]);
+    //  06.11.2026 (okt-entscheidungen) : deux fiches de plus après « Frau von Juri ».
+    expect(fichenPlanen([], () => "neu1234")[0]).toEqual({ id: "neu1234", name: "Frau von Juri", start: "", tel: "", email: "", funktionen: ["200 HELFER"] });   // Meldung 10 (30.10) : comme à l écran, Helfer par défaut
+    expect(fichenPlanen([{ id: "a", name: "frau von juri" }], () => "x").map((f) => f.name)).not.toContain("Frau von Juri");
     const w = woche([{ titel: "Pforzheim Bf", tage: [[3, "22:00-06:00", "A645599"]], personen: [] }]);
     w.blocks[0].pers = [{ perDay: Array(7).fill(null).map((_, d) => (d === 3 ? { funktion: "100 SI", gemeldet: "Annie Begue", abgerechnet: "Frau von Juri", auto: "" } : null)) }];
     const fiches = fichenPlanen(MA, () => "fvj0001");

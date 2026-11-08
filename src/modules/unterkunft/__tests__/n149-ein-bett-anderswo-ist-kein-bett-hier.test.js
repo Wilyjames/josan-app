@@ -138,6 +138,11 @@ describe("n°149 · la porte est refermée aux DEUX étages", () => {
     // Une couleur disparaît à l'impression et n'existe pas pour un daltonien.
     expect(APP).toMatch(/andere_baustelle:tt\("Unterkunft gehört zu einer anderen Baustelle"\)/);
     expect(APP).toMatch(/⚠ \{uh2\.unterkunft\.baustelle\}/);
-    expect(APP, "et l'ambre, ni vert ni rouge").toMatch(/andere_baustelle:"#B0893C"/);
+    // 29.10.2026 : la table HAUS_FARBE (ambre) n'était lue par aucun écran —
+    // EXT-34 l'a retirée au lint (22cd72876). L'ambre n'a donc jamais atteint
+    // l'écran ; ce qui s'y lit est le « ⚠ » ci-dessus. Le banc garde la trace
+    // du retrait au lieu d'affirmer une couleur que personne ne voit.
+    expect(APP, "pas de table de couleurs morte").not.toMatch(/const HAUS_FARBE=/);
+    expect(APP).toMatch(/la table de couleurs HAUS_FARBE n'était lue nulle part/);
   });
 });

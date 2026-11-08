@@ -40,6 +40,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { css } from "../styles.js";
+import { TABLET_CSS } from "../styles/tablet.js";
+import { QUALITAET_CSS } from "../styles/qualitaet.js";
 import { resolveur, ohneKommentare } from "./_kaskade.js";
 import { dleVerrouNehmen, dleVerrouZaehler } from "../components/leserVerrou.js";
 import DokumentLeser from "../components/DokumentLeser.jsx";
@@ -186,7 +188,13 @@ describe("⑤ le bloc 507 en fin de feuille, jetons seulement", () => {
     // bloc fermé.
     expect(a).toBeGreaterThan(css.indexOf("fin WORTLAUT 495"));
     expect(z).toBeGreaterThan(a);
-    const reste = css.slice(z + "fin WORTLAUT 507 ---- */".length).trim();
+    // R35 3.5 : l appendice Tablette (src/styles/tablet.js) ferme la feuille ; il est
+    // garde par r35-tablet-touch-und-satzmatrix.test.js et ne compte pas comme bloc.
+    // r363.6 (Auflage K1-PRÜFER-R7 6540393702 B1) : dahinter der Qualitäts-Anhang
+    // (src/styles/qualitaet.js), bewacht in r35-tablet-touch-und-satzmatrix ⑥ ; kein Block.
+    const ANHANG = TABLET_CSS + QUALITAET_CSS;
+    expect(css.endsWith(ANHANG)).toBe(true);
+    const reste = css.slice(z + "fin WORTLAUT 507 ---- */".length, css.length - ANHANG.length).trim();
     if (reste !== "") {
       expect(reste.startsWith("/*")).toBe(true);
       expect(reste).toMatch(/fin WORTLAUT \d+ ---- \*\/$/);

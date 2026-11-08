@@ -42,6 +42,7 @@
 //  arrive de l'appelant, et `null` y veut dire « pas lu », jamais « vide ».
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
+import { lnRecLeer } from "./logic.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -75,6 +76,13 @@ export const KLASSISCH_LESUNG = Object.freeze({
 export const KLASSISCH_UNBEKANNT = Object.freeze({
   empfangen: false, kontrolle: "unbekannt", kanal: null,
   text: "Unbekannter Zustand aus dem klassischen Ablauf",
+});
+
+/** R35 PF1 — la lecture d'un LN que la tafel a ACCEPTÉ (Vorschlag akzeptiert
+ *  ou tous les jours cochés) : le contrôle est fait, par la tafel. */
+export const TAFEL_AKZEPTIERT = Object.freeze({
+  empfangen: true, kontrolle: "klassisch_geprueft", kanal: null,
+  text: "Auf der LN-Tafel akzeptiert",
 });
 
 export const klassischLesung = (st) =>
@@ -154,7 +162,7 @@ export function klassischSchluessel(key) {
  *  période (`rec.zeitraum`, clause 61) et son propre nom de chantier
  *  (`rec.baustelle`, A10) : ceux-là se lisent toujours.
  */
-export function ausKlassisch(lnState, { kaesten = null } = {}) {
+export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
   const gelesen = !!lnState && typeof lnState === "object";
   const idx = kastenIndex(kaesten);
   const planGelesen = idx !== null;
@@ -171,6 +179,7 @@ export function ausKlassisch(lnState, { kaesten = null } = {}) {
   for (const key of Object.keys(lnState)) {
     const rec = lnState[key];
     if (!rec || typeof rec !== "object") { unlesbar += 1; continue; }
+    if (lnRecLeer(rec)) continue;   // 05.11.2026 : la coquille gardée n'est ni un dossier ni une pièce illisible
     const s = klassischSchluessel(key);
     if (!s) { unlesbar += 1; continue; }
     if (s.art === "box") { boxen += 1; continue; }
@@ -248,8 +257,25 @@ export function ausKlassisch(lnState, { kaesten = null } = {}) {
     gruppen.set(gid, eintrag);
   }
 
+  // R35 · 28.10.2026 (PF1) — LE STATUT DE LA BOX EST CELUI DE LA TAFEL. Le
+  // Postfach disait « Empfangen — zu prüfen » d'un LN que la tafel disait
+  // « akzeptiert » (la confirmation de la box, clé « …|box », ne se lisait
+  // pas ici). `tafel` est la lecture de la tafel elle-même (lnTafelStand.js,
+  // par `lnBaustellenboxen`) : quand elle tranche, le Postfach dit la même
+  // chose ; sinon la lecture du rec reste.
+  const vonTafel = (e) => {
+    const t = tafel instanceof Map ? tafel.get(e.kastenKey) : null;
+    if (!t) return e.lesung;
+    if (t.lnStatus === "akzeptiert") return TAFEL_AKZEPTIERT;
+    if (t.lnStatus === "abgelehnt") return KLASSISCH_LESUNG.abgelehnt;
+    return e.lesung;
+  };
   const eintraege = [...gruppen.values()].map((e) => ({
     ...e,
+    lesung: vonTafel(e),
+    // qui a accepté sur la tafel, et quand — la remise garde, elle, son déposant
+    ...(tafel instanceof Map && tafel.get(e.kastenKey) && tafel.get(e.kastenKey).lnStatus === "akzeptiert"
+      ? { tafelVon: tafel.get(e.kastenKey).von || null, tafelAm: tafel.get(e.kastenKey).am || null } : {}),
     tage: [...new Set(e.tage)].sort(),
     tageNr: [...new Set(e.tageNr)].sort((a, b) => a - b),
     schluessel: e.schluessel.slice().sort(),

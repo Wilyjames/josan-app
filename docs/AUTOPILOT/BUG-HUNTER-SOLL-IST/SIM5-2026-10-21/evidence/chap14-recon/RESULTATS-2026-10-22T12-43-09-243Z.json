@@ -1,0 +1,591 @@
+{
+  "quand": "2026-10-22T12:42:36.741Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "inventaire": [
+    [
+      "🏢 Aktenschrank",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS SE",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS SE TD",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS Zollner",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS Zollner TD",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "Sonstiges",
+      "BE-MAT4-Prüfung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "7 Stück",
+      "3",
+      "1",
+      "3",
+      "0",
+      "25,00 €",
+      "Lager BE-MAT4",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Besprechungstisch",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "Box",
+      "Sonstiges",
+      "Boxen Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Bürostuhl",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Computer / Laptop",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Diensthandy",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Drucker",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "EL6 Signal",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "Erdungsgarnitur",
+      "Signalmittel",
+      "Erdung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "FA Magnet",
+      "Absperrung",
+      "FA Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "FA Normal",
+      "Absperrung",
+      "FA Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "FA Weiche",
+      "Absperrung",
+      "FA Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "Gleismagnet bis 1000 Hz",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "GMSR",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "MAT-DUR-01",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "10 Stück",
+      "3",
+      "–",
+      "7",
+      "2",
+      "–",
+      "Lager (SIM5 ch.14)",
+      "✎ 🗑"
+    ],
+    [
+      "MAT-DUR-01-EINHEIT-PROBE",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "1 Stück",
+      "–",
+      "–",
+      "1",
+      "0",
+      "–",
+      "Lager (SIM5 ch.14, sonde unité)",
+      "✎ 🗑"
+    ],
+    [
+      "Mehrklangsignalhorn",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Monitor",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Schreibtisch",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "Set Lf-Signalisierung",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "SH2 Scheibe",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Absperrmaterial",
+      "Absperrung",
+      "Absperrung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "30 Paket",
+      "7",
+      "–",
+      "23",
+      "5",
+      "100,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 ATWS-Set",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "4 Set",
+      "1",
+      "1",
+      "2",
+      "1",
+      "850,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 BE-Set",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "3 Set",
+      "–",
+      "1",
+      "2",
+      "1",
+      "700,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Funkgerät",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "16 Stück",
+      "–",
+      "–",
+      "16",
+      "4",
+      "150,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Signalmittel",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "40 Satz",
+      "10",
+      "–",
+      "30",
+      "5",
+      "80,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Verbrauchsmaterial",
+      "Verbrauchsmaterial",
+      "Verbrauch Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT ⓘ",
+      "60 Karton",
+      "20",
+      "–",
+      "40",
+      "10",
+      "50,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Warnmittel",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "30 Satz",
+      "10",
+      "–",
+      "20",
+      "5",
+      "60,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Werkzeugkoffer",
+      "Werkzeug & Geräte",
+      "Werkzeug Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "5 Stück",
+      "1",
+      "–",
+      "4",
+      "1",
+      "800,00 €",
+      "–",
+      "✎ 🗑"
+    ]
+  ],
+  "baustellen_blocs": [
+    {
+      "index": 0,
+      "titre": "01\nVT2609-B01 FRANKFURT",
+      "positions": 0
+    },
+    {
+      "index": 1,
+      "titre": "02\nVT2609-B07 KAISERSLAUTERN",
+      "positions": 0
+    },
+    {
+      "index": 2,
+      "titre": "03\nVT2609-B01 FRANKFURT",
+      "positions": 0
+    },
+    {
+      "index": 3,
+      "titre": "04\nVT2609-B05 DARMSTADT",
+      "positions": 0
+    },
+    {
+      "index": 4,
+      "titre": "05\nVT2609-B02 MANNHEIM",
+      "positions": 0
+    },
+    {
+      "index": 5,
+      "titre": "06\nVT2609-B07 KAISERSLAUTERN",
+      "positions": 0
+    },
+    {
+      "index": 6,
+      "titre": "07\nVT2609-B03 KARLSRUHE",
+      "positions": 0
+    },
+    {
+      "index": 7,
+      "titre": "08\nVT2609-B04 SAARBRÜCKEN",
+      "positions": 0
+    },
+    {
+      "index": 8,
+      "titre": "09\nVT2609-B03 KARLSRUHE",
+      "positions": 0
+    },
+    {
+      "index": 9,
+      "titre": "10\nVT2609-B07 KAISERSLAUTERN",
+      "positions": 0
+    },
+    {
+      "index": 10,
+      "titre": "11\nVT2609-B04 SAARBRÜCKEN",
+      "positions": 1
+    },
+    {
+      "index": 11,
+      "titre": "12\nVT2609-B06 NÜRNBERG",
+      "positions": 0
+    },
+    {
+      "index": 12,
+      "titre": "13\nVT2609-B05 DARMSTADT",
+      "positions": 0
+    },
+    {
+      "index": 13,
+      "titre": "14\nVT2609-B05 DARMSTADT",
+      "positions": 0
+    },
+    {
+      "index": 14,
+      "titre": "15\nVT2609-B01 FRANKFURT",
+      "positions": 0
+    },
+    {
+      "index": 15,
+      "titre": "16\nVT2609-B01 FRANKFURT",
+      "positions": 0
+    },
+    {
+      "index": 16,
+      "titre": "17\nVT2609-B01 FRANKFURT",
+      "positions": 0
+    },
+    {
+      "index": 17,
+      "titre": "18\nVT2609-B02 MANNHEIM",
+      "positions": 0
+    },
+    {
+      "index": 18,
+      "titre": "19\nVT2609-B06 NÜRNBERG",
+      "positions": 0
+    },
+    {
+      "index": 19,
+      "titre": "20\nVT2609-B03 KARLSRUHE",
+      "positions": 0
+    },
+    {
+      "index": 20,
+      "titre": "21\nVT2609-B02 MANNHEIM",
+      "positions": 0
+    },
+    {
+      "index": 21,
+      "titre": "22\nVT2609-B02 MANNHEIM",
+      "positions": 0
+    },
+    {
+      "index": 22,
+      "titre": "23\nVT2609-B03 KARLSRUHE",
+      "positions": 0
+    },
+    {
+      "index": 23,
+      "titre": "24\nVT2609-B04 SAARBRÜCKEN",
+      "positions": 0
+    },
+    {
+      "index": 24,
+      "titre": "25\nVT2609-B04 SAARBRÜCKEN",
+      "positions": 0
+    },
+    {
+      "index": 25,
+      "titre": "26\nVT2609-B06 NÜRNBERG",
+      "positions": 0
+    }
+  ],
+  "abgleich": {
+    "present": 1,
+    "articles_planifies": 1,
+    "sans_article": 1,
+    "groupes_a_unifier": 0
+  },
+  "ok": true
+}

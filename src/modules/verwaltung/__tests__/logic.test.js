@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // Tests de la logique pure Verwaltung (P5) — miroir des règles serveur de la
 // migration 20260718400000 : statut de document (J-30/J-7), blocage planbar
 // (Voraussetzung expirée), « nicht planbar » / « läuft demnächst ab », Urlaub
@@ -194,7 +195,7 @@ describe("Urlaub — Rest & Übertrag : remis à zéro LE 30.03 (Wortlaut, corri
     expect(urlaubRest({})).toBe(0);
   });
   it("date de remise à zéro = 30.03 du Jahr", () => {
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
   });
   it("Übertrag valable avant le 31.03, périmé après", () => {
     expect(uebertragGueltig({ uebertrag: 3, jahr: 2026 }, new Date("2026-02-01"))).toBe(true);

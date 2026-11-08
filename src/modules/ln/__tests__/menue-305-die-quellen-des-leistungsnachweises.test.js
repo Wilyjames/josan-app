@@ -46,7 +46,7 @@ const annahme = (h, version = 1) => ({
 });
 const dok = (extra = {}) => ({
   id: "dok-1", wurzel: "dok-1", version: 1, vorlage: "LNW-PAPIER", zustand: "zurueck",
-  baustelle: ORT, rueckgabe: { dateiId: "f-1" }, entscheidungen: [], ...extra,
+  baustelle: ORT, zeitraum: { von: "2026-09-28", bis: "2026-10-04" }, rueckgabe: { dateiId: "f-1" }, entscheidungen: [], ...extra,   // AUD-D08-402 (04.11.2026) : on n'accepte qu'un LN zugeordnet
 });
 
 // ============================================================

@@ -31,7 +31,7 @@
 //  n'existait pas) est datée si elle porte quelque chose.
 // ============================================================
 import { packWeek } from "./woche.js";
-import { standNormalisieren } from "./schichtStand.js";
+import { standNormalisieren, planAm } from "./schichtStand.js";
 
 /** Le contenu d'UNE Schicht (bloc `b`, jour `d`) sous la forme de `packWeek`,
  *  sans son identité (`sid`) ni sa date (`stand`). */
@@ -70,9 +70,12 @@ export const schichtSignatur = (b, d) => JSON.stringify(schichtInhalt(b, d));
  *  Rend `{ woche, geaendert }` : la semaine à écrire, chaque Schicht portant
  *  sa date juste, et la liste des `sid` datés par CETTE écriture.
  */
-export function planStandStempeln(alt, neu, { jetzt = null, von = null } = {}) {
+export function planStandStempeln(alt, neu, { jetzt = null, von = null, ma = false } = {}) {
   if (!neu || typeof neu !== "object") return { woche: neu, geaendert: [] };
   const am = standNormalisieren({ am: jetzt, von });
+  //  06.11.2026 (hotfix Schicht a) : l'écriture d'un Mitarbeiter date la
+  //  Schicht, mais garde la date du planificateur d'avant (`plan`).
+  const neuStand = (war) => (ma ? standNormalisieren({ ...am, ma: true, plan: planAm(war) }) : am);
   // Sans heure, rien ne se date : la semaine passe telle quelle.
   if (!am) return { woche: neu, geaendert: [] };
   // Sans semaine d'avant, on ne sait pas ce qui a changé : rien n'est posé.
@@ -95,13 +98,9 @@ export function planStandStempeln(alt, neu, { jetzt = null, von = null } = {}) {
       const sid = D.sid;
       const war = sid ? vorher.get(sid) : null;
       const sig = schichtSignatur(b, d);
-      let stand;
-      if (war) {
-        stand = war.sig === sig ? war.stand : am;
-      } else {
-        stand = schichtHatInhalt(schichtInhalt(b, d)) ? am : null;
-      }
-      if (stand === am && sid) geaendert.push(sid);
+      const frisch = war ? war.sig !== sig : schichtHatInhalt(schichtInhalt(b, d));
+      const stand = frisch ? neuStand(war && war.stand) : (war ? war.stand : null);
+      if (frisch && sid) geaendert.push(sid);
       const kopie = { ...D };
       if (stand) kopie.stand = stand; else delete kopie.stand;
       return kopie;
@@ -120,9 +119,12 @@ export function ohneStand(w) {
     ...w,
     blocks: (w.blocks || []).map((b) => (b && Array.isArray(b.days)
       ? { ...b, days: b.days.map((D) => {
-        if (!D || typeof D !== "object" || !("stand" in D)) return D;
+        if (!D || typeof D !== "object" || !("stand" in D || "gesendet" in D)) return D;
         const rest = { ...D };
         delete rest.stand;
+        //  07.11.2026 (hotfix Plan senden) : la copie envoyée (planKopie.js)
+        //  non plus n'est pas une saisie — ni conflit, ni colonne écrite.
+        delete rest.gesendet;
         return rest;
       }) }
       : b)),

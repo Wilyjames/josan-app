@@ -32,6 +32,7 @@ import { sonstigeAntraegeRepository } from "../../../../src/modules/antraege/rep
 import { verlaufListe } from "../../../../src/lib/verlauf.js";
 import { notificationsRepository } from "../../../../src/modules/notifications/repository.js";
 import { kraftstoffRepository } from "../../../../src/modules/kraftstoff/repository.js";
+import { statusInfo, belegFehlt } from "../../../../src/modules/kraftstoff/logic.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
@@ -42,6 +43,7 @@ import { fuhrparkRepository } from "../../../../src/modules/fuhrpark/repository.
 import { materialRepository } from "../../../../src/modules/material/repository.js";
 import { chatRepository } from "../../../../src/modules/chat/repository.js";
 import { lnRepository } from "../../../../src/modules/ln/repository.js";
+import { lnRecMitInhalt } from "../../../../src/modules/ln/logic.js";
 import { lnPostfachRepository } from "../../../../src/modules/ln/postfachRepository.js";
 import { unterkunftRepository } from "../../../../src/modules/unterkunft/repository.js";
 import { projekteRepository } from "../../../../src/modules/projekte/repository.js";
@@ -55,7 +57,7 @@ import { rentabilitaetJeBaustelle } from "../../../../src/modules/statistik/logi
 import { MEM } from "../../../../src/lib/storage.js";
 import { stammdatenLesenNorm, maVon, baustelleName } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { lohnMonat, bueroMonatJeMitarbeiter } from "../../../../src/__tests__/vt2609/welt/messung.js";
-import { DROLE_VON_PROFIL } from "./akteure.mjs";
+import { DROLE_VON_PROFIL, maAusKonto } from "./akteure.mjs";
 import { einsatzFinden, wocheVon } from "./aufrufer.mjs";
 import { schirmRendern, ankerFinden, sichtbar, zeilenMit } from "./schirme.mjs";
 import { wertGleich, alsZahl } from "../vergleich.mjs";
@@ -111,13 +113,35 @@ export function zielVon(l, ctx) {
   // disait « aucun maId dans le geste » alors que le geste le nommait deux
   // lignes plus haut. L'acteur ne vient qu'en DERNIER : un geste de la Lohn
   // qui parle de M03 ne se relit pas sur l'écran de la Lohn.
-  if (!e.maId) for (const k of ["mitarbeiter", "empfaengerId", "empfaenger", "fahrer", "maName"]) {
+  if (!e.maId) for (const k of ["mitarbeiterId", "mitarbeiter", "empfaengerId", "empfaenger", "fahrer", "maName"]) {
     const m = e[k] ? maVon(e[k]) : null;
     if (m) { e.maId = m.id; break; }
   }
   if (!e.maId && ctx.akteur && ctx.akteur.maId) e.maId = ctx.akteur.maId;
   if (!e.datum) e.datum = ctx.tag;
   return e;
+}
+
+/** Le numéro d'une demande de carburant tel que le Drehbuch l'écrit (« nr 7 ») :
+ *  son champ `nr` (demandes de décembre), sinon la désignation « … · Anfrage 7 · … »
+ *  que portent celles du semis de novembre. */
+function nrDerAnfrage(a) {
+  if (a.nr != null && a.nr !== "") return `nr ${a.nr}`;
+  const m = String(a.grund || a.bezeichnung || "").match(/Anfrage\s+(\d+)(?!\d)/);
+  return m ? `nr ${m[1]}` : null;
+}
+
+/** L'homme d'un relevé du carburant (05.11.2026) : le compte qui regarde
+ *  (`konto` du relevé), sinon celui que `zielVon` a lu, sinon le code « M07 »
+ *  d'un `mitarbeiter: "M07 Kamil Nowak"` — forme que `maVon` (égalité exacte)
+ *  ne reconnaît pas. Rend un id ou null. */
+function maVonGeste(l, z) {
+  const k = l && l.konto ? maAusKonto(l.konto) : null;
+  if (k) return k.id;
+  if (z.maId) return z.maId;
+  const code = String(z.mitarbeiter || "").match(/\bM\d{2,}\b/i);
+  const m = code ? maVon(code[0].toLowerCase()) : null;
+  return m ? m.id : null;
 }
 
 // ------------------------------------------------------------
@@ -254,9 +278,65 @@ LESER.antraege = LESER.vorschuss;
 //  `sonstigeAntraege`. Un lecteur qui n'en lit qu'un déclare absente une
 //  demande que l'écran montre : c'est ce qui est arrivé à l'Urlaub de M02 du
 //  26.11, posé par `abwesenheitTor.erfassen` et cherché chez les Vorschüsse.
+// 05.11.2026 — LA CARTE ⛽ DU MITARBEITER (MeineAnfragen.jsx:470, ancre
+//  `mitarbeiter-kraftstoff-beleg`) : le statut de la demande (`statusInfo`)
+//  et le badge rouge « Tankbeleg fehlt » (`belegFehlt`, kraftstoff/logic.js:278).
+//  Ces cartes vivent au magasin du carburant, ni chez les Abwesenheiten ni chez
+//  les Anträge « sonstige » : le lecteur y cherchait « Tankbeleg fehlt » parmi
+//  29 Urlaube et Vorschüsse (S09, nr 22 de M07, le 04.12).
+async function kraftstoffKartenDesMa(l, z) {
+  const { anfragen = [] } = await kraftstoffRepository.uebersicht(z.maId);
+  return zeileSuchen(anfragen, l.wert ?? l.zustand, (a) => {
+    const st = statusInfo(a.status);
+    const fehlt = belegFehlt(a);
+    return { wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
+      zustand: { code: st.key, label: st.label },
+      felder: { art: "Kraftstoff", nr: nrDerAnfrage(a), name: a.maName || a.name,
+        baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || null, status: a.status,
+        beleg: fehlt ? "Tankbeleg fehlt" : (a.beleg && a.beleg.status) || null },
+    };
+  }, `écran ⛽ Kraftstoff de ${z.maId}`);
+}
+
+//
+//  05.11.2026 — ET UN TROISIÈME : LE KRAFTSTOFF. L'onglet ouvre « ⛽ Kraftstoff »
+//  (legacy/App.jsx, `ma-antrag-kraftstoff` → KraftstoffBereich) sur
+//  MeineAnfragen.jsx, qui montre les demandes de `kraftstoffRepository
+//  .uebersicht(me.id)` avec le mot de `statusInfo` (kraftstoff/logic.js). Le
+//  lecteur n'en lisait rien : le refus de nr31 du 06.12 se cherchait chez les
+//  Vorschüsse et relisait « beantragt ». La sous-vue « › Kraftstoff » ne
+//  montre QUE ce registre. L'onglet nu (« ma-tab:antr » sans sous-vue) s'ouvre
+//  sur l'Abwesenheit et les « sonstige » : le Kraftstoff ne s'y lit pas.
+// ------------------------------------------------------------
+/** Une carte de MeineAnfragen.jsx, projetée comme l'écran l'écrit. */
+function kraftstoffZeile(a) {
+  const st = statusInfo(a.status);
+  const b = a.beleg && a.beleg.status !== "fehlt" ? a.beleg : null;
+  return {
+    wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
+    zustand: { code: st.key, label: st.label },
+    felder: { registre: "kraftstoff", typ: "Kraftstoff", name: a.maName || a.name || null, maId: a.maId,
+      baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || null, datum: (a.schichtInfo && a.schichtInfo.datum) || null,
+      status: a.status, km: a.kmBerechnet == null ? "Berechnung folgt (offline eingereicht)" : `${a.kmBerechnet} km`,
+      betragVorschlag: a.betragVorschlag ?? null, betragFreigegeben: a.betragFreigegeben ?? null,
+      gesendet: a.transaktion ? a.transaktion.betrag ?? null : null,
+      ablehnungsgrund: a.status === "abgelehnt" ? a.ablehnungsgrund || null : null,
+      belegBetrag: b ? b.belegBetrag ?? null : null },
+  };
+}
 LESER.antr = async (l, ctx) => {
   const z = zielVon(l, ctx);
+  if (l.anker === "mitarbeiter-kraftstoff-beleg") {
+    const ma = maVonGeste(l, z);
+    if (ma) return kraftstoffKartenDesMa(l, { ...z, maId: ma });
+  }
   const soll = l.wert ?? l.zustand;
+  // La porte de lecture du module, comme l'écran l'appelle (hooks.js:38) : par
+  // homme. Sans homme, l'écran du Mitarbeiter n'a rien à montrer.
+  if (/›\s*kraftstoff/i.test(String(l.schirm || ""))) {
+    const kf = z.maId ? ((await kraftstoffRepository.uebersicht(z.maId)).anfragen || []) : [];
+    return zeileSuchen(kf, soll, kraftstoffZeile, "Kraftstoff › Meine Anfragen");
+  }
   const abw = (await abwesenheitTor.liste()).filter((a) => a && (!z.maId || a.mitarbeiterId === z.maId));
   const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
   const son = antraege.filter((a) => !z.maId || a.mitarbeiterId === z.maId);
@@ -371,7 +451,12 @@ Object.assign(LESER, {
   // tiroir des avis.
   async lage(l, ctx) {
     const z = zielVon(l, ctx);
-    const who = l.profil === "mitarbeiter" ? { art: "ma", id: z.maId }
+    // 05.11.2026 — LA CLOCHE EST CELLE DU COMPTE QUI LA LIT. Une lecture qui
+    // nomme son `konto` (« p-vt2609-m14 ») se relit chez CET homme ; sans
+    // cela le lecteur prenait l'homme de l'eingabe ou de l'acteur, et la cloche
+    // de M14 se cherchait chez un autre (Stundenzettel de novembre, 16.12).
+    const ausKonto = l.profil === "mitarbeiter" && /^p-vt2609-(m\d+)$/i.exec(String(l.konto || ""));
+    const who = l.profil === "mitarbeiter" ? { art: "ma", id: ausKonto ? ausKonto[1].toLowerCase() : (z.maId || (maAusKonto(l.konto) || {}).id) }
       : { art: "dispo", drole: DROLE_VON_PROFIL[l.profil] || l.profil };
     const liste = await notificationsRepository.list(who);
     return zeileSuchen(liste, l.wert ?? l.zustand, (n) => ({
@@ -412,9 +497,20 @@ Object.assign(LESER, {
   //  module (la différence fait le Lohnabzug). Le Leitstand affiche les deux
   //  lignes ; le lecteur en rend donc deux, chacune avec son montant, et un
   //  geste qui lit « Tankbeleg nr 1 » trouve la sienne.
+  //
+  // 05.11.2026 — L'HOMME NOMMÉ COMME L'ÉCRAN LE MONTRE. `uebersicht(maId)` ne
+  //  rend que les demandes d'UN homme (repository.js:515) ; un
+  //  `mitarbeiter: "M07 Kamil Nowak"` (Störung S09) ne se reconnaissait pas
+  //  (`maVon` veut l'égalité exacte), et le lecteur lisait « 0 ligne ». La
+  //  carte d'un Beleg porte aussi ce que l'écran y écrit : son numéro de
+  //  demande et le « N× erinnert » du bouton (LeitstandBelege.jsx:354,
+  //  Stufe − 1). Sans homme nommé, le lecteur reste tel quel : le Leitstand
+  //  entier (`leitstand()`) ferait lire des gestes dont l'ancre n'existe pas
+  //  (« kraftstoff-tankbeleg-pruefen », 28.11) sur une ligne prise au hasard
+  //  d'un montant — mesuré : deux MONDE devenaient des FAIL sans cause sûre.
   async fuel(l, ctx) {
     const z = zielVon(l, ctx);
-    const u = await kraftstoffRepository.uebersicht(z.maId || null);
+    const u = await kraftstoffRepository.uebersicht(maVonGeste(l, z));
     const lignes = [];
     for (const a of u.anfragen || []) {
       lignes.push({ art: "anfrage", a });
@@ -423,6 +519,7 @@ Object.assign(LESER, {
     return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => {
       const a = x.a;
       const gemein = { name: a.maName || a.name, status: a.status, grund: a.grund, anr: a.anr,
+        nr: nrDerAnfrage(a),
         betragVorschlag: a.betragVorschlag, betragFreigegeben: a.betragFreigegeben };
       if (x.art === "beleg") {
         const b = x.b;
@@ -430,7 +527,8 @@ Object.assign(LESER, {
           zustand: { code: b.status || "beleg", label: b.status || "Tankbeleg" },
           felder: { ...gemein, art: "Tankbeleg", belegBetrag: b.belegBetrag ?? null,
             ocrBetrag: b.ocrBetrag ?? null, betragFinal: b.betragFinal ?? null,
-            geprueftVon: b.geprueftVon || null, tankstelle: b.tankstelle || null },
+            geprueftVon: b.geprueftVon || null, tankstelle: b.tankstelle || null,
+            erinnert: (b.erinnerungsStufe || 1) > 1 ? `${b.erinnerungsStufe - 1}× erinnert` : null },
         };
       }
       // Le montant du BELEG ne reste PAS dans les champs de la demande : les
@@ -818,10 +916,31 @@ Object.assign(LESER, {
     }), "écran des absences");
   },
   // Le compte de congés : ce que la Verwaltung a posé par homme.
+  //
+  // 31.10.2026 · FEHLER 53 — CE LECTEUR LISAIT UNE CLEF QUE LA MAISON N'A
+  // JAMAIS ÉCRITE. Il cherchait `urlaubskonten`, puis `urlaub` ; le magasin
+  // porte `urlaubKonto` (le défaut de `LEER`, repository.js:351, écrit
+  // l.2119 et l.2842, rendu tel quel par `uebersicht()` l.529 à travers
+  // `zusammenfuehren` l.502, qui étale `...S`). Les deux noms cherchés
+  // n'existaient NULLE PART ailleurs dans src/ ni scripts/ : la liste était
+  // donc `{}` à chaque appel, et la relecture ne pouvait trouver aucune
+  // ligne — jamais.
+  //
+  // MESURE QUI L'A MONTRÉ (les 28 jours de preuves committées) : sur les 79
+  // lectures d'écran `urlaubverw`, les 19 qui chiffrent quelque chose (`wert`
+  // ou `zustand`) ont TOUTES échoué, chacune avec `gelesen: null` et le motif
+  // « 0 ligne(s) au comptes de congés » ; les 60 vertes sont celles qui ne
+  // chiffrent rien (« rien à chiffrer au banc »), qui ne touchent pas cette
+  // liste. 19 sur 19, sur huit jours différents : ce n'est pas un monde qui
+  // manque, c'est une clef. Le voisin `schulungen`, vingt lignes plus bas,
+  // lit `u.schulungen` de la MÊME `uebersicht()` et compte 48 vertes.
+  //
+  // Le défaut ne pouvait se voir qu'à travers une relecture chiffrée, et
+  // aucune porte du compte de congés n'en avait encore une qui passe.
   async urlaubverw(l, ctx) {
     const z = zielVon(l, ctx);
     const u = await verwaltungRepository.uebersicht();
-    const konten = u.urlaubskonten || u.urlaub || {};
+    const konten = u.urlaubKonto || {};
     const liste = Array.isArray(konten) ? konten
       : Object.entries(konten).map(([maId, k]) => ({ maId, ...(k || {}) }));
     const seine = liste.filter((x) => !z.maId || x.maId === z.maId);
@@ -835,6 +954,47 @@ Object.assign(LESER, {
           uebertrag: k.uebertrag ?? null, akteur: k.akteur || null },
       };
     }, "comptes de congés");
+  },
+  // 05.11.2026 — « PSA & Kleidung » : la table des Bestellungen telle que
+  // l'écran la montre (VerwaltungBereich.jsx:2902-2914 : Artikel, Menge,
+  // Lieferant, Datum, Betrag, Status) et le stock de l'article lié (la table
+  // des articles, colonne Bestand). La ligne est celle que le geste nomme
+  // (`id`) ; sans id, la liste. Ni horodatage ni clef de Kostenposition :
+  // l'écran ne les montre pas.
+  async psakleidung(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const artikel = new Map((u.psaArtikel || []).map((a) => [a.id, a]));
+    const liste = (u.psaBestellungen || []).filter((b) => b && (!z.id || b.id === z.id));
+    return zeileSuchen(liste, l.wert ?? l.zustand, (b) => {
+      const a = b.artikelId ? artikel.get(b.artikelId) : null;
+      return {
+        wert: b.status || null,
+        zustand: { code: b.status || "offen", label: b.status || "offen" },
+        felder: { id: b.id, artikel: b.artikelName || (a && a.name) || null, menge: b.menge ?? null,
+          lieferant: b.lieferant || null, datum: b.datum || null, betrag: b.betrag ?? null,
+          status: b.status || null, bestand: a ? (a.bestand ?? null) : null },
+      };
+    }, "tableau des PSA-Bestellungen");
+  },
+  // 05.11.2026 — « Kosten » : la table des Kostenpositionen et son Papierkorb
+  // (Kosten › Papierkorb). La ligne est celle que le geste nomme par sa
+  // `bezeichnung` (champ de l'entrée, ou nom de la phrase « {kosten:…} ») ;
+  // son état dit où l'écran la montre : au registre ou au Papierkorb.
+  async kosten(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const phrase = typeof z.id === "string" ? z.id.match(/^\s*\{kosten:\s*([^,}]+)/i) : null;
+    const name = String(z.bezeichnung || (phrase && phrase[1]) || "").trim();
+    const zeilen = [...(u.kostenPositionen || []).map((k) => ({ k, korb: false })),
+      ...(u.kostenPapierkorb || []).map((k) => ({ k, korb: true }))]
+      .filter(({ k }) => k && (!name || String(k.bezeichnung || "").trim() === name));
+    return zeileSuchen(zeilen, l.wert ?? l.zustand, ({ k, korb }) => ({
+      wert: k.bezeichnung || null,
+      zustand: { code: korb ? "papierkorb" : "aktiv", label: korb ? "Papierkorb" : "aktiv" },
+      felder: { bezeichnung: k.bezeichnung || null, kategorie: k.kategorie || null, betrag: k.betrag ?? null,
+        datum: k.datum || null, baustelle: k.baustelle || null, papierkorb: korb },
+    }), "registre des Kostenpositionen");
   },
   // Les formations (Schulungen) que la Verwaltung a posées.
   async schulungen(l, ctx) {
@@ -862,7 +1022,10 @@ Object.assign(LESER, {
   async ln(l, ctx) {
     const z = zielVon(l, ctx);
     const m = (await lnRepository.list()) || {};
-    const liste = Object.entries(m).filter(([, v]) => v && typeof v === "object")
+    // 07.11.2026 (M4, D-LECTEUR-COQUILLE-LN) — la coquille `{}` que
+    //  `phaseZuruecknehmen` garde par dessein (ln/dossierRepository.js) se lit
+    //  « pas de rec », comme l'écran la lit (`lnRecMitInhalt`, ln/logic.js).
+    const liste = Object.entries(m).filter(([, v]) => v && typeof v === "object" && lnRecMitInhalt(v))
       .map(([key, v]) => ({ key, ...v }));
     const seine = z.baustelle
       ? liste.filter((x) => String(x.baustelle || x.key || "").includes(baustelleName(z.baustelle)))
@@ -1374,9 +1537,43 @@ const OHNE_MAGAZIN = Object.freeze({
   konto: "le registre des comptes d'accès vit dans l'authentification, hors du magasin",
 });
 
+// ------------------------------------------------------------
+//  UNE LECTURE PEUT DEMANDER « CONTIENT » (05.11.2026)
+// ------------------------------------------------------------
+//  Depuis 5f2fea02f et 950e11863, 87 lectures du Drehbuch (26.11 → 02.12)
+//  relisent la CARTE du jour (`wochenplan.karte`), qui porte l'heure ET la
+//  pastille, la fonction et le nom ; la plage horaire s'y écrit donc
+//  `{ "enthaelt": "06:00-18:00" }`, la forme que le joueur d'écran connaît
+//  déjà (ecran/seite.mjs, `wertPasst`). Le banc comparait cet objet en
+//  entier à la chaîne lue (`wertGleich` → JSON) et le découpait en
+//  « [object Object] » dans `zeileSuchen` : mesuré sur 26.11 et 28.11, 31
+//  gestes PASS avant ces commits devenaient 30 FAIL et 1 MONDE. Le soll
+//  `enthaelt` se lit maintenant comme son texte, et la valeur lue n'a qu'à
+//  le CONTENIR.
+// ------------------------------------------------------------
+/** Le soll d'une lecture : `{ text, enthaelt }` ; `enthaelt` dit « contient ». */
+export function sollLesen(wert) {
+  if (wert && typeof wert === "object" && !Array.isArray(wert) && Object.prototype.hasOwnProperty.call(wert, "enthaelt"))
+    return { text: wert.enthaelt == null ? null : String(wert.enthaelt), enthaelt: true };
+  return { text: wert, enthaelt: false };
+}
+
+/** La valeur lue répond-elle au soll ? Égalité (au centime pour l'argent), ou « contient ». */
+export function wertTrifft(gelesen, soll) {
+  if (soll == null) return true;
+  const s = sollLesen(soll);
+  if (!s.enthaelt) return wertGleich(gelesen, soll);
+  if (s.text == null || gelesen == null) return false;
+  return fold(String(gelesen)).includes(fold(s.text));
+}
+
 /** Relit une entrée de `lesen`. Rend la ligne de preuve du lecteur. */
 export async function lesenPruefen(l, ctx) {
   const out = { profil: l.profil, schirm: l.schirm, anker: l.anker, soll: { wert: l.wert ?? null, zustand: l.zustand ?? null } };
+  // `{ enthaelt }` : les lecteurs et le balisage cherchent déjà par morceaux
+  // ou par sous-chaîne ; ils reçoivent le TEXTE, la preuve garde le soll écrit.
+  const soll = sollLesen(l.wert);
+  if (soll.enthaelt) l = { ...l, wert: soll.text };
   const leser = leserVon(l.schirm);
   // UNE LECTURE QUE LE GESTE NE CHIFFRE PAS N'EST PAS UNE VALEUR À JUGER.
   // 12.10.2026 : sur les 337 lectures du 26.11 que le banc ne savait pas
@@ -1411,13 +1608,14 @@ export async function lesenPruefen(l, ctx) {
   out.gelesen = { wert: g.wert ?? null, zustand: g.zustand ? g.zustand.label : null };
   const zahl = alsZahl(l.wert) !== null;
   const wertOk = l.wert == null || wertGleich(g.wert, l.wert)
+    || (soll.enthaelt && wertTrifft(g.wert, { enthaelt: l.wert }))
     || (!zahl && textPasst(l.wert, { ...g, zustand: g.zustand }));
   const zustandOk = zustandGleich(l.zustand, g.zustand);
   out.quelle = "lecteur";
   out.balisage = await balisagePruefen(l, g, zielVon(l, ctx));
   out.ok = wertOk && zustandOk && (!out.balisage.gerendert || out.balisage.ok);
   if (!out.ok) {
-    out.motif = !wertOk ? `valeur lue ${JSON.stringify(g.wert)}, attendue ${JSON.stringify(l.wert)}`
+    out.motif = !wertOk ? `valeur lue ${JSON.stringify(g.wert)}, attendue ${JSON.stringify(soll.enthaelt ? { enthaelt: l.wert } : l.wert)}`
       : !zustandOk ? `statut lu « ${out.gelesen.zustand} », attendu « ${l.zustand} »`
       : `balisage : ${out.balisage.motif}`;
   }

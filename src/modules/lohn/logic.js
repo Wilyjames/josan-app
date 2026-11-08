@@ -26,15 +26,15 @@
 // Les trois dernières portes qui l'appelaient (la ligne du mois, les
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
-import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
-import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
+import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
-import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST_BEZEICHNUNG } from "../../lib/lohnarten.js";
+import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST_BEZEICHNUNG, AZK_ABBAU_LOHNART, AZK_ABBAU_BEZEICHNUNG, AZK_AUFBAU_VORMONAT_LOHNART, AZK_AUFBAU_VORMONAT_BEZEICHNUNG, AZK_AUFBAU_EINBEHALT_LOHNART, AZK_AUFBAU_EINBEHALT_BEZEICHNUNG, AUSGLEICH_AZK_LOHNART, AUSGLEICH_AZK_BEZEICHNUNG, AUSGLEICH_VORMONAT_LOHNART, AUSGLEICH_VORMONAT_BEZEICHNUNG } from "../../lib/lohnarten.js";
 // 29.09.2026 · Z3, clause 226 — LA PAIE NE LIT PLUS `state:ist` À LA MAIN.
 // `ist[e.id]` apparaissait trois fois dans ce fichier, chaque fois écrit
 // autrement. Les trois posent maintenant la même question à la même carte, et
@@ -47,7 +47,7 @@ import { karteOder } from "../zeitbefund/leser.js";
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 // Pour un euro de LIGNE de paie, c'est `geldLinie` (lib/lohn.js) qui porte le
 // sens métier — elle délègue au même calcul.
-import { rund2 } from "../../lib/format.js";
+import { rund2 } from "../../lib/format.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 export { rund2 };
 
 // ============================================================
@@ -75,6 +75,12 @@ export function normLohnKonfig(k) {
     nurBestaetigt: x.nurBestaetigt !== false,
     rundung,
     zielStundenWoche: Number.isFinite(+x.zielStundenWoche) && +x.zielStundenWoche > 0 ? +x.zielStundenWoche : 40,
+    // 04.11.2026 · AUD-D16-G5-010 — `bisTag` (AAAA-MM-JJ, heure de Berlin) : le
+    // dernier jour PAYABLE. Posé par les écrans (`heuteIso()`), jamais stocké :
+    // une Schicht postérieure n'a pas eu lieu, elle n'a ni Durchführung ni Ist
+    // (UEBERGABE §7 « une Schicht n'est payée que si Durchgeführt constaté ou
+    // Ist freigegeben »). Absent = pas de borne (calculs purs, bancs, imports).
+    ...(typeof x.bisTag === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.bisTag) ? { bisTag: x.bisTag } : {}),
   };
 }
 
@@ -179,6 +185,11 @@ export function zaehltMit(e, konfig, statusMap) {
   const w = (e && e.wirk) || statusWirkung(e && e.status);
   if (!w.lohn) return false;
   const K = normLohnKonfig(konfig);
+  // AUD-D16-G5-010 (04.11.2026) : mesuré au staging le 04.11, la Schicht du
+  // 06.11 entrait au Brutto (348,00 € + 23,20 € d'Aufstockung) et à la
+  // « voraussichtliche Auszahlung » — le Prüfassistent la dénonçait lui-même
+  // (« Schicht nach heute schon gezählt », hoch). Après `bisTag`, rien ne compte.
+  if (K.bisTag && e && e.date && (e.date instanceof Date ? isoDay(e.date) : String(e.date).slice(0, 10)) > K.bisTag) return false;
   // `bestandGeschuetzt` : la Schicht est antérieure au Stichtag — la porte de
   // la source (woche.js) l'a déjà laissée passer, et re-juger ici retirait de
   // la paie des heures que le Stichtag protège. Mesuré en production le 09.08 :
@@ -210,7 +221,7 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
   // moteur n'a rien rendu.
   let zuschlaege = base.zu;
   if (ausfallBezahlt) {
-    if (!K.ausfallBezahltZuschlaege) {
+    if (!K.ausfallBezahltZuschlaege || !ausfallZuschlagAltRecht(e.date)) {   // D1 : à partir du 01.10.2026, jamais — la case ne parle plus que pour les mois payés
       zuschlaege = { list: [], sum: 0 };
     } else if (!zuschlaege.list.length && base.rate
       // Cahier §6 : un contrat « ohne Zuschläge » ne majore JAMAIS. L'ancien
@@ -220,13 +231,13 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
       // un contrat « ohne Zuschläge » se remettait à majorer le jour où la
       // fiche disparaissait (plus de fiche → plus de clause → `true`), et
       // le 2e tirage DATEV s'écartait du 1er sur un homme parti.
-      && zuschlaegeErlaubt((lohnStamm(sd, e.name) || {}).ma)) {
+      && zuschlaegeErlaubt((lohnStamm(sd, e.name) || {}).ma, sd, e.date)) {   // LN-KONFORMITÄT : Geringfügig / Teilzeit ohne Zuschläge ab dem Stichtag
       // n°275 (balayage de famille) : ce recalcul reprenait `base.net` — les
       // minutes RÉELLES — mais `e.von`/`e.bis` — la plage du PLAN. Les fenêtres
       // de nuit / dimanche se comptaient donc sur des heures qui n'ont pas eu
       // lieu. La plage et la durée viennent désormais du MÊME endroit que la
       // paie et le Stundenzettel : `lib/lohn.js#istEinsatz`.
-      zuschlaege = zuschlaegeFuer(sd, istEinsatz(e, istRec).e, e.date, base.rate);
+      zuschlaege = zuschlaegeFuer(sd, istEinsatz(e, istRec).e, e.date, base.zuBasis != null ? base.zuBasis : base.rate);   // LN-ABGLEICH 04.11.2026 : la même base que `lohnVoll` — le Grundlohn
     }
   }
   const brutto = base.grund + zuschlaege.sum;
@@ -236,7 +247,7 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
     zuschlaege,           // { list:[{name,proz,h,eur}], sum }
     brutto,
     netMin: base.net,
-    ausfallBezahlt,
+    ausfallBezahlt,   // D2 : une Schicht qui attend son constat n'arrive pas ici — les portes la retiennent avant (`konstatOffen`)
     ist: base.ist,        // true = heures IST (pointage) utilisées
     // n°275 (balayage de famille) : la PLAGE effectivement retenue voyage avec
     // le montant. Sans elle, les écrans reprenaient `e.uhrzeit` — le plan — à
@@ -274,13 +285,13 @@ export const lohnZeitraum = (e, L) =>
  *  payées reçoit sa ligne : sinon il est payé par le Nachweis et invisible à
  *  la porte du Steuerberater (la leçon du n°143, encore). `grund` reste les
  *  seuls Einsätze — le DATEV sépare les Lohnarten, l'écran sépare les puces. */
-export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null, sonderfaelle = undefined } = {}) {
+export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null, sonderfaelle = undefined, azkAuszahlungJeMa = null, ausgleichJeMa = null } = {}) {   /* LN-ABGLEICH : `ausgleichJeMa` — Map Schlüssel → Ausgleich des wieder geöffneten Vormonats (lohnAusgleich.js#lohnAusgleich().jeMa) */   // 31.10.2026 · B-13 (K1E-17) : `azkAuszahlungJeMa` — Map Schlüssel → AZK-Geld des Monats (azkAuszahlungMonat.js), vom Aufrufer geliefert wie `kategorienJeMa` ; ohne Karte : nichts, wie bisher
   const K = normLohnKonfig(konfig);
   // Z3 : `befund` est la carte des Zeitbefunde. Quand l'appelant n'en donne
   // pas (App.jsx, qui ne bouge qu'en Z4), on en fabrique une sur le seul
   // magasin qu'il a passé — et `karte.magazine` dit qu'elle n'en porte qu'un.
   const karte = karteOder(befund, { ist });
-  const map = {};
+  const map = {}; const vmaJeTag = new Map();   // L-M4 : A → (jour civil → { minutes, régime du jour })
   // 03.09.2026, agents (banc « LOHNKERN · le nom qui porte l'argent ») —
   // LA LIGNE DE PAIE PORTAIT LA CLÉ, PAS L'HOMME. Le n°321 a fait passer la
   // CLÉ de cette carte par `namensSchluessel` aux DEUX portes ; mais la
@@ -326,7 +337,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    const L = lohnEinsatz(sd, K, e, karte.istFuer(e));
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
     // n°321 — DEUX PORTES REMPLISSENT CETTE CARTE, ET ELLES NE POSAIENT PAS LA
     // MÊME CLÉ. Ici le nom de la CELLULE du plan (déjà `clean`é par
     // weekEinsaetze) ; vingt lignes plus bas, celui des STAMMDATEN, qui ne
@@ -370,13 +381,13 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     //  sur la ligne de Lohnart du mois (n°230).
     // ============================================================
     const vmaR = vmaRegelAm(sd, e.date);
-    if (vmaR.modus === "auszahlung") {
-      const vmaSatz = vmaTagesSatz(L.netMin, vmaR);
-      if (vmaSatz) {
-        A.vmaTage += 1;
-        A.vmaExakt += vmaSatz;
-        if (A.vmaLohnart == null) A.vmaLohnart = vmaR.lohnart;
-      }
+    if (vmaR.modus === "auszahlung" && vmaVertragErlaubt((lohnStamm(sd, e.name) || {}).ma, sd, e.date)) {   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
+      // 06.11.2026 · AUDIT L-M4 (C2) : le VMA est un forfait par JOUR CIVIL (§ 9 Abs. 4a EStG, « 8 € je
+      // Baustellentag ≥ 8 h ») — les Einsätze du même jour s'ADDITIONNENT avant le seuil, et un jour ne
+      // paie qu'UN VMA. Ici on cumule ; le jugement tombe une fois par jour, plus bas (`vmaJeTag`).
+      const tk = e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10);
+      const jeTag = vmaJeTag.get(A) || new Map(); vmaJeTag.set(A, jeTag);
+      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += +L.netMin || 0; jeTag.set(tk, t);
     }
     A.rows.push({ ...e, L });
   }
@@ -443,19 +454,20 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   // production). Chaque ligne d'argent du mois passe par `geldLinie`, le
   // Brutto n'est QUE la somme de ces lignes ; les euros par Einsatz
   // (`A.rows[].L`) restent exacts (corollaire du n°65).
-  for (const A of Object.values(map)) {
+  if (azkAuszahlungJeMa instanceof Map) { for (const [name, a] of azkAuszahlungJeMa) { const folge = !!a && a.art === "folgemonat"; if (!a || (folge ? !(a.aufbauEuro || a.abbauEuro || a.vormonatEuro) : !(+a.betrag > 0))) continue; const k = namensSchluessel(name); const A = map[k] || (map[k] = neuA(name)); A.azkAbbauStunden = rund2(+a.abbauStunden || 0); A.azkAbbauEuro = geldLinie(+a.abbauEuro || 0); A.azkAuszahlung = A.azkAbbauEuro; if (folge) { A.azkAufbauStunden = rund2(+a.aufbauStunden || 0); A.azkAufbauEuro = geldLinie(+a.aufbauEuro || 0); A.azkVormonatStunden = rund2(+a.vormonatStunden || 0); A.azkVormonatEuro = geldLinie(+a.vormonatEuro || 0); A.azkAuszahlung = geldLinie(A.azkAbbauEuro + A.azkVormonatEuro - A.azkAufbauEuro); } } } if (ausgleichJeMa instanceof Map) { for (const [name, g] of ausgleichJeMa) { if (!g || !(g.ausgleich || g.azkBereitsAusgezahltEuro)) continue; const k = namensSchluessel(name); const A = map[k] || (map[k] = neuA(g.name || name)); A.ausgleichMonat = g.monat || null; A.ausgleichBereitsAusgezahlt = g.bereitsAusgezahlt; A.ausgleichNeu = g.neu; A.ausgleichAzkStunden = rund2(+g.azkBereitsAusgezahltStunden || 0); A.ausgleichAzkEuro = geldLinie(+g.azkBereitsAusgezahltEuro || 0); A.ausgleich = geldLinie(+g.ausgleich || 0); A.ausgleichNachberechnung = geldLinie(A.ausgleich + A.ausgleichAzkEuro); } }   /* LN-ABGLEICH 04.11.2026 (Inhaber « B ») : der Ausgleich eines wieder geöffneten Vormonats = neu − bereits ausgezahlt ; 1012 (der schon ausgezahlte AZK-Aufbau, negativ) + 1013 (der Rest) */   /* LN-ABGLEICH 04.11.2026 : art « folgemonat » — −Aufbau (einbehalten) +Abbau (aus dem Saldo) +Aufbau des Vormonats (ausgezahlt), alles × Grundlohn ; auch negativ */ for (const A of Object.values(map)) {   // 31.10.2026 · B-13 (K1E-17) : d'abord l'AZK-Geld (Abbau bezahlt aus bezahlbarem Guthaben, zum Grundlohn, ab Stichtag ; der Aufbau erzeugt nie Geld — er ist im Einsatzlohn) — gerechnet hat es der Nachweis, hier wird es nur übernommen (eine Zahl, zwei Leser : Lohn-Monat und DATEV)
     // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H par journée, une
     // ligne d'argent propre (Lohnart 1006), les minutes réelles intactes. La
     // règle est DATÉE (MINDEST_PFLICHT_AB, le jour de l'ordre) : avant son
     // Stichtag, aucune trace, pas même un champ à zéro — les sorties d'hier
     // restent à l'octet près (banc e2b-octets).
-    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle, sd });
     if (mi.tage.length || mi.sonder) { A.mindestTage = mi.tage.length; A.mindestMin = mi.minuten; A.mindest = geldLinie(mi.eur); if (A.mindest && A.mindestLohnart == null) A.mindestLohnart = MINDEST_LOHNART; }
     for (const z of Object.values(A.zuschlaege)) z.eur = geldLinie(z.eur);
     A.grund = geldLinie(A.grund);
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
-    A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0));
+    A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0) + (A.azkAuszahlung || 0) + (A.ausgleich || 0));   /* B-13 : + das AZK-Geld (nur ab Stichtag gesetzt) · LN-ABGLEICH : + der Ausgleich des Vormonats */ if (A.brutto < 0 && A.ausgleich < 0) { const off = geldLinie(Math.min(-A.ausgleich, -A.brutto)); A.ausgleichOffen = off; A.ausgleich = geldLinie(A.ausgleich + off); A.ausgleichNachberechnung = geldLinie(A.ausgleich + (A.ausgleichAzkEuro || 0)); A.brutto = geldLinie(A.brutto + off); } if (A.brutto < 0 && A.azkAufbauEuro > 0) { const vor = A.azkAufbauEuro, kap = geldLinie(Math.min(vor, -A.brutto)); A.azkAufbauEuro = geldLinie(vor - kap); A.azkAufbauStunden = rund2((A.azkAufbauStunden || 0) * (A.azkAufbauEuro / vor)); A.azkAuszahlung = geldLinie(A.azkAuszahlung + kap); A.azkEinbehaltGekappt = kap; A.brutto = geldLinie(A.brutto + kap); }   // LN-ABGLEICH · BRUTTO NIE < 0 : ein negativer Ausgleich wird höchstens bis zum Brutto verrechnet (der Rest bleibt OFFEN, `ausgleichOffen`, sichtbar) ; der AZK-Einbehalt ist schon im Nachweis gedeckelt (azkFolgemonat.js ③) — dies ist nur das Netz, falls die beiden Rechnungen auseinanderliefen
     // BEFUND LNS-005 : la ligne VMA — steuerfrei, elle ne monte pas le Brutto.
+    for (const t of (vmaJeTag.get(A) || new Map()).values()) { const vmaSatz = vmaTagesSatz(t.min, t.regel); if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
     A.vma = geldLinie(A.vmaExakt);
     if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
   }
@@ -479,8 +491,8 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     katBetrag: rund2(s.katBetrag + (A.katBetrag || 0)),
     vmaTage: s.vmaTage + (A.vmaTage || 0),
     vma: rund2(s.vma + (A.vma || 0)), mindestTage: s.mindestTage + (A.mindestTage || 0), mindestMin: s.mindestMin + (A.mindestMin || 0), mindest: rund2(s.mindest + (A.mindest || 0)),
-    mitarbeiter: s.mitarbeiter + 1,
-  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0 });
+    mitarbeiter: s.mitarbeiter + 1, azkAuszahlung: rund2(s.azkAuszahlung + (A.azkAuszahlung || 0)), ausgleich: rund2(s.ausgleich + (A.ausgleich || 0)),
+  }), { ausgleich: 0, count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0, azkAuszahlung: 0 }); if (!summe.azkAuszahlung) delete summe.azkAuszahlung; if (!summe.ausgleich) delete summe.ausgleich;   // B-13 : vor dem Stichtag keine Spur, nicht einmal ein Feld zu null
   summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; delete summe.mindestMin; } // règle datée : aucune trace avant son Stichtag
   return { monat: monat || null, rows, summe, rundung: K.rundung };
 }
@@ -533,7 +545,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     const key = periodenKey(e.date, periode);
     if (key == null) continue;
     merkeMonat(key, monthKey(e.date));
-    const L = lohnEinsatz(sd, K, e, karte.istFuer(e));
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
     const g = groups[key] || (groups[key] = {
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
       zuschlaege: {},
@@ -632,7 +644,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   // par JOURNÉE (une journée vit entière dans son groupe, quelle que soit la
   // période) — le Verlauf du mois dit le MÊME Brutto que le Lohn-Monat (n°225).
   for (const g of Object.values(groups)) {
-    const mi = mindestJeTag(mindestRows[g.key], { name, sonderfaelle });
+    const mi = mindestJeTag(mindestRows[g.key], { name, sonderfaelle, sd });
     if (mi.tage.length || mi.sonder) { g.mindestTage = mi.tage.length; g.mindestMin = mi.minuten; g.mindest = geldLinie(mi.eur); }
     for (const z of Object.values(g.zuschlaege || {})) z.eur = geldLinie(z.eur);
     g.grund = geldLinie(g.grund);
@@ -673,7 +685,7 @@ export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, mona
     if (!e || !gleicherName(e.name, name) || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    rows.push({ ...e, L: lohnEinsatz(sd, K, e, karte.istFuer(e)) });
+    if (!konstatOffen(e, karte.istFuer(e), e.date)) rows.push({ ...e, L: lohnEinsatz(sd, K, e, karte.istFuer(e)) });   // D2
   }
   rows.sort((a, b) => a.date - b.date);
   return rows;
@@ -1080,7 +1092,7 @@ const h2 = (min) => (min / 60).toFixed(2); // heures décimales
 // Un champ TEXTE d'un fichier comptable ne s'ouvre jamais en formule : on le
 // désamorce par une apostrophe, la convention des tableurs.
 const csvFormelSicher = (s) => (/^[=+\-@\t\r]/.test(s) ? "'" + s : s);
-const csvText = (x) => csvFormelSicher(
+export const csvText = (x) => csvFormelSicher(
   String(x == null ? "" : x).replace(/[;\r\n"]/g, " ").trim());
 
 /** CSV récapitulatif du mois — une ligne par Mitarbeiter.
@@ -1191,7 +1203,7 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
   //  « Brutto − Abzuege » ne fait plus l'Auszahlung de la ligne.
   // ------------------------------------------------------------
   const vmaAn = auswahl.rows.some((A) => A && A.vma);
-  const vmaF = (x) => (vmaAn ? [String(+(x && x.vmaTage) || 0), rund2((x && x.vma) || 0).toFixed(2)] : []);
+  const vmaF = (x) => (vmaAn ? [String(+(x && x.vmaTage) || 0), rund2((x && x.vma) || 0).toFixed(2)] : []); const miAn = auswahl.rows.some((A) => A && +A.mindest > 0); const miF = (x) => (miAn ? [rund2((x && x.mindest) || 0).toFixed(2)] : []); const miSumme = { mindest: auswahl.rows.reduce((s, A) => s + (+(A && A.mindest) || 0), 0) };   // R3.3 : Grundlohn + Zuschlaege + Abwesenheit + Aufstockung = Brutto
   // Décision 40 : la colonne du Nachtrag, seulement quand il en existe un
   // dans le fichier ; la Summe porte le total des journées rattrapées.
   const ntAn = nachtragAn(auswahl.rows);
@@ -1206,20 +1218,20 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
     const ja = auswahl.rows.filter((A) => abgerechnetWort(abgerechnet, A) === "ja").length;
     return [`${ja}/${auswahl.rows.length}`];
   };
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;"
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung;Rundung;"
     + (vmaAn ? VMA_SPALTEN + ";" : "")
     + (ntAn ? NACHTRAG_SPALTE + ";" : "")
     + (gesamt ? ABGERECHNET_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
-      rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
+      rund2(A.zuschlagSum).toFixed(2), kat(A), ...miF(A), rund2(A.brutto).toFixed(2),
       abz(A), aus(A), rdg(A), ...vmaF(A), ...ntF(A), ...abF(A), vm].join(";") + fg + "\n";
   }
   out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
-    rund2(S.zuschlagSum).toFixed(2), kat(S), rund2(S.brutto).toFixed(2),
+    rund2(S.zuschlagSum).toFixed(2), kat(S), ...miF(miSumme), rund2(S.brutto).toFixed(2),
     abz(S), aus(S), rdg(S), ...vmaF(S), ...ntF(ntSumme), ...abSumme(), vm].join(";") + fg + "\n";
-  return out;
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
 
 /** Lignes DATEV : Grundlohn + une ligne par Zuschlag-Art (numéros de
@@ -1232,7 +1244,7 @@ export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag
 
 /** BEFUND LNS-005 : les deux colonnes du VMA au CSV du mois, dans l'ordre de
  *  `vmaF`. Elles n'apparaissent que si le mois en verse — voir `csvMonat`. */
-export const VMA_SPALTEN = "VMATage;VMA";
+export const VMA_SPALTEN = "VMATage;VMA"; export const MINDEST_SPALTE = "Aufstockung8h";   // R3.3 : le plancher de 8 h, colonne propre seulement quand il existe (comme VMA/Nachtrag)
 // Le numéro et le libellé viennent de la table des Lohnarten de la maison :
 // re-exportés ici pour les lecteurs du module, comme `ABZUG_LOHNARTEN`.
 export { VMA_LOHNART, VMA_BEZEICHNUNG };
@@ -1500,7 +1512,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     // range l'homme, et il en aurait ouvert un second. `lohnStamm` lit la
     // fiche vivante d'abord, le registre des départs ensuite.
     const ma = (lohnStamm(sd || {}, A.name) || {}).ma || {};
-    const pnr = ma.personalnr || ma.id || A.name;
+    const pnr = datevPnr(ma);   // EXT-06b (Koordinator #23) : NUR die DATEV-Personalnummer, kein Repli
     // n°102 : la Steuerklasse accompagne chaque ligne du Mitarbeiter.
     const stkl = ma.steuerklasse || "";
     // « Un mois sans Einsatz écrit tout de même sa ligne Grundlohn à 0,00 € »
@@ -1546,7 +1558,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     if (A.mindest) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: A.mindestLohnart || MINDEST_LOHNART,
         bezeichnung: MINDEST_BEZEICHNUNG, stunden: +h2(A.mindestMin || 0), tage: +A.mindestTage || 0, betrag: rund2(A.mindest) });
-    }
+    } if (A.azkAbbauEuro) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_ABBAU_LOHNART, bezeichnung: AZK_ABBAU_BEZEICHNUNG, stunden: rund2(A.azkAbbauStunden || 0), betrag: rund2(A.azkAbbauEuro) }); if (A.azkVormonatEuro) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_AUFBAU_VORMONAT_LOHNART, bezeichnung: AZK_AUFBAU_VORMONAT_BEZEICHNUNG, stunden: rund2(A.azkVormonatStunden || 0), betrag: rund2(A.azkVormonatEuro) }); if (A.azkAufbauEuro) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_AUFBAU_EINBEHALT_LOHNART, bezeichnung: AZK_AUFBAU_EINBEHALT_BEZEICHNUNG, stunden: rund2(-(A.azkAufbauStunden || 0)), betrag: rund2(-A.azkAufbauEuro) }); if (A.ausgleichAzkEuro) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AUSGLEICH_AZK_LOHNART, bezeichnung: AUSGLEICH_AZK_BEZEICHNUNG, stunden: rund2(-(A.ausgleichAzkStunden || 0)), betrag: rund2(-A.ausgleichAzkEuro) }); if (A.ausgleichNachberechnung) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AUSGLEICH_VORMONAT_LOHNART, bezeichnung: AUSGLEICH_VORMONAT_BEZEICHNUNG, stunden: 0, betrag: rund2(A.ausgleichNachberechnung) });   // LN-ABGLEICH (Inhaber « B ») : 1012 + 1013 = Ausgleich des wieder geöffneten Vormonats · 1008 Aufbau des Vormonats ausgezahlt, 1009 Aufbau einbehalten (negativ)   // 31.10.2026 · B-13 (K1E-17) : das AZK-Geld des Abbaus, eine Lohnart-Zeile (1007, lib/lohnarten.js), Stunden × Grundlohn ; keine Zeile zu 0 € (n°224)
     // n°113 — la retenue part chez le Steuerberater avec le reste, sous une
     // Lohnart à elle (2000, stable) et en NÉGATIF : c'est un montant qu'on
     // retire, et un export qui ne le dit pas fait virer le brut entier.
@@ -1614,7 +1626,7 @@ export function csvDatev(res, sd, abschluss, { istFrei = null } = {}) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart, esc(z.bezeichnung),
       z.stunden.toFixed(2), z.betrag.toFixed(2), ...(ntAn ? [ntJe.get(z.name) || "0"] : []), vm].join(";") + fg + "\n";
   }
-  return out;
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
 
 // ============================================================
@@ -1696,23 +1708,23 @@ export function csvVerlauf(verlauf, { istFreiMonat = null } = {}) {
   const auswahl = verlaufFreigabeAuswahl(verlauf, istFreiMonat);
   const vmk = freigabeVermerk(auswahl);
   const fg = vmk ? ";" + esc(vmk) : "";
-  const S = auswahl.summe;
-  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung"
+  const S = auswahl.summe; const miAn = auswahl.rows.some((g) => g && +g.mindest > 0); const miF = (x) => (miAn ? [rund2((x && x.mindest) || 0).toFixed(2)] : []); const miS = { mindest: auswahl.rows.reduce((s, g) => s + (+(g && g.mindest) || 0), 0) };   // R3.3 : la colonne du plancher, comme au CSV du mois
+  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung"
     + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const g of auswahl.rows) {
     out += [esc(verlauf.name), esc(g.titel), g.n, h2(g.netMin), rund2(g.grund).toFixed(2),
-      rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2),
+      rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2), ...miF(g),
       rund2(g.brutto).toFixed(2),
       rund2(g.abzuege || 0).toFixed(2),
       rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + fg + "\n";
   }
   out += [esc(verlauf.name), esc("Summe"), S.n, h2(S.netMin),
     rund2(S.grund).toFixed(2), rund2(S.zuschlagSum).toFixed(2),
-    rund2(S.katBetrag || 0).toFixed(2),
+    rund2(S.katBetrag || 0).toFixed(2), ...miF(miS),
     rund2(S.brutto).toFixed(2),
     rund2(S.abzuege || 0).toFixed(2),
     rund2(S.auszahlung != null ? S.auszahlung : S.brutto).toFixed(2)].join(";") + fg + "\n";
-  return out;
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
 
 // ============================================================
@@ -1750,7 +1762,7 @@ export function lohnSonderfall(name, tagIso, karte = undefined) {
  *  `mindestAufstockung` pour chaque journée, saute les Sonderfaelle. Rend
  *  `{ tage: [{tag, minuten, satz, eur}], minuten, eur, sonder }` — `eur`
  *  EXACT, l'arrondi tombe une fois sur la ligne du mois (n°230). */
-export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {}) {
+export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = null } = {}) {   // LN-KONFORMITÄT : `sd` — der Stichtag `mindestAusAb` der Stammdaten (ohne sd : der Standard)
   const jeTag = {};
   for (const r of rows || []) {
     const L = r && r.L; if (!L) continue;
@@ -1758,13 +1770,14 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {})
     // deux formes légitimes, comme `tagIsoVon` (zeitbefund/leser.js).
     const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
     const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
-    (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +L.netMin || 0, rate: +L.rate || 0 });
+    (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +(L.netMin != null ? L.netMin : L.net) || 0, rate: +L.rate || 0 });   // R3.3 : `lohnVoll` rend `net` (les écrans du Lohn-Monat, du Verlauf et du PDF), `lohnEinsatz` `netMin`
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
   for (const tag of Object.keys(jeTag).sort()) {
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
     if (tag < MINDEST_PFLICHT_AB) continue;
+    if (lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
     if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
     const a = mindestAufstockung(jeTag[tag]);
     if (!a) continue;
@@ -1810,28 +1823,28 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
   const karte = karteOder(befund, { ist });
   const inPeriode = (m) => (!vonMonat || m >= vonMonat) && (!bisMonat || m <= bisMonat);
   const baustellen = {};
-  const jeMann = {}; // clé n°321 (namensSchluessel) → { name, rows } pour le plancher
+  const jeMann = {}; const teile = {}; const teil = (u, linie, b, eur) => { const t = teile[u] || (teile[u] = { linie, t: {} }); t.t[b] = (t.t[b] || 0) + eur; }; // clé mois + n°321 (namensSchluessel) → { name, rows } pour le plancher — par MOIS, comme la paie · B : l'euro EXACT de chaque ligne de paie, par chantier
   for (const e of einsaetze) {
     if (!e || !e.date) continue;
     if (!inPeriode(monthKey(e.date))) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    const L = lohnEinsatz(sd, K, e, karte.istFuer(e));
-    const b = String(e.baustelle == null ? "" : e.baustelle).trim() || "(ohne Baustelle)";
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
+    const b = String(e.baustelle == null ? "" : e.baustelle).trim() || "(ohne Baustelle)"; const k = monthKey(e.date) + "|" + namensSchluessel(e.name);
     const g = baustellen[b] || (baustellen[b] = { baustelle: b, count: 0, minuten: 0, grund: 0, zuschlagSum: 0, zuschlaege: {}, gesamt: 0 });
-    g.count += 1; g.minuten += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum;
+    g.count += 1; g.minuten += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; teil(k + "|G", null, b, L.grund);
     for (const z of L.zuschlaege.list || []) {
       const zz = g.zuschlaege[z.name] || (g.zuschlaege[z.name] = { name: z.name, lohnart: z.lohnart, h: 0, eur: 0 });
       if (zz.lohnart == null && z.lohnart != null) zz.lohnart = z.lohnart;
-      zz.h += z.h; zz.eur += z.eur;
+      zz.h += z.h; zz.eur += z.eur; teil(k + "|Z|" + z.name, z.name, b, z.eur);
     }
-    const k = namensSchluessel(e.name);
+    // la clé `k` (mois + homme) est posée avec le chantier, plus haut
     const A = jeMann[k] || (jeMann[k] = { name: e.name, rows: [] });
     A.rows.push({ ...e, L });
   }
   // le seau du plancher — par homme, la MÊME porte datée que la paie
   let mindest = 0, mindestMin = 0, mindestTage = 0;
   for (const A of Object.values(jeMann)) {
-    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle, sd });
     if (mi.tage.length) { mindest += geldLinie(mi.eur); mindestMin += mi.minuten; mindestTage += mi.tage.length; }
   }
   // le seau des absences payées — la MÊME porte (lohnStamm + kategorienLohn)
@@ -1844,10 +1857,10 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
       kategorien += geldLinie(kl.betrag); kategorienStunden += kl.stunden;
     }
   }
-  let summeBaustellen = 0;
-  for (const g of Object.values(baustellen)) {
-    for (const z of Object.values(g.zuschlaege)) z.eur = geldLinie(z.eur);
-    g.grund = geldLinie(g.grund);
+  let summeBaustellen = 0; const cent = {}; for (const { linie, t } of Object.values(teile)) { const bs = Object.keys(t).sort(); const ex = bs.reduce((s, x) => s + t[x], 0); const tot = Math.round(geldLinie(ex) * 100); const sh = bs.map((x) => (ex ? tot * t[x] / ex : 0)); const fl = sh.map(Math.floor); let rest = tot - fl.reduce((s, x) => s + x, 0); bs.map((x, i) => i).sort((i, j) => (sh[j] - fl[j]) - (sh[i] - fl[i]) || i - j).forEach((i) => { if (rest > 0) { fl[i] += 1; rest -= 1; } }); bs.forEach((x, i) => { const c = cent[x] || (cent[x] = { G: 0, Z: {} }); if (linie == null) c.G += fl[i]; else c.Z[linie] = (c.Z[linie] || 0) + fl[i]; }); }   // B, 26.10.2026 : la PAIE arrondit (homme × mois × Lohnart, n°230), le chantier RÉPARTIT ses centimes au prorata exact, plus forts restes — Σ chantiers = Σ bulletins
+  for (const g of Object.values(baustellen)) { const c = cent[g.baustelle] || { G: 0, Z: {} };
+    for (const z of Object.values(g.zuschlaege)) z.eur = geldLinie((c.Z[z.name] || 0) / 100);
+    g.grund = geldLinie(c.G / 100);
     g.zuschlagSum = geldLinie(Object.values(g.zuschlaege).reduce((s, z) => s + z.eur, 0));
     g.gesamt = geldLinie(g.grund + g.zuschlagSum);
     summeBaustellen += g.gesamt;
@@ -1857,4 +1870,111 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
   return { vonMonat, bisMonat, baustellen, ohneBaustelle,
     summe: { baustellen: geldLinie(summeBaustellen),
       gesamt: geldLinie(summeBaustellen + ohneBaustelle.mindest + ohneBaustelle.kategorien) } };
+}
+
+// ============================================================
+//  A — 26.10.2026 · AUDIT LOHN : LE PLANCHER 8 H DANS LES EUROS DE `buildGeld`.
+//
+//  Statistik (et son export DATEV-Lohn) et GF-Cockpit additionnent les
+//  `lohnBy` d'Einsatz de `lib/geld.js#buildGeld`. L'Aufstockung n'a pas
+//  d'Einsatz : c'est une ligne par homme et par JOUR (`mindestJeTag`). Elle
+//  n'arrivait donc jamais à ces écrans — mesuré 111,52 € dans le monde de
+//  démo, 1 339,79 € dans le monde mis à l'échelle.
+//
+//  Ce lecteur relit les minutes et le taux que `buildGeld` a déjà calculés
+//  (une seule paie, aucun second moteur), par homme et par MOIS comme la
+//  paie, à travers la MÊME porte datée et la MÊME carte des Sonderfaelle.
+//  `imZeitraum(date)` filtre sur le jour de l'Aufstockung. Le chantier n'en
+//  reçoit rien : l'attribution reste la décision ouverte du volet 4 (seau
+//  `ohneBaustelle.mindest` de `lohnkostenJeBaustelle`).
+// ============================================================
+export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined, sd = null } = {}) {   // AUDIT m7 (ECR-4) : `sd` — le Stichtag `sd.mindestAusAb` de la paie, lu ici aussi (repli : G.sd)
+  const jeMannMonat = {};
+  for (const e of (G && G.all) || []) {
+    if (!e || !e.date || !G.rateBy || !(e.id in G.rateBy)) continue;
+    const k = monthKey(e.date) + "|" + namensSchluessel(e.name);
+    const A = jeMannMonat[k] || (jeMannMonat[k] = { name: e.name, rows: [] });
+    A.rows.push({ date: e.date, L: { netMin: +G.netBy[e.id] || 0, rate: +G.rateBy[e.id] || 0 } });
+  }
+  const jeName = {}; let summe = 0;
+  for (const A of Object.values(jeMannMonat)) {
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle, sd: sd || (G && G.sd) || null });
+    const tage = imZeitraum ? mi.tage.filter((t) => imZeitraum(new Date(t.tag + "T00:00:00"))) : mi.tage;
+    if (!tage.length) continue;
+    const eur = geldLinie(tage.reduce((s, t) => s + t.eur, 0));
+    jeName[A.name] = geldLinie((jeName[A.name] || 0) + eur);
+    summe += eur;
+  }
+  return { summe: geldLinie(summe), jeName };
+}
+
+// ============================================================
+//  27.10.2026 · BEFUND DU STAGING-SMOKE RELEASE 2 — « 0 h bei 9 897,60 € ».
+//  Combien de Schichten du mois attendent leur constat de Durchführung (D2) :
+//  passées, confirmées, sans constat et sans Ist-Zeit, donc non payées tant
+//  que ce n'est pas tranché. La MÊME porte que la paie (`zaehltMit`, la carte
+//  des Ist-Zeiten, `konstatOffen`) : le Prüfassistent dit le nombre que la
+//  paie a retenu, il ne le recompte pas autrement.
+// ============================================================
+export function konstatOffenImMonat({ einsaetze = [], konfig = null, ist = {}, befund = null, monat = null, statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });
+  let n = 0;
+  for (const e of einsaetze || []) {
+    if (!e || !e.date) continue;
+    if (monat && monthKey(e.date) !== monat) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    if (konstatOffen(e, karte.istFuer(e), e.date)) n += 1;
+  }
+  return n;
+}
+
+// ============================================================
+//  27.10.2026 · BEFUND DU STAGING-SMOKE RELEASE 3 — « Einsätze 0 bei ALLEN
+//  MA », sans un mot. Deux comptes pour le Prüfassistent : les Schichten du
+//  mois que la porte de confirmation tient dehors (`unbestaetigt`, posé par
+//  lib/woche.js — on ne rejuge pas), et les confirmations d'une semaine dont
+//  le nom n'est porté par AUCUN Einsatz du plan (renommage, saisie hors app) :
+//  la trace qui mène à la cause. Une clef présente dans `conf` ET `conf2`
+//  compte une fois.
+// ============================================================
+export function fremdeBestaetigungenJeWoche(weeks = [], einsaetze = [], conf = {}, conf2 = {}) {
+  const namen = (weeks || []).map(() => new Set());
+  for (const e of einsaetze || []) if (e && namen[e.wi]) namen[e.wi].add(namensSchluessel(e.name));
+  const schluessel = [...new Set([...Object.keys(conf || {}), ...Object.keys(conf2 || {})])];
+  return (weeks || []).map((w, wi) => {
+    const vor = `${(w && w.tag) || ""}_`;
+    if (vor === "_") return 0;
+    return schluessel.filter((k) => k.startsWith(vor) && !namen[wi].has(k.slice(vor.length))).length;
+  });
+}
+export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche = [] } = {}) {
+  const im = (einsaetze || []).filter((e) => e && e.date && monthKey(e.date) === monat);
+  const wochen = new Set(im.map((e) => e.wi));
+  let fremd = 0;
+  for (const wi of wochen) fremd += +(fremdJeWoche || [])[wi] || 0;
+  return { unbestaetigt: im.filter((e) => e.unbestaetigt).length, fremd };
+}
+
+// ============================================================
+//  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M6 — LES SCHICHTEN QUI
+//  ATTENDENT LEUR CONSTAT, PAR HOMME. `konstatOffenImMonat` dit le total au
+//  Prüfassistent ; la ligne de l'homme ne disait rien, et sa somme était plus
+//  basse sans un mot. Même porte (`zaehltMit`, la carte des Ist-Zeiten,
+//  `konstatOffen`), même clé que la paie (`namensSchluessel`) : la somme des
+//  valeurs EST le nombre du Prüfassistent. Rend `{ [namensSchluessel]: n }`.
+// ============================================================
+export function konstatOffenJeName({ einsaetze = [], konfig = null, ist = {}, befund = null, monat = null, statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });
+  const je = {};
+  for (const e of einsaetze || []) {
+    if (!e || !e.date) continue;
+    if (monat && monthKey(e.date) !== monat) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    if (!konstatOffen(e, karte.istFuer(e), e.date)) continue;
+    const k = namensSchluessel(e.name);
+    je[k] = (je[k] || 0) + 1;
+  }
+  return je;
 }

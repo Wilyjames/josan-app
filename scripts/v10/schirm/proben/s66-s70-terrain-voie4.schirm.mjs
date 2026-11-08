@@ -156,7 +156,7 @@ export const probe = {
         o.mesure("s68_cycle_statut_present", { aBoutonStatus, aNote, boutons: dc.boutons });
         o.ok(aBoutonStatus, `S68 — le cycle de statut (neu → in_bearbeitung → bearbeitet) est actionnable a l'ecran Datencenter${aBoutonStatus ? "" : " — ABSENT : seul « ansehen » existe (docs/AUTOPILOT/V10/RUNDEN/ecrans-a-construire-2026-09-04.md, A3)"}`);
       }
-      await ecran(page, o, "s68_dokumente_scheine", "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      await ecran(page, o, "s68_dokumente_scheine", "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       const rFP = await profilWechseln(page, o, "Fuhrpark");
       o.ok(rFP.ok, `S68 — role « Fuhrpark » actif${rFP.ok ? "" : ` — ${rFP.grund}`}`);
       if (rFP.ok) await ecran(page, o, "s68_fuhrpark_fuehrerschein", "FUHRPARK", "Führerscheine");
@@ -216,7 +216,7 @@ export const probe = {
       const rVw = await profilWechseln(page, o, "Verwaltung");
       o.ok(rVw.ok, `S70 — role « Verwaltung » actif${rVw.ok ? "" : ` — ${rVw.grund}`}`);
       if (rVw.ok) {
-        const dk = await ecran(page, o, "s70_dokumente_scheine", "PERSONAL & KOSTEN", "Dokumente & Scheine");
+        const dk = await ecran(page, o, "s70_dokumente_scheine", "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
         if (dk.ok) o.mesure("s70_sprache_feld_present", dk.champs.some((c) => /sprache|langue|language/i.test(c)) || /sprache/i.test(dk.corps));
       }
       await profilWechseln(page, o, "Administrator");

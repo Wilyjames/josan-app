@@ -43,9 +43,9 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { tsLabel } from "../../../lib/format.js";
 import { liesKonstate } from "../../../lib/sentinelle.js";
-import { fileindexZeilenPruefen, fileindexIds, FILEINDEX_KEY } from "../../../lib/fileindex.js";
+import { fileindexZeilenPruefen, fileindexKoepfePruefen, fileindexIds, FILEINDEX_KEY } from "../../../lib/fileindex.js";   // r363.8 TEMPO-ARCH : beim Öffnen nur Köpfe, Inhalte auf Klick
 import { sGet, ausstehendeSchreibungen, ausstehendeFremdeKonten, verworfeneSchreibungen } from "../../../lib/storage.js";
-import { STUFE, konstateUebersicht, verwaisteAusSchnappschuss, warteschlangeUebersicht } from "../logic.js";
+import { STUFE, konstateUebersicht, verwaisteAusSchnappschuss, warteschlangeUebersicht, fmtBytes } from "../logic.js";
 // 05.09.2026 · S97 — les phrases de la file d'attente (module pur, sans magasin).
 import { haltZeile, schluesselText } from "../../../lib/kollisionsText.js";
 
@@ -59,10 +59,16 @@ export const KONSTAT_WORT = {
   alle_gesperrt: "Planungstür: niemand mehr planbar",
   schreiben_beim_laden: "Schreiben schon beim Laden (vor der ersten Geste)",
 };
+/** AUD-D19-G1-003 (04.11.2026) : la phrase allemande de chaque art de constat. */
+export const KONSTAT_WAS = {
+  lohn_cent: "Die Summe der BRUTTO-Lohnarten weicht vom Brutto ab (Q6: 2000/2001 außerhalb der Summe).",
+  alle_gesperrt: "Die Planungstür sperrt alle — niemand ist mehr planbar.",
+  schreiben_beim_laden: "Basis-Schreiben vor der ersten Geste des Nutzers (Familie i).",
+};
 
-function LupeSec({ n, t, sub, stufe, children }) {
+function LupeSec({ n, t, sub, stufe, children, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span>
         <span className="sec-t">{tt(t)}</span>
         {stufe && <span className={"kf-chip " + (CHIP[stufe] || "grau")}>{ICON[stufe] || "🟢"}</span>}
@@ -90,7 +96,7 @@ export function SentinelleKonstate({ konstate = null }) {
   return (
     <LupeSec n="👁" t="SENTINELLE — KONSTATE" stufe={u.stufe}
       sub="Was die App an sich selbst gemessen hat. Sie korrigiert nichts — sie stellt fest.">
-      <div className="kf-item-z">
+      <div data-anker="master-lupe-sentinelle" className="kf-item-z">
         <span>{tt("Konstate")}: <b>{u.gesamt}</b></span>
         <span>{tt("davon Lohn-Cent")}: <b>{u.lohnCent}</b></span>
         {u.lohnCent > 0 && <span>{tt("Summe der Abweichungen")}: <b>{u.centSumme.toFixed(2)} €</b></span>}
@@ -116,7 +122,10 @@ export function SentinelleKonstate({ konstate = null }) {
                 {k.art === "lohn_cent" && <span>{tt("Summe DATEV")}: {Number(k.summeZeilen || 0).toFixed(2)} €</span>}
                 {k.art === "alle_gesperrt" && <span>{k.gesperrt} / {k.gesamt}</span>}
               </div>
-              {k.was && <div className="kf-item-g fns">{k.was}</div>}
+              {/* AUD-D19-G1-003 (04.11.2026) : les constats DÉJÀ écrits portent la
+                  phrase française d'avant ; l'écran dit la phrase allemande de
+                  leur art (KONSTAT_WAS), la phrase stockée ne sert qu'en repli. */}
+              {(KONSTAT_WAS[k.art] || k.was) && <div className="kf-item-g fns">{KONSTAT_WAS[k.art] ? tt(KONSTAT_WAS[k.art]) : k.was}</div>}
             </div>
           ))}
           {u.neueste.length > 50 && <div className="fns">… {u.neueste.length - 50} {tt("weitere")}</div>}
@@ -135,13 +144,20 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
   // pour recopier une prop qu'on peut lire directement.
   const [gelesen, setGelesen] = useState(null);
   const [waisen, setWaisen] = useState(null);
+  const [inhalteLaufen, setInhalteLaufen] = useState(false);
   const b = befund || gelesen;
   useEffect(() => {
     if (befund) return;
     let lebt = true;
-    fileindexZeilenPruefen().then((r) => { if (lebt) setGelesen(r); }).catch(() => { });
+    fileindexKoepfePruefen().then((r) => { if (lebt) setGelesen(r); }).catch(() => { });   // r363.8 TEMPO-ARCH : Köpfe (Größen), keine Octets
     return () => { lebt = false; };
   }, [befund]);
+  // Die volle Prüfung (lädt jede Datei) : nur auf Klick.
+  const inhaltePruefen = () => {
+    setInhalteLaufen(true);
+    fileindexZeilenPruefen().then((r) => setGelesen({ ...r, quelle: "inhalte" })).catch(() => { })
+      .finally(() => setInhalteLaufen(false));
+  };
   useEffect(() => {
     if (!schnappschuss) return;
     let lebt = true;
@@ -150,18 +166,19 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
     }).catch(() => { });
     return () => { lebt = false; };
   }, [schnappschuss]);
-  const stufe = !b ? STUFE.OK : (b.stimmt ? STUFE.OK : STUFE.WARN);
+  const stufe = !b ? STUFE.OK : (b.stimmt === true ? STUFE.OK : STUFE.WARN);
   return (
-    <LupeSec n="🗂" t="DATEI-INTEGRITÄT" stufe={waisen && waisen.verwaist.length ? STUFE.WARN : stufe}
+    <LupeSec anker="master-lupe-datei" n="🗂" t="DATEI-INTEGRITÄT" stufe={waisen && waisen.verwaist.length ? STUFE.WARN : stufe}
       sub="Der Datei-Index und die echten Dateien im Abgleich: keine Zeile ohne Datei, keine Datei ohne Zeile.">
       {!b && <div className="hint">{tt("Lädt …")}</div>}
       {b && <>
         <div className="kf-item-z">
           <span>{tt("Zeilen")}: <b>{b.zeilen}</b></span>
           <span>{tt("eindeutig")}: <b>{b.eindeutig}</b></span>
-          <span>{tt("Dateien vorhanden")}: <b>{b.dateien}</b></span>
+          <span>{tt("Dateien vorhanden")}: <b>{b.dateien == null ? tt("nicht geprüft") : b.dateien}</b></span>
+          {b.bytes != null && <span>{tt("Größe")}: <b>{fmtBytes(b.bytes)}</b></span>}
         </div>
-        <div className="hint">{b.stimmt ? "✓ " : "⚠ "}{tt(b.text)}</div>
+        <div className="hint">{b.stimmt === true ? "✓ " : "⚠ "}{tt(b.text)}</div>
         {b.zeilenOhneDatei.length > 0 && (
           <div className="kf-item-g dg-log klein">
             <b>{tt("Tote Zeilen (Datei fehlt)")}</b>
@@ -182,6 +199,13 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
           {waisen.verwaist.slice(0, 50).map((id) => <div key={id} className="fns">{id}</div>)}
         </div>
       )}
+      {!befund && b && b.quelle === "koepfe" && (
+        <div className="kf-item-z">
+          <button type="button" className="btn-ghost" disabled={inhalteLaufen} onClick={inhaltePruefen}
+            title={tt("Lädt jede Datei vollständig — kann viele MB übertragen.")}>
+            {inhalteLaufen ? tt("Lädt …") : tt("Dateiinhalte vollständig prüfen")}</button>
+        </div>
+      )}
       <div className="hint">ⓘ {tt("Diese Ansicht liest nur — nichts wird gelöscht oder repariert.")}</div>
     </LupeSec>
   );
@@ -196,7 +220,7 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
   const v = verworfen || verworfeneSchreibungen();
   const u = warteschlangeUebersicht({ wartend: w, fremd: f, verworfen: v });
   return (
-    <LupeSec n="📬" t="WARTESCHLANGE" stufe={u.stufe}
+    <LupeSec anker="master-lupe-warteschlange" n="📬" t="WARTESCHLANGE" stufe={u.stufe}
       sub="Was noch nicht beim Server ist: wartende Schreibungen, auf Bestätigung wartende Eingaben, der Papierkorb der Warteschlange.">
       <div className="kf-item-z">
         <span>{tt("Wartend")}: <b>{u.wartend}</b></span>

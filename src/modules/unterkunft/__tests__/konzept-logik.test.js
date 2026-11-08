@@ -197,7 +197,11 @@ describe("le contrat : Soll du mois, échéance de résiliation", () => {
     expect(sollKostenMonat(HAUS, [], "2026-08")).toBe(3000);
   });
   it("un contrat Beendet ne fait plus le Soll", () => {
-    expect(vertragAktivAm([{ ...V, status: "Beendet" }], "uk-1", "2026-08-15")).toBe(null);
+    // R33 : `beenden` pose le terme (`bis`) — APRES lui, plus de Soll ; un
+    // Beendet sans terme (legacy) n'en fait aucun. Avant le terme, le loyer
+    // dû reste dû (r33-beendet-heisst-endet-am.test.js).
+    expect(vertragAktivAm([{ ...V, status: "Beendet", bis: "2026-08-10" }], "uk-1", "2026-08-15")).toBe(null);
+    expect(vertragAktivAm([{ ...V, status: "Beendet", bis: "" }], "uk-1", "2026-08-15")).toBe(null);
   });
   it("la deadline de résiliation : fin − Kündigungsfrist", () => {
     expect(kuendigungsDeadline(V)).toBe("2026-10-02");

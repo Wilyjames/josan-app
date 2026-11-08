@@ -211,10 +211,23 @@ export const artikelEinheit = (artikel) => clean(artikel && artikel.einheit) || 
 //   · une ligne dont l'`artikelId` dit un article et le NOM un autre :
 //     `widerspruch`. La renommer d'après l'identifiant déplacerait un
 //     besoin d'un article vers un autre sans un mot.
+//
+//  24.10.2026 (relève KW44) — ET UN TROISIÈME, QUI NE SE DISAIT NULLE PART.
+//  Un nom qu'AUCUN article ne porte (zéro candidat, ou un seul début de clé
+//  trop court pour rattacher) sortait d'ici par un `return` muet : ni
+//  `gruppen`, ni `offen`, ni `widerspruch`. L'écran fait pour poser ces
+//  questions ne le montrait donc jamais, et la ligne ne vivait que comme un
+//  « nicht im Bestand » dans la mosaïque. C'est le cas des DEUX lignes de
+//  matériel COMPOSÉ de la KW44 (plusieurs articles dans une case : la clé est
+//  plus longue que celle de chaque article et n'est le préfixe d'aucun), et
+//  d'une faute d'orthographe qu'aucune règle ne rejoint. Elles forment
+//  `unbekannt` : à créer au Lager, à réécrire, ou à scinder — une main
+//  humaine, mais une main AVERTIE.
 // ------------------------------------------------------------
 export function namenVereinheitlichen(weeks, inventar = []) {
   const gruppen = new Map();
   const offen = new Map();
+  const unbekannt = new Map();
   const widerspruch = [];
   for (const w of weeks || []) {
     if (!w || !w.tag) continue;
@@ -227,10 +240,16 @@ export function namenVereinheitlichen(weeks, inventar = []) {
         const zeile = { tag: w.tag, bi, mi, datum: dd ? isoDay(dd) : "" };
         const treffer = artikelZuName(name, inventar, m.artikelId);
         if (!treffer.artikel) {
+          const k = materialSchluessel(materialBasis(name).basis) || name;
           if (treffer.kandidaten.length > 1) {
-            const k = materialSchluessel(materialBasis(name).basis) || name;
             if (!offen.has(k)) offen.set(k, { name, kandidaten: treffer.kandidaten.map((a) => clean(a.name)), zeilen: [] });
             offen.get(k).zeilen.push(zeile);
+          } else {
+            //  Aucun article ne porte ce nom. Ce n'est pas une hésitation
+            //  (`offen` garde celles-là, avec leurs candidats) : c'est un nom
+            //  SANS article, et il se dit à part.
+            if (!unbekannt.has(k)) unbekannt.set(k, { name, kandidaten: treffer.kandidaten.map((a) => clean(a.name)), zeilen: [] });
+            unbekannt.get(k).zeilen.push(zeile);
           }
           return;
         }
@@ -252,6 +271,7 @@ export function namenVereinheitlichen(weeks, inventar = []) {
     gruppen: [...gruppen.values()].map(mitWochen)
       .sort((a, b) => a.artikel.localeCompare(b.artikel) || b.zeilen.length - a.zeilen.length),
     offen: [...offen.values()].map(mitWochen),
+    unbekannt: [...unbekannt.values()].map(mitWochen),
     widerspruch,
   };
 }

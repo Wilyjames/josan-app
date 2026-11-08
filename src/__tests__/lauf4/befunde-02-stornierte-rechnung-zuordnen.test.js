@@ -172,15 +172,21 @@ describe("③ La porte `bestaetigen`, poussée avec une Rechnungs-Nr stornée", 
     expect(spur).toHaveLength(1);
   });
 
-  it("TÉMOIN CONTRAIRE : la porte SAIT refuser — le mois clos l'arrête", async () => {
+  // 28.10.2026 · EXT-05b — TÉMOIN ADAPTÉ, daté. Inhaber-Entscheid du 28.10.2026
+  // (Koordinator PR #6) : « erlauben, aber verfolgen » — la porte ne refuse
+  // plus un mois de paie clos, elle le NOTE. Le témoin garde son sens : la
+  // porte SAIT juger le mois (elle le lit et l'écrit), elle ne lit jamais le
+  // storno. Avant : `rejects.toThrow(/2026-08 ist geschlossen/)`.
+  it("TÉMOIN CONTRAIRE : la porte SAIT juger le mois clos — elle le note", async () => {
     const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
     await S.sSet(ABSCHLUSS_KEY, { "2026-08": { monat: "2026-08", status: "geschlossen",
       von: "Wilfrid", ts: new Date().toISOString() } });
     expect(await abschlussRepository.istGeschlossen("2026-08")).toBe(true);
-    await expect(rechnungRepository.bestaetigen({
+    const r = await rechnungRepository.bestaetigen({
       key: KASTEN, nr: NR, betrag: 337.80, akteur: AKTEUR, baustelle: BAUSTELLE,
       manuell: true, zrVon: "2026-08-20",
-    })).rejects.toThrow(/2026-08 ist geschlossen/);
+    });
+    expect(r.rec.nach_abschluss).toEqual(["2026-08"]);
   });
 });
 
@@ -229,7 +235,12 @@ describe("⑤ Ce que le correctif K7 (n°465) change ici", () => {
     // (un geste rejoué à l'identique n'écrit rien, donc n'a rien à protéger).
     // La mesure d'aujourd'hui : l'ordre a changé, le verdict non.
     const i1 = REPO_SRC.indexOf("if (altBest && altBest.bestaetigt");
-    const i2 = REPO_SRC.indexOf("const zuBest = await rechnungMonatVerriegelt(zrVon);");
+    // 28.10.2026 · EXT-05b : la ligne du mois s'écrit `geschlosseneMonate(…)`
+    // depuis l'Inhaber-Entscheid (le mois se note, il ne refuse plus).
+    // 28.10.2026 (2) · EXT-05b, Abgleich : ses arguments ont changé (les mois
+    // de toute la période, les jours du Kasten) — le banc lit le début de la
+    // ligne, l'ORDRE qu'il garde est le même.
+    const i2 = REPO_SRC.indexOf("const zuBest = await geschlosseneMonate(");
     expect(i1).toBeGreaterThan(0);
     expect(i2).toBeGreaterThan(i1);
     expect(REPO_SRC).toMatch(/n°465/);

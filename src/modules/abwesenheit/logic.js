@@ -26,7 +26,12 @@ import { KATEGORIE_VORRANG } from "../lohn/nachweis.js";
 // question (un Antrag en vigueur recouvre-t-il ce jour ?) avec deux écritures
 // différentes. Une seule vit désormais, dans l'adaptateur, et les deux la
 // lisent. `adapter.js` est pur : ce fichier reste sans I/O.
-import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js";
+import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js"; import { krankMitAU } from "./regeln.js";
+// 30.10.2026 · Audit 18 (K2, M3) — les jours d'un congé se comptent avec LA
+// règle du compte (`urlaubstage`, lundi–vendredi) ; l'export écrit ses champs
+// avec LE `csvFeld` de la maison. Aucun second compteur, aucun second échappement.
+import { urlaubstage } from "../verwaltung/logic.js";
+import { csvFeld } from "../../lib/export/datev.js";
 
 const tag = (x) => String(x || "").slice(0, 10);
 
@@ -83,8 +88,10 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
   const mach = (a, art) => ({
     name: a.name, art, von: tag(a.von), bis: tag(a.bis || a.von),
     status: periodenStatus(a.von, a.bis, heuteIso),
-    quelle: a.quelle === "buero" ? "telefonisch erfasst" : "vom Mitarbeiter beantragt",
+    quelle: a.quelle === "buero" ? "telefonisch erfasst" : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter
     fileId: a.fileId || null, antragId: a.id,
+    // Audit 18-K2 : la liste des congés dit combien de jours le compte débite.
+    ...(art === "Urlaub" ? { tage: urlaubstage(a.von, a.bis || a.von) } : {}),
   });
   // Z3 : `antragInKraft` est le SEUL mot qui met un Antrag en vigueur, et
   // c'est celui que le Zeitbefund lit. Le littéral « genehmigt » vivait ici en
@@ -92,6 +99,9 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
   const genehmigt = antraege.filter((a) => antragInKraft(a) && a.von);
   const urlaub = genehmigt.filter((a) => a.typ === "urlaub").map((a) => mach(a, "Urlaub"));
   const krank = genehmigt.filter((a) => a.typ === "krank").map((a) => mach(a, "Krank"));
+  // 27.10.2026 (W4, 040770) : sans personal.gesundheit_lesen ni lohn.betraege_lesen, le serveur
+  // rend la maladie d'un autre comme « abwesend », sans motif — elle reste une absence à montrer.
+  const abwesend = genehmigt.filter((a) => a.typ === "abwesend").map((a) => mach(a, "Abwesend"));
   const nameVon = new Map((mitarbeiter || []).map((m) => [m.id, m.name]));
   const nichtVerfuegbar = [];
   for (const [maId, tage] of Object.entries(verf || {})) {
@@ -101,7 +111,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     }
   }
   const chrono = (a, b) => a.von.localeCompare(b.von) || a.name.localeCompare(b.name);
-  return { urlaub: urlaub.sort(chrono), krank: krank.sort(chrono),
+  return { urlaub: urlaub.sort(chrono), krank: krank.sort(chrono), abwesend: abwesend.sort(chrono),
     nichtVerfuegbar: nichtVerfuegbar.sort(chrono) };
 }
 
@@ -121,7 +131,7 @@ const artRang = (art) => {
 };
 
 export function heuteAbwesend(liste) {
-  const alle = [...(liste.urlaub || []), ...(liste.krank || []), ...(liste.nichtVerfuegbar || [])];
+  const alle = [...(liste.urlaub || []), ...(liste.krank || []), ...(liste.abwesend || []), ...(liste.nichtVerfuegbar || [])];
   const heute = alle.filter((a) => a.status === "aktiv");
   const proName = new Map();
   for (const a of heute) {
@@ -130,6 +140,79 @@ export function heuteAbwesend(liste) {
   }
   return [...proName.entries()].map(([name, art]) => ({ name, art }))
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ============================================================
+//  30.10.2026 · AUDIT 18-M3 — FILTRER, VOIR LE MOIS, EXPORTER.
+//
+//  L'Übersicht n'avait qu'un bouton (« nur aktuelle & kommende ») : ni choix
+//  du Mitarbeiter, ni choix du mois, ni grille, ni export. Tout reste PUR ici,
+//  l'écran ne fait que l'appeler.
+// ============================================================
+const FAMILIEN = ["urlaub", "krank", "abwesend", "nichtVerfuegbar"];
+const MONAT_RE = /^(\d{4})-(0[1-9]|1[0-2])$/;
+
+/** Les jours ISO d'un mois « YYYY-MM » — vide si le mois est mal formé. */
+function monatsTage(monat) {
+  const m = MONAT_RE.exec(String(monat || ""));
+  if (!m) return [];
+  const n = new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
+  return Array.from({ length: n }, (_, i) => `${monat}-${String(i + 1).padStart(2, "0")}`);
+}
+
+/** La liste réduite à un Mitarbeiter (`name`) et/ou à un mois (`monat`,
+ *  « YYYY-MM ») : une période reste si elle TOUCHE le mois. Sans critère, la
+ *  liste revient telle quelle. */
+export function abwesenheitenFiltern(liste, { name = "", monat = "" } = {}) {
+  const tage = monatsTage(monat);
+  if (!name && !tage.length) return liste;
+  const erster = tage[0], letzter = tage[tage.length - 1];
+  const passt = (z) => (!name || z.name === name)
+    && (!tage.length || (z.von <= letzter && (z.bis || z.von) >= erster));
+  const out = { ...liste };
+  for (const f of FAMILIEN) out[f] = (liste[f] || []).filter(passt);
+  return out;
+}
+
+/** Les noms présents dans la liste, une fois chacun, triés — le choix du filtre. */
+export function abwesenheitsNamen(liste) {
+  const s = new Set();
+  for (const f of FAMILIEN) for (const z of liste[f] || []) if (z.name) s.add(z.name);
+  return [...s].sort((a, b) => a.localeCompare(b));
+}
+
+/** La grille du mois : une ligne par Mitarbeiter absent ce mois-là, une
+ *  colonne par jour. Un jour ne porte qu'UNE catégorie, tranchée par le même
+ *  barème que le bandeau (`KATEGORIE_VORRANG` : Krank avant Urlaub). */
+export function monatsRaster(liste, monat) {
+  const tage = monatsTage(monat);
+  if (!tage.length) return { tage: [], zeilen: [] };
+  const proName = new Map();
+  for (const f of FAMILIEN) for (const z of liste[f] || []) {
+    for (const t of tage) {
+      if (t < z.von || t > (z.bis || z.von)) continue;
+      const zellen = proName.get(z.name) || {};
+      if (!zellen[t] || artRang(z.art) < artRang(zellen[t])) zellen[t] = z.art;
+      proName.set(z.name, zellen);
+    }
+  }
+  const zeilen = [...proName.entries()].map(([name, zellen]) => ({ name, zellen }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return { tage, zeilen };
+}
+
+const deDatum = (iso) => { const [j, m, t] = String(iso || "").split("-"); return t ? `${t}.${m}.${j}` : ""; };
+
+/** L'export CSV (séparateur « ; », comme les autres exports de la maison) de
+ *  la liste telle qu'elle est filtrée. Les mots restent allemands. */
+export function abwesenheitenCsv(liste) {
+  const kopf = ["Art", "Mitarbeiter", "von", "bis", "Tage", "Status", "Quelle"];
+  const zeilen = [kopf.join(";")];
+  for (const f of FAMILIEN) for (const z of liste[f] || []) {
+    zeilen.push([z.art, z.name, deDatum(z.von), deDatum(z.bis || z.von),
+      z.tage == null ? "" : z.tage, z.status, z.quelle || ""].map((v) => csvFeld(v)).join(";"));
+  }
+  return zeilen.join("\n");
 }
 
 // ============================================================
@@ -298,7 +381,7 @@ export const AU_ABSCHLUSS_GRUND = "AU nie erhalten";
 export function krankOhneAU(antraege, heute = new Date()) {
   const h = heute instanceof Date ? heute : new Date(heute);
   return (antraege || [])
-    .filter((a) => a && a.typ === "krank" && antragInKraft(a) && !a.fileId && a.von)   // Z3
+    .filter((a) => a && a.typ === "krank" && antragInKraft(a) && !krankMitAU(a) && a.von)   // Z3
     .map((a) => {
       // 16.10.2026 · BUGS-947 S089-7 — DES JOURS DE CALENDRIER, PAS DES
       // TRANCHES DE 24 HEURES. La soustraction de millisecondes divisée par
@@ -450,7 +533,7 @@ const txt = (x) => String(x == null ? "" : x).trim();
 export function auNachreichenFehler(antrag, { fileId } = {}) {
   if (!antrag) return "Krankmeldung nicht gefunden";
   if (antrag.typ !== "krank") return "Nur eine Krankmeldung trägt eine AU-Bescheinigung";
-  if (antrag.fileId) return "Für diese Krankmeldung liegt bereits eine AU vor";
+  if (antrag.fileId || antrag.auVorhanden === true) return "Für diese Krankmeldung liegt bereits eine AU vor";
   if (!txt(fileId)) return "Ohne Datei kann nichts nachgereicht werden";
   return null;
 }
@@ -472,7 +555,7 @@ export function auNachreichenFehler(antrag, { fileId } = {}) {
 export function mitAuNachgereicht(antraege, id, { fileId, fname, akteur, jetzt } = {}) {
   const stempel = { am: jetzt || new Date().toISOString(), von: txt(akteur) };
   return (antraege || []).map((a) => (a && a.id === id && !auNachreichenFehler(a, { fileId })
-    ? { ...a, fileId, fname: txt(fname) || "AU-Bescheinigung", auNachgereicht: stempel }
+    ? { ...a, fileId, fname: txt(fname) || "AU-Bescheinigung", auNachgereicht: stempel, auVorhanden: true }
     : a));
 }
 
@@ -601,7 +684,7 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
     const aVon = tag(a.von);
     if (!aVon) continue;
     const aBis = tag(a.bis || a.von);
-    if (bis < aVon || von > aBis) continue;   // aucun jour en commun
+    if (bis < aVon || von > aBis || a.deletedAt) continue;   // aucun jour en commun (27.10 F8 : ni une absence archivée)
     const status = String(a.status || "").trim();
     const inKraft = ABW_IN_KRAFT.includes(status);
     if (!inKraft && !ABW_OFFEN.includes(status)) continue;
@@ -698,3 +781,8 @@ export function abwesenheitDatumFehler(neu) {
   }
   return null;
 }
+
+
+// 27.10.2026 · R3.2 — les règles partagées par le compte, le Nachweis et la
+// suite d'une absence vivent dans regeln.js (sans import : le Nachweis les lit).
+export { krankMitAU, urlaubUnbezahlt, krankVerdraengtUrlaub } from "./regeln.js";

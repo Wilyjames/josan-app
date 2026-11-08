@@ -1,0 +1,22 @@
+{
+  "count": 20,
+  "boutons_premier": [
+    "✓ Rückgabe-Prozess öffnen · 2",
+    "✕ Ablehnen"
+  ],
+  "btn_ablehnen_count": 1,
+  "boutons_apres_clic": [
+    "✓ Rückgabe-Prozess öffnen · 2",
+    "Ablehnen & korrigieren",
+    "Abbrechen"
+  ],
+  "champ_motif_count": 1,
+  "btn_confirmer_count": 1,
+  "ecriture": {
+    "ok": false,
+    "inFlight": null,
+    "versuche": 40
+  },
+  "refus_lu": null,
+  "compte_apres": 20
+}

@@ -169,8 +169,13 @@ describe("S335 · médical lu par Verwaltung · S336 · par un profil NON autori
   });
   it("seuls les trois profils de direction voient TOUT", () => {
     expect(ALLES_ROLLEN).toEqual(["master", "chefin", "teamleiter"]);
-    for (const d of ALLES_ROLLEN)
+    // 27.10.2026 · Inhaber-QCM ersetzt Q16 : « Lohnabrechnungen » (Verdienst €
+    // je Person) seulement master / chefin / lohn — le Teamleiter voit tout
+    // SAUF cette catégorie.
+    for (const d of ["master", "chefin"])
       expect(kategorienFuer(d), d).toHaveLength(KATEGORIEN.length);
+    expect(kategorienFuer("teamleiter")).toHaveLength(KATEGORIEN.length - 1);
+    expect(kategorienFuer("teamleiter")).not.toContain("lohn");
   });
   it("chaque catégorie porte ses profils — la liste n'est pas devinée", () => {
     for (const k of KATEGORIEN) expect(Array.isArray(k.rollen), k.id).toBe(true);

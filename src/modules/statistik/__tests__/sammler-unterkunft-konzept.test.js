@@ -83,7 +83,10 @@ describe("avec Vertrag — le Soll du mois et les mois de vie", () => {
     const haus = { id: "uk-3", name: "X", plaetze: 2 };
     const out = kostenAusUnterkunft({ unterkuenfte: [haus] }, { bisMonat: "2026-09",
       unterkunftVertraege: [{ id: "v-2", unterkunftId: "uk-3", status: "Beendet",
-        von: "2026-08-01", bis: "2026-12-31", betrag: 900 }] });
-    expect(out, "aucun Soll — le contrat est clos").toEqual([]);
+        von: "2026-08-01", bis: "2026-08-31", betrag: 900 }] });
+    // R33 : clos au 31.08 (le terme que `beenden` pose) — août reste dû,
+    // septembre ne court plus.
+    expect(out.map((p) => p.id), "aucun Soll après le terme — le contrat est clos")
+      .toEqual(["unterkunft:uk-3:2026-08"]);
   });
 });

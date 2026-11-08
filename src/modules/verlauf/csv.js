@@ -28,7 +28,7 @@
 //  désormais par l'ordre d'écriture (l'écran rend le plus récent d'abord :
 //  à horodatage égal, l'index le plus GRAND est le plus ANCIEN).
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { dateiSicher } from "../../lib/format.js";
 import { istKorrektur } from "../../lib/konsequenzen.js";
 
 /** Les dix colonnes du fichier. La dixième est celle que S18 a ajoutée :
@@ -146,7 +146,7 @@ export function teilweiseVermerk(n, m, uebersetzer = null) {
  * ce qui n'est pas `\w.-`.
  */
 export function verlaufCsvDateiname(iso, n, m) {
-  const tag = String(iso || "").replace(/[^\w.-]+/g, "-");
+  const tag = dateiSicher(iso || "");   // AUD-D18-001 : la règle commune (lib/format.js)
   const teil = teilweiseVermerk(n, m) ? `_teilweise-${Number(n)}-von-${Number(m)}` : "";
   return `Verlauf_${tag}${teil}.csv`;
 }

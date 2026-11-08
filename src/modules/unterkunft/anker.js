@@ -69,9 +69,11 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.fall.grenze",
   "unterkunft-entscheidung.fall.grund",
   "unterkunft-entscheidung.fall.manuell",
+  "unterkunft-entscheidung.fall.mehr",
   "unterkunft-entscheidung.fall.messen",
   "unterkunft-entscheidung.fall.motiv",
   "unterkunft-entscheidung.fall.naechte",
+  "unterkunft-entscheidung.fall.nur-lesen",
   "unterkunft-entscheidung.fall.rueckblick",
   "unterkunft-entscheidung.fall.rueckblick.speichern",
   "unterkunft-entscheidung.fall.schritt",
@@ -90,6 +92,7 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.kandidat-neu.anlegen",
   "unterkunft-entscheidung.leer",
   "unterkunft-entscheidung.liste",
+  "unterkunft-entscheidung.mehr",   // perf 03.11 : « Mehr anzeigen », la page suivante des cas
   "unterkunft-entscheidung.parameter",
   "unterkunft-entscheidung.parameter.bestaetigen",
   "unterkunft-entscheidung.parameter.bestaetigen.grund",
@@ -159,23 +162,29 @@ export const UNTERKUNFT_HAEUSER_ANKER = Object.freeze([
   // d'écrire (A1, 03.09) : leur absence est un FAIT à mesurer, pas un manque.
   "unterkunft.haeuser.karte.aendern", // ✏️ corriger ce qui a été saisi (n°176)
   "unterkunft.haeuser.karte.einquartieren", // + loger quelqu'un
+  "unterkunft.haeuser.karte.miete", // R34 · U3 : le loyer convenu, et depuis quand
+  "unterkunft.haeuser.karte.aufenthalt-entfernen", // R34 : un séjour à venir se retire (pas d Auszug)
+  "unterkunft.haeuser.karte.belegung-vorlaeufig", // R34 : séjour posé, pas encore relu
   "unterkunft.haeuser.karte.zahlung", // 💶 saisir un paiement (propose le RESTE, S54)
   "unterkunft.haeuser.karte.km", // 🌍 calculer la distance au chantier
   "unterkunft.haeuser.karte.status", // le statut se DÉCIDE (concept §5A)
   "unterkunft.haeuser.karte.loeschen", // supprimer, en nommant la maison (n°124)
   // ET LES TROIS GESTES QUI ÉCRIVENT VRAIMENT, dans leur formulaire.
-  "unterkunft.haeuser.aendern.speichern",
+  "unterkunft.haeuser.aendern.speichern", "unterkunft.haeuser.aendern.vertrag-gesperrt", // R35 U4″ : bail vivant — loyer / von / bis verrouillés
   "unterkunft.haeuser.belegen.speichern",
   "unterkunft.haeuser.zahlung.speichern",
 ]);
 
-/** Les cinq onglets du module, par où chaque écran s'ouvre. */
+/** Les onglets du module (cinq, plus Woche et Baustellen-Adressen depuis le 30.10, Bedarf depuis le 31.10), par où chaque écran s'ouvre. */
 export const UNTERKUNFT_SEG_ANKER = Object.freeze([
   "unterkunft.seg-entscheidung", // l'onglet Entscheidung (atterrissage, décision 51)
   "unterkunft.seg-haeuser", // l'onglet Unterkünfte
   "unterkunft.seg-uebersicht", // l'onglet Übersicht
   "unterkunft.seg-vertraege", // l'onglet Verträge & Zahlungen
   "unterkunft.seg-zuordnungen", // l'onglet Baustellen
+  "unterkunft.seg-woche", // K1 30.10 : l'onglet Woche (KW für KW)
+  "unterkunft.seg-adressen", // K1 30.10 : l'onglet Baustellen-Adressen (panneau central)
+  "unterkunft.seg-bedarf", // r363.6 K1-UNTERKUNFT-NAVI : l'onglet Bedarf (Arbeitssicht du Unterkunft-Manager)
 ]);
 
 /** LES ANCRES INVITÉES — posées dans mes écrans par un composant d un AUTRE

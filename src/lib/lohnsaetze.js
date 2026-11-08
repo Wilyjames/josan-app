@@ -64,17 +64,17 @@
 //     quel que soit l'appelant.
 // ============================================================
 import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js";
-import { logEreignis } from "./verlauf.js";
-import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
+import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "./verlauf.js";
+import { ansichtenVon, istProfil, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, fichenServerLesbar } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
 // depuis le n°370) : c'est donc ici, et nulle part ailleurs, que la lecture
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js";
+import { backendFuer } from "../data/backendFlag.js"; import { normSd } from "./lohn.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE, rechtOderStandard } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
-  stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben,
+  stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
   from "../data/repositories/stammdatenTabellen.js";
 // 01.10.2026 (F3, update 14) — l'écriture ligne par ligne et la désignation
@@ -148,14 +148,14 @@ export function verschmelzen(sd, ls) {
   return out;
 }
 
-/** Ce rôle peut-il RÉGLER les taux ? La même liste que l'écran (vue
- *  « loehne » = Stundenlöhne), donc jamais une copie qui vieillit. */
+/** Ce rôle peut-il LIRE les taux ? QCM R1 (Inhaber 30.10.2026) : « lecture et saisie par des droits propres, donnés à ceux qui les ont
+ *  aujourd'hui sauf QM (⚠ retrait) ». Plus le menu « loehne » : le droit `lohn.saetze_lesen`, celui que la RLS de state:lohnsaetze juge déjà (20261027040600). */
 export function darfLohnsaetze(drole) {
-  // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
-  // fonction, et `.includes` levait une exception dans la serrure de la paie.
-  // `ansichtenVon` ne répond que pour un VRAI profil.
-  return ansichtenVon(drole).includes("loehne");
+  // R06 (02.09.2026, agents) : seul un VRAI profil répond (`DISPO_ALLOW["constructor"]` levait dans la serrure de la paie).
+  if (!istProfil(drole)) return false;
+  return rechtOderStandard("lohn.saetze_lesen", drole, ["master", "chefin", "lohn"]);   // repli sans table lue : les porteurs d'aujourd'hui, sans QM
 }
+/** QCM R1 : SAISIR les taux = le droit propre `lohn.saetze_pflegen` (20261031137000), en plus de les lire. */ export const darfLohnsaetzePflegen = (drole) => darfLohnsaetze(drole) && hatRecht("lohn.saetze_pflegen", drole);
 
 // Ce que CETTE page a lu en dernier pour la clé de paie. Sert à re-fusionner
 // quand c'est `app:stammdaten` qui bouge (temps réel) sans que les taux aient
@@ -180,7 +180,7 @@ export function lohnsaetzeVergessen() { letzteLohnsaetze = null; letzterBlob = n
 
 /** Lecture de la clé de paie seule (et mémorisation). */
 export async function lohnsaetzeLesen() {
-  return lohnsaetzeMerken(await sGet(LOHNSAETZE_KEY, null));
+  return lohnsaetzeMerken(saetzeLesbar() ? await sGet(LOHNSAETZE_KEY, null) : null);   // EXT-02b STAT-L : sans `lohn.saetze_lesen`, pas de demande (le serveur refusait)
 }
 
 // ============================================================
@@ -234,14 +234,14 @@ export async function stammdatenLesen() {
   // par-dessus un bloc à jour. Les fiches se lisent par leur propre fonction
   // serveur, indépendamment des taux : `stammdatenSatzLesen` lit des colonnes
   // que les droits de colonne de `mitarbeiter` ne donnent pas.
-  if (sdTab && sd) await fichenAbgleichen(sd);
+  if (sdTab && sd) await fichenAbgleichen(sd, abgleichBeimLesen("verwaltung"));   // 26.10.2026 · S02 : rapprochement NOMMÉ, coupable par domaine au registre (quellenRegister.js)
   // 10.10.2026 · Wortlaut 532 — les Stundenlöhne : même règle que les fiches.
   // Le taux s'écrit dans sa ligne d'abord, le bloc suit dans le même geste ;
   // un bloc qui diffère de ses lignes gagne et y retourne (`lohnAbgleichen`).
   // L'ancienne surcouche (« la ligne fait foi », `tabellenNieBefuellt` pour ne
   // pas vider l'écran sur une table jamais remplie) n'a plus d'objet : le bloc
   // est ce que l'écran lit.
-  if (lsTab && ls) await lohnAbgleichen(ls);
+  if (lsTab && ls) await lohnAbgleichen(ls, abgleichBeimLesen("lohn"));
   return verschmelzen(sd, ls);
 }
 
@@ -320,20 +320,20 @@ function lohnAenderungen(soll, ist) {
 /** LE RATTRAPAGE DE LECTURE des taux : le bloc gagne. Un profil sans droit sur
  *  les barèmes voit des tables vides (RLS) : le serveur refuse l'écriture une
  *  fois, on ne redemande pas. */
-async function lohnAbgleichen(ls) {
+async function lohnAbgleichen(ls, schreiben = true) {   // 26.10.2026 · S02 : `schreiben` vient du registre ; chaque cas est compté (abgleichBilanz.js), sans valeur ni nom
   if (nichtJetzt(RECHT_LOHN)) return;
   let ist;
   try { ist = await lohnZeilenLesen(); }
-  catch (e) { rueckschlagMerken(RECHT_LOHN); console.warn("[lohnsaetze] Tabellen nicht gelesen:", e && e.message); return; }
+  catch (e) { rueckschlagMerken(RECHT_LOHN); abgleichZaehlen("lohn", "lesen_fehlgeschlagen"); console.warn("[lohnsaetze] Tabellen nicht gelesen:", e && e.message); return; }
   const liste = lohnAenderungen(lohnKarte(ls), ist);
-  if (!liste.length) return;
+  if (!liste.length) { abgleichZaehlen("lohn", "gleich"); return; } abgleichListeZaehlen("lohn", liste, lohnAbweichungsArt); if (!schreiben) { abgleichZaehlen("lohn", "abweichend_ungeschrieben"); return; }
   try {
-    await lohnSchreiben(liste); erfolgMerken(RECHT_LOHN);
+    await lohnSchreiben(liste); erfolgMerken(RECHT_LOHN); abgleichZaehlen("lohn", "nachgezogen");
     try {
       await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
         details: { anzahl: liste.length, grund: "Stundenlöhne ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) { rueckschlagMerken(RECHT_LOHN);
+  } catch (e) { rueckschlagMerken(RECHT_LOHN); abgleichZaehlen("lohn", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_LOHN); return; }
     console.warn("[lohnsaetze] Sätze nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
@@ -347,7 +347,7 @@ async function lohnZuerst(altLs, neuLs) {
   if (!liste.length) return;
   try { await lohnSchreiben(liste); }
   catch (e) {
-    if (e && e.code === "satz_geaendert") {
+    if (e && e.code === "satz_geaendert") { if (await tabelleNachziehen(altLs, neuLs)) return;   // K3-STUNDENLOHN (Nr. 12) : une table EN RETARD sur le KV n'est pas une collision (voir en fin de fichier)
       const k = new Error(KOLLISION_MELDUNG);
       k.kollision = true; k.satz = e.ref || null; k.cause = e;
       throw k;
@@ -371,12 +371,12 @@ export function fichenRechtVergessen() { rechtWiederFragen(RECHT_FICHEN); }
 /** LE RATTRAPAGE DE LECTURE. Chaque fiche du bloc qui n'a pas sa ligne, ou
  *  dont la ligne dit autre chose, repart à sa ligne sur la version qu'on vient
  *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
- *  toute façon, et le manque se dit au journal de la console. */
-async function fichenAbgleichen(sd) {
-  if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return;
+ *  toute façon, et le manque se dit au journal de la console. */ /* W3f · 27.10 : la session est annoncée mais son profil n'est pas encore là (lecture du démarrage) — on n'interroge pas le serveur sous « aucun rôle » ; le rapprochement attend le profil, sur le dernier bloc lu, puis passe par la même porte. */ let fichenWartend = null; function fichenNachDemProfil(sd, schreiben) { const erst = !fichenWartend; fichenWartend = { sd, schreiben }; if (!erst) return; const ab = aufAkteur(() => { const w = fichenWartend; fichenWartend = null; ab(); if (w) fichenAbgleichen(letzterBlob || w.sd, w.schreiben).catch((e) => console.warn("[stammdaten] Fichen-Abgleich nach Login", e && e.message)); }); }
+async function fichenAbgleichen(sd, schreiben = true) {   // 26.10.2026 · S02 : même régime que `lohnAbgleichen`
+  if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return; if (!(verlaufAkteur() || {}).drole && akteurWirdErwartet()) { fichenNachDemProfil(sd, schreiben); return; } if (!fichenServerLesbar((verlaufAkteur() || {}).drole, (verlaufAkteur() || {}).droles)) { abgleichZaehlen("verwaltung", "kein_recht"); return; }   // W3 · 27.10 : un profil que `mitarbeiter.write` ne nomme pas ne DEMANDE plus — le 403 par session (lohn, einsatzleiter, fuhrpark, salarié) n'était que du bruit
   let fichen;
   try { fichen = await fichenZeilenLesen(null); }
-  catch (e) { rueckschlagMerken(RECHT_FICHEN);
+  catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "lesen_fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht gelesen — das KV gilt:", e && e.message);
     return;
@@ -388,15 +388,15 @@ async function fichenAbgleichen(sd) {
     if (z && ficheGleich(z.fiche, m)) continue;
     liste.push({ fiche: m, version: z ? z.version : null });
   }
-  if (!liste.length) return;
+  if (!liste.length) { abgleichZaehlen("verwaltung", "gleich"); return; } abgleichListeZaehlen("verwaltung", liste, (x) => (x.version == null ? "fiche_ohne_zeile" : "fiche_abweichend")); if (!schreiben) { abgleichZaehlen("verwaltung", "abweichend_ungeschrieben"); return; }
   try {
-    await fichenSchreiben(liste); erfolgMerken(RECHT_FICHEN);
+    await fichenSchreiben(liste); erfolgMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", "nachgezogen");
     try {
       await logEreignis({ domaene: "verwaltung", aktion: "stammdaten_tabellen_nachgezogen", ref: "app:stammdaten",
         details: { anzahl: liste.length, refs: liste.slice(0, 20).map((x) => String(x.fiche.id)),
           grund: "Stammdaten ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) { rueckschlagMerken(RECHT_FICHEN);
+  } catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
@@ -460,7 +460,7 @@ const kollisionWegen = (m, ursache) => {
  *  par tous les profils qui lisent `mitarbeiter`. Une panne ne se troque pas
  *  contre une fuite. */
 async function fichenZuerst(basis, neuSd) {
-  if (nichtJetzt(RECHT_FICHEN)) return;   // refusé, ou recul pas écoulé : on ne redemande pas maintenant
+  if (nichtJetzt(RECHT_FICHEN)) return; { const akt = verlaufAkteur() || {}; if (!fichenServerLesbar(akt.drole, akt.droles)) return; }   // refusé, ou recul pas écoulé : on ne redemande pas maintenant ; R353 · 28.10 (Staging 3.5.1, lohn : 2× 403 beim Anlegen/Bearbeiten einer Büro-Fiche) : die Garde des Lesewegs (W3) auch hier, gleiche Rollen (Akteur, ohne Profil urteilt der Server) — ohne `mitarbeiter.write` keine Frage an die Lignes, der Geste geht weiter (der Block gewinnt, `fichenAbgleichen` zieht nach)
   const d = stammdatenUnterschied(basis, neuSd);
   const geaendert = d.geaendert.map((z) => String(z.ref));
   const register = neuSd && neuSd.austritte && typeof neuSd.austritte === "object" ? neuSd.austritte : {};
@@ -479,12 +479,11 @@ async function fichenZuerst(basis, neuSd) {
     const neu = neuFiche.get(ref); const alt = altFiche.get(ref); const z = ist.get(ref);
     if (!neu || typeof neu.name !== "string" || !neu.name.trim()) continue; // sans nom : pas de ligne (reprise du 29.09)
     if (z && ficheGleich(z.fiche, neu)) continue;                           // déjà dans sa ligne
-    if (z && (!alt || !ficheGleich(z.fiche, alt))) throw kollisionWegen(neu);
+    if (z && alt && !ficheGleich(z.fiche, alt)) throw kollisionWegen(neu);   // STAMM-NEUE-FICHE-ZEILE-DA : une fiche que CETTE PAGE n'a jamais lue n'a pas d'« avant » a proteger — elle s'ecrit sur la version relue, comme `fichenAbgleichen`. Sans `alt`, le refus etait DEFINITIF (voir en fin de fichier)
     liste.push({ fiche: neu, version: z ? z.version : null });
   }
   for (const ref of weg) {
-    const alt = altFiche.get(ref); const z = ist.get(ref);
-    if (z && alt && !ficheGleich(z.fiche, alt)) throw kollisionWegen(alt);
+    const z = ist.get(ref);   // STAMM-AUSTRITT-ZEILE-ANDERS : un DEPART n'ecrit aucune valeur de fiche — il ETEINT la ligne. Une ligne qui dit autre chose que le bloc n'est donc pas un conflit avec ce geste-ci, et le refus etait DEFINITIF (voir en fin de fichier). La version relue part toujours : le serveur garde la fenetre.
     liste.push({ ref, austritt: register[ref], version: z ? z.version : null });
   }
   if (!liste.length) return;
@@ -584,9 +583,13 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
     // lecture préalable de cette page, la base est relue d'abord.
     if (lohnBackend() === "tables") {
       if (letzteLohnsaetze === null) await lohnsaetzeLesen();
-      await lohnZuerst(letzteLohnsaetze, neu);
+      await lohnZuerstOderMitZeile(letzteLohnsaetze, neu);   // K1-UMZUG-U3 Befund 1 : AUS = lohnZuerst wie heute ; EIN = die Sätze gehen mit der Zeile in EINER Transaktion (Dateiende)
     }
-    const ok = await schreiben(LOHNSAETZE_KEY, neu);
+    // K3-KOLL-LOHN (30.10.2026, #20 6521834160 Punkt 3) : nur bei echter Änderung.
+    // Bisher ging der GANZE Lohnteil bei jeder Fiche-Speicherung mit (135
+    // `ausstand_automatisch_zusammengefuehrt` an einem Tag) ; ungelesen geht er wie bisher.
+    const gleich = lohnTeilWieGelesen(sd);
+    const ok = gleich ? true : await schreiben(LOHNSAETZE_KEY, neu);
     if (ok === false) {
       // STAMM-REFUS-MUET-BEREITS-GEMELDET-01 — 23.10.2026, O4 (périmètre
       // étendu par écrit, CONSIGNES §0 bis 8aff7d93a).
@@ -617,7 +620,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       // parler. Je nomme la ligne, je n'y écris pas — ce fichier est à O1.
       throw new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
     }
-    lohnsaetzeMerken(neu);
+    if (!gleich) lohnsaetzeMerken(neu);
   }
   // ⑧ LES LIGNES D'ABORD, ET LEUR ÉCHEC SE DIT (F3, 01.10.2026).
   //
@@ -655,7 +658,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       darfLohn: lohnSchreibrecht(drole), nameVon: (ref) => namen.get(String(ref)) || null,
     });
   }
-  const blob = ohneLohnTeil(sd);
+  const blob = ohneLohnTeil(sd); schreiben = ohneKonfigSchreiben(schreiben, drole);   // R355 (Ende-zu-Ende lohn) : rollen/dispoPin nur mit config.write — beim Schreiben selbst (siehe Dateiende)
   // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
   // F3 (28.09.2026) : le miroir part quand meme. Ce chemin-ci est celui du
   // role `lohn` qui regle UN taux sans toucher aux fiches — la part paie a
@@ -668,7 +671,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   const ok = await schreiben(STAMMDATEN_KEY, blob, { zeile: ersteFiche });
   // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
   // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
-  if (ok !== false) letzterBlob = blob;
+  if (ok !== false) { await bueroZeilenFolgen(fichenWeg ? letzterBlob : null, sd); await verworfeneFelderMelden(letzterBlob, blob); letzterBlob = blob; }   // R354 (a') : lohn ohne mitarbeiter.write — die Zeilen seiner Büro-Fiches folgen dem KV (siehe Dateiende)
   if (ok !== false && !zeilenWeg) await tabellenSpiegel(sd, drole);
   return ok;
 }
@@ -792,8 +795,8 @@ async function tabellenSpiegel(sd, drole) {
 // ============================================================
 /** Ce profil peut-il ÉCRIRE la clef de paie ? Voir la paie (garde-fou ①) ET
  *  écrire le domaine « lohn » de la matrice vivante. */
-function lohnSchreibrecht(drole) {
-  return darfLohnsaetze(drole) && darfSchreiben("lohn", drole, schreibRechteAktuell());
+export function lohnSchreibrecht(drole) {
+  return darfLohnsaetzePflegen(drole) && darfSchreiben("lohn", drole, schreibRechteAktuell());   // QCM R1 : le droit propre ; la porte serveur (schreibmatrix state:lohnsaetze → lohn) reste en plus
 }
 
 /** La phrase du refus — une seule, pour la porte comme pour le toast. */
@@ -808,13 +811,40 @@ function lohnTeilGeaendert(sd) {
   return LOHN_FELDER.some((f) => JSON.stringify(jetzt[f] ?? null) !== JSON.stringify(gelesen[f] ?? null));
 }
 
+/** K3-KOLL-LOHN : `true` quand le Lohnteil du geste dit la MÊME chose que ce que cette
+ *  page a lu de `state:lohnsaetze` — alors rien ne part. Sans lecture : `false`.
+ *  Les deux côtés passent par `normSd` avec le MÊME blob : l'écran porte toujours la
+ *  forme normalisée (règles de Zuschläge par défaut, `normFnSchluessel`), le magasin
+ *  peut porter la forme brute — comparer brut ne serait jamais égal. */
+function lohnTeilWieGelesen(sd) {
+  if (letzteLohnsaetze === null || typeof letzteLohnsaetze !== "object") return false;
+  const gleich = (x, y) => LOHN_FELDER.every((f) => stabil(x[f] ?? null) === stabil(y[f] ?? null));
+  const roh = lohnTeil(sd || {});
+  if (gleich(roh, letzteLohnsaetze)) return true;
+  // Tabellenmodus (K4-PRÜFER-KL, #43 6523117215) : `lohnZuerst` hat schon den Unterschied
+  // roh ↔ Schirm an die Tabelle geschickt ; der KV muss nachziehen, sonst trägt die nächste
+  // Speicherung ein veraltetes `alt` und der Server antwortet `satz_geaendert`. Nur roh gleich.
+  if (lohnBackend() === "tables") return false;
+  // `normSd` perd de l'information (un nombre nu dans `loehne`, `ab`…) : on ne compare
+  // normalisé QUE si le geste est déjà sous cette forme — sinon un vrai changement
+  // pourrait s'éluder. Dans le doute, la clé part (comme avant).
+  const jetzt = lohnTeil(normSd(sd || {}));
+  if (!gleich(jetzt, roh)) return false;
+  return gleich(jetzt, lohnTeil(normSd(verschmelzen(ohneLohnTeil(sd || {}), letzteLohnsaetze))));
+}
+function stabil(v) {
+  if (Array.isArray(v)) return "[" + v.map(stabil).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stabil(v[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
+}
+
 /** `true` : la clef de paie part (garde-fou ②). `false` : elle n'est pas
  *  touchée. Jette un refus NOMMÉ quand un profil qui voit sans écrire a
  *  changé la paie. */
 function lohnSchluesselWeg(sd, drole) {
   // Garde-fou ① — inchangé, et la MÊME question que l'encart Stundenlöhne des
   // Stammdaten (S08) : qui ne voit pas la paie ne la touche pas.
-  if (darfLohnsaetze(drole)) {
+  if (darfLohnsaetze(drole) || ansichtenVon(drole).includes("loehne")) {   // QCM R1 : qui VOIT le menu sans lire les taux (QM) reçoit toujours le refus nommé
     if (lohnSchreibrecht(drole)) return true;
     if (lohnTeilGeaendert(sd)) {
       const e = new Error(LOHN_NUR_LESEN_TEXT);
@@ -824,3 +854,326 @@ function lohnSchluesselWeg(sd, drole) {
   }
   return false;
 }
+
+// ============================================================
+//  STAMM-NEUE-FICHE-ZEILE-DA — 25.10.2026 · HOTFIX DE PRODUCTION (Wilfrid,
+//  « le Stammdaten ne fonctionne pas … on ne peut pas ajouter de nouveaux
+//  Mitarbeiter, et quand on ajoute et on recharge ça donne le mauvais »).
+//
+//  UNE LIGNE REMPLACEE 1:1 dans `fichenZuerst` (ce module est cité par numéro
+//  de ligne — `lohnsaetze.js:153`, « l.128 » ailleurs) ; l'explication vit
+//  ici, comme celle de J-LOHN-BLOCK.
+//
+//  LE SIGNALEMENT. « + Mitarbeiter » pose bien une fiche à l'écran ; dès
+//  qu'on la nomme, la saisie meurt sur « Daten wurden zwischenzeitlich
+//  geändert. Bitte prüfen Sie die neue Version. » (KOLLISION_MELDUNG), et
+//  après un rechargement la personne n'est pas là — ou une AUTRE l'est.
+//
+//  LA CAUSE, mesurée (banc
+//  `__tests__/sim5-stamm-neue-fiche-zeile-da.test.js`, qui joue le magasin
+//  comme la production) :
+//   · `fichenZuerst` refusait le geste ENTIER quand une ligne existe pour une
+//     fiche dont la page n'a PAS d'« avant » : `if (z && (!alt || …)) throw
+//     kollisionWegen(neu)`. `alt` vient de `basis`, c'est-à-dire du BLOC que
+//     cette page a lu. Une fiche NEUVE n'y est jamais — par construction ;
+//   · cet état arrive tout seul, et il est le résultat NORMAL d'un geste à
+//     moitié posé : l'ordre du garde-fou ⑧ écrit la LIGNE d'abord, le BLOC
+//     ensuite. Si le bloc échoue (une vraie collision, un refus déguisé — la
+//     famille entière de J-LOHN-BLOCK), la ligne, elle, est déjà là. La
+//     personne existe en table et pas au bloc ;
+//   · à partir de cet instant le refus est DEFINITIF, et c'est le cœur du
+//     défaut : `mitWiederholung` rejoue le rappel dix fois (storage.js,
+//     KOLLISION_VERSUCHE) ; chaque reprise relit le MÊME bloc, qui ne porte
+//     toujours pas la fiche, donc `alt` manque toujours et la même exception
+//     retombe. Dix fois, puis le toast. Rien ne peut plus débloquer cette
+//     fiche — ni recharger, ni retaper : le refus se reproduit à l'identique
+//     parce que RIEN dans l'état ne change entre deux essais. Et comme la
+//     porte jette AVANT d'écrire, le geste entier (le bloc compris) est
+//     perdu à chaque fois : ce n'est pas la seule fiche neuve qui tombe,
+//     c'est tout ce que la Disposition saisissait dans le même geste.
+//
+//  LA RÈGLE, et elle n'est pas neuve — c'est CELLE DE LA MAISON, écrite
+//  trente lignes plus haut dans ce fichier : `fichenAbgleichen` (le chemin de
+//  LECTURE) pose chaque fiche du bloc « sur la version qu'on vient de lire »,
+//  sans comparer à un « avant », parce que « le bloc gagne et retourne aux
+//  lignes ». L'écriture dit maintenant la même chose : SANS `alt`, on écrit
+//  sur la version relue ; AVEC `alt` qui ne correspond plus à la ligne,
+//  c'est une vraie collision et elle refuse comme avant.
+//
+//  CE QUI N'EST PAS AFFAIBLI, et je le nomme plutôt que de l'affirmer :
+//   · la protection réelle — « quelqu'un a changé CETTE personne depuis que
+//     j'ai lu » — demande un « avant » pour avoir un sens. Elle est intacte :
+//     la branche `z && alt && !ficheGleich(z.fiche, alt)` est le cas mesuré
+//     par la clause ③ du banc PGlite et par « la ligne a bougé depuis la
+//     lecture de la page » du banc client. Les deux restent verts ;
+//   · la boucle des DEPARTS (`weg`, juste en dessous) portait DÉJÀ la forme
+//     `z && alt && !ficheGleich(…)`. L'asymétrie entre les deux boucles était
+//     un oubli, pas une décision : elles disent de nouveau la même chose ;
+//   · rien n'est écrit « à l'aveugle » : la version part TOUJOURS
+//     (`version: z ? z.version : null`), et le serveur refuse encore une
+//     ligne existante annoncée sans version (clause ④ du banc PGlite,
+//     `stammdaten_fiche_schreiben`). La fenêtre que ferme le serveur reste
+//     fermée ;
+//   · deux appareils ne peuvent pas inventer la même `source_key` : c'est un
+//     `uid()` tiré au hasard. Une ligne sous une référence que la page ne
+//     connaît pas est donc, en pratique, le geste à moitié posé de cette
+//     maison — pas le travail d'un tiers qu'on écraserait.
+//
+//  CE QUI RESTE OUVERT, ET QUI N'EST PAS A MOI : `supabase.js#set` appelle
+//  encore « collision » une mise à jour que la RLS a filtrée (J-LOHN-BLOCK le
+//  nomme déjà). C'est l'une des façons dont le bloc échoue pendant que la
+//  ligne tient. Ce hotfix rend l'état REPARABLE au lieu de définitif ; il ne
+//  prétend pas supprimer la cause des échecs du bloc.
+// ============================================================
+
+// ============================================================
+//  STAMM-AUSTRITT-ZEILE-ANDERS — 25.10.2026 · HOTFIX DE PRODUCTION
+//  (Wilfrid : « ON NE PEUT PAS LÖSCHEN UN MITARBEITER »).
+//
+//  LE MEME DEFAUT QUE STAMM-NEUE-FICHE-ZEILE-DA, SUR L'AUTRE BOUCLE.
+//  Celle des DEPARTS refusait le geste entier des que la ligne ne disait plus
+//  ce que le bloc de la page portait : `if (z && alt && !ficheGleich(z.fiche,
+//  alt)) throw kollisionWegen(alt)`. Et comme `mitWiederholung` rejoue le
+//  rappel dix fois sur une relecture qui ne change RIEN, les dix essais
+//  retombaient a l'identique : le retrait etait IMPOSSIBLE, pour toujours,
+//  pour toute personne dont la ligne avait derive du bloc.
+//
+//  CETTE DERIVE EST L'ETAT NORMAL, ET ELLE EST MESUREE — pas supposee.
+//  L'en-tete de la migration 20261010130000 la chiffre au staging le jour de
+//  la bascule : « 120 fiches au bloc, 89 lignes mitarbeiter, 104 fiches SANS
+//  ligne, et 15 noms DIFFERENTS sur les 16 qui se retrouvent ». Le garde ne
+//  mordait donc pas sur un cas rare : il mordait sur le cas courant.
+//
+//  POURQUOI CE GARDE N'AVAIT PAS DE SENS SUR CETTE BOUCLE-CI, et c'est la
+//  difference avec la boucle des fiches changees : UN DEPART N'ECRIT AUCUNE
+//  VALEUR DE FICHE. `sd_austritt_ablegen` eteint la ligne — `aktiv = false`,
+//  `planbar = false`, la date du registre — et ne touche ni le telephone, ni
+//  l'adresse, ni rien de ce que la comparaison regardait. Refuser « parce que
+//  la ligne porte un autre numero de telephone » bloquait un geste qui
+//  n'allait pas ecrire ce numero. Le fait compare n'etait pas le fait ecrit.
+//
+//  CE QUI PROTEGE ENCORE, et ce n'est pas rien : la version relue part
+//  TOUJOURS (`version: z ? z.version : null`), et `stammdaten_fiche_schreiben`
+//  refuse une ligne existante dont la version a bouge depuis (clause ④ du banc
+//  PGlite `wortlaut-532-stammdaten-fiche-pglite`). La fenetre reelle — entre la
+//  lecture de la version et l'ecriture, quelques millisecondes dans le MEME
+//  geste — reste fermee par le serveur. Ce que l'on cesse d'exiger, c'est que
+//  la ligne n'ait pas bouge depuis que la PAGE a ete chargee, ce qui peut
+//  faire des minutes, et ce qui n'a aucun rapport avec ce qu'un depart ecrit.
+//
+//  CE QUE CA COUTE, ET JE LE NOMME PLUTOT QUE DE LE TAIRE : si quelqu'un
+//  RALLUME une fiche pendant que je la retire, mon retrait gagne au lieu
+//  d'etre refuse. Trois raisons de preferer cela a l'impossibilite :
+//   · le geste est confirme a la main, le mot « LÖSCHEN » tape en entier ;
+//   · il est REVERSIBLE par construction — la ligne n'est pas supprimee, elle
+//     est eteinte, et `sd_fiche_ablegen` dit en toutes lettres qu'« une ligne
+//     eteinte (corbeille) qui retrouve sa fiche se rallume » ;
+//   · en face, l'autre branche n'etait pas « un refus », c'etait « plus jamais ».
+//
+//  CE QUI N'EST PAS TOUCHE : la boucle des fiches CHANGEES garde son garde
+//  (`z && alt && !ficheGleich`) — la, le fait compare EST le fait ecrit, et
+//  ecraser l'edition d'un autre serait une perte. Banc :
+//  `__tests__/sim5-stamm-austritt-zeile-anders.test.js`.
+// ============================================================
+
+// ============================================================
+//  EXT-02b · STAT-L · 28.10.2026 — QUI LIT LES TAUX. Depuis W4
+//  (20261027040600) `state:lohnsaetze` et `state:lohnkonditionen` exigent le
+//  droit nommé `lohn.saetze_lesen`. Sans lui le serveur refusait, et la page
+//  démarrait quand même les deux lectures (connexion du Statistiker, test
+//  d'écran 3.4). Le catalogue décide (`role_permissions`) ; tant qu'il n'est
+//  pas lu, la Saat du serveur. Hors session : comme avant. Aucun droit ne change.
+// ============================================================
+const SAETZE_LESEN_SAAT = ["administrator", "geschaeftsfuehrung", "lohn", "einsatzleiter", "qualitaetsmanagement"]
+  .map((r) => ROLLE_ZU_DROLE[r]).filter(Boolean);
+export function saetzeLesbar(drole = (verlaufAkteur() || {}).drole) {
+  if (!drole) return true;
+  return (liveRollen("lohn.saetze_lesen") || SAETZE_LESEN_SAAT).includes(String(drole));   // droit serveur : pas de standard au catalogue du code (rechteKatalog.js l.12)
+}
+
+// ============================================================
+//  R354 (a') · 28.10.2026 — DIE ZEILEN DER BÜRO-FICHES FOLGEN AUCH DER
+//  LOHNBUCHHALTUNG (Koordinator #25 6472911533). Seit R353 fragt ein Profil
+//  ohne `mitarbeiter.write` die Zeilen nicht mehr (0× 42501) ; ohne dies
+//  stand eine von lohn angelegte / geänderte Büro-Fiche nur im KV, bis ein
+//  Profil mit mitarbeiter.write sie abglich (Parität KV ↔ Tabelle).
+//
+//  NACH einem gehaltenen KV (die Feldprojektion hat die Fiche geprüft) ruft
+//  ein Profil mit `lohn.write` — und OHNE mitarbeiter.write, sonst lief der
+//  volle Weg `fichenZuerst` schon — die enge Server-Tür
+//  `stammdaten_buero_zeilen_nachziehen` (20261030310000) für seine geänderten
+//  BÜRO-Fiches. Der Server liest den Inhalt selbst aus dem KV : der Client
+//  schickt nur die refs. Baustellen-Fiches nie. Ein Fehler nimmt die Geste
+//  nicht mit (der KV gilt) ; er wird genannt, und der Abgleich bleibt der Rückweg.
+// ============================================================
+const bueroZeilenRecht = (drole, droles = null) => [drole, ...(Array.isArray(droles) ? droles : [])].filter(Boolean).map(String)
+  .some((r) => r !== "mitarbeiter" && hatRecht(DATEV_PNR_RECHT, r, LOHN_WRITE_SERVER));
+async function bueroZeilenFolgen(basis, neuSd) {
+  if (!basis || !neuSd || !Array.isArray(neuSd.mitarbeiter)) return;
+  const akt = verlaufAkteur() || {};
+  if (!akt.drole || fichenServerLesbar(akt.drole, akt.droles) || !bueroZeilenRecht(akt.drole, akt.droles)) return;
+  const neu = new Map(neuSd.mitarbeiter.filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const alt = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m])); const hatName = (m) => m && typeof m.name === "string" && m.name.trim(); const geaendert = stammdatenUnterschied(basis, neuSd).geaendert.map((z) => String(z.ref));
+  const refs = geaendert.filter((ref) => { const m = neu.get(ref); return hatName(m) && m.einsatzbereich === "buero"; }); const zurBaustelle = geaendert.filter((ref) => { const m = neu.get(ref), a = alt.get(ref); return hatName(m) && m.einsatzbereich !== "buero" && a && a.einsatzbereich === "buero"; });   // R355 (Inhaber #20 6474324135) : auch Büro → Baustelle — in einem EIGENEN Aufruf, sein 42501 (nicht rein) verwirft nie die Büro-refs ; was nachgezogen wird, entscheidet der Server
+  for (const liste of [refs, zurBaustelle].filter((l) => l.length)) {
+  try { await bueroZeilenNachziehen(liste); abgleichZaehlen("verwaltung", "buero_nachgezogen"); }
+  catch (e) { abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
+    console.warn("[stammdaten] Büro-Zeilen nicht nachgezogen — das KV gilt, der Abgleich zieht nach:", e && e.message); } }
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — NIE STILL VERWORFEN (Randbefund 700a7f7f1 ;
+//  Koordinator #25 6478065667). Die Feldprojektion (trg_17) lässt ein Profil
+//  ohne `mitarbeiter.write` (lohn) an einer Baustellen-Fiche nur den
+//  Einsatzbereich schreiben und VERWIRFT den Rest still — die Geste meldete
+//  Erfolg. Für genau diese Profile liest die Tür den KV nach der Schreibung
+//  EINMAL nach und meldet je Fiche die Felder, die sie geändert hat und die
+//  der Server nicht übernahm. Profile mit `mitarbeiter.write` : kein Lesen.
+// ============================================================
+const _verworfenHoerer = new Set(); const VERWORFEN_FELDER = Object.freeze(["name", "tel", "email", "start", "bueroFunktion", "geburtstag", "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen", "einsatzbereich", "einsatzbereichAb", "geloescht", "kontoId"]);
+/** Abonniert die Meldung `[{ ref, name, felder }]` ; gibt das Abbestellen zurück. */
+export function aufFelderVerworfen(fn) { if (typeof fn === "function") _verworfenHoerer.add(fn); return () => _verworfenHoerer.delete(fn); }
+
+async function verworfeneFelderMelden(basis, geschrieben) {
+  const akt = verlaufAkteur() || {};
+  if (!basis || !geschrieben || !Array.isArray(geschrieben.mitarbeiter) || !akt.drole || fichenServerLesbar(akt.drole, akt.droles)) return null;
+  const vorher = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const refs = stammdatenUnterschied(basis, geschrieben).geaendert.map((z) => String(z.ref)).filter((ref) => vorher.has(ref));
+  if (!refs.length) return null;
+  let ist;
+  try { ist = await sGet(STAMMDATEN_KEY, null); } catch { return null; }
+  const jetzt = new Map(((ist && ist.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const gleich = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const funde = [];
+  for (const ref of refs) {
+    const soll = geschrieben.mitarbeiter.find((m) => m && String(m.id) === ref); const alt = vorher.get(ref); const da = jetzt.get(ref);
+    if (!soll || !da) continue;
+    const felder = [...new Set([...Object.keys(soll), ...Object.keys(alt)])].filter((k) => VERWORFEN_FELDER.includes(k) && !gleich(soll[k], alt[k]) && !gleich(soll[k], da[k])).sort();   // R355 (Ende-zu-Ende) : nur Felder, die ein Schirm von lohn bearbeitet — die Normalisierung (funktionen …) ist keine Geste
+    if (felder.length) funde.push({ ref, name: soll.name || alt.name || "", felder });
+  }
+  if (!funde.length) return null;
+  console.warn("[stammdaten] vom Server nicht übernommen (nur Verwaltung/Administrator):", funde);
+  for (const fn of _verworfenHoerer) { try { fn(funde); } catch { /* ein Hörer hält die Tür nie auf */ } }
+  return funde;
+}
+
+/** 28.10.2026 · EXT-33 · S02 — LE RAPPROCHEMENT DEVIENT UN PAS EXPLICITE.
+ *  `stammdatenLesen` n'écrit plus (quellenRegister.js : abgleichBeimLesen
+ *  aktiv:false pour verwaltung et lohn). Ce pas-ci fait, sur demande, ce que
+ *  la lecture faisait en silence : en mode `tables`, le bloc gagne et retourne
+ *  aux lignes (fiches, puis taux). Mêmes gardes (droits, rappel des refus),
+ *  même comptage. Rend le bilan des deux domaines — des cas, jamais un nom ni
+ *  une valeur. Appelé par la Diagnose (bloc « Lesequelle »). */
+export async function stammdatenAbgleichen() {
+  const [sd, ls] = await Promise.all([sGet(STAMMDATEN_KEY, null), lohnsaetzeLesen()]);
+  if (stammdatenBackend() === "tables" && sd) await fichenAbgleichen(sd, true);
+  if (lohnBackend() === "tables" && ls) await lohnAbgleichen(ls, true);
+  const d = abgleichBilanz().domaenen || {};
+  return { verwaltung: { ...(d.verwaltung || {}) }, lohn: { ...(d.lohn || {}) } };
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — Ende-zu-Ende lohn (Koordinator #25 6479394856),
+//  Schritt ① rot : « Keine Berechtigung — rollen ändert nur, wer das Recht
+//  dazu hat ». `normSd` legt IMMER `rollen` (ROLLEN_DEF + Haus) in die
+//  Stammdaten ; der Server hält `rollen` und `dispoPin` « streng » unter
+//  config.write (20261028020700). Ein Profil OHNE config.write schreibt sie
+//  daher gar nicht mit : fehlt das Feld, behält der Server seinen Stand
+//  (app_state_pfad_ohne). Mit config.write : wie bisher. Kein Recht gelockert.
+//  Nur beim Schreiben selbst : der Vergleich mit `letzterBlob` (n°429) bleibt.
+// ============================================================
+const ohneKonfigSchreiben = (schreiben, drole) => (k, v, ...rest) => schreiben(k, k === STAMMDATEN_KEY ? ohneKonfigTeil(v, drole) : v, ...rest);
+export const KONFIG_FELDER_STRENG = Object.freeze(["rollen", "dispoPin"]);
+const CONFIG_WRITE_SERVER = ["master", "chefin"];   // config.write : Administrator, GF (rolle_aus_drole)
+function ohneKonfigTeil(blob, drole) {
+  if (!blob || typeof blob !== "object" || DEMO) return blob;   // ohne Server (Demo) behält niemand das Feld : dort bleibt der Blob ganz
+  const akt = verlaufAkteur() || {};
+  const rollen = [drole, akt.drole, ...(Array.isArray(akt.droles) ? akt.droles : [])].filter(Boolean).map(String);
+  if (!rollen.length || rollen.some((r) => hatRecht("config.write", r, CONFIG_WRITE_SERVER))) return blob;
+  if (!KONFIG_FELDER_STRENG.some((k) => Object.prototype.hasOwnProperty.call(blob, k))) return blob;
+  const out = { ...blob };
+  for (const k of KONFIG_FELDER_STRENG) delete out[k];
+  return out;
+}
+
+// ============================================================
+//  K3-STUNDENLOHN · 30.10.2026 — MELDUNG DES INHABERS NR. 12 (#20 6521827583) :
+//  « Man kann den individuellen Stundenlohn nicht eintragen. »
+//
+//  `lohnZuerst` envoie chaque taux avec la valeur LUE DANS LE KV (`alt`) ;
+//  `lohnsatz_schreiben` la compare à la TABLE (20261010150000:179). Quand la
+//  table traîne derrière le KV — un état du KV que l'ancien miroir n'a pas
+//  repris (le constat `lese_abw lohnsaetze`, K4 #43 6522290457) — chaque saisie
+//  de ce taux tombait en `satz_geaendert` : message de collision, KV intact,
+//  le champ revenait à l'ancien chiffre, et le rechargement n'y changeait rien
+//  (le rapprochement à la lecture est éteint, quellenRegister.js `aktiv:false`).
+//
+//  ICI : avant de dire « collision », on relit le KV. S'il porte encore ce que
+//  la page a lu, personne n'est passé entre-temps : c'est la table qui est en
+//  retard. Elle est alors amenée au nouvel état (le KV gagne, comme
+//  `lohnsaetze_uebernehmen`), chaque ligne avec ce qu'ELLE porte comme `alt` —
+//  la même porte, le même droit, la même transaction. Si le KV a bougé, c'est
+//  une vraie collision : `false`, et l'appelant la dit comme avant. Un second
+//  refus de la porte reste lui aussi une collision. Banc :
+//  `__tests__/stundenlohn/k3-stundenlohn-individuell-pglite.test.js`.
+// ============================================================
+async function tabelleNachziehen(altLs, neuLs) {
+  let kv, ist;
+  try { kv = await sGet(LOHNSAETZE_KEY, null); ist = await lohnZeilenLesen(); }
+  catch { return false; }
+  // K4-PRÜFER-SL 6523498889 : `sGet` vient de reposer la version CAS de la clé — l'écriture qui suit ne verra donc
+  // plus un changement d'autrui. On exige le KV ENTIER tel que la page l'a lu (taux, zuschlaege, vma, tout champ),
+  // clés triées (jsonb réordonne). Le moindre écart : collision, comme avant.
+  if (!gleicherWert(kv, altLs)) return false;
+  const liste = lohnAenderungen(lohnKarte(neuLs), ist);
+  try { if (liste.length) await lohnSchreiben(liste); }
+  catch (e) { if (e && e.code === "satz_geaendert") return false; throw e; }
+  abgleichZaehlen("lohn", "nachgezogen");
+  // Une écriture groupée dans les barèmes laisse sa trace, comme `lohnAbgleichen` (K3-PRÜFER-G 6522868275, ①).
+  if (liste.length) {
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
+        details: { anzahl: liste.length, grund: "Tabelle hinkte dem KV nach (beim Speichern nachgezogen)" } });
+    } catch { /* journal best-effort */ }
+  }
+  return true;
+}
+
+/** Égalité de valeur JSON, indépendante de l'ordre des clés (jsonb les réordonne). */
+function gleicherWert(a, b) {
+  const norm = (v) => (Array.isArray(v) ? v.map(norm)
+    : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, norm(v[k])])) : v);
+  return JSON.stringify(norm(a ?? null)) === JSON.stringify(norm(b ?? null));
+}
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE lohnsaetze
+//  AM KERN (K1-UMZUG-U1, lib/schreibZeile.js, #43 6542012254). Bei
+//  read_from["schreib_zeile.lohnsaetze"] = "ein" (Standard AUS) schreibt
+//  JEDES sSet(state:lohnsaetze) — Fiche (oben), VMA (modules/lohn/repository.js),
+//  Kaskade, Backup — nur die geänderten Zeilen (eine je Person, je ein Wert-Teil)
+//  an kv_zeilen_setzen, nicht mehr den Blob ; der Server zieht die KV-Kopie nach.
+//  Spezifikation = lib/kvEintraege.js SPEC (= Migration 20261031163310).
+//  Ajouté EN FIN DE FICHIER (les liens citent lohnsaetze.js par numéro de ligne).
+// ============================================================
+import { u3ZeilenAnmelden, saetzeVormerken, alsTeilGelesen as lohnTeilGelesen } from "./umzugU3Zeilen.js";
+import { eintragSpec } from "./kvEintraege.js";
+import { zeileSchreibenAn as lohnZeileAn } from "./schreibZeile.js";
+try { u3ZeilenAnmelden({ domaene: "lohnsaetze", re: /^state:lohnsaetze$/, teile: eintragSpec(LOHNSAETZE_KEY).teile, saetze: true }); }
+catch (e) { console.warn("[umzug-u3] lohnsaetze nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
+
+// K1-UMZUG-U3 · Deploy-Urteil U3 @ 7a9136ea3, BEFUND 1 — unter read_from.lohn = tables liefen Tabelle
+// (lohnsatz_schreiben, je Satz) und KV (Zeile je Person) auseinander, wenn zwei Geräte zwei Felder
+// derselben Person zugleich änderten. AUS (Standard) : lohnZuerst, byte-gleich wie heute. EIN
+// (schreib_zeile.lohnsaetze) : die Sätze dieser Geste werden NUR vorgemerkt ; die Tür der Zeile
+// (lib/umzugU3Zeilen.js) schickt sie mit der Zeile in EINER Transaktion (lohnsaetze_zeile_setzen,
+// Migration 20261031173310) — ist die Zeile ein Konflikt, ist auch kein Satz geschrieben. Schreibt die
+// Tür nicht (Teilsicht, nicht als Zeile ausdrückbar, Server AUS, Tür fehlt), läuft lohnZuerst wie heute
+// VOR dem Blob. Die Berechnung (lohnKarte / lohnAenderungen, Rundung) bleibt dieselbe.
+async function lohnZuerstOderMitZeile(altLs, neuLs) {
+  const an = (() => { try { return lohnZeileAn("lohnsaetze") && !lohnTeilGelesen(LOHNSAETZE_KEY); } catch { return false; } })();
+  if (!an) return lohnZuerst(altLs, neuLs);
+  saetzeVormerken(LOHNSAETZE_KEY, neuLs, lohnAenderungen(lohnKarte(neuLs), lohnKarte(altLs)), () => lohnZuerst(altLs, neuLs));
+}
+/** Bank : der Schritt « Sätze » von stammdatenSchreiben (unter read_from.lohn = tables), so wie die Fiche ihn geht. */
+export const _lohnZuerstOderMitZeileFuerBank = (altLs, neuLs) => lohnZuerstOderMitZeile(altLs, neuLs);

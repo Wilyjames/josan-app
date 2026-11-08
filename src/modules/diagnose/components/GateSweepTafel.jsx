@@ -46,7 +46,7 @@
 //  quand aucun contrôle n'est choisi. Les colonnes et les filtres du LAUF 4
 //  s'ajoutent APRÈS.
 // ============================================================
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // n°474 (12.10.2026, constat VT2609 n°81) — PAS `tsLabel` ICI. Il omet la
@@ -56,8 +56,9 @@ import { tt } from "../../../i18n.js";
 // la maison pour un horodatage ENTIER : jour, mois, année, heure, fuseau de
 // Berlin, et « — » quand il n'y a rien à lire.
 import { berlinZeit } from "../../../lib/dates.js";
-import GATE from "../../../diagnose/gate-sweep.json";
-import ABDECKUNG from "../../../diagnose/seiten-abdeckung.json";
+// PERF 03.11.2026 : les deux registres (2,7 Mo + 1,8 Mo) ne sont plus dans le JavaScript de l'écran —
+// ils se lisent à la demande (../registerLaden.js) ; tant qu'ils manquent, chaque section le dit.
+import { registerJetzt, useRegister } from "../registerLaden.js";
 import {
   SYMBOL, FOLGEN_REIHE, staendeFuer, codeZustand, gespieltZustand, zellZustand,
   funktionZustand, folgeZustand, toreFiltern, funktionenFiltern, zaehleTore,
@@ -133,9 +134,9 @@ function gespieltText(c) {
   return zustandZusatz(r);
 }
 
-function Sec({ n, t, sub, children, kopf }) {
+function Sec({ n, t, sub, children, kopf, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
         {kopf && <span className="sec-act">{kopf}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
@@ -173,7 +174,17 @@ function SpaltenZaehler({ spalte, z, quelle }) {
 // ------------------------------------------------------------
 //  ① GATE SWEEP — les portes et leurs onze contrôles (bloc BF), en trois colonnes.
 // ------------------------------------------------------------
-export function GateSweep({ gate = GATE, start = {} }) {
+/** Le registre pas encore lu : la section garde son titre et dit qu'elle charge. */
+function Laedt({ n, t }) {
+  return <Sec n={n} t={t}><div className="fns">{tt("Register wird geladen …")}</div></Sec>;
+}
+
+export function GateSweep({ gate = registerJetzt().gate, start = {} }) {
+  if (!gate) return <Laedt n="🚪" t="GATE SWEEP · REPOSITORY-TORE" />;
+  return <GateSweepInhalt gate={gate} start={start} />;
+}
+
+function GateSweepInhalt({ gate, start = {} }) {
   const [modul, setModul] = useState(start.modul || "");
   const [kontrolle, setKontrolle] = useState(start.kontrolle || "");
   const [spalte, setSpalte] = useState(start.spalte || "code");
@@ -192,7 +203,7 @@ export function GateSweep({ gate = GATE, start = {} }) {
   const neu = (f) => (e) => { f(e.target.value); setDetail(null); };
 
   return (
-    <Sec n="🚪" t="GATE SWEEP · REPOSITORY-TORE"
+    <Sec anker="gate-sweep" n="🚪" t="GATE SWEEP · REPOSITORY-TORE"
       sub="Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an."
       kopf={<span className="fns">{tt("Erzeugt am")} {ts(gate.erzeugtAm)}</span>}>
       <div className="kf-item-z">
@@ -334,7 +345,12 @@ function KontrollZellen({ c, k, gruende }) {
 //  ② SEITEN-ABDECKUNG — une ligne par fonction des 191 pages (bloc BE),
 //  avec le banc et l'écran du LAUF 4.
 // ------------------------------------------------------------
-export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
+export function SeitenAbdeckung({ abdeckung = registerJetzt().abdeckung, start = {} }) {
+  if (!abdeckung) return <Laedt n="📘" t="SEITEN-ABDECKUNG · ZWEI QUELLEN" />;
+  return <SeitenAbdeckungInhalt abdeckung={abdeckung} start={start} />;
+}
+
+function SeitenAbdeckungInhalt({ abdeckung, start = {} }) {
   const [profil, setProfil] = useState(start.profil || "");
   const [ergebnis, setErgebnis] = useState(start.ergebnis || "");
   const [spalte, setSpalte] = useState(start.spalte || "banc");
@@ -523,9 +539,10 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
   );
 }
 
-export default function GateSweepTafel() {
+export default function GateSweepTafel() { return <TafelGemerkt />; } const TafelGemerkt = memo(function TafelInhalt() {   // 05.11.2026 · PERF Diagnose : sans prop — la vue Diagnose se redessine à chaque source arrivée (≈ 10 fois à l'ouverture) ; les deux tableaux (memo) ne bougent qu'avec leurs registres
+  const { gate, abdeckung } = useRegister();
   return (<>
-    <GateSweep />
-    <SeitenAbdeckung />
+    <GateSweep gate={gate} />
+    <SeitenAbdeckung abdeckung={abdeckung} />
   </>);
-}
+});

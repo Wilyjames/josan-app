@@ -71,7 +71,7 @@ export const probe = {
         await uhrSetzen(page, berlin(g.tag, "06:00"));
         await page.reload({ waitUntil: "domcontentloaded" });
         await warten(3200);
-        const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+        const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
         await warten(2200);
         if (!nav.ok) { gesteErgebnis(o, g, "BLOCKED", null, `écran hors d'atteinte : ${nav.grund}`); continue; }
         const nom = maName(p.maId);
@@ -99,7 +99,7 @@ export const probe = {
         await warten(4000);
         await page.reload({ waitUntil: "domcontentloaded" });
         await warten(3400);
-        await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+        await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
         await warten(2200);
         const relu = await maWaehlen(page, nom);
         await warten(1500);

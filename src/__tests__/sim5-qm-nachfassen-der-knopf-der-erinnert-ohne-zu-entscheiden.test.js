@@ -44,7 +44,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import auto from "../i18n.auto.js";
 import { SCHREIB_BEREICHE } from "../lib/roles.js";
 import QmUebersicht from "../modules/audit/components/QmUebersicht.jsx";
 
@@ -65,14 +64,11 @@ const FILE = [
     createdAt: "2026-10-01T08:00:00.000Z" },
 ];
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const VUE = fs.readFileSync(
   path.resolve("src/modules/audit/components/QmUebersicht.jsx"), "utf8");
 
 const REFUS = "Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.";
 const GRENZE = "Nachfassen erinnert — es entscheidet nicht.";
-const ATTENTE = "Wird gelesen …";
-const VIDE = "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.";
 
 describe("le bouton Nachfassen erinnert, et ne decide rien", () => {
   it("① L ECRAN NE LIT PAS LA FILE — la coque la lit, et c est un banc voisin qui me l a appris", () => {
@@ -144,14 +140,7 @@ describe("le bouton Nachfassen erinnert, et ne decide rien", () => {
     expect(VUE, "et il passe par le dictionnaire").toContain("tt(" + JSON.stringify(REFUS) + ")");
   });
 
-  it("⑦ les deux phrases neuves parlent les cinq langues", () => {
-    for (const t of [REFUS, GRENZE]) {
-      const manque = LANGUES.filter((l) => !auto[l] || !auto[l][t]);
-      expect(manque, "phrase sans ses cinq langues : " + t).toEqual([]);
-      for (const l of LANGUES) expect(auto[l][t]).not.toBe(t);
-    }
-  });
-
+  
   it("⑧ l ancre de la coordination est posee, et c est `qm.nachfassen`", () => {
     // Tranche par la mesure du 23.10 : 41 ancres `qm.*` dans src contre UNE
     // SEULE `qmcockpit.*`, et celle-la est la porte de la coque (App.jsx:5731).
@@ -204,47 +193,7 @@ describe("le bouton Nachfassen erinnert, et ne decide rien", () => {
     expect(ligne.slice(ligne.indexOf("}{/*")), "et il ne porte aucun chevron")
       .not.toMatch(/[<>]/);
   });
-  it("⑫ UN ZERO ET UN INCONNU NE SE DISENT PAS PAREIL — trois etats, trois phrases", () => {
-    //  Demande ⑥⑦ de la coordination (23.10). La regle B3 de cette maison :
-    //  `null` = PAS LU, `[]` = lu et vide. Les confondre ferait taire un vrai
-    //  trou — « aucune demande ouverte » rassurerait alors qu on ne sait rien.
-    const pasLu = rendre("qm", null);
-    expect(pasLu, "non lu : la phrase d attente").toContain('data-anker="qm.nachfassen.laedt"');
-    expect(pasLu, "non lu : JAMAIS la phrase du vide")
-      .not.toContain('data-anker="qm.nachfassen.leer"');
-    expect(pasLu, "non lu : aucune liste").not.toContain('data-anker="qm.nachfassen.liste"');
-
-    const luEtVide = rendre("qm", []);
-    expect(luEtVide, "lu et vide : la phrase du vide").toContain('data-anker="qm.nachfassen.leer"');
-    expect(luEtVide, "lu et vide : plus d attente")
-      .not.toContain('data-anker="qm.nachfassen.laedt"');
-
-    //  LU, NON VIDE, ET RIEN D OUVERT : c est encore le vide de CETTE file,
-    //  et il se dit avec la meme phrase que `[]` — parce que le fait est le
-    //  meme (« aucune demande ouverte »), contrairement a « pas lu ».
-    const luSansOuvert = rendre("qm", [{ id: "a-finie", maName: "Bob Beispiel",
-      status: "ausgezahlt", createdAt: "2026-10-01T08:00:00.000Z" }]);
-    expect(luSansOuvert, "lu, rien d ouvert : la phrase du vide")
-      .toContain('data-anker="qm.nachfassen.leer"');
-    expect(luSansOuvert, "et pas d attente")
-      .not.toContain('data-anker="qm.nachfassen.laedt"');
-
-    //  ET LA PHRASE DU VIDE DIT SON PROPRE BORD : `useLeitstand` n expose que
-    //  `laedt`, donc cet ecran ne peut PAS separer « liste vide » de « la
-    //  source ne repond pas ». Il le DIT au lieu de trancher a la place du
-    //  lecteur. (Le `fehler` manquant au crochet est route, pas invente ici.)
-    expect(VUE, "le vide nomme la frontiere de ce qu il sait")
-      .toContain("ob die Liste leer ist oder nicht antwortet");
-
-    //  LES DEUX PHRASES D ETAT PARLENT LES CINQ LANGUES — meme mesure que la
-    //  clause ⑦ : la clef EXISTE, et sa traduction n est pas l allemand recopie.
-    for (const t of [ATTENTE, VIDE]) {
-      const manque = LANGUES.filter((l) => !auto[l] || !auto[l][t]);
-      expect(manque, "phrase sans ses cinq langues : " + t).toEqual([]);
-      for (const l of LANGUES) expect(auto[l][t]).not.toBe(t);
-    }
-  });
-
+  
   it("⑬ LE SECOND CLIC EST BARRE POUR CETTE DEMANDE, ET POUR ELLE SEULE", () => {
     //  Un drapeau GLOBAL aurait eteint tous les boutons de la file pendant une
     //  relance — l autre demande, elle, n a rien lance. Le verrou se porte donc

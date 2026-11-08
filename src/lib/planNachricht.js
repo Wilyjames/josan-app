@@ -392,7 +392,7 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
   const P = planModell(name, week, eins, wi, hinweise, sd, { wochen: opts.wochen || null });
   let msg = opts.kopf != null ? opts.kopf
     : `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${P.kw}*\n_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
-  msg += `*Deine Woche im Überblick:* ${P.anzahl} Einsätze · ${P.stunden} h netto`;
+  msg += `*Deine Woche im Überblick:* ${P.anzahl} ${P.anzahl === 1 ? "Einsatz" : "Einsätze"} · ${P.stunden} h netto`; // R34 : « 1 Einsatz », pas « 1 Einsätze »
   msg += P.ausfaelle ? ` · ${P.ausfaelle}× ${T("Ausfall")}\n\n` : "\n\n";
   for (const t of P.tage) {
     for (const e of t.einsaetze) {

@@ -61,7 +61,7 @@ describe("Szenario 12A — Administrator : la maintenance, seul", () => {
   it("les 19 étapes s'enchaînent et le bilan de vérité tient", async () => {
     // ① le System-Health est le SEUL écran qui n'appartient qu'à lui
     const mitDiagnose = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"));
-    expect(mitDiagnose, "① Diagnose : Administrator et personne d'autre").toEqual(["master"]);
+    expect(mitDiagnose, "① Diagnose : Administrator, et QM en lecture").toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
 
     // ④⑤ comptes et multi-profils : un compte peut porter DEUX rôles
     await sSet("state:konten", [

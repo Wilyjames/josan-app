@@ -53,6 +53,9 @@ export default function DatencenterDossiers({ dossiers, onFiche }) {
         : <div className="dc-liste dc-dossiers">
           {d.gruppen.map((g) => {
             const luecken = g.deckung;
+            // EXT-10b : une pièce non contrôlée ferme la porte du plan ; le
+            // dossier ne la dit donc pas « gedeckt » (aucun cas de plus).
+            const pruefung = g.pruefungOffen || [];
             return (
               <details key={g.key} className="dc-dossier" data-anker="datencenter.dossiers.gruppe">
                 <summary className="dc-dossier-kopf dc-tap">
@@ -61,16 +64,25 @@ export default function DatencenterDossiers({ dossiers, onFiche }) {
                   <span className="dc-zahl">{g.eintraege.length}</span>
                   {g.vorgeschlagen > 0 && <span className="wchip">{tt("Vorschläge")}: {g.vorgeschlagen}</span>}
                   {g.art === "person" &&
-                    <span className={"wchip" + (luecken && luecken.length ? " red" : luecken ? " green" : "")}
+                    <span className={"wchip" + (luecken && (luecken.length || pruefung.length) ? " red" : luecken ? " green" : "")}
                       data-anker="datencenter.dossiers.deckung">
                       {luecken === null ? tt("nicht gemessen")
-                        : luecken.length ? `${tt("Pflicht offen")}: ${luecken.length}` : tt("gedeckt")}</span>}
+                        : luecken.length ? `${tt("Pflicht offen")}: ${luecken.length}`
+                          : pruefung.length ? `${tt("nicht einsatzbereit")} · ${tt("Prüfung offen")}: ${pruefung.length}` : tt("gedeckt")}</span>}
                 </summary>
                 {luecken && luecken.length > 0 &&
                   <ul className="dc-luecken">
                     {luecken.map((f) => (
                       <li key={f.id} className="fns">
                         ● <b>{f.bezeichnung}</b> · {tt(DECKUNG_SATZ[f.ergebnis] || f.ergebnis)}</li>
+                    ))}
+                  </ul>}
+                {luecken && pruefung.length > 0 &&
+                  <ul className="dc-luecken">
+                    {pruefung.map((f) => (
+                      <li key={`${f.maId}|${f.code}`} className="fns">
+                        ● <b>{f.bezeichnung}</b> · {tt("Prüfung offen")} · {tt(DECKUNG_SATZ[f.ergebnis] || f.ergebnis)}
+                        {" → "}{tt("Fall")}: {tt(f.verweis.text)}</li>
                     ))}
                   </ul>}
                 {g.eintraege.length

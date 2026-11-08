@@ -1,0 +1,52 @@
+{
+  "journal": [
+    {
+      "etape": "build_servi",
+      "ok": true,
+      "detail": "index-BofGVxvM.js",
+      "t": "2026-10-25T01:05:35.965Z"
+    },
+    {
+      "etape": "etat-avant-creer",
+      "ok": true,
+      "detail": "?\nSchöne Nacht 👋\n🎓\nTutorial\nFUHRPARK\n›\n▾\nFahrzeugliste\nAuto ↔ Mitarbeiter\nÜbergabe-Protokolle\nFahrzeugpostfach\nFührerscheine\nADAC\nTÜV & Wartung\nEreignisse\nFahrten je Fahrzeug\nVersicherung\nKfz-Kosten\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\n›\n▾\nFahrgemeinschaft\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nEreignisse\n92\n🔎\n🌙\nDeutsch\n▾\n🔑\nFUHRPARK\n›\nEreignisse\n☆\n🔗\nLink kopieren\n⚠️\nEREIGNISSE (13)\n＋ Ereignis\nKosten gesamt: 4880,00 € · Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik\nFILTER FAHRZEUG\n— alle Fahrzeuge —\n▾\n🛠 Panne · DA-VT 2605 · Transporter Darmstadt\n📅 07.10.26\n✎\n🗑\nVT2609 · bloc BE (recette d'écran, 07.10.2026) : déclaration de panne pour éprouver la po",
+      "t": "2026-10-25T01:05:41.436Z"
+    },
+    {
+      "etape": "bouton-ereignis-trouve",
+      "ok": true,
+      "detail": "count=1",
+      "t": "2026-10-25T01:05:41.495Z"
+    },
+    {
+      "etape": "choisir-fahrzeug-VB",
+      "ok": true,
+      "detail": "SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B)",
+      "t": "2026-10-25T01:05:41.947Z"
+    },
+    {
+      "etape": "choisir-typ-panne",
+      "ok": true,
+      "detail": "Panne ✓",
+      "t": "2026-10-25T01:05:42.151Z"
+    },
+    {
+      "etape": "creer-panne-VB",
+      "ok": false,
+      "detail": "formulaire toujours ouvert apres Speichern",
+      "t": "2026-10-25T01:05:50.409Z"
+    },
+    {
+      "etape": "relecture-avant-reload",
+      "ok": false,
+      "detail": "ligne ABSENTE immediatement (possible ecart de rafraichissement, famille ABW-FUHRPARK-01)",
+      "t": "2026-10-25T01:05:50.413Z"
+    },
+    {
+      "etape": "relecture-apres-reload",
+      "ok": false,
+      "detail": "ligne ABSENTE apres rechargement complet — PERTE REELLE",
+      "t": "2026-10-25T01:05:50.926Z"
+    }
+  ]
+}

@@ -94,7 +94,7 @@ describe("S08 — la colonne Grundlohn dit D'OÙ VIENT le taux", () => {
 
   it("(B) KETTE : la cellule Grundlohn appelle satzHerkunft et se tait sur « kein_satz »", () => {
     expect(ECRAN).toContain("satzHerkunft");
-    expect(ECRAN).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion);");
+    expect(ECRAN).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);");   // Inhaber 30.10.2026 : der Satz des Tages
     expect(ECRAN).toContain('if (h.art === "kein_satz") return null;');
   });
 

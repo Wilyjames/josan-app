@@ -158,7 +158,8 @@ describe("① les quatre oublis d'etat neufs sont un MECANISME, pas une symetrie
     expect(corps.indexOf("if(FOTO[id]!==undefined){setSrc(FOTO[id]);return;}"))
       .toBeLessThan(corps.indexOf("if(!id){setSrc(null);return;}"));
     // et il empeche la requete qui cachait sous une clef « undefined » :
-    expect(corps.indexOf("if(!id)")).toBeLessThan(corps.indexOf("sGet(\"foto:\"+id"));
+    // (26.10.2026, PERF WP3 : la lecture passe par le chargeur groupé `fotoHolen`)
+    expect(corps.indexOf("if(!id)")).toBeLessThan(corps.indexOf("fotoHolen(id)"));
   });
 
   it("les deux `setModal(null)` du depot d'une demande sont une IDEMPOTENCE — la demande EXISTE", () => {

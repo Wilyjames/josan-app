@@ -89,7 +89,27 @@ export const DISPO_FALTEN = Object.freeze([
 ]);
 
 /** La bande « Josan denkt mit » descend-elle dans la rangée ? Au téléphone en
- *  portrait, sur le Wochenplan seulement. */
+ *  portrait, sur le Wochenplan seulement — JUSQU'AU 01.11.2026.
+ *
+ *  r363.8 · JOSAN NIE OBEN (Wortlaut 556, Inhaber 01.11., über Deploy) :
+ *  « Le Josan Denkt mit. C'est trop envahissant. Ça ne doit jamais être en
+ *  début de page. Jamais. … enlève ça sur toutes les fenêtres en haut de
+ *  l'écran ». La rangée des dépliants est EN HAUT du Wochenplan au téléphone
+ *  (Wortlaut 502) : la bande n'y descend donc plus. La coque la pose, repliée
+ *  (`kompakt`), à la FIN de la page, après le contenu, sur chaque écran.
+ *  La rangée garde sa place `josan` (DISPO_FALTEN), inemployée : rien n'est
+ *  supprimé. `JOSAN_IN_DER_REIHE` rend l'ancien comportement réglable. */
+export const JOSAN_IN_DER_REIHE = false;
 export function bandInDerReihe(telefon, view) {
-  return !!telefon && view === "plan";
+  return JOSAN_IN_DER_REIHE && !!telefon && view === "plan";
+}
+
+/** La bande se PLIE-t-elle en une ligne en tête d'écran ? Au téléphone en
+ *  portrait, sur Material-QR (demande du propriétaire, 27.10.2026 : ses
+ *  rappels « Rückgabe überfällig » prenaient tout le premier écran et
+ *  repoussaient « Scannen » en bas). Une ligne « Josan denkt mit » avec le
+ *  nombre de points ; un toucher l'ouvre. */
+export const BAND_GEFALTET = Object.freeze(["matverfolgung"]);
+export function bandGefaltet(telefon, view) {
+  return !!telefon && BAND_GEFALTET.includes(view);
 }

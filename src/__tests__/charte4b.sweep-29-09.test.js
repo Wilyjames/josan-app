@@ -239,7 +239,7 @@ function jeton(nom, theme) {
 /** Les surfaces opaques de chaque theme. Chacune est VERIFIEE presente dans
  *  la feuille par le premier test : une liste qui derive ne garde rien. */
 const SURFACES = {
-  hell: ["#FAF8F4", "#FFFFFF", "#F4EBD6", "#F1ECE2", "#F7F1E3"],
+  hell: ["#F6F4EE", "#FFFFFF", "#F8EFD8", "#EEEAE1", "#F7F1E3"], // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé »)
   dunkel: ["#1B222D", "#151B24", "#141922", "#10151D", "#232C39", "#28323F"],
 };
 
@@ -348,8 +348,9 @@ describe("UNIT · ecart 2 — le contraste, et le mode sombre complet (222 ecran
       expect(contraste(or, fond), or + " sur " + fond).toBeGreaterThanOrEqual(4.5);
     }
     // Le logo, les liseres et les degrades gardent l or de la maison.
-    expect(C.prim).toBe("#B0893C");
-    expect(css).toContain("#B0893C");
+    // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé ») : l or de la marque est #C9A44C.
+    expect(C.prim).toBe("#C9A44C");
+    expect(css).toContain("#C9A44C");
   });
 
   it("aucune regle ne pose ensemble un fond opaque et un texte sous 4,5:1 — dans les deux themes", () => {

@@ -1,3 +1,4 @@
+import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  LES 200 SCÉNARIOS — ⑤ LA FIN DE MOIS (136 à 170)
 //
@@ -274,12 +275,23 @@ describe("⑤ le compte d'heures (AZK) de Lili — Teilzeit 80 h", () => {
     expect(avecKrank().kontrollen.azkKette).toBe(true);
   });
 
-  it("167 · sans contrat réglé, aucun AZK n'est inventé — le solde traverse", () => {
-    const sd = normSd({ mitarbeiter: [{ id: "m", name: "Sans Contrat" }], loehne: { m: { std: 15 } } });
-    const r = nachweisMonat({ monat: "2026-08", name: "Sans Contrat", sd,
+  it("167 · sans contrat réglé : aucun AZK inventé sans Grundlohn ; avec Grundlohn, la Standard-Referenz", () => {
+    // 31.10.2026 · fix/azk-grundlohn-szenario-rot — attente PÉRIMÉE depuis K1-LOHN-AZK-CSS (a4245ae2c,
+    // dans c7fc95667, GRÜN K4-PRÜFER-24 #43 6539325449) : Auftrag 30.10 (#43 6532799236, « „Kein Vertrag“
+    // rechnet sichtbar mit der Standard-Referenz »), RENDU #43 6533773727. Sans Grundlohn : le solde
+    // traverse ; avec Grundlohn : Soll = 8 h × 5 jours × 52 ÷ 12 = 173,33 h (azkStandardReferenz).
+    const ohne = normSd({ mitarbeiter: [{ id: "m", name: "Sans Contrat" }], loehne: {} });
+    const r = nachweisMonat({ monat: "2026-08", name: "Sans Contrat", sd: ohne,
       einsaetze: eins(semaine({ name: "Sans Contrat", tage: [0] })), azkVormonat: 4 });
     expect(r.azk.ohneVertrag).toBe(true);
-    expect(r.azk.neu).toBe(4);
+    expect(r.azk.neu, "sans Grundlohn : le solde traverse").toBe(4);
+    const sd = normSd({ mitarbeiter: [{ id: "m", name: "Sans Contrat" }], loehne: { m: { std: 15 } } });
+    const g = nachweisMonat({ monat: "2026-08", name: "Sans Contrat", sd,
+      einsaetze: eins(semaine({ name: "Sans Contrat", tage: [0] })), azkVormonat: 4 });
+    expect(g.azk.ohneVertrag, "avec Grundlohn : Standard-Referenz").toBeFalsy();
+    expect(g.azk).toMatchObject({ soll: 173.33, ist: 8, sollQuelle: "standard-referenz" });
+    expect(g.azk.neu, "4 + 8 − 173,33").toBe(-161.33);
+    expect(g.kontrollen.azkKette).toBe(true);
   });
 
   it("168 · en régime « zuschlag », l'excédent est payé et NE va PAS au compte", () => {

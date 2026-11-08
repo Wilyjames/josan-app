@@ -51,7 +51,11 @@ describe("③ le tabbar du Mitarbeiter : la recette suit la barre de l app", () 
   });
 
   it("MA_TAB_IDS est l ordre exact de la barre (le rang ne sert que de repli)", () => {
-    expect(MA_TAB_IDS).toEqual(ids);
+    // 07.11 T2-a v20 (recalage nommé) : la barre, puis les deux onglets sortis de la barre qui
+    // gardent leur écran et leur adresse (antr, profil) — ouverts par l'adresse, pas par un rang.
+    expect(MA_TAB_IDS).toEqual([...ids, "antr", "profil"]);
+    expect(ids).not.toContain("antr");
+    expect(ids).not.toContain("profil");
   });
 
   it("les constantes partagees designent les bons onglets", () => {
@@ -59,8 +63,10 @@ describe("③ le tabbar du Mitarbeiter : la recette suit la barre de l app", () 
     expect(MA_TAB_IDS[MA_TAB.antr]).toBe("antr");
     expect(MA_TAB_IDS[MA_TAB.plan]).toBe("plan");
     expect(MA_TAB_IDS[MA_TAB.chat]).toBe("chat");
-    expect(maTabZiel(MA_TAB_PROFIL)).toEqual({ id: "profil", idx: ids.indexOf("profil") });
-    expect(maTabZiel(MA_TAB.antr)).toEqual({ id: "antr", idx: ids.indexOf("antr") });
+    // 07.11 T2-a v20 (recalage nommé) : antr/profil n'ont plus de bouton ; leur rang suit MA_TAB_IDS.
+    expect(maTabZiel(MA_TAB_PROFIL)).toEqual({ id: "profil", idx: MA_TAB_IDS.indexOf("profil") });
+    expect(maTabZiel(MA_TAB.antr)).toEqual({ id: "antr", idx: MA_TAB_IDS.indexOf("antr") });
+    expect(ids[MA_TAB_IDS.indexOf("profil")]).toBeUndefined();
   });
 
   it("aucun lot BE ne vise plus un onglet du Mitarbeiter par un rang ecrit en dur, hors l onglet d arrivee", () => {
@@ -139,7 +145,9 @@ describe("① le cockpit Unterkunft : les onglets se visent par leur pictogramme
   const bilder = [...leiste.matchAll(/\}>([^\s<{]+) \{tt\(/gu)].map((m) => [...m[1]][0]);
 
   it("la barre de l app rend les cinq onglets, Entscheidung en tete", () => {
-    expect(bilder).toEqual(["\u{1F9ED}", "\u{1F4CA}", "\u{1F3E0}", "\u{1F3D7}", "\u{1F4C4}"]);
+    // K1 30.10.2026 : deux onglets de plus, EN QUEUE (les cinq gardent leur rang) — 📅 Woche, 📍 Baustellen-Adressen.
+    // r363.6 (31.10, K1-UNTERKUNFT-NAVI) : 🛏 Bedarf, lui aussi EN QUEUE.
+    expect(bilder).toEqual(["\u{1F9ED}", "\u{1F4CA}", "\u{1F3E0}", "\u{1F3D7}", "\u{1F4C4}", "\u{1F4C5}", "\u{1F4CD}", "\u{1F6CF}"]);
   });
 
   it("unterkunft-1 vise chaque onglet par un pictogramme que la barre rend, et plus par un rang", () => {

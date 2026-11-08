@@ -1,0 +1,31 @@
+{
+  "quand": "2026-10-25T09:44:53.389Z",
+  "meins_present_avant": false,
+  "btn_protokoll_present": false,
+  "uebernahme": {
+    "art": "➡ Übernahme",
+    "bouton_desactive": false,
+    "toast": "✓ Fahrzeug übernommen — Protokoll unterschrieben"
+  },
+  "panne_boite_visible": true,
+  "panne_champ_fichier_present": 0,
+  "panne_toast": "✓ Fahrzeug übernommen — Protokoll unterschrieben",
+  "rueckgabe": {
+    "art": "↩ Rückgabe",
+    "bouton_desactive": false,
+    "toast": "Monat 2026-10 ist geschlossen — Panne melden nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+  },
+  "meins_present_apres": false,
+  "hint_libre_apres": true,
+  "nb_lignes_protokoll_benoit": 2,
+  "lignes_protokoll_benoit_texte": [
+    "25.10.26\tBE-FP1 A\t↩ RückgabeQR\tBenoit Muster\t48260\tvoll\tBetrieb\t\t✍ Unterschrift↩ Widerrufen",
+    "25.10.26\tBE-FP1 A\t➡ ÜbernahmeQR\tBenoit Muster\t48213\tvoll\tBetrieb\t✔ Schäden/Strafen übernommen\t✍ Unterschrift↩ Widerrufen"
+  ],
+  "autre_vehicule_id": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+  "btn_papier_present": true,
+  "papier_toast": "Import-Fehler: Keine Wochenblätter gefunden",
+  "nb_protokolle_apres_papier": 14,
+  "papier_na_pas_cree_de_protokoll": true,
+  "erreur_fuhrpark": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"menue-eintrag-fzpostfach\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" data-view=\"fzpostfach\" title=\"Fahrzeugpostfach\" aria-label=\"Fahrzeugpostfach\" data-anker=\"menue-eintrag-fzpostfach\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg\">…</div> from <main class=\"main\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg\">…</div> from <main class=\"main\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    55 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg\">…</div> from <main class=\"main\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+}

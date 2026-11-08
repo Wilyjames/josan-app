@@ -8,7 +8,7 @@
 //  (kein Gewicht im Haupt-Bundle — Anforderung „200 Mitarbeiter,
 //  Cache/Speicher"). Reine I/O-Schicht; der Aufbau ist in dokument.js.
 // ============================================================
-import { FARBEN, FIRMA, LOGO_GOLD, rgb } from "./brand.js";
+import { FARBEN, FIRMA, LOGO_GOLD, rgb } from "./brand.js"; import { winAnsiSchuetzen } from "./winansi.js";
 
 const M = 40;               // Seitenrand
 const BAND_H = 58;          // Höhe Kopfband
@@ -128,7 +128,7 @@ export async function baueDokument(dok) {
   const atm = await import("jspdf-autotable");
   const autoTable = atm.default || atm.autoTable;
 
-  const doc = new jsPDF({ orientation: dok.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: dok.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : « Kılıç », « Łukasz » lisibles
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
   const contentW = W - 2 * M;

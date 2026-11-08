@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 45 · DÉFAUT n°224 — LE STUNDENZETTEL PAYAIT, LA PORTE DE LA PAIE
 //  NE VOYAIT RIEN.
@@ -102,6 +103,6 @@ describe("n224 KETTE — la même somme aux deux bouts, et jusqu'à la porte DAT
   it("le CSV du mois nomme la colonne et la Somme la porte", () => {
     const csv = csvMonat(res, SD);
     expect(csv).toContain("AbwesenheitBezahlt");
-    expect(csv.split("\n")[1]).toContain("320.00");
+    expect(csv.split(/\r?\n/)[1]).toContain("320,00");
   });
 });

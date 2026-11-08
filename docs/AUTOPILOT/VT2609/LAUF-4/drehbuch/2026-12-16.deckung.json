@@ -114,12 +114,12 @@
    "text": "Mitarbeiter essaie bestaetigungRepository.wocheBestaetigen depuis « Plan » : refusé.",
    "rezept": {
     "anker": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ],
     "schirm": "ma:plan",
     "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
     "ankerVorschlag": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ]
    }
   },
@@ -580,8 +580,14 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+    "ergebnis": "still",
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80",
+    "still": {
+     "seit": "2026-10-28",
+     "grund": "R3.3 P2 : porte silencieuse — sans le droit, sautée, rien écrit ({ gesetzt: false, still: true }) ; Inhaber 28.10.2026",
+     "beleg": "src/data/repositories/planung.js:1172 déclare still: [\"praesenzSetzen\", \"praesenzVerlassen\"] (W4, 27.10.2026) — les DEUX portes de la présence, pas seulement la première ; scripts/v10/lauf4/banc/ergebnis.mjs:107 classe { gesetzt: false, still: true } en « still ». Le geste frère 2026-12-15|k10-lohn-refus-plan-planungrepository-praesenzsetzen#deckung a reçu cette forme avec FEHLER 53 ; celui-ci, la sœur praesenzVerlassen, attendait encore le refus d'avant r35 parce que seul le 15.12 avait été rejoué. Mesuré : au rejeu du 16.12 sa ligne passait PASS → FAIL avec « l'oracle attend « refus », le banc obtient « still » »."
+    }
    },
    "deckt": [
     "ansicht:plan",
@@ -590,7 +596,7 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Lohnbuchhaltung essaie planungRepository.praesenzVerlassen depuis « Wochenplan » : refusé.",
+   "text": "Lohnbuchhaltung essaie planungRepository.praesenzVerlassen depuis « Wochenplan » : sans le droit la porte est SAUTÉE en silence, rien n'est écrit et la pastille « wer plant gerade » ne se retire pas (R3.3 P2, Inhaber 28.10.2026).",
    "rezept": {
     "anker": [
      "plan-praesenz"
@@ -673,7 +679,7 @@
    "text": "Statistiker essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -776,7 +782,7 @@
    "text": "Unterkunft essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "einsatzleiter-durch-alle-bestaetigen"
+     "df.alle-bestaetigen"
     ]
    }
   },
@@ -884,7 +890,7 @@
    "text": "Qualitätsmanagement essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -1107,7 +1113,7 @@
    "text": "Unterkunft essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "kontrolle-vorbereiten-r8"
+     "kontrolle.freigeben"
     ]
    }
   },

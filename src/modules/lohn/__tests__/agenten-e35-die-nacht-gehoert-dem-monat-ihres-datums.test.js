@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  06.09.2026 · DÉCISION 35 — LA NUIT À CHEVAL APPARTIENT ENTIÈRE AU MOIS
 //  DE SA DATE.

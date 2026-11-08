@@ -170,7 +170,7 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     expect(an, "notifications_select_an n'existe plus : fondue par cpu_2110").toBeFalsy();
     const enveloppe = await un("select qual from pg_policies where tablename = 'notifications' and policyname = 'notifications_select'");
     // ENVELOPPÉE : l'appel vit dans le sous-select unnest (④⑤ : coût constant ; ⑥⑦ : aucun droit changé).
-    expect(enveloppe.qual, "l'appel est enveloppé").toMatch(/IN\s*\(\s*SELECT\s+unnest\(\s*(public\.)?eigene_meldungs_kanaele\(\)\s*\)/i);
+    expect(enveloppe.qual, "l'appel est enveloppé").toMatch(/IN\s*\(\s*SELECT\s+unnest\(\s*(public\.)?eigene_meldungs_kanaele\(\)\s*\)|ANY \(\(\s*SELECT\s+(public\.)?eigene_meldungs_kanaele\(\)/i);   // PERF-0311 : ou l'InitPlan de 20261103120400
 
     // Plus de voisine depuis cpu_2110 : les deux policies n'en font qu'UNE. L'autre
     // branche de son OU — l'adresse nominative — enveloppe, elle aussi, son auth.uid().
@@ -218,8 +218,15 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     // un verdict sur chaque forme. Le verdict sur la policy de la cloche est
     // la clause ①, et elle rougit bien quand le correctif est posé (vérifié
     // par une migration jetable).
-    expect(r.filter((p) => enveloppee.test(texte(p))),
-      "aucune n'emploie l'enveloppe scalaire — celle qui ne compile pas").toEqual([]);
+    // PERF-0311 (20261103120400) : la cloche emploie « an = any ((select f())::text[]) ».
+    // Le cast fait de l'InitPlan une EXPRESSION tableau (et non ANY(sous-requête)) :
+    // cette forme-là compile, et passe par notifications_an_idx (banc perf-0311/
+    // perf-notifications-policy : même visibilité que l'ancienne, compte par compte).
+    const compilante = /\(\s*SELECT\s+(public\.)?eigene_meldungs_kanaele\s*\(\s*\)[^()]*\)\s*::\s*text\[\]/i;
+    expect(r.filter((p) => enveloppee.test(texte(p)) && !compilante.test(texte(p))),
+      "aucune n'emploie l'enveloppe scalaire nue — celle qui ne compile pas").toEqual([]);
+    expect(r.filter((p) => compilante.test(texte(p))).map((p) => `${p.tablename}.${p.policyname}`),
+      "seule la cloche porte l'InitPlan casté").toEqual(["notifications.notifications_select"]);
 
     // Et le nombre d'APPELS par ligne n'est pas un par policy : plusieurs
     // qual la citent deux fois.
@@ -228,7 +235,11 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     // 17, et non 9 : plusieurs qual la citent deux fois, et deux policies la
     // portent dans leur `using` ET dans leur `with check`. (Chiffre MESURÉ —
     // je l'avais d'abord estimé à 13, ce qui était faux.)
-    expect(occurrences, "appels de la fonction par ligne, toutes policies confondues").toBe(17);
+    // 27.10.2026 · W4 030400 (Inhaber « der Administrator … sieht alles ») : la
+    // paire interne_post ↔ interne_post_empfaenger se lisait l'une l'autre
+    // (« infinite recursion ») ; chaque EXISTS croisé passe par une fonction
+    // SECURITY DEFINER, qui cite la fonction HORS policy : 17 → 15.
+    expect(occurrences, "appels de la fonction par ligne, toutes policies confondues").toBe(15);
   });
 
 });

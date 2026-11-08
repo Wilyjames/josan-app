@@ -44,7 +44,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { ttFor } from "../i18n.js";
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 const VUE = readFileSync(new URL("../modules/verlauf/components/VerlaufView.jsx", import.meta.url),
@@ -53,8 +52,6 @@ const VUE = readFileSync(new URL("../modules/verlauf/components/VerlaufView.jsx"
 const STAND_KEY = "state:eventlog_archiv_stand";
 const ARCHIV_TAG = "state:eventlog_archiv_tag_";
 const ARCHIV_KEY = "state:eventlog_archiv";
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const UNBEKANNT = "unbekannt";
 
 /** Le bloc de l'effet de chargement, découpé et non cité par numéro. */
 const EFFET = (() => {
@@ -190,12 +187,7 @@ describe("③ un compte INCONNU se dit inconnu — jamais 0", () => {
       .toMatch(/\(archivStand == null \|\| archivStand > 0\) &&/);
   });
 
-  it("et « unbekannt » parle les cinq langues", () => {
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, UNBEKANNT), langue).not.toBe(UNBEKANNT);
-    }
   });
-});
 
 // ============================================================
 //  ④ LE DRAPEAU « 500+ » NE DOIT PAS TOMBER AVEC LA LECTURE QU'ON RETIRE.

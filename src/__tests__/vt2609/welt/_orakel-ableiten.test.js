@@ -228,7 +228,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
       std[m.id] = {};
       const reihe = nachweisReihe({ name: ma.name, sd: W.sd, einsaetze: W.einsaetze, maId: m.id, monate: MONATE, ist: W.ist, merk: W.merk,
-        kategorienVon: (monat) => kategorienAusDaten({ monat, ma, antraege: W.antraege, schulungen: W.schulungen, buero: W.buero, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage }) });
+        kategorienVon: (monat) => kategorienAusDaten({ monat, ma, antraege: W.antraege, schulungen: W.schulungen, buero: W.buero, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage, sd: W.sd }) });
       for (const n of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[n.kopf.monat].rows.find((x) => x.maId === m.id);
         std[m.id][n.kopf.monat] = E2(n.lohnkosten.stdUndZulagen);
@@ -290,8 +290,9 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // LES COLONNES DE L'ÉCRAN ne sont pas les départements du cahier : la Rentabilität range par CATÉGORIE.
     //  · « Material » = Material physique + l'Umlage « material » du Statistiker ;
     //  · « Unterkunft » = loyers du module + la catégorie « unterkunft » de la Verwaltung (Sonderkosten) ;
-    //  · « Kfz » = catégories steuern + leasing, d'où qu'elles viennent (ledger du Fuhrpark, Verwaltung, Umlage) ;
-    //    la réparation et le « sonstiges » du parc sont « frei », donc en Sonstige.
+    //  · « Kfz » = catégories steuern + leasing, d'où qu'elles viennent (ledger du Fuhrpark, Verwaltung, Umlage),
+    //    plus « frei · Kfz-Reparatur » (LAUF 4, F1-4 : art « reparatur » du ledger — une panne réparée reste un coût Kfz) ;
+    //    le « sonstiges » du parc reste « frei » sans libellé Kfz, donc en Sonstige.
     // Même euro, deux présentations : le total par chantier (§5 I, Gesamtkosten) est le juge.
     const umlage = (kats) => {
       const je = Object.fromEntries(KEYS.map((k) => [k, 0]));
@@ -310,7 +311,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     const spalten = Object.fromEntries(KEYS.map((key) => [key, {
       material: E2(ZIEL.quellenJeBaustelle[key].material + umlageMaterial[key]),
       unterkunft: E2(ZIEL.quellenJeBaustelle[key].unterkunft + verwaltungKat(key, ["unterkunft"])),
-      kfz: E2(ledgerKat(key, ["kfz_steuer", "versicherung", "leasing"]) + verwaltungKat(key, ["steuern", "leasing"]) + umlageKfz[key]),
+      kfz: E2(ledgerKat(key, ["kfz_steuer", "versicherung", "leasing", "reparatur"]) + verwaltungKat(key, ["steuern", "leasing"]) + umlageKfz[key]),
     }]));
     o.statistik._spalten = { _: "Les colonnes d'écran attendues, modélisées depuis le sol (voir le commentaire de la dérivation).", ...spalten };
     for (const key of KEYS) {
@@ -601,10 +602,11 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(au.stammdatenNachher, "et lui retire la fiche").toBe(au.stammdatenVorher - 1);
     expect(au.nochImStamm, "elle n'y est plus").toBe(false);
     expect(au.dieFuenfzehnUnberuehrt, "et aucun des quinze du cahier n'est touché (concept §12 décision 4)").toBe(true);
-    // ④ L'embauche n'a AUCUNE porte : le banc ne peut pas la jouer, et c'est une limite du banc.
-    expect(bg.pforten.einstellung.exporte, "`neuerMitarbeiterMitSpur` n'est exporté nulle part").toBe(0);
-    expect(bg.pforten.einstellung.vorkommen, "elle n'existe que dans l'écran").toBeGreaterThan(0);
-    expect(bg.pforten.einstellung.spielbarAmBanc).toBe(false);
+    // ④ L'embauche A une porte depuis le 31.10.2026 (K1-M16-BAU) : mitarbeiterAnlegen.js l'exporte,
+    //    App.jsx l'appelle, le banc la joue. (Jusque-là : « exportée nulle part, une limite du banc ».)
+    expect(bg.pforten.einstellung.exporte, "`neuerMitarbeiterMitSpur` est exporté par mitarbeiterAnlegen.js").toBeGreaterThan(0);
+    expect(bg.pforten.einstellung.vorkommen, "l'écran l'appelle toujours").toBeGreaterThan(0);
+    expect(bg.pforten.einstellung.spielbarAmBanc).toBe(true);
     // ⑤ ET L'EURO : aucun des quatre gestes n'en bouge un seul, mesuré avant et après.
     // Aucun euro, aucune facture, aucune ligne de Rentabilität. Stammdaten, lui, BOUGE d'une fiche :
     // c'est l'Austritt, et c'est le seul effet des quatre gestes sur le monde. Le premier relevé
@@ -815,15 +817,20 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // consigné au n°466 (le retour mieux gardé que l'aller : bestaetigen à
     // deux bornes passe encore, décision de Wilfrid — constat tenu ouvert
     // jusqu'à la fin du LAUF 4). Le rattachement du ③ reste donc au dépôt.
-    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg d'un Kasten clos refuse (S161-2)").toBe("refusé");
-    expect(mv.zuordnungAufheben.motif, "et il nomme le mois").toMatch(/geschlossen/);
+    // 28.10.2026 · EXT-05b — ASSERTIONS ADAPTÉES, datées : Inhaber-Entscheid du 28.10.2026
+    // (Koordinator PR #6) — « erlauben, aber verfolgen ». Une facture ne change aucun salaire :
+    // la rattacher, la détacher, refuser sa proposition passent aussi dans un mois de paie clos,
+    // et la Zuordnung NOTE le mois (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).
+    // Avant : ④ toBe("refusé") + motif /geschlossen/, ⑦ toBe("refusé") + motif /geschlossen/.
+    expect(mv.vermerkImDepot, "③ le geste qui FINIT dans novembre clos est noté").toEqual(["2026-11"]);
+    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg d'un Kasten clos passe (Inhaber-Entscheid 28.10.2026)").toBe("accepté");
     expect(mv.oktoberSchliessen.ergebnis, "⑤ octobre est reclos").toBe("accepté");
     expect(mv.nachher, "le jour laisse octobre et novembre clos, décembre ouvert")
       .toEqual({ "2026-10": true, "2026-11": true, "2026-12": false });
     expect(mv.serverFunktion.monatImText,
       "⑥ classe C : la fonction serveur du rattachement n'a aucun verrou de mois").toBe(0);
-    expect(mv.beginntImGeschlossenenMonat.ergebnis, "⑦ témoin contraire : un DÉBUT dans le mois clos refuse").toBe("refusé");
-    expect(mv.beginntImGeschlossenenMonat.motif).toMatch(/geschlossen/);
+    expect(mv.beginntImGeschlossenenMonat.ergebnis, "⑦ témoin : un DÉBUT dans le mois clos passe (Inhaber-Entscheid 28.10.2026)").toBe("accepté");
+    expect(mv.beginntImGeschlossenenMonat.vermerk, "⑦ … et il est NOTÉ").toEqual(["2026-11"]);
 
     // 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DES FICHES ÉTRANGÈRES (J0-WELT.json, mesurées au
     // staging). L'oracle attend leurs sept avis `dokument_ablauf` : sans eux, la phase F les lirait

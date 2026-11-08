@@ -63,7 +63,7 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const TYP_NOM = "P-R07-A1-KETTE-PRUEFTYP";
-const VUES_PERSONAL = ["Dokumente & Scheine", "Schulungen", "Urlaub", "Kosten", "PSA & Kleidung", "Medizin. Unterlagen"];
+const VUES_PERSONAL = ["Dokumente & Befähigungen", "Schulungen", "Urlaub", "Kosten", "PSA & Kleidung", "Medizin. Unterlagen"];
 const ATTENDU = { master: true, chefin: true, verwaltung: true, lohn: false, einsatzleiter: false };
 
 function geheimnis() {
@@ -215,7 +215,7 @@ async function ouvrirDokumente(page) {
   if (!okGrp) throw new Error("groupe PERSONAL & KOSTEN introuvable pour verwaltung");
   await stabil(page, 300);
   const okItem = await page.evaluate(() => {
-    const b = [...document.querySelectorAll(".side-nav button")].find((e) => (e.innerText || "").trim() === "Dokumente & Scheine");
+    const b = [...document.querySelectorAll(".side-nav button")].find((e) => (e.innerText || "").trim() === "Dokumente & Befähigungen");
     if (!b) return false; b.click(); return true;
   });
   if (!okItem) throw new Error("bouton Dokumente & Scheine introuvable pour verwaltung");

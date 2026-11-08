@@ -62,6 +62,8 @@ const METIER = {
   // ecran est le Postfach lui meme : c est la carte du chantier qui porte les
   // trois portes de son travail, l AKTE, la Checkliste et la Kontrolle.
   postfach: /Postfach/i,
+  // 30.10.2026 · QCM C9 (Inhaber) : « écran QM comme écran métier » — la QM-Übersicht.
+  qmcockpit: /QM-(Ü|U)bersicht/i,
 };
 const PROFILE = Object.keys(DISPO_ALLOW);
 /** master n'a pas de fiche ; chefin en a une qui n'est pas une liste

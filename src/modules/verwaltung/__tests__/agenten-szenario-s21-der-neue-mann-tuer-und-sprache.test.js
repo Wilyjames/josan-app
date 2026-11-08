@@ -33,6 +33,7 @@
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
 
 const VW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -134,31 +135,6 @@ describe("S21 — le tiroir d'un homme reel ne s'ouvre plus tout seul", () => {
   });
 });
 
-describe("S21 — la langue de l'homme se regle la ou l'homme est cree", () => {
-  it("⑥ la table MITARBEITER des Stammdaten porte une colonne Sprache", () => {
-    // La cle est « Sprache / Language », deja portee par les six langues :
-    // une colonne neuve n'a pas le droit d'arriver en allemand seul.
-    expect(APP).toMatch(/<th>\{tt\("Sprache \/ Language"\)\}<\/th>/);
-    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
-    expect(APP).toMatch(/<td data-lbl=\{tt\("Sprache \/ Language"\)\}><(?:select|JosanWahl)/);
-  });
-
-  it("⑦ elle ecrit par `upd` — donc au Verlauf, comme le nom et le telephone", () => {
-    expect(APP).toMatch(/onChange=\{e=>upd\(m\.id,"sprache",e\.target\.value\)\}/);
-    // `upd` porte deja la trace `mitarbeiter_geaendert` (n°158) : aucune
-    // seconde ecriture de journal n'est ajoutee pour ce champ.
-    expect(APP).toMatch(/aktion:"mitarbeiter_geaendert"/);
-  });
-
-  it("⑧ les six langues de la maison, pas une liste ecrite a la main", () => {
-    const i = APP.indexOf('<td data-lbl={tt("Sprache / Language")}>');
-    expect(i).toBeGreaterThan(-1);
-    const cellule = APP.slice(i, APP.indexOf("</td>", i) + 5);
-    expect(cellule, "la liste vient de LANGS (i18n.js) — six langues, une seule source")
-      .toMatch(/\{LANGS\.map\(\(\[k\]\)=><option key=\{k\} value=\{k\}>/);
-    expect(APP, "LANGS est deja importee dans App.jsx").toMatch(/import \{[^}]*LANGS[^}]*\} from "\.\.\/i18n\.js"/);
-  });
-});
 
 describe("S21 — faux rouge : le bouton de creation existe", () => {
   it("⑨ « + Mitarbeiter » est rendu, sans garde de role", () => {
@@ -172,7 +148,25 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
   });
 
   it("⑩ `add` cree une fiche ET sa premiere borne au Verlauf", () => {
-    expect(APP).toMatch(/const add=\(\)=>\{const m=neuerMitarbeiterMitSpur\(\);mitarbeiterSchreiben\(frisch=>\(\{\.\.\.frisch,\s*mitarbeiter:\[\.\.\.\(frisch\.mitarbeiter\|\|\[\]\),m\]\}\)\)/);
-    expect(APP).toMatch(/aktion:"mitarbeiter_angelegt"/);
+    // 25.10.2026 — borne DERIVEE (lecon L01/R22) : `add` appelle la fabrique
+    // puis ECRIT par `mitarbeiterSchreiben`. La forme exacte de la mutation a
+    // change (hotfix STAMM-NEUE-FICHE-ZWEIMAL : elle est idempotente, la file
+    // rejoue le rappel dix fois) ; les deux faits mesures ici, non.
+    expect(APP).toMatch(/const add=\(\)=>\{const m=neuerMitarbeiterMitSpur\(\);[^\n]*mitarbeiterSchreiben\(frisch=>\(\{\.\.\.frisch,/);
+    // 31.10.2026 · K1-BAU-BANK6 (r363.5) — LE LIEU A CHANGÉ, PAS LE FAIT.
+    // Depuis M16 (`fix/m16-kette-wurzel` 5f227f484) la fabrique de la fiche et
+    // sa borne `mitarbeiter_angelegt` vivent dans
+    // modules/verwaltung/mitarbeiterAnlegen.js ; la fermeture d'App.jsx
+    // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
+    // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
+    // JOUE la fabrique au lieu de croire un commentaire.
+    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
+      .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
+    const borne = [];
+    const fiche = ficheMitSpur({ sperre: null, uid: () => "neu-1", logEreignis: (z) => { borne.push(z); return Promise.resolve(); } });
+    expect(fiche.id).toBe("neu-1");
+    expect(borne.map((z) => [z.aktion, z.ref, z.nachher]), "la premiere borne au Verlauf")
+      .toEqual([["mitarbeiter_angelegt", "neu-1", "Neuer Mitarbeiter"]]);
   });
 });

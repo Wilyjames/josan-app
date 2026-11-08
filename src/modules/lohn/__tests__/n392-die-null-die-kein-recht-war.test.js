@@ -84,9 +84,17 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
   //  donne le suivi. ③ et ④ suivent la décision — ce que le n°392 défendait
   //  vraiment, « jamais un faux zéro », reste debout et se mesure en ③.
   // ============================================================
+  it("27.10.2026 — Inhaber-QCM ersetzt Q16 : les deux cellules € reprennent une garde de RÔLE (master/chefin/lohn)", () => {
+    // L'option « Einsatzleiter » n'a PAS été choisie : hors LOHN_JE_PERSON,
+    // la colonne dit « — », photo du mois clos comprise. Le garde du ZÉRO
+    // (③ ci-dessous) reste la marche suivante.
+    expect(VUE).toContain("const euroJePerson = siehtLohnJePerson(drole);");   // K4-QCM-LUECKEN 30.10 (Lücke 3) : ohne Profil kein €
+    expect((VUE.match(/\{!euroJePerson \? STRICH : /g) || []).length).toBe(2);
+  });
+
   it("③ un euro NUL sur des heures réelles ne s'affiche jamais sans le droit de lire le taux", () => {
-    // Q16 : le garde de RÔLE a quitté les deux cellules € — le suivi
-    // s'affiche. Ce qui reste gardé, c'est le ZÉRO du n°392 : un montant nul
+    // Q16 (03.09) avait retiré le garde de RÔLE ; depuis le 27.10.2026
+    // l'Inhaber-QCM le remet (test au-dessus). Ici, le zéro. Ce qui reste gardé, c'est le ZÉRO du n°392 : un montant nul
     // sur des heures travaillées, sans droit sur le taux, reste « — ».
     expect(VUE).toContain("const betragZeigen");
     expect(VUE).toMatch(/betragZeigen\s*=\s*\(betrag,\s*stunden\)\s*=>\s*saetzeLesbar/);

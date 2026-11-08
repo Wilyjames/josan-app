@@ -1,0 +1,2367 @@
+{
+ "stand": "2026-10-29",
+ "basis": "de20c45fb",
+ "auftrag": "#36 6494173344",
+ "zaehler": {
+  "tor": 49,
+  "admin_fest": 16,
+  "empfaenger": 62,
+  "kein_recht": 24,
+  "standardliste": 29,
+  "zuordnung": 20
+ },
+ "stellen": [
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"lohn\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:4316",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: antraege.abwesenheit_lesen + bestehend: sonder.antraege_alle_sehen",
+   "notiz": "seesAntrag : lohn sieht nur Urlaub/Krank"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"einsatzleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:4317",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: antraege.abwesenheit_lesen + bestehend: sonder.antraege_alle_sehen",
+   "notiz": "seesAntrag : einsatzleiter sieht nur Urlaub/Krank"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"master\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:5945",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: ansicht.diagnose",
+   "notiz": "Diagnose : master immer, die anderen über ansicht.diagnose"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole!==\"master\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:5945",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: ansicht.diagnose",
+   "notiz": "Diagnose : master immer, die anderen über ansicht.diagnose"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"einsatzleiter\"#2",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:13163",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: antraege.vorschuss_entscheiden / neu: antraege.entscheiden",
+   "notiz": "Antraege : einsatzleiter eingeschränkt (nur Krankmeldung entscheiden)"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"lohn\"#2",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:13342",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: antraege.abwesenheit_lesen + bestehend: sonder.antraege_alle_sehen",
+   "notiz": "Zähler = Liste (gleiche Regel)"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"master\"#2",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:17906",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "nur der Administrator vergibt die Rolle Administrator"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#r===\"master\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:17914",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Schutz vor Selbst-Aussperrung (Admin/GF behalten)"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#r===\"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:17914",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Schutz vor Selbst-Aussperrung (Admin/GF behalten)"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"master\"#3",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:18042",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: anzeige.write",
+   "notiz": "« Anzeige — Standard für alle » nur master"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#drole===\"master\"#4",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:18065",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "dito (Auswahlliste der Rollen)"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#b.rolle!==\"master\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:18470",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.recht_geaendert",
+   "notiz": "Glocke « Recht geändert » nicht an master/chefin"
+  },
+  {
+   "sig": "src/legacy/App.jsx#vergleich#b.rolle!==\"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/legacy/App.jsx:18470",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.recht_geaendert",
+   "notiz": "Glocke « Recht geändert » nicht an master/chefin"
+  },
+  {
+   "sig": "src/legacy/App.jsx#liste#[\"master\",\"chefin\",\"kraftstoff\"].includes(#1",
+   "art": "liste",
+   "ort": "src/legacy/App.jsx:4355",
+   "rollen": [
+    "master",
+    "chefin",
+    "kraftstoff"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: kraftstoff.bearbeiten",
+   "notiz": "Kraftstoff-Leitstand-Badge"
+  },
+  {
+   "sig": "src/legacy/App.jsx#liste#[\"master\",\"chefin\",\"kraftstoff\"].includes(#2",
+   "art": "liste",
+   "ort": "src/legacy/App.jsx:12463",
+   "rollen": [
+    "master",
+    "chefin",
+    "kraftstoff"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: kraftstoff.bearbeiten",
+   "notiz": "Kraftstoff-Parameter (canParam)"
+  },
+  {
+   "sig": "src/legacy/App.jsx#liste#[\"master\",\"chefin\",\"kraftstoff\"].includes(#3",
+   "art": "liste",
+   "ort": "src/legacy/App.jsx:14985",
+   "rollen": [
+    "master",
+    "chefin",
+    "kraftstoff"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: kraftstoff.bearbeiten",
+   "notiz": "Kraftstoff (kann)"
+  },
+  {
+   "sig": "src/legacy/App.jsx#liste#[\"master\",\"chefin\",\"kraftstoff\"].includes(#4",
+   "art": "liste",
+   "ort": "src/legacy/App.jsx:15249",
+   "rollen": [
+    "master",
+    "chefin",
+    "kraftstoff"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: kraftstoff.bearbeiten",
+   "notiz": "Kraftstoff-Parameter (canParam)"
+  },
+  {
+   "sig": "src/lib/audit/nichtkonformitaeten.js#konstante#NK_MELDEN_AN = [\"teamleiter\", \"chefin\", \"qm\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/audit/nichtkonformitaeten.js:487",
+   "rollen": [
+    "teamleiter",
+    "chefin",
+    "qm",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.nk",
+   "notiz": ""
+  },
+  {
+   "sig": "src/lib/befehle.metier.js#liste#[\"master\", \"chefin\"].includes(#1",
+   "art": "liste",
+   "ort": "src/lib/befehle.metier.js:247",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: nachtrag.entscheiden",
+   "notiz": "Nachtrag : istGf"
+  },
+  {
+   "sig": "src/lib/befehle.metier.js#liste#[\"master\", \"chefin\"].includes(#2",
+   "art": "liste",
+   "ort": "src/lib/befehle.metier.js:251",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: nachtrag.entscheiden",
+   "notiz": "Nachtrag : istGf"
+  },
+  {
+   "sig": "src/lib/bugs947/zeitKanal.js#einzelkonstante#KANAL_STANDARD = \"einsatzleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/lib/bugs947/zeitKanal.js:44",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Standard-Zeitkanal (Vorgabe eines Werts)"
+  },
+  {
+   "sig": "src/lib/datevPersonalnr.js#konstante#LOHN_WRITE_SERVER = [\"master\", \"chefin\", \"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/datevPersonalnr.js:135",
+   "rollen": [
+    "master",
+    "chefin",
+    "lohn"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/kompass.js#konstante#KOMPASS_PROFILE_FUER_SAKRA = [\"einsatzleiter\", \"verwaltung\", \"lnb\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/kompass.js:569",
+   "rollen": [
+    "einsatzleiter",
+    "verwaltung",
+    "lnb"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "welche Kompass-Sichten für den Sakra-Kanal zusammengelegt werden (Inhalt, kein Zugang)"
+  },
+  {
+   "sig": "src/lib/lohnsaetze.js#konstante#CONFIG_WRITE_SERVER = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/lohnsaetze.js:1056",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/recht-gedaechtnis.js#einzelkonstante#RECHT_LOHN = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/lib/recht-gedaechtnis.js:48",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Name eines Gedächtnis-Schlüssels (recht-gedaechtnis.js), keine Rolle"
+  },
+  {
+   "sig": "src/lib/rechteModule.js#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/lib/rechteModule.js:69",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Administrator hat jedes Modul, nicht abwählbar"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#DISPO_PLAN_SCHREIBT = [\"master\",\"chefin\",\"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:922",
+   "rollen": [
+    "master",
+    "chefin",
+    "einsatzleiter"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: schreiben.plan",
+   "notiz": "SCHREIB_BEREICHE.plan.standard ; zusätzlich von assistent/faktenraum.js gelesen"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#MATERIAL_SCHREIBT = [\"master\",\"chefin\",\"einsatzleiter\",\"material\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:930",
+   "rollen": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "material"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#MITARBEITER_WRITE_SERVER = [\"master\",\"chefin\",\"verwaltung\",\"teamleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:966",
+   "rollen": [
+    "master",
+    "chefin",
+    "verwaltung",
+    "teamleiter"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#LOHN_JE_PERSON = [\"master\",\"chefin\",\"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:966",
+   "rollen": [
+    "master",
+    "chefin",
+    "lohn"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#FUHRPARK_SCHREIBT = [\"master\", \"chefin\", \"fuhrpark\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:1071",
+   "rollen": [
+    "master",
+    "chefin",
+    "fuhrpark"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#DARF_RECHTE_AENDERN = [\"master\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:1754",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#BETRIEBSREGELN_ROLLEN = [\"master\", \"chefin\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:1754",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#SCHREIBRECHT_UNENTZIEHBAR = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:1754",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Inhaber 24./27.10 : Administrator nie, GF geschützt ; bleibt im Code"
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#DOKUMENTREGEL_ROLLEN = [\"master\", \"chefin\", \"teamleiter\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:1783",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "verwaltung"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/lib/vorschauAblauf.js#einzelkonstante#VORSCHAU_VERANTWORTLICH = \"verwaltung\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/lib/vorschauAblauf.js:155",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.vorschau_ablauf",
+   "notiz": "zuständige Abteilung der Vorschau"
+  },
+  {
+   "sig": "src/modules/abwesenheit/logic.js#konstante#KRANK_IM_URLAUB_EMPFAENGER = [\"verwaltung\", \"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/abwesenheit/logic.js:158",
+   "rollen": [
+    "verwaltung",
+    "lohn"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.krank_im_urlaub",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/abwesenheit/logic.js#konstante#AU_ESKALATION_EMPFAENGER = [\"verwaltung\", \"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/abwesenheit/logic.js:264",
+   "rollen": [
+    "verwaltung",
+    "lohn"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.au_eskalation",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/antraege/logic.js:321",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: antraege.bearbeiten_alle",
+   "notiz": "kannBearbeiten : master alles"
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#vergleich#drole === \"teamleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/antraege/logic.js:323",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: antraege.bearbeiten_alle",
+   "notiz": "kannBearbeiten : teamleiter, chefin (außer Vorschuss)"
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#vergleich#drole === \"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/antraege/logic.js:323",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: antraege.bearbeiten_alle",
+   "notiz": "kannBearbeiten : teamleiter, chefin (außer Vorschuss)"
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#konstante#SICHTBAR_ALLE = [\"verwaltung\", \"einsatzleiter\", \"lohn\", \"chefin\", \"teamleiter\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/antraege/logic.js:329",
+   "rollen": [
+    "verwaltung",
+    "einsatzleiter",
+    "lohn",
+    "chefin",
+    "teamleiter",
+    "master"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/audit/nachfassen.js#vergleich#r !== \"qm\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/audit/nachfassen.js:64",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.nachfassen",
+   "notiz": "QM aus der Empfängerliste genommen"
+  },
+  {
+   "sig": "src/modules/chat/logic.js#konstante#CHAT_ALLES_LESER = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/chat/logic.js:560",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/dateien/components/BaustellenPostfach.jsx#konstante#DARF_LN = [\"master\", \"chefin\", \"teamleiter\", \"lnb\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:85",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/dateien/components/BaustellenPostfach.jsx#konstante#DARF_RECH = [\"master\", \"chefin\", \"teamleiter\", \"lnb\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:86",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/dateien/components/BaustellenPostfach.jsx#konstante#DARF_TANK = [\"master\", \"chefin\", \"teamleiter\", \"kraftstoff\", \"lnb\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:87",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "kraftstoff",
+    "lnb"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/dateien/components/BaustellenPostfach.jsx#konstante#DARF_FOTO = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:93",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/datencenter/logic.js#konstante#ALLES_ROLLEN = [\"master\", \"chefin\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/datencenter/logic.js:110",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/dokumentation/logic.js#konstante#ALLE_ABTEILUNGEN_PROFILE = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/dokumentation/logic.js:282",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/fahrgemeinschaft/glocken.js#vergleich#drole !== \"einsatzleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/fahrgemeinschaft/glocken.js:39",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Glocken-Kennung (Rolle als Suffix)"
+  },
+  {
+   "sig": "src/modules/fahrgemeinschaft/repository.js#konstante#FG_PROBLEM_EMPFAENGER = [\"fahrgemeinschaft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/fahrgemeinschaft/repository.js:1525",
+   "rollen": [
+    "fahrgemeinschaft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.fg_problem",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/fahrgemeinschaft/repository.js#konstante#FG_BESTAETIGUNG_EMPFAENGER = [\"fahrgemeinschaft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/fahrgemeinschaft/repository.js:1530",
+   "rollen": [
+    "fahrgemeinschaft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.fg_bestaetigung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/fahrgemeinschaft/repository.js#konstante#FG_VORSCHLAG_EMPFAENGER = [\"fahrgemeinschaft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/fahrgemeinschaft/repository.js:1531",
+   "rollen": [
+    "fahrgemeinschaft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.fg_vorschlag",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/fahrgemeinschaft/repository.js#konstante#FG_ABLEHNUNG_EMPFAENGER = [\"fahrgemeinschaft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/fahrgemeinschaft/repository.js:1537",
+   "rollen": [
+    "fahrgemeinschaft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.fg_ablehnung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/fahrgemeinschaft/repository.js#konstante#FG_STORNO_EMPFAENGER = [\"fahrgemeinschaft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/fahrgemeinschaft/repository.js:1538",
+   "rollen": [
+    "fahrgemeinschaft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.fg_storno",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/koordination/components/Entscheidungsfeld.jsx#einzelkonstante#QM_PROFIL = \"qm\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/koordination/components/Entscheidungsfeld.jsx:94",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Filter « Qualität » = Befunde mit Besitzer qm (Datenwert)"
+  },
+  {
+   "sig": "src/modules/koordination/components/Entscheidungsfeld.jsx#konstante#QUALITAET_SIEHT = [\"chefin\", \"teamleiter\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/koordination/components/Entscheidungsfeld.jsx:95",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: sonder.qualitaet_filter (oder bestehend: sonder.koordination_ueber)",
+   "notiz": "Filter « Qualität » im Entscheidungsfeld nur für chefin, teamleiter, master"
+  },
+  {
+   "sig": "src/modules/koordination/components/GfCockpit.jsx#vergleich#akteur === \"qm\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/koordination/components/GfCockpit.jsx:1227",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Start-Filter der Ansicht"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#vergleich#r !== \"qm\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/koordination/logic.js:1547",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: schreiben.berichte_lesen",
+   "notiz": "Bericht-Glocke ohne QM"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#vergleich#r === \"teamleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/koordination/logic.js:2038",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.koordination_ueber",
+   "notiz": "teamleiter zusätzlich zum Recht fest"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#einzelkonstante#ZIEL_POSEUR_STANDARD = \"teamleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/koordination/logic.js:511",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.ziel_poseur",
+   "notiz": "Standard-Besitzer eines Ziels"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#konstante#KOORD_ROLLEN = [ \"einsatzleiter\", \"statistiker\", \"lohn\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"material\", \"lnb\", \"teamleiter\", \"chefin\", \"master\", \"unterkunft\", \"fahrgemeinschaft\", \"projektmanager\", \"qm\", ]#1",
+   "art": "konstante",
+   "ort": "src/modules/koordination/logic.js:40",
+   "rollen": [
+    "einsatzleiter",
+    "statistiker",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "teamleiter",
+    "chefin",
+    "master",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "projektmanager",
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste der Abteilungen (Besitzer/Abteilung wählbar), kein Zugang"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#konstante#BERICHT_LESER = [\"chefin\", \"master\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/koordination/logic.js:811",
+   "rollen": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: schreiben.berichte_lesen",
+   "notiz": "Rückfall von berichtLeser(), wenn die Matrix leer ist"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#konstante#KOORD_UEBER = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/koordination/logic.js:1958",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.koordination_ueber",
+   "notiz": "Entscheidungsfeld.jsx:760 prüft die Liste direkt"
+  },
+  {
+   "sig": "src/modules/kraftstoff/repository.js#vergleich#rolle === \"kraftstoff\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/kraftstoff/repository.js:1463",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: kraftstoff.bearbeiten",
+   "notiz": "istTankManager"
+  },
+  {
+   "sig": "src/modules/kraftstoff/repository.js#vergleich#rolle === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/kraftstoff/repository.js:1463",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: kraftstoff.bearbeiten",
+   "notiz": "istTankManager"
+  },
+  {
+   "sig": "src/modules/kraftstoff/repository.js#konstante#KRAFTSTOFF_FREIGABE_UEBERWACHUNG = [\"chefin\", \"teamleiter\", \"statistiker\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/kraftstoff/repository.js:385",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "statistiker"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.kraftstoff_freigabe",
+   "notiz": "Beobachter der Freigabe (gleich SQL anfrage_annehmen)"
+  },
+  {
+   "sig": "src/modules/kraftstoff/verbrauchSchaetzung.js#einzelkonstante#KS_SCHAETZ_HISTORISCH = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/kraftstoff/verbrauchSchaetzung.js:457",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "historische Glocken-Kennung (Kompatibilität)"
+  },
+  {
+   "sig": "src/modules/kraftstoff/verbrauchSchaetzung.js#konstante#KS_SCHAETZ_EMPFAENGER = [\"kraftstoff\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/kraftstoff/verbrauchSchaetzung.js:387",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.ks_schaetz",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/ln/managementRepository.js#konstante#LN_STANDARD_REPLI = [\"master\", \"chefin\", \"lnb\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/ln/managementRepository.js:184",
+   "rollen": [
+    "master",
+    "chefin",
+    "lnb"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.ln_standard",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/ln/managementRepository.js#konstante#LN_ABLEHNUNG_EMPFAENGER = [\"einsatzleiter\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/ln/managementRepository.js:273",
+   "rollen": [
+    "einsatzleiter",
+    "projektmanager"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.ln_ablehnung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/ln/rechnungRepository.js#konstante#RECHNUNG_GLOCKE_EMPFAENGER = [\"chefin\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/ln/rechnungRepository.js:51",
+   "rollen": [
+    "chefin",
+    "projektmanager"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.rechnung_glocke",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/lohn/bueroPersonal.js#konstante#BUERO_PERSONAL_ROLLEN = [\"master\", \"chefin\", \"lohn\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/lohn/bueroPersonal.js:131",
+   "rollen": [
+    "master",
+    "chefin",
+    "lohn",
+    "verwaltung"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: sonder.buero_personal_sehen",
+   "notiz": "siehtBueroPersonal : Büro-Personal im Lohn-Modul"
+  },
+  {
+   "sig": "src/modules/lohn/bueroPersonal.js#konstante#BUERO_WIEDERHERSTELLEN_ROLLEN = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/lohn/bueroPersonal.js:344",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: sonder.buero_wiederherstellen",
+   "notiz": "darfBueroWiederherstellen / darfGeloeschteSehen"
+  },
+  {
+   "sig": "src/modules/lohn/components/BueroTab.jsx#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/lohn/components/BueroTab.jsx:303",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Anzeigename des Akteurs"
+  },
+  {
+   "sig": "src/modules/lohn/components/BueroTab.jsx#vergleich#drole === \"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/lohn/components/BueroTab.jsx:303",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Anzeigename des Akteurs"
+  },
+  {
+   "sig": "src/modules/lohn/components/KlaerungTab.jsx#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/lohn/components/KlaerungTab.jsx:129",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Anzeigename des Akteurs"
+  },
+  {
+   "sig": "src/modules/lohn/rechte.js#konstante#LOHN_STANDARD = [\"master\", \"chefin\", \"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/lohn/rechte.js:26",
+   "rollen": [
+    "master",
+    "chefin",
+    "lohn"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: schreiben.lohn (lohnSchreibRollen)",
+   "notiz": "Rückfall, wenn weder SCHREIB_BEREICHE noch Matrix den Lohn-Bereich kennen"
+  },
+  {
+   "sig": "src/modules/lohn/rechte.js#konstante#NUR_SUIVI_ROLLEN = [\"einsatzleiter\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/lohn/rechte.js:91",
+   "rollen": [
+    "einsatzleiter",
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: lohn.select ∧ ¬bestehend: lohn.write",
+   "notiz": "« nur verfolgen » im Lohn (einsatzleiter, qm) : lesen ohne schreiben"
+  },
+  {
+   "sig": "src/modules/notation/logic.js#konstante#NOTATION_KORREKTUR_ROLLEN = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/notation/logic.js:545",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/notifications/ereignisse.js#konstante#DISPO_BOXEN_BEI_STORNO = [\"teamleiter\", \"material\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/notifications/ereignisse.js:639",
+   "rollen": [
+    "teamleiter",
+    "material"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.dispo_boxen_bei_storno",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/notifications/ereignisse.js#konstante#KOORD_LEITUNG = [\"master\", \"chefin\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/notifications/ereignisse.js:1310",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.koordination_leitung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/notifications/ereignisse.js#konstante#AUFGABE_ESKALATION_UEBER = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/notifications/ereignisse.js:1569",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.aufgabe_eskalation_ueber",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/notifications/logic.js#einzelkonstante#SIEHT_ALLE_DISPO = \"master\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/notifications/logic.js:70",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.alle_postfaecher",
+   "notiz": "Administrator sieht jede Dispo-Glocke (gleich SQL glocke_empfaenger)"
+  },
+  {
+   "sig": "src/modules/papierkorb/logic.js#vergleich#drole === \"verwaltung\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/papierkorb/logic.js:31",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: papierkorb.lesen",
+   "notiz": "verwaltung + schreiben.dateien (gleich SQL papierkorb_darf_lesen)"
+  },
+  {
+   "sig": "src/modules/papierkorb/logic.js#konstante#VOLL = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/papierkorb/logic.js:28",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/projekte/qmFreigabe.js#konstante#QM_FREIGABE_MELDEN_AN = [\"chefin\", \"teamleiter\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/projekte/qmFreigabe.js:64",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "qm"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.qm_freigabe",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/projekte/repository.js#vergleich#drole === \"projektmanager\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/projekte/repository.js:690",
+   "rollen": [
+    "projektmanager"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Ziel-Ansicht der Glocke"
+  },
+  {
+   "sig": "src/modules/projekte/repository.js#konstante#NACHTRAG_EINGEREICHT_EMPFAENGER = [\"chefin\", \"statistiker\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/projekte/repository.js:278",
+   "rollen": [
+    "chefin",
+    "statistiker"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.nachtrag_eingereicht",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/projekte/repository.js#konstante#NACHTRAG_ABRECHENBAR_EMPFAENGER = [\"lnb\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/projekte/repository.js:279",
+   "rollen": [
+    "lnb",
+    "projektmanager"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.nachtrag_abrechenbar",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/rechte/ModuleJeProfil.jsx#vergleich#rolle === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/rechte/ModuleJeProfil.jsx:50",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Administrator nicht abwählbar"
+  },
+  {
+   "sig": "src/modules/rechte/RechteMatrix.jsx#vergleich#rolle === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/rechte/RechteMatrix.jsx:65",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Administrator gesperrt in der Matrix"
+  },
+  {
+   "sig": "src/modules/smart/bilanzRepository.js#konstante#BILANZ_PROFILE = [\"master\", \"chefin\", \"teamleiter\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/smart/bilanzRepository.js:30",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "qm"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/statistik/components/Wirtschaft.jsx#konstante#BESITZER = [\"verwaltung\", \"lohn\", \"kraftstoff\", \"material\", \"fuhrpark\", \"einsatzleiter\", \"teamleiter\", \"lnb\", \"statistiker\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/statistik/components/Wirtschaft.jsx:55",
+   "rollen": [
+    "verwaltung",
+    "lohn",
+    "kraftstoff",
+    "material",
+    "fuhrpark",
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "statistiker"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste möglicher Befund-Besitzer"
+  },
+  {
+   "sig": "src/modules/statistik/entscheidungen.js#konstante#STATISTIK_ALARM_EMPFAENGER = [\"statistiker\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/statistik/entscheidungen.js:26",
+   "rollen": [
+    "statistiker",
+    "chefin"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.statistik_alarm",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/statistik/logic.js#vergleich#rolle === \"fuhrpark\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/statistik/logic.js:1914",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Anzeige-Label"
+  },
+  {
+   "sig": "src/modules/statistik/logic.js#vergleich#rolle === \"statistiker\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/statistik/logic.js:1918",
+   "rollen": [
+    "statistiker"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Anzeige-Label"
+  },
+  {
+   "sig": "src/modules/tutorial/TutorialHost.jsx#konstante#ALLES_SEHEN = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/tutorial/TutorialHost.jsx:43",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.vollzugriff",
+   "notiz": "Tutorial : alle Kapitel für master, chefin"
+  },
+  {
+   "sig": "src/modules/unterkunft/elPrime.js#konstante#UK_ABWAHL_LESER = [\"unterkunft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/elPrime.js:50",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.uk_abwahl",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/glocken.js#konstante#UK_BEDARF_LESER = [\"unterkunft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/glocken.js:38",
+   "rollen": [
+    "unterkunft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.uk_bedarf",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/glocken.js#konstante#UK_LEERSTAND_LESER = [\"unterkunft\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/glocken.js:39",
+   "rollen": [
+    "unterkunft",
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.uk_leerstand",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/planFreigabe.js#konstante#UK_SUCHE_LESER = [\"unterkunft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/planFreigabe.js:42",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_NACHFASS_EMPFAENGER = [\"unterkunft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:1104",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_nachfass",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER = [\"unterkunft\", \"verwaltung\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:1878",
+   "rollen": [
+    "unterkunft",
+    "verwaltung",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_entscheidung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_PROBLEM_EMPFAENGER = [\"unterkunft\", \"verwaltung\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:2320",
+   "rollen": [
+    "unterkunft",
+    "verwaltung",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_problem",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_KAPAZITAET_EMPFAENGER = [\"unterkunft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:2325",
+   "rollen": [
+    "unterkunft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_kapazitaet",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_ZAHLUNG_EMPFAENGER = [\"unterkunft\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:2326",
+   "rollen": [
+    "unterkunft",
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_zahlung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_ZUORDNUNG_EMPFAENGER = [\"unterkunft\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:2334",
+   "rollen": [
+    "unterkunft",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_zuordnung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_VERTRAG_EMPFAENGER = [\"unterkunft\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:2335",
+   "rollen": [
+    "unterkunft",
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_vertrag",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/unterkunft/repository.js#konstante#UNTERKUNFT_BELEGUNG_EMPFAENGER = [\"unterkunft\", \"verwaltung\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/unterkunft/repository.js:2357",
+   "rollen": [
+    "unterkunft",
+    "verwaltung",
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.unterkunft_belegung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/verlauf/repository.js#vergleich#r !== \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/verlauf/repository.js:90",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: sonder.alle_postfaecher",
+   "notiz": "Verlauf-Glocke : master immer"
+  },
+  {
+   "sig": "src/modules/verwaltung/medizinSicht.js#konstante#GESUNDHEIT_REPLI = [\"master\", \"chefin\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/verwaltung/medizinSicht.js:33",
+   "rollen": [
+    "master",
+    "chefin",
+    "verwaltung"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/verwaltung/medizinmaske.js#konstante#MEDIZIN_MASKE_FUER = [\"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/verwaltung/medizinmaske.js:124",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: personal.gesundheit_lesen (Maske = ohne dieses Recht)",
+   "notiz": "QM sieht Gesundheitsdaten maskiert"
+  },
+  {
+   "sig": "src/modules/verwaltung/repository.js#konstante#EINSATZ_FREIGABE_ROLLEN = [\"einsatzleiter\", \"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/verwaltung/repository.js:252",
+   "rollen": [
+    "einsatzleiter",
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: schreiben.einsatz_freigabe",
+   "notiz": "direkte Prüfung in verwaltung/repository.js:267"
+  },
+  {
+   "sig": "src/modules/verwaltung/repository.js#konstante#VERWALTUNG_RUECKWEG_ROLLEN = [\"master\", \"chefin\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/verwaltung/repository.js:277",
+   "rollen": [
+    "master",
+    "chefin",
+    "verwaltung"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.verwaltung_rueckweg",
+   "notiz": "VerwaltungBereich.jsx:3045 prüft die Liste direkt, das Repository über rechtOderStandard"
+  },
+  {
+   "sig": "src/modules/zeitbefund/abrechnung.js#konstante#ABRECHNUNG_ROLLEN = [\"lohn\", \"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zeitbefund/abrechnung.js:95",
+   "rollen": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/zeitbefund/abrechnung.js#konstante#NACHTRAG_ROLLEN = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zeitbefund/abrechnung.js:136",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/modules/zeitbefund/logic.js#konstante#GESEHEN_ROLLEN = [\"chefin\", \"teamleiter\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zeitbefund/logic.js:234",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "master"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
+  },
+  {
+   "sig": "src/legacy/App.jsx#verwendung#NUR_SUIVI_ROLLEN.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/legacy/App.jsx:18983",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: lohn.select ∧ ¬bestehend: lohn.write",
+   "notiz": "« nur verfolgen » im Lohn (einsatzleiter, qm) : lesen ohne schreiben"
+  },
+  {
+   "sig": "src/modules/koordination/components/Entscheidungsfeld.jsx#verwendung#QUALITAET_SIEHT.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/components/Entscheidungsfeld.jsx:528",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "neu: sonder.qualitaet_filter (oder bestehend: sonder.koordination_ueber)",
+   "notiz": "Filter « Qualität » im Entscheidungsfeld nur für chefin, teamleiter, master"
+  },
+  {
+   "sig": "src/modules/koordination/components/Entscheidungsfeld.jsx#verwendung#KOORD_UEBER.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/components/Entscheidungsfeld.jsx:760",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.koordination_ueber",
+   "notiz": "Entscheidungsfeld.jsx:760 prüft die Liste direkt"
+  },
+  {
+   "sig": "src/modules/koordination/components/TeamleiterBereich.jsx#verwendung#KOORD_ROLLEN.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/components/TeamleiterBereich.jsx:1541",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste der Abteilungen (Besitzer/Abteilung wählbar), kein Zugang"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#KOORD_ROLLEN.includes(x.besitzerRolle)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:153",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste der Abteilungen (Besitzer/Abteilung wählbar), kein Zugang"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#KOORD_ROLLEN.includes(x.abteilung)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:733",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste der Abteilungen (Besitzer/Abteilung wählbar), kein Zugang"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#KOORD_ROLLEN.includes(x.abteilung)#2",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:1374",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste der Abteilungen (Besitzer/Abteilung wählbar), kein Zugang"
+  },
+  {
+   "sig": "src/modules/lohn/bueroPersonal.js#verwendung#BUERO_PERSONAL_ROLLEN.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/lohn/bueroPersonal.js:132",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "neu: sonder.buero_personal_sehen",
+   "notiz": "siehtBueroPersonal : Büro-Personal im Lohn-Modul"
+  },
+  {
+   "sig": "src/modules/lohn/bueroPersonal.js#verwendung#BUERO_WIEDERHERSTELLEN_ROLLEN.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/lohn/bueroPersonal.js:355",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "neu: sonder.buero_wiederherstellen",
+   "notiz": "darfBueroWiederherstellen / darfGeloeschteSehen"
+  },
+  {
+   "sig": "src/modules/lohn/bueroPersonal.js#verwendung#BUERO_WIEDERHERSTELLEN_ROLLEN.includes(String(drole || \"\")#2",
+   "art": "verwendung",
+   "ort": "src/modules/lohn/bueroPersonal.js:442",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "neu: sonder.buero_wiederherstellen",
+   "notiz": "darfBueroWiederherstellen / darfGeloeschteSehen"
+  },
+  {
+   "sig": "src/modules/lohn/components/LohnBereich.jsx#verwendung#NUR_SUIVI_ROLLEN.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/lohn/components/LohnBereich.jsx:2610",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: lohn.select ∧ ¬bestehend: lohn.write",
+   "notiz": "« nur verfolgen » im Lohn (einsatzleiter, qm) : lesen ohne schreiben"
+  },
+  {
+   "sig": "src/modules/notifications/ereignisse.js#verwendung#KOORD_LEITUNG.includes(clean(rolle)#1",
+   "art": "verwendung",
+   "ort": "src/modules/notifications/ereignisse.js:1313",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.koordination_leitung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/notifications/ereignisse.js#verwendung#KOORD_LEITUNG.includes(clean(rolle)#2",
+   "art": "verwendung",
+   "ort": "src/modules/notifications/ereignisse.js:1315",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.koordination_leitung",
+   "notiz": ""
+  },
+  {
+   "sig": "src/modules/tutorial/TutorialHost.jsx#verwendung#ALLES_SEHEN.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tutorial/TutorialHost.jsx:62",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.vollzugriff",
+   "notiz": "Tutorial : alle Kapitel für master, chefin"
+  },
+  {
+   "sig": "src/modules/verwaltung/components/VerwaltungBereich.jsx#verwendung#VERWALTUNG_RUECKWEG_ROLLEN.includes(rolle)#1",
+   "art": "verwendung",
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.verwaltung_rueckweg",
+   "notiz": "VerwaltungBereich.jsx:3045 prüft die Liste direkt, das Repository über rechtOderStandard"
+  },
+  {
+   "sig": "src/modules/verwaltung/medizinmaske.js#verwendung#MEDIZIN_MASKE_FUER.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/verwaltung/medizinmaske.js:128",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: personal.gesundheit_lesen (Maske = ohne dieses Recht)",
+   "notiz": "QM sieht Gesundheitsdaten maskiert"
+  },
+  {
+   "sig": "src/modules/verwaltung/repository.js#verwendung#EINSATZ_FREIGABE_ROLLEN.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/modules/verwaltung/repository.js:267",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: schreiben.einsatz_freigabe",
+   "notiz": "direkte Prüfung in verwaltung/repository.js:267"
+  },
+  {
+   "sig": "sql:funktion:anfrage_annehmen#now() + make_interval(days => coalesce(v_tage, 14)::int), 1, 'kraftstoff');#1",
+   "art": "sql",
+   "ort": "sql:funktion:anfrage_annehmen(p_anfrage_id uuid, p_betrag_freigegeben numeric, p_notiz text, p_request_id text):91",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.anfrage_annehmen",
+   "notiz": "eskalation_rolle / Rolle fest"
+  },
+  {
+   "sig": "sql:funktion:anfrage_annehmen#'geschaeftsfuehrung', 'kraftstoff_freigabe', 'info',#1",
+   "art": "sql",
+   "ort": "sql:funktion:anfrage_annehmen(p_anfrage_id uuid, p_betrag_freigegeben numeric, p_notiz text, p_request_id text):105",
+   "rollen": [
+    "geschaeftsfuehrung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.kraftstoff_freigabe",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:anfrage_annehmen#'teamleiter', 'kraftstoff_freigabe', 'info',#1",
+   "art": "sql",
+   "ort": "sql:funktion:anfrage_annehmen(p_anfrage_id uuid, p_betrag_freigegeben numeric, p_notiz text, p_request_id text):111",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.kraftstoff_freigabe",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:anfrage_annehmen#'statistiker', 'kraftstoff_freigabe', 'info',#1",
+   "art": "sql",
+   "ort": "sql:funktion:anfrage_annehmen(p_anfrage_id uuid, p_betrag_freigegeben numeric, p_notiz text, p_request_id text):117",
+   "rollen": [
+    "statistiker"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.kraftstoff_freigabe",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:ansicht_rechte_menue_weg#if old.permission not like 'ansicht.%' or old.rolle = 'administrator' then return null; end if;#1",
+   "art": "sql",
+   "ort": "sql:funktion:ansicht_rechte_menue_weg():3",
+   "rollen": [
+    "administrator"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Administrator behält jede Ansicht"
+  },
+  {
+   "sig": "sql:funktion:bestaetigung_erinnerung_setzen#coalesce(p_naechste, now() + interval '24 hours'), 1, 'teamleiter');#1",
+   "art": "sql",
+   "ort": "sql:funktion:bestaetigung_erinnerung_setzen(p_zuweisung uuid, p_mitarbeiter uuid, p_naechste timestamp with time zone):20",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.bestaetigung_erinnerung_setzen",
+   "notiz": "eskalation_rolle / Rolle fest"
+  },
+  {
+   "sig": "sql:funktion:dokumente_ablauf_pruefen#case when w >= 30 then 1 else 2 end, 'teamleiter');#1",
+   "art": "sql",
+   "ort": "sql:funktion:dokumente_ablauf_pruefen():35",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.dokumente_ablauf_pruefen",
+   "notiz": "eskalation_rolle / Rolle fest"
+  },
+  {
+   "sig": "sql:funktion:dokumente_ablauf_pruefen#perform public.benachrichtige_rolle('verwaltung', 'dokument_ablauf', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:dokumente_ablauf_pruefen():36",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.dokument_ablauf",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:dokumente_ablauf_pruefen#perform public.benachrichtige_rolle('einsatzleiter', 'dokument_ablauf', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:dokumente_ablauf_pruefen():39",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.dokument_ablauf",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:drole_aus_rolle#when 'administrator' then 'master'#1",
+   "art": "sql",
+   "ort": "sql:funktion:drole_aus_rolle(p_rolle rolle):3",
+   "rollen": [
+    "administrator",
+    "master"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:drole_aus_rolle#when 'geschaeftsfuehrung' then 'chefin'#1",
+   "art": "sql",
+   "ort": "sql:funktion:drole_aus_rolle(p_rolle rolle):4",
+   "rollen": [
+    "geschaeftsfuehrung",
+    "chefin"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:drole_aus_rolle#when 'materialwirtschaft' then 'material'#1",
+   "art": "sql",
+   "ort": "sql:funktion:drole_aus_rolle(p_rolle rolle):5",
+   "rollen": [
+    "materialwirtschaft",
+    "material"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:erinnerungen_verarbeiten#'einsatzplaner', 'erinnerung_offen', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:erinnerungen_verarbeiten():36",
+   "rollen": [
+    "einsatzplaner"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.erinnerung_offen",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:glocke_empfaenger#(coalesce(p.role, '') <> 'mitarbeiter' and (p.drole = substr(p_an, 7) or p.drole = 'master'))#1",
+   "art": "sql",
+   "ort": "sql:funktion:glocke_empfaenger(p_an text):14",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.alle_postfaecher",
+   "notiz": "master sieht jede Dispo-Glocke"
+  },
+  {
+   "sig": "sql:funktion:glocke_empfaenger#or substr(p_an, 7) = any (coalesce(p.droles, '{}')) or 'master' = any (coalesce(p.droles, '{}'))#1",
+   "art": "sql",
+   "ort": "sql:funktion:glocke_empfaenger(p_an text):15",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: sonder.alle_postfaecher",
+   "notiz": "master sieht jede Dispo-Glocke"
+  },
+  {
+   "sig": "sql:funktion:glocke_uebernehmen#else 'dispo:' || coalesce(nullif(p.drole, ''), 'master') end as ns#1",
+   "art": "sql",
+   "ort": "sql:funktion:glocke_uebernehmen(p_anwenden boolean, p_rest_zurueckziehen boolean):29",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "Standard-Namensraum dispo:master für Konten ohne drole"
+  },
+  {
+   "sig": "sql:funktion:kraftstoff_anfrage_einreichen#'kraftstoff', 'kraftstoff_anfrage_eingereicht', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:kraftstoff_anfrage_einreichen(p_payload jsonb, p_request_id text):126",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.kraftstoff_anfrage_eingereicht",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:ln_einreichen#'ln_manager', 'ln_eingereicht', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text):48",
+   "rollen": [
+    "ln_manager"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.ln_eingereicht",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:ln_eskalation_rolle#'teamleiter'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:ln_eskalation_rolle():4",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.ln_eskalation_rolle",
+   "notiz": "eskalation_rolle / Rolle fest"
+  },
+  {
+   "sig": "sql:funktion:mitarbeiter_planbar_setzen#perform public.benachrichtige_rolle('einsatzleiter', 'dokument_planbar', 'kritisch',#1",
+   "art": "sql",
+   "ort": "sql:funktion:mitarbeiter_planbar_setzen(p_ma uuid):47",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.dokument_planbar",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:mitarbeiter_planbar_setzen#perform public.benachrichtige_rolle('verwaltung', 'dokument_planbar', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:mitarbeiter_planbar_setzen(p_ma uuid):50",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.dokument_planbar",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:papierkorb_darf_lesen#and 'verwaltung' = any (coalesce(public.aktuelle_rollen(), '{}'::text[]))#1",
+   "art": "sql",
+   "ort": "sql:funktion:papierkorb_darf_lesen(p_domaene text):4",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: papierkorb.lesen",
+   "notiz": "verwaltung fest"
+  },
+  {
+   "sig": "sql:funktion:papierkorb_leeren#if not ('administrator' = any (coalesce(public.aktuelle_rollen(), '{}'::text[]))) then#1",
+   "art": "sql",
+   "ort": "sql:funktion:papierkorb_leeren(p_id uuid):3",
+   "rollen": [
+    "administrator"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: papierkorb.leeren",
+   "notiz": "administrator fest"
+  },
+  {
+   "sig": "sql:funktion:rechnung_vorschlag_generieren#'ln_manager', 'rechnung_zuordnung_vorschlag', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:rechnung_vorschlag_generieren(p_rechnung_id uuid, p_request_id text):51",
+   "rollen": [
+    "ln_manager"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.rechnung_zuordnung_vorschlag",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:rechte_katalog_nachziehen#if new.rolle <> 'administrator' then#1",
+   "art": "sql",
+   "ort": "sql:funktion:rechte_katalog_nachziehen():11",
+   "rollen": [
+    "administrator"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "neues Recht geht immer an den Administrator"
+  },
+  {
+   "sig": "sql:funktion:rechte_katalog_nachziehen#insert into public.role_permissions (rolle, permission) values ('administrator', new.permission)#1",
+   "art": "sql",
+   "ort": "sql:funktion:rechte_katalog_nachziehen():12",
+   "rollen": [
+    "administrator"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "neues Recht geht immer an den Administrator"
+  },
+  {
+   "sig": "sql:funktion:rechte_setzen#if v_rolle = 'administrator' then#1",
+   "art": "sql",
+   "ort": "sql:funktion:rechte_setzen(p_aenderungen jsonb):48",
+   "rollen": [
+    "administrator"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "Administrator nicht entziehbar"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'master' then 'administrator'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):4",
+   "rollen": [
+    "master",
+    "administrator"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'chefin' then 'geschaeftsfuehrung'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):5",
+   "rollen": [
+    "chefin",
+    "geschaeftsfuehrung"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'teamleiter' then 'teamleiter'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):6",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'einsatzleiter' then 'einsatzleiter'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):7",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'statistiker' then 'statistiker'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):8",
+   "rollen": [
+    "statistiker"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'kraftstoff' then 'kraftstoff'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):9",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'fuhrpark' then 'fuhrpark'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):10",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'verwaltung' then 'verwaltung'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):11",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'lohn' then 'lohn'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):12",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'material' then 'materialwirtschaft'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):13",
+   "rollen": [
+    "material",
+    "materialwirtschaft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'lnb' then 'ln_manager'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):14",
+   "rollen": [
+    "lnb",
+    "ln_manager"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'unterkunft' then 'unterkunft'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):18",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'fahrgemeinschaft' then 'fahrgemeinschaft'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):19",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'projektmanager' then 'projektmanager'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):20",
+   "rollen": [
+    "projektmanager"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:rolle_aus_drole#when p_drole = 'qm' then 'qualitaetsmanagement'::public.rolle#1",
+   "art": "sql",
+   "ort": "sql:funktion:rolle_aus_drole(p_role text, p_drole text):25",
+   "rollen": [
+    "qm",
+    "qualitaetsmanagement"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "drole ↔ rolle"
+  },
+  {
+   "sig": "sql:funktion:schreibrecht_effektiv#when 'master' = any (g) then g#1",
+   "art": "sql",
+   "ort": "sql:funktion:schreibrecht_effektiv(p_bereich text, p_override text[]):5",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "master schreibt immer"
+  },
+  {
+   "sig": "sql:funktion:schreibrecht_effektiv#else array['master'] || g end#1",
+   "art": "sql",
+   "ort": "sql:funktion:schreibrecht_effektiv(p_bereich text, p_override text[]):6",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "master schreibt immer"
+  },
+  {
+   "sig": "sql:funktion:tankbeleg_einreichen#'kraftstoff', 'tankbeleg_eingereicht', 'info',#1",
+   "art": "sql",
+   "ort": "sql:funktion:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text):84",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.tankbeleg_eingereicht",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:whatsapp_eingang_benachrichtigen#'einsatzleiter', 'whatsapp_eingang', 'wichtig',#1",
+   "art": "sql",
+   "ort": "sql:funktion:whatsapp_eingang_benachrichtigen():13",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.whatsapp_eingang",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:zuweisung_benachrichtigen#'einsatzleiter', 'zuweisung_status', v_prio,#1",
+   "art": "sql",
+   "ort": "sql:funktion:zuweisung_benachrichtigen():64",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.zuweisung_status",
+   "notiz": ""
+  },
+  {
+   "sig": "sql:funktion:zuweisung_benachrichtigen#'einsatzplaner', 'zuweisung_status', v_prio,#1",
+   "art": "sql",
+   "ort": "sql:funktion:zuweisung_benachrichtigen():72",
+   "rollen": [
+    "einsatzplaner"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.zuweisung_status",
+   "notiz": ""
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#FUNKTIONEN_WRITE_SERVER = [\"master\",\"chefin\",\"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:966",
+   "rollen": [
+    "master",
+    "chefin",
+    "verwaltung"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: funktionen.write",
+   "notiz": "Rückfall von rechtOderStandard(\"funktionen.write\") — im Train r356 hinzugekommen, nachgetragen 29.10 (PRÜFER-7 6494796021)"
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#konstante#ANTRAG_SICHT_FEST = [\"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/antraege/logic.js:364",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: sonder.antraege_alle_sehen",
+   "notiz": "antragGlockenEmpfaenger : die Glocke jeder Demande auch an verwaltung (n°96, R3 nicht entzogen) — nur Adressierung, die Sicht entscheidet SICHTBAR_ALLE"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#KOORD_UEBER.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:2204",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: sonder.koordination_ueber",
+   "notiz": "zielAnAlleEmpfaenger : ein Ziel « an alle » erreicht die Leitung nicht (Hotfix 3) — nur Adressierung"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#KOORD_ROLLEN.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:2217",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste der Abteilungen (Empfänger wählbar), kein Zugang"
+  },
+  {
+   "sig": "sql:funktion:audit_b_plan_woche_familie_fehlt#v_fam := v_fam || array['material'];#1",
+   "art": "sql",
+   "ort": "sql:funktion:audit_b_plan_woche_familie_fehlt(p_vor jsonb, p_nach jsonb):25",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "notiz": "AUD-BACK-G6-002 suite (20261104120000) : « material » est ici une FAMILLE de colonnes du plan (plan_spalten_rechte), pas un rôle ; le droit vient de plan_spalten_rechte / trg_00_spalten_check"
+  },
+  {
+   "sig": "src/lib/reparatur/r8Testkonten.js#konstante#GEMEINSAME_ROLLEN = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/reparatur/r8Testkonten.js:21",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+  },
+  {
+   "sig": "src/lib/reparatur/r8Testkonten.js#verwendung#GEMEINSAME_ROLLEN.includes(p.drole)#1",
+   "art": "verwendung",
+   "ort": "src/lib/reparatur/r8Testkonten.js:29",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+  },
+  {
+   "sig": "src/lib/reparatur/r8Testkonten.js#verwendung#GEMEINSAME_ROLLEN.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/lib/reparatur/r8Testkonten.js:29",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#konstante#NUR_VORSCHLAG_ROLLEN = [\"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/koordination/logic.js:2288",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 287 : refus au qm, non un droit accordé (serveur : migration 209800 gf03)",
+   "notiz": "Wortlaut 287 : refus au qm, non un droit accordé — GF-03 : der Qualitätsmanager ordnet nicht an, er schlägt vor (Wortlaut 287 ; 82/149 : GF und Teamleiter weisen zu) — Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar ; ZuweisenBox und todoSpeichern lesen denselben Prädikat"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#NUR_VORSCHLAG_ROLLEN.includes(String(rolle || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:2289",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 287 : refus au qm, non un droit accordé (serveur : migration 209800 gf03)",
+   "notiz": "Wortlaut 287 : refus au qm, non un droit accordé — darfAufgabeZuweisen : prüft NUR_VORSCHLAG_ROLLEN (siehe dort)"
+  },
+  {
+   "sig": "src/lib/baustelleCascade.js#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "bestehend: serveur 20261106150400 MJ-C (_dispo_dispomsgs_master_weg, la garde de state:dispomsgs)",
+   "notiz": "MJ-C (C.aud-droits, lot dispoteam 06.11.2026) : seule la voie du master (Wiederherstellung, Reset, Tür D9) réécrit state:dispomsgs ; la cascade de suppression d'un chantier n'y touche donc que pour le master, sinon le serveur refuserait toute l'écriture (42501). Miroir de la garde serveur, pas un droit à part : rechtOderStandard ne l'ouvrirait pas, la garde serveur juge par drole master. Pas de Wortlaut (décision d'audit MJ-C)."
+  },
+  {
+   "sig": "src/modules/chat/teamRechte.js#konstante#BAULEITUNG_DROLES = [\"chefin\", \"einsatzleiter\", \"master\", \"material\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "rollen": [
+    "chefin",
+    "einsatzleiter",
+    "master",
+    "material",
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: schreiben.chat (dispoChatRollen() aux droits standard) + la Teamleitung (ordre du 04.09) — miroir de public.team_bauleitung_rollen, banc t2b",
+   "notiz": "T2-b (07.11.2026) : la « Bauleitung » d'un fil de Baustelle = les profils qui écrivent au fil de chantier plus la Teamleitung (dispoChatRollen() aux droits standard). Sert à NOMMER qui reçoit / répond dans le fil (destinataires affichés), ne donne ni ne retire aucun droit : l'écriture du fil reste jugée par app_state_schreibbar. Miroir de la table serveur team_bauleitung_rollen."
+  },
+  {
+   "sig": "src/modules/dispoteam/logic.js#konstante#AUFGABE_GEBER = [\"chefin\", \"teamleiter\", \"master\"]#1",
+   "art": "konstante",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+  },
+  {
+   "sig": "src/modules/todo/teamAufgabe.js#konstante#TEAM_ABTEILUNGEN = [\"einsatzleiter\", \"lohn\", \"kraftstoff\", \"material\", \"fuhrpark\", \"verwaltung\", \"lnb\", \"unterkunft\"]#1",
+   "art": "konstante",
+   "rollen": [
+    "einsatzleiter",
+    "lohn",
+    "kraftstoff",
+    "material",
+    "fuhrpark",
+    "verwaltung",
+    "lnb",
+    "unterkunft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "Les Abteilungen proposées par « Zuweisen » dans le Team-Chat (v23, CHAT_ABTEILUNGEN) : des CIBLES d'une Aufgabe (à quelle Abteilung elle va), pas une autorisation. Qui peut zuweisen reste darfTeamAufgabeAnlegen (vue todosall, DISPO_ALLOW/role_permissions) et todoFehler (KOORD_ROLLEN)."
+  },
+  {
+   "sig": "src/modules/dispoteam/logic.js#verwendung#AUFGABE_GEBER.includes(String(drole == null ? \"\" : drole)#1",
+   "art": "verwendung",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+  },
+  {
+   "sig": "sql:funktion:_dispo_dispomsgs_master_weg#and (p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}')))#1",
+   "art": "sql",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "bestehend: 20261106150400 MJ-C — la garde serveur de state:dispomsgs",
+   "notiz": "MJ-C (C.aud-droits, 06.11.2026) : le Master-Weg — l'administrateur actif (drole ou droles master, pas de Testkonto) est le seul à réécrire state:dispomsgs pour la restauration, le reset et la porte D9. Rôle fixe de maintenance, non délégable par role_permissions. Pas de Wortlaut (décision d'audit MJ-C)."
+  }
+ ],
+ "nachtraege": [
+  {
+   "am": "2026-10-29",
+   "basis": "ext/train-r356 @ 77cb471a7",
+   "stellen": 1,
+   "grund": "PRÜFER-7 6494796021 Befund 1"
+  },
+  {
+   "am": "2026-10-31",
+   "basis": "ext/train-r363.4s @ deea68a79",
+   "stellen": 3,
+   "grund": "K3-TRAIN-2 6536781030, ENTSCHIEDEN Leitstand-3 6536798706 (Adressierung → Bestand, nichts gelockert)"
+  },
+  {
+   "am": "2026-11-04",
+   "basis": "audit/integration-20261104 (train 8)",
+   "stellen": 1,
+   "grund": "AUD-BACK-G6-002 : famille de colonnes « material » dans audit_b_plan_woche_familie_fehlt — pas une Berechtigung (kein_recht)"
+  },
+  {
+   "am": "2026-11-07",
+   "basis": "k3/deploy-t24d (train 24, coordinateur A.t24)",
+   "stellen": 3,
+   "grund": "R8 r8Testkonten.js : GEMEINSAME_ROLLEN (master, chefin) exclut les comptes communs de l’archivage des comptes test — kein_recht"
+  },
+  {
+   "am": "2026-11-07",
+   "basis": "k3/deploy-t26 5e5721e8a (train 26, A.t24 jliz)",
+   "stellen": 2,
+   "grund": "GF-03 logic.js : NUR_VORSCHLAG_ROLLEN = [qm] — darfAufgabeZuweisen ; Wortlaut 287 fixe la limite du QM (il propose, n’ordonne pas) : rôle fixe voulu par le Wortlaut, entrée exacte (b), tor"
+  },
+  {
+   "am": "2026-11-07",
+   "basis": "coord/hotfix-accueil @ 52b8e99e5 (prod, train 26 + team-3css)",
+   "stellen": 6,
+   "grund": "B → B.dispo (ef2u, C.aud-gf) : 6 Stellen der Team-Chat-Lose, je Einordnung mit Wortlaut-Motiv oder Audit-Entscheid ; keine Grenze geöffnet, nichts gelockert"
+  }
+ ]
+}

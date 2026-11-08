@@ -11,7 +11,7 @@
 //  · ausgeben_geplant : le plan prévoit du matériel non sorti → accepter = Ausgabe.
 //  Refuser mémorise le Vorschlag (ne réapparaît plus). Mobile-responsive.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -28,6 +28,8 @@ import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
 import { kundeFuerBaustelle, kastenFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+// r3638 · K1-BAU-MATUX — die Plan-Liste der Baustelle in jeder Karte (radarPlan.js).
+import { planListeJeBaustelle, planListeFuer, REGEL_WORT } from "../radarPlan.js";
 
 /** Une date ISO du radar se lit JJ.MM.AAAA ; tout le reste passe tel quel. */
 const datumLesbar = (w) => (typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w)) ? `${w.slice(8, 10)}.${w.slice(5, 7)}.${w.slice(0, 4)}` : w;
@@ -42,6 +44,9 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
   const vorschlaege = useMemo(
     () => materialVorschlaege(mat.inventar, mat.bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben: mat.rueckgaben }),
     [mat.inventar, mat.bewegungen, weeks, mat.vorschlagEntscheidungen, mat.rueckgaben]);
+
+  // r3638 · K1-BAU-MATUX — EINE Rechnung für alle Karten, aus den Daten des Schirms (kein Request je Karte).
+  const planListe = useMemo(() => planListeJeBaustelle(weeks, mat.inventar, mat.bewegungen), [weeks, mat.inventar, mat.bewegungen]);
 
   const [ablehnenId, setAblehnenId] = useState(null);
   const [motiv, setMotiv] = useState("");
@@ -113,7 +118,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
 
   if (!vorschlaege.length) {
     return kompakt ? null : (
-      <section className="sec"><div className="sec-h"><span className="sec-n">🤖</span>
+      <section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
         <span className="sec-t">{tt("VORSCHLÄGE DES RADARS")} (0)</span></div>
         <div className="sec-b"><div className="okrow">✓ <span>{tt("Keine offenen Vorschläge — alles im grünen Bereich.")}</span></div></div>
       </section>
@@ -122,7 +127,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🤖</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
         <span className="sec-t">{tt("VORSCHLÄGE DES RADARS")} ({vorschlaege.length})</span></div>
       <div className="sec-b">
         {!kompakt && <div className="hint">{tt("Das Material-Radar erkennt in Echtzeit, was zu tun ist, und schlägt es vor. Einsatzplaner & Material-Manager übernehmen oder lehnen ab — abgelehnte Vorschläge kommen nicht wieder.")}</div>}
@@ -131,7 +136,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
             const meta = TYP_META[v.typ] || { ic: "•", farbe: "grau", label: v.typ };
             const traegerMitMa = (v.traeger || []).map((t) => ({ ...t, ma: maByName(t.name) }));
             return (
-              <div key={v.key} className={"kf-item mat-vorschlag-card " + meta.farbe}>
+              <div key={v.key} className={"kf-item mat-vorschlag-card mv-ruhig " + meta.farbe}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{meta.ic} {v.titel}</b>
                   <span className="grow" />
@@ -158,6 +163,30 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
                 </dl>
                 {v.detail && <div className="mv-detail">{v.detail}</div>}
+                {/* r3638 · K1-BAU-MATUX (Inhaber 01.11.) — was der Plan für DIESE
+                    Baustelle vorsieht : Artikel, Menge, Einheit, Regel,
+                    ausgegeben / zurück. Nur vorhandene Daten (radarPlan.js). */}
+                {v.baustelle && (() => {
+                  const plan = planListeFuer(planListe, v.baustelle);
+                  return (
+                    <div className="mv-plan" data-anker="material-radar-planliste">
+                      <div className="mv-plan-t">{tt("Im Plan für diese Baustelle")} <span className="sm-chip">{plan.length}</span></div>
+                      {plan.length
+                        ? <ul className="mv-plan-liste">
+                          <li className="mv-plan-z mv-plan-kopf" aria-hidden="true">
+                            <span>{tt("Artikel")}</span><span>{tt("Menge")}</span><span>{tt("Regel")}</span><span>{tt("ausgegeben / zurück")}</span></li>
+                          {plan.map((r, i) => (
+                            <li key={`${r.artikelId || r.name}|${i}`} className={"mv-plan-z" + (r.artikelId && r.artikelId === v.artikelId ? " hier" : "")}>
+                              <span className="mv-plan-name">{r.name}{r.imBestand ? "" : ` · ${tt("nicht im Bestand")}`}</span>
+                              <span className="mv-plan-menge">{`${r.menge} ${r.einheit}`}</span>
+                              <span className="mv-plan-regel">{tt(REGEL_WORT[r.regel])}</span>
+                              <span className="mv-plan-aus" title={tt("ausgegeben / zurück")}>{`${r.ausgegeben} / ${r.zurueck}`}</span>
+                            </li>))}
+                        </ul>
+                        : <div className="mv-plan-leer">{tt("Kein Material im Plan für diese Baustelle.")}</div>}
+                    </div>
+                  );
+                })()}
                 {/* 01.10.2026 · S6 — « Le dernier chantier comparable a
                     nécessité un deuxième GSM-R » (§4) : la leçon revient quand
                     le matériel d'une Baustelle se PRÉPARE, c'est-à-dire sur la
@@ -167,7 +196,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   const kasten = kastenFuerBaustelle(weeks, v.baustelle);
                   return (
                     <div data-anker="erfahrung.wirt">
-                      <ErfahrungAbschnitt bereich="material" toast={toast}
+                      <ErfahrungAbschnitt bereich="material" kompakt toast={toast}
                         kontext={{ baustelle: clean(v.baustelle) || null, material: clean(v.artikelName) || null,
                           kunde: kundeFuerBaustelle(weeks, v.baustelle) }}
                         aktionen={kasten ? { materialbedarf_pruefen: () => phaseCOeffnen({

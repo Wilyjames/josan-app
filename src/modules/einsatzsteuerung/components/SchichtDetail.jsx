@@ -57,6 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
+import { anrufHref } from "../../../lib/kontakt.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
 // l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -68,6 +69,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
@@ -135,6 +137,10 @@ export default function SchichtDetail({
   // LIT au lieu de le redemander : le matériel planifié (lignes de commande
   // de `materialAusPlan`, `null` = non câblé), le Kunde et l'A-Nummer du jour.
   planMaterial = null, planKunde = "", planAnr = "", planOrt = "",
+  // 04.11.2026 · AUD-D04-G2-009 — l'Ansprechpartner saisi dans la ligne du
+  // plan (`day.ap`) : « Noch kein Kontakt hinterlegt » se lisait sous une
+  // Schicht qui en portait un. Il se montre ici, en lecture, avec sa source.
+  planAp = "",
   // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». La
   // porte du jour : l'A-Nummer saisie ici s'écrit dans `day.anr`.
   onAnrAendern, onKundeAendern, kundenNamen = [],
@@ -333,7 +339,14 @@ export default function SchichtDetail({
       {/* ---------------- KONTAKTE ---------------- */}
       <div className="sd-sek" data-anker="schicht-detail.kontakte">
         <h4 className="sd-sek-h">{tt("Kontakte")}{kontakte.length ? <span className="sd-zahl">{kontakte.length}</span> : null}</h4>
-        {kontakte.length === 0 && (
+        {String(planAp || "").trim() && (
+          <div className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.plan-ap">
+            <span className="wchip slate">{tt("Ansprechpartner")}</span>
+            <span className="sd-wert">{String(planAp).trim()}</span>
+            <span className="fns">{tt("Quelle")}: {tt("Wochenplan")}</span>
+          </div>
+        )}
+        {kontakte.length === 0 && !String(planAp || "").trim() && (
           <div className="empty sd-leer" data-anker="schicht-detail.kontakte.leer">
             {tt("Noch kein Kontakt hinterlegt — weder die Dispo-Mappe noch eine Hand hat hier einen eingetragen.")}
           </div>
@@ -342,7 +355,8 @@ export default function SchichtDetail({
           <div key={k.art + "-" + ri} className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.zeile">
             <span className="wchip slate">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
             <span className="sd-wert">{k.name || tt("noch einzutragen")}</span>
-            <span className="sd-wert sd-tel">{k.tel || ""}</span>
+            {/* 06.11.2026 · lot « anrufen » : le numéro du contact s'appelle d'un geste. */}
+            <span className="sd-wert sd-tel">{anrufHref(k.tel) ? <a href={anrufHref(k.tel)} data-anker="schicht-detail.kontakte.anrufen">📞 {k.tel}</a> : (k.tel || "")}</span>
             <span className="sd-wert">{k.ort || ""}</span>
             <span className="sd-wert">{k.zeit || ""}</span>
             <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[k.geltung] || k.geltung)}</span>
@@ -572,9 +586,12 @@ export default function SchichtDetail({
             <span className="sd-wert sd-eigentum-f">{tt(label)}</span>
             {lesen
               ? <span className="sd-wert">{zed[feld] || tt("noch einzutragen")}</span>
-              : <input className="inp" aria-label={tt(label)} value={zed[feld] || ""}
+              /* 27.10.2026 · R3.3 — geschrieben wird beim Verlassen/Enter, nicht je
+                 Taste: textFeldSetzen trimmt, und ein Leerzeichen am Ende verschwand
+                 sofort wieder (« Gleis 3 » wurde « Gleis3 »). */
+              : <GeduldigesFeld className="inp" aria-label={tt(label)} value={zed[feld] || ""}
                 placeholder={tt("noch einzutragen")}
-                onChange={(e) => aendern(() => textFeldSetzen(zed, feld, e.target.value))} />}
+                onCommit={(wert) => aendern(() => textFeldSetzen(zed, feld, wert))} />}
           </div>
         ))}
         {/* 29.09.2026 · Wortlaut 247 — « le betra doit tjrs ce prendre dans
@@ -587,9 +604,9 @@ export default function SchichtDetail({
           <span className="sd-wert sd-eigentum-f">{tt("Betra")}</span>
           {lesen
             ? <span className="sd-wert">{zed.betra || tt("noch einzutragen")}</span>
-            : <input className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
+            : <GeduldigesFeld className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
               placeholder={tt("noch einzutragen")}
-              onChange={(e) => aendern(() => textFeldSetzen(zed, "betra", e.target.value))} />}
+              onCommit={(wert) => aendern(() => textFeldSetzen(zed, "betra", wert))} />}
         </div>
       </div>
 

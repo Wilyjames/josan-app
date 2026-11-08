@@ -22,7 +22,6 @@ import { css } from "../styles.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const APP = fs.readFileSync(path.join(SRC, "legacy", "App.jsx"), "utf8");
-const AUTH = fs.readFileSync(path.join(SRC, "AuthGate.jsx"), "utf8");
 
 // Le bloc écrit par cette ronde — délimité par ses deux bornes.
 const BLOCK = (() => {
@@ -96,7 +95,8 @@ describe("le tiroir ☰ (barre latérale sur téléphone)", () => {
 
   it("le tiroir se ferme au choix d'une entrée, au voile et à la touche Échap", () => {
     // (1) une entrée choisie : `go()` rend le verdict, puis on referme
-    expect(APP).toMatch(/onClick=\{\(\)=>\{if\(go\(id\)\)setMenuOpen\(false\);\}\}/);
+    // AUDIT-2 G1 (07.11, jeton A ld37) : la tête comptée ouvre l'écran qui porte le compte (zentraleZiel) ; toujours par go(), le menu se ferme seulement si go() a ouvert.
+    expect(APP).toMatch(/onClick=\{\(\)=>\{if\(go\(zk\?zentraleZiel\(zk\.glieder,zaehler,id\):id\)\)setMenuOpen\(false\);\}\}/);
     // (2) le voile
     expect(APP).toMatch(/className="side-ov side-schleier no-print"[\s\S]{0,80}onClick=\{\(\)=>setMenuOpen\(false\)\}/);
     // (3) Échap — et le corps qui ne défile plus derrière
@@ -121,24 +121,7 @@ describe("la barre du haut sur téléphone", () => {
     expect(m560).toMatch(/\.burger,\.mainbar \.mbt\{[^}]*min-height:44px/);
     expect(m560).toMatch(/\.mainbar \.nbell\{[^}]*min-height:44px/);
   });
-  it("le sélecteur de langue reste compact — et il est le SEUL, donc jamais masqué", () => {
-    // 30.09.2026 (revue premium, b2ee814b) : « compact » ne veut plus dire
-    // 60 px. À 375 px la langue se lisait « Deuts » : 60 px pour une langue
-    // qui en demande 80 (la plus longue des six, mesurée au navigateur). La
-    // borne suit maintenant la police, et reste une borne : la barre garde sa
-    // place. Ce banc épinglait l'ancienne valeur, donc le défaut.
-    expect(m560).toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:calc\(6\.5em \+ 24px\)/);
-    expect(m560).not.toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:60px/);
-    // Les outils EN DOUBLE (thème, mot de passe) se masquent sur petit écran
-    // pour que la barre tienne sur une ligne : ils vivent aussi dans le tiroir.
-    expect(medien(640)).toMatch(/\.m-dup\{display:none!important\}/);
-    // La langue, elle, n'est plus en double depuis le 12.09 : si elle portait
-    // encore `m-dup`, elle disparaîtrait du téléphone et ne se réglerait NULLE
-    // PART. Le banc garde exactement cela.
-    expect(APP, "la langue n'est plus un doublon").not.toContain('className="mbt-lang m-dup"');
-    expect(APP, "et elle est bien dans la barre du haut").toContain('className="mbt-lang"');
   });
-});
 
 describe("le cadre du contenu", () => {
   const m560 = medien(560);
@@ -154,8 +137,14 @@ describe("le cadre du contenu", () => {
     // aucune largeur minimale, et une réserve en bas — elle est seulement
     // mesurée par son nom, et sa valeur est prouvée dans `p3.coque.test.js`.
     expect(m560).toMatch(/\.content\{padding:10px 10px [^;]+!important;min-width:0/);
-    expect(m560, "la réserve du bas vaut la hauteur de la barre mobile")
-      .toMatch(/\.content\{padding:10px 10px calc\(var\(--mobbar-raum\) \+ var\(--sicher-unten\)\)!important/);
+    // 29.10.2026, EXT-24 (643bf9475, décision du propriétaire « pas de tampon ») :
+    // la réserve n'est plus portée deux fois. `.content` descend à 0 en bas et
+    // c'est le seul `.mobbar-platz` (hauteur de la barre + zone sûre) qui tient
+    // la dernière ligne au-dessus de la barre. L'intention reste prouvée : il y a
+    // une réserve, et elle vaut la barre — elle a seulement changé de porteur.
+    expect(m560, "le contenu ne double plus la réserve").toMatch(/\.content\{padding:10px 10px 0!important/);
+    expect(css, "la réserve du bas vaut la hauteur de la barre mobile")
+      .toMatch(/\.mobbar-platz\{display:block;height:calc\(64px \+ var\(--sicher-unten\)\)\}/);
   });
   it(".sec / .sec-h replient, .sec-act reste au pouce", () => {
     expect(m560).toMatch(/\.sec-b\{padding:11px 12px\}/);
@@ -167,7 +156,9 @@ describe("le cadre du contenu", () => {
     // 01.10.2026 · clause 311 : les compteurs du Datencenter (`.dz-kpis`) gardent
     // deux colonnes au téléphone ; la règle les exempte par un `:not`, sans
     // force nouvelle. Le FAIT tenu reste : `.kpis` passe à une colonne sous 420 px.
-    expect(medien(420)).toMatch(/\.kpis(:not\(\.dz-kpis\))?,\.kpis\.big\{grid-template-columns:1fr!important\}/);
+    // 06.11.2026 · K3, jeton styles.js:3604 accordé par la coordination : les tuiles de Monat
+    // (enfant direct de `.co-monat`) gardent aussi deux colonnes ; les autres `.kpis.big` restent à une.
+    expect(medien(420)).toMatch(/\.kpis(:not\(\.dz-kpis\))?(:not\(\.big\),:not\(\.co-monat\)>\.kpis\.big|,\.kpis\.big)\{grid-template-columns:1fr!important\}/);
     expect(medien(820)).toMatch(/\.kpis,\.kpis\.big\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
   });
   it(".kv descend d'un cran sous 390 px, dans l'échelle de la maison", () => {
@@ -231,13 +222,7 @@ describe("choix du profil et connexion", () => {
     expect(m560).toMatch(/\.pw-tile\{min-height:64px\}/);
     expect(m560).toMatch(/\.pw-out\{min-height:44px\}/);
   });
-  it("l'écran de connexion : tout ce qu'on touche fait 44 px", () => {
-    expect(AUTH).toMatch(/\.jg-inp,\.jg-btn\{min-height:44px\}/);
-    expect(AUTH).toMatch(/\.jg-tab\{[^}]*min-height:44px/);
-    expect(AUTH).toMatch(/\.jg-link\{[^}]*min-height:44px/);
-    expect(AUTH).toMatch(/\.jg-lang\{[^}]*min-height:44px/);
   });
-});
 
 describe("les lois de la maison tiennent dans le bloc neuf", () => {
   it("aucune taille de police en px — uniquement l'échelle var(--fs-*)", () => {

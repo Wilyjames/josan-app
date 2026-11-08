@@ -1,13 +1,30 @@
 {
   "familie": "tor-lnManagementRepository-neuZuordnen",
   "schirm": "ln",
-  "braucht": ["vonBaustelle", "rec", "zielKey"],
-  "toren": ["lnManagementRepository.neuZuordnen"],
-  "schritte": [
-    { "klick": "button:has-text(\"Nach Tag\")", "nav": true },
-    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) button.linkbtn:has-text(\"Neu zuordnen\")", "nav": true },
-    { "waehle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel .inp", "wert": "$eingabe.zielKey" },
-    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel button.btn-mini:has-text(\"Verschieben\")" }
+  "braucht": [
+    "vonBaustelle",
+    "rec",
+    "zielKey"
   ],
-  "anmerkung": "LnManagementView.jsx:490-570 (onglet « Nach Tag », seg=offen) : .ln-card sans data-key/clé DOM (seul e.key en React key), scopée par le titre de Baustelle (b.ln-card-t) ET le nom du fichier reçu (.ln-card-z, d.fname, :547-556) — seule paire qui distingue une carte parmi toutes celles du jour, même technique que fahrgemeinschaftenRepository (R1). Bouton « Neu zuordnen » (:570, eingereicht seulement) → zuordnenStart (:400-403) ouvre .ln-panel avec un JosanWahl RÉEL (option value={z.key}, pas un remplacement, :676-680) → waehle wert $eingabe.zielKey directement. Bouton « Verschieben » (:685-687) → zuordnenSenden (:415-422) → mgmt.neuZuordnen. PAS de sélecteur de semaine posé : les 3 gestes #kontrolle ok tombent tous dans la même semaine 23.11-29.11.26 (vérifié par lecture directe du drehbuch), celle par défaut à l'ouverture de l'écran — aucun champ de eingabe ne porte une semaine lisible (seul vonKey la contient, en sous-chaîne non extractible par le DSL) ; une éventuelle variante d'une autre semaine resterait non jouable plutôt que de cliquer la mauvaise carte. Catalogue vérifié sans doublon."
+  "toren": [
+    "lnManagementRepository.neuZuordnen"
+  ],
+  "schritte": [
+    {
+      "klick": "button:has-text(\"Nach Tag\")",
+      "nav": true
+    },
+    {
+      "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) button.linkbtn:has-text(\"Neu zuordnen\")",
+      "nav": true
+    },
+    {
+      "waehle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel .inp",
+      "wert": "$eingabe.zielKey"
+    },
+    {
+      "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel button.btn-mini:has-text(\"Verschieben\")"
+    }
+  ],
+  "anmerkung": "LnManagementView.jsx:490-570 (onglet « Nach Tag », seg=offen) : .ln-card sans data-key/clé DOM (seul e.key en React key), scopée par le titre de Baustelle (b.ln-card-t) ET le nom du fichier reçu (.ln-card-z, d.fname, :547-556) — seule paire qui distingue une carte parmi toutes celles du jour, même technique que fahrgemeinschaftenRepository (R1). Bouton « Neu zuordnen » (:570, eingereicht seulement) → zuordnenStart (:400-403) ouvre .ln-panel avec un JosanWahl RÉEL (option value={z.key}, pas un remplacement, :676-680) → waehle wert $eingabe.zielKey directement. Bouton « Verschieben » (:685-687) → zuordnenSenden (:415-422) → mgmt.neuZuordnen. PAS de sélecteur de semaine posé : les 3 gestes #kontrolle ok tombent tous dans la même semaine 23.11-29.11.26 (vérifié par lecture directe du drehbuch), celle par défaut à l'ouverture de l'écran — aucun champ de eingabe ne porte une semaine lisible (seul vonKey la contient, en sous-chaîne non extractible par le DSL) ; une éventuelle variante d'une autre semaine resterait non jouable plutôt que de cliquer la mauvaise carte. Catalogue vérifié sans doublon.\n\n———— 16.10.2026 · LA DEMANDE D'APP DE CETTE RECETTE SE NORMALISE EN `data-id` (décision de la coordination sur la mesure de D2 et de K9, et le motif n'est pas de plaire à un compteur). TROIS RAISONS, dans cet ordre. ① **VINGT-CINQ NOMS POUR UN SEUL CONCEPT EST DÉJÀ LE DÉFAUT** : D2 a compté les lignes de `src/` qui portent une identité à côté d'une ancre — **vingt-cinq noms différents**. Une identité lisible sous vingt-cinq noms n'est lisible par personne SYSTÉMATIQUEMENT, et honorer ma demande sous un nom neuf en ajoutait un vingt-sixième. ② **ET LE COMPTEUR DE K16 NE LA VERRAIT PAS** : il compte exactement `data-anker=\"…\"` ET `data-id=` sur la MÊME ligne (`scripts/v10/lauf4/leser-anker-poser.mjs:269`) — une identité posée sous un autre nom est **posée et invisible**, elle ne compte ni pour ni contre, et personne ne sait qu'elle existe. ③ **UNE ANCRE ET SON SÉLECTEUR NAISSENT ENSEMBLE** : la demande et le pas qui s'en servira sont donc écrits dans le MÊME passage, ci-dessous. **CE QUI NE SE RENOMME PAS, et je le note pour ne pas déborder** : les noms que l'app PORTE DÉJÀ et que mes gabarits jouent — `data-anummer`, `data-fuhrpark-key`, `data-koordination-key`, `data-verwaltung-key`, `data-notation-key`, `data-baustelle`, `data-artikel`, `data-nk`… **mesuré ce soir : les 17 attributs que mes sélecteurs visent existent tous dans `src/`, ZÉRO orphelin.** La convergence se fait par les POSES NEUVES, jamais par un renommage : renommer casserait des gabarits qui tiennent.\n\n**LA DEMANDE, NORMALISÉE ET NOMMÉE POUR LA PREMIÈRE FOIS** : `data-id={rec.fileId}` sur la `.ln-card` (`src/modules/ln/components/LnManagementView.jsx:490-570`), qui n'a aujourd'hui aucune identité dans le DOM.\n\n**ET LA VALEUR EST DANS LE GESTE, MESURÉE** : `eingabe.rec.fileId = \"ln-vt2609-b07-2026-11-27\"` — un id réel, pas une valeur de remplacement. **Le pas qui s'en servira, écrit dans le même passage** : `.ln-card[data-id=\"${eingabe.rec.fileId}\"]` en tête des trois pas, à la place du double `:has()` sur deux textes affichés.\n\n**CE QUE MES TROIS PAS FONT EN ATTENDANT** : ils visent la carte par `${eingabe.vonBaustelle}` ET `${eingabe.rec.fname}` — **deux valeurs du GESTE**, pas des mots d'écran, et il en faut deux parce qu'une seule ne suffit pas (plusieurs cartes du même chantier). C'est long et c'est juste. **Le remplacement attend la pose** : `[data-id=…]` sur une carte muette ne désignerait rien et ferait tomber 6 gestes appariés."
 }

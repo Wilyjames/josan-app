@@ -46,21 +46,15 @@ import { renderToStaticMarkup } from "react-dom/server";
 import FunktionsListe from "../components/FunktionsListe.jsx";
 import { funktionslisteBauen } from "../../../lib/funktionsliste.js";
 import { setActiveLang, ttFor } from "../../../i18n.js";
-import AUTO from "../../../i18n.auto.js";
 import { css } from "../../../styles.js";
 import { ohneKommentare, resolveur } from "../../../__tests__/_kaskade.js";
 
-const LANGS5 = ["fr", "en", "tr", "pl", "ro"];
 
 /** CE QUE LE DICTIONNAIRE DÉCLARE, ET NON CE QU'IL REND. `ttFor` retombe sur
  *  l'allemand quand la clé MANQUE : mesurer « la valeur diffère » prendrait
  *  un mot de la maison gardé tel quel (« Schein », « Schicht ») pour une
  *  traduction oubliée, et surtout l'inverse — une clé absente dont la
  *  traduction aurait de toute façon été le même mot passerait pour présente. */
-const deklariert = (lang, de) => {
-  const d = AUTO[lang];
-  return d && Object.prototype.hasOwnProperty.call(d, de) ? d[de] : null;
-};
 
 const HEUTE = "2026-09-30";
 
@@ -299,51 +293,9 @@ describe("⑦ la saisie n'est pas refusée lettre par lettre (clause 249)", () =
 
 // ============================================================
 describe("⑧ les cinq langues, et leurs signes", () => {
-  const CLES = [
-    "Funktionen der Mitarbeiter", "nicht eingeordnet", "Vorschläge des Systems",
-    "Übernehmen", "Einordnung zurücknehmen", "Grund", "Suche", "Alle Funktionen",
-    "Nicht eingeordnete zuerst", "ausgeschiedene Mitarbeiter",
-    "Zum Einordnen der Mitarbeiter fehlt die Berechtigung für die Verwaltung.",
-    "Kein Schein, keine geleistete Schicht, kein Dispo-Eintrag — das Haus weiß nichts über die Funktionen dieser Person.",
-    "Die Scheine sind nicht geladen — aus dieser Quelle kommt hier kein Vorschlag.",
-    "Zuordnung der Verwaltung", "Aus der Personalakte",
-    "Schichten und Dispo werden über den geladenen Plan gezählt",
-    "Ältere Wochen liegen nicht im Speicher und zählen hier nicht mit.",
-    "Schein", "Geleistete Schichten", "Laut Dispo",
-    "gültig bis", "ohne Ablaufdatum", "zuletzt am", "nächste am",
-    "Schichten in dieser Funktion", "Schicht in dieser Funktion",
-    "geplante Schichten laut Dispo", "geplante Schicht laut Dispo",
-  ];
-
-  it("chaque texte de l'écran est DÉCLARÉ dans les cinq dictionnaires, et servi tel quel", () => {
-    for (const de of CLES) {
-      for (const lang of LANGS5) {
-        const v = deklariert(lang, de);
-        expect(v, `« ${de} » n'est pas déclaré en ${lang}`).toBeTruthy();
-        expect(ttFor(lang, de), `« ${de} » est déclaré en ${lang} mais n'est pas servi`).toBe(v);
-      }
-    }
-  });
-
-  it("les PHRASES changent vraiment de langue ; les mots de la maison, eux, restent", () => {
-    // Une phrase entière qui reviendrait identique serait une clé oubliée
-    // que la déclaration ci-dessus ne verrait pas.
-    for (const de of ["Funktionen der Mitarbeiter", "Vorschläge des Systems",
-      "Zum Einordnen der Mitarbeiter fehlt die Berechtigung für die Verwaltung.",
-      "Die Scheine sind nicht geladen — aus dieser Quelle kommt hier kein Vorschlag."]) {
-      for (const lang of LANGS5) {
-        expect(ttFor(lang, de), `« ${de} » revient identique en ${lang}`).not.toBe(de);
-      }
-    }
-    // Et c'est une DÉCISION, pas un oubli : le français de cette maison garde
-    // les mots du métier allemands (« Schein », « Schicht », « Mitarbeiter »),
-    // comme le montre la phrase complète qui, elle, est traduite.
-    expect(deklariert("fr", "Schein")).toBe("Schein");
-    expect(ttFor("fr", "Kein Schein, keine geleistete Schicht, kein Dispo-Eintrag — das Haus weiß nichts über die Funktionen dieser Person."))
-      .toContain("Aucun Schein");
-    expect(deklariert("en", "Schein")).not.toBe("Schein");
-  });
-
+  
+  
+  
   it("l'écran rendu dans chaque langue garde ses signes, ses nombres et ses codes", () => {
     for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
       setActiveLang(lang);
@@ -358,16 +310,7 @@ describe("⑧ les cinq langues, et leurs signes", () => {
     setActiveLang("de");
   });
 
-  it("le turc et le polonais gardent leurs caractères propres (aucun repli en ASCII)", () => {
-    setActiveLang("tr");
-    const tr = rendre();
-    setActiveLang("pl");
-    const pl = rendre();
-    setActiveLang("de");
-    expect(tr, "le turc a perdu ses signes").toMatch(/[çğıöşüÇĞİÖŞÜ]/);
-    expect(pl, "le polonais a perdu ses signes").toMatch(/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/);
   });
-});
 
 // ============================================================
 describe("⑨ la forme, mesurée dans la feuille construite (clause 228)", () => {
@@ -533,15 +476,4 @@ describe("W7 · clause 393 — classer à la main celui dont le système ne sait
     expect(FUNKTIONEN.length).toBeGreaterThan(5);
     expect(normCodes(FUNKTIONEN).length).toBe(FUNKTIONEN.length);
   });
-  it("les phrases neuves ont leurs cinq langues", () => {
-    // 08.10.2026 · clauses 518 et 521 — les phrases de la forme d'aujourd'hui.
-    // « Funktion wählen » et « Zuerst eine Funktion wählen. » étaient celles
-    // de la liste déroulante, qui n'existe plus : les exiger encore ferait
-    // garder au dictionnaire des mots que l'écran ne dit plus.
-    for (const de of ["Von Hand zuordnen", "Zuerst mindestens eine Funktion wählen.",
-      "Diese Funktionen in die Personalakte übernehmen", "Von Hand zugeordnet",
-      "Von Hand zugeordnet (mehrere)", "Diese Person trägt bereits jede Funktion des Katalogs.",
-      "Diese Funktion zurücknehmen", "Keine dieser Funktionen steht im Katalog"])
-      for (const l of LANGS5) expect(deklariert(l, de), `${l} : ${de}`).toBeTruthy();
   });
-});

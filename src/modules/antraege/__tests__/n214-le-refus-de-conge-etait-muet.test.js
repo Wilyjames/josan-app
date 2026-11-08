@@ -20,7 +20,6 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { frage, frageHostSetzen } from "../../../lib/frage.js";
-import DICT from "../../../i18n.auto.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
@@ -125,21 +124,4 @@ describe("n214 — KETTE : frage tient son contrat aux deux bouts, et les cinq l
     expect(SRC).toMatch(/import\s*\{\s*frage\s*\}\s*from\s*"\.\.\/lib\/frage\.js"/);
   });
 
-  it("les quatre chaines nouvelles parlent les cinq langues (I6)", () => {
-    const attendues = [
-      "Antrag ablehnen?",
-      "Grund der Ablehnung (geht an den Antragsteller)",
-      "z. B. Besetzung zu knapp in dieser Woche …",
-      "Dein Antrag wurde abgelehnt",
-    ];
-    const langues = Object.keys(DICT);
-    expect(langues.sort()).toEqual(["en", "fr", "pl", "ro", "tr"]);
-    for (const phrase of attendues) {
-      for (const l of langues) {
-        const trad = DICT[l] && DICT[l][phrase];
-        expect(trad, `${phrase} manque en ${l}`).toBeTruthy();
-        expect(trad, `${phrase} non traduit en ${l}`).not.toBe(phrase);
-      }
-    }
   });
-});

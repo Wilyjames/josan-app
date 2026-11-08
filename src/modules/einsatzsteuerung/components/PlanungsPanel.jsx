@@ -18,7 +18,7 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { tt } from "../../../i18n.js";
 import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
@@ -39,10 +39,11 @@ import { relaisVorschlagen, relaisAlsAuftrag } from "../../../lib/assistent/staf
 import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { satzAbholen } from "../../../lib/planung/satzPost.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
+import { zwillingBlaseLesen } from "../zwillingBlase.js";
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
-  baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche",
+  baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt",
   uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion",
 };
 
@@ -86,8 +87,23 @@ export default function PlanungsPanel({
   // <DispoFalten> la lit, sur l'élément ; le panneau n'en fait rien.
   telefon = false,
 }) {
-  const [reiter, setReiter] = useState("zutun");
-  const [entwurf, setEntwurf] = useState(null);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
+  //  06.11.2026 · ORDRE DE WILFRID (hotfix) — « le Zwilling ne s'arrête QUE
+  //  quand on désactive la fonction ». Le panneau qui se remonte (retour d'un
+  //  autre écran, rechargement) RETROUVE le brouillon d'un Zwilling encore
+  //  actif sur cette semaine (zwillingBlase.js), au lieu de repartir vide.
+  const zwillingStart = () => {
+    const bl = zwillingBlaseLesen();
+    if (!bl || !week || bl.tag !== week.tag || typeof ctxFuer !== "function" || !Array.isArray(bl.kaesten) || !bl.kaesten.length) return null;
+    const bi = bl.kaesten[0];
+    const baustelle = ((((week.blocks || [])[bi]) || {}).titles || []).find(Boolean) || "";
+    const umfang = bl.d != null
+      ? { art: "schicht", tage: [bl.d], kaesten: [bi], d: bl.d, baustelle }
+      : { art: "baustelle", kaesten: bl.kaesten, baustelle };
+    return { tag: week.tag, umfang,
+      r: wochenVorschlag({ week, ctxFuer, gewichte, tage: umfang.tage || null, kaesten: umfang.kaesten || null }) };
+  };
+  const [entwurf, setEntwurf] = useState(zwillingStart);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
+  const [reiter, setReiter] = useState(() => (entwurf ? "vorschlag" : "zutun"));
   const [stand, setStand] = useState({});             // par ligne : { name } posé, ou { abgelehnt:true }
   // Lot E : le remplaçant proposé pour une affectation, par ligne. Calculé au
   // clic ; jeté avec la semaine, comme le brouillon.
@@ -110,9 +126,9 @@ export default function PlanungsPanel({
   const wochenTag = week ? week.tag : null;
 
   // « Zu tun » se lit sur la semaine affichée : il suit chaque écriture.
-  const liste = useMemo(
-    () => zuTun({ week, stammdaten, tuerKontext, t: tt }),
-    [week, stammdaten, tuerKontext],
+  const medTakt = medizinStand(); const liste = useMemo(   // B2 tour 2 : la réponse du serveur (planbar_medizinisch) refait la liste
+    () => { void medTakt; return zuTun({ week, stammdaten, tuerKontext, t: tt }); },
+    [week, stammdaten, tuerKontext, medTakt],
   );
 
   // Un brouillon né pour une autre semaine ne se montre pas.
@@ -120,11 +136,11 @@ export default function PlanungsPanel({
 
   // Le même brouillon, sur la semaine, un jour, une Schicht ou une ligne.
   // `umfang` : { art:"woche"|"tag"|"schicht"|"baustelle", tage?, kaesten?, d?, baustelle? }.
-  const vorschlagen = (umfang = { art: "woche" }) => {
+  const vorschlagen = async (umfang = { art: "woche" }) => {   // B2 tour 2 ⑦ : sans les pièces médicales, on attend le oui / non du serveur (« wird geprüft »), puis on juge
     setStand({});
-    const u = umfang && umfang.art ? umfang : { art: "woche" };
-    setEntwurf({ tag: wochenTag, umfang: u,
-      r: wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null }) });
+    const u = umfang && umfang.art ? umfang : { art: "woche" }; const bauen = () => wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null });
+    if (medizinVerdeckt()) { setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: true }); setReiter("vorschlag"); setTiroir(true); } const fertig = await medizinVorab(bauen); setEntwurf({ tag: wochenTag, umfang: u,
+      r: fertig });
     setReiter("vorschlag");
     setTiroir(true);
   };
@@ -205,8 +221,8 @@ export default function PlanungsPanel({
 
   // ---- lot E : « Ersatz vorschlagen », là où le conflit se voit ----
   const ersatzZeilen = ersatz.tag === wochenTag ? ersatz.zeilen : {};
-  const ersatzSuchen = (p) => {
-    const e = ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p });
+  const ersatzSuchen = async (p) => {   // B2 tour 2 ⑦ : la porte juge après le oui / non du serveur
+    const e = await medizinVorab(() => ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p }));
     setErsatz((alt) => ({ tag: wochenTag, zeilen: { ...(alt.tag === wochenTag ? alt.zeilen : null), [schluessel(p)]: e } }));
   };
   const ersetzen = async (p, name) => {
@@ -517,7 +533,7 @@ export default function PlanungsPanel({
             </div>
           ) : null}
           {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
-          {!r ? <p className="pa2-stumm">{tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
+          {!r ? <p className="pa2-stumm">{entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
                 : (<>

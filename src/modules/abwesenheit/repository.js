@@ -48,9 +48,9 @@
 //  le journal, avant la cloche : c'est ce que S25 et S36 exigent d'elle. Ce
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
-import { sGet, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
-import { abwesenheitUeberschneidung, abwesenheitDatumFehler } from "./logic.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
@@ -64,15 +64,28 @@ async function frischeListe() {
 
 /** La porte ne tient pas la plume : elle la passe a l'unique ecrivain et
  *  attend son verdict (n°119 — ce qui a des consequences attend de savoir). */
-async function durchSchreiber(schreibe, liste) {
+async function durchSchreiber(schreibe, liste, info) {
   if (typeof schreibe !== "function")
     throw new Error("Diese Tuer schreibt nie allein — der Schreiber fehlt");
-  return (await schreibe(liste)) !== false;
+  return (await schreibe(liste, info)) !== false;
 }
 
 /** Ce qu'on compare a l'etat frais : l'absence telle qu'elle occupe des jours. */
 const alsAbwesenheit = (a) => ({ typ: a && a.typ, name: a && a.name,
   von: a && a.von, bis: (a && a.bis) || (a && a.von) });
+
+// 27.10.2026 · R3.2 F9 — l'écrivain de `schreibe: "direkt"` : la Krankmeldung
+// « zu klären » née d'un constat de Durchführung n'a pas d'écran, donc pas de
+// `setAntraege`. La porte le prend DANS sa file et sous sa garde, et il laisse
+// sa trace (n°158), comme la saisie téléphonique.
+const direktSchreiber = (neu, akteur) => async (liste) => {
+  await sSet(ABWESENHEIT_KEY, liste);
+  await logEreignis({ domaene: "antraege", aktion: "antrag_aus_durchfuehrung", akteur: akteur || null,
+    nachher: neu.status, grund: "Durchführung: Krank gemeldet — zu klären",
+    ref: { antragId: neu.id, typ: neu.typ, name: neu.name, von: neu.von, bis: neu.bis } })
+    .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+  return true;
+};
 
 const kv = {
   /** Lecture pure — hors file d'attente. */
@@ -93,9 +106,23 @@ const kv = {
    *     faute ;
    *   · `ok` faux sans conflit : l'ecriture elle-meme n'a pas tenu, et
    *     `spiegelSchreiben` l'a deja dit a l'utilisateur.
+   *
+   * 31.10.2026 · FEHLER 71 — CE QUE CETTE PORTE POSE, SA SOEUR LE REPREND.
+   * @rueckweg entscheiden
+   *   Une absence deposee ne s'efface jamais : la decision la CLOT, sur la
+   *   meme cle, dans la meme file, par le meme ecrivain — `abgelehnt` pour
+   *   une demande ouverte, `storniert` (motif obligatoire a l'ecran) pour une
+   *   absence accordee. Ces statuts n'occupent plus aucun jour
+   *   (`abwesenheitUeberschneidung`), la ligne reste. Le balayage ne lisait
+   *   pas cette paire : le nom `entscheiden` ne dit pas « retour ».
    */
-  async erfassen({ neu, schreibe } = {}) {
+  async erfassen({ neu, schreibe, akteur = null } = {}) {
     if (!neu || !neu.id) throw new Error("Antrag ohne Kennung");
+    // R3.3 · F2 : une Krankmeldung déposée AVEC son AU porte le fait `auVorhanden`
+    // — la seule trace que voit qui ne lit pas la santé (Lohn).
+    if (neu.typ === "krank" && String(neu.fileId || "").trim() && neu.auVorhanden !== true) neu = { ...neu, auVorhanden: true };
+    // 27.10.2026 · R3.2 F9 — sans écran, la porte prend `direktSchreiber`.
+    if (schreibe === "direkt") schreibe = direktSchreiber(neu, akteur);
     const frisch = await frischeListe();
     // 05.09.2026 · S23 (KONF2) — LA FORME AVANT TOUT LE RESTE. Une periode qui
     // n'est pas faite de jours ne se compare a rien (« 61005-02- » n'est en
@@ -141,6 +168,12 @@ const kv = {
     const verdikt = a.status === status ? null : ueberschneidungVerdikt(status, konflikt);
     if (verdikt) return { ok: false, rueckfrage: true, verdikt, konflikt,
       antrag: a, antraege: frisch, fehlt: false };
+    // 27.10.2026 · R3.2 — UN SECOND CLIC N'EST PAS UNE SECONDE DÉCISION. L'état
+    // frais porte déjà ce statut (et ce motif) : rien à écrire, et l'appelant ne
+    // rejoue aucune suite (compte, libération, message).
+    if (a.status === status && (!grund || a.grund === grund))
+      return { ok: true, unveraendert: true, rueckfrage: false, verdikt: null, konflikt: null,
+        antrag: a, antraege: frisch, fehlt: false };
     const stempel = jetzt || new Date().toISOString();
     const liste = frisch.map((x) => (x && x.id === id
       ? { ...x, status, ...(grund ? { grund } : {}), entschieden: stempel }
@@ -148,7 +181,123 @@ const kv = {
     return { ok: await durchSchreiber(schreibe, liste), rueckfrage: false,
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };
   },
+
+  /**
+   * 31.10.2026 · FEHLER 71 (b) — LE MITARBEITER REPREND SA PROPRE DEMANDE.
+   * Derriere le schalter `read_from["abwesenheit:selbstrueckzug"] = "an"`.
+   * STANDARD AUS (absent ou toute autre valeur) : la porte refuse et n'ecrit
+   * rien — l'etat de Prod ne change pas.
+   *   · seulement SA ligne (`name` = `wer`), et seulement tant que personne
+   *     n'a tranche (`abwesenheitUnentschieden`) : une decision prise reste
+   *     a la Disposition (`entscheiden`, « → stornieren » avec motif) ;
+   *   · une MARQUE, jamais une suppression : `storniert`, le statut que tous
+   *     les lecteurs connaissent deja (groupe « Storniert », jours liberes,
+   *     aucun jour n'etait decompte), plus `zurueckgezogenVon/Am/zurueckGrund` ;
+   *   · le motif est du, et la trace part (n°158) ;
+   *   · aucun droit neuf : la porte ne s'ouvre qu'a l'auteur de la ligne.
+   *   · un second clic sur SA reprise deja posee rend { ok, unveraendert }
+   *     sans ecrire (ni ecrivain, ni seconde trace) ;
+   * → { ok, unveraendert?, aus, fehlt, fremd, entschieden, monatZu?, antrag, antraege }
+   * 06.11.2026 : `monatZu` (texte) = un mois couvert est clos, rien ecrit.
+   */
+  async zurueckziehen({ id, wer, grund, jetzt = null, schreibe, schalter = null } = {}) {
+    const frisch = await frischeListe();
+    const nein = (was) => ({ ok: false, aus: false, fehlt: false, fremd: false,
+      entschieden: false, ...was, antrag: null, antraege: frisch });
+    if (!(await selbstrueckzugAn(schalter))) return nein({ aus: true });
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
+    const a = frisch.find((x) => x && x.id === id) || null;
+    if (!a || a.deletedAt) return nein({ fehlt: true });
+    const ich = String(wer || "").trim().toLowerCase();
+    if (!ich || String(a.name || "").trim().toLowerCase() !== ich) return nein({ fremd: true });
+    // Un second clic n'est pas une seconde reprise : SA reprise est deja posee
+    // sur l'etat frais, rien a ecrire (meme regle que `entscheiden`, l.174).
+    if (a.status === "storniert" && String(a.zurueckgezogenVon || "").trim().toLowerCase() === ich)
+      return { ok: true, unveraendert: true, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch };
+    if (!abwesenheitUnentschieden(a.status)) return nein({ entschieden: true });
+    // 06.11.2026 · K3/fn-retours — « UN MOIS CLOS NE BOUGE PLUS ». Ce n'est pas un
+    // droit retire : la reprise touche chaque mois que la demande couvre, et
+    // le meme `monatZu` que la paie (lohn/repository.js) la refuse, nommee.
+    const mz = await monatZuFuer(a);
+    if (mz) return nein({ monatZu: mz });
+    const stempel = jetzt || new Date().toISOString();
+    const neu = { ...a, status: "storniert", zurueckGrund: String(grund).trim(), // Lot 12 : `grund` reste celui de l'Antrag
+      zurueckgezogenVon: String(wer).trim(), zurueckgezogenAm: stempel };
+    const liste = frisch.map((x) => (x && x.id === id ? neu : x));
+    // M1 (relecture K3-t3) : l'écrivain reçoit CE QUE LA PORTE A LU, pour
+    // refuser une ligne que Dispo a tranchée entre-temps.
+    const ok = await durchSchreiber(schreibe, liste, { gelesen: a });
+    if (!ok) {
+      const jetztDa = (await frischeListe()).find((x) => x && x.id === id) || null;
+      if (jetztDa && !abwesenheitUnentschieden(jetztDa.status)) return nein({ entschieden: true });
+    }
+    if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
+      vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
+      ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
+      .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+    return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };
+  },
+
 };
+
+/** (tour 3) L'ECRIVAIN de `zurueckziehen`, UNE LIGNE A LA FOIS. La porte lui passe
+ *  la liste qu'ELLE a lue ; ecrire cette liste entiere effacait toute ligne
+ *  arrivee entre sa lecture et l'ecriture (autre appareil, Disposition). On
+ *  relit l'etat frais et on ne remplace QUE la ligne reprise. Ligne disparue :
+ *  rien n'est ecrit (faux). Il vit ICI, dans le fichier de la porte : un ecrivain
+ *  de `state:antraege` hors de ce fichier serait un chemin sans porte. */
+export const zeilenSchreiber = (id) => async (liste, { gelesen = null } = {}) => {
+  const zeile = (Array.isArray(liste) ? liste : []).find((x) => x && x.id === id);
+  if (!zeile) return false;
+  const l = await frischeListe();
+  const frisch = l.find((x) => x && x.id === id);
+  if (!frisch) return false;
+  // M1 (relecture K3-t3) : une décision prise entre la lecture de la porte et
+  // cette écriture n'est JAMAIS écrasée — ni une ligne tranchée, ni une ligne
+  // dont le statut n'est plus celui que la porte a lu (Rückfrage posée).
+  if (!abwesenheitUnentschieden(frisch.status)) return false;
+  if (gelesen && String(frisch.status || "") !== String(gelesen.status || "")) return false;
+  await sSet(ABWESENHEIT_KEY, l.map((x) => (x && x.id === id ? zeile : x)));
+  return true;
+};
+
+/** Les mois (AAAA-MM) qu'une demande couvre, de `von` a `bis`.
+ *  Plus de MAX_MONATE mois : { zuLang: n } — on ne tronque JAMAIS (un mois clos
+ *  au-dela de la coupe passerait sans controle). */
+const MAX_MONATE = 24;
+function monateVon(a) {
+  const v = String((a && a.von) || "").slice(0, 7);
+  const b = String((a && (a.bis || a.von)) || "").slice(0, 7) || v;
+  if (!/^\d{4}-\d{2}$/.test(v) || !/^\d{4}-\d{2}$/.test(b)) return [];
+  const [vj, vm] = v.split("-").map(Number); const [bj, bm] = b.split("-").map(Number);
+  const n = (bj - vj) * 12 + (bm - vm) + 1;
+  if (n > MAX_MONATE) return { zuLang: n };
+  const raus = []; let j = vj; let m = vm;
+  for (let i = 0; i < n; i += 1) {
+    raus.push(`${j}-${String(m).padStart(2, "0")}`);
+    m += 1; if (m > 12) { m = 1; j += 1; }
+  }
+  return raus;
+}
+async function monatZuFuer(a) {
+  const monate = monateVon(a);
+  if (monate.zuLang) return `Der Zeitraum ${String(a.von).slice(0, 7)} umfasst ${monate.zuLang} Monate — mehr als ${MAX_MONATE} kann das Zurückziehen nicht auf geschlossene Monate prüfen. Nichts wurde geändert.`;
+  const { monatZu } = await import("../lohn/repository.js");
+  for (const m of monate) { const t = await monatZu(m); if (t) return t; }
+  return null;
+}
+
+/** Le schalter de `zurueckziehen` — STANDARD AUS. Un booleen passe par
+ *  l'appelant (banc) l'emporte ; sinon `read_from` (backendFlag.schalterAn),
+ *  et toute erreur de lecture vaut AUS. */
+export const SELBSTRUECKZUG_SCHALTER = "abwesenheit:selbstrueckzug";
+async function selbstrueckzugAn(schalter) {
+  if (typeof schalter === "boolean") return schalter;
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(SELBSTRUECKZUG_SCHALTER) === true;
+  } catch { return false; }
+}
 
 export const _abwesenheitTorRoh = kv;
 /** La porte, dans la file d'ecriture de SA cle : deux gestes ne se

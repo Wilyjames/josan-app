@@ -39,7 +39,7 @@
 //  `agenten-szenario-s18-richtigstellung-porte.test.js` le tient par un
 //  relevé de TOUTES les clés de stockage avant/après.
 // ============================================================
-import { logEreignis, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, verlaufListeGezielt, verlaufAkteur } from "../../lib/verlauf.js";
 import { korrekturEintrag, istKorrektur } from "../../lib/konsequenzen.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { istAdmin, ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -196,7 +196,7 @@ export const verlaufRepository = {
 async function eintragen({ o, k, wer, grund, richtig }) {
   // ③ SECONDE GARDE — le clic qui revient PLUS TARD relit le journal et y
   // retrouve sa propre ligne : elle est RENDUE, pas doublée.
-  const log = await verlaufListe();
+  const log = await verlaufListeGezielt({ aktionen: ["eintrag_richtiggestellt"] });   // AUD-X-002 (04.11.2026) : la même fenêtre, sans date, ciblée sur la seule aktion que la garde cherche (une requête verlauf_gezielt)
   const doppelt = schonEingetragen(log, o.id, grund, richtig);
   if (doppelt) return { ok: true, doppelt: true, eintrag: doppelt, glocken: 0 };
 

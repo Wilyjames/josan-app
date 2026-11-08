@@ -34,12 +34,12 @@ import { clean } from "../../../lib/format.js";
 // `dateLabel` est LE formateur de date de la maison, et il vit dans dates.js :
 // l'importer depuis format.js passait sous vitest (export absent lu comme
 // undefined) et cassait le build (rolldown : MISSING_EXPORT), mesuré 29.09.
-import { dateLabel, isoDay, revDate, dayDate } from "../../../lib/dates.js";
+import { dateLabel, isoDay, revDate } from "../../../lib/dates.js";
 import { postfachBaustellen } from "../../dateien/logic.js";
 import { aktenRepository } from "../../projekte/repository.js";
-import { postfachDerGruppe, gruppenKaesten, checklisteAbgleich } from "../../../lib/checkliste.js";
+import { gruppenKaesten, checklisteAbgleich } from "../../../lib/checkliste.js";
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { quittungSpeichern } from "../../../lib/dokument/quittung.js"; import { dokumenteListeAbfrage, useVolleDokumente, vollesDokument } from "../../../lib/dokument/listenLeser.js";
 // 30.09.2026 · P5 (clauses 237 et 248 ; Nachtrag de P2, point 2) — le moteur
 // de sortie de la maison, celui-là même que la branche DOKUMENT emploie : le
 // gabarit par le modèle, la pièce rangée, la cloche à chaque concerné.
@@ -50,9 +50,9 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
 // 07.10.2026 · Wortlaut 410 ① : la date de chaque Schicht, lue telle quelle.
-import { schichtInhalt, schichtHatInhalt } from "../../../lib/planStand.js";
+// W2 · 26.10.2026 : elle se lit désormais dans lib/lnwPlanEingaben.js (`lnwPlanEingaben`).
 // 01.10.2026 — la commande du Nachweis se lit dans le plan du Kasten.
-import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "../../../lib/nachweis.js";
+import { lnwPlanGrundlage, lnwPlanEingaben, lnwPersonalnummern } from "../../../lib/lnwPlanEingaben.js"; // W2 : la routine commune (le matériel, KOPF_FELDER, etc. y vivent)
 // 01.10.2026 · S6 — l'Erfahrungsgedächtnis dans la préparation (concept
 // concret v1, §4). La carte lit ses sources elle-même ; l'hôte ne lui donne
 // que la situation (client, Kasten, début) et les contacts du chantier.
@@ -92,7 +92,7 @@ export default function LnwTab({
   //  `bis`, `Pause` depuis le réel validé (`istEinsatz`), sinon le prévu
   //  MARQUÉ `geplant` » — les deux cas sont légitimes, les confondre ne
   //  l'est pas.
-  ist = null, befund = null, // 22.10, volet 1 : la carte des Befunds — le décompte du Lohn-Manager atteint la feuille LNW
+  ist = null, befund = null, anwesen = undefined, antraege = undefined, // AUD-D08-406 (04.11.2026) : les absences, pour qu'une personne absente n'entre pas au Nachweis · 22.10, volet 1 : la carte des Befunds — le décompte du Lohn-Manager atteint la feuille LNW
   // Le registre des dossiers, pour le numéro d'AKTE que le formulaire
   // imprime. `null` tant que personne ne l'a lu : sans lui la préparation
   // n'invente pas de numéro, elle dit « zu ergänzen ».
@@ -102,7 +102,7 @@ export default function LnwTab({
   // versionner. L'envoi dans l'app a son domaine à lui, ouvert aux quatorze
   // profils, et il se lit dans la matrice — d'où le rôle et les droits
   // d'écriture de la maison, qui descendent maintenant jusqu'ici.
-  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast,
+  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
 }) {
   // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
   // matrice entre sous le sien, `darfBereich`, pour qu'aucune des deux ne
@@ -149,19 +149,19 @@ export default function LnwTab({
     () => (gewaehlt ? gruppeAusBaustelleKey(weeks, gewaehlt.key) : null),
     [weeks, gewaehlt]);
 
-  const bund = useMemo(
-    () => (gruppe ? postfachDerGruppe(weeks, gruppe) : null),
-    [weeks, gruppe]);
+  const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd, anwesen, antraege }, gruppe) : null), [weeks, sd, gruppe, anwesen, antraege]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
+    () => (grundlage ? grundlage.bund : null),
+    [grundlage]);
 
   // LA CONVERSION, UNE FOIS. Une Schicht dont la date ne se lit pas garde un
   // `datum` VIDE : `lnwVorbereiten` la laissera alors hors de toute période,
   // et l'écran dira ce qui manque — au lieu d'inventer un jour.
-  const einsaetze = useMemo(() => ((bund && bund.einsaetze) || []).map((e) => ({
-    ...e,
-    datum: e && e.datum instanceof Date ? isoDay(e.datum) : clean(e && e.datum),
-  })), [bund]);
+  const einsaetze = useMemo(() => (grundlage ? grundlage.einsaetze : []), [grundlage]);
+  // W2 · 26.10.2026 — la conversion vit dans `einsaetzeIso` (lib/lnwPlanEingaben.js),
+  // la même que celle du planFolger : la date en ISO (vide si illisible, jamais
+  // le 1er janvier 1970) et le `sid` de la cellule, qui nomme la ligne.
 
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables ; les pièces de la grappe se rechargent complètes (dokumenteVoll)
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
 
   // ------------------------------------------------------------
@@ -179,92 +179,92 @@ export default function LnwTab({
   //  jour sans `z.lnw` n'écrit aucune clé. `null` quand la grappe elle-même
   //  n'est pas lue — `{}` dirait « lu, et rien dedans ».
   // ------------------------------------------------------------
-  const ausDemPlan = useMemo(() => {
-    if (!gruppe) return { material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null, kopfKasten: null, planStaende: null };
-    // 01.10.2026 · Wilfrid : le matériel se planifie UNE fois, au Kasten. Les
-    // jours de la grappe donnent la commande (`materialAusPlan`), puis chaque
-    // Kasten ajoute ce qui avait été saisi au Schicht-Detail avant ce jour et
-    // que le plan ne porte pas (`nachweisMaterial`), avec son statut posé.
-    const planTage = [];
-    const proKasten = [];
-    const sakraProTag = {};
-    const gemeldetProTag = {};
-    const bemerkungProTag = {};
-    // Wortlaut 410 ① : la date du dernier changement de CHAQUE case de la
-    // grappe, même vide (vider une Schicht est un changement du plan). Elle
-    // est lue, jamais calculée ici : `lnwStand.js` tranche.
-    const planStaende = [];
-    for (const { kasten, week: w } of gruppenKaesten(weeks, gruppe)) {
-      const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
-      if (!b) continue;
-      proKasten.push(b.nachweis || null);
-      const tage = Array.isArray(b.days) ? b.days : [];
-      for (let d = 0; d < tage.length; d += 1) {
-        const iso = isoDay(dayDate(w.monday, d));
-        if (iso) planTage.push({ datum: iso, mat: (Array.isArray(b.mat) ? b.mat : []).filter((m) => Number(m && m.tag != null ? m.tag : 0) === d) });
-        if (iso && tage[d]) {
-          planStaende.push({
-            sid: tage[d].sid || null, datum: iso, stand: tage[d].stand || null,
-            inhalt: schichtHatInhalt(schichtInhalt(b, d)),
-          });
-        }
-      }
-      for (let d = 0; d < tage.length; d += 1) {
-        const lnw = tage[d] && tage[d].z && tage[d].z.lnw ? tage[d].z.lnw : null;
-        if (!lnw) continue;
-        const iso = isoDay(dayDate(w.monday, d));
-        if (!iso) continue;
-        if (clean(lnw.sakra)) sakraProTag[iso] = clean(lnw.sakra);
-        if (lnw.gemeldet && typeof lnw.gemeldet === "object") gemeldetProTag[iso] = lnw.gemeldet;
-        if (clean(lnw.bemerkung)) bemerkungProTag[iso] = clean(lnw.bemerkung);
-      }
-    }
-    const plan = materialAusPlan(planTage);
-    const material = [];
-    for (const [kIdx, nw] of (proKasten.length ? proKasten : [null]).entries()) {
-      for (const z of nachweisMaterial(nw, plan)) {
-        // Une ligne du plan vaut pour toute la grappe : elle ne s'écrit qu'une
-        // fois, même si plusieurs Kästen la portent ; son statut posé, lui,
-        // vient du Kasten qui l'a posé.
-        // ------------------------------------------------------------
-        //  16.10.2026 · BUGS-947 S157-1 — LA FUSION DÉBORDAIT SUR LES LIGNES
-        //  « alt ». La clé de dédoublonnage couvrait les deux sources : deux
-        //  Kästen portant chacun une ligne saisie à la main avec le même
-        //  artikel, les mêmes bornes et la même quantité se repliaient en UNE
-        //  seule ligne — une commande de deux chantiers lue comme une. Or le
-        //  commentaire ci-dessus ne promet la fusion que des lignes DU PLAN :
-        //  celles-là sont la même ligne, vue depuis plusieurs Kästen. Une
-        //  ligne « alt » appartient à SON Kasten, et son index entre dans la clé.
-        // ------------------------------------------------------------
-        const k = (z.quelle === "plan" ? "plan|" : `alt|${kIdx}|`) + JSON.stringify([z.artikel, z.von, z.bis, z.menge]);
-        const i = material.findIndex((x) => x.__k === k);
-        if (i < 0) material.push({ ...z, __k: k });
-        else if (z.statusProTag) material[i] = { ...material[i], statusProTag: { ...(material[i].statusProTag || {}), ...z.statusProTag } };
-      }
-    }
-    for (const z of material) delete z.__k;
-    // Les numéros du donneur d'ordre saisis au Kasten (`block.nachweis.kopf`) :
-    // jusqu'ici l'écran ne les lisait PAS, et un numéro tapé n'arrivait jamais
-    // sur le Nachweis. Le premier Kasten qui porte un champ le donne.
-    const kopfKasten = {};
-    for (const nw of proKasten) {
-      const k = nw && nw.kopf ? nw.kopf : null;
-      if (!k) continue;
-      for (const f of KOPF_FELDER) if (f !== "anr" && !kopfKasten[f] && clean(k[f])) kopfKasten[f] = clean(k[f]);
-    }
-    return { material, sakraProTag, gemeldetProTag, bemerkungProTag, kopfKasten, planStaende };
-  }, [weeks, gruppe]);
+  const ausDemPlan = useMemo(() => (grundlage ? grundlage.eingaben : lnwPlanEingaben(weeks, null)), [weeks, grundlage]);
+  // 26.10.2026 · W2 — CE BLOC A DÉMÉNAGÉ, MOT POUR MOT, dans
+  // `lnwPlanEingaben` (src/lib/lnwPlanEingaben.js) : le matériel du Kasten
+  // (`materialAusPlan` + `nachweisMaterial`, la clé de dédoublonnage de
+  // BUGS-947 S157-1 comprise), la Sakra, les quantités déclarées et la
+  // remarque du jour (`day.z.lnw`), les numéros du Kasten (`nachweis.kopf`) et
+  // la date de chaque case du plan (Wortlaut 410 ①).
+  //
+  // POURQUOI. Le planFolger (lib/dokument/planFolger.js) dérivait le MÊME LN
+  // sans rien de tout cela, et rangeait sa fassung par la même porte
+  // `nachfuehren` : à chaque passage, l'une remplaçait l'autre (mesuré sur
+  // Staging le 26.10.2026 : la version automatique n'avait ni les mètres de la
+  // FA ni leurs Pflichtangaben). Une seule routine, deux appelants.
+  //
+  // Ces lignes tiennent la place du bloc : `LnwTab.jsx` est cité par numéro
+  // de ligne dans docs, et il ne bouge pas d'une ligne.
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
 
   // La table des Personalnummern, par NOM, depuis les Stammdaten — la seule
   // source de la maison. `null` quand les Stammdaten ne sont pas lues : une
   // table vide dirait « aucun n'a de numéro », et c'est un fait non mesuré.
-  const personalnummern = useMemo(() => {
-    const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
-    if (!liste) return null;
-    const t = {};
-    for (const m of liste) if (m && clean(m.name) && clean(m.personalnr)) t[clean(m.name)] = clean(m.personalnr);
-    return t;
-  }, [sd]);
+  const personalnummern = useMemo(() => lnwPersonalnummern(sd), [sd]);
+  // W2 · 26.10.2026 — la table vit dans `lnwPersonalnummern`
+  // (lib/lnwPlanEingaben.js), la même pour le planFolger : par NOM, depuis
+  // les Stammdaten, `null` quand elles ne sont pas lues.
+  //
+  //
+  //
 
   const akte = useMemo(
     () => (gruppe && aktenRegister ? (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || null) : null),
@@ -326,8 +326,8 @@ export default function LnwTab({
   // ------------------------------------------------------------
   const kaestenDerGruppe = useMemo(
     () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
-    [weeks, gruppe]);
-  const anlegenLaeuft = useRef(false);
+    [weeks, gruppe]); /* K3-SCHALTER-D2 (#20 6500331232) : sous tables la liste porte des TÊTES ; la Vorbereitung lit le contenu (tabellen, Fassung) et la quittance range la fiche ENTIÈRE — les pièces de la grappe se rechargent complètes par dokument_lesen (listenLeser.js). Sous kv : la liste telle quelle ; `dokListe` garde une référence stable (le rechargement ne boucle pas). */ const derGruppe = useMemo(() => { const keys = new Set([gewaehlt && gewaehlt.key, grundlage && grundlage.baustelleKey, ...((grundlage && grundlage.baustellen) || []), ...kaestenDerGruppe].filter(Boolean)); return (d) => keys.has(d.baustelle) || (Array.isArray(d.baustellen) && d.baustellen.some((k) => keys.has(k))); }, [gewaehlt, grundlage, kaestenDerGruppe]); const dokListe = useMemo(() => (dokQ.data === undefined ? null : (dokQ.data || [])), [dokQ.data]); const dokumenteVoll = useVolleDokumente(dokListe, derGruppe);
+  const anlegenLaeuft = useRef(false); const quittierenGeste = async (dok, auftrag, { zurueck = false } = {}) => { try { const r = await quittungSpeichern(dokumentAblage, dok, { ...auftrag, von: akteur }, { zurueck }); frisch(); return r; } catch (e) { return { refus: { text: schreibFehlerText(e) } }; } }; // W2 · 26.10.2026 : la quittance du LN-Manager, sous le droit « dateien » de la porte `speichern`
   const entwurfAnlegen = async (entwurf) => {
     if (anlegenLaeuft.current || !entwurf) return null;
     anlegenLaeuft.current = true;
@@ -356,7 +356,7 @@ export default function LnwTab({
   // se perd pas : il part dans le Verlauf de la porte, qui nomme les
   // destinataires.
   const sendenGeste = async (id, { ziele = [], von = "" } = {}) => {
-    const dok = (dokQ.data || []).find((d) => d && d.id === id) || null;
+    const dok = await vollesDokument(id, dokQ.data);   // K3-SCHALTER-D2 (PRÜFER-20 ROT 1) : le gabarit lit le contenu — sous tables la fiche complète (dokument_lesen), jamais la tête
     const gab = dok ? gabaritFuerDokument(dok) : null;
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
@@ -365,18 +365,18 @@ export default function LnwTab({
     return r;
   };
 
-  const kopf = useMemo(() => (!gewaehlt ? {} : {
-    // 01.10.2026 — les numéros saisis au Kasten d'abord ; ce que le plan porte
-    // (A-Nummer, titre, adresse) les complète et gagne là où il parle.
-    ...(ausDemPlan.kopfKasten || {}),
-    ...(ausDemPlan.kopfKasten && ausDemPlan.kopfKasten.ort ? {} : { ort: clean(gewaehlt.addr) }),
-    auftraggeber: clean(gewaehlt.kunde),
-    baustelle: clean(gewaehlt.title),
-    anr: (gewaehlt.anrs || [])[0] || "",
-    pnr: (gewaehlt.pnrs || [])[0] || "",
-    sap: (gewaehlt.saps || [])[0] || "",
-    shareId: (gewaehlt.shareIds || [])[0] || "",
-  }), [gewaehlt, ausDemPlan]);
+  const kopf = useMemo(() => (!gewaehlt || !grundlage ? {} : grundlage.kopf), [gewaehlt, grundlage]);
+  // W2 · 26.10.2026 — l'en-tête se compose dans `lnwPlanKopf`
+  // (lib/lnwPlanEingaben.js), le même que celui du planFolger : les numéros
+  // saisis au Kasten d'abord, puis ce que le plan porte, lu sur le PREMIER
+  // Kasten de la grappe (celui qui nomme la pièce). L'Auftraggeber suit la
+  // fiche des Stammdaten quand elle est retrouvée (BUGS-947/S055-5) ; une
+  // grappe à plusieurs A-Nummern n'en imprime aucune au hasard.
+  // Avant, l'écran lisait le Kasten CHOISI et le planFolger la grappe : deux
+  // en-têtes, deux fassungen.
+  //
+  //
+  //
 
   // 01.10.2026 · S6 — LA SITUATION QUE LA CARTE « ERFAHRUNG » REÇOIT. Le
   // client du Kasten choisi, la clé du Kasten (le dossier préparé n'est pas
@@ -471,7 +471,7 @@ export default function LnwTab({
       {gewaehlt && gruppe && (
         <LnwVorbereitung
           stammdaten={sd}
-          kundeName={clean(gewaehlt.kunde)}
+          kundeName={(grundlage && grundlage.kundeName) || clean(gewaehlt.kunde)}
           einsaetze={einsaetze}
           ist={ist} befund={befund}
           kopf={kopf}
@@ -493,10 +493,10 @@ export default function LnwTab({
             schirm: PHASEC_SCHIRME.DOKUMENT,
             dokumentId: d && typeof d === "object" ? d.id : d,
           })}
-          baustelleKey={gewaehlt.key}
+          baustelleKey={(grundlage && grundlage.baustelleKey) || gewaehlt.key} baustellen={grundlage ? grundlage.baustellen : null} ergaenzen={grundlage ? grundlage.offen : null} onQuittieren={darfSchreiben ? quittierenGeste : undefined} onZuStammdaten={onZuStammdaten}
           /* `dokumente` vaut `[]` seulement quand la lecture a EU LIEU : une
              liste non lue reste `null`, et l'écran ne dira pas « aucun ». */
-          dokumente={dokQ.data === undefined ? null : (dokQ.data || [])}
+          dokumente={dokumenteVoll}
           darfSchreiben={darfSchreiben}
           akteur={akteur}
           toast={toast}

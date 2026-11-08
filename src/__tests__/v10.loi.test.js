@@ -81,7 +81,7 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
   // Le budget est donc nomme ici ; AUCUNE assertion n'a bouge.
   it("③b les preuves qui ne sont qu'une revendication de Revier sont comptees, listees et plafonnees", () => {
     const r = kompiliere();
-    const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");
+    const doc = r.doc;   // 28.10.2026 : le document rendu, plus relu du fichier suivi (non reecrit)
     expect(doc).toContain("## Les regles prouvees SEULEMENT par une revendication de Revier");
     // Jamais un compte muet : autant de lignes listees que le compte annonce.
     const section = doc.slice(doc.indexOf("## Les regles prouvees SEULEMENT"), doc.indexOf("## La table"));
@@ -192,7 +192,7 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
   // Le budget est donc nomme ici ; AUCUNE assertion n'a bouge.
   it("③ la compilation ecrit le document, nomme la dette et les ambigus separement", () => {
     const r = kompiliere();
-    const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");
+    const doc = r.doc;   // 28.10.2026 : le document rendu, plus relu du fichier suivi (non reecrit)
     expect(doc).toContain("## Les regles sans preuve");
     expect(doc).toContain("## Les numeros ambigus par construction (lecon G4)");
     expect(doc).toContain("## Le code sans loi");

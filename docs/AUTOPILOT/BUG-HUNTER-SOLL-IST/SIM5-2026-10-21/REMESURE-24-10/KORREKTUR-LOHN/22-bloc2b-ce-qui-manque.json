@@ -1,0 +1,105 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc2b-ce-qui-manque-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:37:11.924Z",
+ "correction_que_je_porte_sur_mon_propre_blanc": "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01 affirme que « les Schichten de l'exercice n'existent dans AUCUNE semaine ». C'est FAUX : le Wochenplan en porte 38 en KW45 et 64 en KW44. Je l'avais conclu d'écrans qui ne montrent que le CONFIRMABLE (/unbest, /durchfuehrung) et du Lohn, jamais du Wochenplan — l'écran où une Schicht existe. Le blanc se reformule, il ne disparaît pas",
+ "mon_compte_ne_peut_pas_poser": "l'écran du Wochenplan porte « Nur Lesen » pour p-rolle-lohn ; S028 demande donc bien un compte qui n'est pas le mien",
+ "corroboration_independante": "KW44 porte le mot « Prüfungsschein » — le mur de qualifications nommé ce matin par la ligne sim5-kw45-deblocage (défaut de persistance ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10), retrouvé ici depuis une surface indépendante de la sienne",
+ "masquage": "les raisons d'incomplétude de la forme « <Nom> · Funktion fehlt » nommaient des TIERS : le nom est remplacé par « ‹un tiers› » et la raison conservée. Les raisons de la forme « 250 BAE · Name fehlt » désignent un POSTE, pas une personne, et restent telles quelles. Aucun nom de tiers, aucune Baustelle, aucun montant individuel n'est au dossier.",
+ "par_semaine": {
+  "kw45-2026": {
+   "nb_cartes": 38,
+   "cartes_SANS_personne": 36,
+   "cartes_AVEC_personne": 2,
+   "lignes_de_poste_offen": 4,
+   "lignes_de_poste_nommees": 0,
+   "raisons_d_incompletude": {
+    "A-Nummer": 38,
+    "Ansprechpartner": 38,
+    "Treffpunkt": 38,
+    "150 SA · Name fehlt": 2,
+    "100 SI · Name fehlt": 2,
+    "Personal": 38,
+    "Fahrzeug (oder „Ohne Fahrzeug“)": 38,
+    "Material (oder „Kein Material nötig“)": 35,
+    "Uhrzeit": 5,
+    "Kunde": 4,
+    "Name der Baustelle": 5
+   },
+   "confirmations_confd_sur_nommes": {
+    "0/0": 38
+   },
+   "statuts_des_cartes": {
+    "— sans pastille de statut —": 38
+   },
+   "bandeau_incomplet": "⛔ 38 Schichten unvollständig",
+   "mots_de_refus": [
+    "Nur Lesen"
+   ]
+  },
+  "kw46-2026": {
+   "nb_cartes": 0,
+   "cartes_SANS_personne": 0,
+   "cartes_AVEC_personne": 0,
+   "lignes_de_poste_offen": 0,
+   "lignes_de_poste_nommees": 0,
+   "raisons_d_incompletude": {},
+   "confirmations_confd_sur_nommes": {},
+   "statuts_des_cartes": {},
+   "bandeau_incomplet": null,
+   "mots_de_refus": [
+    "Nur Lesen"
+   ]
+  },
+  "kw44-2026": {
+   "nb_cartes": 64,
+   "cartes_SANS_personne": 1,
+   "cartes_AVEC_personne": 63,
+   "lignes_de_poste_offen": 27,
+   "lignes_de_poste_nommees": 153,
+   "raisons_d_incompletude": {
+    "Treffpunkt": 22,
+    "Fahrzeug (oder „Ohne Fahrzeug“)": 63,
+    "‹un tiers› · Funktion fehlt": 12,
+    "Uhrzeit im Format 06:00-14:00": 8,
+    "Material (oder „Kein Material nötig“)": 42,
+    "Ansprechpartner": 18,
+    "250 BAE · Name fehlt": 9,
+    "200 HELFER · Name fehlt": 8,
+    "150 SA · Name fehlt": 2,
+    "Personal": 4,
+    "300 SAS · Name fehlt": 6,
+    "Kunde": 1,
+    "A-Nummer": 21,
+    "375 HIB · Name fehlt": 2
+   },
+   "confirmations_confd_sur_nommes": {
+    "0/3": 4,
+    "0/4": 7,
+    "0/1": 26,
+    "0/2": 12,
+    "0/7": 4,
+    "0/0": 4,
+    "0/5": 7
+   },
+   "statuts_des_cartes": {
+    "— sans pastille de statut —": 64
+   },
+   "bandeau_incomplet": "⛔ 64 Schichten unvollständig",
+   "mots_de_refus": [
+    "Nur Lesen",
+    "Prüfungsschein"
+   ]
+  }
+ },
+ "build_servi": "index-C6paDQ0l.js",
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

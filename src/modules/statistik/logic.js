@@ -26,7 +26,7 @@
 //  kosten_zuordnungen, stats_rentabilitaet_*). Aucune I/O ici — le
 //  repository (kv/tables) et le composant branchent ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
 import { LOHNART_GRUNDLOHN } from "../../lib/lohn.js";
@@ -56,7 +56,10 @@ export { rund2 };
 //  1) PeriodSwitch — Tag / Woche / Monat / Jahr (PLAN-V2 §1.6)
 //     Miroir des helpers du Bericht Kraftstoff (semaine ISO).
 // ============================================================
-export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+// 04.11.2026 · AUD-D17-004 — « Es gibt keine Quartalsbilanz » (business audit
+// 30.10, GESAMT-K4 G16) : le Quartal (clé AAAA-Qn, bornes locales du 1er jour du
+// trimestre au dernier) rejoint la barre, entre Monat et Jahr.
+export const PERIODEN = ["tag", "woche", "monat", "quartal", "jahr"];
 
 // 04.09.2026 · S76, bord (3) — LA PERIODE CHOISIE NE SURVIVAIT PAS A UN F5.
 // Le Statistiker basculait « Jahr » → « Woche », rechargeait l'ecran, et
@@ -95,6 +98,7 @@ export function periodeLabel(p) {
     case "tag":   return "Tag";
     case "woche": return "Woche";
     case "monat": return "Monat";
+    case "quartal": return "Quartal";
     case "jahr":  return "Jahr";
     default:      return p || "—";
   }
@@ -109,7 +113,7 @@ function kwJahr(d) {
 }
 
 /** Clé de regroupement triable pour une période (accepte Date ou ISO). */
-export function periodenKey(iso, periode) {
+const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso; let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
   const d = iso instanceof Date ? iso : new Date(iso);
   if (iso == null || isNaN(d)) return null;
   if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
@@ -122,6 +126,7 @@ export function periodenKey(iso, periode) {
     return `${kwJahr(d)}-W${p2(kw)}`;
   }
   if (periode === "monat") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
+  if (periode === "quartal") return `${d.getFullYear()}-Q${Math.floor(d.getMonth() / 3) + 1}`;
   return String(d.getFullYear());
 }
 
@@ -129,11 +134,39 @@ export function periodenTitel(key, periode) {
   if (!key) return "—";
   if (periode === "tag") { const [y, m, t] = key.split("-"); return `${t}.${m}.${y}`; }
   if (periode === "woche") { const [y, w] = key.split("-W"); return `KW ${w}/${y}`; }
+  if (periode === "quartal") { const [y, q] = key.split("-Q"); return `${q}. Quartal ${y}`; }
   if (periode === "monat") {
     const [y, m] = key.split("-").map(Number);
     return new Date(y, m - 1, 1).toLocaleDateString(activeLocale(), { month: "long", year: "numeric" });
   }
   return key;
+}
+
+/** 27.10.2026 R3.3 : la fenêtre {von, bis} (ISO local) de la période ancrée. */
+export function periodenFenster(periode, ankerIso) {
+  const d = new Date(ankerIso);
+  if (ankerIso == null || isNaN(d)) return null;
+  const iso = (x) => `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}`;
+  if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }
+  if (periode === "woche") {
+    const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7), 12);
+    const s = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 6, 12);
+    return { von: iso(m), bis: iso(s) };
+  }
+  if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1, 12)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12)) };
+  if (periode === "quartal") { const q0 = Math.floor(d.getMonth() / 3) * 3;
+    return { von: iso(new Date(d.getFullYear(), q0, 1, 12)), bis: iso(new Date(d.getFullYear(), q0 + 3, 0, 12)) }; }
+  return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
+}
+
+/** 27.10.2026 R3.3 (Etappe 2, Punkt 5) : le horizon du dépliage des coûts
+ *  récurrents — le dernier jour du MOIS qui contient la fin de la période
+ *  (une semaine à cheval sur deux mois a besoin de l'occurrence du second). */
+export function kostenHorizont(periode, ankerIso) {
+  const f = periodenFenster(periode, ankerIso);
+  if (!f) return null;
+  const [y, m] = f.bis.split("-").map(Number);
+  return `${y}-${p2(m)}-${p2(new Date(y, m, 0, 12).getDate())}`;
 }
 
 /** Un ISO/Date tombe-t-il dans la période ancrée sur `ankerIso` ? */
@@ -155,6 +188,7 @@ export function zuordnungStatusInfo(status) {
     case "bestaetigt": return { farbe: "gruen",  label: "bestätigt" };
     case "manuell":    return { farbe: "blau",   label: "manuell zugeordnet" };
     case "abgelehnt":  return { farbe: "orange", label: "abgelehnt (pauschal)" };
+    case "automatisch": return { farbe: "gruen", label: "automatisch zugeordnet" };   // R3.4 S3
     case "vorschlag":
     default:           return { farbe: "grau",   label: "Vorschlag offen" };
   }
@@ -284,7 +318,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
   periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
   const modell = kostenmodell(einstellungen);
   const alle = periode
-    ? expandRecurring(kostenPositionen || []).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso))
+    ? positionenDerPeriode(expandRecurring(kostenPositionen || [], { bis: kostenHorizont(periode, ankerIso) }), periode, ankerIso)
     : (kostenPositionen || []);
   const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
     ...alle.map(modellSchluessel)])];
@@ -321,7 +355,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
       gemischt: effektiv.length > 1,
       istStandard: modellWirkung === (KOSTENMODELL_STANDARD[kat] || "pauschal_tage"),
       anzahl: pos.length,
-      summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, satzBasis), 0)),
+      summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, (kp && kp.satzAb && satzBasis.jeSatz && satzBasis.jeSatz[kp.id]) || satzBasis), 0)),   // ST-06 : la base bornée du moteur
       // Celles qui échappent au modèle : il faut le dire, sinon on croit régler
       // quelque chose qui ne bougera pas.
       eigeneRegel: pos.filter((kp) => wirkungFuer(kp, modell) !== modellWirkung).length,
@@ -385,6 +419,13 @@ export function kostenVorschlag(kp, modell = null, baustellen = []) {
 /** Baustelle EFFECTIVE d'un Kosten-Item après décision du Statistiker.
  *  decision = { status, baustelle } ; sans décision → le Vorschlag fait foi.
  *  Retour : { baustelle|null (null = pauschal/global), pauschal, status }. */
+/** R3.4 S3 : la source a fixé la Baustelle, et aucune décision ne la contredit. */
+export function automatischZugeordnet(kp, decision) {
+  const d = decision || null;
+  return !!kp && kp.zuordnung === "automatisch" && !!clean(kp.baustelle)
+    && (!d || !d.status || d.status === "vorschlag");
+}
+
 export function effektiveZuordnung(kp, decision, modell = null, baustellen = []) {
   const v = kostenVorschlag(kp, modell, baustellen);
   const d = decision || null;
@@ -393,6 +434,13 @@ export function effektiveZuordnung(kp, decision, modell = null, baustellen = [])
   // ne peut la contredire sans être explicite (manuell avec une Baustelle).
   if (v.nichtUmlegen && (!d || d.status !== "manuell" || !clean(d.baustelle)))
     return { baustelle: null, pauschal: false, nichtUmlegen: true, status: d && d.status ? d.status : "vorschlag" };
+  // 28.10.2026 · R3.4 S3 (avec le lot Kraftstoff) — « 1,26 € comptés sur
+  // ECRAN-TEST, mais la Kostenzuordnung dit Vorschlag offen ». Une position
+  // dont la SOURCE a déjà fixé la Baustelle (`zuordnung: "automatisch"` :
+  // Schicht de l'Anfrage, Tankbeleg-Zuordnung libérée) n'attend personne :
+  // « automatisch zugeordnet ». Une décision du Statistiker garde la main.
+  if (automatischZugeordnet(kp, d))
+    return { baustelle: clean(kp.baustelle), pauschal: false, status: "automatisch" };
   if (!d || !d.status || d.status === "vorschlag") {
     // §C.4 : « direkt » sans cible résoluble n'est PAS une pauschalisation —
     // c'est une question ouverte. Le flag `offen` survit jusqu'au calcul.
@@ -431,7 +479,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
     };
   });
   // Vorschläge encore ouverts d'abord (à traiter), puis par date décroissante.
-  const rang = { vorschlag: 0, manuell: 1, bestaetigt: 2, abgelehnt: 3 };
+  const rang = { vorschlag: 0, manuell: 1, bestaetigt: 2, automatisch: 2, abgelehnt: 3 };
   return liste.sort((a, b) =>
     (rang[a.status] - rang[b.status]) || String(b.datum || "").localeCompare(String(a.datum || "")));
 }
@@ -440,6 +488,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
 export function offeneVorschlaege(kostenPositionen, decisions) {
   return (kostenPositionen || []).filter((kp) => {
     const d = (decisions || {})[kp.id];
+    if (automatischZugeordnet(kp, d)) return false;   // R3.4 S3 : rien à traiter
     return !d || !d.status || d.status === "vorschlag";
   }).length;
 }
@@ -551,9 +600,67 @@ export function groessteResteCt(werteEur = []) {
 /** Agrège les Einsätze d'une période par Baustelle : Lohn, Kraftstoff
  *  (Schicht), Erlös + méta (kunde, anzahl, tage). `maps` = buildGeld
  *  ({ lohnBy, fuelBy, erloes }) keyed par einsatz.id. */
+// ------------------------------------------------------------
+//  28.10.2026 · R3.4 S1 — LA SÉRIE PAR MOIS NE REFAISAIT PAS LE TOTAL.
+//  Test d'écran (Staging, ECRAN-TEST) : Rentabilität 2026 Kosten 431,45 €,
+//  « Verlauf nach Monat » 2026-10 = 1,26 € et rien d'autre — 430,19 € (le Lohn
+//  du 03.11, la Pauschal-Umlage…) dans AUCUN mois. La série ne lisait que les
+//  Kosten-Positionen directes. Désormais le moteur range CHAQUE centime de la
+//  ligne sous son jour (`kostenJeTag`) : Lohn au jour de la Schicht, position
+//  au jour de son datum (ou réparti sur son Leistungszeitraum), Pauschal-Umlage
+//  sur les jours de travail de la ligne. Invariant : Σ jours = `kosten`.
+//  Ce qui n'a pas de jour (Material valorisé sans date) va sous la clé "".
+// ------------------------------------------------------------
+function tagIsoVon(d) {
+  if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d)) return d.slice(0, 10);
+  const x = d instanceof Date ? d : (d ? new Date(d) : null);
+  return (x && !isNaN(x)) ? `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}` : "";
+}
+function tagBuchen(row, tag, cents) {
+  if (!row || !cents) return;
+  if (!row._tagCt) row._tagCt = new Map();
+  const k = tag || "";
+  row._tagCt.set(k, (row._tagCt.get(k) || 0) + cents);
+}
+/** Les jours d'une position : son Leistungszeitraum (von–bis, réparti au
+ *  centime par jour), sinon son datum, sinon "" (sans jour). */
+function positionTageBuchen(row, kp, betragCt) {
+  const von = clean(kp && kp.von), bis = clean(kp && kp.bis);
+  if (kp && kp.satzModus !== "satz" && ISO_RE.test(von) && ISO_RE.test(bis) && von <= bis) {
+    const a = tagNr(von), n = tagNr(bis) - a + 1;
+    if (n > 1 && n <= 4000) {
+      // Arrondi CUMULÉ (comme `positionenDerPeriode`) : le résidu se répartit
+      // le long du Zeitraum, il ne s'entasse pas sur les derniers jours.
+      for (let i = 0; i < n; i++)
+        tagBuchen(row, isoVonTagNr(a + i), Math.round(betragCt * (i + 1) / n) - Math.round(betragCt * i / n));
+      return;
+    }
+    if (n === 1) { tagBuchen(row, von, betragCt); return; }
+  }
+  tagBuchen(row, tagIsoVon(clean(kp && kp.datum)) || (ISO_RE.test(von) ? von : ""), betragCt);
+}
+
+/** LAUF 4 · R3 (audit remontée) — les MOIS où le carburant RÉEL de chaque Baustelle existe :
+ *  Map Baustelle → Set(« AAAA-MM »), lue sur les positions Kraftstoff réelles (Anfrage,
+ *  Postfach, ou catégorie « kraftstoff » rattachée) des chantiers de `echterKraftstoff`.
+ *  Un chantier de l'ensemble SANS position datée ici garde l'ancienne règle (silence
+ *  partout). `null` sans ensemble. */
+export function echteKraftstoffMonate(positionen = [], echterKraftstoff = null) {
+  if (!(echterKraftstoff instanceof Set)) return null;
+  const out = new Map();
+  for (const p of positionen || []) {
+    if (!p || !(p.quelle === "kraftstoff_anfrage" || p.quelle === "kraftstoff_postfach" || (!p.quelle && p.kategorie === "kraftstoff"))) continue;
+    const b = clean(p.baustelle), m = String(p.datum || "").slice(0, 7);
+    if (!b || !/^\d{4}-\d{2}$/.test(m) || !echterKraftstoff.has(b)) continue;
+    if (!out.has(b)) out.set(b, new Set());
+    out.get(b).add(m);
+  }
+  return out;
+}
+
 export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erloes = {},
   lohnTeile = {},
-  periode = "jahr", ankerIso = new Date(), echterKraftstoff = null } = {}) {
+  periode = "jahr", ankerIso = new Date(), echterKraftstoff = null, echtMonate = null } = {}) {
   // ANTI-DOUBLE-COMPTE (25.07). `fuelBy` est une ESTIMATION : km × consommation
   // × prix, calculée depuis les adresses, et seulement si quelqu'un a lancé le
   // calcul de la semaine. Depuis que le carburant RÉEL (demandes acceptées,
@@ -645,11 +752,16 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   //  même une fois par mois, jamais par Schicht — la règle ne dépend pas de la
   //  bonne volonté de l'appelant.
   // ------------------------------------------------------------
-  const lohnLinie = (row, monat, lohnart, eur) => {
+  const lohnLinie = (row, monat, lohnart, eur, tag = "") => {
     const v = +eur;
     if (!Number.isFinite(v) || !v) return;
     const k = `${monat}|${lohnart}`;
     row._lohnLinien.set(k, (row._lohnLinien.get(k) || 0) + v);
+    // R3.4 S1 : le JOUR de chaque euro de la ligne, pour la série mensuelle.
+    if (!row._lohnTage) row._lohnTage = new Map();
+    if (!row._lohnTage.has(k)) row._lohnTage.set(k, new Map());
+    const jt = row._lohnTage.get(k);
+    jt.set(tag, (jt.get(tag) || 0) + v);
   };
   const lohnMonatVon = (d) => {
     const x = d instanceof Date ? d : (d ? new Date(d) : null);
@@ -661,25 +773,38 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     if (!row.kunde && e.kunde) row.kunde = e.kunde;
     if (!row.anr && e.anr) row.anr = e.anr;
     const lohnMonat = lohnMonatVon(e.date);
+    const eTag = tagIsoVon(e.date);
     const teile = lohnTeile && lohnTeile[e.id];
     if (teile) {
-      lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund);
-      for (const z of (teile.zu || [])) lohnLinie(row, lohnMonat, z.lohnart || LOHNART_GRUNDLOHN, z.eur);
+      lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund, eTag);
+      for (const z of (teile.zu || [])) lohnLinie(row, lohnMonat, z.lohnart || LOHNART_GRUNDLOHN, z.eur, eTag);
       // BEFUND LNS-005 : le VMA versé est un coût de main-d'œuvre du chantier,
       // et il entre ici comme toute autre ligne de Lohnart — un arrondi par
       // (mois, Lohnart), jamais par Schicht. À 0 en régime « hinweis » :
       // `lohnLinie` écarte alors la ligne, et la Rentabilität ne bouge pas.
-      lohnLinie(row, lohnMonat, teile.vmaLohnart || VMA_LOHNART, teile.vma);
+      lohnLinie(row, lohnMonat, teile.vmaLohnart || VMA_LOHNART, teile.vma, eTag);
     } else {
-      lohnLinie(row, lohnMonat, "GRUND", lohnBy[e.id]);
+      lohnLinie(row, lohnMonat, "GRUND", lohnBy[e.id], eTag);
     }
-    if (!(echt && echt.has(row.baustelle))) row.kraftstoffCt += ct(fuelBy[e.id]);
+    // LAUF 4 · R3 : le réel ne remplace l'estimation que dans le MOIS où il existe (`echtMonate`,
+    // Baustelle → mois) — un ticket d'octobre n'efface plus septembre. Sans carte : comme avant.
+    if (!(echt && echt.has(row.baustelle) && (!(echtMonate instanceof Map) || !echtMonate.has(row.baustelle) || echtMonate.get(row.baustelle).has(lohnMonat)))) {
+      row.kraftstoffCt += ct(fuelBy[e.id]);
+      tagBuchen(row, eTag, ct(fuelBy[e.id])); if (ct(fuelBy[e.id])) (row._herkunft = row._herkunft || []).push({ id: "schaetzung:" + e.id, spalte: "kraftstoff", kategorie: "kraftstoff", label: "Kraftstoff-Schätzung (km × Verbrauch × Preis)", quelle: "schaetzung", datum: eTag || null, betrag: eur2(ct(fuelBy[e.id])) });   // EXT-01 : la cellule Kraftstoff nomme aussi son estimation (Herkunft = cellule)
+    }
     // BEFUND LNS-001 : la part EXACTE de l'Einsatz s'accumule, elle ne
     // s'arrondit pas ici. L'arrondi tombe une seule fois, plus bas.
     row._erloesEur += +erloes[e.id] || 0;
-    if (e.wirk && e.wirk.zaehlt) {
-      row.anzahl += 1;
+    // 28.10.2026 · R3.4 S4 — une ligne de plan SANS heures (horaire vide,
+    // `net` mesuré à 0) n'est pas un jour de travail : elle ne prend aucune
+    // part de la Pauschal-Umlage ni des taux €/Einsatztag. `net` absent
+    // (appelant ancien, banc) : on ne juge pas, comme avant.
+    const ohneStunden = e.net != null && !(+e.net > 0) && !(+lohnBy[e.id] > 0);
+    if (e.wirk && e.wirk.zaehlt && !ohneStunden) {
+      row.anzahl += 1; (row._personen || (row._personen = new Set())).add(clean(e.name).toLowerCase() || String(e.id));   // QCM C7 : Personen je Baustelle
       row._tage.add(`${e.baustelle}|${e.wi}|${e.tag}`);
+      if (!row._tagDatum) row._tagDatum = new Map();
+      row._tagDatum.set(`${e.baustelle}|${e.wi}|${e.tag}`, eTag);
     }
   }
   // Décision 4 : l'arrondi tombe ICI, une fois par ligne (mois, Lohnart).
@@ -688,6 +813,12 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     let lohnCt = 0;
     for (const eur of row._lohnLinien.values()) lohnCt += ct(eur);
     row.lohnCt = lohnCt;
+    // R3.4 S1 : chaque ligne (mois, Lohnart) se rend à ses jours au centime —
+    // la somme des jours vaut `ct(ligne)`, donc Σ jours = `lohnCt`.
+    for (const jt of (row._lohnTage || new Map()).values()) {
+      const tage = [...jt.keys()];
+      groessteResteCt(tage.map((t) => jt.get(t))).forEach((c, i) => tagBuchen(row, tage[i], c));
+    }
   }
   // BEFUND LNS-001 : et l'Erlös se répartit AU CENTIME, une seule fois.
   const zeilen = [...bs.values()];
@@ -702,6 +833,116 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
  *  (datum du coût). */
 // betragCt d'une position : montant fixe OU taux × base (€/Einsatztag, €/Einsatz).
 // satzBasis = { einsatztag: ΣEinsatz-Tage, einsatz: ΣEinsätze } de la période.
+// R3.3 : un TAUX se vaut sur la base de la période ENTIÈRE — ses occurrences
+// dépliées (`expandRecurring`, même id) ne le multiplient pas : 12 × satz × base
+// de l'année en vue « Jahr ». Une occurrence par id et par période.
+export function satzEinmalJePeriode(positionen = []) {
+  const gesehen = new Set();
+  return (positionen || []).filter((kp) => {
+    if (!kp || kp.satzModus !== "satz" || kp.id == null) return true;
+    if (gesehen.has(kp.id)) return false;
+    gesehen.add(kp.id);
+    return true;
+  });
+}
+
+// ============================================================
+//  27.10.2026 R3.3 INHABER-ENTSCHEID (Etappe 2, Punkt 3) — MONATSPOSTEN
+//  TAGEWEISE AUF DIE PERIODE.
+//
+//  Un poste MENSUEL (loyer Unterkunft, part mensuelle d'une Versicherung,
+//  coût récurrent « monatlich ») portait la date du 1er (ou de l'échéance) :
+//  la semaine qui contenait ce jour portait le mois ENTIER, les autres rien.
+//  Désormais il se répartit au jour près sur sa fenêtre (son mois, ou son
+//  von/bis s'il en porte) : la période reçoit la part de ses jours.
+//  Centgenau : part = round(ct·fin/N) − round(ct·début/N) — des périodes
+//  voisines se recollent exactement au montant du mois.
+// ============================================================
+const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+const tagNr = (iso) => { const [y, m, d] = iso.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); };
+const isoVonTagNr = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+function monatsFenster(datum) {
+  const [y, m] = String(datum).slice(0, 7).split("-").map(Number);
+  if (!y || !m) return null;
+  return { von: `${y}-${p2(m)}-01`, bis: `${y}-${p2(m)}-${p2(new Date(y, m, 0, 12).getDate())}` };
+}
+/** La fenêtre de répartition d'une position, ou null (elle compte par datum). */
+export function anteilsFenster(kp) {
+  if (!kp || kp.satzModus === "satz") return null;
+  const monatlich = kp.monatsposten === true || kp.rhythmus === "monatlich";
+  const von = clean(kp.von), bis = clean(kp.bis);
+  const zeitraum = ISO_RE.test(von) && ISO_RE.test(bis) && von <= bis;
+  // 27.10.2026 R3.3 INHABER-ENTSCHEID (Etappe 2, Punkt 4) — LEISTUNGSZEITRAUM
+  // ANTEILIG : un poste unique (einmalig) avec von/bis sur plusieurs mois
+  // tombait ENTIER dans la période de son datum, et se répartissait sur les
+  // chantiers actifs de TOUT le Leistungszeitraum. Désormais chaque période
+  // reçoit la part de ses jours, et la répartition se fait sur les chantiers
+  // actifs de CETTE part (von/bis ramenés à l'intersection).
+  const einmalig = !kp.rhythmus || kp.rhythmus === "einmalig";
+  // ST-03 (LAUF 4) : une occurrence MENSUELLE avec Leistungszeitraum ne s'étale pas sur tout le
+  // Zeitraum — sa fenêtre est SON mois, borné par von/bis (vide hors Zeitraum : elle ne compte pas).
+  if (zeitraum && monatlich && kp.datum) {
+    const mf = monatsFenster(kp.datum);
+    if (mf) return { von: mf.von > von ? mf.von : von, bis: mf.bis < bis ? mf.bis : bis };
+  }
+  if (zeitraum && (monatlich || einmalig)) return { von, bis };
+  if (!monatlich) return null;
+  return kp.datum ? monatsFenster(kp.datum) : null;
+}
+/** Les positions de la période, chacune avec SA part (même règle partout :
+ *  Rentabilität, Kosten-Inventar). Le reste : filtre par datum, comme avant. */
+export function positionenDerPeriode(positionen = [], periode, ankerIso) {
+  const pf = periodenFenster(periode, ankerIso);
+  const out = [];
+  for (const kp of positionen || []) {
+    // LAUF 4 · ST-06 : un TAUX (€/Einsatztag, €/Einsatz) sans rythme vaut à partir du mois de sa date
+    // (∩ von/bis, guelltigBis) dans CHAQUE période qui le croise — plus seulement celle de sa date.
+    // Période entamée : `satzAb`/`satzBis` bornent la base (satzBasisImFenster). Σ mois = Jahr.
+    if (pf && kp && kp.satzModus === "satz" && (!kp.rhythmus || kp.rhythmus === "einmalig") && ISO_RE.test(clean(kp.datum))) {
+      // Au MOIS près (décision B.stat, Wortlaut muet) : la date d'un taux ancre son mois entier,
+      // comme l'ont toujours lu Monat/Jahr (n°85, kosten-chemins ③) ; le début et la fin se
+      // posent au 1er du mois de la date et au dernier jour du mois de guelltigBis/bis.
+      const abTag = [clean(kp.datum), clean(kp.von)].filter((x) => ISO_RE.test(x)).sort().pop();
+      const endeTag = [clean(kp.guelltigBis), clean(kp.bis)].filter((x) => ISO_RE.test(x)).sort()[0] || null;
+      const ab = monatsFenster(abTag).von, ende = endeTag ? monatsFenster(endeTag).bis : null;
+      if (ab > pf.bis || (ende && ende < pf.von)) continue;
+      const teilAb = ab > pf.von ? ab : null, teilBis = ende && ende < pf.bis ? ende : null;
+      out.push(teilAb || teilBis ? { ...kp, satzAb: teilAb || pf.von, satzBis: teilBis || pf.bis } : kp);
+      continue;
+    }
+    const f = pf && anteilsFenster(kp);
+    if (!f) {
+      if (!kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)) out.push(kp);
+      continue;
+    }
+    const a = tagNr(f.von), b = tagNr(f.bis) + 1, n = b - a;
+    const s = Math.max(a, tagNr(pf.von)), e = Math.min(b, tagNr(pf.bis) + 1);
+    if (!(n > 0) || e <= s) continue;
+    if (s === a && e === b) { out.push(kp); continue; }
+    const gesamtCt = ct(kp.betrag);
+    const teilCt = Math.round(gesamtCt * (e - a) / n) - Math.round(gesamtCt * (s - a) / n);
+    const teil = { ...kp, betrag: eur2(teilCt), anteilTage: e - s, anteilVonTagen: n };
+    if (clean(kp.von) && clean(kp.bis)) { teil.von = isoVonTagNr(s); teil.bis = isoVonTagNr(e - 1); }
+    out.push(teil);
+  }
+  return satzEinmalJePeriode(out);
+}
+
+/** ST-06 : la base d'un taux sur une fenêtre [von, bis] (AAAA-MM-JJ) — mêmes règles que
+ *  `baustellenBasis` : Einsatztage = (Baustelle, semaine, jour) distincts qui comptent, avec heures. */
+export function satzBasisImFenster(einsaetze = [], von, bis) {
+  const tage = new Set(); let einsatz = 0;
+  for (const e of einsaetze || []) {
+    if (!e || !(e.wirk && e.wirk.zaehlt) || (e.net != null && !(+e.net > 0))) continue;
+    const d = e.date instanceof Date ? e.date : (e.date ? new Date(e.date) : null);
+    if (!d || isNaN(d)) continue;
+    const t = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    if (t < von || t > bis) continue;
+    einsatz += 1; tage.add(`${clean(e.baustelle) || "—"}|${e.wi}|${e.tag}`);
+  }
+  return { einsatztag: tage.size, einsatz };
+}
+
 export function positionBetragCt(kp, satzBasis = {}) {
   if (kp && kp.satzModus === "satz") {
     const basis = kp.einheit === "einsatz" ? (satzBasis.einsatz || 0) : (satzBasis.einsatztag || 0);
@@ -754,6 +995,10 @@ const leereZeile = (key) => ({ baustelle: key, kunde: "", anr: "",
 export function kostenSpalte(kategorie) {
   if (kategorie === "material") return "materialCt";
   if (kategorie === "kraftstoff") return "kraftstoffCt";
+  // 28.10.2026 · R3.4 S2 — l'Unterkunft a SA colonne : le test d'écran
+  // (ECRAN-TEST, Haus 600 €/Monat) ne la trouvait nulle part, fondue dans
+  // « Sonstige ». Les cinq colonnes deviennent six ; `sonstige` ne la porte plus.
+  if (kategorie === "unterkunft") return "unterkunftCt";
   return "sonstigeCt";
 }
 
@@ -817,8 +1062,14 @@ export const KFZ_KATEGORIEN = ["steuern", "leasing", "kfz", "fuhrpark"];
 /** Le POSTE de la Defizit-Analyse qui reçoit une catégorie de coût.
  *  Une seule autorité : les trois sites de ventilation passent par
  *  `bucheKostenPosition`, aucun ne redérive. */
-export function defizitPosten(kategorie) {
+/** LAUF 4 · t24 (vt10f) — la réparation d'un véhicule : F1-4 (fuhrpark-f1) range panne,
+ *  Unfall, Wartung et l'art « reparatur » du ledger en « frei · Kfz-Reparatur ». C'est une
+ *  dépense du PARC : le poste Kfz la porte, comme avant F1-4 (le Wortlaut F1-4 ne parle que
+ *  de la famille, jamais de vider la colonne Kfz). */
+export const KFZ_FREI = "Kfz-Reparatur";
+export function defizitPosten(kategorie, kategorieFrei = null) {
   const k = clean(kategorie);
+  if (k === "frei" && clean(kategorieFrei) === KFZ_FREI) return "kfz";
   if (k === "material") return "material";
   if (k === "kraftstoff") return "kraftstoff";
   if (k === "unterkunft") return "unterkunft";
@@ -829,14 +1080,13 @@ export function defizitPosten(kategorie) {
 /** Porte unique d'écriture d'une position de coût sur une ligne de
  *  rentabilité : la COLONNE (Rentabilität, inchangée) et le POSTE
  *  (Defizit-Analyse, cinq noms du cahier) se remplissent ensemble.
- *  `unterkunftCt` est le sous-total d'`sonstigeCt` qui vient du
- *  logement ; le poste Kfz est le reste de `sonstige` + la Pauschal-Umlage. */
-export function bucheKostenPosition(zeile, kategorie, betragCt) {
+ *  `unterkunftCt` est la colonne du logement (R3.4 S2 : plus un
+ *  sous-total de `sonstigeCt`) ; le poste Kfz est le reste de `sonstige` + la Pauschal-Umlage. */
+export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
   if (!zeile) return;
-  zeile[kostenSpalte(kategorie)] += betragCt;
-  const posten = defizitPosten(kategorie);
-  if (posten === "unterkunft")
-    zeile.unterkunftCt = (zeile.unterkunftCt || 0) + betragCt;
+  const spalte = kostenSpalte(kategorie);
+  zeile[spalte] = (zeile[spalte] || 0) + betragCt;
+  const posten = defizitPosten(kategorie, kp && kp.kategorieFrei);
   if (posten === "kfz")
     zeile.kfzCt = (zeile.kfzCt || 0) + betragCt;
   // BEFUND LNS-007 : le chemin de RETOUR du poste vers ce qui le remplit.
@@ -844,7 +1094,18 @@ export function bucheKostenPosition(zeile, kategorie, betragCt) {
   // la ligne de chantier reste un agrégat anonyme (cahier §13).
   if (!zeile._katCt) zeile._katCt = new Map();
   const kat = clean(kategorie) || "frei";
-  zeile._katCt.set(kat, (zeile._katCt.get(kat) || 0) + betragCt);
+  // t24 : la clé garde le poste — « frei » d'une réparation (poste Kfz) et « frei » ordinaire (Sonstige) ne se mêlent pas
+  const katKey = posten === "kfz" && kat === "frei" ? kat + "\u0000" + KFZ_FREI : kat;
+  zeile._katCt.set(katKey, (zeile._katCt.get(katKey) || 0) + betragCt);
+  if (kp) positionTageBuchen(zeile, kp, betragCt); else tagBuchen(zeile, "", betragCt);   // R3.4 S1
+  // 28.10.2026 · R3.4 S4 — « Sonstige 17,50 € » sans origine lisible : la
+  // colonne doit pouvoir nommer CHAQUE position qui la remplit (clic → Herkunft).
+  if (kp) {
+    if (!zeile._herkunft) zeile._herkunft = [];
+    zeile._herkunft.push({ id: kp.id || null, spalte: spalte.slice(0, -2), kategorie: kat,
+      label: kostenPositionLabel(kp), quelle: clean(kp.quelle) || (kp.eigen ? "eigene" : null),
+      datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt), fahrzeug: (kp.fahrzeugAnteil && kp.fahrzeugAnteil.baustelle) ? kp.fahrzeugAnteil : null });   // EXT-01 : la part d'un véhicule dit son véhicule et ses jours (fuhrpark/kostenAnteil.js)
+  }
 }
 
 export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
@@ -859,14 +1120,15 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   const modell = kostenmodell(einstellungen);
   // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
-  let nichtUmgelegtCt = 0;
-  for (const kp of kostenPositionen || []) {
-    if (kp.datum && !inPeriode(kp.datum, periode, ankerIso)) continue;
+  let nichtUmgelegtCt = 0; const satzJe = {};
+  for (const kp of positionenDerPeriode(kostenPositionen, periode, ankerIso)) {   // 27.10.2026 R3.3 E2 (3) : la part de la période
     const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
-    if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, satzBasis); continue; }
-    const betragCt = positionBetragCt(kp, satzBasis);
+    const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis) : satzBasis;   // ST-06
+    if (kp && kp.satzAb && kp.id != null) satzJe[kp.id] = basisKp;   // ST-06 : l'Inventar relit la même base (res.basis.jeSatz)
+    if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, basisKp); continue; }
+    const betragCt = positionBetragCt(kp, basisKp);
     // §C.4 / Regel 8 : une affectation directe SANS cible fiable ne se
     // répartit pas en douce — elle attend, visible, dans la file de contrôle.
     if (eff.offen && !eff.baustelle) {
@@ -898,7 +1160,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         const teilCt = i === teile.length - 1 ? rest
           : Math.round(betragCt * (gleich ? 1 : (+a.prozent || 0)) / totalPz);
         rest -= teilCt;
-        bucheKostenPosition(bs.get(key), kp.kategorie, teilCt);
+        bucheKostenPosition(bs.get(key), kp.kategorie, teilCt, kp);
       });
       continue;
     }
@@ -910,7 +1172,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         const von = new Date(kp.von + "T00:00:00"), bis = new Date(kp.bis + "T23:59:59");
         const tageBy = {};
         for (const e of einsaetze || []) {
-          if (!e || !(e.wirk && e.wirk.zaehlt)) continue;
+          if (!e || !(e.wirk && e.wirk.zaehlt) || (e.net != null && !(+e.net > 0))) continue;   // R3.4 S4 : sans heures, pas un jour
           const d = e.date ? new Date(e.date) : null;
           if (!d || d < von || d > bis) continue;
           const k = clean(e.baustelle) || "—"; tageBy[k] = (tageBy[k] || 0) + 1;
@@ -918,14 +1180,25 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         const keys = Object.keys(tageBy);
         const totalT = keys.reduce((s, k) => s + tageBy[k], 0);
         if (keys.length && totalT > 0) {
-          let rest = betragCt;
+          // ST-04 (LAUF 4) : le Zeitraum RESTREINT les chantiers servis, il ne remplace pas la clé
+          // choisie (wirkungFuer, Wortlaut 25.07). Umsatz : l'Erlös de la ligne (≥ 0, ST-02) ;
+          // gleich : parts égales ; Schichten / Tage : les Einsätze comptants du Zeitraum.
+          // Base nulle (aucun Erlös positif) → repli sur les Einsätze du Zeitraum, comme anteilSchluessel.
+          const w = wirkungFuer(kp, modell);
+          let gewicht = tageBy, schl = "leistungszeitraum";
+          if (w === "pauschal_umsatz") {
+            const g = Object.fromEntries(keys.map((k) => [k, Math.max(0, +((bs.get(k) || {}).erloesCt) || 0)]));
+            if (keys.some((k) => g[k] > 0)) { gewicht = g; schl = "leistungszeitraum:umsatzanteil"; }
+          } else if (w === "pauschal_gleich") { gewicht = Object.fromEntries(keys.map((k) => [k, 1])); schl = "leistungszeitraum:gleichverteilung"; }
+          else if (w === "pauschal_schichten") schl = "leistungszeitraum:schichtenanteil";
+          const totalG = keys.reduce((s, k) => s + (gewicht[k] || 0), 0);
+          const teile = groessteResteCt(keys.map((k) => (betragCt / 100) * (gewicht[k] || 0) / totalG));
           keys.forEach((k, i) => {
+            if (!(teile[i] || (gewicht[k] || 0) > 0)) return;
             if (!bs.has(k)) bs.set(k, leereZeile(k));
-            const teilCt = i === keys.length - 1 ? rest : Math.round(betragCt * tageBy[k] / totalT);
-            rest -= teilCt;
-            bucheKostenPosition(bs.get(k), kp.kategorie, teilCt);
+            bucheKostenPosition(bs.get(k), kp.kategorie, teile[i], kp);
           });
-          pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: "leistungszeitraum" });
+          pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: schl });
           continue;
         }
       }
@@ -972,12 +1245,12 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     // « Kraftstoff » → colonne Kraftstoff (n°247) ; le reste → « Sonstige ».
     // Et, en même temps, le POSTE du cahier (S59) : `unterkunft` garde son
     // sous-total, tout le reste de « Sonstige » se lit sous Kfz.
-    bucheKostenPosition(bs.get(key), kp.kategorie, betragCt);
+    bucheKostenPosition(bs.get(key), kp.kategorie, betragCt, kp);
   }
   // pauschalCt : total (compat) ; détail par clé pour la répartition.
   return { pauschalCt: pauschalTageCt + pauschalUmsatzCt + pauschalSchichtenCt + pauschalGleichCt,
     pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
-    pauschalItems, nichtUmgelegtCt, offenCt };
+    pauschalItems, nichtUmgelegtCt, offenCt, satzJe };
 }
 
 export function kostenPositionLabel(kp) {
@@ -1058,8 +1331,8 @@ const basisWert = (r, b) => {
   if (!r) return 0;
   if (b === "tage") return +r.tage || 0;
   if (b === "anzahl") return +r.anzahl || 0;
-  if (b === "erloes") return +r.erloesCt || 0;
-  return (+r.lohnCt || 0) + (+r.kraftstoffCt || 0) + (+r.materialCt || 0) + (+r.sonstigeCt || 0);
+  if (b === "erloes") return Math.max(0, +r.erloesCt || 0);   // ST-02 : un Erlös négatif ne prend jamais une part négative (ni l'autre > 100 %)
+  return (+r.lohnCt || 0) + (+r.kraftstoffCt || 0) + (+r.materialCt || 0) + (+r.unterkunftCt || 0) + (+r.sonstigeCt || 0);
 };
 
 /** Le Schlüssel PROPORTIONNEL : la base demandée, sinon la première suivante
@@ -1101,7 +1374,8 @@ export function rentabilitaetJeBaustelle({
   periode = "jahr", ankerIso = new Date(), sortBy = "gewinn",
   einstellungen = null, echterKraftstoff = null,
 } = {}) {
-  const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, lohnTeile, periode, ankerIso, echterKraftstoff });
+  const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, lohnTeile, periode, ankerIso, echterKraftstoff,
+    echtMonate: echteKraftstoffMonate(kostenPositionen, echterKraftstoff) });   // LAUF 4 · R3
 
   // Material (optionnel — priced par le module Material s'il existe).
   // 02.09.2026, agents — « Le matériel d'un chantier sans Einsatz de la période
@@ -1116,6 +1390,7 @@ export function rentabilitaetJeBaustelle({
     const key = clean(name) || "—";
     if (!bs.has(key)) bs.set(key, leereZeile(key));
     bs.get(key).materialCt += ct(betrag);
+    tagBuchen(bs.get(key), "", ct(betrag));   // R3.4 S1 : valorisé sans date
   }
 
   // Base des taux (€/Einsatztag, €/Einsatz) : totaux zählende de la période.
@@ -1125,7 +1400,7 @@ export function rentabilitaetJeBaustelle({
 
   // Kosten-Positionen directes → sonstige ; pauschal → 2 pools (pro_kopf_tag / umsatzanteil).
   const { pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
-    pauschalItems, nichtUmgelegtCt, offenCt } =
+    pauschalItems, nichtUmgelegtCt, offenCt, satzJe } =
     verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
       satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze, einstellungen });
 
@@ -1221,18 +1496,27 @@ export function rentabilitaetJeBaustelle({
   if (!rows.length) verteiltCt = 0;
 
   const fertig = rows.map((r) => {
-    const kostenCt = r.lohnCt + r.kraftstoffCt + r.materialCt + r.sonstigeCt + r.pauschalCt;
+    // R3.4 S1 : la Pauschal-Umlage de la ligne se range sur SES jours de
+    // travail (la clé qui l'a fait naître), au centime ; sans jour : "".
+    const tagGew = new Map();
+    for (const t of (r._tagDatum || new Map()).values()) tagGew.set(t, (tagGew.get(t) || 0) + 1);
+    const gTage = [...tagGew.keys()], gSumme = gTage.reduce((x, t) => x + tagGew.get(t), 0);
+    if (r.pauschalCt && gSumme > 0)
+      groessteResteCt(gTage.map((t) => r.pauschalCt / 100 * tagGew.get(t) / gSumme))
+        .forEach((c, i) => tagBuchen(r, gTage[i], c));
+    else tagBuchen(r, "", r.pauschalCt);
+    const kostenCt = r.lohnCt + r.kraftstoffCt + r.materialCt + (r.unterkunftCt || 0) + r.sonstigeCt + r.pauschalCt;
     const gewinnCt = r.erloesCt - kostenCt;
     // S59 — les CINQ POSTES du cahier, à côté des cinq colonnes de la
-    // Rentabilität (qui ne bougent pas d'un centime). `unterkunftCt` est la
-    // part de « Sonstige » qui vient du logement ; Kfz porte le reste de
-    // « Sonstige » et la Pauschal-Umlage. Somme des cinq = `kosten`, exacte.
+    // Rentabilität. `unterkunftCt` est la colonne du logement (R3.4 S2, sortie
+    // de « Sonstige ») ; Kfz porte le PARC seul, et
+    // la Pauschal-Umlage est son propre poste (27.10). Somme des postes = `kosten`, exacte.
     const unterkunftCt = r.unterkunftCt || 0;
-    // LNS-007 : le PARC (et la Pauschal-Umlage, qui est du carburant de
-    // Besondere Fahrt et des frais de parc répartis) d'un côté ; de l'autre,
-    // ce qui reste de « Sonstige » sous son propre nom.
-    const kfzCt = (r.kfzCt || 0) + r.pauschalCt;
-    const sonstigeRestCt = r.sonstigeCt - unterkunftCt - (r.kfzCt || 0);
+    // LNS-007 : le PARC d'un côté ; de l'autre, ce qui reste de « Sonstige »
+    // sous son propre nom. 27.10.2026 · DÉCISION DE WILFRID « sépare le Kfz » :
+    // la Pauschal-Umlage (forfaits répartis, de toute catégorie) ne se lit plus « Kfz ».
+    const kfzCt = r.kfzCt || 0;
+    const sonstigeRestCt = r.sonstigeCt - (r.kfzCt || 0);   // R3.4 S2 : l'Unterkunft n'est plus dans `sonstigeCt`
     return {
       baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
       lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt),
@@ -1242,10 +1526,17 @@ export function rentabilitaetJeBaustelle({
       sonstigeRest: eur2(sonstigeRestCt),
       // LNS-007 : ce que le poste doit pouvoir NOMMER. Trié par poids, sans
       // un nom d'homme ni une bezeichnung — la catégorie et son euro.
-      kategorien: [...(r._katCt || new Map())].map(([kategorie, ctBetrag]) => ({
-        kategorie, label: KAT_LABEL[kategorie] || kategorie,
-        posten: defizitPosten(kategorie), betrag: eur2(ctBetrag),
-      })).sort((a, b) => b.betrag - a.betrag || a.kategorie.localeCompare(b.kategorie)),
+      kategorien: [...(r._katCt || new Map())].map(([schluessel, ctBetrag]) => {
+        const [kategorie, frei = null] = String(schluessel).split("\u0000");
+        return { kategorie, label: frei || KAT_LABEL[kategorie] || kategorie,
+          posten: defizitPosten(kategorie, frei), betrag: eur2(ctBetrag) };
+      }).sort((a, b) => b.betrag - a.betrag || a.kategorie.localeCompare(b.kategorie)),
+      // R3.4 S4 : les positions derrière les colonnes directes (Unterkunft,
+      // Sonstige, Kraftstoff réel, Material saisi) — `spalte` dit laquelle.
+      herkunft: (r._herkunft || []).slice(),
+      // R3.4 S1 : chaque centime de `kosten` sous son jour ("" = sans jour).
+      kostenJeTag: Object.fromEntries([...(r._tagCt || new Map())]
+        .filter(([, c]) => c).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([t, c]) => [t, eur2(c)])),
       kosten: eur2(kostenCt), erloes: eur2(r.erloesCt),
       gewinn: eur2(gewinnCt),
       marge: r.erloesCt > 0 ? Math.round((gewinnCt / r.erloesCt) * 1000) / 10 : null,
@@ -1270,7 +1561,7 @@ export function rentabilitaetJeBaustelle({
       defizit: r.erloesCt > 0 && gewinnCt < 0,
       // …et ce qui attend une facture se compte à part, sous son vrai nom.
       erloesFehlt: r.erloesCt === 0 && kostenCt > 0,
-      anzahl: r.anzahl, tage: r.tage,
+      anzahl: r.anzahl, tage: r.tage, personen: r._personen ? r._personen.size : 0, kleineGruppe: istKleineGruppe(r._personen ? r._personen.size : 0, r.lohnCt),
       _ct: { lohn: r.lohnCt, kraftstoff: r.kraftstoffCt, material: r.materialCt,
         sonstige: r.sonstigeCt, pauschal: r.pauschalCt, kosten: kostenCt,
         unterkunft: unterkunftCt, kfz: kfzCt, sonstigeRest: sonstigeRestCt,
@@ -1330,13 +1621,18 @@ export function rentabilitaetJeBaustelle({
       basen: { tage: sTage.basis, umsatz: sUmsatz.basis, schichten: sSchichten.basis },
     },
     periode, ankerKey: periodenKey(ankerIso, periode),
+    // R3.3 : le tri voyage avec le résultat — `mitLohnkosten` change les
+    // Gewinne après coup et doit pouvoir retrier.
+    sortBy,
     // n°85 : la base des taux (€/Einsatztag, €/Einsatz) sort du moteur, pour
     // que l'inventaire vaille ses positions comme lui — et pas à zéro.
-    basis: { einsatztag: basisTage, einsatz: basisEinsatz },
+    basis: { einsatztag: basisTage, einsatz: basisEinsatz, jeSatz: satzJe || {} },   // ST-06 : jeSatz = base bornée d'un taux entamé
   };
 }
 
-export const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name"];
+// K20.7 (Cockpit-Test K4) : « kunde » kommt HINTEN dazu — die Proben lesen
+// die Sortier-Optionen nach ihrem Rang.
+export const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name", "kunde"];
 export function sortiereRentabilitaet(zeilen, sortBy = "gewinn") {
   const arr = [...(zeilen || [])];
   switch (sortBy) {
@@ -1344,9 +1640,59 @@ export function sortiereRentabilitaet(zeilen, sortBy = "gewinn") {
     case "kosten": return arr.sort((a, b) => b.kosten - a.kosten);
     case "marge":  return arr.sort((a, b) => (a.marge ?? 999) - (b.marge ?? 999));
     case "name":   return arr.sort((a, b) => String(a.baustelle).localeCompare(String(b.baustelle), "de"));
+    case "kunde":  return arr.sort((a, b) => kundeVergleich(kundeSchluessel(a), kundeSchluessel(b))
+      || String(a.baustelle).localeCompare(String(b.baustelle), "de"));
     case "gewinn":
     default:       return arr.sort((a, b) => a.gewinn - b.gewinn); // déficit d'abord
   }
+}
+
+// ============================================================
+//  K20.7 (Cockpit-Test K4) — AUSWERTUNG NACH KUNDE.
+//
+//  Die Beschreibung verspricht « nach Kunde ausgewertet » ; der Kunde stand
+//  nur als Spalte. `rentabilitaetJeKunde` fasst die BESTEHENDEN Zeilen von
+//  `rentabilitaetJeBaustelle` je Kunde zusammen — keine neue Datenquelle,
+//  dieselben Kennzahlen, auf den Cent (Summe in Cent, wie der Motor).
+//  Zeilen ohne Kunde (leer, nur Leerzeichen, ohne Feld) bilden die Gruppe
+//  « ohne Kunde ». `kunde` filtert (null = alle, "" = « ohne Kunde »),
+//  `sortBy` sortiert wie die Baustellen ; « name »/« kunde » = alphabetisch,
+//  « ohne Kunde » zuletzt. Reine Funktion.
+// ============================================================
+export const OHNE_KUNDE = "ohne Kunde";
+export const kundeSchluessel = (r) => String((r && r.kunde) || "").trim();
+function kundeVergleich(a, b) {
+  if (!a !== !b) return a ? -1 : 1;   // « ohne Kunde » zuletzt
+  return a.localeCompare(b, "de");
+}
+export const KUNDE_KENNZAHLEN = ["erloes", "lohn", "kraftstoff", "material", "unterkunft",
+  "sonstige", "pauschalUmlage", "kfz", "sonstigeRest", "kosten", "gewinn"];
+export function rentabilitaetJeKunde(zeilen = [], { kunde = null, sortBy = "gewinn" } = {}) {
+  const map = new Map();
+  for (const r of zeilen || []) {
+    const key = kundeSchluessel(r);
+    let g = map.get(key);
+    if (!g) {
+      g = { kunde: key, label: key || OHNE_KUNDE, ohneKunde: !key, baustellen: [],
+        defizitaer: 0, erloesFehlt: 0, _ct: Object.fromEntries(KUNDE_KENNZAHLEN.map((f) => [f, 0])) };
+      map.set(key, g);
+    }
+    g.baustellen.push(r.baustelle);
+    for (const f of KUNDE_KENNZAHLEN) g._ct[f] += ct(r[f]);
+    if (r.defizit) g.defizitaer += 1;
+    if (r.erloesFehlt) g.erloesFehlt += 1;
+  }
+  const alle = [...map.values()].sort((a, b) => kundeVergleich(a.kunde, b.kunde)).map((g) => ({
+    kunde: g.kunde, label: g.label, ohneKunde: g.ohneKunde,
+    baustellen: g.baustellen, anzahlBaustellen: g.baustellen.length,
+    defizitaer: g.defizitaer, erloesFehlt: g.erloesFehlt,
+    ...Object.fromEntries(KUNDE_KENNZAHLEN.map((f) => [f, eur2(g._ct[f])])),
+    marge: g._ct.erloes > 0 ? Math.round((g._ct.gewinn / g._ct.erloes) * 1000) / 10 : null,
+  }));
+  const kunden = alle.map((g) => ({ kunde: g.kunde, label: g.label, ohneKunde: g.ohneKunde }));
+  const gefiltert = kunde == null ? alle : alle.filter((g) => g.kunde === String(kunde).trim());
+  const gruppen = (sortBy === "name" || sortBy === "kunde") ? gefiltert : sortiereRentabilitaet(gefiltert, sortBy);
+  return { gruppen, kunden, sortBy };
 }
 
 // ============================================================
@@ -1376,7 +1722,7 @@ export const POSTEN = [
   { key: "unterkunft", label: "Unterkunft" },
   { key: "kraftstoff", label: "Kraftstoff" },
   { key: "material", label: "Material" },
-  { key: "kfz", label: "Kfz" },
+  { key: "kfz", label: "Kfz" }, { key: "pauschal", label: "Pauschal-Umlage", feld: "pauschalUmlage" },   // 27.10.2026 : « sépare le Kfz »
   { key: "sonstige", label: "Sonstige", feld: "sonstigeRest" },
 ];
 
@@ -1433,17 +1779,39 @@ export function csvFeld(v) {
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+const CSV_LOHN_SEAUE = new Set(["mindest", "kategorien", "buero", "azk"]);   // B-13 Folge r363.6 : + AZK-Abbau bezahlt
+const CSV_SEAU_WORT = {
+  kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)", mindest: "Mindestlohn-Aufstockung (ohne Baustelle)",
+  buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)",
+  offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)",
+};
+/** R3.3 — les seaux « ohne Baustelle » comme LIGNES d'export, aux colonnes de
+ *  la Rentabilität : la Summe les contient, les lignes doivent les porter
+ *  (CSV, PDF et Excel lisent ce même helper). */
+export function seauExportZeilen(res) {
+  return ((res && res.summe && res.summe.seaue) || []).map((x) => {
+    const b = +x.betrag || 0;
+    return { baustelle: CSV_SEAU_WORT[x.art] || x.art, art: x.art, erloes: 0,
+      lohn: CSV_LOHN_SEAUE.has(x.art) ? b : 0, kraftstoff: 0, material: 0, unterkunft: 0, sonstige: 0,
+      pauschalUmlage: 0, kosten: b, gewinn: -b, marge: null };
+  });
+}
 /** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
 export function rentabilitaetCsv(res) {
   const kopf = ["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff", "Material",
-    "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"];
+    "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"];
   const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
-    r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
+    r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
   const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
+  // R3.3 : les seaux « ohne Baustelle » sont DANS la Summe (Kosten, et Lohn pour
+  // ceux de la paie) — sans leur ligne, la colonne Kosten ne refaisait pas le total.
+  const seauZeilen = seauExportZeilen(res).map((z) =>
+    [z.baustelle, "", z.erloes, z.lohn, z.kraftstoff, z.material, z.unterkunft, z.sonstige, z.pauschalUmlage,
+      z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
-  return [kopf.join(";"), ...zeilen, ...summe].join("\r\n") + "\r\n";
+  return [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe].join("\r\n") + "\r\n";
 }
 
 export function defizitAnalyse(row, alle = []) {
@@ -1557,8 +1925,17 @@ export const RHYTHMUS = ["einmalig", "monatlich", "quartalsweise", "jaehrlich"];
 export function rhythmusLabel(r) {
   return ({ einmalig: "einmalig", monatlich: "monatlich", quartalsweise: "quartalsweise", jaehrlich: "jährlich" })[r] || "einmalig";
 }
-export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
+// 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 5) : sans fin
+// (`guelltigBis`), on dépliait 60 occurrences depuis le datum — 60 mois
+// d'avance, et un leasing commencé en 2020 s'ARRÊTAIT en silence en 2024.
+// Avec `bis` (le horizon = fin de la période affichée), on déplie jusque-là,
+// pas plus loin ; sans `bis`, l'ancien plafond `maxSteps` reste.
+const HORIZONT_DECKEL = 1200;
+export function expandRecurring(positionen, { maxSteps = 60, bis: horizont = null } = {}) {
   const out = [];
+  const hz = horizont ? new Date(String(horizont).slice(0, 10) + "T23:59:59") : null;
+  const mitHorizont = !!hz && !isNaN(hz.getTime());
+  const schritte = mitHorizont ? HORIZONT_DECKEL : maxSteps;
   for (const kp of (positionen || [])) {
     const step = kp && kp.rhythmus === "monatlich" ? 1
       : kp && kp.rhythmus === "quartalsweise" ? 3
@@ -1586,12 +1963,13 @@ export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
     //  mois + 1, 0)` donne sans table écrite à la main.
     // ============================================================
     const tagImMonat = start.getDate();
-    for (let i = 0; i < maxSteps; i++) {
+    for (let i = 0; i < schritte; i++) {
       const jahr = start.getFullYear();
       const monat = start.getMonth() + i * step;
       const letzter = new Date(jahr, monat + 1, 0, 12).getDate();
       const d = new Date(jahr, monat, Math.min(tagImMonat, letzter), 12);
       if (bis && d > bis) break;
+      if (mitHorizont && d > hz) break;
       // MÊME id que la ligne source → la décision de Zuordnung s'applique à
       // chaque occurrence (decisions[kp.id]). Seul le datum change.
       out.push({ ...kp, datum: isoLocal(d), _wiederkehrend: i > 0 });
@@ -1678,4 +2056,22 @@ export function kostenQuelleLabel(kp) {
   if (quelle.startsWith("unterkunft")) return "Unterkunft";
   if (rolle === "statistiker") return "Statistiker (selbst)";
   return "Verwaltung";
+}
+
+// ============================================================
+//  28.10.2026 · EXT-06b · E06-3 (Inhaber-Entscheid, Koordinator #23) — LE
+//  DATEV-LOHN DE LA STATISTIK NE SE FABRIQUE PLUS ICI.
+//
+//  Il recalculait la paie par le moteur d'argent et oubliait les absences
+//  payées (E06-1/E06-3 : 3 832,00 € contre 5 012,80 € au Lohn-Monat). La
+//  maison n'a plus qu'UN export DATEV-Lohn, celui du Lohn-Monat ; le bouton
+//  de la Statistik y conduit. Cette fonction dit OÙ : la vue, l'onglet et le
+//  mois. Hors période « Monat », aucun mois n'est deviné : `null`.
+//  (`datevLohnZeilenAusGeld`, du 28.10 matin, est retirée avec son calcul.)
+// ============================================================
+/** La cible du bouton « DATEV Lohn → Lohn-Monat », ou `null` hors période Monat. */
+export function datevLohnZiel(periode, von) {
+  const m = /^(\d{4}-\d{2})-\d{2}$/.exec(String(von || ""));
+  if (periode !== "monat" || !m) return null;
+  return { view: "lohnauto", tab: "monat", monat: m[1] };
 }

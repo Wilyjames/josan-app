@@ -278,6 +278,8 @@ describe("R24 · A10 — orphelins : ce qui attend dans la file appartient-il en
 
     // Et quand le premier revient, elle part — signee de lui.
     konto = "u-mitarbeiter-A";
+    expect((await S.ausstandSenden()).gesendet, "rien ne repart seul au retour").toBe(0);   // H2-ter · 1 (06.11.2026, plan accepté, gate-sweep §13.8) : au retour du compte, rien ne repart seul — « Prüfen & senden » d'abord
+    for (const x of S.ausstehendeSchreibungen()) expect(S.ausstandBestaetigen(x.key)).toBe(true);
     const rA = await S.ausstandSenden();
     expect(rA.gesendet).toBe(1);
     expect(JSON.parse(welt.schreibungen[0].v).von).toBe("Mitarbeiter A");

@@ -1,9 +1,13 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "5616c24eb22d72bdffc2ef5dda6b7ffe08217959",
+    "kopfKurz": "5616c24eb",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/ecran/uhr.mjs",
+      "scripts/v10/schirm/schirm.mjs",
+      "src/__tests__/lauf4/ecran-uhr.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-01T22:59:00.000Z"
@@ -11,10 +15,10 @@
   "tag": "2026-12-01",
   "erzeugt": "2026-12-01T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-01.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-01.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +31,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 69,
+    "A": 67,
     "B": 0,
     "C": 0,
-    "K": 11,
+    "K": 12,
     "I": 1,
     "M": 12,
-    "OFFEN": 124
+    "OFFEN": 135
   },
-  "offen": 93,
+  "offen": 92,
   "ohneGeste": [],
   "gesten": [
     {
@@ -891,7 +895,7 @@
       "id": "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -906,7 +910,7 @@
       "schirmBeleg": {
         "schirm": "unterkunft-entscheidung",
         "anker": "ue-r1",
-        "dossier": "P3-einsatzleiter.json",
+        "dossier": "P3-T20-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -1477,19 +1481,22 @@
     },
     {
       "id": "2026-12-01|verwaltung|dokument-anfordern|M06#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 824 → 818 avis)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK"
+      ]
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-leasing#v3",
@@ -1782,11 +1789,11 @@
       "id": "2026-12-01|verwaltung|au-m10-lesen|M10#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : genehmigt, beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : eingereicht, genehmigt, beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "9 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : genehmigt, beantragt)"
+        "motif": "10 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : eingereicht, genehmigt, beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -2126,11 +2133,11 @@
       "id": "2026-12-01|lohn|lohnmonat-november-lesen|M03-M08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 0,00 €, 403,20 €, 412,80 €, 422,40 €, 393,60 €, 489,60 €) ; 1 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 0,00 €, 403,20 €, 412,80 €, 422,40 €, 489,60 €, 460,80 €) ; 1 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "8 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 0,00 €, 403,20 €, 412,80 €, 422,40 €, 393,60 €, 489,60 €) ; 1 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)"
+        "motif": "8 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 0,00 €, 403,20 €, 412,80 €, 422,40 €, 489,60 €, 460,80 €) ; 1 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -2275,7 +2282,7 @@
       "id": "2026-12-01|unterkunft|vertrag-lesen|U01-dezember#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2290,7 +2297,7 @@
       "schirmBeleg": {
         "schirm": "unterkunft-uebersicht",
         "anker": "uu-r1",
-        "dossier": "P3-einsatzleiter.json",
+        "dossier": "P3-T20-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3118,7 +3125,7 @@
       "id": "2026-12-01|master|funktion|nk-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3133,7 +3140,7 @@
       "schirmBeleg": {
         "schirm": "nk-register",
         "anker": "nk-r1",
-        "dossier": "P3-einsatzleiter.json",
+        "dossier": "P3-T20-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3141,7 +3148,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3156,7 +3163,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r1",
-        "dossier": "P3-master.json",
+        "dossier": "P3-T20-master.json",
         "ankerFait": false
       }
     },
@@ -3204,7 +3211,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3219,7 +3226,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r2",
-        "dossier": "P3-master.json",
+        "dossier": "P3-T20-master.json",
         "ankerFait": false
       }
     },
@@ -3227,7 +3234,7 @@
       "id": "2026-12-01|master|funktion|nk-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3242,7 +3249,7 @@
       "schirmBeleg": {
         "schirm": "nk-register",
         "anker": "nk-r3",
-        "dossier": "P3-einsatzleiter.json",
+        "dossier": "P3-T20-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3250,7 +3257,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3265,7 +3272,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r3",
-        "dossier": "P3-master.json",
+        "dossier": "P3-T20-master.json",
         "ankerFait": false
       }
     },
@@ -3289,7 +3296,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3304,7 +3311,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r4",
-        "dossier": "P3-master.json",
+        "dossier": "P3-T20-master.json",
         "ankerFait": false
       }
     },
@@ -3328,7 +3335,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3343,7 +3350,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r5",
-        "dossier": "P3-master.json",
+        "dossier": "P3-T20-master.json",
         "ankerFait": false
       }
     },
@@ -3351,7 +3358,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3366,7 +3373,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r6",
-        "dossier": "P3-master.json",
+        "dossier": "P3-T20-master.json",
         "ankerFait": false
       }
     },
@@ -3528,6 +3535,23 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-12-01|k10-einsatzleiter-stamm#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-01|k10-fuhrpark-datencenter#deckung",
       "klasse": null,
       "stand": "OFFEN",
@@ -3681,21 +3705,20 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+      "id": "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-01|mitarbeiter|anwesenheit-feierabend|M01-B05-0600#v3",
@@ -3835,14 +3858,13 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (21 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "id": "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (21 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
       },
       "ecran": null,
       "orakel": {
@@ -3863,7 +3885,124 @@
             "soll": 1
           }
         ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nachfassen ohne Anfrage)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nachfassen ohne Anfrage"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: state:nachfassen",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Kollision: state:nachfassen"
+          },
+          {
+            "was": "état final",
+            "wert": null,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": null
+          }
+        ]
       }
+    },
+    {
+      "id": "2026-12-01|qm|ohne-n0|nachfassenRepository.nachfassen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          },
+          {
+            "was": "écritures après la répétition du geste",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
@@ -4078,138 +4217,6 @@
       }
     },
     {
-      "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (198 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (198 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "écritures après deux appels en vol",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
-          },
-          {
-            "was": "écritures après la répétition du geste",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
-      "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "collision du magasin",
-            "wert": "Kollision: state:antraege",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "Kollision: state:antraege"
-          },
-          {
-            "was": "état final",
-            "wert": "les deux onglets posent chacun leur Antrag (krank 01, 03.12, urlaub 01, 02.12) ; après la collision et la reprise sur l'état frais, LES DEUX Anträge survivent dans state:antraege (l'écriture est une liste appendue, pas un remplacement par clé), le Zeitbefund du 01.12 porte alors deux provenances successives, la dernière rejouée l'emportant sur la case `abwesenheit`",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "les deux onglets posent chacun leur Antrag (krank 01, 03.12, urlaub 01, 02.12) ; après la collision et la reprise sur l'état frais, LES DEUX Anträge survivent dans state:antraege (l'écriture est une liste appendue, pas un remplacement par clé), le Zeitbefund du 01.12 porte alors deux provenances successives, la dernière rejouée l'emportant sur la case `abwesenheit`"
-          }
-        ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
-    },
-    {
-      "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
-      "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Kandidat nicht gefunden.)",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Kandidat nicht gefunden."
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "écritures après deux appels en vol",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
-          },
-          {
-            "was": "écritures après la répétition du geste",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
-          }
-        ]
-      }
-    },
-    {
       "id": "2026-12-01|einsatzleiter|durchfuehrung-feststellen|M01-B05-0600#v3",
       "klasse": "A",
       "stand": "A",
@@ -4330,6 +4337,191 @@
       }
     },
     {
+      "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          },
+          {
+            "was": "écritures après la répétition du geste",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
+    },
+    {
+      "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: state:antraege",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Kollision: state:antraege"
+          },
+          {
+            "was": "état final",
+            "wert": "les deux onglets posent chacun leur Antrag (krank 01, 03.12, urlaub 01, 02.12) ; après la collision et la reprise sur l'état frais, LES DEUX Anträge survivent dans state:antraege (l'écriture est une liste appendue, pas un remplacement par clé), le Zeitbefund du 01.12 porte alors deux provenances successives, la dernière rejouée l'emportant sur la case `abwesenheit`",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "les deux onglets posent chacun leur Antrag (krank 01, 03.12, urlaub 01, 02.12) ; après la collision et la reprise sur l'état frais, LES DEUX Anträge survivent dans state:antraege (l'écriture est une liste appendue, pas un remplacement par clé), le Zeitbefund du 01.12 porte alors deux provenances successives, la dernière rejouée l'emportant sur la case `abwesenheit`"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
+    },
+    {
+      "id": "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-01|master|rechte-rueckgabe|nachfassen|qm#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Kandidat nicht gefunden.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Kandidat nicht gefunden."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          },
+          {
+            "was": "écritures après la répétition du geste",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -4405,6 +4597,22 @@
             "soll": 1
           }
         ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-01|qm|ohne-r2|nachfassenRepository.nachfassen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
       },
       "fehlt": "banc"
     },
@@ -4549,7 +4757,7 @@
       "id": "2026-12-01|qm|abweichung-empfangen|M08#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4564,7 +4772,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r6",
-        "dossier": "P3-master.json",
+        "dossier": "P3-T20-master.json",
         "ankerFait": false
       }
     },
@@ -4639,7 +4847,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4654,7 +4862,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r1",
-        "dossier": "P3-portail.json",
+        "dossier": "P3-T20-portail.json",
         "ankerFait": false
       }
     },
@@ -4678,7 +4886,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4693,7 +4901,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r3",
-        "dossier": "P3-portail.json",
+        "dossier": "P3-T20-portail.json",
         "ankerFait": false
       }
     },
@@ -4701,7 +4909,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4716,7 +4924,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r4",
-        "dossier": "P3-portail.json",
+        "dossier": "P3-T20-portail.json",
         "ankerFait": false
       }
     },
@@ -4724,7 +4932,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4739,7 +4947,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r5",
-        "dossier": "P3-portail.json",
+        "dossier": "P3-T20-portail.json",
         "ankerFait": false
       }
     },
@@ -4747,7 +4955,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4762,7 +4970,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r6",
-        "dossier": "P3-portail.json",
+        "dossier": "P3-T20-portail.json",
         "ankerFait": false
       }
     },

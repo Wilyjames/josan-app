@@ -373,7 +373,7 @@ try {
   rapport.avant_storage = avantStorage;
   const AUSGESTELLT_ORIGINAL = avantStorage.exemplaires[0].ausgestelltAm;
 
-  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNav1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await ouvrirUnterlagenkasten(page);
   await bildSur("r07-a3-01-avant.jpeg", page);
@@ -495,7 +495,7 @@ try {
     if (solRendu.tente) {
       // Une seule navigation, un seul Unterlagenkasten ouvert : les deux
       // gestes se jouent sur le meme ecran.
-      const nav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+      const nav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
       if (!nav) throw new Error("navigation 'Dokumente & Scheine' impossible pour rendre le sol");
       await ouvrirUnterlagenkasten(page);
       // `editerExemplaire` retrouve l'item par la DATE AFFICHEE : sans

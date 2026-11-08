@@ -36,7 +36,8 @@ import { leereZelle } from "./logic.js";
 // et non des morceaux de texte.
 import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE, schluesselTeil } from "./logic.js";
 import { distanzRepository } from "./repository.js";
-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, VERWALTUNG_UNLESBAR, PERSONALAKTE_UNLESBAR } from "../verwaltung/sichereLesung.js";   // H3 · tour 3 : la purge ne réécrit rien depuis un repli
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** Le préfixe. Un seul endroit — un second aurait fini par diverger, et la
  *  purge aurait laissé derrière elle ce que le semis appelait autrement. */
@@ -141,7 +142,8 @@ export function stammdatenMitSaat(sd, gross = false) {
     .filter((l) => !vorhanden.has(saatId(l.code)))
     .map((l) => ({
       id: saatId(l.code), name: saatName(l.code), start: l.ort,
-      tel: "", pin: "0000", sprache: "de", setupOk: true,
+      // 27.10.2026 (R3.2) : plus de PIN « 0000 » — la connexion PIN est éteinte.
+      tel: "", sprache: "de", setupOk: true,
     }));
   // Les taux : `rateFor` lit `sd.loehne[maId].std`. Sans Grundlohn il rend 0,
   // et un 0 fait disparaitre le poste Lohn du total (U5.1) — on testerait
@@ -384,7 +386,7 @@ export function saatIst(weekTag, bi) {
     const bisNeu = `${String(fin.getHours()).padStart(2, "0")}:${String(fin.getMinutes()).padStart(2, "0")}`;
     for (let pi = 0; pi < 3; pi++) {
       if (!clean(bloc.pers[pi].perDay[d].gemeldet)) continue;
-      ist[`${weekTag}_${bi}_${d}_${pi}`] = { von, bis: bisNeu, st: "ok", quelle: "saat" };
+      ist[`${weekTag}_${bi}_${d}_${pi}`] = { von, bis: bisNeu, st: "ok", quelle: "saat", ...(clean(bloc.pers[pi].perDay[d].maId) ? { maId: clean(bloc.pers[pi].perDay[d].maId) } : {}) };   // ist-maid : la case porte le maId de sa cellule
     }
   }
   return ist;
@@ -623,7 +625,7 @@ const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
  *  purge : semer de nouveau la redeplacerait et doublerait la trace). */
 export async function personalakteSaen() {
   return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
-    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
+    const S = await sGet(SAAT_VERWALTUNG_KEY, null); if (!h3SicherGelesen(SAAT_VERWALTUNG_KEY)) return { gesaet: false, grund: VERWALTUNG_UNLESBAR };   // H3 · tour 3 : semer sur un repli réécrirait le registre
     if (!istObjekt(S)) return { gesaet: false, grund: "state:verwaltung ne se relit pas comme un registre : rien n est ecrit" };
     const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
     if (docs.some((d) => d && istSaatAkteId(d.id))) return { gesaet: false, schon: true, grund: "la piece de la semence est deja dans state:verwaltung" };
@@ -641,12 +643,12 @@ export async function personalakteSaen() {
  *  est NOMME (`istSaatAkteId`), rien d autre. Rend les deux comptes. */
 export async function personalaktePurgieren() {
   return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
-    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
-    if (!istObjekt(S)) throw new Error("state:verwaltung ne se relit pas comme un registre : rien n est purge");
+    const S = await sGet(SAAT_VERWALTUNG_KEY, null); const A = await sGet(SAAT_PERSONALAKTE_KEY, null);   // H3 · tour 3 : les DEUX clefs lues d'abord ; une lecture tombée (repli, copie ancienne de l'onglet) arrête tout avant la première écriture
+    for (const k of [SAAT_VERWALTUNG_KEY, SAAT_PERSONALAKTE_KEY]) if (!h3SicherGelesen(k)) throw new Error(k === SAAT_VERWALTUNG_KEY ? VERWALTUNG_UNLESBAR : PERSONALAKTE_UNLESBAR); if (!istObjekt(S)) throw new Error("state:verwaltung ne se relit pas comme un registre : rien n est purge");
     const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
     const weg = docs.filter((d) => d && istSaatAkteId(d.id)).length;
     if (weg) await sSet(SAAT_VERWALTUNG_KEY, { ...S, maDokumente: docs.filter((d) => !(d && istSaatAkteId(d.id))) });
-    const A = await sGet(SAAT_PERSONALAKTE_KEY, null);
+    // H3 · tour 3 : la Personalakte est lue plus haut, avec le registre.
     let akte = 0;
     if (istObjekt(A) && istObjekt(A.dokumente)) {
       const ids = Object.keys(A.dokumente).filter(istSaatAkteId);
@@ -689,7 +691,7 @@ export async function personalaktePurgieren() {
  *  celle-ci decide qui peut ecrire dans le plan de la semaine.
  */
 export function saatSichtbar(rolle, suche) {
-  if (String(rolle || "") !== "master") return false;
+  if (!rechtOderStandard("sonder.werksreset", String(rolle || ""), ["master"])) return false;   // W4 · 27.10.2026 : `sonder.werksreset`
   const s = suche !== undefined
     ? suche
     : (typeof window !== "undefined" && window.location ? window.location.search : "");

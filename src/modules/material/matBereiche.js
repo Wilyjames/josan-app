@@ -1,0 +1,38 @@
+// ============================================================
+//  03.11.2026 · MATERIAL UND MATERIAL-QR — DIE BEREICHE.
+//  Inhaber : « restructure et optimise le module matériel et matériel QR
+//  sans rien oublier … toutes les fonctions … premium, beau ».
+//  Material trug acht Reiter in einer Reihe (dazu « Ausgabe · Rückgabe »
+//  als Chip daneben), Material-QR sechs. Sie werden nach Arbeit gebündelt ;
+//  KEIN Reiter fällt weg, keiner wird umbenannt (n°60) : jeder `seg`/`tab`
+//  gehört genau einem Bereich (Banc : material-bereiche.test.js).
+// ============================================================
+
+export const MAT_BEREICHE = Object.freeze([
+  { id: "planung", icon: "plan", titel: "Planung & Ausgabe", unter: "Material je Baustelle und Tag planen, ausgeben und zurücknehmen.", segs: ["woche", "ar"] },
+  { id: "lager", icon: "box", titel: "Lager & Bestand", unter: "Bestand, Radar und der Abgleich mit dem Lager.", segs: ["bestand", "abgleich"] },
+  { id: "analyse", icon: "chart", titel: "Lage & Verbrauch", unter: "Wo das Material ist, was verbraucht wird, was es kostet.", segs: ["verbrauch", "lage"] },
+  { id: "verfolgung", icon: "qr", titel: "QR-Verfolgung & Verlauf", unter: "Scans, Bewegungen und der Verlauf jeder Position.", segs: ["verfolgung", "verlauf"] },
+]);
+
+export const MAT_REITER_LABEL = Object.freeze({
+  woche: "Woche (bearbeiten)", ar: "Ausgabe · Rückgabe", bestand: "Bestand & Radar", abgleich: "Lager-Abgleich",
+  verbrauch: "Material-Lage mit Verbrauch", lage: "Lage & Analyse", verfolgung: "QR-Verfolgung", verlauf: "Verlauf",
+});
+
+export const MATQR_BEREICHE = Object.freeze([
+  { id: "ueberblick", icon: "cockpit", titel: "Überblick", unter: "Material je Baustelle, Echtzeit, offene Rückgaben, der Bericht.", segs: ["uebersicht", "bericht"] },
+  { id: "pruefen", icon: "waage", titel: "Prüfen & Entscheiden", unter: "Rückgaben prüfen, Vorschläge des Radars annehmen.", segs: ["pruefung", "vorschlaege"] },
+  { id: "archiv", icon: "verlauf", titel: "Journal & Artikel", unter: "Jede Bewegung im Journal, die Artikel und ihre QR-Codes.", segs: ["journal", "artikel"] },
+]);
+
+export const MATQR_REITER_LABEL = Object.freeze({
+  uebersicht: "Übersicht", bericht: "Bericht", pruefung: "Prüfung", vorschlaege: "Vorschläge", journal: "Journal", artikel: "Artikel",
+});
+
+/** Rückgaben, die auf Prüfung warten. */
+export const rueckgabenInPruefung = (rueckgaben) => (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.status === "pruefung").length;
+
+/** Artikel unter ihrem Mindestbestand (nur wo ein Mindestbestand gesetzt ist). */
+export const artikelUnterMindest = (inventar) => (Array.isArray(inventar) ? inventar : [])
+  .filter((a) => a && Number(a.mindest) > 0 && Number(a.bestand) < Number(a.mindest)).length;

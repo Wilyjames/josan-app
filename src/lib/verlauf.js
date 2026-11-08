@@ -23,9 +23,11 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
-import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
+import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
+import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -86,6 +88,88 @@ export function archivTagKey(ts) {
     + (/^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : "ohne-datum");
 }
 
+// ============================================================
+//  25.10.2026 · SIM5 FILE-CLIENTE — LE JOUR N'ÉTAIT PAS UNE BORNE.
+//
+//  MESURÉ, et c'est la seule raison de ce pas. Le lot KW45 a compté les
+//  OCTETS DE CORPS DE REQUÊTE d'un seul geste métier au staging (retrait
+//  d'une pièce de Personalakte, `09-TEMPS5B-BLOQUE-OU-ATTEND.md`) :
+//
+//    state:eventlog_archiv_tag_2026-10-25 ....... 129,2 Mo   97 %
+//    state:notifv2 ................................ 3,5 Mo
+//    state:verwaltung  ← le geste lui-même ........ 0,22 Mo   0,16 %
+//    state:eventlog ............................... 0,1 Mo
+//    total, 278 écritures ........................ 133,0 Mo
+//
+//  La même mesure écarte les deux autres causes possibles : le FIL n'est pas
+//  bloqué (battement réglé à 100 ms, 1 190 battements, dérive médiane 0 ms,
+//  aucun au-delà de 500 ms — sérialiser n'est donc pas le coût), et le
+//  SERVEUR est rapide (~108 ms pour la clef, 0,6 s pour les 219 610 octets de
+//  la PATCH métier). Ce qui reste est le VOLUME, et il est ici.
+//
+//  CE QUE LA CLAUSE 480 AVAIT RAISON DE FAIRE, ET OÙ SON CHIFFRE A VIEILLI.
+//  Elle a tranché l'archive PAR JOUR le 08.10, contre une clef unique qui se
+//  réécrivait en entier. Le raisonnement tient encore mot pour mot ; c'est son
+//  PARAMÈTRE qui a été dépassé. Son en-tête (l.60) dit « 590 par jour en
+//  moyenne (2 576 le 05.10) » et en conclut qu'« une tranche de JOUR est
+//  bornée par ce qu'un jour d'entreprise produit ». La tranche du 25.10
+//  mesure ~2,9 Mo, soit de l'ordre de douze mille entrées : vingt fois
+//  l'hypothèse. Un jour n'est donc plus une borne — et la phrase que la
+//  clause 480 écrivait contre la tranche MENSUELLE (« on aurait déplacé le
+//  défaut, pas corrigé ») vaut désormais contre la tranche de jour.
+//
+//  LA MÊME IDÉE, D'UN CRAN. La tranche porte maintenant l'HEURE UTC de
+//  l'entrée, et elle garde la propriété qui faisait tout le prix de la
+//  clause 480 : son nom se DÉDUIT de l'horodatage, sans compteur à tenir,
+//  sans clef d'index à maintenir, et deux fenêtres qui archivent la même
+//  heure visent la même tranche sans s'être concertées. Le coût d'une ligne
+//  cesse donc de dépendre de CE QUE LA JOURNÉE A DÉJÀ ACCUMULÉ — ce qui est,
+//  en octets, la dispersion des latences observée (~20 s tôt le matin,
+//  111 s, 118 s, 127 s, 135 s plus tard : n=5).
+//
+//  RIEN N'EST SUPPRIMÉ, RIEN N'EST MIGRÉ — la décision de la clause 480,
+//  reprise telle quelle. Les tranches de jour déjà écrites gardent leurs
+//  entrées, se LISENT encore (les quatre lecteurs passent par le PRÉFIXE,
+//  qui les ramasse toutes), et ne seront plus jamais réécrites. Aucune
+//  migration n'est requise au déploiement.
+//
+//  LES BORNES DE LECTURE NE SE CASSENT PAS, et c'est vérifié plutôt que
+//  supposé. `sGetBereich` compare la QUEUE de la clef — ici `2026-10-25__14`
+//  et non plus `2026-10-25` — aux bornes que `spanneWeit` lui donne. Or
+//  `spanneWeit` ÉLARGIT d'un jour de chaque côté (l.1093, pour le décalage
+//  UTC/local) : `"2026-10-25__14" <= "2026-10-26"` est vrai, et
+//  `>= "2026-10-24"` aussi. L'élargissement d'un jour, posé pour les fuseaux,
+//  couvre donc exactement le suffixe. Banc : clause ⑤ du banc FILE-CLIENTE.
+//
+//  CE QUI N'EST PAS BORNÉ, ET JE NE LE CACHE PAS : l'heure borne par le
+//  TEMPS, pas par les octets. Une rafale de dix mille traces dans la même
+//  heure referait une grosse tranche. Ce n'est pas ce que la mesure montre
+//  (~525 entrées par heure au staging, ~120 ko), et je préfère poser la
+//  borne que la mesure justifie plutôt qu'un compteur d'index que personne
+//  n'a mesuré nécessaire. Le cran suivant se tourne de la même façon, le
+//  jour où une mesure le demande.
+// ============================================================
+/** Le séparateur entre le jour et l'heure. Deux soulignés : aucune date ni
+ *  `ohne-datum` n'en porte, donc la queue d'une clef reste lisible à l'œil,
+ *  et l'ordre alphabétique des clefs reste l'ordre du temps. */
+export const ARCHIV_SCHEIBE_TRENNER = "__";
+
+/** La tranche où l'on ÉCRIT l'entrée horodatée `ts` : le jour, puis l'heure
+ *  UTC. `archivTagKey` garde son sens — « le jour de cette entrée » — et ses
+ *  appelants ; celle-ci répond à l'autre question, « quelle tranche recevra
+ *  ces octets ».
+ *
+ *  Un horodatage sans heure lisible retombe sur la tranche du JOUR, qui est
+ *  exactement ce que la clause 480 écrivait : une entrée mal datée n'est
+ *  jamais perdue, elle est seulement moins bien rangée. */
+export function archivScheibeKey(ts) {
+  const s = typeof ts === "string" ? ts : "";
+  const tag = archivTagKey(s);
+  return /^\d{4}-\d{2}-\d{2}T\d{2}/.test(s)
+    ? tag + ARCHIV_SCHEIBE_TRENNER + s.slice(11, 13)
+    : tag;
+}
+
 const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
 // 12.10.2026 · n°484 — LE PAQUET. La fenêtre se vide par cinquante, et avant
 // de dépasser sa borne : sans cela, la tranche la plus ancienne se réécrirait
@@ -115,8 +199,35 @@ let AKTEUR = null; // { name, rolle, drole } | null (hors session)
 // garde de repository ne pouvait lire QUI pousse la porte.
 export function setVerlaufAkteur(a) {
   AKTEUR = a && (a.name || a.rolle || a.drole)
-    ? { name: a.name || "", rolle: a.rolle || "", drole: a.drole || "" } : null;
+    ? { name: a.name || "", rolle: a.rolle || "", drole: a.drole || "",
+      // W3f : tous les rôles du compte — le serveur juge sur leur UNION (A03).
+      droles: Array.isArray(a.droles) ? a.droles.filter(Boolean).map(String) : [], ...(a.maId ? { maId: String(a.maId) } : {}), ...(a.email ? { email: String(a.email) } : {}) } : null;   // R3.3 (27.10.2026, Inhaber) : la session Mitarbeiter porte sa maId ; le bureau son e-mail (Signatur je Person, Anschläge)
+  if (AKTEUR && AKTEUR.drole)
+    for (const f of [...AKTEUR_HOERER]) {
+      try { f(AKTEUR); } catch { /* un auditeur ne bloque jamais la session */ }
+    }
 }
+
+// ------------------------------------------------------------
+//  W3f · 27.10.2026 — LE PROFIL ARRIVE APRÈS LA PREMIÈRE LECTURE.
+//
+//  L'app lit les Stammdaten au démarrage, AVANT que la connexion ne pose
+//  l'acteur. Une porte qui juge un droit sur `verlaufAkteur().drole` voyait
+//  donc « aucun rôle » et laissait passer : la Lohnbuchhaltung, l'Einsatz-
+//  leitung, le Fuhrpark et un Mitarbeiter recevaient chacun un 403
+//  (`stammdaten_fichen_lesen`) mesuré sur le staging.
+//
+//  L'app ANNONCE maintenant qu'une session vient (`akteurErwarten`). Tant que
+//  l'acteur n'a pas de profil, une telle porte attend (`aufAkteur`) au lieu
+//  de demander. Hors de l'app (bancs, outils) rien n'est annoncé : le
+//  comportement d'avant reste entier.
+// ------------------------------------------------------------
+let AKTEUR_ERWARTET = false;
+const AKTEUR_HOERER = new Set();
+export function akteurErwarten(an = true) { AKTEUR_ERWARTET = !!an; }
+export function akteurWirdErwartet() { return AKTEUR_ERWARTET; }
+/** Appelée à chaque acteur qui porte un profil ; rend sa désinscription. */
+export function aufAkteur(f) { AKTEUR_HOERER.add(f); return () => AKTEUR_HOERER.delete(f); }
 export function verlaufAkteur() { return AKTEUR; }
 
 const rid = () =>
@@ -281,11 +392,11 @@ export async function liveScheiben() {
  *  dans la main, plus une lecture par préfixe des autres. Si même cela ne se
  *  lit pas, on rend `null` et l'appelant se rabat sur la seule borne qu'il
  *  puisse tenir sans savoir. */
-export const EVENTLOG_STAND_KEY = "state:eventlog_stand";
+export const EVENTLOG_STAND_KEY = "state:eventlog_stand"; let standVomServer = false;
 async function liveStandLesen(heute = []) {
-  try {
+  standVomServer = false; try {   // EXT-32 P15 (a) : le compteur lu porte `server: true` — le trigger de la tranche le tient (20261030390100)
     const stand = await sGet(EVENTLOG_STAND_KEY, null);
-    if (!frischGelesen(EVENTLOG_STAND_KEY)) return null;
+    if (!frischGelesen(EVENTLOG_STAND_KEY)) return null; standVomServer = !!(stand && stand.server === true);
     const n = stand && Number(stand.anzahl);
     if (Number.isFinite(n) && n >= 0) return n;
     const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_TAG_PRAEFIX);
@@ -299,7 +410,7 @@ async function liveStandLesen(heute = []) {
  *  Inconnu, il reste inconnu — le réécrire avec un chiffre deviné ferait
  *  mentir la seule source de la borne, et la prochaine lecture le sèmera. */
 async function liveStandSchreiben(vorher, archiviert) {
-  if (vorher == null) return;
+  if (vorher == null || standVomServer) return;   // EXT-32 P15 (a) : tenu au serveur dans le même mouvement que la tranche — un PATCH de moins par acte
   const anzahl = Math.max(0, vorher + 1 - (archiviert || 0));
   try { await sSet(EVENTLOG_STAND_KEY, { anzahl, stand: new Date().toISOString() }); }
   catch (e) { console.warn("[verlauf] compteur de la fenêtre vive non écrit", e); }
@@ -307,23 +418,116 @@ async function liveStandSchreiben(vorher, archiviert) {
 
 /** Écrit UNE entrée de Verlauf. Sérialisé sur la clé : deux modules qui
  *  tracent au même instant ne s'écrasent pas (leçon du scénario 16). */
+//  P15 (26.10.2026) — L'ID ET L'HEURE SONT FRAPPÉES AVANT LA FILE, et la file
+//  hors ligne les garde : un rejeu (`verlaufNachholen`) réécrit LA MÊME entrée,
+//  ce qui rend l'écriture en table idempotente (verlauf_anhaengen). Le chemin
+//  suit `read_from.verlauf` (verlaufTabelle.js) : 'kv' comme avant ; 'dual' =
+//  le KV puis la table, sans attendre ni lever ; 'tables' = la table, et le KV
+//  seulement si la table refuse (rien ne se perd, rien ne lève de plus).
 export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
+  vorher = null, nachher = null, grund = null, dateien = null, demo = false, id = null, ts = null }) {
+  const eid = id || rid();
+  const ets = ts || new Date().toISOString();
+  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets };
+  // ZUG5-KOLLISION (04.11.2026) : S1 (20261103180000/180290) ferme le journal au KV à la session qui ne le
+  // lit pas (MA : leseliste « state:eventlog* = zu » ; profils sans ansicht.verlauf : Lesematrix armée) —
+  // app_state_schreibbar suit app_state_lesbar, l'écriture KV est refusée (42501). Son entrée À ELLE n'est
+  // pas perdue pour autant ni le geste en échec : elle part à la porte de la table (verlauf_anhaengen, la
+  // table fait foi, jugée par domaine, idempotente par l'id). Tout autre refus, et un refus de la table : comme avant.
+  const kvLauf = () => logEreignisKv(e).catch(async (err) => {
+    if (!kvJournalVerweigert(err)) throw err;
+    const ev = eintragBauen(e);
+    try { await zurTabelle(ev); } catch { throw err; }
+    try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+    return ev;
+  });
+  const zurTabelle = (ev) => tabelleAnhaengen(ev);
+  const dualLauf = async () => {
+    const ev = await kvLauf();
+    zurTabelle(ev).catch((err) => console.warn("[verlauf] copie en table non écrite (dual)", err));
+    return ev;
+  };
+  // `nurKvWennFehlt` : en 'tables' (r35, Entscheid a) seule une porte ABSENTE
+  // renvoie au KV ; tout autre refus lève et l'entrée reste dans la file
+  // (verlaufNachholen). Carte inconnue (perf-0311) : tout refus renvoie au KV —
+  // on ne sait pas si la table est la source, et rien ne doit se perdre.
+  const tabelleLauf = (nurKvWennFehlt = true) => async () => {
+    const ev = eintragBauen(e);
+    try {
+      await zurTabelle(ev);
+      try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+      return ev;
+    } catch (err) {
+      if (nurKvWennFehlt && !tabelleFehlt(err)) throw err; console.warn("[verlauf] la porte du journal manque — l'entrée part au KV", err);
+      return kvLauf();
+    }
+  };
+  const wegFuer = (m) => m === "kv" ? kvLauf
+    : (m === "dual" && !verlaufNurEinfuegen()) ? dualLauf   // K4-KOLL-EVENTLOG (30.10) : 'dual' + read_from["verlauf:kv"]="aus" → l'insert seul, comme 'tables' (plus d'écriture entière de state:eventlog, cause des collisions)
+      : tabelleLauf(true);
+  const modusJetzt = verlaufModus();
+  // perf-0311 (03.11.2026) — LA CARTE PAS ENCORE LUE N'EST PAS « kv ». Au
+  // démarrage (avant la réponse de app_config) ou après une relecture tombée,
+  // `verlaufModus` rendait « kv » faute de carte : la trace partait alors au KV
+  // entier (state:eventlog, tranches, archive, compteurs — ~40 déclencheurs
+  // app_state à chaque fois), et pas à la table qui fait foi. Mesuré en Prod :
+  // tranches d'archive écrites le 01.11 et le 02.11 sous verlauf:kv = aus, 125
+  // entrées présentes au KV seulement. Sans carte : la DERNIÈRE carte lue si
+  // elle existe ; sinon la table d'abord (elle fait foi en 'dual' comme en
+  // 'tables'), et le KV en repli sur tout refus — rien ne se perd. Pas
+  // d'attente : la trace ne prend pas de retard sur le geste.
+  if (modusJetzt === "kv" && !DEMO && istTeamModus() && karteAussteht()) {
+    const k = letzteKarte();
+    const m = !k ? null : (k.verlauf === "tables" || k.verlauf === "dual") ? k.verlauf : "kv";
+    if (m === "kv") return verlaufGemerkt(e, kvLauf);
+    if (m === "dual" && k["verlauf:kv"] !== "aus" && k["schreib_zeile.eventlog"] !== "ein") return verlaufGemerkt(e, dualLauf);
+    return verlaufGemerkt(e, tabelleLauf(m === "tables"));
+  }
+  return verlaufGemerkt(e, wegFuer(modusJetzt));
+}
+
+/** ZUG5-KOLLISION : une doublure de verlaufTabelle sans cette porte = le chemin d'avant. */
+async function kvJournalOffenSicher() { try { return await kvJournalOffen(); } catch { return true; } }
+
+/** ZUG5-KOLLISION : le KV du journal refuse CETTE session (droit, pas réseau ni collision). */
+function kvJournalVerweigert(err) {
+  const c = String((err && err.code) || (err && err.cause && err.cause.code) || "");
+  return c === "42501" || /row-level security/i.test(String((err && err.message) || ""));
+}
+
+/** perf-0311 : une lecture de la carte est lancée et rien n'est encore là (un module simulé sans cette porte = non). */
+function karteAussteht() { try { return !!konfigAusstehend(); } catch { return false; } }
+function letzteKarte() { try { const k = konfigZuletzt(); return k && typeof k === "object" ? k : null; } catch { return null; } }
+
+/** L'entrée telle que le journal la porte (mêmes champs dans les deux formes). */
+function eintragBauen({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
+  vorher = null, nachher = null, grund = null, dateien = null, demo = false, id, ts }) {
+  return {
+    id, ts, domaene, aktion,
+    akteur: autorAnzeige(akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System", rolle || (AKTEUR && (AKTEUR.drole || AKTEUR.rolle)) || null) || "System",   // AUD-E1 (05.11.2026, suite AUD-D07-G2-008/AUD-D15-004) : un compte sans nom de profil a son ADRESSE pour nom de session (App.jsx setVerlaufAkteur) — l'auteur est le nom, ou à défaut le PROFIL, jamais l'adresse ; les entrées déjà écrites ne sont pas réécrites (append-only), l'écran les lit (VerlaufView)
+    rolle: rolle || (AKTEUR && AKTEUR.rolle)
+      || (akteurPerson(akteur) ? null : (typeof akteur === "string" ? akteur.trim() : null)) || null,
+    ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
+    ...(grund ? { grund } : {}),
+    ...(Array.isArray(dateien) && dateien.length ? { dateien } : {}),
+    ref, details, demo: !!demo,
+  };
+}
+
+/** L'écriture au KV, telle qu'elle était avant P15 (fenêtre du jour, rotation,
+ *  archives, compteurs). */
+function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = null, details = null,
   vorher = null, nachher = null, grund = null, dateien = null, demo = false }) {
-  return verlaufGemerkt({ aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo }, () => sSeriell(EVENTLOG_KEY, async () => {
+  return sSeriell(EVENTLOG_KEY, async () => {
     const log = await sGet(EVENTLOG_KEY, []);
-    const ev = {
-      id: rid(), ts: new Date().toISOString(),
-      domaene, aktion,
-      // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
-      // remplace pas — il rejoint `rolle`, sa vraie colonne.
-      akteur: akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",
-      rolle: rolle || (AKTEUR && AKTEUR.rolle)
-        || (akteurPerson(akteur) ? null : (typeof akteur === "string" ? akteur.trim() : null)) || null,
-      ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
-      ...(grund ? { grund } : {}),
-      ...(Array.isArray(dateien) && dateien.length ? { dateien } : {}),
-      ref, details, demo: !!demo,
-    };
+    // ZUG5-KOLLISION : lu ABSENT — le KV du journal est-il fermé à ce compte (S1) ? Alors pas d'écriture
+    // aveugle (refus 42501) : l'entrée part à la table (kvLauf, plus haut).
+    if (!DEMO && istTeamModus() && Array.isArray(log) && !log.length && frischGelesen(EVENTLOG_KEY) && !(await kvJournalOffenSicher()))
+      throw Object.assign(new Error("journal KV fermé à ce compte (S1)"), { code: "42501" });
+    // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
+    // remplace pas — il rejoint `rolle`, sa vraie colonne (eintragBauen).
+    const ev = eintragBauen({ aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo,
+      id: id || rid(), ts: ts || new Date().toISOString() });
     // ============================================================
     //  n°484 — LA ROTATION DU JOUR, une fois par jour et pas mille.
     //
@@ -339,6 +543,10 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     //  fera au premier acte en ligne. Même garde, mêmes mots que l'archive.
     // ============================================================
     const altes = Array.isArray(log) ? log : [];
+    // perf-0311 : la MÊME entrée (même id, frappée avant la file) déjà dans la
+    // tranche du jour — un rejeu de la file hors ligne pendant que l'original
+    // est en route — ne réécrit rien, comme verlauf_anhaengen côté table.
+    if (altes.some((x) => x && x.id === ev.id)) return ev;
     // LE COMPTEUR SE LIT AVANT LA ROTATION, et l'ordre n'est pas un détail :
     // quand il n'a jamais été écrit, il se SÈME par une lecture des tranches ;
     // lu après la rotation, il compterait deux fois ce que la rotation vient
@@ -364,7 +572,11 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
         gelesenLive.set(k, Array.isArray(s) ? s : []);
       }
       if (frischLive) {
-        for (const [k, dazu] of nachLiveTag) await sSet(k, [...gelesenLive.get(k), ...dazu]);
+        for (const [k, dazu] of nachLiveTag) {   // perf-0311 : rien de neu → pas de réécriture
+          const da = new Set(gelesenLive.get(k).map((x) => x && x.id).filter(Boolean));
+          const neuDazu = dazu.filter((x) => !(x && x.id && da.has(x.id)));
+          if (neuDazu.length) await sSet(k, [...gelesenLive.get(k), ...neuDazu]);
+        }
         gedreht = true;
       }
     }
@@ -461,14 +673,17 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     // n'a pas été relue au serveur, RIEN ne sort de la fenêtre vive : elle
     // dépasse un moment sa borne, la prochaine écriture en ligne archive.
     if (ueberlauf.length) {
-      // 08.10.2026 · clause 480 — CHAQUE ENTRÉE VA DANS LA TRANCHE DE SON
-      // PROPRE JOUR. Normalement il n'y en a qu'une (celle d'aujourd'hui, une
-      // seule entrée débordant à chaque acte) ; s'il y en a plusieurs parce
-      // que l'archivage avait du retard, chaque jour reçoit ce qui lui
-      // revient — jamais tout dans la tranche du dernier.
+      // 08.10.2026 · clause 480, et 25.10 · FILE-CLIENTE — CHAQUE ENTRÉE VA
+      // DANS LA TRANCHE DE SON PROPRE JOUR, ET DE SA PROPRE HEURE.
+      // Normalement il n'y en a qu'une ou deux (celle de l'heure courante, le
+      // paquet du n°484 débordant par cinquante) ; s'il y en a plusieurs parce
+      // que l'archivage avait du retard, chaque heure reçoit ce qui lui
+      // revient — jamais tout dans la tranche de la dernière. C'est la règle
+      // de la clause 480, d'un cran : voir l'en-tête d'`archivScheibeKey`,
+      // et la mesure d'octets qui l'a rendue nécessaire.
       const nachTag = new Map();
       for (const e of ueberlauf) {
-        const k = archivTagKey(e && e.ts);
+        const k = archivScheibeKey(e && e.ts);
         if (!nachTag.has(k)) nachTag.set(k, []);
         nachTag.get(k).push(e);
       }
@@ -537,8 +752,11 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
           }]
         : [];
       // 08.10.2026 · clause 480 — ON N'ÉCRIT QUE LES TRANCHES TOUCHÉES.
-      // C'est tout le correctif : une entrée qui déborde fait écrire LE JOUR
-      // de cette entrée, pas les quatre mille et quelques qui le précèdent.
+      // C'est tout le correctif : une entrée qui déborde fait écrire L'HEURE
+      // de cette entrée (clause 480 : son JOUR ; FILE-CLIENTE, 25.10 : son
+      // heure, parce qu'un jour de staging pèse ~2,9 Mo et non les ~130 ko
+      // que la clause 480 avait estimés), pas les douze mille qui la
+      // précèdent.
       // L'ancienne clef unique (`EVENTLOG_ARCHIV_KEY`) n'est plus écrite du
       // tout — elle se lit encore, et elle ne bougera plus jamais.
       // La marque de franchissement rejoint la DERNIÈRE tranche touchée :
@@ -547,8 +765,11 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
       const tage = [...nachTag.keys()];
       const letzte = tage[tage.length - 1];
       for (const k of tage) {
-        const dazu = k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k);
-        await sSet(k, [...gelesen.get(k), ...dazu]);
+        // perf-0311 : une tranche ne se réécrit que si elle CHANGE — une entrée
+        // déjà archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois.
+        const da = new Set(gelesen.get(k).map((x) => x && x.id).filter(Boolean));
+        const dazu = (k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k)).filter((x) => !(x && x.id && da.has(x.id)));
+        if (dazu.length) await sSet(k, [...gelesen.get(k), ...dazu]);
       }
       // Le compteur suit. Inconnu, il reste inconnu : le réécrire avec un
       // chiffre deviné ferait mentir la seule source du seuil.
@@ -565,7 +786,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     await liveStandSchreiben(standVorherLive, ueberlauf.length);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
     return ev;
-  }));
+  });
 }
 
 // ============================================================
@@ -625,15 +846,15 @@ export async function zugriffVerweigert(
   try {
     schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
     if (ZUGRIFF_GESEHEN.has(schluessel)) return null;
-    const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi
+    if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear(); ZUGRIFF_GESEHEN.add(schluessel);   // W3 · 27.10 : la marque se pose AVANT l'attente — trente refus simultanés (planFolger d'un profil sans droit « dateien ») passaient tous le `has` pendant la lecture, et la file du Verlauf s'engorgeait plusieurs minutes
+    const tabellen = verlaufModus() === "tables" || verlaufNurEinfuegen(), log = tabellen ? [] : await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi · r35 (27.10.2026, Entscheid a) : en 'tables' le KV ne se lit plus, le doublon se juge au SERVEUR (id tirée de la clé, verlauf_anhaengen idempotent)
     const schon = (Array.isArray(log) ? log : []).some((e) =>
       e && e.aktion === ZUGRIFF_VERWEIGERT && e.details && e.details.schluessel === schluessel);
-    if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear();
-    ZUGRIFF_GESEHEN.add(schluessel);
+    /* (la marque est posée plus haut ; l'échec la retire toujours, S087-5) */
     if (schon) return null;
     return await logEreignis({
       domaene: domaene || "app", aktion: "zugriff_verweigert",
-      rolle: rolle || null, ref: porte || null, grund: grund || null,
+      rolle: rolle || null, ref: porte || null, grund: grund || null, ...(tabellen ? { id: zugriffId(schluessel) } : {}),
       details: { domaene: domaene || null, porte: porte || null, rolle: rolle || null, schluessel },
     });
   } catch (e) {
@@ -718,12 +939,12 @@ export function richtigstellungsArchiv(archiv, vive = []) {
  *  mot — le défaut n°160 revenait tout seul. Ce point d'entrée-ci apporte les
  *  DEUX sources ; il ne réécrit rien, il retrouve la paire. */
 export async function richtigstellungenMitArchiv(bezug) {
-  const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchiv()]);
-  return richtigstellungenZu(vive, bezug, archiv);
+  const vive = verlaufListe(), archiv = await richtigstellungsArchivGezielt(vive);   // W2 P16 : l'archive CIBLÉE (fin de fichier) — la même paire, sans les 33 Mo
+  return richtigstellungenZu(await vive, bezug, archiv);
 }
 
-/** Verlauf le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+/** La fenêtre vive du KV, le plus récent d'abord ; filtrable par domaine. */
+export async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : une ligne en route se relit
   const heute = Array.isArray(log) ? log : [];
   // ============================================================
@@ -762,22 +983,76 @@ export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 
   //  UNE LECTURE TRONQUÉE OU TOMBÉE NE SE TAIT PAS, et elle rend au moins le
   //  jour en cours : amputé valant mieux que vide, et jamais en silence.
   // ============================================================
-  let scheiben = [];
+  let scheiben = [], luecke = false;   // W2 P16 : une lecture incomplète se MARQUE aussi sur le tableau (verlaufMarkiert)
   try {
-    const { zeilen, abgeschnitten } = await scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
-    if (abgeschnitten) {
+    const { zeilen, abgeschnitten } = await liveScheibenGemerkt(spanne);   // PERF WP3 : voir en fin de fichier
+    if (abgeschnitten) { luecke = true;
       console.warn("[verlauf] fenêtre vive tronquée par le plafond du serveur : "
         + zeilen.length + " tranches lues, il y en a peut-être davantage");
     }
     scheiben = zeilen.filter((z) => Array.isArray(z.wert) && z.wert.length);
-  } catch (e) {
+  } catch (e) { luecke = true;
     console.warn("[verlauf] tranches de la fenêtre vive non lues ; seul le jour en cours est rendu", e);
   }
   const ohne = (k) => (String(k).endsWith("ohne-datum") ? 1 : 0);
   scheiben.sort((a, b) => (ohne(a.key) - ohne(b.key)) || String(b.key).localeCompare(String(a.key)));
   const arr = heute.slice().reverse();
   for (const z of scheiben) for (let i = z.wert.length - 1; i >= 0; i--) arr.push(z.wert[i]);
-  return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
+  return verlaufMarkiert(domaene ? arr.filter((e) => e.domaene === domaene) : arr, luecke);
+}
+
+// ============================================================
+//  P15 (26.10.2026) — LES DEUX LECTURES, ET CHAQUE ENTRÉE DANS UNE SEULE.
+//
+//  'kv' et 'dual' : exactement la lecture d'avant (en 'dual' le KV est encore
+//  complet : la table n'en est qu'une copie). 'tables' : r35 (27.10.2026,
+//  Entscheid a) — la TABLE SEULE, chaque entrée dans UNE des deux listes
+//  selon SON heure : fenêtre vive = les LIVE_TAGE derniers jours, archive =
+//  avant. Quatre lecteurs concatènent les deux listes (VerlaufView,
+//  dokumentation, erfahrung, RichtigstellungMarke) : la borne est la même des
+//  deux côtés, aucune entrée ne s'y montre deux fois. (Avant r35 la table était
+//  unie au KV figé ; la reprise `verlauf_uebernahme_aus_kv` le rend inutile.)
+// ============================================================
+
+/** Verlauf le plus récent d'abord ; filtrable par domaine. */
+export async function verlaufListe(domaene = null, spanne = null) {
+  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table, lue comme en 'tables' (≤ 5000, une coupe se dit — K3-PRÜFER-E #36 ①)
+  // r35 (27.10.2026, Entscheid a) — en 'tables', LA TABLE SEULE. Le KV
+  // (fenêtre vive, tranches, archive) n'est plus relu : `verlauf_uebernahme_aus_kv`
+  // l'a copié dans la table avant la bascule (docs/BETRIEB-VERLAUF-TABELLE.md),
+  // et la ligne de lecture de `state:eventlog*` peut alors s'armer sans couper
+  // un lecteur. Un profil sans le menu lit par `verlauf_seite` ses propres
+  // lignes ; une table illisible se DIT (`unvollstaendig`), jamais un vide muet.
+  return tabellenTeil(domaene, spanne, liveGrenze(), null);
+}
+
+export async function verlaufArchiv(domaene = null, spanne = null) {
+  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufArchivKv(domaene, spanne), tabellenTeil(domaene, spanne, null, liveGrenze())) : verlaufArchivKv(domaene, spanne);   // K4-KOLL-EVENTLOG : idem pour l'archive (lue au clic)
+  return tabellenTeil(domaene, spanne, null, liveGrenze());   // r35 : la table seule, comme verlaufListe
+}
+
+/** P15 : la part de la table pour une lecture (fenêtre vive ou archive).
+ *  `ab`/`vor` bornent côté table ; une spanne lisible borne en plus. r35 : la
+ *  table est la seule source en 'tables' — un échec ou une coupe rend ce qui
+ *  a été lu, MARQUÉ `unvollstaendig` (VerlaufView l'affiche). */
+async function tabellenTeil(domaene, spanne, ab, vor) {
+  const weit = spanneWeit(spanne);
+  let von = ab, bis = vor;
+  if (weit) {
+    const wv = weit.von + "T00:00:00.000Z";
+    const wb = new Date(Date.parse(weit.bis + "T00:00:00.000Z") + 86400000).toISOString();
+    von = !von || wv > von ? wv : von;
+    bis = !bis || wb < bis ? wb : bis;
+    if (von >= bis) return [];
+  }
+  try {
+    const { eintraege, abgeschnitten } = await tabelleLesen({ domaene, von, bis });
+    if (abgeschnitten) console.warn("[verlauf] table du journal tronquée à " + eintraege.length + " entrées");
+    return verlaufMarkiert(eintraege, abgeschnitten);
+  } catch (e) {
+    console.warn("[verlauf] table du journal non lue — Quelle fehlt", e);
+    return verlaufMarkiert([], true);
+  }
 }
 
 // ============================================================
@@ -809,23 +1084,23 @@ export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 
 //  par préfixe échoue tout court, on rend au moins l'ancienne clef : amputé
 //  valant mieux que vide, et jamais en silence.
 // ============================================================
-export async function verlaufArchiv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+async function verlaufArchivKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await sGet(EVENTLOG_ARCHIV_KEY, []);
   const alt = Array.isArray(log) ? log : [];
-  let scheiben = [];
+  let scheiben = [], luecke = false;   // W2 P16 : voir verlaufMarkiert
   try {
     const { zeilen, abgeschnitten } = await scheibenLesen(EVENTLOG_ARCHIV_TAG_PRAEFIX, spanne);
-    if (abgeschnitten) {
+    if (abgeschnitten) { luecke = true;
       console.warn("[verlauf] archive tronquée par le plafond du serveur : "
         + zeilen.length + " tranches lues, il y en a peut-être davantage");
     }
     for (const z of zeilen) if (Array.isArray(z.wert)) scheiben = scheiben.concat(z.wert);
-  } catch (e) {
+  } catch (e) { luecke = true;
     console.warn("[verlauf] tranches de l'archive non lues ; seule l'archive ancienne est rendue", e);
   }
   const arr = [...alt, ...scheiben]
     .sort((a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")));
-  return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
+  return verlaufMarkiert(domaene ? arr.filter((e) => e.domaene === domaene) : arr, luecke);
 }
 
 // ============================================================
@@ -1176,4 +1451,286 @@ export async function archivStandNur() {
     const n = stand && Number(stand.anzahl);
     return Number.isFinite(n) && n >= 0 ? n : null;
   } catch { return null; }
+}
+
+// ============================================================
+//  26.10.2026 · PERF WP3 — LES TRANCHES VIVES DU LECTEUR SE GARDENT ENTRE
+//  DEUX ÉCRITURES.
+//
+//  MESURÉ (staging, Admin, 240 s sans un geste) : 43 `verlaufListe`, chacune
+//  avec sa lecture par préfixe `state:eventlog_tag_%` — 2,5 Mo pour des
+//  tranches qui ne bougent qu'à la rotation du jour et quand un paquet de
+//  cinquante sort de la fenêtre vive. La tranche du JOUR (`state:eventlog`),
+//  elle, reste relue à chaque appel : c'est elle que chaque acte réécrit.
+//
+//  LA GARDE. Les tranches lues sont gardées tant qu'aucune n'a été écrite :
+//  une écriture LOCALE d'une tranche (bus `aufSchreiben`) les oublie, une
+//  écriture DISTANTE aussi — c'est l'app qui la relaie (`verlaufScheiben
+//  Vergessen`, cycle temps réel d'App.jsx), et c'est pourquoi la garde ne
+//  s'allume QUE là où ce relais existe (`verlaufScheibenCache(true)`). Hors
+//  de l'app (bancs, scripts), rien ne change. Une lecture tronquée ou tombée
+//  n'est jamais gardée, et rien ne dure plus de `SCHEIBEN_FRIST_MS`.
+//  Chaque appelant reçoit sa COPIE : personne ne modifie la mémoire d'un autre.
+//  Le chemin d'écriture (`logEreignis`, rotation, compteur) ne passe pas ici :
+//  il relit toujours le serveur.
+// ============================================================
+export const SCHEIBEN_FRIST_MS = 120_000;
+const SCHEIBEN_CACHE = new Map();   // "von|bis" ou "*" → { p, gen, am }
+let scheibenGen = 0;
+let scheibenCacheAn = false;
+let scheibenHorcht = false;
+
+/** Oublie les tranches gardées (écriture distante, relecture totale). */
+export function verlaufScheibenVergessen() {
+  scheibenGen++;
+  SCHEIBEN_CACHE.clear();
+}
+/** Allume (ou éteint) la garde — l'app seule, qui relaie les écritures distantes. */
+export function verlaufScheibenCache(an = true) {
+  scheibenCacheAn = !!an;
+  verlaufScheibenVergessen();
+  if (scheibenCacheAn && !scheibenHorcht) {
+    try {
+      aufSchreiben((key) => {
+        if (String(key || "").includes(EVENTLOG_TAG_PRAEFIX)) verlaufScheibenVergessen();
+      });
+      scheibenHorcht = true;
+    } catch { scheibenCacheAn = false; }   // sans bus, pas de garde
+  }
+}
+const scheibenKopie = (r) => {
+  try { return typeof structuredClone === "function" ? structuredClone(r) : JSON.parse(JSON.stringify(r)); }
+  catch { return JSON.parse(JSON.stringify(r)); }
+};
+async function liveScheibenGemerkt(spanne) {
+  if (!scheibenCacheAn) return scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
+  const weit = spanneWeit(spanne);
+  const k = weit ? weit.von + "|" + weit.bis : "*";
+  const jetzt = Date.now();
+  let e = SCHEIBEN_CACHE.get(k);
+  if (!e || e.gen !== scheibenGen || jetzt - e.am >= SCHEIBEN_FRIST_MS) {
+    const p = scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
+    e = { p, gen: scheibenGen, am: jetzt };
+    SCHEIBEN_CACHE.set(k, e);
+    const weg = () => { if (SCHEIBEN_CACHE.get(k) === e) SCHEIBEN_CACHE.delete(k); };
+    p.then((r) => { if (!r || r.abgeschnitten) weg(); }, weg);
+  }
+  return scheibenKopie(await e.p);
+}
+
+// ============================================================
+//  26.10.2026 · W2 P16 — CE QUI NE PEUT PORTER QU'UNE POIGNÉE D'ENTRÉES NE
+//  LIT PLUS L'ARCHIVE ENTIÈRE.
+//
+//  La marque de rectification (Wochenplan, chaque ouverture) et la carte
+//  Erfahrung lisaient `verlaufArchiv()` SANS spanne : l'ancienne clef et
+//  TOUTES les tranches (≈ 33 Mo logiques au relevé de l'audit) pour n'en
+//  garder que les rectifications et leurs cibles, ou une liste FERMÉE de
+//  codes d'action. Elles ne peuvent pas borner par période (une
+//  rectification vise une entrée de n'importe quel âge) ; elles bornent donc
+//  par CONTENU : le serveur ne rend que les tranches qui portent un des
+//  jetons (`sGetPraefixMit`), et on trie ici au jeton près.
+//
+//  LE RÉSULTAT EST CELUI D'AVANT, dans le même ordre : les entrées retenues
+//  de `verlaufArchiv()` (ancienne clef puis tranches dans l'ordre des clefs,
+//  tri stable par horodatage décroissant). Une famille lue en partie ne fait
+//  que retirer des entrées qui ne passaient pas le filtre. Toute levée (porte
+//  absente, jeton illisible, réseau) retombe sur la lecture ENTIÈRE, filtrée
+//  de la même façon : plus cher, jamais faux.
+// ============================================================
+const TABELLE_ALLEIN = Symbol("verlauf:tabelle-allein");
+const nachTsAbsteigend = (a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || ""));
+/** Les entrées de l'archive dont l'action est dans `aktionen` ou l'id dans
+ *  `ids`, comme `verlaufArchiv()` les rendrait, filtrées. Tableau, jamais null. */
+export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
+  const akt = new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String));
+  const idSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+  if (!akt.size && !idSet.size) return [];
+  const passt = (e) => !!e && (akt.has(e.aktion) || (e.id != null && idSet.has(String(e.id))));
+  let arr, luecke = false;
+  try {
+    if (verlaufModus() === "tables") throw TABELLE_ALLEIN; torPause();   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV · r363.8 ARCHIV-LAZY : porte tombée sous verlauf:kv=aus → 60 s sans la redemander (fin de fichier)
+    const { zeilen, abgeschnitten } = await sGetPraefixMit(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);
+    if (abgeschnitten) {
+      luecke = true;
+      console.warn("[verlauf] archive ciblée tronquée par le plafond du serveur : " + zeilen.length + " tranches lues");
+    }
+    const alt = [], scheiben = [];
+    for (const z of zeilen) {
+      if (!z || !Array.isArray(z.wert)) continue;
+      if (z.key === EVENTLOG_ARCHIV_KEY) alt.push(...z.wert);
+      else if (String(z.key).startsWith(EVENTLOG_ARCHIV_TAG_PRAEFIX)) scheiben.push(...z.wert);
+    }
+    arr = [...alt, ...scheiben].sort(nachTsAbsteigend);
+  } catch (e) {
+    if (e !== TABELLE_ALLEIN && !kvArchivFigiert()) console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
+    arr = e !== TABELLE_ALLEIN && kvArchivFigiert() ? archivOhneVollLesung(e) : await verlaufArchiv();   // r363.8 ARCHIV-LAZY : sous verlauf:kv=aus, PAS de relecture entière — la lecture LÈVE `archivNichtGelesen` (fin de fichier)
+    luecke = !!arr.unvollstaendig;
+  }
+  return verlaufMarkiert(arr.filter(passt), luecke);
+}
+/** `richtigstellungsArchiv(verlaufArchiv(), vive)`, en deux lectures ciblées :
+ *  les rectifications archivées, puis elles ET les entrées que visent les
+ *  rectifications des deux sources. `vive` peut être une promesse. */
+export async function richtigstellungsArchivGezielt(vive = []) {
+  const R = "eintrag_richtiggestellt";
+  const [v, erst] = await Promise.all([Promise.resolve(vive), verlaufArchivGezielt({ aktionen: [R] })]);
+  const ziele = [...new Set([...(Array.isArray(v) ? v : []), ...erst]
+    .filter((e) => e && e.aktion === R).map((e) => e.ref && e.ref.korrigiert).filter(Boolean).map(String))];
+  if (!ziele.length) return richtigstellungsArchiv(erst, v);
+  return richtigstellungsArchiv(await verlaufArchivGezielt({ aktionen: [R], ids: ziele }), v);
+}
+/** Une lecture incomplète (plafond touché, tranches tombées) le DIT aussi au
+ *  lecteur qui veut l'afficher : `liste.unvollstaendig === true`. Propriété
+ *  non énumérable, posée seulement dans ce cas : le tableau reste celui
+ *  qu'attendent les vingt lecteurs. */
+function verlaufMarkiert(arr, luecke) {
+  if (luecke && Array.isArray(arr)) {
+    try { Object.defineProperty(arr, "unvollstaendig", { value: true, enumerable: false }); } catch { /* figé : la console l'a dit */ }
+  }
+  return arr;
+}
+/** K4-KOLL-EVENTLOG (30.10.2026, #43 6521833843) — 'dual' + `read_from["verlauf:kv"] = "aus"` :
+ *  le KV du journal ne reçoit plus rien (figé), la table reçoit tout. La lecture
+ *  unit les deux par l'id (`vereinigen`), le plus récent d'abord ; une des deux
+ *  lectures tombée se DIT (`unvollstaendig`). */
+async function kvMitTabelle(kvLesen, tabelleLesenP) {
+  const [kv, tab] = await Promise.all([kvLesen, tabelleLesenP]);
+  return verlaufMarkiert(vereinigen(kv, tab), !!(kv && kv.unvollstaendig) || !!(tab && tab.unvollstaendig));
+}
+
+// ============================================================
+//  K1-UMZUG-U1 (31.10.2026, Koordinator #43 6541726201 / KERN #43 6542012254) —
+//  DIE TÜR DER eventlog-FAMILIE AM KERN (storage.js zeilenTuerSetzen).
+//
+//  Bei `read_from["schreib_zeile.eventlog"] = "ein"` (mit verlauf = 'dual')
+//  schreibt KEIN Gerät mehr state:eventlog* : `logEreignis` geht schon den
+//  Weg « insert seul » (verlaufNurEinfuegen), und was sonst noch einen Wert
+//  der Familie schreiben will (Kaskade, Backup, Demo, eine wartende Schlange
+//  von vor dem Umschalten) landet HIER : die Einträge einer Liste gehen als
+//  Zeilen an `verlauf_anhaengen` (idempotent über die id, ein anderer Inhalt
+//  unter derselben id = Konflikt, abgelegt, nichts verworfen) ; ein Zähler,
+//  eine leere Liste (Reset), ein Eintrag ohne id : der Server hält den KV
+//  (trg_u1_eventlog_kv_satz, 20261031161400) — nichts wird gelöscht, nichts
+//  geht verloren, die Tabelle ist die Quelle. Netz weg : die Schlange.
+// ============================================================
+const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s === EVENTLOG_STAND_KEY || s === EVENTLOG_ARCHIV_KEY || s === EVENTLOG_ARCHIV_STAND_KEY || s.startsWith(EVENTLOG_TAG_PRAEFIX) || s.startsWith(EVENTLOG_ARCHIV_TAG_PRAEFIX); };   // U3 87412feb1 : la famille NOMMÉE (constantes), pas le préfixe nu « state:eventlog_ » — sinon la carte temps réel (scripts/echtzeit-karte.mjs) prête toute clé inconnue de la famille aux ~40 lecteurs de ce fichier
+// v2 (Deploy-Review ⑤) : ce que la porte refuserait (verlauf_anhaengen) est SAUTÉ et COMPTÉ, jamais
+// le lot entier ; une entrée plus vieille que 34 jours (restauration, sauvegarde) part MARQUÉE
+// `wiederhergestellt` (le serveur garde son ts d'origine dans la copie) ; ce qui n'est pas une liste
+// est dit (`ignoriert`), pas avalé.
+const EINTRAG_ID = /^[A-Za-z0-9_-]{4,64}$/, EINTRAG_AKTION = /^[A-Za-z0-9_.:-]{1,120}$/;
+const textLaenge = (x) => (x == null ? 0 : typeof x === "string" ? x.length : JSON.stringify(x).length);
+export function eventlogEintragGueltig(e) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) return false;
+  if (typeof e.id !== "string" || !EINTRAG_ID.test(e.id)) return false;
+  if (typeof e.aktion !== "string" || !EINTRAG_AKTION.test(e.aktion)) return false;
+  if (textLaenge(e.ref) > 500 || textLaenge(e.vorher) > 4000 || textLaenge(e.nachher) > 4000 || textLaenge(e.grund) > 4000) return false;
+  try { if (new TextEncoder().encode(JSON.stringify(e.details ?? null)).length > 65536) return false; } catch { return false; }
+  return true;
+}
+const RUECKSPIEL_TAGE = 34;
+async function eventlogZurTuer(key, wert, { warten = false } = {}) {
+  if (!Array.isArray(wert)) {
+    if (!/_stand$/.test(String(key))) console.warn("[verlauf] Tür eventlog : kein Eintrags-Liste für", key, "— nichts gesendet, der Server hält den KV");
+    return { ok: true, tuer: "verlauf_anhaengen", neu: 0, bereits: 0, konflikt: 0, ungueltig: 0, ignoriert: /_stand$/.test(String(key)) ? "zaehler" : "kein_liste" };
+  }
+  const grenze = Date.now() - RUECKSPIEL_TAGE * 86400000;
+  const gueltig = [], ungueltig = [];
+  for (const e of wert) {
+    if (!eventlogEintragGueltig(e)) { ungueltig.push(e && e.id); continue; }
+    const t = Date.parse(e.ts);
+    gueltig.push(Number.isFinite(t) && t < grenze ? { ...e, wiederhergestellt: true } : e);
+  }
+  if (ungueltig.length) console.warn("[verlauf] Tür eventlog : " + ungueltig.length + " ungültige(r) Eintrag/Einträge übersprungen (" + key + ")", ungueltig.slice(0, 5));
+  let neu = 0, bereits = 0, konflikt = 0;
+  try {
+    for (let i = 0; i < gueltig.length;) {
+      let n = Math.min(50, gueltig.length - i);
+      while (n > 1 && JSON.stringify(gueltig.slice(i, i + n)).length > 480000) n = Math.ceil(n / 2);   // ≤ 512 Ko par appel
+      const r = await tabelleAnhaengen(gueltig.slice(i, i + n));
+      neu += Number(r && r.neu) || 0; bereits += Number(r && r.bereits) || 0; konflikt += Number(r && r.konflikt) || 0;
+      i += n;
+    }
+  } catch (e) {
+    if (warten && netzFehler((e && e.cause) || e)) return ZEILE_WARTET;
+    throw e;
+  }
+  if (neu) { try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ } }
+  return { ok: true, tuer: "verlauf_anhaengen", neu, bereits, konflikt, ungueltig: ungueltig.length };
+}
+zeilenTuerSetzen({
+  domaene: "eventlog",
+  basisNoetig: false,   // append-only : la ligne ne se calcule pas contre une lecture (KERN v2c)
+  passt: eventlogSchluessel,
+  an: verlaufZeileSchreiben,
+  schreiben: (key, wert) => eventlogZurTuer(key, wert, { warten: true }),
+  nachsenden: (key, json) => { let w = null; try { w = JSON.parse(json); } catch { /* illisible : rien à envoyer */ } return eventlogZurTuer(key, w); },
+});
+
+// ============================================================
+//  r363.8 · ARCHIV-LAZY (Deploy-Messung r363.7.1, 01.11.2026) — LE KV FIGÉ
+//  NE SE RELIT PAS EN ENTIER À L'OUVERTURE D'UN ÉCRAN.
+//
+//  MESURÉ (Deploy, CPU×4) : à l'ouverture du plan (kraftstoff) et de la
+//  Durchführung (lohn/master), `app_state_praefix_lesen` sur
+//  `state:eventlog_archiv_tag_` (4,9 Mo, 3,8–4,1 s serveur) et le GET de
+//  `state:eventlog_archiv` (227 Ko), puis 3,4–5,4 s de JS bloqué. Ce sont
+//  exactement les deux lectures de `verlaufArchiv()` sans spanne — et c'est
+//  là que `verlaufArchivGezielt` (marque de rectification des trois tableaux
+//  du plan, carte Erfahrung) retombait à CHAQUE échec de la porte ciblée.
+//
+//  SOUS `read_from["verlauf:kv"] = "aus"` (avec verlauf = 'dual') le KV du
+//  journal est FIGÉ : aucun poste ne l'écrit plus. Une porte ciblée tombée ne
+//  fait donc plus relire l'archive entière : la lecture LÈVE une erreur
+//  `archivNichtGelesen` — jamais un tableau vide qui se lirait « aucune
+//  rectification » (DELTA R66 B1). La marque l'AFFICHE (« ✎ ? », motif au
+//  survol, RichtigstellungMarke.jsx), la carte Erfahrung dit « Verlauf nicht
+//  gelesen » (son catch existant). La porte tombée n'est redemandée qu'après
+//  `TOR_PAUSE_MS` : un 57014 (statement timeout) coûte sinon tout le délai du
+//  serveur à chaque ouverture. L'archive entière reste lisible au CLIC
+//  (VerlaufView, `verlaufArchiv`), comme avant. Interrupteur absent ou autre
+//  valeur : la relecture entière d'aujourd'hui, inchangée, octet pour octet
+//  (DELTA R66 B2 : rien d'autre ne change hors verlauf:kv=aus).
+// ============================================================
+export const TOR_PAUSE_MS = 60_000;
+let torGefallenAm = 0;
+function kvArchivFigiert() {
+  try { return verlaufModus() === "dual" && verlaufKvAus(); } catch { return false; }
+}
+function torPause() {
+  const d = Date.now() - torGefallenAm;   // R66 A3 : une horloge RECULÉE (d < 0) lève la pause au lieu de la prolonger jusqu'au rattrapage
+  if (torGefallenAm && d >= 0 && d < TOR_PAUSE_MS && kvArchivFigiert()) {
+    throw Object.assign(new Error("porte ciblée de l'archive en pause (tombée il y a moins de " + TOR_PAUSE_MS / 1000 + " s)"), { torPause: true });
+  }
+}
+function archivOhneVollLesung(e) {
+  if (!(e && e.torPause)) {
+    torGefallenAm = Date.now();
+    console.warn("[verlauf] lecture ciblée de l'archive impossible ; verlauf:kv=aus — pas de relecture entière du KV figé, archive « nicht gelesen »", e);
+  }
+  throw Object.assign(new Error("archive du journal non lue (verlauf:kv=aus, porte ciblée tombée)"), { archivNichtGelesen: true, cause: e });
+}
+/** Banc : la porte comme au premier appel. */
+export function _torPauseFuerBank() { torGefallenAm = 0; }
+
+/** 04.11.2026 · AUD-D08-421 (Lot B) — LA FENÊTRE VIVE, CIBLÉE : les entrées
+ *  que `verlaufListe()` rendrait, filtrées sur `aktionen` ou `ids` (même
+ *  filtre que `verlaufArchivGezielt`). En 'tables', une requête
+ *  (`verlauf_gezielt`, voir verlaufTabelle.js) au lieu de feuilleter toute la
+ *  fenêtre ; ailleurs, la lecture d'hier filtrée. Tableau, jamais null ; une
+ *  lecture incomplète le dit (`unvollstaendig`). */
+export async function verlaufListeGezielt({ aktionen = [], ids = [] } = {}) {
+  const akt = new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String));
+  const idSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+  if (!akt.size && !idSet.size) return [];
+  const passt = (e) => !!e && (akt.has(e.aktion) || (e.id != null && idSet.has(String(e.id))));
+  if (verlaufModus() !== "tables") { const alle = await verlaufListe(); return verlaufMarkiert((alle || []).filter(passt), !!(alle && alle.unvollstaendig)); }
+  try {
+    const { eintraege, abgeschnitten } = await tabelleGezielt({ aktionen: [...akt], ids: [...idSet], von: liveGrenze() });
+    return verlaufMarkiert(eintraege, abgeschnitten);
+  } catch (e) {
+    console.warn("[verlauf] table du journal non lue (ciblée) — Quelle fehlt", e);
+    return verlaufMarkiert([], true);
+  }
 }

@@ -14,14 +14,13 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { sGet } from "../../lib/storage.js";
 import { statistikRepository } from "./repository.js";
-import { monthKey } from "../../lib/dates.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
 import { materialRepository } from "../material/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { TANKBELEG_ZUORDNUNG_KEY } from "../ln/managementRepository.js";
 import {
-  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz,
+  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz, unterkunftHorizont,
 } from "./sammler.js";
 
 const LEER = { zuordnungen: {}, eigeneKosten: [], papierkorb: [], verwaltungKosten: [], fuhrparkKosten: [],
@@ -127,7 +126,11 @@ export function kostenAusFuhrpark(fp = {}) {
         bezeichnung: `${grund.bezeichnung} · ${monat}`,
         betrag: (i === monate.length - 1 ? cent - teil * (monate.length - 1) : teil) / 100,
         datum: monat + "-01",
-        anteilVon: monate.length,
+        // R3.3 : le Leistungszeitraum d'une part est SON mois (borné par von/bis) —
+        // sinon `verteileKostenPositionen` la répartit sur les chantiers actifs de l'année entière.
+        von: monat + "-01" > String(v.von).slice(0, 10) ? monat + "-01" : String(v.von).slice(0, 10),
+        bis: monatsEnde(monat) < String(v.bis).slice(0, 10) ? monatsEnde(monat) : String(v.bis).slice(0, 10),
+        anteilVon: monate.length, monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       })).filter((k) => k.betrag > 0);
     });
 
@@ -141,6 +144,12 @@ export function kostenAusFuhrpark(fp = {}) {
  *  deux `Date` et rend « MM/AAAA » ; celle-ci prend deux jours ISO et rend
  *  « AAAA-MM ». Meme nom, autre type d'entree ET autre format de sortie :
  *  un piege muet si l'un des deux devient exporte. D'ou `monatsSpanne`. */
+/** Le dernier jour ISO d'un mois « AAAA-MM ». */
+function monatsEnde(monat) {
+  const [j, m] = monat.split("-").map(Number);
+  return `${monat}-${String(new Date(j, m, 0).getDate()).padStart(2, "0")}`;
+}
+
 export function monatsSpanne(von, bis) {
   const a = String(von || "").slice(0, 7);
   const b = String(bis || "").slice(0, 7);
@@ -164,9 +173,9 @@ export function useStatistik() {
       // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
       const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl] = await Promise.all([
         statistikRepository.uebersicht(),
-        verwaltungRepository.uebersicht(),
-        fuhrparkRepository.uebersicht(),
-        materialRepository.uebersicht(),
+        queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }), // W2 P12 (26.10.2026) : la requête CANONIQUE de la source,
+        queryClient.fetchQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }), // partagée avec l'écran du domaine : une invalidation
+        queryClient.fetchQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() }), // ne relit plus deux fois la même source
         sGet(FUELREQ_KEY, {}),
         sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
         sGet("app:stammdaten", null),
@@ -188,7 +197,10 @@ export function useStatistik() {
       // formations, pannes. Recalculées à chaque lecture, jamais recopiées.
       const abgeleitet = abgeleiteteKosten({
         material: mat, fuelreq, verwaltung: vw, fuhrpark: fp,
-        unterkunft: uk, bisMonat: monthKey(new Date()),
+        unterkunft: uk,
+        // R3.4 S2 : jusqu'au dernier mois qu'une Zuordnung ou un versement nomme.
+        bisMonat: unterkunftHorizont({ heute: new Date(), unterkunft: uk, zuordnungen: (ukZu && ukZu.zuordnungen) || [],
+          zahlungen: (ukZahl && ukZahl.zahlungen) || [] }),
         unterkunftZuordnungen: (ukZu && ukZu.zuordnungen) || [],
         unterkunftVertraege: (ukVer && ukVer.vertraege) || [],
         unterkunftZahlungen: (ukZahl && ukZahl.zahlungen) || [],
@@ -204,6 +216,8 @@ export function useStatistik() {
         papierkorb: st.papierkorb || [],
         verwaltungKosten,
         fuhrparkKosten,
+        // EXT-01 (28.10.2026) : ce qu'il faut pour répartir un coût de véhicule par ses jours planifiés (fuhrpark/kostenAnteil.js).
+        fahrzeugPlan: { fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], anfragen: (fuelreq && fuelreq.anfragen) || [], mitarbeiter: (sd && sd.mitarbeiter) || [] },
         abgeleiteteKosten: abgeleitet,
         // Les chantiers dont on connaît le carburant RÉEL : pour eux,
         // l'estimation hebdomadaire doit se taire (sinon double compte).

@@ -1,0 +1,45 @@
+{
+  "schema": "sim5-remesure-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "remesure": "REMESURE-24-10",
+  "chapitre": 6,
+  "chapitre_title": "Nous construisons A B et C dans le planning",
+  "ligne": "S1",
+  "compte": "p-rolle-einsatzleiter",
+  "build_servi": "index-Cj1OXjO1.js (S027, geste trouvé) puis index-Biw7pYda.js (nouveau déploiement survenu en cours de passe, test de persistance S028-M01)",
+  "outil": "scripts/sim5/remesure-s1-chap6-s027-s028.mjs (nouveau, cette passe ; corrigé en cours de passe : le rechargement visait STAGING racine au lieu de /plan)",
+  "instances": [
+    {
+      "id": "S027",
+      "statut": "PASS",
+      "note": "/plan sous p-rolle-einsatzleiter, semaine KW45 (02.11-08.11.26, la semaine FIN de la fixture) sélectionnée directement depuis le sélecteur 'Woche wählen' (option présente dans la liste, avec KW37-KW46,KW48,KW49,KW52 — KW47 absente, sans rapport). Les trois chantiers de la fixture sont bien posés : « Musterstadt A - déroulement nominal », « Musterstadt B - imprévus », « Musterstadt C - évolution de commande », tous rattachés au client KUNDE-MUSTER. Conforme au Soll (PLAN-DE-JEU S027, ALLOW).",
+      "preuve": "evidence/remesure-24-10-chap6-s027-s028/plan-kw45.png"
+    },
+    {
+      "id": "S028-M01",
+      "statut": "PASS (refus correctement vérifié)",
+      "note": "GESTE D'OUVERTURE TROUVÉ (ferme le blanc précédent) : la grille 'wm-card' visible par défaut (Übersicht/Normal/Detail) n'est PAS le Kasten éditable — ce sont deux composants React distincts. Le vrai formulaire ('k2-detail', renderKasten, App.jsx:9906+) n'est monté que si openBi est posé, ce qui n'arrive qu'en cliquant la carte résumée (data-anker='wochenplan.karte', App.jsx:6708-6711, prop onOpen=openKasten de WochenboardGrid, App.jsx:11972/8135/12205). Après ce clic : 2 champs 'k2-gemeldet-feld' trouvés (lignes '150 SA' et '100 SI' de Musterstadt A Montag), tous deux vides au départ. Saisie 'Alice' → l'option 'Alice Muster' apparaît et est choisie → le champ affiche bien 'Alice Muster' (preuve s028-apres-choix.png) — MAIS une alerte rouge explicite et lisible apparaît aussitôt : « Alice Muster kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt) ». Conforme à S028.P03 (alertes lisibles, origine vérifiable) ET à l'instance_policy du Soll pour une déclinaison inéligible : « vérifier le refus, sans lui inventer le droit ». Rechargement complet sur /plan (script corrigé en cours de passe) + re-sélection KW45 + réouverture de la même carte : le champ GEMELDET AS est revenu à '' (vide) et la carte résumée ne porte pas 'Alice Muster' — l'affectation invalide n'a PAS été fabriquée/persistée, cohérent avec un refus correctement appliqué.",
+      "corroboration_pour_opus_pas_une_correction": "Le badge latéral '1 Änderung wartet' (file 'ausstand' locale) est réapparu au tout DÉBUT du script de rejeu suivant, avant toute nouvelle action — c.-à-d. qu'il a survécu à la fin du précédent processus Playwright ET à un relancement complet du navigateur sur le même profil de compte. Un geste refusé par la validation laisse donc une entrée bloquée dans la file locale qui ne se nettoie jamais, même quand la donnée elle-même (le champ, la carte) revient correctement à vide. C'est le même symptôme de file que celui déjà documenté pour Verwaltung (kapitel-03-04.json, storage.js:711 sSet/seriellSchreiben) mais vu cette fois côté Einsatzleitung/Kasten — signe que le problème est plus transversal qu'un seul module.",
+      "limite": "M01 (Alice Muster) s'est révélée inéligible pour CETTE Schicht précise (quasi toutes ses pièces de qualification manquent) : le refus est donc attendu par construction, pas la preuve que P01/P02/P04/N01/N02 fonctionnent pour un sujet éligible. M02-M05 n'ont pas été essayés cette passe (budget).",
+      "preuve": "evidence/remesure-24-10-chap6-s027-s028/s028-apres-carte-click.png (formulaire ouvert, 2 champs vides), s028-apres-choix.png (Alice Muster saisie + alerte rouge détaillée + badge '1 Änderung wartet'), s028-apres-reload.png (après rechargement sur /plan : champ revenu vide, badge '1 Änderung wartet' toujours affiché avant même de rejouer le geste — tableau de bord Lage)"
+    },
+    {
+      "id": "S028-M02..M05",
+      "statut": "NOT_RUN",
+      "note": "Mécanisme désormais connu (carte → openKasten → k2-gemeldet-feld) ; reste à essayer avec les 4 autres sujets pour couvrir le mélange ALLOW/refus attendu par l'instance_policy du Soll. Non joué cette passe (budget)."
+    },
+    {
+      "id": "S029-S031",
+      "statut": "NOT_RUN",
+      "note": "Dépendent tous de S028 (voir PLAN-DE-JEU : S029 dépend de S027/S028/S032, S030 de S027/S028) — S028 n'étant confirmé que pour M01 (cas de refus) cette passe, pas rejoués : un cas ALLOW réel (sujet éligible) reste à produire avant de juger S029-S031 avec un objet valide à éditer.",
+      "ferme_quand": "une prochaine passe teste S028-M02..M05, obtient au moins un ALLOW réel et persistant, puis rejoue S029-S031 sur cet objet"
+    }
+  ],
+  "blancs": [
+    {
+      "id": "BLANC-REMESURE-S1-S028-M02-M05-NON-JOUES",
+      "cause": "Seul le sujet M01 (Alice Muster) a été essayé dans le Kasten cette passe ; c'est un cas de refus (quals manquantes), conforme au Soll mais qui ne couvre pas le cas ALLOW attendu pour au moins certains des 5 sujets.",
+      "ferme_quand": "une prochaine passe rejoue S028 avec M02..M05 pour obtenir au moins une affectation réellement éligible et vérifier sa persistance après rechargement"
+    }
+  ]
+}

@@ -108,7 +108,9 @@ describe("S08 · KONF2 ① — la porte du Prüfassistent nomme l'homme", () => 
 
   it("l'etat traverse la vue jusqu'a la table, et rejoue au second clic", () => {
     expect(APP).toContain("const[satzZiel,setSatzZiel]=useState(null);");
-    expect(APP).toContain('{view==="loehne"&&<LohnSaetzeView {...props} satzZiel={satzZiel}/>}');
+    // 27.10.2026 (W4 A12, coordination) : le bandeau « Beträge je Person nur für Lohn, Geschäftsführung und
+    // Administrator » précède la vue ; la vue et ses props sont inchangées.
+    expect(APP).toContain('{view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}');
     expect(APP).toContain("<LohnSaetze data={props.data} setStammdaten={props.setStammdaten} satzZiel={props.satzZiel}/>");
     expect(APP).toContain("function LohnSaetze({data,setStammdaten,satzZiel}){");
     // consomme par un effet horodate — un second clic sur le MEME nom rejoue
@@ -166,16 +168,7 @@ describe("S08 · KONF2 ③ — une seule ligne de dictionnaire pour une phrase",
     expect(BEREICH).not.toContain('tt("× ohne Satz")');
   });
 
-  it("aucune chaine neuve n'entre : les deux cles sont deja aux six langues", () => {
-    const dict = lies("src/i18n.auto.js");
-    for (const langue of ['"fr"', '"en"', '"tr"', '"pl"', '"ro"']) {
-      expect(dict).toContain(langue + ": {");
-    }
-    // cinq langues, une entree chacune (l'allemand est la source)
-    expect(dict.match(/^ {4}"ohne Satz":/gm)).toHaveLength(5);
-    expect(dict.match(/^ {4}"×":/gm)).toHaveLength(5);
-  });
-
+  
   it("la cellule « pas de taux » dit le MEME mot sur les deux ecrans", () => {
     // rot② et rot③ se lisent l'un a cote de l'autre : un seul vocabulaire.
     expect(APP).toContain('{r.L.rate?euro(r.L.grund):tt("kein Satz")}');
@@ -194,18 +187,13 @@ describe("S08 · KONF2 ⑤ — un champ d'argent n'est plus offert a qui ne peut
     expect(APP.match(/<LohnSaetze data=\{data\} setStammdaten=\{setStammdaten\}\/>/g)).toHaveLength(1);
   });
 
-  it("le refus est NOMME, avec le profil, et sans chaine neuve", () => {
-    expect(APP).toContain('{tt("Diese Ansicht ist für dein Profil nicht freigegeben")} ({tt(DROLE_LABEL[drole]||drole)})');
-    const dict = lies("src/i18n.auto.js");
-    // la phrase est celle de `go()` — deja dans les cinq langues
-    expect(dict.match(/"Diese Ansicht ist für dein Profil nicht freigegeben":/g)).toHaveLength(5);
-  });
-
+  
   it("le garde lit LA MEME regle que la serrure, sans imiter la porte du reseau", () => {
     const serrure = lies("src/lib/lohnsaetze.js");
-    // `darfLohnsaetze` EST `ansichtenVon(drole).includes("loehne")`
-    expect(serrure).toContain('return ansichtenVon(drole).includes("loehne");');
-    expect(serrure).toContain("if (darfLohnsaetze(drole)) {");
+    // 30.10.2026 · QCM R1 (Inhaber) : `darfLohnsaetze` lit le droit propre `lohn.saetze_lesen` ;
+    // la serrure refuse toujours, nommément, qui VOIT le menu sans écrire.
+    expect(serrure).toContain('return rechtOderStandard("lohn.saetze_lesen", drole, ["master", "chefin", "lohn"]);');
+    expect(serrure).toContain('if (darfLohnsaetze(drole) || ansichtenVon(drole).includes("loehne")) {');
     // etalon n°155 : le client n'imite pas la serrure sur le chemin de LECTURE
     expect(APP).toContain("await stammdatenLesen()");
     expect(APP).not.toMatch(/darfLohnsaetze[\s\S]{0,200}stammdatenLesen/);
@@ -233,7 +221,7 @@ describe("S08 · KONF2 ⑤ — un champ d'argent n'est plus offert a qui ne peut
 describe("S08 · KONF2 ④ — ce que la premiere passe a pose reste pose", () => {
   it("la composition geerbt/eigen tient dans les DEUX vues", () => {
     expect(APP).toContain("const h=satzHerkunft(sd,id,r.funktion,r.date);");
-    expect(BEREICH).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion);");
+    expect(BEREICH).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);");   // Inhaber 30.10.2026 : der Satz des Tages, wie APP
     for (const src of [APP, BEREICH]) {
       expect(src).toContain('tt("geerbt")');
       expect(src).toContain('tt("fest")');

@@ -1,0 +1,18 @@
+{
+  "quand": "2026-10-23T04:01:58.101Z",
+  "portee": "diagnostic lecture seule, aucun sujet nomme",
+  "D_positions": [
+    "Mo ▾ 02.11.26 Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant ×",
+    "Di ▾ 03.11.26 Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant ×"
+  ],
+  "E_positions": [
+    "Mi ▾ 04.11.26 Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant ×",
+    "Do ▾ 05.11.26 Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant ×"
+  ],
+  "gmsr_trouvee": 1,
+  "gmsr_resultat_chip": "FEHLT 5 STÜCK",
+  "gmsr_lignes_baustellen": [
+    "Musterstadt D - essai reseau\t02.11.\tbleibt (Woche)\t5 Stück\t0 Stück\t5 Stück\t5 Stück"
+  ],
+  "ok": true
+}

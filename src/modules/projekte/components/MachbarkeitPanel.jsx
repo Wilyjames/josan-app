@@ -15,7 +15,7 @@
 //  « faisable ». Les lectures lourdes (dossiers, matériel, logements) ne
 //  partent qu'au clic : un projet qu'on ne simule pas ne coûte rien.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -33,7 +33,7 @@ import { useMaterial } from "../../material/hooks.js";
 import { unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
 import { projekteRepository } from "../repository.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 export { MACHBARKEIT_WIRT_ANKER };
 
 /** La phrase du panneau quand la fiche du projet n'est pas lue. */
@@ -101,7 +101,7 @@ export default function MachbarkeitPanel({
   if (!projekt || typeof projekt !== "object" || Array.isArray(projekt)) {
     return (
       <section className="sec" data-anker="machbarkeit.panel">
-        <div className="sec-h"><span className="sec-n">🧭</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("MACHBARKEIT PRÜFEN")}</span></div>
         <div className="sec-b">
           <div className="hint" data-anker="machbarkeit.projekt-ungelesen">{tt(PROJEKT_UNGELESEN_TEXT)}</div>
@@ -122,7 +122,7 @@ export default function MachbarkeitPanel({
   const intro = tt("Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.");
   return (
     <section className="sec mbk" data-anker="machbarkeit.panel">
-      <div className="sec-h"><span className="sec-n">🧭</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
         <span className="sec-t">{tt("MACHBARKEIT PRÜFEN")}</span>
         <span className="kauf-info mbk-info" tabIndex={0} title={intro} aria-label={intro}>ⓘ</span></div>
       <div className="sec-b">
@@ -156,14 +156,14 @@ export default function MachbarkeitPanel({
               }).filter((m) => m.name) })} /></label>
           {codes.map((c) => (
             <label key={"fp" + c}>{tt("Fremdleistung €/Schicht")} · {c}
-              <input className="inp" type="number" value={form.fremdPreise[c] ?? ""} placeholder={tt("Preis fehlt")}
+              <ZahlFeld className="inp" geld value={form.fremdPreise[c] ?? ""} placeholder={tt("Preis fehlt")}
                 onChange={(e) => set({ fremdPreise: { ...form.fremdPreise, [c]: e.target.value } })} /></label>))}
           <label>{tt("Entfernung (km, einfach)")}
-            <input className="inp" type="number" value={form.entfernungKm} onChange={(e) => set({ entfernungKm: e.target.value })} /></label>
+            <ZahlFeld className="inp" value={form.entfernungKm} onChange={(e) => set({ entfernungKm: e.target.value })} /></label>
           <label>{tt("Kosten ohne Mobilität (€)")}
-            <input className="inp" type="number" value={form.kostenOhneMobilitaetEuro} onChange={(e) => set({ kostenOhneMobilitaetEuro: e.target.value })} /></label>
+            <ZahlFeld className="inp" geld value={form.kostenOhneMobilitaetEuro} onChange={(e) => set({ kostenOhneMobilitaetEuro: e.target.value })} /></label>
           <label title={tt("Unterkunft €/Nacht (leer = aus dem Angebot)")}>{tt("Unterkunft €/Nacht")}
-            <input className="inp" type="number" value={form.preisProNachtEuro} placeholder={tt("aus dem Angebot")}
+            <ZahlFeld className="inp" geld value={form.preisProNachtEuro} placeholder={tt("aus dem Angebot")}
               onChange={(e) => set({ preisProNachtEuro: e.target.value })} /></label>
           <div className="fakt mbk-tat">
             <button className={lauf ? "btn-ghost mbk-pruefen" : "btn-prim mbk-pruefen"} data-anker="machbarkeit.pruefen" onClick={pruefen}>

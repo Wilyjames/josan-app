@@ -24,21 +24,27 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { kraftstoffRepository } from "../repository.js";
+import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js"; import { stempel, nichtGesendet, NICHT_GESENDET_GERAET } from "../../../lib/nichtGesendet.js";
+// Ordre du 24.10 : la Weg-Toleranz du Vorschlag — même écran de réglages,
+// même `regeln` (VERBRAUCH_REGELN_QK), son propre bloc dans son propre fichier.
+import WegToleranzEinstellung from "./WegToleranzEinstellung.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
 export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, wer, toast }) {
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
   const [wert, setWert] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [gueltig, setGueltig] = useState(true);   // AUD-D11-406 (04.11.2026)
   const jetzt = regeln ? regeln.schwelleProzent : null;
 
   const speichern = async () => {
     setBusy(true);
     try {
+      const vorher = stempel(FUELREQ_KEY);   // AUD-D11-407 (04.11.2026) : l'écriture est-elle PARTIE ?
       const r = await kraftstoffRepository.verbrauchRegelnSpeichern({ schwelleProzent: wert || jetzt,
         akteur: wer, rolle: drole, schreibRechte });
       queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
-      toast && toast(r && r.unveraendert ? tt("Schwelle unverändert") : tt("Schwelle gespeichert"));
+      if (!(r && r.unveraendert) && nichtGesendet(FUELREQ_KEY, vorher)) toast && toast("⚠ " + tt("Schwelle") + ": " + tt(NICHT_GESENDET_GERAET), "warn");
+      else toast && toast(r && r.unveraendert ? tt("Schwelle unverändert") : tt("Schwelle gespeichert"));
       setWert("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -52,12 +58,12 @@ export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, 
       </p>
       <div className="kf-einst-zeile">
         <label className="lbl" htmlFor="kf-einst-toleranz-feld">{tt("Toleranz")}</label>
-        <input id="kf-einst-toleranz-feld" className="inp kf-einst-toleranz-feld" type="number" min="1" max="500" step="1"
+        <ZahlFeld id="kf-einst-toleranz-feld" className="inp kf-einst-toleranz-feld" min="1" max="500" nachkomma={1} onGueltig={setGueltig}
           inputMode="decimal" disabled={!darf || busy} value={wert}
           placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>
         <button type="button" className="btn-ghost sm" data-anker="kraftstoff.einstellungen-toleranz-speichern"
-          disabled={!darf || busy || !String(wert).trim()} onClick={speichern}
+          disabled={!darf || busy || !String(wert).trim() || !gueltig} onClick={speichern}
           title={!darf ? tt("Keine Berechtigung") : busy ? tt("Wird geladen …") : !String(wert).trim() ? tt("Nicht verfügbar") : ""}>{tt("Speichern")}</button>
       </div>
       <div className="fns">
@@ -68,6 +74,7 @@ export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, 
         {tt("Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.")}
       </div>
       {!darf && <div className="fns">{tt("Nur der Kraftstoff-Manager ändert die Toleranz.")}</div>}
+      <WegToleranzEinstellung regeln={regeln} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />
     </div>
   );
 }

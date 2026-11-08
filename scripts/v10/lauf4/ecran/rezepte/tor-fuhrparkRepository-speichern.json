@@ -1,0 +1,18 @@
+{
+  "familie": "tor-fuhrparkRepository-speichern",
+  "schirm": "fzliste",
+  "braucht": ["kennzeichen", "name", "typ", "verbrauch", "tuevBis", "status", "notiz"],
+  "toren": ["fuhrparkRepository.speichern"],
+  "schritte": [
+    { "klick": "section[data-anker=\"fp.fahrzeuge\"] .sec-h button.btn-ghost", "nav": true },
+    { "fuelle": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] label.lbl:has-text(\"Kennzeichen\") input.inp", "wert": "$eingabe.kennzeichen" },
+    { "fuelle": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] label.lbl:has-text(\"Bezeichnung\") input.inp", "wert": "$eingabe.name" },
+    { "klick": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] .fp-typ button:has-text(\"${eingabe.typ}\")", "nav": true },
+    { "fuelle": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] label.lbl:has-text(\"Eigener Verbrauch\") input.inp", "wert": "$eingabe.verbrauch" },
+    { "fuelle": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] label.lbl:has-text(\"TÜV bis\") input[type=\"date\"]", "wert": "$eingabe.tuevBis" },
+    { "waehle": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] label.lbl:has-text(\"Status\") .jw-knopf", "wert": "$eingabe.status" },
+    { "fuelle": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] label.lbl:has-text(\"Notiz\") textarea", "wert": "$eingabe.notiz" },
+    { "klick": "[data-anker=\"fuhrpark-fahrzeug-anlegen\"] .kf-lt-akt button.fp-einst-btn" }
+  ],
+  "anmerkung": "Relu sur le commit DÉPLOYÉ 1b043f71b (git show 1b043f71b:src/modules/fuhrpark/components/FuhrparkBereich.jsx). Écran fzliste = FahrzeuglisteTab (:437). (1) « ＋ Fahrzeug hinzufügen » = le seul button.btn-ghost de .sec-h de <section data-anker=\"fp.fahrzeuge\"> (:522-528, :526-527), onClick setForm({...LEERES_FORMULAR}) : il ouvre le formulaire sans écrire, d'où nav. (2) Le formulaire de création est le seul FahrzeugFormular sans id (:545 ; fonction :242), <div className=\"kf-item blau\" data-anker=\"fuhrpark-fahrzeug-anlegen\"> (:350) : Kennzeichen input.inp (:354-356) ; Bezeichnung (z. B. VW Caddy) input.inp (:357-359) ; Fahrzeugtyp .fp-typ, deux boutons « 🚗 Auto » / « 🚐 Bus » (:360-366, typ = auto|bus), visés par ${eingabe.typ} (« auto », « bus ») que :has-text lit sans casse — un clic d'état local (patch({typ})), pas d'écriture ; Eigener Verbrauch ZahlFeld = input texte (:367-370 ; src/components/ZahlFeld.jsx:46, « 7.2 » lu 7,2 par src/lib/zahlEingabe.js, mesuré) ; TÜV bis DatumFeld (:371-373 ; input type=date, src/components/DatumFeld.jsx:115-116) ; Status JosanWahl (:374-378, option value = s de FAHRZEUG_STATUS, src/modules/fuhrpark/logic.js:20, data-wert : src/modules/gemeinsam/JosanWahl.jsx:217) ; Notiz (optional) textarea (:387-389). La case ADAC (:379-381) reste décochée (LEERES_FORMULAR adac:false, :109-113) ; aucun geste de la porte ne la porte. (3) « Fahrzeug speichern » = button.btn-prim.fp-einst-btn de .kf-lt-akt (:427), onClick tuSpeichern (:310) → speichern({...f, …}) (:317) = fp.speichern (:545 ; façade :2223) : le clic qui appelle la porte. DOUTE NOMMÉ, le même que tor-fuhrparkRepository-kfzKostenSpeichern : l'id de eingabe (vt2609-fz-09, vt2609-fz-10) n'est pas posable à l'écran — le formulaire de création part avec id:null (:110) et la porte en fabrique un ; un geste qui attendrait la MISE À JOUR d'un véhicule existant sous cet id (ohne-m2 du 04.12, « fiche contrôlée ») créerait à la place un second véhicule au même Kennzeichen, que fahrzeugFehler refuse (« Kennzeichen bereits vergeben », src/modules/fuhrpark/logic.js:315-316, appelé src/modules/fuhrpark/repository.js:250) — rouge franc, pas faux vert."
+}

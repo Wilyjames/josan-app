@@ -57,15 +57,15 @@ const tausch = (extra = {}) => repo.antragStellen({
 //  A1 — LES DROITS DU LIEU
 // ------------------------------------------------------------
 describe("R18 · A1 — qui demande, qui décide, qui voit", () => {
-  it("QUI DÉCIDE : le Tausch à l'Einsatzleitung, le Vorschuss à la GF — et le Lohn ne DÉCIDE pas", () => {
-    // n°96, verbatim : « c'est la Geschäftsführerin ou le Teamleiter qui
-    // tranche pour les Urlaub ou Vorschuss » — le Lohn le VOIT, il ne le
-    // décide plus.
+  it("QUI DÉCIDE : le Tausch à l'Einsatzleitung, le Vorschuss à la GF et au Lohn — le Teamleiter ne DÉCIDE pas l'argent", () => {
+    // n°96 (06.08) donnait le Vorschuss à la GF et au Teamleiter ; l'Inhaber
+    // l'a repris le 27.10.2026 (§6.17 ①) : GF et Lohn seuls, le Teamleiter le VOIT.
     expect(zustaendigFuer("tausch")).toEqual(["einsatzleiter"]);
-    expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "teamleiter"]);
+    expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "lohn"]);
     expect(kannBearbeiten("einsatzleiter", "tausch")).toBe(true);
     expect(kannBearbeiten("einsatzleiter", "vorschuss"), "l'Einsatzleitung ne tranche pas l'argent").toBe(false);
-    expect(kannBearbeiten("lohn", "vorschuss"), "le Lohn VOIT le Vorschuss, il ne le décide pas").toBe(false);
+    expect(kannBearbeiten("teamleiter", "vorschuss"), "le Teamleiter VOIT le Vorschuss, il ne le décide pas").toBe(false);
+    expect(kannBearbeiten("lohn", "vorschuss")).toBe(true);
     expect(kannBearbeiten("lohn", "tausch")).toBe(false);
     expect(kannBearbeiten("chefin", "vorschuss")).toBe(true);
     expect(kannBearbeiten("master", "tausch")).toBe(true);

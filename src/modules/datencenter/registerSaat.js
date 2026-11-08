@@ -127,10 +127,16 @@ function zuPruefen(eintraege) {
  *  que si toutes les sources ont répondu ET que rien n'a été refusé : le semis
  *  ne s'annonce jamais complet sur une lecture partielle.
  */
-export async function registerSaen({ weeks = [], dry = true, von = null, jetzt = null, module = null } = {}) {
+export async function registerSaen({ weeks = [], dry = true, von = null, jetzt = null, module = null, quellen: nurQuellen = null } = {}) {
   const am = jetzt || new Date().toISOString();
+  // 26.10.2026 · W2 P02 — `quellen` (facultatif) : les SEULES sources que ces
+  // modules lisent (`K2_DOMAENEN[].quellen`). La Nachführung Kraftstoff lisait
+  // les seize magasins (dont `state:dokumente`, plusieurs Mo) pour garder les
+  // pièces `tb`/`anf`, toutes nées dans `state:fuelreq` : une lecture au lieu
+  // de seize. `vollstaendig` et `quellen.fehlende` se rapportent alors à ce
+  // sous-ensemble (`quellen.nichtGelesen` nomme le reste, qui n'est pas vide).
   const [quellen, einstellungen, statusOverlay] = await Promise.all([
-    datencenterRepository.quellen(),
+    datencenterRepository.quellen(Array.isArray(nurQuellen) && Array.isArray(module) && module.length ? { nur: nurQuellen } : undefined),
     datencenterRepository.einstellungen(),
     datencenterRepository.bearbStatusList(),
   ]);
@@ -165,7 +171,8 @@ export async function registerSaen({ weeks = [], dry = true, von = null, jetzt =
     trocken: !!dry,
     gelesenAm: am,
     module: nurModule ? [...nurModule] : null,
-    quellen: { fehlende: stand.fehlendeQuellen },
+    quellen: { fehlende: stand.fehlendeQuellen,
+      nichtGelesen: quellen && quellen._stand && Array.isArray(quellen._stand.nichtGelesen) ? quellen._stand.nichtGelesen.slice() : [] },
     jeQuelle: vorab.jeQuelle,
     zuPruefen: zuPruefen(eintraege),
     geschrieben: false,

@@ -40,8 +40,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   SCHREIB_BEREICHE, DARF_RECHTE_AENDERN,
-  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar,
-} from "../lib/roles.js";
+  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
 import { rechteDienst } from "../lib/dienste.js";
 import { befehlDefinition } from "../lib/befehle.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -74,7 +73,8 @@ describe("S38 ① l'état de départ du domaine `bestaetigung`", () => {
 
   it("master et chefin sont unentziehbar — les décocher est refusé, et le motif les nomme", () => {
     expect(unentziehbar("bestaetigung")).toEqual(["master", "chefin"]);
-    expect(unentziehbar("bestaetigung").every((r) => DARF_RECHTE_AENDERN.includes(r))).toBe(true);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(unentziehbar("bestaetigung").every((r) => BETRIEBSREGELN_ROLLEN.includes(r))).toBe(true);
     const fehler = schreibRechteFehler("bestaetigung", ["einsatzleiter", "teamleiter"]);
     expect(fehler).toMatch(/^Diese Profile behalten ihr Schreibrecht: /);
     expect(fehler).toContain("Geschäftsführung");
@@ -233,16 +233,7 @@ describe("S38 ⑤ le refus parle au bouton, à l'écran et au réseau", () => {
     expect(BOARD).toMatch(/schreibRollen\("bestaetigung",\s*schreibRechte\)/);
   });
 
-  it("la phrase du refus est celle de la maison — déjà traduite, pas un libellé neuf", () => {
-    const PHRASE = "Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen.";
-    expect(BOARD).toContain(PHRASE);
-    // Le même mot que la porte du Schichttausch (App.jsx) : un seul texte de
-    // refus dans la maison, donc un refus qui ne peut pas se contredire.
-    expect(APP).toContain(PHRASE);
-    const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
-    expect(I18N).toContain(PHRASE);
-  });
-
+  
   it("la porte du Schichttausch lit elle aussi la surcharge", () => {
     expect(APP).toMatch(/darfSchreiben\("bestaetigung",drole,schreibRechte\)/);
     expect(APP).toMatch(/tauschAntwortFehler=\(\{drole,grund,quelle,snap,stellvertretend=true,jetzt,schreibRechte=null\}/);

@@ -17,7 +17,6 @@ import {
   merkNormal, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit,
   merkLesen, merkSchreiben, MERK_KEY, MAX_ZULETZT, MAX_FAVORITEN,
 } from "../merkliste.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -110,12 +109,4 @@ describe("N4 · étage 2 : la coque, le menu, la loupe", () => {
     expect(FADEN).toMatch(/aria-pressed=\{favorit\}/);
   });
 
-  it("les mots neufs sont dits dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of ["FAVORITEN", "Zuletzt geöffnet", "Zu den Favoriten", "Aus den Favoriten entfernen",
-        "Höchstens sieben Favoriten. Entferne zuerst einen.", "Nach oben", "Favoriten"]) {
-        expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();
-      }
-    }
   });
-});

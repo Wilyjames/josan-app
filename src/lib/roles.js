@@ -1,10 +1,10 @@
-﻿import { emLow } from "./format.js";
+﻿import { emLow } from "./format.js"; import { liveRollen, rechtOderStandard, ansichtOffen, rechteGeladen } from "./rechteSpeicher.js"; import { ansichtenGemerkt } from "./ansichtenGedaechtnis.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
 
 // ---------- Rollen & Zugriff Disposition (V10) ----------
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
 // Dispo — les 3 nouveaux profils = teamleiter / verwaltung / fuhrpark.
 // n°108 : + « projektmanager » — le profil qui porte Projekte & Nachträge.
-export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:"",unterkunft:"",fahrgemeinschaft:""};
+export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:"",unterkunft:"",fahrgemeinschaft:"",qm:""};
 // DÉCISION 08.08 (Wilfrid) : « le unterkunft doit etre un profil a part … le
 // fahrgemeinschaft doit egalement etre un profil a part ». Ils étaient des
 // ÉCRANS partagés entre Einsatzleitung, Verwaltung et Fuhrpark ; ils
@@ -96,23 +96,23 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   // chantier (3), les écarts et leurs mesures (4 et 5), la qualité des
   // données (9). Aucun segment ne promet un pouvoir : « il ne donne pas
   // d'ordre il vorschlagen ».
-  qm:"Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
-// Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
+  qm:"QM-Übersicht · Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
+// 06.11.2026 · Inhaber : « qu'on ne voie plus les e-mails » (+ relecture coord. 06.11 : B1, M5, m3). nameSauber : un « nom » qui contient @ est VIDE. nameAusEmail : « anna.meier » → « Anna Meier », « p.nom » → « P. Nom », « o'brien » → « O'Brien », coupé au +, NFC.
+export const FUNKTIONS_ADRESSEN=Object.freeze(["dispo","admin","master","info","office","kontakt","buero","service","test","chef","team","zentrale","disposition"]); export function nameSauber(x){if(typeof x!=="string")return "";const s=x.normalize("NFC").trim();return s.includes("@")?"":s;}
+const grossAnfang=(x)=>{const g=x[0].toUpperCase();return (g.length===1?g:x[0])+x.slice(1).toLowerCase();}; export function nameAusEmail(email){if(typeof email!=="string")return "";const e=email.normalize("NFC").trim();if(!e)return "";return e.split("@")[0].split("+")[0].split(/[._\s]+/).map(t=>t.replace(/[^\p{L}'’-]/gu,"").replace(/^['’-]+|['’-]+$/g,"")).filter(Boolean).map(t=>t.length===1?(t.toUpperCase().length===1?t.toUpperCase()+".":t):t.split("-").filter(Boolean).map(x=>x.split(/(['’])/).map(y=>!y||/^['’]$/.test(y)?y:grossAnfang(y)).join("")).join("-")).join(" ");}
 export function dpAvatarId(email){return "d:"+emLow(email);}       // clé photo réutilisant le mécanisme foto:
-export function dispoName(email,dispoProfiles,konten){
-  const p=(dispoProfiles||{})[emLow(email)];
-  if(p&&p.name)return p.name;
-  const k=(konten||[]).find(x=>emLow(x.email)===emLow(email));
-  return (k&&(DROLE_LABEL[k.drole]||k.email))||email||"—";}
-// Prénom de l'utilisateur connecté (Dispo) pour les SALUTATIONS — Wortlaut 19.07 :
-// « Guten Morgen <Prénom> », JAMAIS le libellé de rôle. Retourne "" si aucun nom
-// n'est renseigné (→ la salutation s'affiche alors sans nom, jamais avec le rôle).
+const istFunktionsWort=(w)=>{const f=(x)=>String(x||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();const v=f(w);return !!v&&(FUNKTIONS_ADRESSEN.includes(v)||Object.keys(DROLE_LABEL).some(k=>f(k)===v)||Object.values(DROLE_LABEL).some(l=>f(l)===v));};
+export function dispoName(email,dispoProfiles,konten){void konten;return personName(email,dispoProfiles);} // 06.11 (relecture P2C, B1) : passe par LA fonction des noms ; plus jamais un libellé de rôle comme nom
+const istFunktionsAdresse=(a)=>istFunktionsWort(a)||istFunktionsWort(String(a||"").split(" ")[0]); export const GEMEINSAMES_KONTO="Gemeinsames Konto";
+// 06.11.2026 (relecture P2C, B1) — LA fonction des noms (cloche, push, Verlauf, Dispo-Team, chat) : nom du profil (ou `name` donné) → nom tiré de l'e-mail → « Kollege ». Une adresse de fonction (FUNKTIONS_ADRESSEN, rôle) n'est JAMAIS la source d'un nom : « Gemeinsames Konto ». Jamais l'e-mail.
+export function personName(email,dispoProfiles,name){const p=(dispoProfiles||{})[emLow(email)];const n=nameSauber(typeof name==="string"?name:"")||nameSauber(p&&p.name);if(n)return n;const a=nameAusEmail(typeof email==="string"?email:"")||nameAusEmail(typeof name==="string"?name:"");if(!a)return "Kollege";return istFunktionsAdresse(a)?GEMEINSAMES_KONTO:a;}
+// Prénom de l'utilisateur connecté (Dispo) pour les SALUTATIONS — Wortlaut 19.07 : « Guten Morgen <Prénom> », JAMAIS le libellé de rôle ; "" si aucun nom.
+// 06.11.2026 (relecture coord., B1) : le prénom tiré de l'e-mail est refusé s'il est une initiale, un rôle (clé ou libellé de DROLE_LABEL) ou une adresse de fonction (FUNKTIONS_ADRESSEN).
 export function dispoVorname(email,dispoProfiles){
-  const p=(dispoProfiles||{})[emLow(email)];
-  const n=(p&&p.name||"").trim();
-  return n?n.split(/\s+/)[0]:"";}
-// 30.09.2026 . Wortlaut 260 : le NOM COMPLET de qui signe dans la Dispo (le profil, sinon son e-mail) ; jamais un libelle de role, jamais un tiret : une signature nomme une personne ou rien.
-export function unterzeichnerName(email,dispoProfiles){const p=(dispoProfiles||{})[emLow(email)];return String((p&&p.name)||email||"").trim();}
+  const p=(dispoProfiles||{})[emLow(email)], n=nameSauber(p&&p.name), v=n?"":(nameAusEmail(email).split(" ")[0]||"");
+  return n?n.split(/\s+/)[0]:(v.endsWith(".")||istFunktionsWort(v)?"":v);}
+// 30.09.2026 · Wortlaut 260 : « le nom complet de qui signe, sinon son e-mail » — REMPLACÉ le 06.11.2026 (Wilfrid, via la coordination) : « nom tiré de l'e-mail ». name → nameAusEmail → "" ; jamais l'e-mail, jamais un rôle, jamais un tiret.
+export function unterzeichnerName(email,dispoProfiles){const p=(dispoProfiles||{})[emLow(email)];const a=nameAusEmail(email);return nameSauber(p&&p.name)||(istFunktionsWort(a)?"":a);}
 // Prénom générique depuis un nom complet (MA ou Dispo) — 1er token, jamais vide-rôle.
 export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]||"";}
 // ============================================================
@@ -140,17 +140,17 @@ export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]|
 //  à nous de la corriger dans son dos, à son insu, en boucle.
 //
 //  `zuletzt` = le drole que cette session a déjà établi (null quand la
-//  session est neuve). L'ABSENCE de fiche, elle, s'écrit dans tous les cas et
-//  passe avant tout le reste : c'est la raison d'être de l'auto-inscription —
-//  chaque accès apparaît pour la messagerie & le Showroom, même sans être
-//  Master — et c'est aussi ce qui rattrape une inscription refusée.
+//  session est neuve). L'ABSENCE de fiche passe avant tout le reste (raison
+//  d'être de l'auto-inscription : messagerie & Showroom, même sans Master),
+//  mais UNE fois par session — R3.4 : refusée, elle repartait à chaque vue
+//  (Prod 3.3 lesend : 137 ×) ; elle se rattrape à la session suivante.
 // ============================================================
 export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
   const em=emLow(email);
   if(!em)return{schreiben:false,grund:null,schluessel:"",eintrag:null};
   const cur=(dispoProfiles||{})[em];
   const eintrag={...(cur||{}),email,drole};
-  if(!cur)return{schreiben:true,grund:"neu",schluessel:em,eintrag};
+  if(!cur)return zuletzt===drole?{schreiben:false,grund:"versucht",schluessel:em,eintrag}:{schreiben:true,grund:"neu",schluessel:em,eintrag};
   if(cur.drole===drole)return{schreiben:false,grund:null,schluessel:em,eintrag};
   if(zuletzt===drole)return{schreiben:false,grund:"fremde_sitzung",schluessel:em,eintrag};
   return{schreiben:true,grund:"rollenwechsel",schluessel:em,eintrag};}
@@ -276,7 +276,7 @@ export const DISPO_ALLOW={
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
  // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
- einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]
+ einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm","todosall"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]   // QCM C5 (Inhaber b, 30.10.2026) : « Seulement attribuer des tâches » — Alle Aufgaben + Zuweisen ; die Ziele bleiben zu
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
@@ -351,7 +351,7 @@ export const DISPO_ALLOW={
  // C'est un droit de VOIR. Le droit d'écrire reste séparé (`rechteDienst`) :
  // seul `durchfuehrung` a été ouvert à l'écriture, parce que Wilfrid l'a
  // nommé — « vue ET bearbeitet ».
- lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom","urlaubverw"],   // QCM B7 (Inhaber b, 30.10.2026) : « la paie voit les jours des congés »
  material:[...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
@@ -530,25 +530,25 @@ export const DISPO_ALLOW={
  //  demande a DISPO_ALLOW, un acte se demande a `darfSchreiben`, et les deux
  //  questions ne se repondent jamais l une par l autre.
  //
- //  CE QUI RESTE FERME, et pourquoi, pour que personne ne le rouvre par
- //  symetrie : `medizinisch` (clause 286 ⑨, le masque du medical s applique a
- //  lui), `diagnose` (exclusif a l Administrator), `stamm` (il porte le
- //  reglage des droits), et la paie. `lohnauto` et `loehne` sont dans sa
- //  liste depuis QM1 parce qu ils portent la REGLE de taux et non le salaire
- //  d une personne : rien ne change la.
+ //  CE QUI ETAIT FERME (medizinisch, diagnose, stamm, la paie) EST OUVERT EN
+ //  LECTURE depuis le 27.10.2026 — Inhaber : « QM sieht ALLE Menüs, aber nur
+ //  LESEND » (20261028030300_w4_qm_alles_lesend, la seule source : la matrice
+ //  role_permissions ; cette liste n en est que la copie quand elle n est pas
+ //  lue — r35 Q4, 28.10). Montants par personne et sante restent MASQUES
+ //  (projections RLS-Lesen) ; aucun `schreiben.*` de plus. `lohnauto`/`loehne` : la regle de taux.
  // ------------------------------------------------------------
  qm:["qmcockpit","postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
      "entscheidungen",
      "ln","bestaetigungen","durchfuehrung",
      "dokumente","schulungen","psakleidung",
-     "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
+     "material","fzliste","fzzuord","fzprotokoll","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
      "berichte","verlauf",
      "msgs","todos","konto","showroom",
      // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid
      // lui donne pour « preparer un audit de la DB ». En fin de liste : son
      // atterrissage ne bouge pas.
-     "auditmappe","antr","abwesenheiten"]};  // §0 bis 23 h 20 (Wilfrid) : « acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; LECTURE seule (kraftstoff/tankbeleg_zuordnung/antraege/abwesenheit restent fermes)
+     "auditmappe","antr","abwesenheiten","cockpit","gfcockpit","koord","todosall","ziele","ueberwachung","finanzen","rentab","statzuord","statkosten","defizit","fzpostfach","matverfolgung","wa","unbest","lohn","lohnmonat","speicher","diagnose","stamm","urlaubverw","kosten","medizinisch","notation"]};  // r35 Q4 : die 24 Ansichten von 030300 (lesend, Inhaber 27.10), in der Reihenfolge der Matrix ;  // §0 bis 23 h 20 (Wilfrid) : « acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; LECTURE seule (kraftstoff/tankbeleg_zuordnung/antraege/abwesenheit restent fermes)
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que
@@ -567,7 +567,7 @@ export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
  *  copie : une liste recopiée oublie le quinzième profil du jour où il naît. */
 export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
-export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);
+export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []); const ansichtenLive = (d) => ansichtenGemerkt(d, ansichtenRoh); /* PERF 03.11 : une fois par (profil, version de role_permissions) — lib/ansichtenGedaechtnis.js */ const ansichtenRoh = (d) => { const hat = (v) => { if (v === "konto" && DISPO_ALLOW[d].includes(v)) return true; /* R34 · B1 : « Mein Konto » ne lit aucun droit et ne se retire pas par la matrice — un profil qui se connecte voit toujours une entrée */ const o = ansichtOffen(v, d); return o === null ? DISPO_ALLOW[d].includes(v) : o; }; return [...DISPO_ALLOW[d].filter(hat), ...[...new Set(Object.values(DISPO_ALLOW).flat())].filter((v) => !DISPO_ALLOW[d].includes(v) && hat(v))]; };   // W4 · 27.10.2026 : le menu suit `ansicht.<vue>` de role_permissions (réglable dans la matrice) ET les droits que la vue lit (ANSICHT_BRAUCHT : pas de menu sur un refus, Inhaber 27.10) ; sans table, la liste du code. Ordre du code d'abord, les vues accordées en plus ensuite.
 /** LE SENS INVERSE : quels profils portent CETTE vue dans leur menu.
  *
  *  30.09.2026 · Wortlaut 263 ⑥ — « le LN signé … revient par PDF au
@@ -579,7 +579,7 @@ export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : 
  *  aussi chez lui, sans qu'une ligne change. Rend [] pour une vue inconnue —
  *  et l'appelant doit alors le dire, jamais l'avaler. */
 export const profileMitAnsicht = (ansicht) =>
-  ALLE_PROFILE.filter((r) => DISPO_ALLOW[r].includes(ansicht));
+  ALLE_PROFILE.filter((r) => ansichtenVon(r).includes(ansicht));   // R3.3 (c) : die LIVE-Matrix (role_permissions, `ansichtenVon`), nicht die Code-Liste DISPO_ALLOW — sonst gingen die LN-Glocken an die alten Halter
 
 // ============================================================
 //  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.
@@ -645,7 +645,7 @@ export const DROLE_START={
   // porte par laquelle il entre. L'Übersicht est donc en TÊTE de son groupe de
   // menu, à un clic, et l'atterrissage revient où la clause le met. Le jour où
   // Wilfrid dira le contraire, cette ligne changera, et pas avant.
-  qm:"postfach"};
+  qm:"qmcockpit"};   // QCM C9 · INHABER-ENTSCHEID 30.10.2026 : « écran QM comme écran métier » — la décision que la ligne ci-dessus attendait ; l atterrissage reste la Lage (startAnsicht), la Lage mène désormais à la QM-Übersicht
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){
   // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
@@ -667,8 +667,8 @@ export function startAnsicht(drole){
   // pour cet écran et pour lui seul : la Lage porte le Kompass du profil et
   // mène à son écran de métier en un clic. L'écran de métier, lui, reste
   // déclaré dans DROLE_START et se lit par `metierAnsicht`.
-  if(allow.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
-  return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
+  const menu=ansichtenVon(drole);   /* K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M1) : l'accueil se choisit dans le menu VIVANT (role_permissions) — un écran retiré n'est plus jamais l'accueil ; sans table, le menu est la liste du code, et rien ne change */if(menu.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
+  return (s&&menu.includes(s))?s:(menu[0]||(allow.length?"konto":"cockpit"));}
 /** L'écran de MÉTIER d'un profil (la table DROLE_START), celui par lequel il
  *  entrait avant la Lage et vers lequel sa Lage mène. */
 export function metierAnsicht(drole){
@@ -830,7 +830,7 @@ export const MA_ANSICHT_SPERRWORT="Nur-Ansicht — im Namen des Mitarbeiters wir
  *  Master) ») ? Une seule autorité pour les huit sites que le Wortlaut
  *  161 nomme ; `diagnose` n'en fait pas partie. */
 export function istAdmin(drole){
-  return drole==="master"||drole==="chefin";}
+  return rechtOderStandard("sonder.vollzugriff",drole,["master","chefin"]);}   // W4 · 27.10.2026 : droit nommé, réglable
 // ============================================================
 //  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER LES
 //  MITARBEITER... SEULEMENT LES MITARBEITER, PAS LES GÉRANTS DES PROFILS ».
@@ -871,7 +871,7 @@ export function darfMitarbeiterEinladen(drole) {
 /** Les rôles qui portent ce droit, pour que le refus puisse les NOMMER au
  *  lieu de laisser deviner (S38). Sans surcharge : voir ci-dessus. */
 export const einladeRollen = () =>
-  [...new Set(["master", "chefin", ...schreibRollen("verwaltung", null)])];
+  liveRollen("sonder.mitarbeiter_einladen") || [...new Set(["master", "chefin", ...schreibRollen("verwaltung", null)])];   // W4 · 27.10.2026 : `sonder.mitarbeiter_einladen`
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
@@ -919,7 +919,7 @@ export function droleListe(account) {
 // voient "plan" (STATS_BASE) le voient en LECTURE SEULE ; leurs écritures
 // spécifiques (mit Auto → kraftstoff ; Material → material ; LN/RE → lnb)
 // passent par leur propre vue ou une colonne dédiée.
-export const DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"];
+export const DISPO_PLAN_SCHREIBT=["master","chefin","einsatzleiter"];  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». L EINSATZTABELLE EST LE SEUL BEREICH QUE L ORDRE NOMME EN PROPRE (« par exemple le Einsatztabelle il peut voir sans ecrire »). La liste bouge ICI et pas seulement dans `SCHREIB_BEREICHE.plan` : cette constante EST le standard du domaine, et elle est aussi le juge de l assistant (`darfPlanen`, lib/assistent/faktenraum.js l.384). La corriger a un seul endroit tient la lecon du §14.2 — « deux listes de droits finissent toujours par diverger » ; la corriger au domaine seul aurait laisse l assistant planifier ce que la porte refuse.
 // Écriture du MATERIAL (mosaïque Material du Wochenplan + vue Material dédiée).
 // Décision 19.07 (Wortlaut) : « seul le Material-Manager, avec l'Einsatzleiter,
 // le Chef et le Teamleiter, peut changer le matériel ; le reste ne fait que
@@ -927,7 +927,7 @@ export const DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"
 // Sur-ensemble de DISPO_PLAN_SCHREIBT (ajoute « material ») : dans PlanEdit, le
 // Material-Manager édite SA mosaïque matériel même si le reste du plan lui est
 // en lecture seule (comme Kraftstoff pour la colonne « mit Auto »).
-export const MATERIAL_SCHREIBT=["master","chefin","teamleiter","einsatzleiter","material"];
+export const MATERIAL_SCHREIBT=["master","chefin","einsatzleiter","material"];  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Le Material est le metier de la Materialwirtschaft (et de l Einsatzleitung qui le planifie) — c est le second exemple que Wilfrid lit a l ecran, grise a cote de l Einsatztabelle. Reste un SUR-ENSEMBLE de DISPO_PLAN_SCHREIBT (l.922), comme le dit la ligne ci-dessus : les deux ont perdu le meme nom. CONFIRME PAR WILFRID LE 24.10.2026, EN UNE LIGNE : « le Material aussi : lecture seule » — son ordre couvrait bien LES DEUX Bereiche. La question lui a ete posee parce que le lot T11 avait RENDU `material` au Teamleiter (12b30f83e, reverse), en citant la l.922 (« l Einsatztabelle est le seul Bereich que l ordre nomme en propre ») tout en EFFACANT cette ligne-ci, qui disait le contraire ; et aucune trace ecrite de l ordre du 24.10 n existe dans le depot (cherche : sa formulation, « lire uniquement », dans *.md, *.json, *.txt — zero). AUCUNE MESURE NE POUVAIT TRANCHER : la question etait factuelle. Le Wortlaut du 19.07 (l.924-927), qui nomme le Teamleiter titulaire du geste, est donc un ordre ANTERIEUR que celui du 24.10 revise — et non un ordre nomme qui le contredirait. CETTE LIGNE EST DESORMAIS LA TRACE ECRITE : la prochaine fois, elle se lit ici et la question ne se repose pas.
 // ------------------------------------------------------------
 //  03.09.2026 — LA BILANZ NE CONNAISSAIT QUE CINQ PROFILS, ET DONNAIT LES
 //  NEUF BLOCS AUX NEUF AUTRES.
@@ -963,7 +963,7 @@ export const MATERIAL_SCHREIBT=["master","chefin","teamleiter","einsatzleiter","
 /** Le plus petit découpage déjà écrit par la matrice (celui de la
  *  Lohnbuchhaltung) : la semaine, les heures, les gens, les Einsätze, les
  *  doubles — pas un euro (04), pas les listes de manque (06/07/08). */
-export const BILANZ_SOCKEL=["01","02","03","05","09"];
+export const BILANZ_SOCKEL=["01","02","03","05","09"]; export const MITARBEITER_WRITE_SERVER=["master","chefin","verwaltung","teamleiter"]; export const FUNKTIONEN_WRITE_SERVER=["master","chefin","verwaltung"]; /* K3-FIX-BEISEITE 29.10 : die Feldgruppen von app:stammdaten, wie der Server sie hält (app_state_feldgruppe 20261028020400 + r35 180900/181000 ; Bank r32-feldprojektion-stammdaten-pglite) — das Écran bietet nur an, was die Projektion annimmt ; KEIN Recht wird hier gegeben */ export function stammGruppeDarf(gruppe,drole,overrides){const d=String(drole==null?"":drole).trim();if(!d)return false;const bereich=["plan","verwaltung","stammdaten_import"].some((b)=>darfSchreiben(b,d,overrides));const maW=rechtOderStandard("mitarbeiter.write",d,MITARBEITER_WRITE_SERVER);if(gruppe==="stamm")return bereich;if(gruppe==="mitarbeiter")return bereich||maW;if(gruppe==="email")return maW&&darfSchreiben("verwaltung",d,overrides);if(gruppe==="funktionen")return rechtOderStandard("funktionen.write",d,FUNKTIONEN_WRITE_SERVER);if(gruppe==="kraftstoff")return rechtOderStandard("kraftstoff.bearbeiten",d,["master","chefin","kraftstoff"]);return false;} export const fichenServerLesbar=(drole,droles=null)=>{const alle=[drole,...(Array.isArray(droles)?droles:[])].filter(Boolean).map(String);return !alle.length||alle.some(r=>rechtOderStandard("mitarbeiter.write",r,MITARBEITER_WRITE_SERVER));};   /* W3f · 27.10 : l UNION des rôles du compte (drole + droles), comme authorize() côté serveur (A03, 20261026200600) — un compte drole=lohn, droles={lohn,verwaltung} PEUT lire et doit demander. */   /* W3 · 27.10 : MIROIR de `mitarbeiter.write` côté serveur (20260718990000 + 20261010130000 ②, via rolle_aus_drole : master→administrator, chefin→geschaeftsfuehrung). Sans profil connu (banc, hors session) : on demande, le serveur juge. */ export const LOHN_JE_PERSON=["master","chefin","lohn"]; export const siehtLohnJePerson=(drole)=>rechtOderStandard("sonder.verdienst_je_person",drole||"",LOHN_JE_PERSON);   /* W4 · 27.10.2026 : les deux juges lisent role_permissions (mitarbeiter.write, sonder.verdienst_je_person), le code reste le repli. */ /* W4 → hatRecht('sonder.verdienst_je_person') — LA garde « Verdienst € je Person » ; MA : sonder.verdienst_eigen = nein */   // W3 · 27.10.2026, décision du coordinateur (Datenschutz) : « Lohn ist Lohn-Rolle » — un montant de paie PAR PERSONNE ne se lit que par Admin, GF et Lohn. LISTE BLANCHE : un profil absent n'en voit aucun (même doctrine que BILANZ_SECS). Les heures par personne et les coûts AGRÉGÉS par chantier restent lisibles.
 export const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],
@@ -1002,7 +1002,7 @@ export const BILANZ_SECS={
  *  `toString` — R06) ne reçoit RIEN : le repli n'est plus le plus large des
  *  droits. */
 export function bilanzAbschnitte(drole){
-  return istProfil(drole)&&BILANZ_SECS[drole]?BILANZ_SECS[drole]:[];}
+  return istProfil(drole)&&BILANZ_SECS[drole]?BILANZ_SECS.master.filter(nr=>{const l=liveRollen("lesen.bilanz."+nr);return l?l.includes(drole):BILANZ_SECS[drole].includes(nr);}):[];}   // W4 · 27.10.2026 : `lesen.bilanz.<nr>`
 // ---------- Mitteilungs-Themen je Rolle (V10.1) ----------
 export const TOPICS={allgemein:"Allgemein",problem:"Problem",lohn:"Lohn",kraftstoff:"Kraftstoff",material:"Material",ln:"LN"};
 export const TOPIC_C={allgemein:"#31598A",problem:"#8B1E1E",lohn:"#8F7434",kraftstoff:"#B45A1B",material:"#5B3E7A",ln:"#2F6B33"};
@@ -1058,7 +1058,7 @@ export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),
 /** Les sujets de messagerie d un profil — [] pour tout ce qui n en est pas
  *  un (profil vide, renomme, espace collee, heritage d Object). */
 export function themenVon(drole){
-  return istProfil(drole)&&Array.isArray(ROLE_TOPICS[drole])?ROLE_TOPICS[drole]:[];}
+  return istProfil(drole)&&Array.isArray(ROLE_TOPICS[drole])?ROLE_TOPICS.master.filter(t=>{const l=liveRollen("lesen.thema."+t);return l?l.includes(drole):ROLE_TOPICS[drole].includes(t);}):[];}   // W4 · 27.10.2026 : `lesen.thema.<thème>`
 export const msgTopic=(m)=>(m&&m.topic)||"allgemein";
 
 // ------------------------------------------------------------
@@ -1103,7 +1103,7 @@ export const SCHREIB_BEREICHE = {
   // 11.08 : « vue ET bearbeitet » — la Lohnbuchhaltung ne se contente pas de
   // regarder le trou, elle le comble. C'est elle qui bute dessus au moment de
   // payer, et c'est elle que le Prüfassistent envoie ici.
-  durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"] },
+  durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) — MESURE : LE TEAMLEITER RESTE, ET CE N EST PAS UNE EXCEPTION DE CONFORT. La premiere passe de ce lot l avait retire comme « metier d un autre » ; la CLAUSE 226 (citee l.1121-1122) nomme la famille des heures « standard einsatzleiter, TEAMLEITER, lohn, lnb, chefin, master » et se dit elle-meme « la liste de `durchfuehrung` plus lnb » — c est un ORDRE NOMME, pas un ricochet de vue. Le banc e4-kette-vom-befund-bis-zum-lohn l a attrape, et il avait raison. Rendu a l identique.
   // ------------------------------------------------------------
   //  29.09.2026 · UPDATE 17, CLAUSE 226 — LA SAISIE DES HEURES N'A PLUS
   //  QU UNE REGLE DE DROITS.
@@ -1134,9 +1134,9 @@ export const SCHREIB_BEREICHE = {
   //
   //  `unentziehbar("zeitbefund")` protege du coup master + chefin (Q9).
   // ------------------------------------------------------------
-  zeitbefund: { label: "Zeiterfassung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn", "lnb"] },
+  zeitbefund: { label: "Zeiterfassung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn", "lnb"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) — MESURE : LE TEAMLEITER RESTE, ET CE N EST PAS UNE EXCEPTION DE CONFORT. La CLAUSE 226 ci-dessus donne la liste MOT POUR MOT, le Teamleiter dedans. Et le WORTLAUT 222 lui confie un role STRUCTUREL DANS LA PAIE : le Lohnmanager qui s ecarte de la proposition « doit pouvoir s expliquer sous l oeil attentif du geschaftfuhrer , TEAMLEITER et l admin » — il est l un des trois regards (`gesehenVon`, banc E4 ③). L exception ② (le Lohn ni lu ni ecrit) s arrete donc EXACTEMENT ici, et c est dit dans RENDU.md : le barrage ne vaut que pour les vues et les ecritures Lohn generalistes.
   // §9.3 : « nur die Geschaeftsfuehrung entscheidet ueber einen Nachtrag »
-  nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "teamleiter", "projektmanager"] },
+  nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "projektmanager"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Le Nachtrag est le cadre contractuel du Projektmanager (le Soll commande contre l Ist execute, DROLE_IC 📐) ; `nachtrag_entscheiden` restait deja hors de sa portee.
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
   // fermer / rouvrir un mois — la photo qui arrete les chiffres
   abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "lohn"] },
@@ -1210,7 +1210,7 @@ export const SCHREIB_BEREICHE = {
   //  voit cet ecran par le §12 du concept, pour la couverture et les
   //  divergences. Reclamer un nachweis manquant n est pas ordonner : c est
   //  demander une piece que la maison doit, et le Teamleiter y etait deja.
-  ln_anforderung: { label: "LN anfordern", standard: ["master", "chefin", "lnb", "teamleiter", "qm"] },
+  ln_anforderung: { label: "LN anfordern", standard: ["master", "chefin", "lnb", "teamleiter"] },  // 27.10.2026 W4 : QM n'écrit que ses domaines QM (Inhaber, 030300 ③)
   // ------------------------------------------------------------
   //  04.09.2026, ronde 7 — LA REPRISE D'UNE EINSATZ-FREIGABE ENTRE DANS LA
   //  MATRICE.
@@ -1371,7 +1371,7 @@ export const SCHREIB_BEREICHE = {
   // ------------------------------------------------------------
   anschlaege: { label: "Schwarzes Brett (Aushänge)",
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"] },
-  kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
+  kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] }, erloes_zuordnung: { label: "Erlös-Zuordnung (Rechnung → Schicht)", standard: ["master", "chefin", "statistiker", "lnb"] }, lohnkosten_ablage: { label: "Lohnkosten-Ablage (Statistik)", standard: ["master", "chefin", "lohn"] },   // 27.10.2026 R3.3 Inhaber-Entscheid : l agregat state:lohnkosten par son droit nomme (migration 20261029140000) ; 30.10.2026 QCM A1 (K1-ERLOES) : erloes_zuordnung = state:erloeszuordnung, la Nr. du Rechnungsausgang posee sur la Schicht — NOUVEAU droit, standard Statistiker + LN-Manager (Inhaber), master/chefin comme partout, migration 20261031099910
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
   // ------------------------------------------------------------
   //  23.09.2026 · BLOC BE, OBJECTIF 100 % — PROPOSER N EST PAS TRANCHER. LE
@@ -1538,10 +1538,10 @@ export const SCHREIB_BEREICHE = {
   // ============================================================
   //  vue « antr » — la demande d'un homme, et la décision de la maison.
   antraege: { label: "Anträge (Urlaub, Tausch, Vorschuss)",
-    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "lohn"] },
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "lohn"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) — MESURE : LE TEAMLEITER RESTE, ET CE N EST PAS UNE EXCEPTION DE CONFORT. La DECISION S30 (06.09) fait de lui un DECIDEUR nomme des Antraege, dans une liste a elle : `kannBearbeiten` (modules/antraege/logic.js l.317) rend `true` pour master, TEAMLEITER et chefin avant toute question de type — « seuls chefin/teamleiter/master decident ». Le retirer du domaine cassait cette decision a la porte (banc vt10f-g6-antraege). Approuver le conge de son equipe EST sa coordination. Rendu a l identique.
   //  vue « abwesenheiten » — qui inscrit une absence sur le plan.
   abwesenheit: { label: "Abwesenheiten",
-    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+    standard: ["master", "chefin", "einsatzleiter", "unterkunft",  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Inscrire une absence sur le plan touche le lit (Unterkunft), le trajet (Fahrgemeinschaft), le dossier (Verwaltung) et la paie (Lohn) : quatre metiers, pas le sien.
       "fahrgemeinschaft", "verwaltung", "lohn"] },
   //  vue « msgs » — les quatorze : personne n'écrit à la place d'un autre,
   //  mais tout le monde écrit.
@@ -1569,10 +1569,10 @@ export const SCHREIB_BEREICHE = {
   ziele: { label: "Tages- & Wochenziele", standard: ["master", "chefin", "teamleiter"] },
   //  vue « notation » — noter un homme, et trancher une faute.
   notation: { label: "Bewertungen & Schuldfrage",
-    standard: ["master", "chefin", "teamleiter", "einsatzleiter"] },
+    standard: ["master", "chefin", "einsatzleiter"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». « Noter un homme, et trancher une faute » (la ligne au-dessus) : une Bewertung et une Schuldfrage TOUCHENT un autre profil et DECIDENT — les deux mots de l ordre. C est le domaine ou il etait le plus clairement juge hors de son travail.
   //  vue « projekte » — projets, catalogues et Nachträge.
   projekte: { label: "Projekte & Kataloge",
-    standard: ["master", "chefin", "teamleiter", "statistiker", "projektmanager"] },
+    standard: ["master", "chefin", "statistiker", "projektmanager"] }, checkliste_abzeichnen: { label: "Checkliste abzeichnen", standard: ["master", "chefin", "statistiker", "projektmanager", "qm", "einsatzleiter", "material"] } /* 27.10.2026 A14 : Note 29 « wer kontrolliert hat, zeichnet ab » — projekte + QM ; r34 (Inhaber 27.10) : + Einsatzleitung und Lagerist (20261029170000) */,  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Les Projekte et leurs catalogues sont le metier du Projektmanager, leurs chiffres celui du Statistiker. CE QU IL GARDE A COTE, et ce n est pas un oubli : `akte` (ouvrir le dossier d un chantier, ouvert aux quinze depuis le 29.09) et `kette` (les Handlungsketten, sa coordination).
   //  29.09.2026 — OUVRIR LE DOSSIER D'UN CHANTIER (AKTE), les quatorze.
   //  Décision de Wilfrid, sur la Checkliste de la phase C : « le bouton doit
   //  s'afficher pour tout le monde ». Il ne s'affichait que pour qui écrivait
@@ -1583,7 +1583,7 @@ export const SCHREIB_BEREICHE = {
   //  lui, ouvert à tous, et la Geschäftsführung peut en retirer un profil
   //  comme de tout autre. Écrire le registre ENTIER (`aktenRepository.setzen`)
   //  reste l'affaire de « projekte ».
-  akte: { label: "Akte anlegen", standard: ALLE_PROFILE },
+  akte: { label: "Akte anlegen", standard: ALLE_PROFILE.filter((p) => p !== "qm") },   // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert schreiben.akte (Migration 20261029144000) — il garde checkliste_abzeichnen, qm_freigabe, nichtkonformitaet*.
   //  30.09.2026 — ENVOYER UN DOCUMENT DANS L'APP, les quatorze (Wortlaut 248,
   //  251). « oui pour tous les profils, continue » (Wilfrid) : l'envoi aux
   //  concernés par la cloche, PDF joint, est ouvert comme télécharger,
@@ -1591,7 +1591,7 @@ export const SCHREIB_BEREICHE = {
   //  `dokumentAblage.versenden` ne juge QUE ce domaine : ranger, versionner,
   //  changer l'état à la main restent l'affaire de « dateien ». La
   //  Geschäftsführung peut en retirer un profil comme de tout autre.
-  "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE },
+  "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE.filter((p) => p !== "qm") },  // 27.10.2026 W4 : sans qm (030300 ③)
   //  30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE D'UN MODÈLE. Wilfrid, le
   //  30.09 au soir : « teamleiter , geschaftführen , administrateur ». Sans
   //  elle, un Kontrollbogen se prépare, s'imprime et se télécharge, mais ne
@@ -1692,7 +1692,7 @@ export const SCHREIB_BEREICHE = {
   //  auditMappe.js) et aucun effet : le Nachweis-Paket garde sa porte, le
   //  registre des écarts la sienne. Personne d'autre ne gagne un droit.
   // ------------------------------------------------------------
-  audit_mappe: { label: "Audit-Mappe vorbereiten", standard: ["master", "chefin", "qm"] },
+  audit_mappe: { label: "Audit-Mappe vorbereiten", standard: ["master", "chefin", "qm"] }, dossier: { label: "Entscheidungs-Dossiers", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"] } /* R3.5.1 · 28.10.2026 : state:dossiers — chaque profil tient ses dossiers (dossierRepository), SAUF qm (Inhaber 27.10, « QM schreibt nirgends ») ; le constat d ouverture est `still` */,
   // ------------------------------------------------------------
   //  01.10.2026 · S3 — LES HANDLUNGSKETTEN (concept « entreprise vivante »
   //  v1, §10 ; concept concret v1, §6 ; Wortlaut 268 et 274).
@@ -1743,7 +1743,7 @@ export const SCHREIB_BEREICHE = {
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },
   //  vues « dokumente / schulungen / urlaubverw / psakleidung / medizinisch /
   //  bestaetigungen » — le dossier du personnel, d'un seul tenant.
-  verwaltung: { label: "Personalakte & Verwaltung", standard: ["master", "chefin", "verwaltung"] },
+  verwaltung: { label: "Personalakte & Verwaltung", standard: ["master", "chefin", "verwaltung"] }, urlaubkonto: { label: "Urlaubskonten (Anspruch, Übertrag)", standard: ["master", "chefin", "verwaltung", "lohn"] } /* 30.10.2026 QCM B7 b (Inhaber : « la paie voit les jours des congés et peut lire et écrire ») : les deux portes du compte de congés (urlaubSpeichern, urlaubJahrUebernehmen, carte `je` de verwaltung/repository.js) ; standard = `verwaltung` + lohn, personne ne perd rien ; migration 20261031138100 */, stammdaten_import: { label: "Stammdaten-Import (Excel, SharePoint)", standard: ["master", "chefin", "teamleiter"] },   // r35 (28.10.2026, Inhaber) : le Teamleiter garde l import des Stammdaten ; seul qm (lecteur) le perd
   //  la cloche : chaque module en envoie une, donc les quatorze.
   meldungen: { label: "Benachrichtigungen", standard: ALLE_PROFILE },
   //  « gelesen und verstanden » : l'accusé de lecture est l'acte de son
@@ -1751,7 +1751,7 @@ export const SCHREIB_BEREICHE = {
   lesequittung: { label: "Lesebestätigungen", standard: ALLE_PROFILE },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
-export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];
+export const DARF_RECHTE_AENDERN = ["master"]; export const BETRIEBSREGELN_ROLLEN = ["master", "chefin", "teamleiter"]; export const darfBetriebsregeln = (drole) => rechtOderStandard("sonder.betriebsregeln", drole, BETRIEBSREGELN_ROLLEN);   /* 27.10.2026 · INHABER (via coordination W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 ci-dessous pour le droit de CHANGER LES DROITS : master seul, fixe (rechte_setzen refuse de toucher `rechte.write`). Les règles d'exploitation (Funktionen, Kombinationen, Vorschau-Horizont) que la même liste gardait restent aux trois profils : `sonder.betriebsregeln`. */  /** 24.10.2026 · ORDRE DE WILFRID — « rends ce tableau parametrable pour le teamleiter ». QUI CHANGE LES DROITS N EST PLUS QUI LES GARDE : les deux listes etaient UNE SEULE (`unentziehbar` filtrait `DARF_RECHTE_AENDERN`), et c est ce qui GRISAIT la case TEAMLEITER dans la matrice SCHREIBRECHTE — l Administrateur voyait un droit qu il ne pouvait pas retirer. Elles se separent donc : le Teamleiter GARDE `DARF_RECHTE_AENDERN` (le Wortlaut le lui donne mot pour mot — la regle du tableau de planification « peut etre changee par l administrateur, le geschaeftsfuehrer ou le chef d equipe »), et il SORT de la protection : sa case se decoche et se recoche Bereich par Bereich. CE QUI NE BOUGE PAS : l Administrator n est JAMAIS retirable (il est ici, et `schreibRollen` le remet de toute facon), la Geschaeftsfuehrung reste protegee — l ordre ne parle que du Teamleiter —, et « la derniere rolle ne se decoche pas » tient toujours par `schreibRechteFehler` (liste vide refusee). Q9 (03.09) n est pas defaite, elle est RESSERREE a ses deux profils que l ordre ne nomme pas. DEUX EXPORTS SUR UNE LIGNE A DESSEIN, comme l.1608 : `wc -l` de ce fichier est un invariant du lot (1901), et cinq citations LAUF-4 vivent apres. */ export const SCHREIBRECHT_UNENTZIEHBAR = ["master", "chefin"]; export const darfRechteAendern = (drole) => rechtOderStandard("rechte.write", drole, DARF_RECHTE_AENDERN);   // W4 · 27.10.2026 : le droit de régler la matrice est lui-même une ligne de role_permissions
 
 // ------------------------------------------------------------
 //  05.09.2026 · S35, LE RÉSIDU — LE RÉGIME DOCUMENTAIRE AVAIT UNE PORTE,
@@ -1784,7 +1784,7 @@ export const DOKUMENTREGEL_ROLLEN = ["master", "chefin", "teamleiter", "verwaltu
 
 /** Qui décide du régime documentaire (`dokumentRegel`) — écran ET réseau. */
 export const darfDokumentRegel = (drole) =>
-  DOKUMENTREGEL_ROLLEN.includes(String(drole == null ? "" : drole).trim());
+  rechtOderStandard("sonder.dokumentregel", String(drole == null ? "" : drole).trim(), DOKUMENTREGEL_ROLLEN);   // W4 · 27.10.2026
 
 /** S078-7 — LE DOMAINE DEMANDE, ET SEULEMENT S'IL EST A NOUS. Un objet
  *  litteral repond pour « constructor », « toString » ou « valueOf » : la
@@ -1804,7 +1804,7 @@ export function schreibRollen(bereich, overrides) {
   // pourquoi cela se repare maintenant, avant qu'un nom de domaine ne vienne
   // d'une saisie ou d'un reglage.
   const def = bereichDef(bereich);
-  if (!def) return [];
+  if (!def) return []; const live = liveRollen("schreiben." + bereich); if (live) return live; if (rechteGeladen()) { const g = (Array.isArray(overrides && overrides[bereich]) ? overrides[bereich] : []).filter(istProfil); return g.length ? g : [...def.standard]; }   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table. K4-LESEN-LOHN 29.10.2026 (Koordinator #43) : un droit que la table CONNAÎT, elle seule le juge — sans `master` accolé d'office ; un droit qu'elle ne connaît pas encore suit le standard (comme rechtOderStandard), lui aussi sans `master` d'office (banc k4-lesen-schreibt-nie-lohnkosten)
   const roh = overrides && overrides[bereich];
   // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
   // l'appelant pouvait muter la matrice du module pour toute la session. Elle
@@ -1882,7 +1882,7 @@ export function schreibRechteAktuell() { return SCHREIBRECHTE_AKTUELL; }
 export function unentziehbar(bereich) {
   const def = bereichDef(bereich);   // S078-7, meme garde
   if (!def) return [];
-  return DARF_RECHTE_AENDERN.filter((r) => (def.standard || []).includes(r));
+  return SCHREIBRECHT_UNENTZIEHBAR.filter((r) => (def.standard || []).includes(r));
 }
 
 export function schreibRechteFehler(bereich, rollen) {

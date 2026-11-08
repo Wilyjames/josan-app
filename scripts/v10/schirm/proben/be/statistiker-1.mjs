@@ -1683,7 +1683,7 @@ async function zeitraumEntfernen(page, o, nr) {
 // (statistik/logic.js l.1309) et ecrivent un libelle traduit. Les libelles
 // se lisent UNE fois dans la feuille (ils ne changent pas pendant le geste),
 // puis la valeur se retrouve par le rang du libelle que montre le bouton.
-const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name"];
+const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name", "kunde"];   // K20.7 : « kunde » hinten
 const SORT_WAHL = { innerhalb: ".st-sortl", index: 0 };
 let sortLibelle = null;
 async function sortLibelleLesen(page) {

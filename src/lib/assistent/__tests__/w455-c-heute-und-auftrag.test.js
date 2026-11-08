@@ -82,10 +82,10 @@ const woche = () => ({
 });
 const STAMM = { mitarbeiter: [{ id: "m1", name: "Alain Nguemnang" }] };
 
-function hoste() {
+function hoste({ bestaetigt = true } = {}) {
   const w = woche();
   const z = { log: [], sende: [] };
-  const h = { weeks: () => [w], anzeige: () => 0, stammdaten: () => STAMM, darf: () => ({ erlaubt: true, gruende: [] }),
+  const h = { bestaetigt: async () => bestaetigt, weeks: () => [w], anzeige: () => 0, stammdaten: () => STAMM, darf: () => ({ erlaubt: true, gruende: [] }),
     jetzt: () => new Date(JETZT), updateWeek: (i, mut) => mut(w),
     logEreignis: async (e) => { z.log.push(e); }, sende: async (n) => { z.sende.push(n); } };
   const tueren = { planSchreiben: planSchreibenTuer(h), planZuruecknehmen: planZuruecknehmenTuer(h), logEreignis: h.logEreignis };
@@ -109,8 +109,22 @@ describe("③ bout à bout : l'ordre, puis son retour en arrière", () => {
     expect(w.blocks[0].pers[0].perDay[1].maId).toBe("");
     const spur = z.log.find((e) => e.aktion === "schicht_entfernt");
     expect(spur.details).toMatchObject({ rueckgaengig: true, freigegebenVon: "Wilfrid Nya", ueber: "assistent" });
-    expect(z.sende.map((n) => n.typ)).toEqual(["schicht_zuweisung", "schicht_entfernt"]);
-    expect(z.sende[1].an).toBe("ma:m1");
+    //  AUDIT-2 S1 : l'aller se tait (planification silencieuse) ; S4 : le retour
+    //  ne parle qu'à qui avait confirmé, avec un id stable.
+    expect(z.sende.map((n) => n.typ)).toEqual(["schicht_entfernt"]);
+    expect(z.sende[0].an).toBe("ma:m1");
+    expect(z.sende[0].id).toBe("schicht-entfernt:2026-KW41:0:1:0:m1");
+  });
+
+  it("AUDIT-2 S4 : retour arrière chez qui n'a jamais confirmé → aucun « Aus Schicht entfernt »", async () => {
+    const { w, z, tueren } = hoste({ bestaetigt: false });
+    const r = auftragAusSatz(PHRASE, { tueren, woerter: WOERTER, jetzt: JETZT });
+    const lauf = await auftragAusfuehren(r.auftrag, { akteur: AKTEUR, tueren, speicher: null, frage: PHRASE, jetzt: JETZT });
+    const zurueck = await rueckgaengigAusfuehren(lauf, { tueren, akteur: AKTEUR });
+    expect(zurueck.ok).toBe(true);
+    expect(w.blocks[0].pers[0].perDay[1].gemeldet).toBe("");
+    expect(z.log.some((e) => e.aktion === "schicht_entfernt")).toBe(true);
+    expect(z.sende.filter((n) => n.typ === "schicht_entfernt")).toEqual([]);
   });
 
   it("④ une ligne changée depuis à la main n'est pas défaite : refus nommé", async () => {

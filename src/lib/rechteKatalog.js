@@ -1,0 +1,254 @@
+// ============================================================
+//  W4 · RECHTE-EINHEIT (27.10.2026) — LE CATALOGUE DE TOUS LES DROITS.
+//
+//  Ordre du Inhaber : « on doit pouvoir vraiment einstellen et régler tous les
+//  droits sans problèmes ». Chaque droit a un NOM (la clé de
+//  `public.role_permissions`), un groupe, une sorte (lesen / schreiben /
+//  ansicht / sonder) et une phrase allemande qui dit ce qu'il ouvre.
+//
+//  Le STANDARD de chaque droit est lu dans les listes du code (roles.js) :
+//  c'est l'« Alt » de la bascule, semé 1:1 par la migration
+//  20261028030000_w4_rechte_einheit.sql (banc w4-rechte-einheit : Alt = Neu
+//  par rôle et par clé). Les droits purement serveur (`plan.write`,
+//  `lohn.select`…) n'ont pas de standard ici : leur vérité est la table.
+// ============================================================
+import {
+  SCHREIB_BEREICHE, ALLE_PROFILE, DISPO_ALLOW, unentziehbar, BILANZ_SECS, ROLE_TOPICS, TOPICS,
+  DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN, LOHN_JE_PERSON, MITARBEITER_WRITE_SERVER, DOKUMENTREGEL_ROLLEN,
+} from "./roles.js";
+import { ANSICHT_BRAUCHT } from "./rechteSpeicher.js";
+export { ANSICHT_BRAUCHT };
+
+/** Les menus de la Disposition (NAVG, legacy/App.jsx) : vue → [libellé, groupe]. */
+export const ANSICHT_LABEL = Object.freeze({
+  lage: ["Lage", "Smart"], assistent: ["Josan-Assistent", "Smart"], entscheidungen: ["Entscheidungen", "Smart"],
+  gfcockpit: ["Zahlen-Cockpit", "Geschäftsführung"], berichte: ["Berichte", "Geschäftsführung"],
+  koord: ["Koordination", "Koordination"], todosall: ["Alle Aufgaben", "Koordination"], ziele: ["Ziele", "Koordination"],
+  ueberwachung: ["Überwachung", "Koordination"], cockpit: ["Cockpit", "Steuerung"], monat: ["Monat & Statistik", "Steuerung"],
+  finanzen: ["Kosten & Erlöse", "Steuerung"], rentab: ["Rentabilität je Baustelle", "Statistik"],
+  statzuord: ["Kosten-Zuordnung", "Statistik"], statkosten: ["Kostenmodell", "Statistik"], defizit: ["Wirtschaft", "Statistik"],
+  plan: ["Wochenplan", "Planung"], quartal: ["Wochen-Übersicht", "Planung"], bilanz: ["Wochenbilanz", "Planung"],
+  postfach: ["Baustellen-Postfach", "Planung"], datencenter: ["Datencenter", "Planung"], fuel: ["Kraftstoff", "Kraftstoff"],
+  material: ["Material", "Material"], matverfolgung: ["Material-QR", "Material"], ln: ["Leistungsnachweise", "Leistungsnachweise"],
+  notation: ["Notation & Stellungnahme", "Planung"], wa: ["WhatsApp", "Kommunikation"], unbest: ["Bestätigungen", "Kommunikation"],
+  durchfuehrung: ["Durchführung", "Kommunikation"], msgs: ["Mitteilungen", "Kommunikation"], antr: ["Anträge", "Kommunikation"],
+  abwesenheiten: ["Abwesenheiten", "Kommunikation"], todos: ["Meine Aufgaben", "Koordination"],
+  unterkunft: ["Unterkunft", "Unterkunft & Fahrten"], fahrgemeinschaft: ["Fahrgemeinschaft", "Unterkunft & Fahrten"],
+  fzliste: ["Fahrzeugliste", "Fuhrpark"], fzzuord: ["Auto ↔ Mitarbeiter", "Fuhrpark"], fzprotokoll: ["Übergabe-Protokolle", "Fuhrpark"],
+  fzpostfach: ["Fahrzeugpostfach", "Fuhrpark"], fzfuehrerschein: ["Führerscheine", "Fuhrpark"], fzadac: ["ADAC", "Fuhrpark"],
+  fzwartung: ["TÜV & Wartung", "Fuhrpark"], fzereignis: ["Ereignisse", "Fuhrpark"], fzfahrten: ["Fahrten je Fahrzeug", "Fuhrpark"],
+  fzversicherung: ["Versicherung", "Fuhrpark"], fzkosten: ["Kfz-Kosten", "Fuhrpark"],
+  dokumente: ["Dokumente & Scheine", "Personal & Kosten"], schulungen: ["Schulungen", "Personal & Kosten"],
+  urlaubverw: ["Urlaub", "Personal & Kosten"], bestaetigungen: ["Bestätigungen (Personal)", "Personal & Kosten"],
+  kosten: ["Kosten", "Personal & Kosten"], psakleidung: ["PSA & Kleidung", "Personal & Kosten"],
+  medizinisch: ["Medizin. Unterlagen", "Personal & Kosten"], lohnauto: ["Lohn (automatisch)", "Lohn"],
+  lohn: ["Lohnabrechnungen", "Lohn"], lohnmonat: ["Lohn-Monat", "Lohn"], loehne: ["Stundenlöhne", "Lohn"],
+  speicher: ["Speicher", "System"], stamm: ["Stammdaten", "Verwaltung"], projekte: ["Projekte & Nachträge", "Projekte"],
+  qmcockpit: ["QM-Übersicht", "Qualität"], abweichungen: ["Abweichungen & Maßnahmen", "Qualität"],
+  auditmappe: ["Audit-Mappe", "Qualität"], dokumentation: ["Dokumentation", "Protokoll"],
+  verlauf: ["Verlauf (wer hat was getan)", "Protokoll"], diagnose: ["System-Health", "System"],
+  konto: ["Mein Konto", "Team"], showroom: ["Showroom", "Team"],
+});
+
+/** Les neuf blocs de la Wochenbilanz (legacy/App.jsx, `showSec`). */
+export const BILANZ_BLOCK_LABEL = Object.freeze({
+  "01": "Wochenübersicht", "02": "Stunden pro Funktion", "03": "Mitarbeiter der Woche",
+  "04": "Kraftstoff (Euro-Beträge)", "05": "Alle Einsätze pro Tag", "06": "Material im Einsatz",
+  "07": "Ohne Leistungsnachweis", "08": "Ohne Rechnungsfreigabe", "09": "Doppelschichten",
+});
+
+/** Groupe d'un domaine d'écriture (pour l'écran : un domaine = une ligne). */
+const BEREICH_GRUPPE = {
+  plan: "Planung", material: "Material", fuhrpark: "Fuhrpark", bestaetigung: "Kommunikation", durchfuehrung: "Kommunikation",
+  zeitbefund: "Lohn", nachtrag: "Projekte", nachtrag_entscheiden: "Projekte", abschluss: "Lohn", ln: "Leistungsnachweise",
+  ln_anforderung: "Leistungsnachweise", einsatz_freigabe: "Planung", buero: "Lohn", kraftstoff: "Kraftstoff",
+  tankbeleg_zuordnung: "Kraftstoff", unterkunft: "Unterkunft & Fahrten", fahrgemeinschaft: "Unterkunft & Fahrten",
+  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", erloes_zuordnung: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
+  entscheidung_vorschlag: "Smart", lohn: "Lohn", lohn_abzuege: "Lohn", lohn_export: "Lohn", berichte_lesen: "Geschäftsführung",
+  dokumentation: "Protokoll", antraege: "Kommunikation", abwesenheit: "Kommunikation", nachrichten: "Kommunikation",
+  sakra: "Kommunikation", koordination: "Koordination", ziele: "Koordination", notation: "Planung", projekte: "Projekte",
+  akte: "Personal & Kosten", "dokument-senden": "Kommunikation", qm_freigabe: "Qualität", nachfassen: "Qualität",
+  dokument_archivieren: "Leistungsnachweise", nichtkonformitaet_melden: "Qualität", nichtkonformitaet: "Qualität",
+  nichtkonformitaet_massnahme: "Qualität", nichtkonformitaet_abschluss: "Qualität", audit_mappe: "Qualität",
+  kette: "Koordination", erfahrung: "Koordination", verlauf: "Protokoll", verwaltung: "Personal & Kosten", urlaubkonto: "Personal & Kosten", stammdaten_import: "Personal & Kosten",
+  meldungen: "Kommunikation", lesequittung: "Kommunikation",
+};
+
+/** Les droits SPÉCIAUX : une décision qui n'est ni un menu ni un domaine. */
+export const SONDERRECHTE = Object.freeze([
+  { recht: "rechte.write", gruppe: "Rechte", label: "Rechte ändern",
+    erklaerung: "Darf diese Rechte-Tabelle ändern. Nur der Administrator — fest, in der Tabelle nicht einstellbar (Inhaber-Entscheid 27.10.2026).",
+    standard: DARF_RECHTE_AENDERN },
+  { recht: "sonder.betriebsregeln", gruppe: "Rechte", label: "Betriebsregeln einstellen",
+    erklaerung: "Stellt die Betriebsregeln in den Stammdaten ein: eigene Funktionen, Doppelfunktionen, Kombinationen, Vorschau-Horizont.",
+    standard: BETRIEBSREGELN_ROLLEN },
+  { recht: "sonder.vollzugriff", gruppe: "Rechte", label: "Voller Zugriff (Administrator-Ebene)",
+    erklaerung: "Sieht und bedient die Administrator-Funktionen der Oberfläche (Zugänge, Hausstandard, Sicherungen).",
+    standard: ["master", "chefin"] },
+  { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
+    erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
+    standard: LOHN_JE_PERSON },
+  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
+    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
+    standard: ["mitarbeiter"] },
+  { recht: "mitarbeiter.write", gruppe: "Personal & Kosten", label: "Mitarbeiter-Stammdaten pflegen",
+    erklaerung: "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
+    standard: MITARBEITER_WRITE_SERVER },
+  { recht: "sonder.mitarbeiter_einladen", gruppe: "Personal & Kosten", label: "Mitarbeiter-Zugang einladen",
+    erklaerung: "Darf einem Mitarbeiter einen App-Zugang schicken (nie einen Dispositions-Zugang).",
+    standard: ["master", "chefin", "verwaltung"] },
+  { recht: "sonder.dokumentregel", gruppe: "Personal & Kosten", label: "Sperrregel für Nachweise ändern",
+    erklaerung: "Entscheidet, ob ein fehlender Nachweis einen Mitarbeiter für die Planung sperrt.",
+    standard: DOKUMENTREGEL_ROLLEN },
+  { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
+    erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
+    standard: ["master", "fuhrpark"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000), GF ajoutée à tort
+  // 27.10.2026 · W4, 2e vague : les listes écrites dans les modules et l'écran,
+  // reprises 1:1 (le standard = la liste du code, le banc les compare).
+  ...[
+    ["sonder.josan_bilanz", "Smart", "Josan-Bilanz sehen und anlegen", "Sieht in der Lage die Bilanz „Was hat Josan verhindert?“ und legt Momentaufnahmen an.", ["master", "chefin", "teamleiter", "qm"]],
+    ["sonder.datencenter_alles", "Planung", "Datencenter: alle Kategorien", "Sieht im Datencenter alle Kategorien, auch die vertraulichen anderer Abteilungen.", ["master", "chefin", "teamleiter"]],
+    ["sonder.schicht_nachbearbeiten", "Kommunikation", "Abgeschlossene Schicht ändern", "Ändert eine bereits abgeschlossene Schicht (mit Pflicht-Grund).", ["einsatzleiter", "master", "chefin", "teamleiter"]],
+    ["sonder.note_korrigieren", "Planung", "Notenpunkt korrigieren", "Nimmt einen Punkt der Notation (Bewertung) zurück oder korrigiert ihn.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
+    ["sonder.verwaltung_rueckweg", "Personal & Kosten", "Verwaltung: Rückweg in die Akte", "Holt ein entferntes Stück in die Personalakte zurück.", ["master", "chefin", "verwaltung"]],
+    ["sonder.zeit_abrechnen", "Lohn", "Zeiten abrechnen", "Rechnet erfasste Zeiten für den Lohn ab.", ["lohn", "chefin", "master"]],
+    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]],
+    ["sonder.ist_freigabe", "Lohn", "Ist-Zeiten freigeben (Zeiterfassung)", "Gibt Ist-Zeiten in der Zeiterfassung für die Abrechnung frei.", ["lohn", "chefin", "master", "lnb"]],
+    ["sonder.korrektur_gesehen", "Lohn", "Zeitkorrektur als gesehen markieren", "Markiert eine Zeitkorrektur als gesehen.", ["chefin", "teamleiter", "master"]],
+    ["sonder.chat_alle_abteilungen", "Kommunikation", "Post aller Abteilungen lesen", "Liest die Abteilungs-Postfächer aller Abteilungen.", ["master", "chefin"]],
+    ["sonder.koordination_ueber", "Koordination", "Aufgaben und Ziele aller prüfen", "Meldet, prüft und nimmt Aufgaben und Ziele zurück, auch ohne Träger oder Setzer zu sein.", ["chefin", "master"]],
+    ["sonder.vorschlaege_alle", "Koordination", "Vorschläge aller Abteilungen sehen", "Sieht die Aufgaben-Vorschläge aller Abteilungen.", ["master", "chefin", "teamleiter"]],
+    ["sonder.postfach_ln", "Leistungsnachweise", "Baustellen-Postfach: LN ablegen", "Legt Leistungsnachweise ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "lnb"]],
+    ["sonder.postfach_rechnung", "Leistungsnachweise", "Baustellen-Postfach: Rechnung ablegen", "Legt Rechnungen ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "lnb"]],
+    ["sonder.postfach_tankbeleg", "Kraftstoff", "Baustellen-Postfach: Tankbeleg ablegen", "Legt Tankbelege ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "kraftstoff", "lnb"]],
+    ["sonder.postfach_foto", "Planung", "Baustellen-Postfach: Foto hochladen", "Lädt Baustellenfotos ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
+    ["sonder.antraege_alle_sehen", "Kommunikation", "Alle Anträge sehen", "Sieht alle Anträge (Tausch, Vorschuss …), auch ohne sie entscheiden zu dürfen.", ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"]],
+    ["sonder.antrag_krank", "Kommunikation", "Krankmeldung entscheiden", "Entscheidet über Krankmeldungen.", ["einsatzleiter", "chefin", "teamleiter", "master"]],
+    ["sonder.antrag_urlaub", "Kommunikation", "Urlaubsantrag entscheiden", "Entscheidet über Urlaubsanträge.", ["chefin", "teamleiter", "master", "lohn", "verwaltung"]],
+    ["sonder.antrag_sonstige", "Kommunikation", "Sonstige Anträge entscheiden", "Entscheidet über die übrigen Anträge.", ["chefin", "teamleiter", "master"]],
+    ["sonder.uk_suche_sehen", "Unterkunft & Fahrten", "Unterkunft: Suchaufgaben sehen", "Sieht die Tafel der offenen Unterkunfts-Suchen.", ["unterkunft"]], ["baustellen.adresse_bearbeiten", "Planung", "Baustellen-Adressen bearbeiten", "Trägt die Adresse jeder Baustelle ein (Straße, PLZ, Ort, Land) — im zentralen Panel, aus den Stammdaten, der Unterkunft und Kraftstoff. Prüft der Server.", ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung", "unterkunft"]],   // 30.10.2026 K1-UNTERKUNFT-ADRESSEN (Inhaber 22:55) : neu, Standard = wer heute Baustellen schreibt (plan, verwaltung, stammdaten_import) + Unterkunft ; Saat 20261031146100
+    ["sonder.doku_alle_abteilungen", "Protokoll", "Dokumentation aller Abteilungen", "Erstellt die Dokumentation für jede Abteilung, nicht nur die eigene.", ["master", "chefin"]],
+    ["sonder.wochenabschluss_sehen", "Planung", "Wochen-Abschluss sehen", "Sieht im Monat den Block „Wochen-Abschluss“.", ["master", "chefin", "einsatzleiter"]],
+    ["sonder.woche_abrechnen", "Planung", "Woche als abgerechnet markieren", "Markiert eine Woche als abgerechnet oder setzt sie zurück.", ["master", "chefin"]],
+    ["sonder.ist_bestaetigen", "Planung", "Ist-Zeiten bestätigen (Monat)", "Bestätigt offene Ist-Zeiten im Monatsblock.", ["master", "chefin", "einsatzleiter"]],
+    ["sonder.gewinn_sehen", "Steuerung", "Gewinn je Woche sehen", "Sieht den Trend „Gewinn / Woche“ (Rechnungen − Lohn − Kraftstoff).", ["master", "chefin"]],
+    ["sonder.plan_mit_auto", "Planung", "Plan: Spalte „mit Auto“ bearbeiten", "Bearbeitet im Wochenplan die Spalte „mit Auto“.", ["kraftstoff"]],
+    ["sonder.plan_lohnschaetzung", "Planung", "Plan: Stunden und Lohnschätzung sehen", "Sieht im Plan das Band „Stunden geplant / Lohn geschätzt“.", ["master", "chefin", "einsatzleiter"]],
+    ["sonder.wa_bestaetigen", "Kommunikation", "WhatsApp-Rückmeldungen als Bestätigung setzen", "Übernimmt WhatsApp-Rückmeldungen als Bestätigung.", ["master", "chefin", "einsatzleiter"]],
+    ["sonder.fehlendes_geld_buchen", "Kraftstoff", "Fehlendes Geld / Belegverlust buchen", "Bucht fehlendes Geld oder einen verlorenen Tankbeleg.", ["kraftstoff", "master"]],
+    ["sonder.alle_postfaecher", "Kommunikation", "Alle Benachrichtigungs-Postfächer sehen", "Sieht die Benachrichtigungen aller Profile.", ["master"]],
+    ["sonder.werksreset", "System", "Werksreset, Demo-Welt und Sicherung zurückspielen", "Setzt Daten zurück, schaltet die Demo-Welt und spielt Sicherungen zurück.", ["master"]],
+    // 27.10.2026 : Stundenkonto nach Vertrag (20261028040000) — Inhaber « ce réglage est à laisser au
+    // Lohnmanager » ; saat 1:1 de qui écrit aujourd'hui (schreiben.lohn : administrator, GF, lohn).
+    ["lohn.vertragsstunden_pflegen", "Lohn", "Vertragliche Wochenstunden pflegen", "Stellt je Mitarbeiter die vertraglichen Wochenstunden (Stundenkonto) mit „gültig ab“ ein.", ["master", "chefin", "lohn"]], ["lohn.zuschlaege_bearbeiten", "Lohn", "Zuschlagssätze bearbeiten", "Trägt die Zuschlagssätze (Nacht, Sonntag, Feiertag, ÜZ mit Tagesreferenz, Verpflegung) mit „gültig ab“ ein. Abrechnungen vor dem Datum bleiben unverändert.", ["master", "chefin", "lohn"]],   // 30.10.2026 · K3-ZUSCHLAG-SAETZE (Inhaber Nr. 9) : semé par 20261031099700
+    // 27.10.2026 · r33 (décision d de la coordination) : les seuils de la Dokumentation, une liste écrite
+    // dans le module (["master","chefin"]) devient un droit nommé (20261029130000) ; saat 1:1.
+    ["sonder.doku_schwellen", "Protokoll", "Dokumentation: Schwellen regeln", "Stellt die Schwellen der Dokumentation ein (ab wann eine Abweichung im Buch erscheint).", ["master", "chefin"]], ["sonder.papierkorb_lesen", "Personal & Kosten", "Papierkorb: gelöschte Dokumente sehen", "Sieht im Papierkorb die gelöschten Dokumente (braucht zusätzlich das Schreibrecht „Dateien“). Voller Zugriff sieht alles.", ["master", "verwaltung"]],   // 29.10.2026 · Koordinator #36 6493013719 (A5) : semé par 20261031097010
+    // 30.10.2026 · QCM LOS-R2 (Inhaber-Entscheide C8, C9, C10, R1) : vier neue Einzelrechte, gesät von
+    // 20261031137000 aus den HEUTIGEN Haltern (C8 : wer sonder.vollzugriff hat ; R1 : schreiben.lohn ∩
+    // lohn.saetze_lesen, ohne QM). Der Standard hier ist nur der Rückfall ohne gelesene Tabelle.
+    ["sonder.baustelle_ueberall_loeschen", "Planung", "Baustelle überall löschen", "Löscht eine Baustelle vollständig: alle Wochen und ihre Nebendaten (Chat, Dateien, Glocken, Tabellen). Abgeschlossene Lohnmonate und fremde Daten bleiben gesperrt.", ["master", "chefin"]],
+    ["sonder.kontrolle_vorbereiten", "Qualität", "Baustellenkontrolle vorbereiten", "Bereitet den Kontrollbogen einer Baustelle aus dem aktuellen Plan vor und legt ihn ab, auch ohne das Schreibrecht „Dateien & Postfach“.", ["master", "einsatzleiter", "qm", "projektmanager"]],
+    ["sonder.lohnsperren_baustelle", "Qualität", "Lohnsperren einer Baustelle sehen (ohne Beträge)", "Sieht im Baustellen-Postfach, wessen Lohn-Freigabe gesperrt ist und warum (fehlende, abgelaufene oder ungeprüfte Nachweise). Keine Euro-Beträge.", ["master", "chefin", "einsatzleiter", "qm"]],
+    ["lohn.saetze_pflegen", "Lohn", "Stundensätze pflegen", "Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).", ["master", "chefin", "lohn"]],
+  ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
+]);
+
+// C15 · E21 (K1E-03, Befund 38-9) : die Sonderrechte, die der SERVER selbst
+// prüft (Funktion, Policy, Lese-/Schreibmatrix oder Edge Function). Gemessen
+// in PGlite über alle Migrationen und in supabase/functions ; die Bank
+// rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung misst sie neu und
+// rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
+// nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
+export const SERVER_GEPRUEFT = Object.freeze([
+  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen",
+  "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
+  "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
+  "sonder.doku_schwellen", "sonder.josan_bilanz",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz)
+]);
+
+// C15 · E19/E21 (K1-BAU-E21K, 31.10.2026, Inhaber „alles einschalten" #43 6549378566) :
+// die Sonderrechte, die der Server ERST prüft, wenn die Tür scharf ist
+// (`update app_state_c15_schalter set scharf = true where tuer = '<tür>'`).
+// Je Tür eine Liste ; Standard bleibt AUS (SERVER_GEPRUEFT allein), der Editor
+// liest den Zustand über c15_tuer_zu. Gemessen in PGlite je Tür von der Bank
+// rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung (Messung „scharf").
+//   e19 (20261031160500) : c15_e19_urteil → authorize('sonder.chat_alle_abteilungen')
+//   e21 (20261031160600) : c15_e21_garde → c15_e21_typ_recht (Antrag) und sonder.woche_abrechnen
+export const SERVER_GEPRUEFT_WENN_SCHARF = Object.freeze({
+  e19: Object.freeze(["sonder.chat_alle_abteilungen"]),
+  // sonder.antrag_tausch : vérifié SANS porte depuis 20261108200000 (team_tausch_dispo_konto) — e21 ne l'ajoute plus ;
+  // hors du catalogue client (20261031097000), il n'entre pas non plus dans SERVER_GEPRUEFT.
+  e21: Object.freeze(["sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub",
+    "sonder.woche_abrechnen"]),
+});
+
+/** C15 · die Sonderrechte, die der Server bei diesen scharfen Türen prüft (ohne Tür: SERVER_GEPRUEFT). */
+export function serverGeprueft(scharfeTueren = []) {
+  const s = new Set(SERVER_GEPRUEFT);
+  for (const t of scharfeTueren || []) for (const r of SERVER_GEPRUEFT_WENN_SCHARF[t] || []) s.add(r);
+  return s;
+}
+
+/** C15 · liest über c15_tuer_zu (EXECUTE für authenticated), welche Türen mit Sonderrechten scharf
+ *  sind. Nicht lesbar (kein Client, Fehler, alter Server) = AUS: das Zeichen bleibt wie heute. */
+export async function c15ScharfeTuerenLesen(supabase) {
+  if (!supabase || typeof supabase.rpc !== "function") return [];
+  const lies = async (t) => {
+    try { const { data, error } = await supabase.rpc("c15_tuer_zu", { p_tuer: t }); return !error && data === true ? t : null; } catch { return null; }
+  };
+  return (await Promise.all(Object.keys(SERVER_GEPRUEFT_WENN_SCHARF).map(lies))).filter(Boolean);
+}
+
+/** C15 · E21 : wahr, wenn das Recht ein Sonderrecht ist, das der Server nicht prüft.
+ *  scharfeTueren : die C15-Türen, deren Schalter scharf ist (Standard keine = AUS, wie die Saat). */
+export function ohneServerpruefung(e, scharfeTueren = []) {
+  return !!e && e.art === "sonder" && !serverGeprueft(scharfeTueren).has(e.recht);
+}
+
+const DROLES_MIT_MA = [...ALLE_PROFILE, "mitarbeiter"];
+// La liste de menus ÉCRITE dans le code — jamais `ansichtenVon`, qui lit la table vivante.
+const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
+
+/** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
+export function rechteKatalog() {
+  const k = [];
+  for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: [...s.standard], unentziehbar: ["master"] });
+  for (const [b, def] of Object.entries(SCHREIB_BEREICHE)) {
+    k.push({ recht: "schreiben." + b, art: "schreiben", gruppe: BEREICH_GRUPPE[b] || "Allgemein", label: def.label,
+      erklaerung: `Darf im Bereich „${def.label}“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.`,
+      standard: [...def.standard], unentziehbar: [...new Set(["master", ...unentziehbar(b)])] });
+  }
+  const ansichten = new Set();
+  for (const p of ALLE_PROFILE) for (const v of ansichtenStandard(p)) ansichten.add(v);
+  for (const v of ansichten) {
+    const [label, gruppe] = ANSICHT_LABEL[v] || [v, "Allgemein"];
+    k.push({ recht: "ansicht." + v, art: "ansicht", gruppe, label: "Menü: " + label,
+      erklaerung: `Sieht den Menüpunkt „${label}“ und kann die Seite öffnen.`,
+      standard: ALLE_PROFILE.filter((p) => ansichtenStandard(p).includes(v)), unentziehbar: v === "stamm" ? ["master"] : [] });
+  }
+  for (const [nr, label] of Object.entries(BILANZ_BLOCK_LABEL)) {
+    k.push({ recht: "lesen.bilanz." + nr, art: "lesen", gruppe: "Planung", label: `Wochenbilanz ${nr}: ${label}`,
+      erklaerung: `Sieht in der Wochenbilanz den Block ${nr} („${label}“).`,
+      standard: ALLE_PROFILE.filter((p) => (BILANZ_SECS[p] || []).includes(nr)), unentziehbar: [] });
+  }
+  for (const [t, label] of Object.entries(TOPICS)) {
+    k.push({ recht: "lesen.thema." + t, art: "lesen", gruppe: "Kommunikation", label: `Mitteilungen: Thema „${label}“`,
+      erklaerung: `Liest und schreibt Mitteilungen zum Thema „${label}“.`,
+      standard: ALLE_PROFILE.filter((p) => (ROLE_TOPICS[p] || []).includes(t)), unentziehbar: [] });
+  }
+  return k;
+}
+
+/** Le standard (règle du code) d'un droit, ou null si le code ne le connaît pas. */
+export function standardRollen(recht) {
+  const e = rechteKatalog().find((x) => x.recht === recht);
+  return e ? [...e.standard] : null;
+}
+
+/** L'« Alt » complet : profil → Set des droits que le code lui donne. */
+export function standardMatrix() {
+  const m = Object.fromEntries(DROLES_MIT_MA.map((d) => [d, new Set()]));
+  for (const e of rechteKatalog()) for (const d of e.standard) if (m[d]) m[d].add(e.recht);
+  return m;
+}

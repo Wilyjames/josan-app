@@ -212,11 +212,19 @@ describe("④ Ce que la correction ne doit PAS changer", () => {
       .toHaveLength(1);
   });
 
-  it("le verrou du mois n'est pas touché : toujours trois appels, aucun sur une FIN", () => {
-    // Le constat n°466 reste entier et appartient à Wilfrid : ce banc ne
-    // resserre aucun refus.
-    const appels = [...SRC.matchAll(/rechnungMonatVerriegelt\(([^)]*)\)/g)]
-      .map((m) => m[1].trim()).filter((a) => a !== "datum");
-    expect(appels).toEqual(["tag", "zrVon", "von"]); // 16.10 BUGS-947 (L09, tranche 2) : meme retournement que befunde-05
+  // 28.10.2026 · EXT-05b — CLAUSE ADAPTÉE, datée. Le constat n°466 a été
+  // tranché par Wilfrid (Inhaber-Entscheid du 28.10.2026, Koordinator PR #6) :
+  // plus de verrou, un Vermerk qui lit le début, la FIN et le Kasten. Ce que
+  // cette clause gardait reste vrai : la correction D2 (le Zeitraum du lot)
+  // ne touche pas à la règle du mois. Avant : trois appels de
+  // `rechnungMonatVerriegelt`, ["tag", "zrVon", "von"].
+  // 28.10.2026 (2) · EXT-05b, Abgleich — ADAPTÉE, datée : le lot donne sa
+  // période (tous ses mois) ; ses Kästen seulement sans période. Ses Kästen
+  // sont ceux dont un jour tombe dans la période (hooks.js#baustellenImZeitraum) :
+  // leur lundi ajoutait un mois que le lot ne touche pas (VT2609, 30.11–06.12).
+  it("la règle du mois n'est pas touchée par D2 : le lot donne sa période ET ses Kästen au Vermerk", () => {
+    const appels = [...SRC.matchAll(/await geschlosseneMonate\((.*)\);$/gm)].map((m) => m[1].trim());
+    expect(appels).toContain("...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k)))");
+    expect(SRC).not.toMatch(/rechnungMonatVerriegelt/);
   });
 });

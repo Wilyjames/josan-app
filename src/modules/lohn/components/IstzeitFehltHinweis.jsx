@@ -40,11 +40,11 @@ import { ISTZEIT_PFLICHT_AB } from "../../durchfuehrung/abschluss.js";
  *  paie (`istEinsatz`) : une seule question, posée une fois (leçon n°275). Une
  *  journée d'avant le Stichtag n'est pas en cause — avant lui, le relevé
  *  n'était pas exigé. */
-export function tageOhneIstzeit(n) {
+export function tageOhneIstzeit(n) { // eslint-disable-line react-refresh/only-export-components -- R355 (5) : die EINE Frage von Schirm und Papier (T5 #13), ihr Ort ist von der Bank t5-istzeit-fehlt festgenagelt
   return ((n && n.zeilen) || [])
     .filter((z) => z.art === "einsatz" && z.netMin > 0 && !z.aufIst
       && String(z.datum || "") >= ISTZEIT_PFLICHT_AB)
-    .map((z) => z.datum);
+    .map((z) => z.datum).filter((t, i, a) => a.indexOf(t) === i); // R34 : deux Schichten le même jour = UNE date dans la liste
 }
 
 /** La ligne, sous le total, à côté de celle du n°138. Elle ne juge pas le

@@ -1,7 +1,7 @@
 {
  "_": "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Wilfrid du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
- "erzeugt": "2026-10-12",
- "basis": "origin/v2-socle d817a97a1",
+ "erzeugt": "2026-11-05",
+ "basis": "origin/v2-socle 70b1affa7",
  "lot": "K16",
  "signatur": {
   "lot": "K16",
@@ -48,30 +48,30 @@
   "montage": [
    {
     "datei": "src/legacy/App.jsx",
-    "zeile": 3211,
+    "zeile": 3237,
     "was": "l'hôte, à la racine, pour les seize profils"
    },
    {
     "datei": "src/legacy/App.jsx",
-    "zeile": 3210,
+    "zeile": 3236,
     "was": "le bandeau du monde d'exercice, à la place de la barre de démonstration"
    },
    {
     "datei": "src/legacy/App.jsx",
-    "zeile": 3019,
+    "zeile": 3048,
     "was": "le même bandeau sur les écrans de repli sans session (Wortlaut 357 : chaque écran porte la sortie)"
    }
   ],
   "eingaenge": [
    {
     "datei": "src/legacy/App.jsx",
-    "zeile": 5227,
+    "zeile": 5267,
     "anker": "menue-tutorial",
-    "wo": "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau"
+    "wo": "l'entrée « Tutorial » du menu latéral de chaque profil du bureau : dans le DOM et au clavier, premier bouton du <nav class=\"side-nav\">, juste après le bouton de recherche (menue-suche, App.jsx:5264) ; à l'écran, au bas de la liste, sous les groupes et au-dessus de la surcharge locale (menue-ordnung), par order:1 (src/styles/refonte/side.js:59)"
    },
    {
     "datei": "src/legacy/App.jsx",
-    "zeile": 19331,
+    "zeile": 19798,
     "anker": "ma-tutorial",
     "wo": "le bouton d'icône 🎓 dans la tête de l'app Mitarbeiter"
    }
@@ -93,12 +93,17 @@
    },
    {
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 35,
+    "zeile": 49,
     "satz": "Übungsmodus: Beispieldaten, nichts wird gespeichert."
    },
    {
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 106,
+    "zeile": 113,
+    "satz": "Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."
+   },
+   {
+    "datei": "src/modules/tutorial/TutorialHost.jsx",
+    "zeile": 113,
     "satz": "Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."
    }
   ],
@@ -112,6 +117,8 @@
    "was": "l'ordre de mission (profil, chapitre, d'où l'on venait), lu après le rechargement",
    "leserUndSchreiber": [
     "scripts/tutorial/inventar.mjs",
+    "src/AuthGate.jsx",
+    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
     "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
     "src/lib/tutorial/welt.js",
     "src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js",
@@ -135,7 +142,10 @@
     "scripts/v10/schirm/proben/m8-k1541-n429-stammdaten-verwaltung.schirm.mjs",
     "scripts/v10/schirm/proben/m9-k0336-convergence-ecriture-echouee.schirm.mjs",
     "scripts/v10/schirm/proben/rz-demo-blick.schirm.mjs",
+    "src/AuthGate.jsx",
     "src/__tests__/agenten-widerlegt-r25-r26-reset.test.js",
+    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
+    "src/__tests__/bugs947/l16/l16-vivants.test.js",
     "src/__tests__/szenario.27c-globale-demo.test.js",
     "src/__tests__/v10.be-recettes-310.test.js",
     "src/legacy/App.jsx",
@@ -157,6 +167,7 @@
    "was": "la progression par appareil : { [kapitelId]: { gesehen, zuletzt } } ; à CONSERVER par profil dans la forme intégrée",
    "leserUndSchreiber": [
     "scripts/tutorial/inventar.mjs",
+    "src/lib/tutorial/__tests__/lauf4-k16-tutorial-integriert.test.js",
     "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
     "src/lib/tutorial/lauf.js"
    ]
@@ -167,6 +178,9 @@
    "was": "l'invitation de la première fois, une fois par appareil",
    "leserUndSchreiber": [
     "scripts/tutorial/inventar.mjs",
+    "src/AuthGate.jsx",
+    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
+    "src/lib/tutorial/seiten.js",
     "src/lib/tutorial/welt.js",
     "src/modules/diagnose/sammler.js"
    ]

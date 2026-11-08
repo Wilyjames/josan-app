@@ -10,7 +10,7 @@
 //
 //  CE BANC LE PROUVE sur les gestes d'essai de src/__tests__/lauf4/fixtures/
 //  (14 le 26.11, 4 le 27.11 ; l'Einsatzleitung pose, le Mitarbeiter confirme,
-//  la Lohn saisit, contrôle et relit, la GF accorde, trois refus attendus
+//  la Lohn saisit et relit, la GF contrôle (QCM B6) et accorde, trois refus attendus
 //  sous un mauvais rôle), puis sur le Drehbuch RÉEL du 26.11
 //  (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.v3.json).
 //
@@ -58,7 +58,24 @@ const BEFUNDE = {
   // Le constat lui-même n'a pas bougé d'un mot : il se mesure désormais sur
   // une pose RÉELLE (`M03-B01` à 20:00-23:00, une Schicht que le J0 ne porte
   // pas), et c'est elle qui montre le journal muet.
-  "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
+  // 05.11.2026 — CE CONSTAT QUITTE LA LISTE PAR REQUALIFICATION, pas par
+  // fermeture d'un défaut. La ligne d'ACTE de la pose est écrite par l'écran
+  // (`schicht_zugewiesen`, src/legacy/App.jsx:9773), jamais par la porte ; la
+  // seule trace propre à la porte est celle de la FUSION
+  // (`planung_zusammengefuehrt`, planung.js:968), qui n'existe que si le
+  // serveur a bougé entre la base de la page et l'écriture. Le fait AUDIT de
+  // writeWeekZusammengefuehrt le dit depuis c55093f63 (`audit.wenn`,
+  // kontrollen.mjs) : sur une pose sans concurrence l'essai est injouable au
+  // banc (NS), et la ligne d'acte se lit À L'ÉCRAN, par la recette
+  // rz-el-schicht. Un écart nommé est un écart qui existe : celui-ci n'est
+  // pas celui de la porte.
+  // 06.11.2026 · hotfix Schicht c) — décision du coordinateur. Wortlaut 558 :
+  // rien n'existe pour le MA avant « Plan senden » — la cloche « Schicht
+  // erfasst » vers une Schicht jamais envoyée se tait (glockeFuerMaGesendet).
+  // Le monde VT2609 n'envoie jamais le plan (state:wa vide) : la semaine du
+  // 23.11 est en cours le 26.11 et non envoyée, donc aucun avis ne part. Le
+  // monde n'est pas touché ce soir (il nourrit d'autres attentes).
+  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["NOTIFICATION"],
   // 16.10.2026 — CE CONSTAT EST FERMÉ (BUGS-947, L12), et il quitte la liste
   // par le haut, comme le précédent du 14.10 : « l'entrée est RETIRÉE de la
   // liste, pas mise à vide — un écart nommé est un écart qui existe, et
@@ -117,9 +134,9 @@ const ESSAIS_26 = [
   "2026-11-26|einsatzleiter|schicht-setzen|M01-B05",
   "2026-11-26|einsatzleiter|schicht-setzen|M02-B05",
   "2026-11-26|einsatzleiter|schicht-setzen|M03-B01",
+  "2026-11-26|gf|buero-pruefen|M01",   // QCM B6 (30.10.2026) : quatre yeux, la GF valide ce que la Lohn a saisi
   "2026-11-26|gf|vorschuss-genehmigen|M01",
   "2026-11-26|lohn|buero-eintragen|M01",
-  "2026-11-26|lohn|buero-pruefen|M01",
   "2026-11-26|lohn|schicht-setzen-refus|M05-B02",
   "2026-11-26|lohn|stunden-relesen|M01",
   "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01",
@@ -167,6 +184,16 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // durchfuehrung|M01 (l'instrument voyait M2 là où la porte refusait ; le
     // monatSoeur de L15 et le bloc de L10 rendent l'essai juste). Le seul FAIL
     // restant est schicht-setzen|M03-B01, le journal muet de la pose (AUDIT).
+    // 05.11.2026 : 13 → 14 PASS, 1 → 0 FAIL. schicht-setzen|M03-B01 quitte
+    // BEFUNDE par requalification (la ligne d'acte de la pose est celle de
+    // l'écran, l'AUDIT de la porte est conditionnel), et son lecteur lit enfin
+    // la Schicht posée (20:00-23:00, la valeur 13:00-19:00 restait de l'ancien
+    // geste du 12.10).
+    // 06.11.2026 · hotfix Schicht c) : 13 → 12 PASS, 1 → 2 FAIL —
+    // durchfuehrung|M01 NOTIFICATION, nommé dans BEFUNDE (Wortlaut 558 : rien
+    // n'existe pour le MA avant « Plan senden » ; le monde n'envoie pas).
+    // 06.11.2026 · train 23 — les deux mouvements ensemble : M03-B01 requalifié
+    // (+1 PASS, 05.11) et durchfuehrung|M01 NOTIFICATION nommé (Wortlaut 558).
     expect(TAG1.summe).toEqual({ PASS: 13, FAIL: 1 });
   });
 
@@ -209,8 +236,9 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     const gespielt = new Set(alle.map((k) => k.kontrolle));
     expect([...gespielt].sort()).toEqual([...KONTROLLEN].sort());
     for (const k of alle) expect(["PASS", "FAIL", "NICHT_SPIELBAR"]).toContain(k.verdict);
-    // Neuf contrôles sur onze ont au moins un essai vert ; la version périmée
-    // ne se juge pas en MEM. 18.10.2026 : MISSING REASON n'a plus de vert
+    // Dix contrôles sur onze ont au moins un essai vert. 05.11.2026 : la version
+    // périmée se joue sur le serveur à versions (banc/teamspeicher.mjs) et rend
+    // un verdict mesuré, jamais plus « hors du banc ». 18.10.2026 : MISSING REASON n'a plus de vert
     // GARANTI sur ces gestes d'essai — le sol du J0 planifie jusqu'au 26.11,
     // la pose M01-B05 rejoue une semaine identique (rien d'écrit → non
     // statué, la règle « une écriture affirmée doit avoir été vue »), et
@@ -218,11 +246,10 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // JOUÉ et rend ses verdicts (les deux assertions du haut le tiennent) ;
     // son vert vit sur le Drehbuch réel, où les portes à motif existent.
     const gruen = new Set(alle.filter((k) => k.verdict === "PASS").map((k) => k.kontrolle));
-    expect([...gruen].sort()).toEqual(
-      KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS" && k !== "MISSING REASON").sort());
-    const stale = alle.find((k) => k.kontrolle === "STALE VERSION/CAS");
-    expect(stale.verdict).toBe("NICHT_SPIELBAR");
-    expect(stale.motif).toMatch(/storage\.js:691/);
+    expect([...gruen].sort()).toEqual(KONTROLLEN.filter((k) => k !== "MISSING REASON").sort());
+    const stale = alle.filter((k) => k.kontrolle === "STALE VERSION/CAS");
+    expect(stale.some((k) => k.verdict === "PASS")).toBe(true);
+    for (const k of stale) expect(k.motif).not.toMatch(/storage\.js:691/);
   });
 
   it("⑥ le mauvais acteur et le droit retiré sont REFUSÉS par l'app, et le monde n'a pas bougé", () => {
@@ -234,7 +261,14 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
       expect(k.mesure.geschrieben).toEqual([]);
     }
     const lr = TAG1.zeilen.flatMap((z) => (z.kontrollen || []).filter((k) => k.kontrolle === "LIVE RIGHT REMOVED"));
-    expect(lr.map((k) => k.verdict)).toEqual(["PASS", "PASS", "PASS"]);
+    // R34 · R1′ (28.10) : la pose M01-B05 rejoue une semaine IDENTIQUE (voir ⑤).
+    // La porte du plan juge désormais le droit contre la semaine relue, APRÈS
+    // la sortie « unveraendert » : un geste qui n'écrit rien ne se refuse plus
+    // (il ne se refusait que parce qu'une différence VIDE valait refus). Le
+    // contrôle est donc non statué ici, comme STALE VERSION/CAS ; les deux
+    // autres portes au droit retiré refusent toujours, et rien n'est écrit.
+    expect(lr.map((k) => k.verdict)).toEqual(["NICHT_SPIELBAR", "PASS", "PASS"]);
+    expect(lr.every((k) => k.mesure.geschrieben.length === 0)).toBe(true);
   });
 
   it("⑦ le balisage de l'écran est rendu et lu par ancre là où le banc sait le rendre", () => {
@@ -1181,7 +1215,14 @@ describe("LAUF 4 · banc · le covoiturage, un module et trois règles", () => {
     expect(r.modus).toBe("adaptateur");
     expect(r.args).toHaveLength(2);
     expect(Object.keys(r.args[0]).sort()).toEqual(["baustelle", "datum", "vorschlaege"]);
-    expect(r.args[1]).toBe("Camille Perrin");
+    // 05.11.2026 (banc 0c639d356) — L'ACTEUR EST CELUI DE LA SESSION D'ABORD :
+    // à l'écran, c'est le compte connecté qui écrit ; le nom du geste n'est
+    // plus qu'un repli quand la session n'en a pas.
+    expect(r.args[1]).toBe("Kamil Nowak");
+    const sansSession = await argumenteBauen("fgVorschlagRepository.speichern",
+      { datum: "2026-11-26", baustelle: "VT2609-B01 Frankfurt", vorschlaege: [{ uhrzeit: "13:00" }],
+        akteur: "Camille Perrin" }, { ...ctx(), akteur: null });
+    expect(sansSession.args[1]).toBe("Camille Perrin");
     // `basis` n'entre pas dans l'objet de données.
     expect(r.args[0].basis).toBeUndefined();
   });
@@ -1193,7 +1234,7 @@ describe("LAUF 4 · banc · le covoiturage, un module et trois règles", () => {
       { daten, akteur: "Marek Wolf" }, ctx());
     expect(r.args[0]).toMatchObject({ datum: "2026-11-26" });
     expect(r.args[0].eintraege).toHaveLength(1);
-    expect(r.args[1]).toBe("Marek Wolf");
+    expect(r.args[1]).toBe("Kamil Nowak");             // la session d'abord (05.11.2026)
   });
 
   it("B① l'identifiant, la personne, le motif, l'acteur — QUATRE positions", async () => {
@@ -1677,7 +1718,11 @@ describe("LAUF 4 · banc · la conduite des chantiers", () => {
         akteur: "stammdaten", basis: { art: "rest" } }, ctx());
     expect(r.args).toHaveLength(2);
     expect(Object.keys(r.args[0]).sort()).toEqual(["alt", "neu"]);
-    expect(r.args[1]).toBe("stammdaten");
+    // 05.11.2026 (banc 0c639d356) — L'ACTEUR EST CELUI DE LA SESSION D'ABORD :
+    // à l'écran, c'est le compte connecté qui écrit ; le nom du geste n'est
+    // plus qu'un repli quand la session n'en a pas.
+    // « stammdaten » est un rôle, pas une personne : la session le remplace.
+    expect(r.args[1]).toBe("Rita Falk");
   });
 
   it("D'① le cas, ses options, PUIS l'acteur — trois positions", async () => {
@@ -2056,7 +2101,7 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     expect(r.args[0].unterkunftId).toBe(hausNomme("VT2609-U01 Mannheim").id);
   });
 
-  it("LA MESURE · les 28 gestes réels des quatre portes, sur le monde réel", async () => {
+  it("LA MESURE · les 30 gestes réels des quatre portes, sur le monde réel", async () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     const PORTES = ["unterkunftRepository.belegen", "unterkunftRepository.tagSetzen",
       "unterkunftRepository.zahlungErfassen", "unterkunft.problemMelden"];
@@ -2067,8 +2112,33 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     // (maAnsichtSchreibrecht, le droit suit le FAIT viewAs). Le Drehbuch
     // porte son essai falscher-akteur (fait bascule, jouable au banc) et
     // declare son recht-entzogen INJOUABLE (la garde ne lit pas la
-    // matrice, rien a retirer) : le compte des jouables reste 28.
-    expect(miens).toHaveLength(28);
+    // matrice, rien a retirer) : le compte des jouables etait alors 28.
+    //
+    //  ----------------------------------------------------------------
+    //  RE-VISEE DU 24.10.2026 — 28 -> 30, PAR UN GAIN DE COUVERTURE.
+    //  Ce nombre est une GARDE DE FORME : il ne mesure pas un
+    //  comportement, il epingle un COMPTE, et un compte epingle se perime
+    //  des que le generateur produit plus. Le lot GS③ de d2 corrige
+    //  `kontrollen.mjs` sur deux points mesures : `ohne.RÜCKWEG.tor` est
+    //  l'INVERSE et non le geste, et l'annotation `@rueckweg` de la source
+    //  (`f.rueckweg`) est desormais LUE en plus de `ohne.RÜCKWEG` — elle ne
+    //  l'etait pas, donc les portes qui ne portent QUE l'annotation ne
+    //  recevaient AUCUN controle de retour.
+    //
+    //  DEUX de ces quatre portes etaient dans ce cas, et le Drehbuch porte
+    //  maintenant leur controle de retour (mesure, pas suppose) :
+    //    2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegen#kontrolle
+    //    2026-11-28|unterkunft|ohne-r2|unterkunftRepository.zahlungErfassen#kontrolle
+    //  Ce sont DEUX GESTES DE PLUS A JOUER, pas deux gestes de perdus : ces
+    //  deux portes n'avaient pas de retour verifie, elles en ont un. Baisser
+    //  ce nombre, ou le laisser rougir, rendrait la garde muette sur un
+    //  gain. Le reste de la clause — adaptateur, objet, injouables, monde —
+    //  n'est pas touche et juge les trente comme il jugeait les vingt-huit.
+    //
+    //  MESURE : 28 sur la base seule, 30 avec le lot GS③, les deux listes
+    //  comparees nom par nom ; l'ecart est exactement ces deux ids.
+    //  ----------------------------------------------------------------
+    expect(miens).toHaveLength(30);
     const compte = { adaptateur: 0, objet: 0, injouable: [], monde: [] };
     for (const g of miens) {
       const c = { tag: g.tag || "2026-11-28", geste: g,
@@ -2084,7 +2154,13 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     // Aucun ne tombe plus dans le repli qui passe tout en un seul argument,
     // et AUCUN ne manque plus au monde : les maisons sont toutes là.
     expect(compte.objet).toBe(0);
-    expect(compte.adaptateur).toBe(28);
+    //  RE-VISEE DU 24.10.2026, MEME CAUSE : 28 -> 30, les deux controles de
+    //  retour que le lot GS③ fait naitre. Et c'est la MEILLEURE issue qu'on
+    //  pouvait lire ici : les deux neufs passent par l'ADAPTATEUR (aucun ne
+    //  tombe dans le repli a un seul argument, `compte.objet` reste 0) et
+    //  aucun ne manque au monde (`compte.monde` reste vide). Deux gestes de
+    //  plus, et pas un seul de plus a la peine.
+    expect(compte.adaptateur).toBe(30);
     expect(compte.monde).toEqual([]);
     // Les injouables sont ceux dont l'auteur n'a nommé ni la date ni le
     // montant : ce n'est pas au banc de les inventer. Toute autre valeur ici
@@ -2426,13 +2502,15 @@ describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", (
         drole: "master", maId: null } };
   };
 
-  it("⑤ DEUX DÉCLARATIONS QUI NE S'ACCORDENT PAS ⇒ null, et le repli par objet reste", async () => {
+  it("⑤ DEUX DÉCLARATIONS QUI NE S'ACCORDENT PAS ⇒ null (sauf préfixe), et le repli par objet reste", async () => {
     const { namenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     // Les deux cas sont RÉELS, et ce sont les deux sortes de désaccord.
     // Un nombre de places différent : `senden(konvId, msg)` et
-    // `senden(konvId, msg, optionen)` cohabitent dans le même fichier. Deviner,
-    // c'est appeler une porte à trois places avec deux arguments.
-    expect(namenAusDeklaration("src/modules/chat/repository.js", "senden")).toBeNull();
+    // `senden(konvId, msg, optionen)` cohabitent dans le même fichier.
+    // 05.11.2026 : l'une est PRÉFIXE de l'autre, la plus longue sert les deux (un
+    // argument de plus est ignoré par la plus courte, aucun ne change de place) ;
+    // si le geste ne nomme pas `optionen`, le repli par objet reste (clause ⑥).
+    expect(namenAusDeklaration("src/modules/chat/repository.js", "senden")).toEqual(["konvId", "msg", "optionen"]);
     // Des NOMS différents : `mitarbeiterEntfernt(mitarbeiterId, akteur)` et
     // `(maId, akteur)`. Deviner, c'est chercher dans le geste une clef que la
     // porte retenue ne porte pas — et donc remplir la place avec autre chose.

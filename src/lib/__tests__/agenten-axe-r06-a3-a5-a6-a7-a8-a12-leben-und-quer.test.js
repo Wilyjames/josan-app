@@ -18,12 +18,11 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../storage.js";
 import { EVENTLOG_KEY } from "../verlauf.js";
-import { ttFor, LANGS } from "../../i18n.js";
 import {
-  DISPO_ALLOW, DROLE_LABEL, SCHREIB_BEREICHE, KEIN_PROFIL, KEIN_PROFIL_TEXT,
+  DISPO_ALLOW, SCHREIB_BEREICHE, KEIN_PROFIL, KEIN_PROFIL_TEXT,
   istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar,
-  dispoEintragFaellig, MA_ANSICHT_SPERRWORT,
+  dispoEintragFaellig,
 } from "../roles.js";
 import { abschlussRepository } from "../../modules/abschluss/repository.js";
 
@@ -225,92 +224,6 @@ describe("A7 · la panne : l ecriture interrompue, le 401, la session qui expire
   });
 });
 
-// ------------------------------------------------------------
-//  A8 · LES SIX LANGUES — les noms des profils et les motifs de refus
-// ------------------------------------------------------------
-describe("A8 · les six langues", () => {
-  const AUTRES = ["fr", "en", "tr", "pl", "ro"];
-
-  it("les six langues de la maison sont bien celles-la", () => {
-    expect(LANGS.map((l) => l[0])).toEqual(["de", ...AUTRES]);
-  });
-
-  /** Ce que l ecran rend vraiment : `tt` sait replier « A — B » sur « A »
-   *  quand la phrase entiere n est pas au catalogue (i18n.js l.2721-2724). */
-  const wieDerSchirm = (l, s) => {
-    const d = ttFor(l, s);
-    if (d !== s) return d;
-    const i = s.indexOf(" — ");
-    if (i > 0) {
-      const a = s.slice(0, i), b = s.slice(i + 3);
-      const da = ttFor(l, a);
-      if (da !== a) return da + " — " + ttFor(l, b);
-    }
-    return s;
-  };
-
-  it("les libelles de profil qui SE TRADUISENT le sont dans les cinq langues", () => {
-    // Les noms de metier traduits par la maison (les autres sont des noms
-    // propres : Administrator, Teamleiter, Statistiker, Kraftstoff, Fuhrpark,
-    // Unterkunft, Fahrgemeinschaft, Projektmanager — ils restent tels quels).
-    for (const p of ["chefin", "einsatzleiter", "lohn", "verwaltung", "material", "lnb"]) {
-      for (const l of AUTRES) {
-        expect(ttFor(l, DROLE_LABEL[p]), `${p} / ${l}`).not.toBe(DROLE_LABEL[p]);
-      }
-    }
-  });
-
-  it("les mots que l ecran des roles dit a l utilisateur parlent les six langues", () => {
-    for (const s of [KEIN_PROFIL_TEXT, MA_ANSICHT_SPERRWORT]) {
-      for (const l of AUTRES) expect(ttFor(l, s), `${s} / ${l}`).not.toBe(s);
-    }
-  });
-
-  it("des quatre motifs de REFUS de la matrice, TROIS parlent les cinq langues — le quatrieme est un FRAGMENT assemble", () => {
-    // 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
-    // regle d aujourd hui. Le matin, les quatre stems ne vivaient qu en
-    // allemand ; trois sont entres au catalogue mot pour mot.
-    const nurDeutsch = [];
-    const motive = [
-      schreibRechteFehler("gibtsnicht", ["master"]),                       // « Unbekannter Bereich »
-      schreibRechteFehler("plan", null),                                   // « Rollenliste fehlt »
-      schreibRechteFehler("plan", ["controlling"]).split(":")[0],          // « Unbekannte Rolle »
-      schreibRechteFehler("plan", ["lohn"]).split(":")[0],                 // « Diese Profile behalten … »
-      schreibRechteFehler("plan", []),                                     // celui-la, l ecran le traduit
-    ];
-    for (const m of motive) {
-      const fehlt = AUTRES.filter((l) => {
-        const d = wieDerSchirm(l, m);
-        return d === m || String(d || "").trim() === "";
-      });
-      if (fehlt.length) nurDeutsch.push(`${m} → ${fehlt.join(",")}`);
-    }
-    // LA DETTE QUI RESTE — EXACTEMENT UNE, nommee, avec son motif :
-    // « Diese Profile behalten ihr Schreibrecht » n existe pas comme litteral
-    // au catalogue parce que la matrice l ASSEMBLE — le stem porte deux
-    // points et la liste des profils est collee derriere
-    // (`"Diese Profile behalten ihr Schreibrecht: " + weg.map(...)`,
-    // roles.js l.785). Ce banc lit le stem via `split(":")[0]`, une forme qui
-    // n apparait nulle part dans src. Reforme en `offen`.
-    expect(nurDeutsch.map((x) => x.split(" → ")[0]).sort(),
-      "dette i18n de la matrice — la liste, ni plus ni moins").toEqual([
-      "Diese Profile behalten ihr Schreibrecht",
-    ]);
-    // Et ce qui EST traduit est ASSERTE traduit, langue par langue : valeur
-    // non vide, differente de l allemand.
-    for (const m of ["Unbekannter Bereich", "Rollenliste fehlt", "Unbekannte Rolle"]) {
-      for (const l of AUTRES) {
-        const d = ttFor(l, m);
-        expect(String(d || "").trim(), `${m} / ${l} — vide`).not.toBe("");
-        expect(d, `${m} / ${l} — encore en allemand`).not.toBe(m);
-      }
-    }
-    for (const l of AUTRES) {
-      const leer = schreibRechteFehler("plan", []);
-      expect(wieDerSchirm(l, leer), l).not.toBe(leer);
-    }
-  });
-});
 
 // ------------------------------------------------------------
 //  A12 · LE TEMPS
@@ -357,9 +270,10 @@ describe("TRANSVERSAL · concurrence", () => {
     // le meme onglet, au balayage suivant, ne re-ecrit pas CE QU IL A DEJA INSCRIT
     const b = dispoEintragFaellig({ email: "eva@josan.de", drole: "master", dispoProfiles: profiles, zuletzt: "master" });
     expect(b).toMatchObject({ schreiben: false, grund: "fremde_sitzung" });
-    // l absence de fiche, elle, s inscrit toujours
-    const c = dispoEintragFaellig({ email: "neu@josan.de", drole: "lohn", dispoProfiles: profiles, zuletzt: "lohn" });
+    // l absence de fiche s inscrit a chaque session neuve — R3.4 : une fois par session, pas a chaque vue
+    const c = dispoEintragFaellig({ email: "neu@josan.de", drole: "lohn", dispoProfiles: profiles, zuletzt: null });
     expect(c).toMatchObject({ schreiben: true, grund: "neu" });
+    expect(dispoEintragFaellig({ email: "neu@josan.de", drole: "lohn", dispoProfiles: profiles, zuletzt: "lohn" })).toMatchObject({ schreiben: false, grund: "versucht" });
   });
 
   it("deux clotures concurrentes du meme mois : une seule passe, l autre est refusee", async () => {

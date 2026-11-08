@@ -60,7 +60,10 @@ describe("routage L16 — admin-accounts, les six gardes", () => {
   it("n°23 — la suppression ne rend plus ok quand elle echoue", () => {
     const loeschen = tranche("delete", null);
     expect(loeschen).toMatch(/const \{ error: profilFehler \}/);
-    expect(loeschen).toMatch(/if \(profilFehler\) return json\(/);
+    // AUD-D01-G1-006 (04.11.2026) : les deux erreurs sont toujours RENDUES ;
+    // l'ordre est devenu Auth → profil (preuve de comportement :
+    // src/__tests__/audit-g1/g1-admin-accounts.test.js).
+    expect(loeschen).toMatch(/if \(profilFehler\)\s*return json\(/);
     expect(loeschen).toMatch(/const \{ error: authFehler \}/);
     expect(loeschen).toMatch(/if \(authFehler\)/);
     // l'ancienne sequence « deux await, puis ok:true » n'existe plus
@@ -70,11 +73,12 @@ describe("routage L16 — admin-accounts, les six gardes", () => {
   it("n°24 — setRole ne promeut plus un Mitarbeiter en Disposition", () => {
     const setRole = tranche("setRole", "setDroles");
     // le role ACTUEL est lu avant d'etre ecrit
-    expect(setRole).toMatch(/\.select\("role,mitarbeiter_id"\)/);
+    // AUD-D01-G1-009 (04.11.2026) : la même lecture porte aussi l'état d'avant (drole, droles) pour la trace.
+    expect(setRole).toMatch(/\.select\("role,mitarbeiter_id[",]/);
     expect(setRole).toMatch(/ziel\.role !== "disposition"/);
     expect(setRole).toContain("kein_dispo_konto");
     // la lecture vient AVANT l'ecriture
-    expect(setRole.indexOf('.select("role,mitarbeiter_id")'))
+    expect(setRole.indexOf('.select("role,mitarbeiter_id'))
       .toBeLessThan(setRole.indexOf('.update({ role: "disposition"'));
   });
 

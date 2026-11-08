@@ -1,0 +1,27 @@
+{
+  "konto": "p-rolle-einsatzleiter",
+  "quand": "2026-10-22T08:28:09.730Z",
+  "woche_pfad": "/plan/kw45-2026",
+  "build_servi": "index-DDW1eYaE.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 8
+  },
+  "assurer_semaine": {
+    "wp_avant": "‹\nKW 43 · 19.10-25.10.26\n▾\n›",
+    "champ_date_present": 1,
+    "bouton_present": 1,
+    "toast_apres": [
+      "Woche angelegt"
+    ],
+    "wp_apres": "‹\nKW 46 · 09.11-15.11.26\n▾\n›",
+    "sur_kw45": false
+  },
+  "erreur_en_cours_de_route": "la semaine KW45 ne s'est pas posee (voir out.assurer_semaine) — AUCUNE creation tentee, par prudence"
+}

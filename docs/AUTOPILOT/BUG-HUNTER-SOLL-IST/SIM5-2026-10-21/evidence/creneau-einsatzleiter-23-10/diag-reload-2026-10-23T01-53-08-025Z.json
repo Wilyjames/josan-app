@@ -1,0 +1,300 @@
+{
+  "build_servi_avant": "index-6_SYAMZ3.js",
+  "build_servi_apres": "index-6_SYAMZ3.js",
+  "nb_ankers_apres_attente": 73,
+  "texte_visible": "?\nSchöne Nacht 👋\n🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nCockpit\nMonat & Statistik\nPLANUNG\n176\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n152\nDatencenter\nMaterial\n5\nMaterial-QR\n19\nNotation & Stellungnahme\nKOMMUNIKATION\n20\n›\n▾\nWhatsApp\nBestätigungen\n14\nDurchführung\nMitteilungen\n1\nAnträge\n5\nAbwesenheiten\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\n›\n▾\nUnterkunft\nFahrgemeinschaft\nFUHRPARK\n›\n▾\nFahrzeugliste\nAuto ↔ Mitarbeiter\nÜbergabe-Protokolle\nFah",
+  "menu_ankers": [
+    {
+      "anker": "menue-tutorial",
+      "texte": "🎓\nTutorial"
+    },
+    {
+      "anker": "menue-gruppe-SMART",
+      "texte": "SMART\n›\n▾\nLage\nJosan-Assistent"
+    },
+    {
+      "anker": "menue-gruppe-kopf-SMART",
+      "texte": "SMART\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-SMART",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-lage",
+      "texte": "Lage"
+    },
+    {
+      "anker": "menue-eintrag-assistent",
+      "texte": "Josan-Assistent"
+    },
+    {
+      "anker": "menue-gruppe-STEUERUNG",
+      "texte": "STEUERUNG\n›\n▾\nCockpit\nMonat & Statistik"
+    },
+    {
+      "anker": "menue-gruppe-kopf-STEUERUNG",
+      "texte": "STEUERUNG\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-STEUERUNG",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-cockpit",
+      "texte": "Cockpit"
+    },
+    {
+      "anker": "menue-eintrag-monat",
+      "texte": "Monat & Statistik"
+    },
+    {
+      "anker": "menue-gruppe-PLANUNG",
+      "texte": "PLANUNG\n176\n›\n▾\nWochenplan\nWochen-Übersi"
+    },
+    {
+      "anker": "menue-gruppe-kopf-PLANUNG",
+      "texte": "PLANUNG\n176\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-PLANUNG",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-plan",
+      "texte": "Wochenplan"
+    },
+    {
+      "anker": "menue-eintrag-quartal",
+      "texte": "Wochen-Übersicht"
+    },
+    {
+      "anker": "menue-eintrag-bilanz",
+      "texte": "Wochenbilanz"
+    },
+    {
+      "anker": "menue-eintrag-postfach",
+      "texte": "Baustellen-Postfach\n152"
+    },
+    {
+      "anker": "menue-eintrag-datencenter",
+      "texte": "Datencenter"
+    },
+    {
+      "anker": "menue-eintrag-material",
+      "texte": "Material\n5"
+    },
+    {
+      "anker": "menue-eintrag-matverfolgung",
+      "texte": "Material-QR\n19"
+    },
+    {
+      "anker": "menue-eintrag-notation",
+      "texte": "Notation & Stellungnahme"
+    },
+    {
+      "anker": "menue-gruppe-KOMMUNIKATION",
+      "texte": "KOMMUNIKATION\n20\n›\n▾\nWhatsApp\nBestätigun"
+    },
+    {
+      "anker": "menue-gruppe-kopf-KOMMUNIKATION",
+      "texte": "KOMMUNIKATION\n20\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-KOMMUNIKATION",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-wa",
+      "texte": "WhatsApp"
+    },
+    {
+      "anker": "menue-eintrag-unbest",
+      "texte": "Bestätigungen\n14"
+    },
+    {
+      "anker": "menue-eintrag-durchfuehrung",
+      "texte": "Durchführung"
+    },
+    {
+      "anker": "menue-eintrag-msgs",
+      "texte": "Mitteilungen\n1"
+    },
+    {
+      "anker": "menue-eintrag-antr",
+      "texte": "Anträge\n5"
+    },
+    {
+      "anker": "menue-eintrag-abwesenheiten",
+      "texte": "Abwesenheiten"
+    },
+    {
+      "anker": "menue-gruppe-MEINE AUFGABEN",
+      "texte": "MEINE AUFGABEN\n›\n▾\nMeine Aufgaben"
+    },
+    {
+      "anker": "menue-gruppe-kopf-MEINE AUFGABEN",
+      "texte": "MEINE AUFGABEN\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-MEINE AUFGABEN",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-todos",
+      "texte": "Meine Aufgaben"
+    },
+    {
+      "anker": "menue-gruppe-UNTERKUNFT & FAHRTEN",
+      "texte": "UNTERKUNFT & FAHRTEN\n›\n▾\nUnterkunft\nFahr"
+    },
+    {
+      "anker": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+      "texte": "UNTERKUNFT & FAHRTEN\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-unterkunft",
+      "texte": "Unterkunft"
+    },
+    {
+      "anker": "menue-eintrag-fahrgemeinschaft",
+      "texte": "Fahrgemeinschaft"
+    },
+    {
+      "anker": "menue-gruppe-FUHRPARK",
+      "texte": "FUHRPARK\n›\n▾\nFahrzeugliste\nAuto ↔ Mitarb"
+    },
+    {
+      "anker": "menue-gruppe-kopf-FUHRPARK",
+      "texte": "FUHRPARK\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-FUHRPARK",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-fzliste",
+      "texte": "Fahrzeugliste"
+    },
+    {
+      "anker": "menue-eintrag-fzzuord",
+      "texte": "Auto ↔ Mitarbeiter"
+    },
+    {
+      "anker": "menue-eintrag-fzprotokoll",
+      "texte": "Übergabe-Protokolle"
+    },
+    {
+      "anker": "menue-eintrag-fzpostfach",
+      "texte": "Fahrzeugpostfach"
+    },
+    {
+      "anker": "menue-eintrag-fzfuehrerschein",
+      "texte": "Führerscheine"
+    },
+    {
+      "anker": "menue-eintrag-fzadac",
+      "texte": "ADAC"
+    },
+    {
+      "anker": "menue-eintrag-fzwartung",
+      "texte": "TÜV & Wartung"
+    },
+    {
+      "anker": "menue-eintrag-fzereignis",
+      "texte": "Ereignisse"
+    },
+    {
+      "anker": "menue-eintrag-fzfahrten",
+      "texte": "Fahrten je Fahrzeug"
+    },
+    {
+      "anker": "menue-gruppe-VERWALTUNG",
+      "texte": "VERWALTUNG\n11\n›\n▾\nLohn\nStammdaten\n11"
+    },
+    {
+      "anker": "menue-gruppe-kopf-VERWALTUNG",
+      "texte": "VERWALTUNG\n11\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-VERWALTUNG",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-lohnauto",
+      "texte": "Lohn"
+    },
+    {
+      "anker": "menue-eintrag-stamm",
+      "texte": "Stammdaten\n11"
+    },
+    {
+      "anker": "menue-gruppe-QUALITÄT",
+      "texte": "QUALITÄT\n›\n▾\nAbweichungen & Maßnahmen"
+    },
+    {
+      "anker": "menue-gruppe-kopf-QUALITÄT",
+      "texte": "QUALITÄT\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-QUALITÄT",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-abweichungen",
+      "texte": "Abweichungen & Maßnahmen"
+    },
+    {
+      "anker": "menue-gruppe-PROTOKOLL",
+      "texte": "PROTOKOLL\n›\n▾\nDokumentation"
+    },
+    {
+      "anker": "menue-gruppe-kopf-PROTOKOLL",
+      "texte": "PROTOKOLL\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-PROTOKOLL",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-dokumentation",
+      "texte": "Dokumentation"
+    },
+    {
+      "anker": "menue-gruppe-TEAM",
+      "texte": "TEAM\n›\n▾\nMein Konto\nShowroom"
+    },
+    {
+      "anker": "menue-gruppe-kopf-TEAM",
+      "texte": "TEAM\n›"
+    },
+    {
+      "anker": "menue-gruppe-pin-TEAM",
+      "texte": "▾"
+    },
+    {
+      "anker": "menue-eintrag-konto",
+      "texte": "Mein Konto"
+    },
+    {
+      "anker": "menue-eintrag-showroom",
+      "texte": "Showroom"
+    },
+    {
+      "anker": "menue-ordnung",
+      "texte": "☑\nNach Nutzung ordnen\nnicht gemessen"
+    },
+    {
+      "anker": "menue-ordnung-schalter",
+      "texte": "☑\nNach Nutzung ordnen"
+    },
+    {
+      "anker": "menue-oeffnen",
+      "texte": "☰"
+    }
+  ]
+}

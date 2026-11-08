@@ -1,0 +1,7 @@
+{
+ "_": "La révision du code que sert la copie figée du LAUF 4 (prod). Lue par scripts/v10/lauf4/ecran/code-servi.mjs pour la couverture minimale : un geste dont l'ancre d'action n'est pas dans ce code n'entre pas dans la liste. À changer à chaque train déployé.",
+ "rev": "4fcff129af59fd8fc487886624474b85d9bb6c1c",
+ "train": 17,
+ "eintritt": "index-_QzisGY6.js",
+ "beweis": "journal du 26.11 : /root/wt-gs sert la copie figée de la prod index-_QzisGY6.js (train 17), bâtie de 4fcff129a"
+}

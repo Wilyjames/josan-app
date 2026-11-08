@@ -15,7 +15,7 @@ import { isoDay } from "../../lib/dates.js";
 // S62 (05.09) — le libellé allemand d'un profil de bureau, et le prénom dont
 // l'écran fabrique sa clé de signature. Deux constantes pures : `roles.js` ne
 // tire que `format.js`, il n'entre donc aucune base ni aucun React ici.
-import { DROLE_LABEL, vornameVon } from "../../lib/roles.js";
+import { DROLE_LABEL, vornameVon, darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Zielgruppen (destinataires d'une annonce)
@@ -147,6 +147,14 @@ export function gueltigBisTag(bis) {
 }
 
 /** Encore valide ? (pas de date de fin, ou date de fin ≥ aujourd'hui.) */
+/** R3.3 (Koordinator-Entscheid) — liegt ein « Gültig bis » schon in der
+ *  Vergangenheit ? Beim ANLEGEN fragt das Brett dann nach : der Aushang wäre
+ *  sofort für alle Leser unsichtbar (`istGueltig`). Beim Bearbeiten nicht —
+ *  dort ist « gestern » der Weg, einen Aushang außer Kraft zu setzen (S62). */
+export function gueltigBisVorbei(gueltigBis, now = new Date()) {
+  return !!gueltigBisTag(gueltigBis) && !istGueltig({ gueltigBis }, now);
+}
+
 export function istGueltig(anschlag, now = new Date()) {
   const bis = anschlag && anschlag.gueltigBis;
   if (!bis) return true;
@@ -260,11 +268,14 @@ export function aushaengeZuBestaetigen(anschlaege, lesungen, leser = {},
     });
 }
 
-/** A-t-il lu la VERSION ACTUELLE de cette annonce ? */
+/** A-t-il lu la VERSION ACTUELLE de cette annonce ?
+ *  R3.3 : `leserId` peut être une LISTE de clés de la même personne (sa clé
+ *  d'aujourd'hui et celles qu'elle portait avant, voir `dispoLeser`). */
 export function hatGueltigGelesen(anschlag, lesungen, leserId) {
-  if (!leserId || !anschlag) return false;
-  const wann = ((lesungen || {})[anschlag.id] || {})[leserId] || null;
-  return lesungGueltig(anschlag, wann);
+  const ids = (Array.isArray(leserId) ? leserId : [leserId]).filter(Boolean);
+  if (!ids.length || !anschlag) return false;
+  const fuer = (lesungen || {})[anschlag.id] || {};
+  return ids.some((k) => lesungGueltig(anschlag, fuer[k] || null));
 }
 
 /** Bilan de lecture d'une annonce : { gelesen, gesamt }.
@@ -295,7 +306,7 @@ export function lesungenBilanz(lesungen, anschlagId, gesamt = 0, anschlag = null
  *  S72 : une annonce dont le fond a changé APRÈS ma signature redevient non
  *  lue — sinon le badge dirait « 0 neu » sur un texte que je n'ai pas lu. */
 export function ungeleseneAnzahl(anschlaege, lesungen, leserId) {
-  if (!leserId) return 0;
+  if (!leserId || (Array.isArray(leserId) && !leserId.filter(Boolean).length)) return 0;
   return (anschlaege || []).reduce((n, a) => n + (hatGueltigGelesen(a, lesungen, leserId) ? 0 : 1), 0);
 }
 
@@ -425,19 +436,50 @@ function dispoProfile(quellen) {
 /** Toutes les clés sous lesquelles la signature de CETTE personne de bureau
  *  peut se trouver dans `state:anschlag_lesungen`. Elles désignent la même
  *  personne : en accepter plusieurs ne mélange donc aucun rôle. */
-function dispoLesungSchluessel(p) {
+function dispoLesungSchluessel(p, alle = [p]) {
   const out = [];
   const vor = vornameVon(p.name);
-  // Celle que l'écran écrit AUJOURD'HUI : App.jsx pose l'acteur de session
-  // avec `dispoVorname` (le prénom du profil), et le Brett en fait `d:` + slug.
-  if (vor) out.push("d:" + slug(vor));
-  // Le nom entier, quand l'acteur en porte un (rejeu, import, restauration).
-  if (p.name && slug(p.name) !== slug(vor)) out.push("d:" + slug(p.name));
+  // R3.3 · Signatur je Person — la clé d'AUJOURD'HUI est l'e-mail (plus bas,
+  // `emLow`). Celle d'avant, `d:` + prénom, ne désigne cette personne que si
+  // personne d'autre au bureau ne porte ce prénom : sinon deux « Anna »
+  // signaient l'une pour l'autre. Ambiguë, elle ne compte plus pour personne
+  // (« bitte erneut bestätigen »).
+  if (vor && eindeutigUnter(alle, (x) => slug(vornameVon(x.name)), slug(vor))) out.push("d:" + slug(vor));
+  // Le nom entier, quand l'acteur en porte un (rejeu, import, restauration) — même règle.
+  if (p.name && slug(p.name) !== slug(vor) && eindeutigUnter(alle, (x) => slug(x.name), slug(p.name)))
+    out.push("d:" + slug(p.name));
   // Et l'e-mail, sous ses deux graphies : `slug` quand le profil n'a aucun nom
   // (App.jsx retombe alors sur l'e-mail), `emLow` pour la clé `dpAvatarId` que
   // le reste de la maison emploie (photo, Showroom, chat).
   if (p.email) { out.push("d:" + slug(p.email)); out.push("d:" + emLow(p.email)); }
   return out;
+}
+
+/** Exactement UN profil porte cette valeur ? */
+function eindeutigUnter(profile, wert, v) {
+  return !!v && profile.filter((x) => x && wert(x) === v).length === 1;
+}
+
+/** R3.3 · Inhaber-Entscheid — SIGNATUR JE PERSON. Le bureau signait sous
+ *  `d:` + le PRÉNOM de l'acteur de session : deux personnes du même prénom
+ *  partageaient donc une signature. La clé est désormais l'e-mail du compte
+ *  (`d:` + emLow, la clé `dpAvatarId` de la maison).
+ *
+ *  Règle de transition (Koordinator) : une ancienne signature `d:Vorname`
+ *  reste valable SEULEMENT si ce prénom est unique au bureau ; sinon la
+ *  personne relit et confirme à nouveau. Rend `{ id, frueher }` : `id` est la
+ *  clé sous laquelle on signe, `frueher` les anciennes clés qu'on accepte
+ *  encore pour « déjà lu ». Sans e-mail, rien ne change : la clé d'avant. */
+export function dispoLeser({ email = "", name = "", drole = "" } = {}, quellen = {}) {
+  const em = clean(email);
+  const n = clean(name);
+  if (!em) return { id: n ? "d:" + slug(n) : (drole ? "drole:" + drole : null), frueher: [] };
+  const id = "d:" + emLow(em);
+  const alle = dispoProfile(quellen);
+  const ich = alle.find((p) => emLow(p.email) === emLow(em)) || { name: n, email: em, drole };
+  const frueher = dispoLesungSchluessel({ ...ich, name: ich.name || n }, alle.length ? alle : [ich])
+    .filter((k) => k !== id);
+  return { id, frueher: [...new Set(frueher)] };
 }
 
 /** Le PORTEUR d'une adresse d'Anschlag : la même adresse pour la cloche, les
@@ -464,7 +506,8 @@ export function leserAdresse(adresse, quellen = {}) {
     if (!drole) return null;
     const traeger = dispoProfile(quellen).filter((p) => p.drole === drole);
     const schluessel = new Set(["drole:" + drole]);
-    for (const p of traeger) for (const k of dispoLesungSchluessel(p)) schluessel.add(k);
+    const alle = dispoProfile(quellen);
+    for (const p of traeger) for (const k of dispoLesungSchluessel(p, alle)) schluessel.add(k);
     return { an: a, art: "dispo", id: drole, drole,
       // Le libellé ALLEMAND du profil, traduit chez le lecteur par `tt()` —
       // jamais figé dans la langue de celui qui écrit (même règle que le titre
@@ -481,7 +524,25 @@ export function leserAdresse(adresse, quellen = {}) {
  *  @returns [{ an, art, id, drole, name, personen, schluessel }] — les ouvriers
  *  d'abord, puis le bureau, et par nom à l'intérieur de chaque population :
  *  une liste relue deux fois se lit deux fois dans le même ordre. */
+/** R3.3 — wie viele angesprochene BÜRO-Profile haben gültig gelesen ? Das
+ *  Brett zeigte « b.dispo / gesamtDispo » : Zähler = jede Signatur-Clé `d:*`
+ *  (Personen), Nenner = angesprochene ROLLEN — « 2/1 Disposition », und der
+ *  Satz widersprach der Liste « ohne Lesebestätigung ». Hier zählt dieselbe
+ *  Regel wie `offeneLeser` : ein Profil, eine Adresse, gültig gelesen. */
+export function dispoGelesenAnzahl(anschlag, lesungen, quellen = {}) {
+  const gelesen = (lesungen || {})[(anschlag && anschlag.id) || ""] || {};
+  return anschlagEmpfaenger(anschlag, quellen)
+    .map((a) => leserAdresse(a, quellen))
+    .filter((p) => p && p.art === "dispo")
+    .filter((p) => p.schluessel.some((k) => lesungGueltig(anschlag, gelesen[k])))
+    .length;
+}
+
 export function offeneLeser(anschlag, lesungen, quellen = {}) {
+  // R3.3 — ein abgelaufener Aushang verlangt keine Lesebestätigung mehr : die
+  // Leser sehen ihn nicht (`anschlaegeFuer`), « Erinnern » schickte sie also
+  // zu einer Bestätigung, die niemand geben konnte.
+  if (anschlag && !istGueltig(anschlag, (quellen && quellen.jetzt) || new Date())) return [];
   const gelesen = (lesungen || {})[(anschlag && anschlag.id) || ""] || {};
   return anschlagEmpfaenger(anschlag, quellen)
     .map((a) => leserAdresse(a, quellen))
@@ -550,4 +611,16 @@ export function offeneLesebestaetigungen(anschlaege, lesungen, personen = [],
     if (anzahl) out.push({ id, name: (p && p.name) || id, anzahl });
   }
   return out.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+}
+
+// 27.10.2026 (Release 3.1) — QUI LANCE LA BASCULE DU VIEUX BRETT AU DÉMARRAGE.
+// Le Mitarbeiter n'a pas de règle pour state:anschlaege (trg_15), et un profil
+// sans `anschlaege` est refusé par la base (20261027110000) : leur démarrage
+// recevait un 403. La question se pose CHEZ L'APPELANT (App.jsx, bootVorab),
+// pas dans la porte : la porte reste ce qu'elle était, et la session suivante
+// d'un ayant droit migre. Acteur inconnu = on ne décide pas (la base juge).
+export function brettMigrationErlaubt(akteur) {
+  const drole = clean(akteur && akteur.drole);
+  if (drole === "mitarbeiter") return false;
+  return !(istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()));
 }

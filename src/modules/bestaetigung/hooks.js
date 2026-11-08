@@ -18,10 +18,11 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus } from "./befehle.js";
 import { unbestaetigteZeilen } from "./rueck.js";
+import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
-  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage,
+  neueSeitBestaetigung, nichtBestaetigbareTage, optimistischeAntwort,
 } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -51,7 +52,7 @@ export function useMinutenTakt() {
   return minute;
 }
 
-export function useBestaetigung(week, name, { onLegacy } = {}) {
+export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
   const tag = (week && week.tag) || null;
   const minute = useMinutenTakt();
   const q = useQuery({
@@ -65,6 +66,11 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
   // du DERNIER rendu, même si le useMemo ci-dessous n'est pas recréé.
   const onLegacyRef = useRef(onLegacy);
   useEffect(() => { onLegacyRef.current = onLegacy; });
+  // 04.11.2026 · AUD-D06-G2-007 — une Schicht couverte par une absence ACCORDÉE
+  // (Urlaub, Krank) n'est plus « fällig » : « 1 Schicht wartet auf deine
+  // Bestätigung » ne se dit pas à un homme en congé. `ausser(e)` vient de
+  // l'écran (le jour d'absence qu'il montre déjà).
+  //  `ausser` (AUD-D06-G2-007) : appliqué par wochenplanListe, juge du bouton ET du clic (hotfix 06.11 b).
 
   const statusMap = useMemo(
     () => wochenStatus(week, daten.conf, daten.conf2),
@@ -80,8 +86,19 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       // La règle « après la fin de la Schicht, le MA ne se confirme plus
       // lui-même » n'est plus ici : elle est dans la commande, où elle vaut
       // aussi pour tout autre appelant.
-      const { auswirkungen } = await schichtBestaetigen({
-        week, einsatz: e, name: e.name, status, grund: grund || null });
+      // R34 · B4 — le clic se voit avant la réponse du magasin ; un refus de
+      // la porte remet l'écran exactement comme il était.
+      const qk = ["bestaetigung", tag || "?"];
+      const vorher = queryClient.getQueryData(qk);
+      if (vorher) queryClient.setQueryData(qk, optimistischeAntwort(vorher, week, e, status, grund || null));
+      let auswirkungen;
+      try {
+        ({ auswirkungen } = await schichtBestaetigen({
+          week, einsatz: e, name: e.name, status, grund: grund || null }));
+      } catch (err) {
+        if (vorher) queryClient.setQueryData(qk, vorher);
+        throw err;
+      }
       // La projection v1 vient des IMPACTS de la commande — plus de seconde
       // lecture du magasin pour recalculer ce qu'elle vient de calculer.
       const gruen = projektionAus(auswirkungen);
@@ -89,19 +106,28 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       refresh();
     };
 
+    // 06.11.2026 · ORDRE DE WILFRID — « Wochenplan bestätigen » : un bouton,
+    // et après un update il ne confirme QUE l'update (wochenplanBestaetigen.js).
     const wocheBestaetigen = async () => {
       if (!name || !tag) return 0;
-      // Le même juge que le compteur du bouton (`faellige` ci-dessous) : sans
-      // ça la barre annonce (2) et l'acte n'en confirme aucune.
-      const faellige = faelligeVon(week, name, statusMap)
-        // 477 : l'identifiant effectif voyage, pour solder les cloches.
-        .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
-      if (!faellige.length) return 0;
-      const { auswirkungen } = await wocheBefehl({ week, name, faellige });
+      // Le même juge que le compteur du bouton : sans ça la barre annonce (2)
+      // et l'acte n'en confirme aucune.
+      const liste = wochenplanListe(week, name, statusMap, { ausser, conf2: daten.conf2 });
+      if (!liste.faellige.length && !liste.aktualisiert.length) return 0;
+      let auswirkungen = null;
+      const n = await wochenplanBestaetigen({ liste,
+        woche: async (faellige) => {
+          // 477 : l'identifiant effectif voyage, pour solder les cloches.
+          ({ auswirkungen } = await wocheBefehl({ week, name, faellige: faellige
+            .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })) }));
+        },
+        einzeln: async (e) => {
+          ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
+        } });
       const gruen = projektionAus(auswirkungen);
       if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
       refresh();
-      return faellige.length;
+      return n;
     };
 
     return {
@@ -117,7 +143,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
       // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
       // i18n, et la langue peut changer sans invalider ce useMemo.
-      faellige: name ? faelligeVon(week, name, statusMap) : [],
+      faellige: name ? wochenplanListe(week, name, statusMap, { ausser, conf2: daten.conf2 }).faellige : [],   // hotfix 06.11 b) : le juge du clic
       nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],

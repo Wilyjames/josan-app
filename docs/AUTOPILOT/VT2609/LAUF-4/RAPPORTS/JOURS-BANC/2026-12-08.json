@@ -4,81 +4,39 @@
   "gemessenAm": "2026-12-08T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-07.json",
   "banc": {
-    "gesamt": 222,
-    "spielbar": 207,
+    "gesamt": 221,
+    "spielbar": 206,
     "ausgeschlossen": 15,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 188,
-    "ausgeschlossen": 6,
-    "fehlerhaft": 28,
+    "spielbar": 201,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 20,
     "ursachen": {
       "aucune recette": 11,
       "gabarit sans valeurs": 1,
-      "essai interdit sans ancre": 16
+      "essai interdit sans ancre": 8
     }
   },
-  "gespielt": 207,
+  "gespielt": 206,
   "summe": {
-    "FAIL": 77,
-    "PASS": 100,
-    "NICHT_SPIELBAR": 10,
-    "MONDE": 20
+    "PASS": 142,
+    "FAIL": 38,
+    "NICHT_SPIELBAR": 7,
+    "MONDE": 19
   },
   "dauer": {
-    "aufbau_ms": 352,
-    "gesten_ms": 90245,
-    "gesamt_ms": 90597
+    "aufbau_ms": 540,
+    "gesten_ms": 251866,
+    "gesamt_ms": 252406
   },
   "klassen": {
-    "FAIL": 77,
-    "NICHT_SPIELBAR": 10,
-    "MONDE": 20
+    "FAIL": 38,
+    "NICHT_SPIELBAR": 7,
+    "MONDE": 19
   },
   "ecarts": [
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M02#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M06#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M08#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M11#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M12#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M13#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M02#v3",
       "tor": "bestaetigungRepository.antwort",
@@ -120,34 +78,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M01#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M07#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M09#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M10#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-08|mitarbeiter|chat-gruppe-schreiben|M12#v3",
@@ -206,13 +136,6 @@
       "zitat": "Chat : « undefined » ne nomme ni le fil de groupe ni un privé"
     },
     {
-      "id": "2026-12-08|einsatzleiter|schicht-planen|M14#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M10#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
@@ -238,35 +161,35 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Camille Perrin au registre des absences (15 en tout)"
+      "zitat": "aucune demande « urlaub » de Camille Perrin au registre des absences (36 en tout)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M04-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Oliver Grant au registre des absences (15 en tout)"
+      "zitat": "aucune demande « urlaub » de Oliver Grant au registre des absences (36 en tout)"
     },
     {
       "id": "2026-12-08|kraftstoff|beleg-pruefen|nr12#v3",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (3 au Leitstand)"
     },
     {
       "id": "2026-12-08|teamleiter|aufgabe-unzureichend|aufgabe#v3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M05-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (15 en tout)"
+      "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (36 en tout)"
     },
     {
       "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
@@ -287,7 +210,7 @@
       "tor": "statistikRepository.zuordnungSetzen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune position de coûts « Innenreinigung » au registre (0 en tout)"
+      "zitat": "aucune position de coûts « Innenreinigung » au registre (13 en tout)"
     },
     {
       "id": "2026-12-08|verwaltung|psa-liefern|bestellung#v3",
@@ -315,7 +238,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|verwaltung|psa-liefern-erneut|bestellung#v3",
@@ -329,7 +252,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|teamleiter|bericht-entwurf|entwurf#v3",
@@ -357,14 +280,14 @@
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (1 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-restbetrag|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (1 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-korrigieren|U02#v3",
@@ -378,35 +301,35 @@
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (1 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|zahlung|U03#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft_zahlungen.zahlungen[1].betragIst : 700 → 1400)"
+      "zitat": "aucune Zahlung de VT2609-U03 Saarbrücken pour 2026-12 au registre (1 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|monat-zu|U01#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (2 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (1 en tout)"
     },
     {
       "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
       "tor": "rechnungRepository.zeitraumZuordnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : postfach (0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 · 2 600,00 € ») ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « RE-VT2609-9003-N1 » (états vus : summe))"
+      "zitat": "relecture en échec : postfach (0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 · 2 600,00 € ») ; finanzen (2 ligne(s) au pilotage du Statistiker, aucune ne porte « RE-VT2609-9003-N1 » (états vus : summe, kostenmodell))"
     },
     {
       "id": "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 » (états vus : offen)"
+      "zitat": "19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 » (états vus : offen)"
     },
     {
       "id": "2026-12-08|gf|glocke-lesen|RE-9003-N1#stoerung",
@@ -423,13 +346,6 @@
       "zitat": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 »"
     },
     {
-      "id": "2026-12-08|mitarbeiter|material-rueckgabe|M09-funkgeraet#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
-    },
-    {
       "id": "2026-12-08|mitarbeiter|material-rueckgabe|M14-warnmittel#v3",
       "tor": "materialRepository.rueckgabeEinreichen",
       "verdict": "FAIL",
@@ -441,42 +357,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (montants vus : -1440,40 €, 0,00 €, 1440,40 €, 1,00 €, -1422,00 €, 1422,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -1440,40 €, 0,00 €, 1440,40 €, 1,00 €, -1422,00 €, 1422,00 €)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (montants vus : 6.058,34 €, 11.130,47 €, 4.737,00 €, 0,00 €, 27,93 €, 5.072,13 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : 6.058,34 €, 11.130,47 €, 4.737,00 €, 0,00 €, 27,93 €, 5.072,13 €)"
     },
     {
       "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
       "tor": "rechnungRepository.zeitraumZuordnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003 · 28 000,00 € » (états vus : offen))"
+      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003 · 28 000,00 € » (états vus : offen))"
     },
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (montants vus : -6020,20 €, 0,00 €, 6020,20 €)"
+      "zitat": "2 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (montants vus : 90.324,01 €, 126.394,25 €, 29.790,24 €, 36.070,24 €)"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M09-funkgeraet#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Funkgerät » de Mehmet Yıldız au registre (0 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M14-warnmittel#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (0 en tout)"
-    },
-    {
-      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
-      "tor": "lehrenRepository.lehreSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht. · ohne_grund »"
+      "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (6 en tout)"
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
@@ -493,18 +402,11 @@
       "zitat": "refus attendu pour « Diese Lehre ist schon geschlossen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
     },
     {
-      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchreiben#kontrolle",
-      "tor": "lehrenRepository.lehreSchreiben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -514,221 +416,32 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
-      "tor": "lehrenRepository.lehreSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
-      "tor": "lehrenRepository.lehreSchreiben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
-      "tor": "lehrenRepository.lehreWiederoeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|gf#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
-      "tor": "koordinationRepository.berichtAnlageEntfernen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Bericht nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
-      "tor": "koordinationRepository.berichtArchivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
+      "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
       "tor": "koordinationRepository.berichtGelesen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
-      "tor": "koordinationRepository.berichtLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
-      "tor": "koordinationRepository.berichtSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
-      "tor": "koordinationRepository.berichtStatusSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
-      "tor": "koordinationRepository.berichtWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
-      "tor": "koordinationRepository.entscheidungAblehnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
-      "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Vertagung nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
-      "tor": "koordinationRepository.entscheidungSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
-      "tor": "koordinationRepository.entscheidungVertagen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
-      "tor": "koordinationRepository.entscheidungZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+      "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
       "tor": "koordinationRepository.todoLoeschen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)>"
     },
     {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
-      "tor": "koordinationRepository.todoNachricht",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
-      "tor": "koordinationRepository.todoOrganisation",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
-      "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
-      "tor": "koordinationRepository.todoOrganisationZurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
-      "tor": "koordinationRepository.todoPruefungAufheben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
-      "tor": "koordinationRepository.todoSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
-      "tor": "koordinationRepository.todoStatus",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (1 au registre)"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
-      "tor": "koordinationRepository.zielRueckmelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Ziel nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
-      "tor": "koordinationRepository.zielStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Ziel nicht gefunden »"
-    },
-    {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+      "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Schreibrechte für Aufgaben & Berichte »"
     },
     {
-      "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+      "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
       "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Für diese Aufgabe steht keine Erinnerung offen »"
-    },
-    {
-      "id": "2026-12-08|master|rechte-rueckgabe|koordination|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Schreibrechte für Aufgaben & Berichte »"
     },
     {
       "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -736,13 +449,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
-    },
-    {
-      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreWiederoeffnen#kontrolle",
-      "tor": "lehrenRepository.lehreWiederoeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht. · ohne_grund »"
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -766,13 +472,6 @@
       "zitat": "refus attendu pour « Kollision: {key} », obtenu « Für diese Aufgabe steht keine Erinnerung offen »"
     },
     {
-      "id": "2026-12-08|teamleiter|ohne-r3|todoRepository.aufgabeErinnerungenSenden#kontrolle",
-      "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
-    },
-    {
       "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "tor": "lehrenRepository.lehreWiederoeffnen",
       "verdict": "FAIL",
@@ -784,7 +483,7 @@
       "tor": "lehrenRepository.lehreSchliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
+      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
     }
   ],
   "injouables": {
@@ -819,12 +518,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 65,
+    "A": 38,
     "B": 0,
     "C": 0,
-    "K": 12,
+    "K": 0,
     "I": 0,
-    "M": 20,
-    "OFFEN": 125
+    "M": 19,
+    "OFFEN": 164
   }
 }

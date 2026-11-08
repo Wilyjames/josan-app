@@ -1,0 +1,40 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-massnahmeHinzufuegen",
+  "schirm": "abweichungen",
+  "braucht": [
+    "id",
+    "art",
+    "text",
+    "verantwortlich",
+    "frist"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.massnahme\"]",
+      "nav": true
+    },
+    {
+      "waehle": "nk.panel.art",
+      "wert": "$eingabe.art"
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.massnahme-text\"] textarea",
+      "wert": "$eingabe.text"
+    },
+    {
+      "waehle": "nk.panel.verantwortlich",
+      "wert": "$eingabe.verantwortlich"
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.frist\"] input[type=date]",
+      "wert": "$eingabe.frist"
+    },
+    {
+      "klick": "nk.panel.senden"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx (lu à 1b043f71b) : dossier nk.dossier/data-nk (:321-322) ; bouton nk.geste.massnahme (:477-482, rendu tant que !geschlossen) → panel « massnahme » (:657-691) : JosanWahl dans nk.panel.art (:666-670, value=a de NK_MASSNAHME_ART → data-wert = eingabe.art « korrektur »/« vorbeugung »), textarea dans nk.panel.massnahme-text (:671-673), JosanWahl dans nk.panel.verantwortlich (:674-680, option value={m.name} → data-wert = eingabe.verantwortlich, un NOM ; si l'annuaire n'est pas lu c'est un input et le pas waehle échoue nommément), DatumFeld dans nk.panel.frist (:681-688 ; l'input type=date de src/components/DatumFeld.jsx:115-116) ; nk.panel.senden (:570-572, kannSenden = texte && verantwortlich && frist) → onPorte(\"massnahmeHinzufuegen\", {id, art, text, verantwortlich, frist}) (:663-665), clientRequestId ajouté par porte (:189-195). aufgabeId n'est pas saisissable à l'écran (null dans les gestes)."
+}

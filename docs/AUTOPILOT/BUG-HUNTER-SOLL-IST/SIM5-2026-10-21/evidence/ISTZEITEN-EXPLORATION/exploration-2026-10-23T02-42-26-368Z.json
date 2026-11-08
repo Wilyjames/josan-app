@@ -1,0 +1,78 @@
+{
+  "quand_debut": "2026-10-23T02:42:09.558Z",
+  "semaines": [
+    {
+      "kw": "37",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 37 · 07.09-13.09.26",
+        "wert": "0"
+      },
+      "wp_texte": "‹\nKW 37 · 07.09-13.09.26\n▾\n›",
+      "n_lignes_total": 0,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "38",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 38 · 14.09-20.09.26",
+        "wert": "1"
+      },
+      "wp_texte": "‹\nKW 38 · 14.09-20.09.26\n▾\n›",
+      "n_lignes_total": 0,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "39",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 39 · 21.09-27.09.26",
+        "wert": "2"
+      },
+      "wp_texte": "‹\nKW 39 · 21.09-27.09.26\n▾\n›",
+      "n_lignes_total": 60,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "45",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 45 · 02.11-08.11.26",
+        "wert": "7"
+      },
+      "wp_texte": "‹\nKW 45 · 02.11-08.11.26\n▾\n›",
+      "n_lignes_total": 0,
+      "lignes_sujets_du_jeu": []
+    },
+    {
+      "kw": "46",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "KW 46 · 09.11-15.11.26",
+        "wert": "8"
+      },
+      "wp_texte": "‹\nKW 46 · 09.11-15.11.26\n▾\n›",
+      "n_lignes_total": 2,
+      "lignes_sujets_du_jeu": []
+    }
+  ],
+  "build_servi": "index-6_SYAMZ3.js",
+  "navigation_durchfuehrung": {
+    "ok": true,
+    "grund": "écran /durchfuehrung"
+  },
+  "onglet_zeiterfassung_present": 1,
+  "ecran_present": 1,
+  "quand_fin": "2026-10-23T02:42:26.020Z"
+}

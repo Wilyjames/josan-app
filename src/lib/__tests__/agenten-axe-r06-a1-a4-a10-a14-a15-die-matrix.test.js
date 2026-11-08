@@ -28,8 +28,7 @@ import {
   STATS_BASE, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, BILANZ_SECS, ROLE_TOPICS, TOPICS,
   KEIN_PROFIL, KEIN_PROFIL_TEXT,
   istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
-  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon,
-} from "../roles.js";
+  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon } from "../roles.js";
 
 const PROFILE = Object.keys(DISPO_ALLOW);
 const BEREICHE = Object.keys(SCHREIB_BEREICHE);
@@ -42,6 +41,9 @@ const KEINE_PROFILE = [KEIN_PROFIL, "controlling", " unterkunft", "toString", "c
 // ------------------------------------------------------------
 //  A1 · LES DROITS DU LIEU — LA MATRICE ENTIERE, LES QUATRE VERBES
 // ------------------------------------------------------------
+// 27.10.2026 R3.3 Inhaber-Entscheid — écarts « droit sans écran » NOMMÉS (voir l it.fails « R3.3 · offen »).
+const OFFEN_TUER = new Set(["lohnkosten_ablage|lohn"]);
+
 describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () => {
   it("aucune table du lieu n oublie un profil — un profil oublie tombe dans un repli que personne n a voulu", () => {
     for (const p of PROFILE) {
@@ -74,7 +76,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       expect(ansichtenVon(p)).toContain("konto");
     }
     const sehenDiagnose = PROFILE.filter((p) => ansichtenVon(p).includes("diagnose"));
-    expect(sehenDiagnose).toEqual(["master"]);
+    expect(sehenDiagnose).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
     expect(istAdmin("chefin")).toBe(true);           // 161 : voller Zugriff wie Master…
     expect(ansichtenVon("chefin")).not.toContain("diagnose"); // …sauf la limite nommee
   });
@@ -107,6 +109,14 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     expect(droleListe({ drole: "master" })).toEqual(["master"]);
   });
 
+  // 27.10.2026 R3.3 Inhaber-Entscheid (schreiben.lohnkosten_ablage) — ÉCART OUVERT, MESURÉ : la rôle lohn
+  // a le droit de déposer l agregat, mais aucun de ses écrans ne le dépose (le dépôt vit dans la
+  // Statistik). Il faut une geste de dépôt côté Lohn (module lohn) — signalé au rapport R3.3.
+  it.fails("R3.3 · offen : lohn sieht einen Schirm, der das Lohnkosten-Aggregat ablegt", () => {
+    const vues = ansichtenVon("lohn");
+    expect(["rentab", "statzuord", "statkosten", "defizit"].some((v) => vues.includes(v))).toBe(true);
+  });
+
   it("ce que la porte accepte, l ecran le montre : nul ne peut ECRIRE un domaine sans en VOIR l ecran (n155, a l envers)", () => {
     // Chaque domaine, avec les ecrans depuis lesquels son ecriture a lieu.
     const TUER = {
@@ -115,7 +125,12 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       nachtrag: ["projekte"], nachtrag_entscheiden: ["projekte"],
       abschluss: ["monat"], buero: ["lohnmonat", "lohnauto"], kraftstoff: ["fuel"],
       unterkunft: ["unterkunft"], fahrgemeinschaft: ["fahrgemeinschaft"],
-      kosten: ["statzuord", "kosten"], entscheidung: ["koord", "ueberwachung", "gfcockpit", "datencenter"],
+      kosten: ["statzuord", "kosten"], erloes_zuordnung: ["defizit", "ln"],   // 30.10.2026 QCM A1 (K1-ERLOES) : G1 vit dans Statistik › Wirtschaft et LN › Rechnungen
+      // 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt de l agregat state:lohnkosten se fait à l ouverture
+      // de la Statistik (useRentabilitaet) — ses quatre écrans. La rôle `lohn` porte le droit SANS
+      // voir aucun d eux : écart OUVERT, nommé ci-dessous (OFFEN_TUER + it.fails), pas effacé.
+      lohnkosten_ablage: ["rentab", "statzuord", "statkosten", "defizit"],
+      entscheidung: ["koord", "ueberwachung", "gfcockpit", "datencenter"],
       // 03.09.2026, R21 (defaut ④) — LE QUINZIEME DOMAINE. `SCHREIB_BEREICHE`
       // n'avait aucun domaine fichiers/Postfach : `darfSchreiben("dateien", …)`
       // rendait `false` pour tous, master compris, et le seul garde du retrait
@@ -124,7 +139,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // avec EXACTEMENT les profils qui ecrivaient deja de fait (les listes
       // DARF_LN/DARF_RECH/DARF_TANK/DARF_FOTO de BaustellenPostfach.jsx et les
       // categories de datencenter/logic.js). Ses deux ecrans d'ecriture :
-      dateien: ["postfach", "datencenter"],
+      dateien: ["postfach", "datencenter"], stammdaten_import: ["stamm"],   // r35 (28.10.2026, Inhaber) : l import Excel/SharePoint vit dans les Stammdaten
       // 04.09.2026, ronde 7 — LES SEIZIEME ET DIX-SEPTIEME DOMAINES. Deux
       // droits vivaient encore en listes ecrites en dur a cote de leur porte,
       // exactement la dette que le §14.2 refuse :
@@ -236,6 +251,9 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // Wochenplan : deux ecrans que les quatorze voient, la clause ci-dessous
       // le verifie d elle-meme.
       akte: ["postfach", "plan"],
+      // 27.10.2026 (W4, A14, coordination) : cocher un point de la Checkliste — le même écran Phase C
+      // que l'Akte (Schicht du plan, Baustellen-Postfach) ; porteurs de projekte + qm.
+      checkliste_abzeichnen: ["postfach", "plan"],
       // 30.09.2026, Wortlaut 251 — envoyer un document dans l app, les
       // quatorze profils. Le geste vit dans la Dokument-Ansicht de la phase C,
       // qui s ouvre depuis le Baustellen-Postfach et depuis le Schicht-Detail
@@ -298,10 +316,17 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // le sien (vue « auditmappe »), que les trois profils du standard ont
       // dans leur liste ; la clause ci-dessous le verifie d elle-meme.
       audit_mappe: ["auditmappe"],
+      // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei
+      // Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen. Les dossiers vivent dans la Lage
+      // (vue « lage »), que les quatorze profils du standard ont tous ; la clause le vérifie d elle-même.
+      dossier: ["lage"],
+      // 30.10.2026 QCM B7 b (Inhaber) : le compte de congés (Anspruch, Übertrag) se tient dans « Urlaub » (urlaubverw), que les quatre profils du standard ont.
+      urlaubkonto: ["urlaubverw"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
       for (const p of SCHREIB_BEREICHE[b].standard) {
+        if (OFFEN_TUER.has(`${b}|${p}`)) continue;   // 27.10.2026 R3.3 — écart nommé, prouvé par l it.fails qui suit
         const vues = ansichtenVon(p);
         expect(TUER[b].some((v) => vues.includes(v)), `${p} ecrit « ${b} » sans voir ${TUER[b].join("/")}`).toBe(true);
       }
@@ -349,13 +374,16 @@ describe("A4 · les declencheurs de l ecran des roles", () => {
   });
 
   it("les trois profils qui CHANGENT les droits gardent le leur — mais seulement la ou le standard les porte deja (Q9)", () => {
-    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN).toEqual(["master"]);
     for (const b of BEREICHE) {
       const u = unentziehbar(b);
       expect(u.every((r) => SCHREIB_BEREICHE[b].standard.includes(r)), b).toBe(true);
       expect(u).toContain("master");
-      // proteger n est pas elargir : le teamleiter n est indecochable que la ou il ecrit deja
-      expect(u.includes("teamleiter")).toBe(SCHREIB_BEREICHE[b].standard.includes("teamleiter"));
+      // proteger n est pas elargir : chefin n est indecochable que la ou il ecrit deja
+      // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+      expect(u.includes("chefin")).toBe(SCHREIB_BEREICHE[b].standard.includes("chefin"));
+      expect(u.includes("teamleiter"), "le Teamleiter se decoche desormais").toBe(false);
     }
   });
 
@@ -440,7 +468,8 @@ describe("A14 · le poids : la matrice s ouvre vite", () => {
     expect(a).not.toBe(SCHREIB_BEREICHE.plan.standard);
     a.push("controlling"); a.sort();
     for (let i = 0; i < 1000; i++) schreibRollen("plan", null).pop();
-    expect(schreibRollen("plan", null)).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1.
+    expect(schreibRollen("plan", null)).toEqual(["master", "chefin", "einsatzleiter"]);
     expect(darfSchreiben("plan", "controlling")).toBe(false);
   });
 });
@@ -577,7 +606,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // « il doi avoir tout les outils necessaires pour preparer un audit de la
     // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
     // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
-    expect(BEREICHE.length).toBe(51);  // 51 depuis « nachfassen » (22.10, §0 bis l.280)
+    // 27.10.2026 (W4, A14) : cinquante-deux, + `checkliste_abzeichnen` (Note 29, « QM behält seine Kontrollen »).
+    expect(BEREICHE.length).toBe(57);  // 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 56 le 30.10.2026 (QCM B7 b, Inhaber : + urlaubkonto) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)  +  56 le 30.10.2026 (QCM A1, K1-ERLOES : + erloes_zuordnung) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
+    expect(BEREICHE).toContain("checkliste_abzeichnen");
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
     expect(BEREICHE).toContain("dokument_archivieren");
@@ -671,9 +702,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(51);  // +« nachfassen »
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(57);  // 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; + urlaubkonto (30.10.2026, QCM B7 b) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)  +  + erloes_zuordnung (30.10.2026, QCM A1) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 51).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 57).map((a) => a.profil)).toEqual(["master", "chefin"]);  // 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 30.10.2026 QCM B7 b : 56 (+ urlaubkonto) ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55  +  QCM A1 : 56 ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

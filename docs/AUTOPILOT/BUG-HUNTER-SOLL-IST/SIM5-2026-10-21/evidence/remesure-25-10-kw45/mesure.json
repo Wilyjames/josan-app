@@ -1,0 +1,109 @@
+{
+  "quand": "2026-10-25T09:59:57.370Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "semis": "AUCUN — arrete au temps ②",
+  "build_servi": "index-BpVJWF4F.js",
+  "A_table_qualifications": {
+    "geste": "lecture seule — aucun clic d'ecriture",
+    "par_salarie": [
+      {
+        "id": "M01",
+        "nom": "Alice Muster",
+        "selection": "ok",
+        "kasten_present": true,
+        "nb_documents": 2,
+        "documents": [
+          "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 21.09.26 ⏳ bis: 02.11.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig📨 Dokument anfordern",
+          "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 21.09.26 ⏳ bis: 02.11.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig📨 Dokument anfordern 📝 EX"
+        ],
+        "texte_kasten": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Alice Muster ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hinz"
+      },
+      {
+        "id": "M02",
+        "nom": "Benoit Muster",
+        "selection": "ok",
+        "kasten_present": true,
+        "nb_documents": 0,
+        "documents": [],
+        "texte_kasten": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Benoit Muster ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hin"
+      },
+      {
+        "id": "M03",
+        "nom": "Cem Muster",
+        "selection": "ok",
+        "kasten_present": true,
+        "nb_documents": 0,
+        "documents": [],
+        "texte_kasten": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Cem Muster ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hinzuf"
+      },
+      {
+        "id": "M04",
+        "nom": "Daria Muster",
+        "selection": "ok",
+        "kasten_present": true,
+        "nb_documents": 0,
+        "documents": [],
+        "texte_kasten": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Daria Muster ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hinz"
+      },
+      {
+        "id": "M05",
+        "nom": "Elena Beispiel",
+        "selection": "ok",
+        "kasten_present": true,
+        "nb_documents": 0,
+        "documents": [],
+        "texte_kasten": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Elena Beispiel ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hi"
+      }
+    ],
+    "total_documents": 2
+  },
+  "build_servi_einsatz": "index-BpVJWF4F.js",
+  "B_m03_kw45": {
+    "sujet": "M03 Cem Muster (site B, 150 SA)",
+    "geste": "tentative reelle, arretee a la lecture du refus",
+    "nb_cartes": 38,
+    "cartes_texte": [
+      "[0] 08:00-16:30 7 ⟳ SI offen SA offen 🧰 FA Normal · 4 LN RE LO 0/0",
+      "[1] 08:00-16:30 8 ⟳ SA offen SI offen LN RE LO 0/0",
+      "[2] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[3] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[4] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[5] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[6] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[7] ohne Uhrzeit 7 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[8] 08:00-16:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[9] ohne Uhrzeit 7 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[10] 08:00-16:30 5 ⟳ Noch niemand eingeplant 🧰 FA · 2 LN RE LO 0/0",
+      "[11] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[12] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[13] ohne Uhrzeit 8 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[14] ohne Uhrzeit 7 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[15] 07:00-15:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[16] 07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[17] 07:00-15:30 8 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[18] 07:00-15:30 5 ⟳ Noch niemand eingeplant 🧰 GMSR · 5 LN RE LO 0/0",
+      "[19] 07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[20] 07:00-15:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[21] 07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[22] 07:00-15:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[23] 07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[24] 09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[25] 09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[26] ohne Uhrzeit 9 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[27] 09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[28] 09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[29] 09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[30] 06:30-15:00 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[31] 06:30-15:00 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[32] 10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[33] 10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[34] 10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[35] 10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[36] 10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
+      "[37] 10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+    ],
+    "carte_cible": null,
+    "resultat": "SANS MESURE — aucune carte du chantier B retrouvee a KW45"
+  },
+  "preuves": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-25-10-kw45"
+}

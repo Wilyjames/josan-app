@@ -1,0 +1,1075 @@
+{
+  "quand": "2026-10-25T03:31:04.170Z",
+  "build_servi": "index-CYSAOpSH.js",
+  "nav": {
+    "ok": true,
+    "grund": "déjà sur /dokumente"
+  },
+  "attente_pose": {
+    "ok": true,
+    "n": 23,
+    "versuche": 7
+  },
+  "S010": {
+    "type_existant_trouve": true,
+    "type_existant_texte": "📄 Prüfungsschein 150 SA Sakra\tPRÜFUNGSNACHWEIS\tJ-30J-7\t⚠ Pflicht\t✎🗑",
+    "bouton_plus_typ_visible": true,
+    "checkbox_fonction_trouvee": true,
+    "type_cree_visible": false
+  },
+  "S011": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "fn": "150 SA",
+      "type_vise": "Prüfungsschein 150 SA Sakra",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "genau",
+        "text": "Alice Muster",
+        "wert": "rv7s7x8"
+      },
+      "radar_trouve": true,
+      "motifs_lus": [
+        "🔒 Psychologische Untersuchung (fehlt)",
+        "Bahnarzt-Untersuchung (fehlt)",
+        "Aufenthaltstitel und Arbeitserlaubnis (fehlt)",
+        "Prüfungsschein (fehlt)",
+        "Prüfungsschein 100 SI Sicherungsposten (fehlt)",
+        "Prüfungsschein 150 SA Sakra (fehlt)",
+        "Prüfungsschein 200 ARB Arbeiter (fehlt)",
+        "Prüfungsschein 250 BAE Bahnerder (fehlt)",
+        "Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt)",
+        "Prüfungsschein 300 SAS Schaltantragsteller (fehlt)",
+        "Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 375 HIB Hilfsbediener (fehlt)",
+        "Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt)",
+        "Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+      ],
+      "index_vise": 5,
+      "motif_choisi": "Prüfungsschein 150 SA Sakra (fehlt)",
+      "nb_boutons": 15,
+      "dialogue_ouvert": true,
+      "toast": null
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "fn": "100 SI",
+      "type_vise": "Prüfungsschein 100 SI Sicherungsposten",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "genau",
+        "text": "Benoit Muster",
+        "wert": "zffs69a"
+      },
+      "radar_trouve": true,
+      "motifs_lus": [
+        "🔒 Psychologische Untersuchung (fehlt)",
+        "Bahnarzt-Untersuchung (fehlt)",
+        "Aufenthaltstitel und Arbeitserlaubnis (fehlt)",
+        "Prüfungsschein (fehlt)",
+        "Prüfungsschein 100 SI Sicherungsposten (fehlt)",
+        "Prüfungsschein 150 SA Sakra (fehlt)",
+        "Prüfungsschein 200 ARB Arbeiter (fehlt)",
+        "Prüfungsschein 250 BAE Bahnerder (fehlt)",
+        "Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt)",
+        "Prüfungsschein 300 SAS Schaltantragsteller (fehlt)",
+        "Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 375 HIB Hilfsbediener (fehlt)",
+        "Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt)",
+        "Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+      ],
+      "index_vise": 4,
+      "motif_choisi": "Prüfungsschein 100 SI Sicherungsposten (fehlt)",
+      "nb_boutons": 15,
+      "dialogue_ouvert": true,
+      "toast": null
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "fn": "150 SA",
+      "type_vise": "Prüfungsschein 150 SA Sakra",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "genau",
+        "text": "Cem Muster",
+        "wert": "8k3zlj4"
+      },
+      "radar_trouve": true,
+      "motifs_lus": [
+        "🔒 Psychologische Untersuchung (fehlt)",
+        "Bahnarzt-Untersuchung (fehlt)",
+        "Aufenthaltstitel und Arbeitserlaubnis (fehlt)",
+        "Prüfungsschein (fehlt)",
+        "Prüfungsschein 100 SI Sicherungsposten (fehlt)",
+        "Prüfungsschein 150 SA Sakra (fehlt)",
+        "Prüfungsschein 200 HELFER Helfer (fehlt)",
+        "Prüfungsschein 250 BAE Bahnerder (fehlt)",
+        "Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt)",
+        "Prüfungsschein 300 SAS Schaltantragsteller (fehlt)",
+        "Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 375 HIB Hilfsbediener (fehlt)",
+        "Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt)",
+        "Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+      ],
+      "index_vise": 5,
+      "motif_choisi": "Prüfungsschein 150 SA Sakra (fehlt)",
+      "nb_boutons": 15,
+      "dialogue_ouvert": true,
+      "toast": null
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "fn": "100 SI",
+      "type_vise": "Prüfungsschein 100 SI Sicherungsposten",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "genau",
+        "text": "Daria Muster",
+        "wert": "1qht95a"
+      },
+      "radar_trouve": true,
+      "motifs_lus": [
+        "🔒 Psychologische Untersuchung (fehlt)",
+        "Bahnarzt-Untersuchung (fehlt)",
+        "Aufenthaltstitel und Arbeitserlaubnis (fehlt)",
+        "Prüfungsschein (fehlt)",
+        "Prüfungsschein 100 SI Sicherungsposten (fehlt)",
+        "Prüfungsschein 150 SA Sakra (fehlt)",
+        "Prüfungsschein 200 HELFER Helfer (fehlt)",
+        "Prüfungsschein 250 BAE Bahnerder (fehlt)",
+        "Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt)",
+        "Prüfungsschein 300 SAS Schaltantragsteller (fehlt)",
+        "Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 375 HIB Hilfsbediener (fehlt)",
+        "Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt)",
+        "Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+      ],
+      "index_vise": 4,
+      "motif_choisi": "Prüfungsschein 100 SI Sicherungsposten (fehlt)",
+      "nb_boutons": 15,
+      "dialogue_ouvert": true,
+      "toast": "✓ Dokumenttyp gespeichert"
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "fn": "150 SA",
+      "type_vise": "Prüfungsschein 150 SA Sakra",
+      "selection": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "genau",
+        "text": "Elena Beispiel",
+        "wert": "9bbz8ab"
+      },
+      "radar_trouve": true,
+      "motifs_lus": [
+        "🔒 Psychologische Untersuchung (fehlt)",
+        "Bahnarzt-Untersuchung (fehlt)",
+        "Aufenthaltstitel und Arbeitserlaubnis (fehlt)",
+        "Prüfungsschein (fehlt)",
+        "Prüfungsschein 100 SI Sicherungsposten (fehlt)",
+        "Prüfungsschein 150 SA Sakra (fehlt)",
+        "Prüfungsschein 200 HELFER Helfer (fehlt)",
+        "Prüfungsschein 250 BAE Bahnerder (fehlt)",
+        "Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt)",
+        "Prüfungsschein 300 SAS Schaltantragsteller (fehlt)",
+        "Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt)",
+        "Prüfungsschein 375 HIB Hilfsbediener (fehlt)",
+        "Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt)",
+        "Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+      ],
+      "index_vise": 5,
+      "motif_choisi": "Prüfungsschein 150 SA Sakra (fehlt)",
+      "nb_boutons": 15,
+      "dialogue_ouvert": true,
+      "toast": "✓ Anforderung gesendet — im Verlauf dokumentiert."
+    }
+  },
+  "refus_lu": null,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-25T03:31:08.092Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.111Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.125Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.138Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.233Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.250Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.252Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.263Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.282Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.296Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.320Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.343Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:08.347Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:10.645Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:10.710Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:10.742Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:10.814Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:11.143Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:11.154Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:11.222Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:11.225Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:11.226Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:13.012Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:13.721Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:15.825Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:16.041Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:16.215Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:16.424Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:16.706Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:19.271Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:19.305Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:19.486Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:19.657Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:19.830Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:20.122Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:21.805Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:21.999Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:22.256Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:22.434Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:48.178Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:48.863Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:49.506Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:50.156Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:50.852Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:51.591Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:52.254Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:52.931Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:53.610Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:54.261Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:54.920Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:55.556Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:56.215Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:56.867Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:57.512Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:58.150Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:58.790Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:31:59.472Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:00.146Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:00.891Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:01.539Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:02.201Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:02.868Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:03.535Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:04.194Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:04.854Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:05.495Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:06.144Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:06.843Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:07.517Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:08.172Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:08.826Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:09.488Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:10.155Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:10.838Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:11.492Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:12.598Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:14.536Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:14.703Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:14.875Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:15.036Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:48.226Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:48.898Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:49.554Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:50.217Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:50.905Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:51.563Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:52.247Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:52.896Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:53.569Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:54.240Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:54.890Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:55.550Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:56.224Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:56.915Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:57.573Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:58.367Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:59.059Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:32:59.725Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:00.406Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:01.061Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:01.699Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:02.352Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:03.011Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:03.682Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:04.342Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:05.015Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:05.669Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:06.332Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:06.990Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:07.438Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:07.624Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:07.770Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:08.098Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:08.267Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:08.486Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:08.850Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:08.931Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:09.199Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:09.551Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:09.609Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:09.909Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:10.305Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:10.305Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:10.763Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:11.072Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:11.095Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:11.439Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:11.716Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:11.769Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:12.569Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:12.895Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:12.896Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:13.429Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:14.645Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:14.768Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:15.509Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:15.735Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:15.894Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:16.135Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:16.509Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:16.889Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:17.692Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:18.646Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:18.738Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T03:33:18.896Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

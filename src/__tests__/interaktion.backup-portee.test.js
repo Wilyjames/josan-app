@@ -174,7 +174,29 @@ describe("aucun magasin de module n'échappe à la sauvegarde", () => {
       .toMatch(/const \{ zeilen, abgeschnitten \} = await archivScheiben\(\);\s*if \(abgeschnitten\) \{\s*throw new Error\("sauvegarde refusée/);
     expect(lire("lib/backup.js"), "et celles de la fenêtre vive aussi")
       .toMatch(/const live = await liveScheiben\(\);\s*if \(live\.abgeschnitten\) \{\s*throw new Error\("sauvegarde refusée/);
-    const absents = [...vues].filter(([k]) => !BACKUP_KEYS.includes(k) && !FAMILIEN.includes(k))
+    // 31.10.2026 · r363.7 (K1-BAU-3637-R) — L'AUDIT DES REMISES À ZÉRO RESTE HORS DE LA PHOTO, EXPRÈS.
+    // `state:admin_reset_audit` n'est écrit QUE par backup.js (ADMIN_RESET_AUDIT_KEY), et il doit
+    // survivre (Q48, backup.js « l'AUDIT DES REMISES À ZÉRO survit ») : dans BACKUP_KEYS, une
+    // restauration le réécrirait avec la photo (backupWiederherstellen) et la démo globale le
+    // viderait (`for (const k of BACKUP_KEYS) await leer(k)`). UMZUG D9 (9e712e5a3) le NOMME dans
+    // trois registres qui ne l'écrivent pas : la liste du KERN (lib/umzug/d9.js, « bleibt BLOB »),
+    // la relecture de sa copie serveur (data/kvLeseQuellen.js, coupée par défaut) et la carte
+    // générée (lib/echtzeitKarte.js). On l'excuse seulement à ces conditions, et seulement ces
+    // trois fichiers-là : un quatrième qui le cite (un écrivain) rougit ici.
+    // 02.11.2026 — ZEILE-A (8aa8e5ac6, K1-BAU-ZEILE-A) a sorti la clé de la liste « bleibt BLOB »
+    // de lib/umzug/d9.js pour la poser dans lib/umzug/zeileA.js : un registre de DONNÉES PURES
+    // (aucun import, la gruppe "ws" + son Wächter-Bereich « ruf »), qui ne l'écrit pas — l'écriture
+    // reste celle de backup.js (zeileASchreiben de d9.js reçoit la clé, il ne la nomme pas). La carte
+    // régénérée (5db2c1ae5) ne la cite plus non plus. Les registres sont donc désormais ces deux-là.
+    const HORS_PHOTO = { "state:admin_reset_audit": ["data/kvLeseQuellen.js", "lib/umzug/zeileA.js"] };
+    expect(lire("lib/backup.js"), "la clé d'audit vit dans backup.js")
+      .toContain('export const ADMIN_RESET_AUDIT_KEY = "state:admin_reset_audit";');
+    for (const [k, nur] of Object.entries(HORS_PHOTO)) {
+      expect(BACKUP_KEYS, `${k} : hors de la photo, sinon la restauration écrase l'audit`).not.toContain(k);
+      const nennen = sources.filter((f) => f !== "lib/backup.js" && clefsDe(lire(f)).includes(k)).sort();
+      expect(nennen, `${k} : seuls ces registres le nomment, aucun écrivain`).toEqual(nur);
+    }
+    const absents = [...vues].filter(([k]) => !BACKUP_KEYS.includes(k) && !FAMILIEN.includes(k) && !(k in HORS_PHOTO))
       .map(([k, f]) => `${k} (${f})`);
     expect(absents,
       "un magasin non sauvegardé se perd sans bruit : la restauration "

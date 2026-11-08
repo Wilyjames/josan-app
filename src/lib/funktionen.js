@@ -22,9 +22,9 @@
 //  (unpackWeek / weekEinsaetze). Une chaîne qui ne désigne AUCUNE fonction
 //  codée est effacée — rien sans code ne remonte au Lohn.
 // ============================================================
-import { clean } from "./format.js";
+import { clean } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js";
 
-const gross = (s) => clean(s).toUpperCase().replace(/\s+/g, " ");
+const GROSS_PUFFER = new Map(); const grossRoh = (s) => clean(s).toUpperCase().replace(/\s+/g, " "); const gross = (s) => { if (typeof s !== "string" || s.length > 256) return grossRoh(s); let r = GROSS_PUFFER.get(s); if (r === undefined) { r = grossRoh(s); if (GROSS_PUFFER.size >= 20000) GROSS_PUFFER.clear(); GROSS_PUFFER.set(s, r); } return r; };   // R3.3 P5b : profil Staging — funktionen.js:27 188 ms au boot ; même résultat, mis en mémoire (fonction pure de la chaîne)
 
 // ============================================================
 //  14.09.2026 — LE CATALOGUE S'ÉTEND DEPUIS LA MAISON, SANS DÉPLOIEMENT.
@@ -157,7 +157,7 @@ function eigeneFunktionBasis(f) {
 
 /** Pose les fonctions de la maison. Appelé par `normSd`, et par personne
  *  d'autre : deux entrées auraient donné deux catalogues. */
-export function setEigeneFunktionen(liste) {
+export function setEigeneFunktionen(liste) { einsatzWeltGeaendert("funktionen", JSON.stringify(liste == null ? null : liste));
   const parCode = new Map();
   for (const f of Array.isArray(liste) ? liste : []) {
     const ok = eigeneFunktionBasis(f).wert;
@@ -254,6 +254,29 @@ export const funktionsName = (code) => {
  *  catalogue (`setEigeneFunktionen` la réécrit sur place) ; son identité, elle,
  *  ne bouge jamais — quinze écrans la tiennent depuis leur premier rendu. */
 export const FUNKTIONEN = FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`);
+
+// ============================================================
+//  30.10.2026 — MELDUNG DES INHABERS NR. 10 : « Standardmäßig haben alle
+//  Mitarbeiter die Funktion Helfer. »
+//
+//  Une fiche NEUVE naît avec cette fonction (écran des Stammdaten, Dispo), et
+//  elle reste modifiable comme avant. Un homme dont la liste est VIDE se LIT
+//  comme Helfer (`funktionenVon`) — en lecture seulement : aucune fiche
+//  existante n'est réécrite, c'est au Inhaber d'en décider.
+//  Le CODE porte le standard, pas le sigle : un renommage (ARB → HELFER,
+//  Wortlaut 552) ne le déplace pas.
+// ============================================================
+export const STANDARD_FUNKTION_CODE = "200";
+export const standardFunktion = () => funktionsLabel(STANDARD_FUNKTION_CODE);
+/** Ce que les PORTES et les CALCULS lisent pour un homme : ses fonctions, ou
+ *  Helfer quand la liste est vide. `funktionenVon` (verwaltung/logic.js) garde
+ *  la donnée telle quelle — la Funktionsliste continue de compter « nicht
+ *  eingeordnet » (Wortlaut 259), et rien de dérivé ne s'écrit sur un Helfer
+ *  présumé. */
+export const mitStandardFunktion = (liste) => {
+  const l = Array.isArray(liste) ? liste.filter((x) => clean(x)) : [];
+  return l.length ? l : [standardFunktion()];
+};
 
 // ------------------------------------------------------------
 //  Les anciennes écritures — pour ne rien perdre du passé
@@ -624,7 +647,7 @@ export function kombinationPruefen(k, sd) {
 /** Pose les combinaisons de la maison. Appelé par `normSd`, et par personne
  *  d'autre — comme `setEigeneFunktionen`, et APRÈS lui : une fonction maison
  *  déjà enregistrée bat une combinaison préréglée qui voudrait son code. */
-export function setKombinationen(liste) {
+export function setKombinationen(liste) { einsatzWeltGeaendert("kombinationen", JSON.stringify(liste == null ? null : liste));
   // Le STANDARD passe lui aussi par la liste stricte : si la maison a déjà une
   // fonction 302, la combinaison préréglée doit en sortir — sinon un même code
   // désignerait à la fois une fonction qui paie et une paire qui ne paie pas.

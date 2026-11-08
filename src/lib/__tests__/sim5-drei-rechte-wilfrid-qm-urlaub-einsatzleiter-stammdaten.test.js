@@ -149,8 +149,10 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     // rougir ce banc au premier reordonnancement legitime, sans defaut
     // (c'est la lecon des assertions epinglees du lot R08/A15).
     const regleDecision = expressionDe("const darfEntscheiden=");
+    // W4 · 27.10.2026 : la règle juge le drole par droit NOMMÉ (`sonder.antrag_*`,
+    // role_permissions) ; sa liste de repli reste écrite dans l'appel.
     expect(regleDecision, "la regle de decision existe et juge bien un drole")
-      .toContain("includes(drole)");
+      .toMatch(/includes\(drole\)|rechtOderStandard\("sonder\.antrag_[a-z]+",drole,/);
     expect(regleDecision, "AUCUN type d'Antrag n'est decidable par le QM — « lire » n'est pas « decider »")
       .not.toContain("qm");
   });
@@ -167,9 +169,9 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     const ecrit = (profil) =>
       Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, profil, null)).sort();
 
-    expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja").toEqual([
-      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "dateien",
-      "dokument-senden", "dokumentation", "durchfuehrung", "einsatz_freigabe",
+    expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja (+ dossier le 28.10.2026 : 25)").toEqual([
+      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "checkliste_abzeichnen", "dateien", // + R34 (27.10.2026, Note 29, Inhaber) : Einsatzleitung zeichnet ab
+      "dokument-senden", "dokumentation", "dossier", "durchfuehrung", "einsatz_freigabe", // 28.10.2026 · Koordinator 28.10, 13:3x : neue Domäne `dossier`, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen (l Einsatzleitung tenait déjà ses dossiers) "durchfuehrung", "einsatz_freigabe",
       "fahrgemeinschaft", "kette", "koordination", "lesequittung", "material",
       "meldungen", "nachrichten", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
       "notation", "plan", "sakra", "unterkunft", "zeitbefund",
@@ -177,9 +179,13 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     // 22.10.2026 : QUINZE depuis « nachfassen ». Les quatorze d'avant sont
     // tous la — le droit de POINTER (§0 bis l.280, 21 h 05) s'ajoute, il ne
     // remplace rien. C'est la seule ecriture que l'ordre donne au QM.
-    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen »").toEqual([
-      "akte", "audit_mappe", "berichte_lesen", "dokument-senden", "dokumentation",
-      "koordination", "lesequittung", "ln_anforderung", "meldungen", "nachfassen",
+    // 27.10.2026 (Inhaber via coordination) : « QM schreibt NUR QM-Bereiche » — `dokument-senden` et
+    // `ln_anforderung` partent ; dokumentation et koordination restent (Audit-Probe, Nachfassen, rapport).
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Migration 20261029144000) : QM verliert `akte` (Akte anlegen/konsolidieren) ;
+    //  Abzeichnen bleibt (checkliste_abzeichnen), Freigabe, Abweichungen & Massnahmen, Nachfassen bleiben.
+    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen », moins les deux du 27.10, moins akte (R3.3)").toEqual([
+      "audit_mappe", "berichte_lesen", "checkliste_abzeichnen", "dokumentation",   // + A14 (27.10.2026, Note 29)
+      "koordination", "lesequittung", "meldungen", "nachfassen",
       "nachrichten", "nichtkonformitaet", "nichtkonformitaet_massnahme",
       "nichtkonformitaet_melden", "qm_freigabe",
     ]);
@@ -193,7 +199,7 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       .toEqual(["chefin", "einsatzleiter", "fahrgemeinschaft", "lohn", "master", "qm",
                 "teamleiter", "unterkunft", "verwaltung"]);
     expect(porteurs("stamm"), "« stamm » : les quatre d'avant, plus l'Einsatzleiter")
-      .toEqual(["chefin", "einsatzleiter", "master", "teamleiter", "verwaltung"]);
+      .toEqual(["chefin", "einsatzleiter", "master", "qm", "teamleiter", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
 
   it("⑩ LE FAIT A SIGNALER : l'Einsatzleiter ECRIVAIT deja Unterkunft — ce n'est pas ce lot", () => {

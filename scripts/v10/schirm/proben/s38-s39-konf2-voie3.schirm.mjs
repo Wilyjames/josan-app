@@ -648,7 +648,7 @@ export const probe = {
 
       // ---- Ligne 3 : Dokumente & Scheine — Archivierte Dokumente, purge
       // REELLE (motif obligatoire), fichier+nom disparaissent partout.
-      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD.ok, `S39L3 : Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
       let archiveOuverte = null, cliquePurge = null, reponsePurge = null;
       if (navD.ok) {

@@ -97,17 +97,13 @@ describe("11.09 — la colonne d'action du Material grandit au lieu de replier u
     const bloc = (app.match(/<td className="c">\{kannMaterial&&<button className="edp-del"[\s\S]{0,400}?<\/td>/) || [""])[0];
     expect(bloc, "la croix, puis le jeton 'nicht im Bestand', puis le jeton 'fehlt' dans le meme <td className=\"c\">").toContain('button className="edp-del"');
     expect(bloc).toContain('<span className="wchip red">{tt("nicht im Bestand")}</span>');
-    expect(bloc).toMatch(/<span className="wchip red">\{tt\("fehlt"\)\}/);
+    // r35 M2 (27.10.2026, décision de la coordination) : le jeton « fehlt n » est
+    // devenu l'avertissement du Lager (« Lager: 0 — nicht verfügbar », ambre,
+    // sans bloquer) — dans la MÊME colonne d'action, ce que ce cas garde.
+    expect(bloc).toContain("<LagerWarnung lager={st.imLager} menge={mg}/>");
   });
 
-  it("les libelles ecran n'ont pas bouge — aucune abreviation introduite (Wortlaut : jamais un mot qui perdrait son sens)", () => {
-    expect(app).toContain('tt("nicht im Bestand")');
-    expect(app).toContain('tt("fehlt")');
-    // Le libelle porte ses six traductions — aucune ligne perdue dans i18n.auto.js.
-    const i18n = lire("src/i18n.auto.js");
-    expect((i18n.match(/"nicht im Bestand":/g) || []).length).toBeGreaterThanOrEqual(5);
-  });
-
+  
   it("AUDIT — aucune colonne '.c' du depot (croisement statut+action) ne garde une largeur FIGEE (hors min-/max-width)", () => {
     // Rejoue l'audit qui a servi a trouver le seul coupable (k2-team) : liste
     // toute regle dont le selecteur se termine par la classe '.c', et refuse

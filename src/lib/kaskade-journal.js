@@ -167,9 +167,9 @@ const beschneiden = (liste) => {
     .sort((a, b) => {
       const ta = Date.parse((a[0] && a[0].beendetAm) || "") , tb = Date.parse((b[0] && b[0].beendetAm) || "");
       const va = Number.isFinite(ta), vb = Number.isFinite(tb);
-      if (va && vb) return ta - tb || a[1] - b[1];
+      if (va && vb) return ta - tb || nachAnlage(a, b);   // K1-UMZUG-U3 Delta 2 : Gleichstand nach begonnenAm statt Position, nur EIN (Dateiende)
       if (va !== vb) return va ? 1 : -1;   // sans date : plus vieux que tout ce qui est date
-      return a[1] - b[1];
+      return nachAnlage(a, b);
     })
     .map(([e]) => e);
   return [...offen, ...zu.slice(-KASKADE_JOURNAL_ARCHIV)];
@@ -181,7 +181,7 @@ const beschneiden = (liste) => {
  *  marques d'achèvement — les branches déjà faites le restent tant qu'aucune
  *  ne se déclare tombée. */
 export async function absichtSchreiben({ id = null, art = null, wer = null, drole = null,
-  grund = null, ziele = [], zweige = [], details = null } = {}) {
+  grund = null, ziele = [], zweige = [], details = null, planAbdruck = null } = {}) {
   const kid = clean(id) || kaskadeId(art, ziele);
   const zw = [...new Set((Array.isArray(zweige) ? zweige : []).map(clean).filter(Boolean))];
   const zl = [...new Set((Array.isArray(ziele) ? ziele : [ziele]).map(clean).filter(Boolean))];
@@ -194,6 +194,9 @@ export async function absichtSchreiben({ id = null, art = null, wer = null, drol
         ziele: [...new Set([...(vorhanden.ziele || []), ...zl])],
         wer: wer ?? vorhanden.wer, drole: drole ?? vorhanden.drole,
         grund: grund ?? vorhanden.grund,
+        // HOTFIX 06.11.2026 : un nouveau geste humain pose l'empreinte de SON plan ;
+        //  une reprise (`null`) garde celle qui est là (lib/baustelleCascade.js).
+        planAbdruck: planAbdruck ?? vorhanden.planAbdruck ?? null,
         versuche: (vorhanden.versuche || 1) + 1, letzterVersuchAm: jetzt }
       : { id: kid, art: clean(art) || null, wer: wer ?? null, drole: drole ?? null,
         grund: grund ?? null, ziele: zl, zweige: zw, erledigt: {}, fehler: {},
@@ -205,8 +208,35 @@ export async function absichtSchreiben({ id = null, art = null, wer = null, drol
         // reprise le monte (`wiederaufnahmeVermerken`) et seule une branche
         // nouvellement faite le remet à zéro (`zweigErledigt`).
         wiederaufnahmen: 0, letzteWiederaufnahmeAm: null,
-        details: details ?? null };
-    return [beschneiden([...alt.filter((e) => !(e && e.id === kid && e.offen)), eintrag]), eintrag];
+        details: details ?? null,
+        // HOTFIX 06.11.2026 (incident staging) — UN CHAMP AJOUTÉ, rien de retiré :
+        //  l'empreinte du plan à l'ouverture. La reprise explicite refuse un plan
+        //  recalculé qui ne la porte plus, et une entrée qui n'en a pas.
+        planAbdruck: planAbdruck ?? null };
+    return [beschneiden([...archivEindeutig(alt.filter((e) => !(e && e.id === kid && e.offen)), kid), eintrag]), eintrag];
+  });
+}
+
+/** Hotfix 02.11.2026 (Inhaber : « corrige tous les écarts », ZEILE kaskade_journal) —
+ *  EINE ID, EINE ABSICHT. Öffnet sich eine Absicht neu, deren id schon GESCHLOSSEN
+ *  im Archiv steht (« baustelle_geloescht:alles », Prod : 7 Mal), trägt die
+ *  geschlossene fortan `id@beendetAm` (sonst begonnenAm) : nichts geht verloren,
+ *  die Zeile je id (KERN) trägt jede, und `kaskadeLesen(id)` findet die laufende,
+ *  nicht die älteste. Deterministisch (aus den Zeitstempeln) : zwei Geräte
+ *  benennen gleich. Offene werden nie umbenannt. */
+export function archivEindeutig(liste, kid = null) {
+  const zaehler = new Map();
+  for (const e of liste) if (e && e.id) zaehler.set(e.id, (zaehler.get(e.id) || 0) + 1);
+  const vergeben = new Set(liste.filter((e) => e && e.id).map((e) => e.id));
+  return liste.map((e) => {
+    if (!e || !e.id || e.offen || String(e.id).includes("@")) return e;
+    if (!(e.id === kid || zaehler.get(e.id) > 1)) return e;
+    const basis = `${e.id}@${e.beendetAm || e.begonnenAm || "ohne-zeit"}`;
+    let neu = basis, n = 2;
+    while (vergeben.has(neu)) neu = `${basis}#${n++}`;
+    vergeben.add(neu);
+    zaehler.set(e.id, zaehler.get(e.id) - 1);
+    return { ...e, id: neu, archivVon: e.id };
   });
 }
 
@@ -242,7 +272,12 @@ export async function zweigErledigt(id, zweig, ergebnis = null) {
 /** ③ Une branche est tombée. Elle PERD sa marque d'achèvement — sinon un
  *  succès d'une tentative précédente couvrirait l'échec de celle-ci, et la
  *  reprise passerait devant sans rien faire. */
-export async function zweigGescheitert(id, zweig, fehler = null) {
+// HOTFIX 06.11.2026 (relecture, 1 bis) — `angaben` : un champ AJOUTÉ à la marque
+//  de chute, rien de retiré. La branche `chat` y dit qu'elle a DÉJÀ déplacé ses
+//  fils pour tel plan (`{ verschoben, planAbdruck }`) quand la cascade s'arrête
+//  avant son lot : le geste suivant ne les déplace pas une seconde fois
+//  (lib/baustelleCascade.js, `chatMarke`).
+export async function zweigGescheitert(id, zweig, fehler = null, angaben = null) {
   const kid = clean(id), z = clean(zweig);
   if (!kid || !z) return null;
   const jetzt = new Date().toISOString();
@@ -255,7 +290,7 @@ export async function zweigGescheitert(id, zweig, fehler = null) {
       zweige: vorhanden.zweige && vorhanden.zweige.includes(z)
         ? vorhanden.zweige : [...(vorhanden.zweige || []), z],
       erledigt,
-      fehler: { ...(vorhanden.fehler || {}), [z]: { am: jetzt, grund } } };
+      fehler: { ...(vorhanden.fehler || {}), [z]: { am: jetzt, grund, ...(angaben ? { angaben } : {}) } } };
     return [alt.map((e) => (e === vorhanden ? eintrag : e)), eintrag];
   });
 }
@@ -320,6 +355,34 @@ export async function kaskadeLesen(id) {
 //  que les branches d'une cascade sont rejouables.
 // ------------------------------------------------------------
 const inFlug = new Map();
+// R3.4 · 27.10.2026 — LA BORNE TIENT AUSSI QUAND LE JOURNAL REFUSE SA MARQUE.
+// Mesuré au rundgang lesend de Prod 3.3 (écritures bloquées) : master/chefin
+// rejouaient la cascade ouverte à PRESQUE CHAQUE VUE (l'acteur se repose à
+// chaque relecture des dispoprofiles/Stammdaten, `aufAkteur` relance), parce
+// que `wiederaufnahmeVermerken` tombait et que l'Abklingzeit ne se lit QUE
+// dans le journal — et un PATCH coupé ne lève même pas (la file le garde).
+// La page se souvient donc de l'état du journal qu'elle a vu AVANT son tour :
+// si le journal relu est le même (la marque n'a pas pris), l'intention dort
+// ici jusqu'à l'Abklingzeit. Si le journal a bougé (marque posée, remise à
+// zéro par un nouveau geste, autre poste), c'est lui qui décide, comme avant.
+const zuletztHier = new Map();
+// R3.4 · 27.10.2026 (Prod, Baustelle « ( FSG ) Karlsruhe ») — UNE CASCADE QUE
+// LE GESTE EST EN TRAIN DE JOUER N'EST PAS UNE CASCADE INTERROMPUE. La cascade
+// fermée à 20:15:05 était « reprise » à 20:15:06 : la reprise avait lu le
+// journal pendant le geste (l'intention était encore ouverte), relancée par
+// `aufAkteur` quand le geste réécrivait les dispoprofiles. Le geste se déclare
+// donc ici (`kaskadeLaeuftHier`), et la reprise relit l'intention juste avant
+// de rejouer : fermée, elle ne repart jamais.
+const hierLaufend = new Map();
+const HIER_LAUFEND_MAX_MS = 15 * 60 * 1000;   // un geste tombé sans se fermer ne bloque pas la page pour toujours
+export function kaskadeLaeuftHier(id, an = true, jetzt = Date.now()) {
+  const kid = clean(id);
+  if (!kid) return;
+  // Un geste neuf ouvre une intention neuve : le sommeil de la reprise d'avant ne la couvre pas.
+  if (an) { hierLaufend.set(kid, jetzt); zuletztHier.delete(kid); } else hierLaufend.delete(kid);
+}
+const journalStand = (e) => [+e.wiederaufnahmen || 0, e.letzteWiederaufnahmeAm || "", e.versuche || 0,
+  JSON.stringify([e.zweige || null, Object.keys(e.erledigt || {}).sort()])].join("|");
 
 /** 24.09.2026 — LE TOUR SE COMPTE ICI, et il se compte AVANT le rejoueur.
  *  Ce que le rejoueur fait, ou ne fait pas, ne peut plus décider de la borne :
@@ -366,7 +429,15 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
     // jamais ce qui attend (voir `OfflineLeiste`). Un refus muet est un
     // mensonge, même quand il ne dure que six heures. L'intention, elle,
     // reste OUVERTE : rien n'est fermé de force, rien n'est abandonné.
-    if (!wiederaufnahmeFaellig(eintrag, jetzt, abklingzeit)) {
+    const geste = hierLaufend.get(eintrag.id);
+    if (geste != null && geste <= jetzt && jetzt - geste < HIER_LAUFEND_MAX_MS) {
+      raus.push({ id: eintrag.id, art: eintrag.art || null, ziele: eintrag.ziele || [],
+        wiederaufgenommen: false, ergebnis: null, offen: true, fehler: null, laeuftHier: true });
+      continue;
+    }
+    const hier = zuletztHier.get(eintrag.id);
+    const hierSchlaeft = !!hier && hier.stand === journalStand(eintrag) && hier.am <= jetzt && (jetzt - hier.am) < abklingzeit;
+    if (hierSchlaeft || !wiederaufnahmeFaellig(eintrag, jetzt, abklingzeit)) {
       raus.push({ id: eintrag.id, art: eintrag.art || null, ziele: eintrag.ziele || [],
         wiederaufgenommen: false, ergebnis: null, offen: true, fehler: null,
         abklingend: true, versuche: eintrag.versuche || 1,
@@ -374,12 +445,18 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
         letzteWiederaufnahmeAm: eintrag.letzteWiederaufnahmeAm || null });
       continue;
     }
+    zuletztHier.set(eintrag.id, { am: jetzt, stand: journalStand(eintrag) });
     const lauf = (async () => {
       // La marque est prise DANS la promesse partagée, et avant la moindre
       // ligne du rejoueur : deux appels simultanés attendent cette promesse-là
       // (`inFlug`) au lieu de compter deux tours pour une seule reprise.
+      // Fermée entre la lecture de la liste et maintenant (le geste a fini) : rien à reprendre.
+      const frisch = await kaskadeLesen(eintrag.id).catch(() => eintrag);
+      if (!frisch || !frisch.offen)
+        return { id: eintrag.id, art: eintrag.art || null, ziele: eintrag.ziele || [],
+          wiederaufgenommen: false, ergebnis: null, offen: false, fehler: null, geschlossen: true };
       try { await wiederaufnahmeVermerken(eintrag.id); }
-      catch (e) { console.warn("[kaskade] Wiederaufnahme nicht vermerkt — die Abklingzeit greift nicht:", e); }
+      catch (e) { console.warn("[kaskade] Wiederaufnahme nicht vermerkt — die Abklingzeit greift nur in dieser Seite:", e); }
       try {
         const ergebnis = await laeufer(eintrag, offeneZweige(eintrag));
         const nachher = await kaskadeLesen(eintrag.id);
@@ -397,3 +474,33 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
   }
   return raus;
 }
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE
+//  kaskade_journal AM KERN (K1-UMZUG-U1, lib/schreibZeile.js, #43 6542012254).
+//  Bei read_from["schreib_zeile.kaskade_journal"] = "ein" (Standard AUS)
+//  schreibt `journalSchreiben` (und jeder andere sSet dieses Schlüssels) nur
+//  die geänderten Absichten an kv_zeilen_setzen (eine Zeile je id), nicht mehr
+//  die ganze Liste ; der Server zieht die KV-Kopie nach. Zwei Kaskaden auf
+//  zwei Geräten kollidieren nicht mehr ; dieselbe Absicht : Kollision, nichts
+//  überschrieben. Doppelte id in der Liste : heutiger Weg (nicht je Zeile).
+//  Migration 20261031163320. Ajouté EN FIN DE FICHIER.
+// ============================================================
+import { u3ZeilenAnmelden } from "./umzugU3Zeilen.js";
+try { u3ZeilenAnmelden({ domaene: "kaskade_journal", re: /^state:kaskade_journal$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
+catch (e) { console.warn("[umzug-u3] kaskade_journal nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
+
+// K1-UMZUG-U3 Delta 2 (Deploy-Urteil U3 @ 7a9136ea3, niedrig) — mit EIN ist
+// die Reihenfolge der Liste die der Zeilen (KERN), nicht mehr die Ankunft auf
+// einem Gerät : der Gleichstand im Archiv (`beschneiden`) entscheidet dann nach
+// begonnenAm (Anlage), erst danach nach Position. AUS : Position, wie heute.
+import { zeileSchreibenAn as kaskadeZeileAn } from "./schreibZeile.js";
+function nachAnlage(a, b) {
+  const an = (() => { try { return kaskadeZeileAn("kaskade_journal"); } catch { return false; } })();
+  if (an) {
+    const ta = Date.parse((a[0] && a[0].begonnenAm) || ""), tb = Date.parse((b[0] && b[0].begonnenAm) || "");
+    if (Number.isFinite(ta) && Number.isFinite(tb) && ta !== tb) return ta - tb;
+  }
+  return a[1] - b[1];
+}
+export const _beschneidenFuerBank = (liste) => beschneiden(liste);

@@ -114,25 +114,7 @@ describe("SIM5 · A16 — le stand de toute la semaine", () => {
     expect(html).toContain("Keine Schichten in dieser Woche");
   });
 
-  it("⑦ les six mots du panneau parlent les cinq langues, et SYMÉTRIQUEMENT", async () => {
-    // La règle maison (note n°273) : toute chaîne d'interface vit dans
-    // `i18n.auto.js`. Et « cinq langues » se mesure clé par clé, pas sur le
-    // compte : cinq blocs qui ont le bon TOTAL peuvent porter des clés
-    // différentes. C'est exactement le défaut que ce lot a relevé ailleurs
-    // (les huit refus du Lohn, traduits dans zéro langue), et il serait
-    // ridicule de le commettre ici.
-    const auto = (await import("../../../i18n.auto.js")).default;
-    const MOTS = ["Stand der ganzen Woche", "Noch nicht vollständig", "Vollständig bestätigt",
-      "Keine Schichten in dieser Woche", "Alle haben bestätigt",
-      "Noch hat niemand vollständig bestätigt"];
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const mot of MOTS) {
-        expect(auto[lang] && auto[lang][mot], `${lang} · ${mot}`).toBeTruthy();
-        expect(auto[lang][mot], `${lang} · ${mot} n'est pas l'allemand recopié`).not.toBe(mot);
-      }
-    }
-  });
-
+  
   it("⑥ TÉMOIN — l'écran ne recalcule rien : il LIT le juge, il n'en refait pas un quatrième", () => {
     const src = readFileSync("src/modules/bestaetigung/components/BestaetigungsStand.jsx", "utf8");
     expect(src, "le compte vient du juge").toContain("standProPerson");

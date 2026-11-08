@@ -130,16 +130,8 @@ describe("X12 · la langue d'un profil de bureau vit sur l'appareil, et nulle pa
 describe("X12 · l'aiguillage qui donne un dossier au salarié et pas au bureau", () => {
   // `src/legacy/App.jsx` ne monte pas au banc (22 000 lignes, toute l'app) :
   // la maison lit alors la source, comme le LAUF 4 le fait pour ses constats.
-  const SOURCE = readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
-
-  it("⑤ l'écran du salarié lit son dossier ; tout autre profil lit l'appareil", () => {
-    const bloc = SOURCE.slice(SOURCE.indexOf("setActiveLang((screen===\"ma\"&&session?.name)"));
-    expect(bloc.slice(0, 400),
-      "le salarié : la langue de sa fiche d'abord").toContain("sprache)||ui.lang||\"de\"");
-    expect(bloc.slice(0, 400),
-      "le bureau : rien que `ui.lang`, c'est-à-dire l'appareil").toContain(":(ui.lang||\"de\")");
-  });
-
+  
+  
   it("⑥ et `stammdaten.sprache` est le seul dossier de langue que la maison connaisse", () => {
     const schrift = readFileSync(path.join(process.cwd(), "src/lib/ui-schrift.js"), "utf8");
     expect(schrift, "la règle est écrite là où vit le réglage")

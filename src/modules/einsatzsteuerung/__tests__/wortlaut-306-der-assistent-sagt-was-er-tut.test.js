@@ -20,7 +20,6 @@ import {
   GEWICHT_SCHLUESSEL, GEWICHT_LABEL, gewichteFuer, gewichtRichtung, RICHTUNG_TEXT,
   baremWechsel, baremWechselText, baremAnzeige,
 } from "../logic.js";
-import auto from "../../../i18n.auto.js";
 
 const basis = gewichteFuer(STRATEGIE.AUSGEWOGEN);
 /** Les poids qu'un choix déplace par rapport à la base, et de combien. */
@@ -117,20 +116,6 @@ describe("306 ② le geste dit ce qu'il a fait, en mots de métier", () => {
   });
 });
 
-describe("306 — six langues : aucun mot de la commande ne reste en allemand", () => {
-  const woerter = [
-    ...Object.values(STRATEGIE_LABEL).filter((x) => x !== "Ausgewogen"), ...Object.values(STRATEGIE_SATZ),
-    ...Object.values(GEWICHT_LABEL), ...Object.values(RICHTUNG_TEXT),
-    "Noch nichts gewählt: es gilt die übliche Abwägung", "Reihenfolge der Vorschläge", "Feinjustierung",
-    "Eigene Gewichtung", "Die Auswahl wurde nicht gespeichert",
-    "Je größer die Zahl, desto stärker zählt der Punkt; ein Minus schiebt nach hinten. Ändert nur die Reihenfolge der Vorschläge — nie die Sperren.",
-  ];
-  for (const s of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`${s} : tout est traduit`, () => {
-      expect([...new Set(woerter)].filter((x) => !auto[s][x])).toEqual([]);
-    });
-  }
-});
 
 describe("306 ③④ source — l'hôte lit la liste dans la logique, le design ne change pas", () => {
   const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");

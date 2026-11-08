@@ -16,10 +16,10 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { eigeneAntwortPruefen } from "./antwortIdentitaet.js";
 import { logEreignis, ohneWarten, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
 import {
-  stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
+  stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS, STELLUNGNAHME_STATUS,
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
   // 04.09.2026 — R6 : la reprise d'un point de note posé à la main.
   bewertungKorrekturFehler, bewertungMonat,
@@ -835,7 +835,7 @@ const kv = {
       .sort((x, y) => String(y.angefragtAm || "").localeCompare(String(x.angefragtAm || "")));
   },
 
-  async stellungnahmeStatus({ id, status, wer }) {
+  async stellungnahmeStatus({ id, status, wer }) { if (status != null && !STELLUNGNAHME_STATUS.includes(status)) throw new Error("Unbekannter Status");   // E8 (AUD-BACK-G6-013) : offen | erledigt, comme le CHECK du miroir
     const S = norm(await sGet(NOTATION_KEY, null));
     const s = S.stellungnahmen.find((x) => x.id === id);
     if (!s) throw new Error("Stellungnahme nicht gefunden");
@@ -1075,12 +1075,24 @@ const kv = {
   },
 };
 
+// R33 (Etappe 2) — DAS MITARBEITERKONTO SCHREIBT HIER NUR SEINE ANTWORT.
+// `torWache` schweigt vor "mitarbeiter" (kein Profil der Matrix) : die Porte
+// nahm vom Mitarbeiterkonto jede Bewertung, Schuldfrage und Regel an. Wie
+// `anschlaege#migriereVomLegacy` lehnt die Porte das Konto selbst ab. Offen
+// bleiben seine Antwort (`stellungnahmeAntworten` prüft, dass er genannt ist)
+// und die Kaskaden (Check-in, Durchführung), die `ohneWache` tragen.
+function maSperre() {
+  const a = verlaufAkteur();
+  if (a && String(a.drole || "").trim() === "mitarbeiter")
+    throw new Error("Keine Berechtigung — das Mitarbeiterkonto schreibt keine Bewertungen");
+}
+
 const _notationRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
-  async regelnSpeichern(a) { return kv.regelnSpeichern(a); },
-  async regelnZuruecksetzen(grund) { return kv.regelnZuruecksetzen(grund); },
+  async regelnSpeichern(a) { maSperre(); return kv.regelnSpeichern(a); },
+  async regelnZuruecksetzen(grund) { maSperre(); return kv.regelnZuruecksetzen(grund); },
   async regelnVerlauf(n) { return kv.regelnVerlauf(n); },
-  async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
+  async bewertungHinzufuegen(a) { maSperre(); return kv.bewertungHinzufuegen(a); },
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
   async bewertungZuruecknehmen(a) { return kv.bewertungZuruecknehmen(a); },
   // 17.09.2026 — les deux cascades ci-dessus reçoivent maintenant l'`akteur`
@@ -1098,22 +1110,22 @@ const _notationRepositoryRoh = {
    *  malus ; c'est lui qui se reprend, et la porte le fait elle-même quand on
    *  rejuge (l.441 : un « angenommen » repris avant de trancher autrement).
    *  La décision, elle, se rejuge par le même geste — comme la Schuldfrage. */
-  async ereignisEntscheiden(a) { return kv.ereignisEntscheiden(a); },
-  async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
-  async stellungnahmeAntworten(a) { return kv.stellungnahmeAntworten(a); },
+  async ereignisEntscheiden(a) { maSperre(); return kv.ereignisEntscheiden(a); },
+  async stellungnahmeSpeichern(a) { maSperre(); return kv.stellungnahmeSpeichern(a); },
+  async stellungnahmeAntworten(a) { await eigeneAntwortPruefen(a); return kv.stellungnahmeAntworten(a); },   // R33 E3 : le compte Mitarbeiter ne répond que pour lui-même (antwortIdentitaet.js)
   // 05.09.2026 (ÉCART ABBILDUNG) — la LECTURE ÉTROITE du téléphone : ce que
   // le Mitarbeiter a le droit de voir de son affaire, et pas un champ de plus
   // (n°32). Déclarée `nurLesen` plus bas : elle n'écrit rien, elle ne doit
   // donc pas attendre derrière la file d'écriture du magasin.
   async meineStellungnahmen(maId) { return kv.meineStellungnahmen(maId); },
-  async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
+  async stellungnahmeStatus(a) { maSperre(); return kv.stellungnahmeStatus(a); },
   /** @rueckweg bewertungZuruecknehmen — trancher une faute POSE un malus ;
    *  c'est lui qui se reprend, et la décision elle-même se rejuge (la
    *  Schuldfrage est révisable par construction : le même geste repose
    *  l'autre statut pour la même personne). */
-  async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
-  async bewertungLoeschen(a) { return kv.bewertungLoeschen(a); },
-  async stellungnahmeLoeschen(id, grund) { return kv.stellungnahmeLoeschen(id, grund); },
+  async schuldEntscheiden(a) { maSperre(); return kv.schuldEntscheiden(a); },
+  async bewertungLoeschen(a) { maSperre(); return kv.bewertungLoeschen(a); },
+  async stellungnahmeLoeschen(id, grund) { maSperre(); return kv.stellungnahmeLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

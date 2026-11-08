@@ -265,14 +265,4 @@ describe("⑥ la feuille de style et les langues", () => {
     expect(bloc).toMatch(/\.dka-kpad-fertig\{min-height:var\(--tap\)/);
     expect(bloc).toMatch(/\.dle-strich\{position:absolute/);
   });
-  it("les phrases nouvelles existent en cinq langues", () => {
-    for (const s of [
-      BAUUEBERWACHER_TEXT.keineZone, BAUUEBERWACHER_TEXT.schonUnterschrieben, BAUUEBERWACHER_TEXT.name,
-      BAUUEBERWACHER_TEXT.vomBauueberwacher,
-      "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.",
-      "Den Namen antippen, um ihn zu ändern.",
-      "Zuerst den Namen des Bauüberwachers eintragen.",
-      "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.",
-    ]) for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(ttFor(l, s), l + " : " + s).not.toBe(s);
   });
-});

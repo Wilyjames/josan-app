@@ -1,0 +1,11 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-checkinBuchen",
+  "schirm": "ma:antr",
+  "braucht": ["zuweisungRef"],
+  "toren": ["sonstigeAntraegeRepository.checkinBuchen"],
+  "schritte": [
+    { "klick": ".antr-btns button.kf-entry.antr-checkin", "nav": true },
+    { "klick": "[data-anker=\"mitarbeiter-checkin\"][data-id=\"${eingabe.zuweisungRef}\"] button.checkin-btn" }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b. Onglet Mitarbeiter « Anträge » (ma:antr) : l'entrée « 📍 Check-in » est button.kf-entry.antr-checkin dans .antr-btns (src/legacy/App.jsx:21510, 21528) → setBereich(\"checkin\") → <MaSonstigeAntraege ansicht=\"checkin\"> (App.jsx:21505-21507 ; MaSonstigeAntraege.jsx:379-385) ; aucun écrit, d'où nav. CheckinBlock (MaSonstigeAntraege.jsx:26-67) : une carte par Schicht de la semaine courante, div.kf-item data-anker=\"mitarbeiter-checkin\" data-id={s.ref} (:57), où s.ref = `${week.tag}:${e.block}:${e.tag}:${me.id}` (:36) — exactement la forme de eingabe.zuweisungRef (« 23.11-29.11.26:0:3:m01 ») : la carte se vise par la valeur que la porte reçoit, jamais « le premier bouton visible ». Bouton button.checkin-btn « 📍 Ich bin vor Ort » (:61-63, disabled si nurLesen ou checkinTagFehler) → check(s) (:43-48) → sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle }) (:45), sans frage(). mitarbeiterId/startIso/baustelle ne se saisissent pas : l'écran les tire de la carte, donc ils ne sont pas dans braucht. LIMITES : la carte n'existe que pour le compte dont me.id est le suffixe de la ref (variante veraltet m14 jouée sous un autre compte → ancre absente, rien écrit) ; une zuweisungRef de remplacement (« {référence de la Schicht de m09 du 26.11} », ohne-w0) ne vise aucune carte."
+}

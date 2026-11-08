@@ -1,0 +1,59 @@
+{
+ "quelle": "ext/train-r363.3m 0f1b13f0c — Object.keys(materialRepository) und darfSchreiben(\"material\", rolle), vor feat/material-baustelle-navigation abgelesen",
+ "tueren": [
+  "annahmeKorrigieren",
+  "ausgabeStornieren",
+  "bewegungBuchen",
+  "bewegungLoeschen",
+  "bewegungMengeKorrigieren",
+  "bewegungenLeeren",
+  "defektErledigen",
+  "fehlschlagAufheben",
+  "fehlschlagVerbuchen",
+  "inventarFeld",
+  "inventarLoeschen",
+  "inventarSpeichern",
+  "mitarbeiterEntfernt",
+  "nichtErhaltenMelden",
+  "nichtErhaltenZuruecknehmen",
+  "qrEinzelKategorieSetzen",
+  "rueckgabeEinreichen",
+  "rueckgabeEntscheiden",
+  "rueckgabeNeuEntscheiden",
+  "stornoAufheben",
+  "transferBuchen",
+  "uebergabeBestaetigen",
+  "uebersicht",
+  "verbrauchBuchen",
+  "verbrauchZuruecknehmen",
+  "verbrauchsartSetzen",
+  "verlustBuchen",
+  "vorschlagEntscheiden"
+ ],
+ "rechte": [
+  [
+   "material",
+   true
+  ],
+  [
+   "einsatzleiter",
+   true
+  ],
+  [
+   "admin",
+   false
+  ],
+  [
+   "teamleiter",
+   false
+  ],
+  [
+   "mitarbeiter",
+   false
+  ],
+  [
+   "lohnbuero",
+   false
+  ]
+ ]
+}

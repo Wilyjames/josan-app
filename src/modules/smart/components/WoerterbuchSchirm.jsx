@@ -17,7 +17,7 @@
 //  woerterbuch-suche, woerterbuch-eintrag, woerterbuch-leer.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import PassendesFeld from "../../../components/PassendesFeld.jsx";
 import { woerterbuchLage, wortSchluessel, BEDEUTUNG_ART_TEXT } from "../../../lib/smart/woerterbuch.js";
 
 const bedeutungText = (b) => `${tt(BEDEUTUNG_ART_TEXT[b && b.art] || "")} · ${(b && b.name) || ""}`;
@@ -65,8 +65,8 @@ export default function WoerterbuchSchirm({ liste = null, onAnnehmen = null, onA
                       : null}
                     {darfAblehnen
                       ? <>
-                        <input className="inp wb-grund" data-anker="woerterbuch-grund"
-                          aria-label={tt("Grund der Ablehnung (Pflicht)")}
+                        <PassendesFeld className="inp wb-grund" data-anker="woerterbuch-grund"
+                          aria-label={tt("Grund der Ablehnung (Pflicht)")} kurz={tt("Grund (Pflicht)")}
                           placeholder={tt("Grund der Ablehnung (Pflicht)")}
                           value={gruende[e.id] || ""}
                           onChange={(ev) => setGruende((g) => ({ ...g, [e.id]: ev.target.value }))} />

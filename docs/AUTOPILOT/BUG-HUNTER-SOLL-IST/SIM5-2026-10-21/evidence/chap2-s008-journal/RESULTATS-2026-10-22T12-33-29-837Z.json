@@ -1,0 +1,275 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T12:33:10.904Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "écran /loehne"
+  },
+  "attente_pose": {
+    "ok": true,
+    "versuche": 4
+  },
+  "nb_tables": 3,
+  "recherche_presente": true,
+  "lignes_filtre_muster": [
+    {
+      "texte": "— — — — — — 1× eigen — — — — — 2× eigen",
+      "titles": []
+    },
+    {
+      "texte": "Alice Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "20 €/h · 20 € geerbt",
+        "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "20 €/h · 20 € geerbt",
+        "20,8 €/h · 20 € geerbt + 0,8 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert"
+      ]
+    },
+    {
+      "texte": "Benoit Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "18 €/h · 18 € geerbt",
+        "20 €/h · 18 € geerbt + 2 € Ausgangswert",
+        "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "18 €/h · 18 € geerbt",
+        "18,8 €/h · 18 € geerbt + 0,8 € Ausgangswert",
+        "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert"
+      ]
+    },
+    {
+      "texte": "Cem Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "19 €/h · 19 € geerbt",
+        "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+        "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "19 €/h · 19 € geerbt",
+        "19,8 €/h · 19 € geerbt + 0,8 € Ausgangswert",
+        "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert"
+      ]
+    },
+    {
+      "texte": "Daria Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "17 €/h · 17 € geerbt",
+        "19 €/h · 17 € geerbt + 2 € Ausgangswert",
+        "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "17 €/h · 17 € geerbt",
+        "17,8 €/h · 17 € geerbt + 0,8 € Ausgangswert",
+        "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert"
+      ]
+    }
+  ],
+  "lignes_filtre_beispiel": [
+    {
+      "texte": "— — — — — — 1× eigen — — — — — 2× eigen",
+      "titles": []
+    },
+    {
+      "texte": "Elena Beispiel± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "20 €/h · 20 € geerbt",
+        "3 €/h · fest",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "20 €/h · 20 € geerbt",
+        "20,8 €/h · 20 € geerbt + 0,8 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert"
+      ]
+    }
+  ],
+  "cinq_noms_vus": [
+    "Alice Muster",
+    "Benoit Muster",
+    "Cem Muster",
+    "Daria Muster",
+    "Elena Beispiel"
+  ],
+  "aucun_nom_etranger": true,
+  "navigation_lohnauto": {
+    "ok": true,
+    "grund": "écran /lohnauto"
+  },
+  "texte_lohnauto_releve": "🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG 153 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 142 Datencenter Kraftstoff 11 KOMMUNIKATION 14 › ▾ Bestätigungen 14 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben VERWALTUNG › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ Abmelden Lohn (automatisch) 63 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohn ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 3 Lage öffnen Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-10 ✓ abschlussbereit Assistent Keine Auffälligkeiten — der Monat kann abgeschlossen werden. Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 0,00 € Brutto gesamt 0 h Stunden 0 Null-Euro-Schicht 0,00 € gegenüber Vormonat ( %) ✓ Keine Auffälligkeiten — der Monat kann abgeschlossen werden. KOMMT WIEDER · ERFAHRUNG Nichts wiederholt sich in den gelesenen Monaten. Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH ‹ Oktober 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen)",
+  "lohnauto_mentionne_freigeben_saisie": false,
+  "lohnauto_pas_de_bouton_freigeben": true,
+  "refus_lu": null,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:33:15.004Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.006Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.006Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.010Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.086Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.111Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.225Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.536Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.540Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.805Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:15.942Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:20.778Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:22.123Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:22.123Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:22.123Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:22.123Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:22.123Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:22.496Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:22.496Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:33:28.823Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

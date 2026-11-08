@@ -213,3 +213,104 @@ export function doppelSignal(befund, { tt = (x) => x } = {}) {
     ref: clean(befund.andere && befund.andere.id) || null,
   };
 }
+
+// ============================================================
+//  27.10.2026 — ORDRE DU INHABER (Release 3.2) : « Dans le Kraftstoff il
+//  doit y avoir un contrôle de Doppel-Tankbeleg… on ne doit pas envoyer un
+//  même Tankbeleg deux fois. »
+//
+//  Ce qui précède CONSTATE (règle 15 : alerte, jamais blocage) et le reste
+//  pour l'écran du Leitstand. L'ordre du 27.10 ajoute une PORTE : à
+//  l'envoi — app du salarié, Postfach (Dispo / LN), Nachreichen — un Beleg
+//  CERTAINEMENT déjà là est refusé, et seul un geste nommé
+//  (`kraftstoff.doppelbeleg_freigeben`, avec motif) laisse passer un vrai
+//  second Beleg. La même règle est tenue côté serveur (migration
+//  20261027120000).
+//
+//  CE QUI FONDE « LE MÊME » — seulement le certain, jamais le ressemblant :
+//    ① `datei`    la même empreinte sha256 du fichier (`dateienSha256`), ou
+//                 le même fichier — c'est le MÊME document ;
+//    ② `ticket`   même numéro de caisse à la même station (lus tous deux) ;
+//    ③ `einkauf`  même jour, même station, même montant, mêmes litres — les
+//                 montants et les litres à la tolérance d'arrondi de l'OCR
+//                 près (`DOPPEL_TOLERANZ`), et si l'heure se lit des deux
+//                 côtés, la même heure ;
+//    ④ `kmstand`  même relevé de compteur saisi et même montant — un
+//                 compteur ne repasse pas deux fois par le même chiffre.
+//  Le rang « aehnlich » (même jour, même montant) reste une alerte : deux
+//  pleins du même montant le même jour ARRIVENT.
+// ============================================================
+export const DOPPEL_TOLERANZ = 0.01;
+export const DOPPEL_SPERR_GRUND = Object.freeze({
+  datei: "gleiche Datei",
+  ticket: "gleiche Ticketnummer an derselben Tankstelle",
+  einkauf: "gleicher Tag, gleiche Tankstelle, gleicher Betrag und gleiche Liter",
+  kmstand: "gleicher Kilometerstand und gleicher Betrag",
+});
+
+const nahe = (a, b, tol) => Number.isFinite(+a) && Number.isFinite(+b) && Math.abs(+a - +b) <= tol + 1e-9;
+const wortGleich = (x, y, feld) => gelesen(x, feld) && gelesen(y, feld)
+  && clean(String(x[feld])).toUpperCase() === clean(String(y[feld])).toUpperCase();
+const zahlNahe = (x, y, feld, tol) => gelesen(x, feld) && gelesen(y, feld) && nahe(x[feld], y[feld], tol);
+
+/** Les empreintes d'un Beleg (sha256 hex de chaque fichier), sans vide. */
+export const belegShas = (b) => new Set((b && Array.isArray(b.dateienSha256) ? b.dateienSha256 : [])
+  .map((x) => clean(x).toLowerCase()).filter(Boolean));
+
+const belegDateien = (b) => new Set([...(b && Array.isArray(b.dateien) ? b.dateien : []), b && b.dateiId]
+  .map((x) => clean(x)).filter(Boolean));
+
+function ticketPaarSperre(x, y, tol) {
+  if (wortGleich(x, y, "ticketNr") && wortGleich(x, y, "station")) return "ticket";
+  if (wortGleich(x, y, "datum") && wortGleich(x, y, "station")
+      && zahlNahe(x, y, "betrag", tol) && zahlNahe(x, y, "menge", tol)) {
+    if (gelesen(x, "uhrzeit") && gelesen(y, "uhrzeit") && clean(x.uhrzeit) !== clean(y.uhrzeit)) return null;
+    return "einkauf";
+  }
+  return null;
+}
+
+/** LE BELEG `kandidat` EST-IL CERTAINEMENT UN BELEG DÉJÀ ENVOYÉ ? Rend le
+ *  constat le plus sûr contre `andere` (`{ rang, grund, andere }`), ou `null`.
+ *  Ne compte pas : le Beleg lui-même, un Beleg au Papierkorb, une case
+ *  « fehlt » (rien n'y est envoyé). */
+export function einreichDoppel(kandidat, andere = [], { toleranz = DOPPEL_TOLERANZ } = {}) {
+  if (!kandidat) return null;
+  const shaK = belegShas(kandidat);
+  const dateienK = belegDateien(kandidat);
+  const tk = tickets(kandidat);
+  const kmK = kandidat.kmStand == null || kandidat.kmStand === "" ? null : +kandidat.kmStand;
+  let best = null;
+  const nimm = (rang, b) => {
+    if (!best || DOPPEL_SPERR_RANG.indexOf(rang) < DOPPEL_SPERR_RANG.indexOf(best.rang))
+      best = { rang, grund: DOPPEL_SPERR_GRUND[rang], andere: b };
+  };
+  for (const b of andere || []) {
+    if (!b || b === kandidat || b.geloescht || b.status === "fehlt") continue;
+    if (clean(b.id) && clean(b.id) === clean(kandidat.id)) continue;
+    if ([...belegShas(b)].some((h) => shaK.has(h)) || [...belegDateien(b)].some((d) => dateienK.has(d))) { nimm("datei", b); continue; }
+    for (const x of tk) for (const y of tickets(b)) { const r = ticketPaarSperre(x, y, toleranz); if (r) nimm(r, b); }
+    if (kmK != null && Number.isFinite(kmK) && b.kmStand != null && b.kmStand !== "" && +b.kmStand === kmK
+        && nahe(kandidat.belegBetrag, b.belegBetrag, toleranz)) nimm("kmstand", b);
+  }
+  return best;
+}
+export const DOPPEL_SPERR_RANG = Object.freeze(["datei", "ticket", "einkauf", "kmstand"]);
+
+const datumDe = (iso) => {
+  const s = clean(iso).slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : "";
+};
+
+/** La phrase du refus — en allemand, la clef de traduction (`tt` à l'écran) :
+ *  « Dieser Tankbeleg wurde bereits am 04.11.2026 von Anna Muster eingereicht
+ *  (gleiche Datei). » `wer` et `am` sont lus par l'appelant, qui connaît le
+ *  magasin ; ce module n'y touche pas. */
+export function doppelSperrText(befund, { wer = "", am = "" } = {}) {
+  if (!befund) return "";
+  const d = datumDe(am || (befund.andere && befund.andere.createdAt));
+  return `Dieser Tankbeleg wurde bereits${d ? " am " + d : ""}${clean(wer) ? " von " + clean(wer) : ""} eingereicht`
+    + ` (${befund.grund || DOPPEL_SPERR_GRUND[befund.rang] || ""}).`
+    + " Ist es ein zweiter, echter Beleg, gibt ihn der Kraftstoff-Manager mit Grund frei.";
+}
+

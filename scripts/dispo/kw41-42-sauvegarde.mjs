@@ -53,6 +53,7 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 //  LA BASE GARDE LA FORME COMPACTE, PAS LA FORME DÉPLIÉE, et c'est la
 //  quatrième fois de la journée qu'une forme supposée me prend. `plan:week:*`
@@ -216,7 +217,7 @@ async function main() {
     });
   }
 
-  const ziel = resolve(process.cwd(), `docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-${welt}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+  const ziel = sicherungZiel(`CLAUSE-377-SAUVEGARDE-${welt}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);   // QCM F8 : hors du dépôt
   mkdirSync(dirname(ziel), { recursive: true });
   writeFileSync(ziel, JSON.stringify({
     was: "Clause 377, pas 1 — la sauvegarde des KW 41 et 42 avant toute suppression",

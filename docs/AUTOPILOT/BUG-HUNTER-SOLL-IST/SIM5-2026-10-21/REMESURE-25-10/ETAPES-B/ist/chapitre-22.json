@@ -1,0 +1,237 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 22,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:40:23.230Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : aucun signalement cree, aucun dossier evalue, ferme ni rouvert, aucune Audit-Mappe creee.",
+  "instances": [
+    {
+      "id": "S108-M02",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S108.P01": "non observe (creer un signalement = ecriture non jouee)",
+        "S108.P02": "moitie salarie en place : ma.abweichung.meine existe, etat vide (ma.abweichung.keine)",
+        "S108.P03": "non observe (signalement bureau = ecriture non jouee)",
+        "S108.N01": "vraie trivialement (registre vide pour ce salarie) : NON COMPTEE",
+        "S108.N02": "voir S109 : les cinq gestes du QM sont releves ; se concluera une fois un dossier cree par un salarie"
+      },
+      "porte_observee": "bouton Abweichung melden present sur l onglet Heute (heute.abweichung.tor, ma.abweichung, ma.abweichung.zahl, ma.abweichung.oeffnen)",
+      "ecart_chemin": "Le entry_exact du contrat passe par la mission ; aucun des quatre salaries n a de mission (onglet Plan vide). La porte est offerte depuis Heute, hors mission : ecart de chemin, pas defaut.",
+      "motif": "Aucune mission pour signaler contre, et le signalement lui-meme est une ecriture que ce lot ne joue pas.",
+      "preuve": [
+        "evidence/CH22-MA/chap22-ma.json",
+        "evidence/CH22-MA/p-sim5-m02-plan.png"
+      ]
+    },
+    {
+      "id": "S108-M03",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S108.P01": "non observe (creer un signalement = ecriture non jouee)",
+        "S108.P02": "moitie salarie en place : ma.abweichung.meine existe, etat vide (ma.abweichung.keine)",
+        "S108.P03": "non observe (signalement bureau = ecriture non jouee)",
+        "S108.N01": "vraie trivialement (registre vide pour ce salarie) : NON COMPTEE",
+        "S108.N02": "voir S109 : les cinq gestes du QM sont releves ; se concluera une fois un dossier cree par un salarie"
+      },
+      "porte_observee": "bouton Abweichung melden present sur l onglet Heute (heute.abweichung.tor, ma.abweichung, ma.abweichung.zahl, ma.abweichung.oeffnen)",
+      "ecart_chemin": "Le entry_exact du contrat passe par la mission ; aucun des quatre salaries n a de mission (onglet Plan vide). La porte est offerte depuis Heute, hors mission : ecart de chemin, pas defaut.",
+      "motif": "Aucune mission pour signaler contre, et le signalement lui-meme est une ecriture que ce lot ne joue pas.",
+      "preuve": [
+        "evidence/CH22-MA/chap22-ma.json",
+        "evidence/CH22-MA/p-sim5-m03-plan.png"
+      ]
+    },
+    {
+      "id": "S108-M04",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S108.P01": "non observe (creer un signalement = ecriture non jouee)",
+        "S108.P02": "moitie salarie en place : ma.abweichung.meine existe, etat vide (ma.abweichung.keine)",
+        "S108.P03": "non observe (signalement bureau = ecriture non jouee)",
+        "S108.N01": "vraie trivialement (registre vide pour ce salarie) : NON COMPTEE",
+        "S108.N02": "voir S109 : les cinq gestes du QM sont releves ; se concluera une fois un dossier cree par un salarie"
+      },
+      "porte_observee": "bouton Abweichung melden present sur l onglet Heute (heute.abweichung.tor, ma.abweichung, ma.abweichung.zahl, ma.abweichung.oeffnen)",
+      "ecart_chemin": "Le entry_exact du contrat passe par la mission ; aucun des quatre salaries n a de mission (onglet Plan vide). La porte est offerte depuis Heute, hors mission : ecart de chemin, pas defaut.",
+      "motif": "Aucune mission pour signaler contre, et le signalement lui-meme est une ecriture que ce lot ne joue pas.",
+      "preuve": [
+        "evidence/CH22-MA/chap22-ma.json",
+        "evidence/CH22-MA/p-sim5-m04-plan.png"
+      ]
+    },
+    {
+      "id": "S108-M05",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S108.P01": "non observe (creer un signalement = ecriture non jouee)",
+        "S108.P02": "moitie salarie en place : ma.abweichung.meine existe, etat vide (ma.abweichung.keine)",
+        "S108.P03": "non observe (signalement bureau = ecriture non jouee)",
+        "S108.N01": "vraie trivialement (registre vide pour ce salarie) : NON COMPTEE",
+        "S108.N02": "voir S109 : les cinq gestes du QM sont releves ; se concluera une fois un dossier cree par un salarie"
+      },
+      "porte_observee": "bouton Abweichung melden present sur l onglet Heute (heute.abweichung.tor, ma.abweichung, ma.abweichung.zahl, ma.abweichung.oeffnen)",
+      "ecart_chemin": "Le entry_exact du contrat passe par la mission ; aucun des quatre salaries n a de mission (onglet Plan vide). La porte est offerte depuis Heute, hors mission : ecart de chemin, pas defaut.",
+      "motif": "Aucune mission pour signaler contre, et le signalement lui-meme est une ecriture que ce lot ne joue pas.",
+      "preuve": [
+        "evidence/CH22-MA/chap22-ma.json",
+        "evidence/CH22-MA/p-sim5-m05-plan.png"
+      ]
+    },
+    {
+      "id": "S109-M01",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S109.P01": null,
+        "S109.P02": null,
+        "S109.P03": null,
+        "S109.N01": null,
+        "S109.N02": null
+      },
+      "mecanisme_observe": "Les quatre gestes du contrat sont a l ecran sur les deux dossiers ouverts : Bewerten, Sofortmassnahme, Ursachen festhalten, Erklaerung anfordern (ancres nk.geste.*), plus Massnahme hinzufuegen et Dossier schliessen. Les manques sont nommes dossier par dossier (nk.fehlt.*) : Bewertung fehlt, Sofortmassnahme fehlt, Ursachenanalyse fehlt, Massnahme fehlt, Wirksamkeit nicht geprueft, Noch nicht geschlossen. Compteurs : Offen 2, Wirksamkeit offen 0, Nicht wirksam 0, Geschlossen 0, Alle 2.",
+      "motif": "Les cinq assertions portent sur le RESULTAT des gestes et exigent deux ecritures (la demande du QM puis la reponse du salarie depuis son espace qualite), non jouees par un lot de mesure.",
+      "preuve": [
+        "evidence/CH22-QM/chap22-qm.json",
+        "evidence/CH22-QM/abweichungen.png"
+      ]
+    },
+    {
+      "id": "S109-M02",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S109.P01": null,
+        "S109.P02": null,
+        "S109.P03": null,
+        "S109.N01": null,
+        "S109.N02": null
+      },
+      "mecanisme_observe": "Les quatre gestes du contrat sont a l ecran sur les deux dossiers ouverts : Bewerten, Sofortmassnahme, Ursachen festhalten, Erklaerung anfordern (ancres nk.geste.*), plus Massnahme hinzufuegen et Dossier schliessen. Les manques sont nommes dossier par dossier (nk.fehlt.*) : Bewertung fehlt, Sofortmassnahme fehlt, Ursachenanalyse fehlt, Massnahme fehlt, Wirksamkeit nicht geprueft, Noch nicht geschlossen. Compteurs : Offen 2, Wirksamkeit offen 0, Nicht wirksam 0, Geschlossen 0, Alle 2.",
+      "motif": "Les cinq assertions portent sur le RESULTAT des gestes et exigent deux ecritures (la demande du QM puis la reponse du salarie depuis son espace qualite), non jouees par un lot de mesure.",
+      "preuve": [
+        "evidence/CH22-QM/chap22-qm.json",
+        "evidence/CH22-QM/abweichungen.png"
+      ]
+    },
+    {
+      "id": "S109-M03",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S109.P01": null,
+        "S109.P02": null,
+        "S109.P03": null,
+        "S109.N01": null,
+        "S109.N02": null
+      },
+      "mecanisme_observe": "Les quatre gestes du contrat sont a l ecran sur les deux dossiers ouverts : Bewerten, Sofortmassnahme, Ursachen festhalten, Erklaerung anfordern (ancres nk.geste.*), plus Massnahme hinzufuegen et Dossier schliessen. Les manques sont nommes dossier par dossier (nk.fehlt.*) : Bewertung fehlt, Sofortmassnahme fehlt, Ursachenanalyse fehlt, Massnahme fehlt, Wirksamkeit nicht geprueft, Noch nicht geschlossen. Compteurs : Offen 2, Wirksamkeit offen 0, Nicht wirksam 0, Geschlossen 0, Alle 2.",
+      "motif": "Les cinq assertions portent sur le RESULTAT des gestes et exigent deux ecritures (la demande du QM puis la reponse du salarie depuis son espace qualite), non jouees par un lot de mesure.",
+      "preuve": [
+        "evidence/CH22-QM/chap22-qm.json",
+        "evidence/CH22-QM/abweichungen.png"
+      ]
+    },
+    {
+      "id": "S109-M04",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S109.P01": null,
+        "S109.P02": null,
+        "S109.P03": null,
+        "S109.N01": null,
+        "S109.N02": null
+      },
+      "mecanisme_observe": "Les quatre gestes du contrat sont a l ecran sur les deux dossiers ouverts : Bewerten, Sofortmassnahme, Ursachen festhalten, Erklaerung anfordern (ancres nk.geste.*), plus Massnahme hinzufuegen et Dossier schliessen. Les manques sont nommes dossier par dossier (nk.fehlt.*) : Bewertung fehlt, Sofortmassnahme fehlt, Ursachenanalyse fehlt, Massnahme fehlt, Wirksamkeit nicht geprueft, Noch nicht geschlossen. Compteurs : Offen 2, Wirksamkeit offen 0, Nicht wirksam 0, Geschlossen 0, Alle 2.",
+      "motif": "Les cinq assertions portent sur le RESULTAT des gestes et exigent deux ecritures (la demande du QM puis la reponse du salarie depuis son espace qualite), non jouees par un lot de mesure.",
+      "preuve": [
+        "evidence/CH22-QM/chap22-qm.json",
+        "evidence/CH22-QM/abweichungen.png"
+      ]
+    },
+    {
+      "id": "S109-M05",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S109.P01": null,
+        "S109.P02": null,
+        "S109.P03": null,
+        "S109.N01": null,
+        "S109.N02": null
+      },
+      "mecanisme_observe": "Les quatre gestes du contrat sont a l ecran sur les deux dossiers ouverts : Bewerten, Sofortmassnahme, Ursachen festhalten, Erklaerung anfordern (ancres nk.geste.*), plus Massnahme hinzufuegen et Dossier schliessen. Les manques sont nommes dossier par dossier (nk.fehlt.*) : Bewertung fehlt, Sofortmassnahme fehlt, Ursachenanalyse fehlt, Massnahme fehlt, Wirksamkeit nicht geprueft, Noch nicht geschlossen. Compteurs : Offen 2, Wirksamkeit offen 0, Nicht wirksam 0, Geschlossen 0, Alle 2.",
+      "motif": "Les cinq assertions portent sur le RESULTAT des gestes et exigent deux ecritures (la demande du QM puis la reponse du salarie depuis son espace qualite), non jouees par un lot de mesure.",
+      "preuve": [
+        "evidence/CH22-QM/chap22-qm.json",
+        "evidence/CH22-QM/abweichungen.png"
+      ]
+    },
+    {
+      "id": "S110",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S110.P01": null,
+        "S110.P02": null,
+        "S110.P03": null
+      },
+      "mecanisme_observe": "Second dossier du registre (SONDE A5 24.10, Baustellenkontrolle VT2609-B05 Darmstadt, auteur p-rolle-einsatzleiter) : KORREKTUR nommee, echeance 2026-11-30, etat Offen, gestes Erledigt melden et Zurueckziehen (nk.massnahmen, nk.massnahme, nk.massnahme.stand), ligne WIRKSAMKEIT Nicht geprueft. Realisation et verification sont deux etats distincts et traces.",
+      "motif": "Aucune mesure realisee ni verifiee : annoncer Erledigt puis juger la Wirksamkeit sont des ecritures. Le dossier porteur appartient au cahier VT2609, pas au monde SIM5.",
+      "preuve": [
+        "evidence/CH22-QM/chap22-qm.json"
+      ]
+    },
+    {
+      "id": "S111",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S111.P01": null,
+        "S111.P02": null,
+        "S111.P03": null
+      },
+      "motif": "Rien a rouvrir (Geschlossen 0 ; les deux dossiers portent Noch nicht geschlossen ; le mot wiedereroeffnen n apparait nulle part). L Audit-Mappe existe (/auditmappe, ancres auditmappe.tor/.schirm/.kopf/.anlegen/.leer, Noch keine Audit-Mappe angelegt) mais son bouton Neue Audit-Mappe est DESACTIVE.",
+      "observation_ouverte": {
+        "fait": "Neue Audit-Mappe desactive pour p-rolle-qm ET pour p-rolle-master (Administrator), SANS MOTIF AFFICHE (ni message, ni title, ni refus). p-rolle-einsatzleiter n a pas acces a l ecran (renvoye sur /lage).",
+        "contraste": "Partout ailleurs Josan NOMME ce qui manque quand il desactive un geste (Ohne Tag wird keine Kontrolle vorbereitet ; fehlt die Berechtigung fuer Dateien und Postfach ; Bewertung fehlt ; EIGENTUM DER MASSNAHME UNBEKANNT).",
+        "hypothese_non_eprouvee": "Une Audit-Mappe exigerait au moins un dossier CLOS, et il n y en a aucun (Geschlossen 0).",
+        "ce_qui_trancherait": "Fermer un dossier et regarder si le bouton s active - a faire par un lot autorise a ecrire.",
+        "si_hypothese_juste": "petite dette d honnetete d ecran (le motif n est pas dit)",
+        "si_hypothese_fausse": "vrai blocage de parcours a instruire"
+      },
+      "preuve": [
+        "evidence/CH22-QM/chap22-s111.json",
+        "evidence/CH22-QM/S111-audit-mappe.png",
+        "evidence/CH22-QM/chap22-s111-droits.json",
+        "evidence/CH22-QM/S111-auditmappe-p-rolle-master.png"
+      ]
+    }
+  ],
+  "fait_utile_coordination": "Un signalement reel existe deja dans le registre, cree par un autre lot : dossier SIM5 S108 (S1B remesure 25.10) - signalement reel autorise par d2, etat Erfasst, objet Musterstadt A - deroulement nominal, 2026-10-25, auteur Alice Muster. Il porte sur M01, hors de mon perimetre (mes S108 sont M02-M05) ; je ne m en sers pas pour fermer une instance.",
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 0,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 11,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  }
+}

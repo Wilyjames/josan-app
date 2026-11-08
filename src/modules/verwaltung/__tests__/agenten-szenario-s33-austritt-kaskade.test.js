@@ -144,8 +144,11 @@ describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
   it("④ Unterkunft : une fin ne précède JAMAIS le début (la garde de `freigeben`)", async () => {
     await unterkunftRepository.mitarbeiterEntfernt(WEG, "Wilfrid", "2026-07-01", "Banc: Austritt");
     const [u] = await unterkunftRepository.liste();
-    expect(u.belegungen.find((x) => x.id === "b-s33-1").bis,
-      "une occupation qui n'a jamais eu lieu fausse les nuits, donc les euros").toBe("2026-08-01");
+    // AUDIT-KOSTEN K14 (06.11.2026, lot unterkunft-f2) : borné à son début, le séjour futur gardait UNE nuit
+    // fantôme (08-01→08-01) — celle même que ce banc interdit. Il se retire, tracé ; aucune fin avant un début.
+    expect(u.belegungen.find((x) => x.id === "b-s33-1"),
+      "une occupation qui n'a jamais eu lieu fausse les nuits, donc les euros").toBeUndefined();
+    expect(u.belegungen.every((x) => !x.bis || x.bis >= x.von)).toBe(true);
   });
 
   it("⑤ Material : RIEN ne se rend tout seul — le stock ne bouge pas d'un gramme", async () => {
@@ -229,7 +232,7 @@ describe("S33 · KETTE — un seul clic, toute la cascade", () => {
   it("⑩ un id qui ne désigne personne ne détruit rien, et le rendu NOMME ses branches", async () => {
     const r = await verwaltungRepository.mitarbeiterEntfernt(null, "Wilfrid", null, "Banc: Austritt");
     expect(r).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
-      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
     const leer = await verwaltungRepository.mitarbeiterEntfernt("p-s33-niemand", "Wilfrid", null, "Banc: Austritt");
     expect(leer.fahrgemeinschaften).toBe(0);
     expect(leer.betten).toBe(0);

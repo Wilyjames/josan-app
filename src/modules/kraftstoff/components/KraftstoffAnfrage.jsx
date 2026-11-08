@@ -9,13 +9,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, uid } from "../../../lib/format.js";
-import { DAYS, dateLabel } from "../../../lib/dates.js";
+import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { stufeFehler } from "../stufeFehler.js";
-import { treffpunktVorschlag } from "../treffpunkt.js";
-import { ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
+import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZiel, ZIEL_QUELLE,
+  treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
+import { treffpunktRoute } from "../../../lib/treffpunkt.js";
+import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
+import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
-import { adressePruefen, adresseAusText } from "../../../lib/geo.js";
+import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
 // ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
 // l adresse de ce qui est ecrit ». AUCUNE AUTORITE NEUVE — la proposition
 // (recherche a la sortie du champ/Entrée, jamais à chaque frappe ; le
@@ -23,7 +26,16 @@ import { adressePruefen, adresseAusText } from "../../../lib/geo.js";
 // AdressenErfassen.jsx (einsatzsteuerung) ; on la COMPOSE, pas on la refait.
 import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
-import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
+import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js";
+// ORDRE DE WILFRID (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
+// repository (même clé de cache que le Leitstand, aucune seconde autorité),
+// appliquée par le fabricant unique (logic.js#betragVorschlag), jamais en dur.
+import { useQuery } from "@tanstack/react-query";
+import { kraftstoffRepository } from "../repository.js";
+import { wegToleranzWert, wegToleranzHinweis } from "../wegToleranz.js";
+// REVUE DU 24.10 (relève KW44) : la PORTE du Vorschlag — un montant ne naît
+// qu'avec sa règle lue (vorschlagRegel.js), jamais avant.
+import { vorschlagMitRegel } from "../vorschlagRegel.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE WILFRID (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
@@ -54,6 +66,10 @@ function umwegStatusOhne(status, weg) {
 const LEERER_ENTWURF = {
   besonderheit: false, besonderheitGrund: "", motiv: null, schichtId: null, schichtInfo: null,
   startAdresse: "", zielAdresse: "", umwege: [],
+  // r363.8 (01.11.) : woher die Ziel-Adresse kommt — treffpunkt | baustelle | manuell.
+  zielQuelle: null,
+  // Folge-Delta B : die Eingabe des MA ist beim letzten Schichtwechsel geblieben.
+  zielBehalten: false,
   fahrzeugTyp: "auto", fahrzeugId: null, hinRueck: true, privatFahrzeug: "",
   // Wortlaut 19.07 : « ma demande est pour combien de Baustellen ». Le MA peut
   // indiquer que cette fahrt/Tankfüllung a servi à PLUSIEURS chantiers.
@@ -107,8 +123,58 @@ export function TreffpunktUebernehmenKnopf({ vorschlag, onUebernehmen }) {
   );
 }
 
+// r363.8 (Inhaber 01.11.) : die Ziel-Adresse kommt aus dem Wochenplan — das
+// Feld SAGT es (und bleibt aenderbar). Ist der Treffpunkt der Schicht keine
+// Adresse (z. B. « 07:00 »), wird er nicht eingesetzt, aber genannt.
+export function ZielQuelleMarke({ quelle, tpRoh = "", lauf = null }) {
+  if (quelle === ZIEL_QUELLE.treffpunkt)
+    return (
+      <div className="hint" data-anker="kraftstoff.ziel-aus-treffpunkt">
+        📍 <b>{tt("aus dem Wochenplan (Treffpunkt)")}</b> — {tt("du kannst die Adresse jederzeit ändern.")}
+      </div>);
+  if (quelle === ZIEL_QUELLE.manuell) return null;
+  // Zusatz 01.11. : Karten-Link/Koordinate — die Adresse wird gesucht, oder
+  // es hat nicht geklappt : dann heutiges Ziel, ein Hinweis und der Link.
+  if (lauf && lauf.status === "laedt")
+    return <div className="hint" data-anker="kraftstoff.treffpunkt-wird-aufgeloest">⏳ {tt("Adresse zum Treffpunkt-Link wird gesucht …")}</div>;
+  if (lauf && lauf.status === "fehler")
+    return (
+      <div className="hint" data-anker="kraftstoff.treffpunkt-link-fehler">
+        {tt("Treffpunkt-Link konnte nicht in eine Adresse umgewandelt werden")}
+        {lauf.url && <div><a className="linkbtn" href={lauf.url} target="_blank" rel="noopener noreferrer"
+          data-anker="kraftstoff.treffpunkt-link-oeffnen">🗺 {tt("Link öffnen")}</a></div>}
+      </div>);
+  const r = treffpunktAdresse(tpRoh);
+  if (!r || treffpunktZiel(tpRoh)) return null;
+  const text = clean(String(tpRoh).replace(/https?:\/\/\S+/gi, "")) || tt("Kartenlink");
+  return (
+    <div className="hint" data-anker="kraftstoff.treffpunkt-keine-adresse">
+      {tt("Treffpunkt im Wochenplan")}: „{text}“ — {tt("keine Adresse erkannt, Ziel bleibt die Baustelle.")}
+    </div>);
+}
+
+// Folge-Delta B (Koordinator 01.11., ENTSCHIEDEN : Hinweis statt Rueckfrage) :
+// die eigene Eingabe des MA blieb beim Schichtwechsel stehen. Das Ecran sagt
+// es und bietet die Adresse der neuen Schicht an — ueberschrieben wird nichts.
+export function ZielBehaltenHinweis({ entwurf, schicht, onUebernehmen }) {
+  const v = zielBehaltenVorschlag(entwurf, schicht);
+  if (!v) return null;
+  return (
+    <div className="hint" data-anker="kraftstoff.ziel-aus-eingabe">
+      ✎ {tt("Ziel stammt aus deiner Eingabe, nicht aus der neuen Schicht.")}
+      <div>
+        <button type="button" className="linkbtn" data-anker="kraftstoff.ziel-schicht-uebernehmen"
+          style={{ textAlign: "left" }} onClick={() => onUebernehmen(v)}>
+          ↩ {v.zielQuelle === ZIEL_QUELLE.treffpunkt ? tt("Treffpunkt der Schicht übernehmen")
+            : tt("Adresse der Baustelle übernehmen")}: {v.zielAdresse}
+        </button>
+      </div>
+    </div>);
+}
+
 export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung,
-  adresseSuchen = adresseAusText }) {
+  adresseSuchen = adresseAusText,
+  treffpunktAufloesen = (tp) => treffpunktZielAufloesen(tp, { adresseAusPunkt, kurzLinkPunkt }) }) {
   const maId = me && me.id;
   const [entwurf, setEntwurf] = useState(() => ladeEntwurf(maId));
   const [schritt, setSchritt] = useState(() => Math.min(4, ersteOffeneStufe(ladeEntwurf(maId))));
@@ -206,14 +272,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     if (!clean(adresse)) { setAdressStatus((s) => ({ ...s, [key]: "leer" })); return; }
     setAdressStatus((s) => ({ ...s, [key]: "prueft" }));
     const r = await adressePruefen(adresse);
-    setAdressStatus((s) => ({ ...s, [key]: r.status }));
+    setAdressStatus((s) => ({ ...s, [key]: adresseBlockiert(r) ? r.status : (r.status === "geprueft" ? "geprueft" : "ungeprueft") }));
   };
   // Simple fonction de rendu (pas un composant : l'état vit au parent).
   const adrChip = (k) => {
     const st = adressStatus[k];
     if (st === "prueft") return <span className="kf-ocr laeuft"> 🔍 {tt("wird geprüft …")}</span>;
     if (st === "geprueft") return <span className="kf-chip gruen"> ✓ {tt("Adresse geprüft")}</span>;
-    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>;
+    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>; if (st === "ungeprueft") return <span className="kf-chip"> ⏳ {tt("konnte gerade nicht geprüft werden — Berechnung folgt")}</span>; // AUDIT 10-H1 : source muette, rien ne bloque
     return null;
   };
 
@@ -287,7 +353,18 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     bus: einst.verbrauchBus != null ? einst.verbrauchBus : (sd && sd.verbrauchBus),
   });
   const preis = (sd && +sd.preis) || 2;
-  const vorschlag = route && route.kmGesamt != null ? betragVorschlag(route.kmGesamt, verbrauch, preis) : null;
+  // Weg-Toleranz (ordre du 24.10) : la règle du module, lue — pas un chiffre
+  // d'écran. REVUE DU 24.10 (relève KW44) : tant qu'elle n'est pas lue, il n'y
+  // a PAS de Vorschlag — ni à l'écran (« — ») ni dans ce qui part (« Betrag
+  // offen »). Avant, l'écran passait 0 % au fabricant : le montant déposé par
+  // `einreichen` ne portait pas la tolérance et la ligne « inkl. Weg-Toleranz »
+  // se tait à 0 — rien ne nommait le manque, et le Leitstand mesurait son
+  // Abweichung sur ce faux. La discipline est celle de la Wochenschätzung
+  // (`bereit` exige la lecture, hooks.js) ; la porte vit dans vorschlagRegel.js.
+  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
+  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
+  const vorschlag = vorschlagMitRegel({ kmGesamt: route ? route.kmGesamt : null,
+    verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data });
 
   // ============================================================
   //  DÉCISION n°11 DE WILFRID (05.09.2026) — LE TÜV REFUSE, IL N'AVERTIT PLUS.
@@ -381,14 +458,37 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     return true;
   };
 
+  // Zusatz 01.11. : die Suche der Adresse zu einem Treffpunkt-Link. Nur die
+  // JUENGSTE Suche zaehlt (Schichtwechsel waehrend der Suche).
+  const [tpLauf, setTpLauf] = useState(null);
+  const tpLaufNr = useRef(0);
+  const zielAusTreffpunktOrt = (s) => {
+    const nr = ++tpLaufNr.current;
+    setTpLauf({ schichtId: s.schichtId, status: "laedt", url: null });
+    Promise.resolve().then(() => treffpunktAufloesen(s.tp)).catch(() => null).then((r) => {
+      if (nr !== tpLaufNr.current) return;
+      if (r && r.adresse) {
+        setEntwurf((e) => zielNachAufloesung(e, s.schichtId, r));
+        setTpLauf(null);
+      } else setTpLauf({ schichtId: s.schichtId, status: "fehler", url: (r && r.url) || treffpunktRoute(s.tp) });
+    });
+  };
+
   const waehleSchicht = (s) => {
     // Bloc 17 : « Une Tank-Anfrage ne peut être créée que pour une Schicht
     // confirmée » — bloqué ICI, avec notification et chemin vers la
     // confirmation (bouton « Zur Bestätigung » sous la liste).
     if (bestaetigungFehlt(s)) return;
+    const ziel = zielBeiSchichtwahl({ schicht: s, entwurf });
+    // Zusatz 01.11. : Karten-Link/Koordinate → Adresse suchen (nebenher ; das
+    // Feld bleibt frei, eine Eingabe des MA gewinnt immer).
+    if (ziel.zielQuelle === ZIEL_QUELLE.baustelle && treffpunktOrt(s.tp)) zielAusTreffpunktOrt(s);
+    else { tpLaufNr.current++; setTpLauf(null); }
     patch({
       besonderheit: false, besonderheitGrund: "", motiv: null,
-      schichtId: s.schichtId, zielAdresse: s.zielAdresse,
+      // r363.8 (Inhaber 01.11.) : Ziel = Treffpunkt DIESER Schicht, wenn er eine
+      // Adresse ist ; ein selbst geaendertes Ziel bleibt (treffpunkt.js).
+      schichtId: s.schichtId, ...ziel, zielBehalten: ziel.zielQuelle === ZIEL_QUELLE.manuell,
       schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
       baustellen: [],
     });
@@ -464,10 +564,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // n°76 : départ ET arrivée — les deux se vérifient, toujours.
       const zuPruefen = [["start", entwurf.startAdresse, 2], ["ziel", entwurf.zielAdresse, 2]];
       (entwurf.umwege || []).forEach((u, i) => zuPruefen.push([`umweg${i}`, u.adresse, 3]));
-      for (const [key, adr, schrittNr] of zuPruefen) {
-        const r = await adressePruefen(adr);
-        setAdressStatus((s) => ({ ...s, [key]: r.status }));
-        if (r.status !== "geprueft") {
+      // R3.4 (Kraftstoff zu langsam) : les adresses se vérifient ENSEMBLE ;
+      // le verdict se lit toujours dans l'ordre (départ, arrivée, Umwege).
+      const geprueft = await Promise.all(zuPruefen.map(([, adr]) => adressePruefen(adr)));
+      for (const [i, [key, adr, schrittNr]] of zuPruefen.entries()) {
+        const r = geprueft[i];
+        const blockiert = adresseBlockiert(r); setAdressStatus((s) => ({ ...s, [key]: blockiert || r.status === "geprueft" ? r.status : "ungeprueft" })); // AUDIT 10-H1 : source muette (429, panne, réseau) = pas une adresse inconnue
+        if (blockiert) {
           setFehler(`${tt("Adresse nicht gefunden oder unvollständig")}: „${clean(adr) || "—"}“ — ${tt("bitte eine exakte, echte deutsche Adresse angeben.")}`);
           toast && toast(tt("Anfrage blockiert — Adresse prüfen"), "err");
           setSchritt(schrittNr);
@@ -476,6 +579,25 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         }
       }
     }
+    // R3.4 (Kraftstoff zu langsam) : l'écran confirme dès que L'ÉCRITURE de
+    // la demande a passé (`geschrieben`, rendu par le magasin juste après
+    // `sSet`) — la cloche à la Disposition et la ligne du Verlauf suivent
+    // sans retenir le bouton. Un refus AVANT l'écriture garde le brouillon
+    // entier et dit son motif, comme avant ; une panne APRÈS (cloche,
+    // Verlauf) ne défait pas une demande déjà enregistrée.
+    let quittiert = false;
+    const fertig = () => {
+      if (quittiert) return;
+      quittiert = true;
+      try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
+      // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
+      // est une AUTRE intention et reçoit la sienne.
+      setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" }));
+      setDateien([]); setSchritt(1);
+      toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
+      setBusy(false);
+      onFertig && onFertig();
+    };
     try {
       // n°139 : même contrat que `belegEinreichen` — `dateiId` reste le
       // PREMIER (tout ce qui le lit déjà continue de marcher), `dateiIds`
@@ -524,14 +646,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         dateiId, dateiIds,
         dateiName: (dateien[0] && dateien[0].name) || null,
         dateiNamen: dateien.map((d) => d.name),
-      });
-      try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
-      // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
-      // est une AUTRE intention et reçoit la sienne.
-      setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" }));
-      setDateien([]); setSchritt(1);
-      toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
-      onFertig && onFertig();
+      }, { geschrieben: fertig });
+      fertig();
     // n°245 : le magasin refuse désormais lui aussi (Schicht annulée / non
     // confirmée) et il refuse EN ALLEMAND. Ce toast était le seul de l'écran
     // à ne pas passer par `tt` — un Mitarbeiter polonais y lisait le refus
@@ -541,8 +657,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // Mitarbeiter ne savait plus pourquoi rien n etait parti. Le motif reste
     // ecrit dans la ligne d erreur (`.errbox`, traduite par tt au rendu),
     // comme les controles locaux le font deja.
-    } catch (err) { toast && toast(tt(err.message), "err"); setFehler(String(err && err.message || err || "")); }
-    setBusy(false);
+    } catch (err) {
+      // après la confirmation (cloche, Verlauf) : la demande est enregistrée, rien à défaire
+      if (!quittiert) { toast && toast(tt(err.message), "err"); setFehler(String(err && err.message || err || "")); }
+      else console.warn("[kraftstoff] nach dem Senden", err);
+    }
+    if (!quittiert) setBusy(false);
   };
 
   // ② pré-rempli depuis le profil au premier passage.
@@ -620,7 +740,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   </div>
                 </div>}
               {schichten.map((s) => (
-                <button key={s.schichtId}
+                <button key={s.schichtId} data-anker="kraftstoff.schicht" data-baustelle={s.baustelle || ""} data-datum={s.datum instanceof Date ? isoDay(s.datum) : ""}
                   className={"kfs-schicht" + (entwurf.schichtId === s.schichtId ? " on" : "")}
                   style={!s.bestaetigt ? { opacity: 0.6 } : undefined}
                   title={!s.bestaetigt ? tt("Erst bestätigen, dann Kraftstoff anfragen") : undefined}
@@ -682,14 +802,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 placeholder={tt("z. B. Material vom Lager zur Baustelle bringen …")}
                 onChange={(e) => patch({ besonderheitGrund: e.target.value })} />
               <label className="lbl">{tt("Ziel-Adresse")}{adrChip("ziel")}</label>
-              <input className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
+              <input data-anker="kraftstoff.besonderheit-ziel" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
                 placeholder={tt("Wohin ging die Fahrt?")}
-                onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
+                onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
                   setAdressStatus((s) => ({ ...s, ziel: null })); }}
                 onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("besonderheit-ziel")(e); }}
                 onKeyDown={adrAbgeschlossen("besonderheit-ziel")} />
               <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["besonderheit-ziel"] || 0} tt={tt}
-                suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a })} />
+                suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
             </>
           )}
         </div>
@@ -703,7 +823,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         <div className="kfs-body">
           <div className="kfs-t">{tt("Von wo startest du?")}</div>
           <label className="lbl">{tt("Startadresse")}{adrChip("start")}</label>
-          <input className="inp" value={entwurf.startAdresse} list="kf-adr-liste"
+          <input data-anker="kraftstoff.start-adresse" className="inp" value={entwurf.startAdresse} list="kf-adr-liste"
             placeholder={tt("Straße Nr., PLZ Ort")}
             onChange={(e) => { patch({ startAdresse: e.target.value }); adresseTippen(e.target.value);
               setAdressStatus((s) => ({ ...s, start: null })); }}
@@ -718,14 +838,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           {/* n°76 : « au départ comme à l'arrivée » — le Ziel se saisit/
                complète ICI (prérempli depuis la Schicht), Straße + Ort Pflicht. */}
           <label className="lbl" style={{ marginTop: 8 }}>{tt("Ziel-Adresse (Straße + Ort)")}{adrChip("ziel")}</label>
-          <input className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
+          <input data-anker="kraftstoff.ziel-adresse" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
             placeholder={tt("z. B. Bahnhofstr. 5, 67346 Speyer")}
-            onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
+            onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
               setAdressStatus((s) => ({ ...s, ziel: null })); }}
             onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("schicht-ziel")(e); }}
             onKeyDown={adrAbgeschlossen("schicht-ziel")} />
           <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["schicht-ziel"] || 0} tt={tt}
-            suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a })} />
+            suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
           {/* Ordre de Wilfrid, 23.10 (§0 bis point 7, A3) : « ca doit proposer
               le treffpunkt qui est lier au chantier ». Un GESTE, jamais un
               remplissage silencieux — comme le bouton « Adresse aus dem
@@ -734,9 +854,19 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <TreffpunktUebernehmenKnopf
               vorschlag={treffpunktVorschlag({ baustelle: entwurf.schichtInfo.baustelle,
                 schichten, aktuelleAdresse: entwurf.zielAdresse })}
-              onUebernehmen={(a) => patch({ zielAdresse: a })} />
+              onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.treffpunkt })} />
           )}
-          <div className="hint">{tt("Vorausgefüllt aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
+          {!entwurf.besonderheit && entwurf.schichtId && (
+            <ZielQuelleMarke quelle={entwurf.zielQuelle}
+              tpRoh={(schichten.find((x) => x.schichtId === entwurf.schichtId) || {}).tp || ""}
+              lauf={tpLauf && tpLauf.schichtId === entwurf.schichtId ? tpLauf : null} />
+          )}
+          {!entwurf.besonderheit && entwurf.schichtId && (
+            <ZielBehaltenHinweis entwurf={entwurf}
+              schicht={schichten.find((x) => x.schichtId === entwurf.schichtId) || null}
+              onUebernehmen={(v) => patch({ ...v, zielBehalten: false })} />
+          )}
+          <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
       )}
 
@@ -918,6 +1048,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
             <div className="kf-vh">💡 {tt("Vorschlag — wird von der Disposition geprüft")}</div>
+            {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
+            {vorschlag != null && wegToleranz > 0 &&
+              <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}
           </div>
           {/* n°139 : la liste, et le bouton qui NE DISPARAÎT PLUS — c'est sa
               disparition qui rendait le second document impossible. */}
@@ -941,7 +1074,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           {tuevSperre && <div className="okrow warte">⛔ <span>{tuevSperrZeile}</span></div>}
           {/* S38 (11.09.2026) — SOURCE UNIQUE : la même `tuevSperrZeile` que la
               ligne ⛔ au-dessus et que le message d'erreur du clic (l.262). */}
-          <button className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
+          <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
             {busy ? tt("Wird gesendet …") : "⛽ " + tt("Anfrage senden")}
           </button>
         </div>

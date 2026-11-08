@@ -55,8 +55,7 @@ import { _resetDemo as glockenZuruecksetzen } from "../../notifications/reposito
 import {
   SCHREIB_BEREICHE, MATERIAL_SCHREIBT, DISPO_PLAN_SCHREIBT, FUHRPARK_SCHREIBT,
   DARF_RECHTE_AENDERN, schreibRollen, darfSchreiben, schreibRechteFehler,
-  unentziehbar, darfFuhrparkSchreiben,
-} from "../../../lib/roles.js";
+  unentziehbar, darfFuhrparkSchreiben, BETRIEBSREGELN_ROLLEN } from "../../../lib/roles.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const MAT_TUER = readFileSync(new URL("../../material/repository.js", import.meta.url), "utf8");
@@ -165,12 +164,15 @@ describe("S83 ② 08:12 le retrait s'écrit · 08:13 la porte le sait, sans F5",
   it("Tobias décoche `material` : la saisie passe le validateur et s'enregistre", async () => {
     const r = await rechtUmschalten("material", "material", false);
     expect(r).toEqual({ gespeichert: true, fehler: null });
-    expect((await rechteLesen()).material).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire » ; le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) et garde les deux VUES. Clause remplacee 1:1.
+    expect((await rechteLesen()).material).toEqual(["master", "chefin", "einsatzleiter"]);
   });
 
-  it("il ne peut retirer ni la Geschäftsführung ni lui-même — la protection Q9 tient", () => {
-    expect(unentziehbar("material")).toEqual(["master", "chefin", "teamleiter"]);
-    expect(unentziehbar("material").every((r) => DARF_RECHTE_AENDERN.includes(r))).toBe(true);
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+  it("il ne peut retirer la Geschäftsführung — la protection Q9 tient, resserree", () => {
+    expect(unentziehbar("material")).toEqual(["master", "chefin"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(unentziehbar("material").every((r) => BETRIEBSREGELN_ROLLEN.includes(r))).toBe(true);
     const fehler = schreibRechteFehler("material", ["einsatzleiter"]);
     expect(fehler).toMatch(/^Diese Profile behalten ihr Schreibrecht: /);
   });
@@ -257,7 +259,8 @@ describe("S83 ③ 08:14 — retirer `material` ferme le Lager ET la colonne du p
     const ov = await rechteLesen();
     expect(schreibRollen("plan", ov)).toEqual(DISPO_PLAN_SCHREIBT);
     expect(darfSchreiben("plan", "einsatzleiter", ov)).toBe(true);
-    expect(darfSchreiben("plan", "teamleiter", ov)).toBe(true);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire » ; le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) et garde les deux VUES. Clause remplacee 1:1.
+    expect(darfSchreiben("plan", "teamleiter", ov)).toBe(false);
   });
 });
 
@@ -282,7 +285,7 @@ describe("S83 ④ 08:16 — après rechargement, même verdict sur les deux surf
   it("le rechargement ne RESTITUE rien — la surcharge est dans les Stammdaten, pas dans l'onglet", async () => {
     await rechtUmschalten("material", "material", false);
     const gespeichert = (await sGet(STAMM_KEY, {})).schreibrechte;
-    expect(gespeichert.material).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+    expect(gespeichert.material).toEqual(["master", "chefin", "einsatzleiter"]);
     const neu = await nachF5("material");
     expect(neu.schreibRechte.material).toEqual(gespeichert.material);
   });
@@ -352,7 +355,8 @@ describe("S83 ⑥ contre-épreuve — le voisin `fuhrpark` n'est pas touché", (
     await rechtUmschalten("material", "material", false);
     const ov = await rechteLesen();
     expect(darfSchreiben("material", "einsatzleiter", ov)).toBe(true);
-    expect(darfSchreiben("material", "teamleiter", ov)).toBe(true);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire » ; le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) et garde les deux VUES. Clause remplacee 1:1.
+    expect(darfSchreiben("material", "teamleiter", ov)).toBe(false);
     expect(darfSchreiben("material", "material", ov)).toBe(false);
   });
 

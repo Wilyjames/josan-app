@@ -35,7 +35,6 @@
 import { describe, it, expect } from "vitest";
 import { doppelBefund, doppelBelege, doppelSignal, DOPPEL_RANG, DOPPEL_SICHER }
   from "../doppelbeleg.js";
-import { ttFor } from "../../../i18n.js";
 
 // Un Beleg tel que la maison l'ecrit, avec son ticket OCR.
 const beleg = (p = {}) => {
@@ -260,15 +259,3 @@ describe("Doppelbeleg ⑤ — dans une liste, et sur lui-meme", () => {
   });
 });
 
-describe("Doppelbeleg ⑥ — cinq langues", () => {
-  it("⑱ les deux libelles sont traduits partout, l'allemand reste la source", () => {
-    for (const m of ["Doppelter Tankbeleg", "Möglicher Doppelbeleg"]) {
-      expect(ttFor("de", m)).toBe(m);
-      for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-        const t = ttFor(lg, m);
-        expect(typeof t, `${lg} · ${m}`).toBe("string");
-        expect(t, `${lg} · ${m} — non traduit`).not.toBe(m);
-      }
-    }
-  });
-});

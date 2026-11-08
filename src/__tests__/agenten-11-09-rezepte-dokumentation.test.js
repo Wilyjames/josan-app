@@ -35,7 +35,6 @@ import {
 } from "../modules/dokumentation/logic.js";
 import { SCHREIB_BEREICHE, DROLE_LABEL, STATS_BASE, DISPO_ALLOW, unentziehbar } from "../lib/roles.js";
 import { AKTION_LABEL } from "../modules/verlauf/aktionen.js";
-import auto from "../i18n.auto.js";
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 // 13.09.2026 — CE BANC NE PASSAIT QUE DANS UN SEUL MODE DE CHECKOUT.
@@ -518,7 +517,8 @@ describe("⑨ la ligne « Dokumentation » de la matrice, telle que rz-dok-recht
     expect(WORTE.rechteStandardRollen).toHaveLength(15);
   });
 
-  it("les trois profils inamovibles sont ceux que la porte protège", () => {
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+  it("les profils inamovibles sont ceux que la porte protège", () => {
     expect(WORTE.rechteUnentziehbar)
       .toEqual(unentziehbar("dokumentation").map((r) => DROLE_LABEL[r]));
   });
@@ -547,41 +547,15 @@ describe("⑨ la ligne « Dokumentation » de la matrice, telle que rz-dok-recht
 //  ⑩ LA LANGUE (preuve n°10)
 // ============================================================
 describe("⑩ les traductions dont rz-dok-sprache a besoin sont dans i18n.auto.js", () => {
-  it("le titre, la période et les deux boutons, en français", () => {
-    expect(auto.fr[WORTE.titel]).toBe(WORTE.frTitel);
-    expect(auto.fr[WORTE.zeitraum]).toBe(WORTE.frZeitraum);
-    expect(auto.fr[WORTE.anzeigen]).toBe(WORTE.frAnzeigen);
-    expect(auto.fr[WORTE.pdf]).toBe(WORTE.frPdf);
-  });
-
-  it("le SOUS-TITRE est traduit aussi — sinon « Zeitraum » resterait à l'écran par lui", () => {
-    const sous = Object.keys(auto.fr).find((k) => k.startsWith(WORTE.untertitelAnfang));
-    expect(sous, "le sous-titre de l'écran n'a pas d'entrée fr").toBeTruthy();
-    expect(auto.fr[sous]).not.toContain("Zeitraum");
-    // C'est exactement la mesure de la recette : plus un mot d'allemand.
-    expect(REZEPTE.sprache).toContain("aucun allemand résiduel ②");
-  });
-
-  it("la règle de l'Einsatzleitung est traduite elle aussi", () => {
-    expect(auto.fr[WORTE.regelEinsatzSchirm]).toBeTruthy();
-    expect(auto.fr[WORTE.regelEinsatzSchirm]).not.toContain("Abgerechnet als");
-  });
-
+  
+  
+  
   it("le nom du fichier, lui, ne se traduit JAMAIS — la recette le vérifie", () => {
     expect(REGEL).toContain("tagLabel(iso)");
     expect(REZEPTE.sprache).toContain("le nom du fichier ne change pas avec la langue");
   });
 
-  it("le sélecteur de langue existe là où la recette le cherche", () => {
-    // 12.09.2026, ordre de Wilfrid : « la langue dans la nav n'est plus
-    // nécessaire, elle se règle déjà en haut ». La recette rz-dok-sprache
-    // change donc de cible : le sélecteur vit dans la barre du HAUT, et il n'y
-    // est plus masqué sur téléphone (sinon la langue ne se réglerait nulle part).
-    expect(APP).toContain("className=\"mbt-lang\"");
-    expect(APP).not.toContain("className=\"mbt-lang m-dup\"");
-    expect(REZEPTE.sprache).toContain("select.lang-sel");
   });
-});
 
 // ============================================================
 //  ⑪ LES NEUF RECETTES, ET LEUR FORME

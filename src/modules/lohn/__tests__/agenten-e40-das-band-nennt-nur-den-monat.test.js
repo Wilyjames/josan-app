@@ -106,7 +106,7 @@ function woche(gemeldet) {
 const rendre = (gemeldet) => {
   queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
   queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-  queryClient.setQueryData(["verwaltung", "lohnsperre"], VW);
+  queryClient.setQueryData(["verwaltung", "uebersicht"], VW);
   queryClient.setQueryData(["antraege", "lohn"], []);
   return renderToStaticMarkup(createElement(
     QueryClientProvider, { client: queryClient },
@@ -188,7 +188,8 @@ describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affich
   });
 
   it("le `useMemo` dépend du mois calculé — sinon la carte vieillirait d'un mois", () => {
-    expect(ECRAN).toContain("}, [vwQ.data, sd, res]);");
+    // DROITS-FUITES B2 (06.11.2026) : + medTakt — la carte se refait aussi quand le serveur rend son oui / non médical.
+    expect(ECRAN).toContain("}, [vwQ.data, sd, res, medTakt]);");
   });
 
   it("les trois lecteurs lisent toujours CETTE carte, sous l'identité", () => {
@@ -219,7 +220,7 @@ describe("④ la paie regarde les journées faites, et leurs dates", () => {
     const VW_SPAET = { ...VW, maDokumente: ALLE.map((m) => ({ ...dok(m), ablaufAm: "2026-09-14" })) };
     queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
     queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-    queryClient.setQueryData(["verwaltung", "lohnsperre"], VW_SPAET);
+    queryClient.setQueryData(["verwaltung", "uebersicht"], VW_SPAET);
     queryClient.setQueryData(["antraege", "lohn"], []);
     const html = renderToStaticMarkup(createElement(
       QueryClientProvider, { client: queryClient },
@@ -242,7 +243,7 @@ describe("④ la paie regarde les journées faites, et leurs dates", () => {
       dokumentTypen: [{ id: TYP, name: TYP_NAME, pflicht: false, voraussetzungFuerFunktionen: ["375"] }] };
     queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
     queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-    queryClient.setQueryData(["verwaltung", "lohnsperre"], VW_HIB);
+    queryClient.setQueryData(["verwaltung", "uebersicht"], VW_HIB);
     queryClient.setQueryData(["antraege", "lohn"], []);
     const html = renderToStaticMarkup(createElement(
       QueryClientProvider, { client: queryClient },

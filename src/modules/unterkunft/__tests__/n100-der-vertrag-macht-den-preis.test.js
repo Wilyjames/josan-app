@@ -48,7 +48,7 @@ describe("n°100 · le contrat fait le prix, partout ou nulle part", () => {
     const f = verschwendung([UK], { datum: HEUTE, zuordnungen: ZUO, vertraege: VERTRAG })
       .find((x) => x.typ === "unterbelegt");
     expect(f.kostenJeKopf).toBe(1000);
-    expect(f.text).toContain("1000,00 € je Kopf");
+    expect(f.text).toContain("1.000,00 € je Kopf");
     expect(f.text, "et le n°97 tient toujours").toContain("3/12 geplant");
   });
 
@@ -56,7 +56,7 @@ describe("n°100 · le contrat fait le prix, partout ou nulle part", () => {
     const f = verschwendung([UK], { datum: HEUTE, vertraege: VERTRAG })
       .find((x) => x.typ === "leer");
     expect(f.kostenMonat).toBe(3000);
-    expect(f.text).toContain("3000,00 €/Monat für niemanden");
+    expect(f.text).toContain("3.000,00 €/Monat für niemanden");
   });
 
   it("⑤ quand des mois existent, leur Soll vaut le CONTRAT, pas le champ mort", () => {
@@ -111,3 +111,8 @@ describe("n°100 · le contrat fait le prix, partout ou nulle part", () => {
     expect(monatsKostenAm(alt, VERTRAG, HEUTE)).toBe(3000);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

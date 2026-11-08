@@ -181,3 +181,23 @@ export const SCHIRM_WORT = Object.freeze({
   traeger: "Zuständig",
   vorbedingung: "Vorbedingung",
 });
+
+// ============================================================
+//  K3/fn-kette · « KETTE ABBRECHEN » ET « SCHRITT WIEDERHOLEN ».
+//  Aucun nombre ni nom dans ces phrases (piège ①) : le motif saisi et le nom
+//  de l'étape vivent dans leur propre élément.
+// ============================================================
+export const STEUER_WORT = Object.freeze({
+  abbrechen: "Kette abbrechen",
+  abbrechenFrage: "Diese Kette wirklich abbrechen? Was schon erledigt ist, bleibt erledigt: nichts wird rückgängig gemacht. Weitere Schritte werden nicht mehr ausgeführt.",
+  grund: "Grund des Abbruchs (Pflicht)",
+  grundFehlt: "Ohne Grund wird die Kette nicht abgebrochen.",
+  abbrechenJa: "Ja, Kette abbrechen",
+  nein: "Nein, zurück",
+  wiederholen: "Schritt wiederholen",
+  wiederholenFrage: "Diesen fehlgeschlagenen Schritt noch einmal ausführen? Das frühere Ja bleibt gültig; der Versuch wird im Verlauf festgehalten.",
+  wiederholenJa: "Ja, Schritt wiederholen",
+  abgebrochen: "Diese Kette wurde abgebrochen.",
+  abgebrochenVon: "Abgebrochen von",
+  abgebrochenGrund: "Grund",
+});

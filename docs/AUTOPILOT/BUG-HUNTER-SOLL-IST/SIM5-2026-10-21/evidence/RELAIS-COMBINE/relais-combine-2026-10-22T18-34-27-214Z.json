@@ -1,0 +1,22 @@
+{
+  "evenements": [
+    {
+      "heure_UTC": "2026-10-22T18:32:12.923Z",
+      "etape": "debut_connexion",
+      "compte": "p-rolle-einsatzleiter"
+    },
+    {
+      "heure_UTC": "2026-10-22T18:33:55.851Z",
+      "etape": "build_servi",
+      "compte": "p-rolle-einsatzleiter",
+      "url": "/plan",
+      "valeur": "index-Bm9QYjqY.js"
+    },
+    {
+      "heure_UTC": "2026-10-22T18:34:26.748Z",
+      "etape": "fin_connexion"
+    }
+  ],
+  "build_servi": "index-Bm9QYjqY.js",
+  "erreur": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.wp').first() to be visible\u001b[22m\n"
+}

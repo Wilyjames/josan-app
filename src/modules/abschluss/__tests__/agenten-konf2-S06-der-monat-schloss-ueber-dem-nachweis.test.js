@@ -238,6 +238,7 @@ describe("KONF2 · S06 ⑤ la source : une seule définition, et le lecteur qui 
   const LOGIC = sansCommentaires("modules/abschluss/logic.js");
   const LOHN = lire("modules/lohn/components/LohnBereich.jsx");
   const LOHN_CODE = sansCommentaires("modules/lohn/components/LohnBereich.jsx");
+  const MATRIX_CODE = sansCommentaires("modules/lohn/components/StundensatzMatrix.jsx");
 
   it("« ce LN est encore ouvert » est écrit UNE fois et lu par les DEUX comptes", () => {
     expect((LOGIC.match(/const lnOffen\s*=/g) || []), "une seule définition").toHaveLength(1);
@@ -252,7 +253,32 @@ describe("KONF2 · S06 ⑤ la source : une seule définition, et le lecteur qui 
   });
 
   it("le lecteur du mois passe l'annuaire, et il le tire de `blockDays`", () => {
-    expect(LOHN_CODE, "l'import de la porte").toMatch(/import \{ allEinsaetze, blockDays, FUNKTIONEN \}/);
+    // 31.10.2026 (FEHLER 56) — BANC ADAPTE SUR SON MOTIF. La regle est « le
+    // lecteur de la paie tient les symboles de la porte `lib/woche.js` et
+    // nourrit `nachweisTage` depuis `blockDays` ». Le motif epinglait les TROIS
+    // symboles sur UNE SEULE ligne d'import de `LohnBereich.jsx`. Depuis
+    // `bc2594ed9`, la matrice des Stundensaetze vit dans son propre composant :
+    // `FUNKTIONEN` est importe — du MEME `lib/woche.js` — par
+    // `StundensatzMatrix.jsx`, et `blockDays` reste dans `LohnBereich.jsx` ou il
+    // sert toujours. On lit donc les deux adresses, chacune chez elle, ET on
+    // NOMME la source dans les deux cas : la garantie ne faiblit pas, elle
+    // cesse d'exiger une cohabitation que la maison a defaite.
+    // 04.11.2026 · AUD-D16-G5-012 : les Einsätze de la paie viennent de
+    // `lohnEinsaetzeAus` (lohn/lohnMonatQuelle.js, lue aussi par la sous-vue de
+    // l'App) ; `allEinsaetze` y est importé de la MÊME porte, `blockDays` reste ici.
+    expect(LOHN_CODE, "l'import de la porte").toMatch(/import \{ blockDays \} from "\.\.\/\.\.\/\.\.\/lib\/woche\.js"/);
+    expect(sansCommentaires("modules/lohn/lohnMonatQuelle.js"), "allEinsaetze vient de la MEME porte")
+      .toMatch(/import \{ allEinsaetze \} from "\.\.\/\.\.\/lib\/woche\.js"/);
+    expect(MATRIX_CODE, "`FUNKTIONEN` vient de la MEME porte, dans la matrice")
+      .toMatch(/import \{ FUNKTIONEN \} from "\.\.\/\.\.\/\.\.\/lib\/woche\.js"/);
+    // 31.10.2026 (auflage A1 du verificateur) — NOMMER LA PORTE NE SUFFIT PAS.
+    // L'import pouvait rester intact et la matrice se donner quand meme sa
+    // propre `const FUNKTIONEN`, qui OMBRE la porte : le banc restait vert.
+    // On reprend donc la forme que la clause `lnOffen` tient deja plus haut
+    // dans ce fichier (« une seule définition ») : la seule definition de
+    // `FUNKTIONEN` est celle qui vient de `lib/woche.js`, aucune dans le corps.
+    expect((MATRIX_CODE.match(/(?:const|let|var|function)\s+FUNKTIONEN\b/g) || []),
+      "eine eigene Definition von FUNKTIONEN überschattet die Pforte").toHaveLength(0);
     expect(LOHN_CODE).toMatch(/const nachweisTage = useMemo\(/);
     expect(LOHN_CODE).toMatch(/blockDays\(w\)/);
     expect(LOHN_CODE, "n°116 : le jour annulé reste dehors")

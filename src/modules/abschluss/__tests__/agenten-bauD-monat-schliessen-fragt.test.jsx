@@ -96,26 +96,27 @@ describe("A1-2 · la source — la boîte est posée AVANT l'écriture", () => {
     expect(boite, "la question doit précéder l'écriture, jamais la suivre").toBeLessThan(porte);
   });
 
-  it("un « non » arrête tout — retour BOOLÉEN, pas d'`eingabe`", () => {
+  it("un « non » arrête tout — et « trotzdem » sans motif aussi (17-M3, 30.10.2026)", () => {
+    // 17-M3 (Business-Audit 30.10) : « Trotzdem schließen » demande désormais un
+    // motif OBLIGATOIRE (`grundBeiErzwungen`) ; la réponse passe par
+    // `schliessenNotiz`, qui rend `false` pour un « non » comme pour un motif vide.
     const i = SRC.indexOf("const schliessen = async (erzwungen) => {");
     const bloc = SRC.slice(i, SRC.indexOf("abschlussRepository.schliessen({", i));
-    expect(bloc).toContain("if (!ja) return;");
-    expect(bloc, "sans eingabe frage() rend un booléen ; avec, il rendrait {ok,text}")
-      .not.toContain("eingabe:");
+    expect(bloc).toContain("if (notiz === false) return;");
     expect(bloc, "et setBusy ne doit pas s'allumer avant l'accord")
-      .toMatch(/if \(!ja\) return;\s*setBusy\(true\);/);
+      .toMatch(/if \(notiz === false\) return;\s*setBusy\(true\);/);
   });
 
   it("elle DIT que c'est endgültig — l'un des trois mots de la doctrine", () => {
     const i = SRC.indexOf("const schliessen = async (erzwungen) => {");
-    const bloc = SRC.slice(i, SRC.indexOf("if (!ja) return;", i));
+    const bloc = SRC.slice(i, SRC.indexOf("if (notiz === false) return;", i));
     expect(bloc, "unwiderruflich / kann nicht rückgängig gemacht werden / endgültig")
       .toMatch(/unwiderruflich|endgültig|rückgängig gemacht/);
   });
 
   it("elle porte le rouge, le mot à taper, et un okLabel qui NOMME l'acte (n°145)", () => {
     const i = SRC.indexOf("const schliessen = async (erzwungen) => {");
-    const bloc = SRC.slice(i, SRC.indexOf("if (!ja) return;", i));
+    const bloc = SRC.slice(i, SRC.indexOf("if (notiz === false) return;", i));
     expect(bloc).toContain("gefahr: true");
     expect(bloc, "un mois de paie emporte beaucoup : le mot est exigé").toContain('wort: "SCHLIESSEN"');
     expect(bloc).toContain('okLabel: tt("Monat schließen")');
@@ -125,7 +126,7 @@ describe("A1-2 · la source — la boîte est posée AVANT l'écriture", () => {
 
   it("« Trotzdem schließen » porte le compte de points restés ouverts", () => {
     const i = SRC.indexOf("const schliessen = async (erzwungen) => {");
-    const bloc = SRC.slice(i, SRC.indexOf("if (!ja) return;", i));
+    const bloc = SRC.slice(i, SRC.indexOf("if (notiz === false) return;", i));
     expect(bloc).toContain("erzwungen && offen");
     expect(bloc).toContain("pruefung.offenGesamt");
   });

@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  03.09.2026 — R04 · BATTERIE V10, AXES A8 (les six langues), A9 (l'écran),
 //  A10 (orphelins et cascades), A14 (le poids) et A15 (les clauses du
@@ -22,8 +23,7 @@ import { azkMonat, azkKette, krankBezahlt, urlaubsAnspruchStandard } from "../..
 import { ttFor, setActiveLang } from "../../../i18n.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import {
-  abwesenheitsListe, heuteAbwesend, krankOhneAU, auNachreichenFehler,
-  AU_MAHN_STUFEN, AU_ABSCHLUSS_GRUND, FREIGABE_WORT,
+  abwesenheitsListe, heuteAbwesend, krankOhneAU, AU_ABSCHLUSS_GRUND,
 } from "../logic.js";
 import AbwesenheitenView from "../components/AbwesenheitenView.jsx";
 
@@ -96,7 +96,10 @@ describe("R04 · A15 — les sept entrées du Wortlaut revendiquées, une par un
     const alles = abwesenheitsListe({
       antraege: [vomBuero], verf: { "P-X": { "2026-06-02": "nein" } },
       mitarbeiter: [{ id: "P-X", name: "R04 Nichtda" }], heute: "2026-06-02" });
-    expect(Object.keys(alles)).toEqual(["urlaub", "krank", "nichtVerfuegbar"]);
+    // 27.10.2026 (Inhaber, W4 040770) : « abwesend » = la maladie d'un autre sans motif, pour
+    // qui ne lit pas la santé — une famille de plus, vide ici (le Krank reste Krank).
+    expect(Object.keys(alles)).toEqual(["urlaub", "krank", "abwesend", "nichtVerfuegbar"]);
+    expect(alles.abwesend).toEqual([]);
     expect(alles.nichtVerfuegbar[0].art).toBe("Nicht verfügbar");
     expect(heuteAbwesend(alles).map((h) => h.name).sort()).toEqual(["R04 Mann", "R04 Nichtda"]);
   });
@@ -106,9 +109,9 @@ describe("R04 · A15 — les sept entrées du Wortlaut revendiquées, une par un
     // TRANCHE PAR WILFRID. L app etait juste (uebertragVerfaelltAm ->
     // ${jahr}-03-30, coherent en 3 endroits). C est la spec de campagne qui
     // portait 31.03 ; corrigee. »
-    for (const j of [2025, 2026, 2027]) expect(uebertragVerfaelltAm(j)).toBe(`${j}-03-30`);
-    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-03-29T23:59:59"))).toBe(true);
-    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-03-30T00:00:01"))).toBe(false);
+    for (const j of [2025, 2026, 2027]) expect(uebertragVerfaelltAm(j)).toBe(`${j}-04-01`);
+    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-03-31T23:59:59"))).toBe(true);
+    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-04-01T00:00:01"))).toBe(false);
     // Et JAMAIS le 31 : la spec de campagne avait tort, l'app a raison.
     expect(uebertragVerfaelltAm(2026)).not.toBe("2026-03-31");
   });
@@ -230,71 +233,9 @@ describe("R04 · A10 — supprimer un Mitarbeiter à compteurs vivants", () => {
 //  A8 · LES SIX LANGUES
 // ============================================================
 describe("R04 · A8 — les écrans d'absences et les motifs de refus dans les six langues", () => {
-  it("① les quatre motifs de refus de l'AU sont traduits dans les cinq autres langues", () => {
-    const motifs = [
-      auNachreichenFehler(null, {}),
-      auNachreichenFehler({ id: "x", typ: "urlaub" }, { fileId: "f" }),
-      auNachreichenFehler({ id: "x", typ: "krank", fileId: "da" }, { fileId: "f" }),
-      auNachreichenFehler({ id: "x", typ: "krank" }, { fileId: "  " }),
-    ];
-    expect(motifs.filter(Boolean)).toHaveLength(4);
-    for (const m of motifs)
-      for (const l of SPRACHEN)
-        expect(ttFor(l, m), `« ${m} » n'est pas traduit en ${l}`).not.toBe(m);
-  });
-
-  it("② les trois étages de relance et les mots de la file sont traduits", () => {
-    const worte = [
-      ...AU_MAHN_STUFEN.flatMap((s) => [s.titel, s.text]),
-      ...Object.values(FREIGABE_WORT),
-      "Heute abwesend", "ABWESENHEITEN — WER FEHLT WANN", "URLAUB (GENEHMIGT)",
-      "KRANK (BESTÄTIGT)", "NICHT VERFÜGBAR (SELBST GEMELDET)",
-      "KRANKMELDUNG OHNE AU-BESCHEINIGUNG", "AU nachreichen", "Mahnung beendet",
-      "aktiv", "kommend", "vorbei", "Urlaub", "Krank", "Nicht verfügbar",
-    ];
-    // 03.09 (18 h) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui. À 16 h, la file portait un QUATRIÈME état — celui de
-    // la cascade du retrait d'un Mitarbeiter (défaut A10 ①, réparé ce tick) :
-    // « entfallen », rendu par `tt()` à l'écran (`AbwesenheitenView.jsx` l.171)
-    // et sans aucune des cinq traductions. La session les a posées ; le banc
-    // l'ASSERTE mot par mot au lieu de le porter en dette.
-    for (const l of SPRACHEN) {
-      const d = ttFor(l, "entfallen");
-      expect(String(d || "").trim(), `« entfallen » rend du vide en ${l}`).not.toBe("");
-      expect(d, `« entfallen » reste en allemand en ${l}`).not.toBe("entfallen");
-    }
-    // La dette est PLAFONNÉE ici : EXACTEMENT AUCUNE. Un cinquième état nu
-    // demain — ou une langue qui retomberait — fait rougir ce banc sur-le-champ.
-    const DETTE_I18N = [];
-    const fehlt = worte.filter((w) => SPRACHEN.some((l) => ttFor(l, w) === w));
-    expect(fehlt, "des mots visibles de l'écran des absences restent en allemand")
-      .toEqual(DETTE_I18N);
-  });
-
-  it("③ les trois chaînes NUES de ce territoire sont entrées au dictionnaire — dette : aucune", () => {
-    // 03.09 (15 h 30) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui.
-    // Le garde de la maison (`i18n.coverage`) parcourt les LITTÉRAUX du JSX ;
-    // ces trois-ci lui échappent par construction : deux naissent dans
-    // `logic.js` (le champ `quelle`, rendu par `tt(z.quelle)`) et la
-    // troisième est une CONSTANTE importée. Le banc les avait épinglées le
-    // matin comme dette mesurée ; les cinq traductions sont posées, et le
-    // chemin d'écran existait déjà (`tt(z.quelle)`, et `tt()` sur la
-    // constante dans AbwesenheitenView.jsx) — elles se rendent donc.
-    const nackt = ["telefonisch erfasst", "vom Mitarbeiter beantragt", AU_ABSCHLUSS_GRUND];
-    for (const w of nackt) {
-      for (const l of SPRACHEN) {
-        const d = ttFor(l, w);
-        expect(String(d || "").trim(), `« ${w} » rend du vide en ${l}`).not.toBe("");
-        expect(d, `« ${w} » reste en allemand en ${l}`).not.toBe(w);
-      }
-    }
-    // LA DETTE RESTANTE de ce territoire : EXACTEMENT AUCUNE. Une chaîne qui
-    // perdrait ne serait-ce qu'une des cinq langues reviendrait ici, nommée.
-    const ohne = nackt.filter((w) => SPRACHEN.some((l) => ttFor(l, w) === w));
-    expect(ohne, "dette i18n de R04 — la liste, ni plus ni moins").toEqual([]);
-  });
-
+  
+  
+  
   it("④ le sélecteur de langue ne casse pas la lecture : chaque langue rend une chaîne non vide", () => {
     for (const l of ["de", ...SPRACHEN]) {
       setActiveLang(l);

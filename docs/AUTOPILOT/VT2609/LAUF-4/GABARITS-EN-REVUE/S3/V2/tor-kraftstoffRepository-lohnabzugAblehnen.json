@@ -1,0 +1,28 @@
+{
+  "familie": "tor-kraftstoffRepository-lohnabzugAblehnen",
+  "schirm": "lohnauto",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "kraftstoffRepository.lohnabzugAblehnen"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"chefin-lohn-abzuege\"][data-id=\"${eingabe.id}\"] button:has-text(\"Ablehnen\")"
+    },
+    {
+      "fuelle": "[data-anker=\"chefin-lohn-abzuege\"][data-id=\"${eingabe.id}\"] textarea",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anker=\"chefin-lohn-abzuege\"][data-id=\"${eingabe.id}\"] button:has-text(\"Ablehnung senden\")"
+    }
+  ],
+  "anmerkung": "Lu à la tête 39f14f7cc (train 24 déployé), 07.11.2026. modules/lohn/components/LohnabzuegeTab.jsx:127 rangée de la dette, clef data-id ; modules/lohn/components/LohnabzuegeTab.jsx:142 bouton « Ablehnen » : ouvre la zone de motif ; modules/lohn/components/LohnabzuegeTab.jsx:190 textarea du motif (unique dans la rangée) ; modules/lohn/components/LohnabzuegeTab.jsx:193 « Ablehnung senden » : nein() → ablehnen({id,grund}) sans frage(). Vue lohnauto, onglet « Abzüge ». Pas de frage() : le refus s'écrit au clic d'envoi. RÉSERVE (id prose) : sur les gestes #kontrolle la clef d'id d'eingabe est une phrase de remplacement entre accolades, jamais un id réel — le sélecteur ne trouve alors pas la ligne et le geste est refusé honnêtement ; gabarit correct dans sa forme, il attend que K4 pose l'id réel."
+}

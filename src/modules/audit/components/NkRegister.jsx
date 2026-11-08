@@ -33,26 +33,27 @@
 // ============================================================
 import { useCallback, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
+import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles.js";
+import { berlinDatum } from "../../../lib/dates.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
-  NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer,
+  NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
 
 /** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
  *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
-const STATUS_WORT = Object.freeze({
-  erfasst: "Erfasst",
-  bewertet: "Bewertet",
-  massnahmen: "Maßnahmen festgelegt",
-  korrektur_gemeldet: "Korrektur gemeldet",
-  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
-  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
-  geschlossen: "Geschlossen",
+const STATUS_WORT = Object.freeze({   // EXT-03 (28.10.2026) : les mots vivent au registre ; le livre Qualität (PDF) lit les mêmes
+  erfasst: NK_STATUS_WORT.erfasst,
+  bewertet: NK_STATUS_WORT.bewertet,
+  massnahmen: NK_STATUS_WORT.massnahmen,
+  korrektur_gemeldet: NK_STATUS_WORT.korrektur_gemeldet,
+  wirksamkeit_geprueft: NK_STATUS_WORT.wirksamkeit_geprueft,
+  wirksamkeit_fehlgeschlagen: NK_STATUS_WORT.wirksamkeit_fehlgeschlagen,
+  geschlossen: NK_STATUS_WORT.geschlossen,
 });
 
 /** La gravité de l'affichage, et elle ne commande rien : elle colore le
@@ -67,31 +68,38 @@ const STATUS_TON = Object.freeze({
 /** Les étapes manquantes, mot à mot. `nkFehlendeSchritte` rend les codes ;
  *  ici ils reçoivent leur phrase, et aucune ne porte de nombre. */
 const FEHLT_WORT = Object.freeze({
-  bewertung: "Bewertung fehlt",
-  sofortmassnahme: "Sofortmaßnahme fehlt",
-  ursache: "Ursachenanalyse fehlt",
-  ursache_unvollstaendig: "Ursachenanalyse unvollständig",
-  massnahmen: "Maßnahme fehlt",
-  korrektur: "Korrektur noch nicht gemeldet",
-  wirksamkeit: "Wirksamkeit nicht geprüft",
-  abschluss: "Noch nicht geschlossen",
+  bewertung: NK_FEHLT_WORT.bewertung,
+  sofortmassnahme: NK_FEHLT_WORT.sofortmassnahme,
+  ursache: NK_FEHLT_WORT.ursache,
+  ursache_unvollstaendig: NK_FEHLT_WORT.ursache_unvollstaendig,
+  massnahmen: NK_FEHLT_WORT.massnahmen,
+  korrektur: NK_FEHLT_WORT.korrektur,
+  wirksamkeit: NK_FEHLT_WORT.wirksamkeit,
+  abschluss: NK_FEHLT_WORT.abschluss,
 });
 
-const SCHWERE_WORT = Object.freeze({ gering: "Gering", mittel: "Mittel", hoch: "Hoch" });
-const ART_WORT = Object.freeze({ korrektur: "Korrektur", vorbeugung: "Vorbeugung" });
+const SCHWERE_WORT = NK_SCHWERE_WORT;
+const ART_WORT = NK_ART_WORT;
 
 /** Les filtres de la file. Chacun dit CE QU'IL MONTRE, jamais un nombre dans
  *  sa phrase : le compte vit dans la pastille à côté. */
 const FILTER = Object.freeze([
   { code: "offen", wort: "Offen", nimmt: (n) => nkStatus(n) !== "geschlossen" },
-  { code: "wirksamkeit", wort: "Wirksamkeit offen", nimmt: (n) => nkStatus(n) === "korrektur_gemeldet" },
+  // R3.3 (Inhaber, Etappe 2, point 3) : « Wirksamkeit offen » = ce que le bouton
+  //  permet de verifier — toutes les mesures declarees faites.
+  { code: "wirksamkeit", wort: "Wirksamkeit offen",
+    nimmt: (n) => nkStatus(n) === "korrektur_gemeldet" && nkAlleMassnahmenGemeldet(n) },
   { code: "nicht_wirksam", wort: "Nicht wirksam", nimmt: (n) => nkStatus(n) === "wirksamkeit_fehlgeschlagen" },
   { code: "geschlossen", wort: "Geschlossen", nimmt: (n) => nkStatus(n) === "geschlossen" },
   { code: "alle", wort: "Alle", nimmt: () => true },
 ]);
 
 const text = (v) => String(v == null ? "" : v).trim();
-const tag = (iso) => text(iso).slice(0, 10);
+// AUD-D15-004 (04.11.2026) : « 2026-10-30 · p-rolle-einsatzleiter@josan-test.invalid » — l'ISO
+// et l'adresse du compte. Le jour s'écrit TT.MM.JJJJ (Berlin) ; une adresse e-mail n'est pas un
+// nom : l'écran dit le PROFIL qui a agi (l'e-mail est une donnée personnelle hors de propos ici).
+const tag = (iso) => (text(iso) ? berlinDatum(text(iso)) : "");
+const wer = (person, rolle) => (/@/.test(text(person)) ? (DROLE_LABEL[text(rolle)] || tt("Konto")) : text(person));
 
 /** Une valeur absente s'ÉCRIT. Elle ne se devine pas et elle ne vaut pas zéro. */
 function Wert({ wert, anker = null }) {
@@ -190,8 +198,8 @@ export default function NkRegister({
         return null;
       }
       if (ruf) delete rufeRef.current[nom];
-      await qc.invalidateQueries({ queryKey: NK_QK });
-      setPanel(null);
+      qc.setQueryData(NK_QK, (alt) => nkListeNachGeste(alt, r)); await Promise.all([qc.invalidateQueries({ queryKey: NK_QK }), qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] })]);   // R3.4 Q1 : la liste prend le dossier écrit TOUT DE SUITE, puis relit (la Mappe aussi)
+      setPanel(null); if (toast && !(r && r.unveraendert)) toast(tt(nkGesteWort(nom)), "ok");   // R3.4 Q1 : chaque geste dit son mot
       return r;
     } catch (e) {
       // Une porte qui LÈVE est un défaut de la porte, pas de l'écran : on le
@@ -201,7 +209,7 @@ export default function NkRegister({
     } finally {
       setBusy(false);
     }
-  }, [qc]);
+  }, [qc, toast]);
 
   const schliessenPanel = useCallback(() => {
     rufeRef.current = {}; // panneau referme : le prochain geste est un envoi neuf
@@ -259,9 +267,9 @@ export default function NkRegister({
         ? <ErfassenPanel
           baustellen={baustellen} mitarbeiter={mitarbeiter} busy={busy}
           onAbbrechen={schliessenPanel}
-          onErfassen={(a) => porte("erfassen", a).then((r) => {
-            if (r && toast) toast(tt("Abweichung erfasst"), "ok");
-          })}
+          onErfassen={(a) => porte("erfassen", a)}   /* R3.4 Q1 : le mot vient de la porte, une fois */
+          /* (deux lignes rendues par le geste : le mot ne se dit plus ici, il se dit à la porte) */
+
         />
         : null}
 
@@ -305,8 +313,7 @@ export default function NkRegister({
 function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitarbeiter }) {
   const stand = n.status || nkStatus(n);
   const fehlt = Array.isArray(n.fehlendeSchritte) ? n.fehlendeSchritte : [];
-  const massnahmen = Array.isArray(n.massnahmen) ? n.massnahmen.filter((m) => m && !m.zurueckgezogenAm) : [];
-  const offeneMassnahmen = massnahmen.filter((m) => !m.gemeldetAm);
+  const massnahmen = nkSichtbareMassnahmen(n);
   const geschlossen = stand === "geschlossen";
   const p = (geste) => () => onPanel(panel && panel.geste === geste ? null : { geste });
 
@@ -323,10 +330,23 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         <span>{tt(NK_HERKUNFT[n.herkunft && n.herkunft.art] || "")}</span>
         {n.ziel && n.ziel.bezeichnung ? <span>{n.ziel.bezeichnung}</span> : null}
         <span>{tag(n.erfasstAm)}</span>
-        {n.erfasstVon ? <span>{n.erfasstVon}</span> : null}
+        {n.erfasstVon ? <span>{wer(n.erfasstVon, n.erfasstRolle)}</span> : null}
       </div>
 
       {n.beschreibung ? <p className="nk-d-grund">{n.beschreibung}</p> : null}
+
+      {/* R3.3 (Inhaber, Etappe 2 point 5) : les Meldungen qui completent ce
+          dossier — qui, quand, quoi. */}
+      {Array.isArray(n.ergaenzungen) && n.ergaenzungen.length
+        ? <ul className="nk-m-liste" data-anker="nk.ergaenzungen">
+          {n.ergaenzungen.map((e, i) => (
+            <li key={i} className="nk-m" data-anker="nk.ergaenzung">
+              <span><b>{e.von || ""}</b>{" · "}{tag(e.am)}</span>
+              <span className="nk-m-t">{e.beschreibung || tt("zu ergänzen")}</span>
+            </li>
+          ))}
+        </ul>
+        : null}
 
       <dl className="nk-gitter">
         <div className="nk-paar">
@@ -353,7 +373,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
           <dd>
             {n.wirksamkeit
               ? <span className="nk-w" data-anker="nk.wirksamkeit">
-                {tt(n.wirksamkeit.wirksam === true ? "Bestätigt" : "Nicht wirksam")}
+                {tt(nkWirksamkeitWort(n))}
               </span>
               : <span className="nk-offen" data-anker="nk.wirksamkeit">{tt("Nicht geprüft")}</span>}
           </dd>
@@ -393,7 +413,10 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               {!geschlossen
                 ? <Geste anker="nk.geste.zuruecknehmen" wort="Zurückziehen"
                   titel={tt("Diese Maßnahme zurückziehen — mit Grund.")}
-                  bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                  // R3.3 : la porte `massnahmeZurueckziehen` garde
+                  //  `nichtkonformitaet_massnahme` ; le bouton demandait
+                  //  `nichtkonformitaet` et restait ferme a l Einsatzleitung.
+                  bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
                   onClick={() => onPanel({ geste: "zuruecknehmen", massnahmeId: m.id })} />
                 : null}
             </li>
@@ -468,11 +491,23 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
             verdict n est pas « wirksam », et avec JOSAN-V2-R10 le dossier
             reclame lui-meme ce second controle. */}
         {!geschlossen && (!n.wirksamkeit || n.wirksamkeit.wirksam !== true)
-          && !offeneMassnahmen.length && massnahmen.length
+          && nkAlleMassnahmenGemeldet(n)
           ? <Geste anker="nk.geste.wirksamkeit" wort="Wirksamkeit prüfen" stark
             titel={tt("Mit Nachweis festhalten, ob die Maßnahme gewirkt hat — sie kann auch NICHT gewirkt haben.")}
             bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("wirksamkeit")} />
+          : null}
+        {/* AUD-D15-001 (04.11.2026) — LE BOUTON MANQUAIT SANS UN MOT. La règle
+            (Inhaber-Entscheid 27.10, R3.3 point 3 : toutes les mesures d'abord)
+            reste ; l'écran dit maintenant POURQUOI « Wirksamkeit prüfen » n'est
+            pas là, et QUI doit agir — la Korrektur automatique d'une Kontrolle
+            porte le nom d'une autre personne que le QM. */}
+        {!geschlossen && (!n.wirksamkeit || n.wirksamkeit.wirksam !== true)
+          && !nkAlleMassnahmenGemeldet(n) && nkSichtbareMassnahmen(n).length
+          ? <span className="nk-panel-hinweis" data-anker="nk.wirksamkeit-wartet">
+            {tt("Wirksamkeit prüfbar, sobald alle Maßnahmen erledigt gemeldet sind — offen bei:")}{" "}
+            {[...new Set(nkSichtbareMassnahmen(n).filter((m) => !m.gemeldetAm)
+              .map((m) => m.verantwortlich || "—"))].join(", ")}</span>
           : null}
         {!geschlossen
           ? <Geste anker="nk.geste.schliessen" wort="Dossier schließen"
@@ -637,11 +672,11 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
         </Feld>
         <Feld label="Verantwortlich" anker="nk.panel.verantwortlich">
-          <input className="nk-inp" type="text" list="nk-ma" value={verantwortlich}
-            onChange={(e) => setVerantwortlich(e.target.value)} />
-          <datalist id="nk-ma">
-            {(mitarbeiter || []).map((m) => <option key={m.id || m.name} value={m.name} />)}
-          </datalist>
+          {(mitarbeiter || []).length ? <JosanWahl className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>   {/* 04.11.2026 · AUD-D15-007 : une PERSONNE de l'annuaire, plus un texte libre */}
+            <option value="">{tt("— Person wählen —")}</option>
+            {(mitarbeiter || []).filter((m) => m && m.name).map((m) => <option key={m.id || m.name} value={m.name}>{m.name}</option>)}
+          </JosanWahl> : <input className="nk-inp" type="text" value={verantwortlich}
+            onChange={(e) => setVerantwortlich(e.target.value)} />}   {/* annuaire non lu : la saisie reste possible */}
         </Feld>
         <Feld label="Frist" anker="nk.panel.frist">
           {/* 01.10.2026 · QM3 — LA DATE PASSE PAR LE CHAMP DE LA MAISON.
@@ -755,16 +790,30 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
   }
 
   if (geste === "schliessen") {
+    // AUD-D15-002 (04.11.2026) : les étapes R13 manquantes se nomment ICI, et la
+    // clôture sans elles exige une Ausnahme motivée (la porte `schliessen` la refuse sinon).
+    const offen = nkSchritteVorAbschluss(n);
     return (
       <PanelRahmen anker="nk.panel.schliessen" titel="Dossier schließen" senden="Schließen"
         busy={busy} onAbbrechen={onAbbrechen}
-        onSenden={() => onPorte("schliessen", { id, text: eins })}>
+        kannSenden={!offen.length || !!begruendung.trim()}
+        grund="Begründung der Ausnahme fehlt."
+        onSenden={() => onPorte("schliessen", { id, text: eins, ausnahme: offen.length ? begruendung : "" })}>
         <p className="nk-panel-hinweis">
           {tt("Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
         </p>
+        {offen.length
+          ? <p className="nk-panel-hinweis" data-anker="nk.panel.schliessen-offen">
+            {offen.map((k) => tt(NK_FEHLT_WORT[k] || k)).join(" · ")}</p>
+          : null}
         <Feld label="Anmerkung" anker="nk.panel.schliessen-text">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
         </Feld>
+        {offen.length
+          ? <Feld label="Begründung der Ausnahme" anker="nk.panel.schliessen-ausnahme">
+            <textarea className="nk-inp" rows={2} value={begruendung} onChange={(e) => setBegruendung(e.target.value)} />
+          </Feld>
+          : null}
       </PanelRahmen>
     );
   }
@@ -790,14 +839,15 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
 //  module nomme lui-même : « zu welcher Baustelle, Person oder Sache ».
 // ------------------------------------------------------------
 const ZIEL_ART = Object.freeze([
-  { art: "akte", wort: "Baustelle" },
+  // R3.3 : « baustelle » comme la Meldung du Mitarbeiter, la Demo-Welt et la vue du chantier (smart/verbunden.js) ; l id est le TITRE du Kasten, pas un numero d Akte.
+  { art: "baustelle", wort: "Baustelle" },
   { art: "person", wort: "Person" },
   { art: "sache", wort: "Sache" },
 ]);
 
 function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen }) {
   const [herkunft, setHerkunft] = useState("");
-  const [zielArt, setZielArt] = useState("akte");
+  const [zielArt, setZielArt] = useState("baustelle");
   const [zielId, setZielId] = useState("");
   const [titel, setTitel] = useState("");
   const [beschreibung, setBeschreibung] = useState("");
@@ -809,7 +859,7 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
   //  hasard, et le dossier visait un objet que personne ne pouvait retrouver.
   //  On ne montre que ce qu on peut DESIGNER : les entrees sans identifiant
   //  sont ecartees, plutot que de fabriquer un identifiant qui n en est pas un.
-  const kandidaten = zielArt === "akte"
+  const kandidaten = zielArt === "baustelle"
     ? (baustellen || []).filter((b) => b && b.id).map((b) => ({ id: b.id, name: b.name || b.id }))
     : zielArt === "person"
       ? (mitarbeiter || []).filter((m) => m && m.id).map((m) => ({ id: m.id, name: m.name || m.id }))

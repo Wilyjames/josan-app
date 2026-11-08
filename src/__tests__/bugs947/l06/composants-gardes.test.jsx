@@ -192,7 +192,7 @@ describe("S174-6 / S174-7 · MaterialWaechter — elle ne se rendort plus", () =
     // autre entre-temps, et l'effacer a l'aveugle jetterait son ecriture —
     // au prix d'un rejeu redondant, inoffensif ici, mais la justesse de cette
     // ligne ne doit pas dependre de la garantie d'un module voisin.
-    expect(WAECHTER).toMatch(/if \(zuletzt\.current === signatur\) zuletzt\.current = null;/);
+    expect(WAECHTER).toMatch(/if \(zuletzt\.current === signatur( && !istVerweigerung\(e\))?\) zuletzt\.current = null;/);   // R3.4 : un refus de droit ne se rejoue pas
     expect(WAECHTER, "l'oubli n'est jamais inconditionnel")
       .not.toMatch(/\n\s*zuletzt\.current = null;/);
     expect(WAECHTER, "et le motif se voit encore").toMatch(/console\.warn\("\[material\] waechter", e\)/);

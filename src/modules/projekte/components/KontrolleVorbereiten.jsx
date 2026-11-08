@@ -57,7 +57,7 @@ import { clean } from "../../../lib/format.js";
 // Les sept jours en abrégé viennent de `lib/dates.js` : on ne recopie pas la
 // liste — deux listes auraient divergé au premier correctif.
 import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
-import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx";
+import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx"; import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js"; import KontrolleErfassung from "./KontrolleErfassung.jsx"; import { erfassungUebernehmen } from "../../../lib/kontrolleErfassung.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
@@ -70,7 +70,7 @@ export default function KontrolleVorbereiten({
   week = null, bi = null, startTag = null, sd = null, akte = null,
   dokumente = null, aktuellesDokument = null, kette = null,
   qualifikationen = null, freigabe = null,
-  akteur = "", darfSchreiben = false,
+  akteur = "", darfSchreiben = false, darfVorbereiten = darfSchreiben,   // QCM C9 (30.10.2026) : VORBEREITEN hat ein eigenes Recht (`sonder.kontrolle_vorbereiten` ODER « Dateien & Postfach », vom Host geurteilt) ; die übrigen Gesten am Dokument bleiben bei `darfSchreiben`
   onVorbereiten, onHerunterladen, onExport, onDrucken,
   // 30.09.2026 · Wortlaut 258 — « ca doi etre pouvoir visible avant de
   // tellecharger » « en pdf ». Elle descend sans être lue ici : c'est
@@ -93,7 +93,7 @@ export default function KontrolleVorbereiten({
   // la donner, tel que la matrice le règle aujourd'hui.
   freigabeGelesen = true, darfFreigeben = false, freigabeRollen = null,
   onFreigeben, onFreigabeZurueckziehen,
-  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast,
+  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast, onErfassungSpeichern, onFoto, darfErfassen = darfSchreiben, // R34 : la saisie « In der App ausfüllen » (dateien || qm_freigabe)
 }) {
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
   const [gewaehlt, setGewaehlt] = useState(
@@ -144,16 +144,16 @@ export default function KontrolleVorbereiten({
     if (nachgefuehrt.current === zeichen) nachgefuehrt.current = "";
   };
   useEffect(() => {
-    if (!darfSchreiben || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;
+    if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;
     if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
     const u = nachfuehrEntscheid({
-      letzte: aktuellesDokument, entwurf, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
+      letzte: aktuellesDokument, entwurf: erfassungUebernehmen(entwurf, aktuellesDokument) /* R34 : la saisie suit, sans version de plus */, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
     });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
     const zeichen = aktuellesDokument.id + "|" + vorbereitungInhalt(u.inhalt, { ohneFelder: ["vorbereitet_von"] });
     if (nachgefuehrt.current === zeichen) return;
     nachgefuehrt.current = zeichen;
-    Promise.resolve(onVorbereiten({ ...entwurf, ...u.inhalt }, {
+    Promise.resolve(onVorbereiten({ ...erfassungUebernehmen(entwurf, aktuellesDokument), ...u.inhalt }, {
       gabarit, umfang: vorbereitung.umfang, nachfuehrung: true, von: u.von || null,
       grund: u.ohneDatum ? NACHFUEHRUNG_GRUND_OHNE_DATUM : NACHFUEHRUNG_GRUND,
     }))
@@ -193,7 +193,7 @@ export default function KontrolleVorbereiten({
     // Seuls le plan et la version rangée déclenchent ; les fils de l'hôte
     // changent d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entwurf, aktuellesDokument, schonDa, darfSchreiben, freigabeGelesen]);
+  }, [entwurf, aktuellesDokument, schonDa, darfVorbereiten, freigabeGelesen]);
 
   // Choisir « une Schicht » ramène à UN jour : le formulaire n'a qu'un
   // `Datum:`, et laisser trois jours cochés sous ce mot serait un mensonge de
@@ -238,7 +238,7 @@ export default function KontrolleVorbereiten({
       const r = await onVorbereiten(entwurf, { gabarit, umfang: vorbereitung.umfang });
       if (r && r.refus) { setRefusText(r.refus.text || ""); return; }
       setRefusText("");
-      if (toast) toast(tt("Kontrollbogen vorbereitet — er liegt im Baustellen-Postfach."));
+      if (toast && (!r || !r.art || r.art === "angelegt")) toast(tt("Kontrollbogen vorbereitet — er liegt im Baustellen-Postfach."));   // W1-f · 14-M5 : « unveraendert »/« neue_version » ont déjà leur phrase
     } catch (e) {
       if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err");
     } finally { setLaeuft(false); }
@@ -326,7 +326,7 @@ export default function KontrolleVorbereiten({
         </div>
         <div className="kvb-meta">
           <span>{KONTROLLE_VORLAGE_ID}</span>
-          {akte && <span>{clean(akte)}</span>}
+          {akte && <span>{clean(akte && typeof akte === "object" ? akte.nummer : akte)}</span>}{/* AUD-D15-010 (04.11.2026) */}
           {week && week.tag && <span>{tt("KW")} {clean(week.tag)}</span>}
         </div>
         {onSchliessen &&
@@ -496,7 +496,7 @@ export default function KontrolleVorbereiten({
 
       {/* ---- les gestes. Un geste impossible n'est pas grisé : il n'est pas là ---- */}
       <div className="kvb-akt" data-anker="kontrolle.aktionen">
-        {darfSchreiben &&
+        {darfVorbereiten &&
           <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus || !freigabeGelesen}
             /* 29.09.2026 · C5 — CE BOUTON REFUSAIT SANS DIRE POURQUOI. Le
                motif était bien À L'ÉCRAN (`kvb-noch-nichts`, l.239), mais pas
@@ -522,20 +522,20 @@ export default function KontrolleVorbereiten({
             📥 {tt("Herunterladen")}
           </button>}
       </div>
-      {!darfSchreiben &&
-        <p className="kvb-leer" data-testid="kvb-ohne-recht">
-          {tt("Zum Vorbereiten eines Kontrollbogens fehlt die Berechtigung für Dateien und Postfach.")}
+      {!darfVorbereiten &&
+        <p data-anker="kvb-ohne-recht" className="kvb-leer" data-testid="kvb-ohne-recht">
+          {tt("Zum Vorbereiten eines Kontrollbogens fehlt das Recht „Baustellenkontrolle vorbereiten“ (oder „Dateien & Postfach“).")}
         </p>}
 
       {/* ---- le document lui-même : aperçu, PDF, impression, versions,
               retour signé. Un seul moteur, celui de F4 — l'écran et la feuille
               lisent la même règle. ---- */}
-      {aktuellesDokument &&
+      {aktuellesDokument && <KontrolleErfassung dokument={aktuellesDokument} darfSchreiben={darfErfassen} onSpeichern={onErfassungSpeichern ? (e) => onErfassungSpeichern(aktuellesDokument, e) : undefined} onFoto={onFoto} toast={toast} />}{aktuellesDokument &&
         <section className="kvb-block kvb-dok" data-testid="kvb-dokument" data-anker="kontrolle.dokument">
           <DokumentAnsicht
             dokument={aktuellesDokument}
             kette={Array.isArray(kette) ? kette : []}
-            gabarit={gabarit}
+            gabarit={gabarit || gabaritFuerDokument(aktuellesDokument) /* R34 : sans jour choisi, le bogen rangé garde son gabarit */}
             darfSchreiben={darfSchreiben}
             akteur={akteur}
             onVersion={onVersion}

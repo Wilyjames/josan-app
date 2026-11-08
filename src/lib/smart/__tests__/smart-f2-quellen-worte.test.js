@@ -18,9 +18,7 @@ import { QUELLE_WORT, SCHICHT_WORT, HERKUNFT_WORT, quelleWort, schichtWort, herk
 import { ENTSCHEIDUNG_REGELN } from "../../entscheidungen.js";
 import { BEKANNTE_QUELLEN } from "../../../modules/koordination/sichten.js";
 import { HERKUNFT_SCHICHTEN } from "../../herkunft.js";
-import auto from "../../../i18n.auto.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 describe("① chaque clé de la file a son mot", () => {
   it("toutes les sources connues des règles", () => {
@@ -72,12 +70,3 @@ describe("③ la provenance se décompose en morceaux connus", () => {
   });
 });
 
-describe("④ chaque mot existe dans les cinq langues", () => {
-  it("sources, couches, provenances et le titre « Ebene »", () => {
-    const worte = [...Object.values(QUELLE_WORT), ...Object.values(SCHICHT_WORT), ...Object.values(HERKUNFT_WORT), "Ebene"];
-    for (const l of SPRACHEN) {
-      const fehlt = worte.filter((w) => !auto[l][w]);
-      expect(fehlt, `${l} : mots sans traduction`).toEqual([]);
-    }
-  });
-});

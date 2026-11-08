@@ -21,7 +21,7 @@
 // ============================================================
 //  n°266 — et elle sait SORTIR : le Beleg arrivé (ou l'étage supérieur
 //  atteint) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLeitstand } from "../hooks.js";
 //  24.09.2026 · n°453 — LA FABRIQUE DES RELANCES A QUITTÉ CE FICHIER.
 //  Même patron que le KoordinationWaechter (l.18-21) : « la RÈGLE vit dans le
@@ -33,11 +33,22 @@ import { useLeitstand } from "../hooks.js";
 //  PASS qui commente le désastre.
 import { tankbelegMahnungen } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+//  30.10.2026 · QCM Q-143 (W1K.2) — « Cloches automatiques sans navigateur
+//  ouvert ». Diese Mahnung soll eines Tages vom Server kommen. An dem Tag
+//  muss DIESER Wächter schweigen: beide Seiten bauen dieselbe Kennung
+//  `ks-beleg-mahnung:<beleg>:<stufe>`, und `raeumeAuf` der einen Seite
+//  entfernte, was die andere gerade gelegt hat. Die Uhr sagt, wer führt.
+import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
 
 
 export default function KraftstoffWaechter({ aktiv = true }) {
   const lt = useLeitstand({ enabled: !!aktiv, bearbeiter: "Kraftstoff" });
   const gesendet = useRef(new Set());
+  // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
+  // (mesuré au repos : `raeumeAuf` relisait `state:notifv2` à chaque relecture).
+  // Le soll se juge comme le cache : par identifiant (n°453).
+  const [tor] = useState(() => waechterTor());
 
   useEffect(() => {
     if (!aktiv || !lt.anfragen || !lt.anfragen.length) return;
@@ -56,13 +67,19 @@ export default function KraftstoffWaechter({ aktiv = true }) {
     // n°266 — SORTIE (§11.1) : le Beleg arrivé fait taire sa relance, et
     // l'étage franchi remplace le précédent au lieu de s'y ajouter (Wortlaut
     // §39 : pas de doublons). Le garde plus haut assure que la source existe.
+    // Die Frage an die Uhr steht VOR dem Tor: ein Tor, das einen Lauf als
+    // „erledigt“ merkt, den es gar nicht gemacht hat, schwiege auch noch,
+    // wenn der Server die Familie wieder zurückgibt.
     (async () => {
-      if (lot.length) {
-        await notificationsRepository.sendeAlle(lot);
-        for (const m of lot) gesendet.current.add(m.id);
-      }
-      await notificationsRepository.raeumeAuf({ praefix: "ks-beleg-mahnung:",
-        typen: ["tankbeleg_mahnung"], sollIds: soll });
+      if (serverFuehrt(await waechterUhrLesen(), WAECHTER_FAMILIEN.TANKBELEG)) return;
+      await tor.lauf(sollSignatur(meldungen.map((m) => m.id), soll), async () => {
+        if (lot.length) {
+          await notificationsRepository.sendeAlle(lot);
+          for (const m of lot) gesendet.current.add(m.id);
+        }
+        await notificationsRepository.raeumeAuf({ praefix: "ks-beleg-mahnung:",
+          typen: ["tankbeleg_mahnung"], sollIds: soll });
+      });
     })().catch((e) => console.warn("[kraftstoff] Mahnungen", e));
   }, [aktiv, lt.anfragen]);
 

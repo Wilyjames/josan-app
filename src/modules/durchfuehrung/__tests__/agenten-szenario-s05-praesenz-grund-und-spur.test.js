@@ -202,7 +202,7 @@ describe("S05 ③ — l'écran appelle bien la règle, et il écrit sa trace", (
     // Les deux sites la lisent en booléen (`!await korrekturFreigabe(…)`) :
     // une chaîne non vide est vraie, le contrat d'avant tient au mot près.
     expect(PKX).toMatch(/return grund \|\| true;/);
-    expect(PKX).toMatch(/&& !await korrekturFreigabe\(g, \{ feld: "ist_" \+ feld/);
+    expect(PKX).toMatch(/&& !\(frei = await korrekturFreigabe\(g, \{ feld: "ist_" \+ feld/);   // 27.10.2026 : toujours lu en booléen — la phrase est gardée pour la porte (ist-eine-regel-drei-schirme)
   });
 });
 

@@ -9,7 +9,7 @@
 //  reconstituées depuis l'Einsatzplanung + les Anfragen Kraftstoff
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euroTausend } from "../../lib/format.js";
 import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
@@ -79,8 +79,8 @@ export function tuevInfo(tuevBis, now = new Date()) {
   const tage = tageBisBerlin(tuevBis, now);
   if (tage == null) return null;
   if (tage < 0)   return { stufe: "abgelaufen", farbe: "rot",    tage };
-  if (tage <= 7)  return { stufe: "dringend",   farbe: "rot",    tage };
-  if (tage <= 30) return { stufe: "bald",       farbe: "orange", tage };
+  if (tage <= FUHRPARK_WARN_STUFEN[2]) return { stufe: "dringend",   farbe: "rot",    tage };   // REP.5 : 7
+  if (tage <= FUHRPARK_WARN_STUFEN[1]) return { stufe: "bald",       farbe: "orange", tage };   // REP.5 : 30
   return { stufe: "ok", farbe: "gruen", tage };
 }
 
@@ -258,6 +258,47 @@ export function einstellungenFehler({ verbrauchAuto, verbrauchBus } = {}) {
   return null;
 }
 
+// ---------- AUD-D10-302 (04.11.2026) — plausibilité avant d'écrire ----------
+//  Mesuré à l'audit : 75 l/100 km et une panne à 38 050 € acceptés avec un
+//  « ✓ Gespeichert » — c'était « 7,5 » et « 380,50 » qu'un champ numérique
+//  avait lus de travers. La saisie n'est PAS refusée (un engin de chantier ou
+//  un moteur neuf existent) : au-delà de ces seuils, l'écran demande une
+//  confirmation explicite qui RÉPÈTE le chiffre lu.
+//  Seuils : un bus de neuf places consomme ~12 l/100 km (VERBRAUCH_STANDARD) ;
+//  30 en est plus du double. 5 000 € est le prix d'un moteur d'occasion.
+export const VERBRAUCH_PLAUSIBEL_MAX = 30;
+export const KOSTEN_PLAUSIBEL_MAX = 5000;
+const plausibelZahl = (n) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 }).format(n);
+/** Rend la question à poser (texte allemand) ou "" si la valeur est plausible. */
+export function verbrauchPlausibelFrage(v) {
+  const n = v == null || v === "" ? NaN : +v;
+  if (!(n > VERBRAUCH_PLAUSIBEL_MAX)) return "";
+  return `${plausibelZahl(n)} l/100 km ist ungewöhnlich hoch (mehr als ${VERBRAUCH_PLAUSIBEL_MAX}). Wirklich so speichern? Gemeint war vielleicht ${plausibelZahl(n / 10)} l/100 km.`;
+}
+export function kostenPlausibelFrage(v) {
+  const n = v == null || v === "" ? NaN : +v;
+  if (!(n > KOSTEN_PLAUSIBEL_MAX)) return "";
+  return `${euroTausend(n)} ist ein ungewöhnlich hoher Betrag (mehr als ${euroTausend(KOSTEN_PLAUSIBEL_MAX)}). Wirklich so speichern?`;   // n°91 : l'euro passe par la maison (euroTausend)
+}
+
+// ---------- AUD-D10-303 (04.11.2026) — « nicht gesendet » ----------
+//  Mesuré : l'Übernahme signée s'affichait (« ZULETZT EINGETRAGEN: 12500 KM ·
+//  ÜBERNAHME ») alors qu'aucun PATCH state:fuhrpark n'était parti — l'écriture
+//  attendait dans la file de l'appareil, et l'écran ne le disait pas.
+//  `eintraege` est ce que `ausstehendeSchreibungen()` rend ; `vorher` l'instantané
+//  `{clef: ts}` pris avant le geste. Rend vrai si CE geste attend encore l'envoi
+//  (entrée nouvelle ou horodatage bougé), quel qu'en soit le motif (netz inclus).
+export const NICHT_GESENDET_PROTOKOLL = "Nicht gesendet — das Protokoll liegt nur auf diesem Gerät und wird automatisch nachgesendet, sobald die Verbindung steht.";
+export function fuhrparkStempel(eintraege, key) {
+  const e = (eintraege || []).find((x) => x && x.key === key);
+  return e ? e.ts || "?" : null;
+}
+export function fuhrparkNichtGesendet(eintraege, key, vorher = null) {
+  const e = (eintraege || []).find((x) => x && x.key === key);
+  if (!e) return false;
+  return vorher == null || (e.ts || "?") !== vorher;
+}
+
 // ---------- Validation du formulaire véhicule ----------
 export const kennzeichenNorm = (s) => clean(s).toUpperCase();
 
@@ -312,6 +353,34 @@ export function historieVon(zuordnungen, fahrzeugId) {
 //  Gültigkeitszeitraum (von→bis) ; l'historique permet de savoir QUI conduisait
 //  QUEL véhicule à QUELLE date — utilisé par « Fahrten je Fahrzeug » et la conso.
 const dtag = (x) => (x ? String(x).slice(0, 10) : null);
+
+/** R33 · DÉCISION DU 27.10 (Koordinator, par délégation du Inhaber) —
+ *  PLUSIEURS VOITURES COURANTES POUR UN HOMME : SEULEMENT AVEC MOTIF, PARTOUT.
+ *  Rend le véhicule COURANT, autre que `fahrzeugId`, que `mitarbeiterId`
+ *  tient déjà (miroir `fahrzeug.mitarbeiterId`, ou période ouverte), sinon
+ *  null. `S` = { fahrzeuge, zuordnungen }. */
+export function fahrzeugAndersBesetzt(S, fahrzeugId, mitarbeiterId) {
+  if (!mitarbeiterId) return null;
+  const fz = (S && S.fahrzeuge) || [];
+  const direkt = fz.find((x) => x && x.id !== fahrzeugId && x.mitarbeiterId === mitarbeiterId);
+  if (direkt) return direkt;
+  const offen = ((S && S.zuordnungen) || []).find((z) => z && z.fahrzeugId !== fahrzeugId
+    && z.mitarbeiterId === mitarbeiterId && !z.bis);
+  return offen ? (fz.find((x) => x && x.id === offen.fahrzeugId) || { id: offen.fahrzeugId, kennzeichen: offen.fahrzeugId }) : null;
+}
+
+/** Combien de véhicules courants l'homme tient (miroir), `fahrzeugId` compris. */
+export function fahrzeugeVon(S, mitarbeiterId) {
+  if (!mitarbeiterId) return 0;
+  return ((S && S.fahrzeuge) || []).filter((x) => x && x.mitarbeiterId === mitarbeiterId).length;
+}
+
+/** Le refus nomme QUI et QUELLE plaque ; il finit par « Grund angeben » :
+ *  l'écran pose alors la question du motif (`periodeGrundKlaeren`). */
+export function zweitesFahrzeugText(wer, fahrzeug) {
+  const k = (fahrzeug && (fahrzeug.kennzeichen || fahrzeug.id)) || "?";
+  return `${wer || "Mitarbeiter"} fährt bereits ${k} — dort zuerst freigeben oder Grund angeben`;
+}
 
 /** Affectation (période) couvrant `dateIso` pour un véhicule (la plus récemment
  *  ouverte en cas de chevauchement au jour de bascule). von ≤ jour ≤ bis (bis
@@ -389,6 +458,13 @@ export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis, fahrzeugId, id
     if (belegt) return `Fahrzeug ist in diesem Zeitraum bereits vergeben (${belegt.mitarbeiterName || belegt.mitarbeiterId}) — Grund angeben`;
   }
   if (!bis) {
+    // R33 — UNE PERIODE QU'ON ROUVRE (edition, `id` connu) ne ferme rien :
+    // contrairement a la saisie neuve (`zuordnungMitPeriode` clot l'ouverte),
+    // `periodeBearbeiten` ne touche qu'elle. Vider « Bis » derriere une autre
+    // periode ouverte du meme vehicule posait donc DEUX conducteurs courants.
+    const nochOffen = id && fahrzeugId && zuordnungen.find((z) => z && z.id !== id
+      && z.fahrzeugId === fahrzeugId && !z.bis && z.mitarbeiterId);
+    if (nochOffen) return `Fahrzeug hat bereits eine offene Periode (${nochOffen.mitarbeiterName || nochOffen.mitarbeiterId}) — diese zuerst beenden`;
     const anderes = zuordnungen.find((z) => z && z.id !== id && z.mitarbeiterId === mitarbeiterId
       && !z.bis && z.fahrzeugId && z.fahrzeugId !== fahrzeugId);
     if (anderes) return "Mitarbeiter hat bereits ein anderes Fahrzeug offen — Grund angeben";
@@ -595,7 +671,7 @@ export function ereignisFehler(e) {
   const x = e || {};
   if (!x.fahrzeugId) return "Fahrzeug wählen";
   if (!EREIGNIS_TYPEN.includes(x.typ)) return "Ereignistyp wählen";
-  if (!x.datum) return "Datum ist Pflicht";
+  const datumFehler = !x.datum ? "Datum ist Pflicht" : ereignisDatumFehler(x.datum); if (datumFehler) return datumFehler;   // REP.4
   if (!clean(x.beschreibung)) return "Beschreibung ist Pflicht";
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   return null;
@@ -772,7 +848,7 @@ export function fuehrerscheinStatus(fs, now = new Date()) {
       const tage = tageBisBerlin(fs.gueltigBis, now);
       if (tage == null) return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
       if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
-      if (tage <= 60) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };
+      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
     }
   }
   return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
@@ -1104,7 +1180,12 @@ export function tuevMeldungStufen(fahrzeug, now = new Date()) {
 //  Rechnung an die Leitung. Statuts du cycle sur l'Ereignis (typ panne).
 // ============================================================
 export const PANNE_STATUS = ["gemeldet", "geschaetzt", "an_leitung", "erledigt"];
-export function panneStatusInfo(s) {
+// AUD-D10-305 (04.11.2026) : une panne SAISIE PAR LE FUHRPARK (ni meldungVon
+// ni meldungMaId) s'affichait « vom Mitarbeiter gemeldet ». Le second
+// argument (l'Ereignis) dit qui l'a portée ; sans lui, la lecture d'hier.
+export function panneStatusInfo(s, ereignis = null) {
+  if ((s === "gemeldet" || !s) && ereignis && !ereignis.meldungMaId && !ereignis.meldungVon)
+    return { label: "vom Fuhrpark erfasst", farbe: "rot" };
   switch (s) {
     case "geschaetzt": return { label: "Kosten geschätzt", farbe: "blau" };
     case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" };
@@ -1181,12 +1262,27 @@ export function offeneFahrzeugAnfragen(bestand, fahrzeugId) {
  *  Le filtre est le MÊME que celui de la cascade : `x.fahrzeugId === id`.
  *  `offeneAnfragen` vit à côté des artes : elles ne sont pas détruites, elles
  *  sont FERMÉES — la boîte le dit dans sa propre phrase. */
+/** 06.11.2026 · LAUF 4, F1-2 (audit-kosten) — CE QUI EST DE L'ARGENT NE PART
+ *  PAS AVEC LA VOITURE. Kfz-Kosten, polices et Ereignisse chiffres sont deja
+ *  dans la Statistik, mois clos compris : le retrait d'un vehicule les garde
+ *  (le vehicule est archive). La boite et la trace lisent la meme regle. */
+export function fahrzeugKostenBleibt(schluessel, x) {
+  if (schluessel === "kfzKosten" || schluessel === "versicherungen") return true;
+  if (schluessel === "ereignisse") return !!x && (Number(x.kosten) || 0) > 0;
+  return false;
+}
+
 export function fahrzeugKaskadeUmfang(bestand, fahrzeugId) {
   const b = bestand || {};
-  const zaehle = (arr) => (Array.isArray(arr) ? arr : [])
-    .filter((x) => x && x.fahrzeugId === fahrzeugId).length;
-  const umfang = {};
-  for (const art of FAHRZEUG_KASKADE_ARTEN) umfang[art.schluessel] = zaehle(b[art.schluessel]);
+  const eigene = (arr) => (Array.isArray(arr) ? arr : [])
+    .filter((x) => x && x.fahrzeugId === fahrzeugId);
+  const umfang = { kostenBleiben: 0 };
+  for (const art of FAHRZEUG_KASKADE_ARTEN) {
+    const alle = eigene(b[art.schluessel]);
+    const bleiben = alle.filter((x) => fahrzeugKostenBleibt(art.schluessel, x)).length;
+    umfang[art.schluessel] = alle.length - bleiben;
+    umfang.kostenBleiben += bleiben;
+  }
   umfang.offeneAnfragen = offeneFahrzeugAnfragen(b, fahrzeugId).length;
   return umfang;
 }
@@ -1212,12 +1308,15 @@ export function fahrzeugKaskadeText(umfang, uebersetzen) {
   // dans « Mit gelöscht werden … » ferait annoncer une destruction qui n'a pas
   // lieu — le contraire même de ce que la boîte doit à celui qui décide.
   const offen = +((umfang || {}).offeneAnfragen) || 0;
-  const anfragenSatz = offen
+  let anfragenSatz = offen
     ? " " + offen + " " + t(offen === 1 ? "offene Fahrzeug-Anfrage" : "offene Fahrzeug-Anfragen")
       + " " + t("wird mit dem Grund „Fahrzeug entfernt“ geschlossen.")
     : "";
+  const bleibt = +((umfang || {}).kostenBleiben) || 0;
+  if (bleibt) anfragenSatz += " " + bleibt + " " + t(bleibt === 1 ? "Kosten-Posten bleibt" : "Kosten-Posten bleiben")
+    + " " + t("in der Statistik; das Fahrzeug wird archiviert.");
   if (!zeilen.length)
-    return offen
+    return (offen || bleibt)
       ? t("Es wird nichts weiter gelöscht.") + anfragenSatz
       : t("Es hängt nichts weiter an diesem Fahrzeug.");
   const teile = zeilen.map((z) => z.anzahl + " " + t(z.anzahl === 1 ? z.ein : z.mehr));
@@ -1314,4 +1413,344 @@ export function meineFahrzeugProtokolle(bestand, wer) {
     if (grund) aus.push({ fahrzeug: f, dokument: d, grund });
   }
   return aus;
+}
+
+// ============================================================
+//  30.10.2026 · K3-FUHRPARK-M (Business-Audit 09, M2 / M5 / M6) — DER FAHRER
+//  SIEHT SEINEN TÜV UND SEINEN ADAC, UND DER NEUE TÜV WIRD DORT EINGETRAGEN,
+//  WO DIE GLOCKE HINFÜHRT. Am Dateiende : das LAUF-4-Drehbuch zitiert diese
+//  Datei mit Zeilennummern.
+// ============================================================
+/** M2 · Der TÜV-Chip auf der MA-Karte « MEIN FAHRZEUG » (dieselbe Skala wie
+ *  `tuevInfo`, derselbe Berliner Tag). `null` ohne lesbares TÜV-Datum. */
+// 04.11.2026 · AUD-D20-G5-007 (Business-Audit) — « TÜV BIS » et « gültig bis » SANS DATE chez le Mitarbeiter : l'écran
+// (legacy/App.jsx:20438, :20374) formate par `dateLabel`, qui ne lit qu'un objet Date et rend "" pour la chaîne ISO du
+// magasin. Le jour (Berlin) devient une Date à midi — lisible par tout formateur de jour, sans glissement de fuseau.
+function tagAlsDatum(x) {
+  const t = berlinTag(x);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || "");
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : null;
+}
+export function maTuevChip(fahrzeug, now = new Date()) {
+  const t = tuevInfo(fahrzeug && fahrzeug.tuevBis, now);
+  if (!t) return null;
+  const abgelaufen = t.stufe === "abgelaufen";
+  return {
+    farbe: t.farbe, tage: t.tage, abgelaufen, datum: tagAlsDatum(fahrzeug.tuevBis) || fahrzeug.tuevBis, datumIso: berlinTag(fahrzeug.tuevBis) || null,   // AUD-D20-G5-007
+    text: abgelaufen ? "TÜV abgelaufen — Fahrzeug nicht nutzen, Fuhrpark anrufen"
+      : t.stufe === "ok" ? "TÜV bis" : "TÜV läuft bald ab",
+  };
+}
+
+/** M6 · Was der Fahrer bei einer Panne braucht : der ADAC-Schutz seines
+ *  Fahrzeugs (Nummer, gültig bis). `null`, wenn das Fahrzeug kein ADAC hat. */
+export function maAdacZeile(fahrzeug) {
+  if (!fahrzeug || !fahrzeug.adac) return null;
+  return { nummer: clean(fahrzeug.adacNummer) || null, bis: fahrzeug.adacBis || null };
+}
+
+/** M6 · Dieselbe Angabe als ein Satz (Karte und Panne-Dialog). */
+export function maAdacText(fahrzeug, fmtDatum = (d) => d) {
+  const a = maAdacZeile(fahrzeug);
+  if (!a) return null;
+  // AUD-D20-G5-007 : la chaîne d'abord (formateur d'hier), sinon le jour en Date (dateLabel de l'écran) ; aucune date
+  // écrite → pas de « gültig bis » orphelin.
+  const lesbar = (v) => { try { const r = v == null ? "" : fmtDatum(v); return r == null ? "" : clean(String(r)); } catch { return ""; } };
+  const bis = a.bis ? (lesbar(a.bis) || lesbar(tagAlsDatum(a.bis))) : "";
+  return `🛟 ADAC${a.nummer ? "-Nr. " + a.nummer : ""}${bis ? " · gültig bis " + bis : ""}`;
+}
+
+/** M5 · Das neue TÜV-Datum aus der Eingabe : « TT.MM.JJJJ » oder
+ *  « JJJJ-MM-TT », STRENG (kein 30.02., kein zweistelliges Jahr).
+ *  Rend die ISO-Form oder `null`. */
+export function tuevDatumLesen(text) {
+  const s = String(text == null ? "" : text).trim();
+  let j, m, t;
+  let x = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
+  if (x) [t, m, j] = [+x[1], +x[2], +x[3]];
+  else if ((x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s))) [j, m, t] = [+x[1], +x[2], +x[3]];
+  else return null;
+  const d = new Date(Date.UTC(j, m - 1, t));
+  if (d.getUTCFullYear() !== j || d.getUTCMonth() !== m - 1 || d.getUTCDate() !== t) return null;
+  return `${String(j).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(t).padStart(2, "0")}`;
+}
+
+// ============================================================
+//  QCM 30.10.2026 · LOS-F1 — DIE ENTSCHEIDE DES INHABERS ZUM FUHRPARK.
+//
+//  Quelle: docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md auf
+//  `docs/inhaber-entscheide` — FP.1, REP.1, REP.4, REP.5, FP.2, K15.2b.
+//  Jede Antwort ist ein Entscheid; der Wortlaut steht über jedem Absatz.
+//
+//  WARUM AM ENDE DER DATEI: LAUF-4/drehbuch zitiert Zeilen dieser Datei mit
+//  fester Nummer (`scripts/v10/lauf4/kontrollen.mjs:1868` → `logic.js:42`,
+//  `drehbuch/2026-12-03.v3.json` → `:161`, dazu 22 weitere in
+//  `PROFILE-LAUF-4.json` und `HERITAGE-LAUF-4.json`). Neuer Code darf keine
+//  Zeile verschieben. Die drei Stellen, die oben doch angefasst wurden
+//  (`tuevInfo` 82/83, `fuehrerscheinStatus` 810), sind zeilengleich ersetzt
+//  und in keiner dieser Zitatlisten genannt.
+// ============================================================
+
+// ---------- REP.5 — EINE EINZIGE WARNSTAFFEL: 60/30/7 ----------
+//  Wortlaut des Inhabers: « Parc auto : une seule échelle d'alerte →
+//  a) Oui, une seule échelle 60/30/7 ».
+//
+//  WAS GEMESSEN WAR. Der Fuhrpark trug seine Tageszahlen an fünf Stellen
+//  getrennt im Quelltext: `tuevInfo` (7 und 30), `WARTUNG_WARNUNG` (60 und
+//  30), `fuehrerscheinStatus` (60), `TUEV_STUFEN` (60/30/7) und der Schirm
+//  (`components/FuhrparkBereich.jsx`, 30). Fünf Abschriften derselben
+//  Staffel: ändert einer eine Zahl, sagen zwei Bildschirme am selben Tag
+//  zwei Wahrheiten über dasselbe Datum — genau das, was der Inhaber mit
+//  „eine einzige Staffel“ ausschließt.
+//
+//  WAS HIER STEHT. Eine benannte Quelle (`FUHRPARK_WARN_STUFEN`), ein
+//  Name je Stufe, und eine Leiter (`fuhrparkWarnStufe`), die aus der Staffel
+//  gelesen wird und nicht aus einer Zahl im Code. Die Bank
+//  `qcm-los-f1-fuhrpark.test.js` liest zusätzlich den QUELLTEXT des Moduls
+//  und fällt, sobald irgendeine Leiter des Fuhrparks eine Tagesgrenze
+//  benutzt, die keine Sprosse dieser Staffel ist.
+export const FUHRPARK_WARN_STUFEN = TUEV_STUFEN;              // [60, 30, 7]
+
+/** Der deutsche Name je Sprosse. Nur diese drei Sprossen gibt es. */
+// 31.10.2026 · Nachtrag K3-PRÜFER-W (#43) — „die eine Quelle ist genau
+// genommen eineinhalb": die drei Zahlen standen hier ein ZWEITES Mal als
+// Schlüssel. Wer die Staffel ändert, musste zwei Stellen anfassen, und ⑤
+// merkte es nicht (ein Schlüssel ist keine Reihe). Die Namen hängen jetzt
+// an den Sprossen selbst — von weit nach nah, in der Ordnung der Staffel.
+const FUHRPARK_WARN_WORTE = ["bald", "dringend", "kritisch"];
+export const FUHRPARK_WARN_NAMEN = Object.freeze(Object.fromEntries(
+  FUHRPARK_WARN_STUFEN.map((s, i) => [s, FUHRPARK_WARN_WORTE[i] || "kritisch"])));
+
+/** Die eine Leiter: aus Resttagen die Sprosse der einen Staffel.
+ *  `abgelaufen` liegt unter der Staffel (ein überschrittenes Datum ist keine
+ *  Vorwarnung mehr), `ok` darüber. `stufe` ist die Sprossenzahl selbst, damit
+ *  Glocke und Ampel denselben Schlüssel tragen.
+ *  @returns {{name, stufe, farbe, tage}} — `stufe` null bei `ok`/`abgelaufen`. */
+export function fuhrparkWarnStufe(tage) {
+  if (tage == null || !Number.isFinite(+tage)) return null;
+  const t = +tage;
+  if (t < 0) return { name: "abgelaufen", stufe: null, farbe: "rot", tage: t };
+  for (let i = FUHRPARK_WARN_STUFEN.length - 1; i >= 0; i--) {
+    const s = FUHRPARK_WARN_STUFEN[i];
+    if (t <= s) return { name: FUHRPARK_WARN_NAMEN[s], stufe: s, farbe: s <= 30 ? "rot" : "orange", tage: t };
+  }
+  return { name: "ok", stufe: null, farbe: "gruen", tage: t };
+}
+
+// ---------- REP.4 — EREIGNISDATUM HÖCHSTENS HEUTE + 5 JAHRE ----------
+//  Wortlaut des Inhabers: « Parc auto : date d'événement dans le futur →
+//  a) Au plus aujourd'hui + 5 ans ».
+//
+//  `ereignisFehler` verlangte ein Datum, aber keine Obergrenze: ein Tippfehler
+//  im Jahr (2206 statt 2026) ging durch die Tür und stand danach als „letzte
+//  Wartung“ im Dossier — `ereignisZeitlage` (n°329) kann ein künftiges Datum
+//  nur ANZEIGEN, abgewiesen wurde es nie. Die Grenze ist der Tag von Berlin,
+//  wie bei jeder anderen Frist dieses Moduls (`tageBisBerlin`), damit das
+//  Urteil nicht an der Uhr dessen hängt, der das Formular ausfüllt.
+export const EREIGNIS_ZUKUNFT_JAHRE = 5;
+export const EREIGNIS_ZUKUNFT_REFUS = "Datum liegt zu weit in der Zukunft (höchstens heute + 5 Jahre)";
+
+/** Die Obergrenze als ISO-Tag (Berlin): heute + `EREIGNIS_ZUKUNFT_JAHRE`.
+ *  B-01 / K1E-12 (K1-Entscheid 31.10.): gibt es den Tag im Zieljahr nicht
+ *  (29.02. → kein Schaltjahr), gilt der letzte Tag des Zielmonats, der 28.02.
+ *  So wirkte die Grenze schon vorher; nur das errechnete Datum wird gültig. */
+export function ereignisDatumGrenze(now = new Date()) {
+  const heute = berlinTag(now);
+  if (!heute) return null;
+  const [j, m, t] = String(heute).split("-");
+  const zielJahr = +j + EREIGNIS_ZUKUNFT_JAHRE;
+  const letzter = new Date(Date.UTC(zielJahr, +m, 0)).getUTCDate();
+  return `${String(zielJahr).padStart(4, "0")}-${m}-${String(Math.min(+t, letzter)).padStart(2, "0")}`;
+}
+
+/** null = in Ordnung, sonst der Refus (tt-Schlüssel). */
+export function ereignisDatumFehler(datum, now = new Date()) {
+  if (!datum) return null;
+  const grenze = ereignisDatumGrenze(now);
+  const tag = berlinTag(datum);
+  if (!grenze || !tag) return null;
+  return tag > grenze ? EREIGNIS_ZUKUNFT_REFUS : null;
+}
+
+// ---------- K15.2b — ÜBERNAHME EINES FAHRZEUGS IN DER WERKSTATT ----------
+//  Wortlaut des Inhabers: « Prendre un véhicule "au garage" ou "immobilisé" →
+//  a) Refuser la prise en charge, comme pour le covoiturage (⚠ retrait) ».
+//
+//  WAS GEMESSEN WAR. `protokollAnlegen` (repository.js) prüfte bei einer
+//  Übernahme den TÜV (`fahrzeugNutzungssperre`) und den Führerschein
+//  (`fuehrerscheinSperrText`) — den ZUSTAND des Fahrzeugs nicht. Ein Wagen
+//  mit `status: "werkstatt"` oder `"stillgelegt"` ließ sich also per QR
+//  selbst abholen; die Karte sagte es (`fahrzeugWarnung`, n°418), aber
+//  niemand hielt die Hand auf. Die Fahrgemeinschaft weist denselben Wagen
+//  seit dem 02.09 ab (`fahrgemeinschaft/logic.js#FAHRT_GESPERRTE_STATUS`).
+//
+//  AUSDRÜCKLICHE RÜCKNAHME (⚠ retrait): Was bisher nur gemeldet wurde, wird
+//  jetzt verweigert. Der Entscheid vom 02.09 (n°418) bleibt dort, wo er
+//  gilt — die ZUORDNUNG darf weiter vorbereiten, `fahrzeugWarnung` ist
+//  unverändert. Verweigert wird allein die ÜBERNAHME, der Griff zum
+//  Schlüssel. Die Regel wohnt hier, nicht in `fahrgemeinschaft/logic.js`:
+//  jenes Modul importiert den Fuhrpark, umgekehrt gäbe es einen Importkreis.
+export const UEBERNAHME_GESPERRTE_STATUS = Object.freeze({
+  werkstatt: "Fahrzeug ist in der Werkstatt",
+  stillgelegt: "Fahrzeug ist stillgelegt",
+});
+
+/** null = die Übernahme darf unterschrieben werden, sonst der Refus.
+ *  Dasselbe Schlusswort wie beim TÜV (`TUEV_SPERR_HINWEIS`), damit ein Mensch
+ *  an allen Türen des Fuhrparks denselben Satz liest. */
+export function uebernahmeStatusSperre(fahrzeug) {
+  const wort = UEBERNAHME_GESPERRTE_STATUS[clean(fahrzeug && fahrzeug.status)];
+  return wort ? `${wort} — ${TUEV_SPERR_HINWEIS}` : null;
+}
+
+// ---------- FP.1 — DER FAHRER LIEST ADAC-AUSWEIS UND VERSICHERUNG ----------
+//  Wortlaut des Inhabers: « Le conducteur lit la carte ADAC et l'assurance →
+//  a) Oui, lecture seule, ces deux types de documents seulement ».
+//
+//  Drei Dinge stehen in diesem Satz, und alle drei stehen hier:
+//   · DER FAHRER — nicht ein Profil. Wer das Fahrzeug hat, sagt `meinFahrzeug`
+//     (Zuordnung oder unterschriebene Übernahme), die Autorität, die dieses
+//     Modul für „bei mir“ schon trägt. Kein Recht wandert dafür in den Code
+//     und kein Recht der Rechte-Matrix wird gelockert.
+//   · NUR LESEND — hier wird gelesen und nichts geschrieben. Die Schreibtür
+//     des Postfachs (`fahrzeugDokumentAnlegen`/`-Loeschen`) verlangt
+//     unverändert `fuhrparkRechtFehler`; ein Fahrer kommt dort nicht durch.
+//   · NUR DIESE ZWEI ARTEN — eine geschlossene Liste. `fahrzeugschein`,
+//     `tuev`, `rechnung` und `sonstiges` bleiben dem Fuhrpark; das eigene
+//     `uebergabeprotokoll` sieht der Fahrer weiterhin über
+//     `meineFahrzeugProtokolle` (eigener Entscheid vom 22.10, nicht dieser).
+export const FAHRER_DOK_ARTEN = Object.freeze(["adac", "versicherung"]);
+
+/** Darf der Fahrer eine Dokumentart seines Fahrzeugs lesen? */
+export function fahrerDarfDokumentLesen(art) {
+  return FAHRER_DOK_ARTEN.includes(clean(art));
+}
+
+/** Die Papiere, die der Fahrer seines Fahrzeugs lesen darf — nur lesend.
+ *  @param bestand {fahrzeuge, protokolle, dokumente} — das Fuhrpark-Dossier.
+ *  @param wer id des Mitarbeiters, oder {id, name}.
+ *  @returns [{fahrzeug, dokument, art, grund}] — leer, wenn er keines hat. */
+export function meineFahrzeugPapiere(bestand, wer) {
+  const meines = meinFahrzeug(bestand, wer);
+  if (!meines) return [];
+  return ((bestand && bestand.dokumente) || [])
+    .filter((d) => d && d.fahrzeugId === meines.fahrzeug.id && fahrerDarfDokumentLesen(d.art))
+    .map((d) => ({ fahrzeug: meines.fahrzeug, dokument: d, art: clean(d.art), grund: meines.grund }));
+}
+
+// ---------- FP.2 — DIE GLOCKE GEHT AUCH AN DEN, DER DEN WAGEN HAT ----------
+//  Wortlaut des Inhabers: « Parc auto : cloche aussi pour qui a le véhicule
+//  par protocole → a) Oui ».
+//
+//  `FuhrparkWaechter` schickte die TÜV-Staffel an `dispo:fuhrpark` und
+//  `dispo:chefin`. Wer den Wagen tatsächlich fährt, erfuhr nichts — und ein
+//  abgelaufener TÜV ist für ihn das gesetzliche Verbot, am nächsten Morgen
+//  loszufahren. Gelesen wird der AKT, nicht der Spiegel: das letzte nicht
+//  widerrufene Protokoll dieses Fahrzeugs, wenn es eine Übernahme ist. Fehlt
+//  es, bleibt die Glocke bei den zwei Büroprofilen — es wird niemand
+//  erfunden, und der Spiegel `mitarbeiterId` entscheidet hier nichts.
+/** Der Mitarbeiter, der dieses Fahrzeug per Protokoll hat, oder null. */
+export function fahrerPerProtokoll(protokolle, fahrzeugId) {
+  const letztes = letztesProtokoll(protokolle, fahrzeugId);
+  if (!letztes || letztes.art !== "uebernahme") return null;
+  const id = clean(letztes.maId);
+  return id ? { maId: id, maName: clean(letztes.maName) || null, protokoll: letztes } : null;
+}
+
+/** Die Empfänger einer Fuhrpark-Glocke zu einem Fahrzeug, in fester Ordnung:
+ *  die zwei Büroprofile, dann der Mann, der den Wagen hat.
+ *  Feste Ordnung, weil die Glocken-Ids daraus gebaut werden. */
+export const FUHRPARK_GLOCKE_BUERO = Object.freeze(["dispo:fuhrpark", "dispo:chefin"]);
+
+// ------------------------------------------------------------
+//  31.10.2026 · Auflage (b) von K3-PRÜFER-W (#43) — ZWEI ANTWORTEN AUF
+//  DIESELBE FRAGE, UND KEINE ENTHIELT DIE ANDERE.
+//
+//  Der Train (`e404daaac`, Business-Audit 09 M2, K3-FUHRPARK-M) läutet beim
+//  Mann aus dem SPIEGEL `f.mitarbeiterId`, aber nur wenn der TÜV ABGELAUFEN
+//  ist. Dieses Los (FP.2) läutet beim Mann aus dem AKT — dem letzten
+//  Übernahme-Protokoll — und auf JEDER Sprosse, weil der Inhaber genau das
+//  sagt: « cloche aussi pour qui a le véhicule PAR PROTOCOLE → a) Oui ».
+//
+//  Der Prüfer hat gemessen, was eine Seitenwahl kostet: nähme der Train
+//  mechanisch diese Seite, fiele ein Fall still weg — ein Wagen, der per
+//  ZUORDNUNG bei jemandem steht, OHNE Übernahme-Protokoll. Dort läutete es
+//  bei niemandem mehr.
+//
+//  Hier steht deshalb die VEREINIGUNG, und sie nimmt keiner der beiden
+//  Regeln etwas weg und erfindet nichts dazu:
+//    · Protokoll vorhanden  → dieser Mann, auf JEDER Sprosse (FP.2);
+//    · kein Protokoll, aber der Spiegel nennt einen Mann → dieser Mann,
+//      wenn der TÜV ABGELAUFEN ist (die Regel des Trains, Wort für Wort).
+//  Mehr als die zwei Regeln zusammen wäre eine dritte, die niemand
+//  entschieden hat.
+// ------------------------------------------------------------
+export function fuhrparkGlockeEmpfaenger(fahrzeug, protokolle, { abgelaufen = false } = {}) {
+  // Der Aufrufer darf weiter die blosse Id reichen (dann gibt es keinen Spiegel).
+  const fz = fahrzeug && typeof fahrzeug === "object" ? fahrzeug : null;
+  const fahrzeugId = fz ? fz.id : fahrzeug;
+  const fahrer = fahrerPerProtokoll(protokolle, fahrzeugId);
+  if (fahrer) return [...FUHRPARK_GLOCKE_BUERO, "ma:" + fahrer.maId];
+  const spiegel = clean(fz && fz.mitarbeiterId);
+  if (abgelaufen && spiegel) return [...FUHRPARK_GLOCKE_BUERO, "ma:" + spiegel];
+  return [...FUHRPARK_GLOCKE_BUERO];
+}
+
+// ============================================================
+//  03.11.2026 (Inhaber, abends) — « pour le Fuhrpark, quand on fait
+//  l'Übergabe-Protokoll, la voiture doit être automatiquement zugeordnet au
+//  Mitarbeiter ». Le PV signé n'écrit plus que la pièce ; l'attribution suit
+//  par la porte `zuordnen`, la MÊME que le select « Aktueller Fahrer
+//  (sofort) » de `fzzuord` (même garde, même droit, même CAS, même Verlauf).
+//  Ces deux fonctions sont le plan et la phrase de ce second pas.
+// ============================================================
+
+/** Ce que le PV demande à la Zuordnung, lu sur la pièce elle-même
+ *  (`mitarbeiterIdVorher` est l'état au moment de la signature).
+ *   - `zuordnen`         Übernahme vers un autre homme (ou un véhicule libre)
+ *   - `freigeben`        Rückgabe d'un véhicule attribué (= le « — frei — » manuel)
+ *   - `unveraendert`     même homme, ou Rückgabe d'un véhicule déjà libre : rien à écrire
+ *   - `ohne_mitarbeiter` Übernahme sans Mitarbeiter reconnu (nom hors liste) */
+export function protokollZuordnungsPlan(protokoll) {
+  const p = protokoll || {};
+  const vorher = clean(p.mitarbeiterIdVorher) || null;
+  if (p.art === "uebernahme") {
+    const ziel = clean(p.maId) || null;
+    if (!ziel) return { schritt: "ohne_mitarbeiter", ziel: null, vorher };
+    return { schritt: ziel === vorher ? "unveraendert" : "zuordnen", ziel, vorher };
+  }
+  if (p.art === "rueckgabe")
+    return { schritt: vorher ? "freigeben" : "unveraendert", ziel: null, vorher };
+  return { schritt: "unveraendert", ziel: vorher, vorher };
+}
+
+/** La phrase que l'écran montre après le PV : de qui à qui, ou pourquoi
+ *  l'attribution n'a PAS suivi. `vorlage` est la clé tt() (le patron),
+ *  `werte` les morceaux qui se posent après traduction ; `text` est la phrase
+ *  allemande déjà composée (Verlauf, cloche, bancs). `art` : "ok" | "warn".
+ *  Rend `null` quand il n'y a rien à dire. */
+export function protokollZuordnungMeldung(z) {
+  if (!z || !z.status) return null;
+  const werte = { kennzeichen: clean(z.kennzeichen) || "—", von: clean(z.vonName) || clean(z.von) || "—",
+    an: clean(z.anName) || clean(z.an) || "—", grund: clean(z.fehler) || "—" };
+  const satz = (vorlage, art) => ({ vorlage, werte, art,
+    text: vorlage.replace(/\{(\w+)\}/g, (_, k) => (k in werte ? werte[k] : "{" + k + "}")) });
+  switch (z.status) {
+    case "zugeordnet":
+      return z.von ? satz("Zuordnung: {kennzeichen} von {von} an {an} übergeben", "ok")
+        : satz("Zuordnung: {kennzeichen} ist jetzt {an} zugeordnet", "ok");
+    case "freigegeben":
+      return satz("Zuordnung beendet: {kennzeichen} ist nicht mehr {von} zugeordnet", "ok");
+    case "unveraendert":
+      return z.an ? satz("Zuordnung unverändert: {kennzeichen} bleibt bei {an}", "ok") : null;
+    case "kein_recht":
+      return z.an
+        ? satz("Protokoll gespeichert — die Zuordnung von {kennzeichen} an {an} braucht jemanden mit Schreibrecht „Fuhrpark“", "warn")
+        : satz("Protokoll gespeichert — die Freigabe von {kennzeichen} braucht jemanden mit Schreibrecht „Fuhrpark“", "warn");
+    case "ohne_mitarbeiter":
+      return satz("Protokoll gespeichert — {an} steht nicht in der Mitarbeiterliste: die Zuordnung von {kennzeichen} bitte im Tab „Zuordnung“ setzen", "warn");
+    case "fehlgeschlagen":
+      return satz("Protokoll gespeichert — Zuordnung von {kennzeichen} nicht geändert: {grund}", "warn");
+    default: return null;
+  }
 }

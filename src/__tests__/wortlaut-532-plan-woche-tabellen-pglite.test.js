@@ -71,6 +71,10 @@ const MA = "00000000-0000-4000-8000-0000000005a2";
 
 /** Joue `fn` sous un compte connecté portant le rôle donné, puis rend la main. */
 async function als(rolle, sub, fn) {
+  // A03 (26.10.2026) : le serveur lit les rôles dans profiles (aktuelle_rollen),
+  // plus dans le claim. Un jeton FRAIS dit ce que dit le profil : on aligne donc
+  // profiles.rolle sur le rôle joué (les salariés gardent leur rôle).
+  await db.query("update public.profiles set rolle = $1::public.rolle where id = $2 and role <> 'mitarbeiter'", [rolle, sub]);
   const claims = JSON.stringify({ sub, user_role: rolle, role: "authenticated" });
   await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
   await db.query("select set_config('request.jwt.claim.sub', $1, false)", [sub]);
@@ -81,10 +85,14 @@ async function als(rolle, sub, fn) {
     await db.query("select set_config('request.jwt.claim.sub', '', false)");
   }
 }
-const schreiben = (woche, gelesen, rolle = "einsatzplaner") => als(rolle, PLANER, async () =>
+// 30.10.2026 (K05.4b) : rôle par défaut porté de `einsatzplaner` (désactivé
+// par défaut depuis le retrait) à `einsatzleiter`, qui porte plan.write au
+// standard. L'essai ⑥ passe toujours "mitarbeiter" explicitement : le refus
+// « sans plan.write » garde son acteur et son motif.
+const schreiben = (woche, gelesen, rolle = "einsatzleiter") => als(rolle, PLANER, async () =>
   (await eins("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r",
     [woche.tag, JSON.stringify(woche), gelesen ? JSON.stringify(gelesen) : null])).r);
-const lesen = (tag) => als("einsatzplaner", PLANER, async () =>
+const lesen = (tag) => als("einsatzleiter", PLANER, async () =>
   (await eins("select public.plan_woche_lesen($1) as r", [tag])).r);
 const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
 

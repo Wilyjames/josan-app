@@ -349,7 +349,32 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // GARDE PAS LE NOMBRE DE PORTES, elle garde que CHACUNE porte son
       // statut : le `throw error;` nu reste à zéro juste au-dessus, et c'est
       // lui qui est la règle.
-      "chaque jet de window.storage doit porter son statut").toBe(8);
+      // 26.10.2026, PERF WP3 : `getViele` (plusieurs clefs nommées en un
+      // aller-retour, les portraits) jette avec son statut sur ses deux
+      // chemins (avec et sans colonne `version`), comme `get` : 8 → 10.
+      // 26.10.2026, W2 P05/P09 : `kopf` (la version d'une clef sans sa
+      // valeur, pour ne plus relire 6 Mo ou un binaire afin de savoir s'il a
+      // bougé) jette avec son statut comme les autres : 10 → 11.
+      // 26.10.2026, W2 P16 : `seiteLesen` (la page de reprise après le plafond
+      // max_rows, et la lecture ciblée `getPraefixMit`) jette avec son statut : 11 → 12.
+      // 27.10.2026, R3.2 : `getPraefixMit` par les marques (RPC app_state_praefix_marken,
+      // fin du fichier) jette avec son statut : 12 → 13.
+      // 27.10.2026, R3.3 P3/P5a : `setTeil` (dokument_setzen) et la relecture
+      // « seulement si la version a changé » (fin du fichier) jettent avec leur statut : 13 → 15.
+      // 28.10.2026, EXT-19 (3.5.2) : `entfernen` (RPC dokumente_entfernen, la geste de
+      // suppression de state:dokumente) et `dokSetzen` (le rejeu de la file, fiche par fiche)
+      // jettent avec leur statut : 15 → 17.
+      // 28.10.2026, EXT-19 (3.5.4, Listen-Wache) : `setMitEntfernen` (RPC app_state_setzen_mit_entfernen,
+      // l'écriture entière d'une clé gardée qui annonce ses retraits) jette avec son statut : 17 → 18.
+      // 28.10.2026, EXT-33 (3.5.5, S03) : `quittung` (RPC schreib_quittung, « l'intention est-elle
+      // arrivée ? ») jette avec son statut : 18 → 19.
+      // 28.10.2026, EXT-32 (3.5.5, audit P08/P10/P11) : `dateiMeta` (RPC app_state_datei_meta) et
+      // `chatBilanz` (RPC chat_faden_bilanz), fin du fichier, jettent avec leur statut : 19 → 21.
+      // 29.10.2026, Kollisions-Spur (20261031090000) : `kollisionZaehlen` (RPC kollision_zaehlen,
+      // le compte des collisions, fin du fichier) jette avec son statut : 21 → 22.
+      // 29.10.2026, EXT Domänen E (K3-DOMAENEN, Punkt 2) : `set` des clés E par entrée
+      // (RPC kv_eintraege_setzen, fin du fichier) jette avec son statut : 22 → 23 (K3-TRAIN r356, les deux portes réunies ; Koordinator #36 6494694112).
+      "chaque jet de window.storage doit porter son statut").toBe(26);   // 03.11.2026, PERF lectures (préfixe RPC, lectures conditionnelles, CAS sans upsert aveugle) : trois portes de plus, chacune avec son statut : 23 → 26
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {
@@ -378,8 +403,35 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // fichier et un quatrième devrait lire le fait, lui aussi.
     const ST = readFileSync(new URL("../storage.js", import.meta.url), "utf8");
     const attrapeurs = [...ST.matchAll(/window\.storage\.(get|set)\(/g)];
-    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(3);
+    // 22.10.2026 : trois appels de plus, ceux du règlement automatique d'une
+    // collision (`serverStandHolen` et `zusammenfuehrenUndSenden`, fin du
+    // fichier). Ils n'attrapent RIEN du fait (seule la collision est lue sur
+    // place) : leur erreur remonte au rejeu, qui lit le fait par
+    // `istSitzungTot(f)` avant toute autre chose.
+    // 28.10.2026, EXT-19 (3.5.2) : `dokumenteNachspielen` (le rejeu de state:dokumente fiche par
+    // fiche) relit la clé ; il n'attrape rien, son erreur remonte au rejeu (`istSitzungTot(e)` d'abord).
+    // 04.11.2026, AUD-X-003 : `rohBuendel` (lectures groupées) porte l'appel
+    // seul `einzeln:(k)=>…window.storage.get(k,…)` — il n'attrape rien : son
+    // erreur remonte au `try` de `sGet`, qui lit le fait comme avant.
+    // 06.11.2026, H2-ter · 4 (h2-mineurs-reprise) : `teilFusion` (fin du fichier) relit la clé
+    // avant la fusion à trois voies d'une part. Il n'attrape rien : il n'est appelé QUE dans le
+    // `try` du rejeu (TEIL_FUSION), dont le `catch(e)` lit `istSitzungTot(e)` avant tout autre motif.
+    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(9);
+    expect(ST).toContain("einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k)");
+    expect(ST, "teilFusion relit sans rien attraper").toContain('const e=ausstandLesen()[key];if(!e)return"offen";\n  const g=await window.storage.get(key);');
+    expect([...ST.matchAll(/await teilFusion\(/g)].length, "teilFusion n'a qu'un appelant : le try du rejeu").toBe(1);
+    expect(ST, "…celui du rejeu").toContain('if(r===TEIL_FUSION){if((await teilFusion(key))==="gesendet")gesendet++;else zurueckgehalten++;continue;}');
+    // 26.10.2026, PERF WP3 : `sGetViele` (lecture groupée) est un quatrième
+    // attrapeur, et il lit le fait comme les trois autres avant de retomber
+    // sur `sGet` clef par clef.
+    // 31.10.2026, FEHLER 125 : la porte des lignes du KERN (U1 c52, `zeilenTuerInDerSchlange`,
+    // GRÜN R13 #43 6543001384) attrape l'erreur de `t.schreiben` et lit le fait, elle aussi :
+    // un cinquième chemin, et il est tenu mot pour mot ci-dessous.
     expect([...ST.matchAll(/istSitzungTot\(e\)/g)].length,
-      "chacun des trois chemins doit lire le fait").toBe(3);
+      "chacun des cinq chemins doit lire le fait").toBe(5);
+    expect(ST, "la porte des lignes lit le fait avant le refus")
+      .toContain('if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");throw e;}\n    ausstandGrundSetzen(key,"verweigert");throw e;');
+    expect(ST, "le rejeu lit le fait pour le règlement automatique")
+      .toContain('catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}');
   });
 });

@@ -96,7 +96,8 @@ describe("n°418 — un véhicule à l'atelier s'assigne, mais ça se dit et ça
     expect(ev, "le journal le note").toBeTruthy();
     expect(ev.details.status).toBe("werkstatt");
     const ok = await fuhrparkRepository.speichern({ kennzeichen: "DA-N418B", typ: "auto" });
-    const r2 = await fuhrparkRepository.zuordnen({ fahrzeugId: ok.id, mitarbeiterId: "ma-418", mitarbeiterName: "Storno", akteur: "Banc" });
+    const r2 = await fuhrparkRepository.zuordnen({ fahrzeugId: ok.id, mitarbeiterId: "ma-418", mitarbeiterName: "Storno", akteur: "Banc",
+      grund: "zweites Fahrzeug der Bank (R33, Entscheid 27.10)" });
     expect(r2.hinweis, "un véhicule verfügbar : rien à dire").toBeNull();
   });
 

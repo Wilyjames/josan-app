@@ -91,7 +91,7 @@ export default function TutorialStart({ profil = "", profilText, kapitel, weiter
   // C est le défaut du n°301 : un ancêtre à `transform` ou à `backdrop-filter`
   // devient le cadre d un `position: fixed` (Wortlaut 360).
   return createPortal(
-    <div className="tut-blatt" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}>
+    <div className="tut-blatt rf-verwaltung-tutorial" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}>
       <header className="tut-blatt-kopf">
         <div className="tut-blatt-zeile">
           <h2 className="tut-blatt-t">{tt("Tutorial")}</h2>

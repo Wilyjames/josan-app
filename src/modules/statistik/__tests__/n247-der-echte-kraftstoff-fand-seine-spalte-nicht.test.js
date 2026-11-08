@@ -257,7 +257,7 @@ describe("n247 · KETTE — de la demande acceptée jusqu'au poste de coût", ()
     // de ce banc ne se desserre toujours pas : elle se mesure maintenant sur
     // les six, et l'euro du carburant n'est dans aucun autre.
     expect(analyse.posten.map((p) => p.key).sort())
-      .toEqual(["kfz", "kraftstoff", "lohn", "material", "sonstige", "unterkunft"]);
+      .toEqual(["kfz", "kraftstoff", "lohn", "material", "pauschal", "sonstige", "unterkunft"]);   // 27.10.2026 · Wilfrid « sépare le Kfz » : la Pauschal-Umlage sous son nom
     for (const p of analyse.posten.filter((p) => p.key !== "kraftstoff"))
       expect(p.wert, `« ${p.label} » ne porte pas l'euro du carburant`).not.toBe(7.0);
   });

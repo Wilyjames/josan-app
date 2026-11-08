@@ -337,7 +337,8 @@ describe("UNIT · les contrastes, calcules sur les valeurs LUES dans la feuille"
     // creme de la maison rend 2,73:1 — le chiffre meme que le sweep a
     // releve a l ecran. --akzent peint donc des liseres et des fonds ;
     // --akzent-tx porte du texte, et lui tient le seuil.
-    expect(kontrast(R.jeton("--akzent", "hell"), R.jeton("--akzent-weich", "hell")).toFixed(2)).toBe("2.73");
+    // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé ») : or #C9A44C sur #F8EFD8 = 2,06:1, la doctrine tient (l or de marque ne porte pas de texte).
+    expect(kontrast(R.jeton("--akzent", "hell"), R.jeton("--akzent-weich", "hell")).toFixed(2)).toBe("2.06");
     expect(kontrast("#6F5926", R.jeton("--akzent-weich", "hell"))).toBeGreaterThanOrEqual(4.5);
     expect(kontrast(R.jeton("--akzent-tx", "dunkel"), R.jeton("--akzent-weich", "dunkel"))).toBeGreaterThanOrEqual(4.5);
     // Et l encre qui se pose SUR l accent plein tient dans les deux themes.

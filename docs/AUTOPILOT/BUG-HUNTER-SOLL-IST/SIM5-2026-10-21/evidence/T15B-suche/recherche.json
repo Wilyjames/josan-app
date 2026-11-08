@@ -1,0 +1,43 @@
+{
+  "quand": "2026-10-25T08:11:45.587Z",
+  "sujet": "recherche de l'app : chantiers A/B/C de la fixture",
+  "resultats": {
+    "Muster A": {
+      "champ_trouve": true,
+      "lignes_citant_le_terme": [
+        "U310 Baustelle Muster A · 23.09.26 · U310 Musterkunde FWD",
+        "🛠 U310 Baustelle Muster A",
+        "U310 Musterkunde FWD · U310 Baustelle Muster A, 76870 Musterstadt · A-U310-1 · 23.09.26",
+        "🎯 U310 BAUSTELLE MUSTER A"
+      ],
+      "occurrences": 4
+    },
+    "Muster B": {
+      "champ_trouve": true,
+      "lignes_citant_le_terme": [],
+      "occurrences": 0
+    },
+    "Muster C": {
+      "champ_trouve": true,
+      "lignes_citant_le_terme": [],
+      "occurrences": 0
+    },
+    "SIM-B": {
+      "champ_trouve": true,
+      "lignes_citant_le_terme": [],
+      "occurrences": 0
+    },
+    "SIM-C": {
+      "champ_trouve": true,
+      "lignes_citant_le_terme": [],
+      "occurrences": 0
+    },
+    "Musterstadt": {
+      "champ_trouve": true,
+      "lignes_citant_le_terme": [
+        "U310 Musterkunde FWD · U310 Baustelle Muster A, 76870 Musterstadt · A-U310-1 · 23.09.26"
+      ],
+      "occurrences": 1
+    }
+  }
+}

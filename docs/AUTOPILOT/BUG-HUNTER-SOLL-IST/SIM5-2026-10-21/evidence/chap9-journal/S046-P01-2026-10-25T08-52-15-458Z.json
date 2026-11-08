@@ -1,0 +1,15 @@
+{
+  "quand": "2026-10-25T08:52:02.890Z",
+  "jour_cible": "2026-10-30",
+  "nb_boutons_grille": 21,
+  "texte_avant": "FR\n30.10.\n✓",
+  "classe_avant": "verf-day",
+  "texte_apres_1_clic": "FR\n30.10.\n✚",
+  "classe_apres_1_clic": "verf-day vp",
+  "texte_apres_2_clics": "FR\n30.10.\n✕",
+  "classe_apres_2_clics": "verf-day vx",
+  "hint_wortlaut": "✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!",
+  "texte_apres_reload": "FR\n30.10.\n✕",
+  "classe_apres_reload": "verf-day vx",
+  "texte_apres_remise_a_zero": "FR\n30.10.\n✓"
+}

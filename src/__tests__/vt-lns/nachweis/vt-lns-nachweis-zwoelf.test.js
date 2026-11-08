@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  VT-LNS · §4 · §5 · §6 — LES DOUZE NACHWEISE, ET CHAQUE CASE DU GABARIT
 //
@@ -627,9 +628,13 @@ describe("BEFUNDE — ce que les douze feuilles ont mis au jour", () => {
     // `nachweisMonat` écrit `gesLohnStunden: grundStunden` : la troisième case
     // du gabarit est une COPIE de la première sur les douze documents.
     // Attendu : le contrôle §5 du décodage.
+    // 28.10.2026 · INHABER-ENTSCHEID (ajustement daté, même force) : « Zulage-
+    // Stunden zählen nicht in Ges. Lohn Stunden ». La somme comptait deux fois
+    // une heure à Zulage ; Ges. Lohn = heures PAYÉES = le premier compteur, et
+    // c'est désormais la règle du §5 (note datée), non plus une copie oubliée.
     for (const n of alleDoks()) {
       expect(n.kopf.gesLohnStunden, `${n.kopf.mitarbeiter} ${n.bereich} ${n.kopf.monat}`)
-        .toBe(E2(n.kopf.grundlohnStunden + n.kopf.zusLohnkStunden));
+        .toBe(n.kopf.grundlohnStunden);
     }
   });
 
@@ -639,13 +644,11 @@ describe("BEFUNDE — ce que les douze feuilles ont mis au jour", () => {
     // contraire : dès qu'un document porte des heures à Zulage, la troisième
     // case DIFFÈRE de la première, et elle est la somme des deux qui la
     // précèdent (docs/VORLAGE-NACHWEIS.md §5).
-    for (const n of alleDoks())
-      expect(n.kopf.gesLohnStunden === n.kopf.grundlohnStunden,
-        `${n.kopf.mitarbeiter} ${n.bereich} ${n.kopf.monat}`)
-        .toBe(n.kopf.zusLohnkStunden === 0);
+    // 28.10.2026 · Inhaber : la troisième case = les heures payées, les
+    // Zulage-Stunden gardent LEUR case (40,5 h ici), hors du total.
     const nw01 = dok("nw01", "baustelle", "2026-09");
     expect([nw01.kopf.grundlohnStunden, nw01.kopf.zusLohnkStunden, nw01.kopf.gesLohnStunden])
-      .toEqual([183, 40.5, 223.5]);
+      .toEqual([183, 40.5, 183]);
     // LA SECONDE FACE, celle qui se lit sur le papier : le Krank d'un Teilzeit
     // est DOCUMENTÉ et non payé (n°64/n°104). Le damier et la ligne « Gesamt »
     // du tableau journalier comptent 190,5 h là où le premier compteur — les
@@ -653,6 +656,7 @@ describe("BEFUNDE — ce que les douze feuilles ont mis au jour", () => {
     // Grundlohn : c'est la règle, pas un défaut. Ce qui était un défaut, c'est
     // que la troisième case les taise en recopiant la première.
     const nw03 = dok("nw03", "baustelle", "2026-09");
+    // B-05 (K1E-16, 31.10.2026) : septembre/octobre sont avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
     expect(nw03.kopf.grundlohnStunden).toBe(182.5);
     expect(nw03.kontrollen.summeZeilen).toBe(190.5);
     expect(nw03.zaehler.kategorien.krank).toBe(8);
@@ -660,8 +664,8 @@ describe("BEFUNDE — ce que les douze feuilles ont mis au jour", () => {
     expect(E2(nw03.kontrollen.summeZeilen - nw03.kopf.grundlohnStunden)).toBe(8);
     // 151,5 h à Zulage — les 7,5 h du code 400 n'y sont plus : son taux est
     // EXPLICITE, il dit déjà le total, et aucun Zusatz ne se pose par-dessus
-    // (BEFUND LNS-002). 182,5 + 151,5 = 334.
-    expect([nw03.kopf.zusLohnkStunden, nw03.kopf.gesLohnStunden]).toEqual([151.5, 334]);
+    // (BEFUND LNS-002). 28.10.2026 · Inhaber : hors du total, qui reste 182,5.
+    expect([nw03.kopf.zusLohnkStunden, nw03.kopf.gesLohnStunden]).toEqual([151.5, 182.5]);
     // La ligne « Gesamt » du gabarit porte les 190,5 h, et la case de l'en-tête
     // porte enfin son propre total.
     const d = nachweisVorlageDaten(nw03);

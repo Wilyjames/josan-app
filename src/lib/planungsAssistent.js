@@ -20,9 +20,9 @@ import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { istAbgeleiteteSid } from "./schichtId.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
-import { funktionsCode } from "./funktionen.js";
+import { funktionsCode } from "./funktionen.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
-import { darfEingeplantWerden, expiredCerts, notenBeitrag } from "../modules/einsatzsteuerung/logic.js";
+import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG
@@ -285,7 +285,7 @@ export function scheineFuer(qualis, name, funktion, maId = "") {
   // `passt` ne veulent rien dire tant que `gelesen` est faux.
   if (!Array.isArray(qualis)) return { noetig, meine: [], passt: [], gelesen: false };
   const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
-  const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)));
+  const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)) || (Array.isArray(q.fuerFunktionen) && q.fuerFunktionen.includes(funktionsCode(funktion))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
   return { noetig, meine, passt, gelesen: true };
 }
 
@@ -377,7 +377,9 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   // multipliait zero pour tout le monde, et la nouvelle dimension est
   // ETEINTE sous le seuil. La bascule ne change donc aucun classement
   // aujourd hui — elle change ce qui se passera quand les donnees arriveront.
-  const zuv = ctx.zuverlaessigkeit || null;
+  // V1 (07.11.2026, Wortlaut 157 « bonne note DANS LA FONCTION ») : la dimension de la
+  // fonction demandée quand le contexte la fournit (assistCtx.js), sinon celle du groupe.
+  const zuv = zuverlaessigkeitFuer(ctx, funktion);
   const notenPunkte = (zuv && zuv.aktiv && m)
     ? notenBeitrag(zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : 0;
@@ -391,7 +393,7 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   // il remonte en tête du classement précisément parce qu'il paraît libre.
   const nk = namensSchluessel(name);
   const wl = monatsMinuten[nk] || 0;
-  const nh = adresse ? (NAEHE_BONUS[naehe(startVon(sd, name), adresse).stufe] || 0) : 0;
+  const nh = adresse ? (NAEHE_BONUS[naeheStufe(ctx, startVon(sd, name), adresse)] || 0) : 0;   // 27.10.2026 : la route mesurée de la matrice d'abord, le code postal sinon
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
   const az = tag != null ? arbzgHinweise(arbzg, name, tag).length : 0;
   const wh = wochenMinuten[nk] || 0;
@@ -485,7 +487,7 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
   const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x))
     .map((x) => namensSchluessel(x.name)));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
-  const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
+  const alle = namen || baustellenPersonal(sd.mitarbeiter || []).map((m) => m.name);   // EXT-15
   // U0.2 — LES INTERDITS VIENNENT D'UNE SEULE PORTE.
   // Cette fonction refaisait a la main les conges, les formations et la
   // disponibilite pendant que `setP` les refaisait de son cote : deux codes
@@ -566,8 +568,8 @@ function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewic
   // personne ne choisit de strategie. C'est la meme precaution qu'a
   // l'introduction du parametre : une option qui change le tri par defaut
   // change des decisions deja prises, sans que personne l'ait demande.
-  const sortiert = frei.slice().sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
-    - kandidatScore(a, ctx, { datum, tag, funktion, adresse, gewichte }));
+  const punkte = new Map(frei.map((n) => [n, kandidatScore(n, ctx, { datum, tag, funktion, adresse, gewichte })]));   // 27.10.2026 : chaque score UNE fois (le tri en recalculait deux par comparaison : n·log n appels, mesuré 110–340 ms par rendu)
+  const sortiert = frei.slice().sort((a, b) => punkte.get(b) - punkte.get(a));
   if (alleZeigen || !funktion) return sortiert;
   // Deux étages, un seul parcours, ordre stable à l'intérieur de chacun. Si
   // PERSONNE n'a le titre enregistré, `mit` est vide et le résultat est
@@ -669,4 +671,73 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
     // qui n'a rien à dire : on ne lui invente pas de motif.
     gesperrt: { anzahl: lage.abgewiesen.length, personen, nachCode, ohneGrund },
   };
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — UNE SEULE SOURCE DES TITRES POUR L'ASSISTANT.
+//
+//  Mesuré (audit Wochenplan) : la porte (`maPlanbar`) lit « Dokumente &
+//  Scheine », le classement et le brouillon lisaient `state:qualis` seul.
+//  Quelqu'un avec un Sakra valable AU REGISTRE mais sans ligne qualis passait
+//  « ohne gültigen Nachweis » dès qu'un autre avait une ligne qualis ; et
+//  depuis que les Nachweise se saisissent au registre, chaque nouveau titre
+//  manquait au classement.
+//
+//  Les documents qui COMPTENT pour la porte (non effacés, contrôlés, d'un type
+//  Voraussetzung de fonctions nommées) entrent dans la liste des titres, avec
+//  leurs fonctions (`fuerFunktionen`) : `scheineFuer` les reconnaît par la
+//  fonction, pas par le libellé. Un Pflicht sans fonction nommée n'y entre
+//  pas — il ne dit pas quel métier il ouvre. qualis non lus (B3) : `null`
+//  reste `null`, on ne juge personne sur la moitié du dossier.
+// ------------------------------------------------------------
+export function qualisMitDokumenten(qualis, maDokumente, dokumentTypen) {
+  if (!Array.isArray(qualis)) return qualis;
+  const typen = new Map((dokumentTypen || []).map((t) => [t && t.id, t]));
+  const aus = [];
+  const schon = new Set(qualis.map((q) => q && q.ausDokument).filter(Boolean));   // déjà là par `nachweisSicht` (lib/befaehigungen.js) : pas deux fois
+  for (const d of maDokumente || []) {
+    if (!d || d.deletedAt || !d.mitarbeiterId || schon.has(d.id)) continue;
+    const t = typen.get(d.typId);
+    const fuer = t ? voraussetzungsFunktionen(t) : [];
+    if (!fuer.length || dokumentPruefung(d) !== "geprueft") continue;
+    aus.push({ id: `dok:${d.id}`, maId: d.mitarbeiterId, name: t.name || "Nachweis", ablauf: d.ablaufAm || "",
+      fuerFunktionen: fuer, quelle: "dokument" });
+  }
+  return aus.length ? qualis.concat(aus) : qualis;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — LA PROXIMITÉ DU CLASSEMENT LIT LA MATRICE.
+//
+//  Mesuré (audit Wochenplan) : le classement estimait la proximité par le
+//  code postal (`naehe`), alors que le Befund et les coûts lisent la VRAIE
+//  distance de la matrice (`planungsDistanz`). Deux personnes au même code
+//  postal sur la carte, l'une à 5 km, l'autre à 40 km par la route, valaient
+//  le même bonus ; et la matrice qu'on remplit ne départageait personne.
+//
+//  Une distance ne départage que si elle a le DROIT de ranger
+//  (`rankfaehig` : relevée sur route ou saisie à la main ; la vol d'oiseau
+//  majorée s'affiche sans décider). Sinon, l'estimation d'hier, inchangée.
+//  Seuils : jusqu'à 15 km « nah », jusqu'à 50 km « mittel », au-delà « fern »
+//  — l'ordre de grandeur des trois paliers du code postal (même code, même
+//  région, ailleurs).
+// ------------------------------------------------------------
+export const NAEHE_KM = Object.freeze({ nah: 15, mittel: 50 });
+
+/** V1 (07.11.2026) : la note de la fonction si le contexte la sait (`zuverlaessigkeitFuer`), sinon
+ *  la dimension du groupe (`zuverlaessigkeit`), sinon rien. Lue par le score ET par la Begründung. */
+export function zuverlaessigkeitFuer(ctx, funktion) {
+  const fuer = ctx && typeof ctx.zuverlaessigkeitFuer === "function" && funktion ? ctx.zuverlaessigkeitFuer(funktion) : null;
+  return fuer || (ctx && ctx.zuverlaessigkeit) || null;
+}
+
+/** V2 (07.11.2026) : exportée — la Begründung (einsatzsteuerung scoreBeitraege) lit la MÊME proximité. */
+export function naeheStufe(ctx, start, adresse) {
+  const matrix = ctx && ctx.tuerKontext && ctx.tuerKontext.distanzMatrix;
+  if (matrix && start) {
+    const d = planungsDistanz(matrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adresse });
+    if (d.bekannt && d.rankfaehig && d.km != null)
+      return d.km <= NAEHE_KM.nah ? "nah" : d.km <= NAEHE_KM.mittel ? "mittel" : "fern";
+  }
+  return naehe(start, adresse).stufe;
 }

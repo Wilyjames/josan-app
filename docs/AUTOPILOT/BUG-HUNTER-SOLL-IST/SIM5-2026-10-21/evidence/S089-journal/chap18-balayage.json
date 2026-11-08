@@ -1,0 +1,159 @@
+{
+  "chapitre": 18,
+  "quand": "2026-10-25T08:03:10.384Z",
+  "lot": "T15-B",
+  "comptes": {
+    "p-sim5-m04": {
+      "id": "S089-M04",
+      "build_servi": "index-C6paDQ0l.js",
+      "identite": "GUTEN MORGEN",
+      "onglets": [
+        {
+          "onglet": "heute",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/heute",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [
+            "ln-unterwegs",
+            "ln-unterwegs-lesestand",
+            "ln-unterwegs-kopie",
+            "ln-unterwegs-uebertragen"
+          ],
+          "extrait": "GUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\nDEINE LAGE\nHEUTE\nNichts offen\nNÄCHSTE 7 TAGE\nNichts offen\nNÄCHSTE 30 TAGE\nNichts offen\n🔭\nVorschau\n0\n💬\nAssistent\n0\n🧭\nKompass\n0\nHeute\n25.10.2026\nDaria Muster\nUNTERWEGS\nMIT NETZ Vom Server gelesen.\nFür unterwegs auf diesem Gerät gespeichert · 25.10.2026, 09:03\nJetzt übertragen\nAushänge zu bestätigen\n3\nVT2609-BE-EL4 Anschlag\n·\nnoch nicht bestätigt\nSonde VT2609 — consigne de sécurité (test campagne)\n·\nnoch nicht bestätigt\nVT2609 Sicherheitsanweisung (Kampagne, 25.09)\n·\nnoch nicht bestätigt\nLesen und bestätigen\n🛌\nFür heute steht keine Schicht in deinem Plan.\nFRAGE AN JOSAN\n🎤\nFragen\nDie Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.\nAbweichung melden\n0\nEt"
+        },
+        {
+          "onglet": "plan",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden\n⚠ STAGING · TEST"
+        },
+        {
+          "onglet": "stunden",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/stunden",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\nNETTO-ARBEITSSTUNDEN · Oktober 2026\n0:00 h\n0 Einsätze · Gesamt 0:00 h\nTag\nWoche\nMonat\n⏱\nVERLAUF\nDeine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.\nKW 37 · 07.09-13.09.26\n0 Einsätze\n0:00 h\nKW 38 · 14.09-20.09.26\n0 Einsätze\n0:00 h\nKW 39 · 21.09-27.09.26\n0 Einsätze\n0:00 h\nKW 40 · 28.09-04.10.26\n0 Einsätze\n0:00 h\nKW 41 · 05.10-11.10.26\n0 Einsätze\n0:00 h\nKW 42 · 12.10-18.10.26\n0 Einsätze\n0:00 h\nKW 43 · 19.10-25.10.26\n0 Einsätze\n0:00 h\nKW 44 · 26.10-01.11.26\n0 Einsätze\n0:00 h\nKW 45 · 02.11-08.11.26\n0 Einsätze\n0:00 h\nKW 46 · 09.11-15.11.26\n0 Einsät"
+        },
+        {
+          "onglet": "chat",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/chat",
+          "mots_ln_dans_le_texte": [
+            "/\\bLNW?\\b/"
+          ],
+          "ancres_ln": [
+            "ma-chat.fil.a_ln_daria-muster"
+          ],
+          "extrait": "GUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\n👥 Schichten\nDisposition\n📌 Schwarzes Brett\n3 NEU\nVT2609-BE-EL4 Anschlag\nVT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen.\np-rolle-einsatzleiter@josan-test.invalid\ngelesen & verstanden ✓\nSonde VT2609 — consigne de sécurité (test campagne)\nMerci de confirmer lecture de cette consigne avant vendredi. (sonde VT2609)\np-rolle-chefin@josan-test.invalid\ngelesen & verstanden ✓\nVT2609 Sicherheitsanweisung (Kampagne, 25.09)\nBitte bis Freitag lesen und bestaetigen. Anschlag der Kampagne VT2609.\n📎 vt2609-anschlag.txt\np-rolle-chefin@josan-test.invalid\ngelesen & verstanden ✓\nAn eine Abteilung schreiben\nDeine Frage geht direkt an die zuständigen Ko"
+        },
+        {
+          "onglet": "material",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/material",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\n📦 MEIN MATERIAL\nAlles im Blick. Alles sauber zurück.\nScanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.\n📷\nQR-Code scannen\nMitnehmen oder zurückbringen\n1\noffene Positionen\n1\nTeile bei dir\n1\nBaustellen\n0\nin Prüfung\n📦\nNOCH BEI MIR (1)\nDiese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.\n📦\nMAT-DUR-01\nSonstiges\n1\n🚧 Musterstadt B - imprévus\n🕒 seit 22.10.2026, 23:51\n📦M-EB63BB\nMaterial-QR-Code\nAntippen zum Öffnen oder Zurückbringen\n↩ Ins Lager zurückbringen\n🕓\nMEIN VERLAUF (3)\n➡\nMAT-DUR-01\nmitgenommen · Musterstadt B - imprévus\nZustand: einsatzbereit\n1\n22.10.2026, 23:51\n↩\nMAT-D"
+        },
+        {
+          "onglet": "antr",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/antr",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\n⛽\nKraftstoff\n🏖\nUrlaub\n🤒\nKrankmeldung\n💬\nGespräch\n📝\nSonstiger Antrag\n🔄\nSchicht-Tausch\nEigener Bereich\n💶\nVorschuss\nEigener Bereich\n📍\nCheck-in\nIch bin vor Ort\n🤒\nKrankmeldung (AU)\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 9 (semis Lohn) — Krankmeldung selon fixture INC-B-SICK · 2026-11-11→2026-11-11\nGENEHMIGT\n⚠ STAGING · TEST"
+        },
+        {
+          "onglet": "profil",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/profil",
+          "mots_ln_dans_le_texte": [
+            "/r[üu]ckgabe/i"
+          ],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\n☺\nPROFILFOTO\nDM\nFoto ändern\nDein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.\n≡\nMEINE LOHNABRECHNUNGEN\nNoch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.\n☰\nMEINE DATEN\nStartpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).\nName\nDaria Muster\nSAP-Nr.\n—\nShare-ID\n—\nMeine Angaben — 1 unvollständig\nKEINE STARTADRESSE HINTERLEGT→ Adresse in den Stammdaten hinterlegen\n🎓 Prüfungsschein 100 SI Sicherungsposten · gültig bis 2027-11-02\n🎓 Prüfungsschein 100 SI Sicherungsposten · gültig bis 2027-11-02\n🏖 Krank · 2026-11-11\n"
+        }
+      ],
+      "aucune_porte_ln": false,
+      "abandons_garde": []
+    },
+    "p-sim5-m05": {
+      "id": "S089-M05",
+      "build_servi": "index-C6paDQ0l.js",
+      "identite": "GUTEN MORGEN",
+      "onglets": [
+        {
+          "onglet": "heute",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/heute",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [
+            "ln-unterwegs",
+            "ln-unterwegs-lesestand",
+            "ln-unterwegs-kopie",
+            "ln-unterwegs-uebertragen"
+          ],
+          "extrait": "GUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nEB\nHeute\nPlan\nStunden\nChat\n4\nMaterial\n2\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\nDEINE LAGE\nHEUTE\nNichts offen\nNÄCHSTE 7 TAGE\nNichts offen\nNÄCHSTE 30 TAGE\nNichts offen\n🔭\nVorschau\n0\n💬\nAssistent\n0\n🧭\nKompass\n0\nHeute\n25.10.2026\nElena Beispiel\nUNTERWEGS\nMIT NETZ Vom Server gelesen.\nFür unterwegs auf diesem Gerät gespeichert · 25.10.2026, 09:04\nJetzt übertragen\nAushänge zu bestätigen\n3\nVT2609-BE-EL4 Anschlag\n·\nnoch nicht bestätigt\nSonde VT2609 — consigne de sécurité (test campagne)\n·\nnoch nicht bestätigt\nVT2609 Sicherheitsanweisung (Kampagne, 25.09)\n·\nnoch nicht bestätigt\nLesen und bestätigen\n🛌\nFür heute steht keine Schicht in deinem Plan.\nFRAGE AN JOSAN\n🎤\nFragen\nDie Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.\nAbweichung melden"
+        },
+        {
+          "onglet": "plan",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nEB\nHeute\nPlan\nStunden\nChat\n4\nMaterial\n2\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden\n⚠ STAGING · TEST"
+        },
+        {
+          "onglet": "stunden",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/stunden",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nEB\nHeute\nPlan\nStunden\nChat\n4\nMaterial\n2\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\nNETTO-ARBEITSSTUNDEN · Oktober 2026\n0:00 h\n0 Einsätze · Gesamt 0:00 h\nTag\nWoche\nMonat\n⏱\nVERLAUF\nDeine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.\nKW 37 · 07.09-13.09.26\n0 Einsätze\n0:00 h\nKW 38 · 14.09-20.09.26\n0 Einsätze\n0:00 h\nKW 39 · 21.09-27.09.26\n0 Einsätze\n0:00 h\nKW 40 · 28.09-04.10.26\n0 Einsätze\n0:00 h\nKW 41 · 05.10-11.10.26\n0 Einsätze\n0:00 h\nKW 42 · 12.10-18.10.26\n0 Einsätze\n0:00 h\nKW 43 · 19.10-25.10.26\n0 Einsätze\n0:00 h\nKW 44 · 26.10-01.11.26\n0 Einsätze\n0:00 h\nKW 45 · 02.11-08.11.26\n0 Einsätze\n0:00 h\nKW 46 · 09.11-15.11.26\n0 Ein"
+        },
+        {
+          "onglet": "chat",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/chat",
+          "mots_ln_dans_le_texte": [
+            "/\\bLNW?\\b/"
+          ],
+          "ancres_ln": [
+            "ma-chat.fil.a_ln_elena-beispiel"
+          ],
+          "extrait": "GUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nEB\nHeute\nPlan\nStunden\nChat\n4\nMaterial\n2\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\n👥 Schichten\nDisposition\n📌 Schwarzes Brett\n3 NEU\nVT2609-BE-EL4 Anschlag\nVT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen.\np-rolle-einsatzleiter@josan-test.invalid\ngelesen & verstanden ✓\nSonde VT2609 — consigne de sécurité (test campagne)\nMerci de confirmer lecture de cette consigne avant vendredi. (sonde VT2609)\np-rolle-chefin@josan-test.invalid\ngelesen & verstanden ✓\nVT2609 Sicherheitsanweisung (Kampagne, 25.09)\nBitte bis Freitag lesen und bestaetigen. Anschlag der Kampagne VT2609.\n📎 vt2609-anschlag.txt\np-rolle-chefin@josan-test.invalid\ngelesen & verstanden ✓\nAn eine Abteilung schreiben\nDeine Frage geht direkt an die zuständigen"
+        },
+        {
+          "onglet": "material",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/material",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nEB\nHeute\nPlan\nStunden\nChat\n4\nMaterial\n2\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\n📦 MEIN MATERIAL\nAlles im Blick. Alles sauber zurück.\nScanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.\n📷\nQR-Code scannen\nMitnehmen oder zurückbringen\n2\noffene Positionen\n4\nTeile bei dir\n2\nBaustellen\n0\nin Prüfung\n📦\nNOCH BEI MIR (2)\nDiese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.\n📦\nMAT-DUR-01\nSonstiges\n3\n🚧 VT2609-B06 Nürnberg\n🕒 seit 21.10.2026, 23:16\n📦M-EB63BB\nMaterial-QR-Code\nAntippen zum Öffnen oder Zurückbringen\n↩ Ins Lager zurückbringen\n📦\nMAT-DUR-01\nSonstiges\n1\n🚧 Musterstadt C - évolution de commande\n🕒 seit 23.10.2026, 04:20\n📦M-EB63BB\nMaterial-QR-Code\nAnt"
+        },
+        {
+          "onglet": "antr",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/antr",
+          "mots_ln_dans_le_texte": [],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nEB\nHeute\nPlan\nStunden\nChat\n4\nMaterial\n2\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\n⛽\nKraftstoff\n🏖\nUrlaub\n🤒\nKrankmeldung\n💬\nGespräch\n📝\nSonstiger Antrag\n🔄\nSchicht-Tausch\nEigener Bereich\n💶\nVorschuss\nEigener Bereich\n📍\nCheck-in\nIch bin vor Ort\n🏖\nUrlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S039) — cas destine a un refus motive sur periode distincte · 2026-11-23→2026-11-24\nEINGEREICHT\n🏖\nUrlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S039) — cas destine a un refus motive sur periode distincte · 2026-11-23→2026-11-24\nABGELEHNT\n⚠ STAGING · TEST"
+        },
+        {
+          "onglet": "profil",
+          "present": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/ma/profil",
+          "mots_ln_dans_le_texte": [
+            "/r[üu]ckgabe/i"
+          ],
+          "ancres_ln": [],
+          "extrait": "GUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nEB\nHeute\nPlan\nStunden\nChat\n4\nMaterial\n2\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\n☺\nPROFILFOTO\nEB\nFoto ändern\nDein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.\n≡\nMEINE LOHNABRECHNUNGEN\nNoch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.\n☰\nMEINE DATEN\nStartpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).\nName\nElena Beispiel\nSAP-Nr.\n—\nShare-ID\n—\nMeine Angaben — 1 unvollständig\nKEINE STARTADRESSE HINTERLEGT→ Adresse in den Stammdaten hinterlegen\n🎓 Prüfungsschein 150 SA Sakra · gültig bis 2027-11-02\n🎓 Prüfungsschein 150 SA Sakra · gültig bis 2027-11-02\n⏱ 0 Stunden gesamt\nSTARTPUNKT / ADRESSE"
+        }
+      ],
+      "aucune_porte_ln": false,
+      "abandons_garde": []
+    }
+  }
+}

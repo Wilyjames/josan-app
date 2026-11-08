@@ -115,7 +115,8 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
     // le fond du filet, au mot près : le profil restant, sinon KEIN_PROFIL.
     expect(APP).toContain("const wirksam=gueltig?drole:(frisch[0]||KEIN_PROFIL);");
     expect(NOTIF).not.toContain("DISPO_ALLOW.master");
-    expect(NOTIF).toContain("DISPO_ALLOW[who.drole] || []");
+    // W4 · 27.10.2026 : la cloche lit le menu VIVANT (role_permissions) — même garde : un profil inconnu reçoit [] (ansichtenVon), jamais le menu du Master.
+    expect(NOTIF).toContain("ansichtenVon(who.drole).includes(z.view)");
   });
   // 02.09.2026 — la forme sûre a cessé d'être une FORME recopiée d'un fichier
   // à l'autre : elle est devenue une AUTORITÉ, `roles.js#ansichtenVon`
@@ -124,13 +125,14 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
   // désormais — un littéral recopié à trois endroits était justement la
   // divergence que ce banc dénonçait.
   it("SAIN — la forme sûre existe et vit ailleurs dans la maison", () => {
-    expect(ROLES).toContain("export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);");
+    // W4 · 27.10.2026 : la forme sûre reste la porte (istProfil d'abord), le menu vient de role_permissions (`ansicht.<vue>`) avec DISPO_ALLOW pour repli.
+    expect(ROLES).toContain("export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []);");
     expect(LOHNS).toContain("ansichtenVon(drole).includes(");
     expect(ansichtenVon("controlling")).toEqual([]);
   });
-  it("SAIN — « diagnose » reste la seule exception nommée : master et personne d'autre", () => {
+  it("SAIN — « diagnose » reste la seule exception nommée : master, et QM en lecture", () => {
     const porteurs = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"));
-    expect(porteurs).toEqual(["master"]);
+    expect(porteurs).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
   it("SAIN — « controlling » n'est vraiment plus un profil de la matrice", () => {
     expect(Object.keys(DISPO_ALLOW)).not.toContain(VERALTET);

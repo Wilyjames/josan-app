@@ -23,6 +23,8 @@ import { clean, euro } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { vomSystemErzeugt, KATEGORIE_SYSTEM_ERZEUGT } from "../../lib/dokument/nurOriginal.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { siehtLohnJePerson } from "../../lib/roles.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
  *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
@@ -107,6 +109,26 @@ export const KATEGORIEN = [
 /** Profils au droit de regard global — ils voient TOUTES les catégories. */
 export const ALLES_ROLLEN = ["master", "chefin", "teamleiter"];
 
+/** 27.10.2026 — Inhaber-QCM : « Verdienst € » je Person nur master / chefin /
+ *  lohn (`LOHN_JE_PERSON`). Le regard global du Teamleiter ne couvre donc PAS
+ *  les Lohnabrechnungen ; chacun des autres profils les reçoit seulement s'il
+ *  est de la liste. */
+const ohneLohn = (drole, ids) => (siehtLohnJePerson(drole) ? ids : ids.filter((id) => id !== "lohn"));   // W4 → hatRecht('sonder.verdienst_je_person')
+
+/** Une pièce de la Dokumentation qui porte la paie d'une personne : le
+ *  Lohnbuch et la Mitarbeiter-Chronik, hors leur fassung sans montants. */
+export function dokumentationMitBetraegen(d) {
+  if (!d) return false;
+  // R3.3 (Agent D, Archivfeld `betraege`) — die Pièce SAGT, ob sie Beträge je
+  // Person trägt. Die alte Regel hielt jede Chronik der Abteilungen lohn /
+  // mitarbeiter (außer `ohneBetraege`) für « mit Beträgen » : die eigenen
+  // Chroniken des Teamleiters verschwanden unter « Lohnabrechnungen ».
+  if (typeof d.betraege === "boolean") return d.betraege;
+  // Einträge von VOR dem Feld : die alte Regel, damit keine Lohnseite aus dem
+  // Schleier fällt.
+  return ["lohn", "mitarbeiter"].includes(String(d.abteilungId || "")) && d.variante !== "ohneBetraege";
+}
+
 /** Catégories qui « appartiennent » à un profil (routage repris de l'Eingang). */
 /** Catégories que personne ne voit « par défaut » : elles touchent la santé
  *  ou la paie d'une personne. Elles n'appartiennent qu'à leur service. */
@@ -121,7 +143,7 @@ export function kategorienFuer(drole) {
   // tranché : bug franc. Un profil qu'on ne connaît pas n'obtient pas plus
   // qu'un profil sans domaine propre — il tombe dans le repli du bas, qui
   // refuse déjà la santé et la paie.
-  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  if (rechtOderStandard("sonder.datencenter_alles", drole, ALLES_ROLLEN)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   if (eigene.length) return eigene;
   // AUDIT 24.07 (scénario Verwaltung) : un profil sans domaine propre
@@ -615,7 +637,12 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     out.push(dok({
       id: "dokumentation:" + d.id, dateiId: d.dateiId,
       name: d.dateiName || d.titel || d.nummer,
-      kategorie: "dokumentation", bezug: `${d.nummer} · Version ${d.version}${d.titel ? " · " + d.titel : ""}`,
+      // 27.10.2026 — Inhaber-QCM « € je Person nur master / chefin / lohn » :
+      // le Lohnbuch complet et la Mitarbeiter-Chronik (« Brutto ») portent la
+      // paie d'une personne. Ils vont sous « Lohnabrechnungen » (VERTRAULICH,
+      // service `lohn`) ; leur fassung sans montants reste ici.
+      kategorie: dokumentationMitBetraegen(d) ? "lohn" : "dokumentation",
+      bezug: `${d.nummer} · Version ${d.version}${d.titel ? " · " + d.titel : ""}`,
       datum: d.erstelltAm || null, wer: d.von || "",
       herkunft: { view: "dokumentation", id: d.id },
       startStatus: d.stand === "endgueltig" ? "bearbeitet" : "neu",
@@ -890,7 +917,7 @@ export function nurMeineKategorien(dokumente, drole) {
  * qui n'est pas confidentiel, PLUS le confidentiel de son propre domaine.
  */
 export function sichtbareKategorien(drole) {
-  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  if (rechtOderStandard("sonder.datencenter_alles", drole, ALLES_ROLLEN)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   const offen = KATEGORIEN.filter((k) => !VERTRAULICH.has(k.id)).map((k) => k.id);
   return [...new Set([...eigene, ...offen])];
@@ -939,3 +966,24 @@ const AUTO_NAMEN = new Set(Object.values(AUTO_NAME));
 
 /** Ce nom est-il un mot de la maison, et non celui d'un fichier depose ? */
 export const istAutoName = (n) => AUTO_NAMEN.has(String(n == null ? "" : n).trim());
+
+/**
+ *  R3.3 — HAT DIESE ZEILE EINEN VON HAND GESETZTEN STAND ? « ✕ Stand
+ *  entfernen » erschien auch auf einem Stand, den die QUELLE ableitet (ein
+ *  akzeptiertes LN, eine genehmigte AU, ein ersetzter Lohnexport) : die Porte
+ *  fand nichts zu entfernen, die Ansicht meldete trotzdem « entfernt », und
+ *  Stand und Knopf blieben. Dieselben drei Adressen wie `statusEntfernen`.
+ */
+export function hatManuellenStand(d, overlay) {
+  if (!d || !overlay || typeof overlay !== "object") return false;
+  return [d.id, d.dateiId].filter(Boolean)
+    .some((id) => [id, "foto:" + id, "tankbeleg:" + id].some((k) => overlay[k]));
+}
+
+/** R3.3 — hat der Dialog « ✎ Bearbeiten » wirklich etwas geändert ? */
+export function bearbeitungGeaendert(b) {
+  if (!b) return false;
+  const u = b.urspruenglich || {};
+  return String(b.name == null ? "" : b.name).trim() !== String(u.name == null ? "" : u.name).trim()
+    || String(b.kategorie || "") !== String(u.kategorie || "");
+}

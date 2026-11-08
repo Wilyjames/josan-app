@@ -1,0 +1,110 @@
+[
+  {
+    "etape": "S054.P01-uebernahme-VA",
+    "ok": false,
+    "detail": "refusée : null",
+    "t": "2026-10-21T21:29:55.292Z"
+  },
+  {
+    "etape": "S054.P03-papier-VB",
+    "ok": false,
+    "detail": "dépôt échoué",
+    "t": "2026-10-21T21:29:57.337Z"
+  },
+  {
+    "etape": "S054.P01-uebernahme-VC",
+    "ok": true,
+    "detail": "Übernahme signée et enregistrée (Elena Beispiel, 50 km)",
+    "t": "2026-10-21T21:30:03.198Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.ma-mat-sheet').first().locator('button').filter({ hasText: 'Rückgabe verbindlich unterschreiben' }).first()\u001b[22m\n\n    at protokollSigner (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s054.mjs:48:16)\n    at async main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s054.mjs:115:17)",
+    "t": "2026-10-21T21:30:34.816Z"
+  },
+  {
+    "etape": "S054-nettoyage-doublon-VA",
+    "ok": false,
+    "detail": "lignes SIM5-VA avant=2, après=2",
+    "t": "2026-10-21T21:34:35.774Z"
+  },
+  {
+    "etape": "S054.P03-papier-VB",
+    "ok": true,
+    "detail": "déjà déposé (reprise) : piece-sim5.png présent dans le Postfach de SIM5-VB, catégorie Übergabeprotokoll",
+    "t": "2026-10-21T21:34:36.823Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.ma-mat-sheet').first().locator('button').filter({ hasText: 'Rückgabe verbindlich unterschreiben' }).first()\u001b[22m\n\n    at main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s054b.mjs:105:20)",
+    "t": "2026-10-21T21:35:08.831Z"
+  },
+  {
+    "etape": "S054-nettoyage-doublon-VA",
+    "ok": false,
+    "detail": "avant=2, après=2 — [\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\",\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\"]",
+    "t": "2026-10-21T21:37:58.379Z"
+  },
+  {
+    "etape": "S054-sheet-art-par-defaut",
+    "ok": true,
+    "detail": "art proposé par défaut (letztesProtokoll) : « ↩ Rückgabe »",
+    "t": "2026-10-21T21:38:47.152Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.ma-mat-sheet').first().locator('button').filter({ hasText: 'Rückgabe verbindlich unterschreiben' }).first() to be visible\u001b[22m\n\n    at main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s054-rueckgabe.mjs:46:18)",
+    "t": "2026-10-21T21:38:56.054Z"
+  },
+  {
+    "etape": "S054-sheet-art-par-defaut",
+    "ok": true,
+    "detail": "art proposé par défaut (letztesProtokoll) : « ↩ Rückgabe »",
+    "t": "2026-10-21T21:39:22.531Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.innerHTML: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.ma-mat-sheet').first()\u001b[22m\n\n    at main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s054-rueckgabe.mjs:45:56)",
+    "t": "2026-10-21T21:39:53.607Z"
+  },
+  {
+    "etape": "S054-sheet-art-par-defaut",
+    "ok": true,
+    "detail": "art proposé par défaut (letztesProtokoll) : « ↩ Rückgabe »",
+    "t": "2026-10-21T21:41:19.504Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.ma-mat-sheet').first().locator('button').filter({ hasText: 'Rückgabe verbindlich unterschreiben' }).first()\u001b[22m\n\n    at main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s054-rueckgabe.mjs:54:18)",
+    "t": "2026-10-21T21:41:58.415Z"
+  },
+  {
+    "etape": "S054-sheet-art-par-defaut",
+    "ok": true,
+    "detail": "art proposé par défaut (letztesProtokoll) : « ↩ Rückgabe »",
+    "t": "2026-10-21T21:43:58.724Z"
+  },
+  {
+    "etape": "S054-signature-VA-rueckgabe",
+    "ok": false,
+    "detail": "état de la signature : «  »",
+    "t": "2026-10-21T21:44:29.601Z"
+  },
+  {
+    "etape": "S054.P04-rueckgabe-VA",
+    "ok": true,
+    "detail": "Rückgabe signée et enregistrée (Alice Muster, 145 km)",
+    "t": "2026-10-21T21:45:09.633Z"
+  },
+  {
+    "etape": "S054.P05-protokolle-relus",
+    "ok": false,
+    "detail": "SIM5-VA : [\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\",\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\"] · SIM5-VC lignes=1",
+    "t": "2026-10-21T21:45:10.256Z"
+  }
+]

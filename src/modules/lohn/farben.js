@@ -42,9 +42,9 @@
 // ============================================================
 
 /** Ambre lisible : l'encre des jetons d'alerte du Lohn sur fond clair. */
-export const AMBER_LESBAR = "#8A5119";
+export const AMBER_LESBAR = "#7A5A12"; // palette canvas v32 validée par Wilfrid le 05.11.2026 (encre « warn » du canvas)
 
 /** Les deux fonds sur lesquels la sonde a LU les jetons fautifs — gardes
  *  ici pour que le banc mesure le contraste sur les vraies couleurs et non
  *  sur des valeurs recopiees a la main. */
-export const FOND_JETON = { amberSoft: "#F8EFE3", lineSoft: "#F1ECE2" };
+export const FOND_JETON = { amberSoft: "#F8EFD8", lineSoft: "#EEEAE1" }; // palette canvas v32 validée par Wilfrid le 05.11.2026

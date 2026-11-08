@@ -41,6 +41,27 @@ const EVENTLOG_KEY = "state:eventlog", EVENTLOG_ARCHIV_KEY = "state:eventlog_arc
 // l'entrée qui nomme sa tranche, donc le banc la nomme de la même façon.
 const TAG_PRAEFIX = "state:eventlog_archiv_tag_";
 const TAG_KEY = TAG_PRAEFIX + "2026-10-07";
+// ============================================================
+//  25.10.2026 · SIM5 FILE-CLIENTE — ENCORE LA MÊME DOCTRINE, SUR UNE CLEF
+//  QUI A ENCORE CHANGÉ DE NOM, ET POUR LA MÊME RAISON QU'EN 480.
+//
+//  Mesuré au staging (temps ⑤ bis, `sim5-kw45-deblocage@d0e6fd054`) : la
+//  tranche du 25.10 pesait ~2,9 Mo et repartait ENTIÈRE à chaque débordement
+//  — 129,2 Mo sur 133,0 Mo émis pour un seul geste. Le jour n'était donc pas
+//  une borne. La tranche porte désormais aussi l'HEURE UTC de l'entrée
+//  (`archivScheibeKey`, lib/verlauf.js).
+//
+//  CE QUE CE BANC GARDE N'A PAS BOUGÉ D'UN POUCE — pas de copie locale,
+//  et JAMAIS d'écriture par-dessus un repli `[]`. Seule change la clef sur
+//  laquelle il faut couper le réseau : couper le jour ne prouverait plus
+//  rien, puisque ce n'est plus lui que l'archivage lit. C'est le même
+//  déplacement que la clause 480 a fait subir à ce banc, et il est noté ici
+//  pour la même raison : un banc qui coupe la mauvaise clef est un banc vert
+//  qui ne garde plus rien.
+// ============================================================
+// `eintraege()` date ses entrées de 08 h : c'est leur horodatage qui nomme
+// leur tranche, donc le banc la nomme de la même façon.
+const TAG_SCHEIBE = TAG_KEY + "__08";
 
 let alterWindow, alterLocal, daten, coupees, lectureCoupee, lokal;
 let setDemo, sGet, frischGelesen, logEreignis;
@@ -186,25 +207,27 @@ describe("KETTE · logEreignis ne réécrit jamais l'archive sur un repli", () =
     // JOUR ; c'est donc elle qu'on coupe. Le danger n'a pas bougé d'un pouce :
     // écrire le débordement par-dessus un repli `[]` effacerait la journée.
     serveur(EVENTLOG_KEY, eintraege(EVENTLOG_MAX));
-    serveur(TAG_KEY, eintraege(1200, 10000));
-    lectureCoupee.add(TAG_KEY);
+    serveur(TAG_SCHEIBE, eintraege(1200, 10000));
+    lectureCoupee.add(TAG_SCHEIBE);
     await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
-    expect(lire(TAG_KEY), "les 1 200 entrées réelles du jour sont toujours là").toHaveLength(1200);
+    expect(lire(TAG_SCHEIBE), "les 1 200 entrées réelles de la tranche sont toujours là")
+      .toHaveLength(1200);
     // n°484 : la fenêtre garde tout — et « tout » se compte sur sa famille.
     expect(fensterGesamt(), "la fenêtre garde tout, débordement compris").toBe(EVENTLOG_MAX + 1);
   });
 
   it("tranche relue au serveur : le débordement la rejoint", async () => {
     serveur(EVENTLOG_KEY, eintraege(EVENTLOG_MAX));
-    serveur(TAG_KEY, eintraege(1200, 10000));
+    serveur(TAG_SCHEIBE, eintraege(1200, 10000));
     await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
     // n°484 : la fenêtre se vide par PAQUETS de cinquante (sans cela, la
     // tranche la plus ancienne se réécrirait à chaque acte, ce qui est le
     // défaut qu'on corrige). Ce qui sort part aux archives dans la même passe,
     // entrée par entrée, dans la tranche de son propre jour.
-    expect(lire(TAG_KEY).length, "le paquet a rejoint la tranche du jour").toBeGreaterThan(1200);
+    expect(lire(TAG_SCHEIBE).length, "le paquet a rejoint la tranche de son heure")
+      .toBeGreaterThan(1200);
     expect(fensterGesamt(), "et la fenêtre ne dépasse jamais sa borne").toBeLessThanOrEqual(EVENTLOG_MAX);
-    expect(lire(TAG_KEY).length + fensterGesamt(), "rien ne tombe entre les deux")
+    expect(lire(TAG_SCHEIBE).length + fensterGesamt(), "rien ne tombe entre les deux")
       .toBe(1200 + EVENTLOG_MAX + 1);
   });
 
@@ -219,6 +242,9 @@ describe("KETTE · logEreignis ne réécrit jamais l'archive sur un repli", () =
     expect(lire(EVENTLOG_ARCHIV_KEY), "intacte").toHaveLength(1200);
     expect(daten.get(EVENTLOG_ARCHIV_KEY).version, "et pas une écriture dessus").toBe(version);
     // n°484 : par paquets de cinquante, et dans la tranche du JOUR de l'entrée.
-    expect(lire(TAG_KEY).length, "le débordement est allé dans la tranche du jour").toBeGreaterThan(1);
+    expect(lire(TAG_SCHEIBE).length, "le débordement est allé dans la tranche de son heure")
+      .toBeGreaterThan(1);
+    // Et la tranche de JOUR nue n'est pas écrite non plus : seule l'heure l'est.
+    expect(daten.has(TAG_KEY), "la tranche de jour nue reste hors jeu").toBe(false);
   });
 });

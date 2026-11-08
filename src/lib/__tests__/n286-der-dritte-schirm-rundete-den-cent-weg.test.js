@@ -134,8 +134,9 @@ describe("n°286 · UNIT — un euro s'écrit au cent, et le tiret reste le tire
   });
 
   it("③ les deux lignes RÉELLES du Rechnungsausgang, au cent", () => {
-    expect(euroOderStrich(REG_2167)).toBe("1686,63 €");
-    expect(euroOderStrich(REG_2174)).toBe("7898,92 €");
+    // 04.11.2026 · AUD-D17-301 : au cent, avec le point de milliers de-DE.
+    expect(euroOderStrich(REG_2167)).toBe("1.686,63 €");
+    expect(euroOderStrich(REG_2174)).toBe("7.898,92 €");
     // Et ce que l'écran en faisait : un euro de plus ici, un de moins là.
     expect(eurAlt(REG_2167)).toBe("1687 €");
     expect(eurAlt(REG_2174)).toBe("7899 €");
@@ -150,7 +151,9 @@ describe("n°286 · UNIT — un euro s'écrit au cent, et le tiret reste le tire
 
   it("⑤ virgule allemande, jamais le point — la règle du n°90 tenue par le format", () => {
     for (const v of [BETRAG, REG_2167, REG_2174, 0.5, 1234.05])
-      expect(euroOderStrich(v), String(v)).not.toMatch(/\d\.\d/);
+      // 04.11.2026 · AUD-D17-301 : le point de MILLIERS (« 1.686,63 € ») est la forme de-DE ;
+      // la règle du n°90 reste entière — jamais de point DÉCIMAL, toujours la virgule.
+      expect(euroOderStrich(v), String(v)).toMatch(/^-?\d{1,3}(\.\d{3})*,\d{2} €$/);
     expect(euroOderStrich(BETRAG)).toBe(euro(BETRAG));   // une autorité, pas une copie
   });
 
@@ -217,7 +220,7 @@ describe("n°286 · KETTE — l'euro de la carte est, au cent, l'euro du LN", ()
     const erg = rechnungAbgleich(d.weeks[0], reg, {}, d, { rechnungen: [] });
     const e = eintragVon(erg, BAUSTELLE);
     expect(e.betrag, "le netto encaissé, tel qu'il est dans la donnée").toBe(REG_2167);
-    expect(euroOderStrich(e.betrag)).toBe("1686,63 €");
+    expect(euroOderStrich(e.betrag)).toBe("1.686,63 €");   // 04.11.2026 · AUD-D17-301 : point de milliers
     expect(eurAlt(e.betrag), "ROUGE-AVANT sur une facture RÉELLE").toBe("1687 €");
     expect(zugeordnetListe(erg.eintraege).map((x) => x.title)).toEqual([BAUSTELLE]);
   });

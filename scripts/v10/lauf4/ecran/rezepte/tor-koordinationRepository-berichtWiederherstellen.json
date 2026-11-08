@@ -1,0 +1,29 @@
+{
+  "familie": "tor-koordinationRepository-berichtWiederherstellen",
+  "schirm": "berichte",
+  "braucht": [
+    "titel",
+    "grund"
+  ],
+  "toren": [
+    "koordinationRepository.berichtWiederherstellen"
+  ],
+  "schritte": [
+    {
+      "klick": "section.sec:has(.sec-t:has-text(\"ARCHIV\")) .sec-h button:has-text(\"Aufklappen\")",
+      "nav": true,
+      "wenn": "section.sec:has(.sec-t:has-text(\"ARCHIV\")) .sec-h button:has-text(\"Aufklappen\")"
+    },
+    {
+      "klick": "section.sec:has(.sec-t:has-text(\"ARCHIV\")) .kf-item:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) [data-anker=\"chefin-bericht-wiederherstellen\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue berichte (GF) › section ARCHIV de BerichteTab. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. ① la section se replie : src/modules/koordination/components/GfCockpit.jsx:1011-1012, <button className=\"btn-ghost sm no-print\" onClick={() => setArchivOffen(…)}> « ▸ Aufklappen » / « ▾ Zuklappen », SANS ancre, visée par son libellé dans la section dont le titre est ARCHIV (.sec-t, :1009) ; le pas ne se joue que si la section est fermée (wenn). ② la carte d’archive : src/modules/koordination/components/GfCockpit.jsx:1022, <div key={b.id} className=\"kf-item klickbar\"> (sans data-id), titre :1024 (<b className=\"kf-item-t\">🗂 {b.titel}</b>) ; le bouton :1031, data-anker=\"chefin-bericht-wiederherstellen\" → wiederherstellen (:869-882). ③ la boîte frage porte un motif OBLIGATOIRE (eingabe: { pflicht: true, mehrzeilig: true }, :874 ; textarea .frage-voll, src/components/Bestaetigen.jsx:111) et aucun mot à recopier : fuelle .frage-box .frage-voll AVANT bestaetige (règle 4). ko.berichtWiederherstellen({ id: b.id, grund: a.text, akteur: wer, rolle: akteur }) :880. BRAUCHT titel : l’id du geste est de la prose (« <id du … « … »> »), née le jour même, jamais écrivable d’avance — la forme de 732e86269 (berichtAlsGelesen). Tant que la table FAKTEN (kontrollen.mjs, lot K4) ne donne pas eingabe.titel à ces gestes, ils sont REFUSÉS, cause rezept, clef titel nommée — cause (ii), à K4. Le titre est déjà dans la prose de l’id."
+}

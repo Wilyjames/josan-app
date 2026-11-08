@@ -67,6 +67,7 @@
 //  qui refuse DEJA ne retire rien a personne — cela cesse seulement de le lui
 //  promettre.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -133,6 +134,11 @@ const LES_TROIS = [
     nom: "Baustellen-Postfach — la surcharge que l'ecran ne lit pas",
     bereich: "dateien", porte: "fotoHinzufuegen",
     refus: "dateien-postfach-schreibwache-refus",
+    // 27.10.2026 · Release 3.1 (coordination, smoke 16 profils) : REGARDER N'EST
+    // PAS ESSAYER. Le Postfach ne montre plus le refus a demeure a qui ne fait
+    // que lire ; le mot paraît au premier geste d'ecriture tente. Les gestes,
+    // eux, restent non offerts — c'est ce que ③ garde pour cet ecran.
+    refusErstBeimVersuch: true,
     // PAS de sonde de geste ici, et c'est dit : le panneau d'ecriture
     // (`AktionenPanel`, deja correctement garde par `kannSchreiben`) ne se rend
     // qu'une fois un Kasten ouvert, ce qui demanderait une fixture de semaine
@@ -183,8 +189,9 @@ describe("SIM5 · X05 lohn/dateien (0) — les faits mesures d'abord", () => {
     const mur = voient.filter((r) => !darfSchreiben("lohn", r, null));
     expect(voient, "qm voit bien les Löhne").toContain("qm");
     expect(mur, "…et il est le seul a voir sans ecrire").toEqual(["qm"]);
-    // …donc le droit que l'ecran lit AUJOURD'HUI dit oui pour lui.
-    expect(darfLohnsaetze("qm"), "le droit de VOIR dit oui").toBe(true);
+    // 30.10.2026 · QCM R1 (Inhaber, ⚠ retrait pour QM) : le droit de VOIR les taux n'est plus le menu —
+    // c'est `lohn.saetze_lesen`, que QM ne porte pas (20261028030300). Le menu reste, les taux non.
+    expect(darfLohnsaetze("qm"), "le droit de VOIR les taux dit non (QCM R1)").toBe(false);
     // …et la garde que la porte pousse dit non.
     session("qm");
     expect(wortDerWache("lohn", "konditionenSetzen"), "la garde de la porte dit non").toBeTruthy();
@@ -204,8 +211,10 @@ describe("SIM5 · X05 lohn/dateien (0) — les faits mesures d'abord", () => {
 
   it("⓪c sous la matrice standard, « lohn » n'a PAS de mur — le trou de KlaerungTab est LATENT, et c'est dit", () => {
     const voient = Object.keys(DISPO_ALLOW).filter((r) => ansichtenVon(r).includes("lohn"));
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : QM voit « lohn » et ne l'écrit pas — le seul. KlaerungTab garde
+    // désormais ses gestes (darfSchreibenLohn) : le lecteur n'y trouve pas de bouton.
     expect(voient.filter((r) => !darfSchreiben("lohn", r, null)),
-      "qui voit la vue « lohn » ecrit « lohn »").toEqual([]);
+      "qui voit la vue « lohn » ecrit « lohn » — sauf QM, lecteur").toEqual(["qm"]);
     // Le trou s'ouvre a la premiere surcharge, et c'est ainsi qu'on le mesure.
     setSchreibRechteAktuell({ lohn: ["master", "chefin"] });
     session("lohn");
@@ -255,6 +264,14 @@ describe("SIM5 · X05 lohn/dateien (B) — les trois ecrans", () => {
       expect(refus, "la garde refuse bien dans cet etat").toBeTruthy();
 
       const m = c.rendre(c.droleRefuse);
+      if (c.refusErstBeimVersuch) {
+        expect(m, "lire n'est pas essayer : pas de refus a l'ouverture").not.toContain(`data-testid="${c.refus}"`);
+        const src = readFileSync(new URL("../../dateien/components/BaustellenPostfach.jsx", import.meta.url), "utf8");
+        expect(src).toContain("const refusZeile = wacheFehler && schreibVersuch");
+        expect(src).toContain("if (!kannSchreiben && wacheFehler) setSchreibVersuch(true); return !kannSchreiben;");
+        expect(src).not.toContain("    if (!kannSchreiben || ");
+        return;
+      }
       // A DEMEURE : une ancre de sonde dans le corps de l'ecran, et la
       // graphie d'avertissement que la maison PEINT deja (styles.js:5240).
       expect(m, "le refus porte son ancre de sonde").toContain(`data-testid="${c.refus}"`);

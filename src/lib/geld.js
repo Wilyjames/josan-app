@@ -3,7 +3,7 @@ import { clean, euro } from "./format.js";
 // calendrier à un Einsatz, qui ne porte qu'un INDEX de jour (0..6) et le lundi de
 // sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
-import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz } from "./lohn.js";
+import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
 import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
@@ -56,6 +56,92 @@ const splitAnrs=(s)=>new Set(String(s||"").split(/[,;/]/).map(x=>clean(x)).filte
  *  AUTORITE UNIQUE : `modules/ln/rechnung.js` la re-exporte sous son nom
  *  historique plutot que d'en ecrire une seconde (lecon du n°267). */
 export const istSammelZeile=(row)=>splitAnrs(row&&row.anr).size>1||!!(row&&row.sammel);
+// ------------------------------------------------------------
+//  28.10.2026 · EXT-05b — DIE GUTSCHRIFT MINDERT DEN ERLÖS, NIE ZWEIMAL.
+//
+//  Inhaber-Entscheid du 28.10.2026 (Koordinator PR #6) : « Eine Gutschrift
+//  (negativer Betrag), die einer Ursprungsrechnung oder einer Baustelle
+//  zugeordnet ist, mindert deren Erlös. Ausnahme : Sie ist schon im
+//  eingegangenen Betrag abgezogen. Es darf keine doppelte Minderung geben,
+//  die Erkennung muss belegt sein. »
+//
+//  Jusqu'ici `buildGeld` sautait toute ligne a `eingNetto <= 0` : un avoir ne
+//  minderait rien — et un avoir que le registre porte en MONTANT POSITIF avec
+//  le statut « Gutschrift » entrait meme comme Erlös.
+//
+//  LA DETECTION. Le Erlös de la maison est l'argent ENCAISSE (`eingNetto`).
+//  Quand la facture d'origine a deja un manque (netto − encaisse), ce manque
+//  explique l'avoir d'abord : jusqu'a sa hauteur, l'avoir est « schon
+//  abgezogen ». Seul le reste mindert, et jamais en dessous de zero. Pour
+//  chaque facture d'origine : Erlös = min(encaisse, netto − avoirs). Sans
+//  `netto` lisible, aucun manque n'est prouve : l'avoir mindert en entier.
+//
+//  LES DEUX PREDICATS vivent ici depuis le 28.10 : `buildGeld` les lit, et
+//  `modules/ln/rechnung.js` les re-exporte sous leur nom (lecon du n°267 —
+//  une regle, une maison ; meme geste que `istSammelZeile`).
+// ------------------------------------------------------------
+/** Avoir / Gutschrift : statut explicite ou montant negatif. */
+export function istGutschrift(row){
+  if(!row)return false;
+  const s=String(row.status||"").toLowerCase();
+  if(/gutschr|avoir|gut\.?\s|storno-?gut/.test(s))return true;
+  return Number(row.netto)<0||Number(row.eingNetto)<0||Number(row.brutto)<0;}
+/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT. Das Register
+ *  hat keine eigene Spalte dafür. Gelesen wird : (1) eine Rechnungsnummer des
+ *  Registers, die im Status oder im Baustellen-Text der Gutschrift steht
+ *  (« Gutschrift zu 26001 ») ; sonst (2) die Rechnungen derselben A-Nummer
+ *  (weder Storno noch Gutschrift). Rend die Nummern, `[]` wenn unbekannt —
+ *  nie eine erfundene. */
+export function gutschriftBezug(row,rows){
+  if(!row)return [];
+  const eigene=clean(row.nr);
+  const andere=(rows||[]).filter(r=>r&&clean(r.nr)&&clean(r.nr)!==eigene&&!isRegStorno(r.status)&&!istGutschrift(r));
+  const text=`${row.status||""} ${row.baustelle||""}`;
+  // Die Nummer als ganzes Wort : « 2600 » steckt nicht in « 26001 ».
+  const nennt=(nr)=>text.split(/[^\w-]+/).some(w=>w===nr);
+  const genannt=andere.filter(r=>nennt(clean(r.nr)));
+  if(genannt.length)return [...new Set(genannt.map(r=>clean(r.nr)))];
+  const a=new Set([...splitAnrs(row.anr)].map(x=>x.toLowerCase()));
+  if(!a.size)return [];
+  return [...new Set(andere.filter(r=>[...splitAnrs(r.anr)].some(x=>a.has(x.toLowerCase()))).map(r=>clean(r.nr)))];}
+const zahlOderNull=(v)=>(v==null||String(v).trim()===""||!Number.isFinite(Number(v)))?null:Number(v);
+const inCt=(v)=>Math.round((Number(v)||0)*100);
+/** `total` cents repartis selon les poids, plus grands restes d'abord (somme exacte). */
+function verteileCt(total,gewichte){
+  const sum=gewichte.reduce((s,g)=>s+g,0);if(!sum||!total)return gewichte.map(()=>0);
+  const roh=gewichte.map(g=>total*g/sum),teile=roh.map(Math.floor);
+  let rest=total-teile.reduce((s,x)=>s+x,0);
+  roh.map((x,i)=>[x-teile[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,i])=>{if(rest>0){teile[i]++;rest--;}});
+  return teile;}
+/** Ce que les Gutschriften du registre retirent a chaque facture d'origine.
+ *  Rend `{ jeZeile: Map(ligne → cents), ohneBezug: [{row, ct, eintrag}], liste }` ;
+ *  `liste` est la preuve : par avoir, son Bezug, ce qui etait deja abgezogen,
+ *  ce qui mindert, et ce qui reste sans effet. Le Bezug : `gutschriftBezug`,
+ *  sinon les factures de la meme Baustelle (nom normalise). */
+export function gutschriftenMindern(reg){
+  const rows=(reg||[]).filter(Boolean);
+  const rechnungen=rows.filter(r=>clean(r.nr)&&!isRegStorno(r.status)&&!istGutschrift(r));
+  const restFehl=new Map(),restEing=new Map(),jeZeile=new Map(),abJeZeile=new Map();   // ST-07 : abJeZeile = ce qui est « schon abgezogen » sur chaque facture (cents)
+  rechnungen.forEach(r=>{const eing=Math.max(0,inCt(r.eingNetto));const n=zahlOderNull(r.netto);
+    restEing.set(r,eing);restFehl.set(r,n==null?0:Math.max(0,inCt(n)-eing));});
+  const liste=[],ohneBezug=[];
+  rows.filter(r=>istGutschrift(r)&&!isRegStorno(r.status)).forEach(g=>{
+    const n=zahlOderNull(g.netto);const betrag=Math.abs(inCt(n!=null&&n!==0?n:g.eingNetto));
+    const bezugNr=gutschriftBezug(g,rows);
+    let B=rechnungen.filter(r=>bezugNr.includes(clean(r.nr)));
+    if(!B.length&&nrmBst(g.baustelle)){const bn=nrmBst(g.baustelle);B=rechnungen.filter(r=>nrmBst(r.baustelle)===bn);}
+    const eintrag={nr:clean(g.nr),betrag:betrag/100,bezug:[...new Set(B.map(r=>clean(r.nr)))],schonAbgezogen:0,minderung:0,ohneWirkung:0};
+    liste.push(eintrag);
+    if(!B.length){eintrag.minderung=betrag/100;ohneBezug.push({row:g,ct:betrag,eintrag});return;}
+    // (1) le manque de la facture d'origine explique l'avoir d'abord : « schon abgezogen »
+    let ab=0;
+    for(const r of B){const t=Math.min(restFehl.get(r),betrag-ab);if(t>0){restFehl.set(r,restFehl.get(r)-t);ab+=t;abJeZeile.set(r,(abJeZeile.get(r)||0)+t);}}
+    // (2) le reste mindert l'argent encaisse, au prorata, jamais sous zero
+    const offen=betrag-ab;const m=Math.min(offen,B.reduce((s,r)=>s+restEing.get(r),0));
+    const teile=verteileCt(m,B.map(r=>restEing.get(r)));
+    B.forEach((r,i)=>{if(!teile[i])return;restEing.set(r,restEing.get(r)-teile[i]);jeZeile.set(r,(jeZeile.get(r)||0)+teile[i]);});
+    Object.assign(eintrag,{schonAbgezogen:ab/100,minderung:m/100,ohneWirkung:(offen-m)/100});});
+  return {jeZeile,abJeZeile,ohneBezug,liste};}
 /** Kaesten portant EXPLICITEMENT une Rechnungs-Nr. : nr → [{wi,bi,key,titel,tag}]. */
 export function kaestenJeRechnungsNr(data){
   const m={};
@@ -182,7 +268,7 @@ export function buildGeld(data,fin,opts){
   const rnProp={};
   data.weeks.forEach((w)=>w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;
     weekEinsaetze(w).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});}));
-  const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];
+  const schichtNr=O.schichtRechnung||null;const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
   // ------------------------------------------------------------
   //  12.08 — UNE ALARME QUI CRIE 324 NE DIT PLUS RIEN.
@@ -208,11 +294,19 @@ export function buildGeld(data,fin,opts){
     if(!v&&!b)return false;              // sans periode ni chantier connu : hors de portee
     return (b||v)>=spanVon && (v||b)<=spanBis;};
   const erloes={};const unmatched=[];const forderungen=[];
+  // 28.10.2026 · EXT-05b — D'OU VIENT L'ARGENT D'UN EINSATZ : par facture
+  // (`erloesQuellen[id][nr]`). La ligne du Rechnungsabgleich lit cette
+  // autorite au lieu de recompter : Teilrechnungen de la meme A-Nummer,
+  // Gutschrift deja deduite, part d'une Sammelrechnung — le meme euro que
+  // la Statistik (Wortlaut 155 : une seule autorite pour les trois ecrans).
+  const erloesQuellen={};
   const usedNr=registerNummern(reg);   // n°280 : la meme regle que l'export DATEV
-  const alloc=(betrag,base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
-    base.forEach(e=>{erloes[e.id]=(erloes[e.id]||0)+betrag*e.net/tot;});return true;};
-  reg.forEach(r=>{
-    if(isRegStorno(r.status))return;
+  const alloc=(betrag,base,nr="")=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
+    base.forEach(e=>{const t=betrag*e.net/tot;erloes[e.id]=(erloes[e.id]||0)+t;
+      const q=erloesQuellen[e.id]||(erloesQuellen[e.id]={});const k=clean(nr)||"manuell";q[k]=(q[k]||0)+t;});return true;};
+  // 28.10.2026 · EXT-05b — la base d'une ligne du registre, sortie de la
+  // boucle telle quelle : la Gutschrift sans facture d'origine la demande aussi.
+  const basisVon=(r)=>{
     const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
     // JOSAN-V2-L02 — LA TOLERANCE D'UN JOUR DONNAIT DU CA AU LENDEMAIN.
     // `revDate` rend minuit UTC, soit 02:00 locale en ete ; la tolerance de
@@ -232,8 +326,44 @@ export function buildGeld(data,fin,opts){
     const manB=F.reglinks[r.nr];
     if(!base.length&&manB)base=valid.filter(e=>e.baustelle===manB&&inZ(e));
     if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=valid.filter(e=>nrmBst(e.baustelle)===bn&&inZ(e));}
-    if(r.offen>0.005)forderungen.push({...r,quelle:"register"});
-    if(r.eingNetto>0&&!alloc(r.eingNetto,base))unmatched.push({...r,quelle:"register",imBereich:imBereich(r.von,r.bis,r.baustelle)});});
+    return base;};
+  // 28.10.2026 · EXT-05b — Inhaber-Entscheid : la Gutschrift MINDERT le Erlös
+  // de sa facture d'origine, jamais deux fois (voir `gutschriftenMindern`).
+  // Elle n'est ni un Erlös ni une Forderung : la boucle la saute.
+  const gut=gutschriftenMindern(reg);
+  // ------------------------------------------------------------
+  //  04.11.2026 · AUD-D17-001 / AUD-D17-005 — UNE SEULE AFFECTATION DE
+  //  L'ERLÖS. L'encaissé passait par le rapprochement ci-dessus (Nr. au
+  //  Kasten, A-Nummer, lien manuel, nom) ; la créance ouverte, elle, partait
+  //  telle quelle et Wirtschaft la rangeait par le TEXTE `baustelle` du
+  //  registre. Simulation SIM-B : Rentabilität « Erlös 0,00 € » (facture non
+  //  rapprochée) pendant que Wirtschaft affichait « fakturiert 3782,71 € ».
+  //  Chaque facture porte désormais `anteile` — la part de chaque Baustelle
+  //  selon la MÊME base (`basisVon`), ou `null` quand rien ne la rapproche
+  //  (« nicht zugeordnet — Rechnungsabgleich offen »). Et `rechnungen` liste
+  //  le registre ENTIER (payé ou non), pour la série mensuelle du facturé.
+  // ------------------------------------------------------------
+  const anteileVon=(base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return null;
+    const a={};base.forEach(e=>{a[e.baustelle]=(a[e.baustelle]||0)+e.net/tot;});return a;};
+  const rechnungen=[];
+  reg.forEach(r=>{
+    if(isRegStorno(r.status))return;
+    if(istGutschrift(r))return;
+    const base=basisVon(r);
+    const anteile=anteileVon(base);
+    // LAUF 4 · ST-07 : l'avoir « schon abgezogen » baisse la créance ouverte de sa facture,
+    // et l'avoir entier (abgezogen + mindernd) baisse le facturé — le client ne doit que le net.
+    const abCt=gut.abJeZeile.get(r)||0,gutCt=abCt+(gut.jeZeile.get(r)||0);
+    const offenNetto=Math.round(((+r.offen||0)-abCt/100)*100)/100;
+    if(offenNetto>0.005)forderungen.push({...r,offen:offenNetto,quelle:"register",anteile});
+    {const n=zahlOderNull(r.netto);rechnungen.push({nr:r.nr,datum:r.datum||null,von:r.von||null,bis:r.bis||null,
+      netto:Math.round(((n!=null?n:((+r.eingNetto||0)+(+r.offen||0)))-gutCt/100)*100)/100,eingNetto:+r.eingNetto||0,offen:Math.max(0,offenNetto),
+      baustelle:r.baustelle||"",anteile,quelle:"register"});}
+    const eff=r.eingNetto-(gut.jeZeile.get(r)||0)/100;
+    if(r.eingNetto>0&&!alloc(eff,base,r.nr))unmatched.push({...r,quelle:"register",imBereich:imBereich(r.von,r.bis,r.baustelle)});});
+  // Sans facture d'origine dans le registre, la Gutschrift mindert la Baustelle
+  // à laquelle elle est rattachée ; sans Baustelle, elle reste nommée, sans effet.
+  gut.ohneBezug.forEach(o=>{if(!alloc(-o.ct/100,basisVon(o.row),o.row.nr)){o.eintrag.minderung=0;o.eintrag.ohneWirkung=o.ct/100;}});
   F.rechnungen.forEach(r=>{
     const nrm=clean(String(r.nr||r.anr||""));
     if(nrm&&usedNr.has(nrm))return;
@@ -252,7 +382,9 @@ export function buildGeld(data,fin,opts){
     const anrSet2=splitAnrs(r.anr);
     if(!base.length&&anrSet2.size)base=valid.filter(e=>e.anr&&anrSet2.has(clean(e.anr))&&inZ(e));
     if(!base.length&&r.baustelle)base=valid.filter(e=>e.baustelle===r.baustelle&&inZ(e));
-    if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base)){
+    rechnungen.push({nr:nrm||"manuell",datum:r.datum||null,von:r.von||null,bis:r.bis||null,netto:+r.betrag||0,
+      eingNetto:r.bezahlt?(+r.betrag||0):0,offen:r.bezahlt?0:(+r.betrag||0),baustelle:r.baustelle||"",anteile:anteileVon(base),quelle:"manuell"});   // AUD-D17-001/005
+    if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base,nrm)){
       // 12.08 — POURQUOI elle n'a rien trouve. Sans ce motif, la facture non
       // rattachee ne dit que son absence ; avec lui, elle dit quoi corriger.
       // On distingue les deux causes qui ne se soignent pas pareil : la
@@ -262,7 +394,11 @@ export function buildGeld(data,fin,opts){
       const grund=surBaustelle.length?"zeitraum":(clean(r.baustelle)?"baustelle_ohne_schichten":"kein_ziel");
       unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id,grund,
         von:r.von||null,bis:r.bis||null,imBereich:imBereich(r.von,r.bis,r.baustelle)});}}
-    else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id});});
+    else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id,anteile:anteileVon(base)});});
+  // 28.10.2026 · EXT-05b — le Rechnungsabgleich ne lit que l'argent des
+  // factures : il s'arrête ici, avant le carburant et le Lohn (le gros du coût).
+  // Mêmes `erloes` et `erloesQuellen` que l'appel complet, au centime.
+  if(O.nurErloes)return{all,valid,erloes,erloesQuellen,unmatched,forderungen,rechnungen,F,rnOf,gutschriften:gut.liste};
   // ------------------------------------------------------------
   //  03.09.2026 (Q23 bis) — LE CARBURANT DE LA SEMAINE SE RÉPARTIT PAR JOUR
   //  DÈS QUE LE JOUR EST CONNU.
@@ -352,10 +488,19 @@ export function buildGeld(data,fin,opts){
   //  paie, il doit se retrouver dans les Lohnkosten de la Baustelle, sous SON
   //  numéro de Lohnart et avec son arrondi à lui. En régime « hinweis » il
   //  vaut 0 et rien ne change — pas un centime de Rentabilität ne bouge.
-  const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};
-  all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;
+  const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};const rateBy={}; // A (26.10) : le taux voyage, pour que le plancher 8 h se relise (`lohn/logic.js#mindestAusGeld`)
+  // LAUF 4 · R2 (audit remontée) : l'Ist d'une Schicht se lit comme la PAIE —
+  // par le Zeitbefund (`befund.istFuer`, décompte du Lohn-Manager compris) quand
+  // l'appelant le donne ; et `lohnZaehlt(e, ist)` (la porte de la paie :
+  // zaehltMit / « nur bestätigt ») met à 0 l'euro d'une Schicht que la paie ne
+  // paie pas — elle reste un Einsatz (Tage, Erlös). Sans eux : comme avant.
+  const istVon=(O.befund&&typeof O.befund.istFuer==="function")?(e)=>O.befund.istFuer(e):(e)=>istMap[e.id];
+  const lohnZaehlt=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null;
+  //  (aligné sur L-M7, coord/paie-reelle : une Schicht non comptée n'a ni minutes ni taux → pas de plancher 8 h)
+  all.forEach(e=>{const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};return;}
+    const L=lohnVoll(sd,e,e.date,istRec);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
-    const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn)?vmaTagesSatz(L.net,vmaR):0;
+    const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(L.net,vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
       vma:vmaEur,vmaLohnart:vmaR.lohnart};});
   const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
@@ -368,7 +513,7 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,zuBy,netBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
+  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen,sd};}   // `sd` voyage (aligné sur L-M7 : mindestAusGeld lit sd.mindestAus…)
 
 // ------------------------------------------------------------
 //  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE

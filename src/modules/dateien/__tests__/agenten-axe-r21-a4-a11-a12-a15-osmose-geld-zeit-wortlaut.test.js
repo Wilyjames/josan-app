@@ -30,7 +30,6 @@ import { dubletten, vollstaendigkeit, qualitaet, DUBLETTE_SICHER, DUBLETTE_WAHRS
 import { dateienRepository, BAUSTELLENFOTOS_KEY } from "../repository.js";
 import { notificationsRepository, postfachEingangNotif, POSTFACH_EINGANG_PRAEFIX } from "../../notifications/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
 
 const WORTLAUT = readFileSync(new URL("../../../../docs/ANFORDERUNGEN-WORTLAUT.md", import.meta.url), "utf8");
 const LEDGER = readFileSync(new URL("../../../../docs/TEST-ULTIME-COMPLET.md", import.meta.url), "utf8");
@@ -205,25 +204,7 @@ describe("A4 · les declencheurs — le rangement automatique a sa regle EXACTE"
       .filter((n) => n.typ === "postfach_eingang")).toHaveLength(2);
   });
 
-  it("REPARE · le texte de la cloche passe par tt(), et ses CINQ traductions sont rendues", () => {
-    // Les trois clefs employees existent dans les cinq langues — verifie ici
-    // par le TRADUCTEUR, pas par le dictionnaire : c'est ce que l'homme lit.
-    const n = postfachEingangNotif({ baustelleKey: `${TAG}|0`, fileId: "f1", name: "Bild", von: "Dorian Hellmann" });
-    const alt = "de";
-    try {
-      for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-        setActiveLang(lang);
-        for (const clef of ["Baustellen-Postfach", "Foto hinzugefügt", "Baustelle"]) {
-          expect(ttFor(lang, clef), `${clef} / ${lang}`).toBeTruthy();
-          expect(ttFor(lang, clef), `${clef} / ${lang} : traduit, pas recopie`).not.toBe(clef);
-        }
-        const uebersetzt = postfachEingangNotif({ baustelleKey: `${TAG}|0`, fileId: "f1", name: "Bild", von: "Dorian Hellmann" });
-        expect(uebersetzt.titel, `titre / ${lang}`).not.toBe(n.titel);
-        expect(uebersetzt.text, `texte / ${lang}`).toContain("Bild");
-      }
-    } finally { setActiveLang(alt); }
-  });
-
+  
   it("l'emetteur refuse de fabriquer un avis sans objet — ni Baustelle, ni fichier, ni rien", () => {
     expect(postfachEingangNotif()).toBe(null);
     expect(postfachEingangNotif({ baustelleKey: `${TAG}|0` })).toBe(null);

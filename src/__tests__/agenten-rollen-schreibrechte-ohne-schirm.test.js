@@ -78,7 +78,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { schreibRechteFehler, schreibRollen, darfSchreiben, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN } from "../lib/roles.js";
+import { schreibRechteFehler, schreibRollen, darfSchreiben, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
 
 const SRC = fileURLToPath(new URL("..", import.meta.url));
 
@@ -115,7 +115,9 @@ describe("ROLLEN · garde-fou du banc — on lit bien de vraies sources", () => 
   });
 
   it("SAIN — les trois profils du Wortlaut sont les seuls à pouvoir régler", () => {
-    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN).toEqual(["master"]);
+    expect(BETRIEBSREGELN_ROLLEN).toEqual(["master", "chefin", "teamleiter"]);
   });
 });
 

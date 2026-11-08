@@ -334,7 +334,7 @@ describe("R24 · A14 — le poids de la coquille hors ligne", () => {
     expect(SW_QUELLE).toMatch(/if \(\+\+seitLetztemSchnitt >= 25\) \{ seitLetztemSchnitt = 0; beschneideCache\(\); \}/);
     const sw = coquille(brave);
     await sw.feuere("install");
-    for (let i = 0; i < 130; i++) {
+    for (let i = 0; i < 170; i++) { // 04.11.2026 : MAX_ASSETS 120 → 140 (train 5) — on télécharge au-delà de la borne
       await sw.feuere("fetch", { request: anfrage("/assets/chunk-" + i + ".js") });
     }
     const assets = sw.urls(CACHE).filter((u) => u.includes("/assets/"));
@@ -344,10 +344,10 @@ describe("R24 · A14 — le poids de la coquille hors ligne", () => {
     // depassement est donc borne par 24, jamais illimite : c'est ce qui compte
     // sur un telephone, et c'est ce que ce banc tient.
     expect(assets.length, "la borne a mordu en cours de route, sans activation")
-      .toBeLessThan(130);
+      .toBeLessThan(170);
     expect(assets.length, "et le depassement reste borne par l'intervalle du menage")
-      .toBeLessThanOrEqual(120 + 24);
-    expect(assets, "ce sont les PLUS RECENTS qui restent").toContain(abs("/assets/chunk-129.js"));
+      .toBeLessThanOrEqual(140 + 24);
+    expect(assets, "ce sont les PLUS RECENTS qui restent").toContain(abs("/assets/chunk-169.js"));
     expect(assets, "…et les plus anciens qui sont partis").not.toContain(abs("/assets/chunk-0.js"));
   });
 });

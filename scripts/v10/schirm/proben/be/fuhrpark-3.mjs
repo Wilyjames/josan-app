@@ -1541,8 +1541,8 @@ export const GESTE = {
   //  L ancre nomme DEUX portes : on les joue toutes les deux. Creation
   //  (par le numero de police marque) puis EDITION du Beitrag, chacune relue
   //  dans la ligne du tableau et dans le total de l ecran.
-  //  Les montants restent sous 1000 : `euro()` (lib/format.js:123) n ecrit
-  //  pas de separateur de milliers, mais aucune sonde ne doit dependre de ce
+  //  Les montants restent sous 1000 : `euro()` (lib/format.js) groupe les milliers
+  //  depuis AUD-D17-301 (04.11.2026), et aucune sonde ne doit dependre de ce
   //  detail — et `hatBetrag` lit l espace insecable.
   //
   //  POURQUOI LE CONTRAT MARQUE EST D ABORD RETIRE. Ce geste finit par porter

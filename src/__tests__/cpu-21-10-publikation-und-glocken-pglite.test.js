@@ -136,7 +136,7 @@ describe("CPU 21.10 ⑤ et ⑥ · une seule policy SELECT sur les cloches", () =
                              where polrelid = 'public.notifications'::regclass and polcmd = 'r'`);
     expect(zeilen.length, "une seule policy SELECT").toBe(1);
     expect(zeilen[0].qual, "eigene_meldungs_kanaele() n'est plus appelée à nu, donc plus une fois par ligne")
-      .toMatch(/unnest/);
+      .toMatch(/unnest|ANY \(\(\s*SELECT\s+(public\.)?eigene_meldungs_kanaele\(\)/i);   // PERF-0311 (20261103120400) : enveloppée en InitPlan, an = any(…)
   });
 
   it("⑥ elle montre la cloche à soi et la cloche de son canal, et rien d'autre", async () => {

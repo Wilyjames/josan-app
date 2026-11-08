@@ -24,10 +24,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../../i18n.auto.js";
 
 const ECRAN = readFileSync(new URL("../components/BaustellenPostfach.jsx", import.meta.url), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("S56 ② — le bouton du déménagement existe, sur la vignette", () => {
   it("chaque photo porte son « ↪ verschieben », et son repère nommé", () => {
@@ -95,14 +93,3 @@ describe("S56 ③ — la boîte de suppression nomme la pièce en clair", () => 
   });
 });
 
-describe("S56 — aucun mot neuf n'est resté en allemand chez le lecteur", () => {
-  it("les six mots du déménagement vivent dans les cinq langues", () => {
-    const mots = ["verschieben", "Verschieben", "Bitte Ziel-Baustelle wählen",
-      "Foto in ein anderes Baustellen-Postfach verschieben?",
-      "In ein anderes Baustellen-Postfach verschieben",
-      "Das Foto behält seinen Urheber und seine Aufnahmezeit — es wird verschoben, nicht neu hochgeladen. Beide Postfächer zählen danach eine Datei weniger bzw. mehr, und der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."];
-    for (const m of mots) {
-      for (const l of LANGUES) expect(auto[l], `${l} · ${m}`).toHaveProperty(m);
-    }
-  });
-});

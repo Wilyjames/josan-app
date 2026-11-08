@@ -250,7 +250,11 @@ describe("S10-KONF2 ② `schreibungVormerken` : le dépôt qui survit à la page
     expect(gelesen && gelesen.satz, "ce qui attend encore de partir est ce que la personne doit revoir (S10)").toBe(18);
   });
 
-  it("n°428 — ce que le serveur a refusé attend un geste, le dépôt ne l'arme pas", async () => {
+  // 22.10.2026 (Wilfrid : « tout doit se faire automatiquement, sans qu'on ne
+  // clique sur ok ») : la collision n'attend plus un geste, elle se RÈGLE.
+  // La garde du n°428 tient toujours sur le fond : le dépôt ne part pas tel
+  // quel par-dessus l'autre, il est relu et fusionné (storage.js, fin).
+  it("n°428 — ce que le serveur a refusé ne part pas tel quel : relu, fusionné, renvoyé seul", async () => {
     // Une collision, puis plus aucune relecture : `sSet` refuse déjà d'écrire.
     const kollision = Object.assign(new Error("conflict"), { kollision: true });
     welt.wirf(kollision);
@@ -258,10 +262,11 @@ describe("S10-KONF2 ② `schreibungVormerken` : le dépôt qui survit à la page
     welt.heile();
     S.schreibungVormerken("plan:week:KW37", { tag: "KW37", nom: "P-R01-VOLLZEIT" });
     const [eintrag] = S.ausstehendeSchreibungen();
-    expect(eintrag.grund, "retenue, pas armée").toBe("kollision");
-    expect(eintrag.wartetAufBestaetigung, "elle attend une reconfirmation humaine").toBe(true);
+    expect(eintrag.grund, "la cause reste écrite").toBe("kollision");
+    expect(eintrag.wartetAufBestaetigung, "plus aucun OK à donner").toBe(false);
     const r = await S.ausstandSenden();
-    expect(r.gesendet, "elle ne repart pas toute seule par-dessus l'autre").toBe(0);
+    expect(r.gesendet, "réglée sans geste").toBe(1);
+    expect(S.ausstehendeSchreibungen()).toHaveLength(0);
   });
 });
 

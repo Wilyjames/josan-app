@@ -15,10 +15,10 @@
 //  personne, période, recherche), archives dépliables, export CSV.
 //  Lecture SEULE — un journal ne se corrige pas.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { archivStandNur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
+import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
 import { verlaufSpanne, isoWochenWert } from "../zeitraum.js";
@@ -258,7 +258,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
   // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
   // fenêtre pleine reste un plancher (`zaehler.js`).
-  const [voll, setVoll] = useState(false);
+  const [voll, setVoll] = useState(false);  const [unvollstaendig, setUnvollstaendig] = useState(false);   // W2 P16 : une lecture coupée ou tombée se DIT à l'écran (verlauf.js#verlaufMarkiert), pas seulement à la console
 
   useEffect(() => {
     let ok = true;
@@ -282,15 +282,17 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
       // pleine à l'entrée près.
       setVoll(fensterVoll(live, undefined, (arch || []).length > 0));  if (stand == null || stand > 0) setVoll(true);   // OPT-02 : l'archive n'est plus CHARGÉE à l'ouverture, donc sa longueur ne dit plus si elle existe — le COMPTE le dit, et un compte inconnu penche du côté prudent (« 500+ », jamais un chiffre qui se lirait comme un total)
-      setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
+      setUnvollstaendig(!!(live && live.unvollstaendig) || !!(arch && arch.unvollstaendig));  setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
   }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
 
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
-  const quelle = useMemo(() => mitKorrekturen(mitArchiv ? [...alle, ...archiv] : alle),
-    [alle, archiv, mitArchiv]);
+  // 27.10.2026 — Inhaber-QCM : le Fixgehalt d'une personne se tait hors master / chefin / lohn (lohnMaske.js).
+  const drole = (verlaufAkteur() || {}).drole || "";
+  const quelle = useMemo(() => mitKorrekturen(mitArchiv ? [...alle, ...archiv] : alle).map((e) => gehaltMaskieren(e, drole)),
+    [alle, archiv, mitArchiv, drole]);
 
   // §12.3 — la correction. Elle n'efface RIEN : elle ajoute une entrée qui
   // pointe l'ancienne et fige ce qu'elle disait. Réservée à ceux qui
@@ -408,14 +410,14 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     <div className="kf-lt vlf" data-anker="verlauf">
       <section className="sec" data-anker="verlauf.liste">
         <div className="sec-h">
-          <span className="sec-n">🧾</span>
+          <span className="sec-n">{secIkone("🧾")}</span>
           <span className="sec-t">{tt("VERLAUF — WER HAT WAS GETAN")}</span>
           <span className="grow" />
           <span className="sec-act no-print">
             <button className="btn-ghost sm" onClick={csvExport}>⬇ {tt("CSV")}</button>
           </span>
         </div>
-        <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert.")}</div>
+        <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu.")}</div>
         <div className="sec-b">
           <div className="kpis">
             {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
@@ -496,7 +498,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 qu'un plancher — sans filtre, la tuile dirait « 500+ » et cette
                 ligne « 500 » sur le même écran. Archive dépliée, le compte est
                 entier : le « + » tombe de lui-même. */}
-            <b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}
+            <b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}</span> : null}
             {gefiltert.length > limit
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>
@@ -559,7 +561,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                             ? <span className="vlf-wer-m mono">{werMail(personText(e.akteur))}</span>
                             : null}
                         </>
-                      : tt("System")}{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
+                      : tt("System")}{e.rolle && personText(e.akteur) !== (DROLE_LABEL[e.rolle] || e.rolle) ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}{/* AUD-E1 05.11.2026 : auteur = profil (compte sans nom, lib/verlauf.js#eintragBauen) → le profil ne se dit pas deux fois */}</span>
                     {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
                         qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
                         la lecture, donc les 158 entrées déjà écrites en profitent. */}

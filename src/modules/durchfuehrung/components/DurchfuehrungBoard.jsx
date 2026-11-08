@@ -11,7 +11,7 @@
 //  Un « nicht durchgeführt » touche le salaire : le motif est donc obligatoire
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -45,12 +45,10 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
+import KpiKachel from "../../../components/KpiKachel.jsx";
 
-function Kpi({ l, v, c }) {
-  return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-    <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
-    <div className="kl">{tt(l)}</div></div>);
-}
+// r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
+const Kpi = KpiKachel;
 
 export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {},
   setIst, setAnwesen, mutiereAnwesen = null, schreibRechte = null }) {
@@ -322,7 +320,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt rf-komm rf-komm-df">
       {/* §5.2 — LE MOIS EST-IL ENCORE OUVERT ? La règle doit se lire AVANT
           de buter dessus : sur un mois clos, un constat n'est plus un
           constat, c'est une correction — profil autorisé, motif obligatoire,
@@ -342,7 +340,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         if (!u.gesamt) return null;
         return (
           <section className="sec" data-anker="df.abschluss">
-            <div className="sec-h"><span className="sec-n">✔</span>
+            <div className="sec-h"><span className="sec-n">{secIkone("✔")}</span>
               <span className="sec-t">{tt("ABSCHLUSS")} — {u.quote} % {tt("vollständig")}</span>
               <span className="grow" />
               {u.rot > 0 && <span className="kf-chip rot">{u.rot} {tt("nicht abschließbar")}</span>}
@@ -369,7 +367,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           bougé. */}
       {differenzen.length > 0 &&
         <section className="sec" data-anker="df.abweichungen">
-          <div className="sec-h"><span className="sec-n">≠</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("≠")}</span>
             <span className="sec-t">{tt("WAS ANDERS WAR")} ({abweichend.length})</span>
             {wieGeplant.length > 0 &&
               <span className="sec-act fns">
@@ -401,8 +399,8 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           vrai en même temps. L'Einsatzleitung tranche. */}
       {konflikte.length > 0 &&
         <section className="sec" data-anker="df.widersprueche">
-          <div className="sec-h"><span className="sec-n">⚠</span>
-            <span className="sec-t">{tt("WIDERSPRÜCHE")} ({konflikte.length})</span></div>
+          <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
+            <span className="sec-t">{tt("Widersprüche")} ({konflikte.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.")}</div>
             {konflikte.map((k, i) => (
@@ -418,7 +416,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           réponse reste rattachée à la Schicht. */}
       {darf && offeneFragen.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">❓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("❓")}</span>
             <span className="sec-t">{tt("KLÄRUNGEN DES LN-MANAGEMENTS")} ({offeneFragen.length})</span></div>
           <div className="sec-b">
             {offeneFragen.map((k) => (
@@ -447,7 +445,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           revient sur le cas (« Antwort erhalten ») et le Lohn est prévenu. */}
       {darf && lohnFragen.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⚖</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
             <span className="sec-t">{tt("KLÄRUNGEN DES LOHNBÜROS")} ({lohnFragen.length})</span></div>
           <div className="sec-b">
             {lohnFragen.map((f) => (
@@ -474,7 +472,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           </div>
         </section>}
       <section className="sec" data-anker="df.schichten">
-        <div className="sec-h"><span className="sec-n">✓</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
           <span className="sec-t">{tt("DURCHFÜHRUNG DER SCHICHTEN")}</span>
           <span className="sec-act">
             <button className={"btn-ghost sm" + (filter === "offen" ? " on" : "")} data-anker="df.filter-offen" onClick={() => setFilter("offen")}>
@@ -485,8 +483,8 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         <div className="sec-sub">{tt("Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist NICHT die Bestätigung (Zusage vorher), sondern die Feststellung danach. Eine nicht durchgeführte Schicht wird nicht vergütet.")}</div>
         <div className="sec-b">
           <div className="kpis">
-            <Kpi l="Beendet" v={df.bilanz.faellig} />
-            <Kpi l="Noch offen" v={df.bilanz.offen} c={df.bilanz.offen ? C.amber : C.green} />
+            <Kpi l="Beendet" v={df.bilanz.faellig} titel="Alle Schichten zeigen" onOpen={() => setFilter("alle")} />
+            <Kpi l="Noch offen" v={df.bilanz.offen} c={df.bilanz.offen ? C.amber : C.green} titel="Nur offene zeigen" onOpen={() => setFilter("offen")} />
             <Kpi l="Durchgeführt" v={df.bilanz.durchgefuehrt} c={C.green} />
             <Kpi l="Nicht durchgeführt" v={df.bilanz.nichtDurchgefuehrt} c={df.bilanz.nichtDurchgefuehrt ? C.red : C.ink} />
           </div>
@@ -500,19 +498,19 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           )}
           {darf && df.bilanz.offen > 0 &&
             <div className="kf-lt-akt no-print" style={{ marginTop: "var(--sp-2)" }}>
-              <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy} onClick={alleBestaetigen}>
+              <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy || !machbareOffene.length} title={machbareOffene.length ? "" : tt("Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen.")} onClick={alleBestaetigen}>
                 {/* §5.2 : le compte annonce ce qui sera VRAIMENT fait — les
                     Schichten d'un mois clos en sont exclues, promettre 22 et
                     en faire 0 serait pire que de ne rien proposer. */}
                 ✓ {tt("Alle offenen als durchgeführt bestätigen")} ({machbareOffene.length})
               </button>
-              <span className="fns">{tt("Nur die Ausnahmen danach einzeln erfassen.")}</span>
+              <span className="fns" data-testid="df-alle-hinweis">{tt(machbareOffene.length ? "Nur die Ausnahmen danach einzeln erfassen." : "Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen.")}</span>
             </div>}
         </div>
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📋</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("BEENDETE SCHICHTEN")} ({sichtbar.length})</span></div>
         <div className="sec-b">
           {df.laedt && <div className="hint">{tt("Lädt …")}</div>}
@@ -537,7 +535,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     {tt(DAYS_S[z.tag])} {z.datum ? dateLabel(z.datum) : ""} · {z.uhrzeit || "—"} · 🛠 {z.baustelle}
                   </span>
                   <span className={"kf-chip " + m.chip}>{m.ic} {tt(m.label)}</span>
-                </div>
+                </div>{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}
 
                 {z.status === "nicht_durchgefuehrt" &&
                   <div className="kf-item-z">
@@ -643,7 +641,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       {/* Bloc 7 (mission 48) : Planung ⇄ tatsächliche Durchführung — le
           comparatif complet, les corrections et la décision finale. */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚖</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
           <div><div className="sec-t">{tt("PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT")}</div>
             <div className="sec-sub">{tt("Wer war wirklich da · Ersatz · echte Zeiten · Abweichungen — bestätigen und abschließen.")}</div></div></div>
         {/* `sec-b` : la respiration commune a toutes les sections. */}

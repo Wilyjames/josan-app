@@ -13,6 +13,8 @@
 //  n'existait pas (183 h au lieu de 223,5 ; 182,5 h au lieu de 341,5).
 //
 //  LA RÈGLE : le troisième compteur totalise ce que le décodage lui donne.
+//  28.10.2026 · Inhaber : ce total, ce sont les heures PAYÉES — sans les
+//  Zulage-Stunden (VORLAGE-NACHWEIS.md §5, note datée).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
@@ -60,28 +62,34 @@ describe("LNS-N01 · le troisième compteur de l'en-tête totalise enfin les deu
     expect(n.lohnkosten.funktionen["100"].zusatz, "aucune Zulage sur ce code").toBe(0);
   });
 
-  it("LE DÉFAUT, NOMMÉ — la troisième case valait la première, jamais leur somme", () => {
+  //  28.10.2026 · INHABER-ENTSCHEID (anpassung datée, même force) : « Zulage-
+  //  Stunden zählen nicht in Ges. Lohn Stunden ». Une heure à Zulage est déjà une
+  //  heure payée du Grundlohn ; la somme de LNS-N01 la comptait deux fois
+  //  (47,32 h pour 31,16 h réellement payées). Ges. Lohn = heures PAYÉES.
+  it("INHABER 28.10.2026 — Ges. Lohn = heures payées ; les Zulage-Stunden n'y entrent pas", () => {
     const n = nw();
-    // Ce que le gabarit imprimait : 31,16 h en tête d'un document qui en compte
-    // 47,32 sur ses trois compteurs.
-    expect(n.kopf.grundlohnStunden, "la valeur recopiée d'avant").toBe(31.16);
-    expect(n.kopf.gesLohnStunden).not.toBe(n.kopf.grundlohnStunden);
+    expect(n.kopf.gesLohnStunden, "31,16 h payées, pas 31,16 + 16,16").toBe(31.16);
+    expect(n.kopf.gesLohnStunden).not.toBe(R2(n.kopf.grundlohnStunden + n.kopf.zusLohnkStunden));
+    expect(n.kopf.zusLohnkStunden, "les Zulage-Stunden gardent leur case").toBe(16.16);
   });
 
-  it("RÉPARÉ — c'est le contrôle du décodage, mot pour mot (§5)", () => {
-    const n = nw();
-    expect(n.kopf.gesLohnStunden)
-      .toBe(R2(n.kopf.grundlohnStunden + n.kopf.zusLohnkStunden));
-    expect(n.kopf.gesLohnStunden, "31,16 + 16,16").toBe(47.32);
+  it("INHABER 28.10.2026 — c'est la règle du §5, note datée comprise", async () => {
+    const { readFileSync } = await import("node:fs");
+    const doc = readFileSync("docs/VORLAGE-NACHWEIS.md", "utf8");
+    expect(doc).toContain("Inhaber 28.10.2026 : Zulage-Stunden zählen nicht in Ges. Lohn Stunden");
+    expect(doc).not.toMatch(/^- `Ges\. Lohn \(Stunden\)` = Grundlohn-Stunden \+ Zus\.-Stunden\.$/m);
   });
 
-  it("RÉPARÉ — la case peinte du gabarit porte le total, plus la copie", () => {
+  it("la case peinte du gabarit porte les heures payées — écran et PDF lisent le même champ", async () => {
     const n = nw();
     const d = nachweisVorlageDaten(n);
     expect(d.kopf.zaehlerRechts.map((z) => z.label))
       .toEqual(["Grundlohn", "Zus. Lohnk.", "Ges. Lohn"]);
-    expect(d.kopf.zaehlerRechts.map((z) => z.wert)).toEqual([31.16, 16.16, 47.32]);
-    expect(d.kopf.zaehlerRechts[2].wert).not.toBe(d.kopf.zaehlerRechts[0].wert);
+    expect(d.kopf.zaehlerRechts.map((z) => z.wert)).toEqual([31.16, 16.16, 31.16]);
+    expect(d.kopf.zaehlerRechts[2].wert).toBe(n.kopf.gesLohnStunden);
+    const { readFileSync } = await import("node:fs");
+    const tab = readFileSync("src/modules/lohn/components/NachweisTab.jsx", "utf8");
+    expect(tab, "l'écran lit le même champ que le PDF").toMatch(/tt\("Ges\. Lohn Stunden"\)\}:<\/b> \{fh\(n\.kopf\.gesLohnStunden\)\}/);
   });
 
   it("LA GARDE — sans heure à Zulage, les deux cases coïncident SANS se recopier", () => {
@@ -90,7 +98,7 @@ describe("LNS-N01 · le troisième compteur de l'en-tête totalise enfin les deu
     const n = nachweisMonat({ monat: "2026-08", name: NAME, sd: SD,
       einsaetze: EINSAETZE.filter((e) => e.funktion === "100 SI") });
     expect(n.kopf.zusLohnkStunden).toBe(0);
-    expect(n.kopf.gesLohnStunden).toBe(R2(n.kopf.grundlohnStunden + n.kopf.zusLohnkStunden));
+    expect(n.kopf.gesLohnStunden).toBe(n.kopf.grundlohnStunden);
     expect(n.kopf.gesLohnStunden).toBe(15);
   });
 

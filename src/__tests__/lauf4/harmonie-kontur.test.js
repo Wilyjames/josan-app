@@ -97,7 +97,7 @@ describe("Le chip sélectionné : contour au lieu d'aplat", () => {
     // contour repasse avant elle, le repos regagne et le contour disparaît.
     const css = await feuilleJetzt();
     const iRepos = css.indexOf("[data-theme=dark] .tchip{");
-    const iContour = css.indexOf(".tchip.on{border-color:var(--akzent)");
+    const iContour = css.indexOf(".tchip.on{border-color:var(--fokus)") /* palette canvas v32 validée par Wilfrid 05.11.2026 : le contour passe au jeton --fokus (or foncé en clair, 3:1 tenu) */;
     expect(iRepos).toBeGreaterThan(0);
     expect(iContour, "la règle du contour est revenue AVANT la reprise du repos")
       .toBeGreaterThan(iRepos);

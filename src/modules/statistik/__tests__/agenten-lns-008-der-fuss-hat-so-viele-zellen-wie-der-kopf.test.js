@@ -94,8 +94,8 @@ const pieds = (seg) => {
 };
 
 describe("LNS-008 · les cinq listes du tableau de rentabilité ont la même longueur", () => {
-  it("① l'en-tête compte ses colonnes, et il en a onze", () => {
-    expect(felder(quelle(), quelle().indexOf("const kopf = ["))).toBe(11);
+  it("① l'en-tête compte ses colonnes, et il en a douze (R3.4 S2 : + Unterkunft)", () => {
+    expect(felder(quelle(), quelle().indexOf("const kopf = ["))).toBe(12);
   });
 
   it("② les DEUX exports premium composent chacun un pied — PDF et Excel", () => {
@@ -168,8 +168,8 @@ describe("LNS-008 · les cinq listes du tableau de rentabilité ont la même lon
     return src.slice(a, z).replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
   };
   const zellen = (frag, marque) => (frag.match(new RegExp(`<${marque}\\b`, "g")) || []).length;
-  const KOPF = 11;   // Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material
-                     // · Sonstige · davon Pauschal · Kosten · Gewinn · Marge
+  const KOPF = 12;   // Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material
+                     // · Unterkunft (R3.4 S2) · Sonstige · Pauschal · Kosten · Gewinn · Marge
   const GESTE = 1;   // la colonne des boutons — no-print, rien à additionner
 
   it("⑦ l'ÉCRAN : en-tête, corps et pied portent les mêmes onze cellules (+ celle des gestes)", () => {

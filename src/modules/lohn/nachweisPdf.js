@@ -24,7 +24,7 @@
 //  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
 //  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
-import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
+import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel, mindestLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; import { winAnsiSchuetzen } from "../../lib/export/winansi.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
 
 const hex = (h) => {
   const m = String(h || "").replace("#", "");
@@ -182,7 +182,7 @@ export function kopfTitelSchreiben(doc, titel, x, xEnde, y = 32, y2 = 41) {
 }
 
 /** Dessine UN mois sur le gabarit — la page courante du document. */
-function zeichneSeite(doc, autoTable, d) {
+export function zeichneSeite(doc, autoTable, d) {
   const W = doc.internal.pageSize.getWidth();
   const M = 24, contentW = W - 2 * M;
   const S = { font: "helvetica", textColor: INK, lineColor: LINIE, lineWidth: 0.6 };
@@ -195,7 +195,7 @@ function zeichneSeite(doc, autoTable, d) {
   kopfTitelSchreiben(doc, d.kopf.titel, M + contentW * 0.24, M + contentW * 0.55 - 6);
   doc.text(`Monat: ${monatLang(d.kopf.monat)}`, M + contentW * 0.55, 32);
   doc.text("Stand - Arbeitsvertrag", W - M, 32, { align: "right" });
-  doc.text(`Mitarbeiter: ${d.kopf.mitarbeiter}`, M, 50);
+  const maText = `Mitarbeiter: ${d.kopf.mitarbeiter}`; for (const gr of [9, 8.5, 8, 7.5, 7, 6.5]) { doc.setFontSize(gr); if (doc.getTextWidth(maText) <= contentW * 0.55 - 6) break; } doc.text(maText, M, 50); doc.setFontSize(9); // R34 : un nom très long ne mord plus sur « Jahr: » (paliers comme le titre, n°452)
   doc.text(`Jahr: ${d.kopf.jahr}`, M + contentW * 0.55, 50);
   doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
   doc.text(String(d.kopf.standArbeitsvertrag || ""), W - M, 44, { align: "right" });
@@ -244,8 +244,8 @@ function zeichneSeite(doc, autoTable, d) {
   const panelW = contentW * 0.34;
   const tagW = contentW - panelW - 10;
 
-  //  3a. Le tableau journalier — en-têtes groupés Funktion / Arbeitstunden.
-  autoTable(doc, {
+  //  3a. Le tableau journalier — en-têtes groupés Funktion / Arbeitstunden. R34 (27.10.2026) — LE SAUT DE PAGE : un mois chargé dépasse une page ; avant, le pied « Gesamt » du MOIS tombait au bas de la page 1, la page 2 ne disait ni QUI ni QUEL mois, et le panneau Lohnkosten partait en page 2. Maintenant : pied à la fin seulement, rappel d'en-tête sur chaque page de suite, panneau en page 1 à côté du tableau.
+  const seite = () => (doc.getCurrentPageInfo() || {}).pageNumber || 1, seiteStart = seite(); const fortsetzungKopf = () => { if (seite() <= seiteStart) return; const t = `${d.kopf.firma} · Mitarbeiter: ${d.kopf.mitarbeiter} · Monat: ${monatLang(d.kopf.monat)} (Fortsetzung)`; doc.setFont("helvetica", "bold"); doc.setTextColor(...INK); for (const gr of [8, 7, 6]) { doc.setFontSize(gr); if (doc.getTextWidth(t) <= contentW) break; } doc.text(t, M, 28); }; autoTable(doc, { showFoot: "lastPage", didDrawPage: fortsetzungKopf,
     startY: yStart,
     head: [[
       { content: "Tag", rowSpan: 2 }, { content: "Datum", rowSpan: 2 },
@@ -265,7 +265,7 @@ function zeichneSeite(doc, autoTable, d) {
     columnStyles: { 5: { halign: "right" }, 6: { halign: "right" }, 7: { halign: "right" },
       8: { halign: "right" }, 9: { halign: "right" }, 10: { halign: "right" }, 12: { halign: "right" } },
   });
-  const tagEndY = doc.lastAutoTable.finalY;
+  const tagEndY = doc.lastAutoTable.finalY, tagEndSeite = seite(); doc.setPage(seiteStart); // R34 : le panneau Lohnkosten revient en page 1
 
   //  3b. Le panneau Lohnkosten — l'ordre du gabarit, ligne vide avant le bloc
   //  AZK, totaux en pied.
@@ -301,18 +301,18 @@ function zeichneSeite(doc, autoTable, d) {
   const azkStart = lz.findIndex((z) => z.label === "AZK Auf");
   const panelBody = [
     ...lz.slice(0, azkStart).map((z) => [z.label, fh(z.total),
-      z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
+      z.menge == null ? "" : eu(z.menge), z.summe == null ? (z.imGrundlohn ? "im Grundlohn" : "") : eu(z.summe)]),   // ÉCRAN G1 : l'euro d'une catégorie payée est dans Grundlohn
     ["", "", "", ""], // la ligne vide du gabarit avant le bloc AZK
     ...lz.slice(azkStart).map((z) => [z.label, fh(z.total),
-      z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
-    ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)],
+      z.menge == null ? "" : eu(z.menge), z.summe == null ? (z.bewertung ? `(${eu(z.bewertung)})` : "") : eu(z.summe)]),   // K1-LOHN-AZK-CSS : AZK Auf/Ab — Bewertung mit dem Grundlohn, in Klammern (keine Lohnzeile)
+    ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)], ...(d.lohnkosten.mindest ? [[mindestLabel(d.lohnkosten), d.lohnkosten.mindestMin ? fh(d.lohnkosten.mindestMin / 60) : "", "", eu(d.lohnkosten.mindest)]] : []),   // R3.3 : le plancher de 8 h est DANS « Lohnkosten-Gesamt » — sa ligne le dit, sinon Std.+Zulagen + VMA ne font pas le total
     // 05.09.2026 · BEFUND LNS-005 — LA GRILLE NE BOUGE PAS, L'ÉTIQUETTE DIT
     // LA VÉRITÉ. Même ligne, même place, mêmes quatre cellules ; en régime
     // « hinweis » elle s'annonce comme une INFORMATION, et « Lohnkosten-
     // Gesamt » (calculé par `nachweis.js`) ne la compte plus. Le document
     // remis au Mitarbeiter cesse ainsi d'annoncer un montant que sa fiche de
     // paie ne verse pas — 910,00 € sur six documents du monde VT-LNS.
-    [vmaLabel(d.lohnkosten), "", "", eu(d.lohnkosten.vma)],
+    [vmaLabel(d.lohnkosten), "", "", eu(d.lohnkosten.vma)], // 27.10.2026 R3.3 (Koordinator, Merge) : la ligne du plancher est UNE fois, plus haut (B, avec ses heures) — R34 en avait posé une seconde
     ["Lohnkosten-Gesamt", "", "", eu(d.lohnkosten.gesamt)],
   ];
   const farbeVon = (label) => {
@@ -337,19 +337,19 @@ function zeichneSeite(doc, autoTable, d) {
       if (String(label).startsWith("Lohnkosten-")) h.cell.styles.fontStyle = "bold";
     },
   });
-  const panelEndY = doc.lastAutoTable.finalY;
+  const panelEndY = doc.lastAutoTable.finalY, panelEndSeite = seite(); doc.setPage(Math.max(tagEndSeite, panelEndSeite)); // R34 : la note sous la DERNIÈRE page du corps
 
   // La note Unterdeckung (le compte AZK est dans le minus) — sous le corps.
-  const notizY = Math.max(tagEndY, panelEndY) + 12; const ohneIst = d.istzeitFehlt || []; if (d.azk.unterdeckung) { // T5 #13 : les journees payees sur le plan faute d'Istzeit (`nachweisVorlageDaten`), sous le corps comme l'Unterdeckung
+  let notizY = (tagEndSeite === panelEndSeite ? Math.max(tagEndY, panelEndY) : tagEndSeite > panelEndSeite ? tagEndY : panelEndY) + 12; const ohneIst = d.istzeitFehlt || []; if ((d.azk.unterdeckung || ohneIst.length) && notizY > doc.internal.pageSize.getHeight() - 40) { doc.addPage(); notizY = 40; } /* R34 : la note ne tombe plus hors de la feuille */ if (d.azk.unterdeckung) { // T5 #13 : les journees payees sur le plan faute d'Istzeit (`nachweisVorlageDaten`), sous le corps comme l'Unterdeckung
     doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43);
     doc.text("AZK-Unterdeckung: das Konto ist im Minus.", M, notizY);
   } if (ohneIst.length) { doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43); doc.text(doc.splitTextToSize(`${tt("Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.")} ${ohneIst.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`).join(", ")}`, contentW), M, notizY + (d.azk.unterdeckung ? 10 : 0)); } // T5 #13 : le feuillet dit sur quoi il a compte ; la MEME cle que l'ecran (5 langues), aucune neuve. 1:1 — ce bloc garde ses quatre lignes
 }
 
-async function neuesDok() {
+export async function neuesDok() {   // 15-M4 (W2-e) : aussi pour nachweisSammelPdf.js
   const { jsPDF } = await import("jspdf");
   const atm = await import("jspdf-autotable");
-  return { doc: new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" }),
+  return { doc: winAnsiSchuetzen(new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" })), // R34 : WinAnsi
     autoTable: atm.default || atm.autoTable };
 }
 

@@ -118,11 +118,12 @@ export function schichtOrt(ref) {
  *  `gefunden:false` = on n'a pas pu lire — l'appelant ne doit pas refuser.
  *  `week` est rendue pour que l'appelant pose SA question supplémentaire
  *  (la confirmation du Bloc 17) sans relire le plan une seconde fois. */
-export async function schichtLage(ref) {
+export async function schichtLage(ref, { wochen = null } = {}) {   // AUD-D06-G2-005 (04.11.2026) : `wochen` (Map tag → lecture) = une lecture par SEMAINE pour un lot d'appels
   const ort = schichtOrt(ref);
   if (!ort) return { gefunden: false, ort: null, week: null, status: null, findetStatt: true };
   let week = null;
-  try { week = await planungRepository.readWeek(ort.weekTag, { basis: false }); }
+  const lesen = () => planungRepository.readWeek(ort.weekTag, { basis: false }); if (wochen && !wochen.has(ort.weekTag)) wochen.set(ort.weekTag, lesen());
+  try { week = await (wochen ? wochen.get(ort.weekTag) : lesen()); }
   catch (e) { console.warn("[schichtTor] Plan nicht lesbar", e); }
   const block = week && week.blocks && week.blocks[ort.block];
   const tagDaten = block && block.days && block.days[ort.tag];

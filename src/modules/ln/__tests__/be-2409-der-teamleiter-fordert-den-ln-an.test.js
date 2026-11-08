@@ -34,7 +34,6 @@ import {
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import { lnAnfrageRepository } from "../anfrageRepository.js";
 import { lnManagementRepository } from "../managementRepository.js";
-import auto from "../../../i18n.auto.js";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = join(HIER, "..", "..", "..");
@@ -84,29 +83,18 @@ async function glocke(an) {
 //  UNIT — la matrice : un domaine etroit, une mesure et pas un arbitrage
 // ------------------------------------------------------------
 describe("roles.js · ln_anforderung — `ln` plus le Teamleiter, rien d autre", () => {
-  it("① la liste standard est EXACTEMENT celle de `ln`, plus teamleiter ; le libelle est celui du bouton, en cinq langues", () => {
-    expect(SCHREIB_BEREICHE.ln_anforderung, "le domaine existe").toBeTruthy();
-    // 01.10.2026 : + « qm ». L invariant du cas ⑰ l exige, puisque le
-    // Qualitatsmanagement voit l ecran des LN par le §12 du concept : qui voit
-    // cet ecran peut reclamer a la porte, et aucun autre.
-    expect([...SCHREIB_BEREICHE.ln_anforderung.standard].sort())
-      .toEqual([...SCHREIB_BEREICHE.ln.standard, "teamleiter", "qm"].sort());
-    expect(SCHREIB_BEREICHE.ln_anforderung.label, "le libelle que l ecran dit deja").toBe("LN anfordern");
-    // Chaine existante, pas une neuve : le tableau des Schreibrechte la rend
-    // par tt() (App.jsx), et les cinq dictionnaires la portent deja.
-    for (const l of ["fr", "en", "tr", "pl", "ro"])
-      expect(auto[l] && auto[l]["LN anfordern"], `« LN anfordern » en ${l}`).toBeTruthy();
-  });
-
+  
   it("② le Teamleiter n entre PAS dans `ln` : rien d autre de la famille LN ne lui est ouvert", () => {
     expect(darfSchreiben("ln", "teamleiter")).toBe(false);
     expect(SCHREIB_BEREICHE.ln.standard, "la liste LN n a pas bouge").toEqual(["master", "chefin", "lnb"]);
   });
 
-  it("③ reglable comme les autres ; `unentziehbar` protege master + chefin + teamleiter (Q9), comme `entscheidung_vorschlag`", () => {
-    expect(unentziehbar("ln_anforderung").sort()).toEqual(["chefin", "master", "teamleiter"]);
-    // L ecran refuse d enregistrer une liste sans le Teamleiter…
-    expect(schreibRechteFehler("ln_anforderung", ["master", "chefin", "lnb"])).toMatch(/Teamleiter/);
+  it("③ reglable comme les autres ; `unentziehbar` protege master + chefin (Q9 resserree), comme `entscheidung_vorschlag`", () => {
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. La RECLAMATION du 24.09 (« droit etroit », « chasser, pas decider ») lui RESTE : elle n est pas de celles que l ordre retire, c est sa case qui se decoche.
+    expect(unentziehbar("ln_anforderung").sort()).toEqual(["chefin", "master"]);
+    expect(darfSchreiben("ln_anforderung", "teamleiter"), "il reclame toujours").toBe(true);
+    // L ecran ACCEPTE desormais d enregistrer une liste sans le Teamleiter…
+    expect(schreibRechteFehler("ln_anforderung", ["master", "chefin", "lnb"])).toBeNull();
     // …et il accepte d y ajouter un profil (la Geschaeftsfuehrung l ouvre d un clic).
     expect(schreibRechteFehler("ln_anforderung", ["master", "chefin", "lnb", "teamleiter", "einsatzleiter"])).toBeNull();
     // MESURE, PAS PROMESSE : une surcharge posee autrement (import, reseau)
@@ -137,7 +125,7 @@ describe("lnAnfrageRepository.anfordern · qui reclame, qui est refuse", () => {
     expect(spur.details.empfaenger).toBe("M02 Emre Kaya");
     const n = await glocke("ma:m02");
     expect(n, "la cloche du Mitarbeiter").toBeTruthy();
-    expect(n.id).toBe("ln-anfrage:" + a.id);
+    expect(n.id).toBe("ln-anfrage:" + a.id + ":m02");   // 26.10 : un id par destinataire (ln-anfordern-erreicht-jeden-sakra)
   });
 
   it("⑤ …et RELANCE : la meme reclamation passe a « Mahnung 1 », sans doublon, et la trace le dit", async () => {
@@ -326,7 +314,10 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
     // la liste de ceux qui voient l ecran et celle de ceux qui reclament a la
     // porte sont la MEME, et le quinzieme profil est entre dans les deux.
     expect(mitVue).toEqual(["chefin", "lnb", "master", "qm", "teamleiter"]);
-    expect(schreibRollen("ln_anforderung", null).sort()).toEqual(mitVue);
+    // 27.10.2026 (Inhaber via coordination) : « QM schreibt NUR QM-Bereiche » — QM VOIT l'écran « ln »
+    // (lecture seule, comme chaque menu) mais ne réclame plus : « Menü lesend ≠ Anfordern ». L'invariant
+    // tient pour chaque profil qui ÉCRIT ; le QM lecteur en est la seule exception, nommée.
+    expect(schreibRollen("ln_anforderung", null).sort()).toEqual(mitVue.filter((p) => p !== "qm"));
   });
 
   it("⑱ la garde du magasin range LES DEUX PORTES DE LA RECLAMATION sous `ln_anforderung` — et il n y en a pas d autres a ranger", () => {

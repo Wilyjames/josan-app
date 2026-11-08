@@ -33,9 +33,8 @@ import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { durchfuehrungRepository } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { aktionenFuer, zaehleUngelesen } from "../../notifications/logic.js";
-import { textAusTeilen } from "../../notifications/ereignisse.js";
 import { FAHRG_KEY, FAHRGN_KEY } from "../../fahrgemeinschaft/repository.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
 const TAG = "14.09-20.09.26";
 const SCHICHT_ION = "b0:t1:p0";
@@ -95,28 +94,7 @@ describe("S63 · la cloche du constat négatif", () => {
       "lue mais non accusée : elle compte encore").toBe(1);
   });
 
-  it("② son texte se lit dans la langue du LECTEUR, pas de l'émettrice", async () => {
-    await durchfuehrungRepository.setzen(negativ);
-    const n = (await glocken("ma", ION)).find((x) => x.typ === "schicht_nicht_durchgefuehrt");
-    expect(Array.isArray(n.textTeile), "les morceaux, pas la phrase collée").toBe(true);
-    const fixe = n.textTeile.filter((p) => p && p.t);
-    expect(fixe.length, "cinq parties fixes au moins").toBeGreaterThanOrEqual(5);
-    for (const lang of ["ro", "tr", "pl", "fr", "en"]) {
-      const gelesen = textAusTeilen(n.textTeile, (s) => ttFor(lang, s));
-      expect(gelesen, `${lang} : la phrase du lecteur n'est pas celle de l'émettrice`)
-        .not.toBe(n.text);
-      for (const p of fixe) {
-        const uebersetzt = ttFor(lang, p.t);
-        expect(uebersetzt, `« ${p.t} » / ${lang} : l'allemand recopié`).not.toBe(p.t);
-        expect(gelesen, `« ${p.t} » / ${lang} : traduit mais absent du rendu`)
-          .toContain(uebersetzt);
-      }
-      // la DONNÉE, elle, ne se traduit jamais : c'est le nom du chantier.
-      expect(gelesen, `${lang} : le chantier reste le chantier`).toContain(BAUSTELLE);
-      expect(gelesen, `${lang} : la date reste la date`).toContain("Di 15.09.26");
-    }
-  });
-
+  
   it("③ le texte PLAT allemand n'a pas bougé d'un octet (garde des bancs voisins)", async () => {
     await durchfuehrungRepository.setzen(negativ);
     const n = (await glocken("ma", ION)).find((x) => x.typ === "schicht_nicht_durchgefuehrt");

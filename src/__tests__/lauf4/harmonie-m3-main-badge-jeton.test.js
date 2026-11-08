@@ -43,14 +43,15 @@ describe("M3-HARMONIE chantier D · src/main.jsx — le badge de staging sort du
   });
 
   it("l'import de C depuis styles.js existe, et la décomposition hex→RGB est bien celle de C.amber", () => {
-    expect(MAIN).toMatch(/import \{ C \} from ".\/styles\.js";/);
+    expect(MAIN).toMatch(/import \{ C \} from ".\/styles\/tokens\.js";/);
     expect(MAIN).toMatch(/C\.amber\.slice/);
   });
 
   it("LA VALEUR RENDUE NE CHANGE PAS : la même décomposition, appliquée à C.amber aujourd'hui, redonne 138,81,25", () => {
     const rgb = [1, 3, 5].map((i) => parseInt(C.amber.slice(i, i + 2), 16));
-    expect(rgb).toEqual([138, 81, 25]);
-    expect(`rgba(${rgb.join(",")},.88)`).toBe("rgba(138,81,25,.88)");
+    // palette canvas v32 validée par Wilfrid le 05.11.2026 : C.amber = #7A5A12, le badge suit le jeton.
+    expect(rgb).toEqual([122, 90, 18]);
+    expect(`rgba(${rgb.join(",")},.88)`).toBe("rgba(122,90,18,.88)");
   });
 
   it("TÉMOIN CONTRAIRE : la couleur du texte (#fff, blanc) n'est pas touchée — ni jeton ni couleur de donnée, un blanc universel", () => {

@@ -1,0 +1,140 @@
+// ============================================================
+//  LAUF 4 · GS-0 · D2 ④ — UNE ANNOTATION ÉCRITE UNE FOIS ET LUE PAR
+//  PERSONNE : `lnDossierRepository.phaseZuruecknehmen` NOTIFICATION.
+//
+//  CE QUE LA PREUVE DIT (BEWEIS-BANC-2026-11-26.jsonl:704) :
+//    NOTIFICATION  FAIL  « aucun avis n'est parti »   mesure : { avis: [] }
+//  C'est exact, et c'est le métier de la porte : elle ne POSE pas un avis,
+//  elle en RETIRE un. Son unique geste de cloche est
+//  `notificationsRepository.zurueckziehen(glockenId(k))`
+//  (`ln/dossierRepository.js:213`).
+//
+//  CINQUIÈME PORTE DE LA MÊME FAMILLE. Après `mitarbeiterEntfernt`,
+//  `vorschlagBestaetigen`, `alleDurchgefuehrt` (D3) et
+//  `erklaerungZurueckziehen` (D1 ⑥), voici la cinquième dont la seule action
+//  de cloche est un RETRAIT. Et la raison instrumentale est toujours la même :
+//  `neueMeldungen(vor, nach)` (`banc/sandkasten.mjs:370`) n'itère que
+//  `nach.meldungen` — une entrée qui DISPARAÎT n'est jamais parcourue. Joué
+//  ici sur CE retrait, pas déduit.
+//
+//  MAIS CETTE CELLULE DIT QUELQUE CHOSE DE PLUS, ET C'EST LE CŒUR DU CONSTAT.
+//  La fiche de cette porte avait écrit le retrait **deux fois** :
+//    · dans `glocke[0].wirkung` : « retrait : la cloche ln-phase:<key> posée
+//      par phaseSetzen est retirée (zurueckziehen), **aucun nouvel avis** » ;
+//    · dans son `zweifel` : « la reprise ne pose aucun avis, elle retire la
+//      cloche ln-phase:<key> de dispo:lnb (l.187) ; **un contrôle qui cherche
+//      une cloche arrivée ne la trouvera pas** ».
+//  Mesuré sur le registre entier : des centaines d'entrées `glocke`, **une
+//  seule** porte une annotation `wirkung` — celle-ci (le mot sert ailleurs
+//  comme simple VALEUR de `details`, jamais comme annotation de cloche) — et
+//  il n'existe **nulle part** dans `banc/pruefer.mjs`. L'auteur de la fiche a
+//  nommé le piège dans un champ que personne ne lit.
+//
+//  ET L'ÉCHAPPATOIRE QUI AURAIT MARCHÉ EXISTE, LARGEMENT UTILISÉE. C'est
+//  `ohne.NOTIFICATION` (« N0 : aucun avis ne part ») : **266** fiches la
+//  portent. Celle-ci ne porte qu'un `ohne.RÜCKWEG`.
+//
+//  PROPRIÉTAIRE DU REMÈDE, et il y a deux portes d'entrée :
+//    · **K2/K4**, la fiche — un `ohne.NOTIFICATION` comme les 266 autres,
+//      ce qui rend la cellule NICHT_SPIELBAR nommé au lieu de FAIL ;
+//    · **M4/K12**, le juge — que NOTIFICATION lise `glocke[].wirkung` quand
+//      elle commence par « retrait », ou que `neueMeldungen` sache dire ce
+//      qui a DISPARU, ce qui réglerait les cinq portes de la famille d'un
+//      coup au lieu d'une fiche à la fois.
+//  **AUCUNE LIGNE DE PRODUIT NE CHANGE** : le retrait de la cloche est la
+//  doctrine même du chemin de retour (`ohne.RÜCKWEG` de cette fiche : « la
+//  cloche ln-phase a disparu de dispo:lnb »), et elle est juste.
+//
+//  CE QUE CE BANC NE DIT PAS : combien de cellules NOTIFICATION rouges sont
+//  des retraits. Cinq sont nommées, à cinq bancs ; le compte complet se lit
+//  au registre, pas ici.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+
+const S = await import("../../lib/storage.js");
+S.setDemo(true);
+const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
+const { lnDossierRepository } = await import("../../modules/ln/dossierRepository.js");
+const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+const { neueMeldungen } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+
+const DOSSIER = "src/modules/ln/dossierRepository.js";
+const SANDKASTEN = "scripts/v10/lauf4/banc/sandkasten.mjs";
+const PRUEFER = "scripts/v10/lauf4/banc/pruefer.mjs";
+const KONTROLLEN = "scripts/v10/lauf4/kontrollen.mjs";
+
+/** L'entrée du geste du 26.11, recopiée de sa fiche. */
+const KEY = "23.11-29.11.26|1|3";
+const GESTE = {
+  key: KEY, akteur: "Carla Ihde", rolle: "lnb",
+  grund: "LAUF 4, essai : brouillon retiré, l'envoi n'a pas lieu",
+};
+
+/** Ce que le banc lit, exactement : `meldungenVomTyp(null)` (sandkasten.mjs:119). */
+const avis = async () => (await notificationsRepository.meldungenVomTyp(null)) || [];
+
+beforeEach(() => {
+  for (const k of Object.keys(S.MEM)) delete S.MEM[k];
+  setVerlaufAkteur({ name: "VT2609 LN-Management · Carla Ihde", drole: "lnb" });
+});
+
+describe("LAUF 4 · GS-0 · D2 ④ une annotation écrite une fois et lue par personne", () => {
+  it("① LA CLOCHE PART À L'ALLER, ET LE RETOUR LA RETIRE — zéro avis nouveau", async () => {
+    await lnDossierRepository.phaseSetzen({
+      key: KEY, phase: "entwurf", akteur: "Carla Ihde", rolle: "lnb", grund: "Entwurf gestellt",
+    });
+    const vor = await avis();
+    expect(vor.some((n) => n.id === `ln-phase:${KEY}`)).toBe(true);   // elle est bien partie
+
+    const r = await lnDossierRepository.phaseZuruecknehmen({ ...GESTE });
+    expect(r.phase).toBe(null);
+    expect(r.vorher).toBe("entwurf");
+    const nach = await avis();
+    expect(nach.some((n) => n.id === `ln-phase:${KEY}`)).toBe(false);  // elle a DISPARU
+    expect(nach.length).toBe(vor.length - 1);
+    // et la porte n'a posé AUCUN avis : c'est le « aucun avis n'est parti » de la preuve
+    expect(nach.filter((n) => !vor.some((v) => v.id === n.id)).length).toBe(0);
+  });
+
+  it("② LE JUGE NE PEUT PAS VOIR UN RETRAIT : `neueMeldungen` n'itère que `nach`", async () => {
+    await lnDossierRepository.phaseSetzen({
+      key: KEY, phase: "entwurf", akteur: "Carla Ihde", rolle: "lnb", grund: "Entwurf gestellt",
+    });
+    const vor = { meldungen: await avis() };
+    await lnDossierRepository.phaseZuruecknehmen({ ...GESTE });
+    const nach = { meldungen: await avis() };
+    expect(neueMeldungen(vor, nach)).toEqual([]);          // rien de neuf : vrai, et aveugle
+    expect(neueMeldungen(nach, vor).length).toBe(1);       // dans l'autre sens, le retrait SE VOIT
+    expect(readFileSync(SANDKASTEN, "utf8")).toContain("for (const n of nach.meldungen || []) {");
+  });
+
+  // 05.11.2026 (banc, 0c639d356) — RÉPARÉ DANS LE JUGE : NOTIFICATION lit
+  // désormais l'annotation. Une porte dont toutes les cloches déclarées sont un
+  // RETRAIT (`wirkung: "retrait …"`) est jugée sur ce qui DISPARAÎT de la
+  // boîte. L'annotation n'est plus unique : les autres portes de retrait
+  // (vorschlagBestaetigen, alleDurchgefuehrt, erklaerungZurueckziehen,
+  // mitarbeiterEntfernt) la portent aussi.
+  it("③ RÉPARÉ : l'annotation `wirkung: retrait` est lue par le juge, et d'autres fiches la portent", () => {
+    const k = readFileSync(KONTROLLEN, "utf8");
+    expect(k).toContain('"wirkung":"retrait : la cloche ln-phase:<key> posée par phaseSetzen est retirée (zurueckziehen), aucun nouvel avis"');
+    expect(k).toContain("un contrôle qui cherche une cloche arrivée ne la trouvera pas");
+    expect(k.match(/"wirkung":"retrait/g).length).toBeGreaterThan(1);
+    // et le juge connaît ce mot, et en fait un jugement sur le retrait
+    const p = readFileSync(PRUEFER, "utf8");
+    expect(p).toContain('const retraits = [].concat(fakt.glocke || []).filter((g) => g && /^retrait/i.test(String(g.wirkung || "")));');
+  });
+
+  it("④ L'ÉCHAPPATOIRE EXISTE ET SERT 294 FOIS — mais pas ici", () => {
+    const k = readFileSync(KONTROLLEN, "utf8");
+    expect(k.match(/"NOTIFICATION":\{/g).length).toBe(294);   // train 24 · 07.11.2026 : +7, les fiches de la messagerie Dispo-Team venues de la prod (dispoteam-modern ec72fab80, via hotfix-accueil 220b6a87b) — dispoNachrichtenRepository.aufgabeVermerken, .gelesen, .uebernehmen, .aufgabeAbgelehnt, .aufgabeErledigt, .erinnerungAbsagen, .zustellen ; train 24 · 07.11.2026 : +1, unterkunftZahlungRepository.planAbgleichen (fiche du lot unterkunft-f2, 777c5e2e2) ;   // 05.11.2026 (lot L1, fiches des portes rangées « L » qui écrivent) : +13, N0 — todoRepository +1 (43b4de6e1), notificationsRepository +8 (0a02a5bf4), sonstigeAntraegeRepository +3 (d256ec83f), dokumentAblage.akzeptanzZuruecknehmen +1 (e23ed5ba2) ; 05.11.2026 : −3, trois `ohne.NOTIFICATION` remplacés par des cloches de retrait (`wirkung: retrait`), désormais jugées (banc 0c639d356) ; 03.11.2026 : +3, les fiches dispoNachrichtenRepository.aufgabeVermerken, .gelesen et .uebernehmen (Dispo-Team, N0) ; 31.10.2026 : +1, la fiche abwesenheitTor.zurueckziehen (FEHLER 71 b, N0) ; 30.10.2026 : +2, les fiches baustellenQrRepository.baustellenQrErzeugen et .baustellenQrEntziehen (Meldung 11, N0) ; 27.10.2026 : +2, les fiches zeitbefundNamenRepository.umhaengen et sonderfallNamenRepository.umhaengen (R3.3, N0) ; +1, la fiche de bestaetigungNamenRepository.umhaengen (N0) ; +1, abwesenheitTor.erfassen (R3.2 F9, N0)
+    // la fiche de cette porte ne porte qu'un `ohne.RÜCKWEG`
+    const i = k.indexOf('"lnDossierRepository.phaseZuruecknehmen":');
+    const fiche = k.slice(i, k.indexOf("\n", i));
+    expect(fiche).toContain('"ohne":{"RÜCKWEG"');
+    expect(fiche.includes('"NOTIFICATION"')).toBe(false);
+    // et le produit, lui, est juste : le retrait EST le chemin de retour
+    expect(fiche).toContain("la cloche ln-phase a disparu de dispo:lnb");
+    expect(readFileSync(DOSSIER, "utf8")).toContain("await notificationsRepository.zurueckziehen(glockenId(k));");
+  });
+});

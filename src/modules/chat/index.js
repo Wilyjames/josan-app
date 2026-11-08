@@ -3,7 +3,7 @@
 //  Surface publique : le composant MA, les hooks, le repository, la logique
 //  pure et le seed de démonstration.
 // ============================================================
-export { default as MaChatSchichten } from "./components/MaChatSchichten.jsx";
+// 26.10.2026 · P20 : MaChatSchichten non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 // 04.09.2026 — ronde ABC : l'écran Dispo du fil de chantier (liste A ①, S61).
 export { default as DispoChatFaeden } from "./components/DispoChatFaeden.jsx";
 export { useMaSchichten, useMaBaustellen, useKonversation, useSchichtUnread } from "./hooks.js";

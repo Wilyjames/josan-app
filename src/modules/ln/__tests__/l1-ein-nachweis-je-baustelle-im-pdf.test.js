@@ -153,10 +153,15 @@ describe("InfraGO — trois jours d'un même chantier, UN seul Nachweis", () => 
     expect(leer.leer).toBe(true);
   });
 
-  it("les colonnes du bureau ne portent JAMAIS de valeur, et la colonne est GSM-R", () => {
+  it("NK, SZ et PKW/km ne portent JAMAIS de valeur ; SVS et NZ se remplissent (LN-ZUSCHLAG), et la colonne est GSM-R", () => {
     const v = bauen(INFRA);
     const z = v.entwurf.tabellen.blatt1[0];
-    for (const c of ["svs", "nk", "uez", "nz", "sz", "fz", "pkwKm"]) expect(z[c]).toBeNull();
+    for (const c of ["nk", "sz", "pkwKm"]) expect(z[c]).toBeNull();
+    // LN-ZUSCHLAG (Inhaber 30.10.2026) : 22:00–06:30, LN-Pause 30 → netto 8 h ;
+    // Nachtfenster 22–06 der Standardregel, anteilig netto (480 × 480/510 min).
+    expect(z.svs).toBe("8");
+    expect(z.nz).toBe("7,53");
+    for (const c of ["uez", "fz"]) { expect(z[c]).toBeNull(); expect(z.frei).toContain(c); }
     expect(Object.keys(z)).toContain("gsmr");
     expect(Object.keys(z)).not.toContain("gsr");
     expect(Object.keys(z)).not.toContain("wgh");
@@ -189,8 +194,13 @@ describe("InfraGO — trois jours d'un même chantier, UN seul Nachweis", () => 
     // la ligne de la Sakra, et WGH et EB restent vides (clause 238 ③).
     const orte = a.protokoll.geschrieben.map((g) => g.ort);
     expect(orte.filter((o) => /\.gsmr$/.test(o)).length, "un GSM-R par jour, sur la ligne de la Sakra").toBe(3);
-    expect(orte.filter((o) => /\.(wgh|eb|pkwKm|svs|nk|uez|nz|sz|fz|nr)$/.test(o)),
-      "WGH, EB et les colonnes du bureau restent vides").toEqual([]);
+    expect(orte.filter((o) => /\.(wgh|eb|pkwKm|nk|sz|nr)$/.test(o)),
+      "WGH, EB, NK, SZ et PKW/km restent vides").toEqual([]);
+    // LN-ZUSCHLAG (Inhaber 30.10.2026) : SVS et NZ s'écrivent sur chaque ligne
+    // de personnel (3 jours × 3 personnes) ; pas d'ÜZ (8 h nettes), pas de FZ.
+    expect(orte.filter((o) => /\.svs$/.test(o)).length).toBe(9);
+    expect(orte.filter((o) => /\.nz$/.test(o)).length).toBe(9);
+    expect(orte.filter((o) => /\.(uez|fz)$/.test(o))).toEqual([]);
     expect(orte.filter((o) => /lnNr/.test(o)), "la Leistungsnachweis-Nr. reste vide : le bureau l'attribue").toEqual([]);
     expect(gelesen.text).not.toContain("GS/SR");
     // Aucune date étrangère dans la case de la Sakra (le résidu du vierge).

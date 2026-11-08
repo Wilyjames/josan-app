@@ -82,7 +82,7 @@ export default {
       id: "plan", titel: "Plan",
       bild: "ma__plan__voll__de",
       legende: "Die ganze Woche, eine Karte je Schicht.",
-      sehen: "Oben: Warnungen, Wochenwahl, nächste Schicht mit Countdown, Fahrzeug und Startpunkt, freie Tage. Unten: eine Spalte je Tag, eine Karte je Schicht.",
+      sehen: "Die App öffnet direkt auf dem Plan. Oben: Wochenwahl, nächste Schicht mit Countdown, darunter je eine Zeile für fehlende Nachweise und für Josan (antippen klappt sie auf, **Einklappen** schließt sie wieder), dann die Gruppe **Erinnerungen & Anfahrt** (Wecker, Push, Fahrzeug und Startpunkt) und die freien Tage. Unten: eine Spalte je Tag, eine Karte je Schicht.",
       tun: [
         "Auf jede Schicht antworten (**bestätigen** oder **Ablehnen**), für jeden Tag getrennt.",
         "Die tatsächlichen Zeiten erfassen (**Zeiten erfassen**).",
@@ -90,7 +90,7 @@ export default {
         "Ein Problem auf der Baustelle oder eine Verhinderung melden (**⚠ Problem melden**, **✋ Kann nicht**).",
         "Die Route öffnen (**🗺 Route**) oder den Kundenkontakt anrufen (**📞 Ansprechpartner**).",
         "Die Blätter **🦺 PSA & Kleidung** und **🛡 Sicherheit** der Baustelle lesen.",
-        "Die Schicht in den Kalender des Telefons laden (**⏰ Wecker laden (.ics)**), mit Erinnerungen 3 Tage, 1 Tag und 2 Stunden vorher.",
+        "Die Schicht in den Kalender des Telefons laden (**Erinnerungen & Anfahrt** › **Wecker laden (.ics)**), mit Erinnerungen 3 Tage, 1 Tag und 2 Stunden vorher.",
       ],
       status: [
         ["[chip:vert]bestätigt[/chip]", "Antwort gespeichert. Der Name wird bei der Einsatzleitung grün, die Stunden zählen."],

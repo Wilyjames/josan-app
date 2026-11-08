@@ -157,7 +157,8 @@ describe("S02 ② — `data-view` : le seul nom unique de ce menu (posé le 06.0
   });
 
   it("rien d'autre ne bouge sur ce bouton : même classe active, même `go(id)`", () => {
-    expect(APP).toMatch(/onClick=\{\(\)=>\{if\(go\(id\)\)setMenuOpen\(false\);\}\}/);
+    // AUDIT-2 G1 (07.11, jeton A ld37) : la tête comptée ouvre l'écran qui porte le compte (zentraleZiel) ; toujours par go(), le menu se ferme seulement si go() a ouvert.
+    expect(APP).toMatch(/onClick=\{\(\)=>\{if\(go\(zk\?zentraleZiel\(zk\.glieder,zaehler,id\):id\)\)setMenuOpen\(false\);\}\}/);
     // Le bouton de la liste « Mitarbeiter-Ansicht » reste NU (piège épinglé
     // par le banc S37) : c'est ce qui garde les deux listes distinguables.
     const liste = APP.match(/\{list\.map\(m=><button key=\{m\.id\} onClick=\{\(\)=>onPick\(m\.name\)\}[\s\S]{0,140}?<\/button>\)\}/);

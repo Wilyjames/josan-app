@@ -102,63 +102,109 @@ const fil = (week, drole = "einsatzleiter", extra = {}) => renderToStaticMarkup(
 //  ① LA LISTE DES FILS — une carte de la maison par Baustelle.
 // ------------------------------------------------------------
 describe("FORMAT · BAUSTELLEN-CHAT ① — la liste des fils", () => {
-  it("chaque fil est une carte .kf-item CLIQUABLE au clavier comme au doigt", () => {
+  // ------------------------------------------------------------
+  //  Inhaber 04.11 (profil LN) : « ce n'est pas beau du tout cette fenêtre,
+  //  ça doit être optimisé et hyper méga mieux designé ». Les épingles de ①
+  //  tenaient la forme du 04.09 (.kf-item à liseré vert, chips d'état en
+  //  capitales, emoji 📅⏰👥, jetons « wchip slate » en capitales). L'ordre du
+  //  04.11 les change nommément : une carte `.bc-karte`, un point d'état, des
+  //  icônes au trait, des prénoms en casse normale, les archivés repliés.
+  //  Ce que le 04.09 voulait — chaque information dans SON élément, aucune
+  //  initiale orpheline, aucun style en ligne — est tenu tel quel.
+  // ------------------------------------------------------------
+  it("chaque fil est une carte CLIQUABLE au clavier comme au doigt", () => {
     const html = liste(WOCHE);
-    expect(html).toContain("kf-liste");
-    expect(html).toContain('class="kf-item klickbar gruen"');
+    expect(html).toContain('class="bc-liste"');
+    expect(html).toContain('class="bc-karte"');
     expect(html, "un rôle de bouton, pas une div muette").toContain('role="button"');
     expect(html, "atteignable au clavier").toContain('tabindex="0"');
-    // …et la liste se lit EN ENTIER (`.ganz`), pas dans une lucarne de 60 vh.
-    expect(html).toContain("kf-liste ganz");
+    // 25.10 (D2) puis Inhaber 04.11 : plus de lucarne DANS la page — un seul
+    // défilement ; la page reste courte parce que les archivés sont repliés.
+    expect(html, "pas de lucarne bornée").not.toContain("kf-liste");
+    expect(html, "plus de liseré vert épais").not.toContain("gruen");
   });
 
-  it("l'en-tête porte le nom de la Baustelle en .kf-item-t et son chip d'état", () => {
+  it("l'en-tête porte le nom de la Baustelle et un point d'état discret", () => {
     const html = liste(WOCHE);
-    expect(html).toContain('class="kf-item-h"');
-    expect(html).toContain('class="kf-item-t b">P-R01-A12-MITTERNACHT<');
-    expect(html).toContain('class="kf-chip gruen">aktiv<');
+    expect(html).toContain('class="bc-kopf"');
+    expect(html).toContain('class="bc-titel">P-R01-A12-MITTERNACHT<');
+    expect(html).toContain('class="bc-status ist-aktiv"><span class="bc-punkt" aria-hidden="true"></span>aktiv<');
     expect(html).not.toContain("csk-bst");   // l'ancienne carte est retirée
   });
 
-  it("UN FIL ARCHIVÉ le dit en .kf-chip.grau — le mot que Wilfrid a lu", () => {
+  it("UN FIL ARCHIVÉ le dit — et il est replié sous « Archiv (n) »", () => {
     const html = liste(ALT);
-    expect(html).toContain('class="kf-chip grau">archiviert<');
-    expect(html).not.toContain('class="kf-chip gruen">aktiv<');
-    expect(html, "et la carte n'est pas verte").toContain('class="kf-item klickbar"');
+    expect(html).toContain('<span class="bc-punkt" aria-hidden="true"></span>archiviert<');
+    expect(html).toContain('class="bc-karte ist-archiv"');
+    expect(html, "les archivés dans un dépliant").toContain('class="bc-archiv"');
+    expect(html).toContain('<span class="bc-zahl">1</span>');
+    expect(html).not.toContain('ist-aktiv');
+    // semaine passée : rien d'actif, le dépliant s'ouvre pour ne pas laisser un écran vide
+    expect(html).toMatch(/<details class="bc-archiv" open="">/);
+    // semaine vivante : aucun dépliant d'archive
+    expect(liste(WOCHE)).not.toContain("bc-archiv");
   });
 
-  it("les non-lus sont un compteur .kf-chip.rot, pas un chiffre nu", () => {
+  it("les non-lus sont un compteur .bc-neu, pas un chiffre nu", () => {
     const [f] = wochenFaeden(WOCHE);
     UNGELESEN.wert = { [f.id]: 3 };
     const html = liste(WOCHE);
     UNGELESEN.wert = {};
-    expect(html).toContain('class="kf-chip rot">3 neu<');
+    expect(html).toContain('class="bc-neu">3 neu<');
   });
 
-  it("LA LIGNE MÉTA : chaque information dans SON élément — « · Mo · P · » est mort", () => {
+  it("LA LIGNE MÉTA : chaque information dans SON élément — et plus d'emoji", () => {
     const html = liste(WOCHE);
     const [f] = wochenFaeden(WOCHE);
-    const bloc = /<div class="kf-item-z">([\s\S]*?)<\/div>/.exec(html);
-    expect(bloc, "la ligne méta existe").toBeTruthy();
-    const spans = bloc[1].match(/<span\b/g) || [];
-    expect(spans.length, "date, horaire, jours, effectif : quatre éléments au moins")
+    const i = html.indexOf('<div class="bc-meta">');
+    expect(i, "la ligne méta existe").toBeGreaterThan(-1);
+    const bloc = html.slice(i, html.indexOf('<ul class="bc-team">', i));
+    const teile = bloc.match(/class="bc-meta-teil"/g) || [];
+    expect(teile.length, "date, horaire, jours, effectif : quatre éléments au moins")
       .toBeGreaterThanOrEqual(4);
-    expect(bloc[1]).toContain("📅 " + f.zeitraumLabel);
-    expect(bloc[1]).toContain("⏰ 23:00-07:00");
-    expect(bloc[1]).toContain("👥 2 Mitarbeiter");
+    expect(bloc).toContain(">" + f.zeitraumLabel + "<");
+    expect(bloc).toContain(">23:00-07:00<");
+    expect(bloc).toContain(">2 Mitarbeiter<");
+    expect(bloc, "les icônes au trait de la maison").toContain("linien-icon");
+    for (const e of ["📅", "⏰", "👥", "🏗"]) expect(html, e).not.toContain(e);
     // LA FAUTE D'ORIGINE : la date et l'horaire collés dans une seule phrase.
     expect(html, "plus de concaténation « · » dans un même nœud de texte")
       .not.toContain(f.zeitraumLabel + " · ");
     expect(html).not.toContain("csk-meta");
   });
 
-  it("l'équipe est une rangée de jetons nommés — plus de lettre-avatar orpheline", () => {
+  it("l'équipe : des prénoms en casse normale, jetons légers — plus de lettre-avatar orpheline", () => {
     const html = liste(WOCHE);
-    expect(html).toContain('class="wchip slate">Dorian<');
-    expect(html).toContain('class="wchip slate">Erika<');
+    expect(html).toContain('class="bc-chip">Dorian<');
+    expect(html).toContain('class="bc-chip">Erika<');
+    expect(html, "plus de jetons en capitales serrées").not.toContain("wchip");
     expect(html, "aucune pastille d'initiales dessinée à la main")
       .not.toContain("border-radius:50%");
     expect(html, "aucun style en ligne dans la liste").not.toContain('style="');
+  });
+
+  it("Inhaber 04.11 : deux homonymes restent DEUX jetons, distingués par l'initiale ; « +n » au-delà de huit", () => {
+    // l'équipe arrive triée par nom (logic.js) : les deux Yannick d'abord,
+    // les deux derniers « Z… » passent dans le « +2 ».
+    const namen = ["Yannick Koch", "Yannick Schmitt", "Zara Berg", "Zeno Cole", "Zita Dorn",
+      "Zlatan Eck", "Zoe Fink", "Zora Graf", "Zuzana Hahn", "Zygmunt Igel"];
+    const woche = baueWoche(inTagen(2), "Kitzingen");
+    woche.blocks[0].pers = namen.map((name) => ({
+      perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (d < 3 ? { gemeldet: name, funktion: "Monteur" } : {})),
+    }));
+    const html = liste(woche);
+    expect(html).toContain('class="bc-chip">Yannick K.<');
+    expect(html).toContain('class="bc-chip">Yannick S.<');
+    expect((html.match(/class="bc-chip"/g) || []).length, "huit prénoms visibles").toBe(8);
+    expect(html).toMatch(/class="bc-chip bc-chip-mehr" title="[^"]+">\+2</);
+  });
+
+  it("« Nur Lesen » est une ligne discrète avec un cadenas, pas un bandeau", () => {
+    const html = liste(WOCHE, "lohn");
+    const i = html.indexOf('class="bc-nurlesen"');
+    expect(i).toBeGreaterThan(-1);
+    expect(html.slice(i, i + 600)).toContain("linien-icon");
+    expect(html.slice(i, i + 900)).toContain("fehlt dir das Recht");
   });
 
   it("le droit et le mot du droit n'ont pas bougé", () => {
@@ -185,11 +231,13 @@ describe("FORMAT · BAUSTELLEN-CHAT ② — le fil ouvert", () => {
   });
 
   it("la ligne méta du fil est la MÊME que celle de la carte", () => {
+    // Inhaber 04.11 : la ligne méta commune porte des icônes au trait, plus d'emoji.
     const html = fil(WOCHE);
     const [f] = wochenFaeden(WOCHE);
-    expect(html).toContain('class="kf-item-z"');
-    expect(html).toContain("📅 " + f.zeitraumLabel);
-    expect(html).toContain("👥 2 Mitarbeiter");
+    expect(html).toContain('class="bc-meta"');
+    expect(html).toContain(">" + f.zeitraumLabel + "<");
+    expect(html).toContain(">2 Mitarbeiter<");
+    expect(html).not.toContain("📅");
   });
 
   it("LE FIL ARCHIVÉ : un bandeau .hint EN HAUT, jamais un texte nu en bas", () => {
@@ -257,8 +305,11 @@ describe("FORMAT · BAUSTELLEN-CHAT ③ — la source respecte l'échelle", () =
   });
 
   it("les classes employées sont celles de la maison", () => {
-    for (const k of ["kf-liste", "kf-item", "kf-item-h", "kf-item-t", "kf-item-z",
-      "kf-chip", "klickbar", "wchip slate", "sec-h", "sec-t", "sec-b", "sec-sub",
+    // Inhaber 04.11 : la liste des fils a sa feuille (styles/baustellenChat.js) ;
+    // `.kf-chip` reste dans l'en-tête du fil ouvert.
+    for (const k of ["bc-liste", "bc-karte", "bc-kopf", "bc-titel", "bc-status", "bc-punkt",
+      "bc-meta", "bc-meta-teil", "bc-team", "bc-chip", "bc-archiv", "bc-nurlesen",
+      "kf-chip", "sec-h", "sec-t", "sec-b", "sec-sub",
       "hint", "fns", "mono", "btn-ghost sm", "bub", "bub-n", "bub-m", "dayname",
       "inp chat-ta", "btn-prim sendbtn", "grow"])
       expect(QUELLE, k).toContain(k);
@@ -272,7 +323,8 @@ describe("FORMAT · BAUSTELLEN-CHAT ③ — la source respecte l'échelle", () =
 describe("FORMAT · BAUSTELLEN-CHAT ④ — la logique est intacte", () => {
   it("les mêmes hooks, la même clé de fil", () => {
     expect(QUELLE).toContain("wochenFaeden(week, heute)");
-    expect(QUELLE).toContain("useSchichtUnread(konvIds, michId)");
+    // AUD-D05-G2-006 (04.11.2026) : même hook, même clé — avec l'interrupteur `aktiv` (lu à l'ouverture des Nachrichten).
+    expect(QUELLE).toMatch(/useSchichtUnread\(konvIds, michId(, \{ aktiv: [^}]+\})?\)/);
     expect(QUELLE).toContain("useKonversation(faden.id, michId, { michName })");
   });
 

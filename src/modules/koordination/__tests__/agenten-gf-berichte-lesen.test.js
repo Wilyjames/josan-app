@@ -213,7 +213,7 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
     const i = tab.indexOf("const archivieren =");
     const porte = tab.slice(i, tab.indexOf("const wiederherstellen ="));
     expect(porte).not.toMatch(/frage\(/);
-    expect(porte).toMatch(/ko\.berichtArchivieren\(\{ id: b\.id, rolle: akteur \}\)/);
+    expect(porte).toMatch(/ko\.berichtArchivieren\(\{ id: b\.id, akteur: wer, rolle: akteur \}\)/);   // 27.10.2026 : la personne signe aussi chez la GF (S141-6)
     expect(porte).toMatch(/tt\("Bericht archiviert"\)/);
   });
   it("le bloc « Archiv » se replie, compte, et rend chaque archive LISIBLE et RESTAURABLE avec un motif", () => {
@@ -235,6 +235,6 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
     const porte = tab.slice(tab.indexOf("const wiederherstellen ="));
     expect(porte).toMatch(/eingabe: \{ label: tt\("Grund"\), pflicht: true/);
     expect(porte).toMatch(/if \(!a \|\| !a\.ok \|\| !String\(a\.text \|\| ""\)\.trim\(\)\) return;/);
-    expect(porte).toMatch(/ko\.berichtWiederherstellen\(\{ id: b\.id, grund: a\.text, rolle: akteur \}\)/);
+    expect(porte).toMatch(/ko\.berichtWiederherstellen\(\{ id: b\.id, grund: a\.text, akteur: wer, rolle: akteur \}\)/);   // 27.10.2026 : idem
   });
 });

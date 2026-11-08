@@ -40,7 +40,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { ansichtenVon, DISPO_ALLOW } from "../lib/roles.js";
+import { ansichtenVon } from "../lib/roles.js";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const APP = lies("src/legacy/App.jsx");
@@ -83,9 +83,11 @@ describe("SIM5 · QM -> Tankanfragen — voir n'est pas agir", () => {
       // decide de ce qu on VOIT. Il n en reste donc qu une, et elle est liee
       // au droit d ECRIRE.
       const listes = [...VUE.matchAll(/\[\s*"master"\s*,\s*"chefin"\s*,\s*"kraftstoff"\s*\]/g)];
-      expect(listes, "une seule liste recopiee subsiste, celle du droit d'ecrire").toHaveLength(1);
+      // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
+      //  La liste a disparu : `kann` lit les deux droits d ecriture (Schreibmatrix).
+      expect(listes, "plus aucune liste : `kann` lit les deux droits d ecriture").toHaveLength(0);
       expect(VUE, "et c'est `kann` qui la porte, pas le droit de voir")
-        .toMatch(/const kann=\["master","chefin","kraftstoff"\]/);
+        .toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
       expect(VUE, "le droit de VOIR ne se derive d'aucune liste litterale")
         .not.toMatch(/const siehtLeitstand=\[/);
     });
@@ -115,7 +117,9 @@ describe("SIM5 · QM -> Tankanfragen — voir n'est pas agir", () => {
   // ---------------------------------------------------------- ③
   describe("③ AGIR : le droit d'ecrire ne bouge pas d'un pouce", () => {
     it("`kann` garde sa liste, et c'est VOULU : la matrice donne une vue, pas un geste", () => {
-      expect(VUE).toMatch(/const kann=\["master","chefin","kraftstoff"\]\.includes\(drole\|\|""\)/);
+      // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
+      expect(VUE).toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
+      expect(VUE, "aucune liste recopiee").not.toMatch(/const kann=\[/);
     });
     it("les deux mains ne partent que si `kann` — la porte d'ecriture, elle, ne verifie rien", () => {
       expect(VUE).toMatch(/onZuordnen=\{kann\?tbZuordnen:undefined\}/);
@@ -140,7 +144,7 @@ describe("SIM5 · QM -> Tankanfragen — voir n'est pas agir", () => {
       const lignes = APP.split("\n");
       const BORNE = "// --- Montage assure par src/main.jsx (App deja exporte plus haut) ---";
       expect(lignes.filter((l) => l === BORNE)).toHaveLength(1);
-      expect(lignes.indexOf(BORNE) + 1).toBe(22161);
+      expect(lignes.indexOf(BORNE) + 1).toBe(22088);
     });
   });
 });

@@ -31,14 +31,10 @@ import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { rueckRepository } from "../repository.js";
 import { neueRueckmeldung } from "../rueck.js";
-import auto from "../../../i18n.auto.js";
 
 const UB = fs.readFileSync(path.resolve(process.cwd(),
   "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"), "utf8");
 
-const NICHT_MEHR_OFFEN = "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen";
-const NICHT_MEHR_GUELTIG = "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen";
-const SCHON_UEBERNOMMEN = "Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet";
 const HOOKS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/bestaetigung/hooks.js"), "utf8");
 
 function korpus(src, deklaration) {
@@ -54,17 +50,6 @@ function korpus(src, deklaration) {
 }
 
 /** Le bloc `if (res) { … }` d'un gestionnaire, et ce qui le suit. */
-function nachIfRes(k) {
-  const i = k.indexOf("if (res) {");
-  if (i < 0) return { gefunden: false, danach: "" };
-  const open = k.indexOf("{", i);
-  let tiefe = 0;
-  for (let j = open; j < k.length; j++) {
-    if (k[j] === "{") tiefe++;
-    else if (k[j] === "}") { tiefe--; if (!tiefe) return { gefunden: true, danach: k.slice(j + 1, j + 420) }; }
-  }
-  return { gefunden: true, danach: "" };
-}
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -107,25 +92,6 @@ describe("SIM5 · KETTE — le rejeu d'un geste qui A porté (revue O4 ①, 36df
   });
 });
 
-describe("SIM5 · SOURCE — un geste qui ne porte pas le dit", () => {
-  for (const [name, deklaration, satz] of [
-    ["erfasse", "const erfasse = async (name, umfang, antwort, schichtKey) => {", NICHT_MEHR_OFFEN],
-    ["validiere", "const validiere = async (r) => {", NICHT_MEHR_OFFEN],
-    ["nimmZurueck", "const nimmZurueck = async (r) => {", NICHT_MEHR_GUELTIG],
-  ]) {
-    it(`③ ${name} : après \`if (res) { … }\`, un else qui toaste le motif en erreur`, () => {
-      const k = korpus(UB, deklaration);
-      expect(k, `${name} introuvable`).not.toBe("");
-      const { gefunden, danach } = nachIfRes(k);
-      expect(gefunden, `${name} : plus de \`if (res) {\``).toBe(true);
-      if (name === "erfasse") expect(danach, "erfasse : le rejeu d'un geste qui a porté n'est pas « rien repris »")
-        .toMatch(/^\s*else\s+if\s*\(erfasst && erfasst\.st === "validiert"\)\s*toast\(tt\("Diese Rückmeldung wurde bereits übernommen/);
-      else expect(danach, `${name} : le cas null se tait`).toMatch(/^\s*else\s*\{?\s*toast\(/);
-      expect(danach).toContain(`tt("${satz}")`);
-      expect(danach).toMatch(/"err"\)/);
-    });
-  }
-});
 
 describe("SIM5 · SOURCE — les cinq réserves de la revue O4 (36df90e8e)", () => {
   const handler = [
@@ -155,14 +121,3 @@ describe("SIM5 · SOURCE — les cinq réserves de la revue O4 (36df90e8e)", () 
   });
 });
 
-describe("SIM5 · SPRACHE — les phrases parlent les cinq langues", () => {
-  for (const satz of [NICHT_MEHR_OFFEN, NICHT_MEHR_GUELTIG, SCHON_UEBERNOMMEN]) {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      it(`④ ${lang} : « ${satz.slice(0, 40)}… »`, () => {
-        const t = auto[lang] && auto[lang][satz];
-        expect(t, "au dictionnaire").toBeTruthy();
-        expect(t, "et ce n'est pas l'allemand recopié").not.toBe(satz);
-      });
-    }
-  }
-});

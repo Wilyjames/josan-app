@@ -12,7 +12,7 @@
 //            · { route } quand un module v2 existera) }
 // ============================================================
 import { tt } from "../../i18n.js";
-import { DISPO_ALLOW, startAnsicht } from "../../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
@@ -163,7 +163,7 @@ export function zielErreichbar(n, who) {
   if (istKontoZiel(n.an) && z.view === "konto") return true;
   // Q06/Q41 (03.09) : un profil que la matrice ignore n hérite plus du menu du
   // Master — sans droits déclarés, la cloche ne lui ouvre rien.
-  return (DISPO_ALLOW[who.drole] || []).includes(z.view);
+  return ansichtenVon(who.drole).includes(z.view);   // W4 · 27.10.2026
 }
 
 /** A5 — livraison stricte : le destinataire matche `an` ET la notif le concerne.
@@ -180,6 +180,15 @@ export function zielErreichbar(n, who) {
  *     ciblage explicite d'UNE personne, donc toujours livré. La fenêtre de
  *     livraison ne peut pas être ce qui fait taire un avis qu'on a pris la
  *     peine d'adresser à quelqu'un en propre. */
+/** 06.11.2026 · Dispo-Team, Erinnerung : eine Glocke mit `sichtbarAb` in der
+ *  Zukunft bleibt aus der Glocke, bis ihre Zeit kommt (Spalte sichtbar_ab,
+ *  Migration 20261106140000 ; im Magasin und in `daten` heißt sie sichtbarAb). */
+export function nochGeplant(n, jetzt = Date.now()) {
+  const roh = n && (n.sichtbarAb || n.sichtbar_ab || (n.daten && n.daten.sichtbarAb));
+  const t = roh ? Date.parse(roh) : NaN;
+  return Number.isFinite(t) && t > jetzt;
+}
+
 export function wirdGeliefert(n, who) {
   if (!passtZuWho(n, who)) return false;
   // Q21 (03.09) : ciblage par compte = livraison garantie, comme dispo:<drole>.
@@ -202,7 +211,7 @@ export function sicheresZiel(n, who) {
   // seule la vue `konto` est concernée.
   if (istKontoZiel(n && n.an) && z.view === "konto") return z;
   // Q06/Q41 (03.09) : plus de repli sur le menu du Master pour un profil inconnu.
-  const allow = DISPO_ALLOW[who.drole] || [];
+  const allow = ansichtenVon(who.drole);   // W4 · 27.10.2026
   if (allow.includes(z.view)) return z;
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
   // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;
@@ -371,9 +380,9 @@ export function schichtVergangen(n, now = new Date()) {
  *     — l'accusé de lecture obligatoire n'est jamais perdu ;
  *   - « Erinnerung » (snooze/repousse) sur toute notif encore à traiter ou non lue ;
  *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
-export function aktionenFuer(n, opts) {
+/** K3-FIX-BEISEITE · 29.10.2026 — « Erinnerung » setzt die Frist AUF dem Eintrag (state:notifv2, `kv.erinnern`). Ein Mitarbeiter ändert dort nur seine eigenen (an ma:<id>, 20261027035900) : auf einem Rundruf (ma:*) oder einer Konto-Glocke sagte der Server 42501, und die Eingabe ging in den Papierkorb (Prod 28.10 14:14). Die Kopie, nie der Speicher, trägt `nichtErinnerbar` ; ohne Betrachter oder für die Disposition bleibt die Liste DIESELBE. */ export function erinnerungMarkieren(liste, who) { if (!Array.isArray(liste) || !who || who.art === "dispo") return liste; const eigen = "ma:" + String(who.id || ""); return liste.map((n) => (n && n.an !== eigen ? { ...n, nichtErinnerbar: true } : n)); } export function aktionenFuer(n, opts) {
   if (!n) return [];
-  let out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
+  let out = (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));   // K11.8 · 30.10.2026 : le registre suit le DESTINATAIRE (registerTyp, fin de fichier)
   // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
   // ni à une question dont on ignore l'auteur (rien où renvoyer la réponse).
   if (out.some((a) => a.kind === "antworten") && ((n.ref && n.ref.relais) || !n.von))
@@ -388,8 +397,35 @@ export function aktionenFuer(n, opts) {
     out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
   if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))
     out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
-  if ((istOffen(n) || !n.gelesen_am) && !out.some((a) => a.kind === "snooze"))
+  if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
     out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
+  // ------------------------------------------------------------
+  //  24.10.2026 — CONSULTATION PURE : ON N'OFFRE PAS CE QU'ON INTERDIT.
+  //
+  //  `nurAnsicht` est posé par la LECTURE d'un Postfach étranger
+  //  (notifications/postfach.js) sur la copie qu'elle rend — jamais sur un
+  //  avis du magasin, jamais écrit nulle part. Il dit : cet avis appartient à
+  //  quelqu'un d'autre, on le regarde.
+  //
+  //  Pourquoi ici et pas au seul clic : la barrière d'écriture du panneau
+  //  (NotificationBell, `if (!quittiert) return;`) suffirait à ce que rien ne
+  //  s'écrive, mais elle laisserait les boutons PEINTS. Or `aktionenFuer`
+  //  pousse un « ⏰ Erinnerung » sur tout avis non lu, et `gelesen_am` est ici
+  //  l'état lu du PROPRIÉTAIRE : l'Administrator qui ouvre la boîte de Dorian
+  //  verrait un geste offert sur chaque avis que Dorian n'a pas encore lu. La
+  //  doctrine de la maison est « sans handler, pas de bouton » (n°302, R6) —
+  //  un bouton qui ne peut rien faire est un mensonge d'écran.
+  //
+  //  `nav` reste : OUVRIR un écran est une lecture. Et si le repli « Öffnen »
+  //  n'a pas été posé plus haut (il ne l'est que sur une liste vide), on le
+  //  pose ici — on désarme, on n'enferme pas.
+  // ------------------------------------------------------------
+  if (n.nurAnsicht) {
+    const nav = out.filter((a) => a.kind === "nav");
+    if (nav.length) return nav;
+    return n.ziel && (n.ziel.view || n.ziel.tab)
+      ? [{ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel }] : [];
+  }
   return out;
 }
 
@@ -574,4 +610,42 @@ export function tieflinkLesen(href) {
   if (!id) return null;
   url.searchParams.delete(TIEFLINK_PARAM);
   return { id, adresse: url.pathname + url.search + url.hash };
+}
+
+/** 06.11.2026 · notif-bout-en-bout P6 — l'avis que le lien du push désigne,
+ *  dans la liste que la cloche montre (id = quelle_id || id, comme
+ *  push-dispatch l'écrit). `null` : rien à ouvrir, la cloche reste ouverte. */
+export function tieflinkMeldung(liste, id) {
+  if (!Array.isArray(liste) || id == null || id === "") return null;
+  const ziel = String(id);
+  return liste.find((n) => n && n.id != null && String(n.id) === ziel) || null;
+}
+
+/** 27.10.2026 · W2 (Glocke) — les ids présents AVANT une réécriture d'un bloc
+ *  de `state:notifv2` et absents APRÈS (backup.js, glockenNachziehen). */
+export function kvVerschwundeneIds(vorher, nachher) {
+  const ids = (l) => (Array.isArray(l) ? l : []).map((n) => n && n.id).filter(Boolean).map(String);
+  const bleibt = new Set(ids(nachher));
+  return [...new Set(ids(vorher))].filter((id) => !bleibt.has(id));
+}
+
+// ============================================================
+//  COCKPIT-TEST K11.8 · 30.10.2026 — LA RELANCE « Tankbeleg fehlt » CHEZ
+//  LE MITARBEITER OUVRAIT L'ÉCRAN DU BUREAU.
+//
+//  `kraftstoffRepository.erinnern` écrit à `ma:<id>` le type
+//  `tankbeleg_fehlt`, celui que la Disposition reçoit aussi. Le registre
+//  ne connaissait que la lecture du bureau : « Mitarbeiter erinnern »,
+//  `ziel {view:"fuel"}`, qui REMPLAÇAIT l'adresse de l'avis
+//  (`{tab:"antr"}`) au clic. L'homme lisait qu'il devait se relancer
+//  lui-même, et le doigt n'arrivait pas au Beleg.
+//
+//  Un avis adressé à un Mitarbeiter prend donc la ligne du Mitarbeiter
+//  pour ce même fait : `beleg_fehlt`, « Tankbeleg hochladen » →
+//  Anträge › Kraftstoff. Ni type, ni producteur, ni droit ne change.
+// ============================================================
+const MA_REGISTER = { tankbeleg_fehlt: "beleg_fehlt" };
+function registerTyp(n) {
+  const an = String((n && n.an) || "");
+  return (an.startsWith("ma:") && MA_REGISTER[n.typ]) || n.typ;
 }

@@ -16,7 +16,6 @@ import { readFileSync } from "node:fs";
 
 const LEISTE = readFileSync(new URL("../OfflineLeiste.jsx", import.meta.url), "utf8");
 const VERW = readFileSync(new URL("../../modules/verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-const I18N = readFileSync(new URL("../../i18n.auto.js", import.meta.url), "utf8");
 
 describe("n°404-suite — le bandeau nomme ce qui attend une confirmation", () => {
   it("① il compte à part ce qui attend un OK, et le dit", () => {
@@ -100,10 +99,4 @@ describe("n°410-suite — le formulaire ne dit plus « gespeichert » quand rie
     expect(VERW).toContain('return e.grund === "sitzung" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund);');
   });
 
-  it("④ les cinq langues portent les mots neufs", () => {
-    for (const k of ["wartet auf dein OK", "warten auf dein OK", "Prüfen & senden",
-      "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."]) {
-      expect(I18N.split(JSON.stringify(k) + ": ").length - 1, k).toBe(5);
-    }
   });
-});

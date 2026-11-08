@@ -1,0 +1,1050 @@
+{
+ "_": "LAUF 4 · 05.11.2026 — table des remaps APPLIQUÉS par ca552a957 aux gestes écrits à la main (v3, woche3, stoerung, regression, deckung) : le nom que la prose portait (« anker ») a été remplacé dans les champs d'écran par l'ancre que l'app rend (« nach »), preuve fichier:ligne (« beweis »). Les tests de conversion (konversion-1-7 ⑤, konversion-8-14 ③) lisent cette table : une ancre de la prose SURVIT quand elle est là, ou quand son remap y est. Filtre identique à l'application : remap seulement, cible ≠ source, cible ≠ schale-schirm-titel (faux vert), cible en nom simple.",
+ "quelle": "relectures indépendantes (une décision par ancre), commit ca552a957",
+ "remaps": {
+  "U-BK-01": {
+   "nach": "bk",
+   "beweis": "src/modules/lohn/components/BueroKalender.jsx:276"
+  },
+  "U-BK-02": {
+   "nach": "bk-gitter",
+   "beweis": "src/modules/lohn/components/BueroKalender.jsx:346"
+  },
+  "U-BK-04": {
+   "nach": "bk",
+   "beweis": "src/modules/lohn/components/BueroKalender.jsx:276"
+  },
+  "U-ZE-01": {
+   "nach": "ze-gruppe",
+   "beweis": "src/modules/zeitbefund/components/Zeiterfassung.jsx:958"
+  },
+  "U-ZE-06": {
+   "nach": "ze-abschluss",
+   "beweis": "src/modules/zeitbefund/components/Zeiterfassung.jsx:824"
+  },
+  "U-ZE-08": {
+   "nach": "ma-sakra-zeit",
+   "beweis": "src/legacy/App.jsx:20797"
+  },
+  "U-ZE-10": {
+   "nach": "ze-historie",
+   "beweis": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1275"
+  },
+  "U-ZE-11": {
+   "nach": "ze-schirm",
+   "beweis": "src/modules/zeitbefund/components/Zeiterfassung.jsx:807"
+  },
+  "adm-konten-rechte": {
+   "nach": "stammdaten.mitarbeiter",
+   "beweis": "src/legacy/App.jsx:19280"
+  },
+  "akte-r1": {
+   "nach": "akte.kopf",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:560"
+  },
+  "akte-r10": {
+   "nach": "akte.audit-maengel",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:805"
+  },
+  "akte-r11": {
+   "nach": "akte.audit-paket-vorbereiten",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:745"
+  },
+  "akte-r2": {
+   "nach": "akte.identitaet",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:577"
+  },
+  "akte-r3": {
+   "nach": "akte.schichten",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:601"
+  },
+  "akte-r4": {
+   "nach": "akte.dokument-oeffnen",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:639"
+  },
+  "akte-r5": {
+   "nach": "akte.checkliste-oeffnen",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:911"
+  },
+  "akte-r6": {
+   "nach": "akte.entscheidungen",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:717"
+  },
+  "akte-r7": {
+   "nach": "akte.schirm",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:559"
+  },
+  "akte-r8": {
+   "nach": "akte.audit-schirm",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:736"
+  },
+  "akte-r9": {
+   "nach": "akte.audit-probe-starten",
+   "beweis": "src/modules/projekte/components/AkteAnsicht.jsx:740"
+  },
+  "amp-r1": {
+   "nach": "auditmappe.schirm",
+   "beweis": "src/modules/audit/components/AuditMappe.jsx:318"
+  },
+  "amp-r2": {
+   "nach": "auditmappe.version",
+   "beweis": "src/modules/audit/components/AuditMappe.jsx:341"
+  },
+  "assistent-eingabe": {
+   "nach": "assistent.eingabe",
+   "beweis": "src/modules/assistent/components/AssistentFrage.jsx:805"
+  },
+  "baustellen-checkliste-r1": {
+   "nach": "checkliste.abgleich",
+   "beweis": "src/modules/projekte/components/Checkliste.jsx:427"
+  },
+  "baustellen-checkliste-r2": {
+   "nach": "checkliste.akte-anlegen",
+   "beweis": "src/modules/projekte/components/Checkliste.jsx:458"
+  },
+  "baustellen-checkliste-r3": {
+   "nach": "checkliste.auftrag",
+   "beweis": "src/modules/projekte/components/Checkliste.jsx:488"
+  },
+  "baustellen-checkliste-r5": {
+   "nach": "checkliste.personal",
+   "beweis": "src/modules/projekte/components/Checkliste.jsx:577"
+  },
+  "baustellen-checkliste-r6": {
+   "nach": "checkliste.offen",
+   "beweis": "src/modules/projekte/components/Checkliste.jsx:628"
+  },
+  "baustellen-checkliste-r7": {
+   "nach": "checkliste.entwurf-speichern",
+   "beweis": "src/modules/projekte/components/Checkliste.jsx:701"
+  },
+  "baustellen-checkliste-r8": {
+   "nach": "checkliste.aktionen",
+   "beweis": "src/modules/projekte/components/Checkliste.jsx:700"
+  },
+  "befehl-r1": {
+   "nach": "assistent.befehl",
+   "beweis": "src/modules/assistent/components/AuftragKarte.jsx:52"
+  },
+  "bl-r1": {
+   "nach": "bericht-leser",
+   "beweis": "src/modules/koordination/components/BerichtLeser.jsx:208"
+  },
+  "bl-r3": {
+   "nach": "bericht-leser-aufgabe-neu",
+   "beweis": "src/modules/koordination/components/BerichtLeser.jsx:538"
+  },
+  "bl-r4": {
+   "nach": "bericht-leser-gelesen",
+   "beweis": "src/modules/koordination/components/BerichtLeser.jsx:371"
+  },
+  "chat-abt-karte": {
+   "nach": "ma-chat.fil.",
+   "beweis": "src/modules/chat/components/MaChatSchichten.jsx:212"
+  },
+  "chefin-bericht-loeschen": {
+   "nach": "koordination.koordination.bericht-loeschen",
+   "beweis": "src/modules/koordination/components/GfCockpit.jsx:995"
+  },
+  "chefin-bestaetigung-stellvertretend": {
+   "nach": "bestaetigungen-vertreten",
+   "beweis": "src/modules/verwaltung/components/BestaetigungenTab.jsx:118"
+  },
+  "chefin-durchfuehrung": {
+   "nach": "df.zuruecknehmen",
+   "beweis": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:588"
+  },
+  "chefin-einsatzfreigabe-zurueck": {
+   "nach": "einsatzleiter-freigabe-zuruecknehmen",
+   "beweis": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:294"
+  },
+  "chefin-fuel-annehmen": {
+   "nach": "kraftstoff.anfrage.annehmen",
+   "beweis": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:533"
+  },
+  "chefin-kosten-zuordnung": {
+   "nach": "statzuord",
+   "beweis": "src/modules/statistik/components/StatistikBereich.jsx:2096"
+  },
+  "chefin-lohn-freigabe-zurueck": {
+   "nach": "lohn-freigabe-zurueck",
+   "beweis": "src/modules/lohn/components/LohnBereich.jsx:1405"
+  },
+  "chefin-lohn-freigeben": {
+   "nach": "lohn-freigeben",
+   "beweis": "src/modules/lohn/components/LohnBereich.jsx:1393"
+  },
+  "chefin-mitarbeiter-dashboard": {
+   "nach": "gf.ma-dashboard",
+   "beweis": "src/modules/koordination/components/GfCockpit.jsx:683"
+  },
+  "chefin-monat-oeffnen": {
+   "nach": "lohn-abschluss-oeffnen",
+   "beweis": "src/modules/abschluss/components/MonatsAbschluss.jsx:432"
+  },
+  "chefin-organisation-zuruecknehmen": {
+   "nach": "teamleiter-aufgabe-organisation-zurueck",
+   "beweis": "src/modules/koordination/components/TeamleiterBereich.jsx:1442"
+  },
+  "chefin-pruefung-aufheben": {
+   "nach": "koordination.koordination.todo-pruefung-aufheben",
+   "beweis": "src/modules/koordination/components/TeamleiterBereich.jsx:870"
+  },
+  "chefin-schreibrechte": {
+   "nach": "stammdaten.schreibrechte",
+   "beweis": "src/legacy/App.jsx:19257"
+  },
+  "chefin-ueberwachung": {
+   "nach": "teamleiter-ueberwachung-abteilungen",
+   "beweis": "src/modules/koordination/components/TeamleiterBereich.jsx:1595"
+  },
+  "dcb-r1": {
+   "nach": "datencenter.blicke",
+   "beweis": "src/modules/datencenter/components/DatencenterView.jsx:452"
+  },
+  "dcb-r2": {
+   "nach": "datencenter.suche.stand",
+   "beweis": "src/modules/datencenter/components/DatencenterView.jsx:536"
+  },
+  "dcd-r1": {
+   "nach": "datencenter.dossiers",
+   "beweis": "src/modules/datencenter/components/DatencenterDossiers.jsx:43"
+  },
+  "dcd-r2": {
+   "nach": "datencenter.dossiers.system",
+   "beweis": "src/modules/datencenter/components/DatencenterDossiers.jsx:115"
+  },
+  "dcf-r1": {
+   "nach": "datencenter.fiche",
+   "beweis": "src/modules/datencenter/components/DokumentFiche.jsx:32"
+  },
+  "dcnp-r1": {
+   "nach": "datencenter.nachweis-paket.stand",
+   "beweis": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:93"
+  },
+  "dcnp-r2": {
+   "nach": "datencenter.nachweis-paket.vorbereiten",
+   "beweis": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:85"
+  },
+  "dcz-r1": {
+   "nach": "datencenter.situationen",
+   "beweis": "src/modules/datencenter/components/DatencenterSituationen.jsx:86"
+  },
+  "dcz-r3": {
+   "nach": "datencenter.situationen.quellen",
+   "beweis": "src/modules/datencenter/components/DatencenterSituationen.jsx:90"
+  },
+  "defizit": {
+   "nach": "statistik.wirtschaft",
+   "beweis": "src/modules/statistik/components/StatistikBereich.jsx:2125"
+  },
+  "dokument-ansicht": {
+   "nach": "dokument.schirm",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:993"
+  },
+  "dokument-ansicht-r1": {
+   "nach": "dokument.kopf",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:994"
+  },
+  "dokument-ansicht-r10": {
+   "nach": "dokument.umlauf",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1267"
+  },
+  "dokument-ansicht-r11": {
+   "nach": "dokument.sammelverantwortlicher",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1410"
+  },
+  "dokument-ansicht-r12": {
+   "nach": "dokument.korrektur-anfordern",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1109"
+  },
+  "dokument-ansicht-r14": {
+   "nach": "dokument.empfaenger-waehlen",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1382"
+  },
+  "dokument-ansicht-r15": {
+   "nach": "dokument.neue-version",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1165"
+  },
+  "dokument-ansicht-r16": {
+   "nach": "dokument.versionen",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1743"
+  },
+  "dokument-ansicht-r17": {
+   "nach": "dokument.aktionen",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1075"
+  },
+  "dokument-ansicht-r18": {
+   "nach": "dokument.pdf-ansehen",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1116"
+  },
+  "dokument-ansicht-r19": {
+   "nach": "dokument.unterschriften",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1585"
+  },
+  "dokument-ansicht-r2": {
+   "nach": "dokument.offen",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1441"
+  },
+  "dokument-ansicht-r20": {
+   "nach": "dokument.zurueck-an-manager",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1147"
+  },
+  "dokument-ansicht-r21": {
+   "nach": "dokument.freigeben",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1095"
+  },
+  "dokument-ansicht-r22": {
+   "nach": "dokument.kopf",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:994"
+  },
+  "dokument-ansicht-r23": {
+   "nach": "dokument.synthese",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1210"
+  },
+  "dokument-ansicht-r24": {
+   "nach": "dokument.umlauf",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1267"
+  },
+  "dokument-ansicht-r25": {
+   "nach": "dokument.sammelverantwortlicher",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1410"
+  },
+  "dokument-ansicht-r26": {
+   "nach": "dokument.korrekturanfragen",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1296"
+  },
+  "dokument-ansicht-r3": {
+   "nach": "dokument.vorschau",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1460"
+  },
+  "dokument-ansicht-r4": {
+   "nach": "dokument.pdf",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1121"
+  },
+  "dokument-ansicht-r5": {
+   "nach": "dokument.empfaenger",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1368"
+  },
+  "dokument-ansicht-r6": {
+   "nach": "dokument.synthese",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1210"
+  },
+  "dokument-ansicht-r7": {
+   "nach": "dokument.dimensionen",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1189"
+  },
+  "dokument-ansicht-r8": {
+   "nach": "dokument.freigeben",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1095"
+  },
+  "einsatzleiter-brett-publier": {
+   "nach": "pm-aushang-veroeffentlichen",
+   "beweis": "src/modules/anschlaege/components/SchwarzesBrett.jsx:294"
+  },
+  "einsatzleiter-durch-alle-bestaetigen": {
+   "nach": "df.alle-bestaetigen",
+   "beweis": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:501"
+  },
+  "einsatzleiter-durch-nicht-durchgefuehrt": {
+   "nach": "df.nicht-durchgefuehrt",
+   "beweis": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:560"
+  },
+  "einsatzleiter-fg-vorschlag-valider": {
+   "nach": "fg.vorschlag-bestaetigen",
+   "beweis": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:368"
+  },
+  "einsatzleiter-plan-baustelle-supprimer": {
+   "nach": "kasten.baustelle-loeschen",
+   "beweis": "src/legacy/App.jsx:9989"
+  },
+  "einsatzleiter-plan-kasten-dupliquer": {
+   "nach": "kasten.duplizieren",
+   "beweis": "src/legacy/App.jsx:9982"
+  },
+  "einsatzleiter-plan-kasten-nommer": {
+   "nach": "kasten-adresse",
+   "beweis": "src/legacy/App.jsx:9998"
+  },
+  "einsatzleiter-postfach-foto": {
+   "nach": "bau-postfach.foto-hochladen",
+   "beweis": "src/modules/dateien/components/BaustellenPostfach.jsx:641"
+  },
+  "einsatzleiter-quartal-bilanz-lecture": {
+   "nach": "quartal",
+   "beweis": "src/legacy/App.jsx:12725"
+  },
+  "einsatzleiter-todos-meine-aufgaben": {
+   "nach": "todo.koordination.todo-organisation",
+   "beweis": "src/modules/todo/components/TodoEcke.jsx:640"
+  },
+  "einsatzleiter-uk-bett-zuweisen": {
+   "nach": "unterkunft.haeuser.belegen.speichern",
+   "beweis": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:783"
+  },
+  "einsatzleiter-uk-vertraege": {
+   "nach": "verwaltung-unterkunft-vertrag",
+   "beweis": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:282"
+  },
+  "einsatzleiter-unbest-fall-erledigt": {
+   "nach": "bestaetigung.fall-erledigt",
+   "beweis": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:875"
+  },
+  "einsatzleiter-unbest-valider": {
+   "nach": "bestaetigung.rueck-validieren",
+   "beweis": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:856"
+  },
+  "einsatzleiter-unbest-verwerfen": {
+   "nach": "bestaetigung.rueck-verwerfen",
+   "beweis": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:857"
+  },
+  "erf-r1": {
+   "nach": "erfahrung.statistik",
+   "beweis": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:88"
+  },
+  "erf-r2": {
+   "nach": "erfahrung.statistik-keine-aussage",
+   "beweis": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:97"
+  },
+  "erf-r3": {
+   "nach": "erfahrung.lehren",
+   "beweis": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:315"
+  },
+  "erf-r4": {
+   "nach": "erfahrung.karte",
+   "beweis": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:433"
+  },
+  "erf-r5": {
+   "nach": "erfahrung.unklar",
+   "beweis": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:323"
+  },
+  "faden-r1": {
+   "nach": "nav.faden",
+   "beweis": "src/modules/navigation/NavFaden.jsx:22"
+  },
+  "faden-r2": {
+   "nach": "nav.faden-schirm",
+   "beweis": "src/modules/navigation/NavFaden.jsx:35"
+  },
+  "faden-r3": {
+   "nach": "nav.faden-zurueck",
+   "beweis": "src/modules/navigation/NavFaden.jsx:24"
+  },
+  "fav-r1": {
+   "nach": "menue-favoriten",
+   "beweis": "src/legacy/App.jsx:5282"
+  },
+  "fuhrpark-ereignis-loeschen": {
+   "nach": "fuhrpark.fuhrpark.ereignis-loeschen",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1858"
+  },
+  "fuhrpark-kfzkosten-loeschen": {
+   "nach": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185"
+  },
+  "fuhrpark-tuev-radar": {
+   "nach": "fp.tuev-faellig",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1573"
+  },
+  "fuhrpark-unnoetige-kosten": {
+   "nach": "fp.unnoetig",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:507"
+  },
+  "heute-r1": {
+   "nach": "assistent.befehl",
+   "beweis": "src/modules/assistent/components/AuftragKarte.jsx:52"
+  },
+  "hoch474-abweichungen": {
+   "nach": "abweichungen.tor",
+   "beweis": "src/legacy/App.jsx:6011"
+  },
+  "hoch474-assistent": {
+   "nach": "assistent.tor",
+   "beweis": "src/legacy/App.jsx:5969"
+  },
+  "hoch474-auditmappe": {
+   "nach": "auditmappe.tor",
+   "beweis": "src/legacy/App.jsx:5711"
+  },
+  "hoch474-bilanz": {
+   "nach": "bilanz",
+   "beweis": "src/modules/smart/components/BilanzSchirm.jsx:39"
+  },
+  "hoch474-cockpit": {
+   "nach": "cockpit",
+   "beweis": "src/legacy/App.jsx:6341"
+  },
+  "hoch474-dokumentation": {
+   "nach": "dokumentation",
+   "beweis": "src/modules/dokumentation/components/DokumentationBereich.jsx:268"
+  },
+  "hoch474-fzadac": {
+   "nach": "fzadac",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2326"
+  },
+  "hoch474-fzereignis": {
+   "nach": "fzereignis",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1794"
+  },
+  "hoch474-fzkosten": {
+   "nach": "fzkosten",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2122"
+  },
+  "hoch474-fzliste": {
+   "nach": "fzliste",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:505"
+  },
+  "hoch474-fzversicherung": {
+   "nach": "fzversicherung",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2046"
+  },
+  "hoch474-fzwartung": {
+   "nach": "fzwartung",
+   "beweis": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1572"
+  },
+  "hoch474-konto": {
+   "nach": "konto.schirm",
+   "beweis": "src/legacy/App.jsx:17975"
+  },
+  "hoch474-ln": {
+   "nach": "ln",
+   "beweis": "src/modules/ln/components/LnManagementView.jsx:1146"
+  },
+  "hoch474-ma-chat": {
+   "nach": "ma-tab-chat",
+   "beweis": "src/legacy/App.jsx:19916"
+  },
+  "hoch474-ma-heute": {
+   "nach": "lage-ma.tor",
+   "beweis": "src/legacy/App.jsx:19961"
+  },
+  "hoch474-ma-profil": {
+   "nach": "ma-tab-profil",
+   "beweis": "src/legacy/App.jsx:19916"
+  },
+  "hoch474-ma-stunden": {
+   "nach": "mitarbeiter-stunden",
+   "beweis": "src/legacy/App.jsx:21257"
+  },
+  "hoch474-msgs": {
+   "nach": "msgs",
+   "beweis": "src/modules/chat/components/DispoChatFaeden.jsx:131"
+  },
+  "hoch474-notation": {
+   "nach": "notation",
+   "beweis": "src/modules/notation/components/StellungnahmeBereich.jsx:775"
+  },
+  "hoch474-psakleidung": {
+   "nach": "psakleidung",
+   "beweis": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3103"
+  },
+  "hoch474-statkosten": {
+   "nach": "statkosten",
+   "beweis": "src/modules/statistik/components/StatistikBereich.jsx:1579"
+  },
+  "hoch474-urlaubverw": {
+   "nach": "urlaubverw",
+   "beweis": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3101"
+  },
+  "hoch474-verlauf": {
+   "nach": "verlauf",
+   "beweis": "src/modules/verlauf/components/VerlaufView.jsx:410"
+  },
+  "hoch474-wochenplan-reihe": {
+   "nach": "dispo.falten",
+   "beweis": "src/modules/einsatzsteuerung/components/DispoFalten.jsx:58"
+  },
+  "iv-r1": {
+   "nach": "import-vorschau",
+   "beweis": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:164"
+  },
+  "iv-r2": {
+   "nach": "import-vorschau.fuss.bestaetigen",
+   "beweis": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:353"
+  },
+  "iv-r3": {
+   "nach": "import-vorschau.summe",
+   "beweis": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:219"
+  },
+  "kfa-r1": {
+   "nach": "kraftstoff.schicht-heute",
+   "beweis": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:724"
+  },
+  "kfm-r1": {
+   "nach": "kraftstoff.meine-woche",
+   "beweis": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78"
+  },
+  "kfv-mein-z": {
+   "nach": "kraftstoff.meine-woche",
+   "beweis": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78"
+  },
+  "kfv-r1": {
+   "nach": "kraftstoff.verbrauch",
+   "beweis": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
+  },
+  "kfv-r2": {
+   "nach": "kraftstoff.verbrauch-zeile",
+   "beweis": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:176"
+  },
+  "kontrolle-vorbereiten-r1": {
+   "nach": "kontrolle.konflikt",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:341"
+  },
+  "kontrolle-vorbereiten-r2": {
+   "nach": "kontrolle.umfang-waehlen",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:418"
+  },
+  "kontrolle-vorbereiten-r3": {
+   "nach": "kontrolle.vorbereiten",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:512"
+  },
+  "kontrolle-vorbereiten-r4": {
+   "nach": "kontrolle.vorbereiten",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:512"
+  },
+  "kontrolle-vorbereiten-r5": {
+   "nach": "kontrolle.manko",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:454"
+  },
+  "kontrolle-vorbereiten-r6": {
+   "nach": "kontrolle.aktionen",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:498"
+  },
+  "kontrolle-vorbereiten-r7": {
+   "nach": "kontrolle.tage",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:437"
+  },
+  "kontrolle-vorbereiten-r8": {
+   "nach": "kontrolle.freigeben",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:387"
+  },
+  "kontrolle-vorbereiten-r9": {
+   "nach": "kontrolle.freigabe-zurueckziehen",
+   "beweis": "src/modules/projekte/components/KontrolleVorbereiten.jsx:393"
+  },
+  "kunden-r1": {
+   "nach": "kunden.ungeregelt",
+   "beweis": "src/modules/verwaltung/components/KundenStammdaten.jsx:206"
+  },
+  "kunden-r2": {
+   "nach": "kunden.fiche",
+   "beweis": "src/modules/verwaltung/components/KundenStammdaten.jsx:263"
+  },
+  "kunden-r3": {
+   "nach": "kunden.fiche",
+   "beweis": "src/modules/verwaltung/components/KundenStammdaten.jsx:263"
+  },
+  "kunden-r4": {
+   "nach": "kunden.fiche",
+   "beweis": "src/modules/verwaltung/components/KundenStammdaten.jsx:263"
+  },
+  "kunden-r5": {
+   "nach": "kunden.codes",
+   "beweis": "src/modules/verwaltung/components/KundenStammdaten.jsx:346"
+  },
+  "kunden-r6": {
+   "nach": "kunden.liste",
+   "beweis": "src/modules/verwaltung/components/KundenStammdaten.jsx:217"
+  },
+  "kunden-r7": {
+   "nach": "kunden.schirm",
+   "beweis": "src/modules/verwaltung/components/KundenStammdaten.jsx:183"
+  },
+  "lage-r1": {
+   "nach": "lage.schirm",
+   "beweis": "src/modules/smart/components/Lage.jsx:223"
+  },
+  "lage-r2": {
+   "nach": "lage.dimensionen",
+   "beweis": "src/modules/smart/components/Lage.jsx:352"
+  },
+  "lage-r3": {
+   "nach": "josan-spaeter",
+   "beweis": "src/modules/smart/components/JosanBand.jsx:78"
+  },
+  "lohn-abzuege-vorschuss-storno": {
+   "nach": "lohn-abzuege.storno-oeffnen.",
+   "beweis": "src/modules/lohn/components/LohnabzuegeTab.jsx:597"
+  },
+  "lohn-buero-bearbeiten": {
+   "nach": "lohn.buero.bearbeiten",
+   "beweis": "src/modules/lohn/components/BueroTab.jsx:798"
+  },
+  "lohn-buero-pruefung-aufheben": {
+   "nach": "lohn.buero.pruefung-aufheben",
+   "beweis": "src/modules/lohn/components/BueroTab.jsx:713"
+  },
+  "lohn-klaerung-freigabe-zurueck": {
+   "nach": "lohn-freigabe-zurueck",
+   "beweis": "src/modules/lohn/components/LohnBereich.jsx:1405"
+  },
+  "lupe-r1": {
+   "nach": "schale-suche-treffer",
+   "beweis": "src/components/GlobalSearch.jsx:136"
+  },
+  "lupe-r3": {
+   "nach": "schale-suche-josan",
+   "beweis": "src/components/GlobalSearch.jsx:110"
+  },
+  "ma-abw-r1": {
+   "nach": "ma.abweichung",
+   "beweis": "src/modules/audit/components/MaAbweichungMelden.jsx:154"
+  },
+  "ma-abw-r2": {
+   "nach": "ma.abweichung.senden",
+   "beweis": "src/modules/audit/components/MaAbweichungMelden.jsx:217"
+  },
+  "ma-abw-r3": {
+   "nach": "ma.abweichung.senden",
+   "beweis": "src/modules/audit/components/MaAbweichungMelden.jsx:217"
+  },
+  "ma-abw-r4": {
+   "nach": "ma.abweichung.meine",
+   "beweis": "src/modules/audit/components/MaAbweichungMelden.jsx:226"
+  },
+  "ma-abw-r5": {
+   "nach": "ma.abweichung.meine",
+   "beweis": "src/modules/audit/components/MaAbweichungMelden.jsx:226"
+  },
+  "ma-abw-r6": {
+   "nach": "ma.abweichung.panel",
+   "beweis": "src/modules/audit/components/MaAbweichungMelden.jsx:169"
+  },
+  "ma-r1": {
+   "nach": "wochenplan.material",
+   "beweis": "src/legacy/App.jsx:11001"
+  },
+  "ma/heute": {
+   "nach": "sakra-mappe",
+   "beweis": "src/components/SakraMappe.jsx:233"
+  },
+  "mad-r1": {
+   "nach": "ma-dokument",
+   "beweis": "src/components/MaDokument.jsx:71"
+  },
+  "mad-r2": {
+   "nach": "ma-dokument",
+   "beweis": "src/components/MaDokument.jsx:215"
+  },
+  "mad-r3": {
+   "nach": "dokument.zurueck-an-manager",
+   "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx:1147"
+  },
+  "mad-r4": {
+   "nach": "ma-dokument",
+   "beweis": "src/components/MaDokument.jsx:71"
+  },
+  "master-auto-pruefungen": {
+   "nach": "dg.pruefungen",
+   "beweis": "src/modules/diagnose/components/DiagnoseView.jsx:228"
+  },
+  "master-mitarbeiter-crud": {
+   "nach": "stammdaten.mitarbeiter",
+   "beweis": "src/legacy/App.jsx:19280"
+  },
+  "master-mois-reouvrir": {
+   "nach": "lohn-abschluss-oeffnen",
+   "beweis": "src/modules/abschluss/components/MonatsAbschluss.jsx:432"
+  },
+  "master-schreibrecht-case": {
+   "nach": "schreibrecht.",
+   "beweis": "src/legacy/App.jsx:19275"
+  },
+  "master-sperrregel": {
+   "nach": "verwaltung.dokumentregel.auch_fehlend",
+   "beweis": "src/legacy/App.jsx:19210"
+  },
+  "mb-r1": {
+   "nach": "machbarkeit.tabelle",
+   "beweis": "src/modules/projekte/components/MachbarkeitPanel.jsx:245"
+  },
+  "mb-r2": {
+   "nach": "machbarkeit.stand",
+   "beweis": "src/modules/projekte/components/MachbarkeitPanel.jsx:233"
+  },
+  "mb-r3": {
+   "nach": "machbarkeit.variante.speichern",
+   "beweis": "src/modules/projekte/components/MachbarkeitPanel.jsx:273"
+  },
+  "menue-r3": {
+   "nach": "menue-ordnung-schalter",
+   "beweis": "src/legacy/App.jsx:5370"
+  },
+  "mitarbeiter-anwesenheit": {
+   "nach": "ma-anwesenheit-",
+   "beweis": "src/legacy/App.jsx:20956"
+  },
+  "mitarbeiter-fahrzeug": {
+   "nach": "fuhrpark-qr-selfservice-ma",
+   "beweis": "src/legacy/App.jsx:20428"
+  },
+  "mitarbeiter-ganze-woche": {
+   "nach": "ma-woche-cta",
+   "beweis": "src/modules/ma/maWocheKalender.jsx:62"
+  },
+  "mitarbeiter-material-qr": {
+   "nach": "ma-material-scan",
+   "beweis": "src/modules/material/components/MaterialMaBereich.jsx:201"
+  },
+  "mitarbeiter-wecker": {
+   "nach": "ma-plan-erinnerungen",
+   "beweis": "src/modules/ma/maPlanSchirm.jsx:100"
+  },
+  "nav-r3": {
+   "nach": "nav.link-kopieren",
+   "beweis": "src/modules/navigation/NavFaden.jsx:48"
+  },
+  "nk-r1": {
+   "nach": "nk.schirm",
+   "beweis": "src/modules/audit/components/NkRegister.jsx:220"
+  },
+  "nk-r2": {
+   "nach": "nk.schirm",
+   "beweis": "src/modules/audit/components/NkRegister.jsx:220"
+  },
+  "nk-r3": {
+   "nach": "nk.geste.schliessen",
+   "beweis": "src/modules/audit/components/NkRegister.jsx:513"
+  },
+  "pfl-r1": {
+   "nach": "pflichten.deckung",
+   "beweis": "src/modules/pflichten/components/PflichtenDeckung.jsx:176"
+  },
+  "pfl-r2": {
+   "nach": "pflichten.geste-0",
+   "beweis": "src/modules/pflichten/components/PflichtenDeckung.jsx:271"
+  },
+  "pfl-r3": {
+   "nach": "pflichten.nicht-gemessen",
+   "beweis": "src/modules/pflichten/components/PflichtenDeckung.jsx:204"
+  },
+  "pm-katalog-preis": {
+   "nach": "projekte.preiskatalog.",
+   "beweis": "src/modules/projekte/components/ProjekteBereich.jsx:647"
+  },
+  "pm-nachtrag-candidat": {
+   "nach": "projekte.nachtrag-erfassen",
+   "beweis": "src/modules/projekte/components/ProjekteBereich.jsx:1013"
+  },
+  "pm-nachtrag-decision": {
+   "nach": "chefin-nachtrag",
+   "beweis": "src/modules/projekte/components/ProjekteBereich.jsx:1084"
+  },
+  "pm-postfach-lecture": {
+   "nach": "postfach",
+   "beweis": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
+  },
+  "qm-ue-r1": {
+   "nach": "qm.schirm",
+   "beweis": "src/modules/audit/components/QmUebersicht.jsx:329"
+  },
+  "qm-ue-r2": {
+   "nach": "qm.raeume",
+   "beweis": "src/modules/audit/components/QmUebersicht.jsx:420"
+  },
+  "qm-ue-r3": {
+   "nach": "qm.raum.ungelesen",
+   "beweis": "src/modules/audit/components/QmUebersicht.jsx:462"
+  },
+  "qm-ue-r4": {
+   "nach": "qm.schirm",
+   "beweis": "src/modules/audit/components/QmUebersicht.jsx:329"
+  },
+  "qm-ue-r5": {
+   "nach": "qm.ausserhalb",
+   "beweis": "src/modules/audit/components/QmUebersicht.jsx:484"
+  },
+  "qm-ue-r6": {
+   "nach": "qm.fakt",
+   "beweis": "src/modules/audit/components/QmUebersicht.jsx:59"
+  },
+  "qmcockpit.nachfassen": {
+   "nach": "qm.nachfassen.knopf",
+   "beweis": "src/modules/audit/components/QmUebersicht.jsx:199"
+  },
+  "sd-r1": {
+   "nach": "schicht-detail.kopf",
+   "beweis": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:265"
+  },
+  "sd-r3": {
+   "nach": "schicht-detail.phasec.checkliste",
+   "beweis": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:295"
+  },
+  "sd-r4": {
+   "nach": "sd-nachweis",
+   "beweis": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:666"
+  },
+  "sm-r1": {
+   "nach": "sakra-mappe",
+   "beweis": "src/components/SakraMappe.jsx:233"
+  },
+  "sm-r2": {
+   "nach": "sakra-mappe-stumm-zeile",
+   "beweis": "src/components/SakraMappe.jsx:524"
+  },
+  "sm-r3": {
+   "nach": "sakra-mappe",
+   "beweis": "src/components/SakraMappe.jsx:233"
+  },
+  "sm-r4": {
+   "nach": "sakra-mappe-dokumente",
+   "beweis": "src/components/SakraMappe.jsx:403"
+  },
+  "statistiker-bilanz": {
+   "nach": "bilanz.schirm",
+   "beweis": "src/legacy/App.jsx:12355"
+  },
+  "statistiker-mitteilungen": {
+   "nach": "mitteilungen",
+   "beweis": "src/legacy/App.jsx:5810"
+  },
+  "statistiker-projekte-lecture": {
+   "nach": "projekte",
+   "beweis": "src/modules/projekte/components/ProjekteBereich.jsx:665"
+  },
+  "tasten-r1": {
+   "nach": "nav.tasten",
+   "beweis": "src/modules/navigation/Tastenblatt.jsx:26"
+  },
+  "teamleiter-aufgabe-kommentare": {
+   "nach": "koordination.koordination.todo-nachricht",
+   "beweis": "src/modules/koordination/components/TeamleiterBereich.jsx:913"
+  },
+  "teamleiter-aufgabe-pruefung-aufheben": {
+   "nach": "koordination.koordination.todo-pruefung-aufheben",
+   "beweis": "src/modules/koordination/components/TeamleiterBereich.jsx:870"
+  },
+  "teamleiter-berichte-lesen": {
+   "nach": "koordination.koordination.bericht-als-gelesen",
+   "beweis": "src/modules/koordination/components/TeamleiterBereich.jsx:333"
+  },
+  "teamleiter-durchfuehrung-abschluss": {
+   "nach": "df.nicht-durchgefuehrt",
+   "beweis": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:560"
+  },
+  "teamleiter-entscheidung-umsetzen": {
+   "nach": "entscheidung.status-weiter",
+   "beweis": "src/modules/statistik/components/WirtschaftCockpit.jsx:801"
+  },
+  "teamleiter-plan-kasten": {
+   "nach": "einsatzleiter-plan-kasten-poser",
+   "beweis": "src/legacy/App.jsx:11141"
+  },
+  "teamleiter-postfach": {
+   "nach": "postfach",
+   "beweis": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
+  },
+  "teamleiter-schreibrechte": {
+   "nach": "stammdaten.schreibrechte",
+   "beweis": "src/legacy/App.jsx:19257"
+  },
+  "teamleiter-unbest-board": {
+   "nach": "einsatzleiter-unbest-board-lecture",
+   "beweis": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:575"
+  },
+  "teamleiter-verlauf-lire": {
+   "nach": "verlauf",
+   "beweis": "src/modules/verlauf/components/VerlaufView.jsx:410"
+  },
+  "tiroir-r1": {
+   "nach": "josan-knopf",
+   "beweis": "src/modules/smart/components/JosanKnopf.jsx:54"
+  },
+  "ue-r1": {
+   "nach": "unterkunft-entscheidung.fall",
+   "beweis": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:285"
+  },
+  "uh-r1": {
+   "nach": "unterkunft.haeuser.karte",
+   "beweis": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:438"
+  },
+  "uh-r2": {
+   "nach": "unterkunft.haeuser.neu",
+   "beweis": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:837"
+  },
+  "uh-r6": {
+   "nach": "unterkunft.haeuser.karte.km",
+   "beweis": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:680"
+  },
+  "uh-r7": {
+   "nach": "unterkunft.haeuser.karte",
+   "beweis": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:438"
+  },
+  "unbest": {
+   "nach": "einsatzleiter-unbest-board-lecture",
+   "beweis": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:575"
+  },
+  "uu-r1": {
+   "nach": "unterkunft.uebersicht.kennzahlen",
+   "beweis": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:557"
+  },
+  "uu-r2": {
+   "nach": "unterkunft.uebersicht.kennzahlen",
+   "beweis": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:557"
+  },
+  "uu-r3": {
+   "nach": "unterkunft.haeuser.fokus",
+   "beweis": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:416"
+  },
+  "uw-r1": {
+   "nach": "ln-unterwegs-kopie",
+   "beweis": "src/components/UnterwegsLeiste.jsx:257"
+  },
+  "uw-r2": {
+   "nach": "ln-unterwegs-gelesen-am",
+   "beweis": "src/components/UnterwegsLeiste.jsx:245"
+  },
+  "uw-r3": {
+   "nach": "ln-unterwegs-geste",
+   "beweis": "src/components/UnterwegsLeiste.jsx:281"
+  },
+  "uw-r4": {
+   "nach": "ln-unterwegs-bestaetigt",
+   "beweis": "src/components/UnterwegsLeiste.jsx:319"
+  },
+  "uw-r5": {
+   "nach": "ln-unterwegs-reexamen",
+   "beweis": "src/components/UnterwegsLeiste.jsx:293"
+  },
+  "verwaltung-bestaetigungen": {
+   "nach": "bestaetigungen",
+   "beweis": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3108"
+  },
+  "verwaltung-datencenter-pruefen": {
+   "nach": "pruef-speichern",
+   "beweis": "src/modules/datencenter/components/DokumentPruefDialog.jsx:173"
+  },
+  "verwaltung-dokument-hinzufuegen": {
+   "nach": "verwaltung.dokument-neu",
+   "beweis": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1320"
+  },
+  "verwaltung-dokumenttyp-pflicht": {
+   "nach": "verwaltung.verwaltung.dokument-typ-pflicht-umschalten",
+   "beweis": "src/modules/verwaltung/components/VerwaltungBereich.jsx:894"
+  },
+  "verwaltung-dokumenttyp-warnung": {
+   "nach": "dokumenttyp-warnstufen",
+   "beweis": "src/modules/verwaltung/components/VerwaltungBereich.jsx:774"
+  },
+  "verwaltung-eigener-verlauf": {
+   "nach": "verlauf",
+   "beweis": "src/modules/verlauf/components/VerlaufView.jsx:410"
+  },
+  "wi-r1": {
+   "nach": "wirtschaft.vollstaendigkeit",
+   "beweis": "src/modules/statistik/components/Wirtschaft.jsx:380"
+  },
+  "wi-r2": {
+   "nach": "wirtschaft.befund.anlegen",
+   "beweis": "src/modules/statistik/components/Wirtschaft.jsx:651"
+  },
+  "wi-r3": {
+   "nach": "wirtschaft.simulator.ergebnis",
+   "beweis": "src/modules/statistik/components/Wirtschaft.jsx:599"
+  },
+  "wp-r1": {
+   "nach": "wochenplan.zelle.zusatz",
+   "beweis": "src/legacy/App.jsx:10328"
+  }
+ }
+}

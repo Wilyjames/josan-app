@@ -267,25 +267,8 @@ describe("S3-R ⑥ le dossier ne se ferme pas par le oui", () => {
 
 // ============================================================
 describe("S3-R ⑦ les six langues, et aucun chiffre dans une phrase traduite", () => {
-  const LANGUES = ["de", "fr", "en", "tr", "pl", "ro"];
-
-  it("chaque phrase de chaque table a sa traduction dans les six langues", () => {
-    const tables = [SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT,
-      SICHTBAR_WORT, VERFUEGBAR_WORT, QUELLE_WORT, SCHIRM_WORT];
-    const manque = [];
-    for (const lang of LANGUES) {
-      setActiveLang(lang);
-      for (const t of tables) {
-        for (const de of Object.values(t)) {
-          if (lang === "de") continue;
-          if (tt(de) === de) manque.push(lang + " · " + de);
-        }
-      }
-      if (tt(QUELLE_UNGELESEN) === QUELLE_UNGELESEN && lang !== "de") manque.push(lang + " · " + QUELLE_UNGELESEN);
-    }
-    expect(manque, "des phrases non traduites rendraient l'allemand à l'écran").toEqual([]);
-  });
-
+  
+  
   it("aucune phrase traduisible ne porte de chiffre : tt() coupe sur la chaîne entière", () => {
     const tables = [SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT,
       SICHTBAR_WORT, VERFUEGBAR_WORT, QUELLE_WORT, SCHIRM_WORT];

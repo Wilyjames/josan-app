@@ -132,7 +132,8 @@ describe("n°403 — la Personalakte a sa propre porte", () => {
     expect(SQL).toContain("insert into public.app_state (key, value)");
     expect(SQL, "le déménagement retire le sensible de la clé ouverte").toContain("(d - 'dateiId' - 'fname' - 'notiz')");
     expect(HOOK).toContain("personalakteTrennen: aktion(() => verwaltungRepository.personalakteTrennen())");
-    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {});");
+    // H3 (06.11.2026) : le déclencheur du montage reste, sans attendre ni lever ; son résultat est lu (un abandon pour lecture pas sûre se dit, montageMeldung.js).
+    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().then(montageMelden(toast, tt), () => {});");
     expect(BACKUP).toContain('"state:personalakte": { dokumente: {}, medizinischZugriffe: [] }');
   });
 });

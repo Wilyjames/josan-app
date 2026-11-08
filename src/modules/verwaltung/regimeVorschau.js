@@ -203,7 +203,7 @@ export function registerFortschritt({
   for (const m of leute) {
     const fn = funktionenVon(m, maFunktionen);
     const docs = (maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
-    const p = maPlanbar(docs, typen, fn, jetzt, streng);
+    const p = maPlanbar(docs, typen, fn, jetzt, streng, { maId: m.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     if (p.planbar) vollstaendig += 1; else offen += 1;
     // Une personne sans fonction connue n'est pas rangée sous une fonction
     // inventée : elle a sa propre ligne, nommée comme telle.

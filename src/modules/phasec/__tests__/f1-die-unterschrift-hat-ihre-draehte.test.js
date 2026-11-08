@@ -353,6 +353,15 @@ describe("CHAÎNE · la branche KONTROLLE passe les mêmes fils", () => {
 // ============================================================
 describe("CHAÎNE · le LNW rouvert par LnwTab arrive dans la branche DOKUMENT", () => {
   it("⑦ InfraGO : la Sakra signe sa zone ; le client signe sur son appareil, son nom tapé, et la fiche le dit", async () => {
+    // AUD-D08-420 (04.11.2026) : on ne signe plus un LN AVANT le premier jour
+    // de son Leistungszeitraum (refus « vor_der_leistung »). Le LNW inventé
+    // court les 05–06.01.2099 : la signature se joue le 07.01.2099, après la
+    // prestation, comme dans la vie. On ne fige que `Date`.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2099-01-07T10:00:00"));
+    try { await siebtens(); } finally { vi.useRealTimers(); }
+  });
+  async function siebtens() {
     const U = welt();
     const lnw = await lnwRangen();
     const { offenePflicht } = await import("../../../lib/dokument/objekt.js");
@@ -374,5 +383,5 @@ describe("CHAÎNE · le LNW rouvert par LnwTab arrive dans la branche DOKUMENT",
     const kunde = jetzt.unterschriften.find((u) => u.zone === "auftraggeber");
     expect([kunde.name, kunde.geraet, kunde.von, kunde.maId]).toEqual(
       ["Herr Beispiel", "auf dem Gerät des Sakra Berta Beispiel", "Berta Beispiel", null]);
-  });
+  }
 });

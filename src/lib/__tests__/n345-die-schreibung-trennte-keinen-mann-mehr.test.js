@@ -97,8 +97,12 @@ describe("n345 · KETTE — les vrais voisins lisent l'autorité, aucune copie n
     expect(src).toMatch(/confGeladen\((await sGet\("state:conf"|vConf)\)/);
     expect(src).toMatch(/waGeladen\((await sGet\("state:wa"|vWa)\)/);
     expect(src).toMatch(/conf2Geladen\((await sGet\("state:conf2"|vConf2)\)/);
-    expect(src).toMatch(/sGet\("state:conf",\{\}\),sGet\("state:conf2",\{\}\)/);
-    expect(src).toMatch(/sGet\("state:wa",\{\}\)/);
+    // 27.10.2026 · R3.3 perf P1 : la vague est groupée (lib/ladeplan.js#BOOT_ZUSTAND,
+    // attendue par `vorab.zust()`) — les trois cartes s'y lisent, mêmes replis.
+    const plan = quelle("src/lib/ladeplan.js");
+    expect(src).toMatch(/\]=await vorab\.zust\(\);/);
+    expect(plan).toMatch(/\["state:conf", \{\}\], \["state:conf2", \{\}\]/);
+    expect(plan).toMatch(/\["state:wa", \{\}\]/);
     expect(src).toMatch(/lade\("state:conf",confGeladen/);
     expect(src).toMatch(/lade\("state:wa",waGeladen/);
   });

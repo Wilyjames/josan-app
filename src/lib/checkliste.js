@@ -117,10 +117,15 @@ import {
 // CONFIRMÉ et rien d'autre — jamais une sortie de stock, jamais une arrivée.
 // `modules/material/bewegung.js` n'importe que `lib/format.js` et
 // `lib/atws.js` : aucune boucle ESM n'est créée par cette ligne.
-import { istFuer } from "../modules/material/bewegung.js";
+import { istFuer, planBedarf, schichtBilanz, bewegungenLesen, istJeArtikel, gehoertZu } from "../modules/material/bewegung.js";
+import { gewaehlterZeitraum, zeitraumKennung, zeitraumTage, zeitraeumeUeberlappen, ZEITRAUM_GEWAEHLT } from "./dokument/zeitraumKette.js";
 
 const txt = (v) => clean(v);
 const norm = (v) => txt(v).toLowerCase();
+/** Le jour (AAAA-MM-JJ) d'une date du plan — `dayDate` la construit en heure locale. */
+const lokalTag = (d) => (d instanceof Date && !isNaN(d) ? `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}` : null);
+/** …et l'inverse : le jour choisi, en date locale comme celles du plan. */
+const tagLokal = (t) => { const [y, m, d] = String(t).split("-").map(Number); return new Date(y, m - 1, d); };
 
 // ------------------------------------------------------------
 //  LE MODÈLE, SA VERSION, SA SOURCE.
@@ -129,11 +134,16 @@ export const CHECKLISTE_VORLAGE = "baustellen-checkliste";
 /** La version SUIVIE, et elle est dite : le PDF vierge, pas le DOCX. */
 export const CHECKLISTE_VORLAGE_VERSION = "V1.0 · TEMPLATE_LEER";
 export const CHECKLISTE_QUELLE = "Josan_Baustellen_Checkliste_TEMPLATE_LEER.pdf";
+/** AUD-D18-005 (04.11.2026) : l'écran disait « Vorlage V1.0 · TEMPLATE_LEER » — le nom
+ *  interne du fichier source. La référence du formulaire, elle, est imprimée sur l'original
+ *  (dokument/original/checkliste.js) : c'est elle que l'écran montre ; la source passe en info-bulle. */
+export const CHECKLISTE_FORMULAR_NR = "JOS-QM-CL-BAU-001";
+export const checklisteVorlageAnzeige = () => `${CHECKLISTE_FORMULAR_NR} ${String(CHECKLISTE_VORLAGE_VERSION).split(" · ")[0]}`;
 /** Le conflit de version, écrit une fois et montré par l'écran — il ne se
  *  tait pas, et il ne se tranche pas ici (D3 §6, point 8). */
 export const CHECKLISTE_VERSIONSKONFLIKT =
   "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. "
-  + "Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.";
+  + "Maßgeblich ist das leere PDF (zwei Seiten mit Personal-Anlage).";
 
 /** Les numéros de ligne officiels des sections 1 à 3. Le PDF ne les imprime
  *  pas, le DOCX les confirme (D3 §0) : ils sont l'ADRESSE d'une ligne, et ils
@@ -292,12 +302,17 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
   const q = quellen && typeof quellen === "object" ? quellen : {};
   const paare = gruppenKaesten(weeks, gruppe);
   const nur = norm(gruppe && gruppe.nurAnr);
+  // R35 · 27.10.2026 (Inhaber) — LE ZEITRAUM CHOISI de la Checkliste : un jour
+  // hors de lui n'appartient pas à cette Checkliste, comme un jour d'une autre
+  // A-Nummer. Sans choix, rien ne change (les jours réellement travaillés).
+  const zr = gewaehlterZeitraum(gruppe && gruppe.zeitraum);
   const leer = {
     gruppe: gruppe || null, kaesten: [], wochen: [], zeitraum: null,
     namen: [], kunde: "", anrs: [], pnrs: [], shareIds: [], saps: [],
     ln: null, material: [], ereignisse: [], team: [], einsaetze: [],
     eigentum: null, adressen: [], ansprech: [], siplas: [],
     betras: [], anr: null, ohneAnr: [], andereAnrs: [],
+    zeitraumGewaehlt: null, gearbeitet: null,
   };
   if (!paare.length) return leer;
 
@@ -317,13 +332,15 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
     const b = week.blocks[bi];
     const tagD = (d) => (b && b.days && b.days[d]) || {};
     // Ce jour appartient-il à la Checkliste ? Sans restriction, tous.
-    const zaehlt = (d) => !nur || norm(tagD(d).anr) === nur;
+    const imZeitraum = (d) => !zr || ((t) => !!t && t >= zr.von && t <= zr.bis)(lokalTag(dayDate(week.monday, d)));
+    const zaehlt = (d) => (!nur || norm(tagD(d).anr) === nur) && imZeitraum(d);
 
     if (nur) {
       // Le relevé se fait AVANT le tri : un jour d'une autre A-Nummer a sa
       // propre Checkliste ; un jour travaillé sans A-Nummer n'en a aucune, et
       // la liste « à compléter » le nommera plutôt que de le perdre en silence.
       for (let d = 0; d < 7; d++) {
+        if (!imZeitraum(d)) continue;
         const D = tagD(d), a = norm(D.anr);
         if (a && a !== nur) andere.add(txt(D.anr));
         else if (!a && (txt(D.uhrzeit) || txt(D.kunde)) && txt(D.status) !== "Storniert") {
@@ -345,6 +362,7 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
         if (txt(D.kunde)) zaehle(kunden, txt(D.kunde));
       }
     } else {
+      if (zr && ![0, 1, 2, 3, 4, 5, 6].some(zaehlt)) continue;
       for (const t of (b && b.titles) || []) if (txt(t) && txt(t) !== "—") zaehle(namen, txt(t));
       for (const a of kasten.anrs || []) if (txt(a)) anrs.add(txt(a));
       for (const p of kasten.pnrs || []) if (txt(p)) pnrs.add(txt(p));
@@ -379,7 +397,7 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
     // Restreinte, la grappe ne garde que les événements DATÉS de ses jours ;
     // les Stellungnahmen, qui ne portent pas de jour, entrent une seule fois
     // après la boucle — pas une fois par Kasten.
-    if (nur) {
+    if (nur || zr) {
       const zeiten = new Set([0, 1, 2, 3, 4, 5, 6].filter(zaehlt).map((d) => dayDate(week.monday, d).getTime()));
       for (const e of postfachEreignisse(week, bi, [])) {
         if (e.dd && zeiten.has(e.dd.getTime())) ereignisse.push({ ...e, weekTag: week.tag, bi });
@@ -427,7 +445,7 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
     }
   }
   if (!genommen.length) return { ...leer, ohneAnr, andereAnrs: [...andere].sort() };
-  if (nur) {
+  if (nur || zr) {
     for (const e of postfachEreignisse(null, 0, q.stellungnahmen || [])) ereignisse.push(e);
   }
 
@@ -447,7 +465,11 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
     gruppe: gruppe || null,
     kaesten: genommen,
     wochen: [...new Set(genommen.map((k) => k.weekTag))],
-    zeitraum: von ? { von, bis: bis || von } : null,
+    // Choisi, le Zeitraum EST celui de la Checkliste (ses deux jours, même
+    // sans Schicht au bord) ; sinon, les jours réellement travaillés.
+    zeitraum: zr ? { von: tagLokal(zr.von), bis: tagLokal(zr.bis) } : (von ? { von, bis: bis || von } : null),
+    zeitraumGewaehlt: zr,
+    gearbeitet: von ? { von, bis: bis || von } : null,
     namen: namenSortiert, kunde,
     anrs: nur ? [anr] : [...anrs].sort(),
     pnrs: [...pnrs].sort(), shareIds: [...shareIds].sort(), saps: [...saps].sort(),
@@ -842,6 +864,7 @@ export function materialSorte(m) {
 /** Un nombre de la saisie allemande, ou `null`. Meme regle que `zahlVon`
  *  (lnwMaterial.js, nachweis.js) : le point groupe les milliers. */
 function sollMenge(v) {
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;   // K1-KLEIN 30.10 : un nombre n'est pas relu comme texte
   let t = txt(v);
   if (!t) return null;
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
@@ -971,7 +994,7 @@ function kopfFelder(bund, akte, fnMax) {
 
   if (bund.zeitraum) {
     felder.zeitraum = feld(`${gabaritDatum(bund.zeitraum.von)} - ${gabaritDatum(bund.zeitraum.bis)}`,
-      "plan", "Wochenplan · gearbeitete Tage ohne Storno");
+      "plan", bund.zeitraumGewaehlt ? "Checkliste · gewählter Zeitraum" : "Wochenplan · gearbeitete Tage ohne Storno");
   } else {
     offen.push(manko("zeitraum", "Zeitraum", true,
       "Keine nicht stornierten Tage gefunden — ohne Zeitraum ist die Liste nicht prüfbar."));
@@ -980,12 +1003,12 @@ function kopfFelder(bund, akte, fnMax) {
   const auftrag = [txt(bund.kunde), (bund.anrs || []).join(", ")].filter(Boolean).join(" ");
   if (txt(bund.kunde)) felder.auftraggeber = feld(auftrag, "plan", "Wochenplan · Kunde und A-Nummer");
   else offen.push(manko("auftraggeber", "Auftraggeber / Auftrag", true,
-    "Kein Kunde im Plan — er wird nicht erfunden und nicht als « ohne Kunde » gedruckt."));
+    "Kein Kunde im Plan — er wird nicht erfunden und nicht als „ohne Kunde“ gedruckt."));
 
   if (fnMax.text) felder.funktionAnzahl = feld(fnMax.text, "plan", "Wochenplan · Höchstzahl an einem Tag");
   else offen.push(manko("funktionAnzahl", "Funktion & Anzahl (max.)", false, "Keine Einsätze im Zeitraum."));
   for (const u of fnMax.unbekannte) {
-    offen.push(manko("funktionAnzahl", `Funktion « ${u} »`, false,
+    offen.push(manko("funktionAnzahl", `Funktion „${u}“`, false,
       "Dieses Kürzel der Disposition lässt sich keinem Funktionscode zuordnen — es steht roh da und wird nicht geraten."));
   }
   return { felder, offen };
@@ -1121,12 +1144,12 @@ function sektionBTabellen(bund, offen, stand, auftrag, doku, verbrauchIndex = nu
 
   if (!firma) {
     offen.push(manko("b2", "B.2.1 Fremdfirma", true,
-      "Eine Maßnahme dieser Gruppe ist als « nicht von Josan » markiert, die Fremdfirma ist aber nicht benannt. Sie wird nicht mit « Josan » gefüllt."));
+      "Eine Maßnahme dieser Gruppe ist als „nicht von Josan“ markiert, die Fremdfirma ist aber nicht benannt. Sie wird nicht mit „Josan“ gefüllt."));
   }
   offen.push(manko("b1", "B.1 Leistungsumfang", false,
     "Die App führt den Leistungsumfang nicht in Metern — von Hand einzutragen, nicht aus dem Material abgeleitet."));
   offen.push(manko("b2", "B.2.3 Ansprechpartner der Fremdfirma", false,
-    "Das Feld « ap » des Plans ist der Ansprechpartner des Auftraggebers von JOSAN."));
+    "Der Ansprechpartner aus dem Plan gehört zum Auftraggeber von JOSAN, nicht zur Fremdfirma."));
   return { b1, b2, b3, b4 };
 }
 
@@ -1187,11 +1210,11 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   const s = auftrag.sektion;
   if (!doku.betra) {
     offen.push(manko("betra", s ? `${s}.3.1 Betra` : "Betra", false,
-      "Keine Betra hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt « Art der Arbeit », Feld « Betra »."));
+      "Keine Betra hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt „Art der Arbeit“, Feld „Betra“."));
   }
   if (!doku.sipla) {
     offen.push(manko("sipla", s ? `${s}.3.2 Sipla` : "Sipla", false,
-      "Keine SiPla hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt « Art der Arbeit », Feld « SiPla »."));
+      "Keine SiPla hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt „Art der Arbeit“, Feld „SiPla“."));
   }
   // La PSA n'a pas de quantité au plan : sa dotation par fonction part sous
   // EINSATZDETAILS (mesuré : elle déborde la colonne SOLL). La note ne se dit
@@ -1206,7 +1229,7 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   const personal = personalAnlage(bund);
   if (!personal.length) {
     offen.push(manko("personal", "Personal-Anlage", true,
-      "Ohne Zeilen in der Anlage zeigt A.2.1 « Personal-Anlage » auf nichts — die Liste geht so nicht hinaus."));
+      "Ohne Zeilen in der Anlage zeigt A.2.1 „Personal-Anlage“ auf nichts — die Liste geht so nicht hinaus."));
   }
   // ② L'IST VIENT DU FAIT CONFIRMÉ, ET LA FEUILLE DIT CE QUI LUI MANQUE.
   //
@@ -1225,7 +1248,7 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
     // des cinq langues ne verrait qu'un fragment, et un fragment traduit ne
     // fait pas une phrase (banc `u3-checkliste-charte-und-sprachen`).
     offen.push(manko("ist", `Spalte IST (${ohneIst.map((z) => z.nr).join(", ")})`, false,
-      "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch."
+      "Der IST-Wert kommt aus dem bestätigten Verbrauch; für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch."
       + " " + ohneIst.map((z) => z.material).join(", ")));
   }
   // ① Les cases et les trois signatures : un geste humain, nommé. Le compte
@@ -1252,8 +1275,9 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
     // premier Kasten de la grappe : la fiche vit dans le dossier où elle est née.
     baustelle: (bund.kaesten || [])[0] ? bund.kaesten[0].key : null,
     sids: null,
-    zeitraum: bund.zeitraum
-      ? { von: bund.zeitraum.von.toISOString(), bis: bund.zeitraum.bis.toISOString() } : null,
+    // R35 : un Zeitraum CHOISI se range tel quel (ses deux jours) — il nomme la chaîne.
+    zeitraum: bund.zeitraumGewaehlt ? { ...bund.zeitraumGewaehlt, art: ZEITRAUM_GEWAEHLT }
+      : bund.zeitraum ? { von: bund.zeitraum.von.toISOString(), bis: bund.zeitraum.bis.toISOString() } : null,
     felder,
     tabellen: {
       a1: a.a1, a2: a.a2, a3: a.a3, a4: a.a4,
@@ -1276,40 +1300,104 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
 
 // ------------------------------------------------------------
 //  ⑧ LE RAPPROCHEMENT À CONFIRMER.
+//
+//  R35 · 27.10.2026 — INHABER-ENTSCHEID : « la checklist, c'est par
+//  Baustelle ». La Checkliste appartient à la BAUSTELLE (son Akte), JAMAIS à
+//  un projet. L'état « kein Projekt zu dieser Baustelle » a disparu : il
+//  s'affichait pour toute Baustelle de la production, où `state:projekte`
+//  n'existe pas, et demandait une confirmation que personne n'avait à donner.
+//  La Projekt-Nr vient de la Baustelle (l'Akte, puis le plan) ; un projet,
+//  s'il existe, AJOUTE une information (son titre, sa Projekt-Nr à lui) et
+//  passe devant à l'affichage. Il n'est jamais exigé.
 // ------------------------------------------------------------
 export const ABGLEICH = Object.freeze({
-  OK: "ok", OHNE_AKTE: "ohne_akte", MEHRDEUTIG: "mehrdeutig", OHNE_PROJEKT: "ohne_projekt",
+  OK: "ok", OHNE_AKTE: "ohne_akte", MEHRDEUTIG: "mehrdeutig",
 });
 
+/** Une Projekt-Nr comparable : casse, points et espaces ignorés (« 4711.02 » = « 4711 02 »). */
+export const pnrNorm = (v) => norm(v).replace(/[.\s]+/g, "");
+
 /**
- *  « Si le projet est absent ou l'identité ambiguë, le rapprochement à
- *  confirmer est affiché. » On ne tranche rien : on RAPPORTE.
+ *  « Si l'identité est ambiguë, le rapprochement à confirmer est affiché. »
+ *  On ne tranche rien : on RAPPORTE.
  *
- *  `projekte` est facultatif ; `null` (jamais consulté) et `[]` (consulté,
- *  vide) ne disent pas la même chose, et `projektBekannt` garde la différence.
+ *  Rend `{ stand, akte, nummern, schluessel, pnrs, projekt }` :
+ *    pnrs     les Projekt-Nr de la Baustelle — celles de l'Akte (ses clés
+ *             `p:`), puis celles du plan, sans doublon (comparées par `pnrNorm`) ;
+ *    projekt  le projet qui porte l'une d'elles (ou l'une des A-Nummern), ou
+ *             `null` — une information en plus, jamais une condition.
  */
 export function checklisteAbgleich(register, gruppe, projekte = null) {
   const schluessel = akteSchluessel(gruppe);
   const treffer = akteKandidaten(register, schluessel);
-  const pnrs = (gruppe && gruppe.pnrs) || [], anrs = (gruppe && gruppe.anrs) || [];
-  let projektBekannt = null;
+  const akte = treffer.length === 1 ? treffer[0] : null;
+  const pnrs = [];
+  const gesehen = new Set();
+  const nimm = (p) => { const k = pnrNorm(p); if (k && !gesehen.has(k)) { gesehen.add(k); pnrs.push(txt(p)); } };
+  for (const k of (akte && akte.schluessel) || []) if (String(k).startsWith("p:")) nimm(String(k).slice(2));
+  for (const p of (gruppe && gruppe.pnrs) || []) nimm(p);
+  const anrs = new Set(((gruppe && gruppe.anrs) || []).map(norm).filter(Boolean));
+  let projekt = null;
   if (Array.isArray(projekte)) {
-    const bekanntP = new Set(projekte.map((p) => norm(p && p.pnr)).filter(Boolean));
-    const bekanntA = new Set(projekte.flatMap((p) => (p && p.anrs) || []).map(norm).filter(Boolean));
-    projektBekannt = pnrs.some((p) => bekanntP.has(norm(p))) || anrs.some((a) => bekanntA.has(norm(a)));
+    projekt = projekte.find((p) => p && pnrNorm(p.pnr) && gesehen.has(pnrNorm(p.pnr)))
+      || projekte.find((p) => p && ((p.anrs || []).some((a) => anrs.has(norm(a)))))
+      || null;
   }
-  if (treffer.length > 1) {
-    return { stand: ABGLEICH.MEHRDEUTIG, akte: null, nummern: treffer.map((e) => e.nummer),
-      schluessel, projektBekannt };
+  const info = { schluessel, pnrs, projekt };
+  if (treffer.length > 1) return { stand: ABGLEICH.MEHRDEUTIG, akte: null, nummern: treffer.map((e) => e.nummer), ...info };
+  if (!akte) return { stand: ABGLEICH.OHNE_AKTE, akte: null, nummern: [], ...info };
+  return { stand: ABGLEICH.OK, akte, nummern: [akte.nummer], ...info };
+}
+
+/** Ce que l'écran montre comme Projekt-Nr : celle d'un vrai projet d'abord,
+ *  sinon celles de la Baustelle. `""` quand il n'y en a aucune. */
+export function abgleichProjektText(abgleich) {
+  if (!abgleich) return "";
+  const p = abgleich.projekt;
+  if (p && (txt(p.pnr) || txt(p.titel))) return [txt(p.pnr), txt(p.titel)].filter(Boolean).join(" · ");
+  return (abgleich.pnrs || []).join(", ");
+}
+
+// ------------------------------------------------------------
+//  R35 · 27.10.2026 — PLUSIEURS CHECKLISTEN PAR BAUSTELLE, UNE PAR ZEITRAUM.
+//  « on doit pouvoir mettre le temps, le Zeitraum de cette checklist-là. »
+//  Une chaîne = l'Akte (ou un Kasten de la grappe) + l'A-Nummer + le
+//  Zeitraum (dokument/zeitraumKette.js). Les anciennes Checklisten, sans
+//  Zeitraum choisi, sont la chaîne standard : les jours travaillés.
+// ------------------------------------------------------------
+/** Les chaînes de Checkliste d'une Baustelle et d'une A-Nummer, la plus
+ *  ancienne d'abord : `[{ kennung, tage: {von,bis}|null, gewaehlt, dokumente[] }]`. */
+export function checklistenZeitraeume(dokumente, { nummer = "", kaesten = [], anr = "" } = {}) {
+  const k = new Set((kaesten || []).filter(Boolean));
+  const nr = norm(anr);
+  const ketten = new Map();
+  for (const d of Array.isArray(dokumente) ? dokumente : []) {
+    if (!d || d.vorlage !== CHECKLISTE_VORLAGE) continue;
+    if (!((nummer && d.akte === nummer) || k.has(d.baustelle))) continue;
+    if (norm(d.anr) !== nr) continue;
+    const kennung = zeitraumKennung(d.zeitraum);
+    if (!ketten.has(kennung)) ketten.set(kennung, []);
+    ketten.get(kennung).push(d);
   }
-  if (!treffer.length) {
-    return { stand: ABGLEICH.OHNE_AKTE, akte: null, nummern: [], schluessel, projektBekannt };
-  }
-  if (projektBekannt === false) {
-    return { stand: ABGLEICH.OHNE_PROJEKT, akte: treffer[0], nummern: [treffer[0].nummer],
-      schluessel, projektBekannt };
-  }
-  return { stand: ABGLEICH.OK, akte: treffer[0], nummern: [treffer[0].nummer], schluessel, projektBekannt };
+  return [...ketten.entries()].map(([kennung, liste]) => {
+    const sortiert = liste.sort((a, b) => (a.version || 1) - (b.version || 1));
+    const letzte = sortiert[sortiert.length - 1];
+    return { kennung, gewaehlt: kennung !== "", tage: zeitraumTage(letzte.zeitraum), dokumente: sortiert };
+  }).sort((a, b) => String((a.tage && a.tage.von) || "").localeCompare(String((b.tage && b.tage.von) || "")) || a.kennung.localeCompare(b.kennung));
+}
+
+/** Les AUTRES chaînes dont le Zeitraum recouvre `tage` — un avertissement, jamais un refus. */
+export function zeitraumUeberlappungen(ketten, zeitraum, tage) {
+  const eigen = zeitraumKennung(zeitraum);
+  return (ketten || []).filter((x) => x.kennung !== eigen && zeitraeumeUeberlappen(x.tage, tage));
+}
+
+/** La clé d'A-Nummer sous laquelle les coches d'UNE Checkliste se rangent :
+ *  l'A-Nummer seule pour la chaîne standard (les coches d'avant restent les
+ *  siennes), « A-Nummer@von|bis » pour un Zeitraum choisi. */
+export function pruefAnr(anr, zeitraum) {
+  const k = zeitraumKennung(zeitraum);
+  return k && txt(anr) ? `${txt(anr)}@${k}` : anr;
 }
 
 /** Les grappes du registre, à plat — ce que l'écran liste. */
@@ -1407,3 +1495,115 @@ export function checklisteGabarit(jahr = null) {
 }
 
 export const CHECKLISTE_GABARIT = checklisteGabarit();
+
+// ------------------------------------------------------------
+//  27.10.2026 · CHECKLISTEN-PRÜFUNG — UNE COCHE APPARTIENT À SA CHECKLISTE.
+//
+//  Les contrôles (`pruefungen`, A14) vivent sur l'entrée de l'AKTE. Or une
+//  AKTE couvre UNE grappe, et une grappe peut porter PLUSIEURS A-Nummern —
+//  une Checkliste chacune (clause 246). Rangés sous la seule clé de ligne
+//  (« A.1.1 », « n:fa … »), les points abgezeichnet sur la Checkliste de
+//  l'A-Nummer X apparaissaient cochés, avec le nom et l'heure du contrôleur,
+//  sur celle de l'A-Nummer Y : une attestation sur un chantier que personne
+//  n'a contrôlé. La clé porte donc l'A-Nummer devant la clé de ligne.
+//  Une coche ancienne, sans A-Nummer, ne vaut que pour une grappe qui n'en a
+//  qu'une — c'est la seule où elle n'est pas ambiguë.
+// ------------------------------------------------------------
+const PRUEF_TRENNER = "::";
+
+/** La clé sous laquelle la porte range le contrôle d'une ligne. */
+export function pruefSchluessel(anr, schluessel) {
+  const a = norm(anr), s = txt(schluessel);
+  return a && s ? `${a}${PRUEF_TRENNER}${s}` : s;
+}
+
+/** Les contrôles d'UNE Checkliste (son A-Nummer), sous la clé de ligne que
+ *  l'écran lit. `einzigeAnr` : la grappe ne porte que cette A-Nummer, les
+ *  coches anciennes sans A-Nummer valent alors pour elle. */
+export function pruefungenDerAnr(pruefungen, anr, { einzigeAnr = false } = {}) {
+  if (!pruefungen || typeof pruefungen !== "object") return null;
+  const a = norm(anr);
+  const vorne = a ? a + PRUEF_TRENNER : null;
+  const alt = {}, neu = {};
+  for (const [k, v] of Object.entries(pruefungen)) {
+    if (vorne && k.startsWith(vorne)) neu[k.slice(vorne.length)] = v;
+    else if (!k.includes(PRUEF_TRENNER) && (einzigeAnr || !a)) alt[k] = v;
+  }
+  return { ...alt, ...neu };
+}
+
+// ============================================================
+//  R34 · 27.10.2026 — L'IST DE LA CHECKLISTE, LU DU VERBRAUCH CONFIRMÉ.
+//
+//  `checklisteEntwurf(bund, { verbrauchIndex })` savait porter le fait
+//  confirmé dans la colonne IST, mais aucun écran ne lui donnait l'index :
+//  la colonne restait vide sur l'écran ET sur le PDF, même quand le
+//  Verbrauch était confirmé au module Material. Ce helper bâtit l'index
+//  avec les fonctions du module (planBedarf → schichtBilanz → istJeArtikel),
+//  sans rien recalculer à côté.
+//
+//  UNE GRAPPE, PLUSIEURS SCHICHTEN. Un Verbrauch est rangé sous SA Schicht
+//  (`sid`, ou Baustelle + jour, `gehoertZu`). La grappe d'une Checkliste
+//  couvre plusieurs jours, parfois plusieurs titres de Kasten : on garde les
+//  mouvements qui appartiennent à l'UNE de ses Schichten, puis on les range
+//  sous une Schicht commune de la grappe, et `schichtBilanz` additionne —
+//  une seule somme, la sienne.
+// ============================================================
+const GRAPPE_ORT = "checkliste-grappe";
+
+/** `weeks` : les semaines du plan ; `material` : `{ bewegungen, verbrauch,
+ *  inventar }` tels que `useMaterial()` les rend. `null` sans plan de matériel. */
+export function verbrauchIndexFuer(bund, weeks, { bewegungen = [], verbrauch = [], inventar = [] } = {}) {
+  const plan = geplantesMaterial(bund);
+  if (!plan.length) return null;
+  const wochen = new Map((Array.isArray(weeks) ? weeks : []).filter(Boolean).map((w) => [w.tag, w]));
+  const schichten = [], tage = new Set();
+  for (const m of plan) {
+    const w = wochen.get(m.weekTag);
+    const b = w && w.blocks && w.blocks[m.bi];
+    const dd = w ? dayDate(w.monday, m.d) : null;
+    if (!b || !dd || isNaN(dd)) continue;
+    const titel = txt((b.titles && (b.titles[m.d] || b.titles.find(Boolean))) || "");
+    const tag = `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, "0")}-${String(dd.getDate()).padStart(2, "0")}`;
+    const sid = txt(b.days && b.days[m.d] && b.days[m.d].sid) || null;
+    schichten.push({ sid, baustelle: titel, tag });
+    tage.add(tag);
+  }
+  if (!schichten.length) return null;
+  const roh = [...(Array.isArray(bewegungen) ? bewegungen : []),
+    ...(Array.isArray(verbrauch) ? verbrauch : []).map((v) => ({ ...v, typ: "verbrauch" }))];
+  const eigene = [];
+  for (const v of roh) {
+    const s = v && schichten.find((x) => gehoertZu(v, x));
+    if (!s) continue;
+    const tag = txt(v.schicht && v.schicht.tag).slice(0, 10) || s.tag;
+    eigene.push({ ...v, schicht: { baustelle: GRAPPE_ORT, tag } });
+  }
+  const bilanz = schichtBilanz({ bedarf: planBedarf(plan), bewegungen: bewegungenLesen(eigene).bewegungen,
+    schicht: { baustelle: GRAPPE_ORT, tag: [...tage].sort()[0], tage: [...tage] }, inventar });
+  return istJeArtikel(bilanz);
+}
+
+
+/** R34 — la source de l'IST, ou `null` tant que le magasin n'est pas LU
+ *  (chargement, échec de lecture : `nichtErhalten` reste `null`). Une
+ *  Checkliste recalculée sans le Verbrauch perdrait son IST, et le suivi en
+ *  temps réel relierait une version sans IST puis une avec : une version de
+ *  plus à chaque ouverture. On attend la lecture. */
+export function istQuelle(mat) {
+  if (!mat || mat.laedt || mat.nichtErhalten === null || !Array.isArray(mat.verbrauch)) return null;
+  return { bewegungen: mat.bewegungen || [], verbrauch: mat.verbrauch, inventar: mat.inventar || [] };
+}
+
+/** R35 · 27.10.2026 — LE SUIVI EN TEMPS REEL N'ECRIT QUE SUR DES LECTURES FAITES.
+ *  Mesure en production (« Lohr Am Main ») : quatre versions le meme jour,
+ *  alternant « zu ergänzen » et « Entwurf ». Le premier rendu calcule le
+ *  brouillon avec `aktenRegister === null` (lecture pas encore faite) : sans
+ *  numero d'Akte, la liste est « zu ergänzen » et differe de la derniere
+ *  version, d'ou une version ; le registre arrive, l'Akte revient, d'ou une
+ *  autre. Deux versions par ouverture. Comme pour le Verbrauch (R34,
+ *  `istQuelle`), on attend : le registre des Akten (`null` = pas lu) et le
+ *  Verbrauch doivent etre lus avant tout suivi. */
+export function checklisteNachfuehrBereit({ darf = false, live = null, kette = null, matQuelle = null, aktenRegister = null } = {}) {
+  return !!(darf && live && Array.isArray(kette) && kette.length && matQuelle && aktenRegister !== null && aktenRegister !== undefined);
+}

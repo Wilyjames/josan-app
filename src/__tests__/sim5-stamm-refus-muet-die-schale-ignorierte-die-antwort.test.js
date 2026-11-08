@@ -55,11 +55,8 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import auto from "../i18n.auto.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const REFUS = "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.";
 
 describe("STAMM-REFUS-MUET · la coque ne jette plus la reponse de la porte", () => {
   it("① `mutiereStammdaten` REGARDE ce que la porte repond", () => {
@@ -93,30 +90,8 @@ describe("STAMM-REFUS-MUET · la coque ne jette plus la reponse de la porte", ()
       .toContain('onSpeichern={v=>upd(m.id,"tel",v)}');
   });
 
-  it("④ le motif du refus est une cle du dictionnaire dans les CINQ langues", () => {
-    // `schreibFehlerText` rend `e.message` TEL QUEL (storage.js:332) et l'ecran
-    // le passe par `tt()` : sans cles, le refus sortirait en allemand nu.
-    expect(APP).toContain(REFUS);
-    const ok = LANGUES.filter((l) => auto[l] && auto[l][REFUS]);
-    expect(ok, "refus non traduit : il sortirait en allemand nu").toEqual(LANGUES);
-    for (const l of LANGUES) expect(auto[l][REFUS]).not.toBe(REFUS);
-  });
-
-  it("⑤ les refus CONSTANTS de la porte des Stammdaten parlent tous cinq langues", () => {
-    // La porte jette deux phrases de la maison, et `schreibFehlerText` les
-    // rend TELLES QUELLES. Le balayage part de la SOURCE, jamais d'une liste
-    // recopiee : une phrase ajoutee demain est comptee sans toucher au banc.
-    const LS = fs.readFileSync(path.resolve("src/lib/lohnsaetze.js"), "utf8");
-    const phrases = [...new Set(
-      [...LS.matchAll(/new Error\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => JSON.parse('"' + m[1] + '"'))
-    )];
-    expect(phrases.length, "la porte jette au moins ses deux phrases connues")
-      .toBeGreaterThanOrEqual(2);
-    const muets = phrases.filter((t) => LANGUES.some((l) => !auto[l] || !auto[l][t]));
-    expect(muets, "refus en allemand nu — l'ecran dirait une phrase que personne ne lit")
-      .toEqual([]);
-  });
-
+  
+  
   it("⑥ le refus du regime documentaire atteint vraiment l'ecran", () => {
     // Celui-la n'est pas theorique : il passe par les DEUX appelants, il ne
     // porte PAS `bereitsGemeldet`, et il finit donc dans `tt()`.

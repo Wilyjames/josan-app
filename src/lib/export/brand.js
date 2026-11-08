@@ -13,7 +13,7 @@
 import { LOGO, LOGO_GOLD } from "../logo.js";
 
 import { activeLocale } from "../../i18n.js";
-import { heuteIso } from "../dates.js";
+import { heuteIso } from "../dates.js"; import { dateiSicher } from "../format.js";
 export { LOGO, LOGO_GOLD };
 
 // ---------- Farbpalette (Hex, ohne #) — gespiegelt aus styles.js C.* ----------
@@ -93,7 +93,7 @@ export function exJetzt() {
 /** Standard-Dateiname: Josan_<Bereich>_<ISO-Datum>.<ext>. */
 export function dateiName(bereich, ext, suffix) {
   const iso = heuteIso();
-  const teil = [bereich, suffix].filter(Boolean).join("_").replace(/[^\w.-]+/g, "-");
+  const teil = dateiSicher([bereich, suffix].filter(Boolean).join("_"));   // AUD-D18-001 : ä/ö/ü/ß translittérés
   return `Josan_${teil}_${iso}.${ext}`;
 }
 
@@ -138,15 +138,15 @@ export function dateiName(bereich, ext, suffix) {
  *                et DATÉ (le jour où il a été tiré) : deux tirages du même
  *                mois ne s'écrasent pas, et celui qui l'ouvre sait de quand
  *                date la case qui libère le salaire. */
-export const LOHN_PORTEN = ["monat", "grundlage", "buero", "gesamt"];
+export const LOHN_PORTEN = ["monat", "grundlage", "buero", "gesamt"]; export const csvMitBom = (name, text) => (/DATEV/i.test(String(name || "")) ? String(text) : "\uFEFF" + String(text)); // R34 (Koordinator 27.10) : Excel lit l'UTF-8 seulement avec BOM — jamais pour un fichier DATEV ; seul le TÉLÉCHARGEMENT le porte, la pièce archivée et son empreinte restent le texte
 
 /** Nom de fichier d'un export de paie. `porte` est obligatoire : c'est elle
  *  qui empêche deux écrans d'écrire le même fichier pour le même mois.
  *  `erstellt` (« YYYY-MM-DD ») est OBLIGATOIRE pour la porte `gesamt` — un
  *  fichier qui se dit daté sans date serait le nom du n°241 rejoué. */
 export function lohnDateiname(art, porte, monat, erstellt = null) {
-  const m = String(monat || "").replace(/[^\w.-]+/g, "-");
-  const a = String(art || "").replace(/[^\w.-]+/g, "-");
+  const m = dateiSicher(monat || "");
+  const a = dateiSicher(art || "");   // AUD-D18-001 : « Hans-Mueller », jamais « Hans-M-ller »
   switch (porte) {
     case "monat":     return `Josan_${a}_${m}.csv`;
     case "grundlage": return `Josan_${a}-Grundlage_${m}.csv`;
@@ -161,4 +161,38 @@ export function lohnDateiname(art, porte, monat, erstellt = null) {
     default:
       throw new Error(`lohnDateiname: unbekannte Export-Porte "${porte}"`);
   }
+}
+
+// ============================================================
+//  28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid) — DEZIMALKOMMA UND CRLF
+//  IN DEN LOHN-, BÜRO- UND DATEV-DATEIEN.
+//
+//  Mesuré sur VT2609 : les fichiers de paie écrivaient « 2732.56 » et des fins
+//  de ligne LF. Un Excel allemand lit « 2732.56 » comme du TEXTE (la colonne
+//  ne s'additionne plus) et « 1.50 » comme une DATE ; DATEV attend la virgule.
+//  Une seule règle pour tous les fichiers de paie, appliquée à leur sortie :
+//  un champ NON entre guillemets qui est un nombre décimal (« -12.50 »,
+//  « +3.00 ») prend la virgule ; les textes entre guillemets ne bougent pas ;
+//  chaque ligne finit par CRLF. Les colonnes, leur ordre et les montants ne
+//  changent pas — seule l'écriture du séparateur décimal change.
+// ============================================================
+const DEZIMAL = /^[+-]?\d+\.\d+$/;
+function felderMitQuote(zeile) {
+  const out = []; let cur = ""; let q = false;
+  for (let i = 0; i < zeile.length; i++) {
+    const c = zeile[i];
+    if (c === '"') { if (q && zeile[i + 1] === '"') { cur += '""'; i++; continue; } q = !q; cur += c; continue; }
+    if (c === ";" && !q) { out.push(cur); cur = ""; continue; }
+    cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+/** Le texte d'un CSV de paie (« ; », LF ou CRLF) → décimales à virgule, fins de ligne CRLF. */
+export function csvDeutsch(text) {
+  const s = String(text == null ? "" : text).replace(/\r\n/g, "\n");
+  const ende = s.endsWith("\n");
+  const zeilen = (ende ? s.slice(0, -1) : s).split("\n")
+    .map((z) => felderMitQuote(z).map((f) => (DEZIMAL.test(f) ? f.replace(".", ",") : f)).join(";"));
+  return zeilen.join("\r\n") + (ende ? "\r\n" : "");
 }

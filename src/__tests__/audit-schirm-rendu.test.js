@@ -280,7 +280,21 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang"]);
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage", "material/MaterialQrCodes"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
+//  Fall B ter (31.10.2026, K1-BAU-BANK6, r363.6, Zugkopf 48cba8f30) : `material/MaterialQrCodes`
+//  (34af460b2, QR je Material) porte TROIS composants nommés (QrDoppelte l.25,
+//  QrCodeAendern l.54, QrVerlauf l.89) et aucun défaut, rendus par MaterialBereich.
+//  Même mécanisme que FEHLER 83 : la tolérance ne porte que sur l'absence de
+//  défaut ; les trois sont PEINTS et mesurés dans la clause (art « ohne-default »),
+//  et le ⑧ rougit le jour où le fichier exporte un défaut.
+//  Fall B bis (31.10.2026, FEHLER 83) : un export NOMMÉ qui tombe faute d'une
+//  prop que le sac ne porte pas. C'est la même classe que `SANS_PROP` — le
+//  composant n'a pas de défaut sur cette prop — mais la clef est le COMPOSANT,
+//  pas le fichier, et `SANS_PROP` ne peut pas la porter (l'art du fichier est
+//  « ohne-default », pas « absturz », et le ⑧ la déclarerait périmée).
+//  Mesuré : BerichtFilterLeiste lit `f.status` sans défaut sur `f`.
+//  Rien n'est assoupli : le ⑧ rougit le jour où ce composant ne tombe plus.
+const SANS_PROP_NOMME = new Set(["koordination/BerichtEingang/BerichtFilterLeiste"]);
 
 const POISONS = ["undefined", "[object Object]", "NaN", "Invalid Date"];
 
@@ -315,7 +329,39 @@ async function _rendre(pfad, sac) {
   try { mod = await MODULES[pfad](); }
   catch (e) { return { nom, art: "import", detail: String((e && e.message) || e) }; }
   const C = mod.default;
-  if (typeof C !== "function") return { nom, art: "ohne-default" };
+  if (typeof C !== "function") {
+    //  31.10.2026 · FEHLER 83 — UN FICHIER SANS DEFAUT N'EST PAS UN FICHIER
+    //  SANS ECRAN. `lohn/ZuschlagRegelZusatz` et `koordination/BerichtEingang`
+    //  portent trois et quatre composants React NOMMES et aucun defaut : le
+    //  glob les voyait, le rendu les laissait tomber, et leur nom dans
+    //  `SANS_DEFAUT` les aurait excuses EN SILENCE. On peint donc chaque
+    //  export nomme qui est un composant (convention React : majuscule) ;
+    //  `art` reste « ohne-default », car c'est le FAIT du fichier et le ⑧
+    //  s'appuie dessus.
+    const props0 = {};
+    for (const n of noms) if (n in sac) props0[n] = sac[n];
+    const benannt = Object.keys(mod)
+      .filter((k) => typeof mod[k] === "function" && /^[A-Z]/.test(k)).sort();
+    const gift = [], cris = [], doublons = [], chutes = [], chutesToutes = [], peints = [];
+    let extrait = "";
+    for (const k of benannt) {
+      const b = await peindre(mod[k], props0);
+      if (b.err) {
+        chutesToutes.push(nom + "/" + k);
+        if (!SANS_PROP_NOMME.has(nom + "/" + k))
+          chutes.push(k + " : " + String((b.err && b.err.message) || b.err)
+            + " (props absentes : " + noms.filter((n) => !(n in sac)).join(", ") + ")");
+        continue;
+      }
+      peints.push(k);
+      for (const g of b.gift) gift.push(k + " → " + g);
+      for (const c of b.cris) cris.push(k + " → " + c);
+      for (const d of b.doublons) doublons.push(k + " → " + d);
+      if (!extrait && b.extrait) extrait = b.extrait;
+    }
+    return { nom, art: "ohne-default", benannt, peints, gift, cris, doublons,
+      chutes, chutesToutes, extrait };
+  }
 
   const props = {};
   for (const n of noms) if (n in sac) props[n] = sac[n];
@@ -325,7 +371,19 @@ async function _rendre(pfad, sac) {
   //  refabriqué à chaque passe serait un composant neuf à chaque fois.
   const h = HOTES[nom];
   const Racine = h ? function Hote(p) { return createElement(C, { ...p, [h[0]]: h[1]() }); } : C;
+  const b = await peindre(Racine, props);
+  if (b.err) return { nom, art: "absturz", detail: String((b.err && b.err.message) || b.err),
+    fehlt: noms.filter((n) => !(n in sac)) };
+  return { nom, art: "ok", laenge: b.html.length, gift: b.gift, extrait: b.extrait,
+    cris: b.cris, doublons: b.doublons };
+}
 
+/**
+ * Peint UN composant et rapporte ce qu'il a montré : poisons, cris de React,
+ * clefs en double. Sorti de `_rendre` le 31.10.2026 (FEHLER 83) pour servir
+ * AUSSI aux exports NOMMÉS d'un fichier sans composant par défaut.
+ */
+async function peindre(Racine, props) {
   const cris = [];
   const vraiErr = console.error, vraiWarn = console.warn;
   DOUBLONS = [];
@@ -346,17 +404,14 @@ async function _rendre(pfad, sac) {
     }
     if (!neuf) break;
   }
-  if (err) return { nom, art: "absturz", detail: String((err && err.message) || err),
-    fehlt: noms.filter((n) => !(n in sac)) };
-
+  if (err) return { err };
   const gift = POISONS.filter((p) => html.includes(p))
     .map((p) => p + " ×" + (html.split(p).length - 1));
   const extrait = gift.length
     ? html.slice(Math.max(0, html.indexOf(gift[0].split(" ×")[0]) - 120),
       html.indexOf(gift[0].split(" ×")[0]) + 60).replace(/\s+/g, " ")
     : "";
-  return { nom, art: "ok", laenge: html.length, gift, extrait,
-    cris: [...new Set(cris)], doublons: [...new Set(DOUBLONS)] };
+  return { html, gift, extrait, cris: [...new Set(cris)], doublons: [...new Set(DOUBLONS)] };
 }
 
 describe("AUDIT · le monde VT2609 est bien en mémoire", () => {
@@ -385,6 +440,23 @@ for (const [modul, pfade] of Object.entries(PAR_MODUL)) {
         }
         if (r.art === "ohne-default") {
           expect(SANS_DEFAUT.has(nom), nom + " : aucun composant par défaut").toBe(true);
+          //  31.10.2026 · FEHLER 83 — la tolérance ne dispense pas du rendu :
+          //  les exports NOMMÉS qui sont des composants sont peints, et ce
+          //  qu'ils montrent est mesuré comme pour n'importe quel écran. Sans
+          //  cela, un nom dans `SANS_DEFAUT` serait un blanc-seing muet.
+          expect(r.chutes, nom + " : export(s) nommé(s) qui tombent au rendu — "
+            + r.chutes.join(" | ")).toEqual([]);
+          expect(r.gift, nom + " montre un poison : " + r.gift.join(", ")
+            + " — « " + r.extrait + " »").toEqual([]);
+          expect(r.cris, nom + " fait crier React : " + r.cris.join(" | ")).toEqual([]);
+          expect(r.doublons, nom + " rend deux enfants sous la même clef : "
+            + r.doublons.join(", ")).toEqual([]);
+          //  Et la tolérance ne peut pas devenir un vide : un fichier excusé
+          //  qui porte des composants nommés doit en avoir peint au moins un.
+          if (r.benannt.length)
+            expect(r.peints.length, nom + " : aucun des " + r.benannt.length
+              + " export(s) nommé(s) n'a été peint — la tolérance ne mesure plus rien")
+              .toBeGreaterThan(0);
           return;
         }
         if (r.art === "absturz") {
@@ -427,6 +499,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
         && !RAPPORT.some((r) => r.nom === n && r.art === "import")).map((n) => "SANS_IMPORT: " + n),
       ...[...SANS_DEFAUT].filter((n) => noms.has(n)
         && !RAPPORT.some((r) => r.nom === n && r.art === "ohne-default")).map((n) => "SANS_DEFAUT: " + n),
+      //  31.10.2026 · FEHLER 83 — la tolérance par COMPOSANT nommé vieillit
+      //  comme les autres : le jour où il ne tombe plus, elle doit partir.
+      ...[...SANS_PROP_NOMME].filter((n) => noms.has(n.slice(0, n.lastIndexOf("/")))
+        && !RAPPORT.some((r) => (r.chutesToutes || []).includes(n)))
+        .map((n) => "SANS_PROP_NOMME: " + n),
     ];
     expect(perimees,
       "tolérance(s) qui n'excusent plus rien, à retirer : " + perimees.join(" | ")).toEqual([]);
@@ -441,6 +518,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
       "abwesenheit/AbwesenheitWaechter",   // rien à signaler → pas de bandeau
+      "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
       "anschlaege/AushangWarnung",         // `if (!offen.length) return null`
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
       // 07.10.2026 — le bloc de la Mappe « Aushänge zu bestätigen » se tait
@@ -455,6 +533,12 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // (lib/audit/__tests__/nk-erklaerung-des-mitarbeiters).
       "audit/MaNkErklaerungen",
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
+      // 24.10.2026 · TRAIN 9 rueckzug-sagt-sich-dem-ma — le bandeau « Deine
+      // Bestätigung wurde zurückgestellt » : sans statut pendeln motivé
+      // (`rueckzugGrund` rend null), rien à dire. Il PEINT dès que la
+      // ré-conciliation d'absence a défait la confirmation ; son banc le mesure
+      // (modules/bestaetigung/__tests__/t9-rueckzug-sagt-sich-dem-ma).
+      "bestaetigung/RueckzugHinweis",
       "bestaetigung/SchichtBestaetigung",  // une Schicht qui ne compte pas
       // 29.09.2026 · F4 — `if (!dokument || !G) return null` : sans document
       // NI gabarit, l'aperçu n'a rien à montrer, et une feuille vide avec un
@@ -482,7 +566,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "fuhrpark/FuhrparkWaechter",        // les Wächter ne peignent que l'alerte
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
-      "kraftstoff/KraftstoffWaechter",
+      "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre)
       "ln/LnPruefPanel",                   // liste vide
       // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
       // L'écran de correction du Leistungsnachweis-Manager se monte DANS
@@ -494,7 +578,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // (lib/__tests__/wortlaut-263-der-ln-wird-digital, bloc « l'écran rendu
       // offre la correction »).
       "ln/LnwBearbeiten",
-      "material/MaterialWaechter",
+      "material/MaterialWaechter", "lohn/AbwesenheitHinweise", "lohn/AzkMonatsentscheid", /* 05.11.2026 · AZK-Monatsentscheid : `if (!zeilen.length) return null` (modules/lohn/components/AzkMonatsentscheid.jsx) — ohne Mitarbeiter mit AZK-Bewegung im Monat gibt es nichts zu entscheiden ; genährt MALT er (modules/lohn/__tests__/azk-monatsentscheid.test.js, Übersicht). Auf der Zeile seiner Nachbarin : keine zitierte Zeile bewegt sich. */ /* 30.10.2026 · LOS-B1 B5 (Nachtrag K3-B6) : `if (!krank.length && !kuerzung.length) return null` (modules/lohn/components/AbwesenheitHinweise.jsx l.36). Der Sack dieses Banks trägt weder `antraege` noch `sd`, also bleiben beide Fakten leer — ohne Krankheitswochen und ohne Kürzung hat der Hinweiskasten nichts zu sagen. Ein gemalter leerer Kasten hieße « keine 7. Krankheitswoche, keine gekürzten Tage » : eine Aussage, die dieser Schirm aus leeren Props nicht treffen kann. Er MALT genährt, GEMESSEN und nicht vermutet — modules/lohn/__tests__/k3-b6-nachtrag-abwesenheit-hinweise-genaehrt : ② füttert die echten Regeln und erwartet `data-anker="lohn-krank-7-woche"` UND `data-anker="lohn-urlaub-kuerzung-unbezahlt"` im HTML (samt der vier Gifte dieses Banks, keines davon drin), ③ jede Hälfte für sich, ④ hält das Schweigen ohne Props fest. Auf der Zeile seiner Nachbarin gesetzt: keine zitierte Zeile bewegt sich. */
       "notation/MaStellungnahme",          // `if (st.laedt || !st.liste.length) return null`
       "notation/StellungnahmeBanner",      // aucun avis ouvert sur la Baustelle
       // 30.09.2026 · P5 — `if (!bar.eintraege.length) return null`. La barre
@@ -528,7 +612,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "smart/Herkunft",
       "smart/JosanBand",
       "smart/JosanKnopf",
-      "smart/Lage",
+      "smart/Lage", "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */ "notifications/PushEinladung", /* 03.11.2026 (design/lage-real, nachgetragen) : die Einladung zu den Benachrichtigungen schweigt ohne bereites Gerät (kein Push-Support, schon abonniert oder « Später ») ; gemalt in src/__tests__/hotfix-0311/push-einladung. Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
@@ -558,6 +642,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // muette ne se confond pas avec une dimension à zéro, et qu aucune
       // phrase ne porte de chiffre.
       "ketten/AufgabenKetteBlock",
+      "ketten/KetteSteuerung", // K3/fn-kette : « Kette abbrechen » sans chaîne en cours, sans onAbbrechen ou sans rôle Disposition ne peint rien (par dessein) ; NOURRI : modules/ketten/__tests__/fn-kette-abbrechen-wiederholen.test.js
       "smart/Herkunft",
       "smart/JosanBand",
       "smart/JosanKnopf",
@@ -571,13 +656,13 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 08.10.2026 · lot G (FG §20) — l'indicateur d'une Schicht sans plan de
       // covoiturage se tait (`KEIN_PLAN`) : un « 0 voiture » affirmerait un
       // plan qui n'existe pas. Il peint dès qu'une Schicht a son plan.
-      "fahrgemeinschaft/FgSchichtIndikator",
+      "fahrgemeinschaft/FgSchichtIndikator", "dispoteam/DispoTeamKopf", "dispoteam/DispoTeamLeiste", // Dispo-Team (03.11.2026) : `if (!email) return null` (DispoTeamKopf.jsx l.37, DispoTeamLeiste.jsx l.23) — ohne angemeldete Dispo-Person kein Team, und die Leiste nur auf einem Schirm der Kommunikation-Zentrale ; ein leerer Stapel hiesse « niemand da ». Beide MALEN genährt (modules/dispoteam/__tests__/dispoteam-schirme-gerendert). Auf die Zeile einer Nachbarin gesetzt : keine zitierte Zeile rückt.
       // 08.10.2026 · lot 522 : la sentinelle du refus de `notify` rend null
       // par dessein ; sa voix est un toast, posé quand `notifyForm.js` émet le
       // refus. Sa contrepartie la monte et mesure le toast (phrase, motif,
       // statut, silence après démontage) :
       // modules/notifications/__tests__/lot522-notify-abweisung-gerendert.
-      "notifications/NotifyAbweisung",
+      "notifications/NotifyAbweisung", "notifications/PushErreichbarkeit", /* train 25 · 07.11.2026 (A.t24, m1 de C.rel-t25) : notif-bout-en-bout D1 — sans chiffres (démo, fonction non posée, pas de droit) la ligne « 📵 N Mitarbeiter ohne verbundenes Handy » ne peint rien et la cloche reste telle quelle (PushErreichbarkeit.jsx:15-17) ; peinte nourrie dans src/__tests__/notif-bout-en-bout/d1-telefon-nicht-verbunden.test.jsx */ "notifications/PushAufsHandy", // rappels-push P3 (06.11.2026) : `null` sans réponse du serveur (push_abdeckung) ou sur un téléphone — jamais sur un doute ; il PEINT nourri (src/__tests__/rappels-push/push-aufs-handy.test.jsx ④)
       // 22.10.2026 · X18 (ABW-X18-DST-01), arrivé par la fusion d'intégration
       // de la ligne Istzeiten — `if (!umstellungsNacht(montag)) return null` :
       // la règle du changement d'heure ne parle que la semaine qui porte la
@@ -605,9 +690,22 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // et son propre banc le mesure ainsi (le ⑭ de
       // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
       // troisieme).
-      "lohn/IstzeitFehltHinweis",
-      "ln/IstNachAblageHinweis",
+      "lohn/IstzeitFehltHinweis", "lohn/SammelRuecknahmeKnopf", "abwesenheit/MaAntragZurueckziehen", "statistik/KundenAuswertung", // K3/fn-retours : `if (!an || !darf || monatZu) return null` + sans Freigabe rien à zurücknehmen — interrupteur `lohn:sammelruecknahme` éteint par défaut ; il PEINT allumé avec des Freigaben (lohn/__tests__/k3-fn-retours-sammel-ruecknahme-knopf, ②). // MaAntragZurueckziehen : même règle (`!an || nurLesen || demande tranchée`), interrupteur `abwesenheit:selbstrueckzug` ; PEINT allumé (abwesenheit/__tests__/k3-fn-retours-selbstrueckzug-knopf, ②). // K20.7 (30.10.2026) : `if (!zeilen.length) return null` (KundenAuswertung.jsx l.26) — sans lignes client, l'évaluation n'a pas d'objet ; elle PEINT nourrie (__tests__/cockpit/k4-k20-7-je-kunde). Posée sur la ligne d'une voisine : aucune ligne citée ne bouge.
+      "todo/ErinnerungenSenden", /* fn-rappels : `if (!anzahl && phase !== "fertig") return null` — ohne fällige Aufgabe (und ohne Schreibrecht) kein Knopf ; er MALT sobald eine Aufgabe fällig ist : modules/todo/__tests__/fn-rappels-erinnerungen-knopf. */ "ln/IstNachAblageHinweis", "material/LagerWarnung", "material/MatCodeWarnung", // EXT-02b M1 (28.10) : `if (!doppelt.length) return null` — sans code double, rien à dire ; NOURRIE : modules/material/__tests__/ext02b-m1-doppelte-codes-werden-genannt. // r35 M2 (27.10) : `if (!h) return null` — Bestand reicht (oder keine Menge), nichts zu warnen ; ein leerer Chip hiesse « Engpass ». NOURRI : modules/material/__tests__/r35-m2-lager-im-plan
+      // W2 · 26.10.2026 — la liste des Pflichtangaben d'une période et leur
+      // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
+      // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
+      "ln/PflichtOffen", "ln/LnEinreichungen", "ln/LnPruefDialog", "ln/LnPlanLuecken", /* K3-LN-MITTEL (Audit 13-M1/M2, 12-4/7) : `if (!wert) return null` — le dialogue n'existe qu'après le geste ; `if (!liste.length) return null` — sans Baustelle sautée, rien à dire. NOURRIS : modules/ln/__tests__/k3-ln-mittel-postfach-pruefen, lib/__tests__/k3-ln-mittel-plan-luecken. */ // R35 N1 (28.10.2026) : `if (!liste.length) return null` — sans remise, la box n'a rien à lister ; elle PEINT nourrie (modules/ln/__tests__/r35-n1-pf1-ein-ln-eine-lesung, N1 ③). Posée sur la ligne de sa voisine : aucune ligne citée ne bouge.
       "verwaltung/SchulungOrtFeld",
+      // K3/fn-datencenter : `statistik/BefundRueckwege` rend `null` sans droit « kosten » ou sans geste
+      // possible pour l'état du Befund ; `datencenter/DatencenterPlan` rend `null` sans plan ouvert.
+      // Les deux PEIGNENT nourris : modules/statistik/__tests__/fn-befund-rueckwege-am-schirm (droits)
+      // et modules/datencenter/__tests__/fn-aktionsplan-am-schirm (panneau, étapes).
+      "statistik/BefundRueckwege", "datencenter/DatencenterPlan",
+      // K3/fn-datencenter (« Ziel zuordnen ») : `datencenter/ZielWahl` et `datencenter/DatencenterZuordnen` rendent
+      // `null` tant qu'aucune pièce n'est choisie (`if (!stueck) return null`). Ils PEIGNENT nourris :
+      // modules/datencenter/__tests__/fn-ziel-zuordnen-am-schirm (sélecteur sans valeur d'avance).
+      "datencenter/ZielWahl", "datencenter/DatencenterZuordnen",
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section
       // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de
@@ -617,8 +715,16 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // `aufgaben`, donc il se tait ici PAR DESSEIN. Sa contrepartie le rend
       // NOURRI (le nom en tête, le lieu, les nuits) :
       // modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.
-      "unterkunft/UnterkunftSucheAufgaben",
-      "verwaltung/SchulungOrtFeld", "audit/NachfassMarke", // TRAIN 5 (23.10) : `if (!eintrag || !eintrag.ts) return null` — sans relance posee, la carte du decideur n a rien a dire ; une marque vide affirmerait un pointage qui n a pas eu lieu. Elle PEINT des qu on lui passe un regard, et son banc le mesure ainsi (src/__tests__/t5a-qm-nachfassen-glocke-urlaub-leitstand, bloc ②). Posee sur la ligne de sa voisine : aucune ligne citee ne bouge.
+      "unterkunft/UnterkunftSucheAufgaben", "unterkunft/MaUnterkunftKommend", // R34 U5 : `if (!liste.length) return null` — sans séjour à venir, rien à dire ; NOURRI : modules/unterkunft/__tests__/r34-u5-ma-sieht-kommende-unterkunft
+      "verwaltung/SchulungOrtFeld", "audit/NachfassMarke", "lohn/SammelFreigabeKnopf", /* Fall A (30.10.2026, K4-TRAIN-FIX) : `if (kandidaten.length < 2) return null` (lohn/SammelFreigabeKnopf.jsx l.26). Le sac de ce banc ne porte PAS `zeilen` : le defaut `zeilen = []` (l.19) s applique, `kandidaten` est vide, et une « Sammel »-Freigabe de moins de deux lignes n a pas d objet. CE N EST PAS le droit qui le tait, MESURE et non suppose : ce banc sert `darf: true` (l.202 de ce fichier), donc `if (!darf) return null` (l.22, defaut `darf = false` l.20) ne joue pas ici ; le droit `lohn` vaut pour l ecran reel (SammelFreigabeKnopf.jsx l.7-8), pas pour ce sac. Il PEINT des qu on lui passe deux candidats et le droit, et son banc le mesure ainsi — modules/lohn/__tests__/k3-lohn-sammelfreigabe-15-h1, qui attend `data-anker="lohn.sammelfreigabe"` dans le HTML. Pose sur la ligne de sa voisine : aucune ligne citee ne bouge. */ // TRAIN 5 (23.10) : `if (!eintrag || !eintrag.ts) return null` — sans relance posee, la carte du decideur n a rien a dire ; une marque vide affirmerait un pointage qui n a pas eu lieu. Elle PEINT des qu on lui passe un regard, et son banc le mesure ainsi (src/__tests__/t5a-qm-nachfassen-glocke-urlaub-leitstand, bloc ②). Posee sur la ligne de sa voisine : aucune ligne citee ne bouge.
+      // 07.11.2026 · Team-Chat (C.rel-dt, hotfix rouges prod) — quatre écrans NEUFS que le sac de ce banc ne nourrit pas :
+      // `chat/AlleMitarbeiterKanal` (`if (!z.mitglied) return null` — pas membre, l'écran ne devine pas), `chat/Reaktionen`
+      // (`if (!rk || rk.aus || !id) return null` — sans état de réactions ni id de message), `chat/TeamGruppen`
+      // (`if (!stand) return null`, `if (!gruppen.length && !darfAnlegen) return null` — pas d'accès, pas de groupe) et
+      // `dispoteam/TeamPushHinweis` (`if (zu || !teamPushHinweisSichtbar(status)) return null` — rien à dire sans état push).
+      // Tous PEIGNENT nourris : modules/chat/__tests__/team-alle-offen, modules/chat/__tests__/team-reaktionen-ui,
+      // __tests__/team-gruppen/gruppen-ui et modules/dispoteam/__tests__/team-chat-tab.
+      "chat/AlleMitarbeiterKanal", "chat/Reaktionen", "chat/TeamGruppen", "dispoteam/TeamPushHinweis",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
@@ -684,4 +790,53 @@ describe("AUDIT · le même monde, sans les droits", () => {
     expect(tombes.map((t) => t.split(" — ")[0]).sort(),
       "chute(s) propres au lecteur sans droit : " + tombes.join(" | ")).toEqual([...SANS_PROP].sort());
   }, 180000);
+});
+
+// ============================================================
+//  31.10.2026 · K1-BAU-R3637B (r363.7) — Auflage K1-PRÜFER-R29 (#43 6543760287) :
+//  la clause « chaque composant exporté, sur chaque règle » de K1-BAU-BANK6
+//  (`bbd7710b7`) revient, EN PLUS de FEHLER 83. Le ⑦ peint les exports nommés
+//  de `lohn/ZuschlagRegelZusatz` UNE fois, avec le sac (donc sans `r`) : un
+//  poison qui n'apparaît que lorsqu'une règle est là lui échappe (mesuré par
+//  R29 : `{r ? String(r.gibtEsNicht) : null}` dans UezSchwelle → F83 vert).
+//  Ici chaque export-composant est peint pour CHAQUE règle Zuschlag (celles du
+//  monde, puis celles de lib/lohn.js#ZUSCHLAG_DEF), via `peindre` — mêmes
+//  poisons, cris et clefs. Ne double pas F83 : SANS_DEFAUT et ⑧ restent seuls
+//  juges du défaut ; cette clause ne mesure que la profondeur par règle.
+// ============================================================
+describe("AUDIT · lohn/ZuschlagRegelZusatz — ses exports nommés, peints règle par règle", () => {
+  it("chaque composant exporté, sur chaque règle Zuschlag du monde et par défaut", { timeout: 60000 }, async () => {
+    const { ZUSCHLAG_DEF } = await import("../lib/lohn.js");
+    const mod = await import("../modules/lohn/components/ZuschlagRegelZusatz.jsx");
+    const composants = Object.entries(mod).filter(([n, f]) => /^[A-Z]/.test(n) && typeof f === "function");
+    expect(composants.map(([n]) => n), "ses trois composants au moins").toEqual(
+      expect.arrayContaining(["UezHinweis", "UezSchwelle", "ZuschlagEinheitWahl"]));
+    const jeux = [["monde", ((SD.zuschlaege || ZUSCHLAG_DEF).regeln) || []], ["ZUSCHLAG_DEF", ZUSCHLAG_DEF.regeln || []]];
+    expect(jeux[0][1].length, "le monde porte ses règles Zuschlag").toBeGreaterThan(0);
+    expect(jeux[1][1].length, "les règles par défaut existent").toBeGreaterThan(0);
+    const gift = [], cris = [], doublons = [], tombes = [];
+    let peints = 0;
+    for (const [jeu, regeln] of jeux) {
+      for (let i = 0; i < regeln.length; i++) {
+        let cetteRegle = 0;
+        for (const [n, C] of composants) {
+          const ou = n + " · " + jeu + "#" + i;
+          const b = await peindre(C, { r: regeln[i], regeln, i, sd: SD, drole: "lohn",
+            setStammdaten: rien, onEinheit: rien, onReferenz: rien, journal: null });
+          if (b.err) { tombes.push(ou + " — " + String((b.err && b.err.message) || b.err)); continue; }
+          if (b.html) cetteRegle++;
+          if (b.gift.length) gift.push(ou + " : " + b.gift.join(", ") + " — « " + b.extrait + " »");
+          if (b.cris.length) cris.push(ou + " : " + b.cris.join(" | "));
+          if (b.doublons.length) doublons.push(ou + " : " + b.doublons.join(", "));
+        }
+        if (cetteRegle) peints++;
+      }
+    }
+    expect(tombes, "chute(s) au rendu : " + tombes.join(" | ")).toEqual([]);
+    expect(gift, "poison(s) : " + gift.join(" | ")).toEqual([]);
+    expect(cris, "cri(s) de React : " + cris.join(" | ")).toEqual([]);
+    expect(doublons, "clef(s) dupliquée(s) : " + doublons.join(" | ")).toEqual([]);
+    expect(peints, "la toile n'est pas blanche : au moins un rendu par règle")
+      .toBe(jeux[0][1].length + jeux[1][1].length);
+  });
 });

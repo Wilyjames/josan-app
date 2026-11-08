@@ -11,12 +11,12 @@
 //  et « Link kopieren » (lot N1) donne son adresse.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { fadenEltern } from "../../lib/navigation/faden.js";
+import { fadenEltern } from "../../lib/navigation/faden.js"; import { zentraleVon } from "../gemeinsam/zentralen.js";
 
-const wort = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text);
+const wortRoh = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text);   // VARIANTE : le groupe interne (« SMART ») se lit sous le nom du Ressort de la barre latérale ; cible du clic et ancre inchangées
 
 export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFavorit = null }) {
-  if (!Array.isArray(teile) || teile.length < 2) return null;
+  if (!Array.isArray(teile) || teile.length < 2) return null; const schirm = teile.find((t) => t.art === "schirm"); const ressort = schirm ? zentraleVon(schirm.wert) : null; const wort = (t) => (t.art === "gruppe" && ressort && ressort.titel ? tt(ressort.titel) : wortRoh(t));
   const eltern = fadenEltern(teile);
   return (
     <nav className="nav-faden no-print" data-anker="nav.faden" aria-label={tt("Brotkrumen")}>

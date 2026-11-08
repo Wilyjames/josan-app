@@ -24,13 +24,13 @@
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
 // n°482 : `rund2` est l'arrondi de la maison, écrit une seule fois.
-import { clean, rund2 } from "../../lib/format.js";
+import { clean, rund2 } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
 // l'appelle — la dupliquer ici recreerait le probleme qu'elle ferme.
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
 // 11.09.2026 — le motif d'un document dit POUR QUELLE FONCTION il ferme : le
 // sigle vient du catalogue officiel, jamais d'une chaîne recopiée.
-import { funktionsKuerzel, funktionenTeilen } from "../../lib/funktionen.js";
+import { funktionsKuerzel, funktionenTeilen, mitStandardFunktion } from "../../lib/funktionen.js";
 // U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
 // 16.10.2026 · BUGS-947 S129-2 — `maBedarfStufe` est LE juge du besoin de lit
 // de la maison (distance domicile/chantier, seuil réglable). Le Befund
@@ -41,9 +41,9 @@ import { maUnterkunftAm, maBedarfStufe } from "../unterkunft/logic.js";
 import { zuverlaessigkeitWert } from "../notation/logic.js";
 // U2.1 : les POIDS restent ou ils sont — cette unite ouvre le scalaire,
 // elle ne deplace pas un seul chiffre.
-import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAssistent.js";
+import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer, naeheStufe, zuverlaessigkeitFuer } from "../../lib/planungsAssistent.js";
 import { maByName, rateFor } from "../../lib/lohn.js";
-import { naehe, NAEHE_BONUS } from "../../lib/geo.js";
+import { NAEHE_BONUS } from "../../lib/geo.js";
 import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
 // S34 (05.09.2026) — la porte de confirmation, pour savoir ce qu'un départ
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
@@ -379,8 +379,9 @@ export function abwesenheitAm(quelle, ma, iso) {
   }
   const antraege = Array.isArray(quelle) ? quelle : (quelle && quelle.antraege);
   const n = norm(ma.name);
+  // 27.10.2026 — « abwesend » : un Krank lu sans personal.gesundheit_lesen (W4 RLS-Lesen 040770) reste une absence.
   return ((antraege || []).find((a) => {
-    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") return false;
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) return false;
     if (!imZeitraum(iso, a.von, a.bis)) return false;
     const aid = clean(a.mitarbeiterId);
     // un enregistrement qui SAIT de qui il parle ne se laisse pas
@@ -493,7 +494,8 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   if (abw) {
     gruende.push({
       code: SPERRE.ABWESEND,
-      text: abw.typ === "krank" ? "Krank" : "Urlaub genehmigt",
+      // R3.3 : « abwesend » (Krank fremder ohne Gesundheitsrecht) ist kein Urlaub.
+      text: abw.typ === "krank" ? "Krank" : abw.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt",
       von: abw.von, bis: abw.bis || abw.von,
     });
   }
@@ -519,7 +521,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // la paire ; la paie, elle, ne compte que la première.
   const fn = clean(funktion)
     ? [clean(funktion), ...(clean(zweitfunktion) && clean(zweitfunktion) !== clean(funktion) ? [clean(zweitfunktion)] : [])]
-    : funktionenVon(ma, k.maFunktionen);
+    : mitStandardFunktion(funktionenVon(ma, k.maFunktionen));   // Meldung 10 : sans fonction = Helfer
   // REVUE E0 — DECISION DECLAREE, pas un effet de bord.
   // `planbarGrund` jugeait les documents a la date d'AUJOURD'HUI ; la porte
   // les juge a la date de LA SCHICHT. C'est un changement de regle, et il est
@@ -527,7 +529,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // d'etre sur la voie le 20.11. Juger a aujourd'hui le laisserait planifier,
   // et ne bloquerait qu'au moment ou il est trop tard pour replanifier.
   // Effet a assumer : planifier loin devient plus severe qu'avant.
-  const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten);
+  const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten, { maId: ma.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
   if (p && !p.planbar) {
     for (const g of (p.gruende || [])) {
       // S35 : `ablaufAm` vient de `maPlanbar` et traverse la porte tel quel —
@@ -776,8 +778,8 @@ export function expiredCerts(qualis, name, dd, maId = "", { nurId = false } = {}
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
   // attribue a quiconque appelle sans identifiant. Trou trouve par le banc
   // F4 de n155 — la correction ne doit pas devenir une passoire.
-  return qualis.filter((q) => q && ((mid && q.maId === mid) || (id && q.maId === id))
-    && q.ablauf && String(q.ablauf) < today)
+  const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || (id && q.maId === id))); const scheinName = (q) => String(q.name || "").trim().toLowerCase(); const erneuert = new Set(meine.filter((q) => !q.ablauf || String(q.ablauf) >= today).map(scheinName));   // 27.10.2026 : un Schein RENOUVELÉ s'ajoute (qualisMit) — l'ancien, échu, ne dit plus « abgelaufen » quand un titre du même nom est valide
+  return meine.filter((q) => q.ablauf && String(q.ablauf) < today && !erneuert.has(scheinName(q)))
     .map((q) => q.name || "Zertifikat");
 }
 
@@ -794,6 +796,10 @@ export const HINWEIS = {
   // B3 : `state:qualis` n'a pas encore répondu. Ni « Schein fehlt » ni
   // « aucun certificat périmé » : on ne sait pas.
   QUALIS_UNGELESEN: "qualis_ungelesen",
+  // 27.10.2026 · R3.3 Inhaber-Entscheid : die Doppelbuchung wird nicht
+  // blockiert, aber sie steht im Befund (Banner und Schicht-Schublade),
+  // nicht nur als Chip in der Zelle.
+  DOPPELT: "doppelt_eingeplant",
 };
 
 /** La réparation de chaque constat. Une par code, en un seul endroit —
@@ -817,7 +823,39 @@ export const REPARATUR = {
   // B3 : la réparation honnête d'un registre qui n'a pas répondu est d'attendre
   // sa réponse — et de ne PAS conclure d'ici là. Pas d'alarme : rien n'est faux.
   [HINWEIS.QUALIS_UNGELESEN]: "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet",
+  [HINWEIS.DOPPELT]: "Prüfen, ob beide Einsätze gewollt sind",
 };
+
+/** Der Schluessel der Person einer Zelle fuer die Doppelbuchung: die
+ *  eindeutig aufgeloeste Person, sonst ihr Name (wie der Chip der Zelle). */
+const doppelSchluessel = (pers) => (pers && pers.ma && pers.eindeutig !== false && clean(pers.ma.id)
+  ? `id:${clean(pers.ma.id)}` : `n:${namensSchluessel((pers && (pers.name || (pers.ma && pers.ma.name))) || "")}`);
+
+/** Wie oft jede Person am Tag `tag` der Woche eingeplant ist, und wo.
+ *  Dieselbe Auswahl der Zellen wie `wochenBefund`. Rend Map Schluessel ->
+ *  { anzahl, baustellen }. */
+export function doppelteAmTag(sd, woche, tag) {
+  const out = new Map();
+  const d = Number(tag);
+  if (!woche || !Number.isInteger(d) || d < 0 || d > 6) return out;
+  for (const b of (woche.blocks || [])) {
+    if (!b) continue;
+    const D = (b.days && b.days[d]) || {};
+    const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
+    if (!(tagGeplant(D) || titel)) continue;
+    for (const p of (b.pers || [])) {
+      const z = p && p.perDay && p.perDay[d];
+      if (!z || !(clean(z.gemeldet) || clean(z.abgerechnet))) continue;
+      const k = doppelSchluessel(personDerZelle(sd, z));
+      if (k === "n:") continue;
+      const e = out.get(k) || { anzahl: 0, baustellen: [] };
+      e.anzahl++;
+      if (clean(titel) && !e.baustellen.includes(clean(titel))) e.baustellen.push(clean(titel));
+      out.set(k, e);
+    }
+  }
+  return out;
+}
 
 const item = (ebene, code, wer, text, zusatz = {}) => ({
   ebene, code, wer, text, fix: REPARATUR[code] || "", ...zusatz,
@@ -834,6 +872,7 @@ export function befund(kontext, entwurf) {
   const a = [], b = [], d = [];
   const iso = isoVon(e.datum);
   let ohneStrecke = 0;
+  const doppelt = e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null;
 
   for (const p of posten) {
     // La personne est celle que U0.1 sait résoudre — jamais une chaîne.
@@ -853,6 +892,11 @@ export function befund(kontext, entwurf) {
     const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion }, k);
     for (const g of tuer.gruende) {
       a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
+    }
+    const dop = doppelt && doppelt.get(doppelSchluessel(pers));
+    if (dop && dop.anzahl > 1) {
+      b.push(item(EBENE.B, HINWEIS.DOPPELT, wer, "Am selben Tag mehrfach eingeplant",
+        { zahl: dop.anzahl, baustellen: dop.baustellen }));
     }
 
     // ---- B : les avertissements. Ils ne bloquent jamais. -------------
@@ -1052,7 +1096,7 @@ export function planungsKontext(roh) {
   const abw = new Map(), abwName = new Map(), sch = new Map();
 
   for (const a of (r.antraege || [])) {
-    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") continue;
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) continue;
     // Doctrine U0.1 : l'identifiant d'abord, le nom pour les enregistrements
     // qui n'en portent pas (les anciens, et ceux saisis par téléphone).
     const id = clean(a.mitarbeiterId);
@@ -1113,7 +1157,7 @@ export function wochenBefund(kontext, week) {
       // S129-2 : l'adresse du Kasten part avec le brouillon — c'est elle qui
       // rend le besoin de lit mesurable, et sans elle la garde reste muette.
       const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel,
-        baustellenAdr: clean(b.addr), posten });
+        baustellenAdr: clean(b.addr), posten, woche: w });
       schichten.push({ bi, tag: d, baustelle: titel, ...r });
       zahlen.a += r.zahlen.a; zahlen.b += r.zahlen.b; zahlen.d += r.zahlen.d;
     }
@@ -1132,7 +1176,11 @@ function dayDateVon(monday, tag) {
   // cran. Meme porte que `isoVon` l.318-325, qui refuse deja de passer une
   // chaine ISO a `new Date`. Une date deja ecrite en ISO se construit depuis
   // ses morceaux, donc sans fuseau du tout.
-  const iso = typeof monday === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(monday) : null;
+  // 27.10.2026 · R3.3 — NUR der nackte Tag « AAAA-MM-JJ » (ohne Uhrzeit).
+  // Der Plan speichert `monday` als Zeitstempel (`m.toISOString()`, Berlin:
+  // « 2026-08-16T22:00:00.000Z » = Mo 17.08) : dessen erste zehn Zeichen
+  // nennen den Sonntag. Ein Zeitstempel geht wie in `dayDate` ueber `new Date`.
+  const iso = typeof monday === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(monday.trim()) : null;
   const m = iso
     ? new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]))
     : (monday instanceof Date ? new Date(monday) : new Date(monday));
@@ -1318,11 +1366,11 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // Même doctrine que les Scheine : un identifiant répond, un nom partagé se
   // tait, et la lacune PERSON_UNKLAR plus bas dit déjà pourquoi.
   const abwesenheiten = (k.antraege || [])
-    .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank") && a.status === "genehmigt"
+    .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") && abwesenheitInKraft(a)
       && (clean(a.mitarbeiterId)
         ? clean(a.mitarbeiterId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))
-    .map((a) => ({ art: a.typ === "krank" ? "Krank" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
+    .map((a) => ({ art: a.typ === "krank" ? "Krank" : a.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
 
   const adresse = clean(ma.start);
 
@@ -1418,8 +1466,9 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   // DETTE 4 / D1 BASCULEE — meme regle que `kandidatScore`, meme source.
   // L etoile manuelle quitte le score ; la note evenementielle la remplace,
   // sous la regle de couverture de U2.3 (calculee par l appelant, parce
-  // qu elle depend du groupe compare).
-  const zuv = ctx.zuverlaessigkeit || null;
+  // qu elle depend du groupe compare). V1 (07.11.2026) : celle de la fonction quand le
+  // contexte la sait — la MEME lecture que kandidatScore.
+  const zuv = zuverlaessigkeitFuer(ctx, funktion);
   const notenWert = (zuv && zuv.aktiv && m)
     ? (zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : null;
@@ -1433,7 +1482,11 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   const nk = namensSchluessel(name);
   const wl = monatsMinuten[nk] || 0;
   const wh = wochenMinuten[nk] || 0;
-  const nh = adresse ? (NAEHE_BONUS[naehe((m && m.start) || "", adresse).stufe] || 0) : 0;
+  // V2 (07.11.2026, n°321) : la proximité du SCORE — la route mesurée de la matrice d'abord, le
+  // code postal sinon (planungsAssistent naeheStufe). Avant : le code postal seul, donc « fern −8 »
+  // expliqué pour un candidat classé « nah +40 ».
+  const stufe = adresse ? naeheStufe(ctx, (m && m.start) || "", adresse) : "";
+  const nh = adresse ? (NAEHE_BONUS[stufe] || 0) : 0;
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
   const az = tag != null ? arbzgHinweise(arbzg, name, tag).length : 0;
   const scheinStand = qualifikationFuer(qualis, name, funktion, datum, m && m.id);
@@ -1445,7 +1498,7 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
       punkte: verfuegbar(name) === "plus" ? G.willArbeiten : 0 },
     { code: "schein", text: "Schein für die Funktion", wert: scheinStand,
       gewicht: SCHEIN_GEWICHT[scheinStand] || 0, punkte: SCHEIN_GEWICHT[scheinStand] || 0 },
-    { code: "naehe", text: "Nähe zur Baustelle", wert: adresse ? naehe((m && m.start) || "", adresse).stufe || "" : "",
+    { code: "naehe", text: "Nähe zur Baustelle", wert: stufe || "",
       gewicht: nh, punkte: nh },
     // La ligne reste PRESENTE meme eteinte : un terme qui disparait quand il
     // ne joue pas rend le total inexplicable (U2.1 F5). Elle dit alors

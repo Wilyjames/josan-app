@@ -1,0 +1,365 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc2-droit-de-poser-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:34:48.055Z",
+ "question": "Mon propre compte peut-il poser une Schicht au Wochenplan ? Si oui, je sème le scénario n°15 sans ouvrir le compte de personne. Si non, l'écran doit me dire AVEC QUEL MOTIF.",
+ "pourquoi_cette_question_avant_S028": "la porte des comptes refuse pour une raison matérielle (porte-s3.mjs:63 : deux sessions sur un compte se déconnectent mutuellement) et S1 n'est PAS dormante — elle a poussé à 02:44 aujourd'hui, et la ligne sim5-kw45-deblocage à 09:03",
+ "ce_que_je_ne_semerai_pas": "aucune qualification Verwaltung : la ligne sim5-kw45-deblocage a prouvé que la source n'en prescrit aucune et que la table vide EST le défaut de persistance déjà déclaré. Semer là serait un faux vert. Je ne confonds pas ce chemin (dokumentSpeichern → sSet → storage.js:711, zéro requête) avec celui de mes 15 écritures de paie du 24.10 (setStammdaten → PATCH /rest/v1/app_state), qui ont persisté à travers rechargement",
+ "par_semaine": {
+  "kw45-2026": {
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "build_servi": "index-C6paDQ0l.js",
+   "etat": {
+    "titres": [],
+    "cartes_wochenplan": 38,
+    "prises_k2_avant_clic": 0,
+    "semaine_vide": false,
+    "mots_de_refus": [
+     "Nur Lesen"
+    ],
+    "boutons_d_ecriture": [
+     {
+      "t": "⛔ 38 Schichten unvollständig",
+      "off": false
+     }
+    ]
+   },
+   "apres_montage_du_kasten": {
+    "prises_k2": 17,
+    "ancres_distinctes": [
+     "k2-eigentum",
+     "k2-kunde",
+     "k2-kunde-feld",
+     "k2-funktion",
+     "k2-gemeldet",
+     "k2-gemeldet-feld",
+     "k2-abgerechnet",
+     "k2-abgerechnet-feld",
+     "k2-material",
+     "k2-material-feld",
+     "k2-einheit",
+     "k2-einheit-feld"
+    ],
+    "premier_champ": {
+     "ancre": "k2-eigentum",
+     "tag": "span",
+     "desactive": false,
+     "lecture_seule": false,
+     "valeur": null
+    },
+    "combien_desactives": 7,
+    "nb_lignes_vides": 5
+   }
+  },
+  "kw44-2026": {
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "build_servi": "index-C6paDQ0l.js",
+   "etat": {
+    "titres": [],
+    "cartes_wochenplan": 64,
+    "prises_k2_avant_clic": 0,
+    "semaine_vide": false,
+    "mots_de_refus": [
+     "Nur Lesen",
+     "Prüfungsschein"
+    ],
+    "boutons_d_ecriture": [
+     {
+      "t": "⛔ 64 Schichten unvollständig",
+      "off": false
+     }
+    ]
+   },
+   "apres_montage_du_kasten": {
+    "prises_k2": 22,
+    "ancres_distinctes": [
+     "k2-eigentum",
+     "k2-kunde",
+     "k2-kunde-feld",
+     "k2-funktion",
+     "k2-gemeldet",
+     "k2-gemeldet-feld",
+     "k2-abgerechnet",
+     "k2-abgerechnet-feld",
+     "k2-material",
+     "k2-material-feld",
+     "k2-einheit",
+     "k2-einheit-feld"
+    ],
+    "premier_champ": {
+     "ancre": "k2-eigentum",
+     "tag": "span",
+     "desactive": false,
+     "lecture_seule": false,
+     "valeur": null
+    },
+    "combien_desactives": 9,
+    "nb_lignes_vides": 1
+   }
+  }
+ },
+ "ecritures_reseau_observees": [
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_zurueckziehen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_zurueckziehen"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "POST",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  }
+ ],
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

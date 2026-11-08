@@ -1,0 +1,1274 @@
+{
+ "schema": "sim5-s3-sonde-v1",
+ "ligne": "S3",
+ "konto": "p-rolle-projektmanager",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "releve_le": "2026-10-21T10:17:00.255Z",
+ "ecran": {
+  "chemin": "/lage",
+  "titre": "(24) [TEST] JOSAN Cockpit — Einsatzplanung",
+  "maison": true,
+  "vues_menu": [
+   "plan",
+   "quartal",
+   "bilanz",
+   "postfach",
+   "datencenter",
+   "lage",
+   "assistent",
+   "monat",
+   "rentab",
+   "msgs",
+   "todos",
+   "projekte",
+   "abweichungen",
+   "dokumentation",
+   "konto",
+   "showroom"
+  ],
+  "groupes": []
+ },
+ "profil": {
+  "entete": "🎓 Tutorial PLANUNG 102 › ▾ «personne masquée» 102 Datencenter SMART › ▾ «personne masquée» STEUERUNG › ▾ Monat & Statistik STATISTIK › ▾ Rentabilität je Ba"
+ },
+ "app_state_lectures": {
+  "app:demoglobal": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 101
+  },
+  "app:stammdaten": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 32721
+  },
+  "app:ui": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 19
+  },
+  "foto:d:p-rolle-projektmanager@josan-test.invalid": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "like.state:eventlog_tag_%": {
+   "statut": 200,
+   "lignes": 5,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "plan:index": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 174
+  },
+  "plan:week:05.10-11.10.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 44008
+  },
+  "plan:week:07.09-13.09.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 84
+  },
+  "plan:week:12.10-18.10.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 22323
+  },
+  "plan:week:14.09-20.09.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 84
+  },
+  "plan:week:19.10-25.10.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 25955
+  },
+  "plan:week:21.09-27.09.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 35795
+  },
+  "plan:week:23.11-29.11.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 23306
+  },
+  "plan:week:28.09-04.10.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 56562
+  },
+  "plan:week:30.11-06.12.26": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 84
+  },
+  "state:abschluss": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "state:antraege": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 12829
+  },
+  "state:anwesen": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 18771
+  },
+  "state:brett": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "state:brettack": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "state:conf": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 2028
+  },
+  "state:conf2": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 51512
+  },
+  "state:dispomsgs": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "state:dispoprofiles": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 2804
+  },
+  "state:distanzmatrix": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 6
+  },
+  "state:dokumente": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 1366434
+  },
+  "state:dokumentregister_zeiger": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 17363
+  },
+  "state:dossiers": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:durchfuehrung": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 42731
+  },
+  "state:erinner": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 943
+  },
+  "state:eventlog": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 35159
+  },
+  "state:eventlog_archiv_stand": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 58
+  },
+  "state:eventlog_archiv_tag_2026-10-21": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 60653
+  },
+  "state:eventlog_stand": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 57
+  },
+  "state:fahrgemeinschaft_vorschlaege": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 14971
+  },
+  "state:fahrgemeinschaften": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 77027
+  },
+  "state:finanzen": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 1919
+  },
+  "state:fuelreq": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 122304
+  },
+  "state:fuelwk": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 165
+  },
+  "state:fuhrpark": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 32161
+  },
+  "state:hinweise": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "state:ist": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 9560
+  },
+  "state:kaskade_journal": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 19366
+  },
+  "state:ketten": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:koordination": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 40537
+  },
+  "state:lehren": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:ln": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4618
+  },
+  "state:ln_postfach": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 324
+  },
+  "state:lnklaerung": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 5186
+  },
+  "state:lohn": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:lohnabschluss": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:lohnkonditionen": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:lohnkonfig": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:lohnsaetze": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:material": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 217536
+  },
+  "state:msgs": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 63918
+  },
+  "state:nichtkonformitaeten": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:notifstatus": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 15574
+  },
+  "state:notifv2": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 837785
+  },
+  "state:personalakte": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:planungsfaelle": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 1582
+  },
+  "state:projekte": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 6305
+  },
+  "state:psaq": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 180
+  },
+  "state:qualis": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 477
+  },
+  "state:rechnreg": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 1816
+  },
+  "state:sentinelle": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 41783
+  },
+  "state:showroom": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "state:unterkunft": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 12370
+  },
+  "state:unterkunft_entscheidung_regeln": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:unterkunft_entscheidungen": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 14223
+  },
+  "state:unterkunft_regeln": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 76
+  },
+  "state:unterkunft_vertraege": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4346
+  },
+  "state:unterkunft_zuordnungen": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 6076
+  },
+  "state:verf": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 14
+  },
+  "state:verwaltung": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 217893
+  },
+  "state:wa": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 4
+  },
+  "state:warueck": {
+   "statut": 200,
+   "lignes": 1,
+   "vide": false,
+   "valeur_nulle": false,
+   "taille": 1208
+  },
+  "state:woerterbuch": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  },
+  "state:zeitbefunde": {
+   "statut": 200,
+   "lignes": 0,
+   "vide": true,
+   "valeur_nulle": false,
+   "taille": 0
+  }
+ },
+ "app_state_lues": [
+  "app:demoglobal",
+  "app:stammdaten",
+  "app:ui",
+  "like.state:eventlog_tag_%",
+  "plan:index",
+  "plan:week:05.10-11.10.26",
+  "plan:week:07.09-13.09.26",
+  "plan:week:12.10-18.10.26",
+  "plan:week:14.09-20.09.26",
+  "plan:week:19.10-25.10.26",
+  "plan:week:21.09-27.09.26",
+  "plan:week:23.11-29.11.26",
+  "plan:week:28.09-04.10.26",
+  "plan:week:30.11-06.12.26",
+  "state:abschluss",
+  "state:antraege",
+  "state:anwesen",
+  "state:brett",
+  "state:brettack",
+  "state:conf",
+  "state:conf2",
+  "state:dispomsgs",
+  "state:dispoprofiles",
+  "state:distanzmatrix",
+  "state:dokumente",
+  "state:dokumentregister_zeiger",
+  "state:durchfuehrung",
+  "state:erinner",
+  "state:eventlog",
+  "state:eventlog_archiv_stand",
+  "state:eventlog_archiv_tag_2026-10-21",
+  "state:eventlog_stand",
+  "state:fahrgemeinschaft_vorschlaege",
+  "state:fahrgemeinschaften",
+  "state:finanzen",
+  "state:fuelreq",
+  "state:fuelwk",
+  "state:fuhrpark",
+  "state:hinweise",
+  "state:ist",
+  "state:kaskade_journal",
+  "state:koordination",
+  "state:ln",
+  "state:ln_postfach",
+  "state:lnklaerung",
+  "state:material",
+  "state:msgs",
+  "state:notifstatus",
+  "state:notifv2",
+  "state:planungsfaelle",
+  "state:projekte",
+  "state:psaq",
+  "state:qualis",
+  "state:rechnreg",
+  "state:sentinelle",
+  "state:showroom",
+  "state:unterkunft",
+  "state:unterkunft_entscheidungen",
+  "state:unterkunft_regeln",
+  "state:unterkunft_vertraege",
+  "state:unterkunft_zuordnungen",
+  "state:verf",
+  "state:verwaltung",
+  "state:wa",
+  "state:warueck"
+ ],
+ "app_state_refusees_ou_absentes": [
+  "foto:d:p-rolle-projektmanager@josan-test.invalid",
+  "state:dossiers",
+  "state:ketten",
+  "state:lehren",
+  "state:lohn",
+  "state:lohnabschluss",
+  "state:lohnkonditionen",
+  "state:lohnkonfig",
+  "state:lohnsaetze",
+  "state:nichtkonformitaeten",
+  "state:personalakte",
+  "state:unterkunft_entscheidung_regeln",
+  "state:woerterbuch",
+  "state:zeitbefunde"
+ ],
+ "tables_rest": [
+  {
+   "chemin": "/rest/v1/profiles",
+   "requete": "?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.200edf39-1f7c-41f7-8d0d-79cdb8fb5362",
+   "statut": 200,
+   "lignes": 1
+  },
+  {
+   "chemin": "/rest/v1/profiles",
+   "requete": "?select=droles&id=eq.200edf39-1f7c-41f7-8d0d-79cdb8fb5362",
+   "statut": 200,
+   "lignes": 1
+  },
+  {
+   "chemin": "/rest/v1/app_config",
+   "requete": "?select=value&key=eq.read_from",
+   "statut": 200,
+   "lignes": 1
+  },
+  {
+   "chemin": "/rest/v1/app_config",
+   "requete": "?select=value&key=eq.read_from",
+   "statut": 200,
+   "lignes": 1
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 24
+  },
+  {
+   "chemin": "/rest/v1/notifications",
+   "requete": "?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+   "statut": 200,
+   "lignes": 0
+  }
+ ],
+ "ecritures_spontanees_de_l_app": [
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "cle": null,
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:sentinelle",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:sentinelle",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:notifv2",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:sentinelle",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_archiv_tag_2026-10-21",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_archiv_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "chemin": "/rest/v1/app_state",
+   "cle": "state:eventlog_stand",
+   "statut": 200
+  }
+ ],
+ "stammdaten_schreibrechte": null,
+ "stammdaten_cles": null,
+ "stammdaten_lu": true
+}

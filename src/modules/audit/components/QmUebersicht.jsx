@@ -395,7 +395,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       {p.raeume.map((r) => (
                         <span key={r.code} className="qmu-phase-raum" data-raum={r.code}>
                           {tt(r.wort)}
-                          <span className="qmu-z qmu-z-ruhig">{r.fakten.length}</span>
+                          <span className="qmu-z qmu-z-ruhig">{r.offen}</span>
                         </span>
                       ))}
                     </div>

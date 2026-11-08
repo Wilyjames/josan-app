@@ -44,6 +44,7 @@ import { clean } from "../../lib/format.js";
 import { netMinutes } from "../../lib/lohn.js";
 import { minutenSeitBasis } from "../../lib/dates.js";
 import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN } from "./logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
 //  ① LES QUATRE MOTIFS DE L'UPDATE 16.
@@ -143,7 +144,7 @@ export const NACHTRAG_MONAT_OFFEN =
 
 /** Ce qui empêche ce profil de poser un Nachtrag — "" quand il le peut. */
 export function nachtragRolleFehler(rolle) {
-  return NACHTRAG_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.zeit_nachtrag", clean(rolle).toLowerCase(), NACHTRAG_ROLLEN)
     ? "" : NACHTRAG_FALSCHE_ROLLE;
 }
 
@@ -216,7 +217,7 @@ export function belegOptionen(dokumente, { baustelle = "" } = {}) {
 
 /** Ce qui empêche ce profil de décompter — "" quand il le peut. */
 export function abrechnungRolleFehler(rolle) {
-  return ABRECHNUNG_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.zeit_abrechnen", clean(rolle).toLowerCase(), ABRECHNUNG_ROLLEN)
     ? "" : ABRECHNUNG_FALSCHE_ROLLE;
 }
 
@@ -258,13 +259,13 @@ export const IST_FREIGABE_FALSCHE_ROLLE =
 
 /** Ce qui empêche ce profil de libérer une Ist-Zeit — "" quand il le peut. */
 export function istFreigabeRolleFehler(rolle) {
-  return IST_FREIGABE_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.ist_freigabe", clean(rolle).toLowerCase(), IST_FREIGABE_ROLLEN)
     ? "" : IST_FREIGABE_FALSCHE_ROLLE;
 }
 
 /** Ce qui empêche de poser le « gesehen » — "" quand ce profil le peut. */
 export function blickRolleFehler(rolle) {
-  return BLICK_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.korrektur_gesehen", clean(rolle).toLowerCase(), BLICK_ROLLEN)
     ? "" : "Dieses Profil kann eine Korrektur nicht als gesehen markieren";
 }
 
@@ -364,6 +365,43 @@ export const IST_MARKE_OK = "ok";
  *  d'un Zeitbefund, `st` dans la case brute : le même champ, renommé pour ne
  *  pas se confondre avec le `status` du plan (lib/lohn.js l. 586). */
 const istMarke = (r) => clean(r && r.abgleich != null ? r.abgleich : (r ? r.st : ""));
+
+/** R3.3 — LA MARQUE QU'UN ENREGISTREMENT D'IST GARDE. Des heures CHANGÉES ne
+ *  sont plus celles qu'on a libérées : la marque « ok » tombe, et l'écran le
+ *  disait déjà (« Erst die geänderte Ist-Zeit speichern, dann freigeben »).
+ *  Sans cela, un profil qui n'a pas le droit de libérer changeait 07–15 en
+ *  07–19 et la paie (`istEinsatz`) payait les quatre heures de plus. */
+export function abgleichBeimSpeichern(ist, von, bis, plan = null) {
+  // 06.11.2026 · ZF-04 — des heures NOUVELLES partaient sans marque (`null`) : ni « ok », ni « offen ».
+  // La clôture du Lohn ne compte que « offen », aucune cloche ne partait : l'Ist du Sakra 07–19 pour un
+  // plan 07–15 n'était jamais tranché. Des heures nouvelles qui s'écartent du plan (ou dont le plan est
+  // inconnu) sont désormais « offen » : à l'Einsatzleitung de les trancher. Égales au plan : rien à trancher.
+  const v = clean(von), b = clean(bis);
+  const gleich = !!ist && v === clean(ist.von) && b === clean(ist.bis);
+  if (gleich && ist.abgleich != null) return ist.abgleich;
+  if (!v || !b) return gleich ? (ist.abgleich ?? null) : null;
+  if (plan && v === clean(plan.von) && b === clean(plan.bis)) return null;
+  return IST_MARKE_OFFEN;
+}
+export const IST_MARKE_OFFEN = "offen";
+
+/** R3.3 · F5 — LA MARQUE APRÈS UNE CORRECTION D'HEURE SUR LA PRÄSENZ-KONTROLLE
+ *  (Durchführung). L'écran posait `st: "ok"` à toute heure corrigée, donc la
+ *  libérait pour la paie sans le droit `sonder.ist_freigabe`. Désormais : un
+ *  profil qui libère pose « ok » ; les autres gardent la marque d'avant tant
+ *  que les heures n'ont pas bougé, et la perdent dès qu'elles bougent. */
+export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis, plan = null } = {}) {
+  if (istFreigabeRolleFehler(rolle) === "") return IST_MARKE_OK;
+  const alt = vorher || {};
+  const gleich = clean(von) === clean(alt.von) && clean(bis) === clean(alt.bis);
+  if (gleich && clean(alt.st)) return clean(alt.st);
+  // 06.11.2026 · ZF-04 (contre-épreuve C 06b860a06) — la SECONDE porte d'écriture de l'Ist suit la règle de
+  // `abgleichBeimSpeichern` : des heures ≠ plan (ou plan inconnu) d'un profil sans Freigabe sont « offen ».
+  const v = clean(von), b = clean(bis);
+  if (!v || !b) return null;
+  if (plan && v === clean(plan.von) && b === clean(plan.bis)) return null;
+  return IST_MARKE_OFFEN;
+}
 
 export function vorschlagVon(zb) {
   const leer = { minuten: null, herkunft: null, von: null, bis: null };
@@ -525,8 +563,16 @@ export function doppelwert(zb, { satzCentProStunde = null } = {}) {
         abrechnungMinuten: abrechnung.minuten, satzCentProStunde: satz })
       : null,
     blick: abrechnung ? blickStand(abrechnung) : null,
+    // 06.11.2026 · ZF-03 — la proposition a BOUGÉ depuis le décompte (Ist corrigé après coup) :
+    // la paie reste au décompte (222), mais l'écart comparé à la proposition enregistrée restait 0
+    // et rien ne le disait. Le drapeau le dit ; `vorschlagSeitAbrechnung` donne les minutes.
+    vorschlagGeaendert: vorschlagSeitAbrechnungVon(abrechnung, vorschlag) !== 0,
+    vorschlagSeitAbrechnung: vorschlagSeitAbrechnungVon(abrechnung, vorschlag),
   };
 }
+const vorschlagSeitAbrechnungVon = (abrechnung, vorschlag) =>
+  (abrechnung && abrechnung.vorschlagMinuten != null && vorschlag && Number.isFinite(vorschlag.minuten))
+    ? vorschlag.minuten - abrechnung.vorschlagMinuten : 0;
 
 // ------------------------------------------------------------
 //  ⑧ LES TROIS REGARDS.
@@ -601,8 +647,13 @@ export function ungeseheneAbrechnungen(zeitbefunde, { monat = "" } = {}) {
     const a = abrechnungVon(zb);
     if (!a) continue;
     const stand = blickStand(a);
-    if (stand.vollstaendig) continue;
     const d = doppelwert(zb);
+    // ZF-03 : un décompte vu par les trois regards REDEVIENT à voir quand l'Ist a été corrigé APRÈS lui
+    // (provenance de l'Ist plus récente que le décompte) et que la proposition a bougé depuis —
+    // jusqu'à ce que le Lohn-Manager décompte à nouveau.
+    const istWann = zb.ist && zb.ist.quelle && zb.ist.quelle.wann;
+    const istNachAbrechnung = d.vorschlagGeaendert && !!istWann && !!a.ts && String(istWann) > String(a.ts);
+    if (stand.vollstaendig && !istNachAbrechnung) continue;
     out.push({
       id: zb.id,
       abrechnungId: a.id,
@@ -615,6 +666,9 @@ export function ungeseheneAbrechnungen(zeitbefunde, { monat = "" } = {}) {
       label: a.label,
       text: a.text,
       abweichung: d.abweichung,
+      vorschlagGeaendert: d.vorschlagGeaendert,
+      istNachAbrechnung,
+      vorschlagSeitAbrechnung: d.vorschlagSeitAbrechnung,
       offen: stand.offen,
       gesehen: stand.gesehen,
     });

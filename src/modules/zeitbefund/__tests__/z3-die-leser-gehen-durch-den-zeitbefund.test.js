@@ -328,7 +328,7 @@ describe("Z3 ⑤ KETTE — paie, LN et Abwesenheit rendent la même vérité", (
     // ④ la feuille LNW remise au client
     const lnw = lnwZeile(
       { ...nora(eins), datum: MONTAG_ISO },
-      { kunde: { name: "Prüfkunde" }, befund: karte });
+      { kunde: { name: "Prüfkunde", lnwMitIstzeiten: true }, befund: karte });
     expect(lnw.zeile.von).toBe(attendu.von);
     expect(lnw.zeile.bis).toBe(attendu.bis);
 
@@ -358,7 +358,7 @@ describe("Z3 ⑤ KETTE — paie, LN et Abwesenheit rendent la même vérité", (
     expect(nw.zeilen.find((z) => z.datum === MONTAG_ISO).bis).toBe("15:00");
 
     const lnw = lnwZeile({ ...tomasz(eins), datum: MONTAG_ISO },
-      { kunde: { name: "Prüfkunde" }, befund: karte });
+      { kunde: { name: "Prüfkunde", lnwMitIstzeiten: true }, befund: karte });
     expect(lnw.zeile.bis).toBe("15:00");
 
     // …et la Präsenz-Kontrolle montre quand même le relevé, avec sa marque :

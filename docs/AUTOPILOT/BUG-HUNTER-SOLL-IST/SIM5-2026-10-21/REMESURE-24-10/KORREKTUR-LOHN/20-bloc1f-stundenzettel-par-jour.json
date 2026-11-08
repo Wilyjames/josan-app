@@ -1,0 +1,459 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc1f-stundenzettel-par-jour-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:28:52.724Z",
+ "objet": "fermer l'attendu ① du semis AU JOUR (et non plus au mois) en faisant nommer par l'app les journées qu'elle compte, et vérifier à l'écran que l'absence payée vaut le Grundlohn NU et non le taux composé",
+ "le_288_est_resolu": "AUCUN DÉFAUT : la case « nur aktuelle & kommende » décochée, la section dit « URLAUB (GENEHMIGT) (4) » — Benoit porte un SECOND congé le 25.11.26, posé après ma première lecture. 2 × 8 h × 18 € = 288,00 €",
+ "la_regle_du_taux_NU": "si l'absence payée valait le taux COMPOSÉ (Grundlohn + Zusatz de fonction), Cem ferait 2 × 8 × 21 = 336,00 € et Benoit 2 × 8 × 19 = 304,00 €. Mesuré : 304,00 € et 288,00 €, c'est-à-dire 19 € et 18 € — les Grundlöhne NUS. `kategorienLohn` (lohn.js:1090-1113) est donc vérifié À L'ÉCRAN, pas seulement lu au code",
+ "par_sujet": {
+  "Benoit Muster": {
+   "choix_du_mitarbeiter": {
+    "ok": true,
+    "bouton": "— Mitarbeiter wählen —▾",
+    "option": "Benoit Muster"
+   },
+   "choix_du_mois": {
+    "ok": true,
+    "bouton": "Oktober 2026▾",
+    "option": "November 2026"
+   },
+   "titres": [
+    "STUNDENZETTEL – ZUSAMMENSTELLUNG"
+   ],
+   "jours_de_novembre_cites": [
+    "13.11",
+    "25.11"
+   ],
+   "categories_citees": [
+    "Urlaub",
+    "UP",
+    "Büro",
+    "AZK"
+   ],
+   "tables": [
+    {
+     "entete": [
+      "100 SI",
+      "150 SA",
+      "175 SA W",
+      "200 HELFER",
+      "225 ARB W",
+      "250 BAE",
+      "275 MO LF",
+      "300 SAS",
+      "325 BÜP",
+      "350 HBÜP",
+      "375 HIB",
+      "400 ATWS BED",
+      "425 WS HFE",
+      "UP",
+      "Krank",
+      "Urlaub",
+      "Feiertag",
+      "Büro"
+     ],
+     "lignes": [
+      [
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "16",
+       "—",
+       "—"
+      ]
+     ]
+    },
+    {
+     "entete": [
+      "Tag",
+      "Datum",
+      "als",
+      "von",
+      "bis",
+      "Pause",
+      "Std.",
+      "ÜZ",
+      "NZ",
+      "SZ",
+      "FZ",
+      "Baustelle",
+      "VMA"
+     ],
+     "lignes": [
+      [
+       "Fr",
+       "13.11.",
+       "Urlaub",
+       "—",
+       "—",
+       "—",
+       "8",
+       "—",
+       "—",
+       "—",
+       "—",
+       "Urlaub",
+       "—"
+      ],
+      [
+       "Mi",
+       "25.11.",
+       "Urlaub",
+       "—",
+       "—",
+       "—",
+       "8",
+       "—",
+       "—",
+       "—",
+       "—",
+       "Urlaub",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "euros_cites": [
+    "18,00 €",
+    "288,00 €",
+    "1,00 €",
+    "2,00 €",
+    "1,20 €",
+    "0,80 €",
+    "1,20 €",
+    "2,40 €",
+    "2,40 €",
+    "1,20 €",
+    "2,40 €",
+    "1,20 €"
+   ],
+   "jugement": {
+    "jours_attendus": [
+     "13.11",
+     "25.11"
+    ],
+    "tous_les_jours_attendus_sont_nommes": true,
+    "aucun_jour_etranger": true,
+    "attendu_euro_au_grundlohn_NU": 288,
+    "attendu_si_la_regle_payait_le_taux_COMPOSE": 304
+   }
+  },
+  "Cem Muster": {
+   "choix_du_mitarbeiter": {
+    "ok": true,
+    "bouton": "Benoit Muster▾",
+    "option": "Cem Muster"
+   },
+   "choix_du_mois": {
+    "ok": true,
+    "bouton": "November 2026▾",
+    "option": "November 2026✓"
+   },
+   "titres": [
+    "STUNDENZETTEL – ZUSAMMENSTELLUNG"
+   ],
+   "jours_de_novembre_cites": [
+    "10.11",
+    "16.11"
+   ],
+   "categories_citees": [
+    "Urlaub",
+    "UP",
+    "Büro",
+    "AZK"
+   ],
+   "tables": [
+    {
+     "entete": [
+      "100 SI",
+      "150 SA",
+      "175 SA W",
+      "200 HELFER",
+      "225 ARB W",
+      "250 BAE",
+      "275 MO LF",
+      "300 SAS",
+      "325 BÜP",
+      "350 HBÜP",
+      "375 HIB",
+      "400 ATWS BED",
+      "425 WS HFE",
+      "UP",
+      "Krank",
+      "Urlaub",
+      "Feiertag",
+      "Büro"
+     ],
+     "lignes": [
+      [
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "16",
+       "—",
+       "—"
+      ]
+     ]
+    },
+    {
+     "entete": [
+      "Tag",
+      "Datum",
+      "als",
+      "von",
+      "bis",
+      "Pause",
+      "Std.",
+      "ÜZ",
+      "NZ",
+      "SZ",
+      "FZ",
+      "Baustelle",
+      "VMA"
+     ],
+     "lignes": [
+      [
+       "Di",
+       "10.11.",
+       "Urlaub",
+       "—",
+       "—",
+       "—",
+       "8",
+       "—",
+       "—",
+       "—",
+       "—",
+       "Urlaub",
+       "—"
+      ],
+      [
+       "Mo",
+       "16.11.",
+       "Urlaub",
+       "—",
+       "—",
+       "—",
+       "8",
+       "—",
+       "—",
+       "—",
+       "—",
+       "Urlaub",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "euros_cites": [
+    "19,00 €",
+    "304,00 €",
+    "1,00 €",
+    "2,00 €",
+    "1,20 €",
+    "0,80 €",
+    "1,20 €",
+    "2,40 €",
+    "2,40 €",
+    "1,20 €",
+    "2,40 €",
+    "1,20 €"
+   ],
+   "jugement": {
+    "jours_attendus": [
+     "10.11",
+     "16.11"
+    ],
+    "tous_les_jours_attendus_sont_nommes": true,
+    "aucun_jour_etranger": true,
+    "attendu_euro_au_grundlohn_NU": 304,
+    "attendu_si_la_regle_payait_le_taux_COMPOSE": 336
+   }
+  },
+  "Daria Muster": {
+   "choix_du_mitarbeiter": {
+    "ok": true,
+    "bouton": "Cem Muster▾",
+    "option": "Daria Muster"
+   },
+   "choix_du_mois": {
+    "ok": true,
+    "bouton": "November 2026▾",
+    "option": "November 2026✓"
+   },
+   "titres": [
+    "STUNDENZETTEL – ZUSAMMENSTELLUNG"
+   ],
+   "jours_de_novembre_cites": [
+    "11.11"
+   ],
+   "categories_citees": [
+    "Krank",
+    "UP",
+    "Büro",
+    "AZK"
+   ],
+   "tables": [
+    {
+     "entete": [
+      "100 SI",
+      "150 SA",
+      "175 SA W",
+      "200 HELFER",
+      "225 ARB W",
+      "250 BAE",
+      "275 MO LF",
+      "300 SAS",
+      "325 BÜP",
+      "350 HBÜP",
+      "375 HIB",
+      "400 ATWS BED",
+      "425 WS HFE",
+      "UP",
+      "Krank",
+      "Urlaub",
+      "Feiertag",
+      "Büro"
+     ],
+     "lignes": [
+      [
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—",
+       "8",
+       "—",
+       "—",
+       "—"
+      ]
+     ]
+    },
+    {
+     "entete": [
+      "Tag",
+      "Datum",
+      "als",
+      "von",
+      "bis",
+      "Pause",
+      "Std.",
+      "ÜZ",
+      "NZ",
+      "SZ",
+      "FZ",
+      "Baustelle",
+      "VMA"
+     ],
+     "lignes": [
+      [
+       "Mi",
+       "11.11.",
+       "Krank",
+       "—",
+       "—",
+       "—",
+       "8",
+       "—",
+       "—",
+       "—",
+       "—",
+       "Krank",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "euros_cites": [
+    "17,00 €",
+    "0,00 €",
+    "1,00 €",
+    "2,00 €",
+    "1,20 €",
+    "0,80 €",
+    "1,20 €",
+    "2,40 €",
+    "2,40 €",
+    "1,20 €",
+    "2,40 €",
+    "1,20 €"
+   ],
+   "jugement": {
+    "jours_attendus": [
+     "11.11"
+    ],
+    "tous_les_jours_attendus_sont_nommes": true,
+    "aucun_jour_etranger": true,
+    "attendu_euro_au_grundlohn_NU": 0,
+    "attendu_si_la_regle_payait_le_taux_COMPOSE": 0
+   }
+  }
+ },
+ "build_servi": "index-C6paDQ0l.js",
+ "mois_lohn": "PRÜFASSISTENT · 2026-11",
+ "onglet_ouvert": true,
+ "listes_relevees": [
+  {
+   "i": 0,
+   "texte": "Standard▾",
+   "ancre": null
+  },
+  {
+   "i": 1,
+   "texte": "Deutsch▾",
+   "ancre": null
+  },
+  {
+   "i": 2,
+   "texte": "— Mitarbeiter wählen —▾",
+   "ancre": null
+  },
+  {
+   "i": 3,
+   "texte": "Oktober 2026▾",
+   "ancre": null
+  }
+ ],
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

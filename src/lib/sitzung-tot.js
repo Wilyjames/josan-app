@@ -36,6 +36,7 @@
 //  client Supabase et un DOM est une règle que personne ne relit.
 // ------------------------------------------------------------
 
+import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis)
 /** La forme exacte rendue par le serveur, relevée le 22.08 sur la vraie
  *  production (`GET /rest/v1/app_state` avec un jeton refusé) :
  *      { code: "PGRST301", details: null, hint: null,
@@ -105,20 +106,48 @@ export function istSitzungTot(e, status) {
 //  l'appel — jamais à une constante capturée.
 // ------------------------------------------------------------
 let gemeldet = false;
+// ------------------------------------------------------------
+//  K4-MA-SPINNER · NOTFALL-HOTFIX Nr. 15 (30.10.2026) — DER RIEGEL AUF LEBENSZEIT.
+//  Prod-Gateway (#43 6522743158) : ab 12:15Z 2168 von 3986 Anfragen 401, ein Gerät,
+//  ~75/min, ohne Ende. `gemeldet` fiel nur bei einer GELUNGENEN Lesung zurück.
+//  `sitzungBeenden()` erneuert aber zuerst (refreshSession) und beendet NICHT, wenn
+//  das « gelingt » oder vorübergehend scheitert (5xx, Netz, Lock, hängt) — dann blieb
+//  der Riegel für immer zu : kein zweiter Versuch, keine Abmeldung, die App hämmerte
+//  mit dem toten Token weiter, und AuthGate drehte « Profil wird geladen … ».
+//  Jetzt : ein 401 → GENAU EIN Refresh (der Riegel dedupliziert, solange er läuft).
+//  Sagt die Porte ausdrücklich `false` (nicht beendet), öffnet der Riegel nach einer
+//  Schonfrist (Anfragen, die noch mit dem alten Jeton unterwegs waren) ; kommt DANACH
+//  wieder ein 401, endet die Sitzung OHNE neuen Refresh (`sitzungErzwungen`) : Login-
+//  Schirm mit deutschem Text, die Warteschlange bleibt (signOut lokal, n°404).
+// ------------------------------------------------------------
+export const SITZUNG_SCHONFRIST_MS = 5000;
+let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false;
 
 /** Rendu : `true` si c'est CE signalement qui a mis fin à la session. */
-export function sitzungTotMelden() {
-  if (gemeldet) return false;
+export function sitzungTotMelden(jetzt = Date.now()) {
+  if (gemeldet || jetzt < sperreBis) return false;
   gemeldet = true;
+  lesungGefallenMerken();   // LENTEUR T2 (M-1bis) : collant. Ici et pas plus haut : le premier 401 depuis le chargement passe toujours (gemeldet/sperreBis à zéro) — et la 1re ligne de la fonction est celle de ma-erreichbarkeit
   try {
     const s = typeof window !== "undefined" && window.storage;
-    if (s && typeof s.sitzungBeenden === "function") s.sitzungBeenden();
+    if (s && typeof s.sitzungBeenden === "function") {
+      erzwingen = erneuertOhneWirkung > 0;
+      const r = s.sitzungBeenden();
+      if (r && typeof r.then === "function") r.then((beendet) => {
+        erzwingen = false;
+        if (beendet === false) { erneuertOhneWirkung += 1; sperreBis = Date.now() + SITZUNG_SCHONFRIST_MS; gemeldet = false; }
+        else if (beendet === true) erneuertOhneWirkung = 0;   // abgemeldet : der Riegel bleibt zu bis zur nächsten gelungenen Lesung (wie bisher)
+      }, () => { erzwingen = false; erneuertOhneWirkung += 1; sperreBis = Date.now() + SITZUNG_SCHONFRIST_MS; gemeldet = false; });
+    }
   } catch { /* un signalement ne doit jamais casser la lecture qui l'a levé */ }
   return true;
 }
 
+/** Für `supabase.js#sitzungBeenden` : nach einem Refresh ohne Wirkung KEIN zweiter Refresh. */
+export function sitzungErzwungen() { return erzwingen; }
+
 /** Une lecture ou une écriture vient de passer : la session est vivante. */
-export function sitzungWiederDa() { gemeldet = false; }
+export function sitzungWiederDa() { gemeldet = false; erneuertOhneWirkung = 0; sperreBis = 0; }
 
 /** Pour les bancs et le diagnostic — l'état du garde, sans effet de bord. */
 export function sitzungTotSchonGemeldet() { return gemeldet; }

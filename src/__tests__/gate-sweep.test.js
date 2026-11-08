@@ -60,6 +60,7 @@
 //  ce banc.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { artefaktZiel } from "./_artefakt.js";
 import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync, utimesSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -74,7 +75,7 @@ import {
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
   beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenEntfaltungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
   HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE, ENTSCHIEDENES_VERHALTEN,
-  einzelparameterTore, basculeGemessen,
+  einzelparameterTore, einzelOffen, basculeGemessen,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -101,17 +102,63 @@ const SUMME = zaehle(TORE);
 const ALT = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
 const GLEICHE_REGEL = !!ALT && ALT.kriterien === KRITERIEN;
 
+// ============================================================
+//  R33 · 27.10.2026 — UNE PORTE QUI CESSE D'ECRIRE NE PERD PAS SES CONTROLES,
+//  ELLE N'EN A PLUS L'OBJET. Les verts d'une porte d'ecriture deviennent
+//  « ohne » (grund L) le jour ou elle ne lit plus que : ce n'est pas une
+//  surveillance qui tombe, c'est un sujet qui sort. La garde ne l'admet que
+//  NOMMEMENT, avec un motif et le banc qui prouve « 0 ecriture » ; la clause
+//  « LESEND_GEWORDEN » plus bas verifie la porte, le motif et le banc, et
+//  qu'une porte NON declaree qui cesse d'ecrire rougit toujours.
+// ============================================================
+const LESEND_GEWORDEN = {
+  "materialRepository.uebersicht": {
+    motif: "R33 (coordination, trou state:material) : le catalogue Stammdaten est derive dans norm "
+      + "et n'entre au magasin qu'avec une vraie geste ; la porte nurLesen n'ecrit plus, ce qui "
+      + "permet a state:material d'entrer dans la matrice d'ecriture.",
+    banc: "src/__tests__/bugs947/l06/uebersicht-ecrit-sans-garde.test.js",
+    preuve: "ouvrir l'ecran = 0 ecriture",
+  },
+};
+
+// ============================================================
+//  04.11.2026 (train 5, Business-Audit) — DEUX VERTS HÉRITÉS, PAS MESURÉS.
+//  `projekteRepository.anlegen` et `.nachtragErfassen` portaient au registre
+//  une NOTIFICATION verte dont la preuve était la cloche de `varianteAnnehmen`
+//  (« machbarkeit_angenommen ») : `hilfsFunktionen` prêtait à la constante
+//  d'une ligne `frischGeschrieben` le corps de l'objet qui la suit. Le train 5
+//  les avait admis NOMMÉMENT (VERT_HERITE) en attendant la mesure juste.
+//  04.11.2026 (lot C, AUD-GATE-SWEEP) — LA MESURE EST JUSTE (`einzeilerEigen`,
+//  gate-sweep.mjs `hilfsFunktionen`) et le registre est régénéré : il ne porte
+//  plus ces verts, l'exception n'a plus d'objet et elle est RETIRÉE. La garde
+//  qui la vérifiait devient la garde de la mesure : la preuve d'un vert se lit
+//  dans le corps de la porte ou de ses appuis, jamais chez la voisine.
+// ============================================================
+/** Le corps propre d'une méthode `async <nom>(` du fichier, jusqu'à la suivante. */
+function methodenKoerper(datei, nom) {
+  const z = readFileSync(join(RACINE_PROJEKT, datei), "utf8").split("\n");
+  const i = z.findIndex((l) => new RegExp(`^  async ${nom}\\(`).test(l));
+  if (i < 0) return null;
+  let j = i + 1;
+  while (j < z.length && !/^ {2}(?:async )?[A-Za-z_$][\w$]*\(/.test(z[j])) j++;
+  return z.slice(i, j).join("\n");
+}
+
 /** Les contrôles qui étaient VERTS et ne le sont plus — une ligne par
  *  cellule, avec l'état qu'elle a PRIS : un `rot` dit que l'instrument juge
  *  encore et refuse, un `ohne` dit qu'il a cessé de juger. Les deux sont des
  *  pertes ; elles ne se lisent pas de la même façon. */
-function verlusteVon(alt, neu) {
+function verlusteVon(alt, neu, lesendGeworden = LESEND_GEWORDEN) {
   if (!alt || !Array.isArray(alt.tore)) return [];
   const jetzt = new Map(neu.map((t) => [t.porte, t]));
   const raus = [];
   for (const a of alt.tore) {
     const n = jetzt.get(a.porte);
     if (!n) continue;                     // porte disparue : ce n'est pas une régression de contrôle
+    // R33 : une porte DECLAREE devenue lecture pure n'a plus d'ecriture a
+    // garder — comme une porte disparue, mais seulement si elle est nommee
+    // (LESEND_GEWORDEN) ET que le balayage la lit bien non ecrivante.
+    if (a.schreibend && !n.schreibend && lesendGeworden[a.porte]) continue;
     for (const k of KONTROLLEN) {
       const avant = ((a.kontrollen || {})[k] || {}).stand;
       const apres = ((n.kontrollen || {})[k] || {}).stand;
@@ -189,7 +236,10 @@ const REGEL_GEAENDERT = {
       + "garde de second clic A LA CONDITION que la recherche et la suppression se nomment par la "
       + "meme liste et la meme clef (harteLoeschung, conditions a/b/c). Sans cette phrase, une "
       + "cellule juste se lirait comme une entorse et servirait de precedent aux gardes d'existence "
-      + "tolerees qu'elle n'est pas",
+      + "tolerees qu'elle n'est pas. "
+      + "04.11 (frischeLesung) : `&& !frischGelesen(…)` se retire d'une condition avant de la juger — "
+      + "la garde de la lecture tombee (speicher_stumm, S061-5) est une garde d'absence ; les trois "
+      + "portes de lehren citent desormais leur vraie garde de second clic",
   },
   "IDEMPOTENCE": {
     wort: "kennungStabil",
@@ -212,7 +262,28 @@ const REGEL_GEAENDERT = {
       + "le journal et meurt avec l appel ; et la GARDE DE VACUITE devant une remise a zero (sortie "
       + "sur !store.champ.length AVANT la pile, ecriture qui pose : [] ou : {}) vaut garde de rejeu — "
       + "un tableau deja vide ne se vide pas deux fois. Les pieges tiennent : une liste fraiche posee "
-      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse",
+      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse. "
+      + "04.11.2026 (AUD-GATE-SWEEP, einzeilerEigen) : aktenRepository.setzen citait le compteur "
+      + "d'akteZaehlerSchreiben (l.102), herite d'une constante d'une ligne ; il ecrit le registre ENTIER (ohne I0)",
+  },
+  // 04.11.2026 · AUD-GATE-SWEEP (lot C) — `einzeilerEigen` : une constante
+  // d'une ligne ne prête plus à la porte le corps de la fonction qui la suit.
+  // Les verts perdus ici citaient une ligne de la VOISINE (le motif de
+  // `lehreSchliessen` l.183 pour `lehreSchreiben`, la levée de `loeschen`
+  // l.424 pour `anlegen` et `nachtragErfassen`, la cloche de `lehreSchliessen`
+  // l.203) : des verts hérités, aucun mesuré. Les vrais rouges révélés par
+  // la même mesure sont corrigés dans le CODE (nachfassen, aktenRepository).
+  "MISSING REASON": {
+    wort: "einzeilerEigen",
+    motif: "04.11 (AUD-GATE-SWEEP) : une constante d'une ligne s'arrete a sa ligne dans hilfsFunktionen ; "
+      + "cinq portes (lehreSchreiben, erloesSchicht.zuordnen, projekte.anlegen, nachtragErfassen, "
+      + "befundAnlegen) citaient le refus sans motif d'une porte VOISINE, et passent a ohne G0",
+  },
+  "NOTIFICATION": {
+    wort: "einzeilerEigen",
+    motif: "04.11 (AUD-GATE-SWEEP) : meme mesure — la cloche citee pour lehreSchreiben est celle de "
+      + "lehreSchliessen (glocke geschlossen, l.203) : un vert herite, ohne N0 sous la mesure juste ; "
+      + "anlegen et nachtragErfassen (VERT_HERITE du train 5, retire) ne le portaient deja plus",
   },
   // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
   // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
@@ -1075,6 +1146,47 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
     expect(unerklaerteVerluste(v, { "CLOSED MONTH": { wort: "monatSoeur", motif: "x" } }, true)).toHaveLength(1);
   });
 
+  it("GARDE — LESEND_GEWORDEN : chaque porte declaree ne lit plus, a son motif et son banc ; une porte non declaree rougit", () => {
+    for (const [porte, d] of Object.entries(LESEND_GEWORDEN)) {
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, `${porte} n'est plus une porte du balayage`).toBeTruthy();
+      expect(t.schreibend, `${porte} est declaree lecture pure mais le balayage la voit ecrire`).toBe(false);
+      expect(d.motif && d.motif.length, `${porte} sans motif`).toBeGreaterThan(30);
+      const banc = readFileSync(join(RACINE_PROJEKT, d.banc), "utf8");
+      expect(banc, `le banc de ${porte} ne porte pas sa preuve`).toContain(d.preuve);
+    }
+    // Le temoin : la meme porte, NON declaree, qui passe d'ecrivante a
+    // lecture pure, est une perte.
+    const echt = TORE.find((t) => !t.schreibend);
+    const gedaechtnis = { tore: [{ porte: echt.porte, schreibend: true,
+      kontrollen: { "GOOD ACTOR": { stand: "gruen", zeile: 1, beleg: "témoin" } } }] };
+    expect(verlusteVon(gedaechtnis, TORE, {}).map((v) => v.porte)).toEqual([echt.porte]);
+    expect(verlusteVon(gedaechtnis, TORE, { [echt.porte]: {} }), "declaree, elle sort").toEqual([]);
+  });
+
+  it("GARDE — VERT_HERITE retiré : la cloche de la voisine ne peint plus anlegen ni nachtragErfassen", () => {
+    // 04.11.2026 · AUD-GATE-SWEEP — la preuve que l'exception est devenue
+    // inutile, mesurée et non crue : sous la mesure juste, ni la porte ni la
+    // mémoire ne portent ce vert, et la cloche citée vit bien chez la voisine.
+    const beleg = 'melde({ an: "dispo:teamleiter", typ: "machbarkeit_angenommen", prioritaet: "wichtig",';
+    const datei = "src/modules/projekte/repository.js";
+    const nachbar = methodenKoerper(datei, "varianteAnnehmen");
+    expect(nachbar && nachbar.includes(beleg.slice(0, 60)), "la cloche témoin a quitté varianteAnnehmen").toBe(true);
+    for (const porte of ["projekteRepository.anlegen", "projekteRepository.nachtragErfassen"]) {
+      const eigen = methodenKoerper(datei, porte.split(".").pop());
+      expect(eigen && !eigen.includes(beleg.slice(0, 60)), `${porte} porte la cloche dans son corps`).toBe(true);
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, porte).toBeTruthy();
+      const n = t.kontrollen.NOTIFICATION;
+      expect(n.stand === "gruen" && String(n.beleg || "").includes("machbarkeit_angenommen"),
+        `${porte} : la mesure prête encore la cloche de la voisine`).toBe(false);
+    }
+    // Le témoin de l'instrument : une constante d'une ligne s'arrête à sa ligne.
+    const z = ["const frischGeschrieben = (k) => istFrisch(k);", "export const repo = {", "  async a() {", "    melde({});", "  },", "};"];
+    const h = hilfsFunktionen(z, z);
+    expect(h.get("frischGeschrieben"), "la constante d'une ligne emprunte le corps qui la suit").toEqual({ zeile: 1, bis: 1 });
+  });
+
   it("le registre est écrit dans src/diagnose/gate-sweep.json, pour l'écran du Master", () => {
     // Une régression ne se réécrit JAMAIS : le fichier est la mémoire, et
     // une mémoire qui s'aligne sur la faute ne garde plus rien.
@@ -1119,9 +1231,10 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
     // salirait le dépôt d'un fichier « modifié » qui dit la même chose.
     const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });
     if (ALT && sansDatum(ALT) === sansDatum(neu)) return expect(ALT.tore.length).toBe(TORE.length);
-    mkdirSync(dirname(ZIEL), { recursive: true });
-    writeFileSync(ZIEL, alsJson(neu, ["tore"]), "utf8");
-    expect(JSON.parse(readFileSync(ZIEL, "utf8")).tore.length).toBe(TORE.length);
+    const AUS = artefaktZiel(ZIEL);   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    mkdirSync(dirname(AUS), { recursive: true });
+    writeFileSync(AUS, alsJson(neu, ["tore"]), "utf8");
+    expect(JSON.parse(readFileSync(AUS, "utf8")).tore.length).toBe(TORE.length);
   });
 });
 
@@ -1198,7 +1311,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       if (!beweisTraegtSeinGeste(c.beweis)) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     }
     expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
-  });
+  }, 120000);   // train 5 : relit chaque preuve du LAUF 4 à sa ligne, > 20 s sous la suite
 
   it("GARDE — vérifier un vert ne RELIT pas son fichier : le coût suit les fichiers, pas les cellules", () => {
     // 13.10.2026, K12 — LE DÉFAUT QUE CE GARDE EMPÊCHE DE ROUVRIR. L'essai
@@ -1484,9 +1597,19 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
 
     // ① CE QU'ELLE REND AUJOURD'HUI, et chaque membre revérifié sur SES DEUX
     //    jambes depuis les sources — pas depuis le registre.
+    // 05.11.2026 — UNE FAMILLE VIDE EST ADMISE, MAIS SEULEMENT MESURÉE.
+    //  Sur les preuves de la course 9 la dérivation rend [] : la dernière
+    //  porte exposée (`psaBestellungLiefern`, objet ×3 avant) est rejouée en
+    //  adaptateur. La dette est alors SOLDÉE — `offen` le suit — et ce qui
+    //  empêche ce vide d'être une panne, c'est ③ plus bas : une porte de
+    //  forme A injectée en mode objet DOIT faire réapparaître la famille.
     const famille = dette.tore;
-    expect(Array.isArray(famille) && famille.length > 0,
-      "la dérivation ne rend plus de famille : la dette n'a plus de portée mesurée").toBe(true);
+    expect(Array.isArray(famille),
+      "la dérivation ne rend plus de famille : FAKTEN ou le balayage manquent, la dette n'a plus de portée mesurée").toBe(true);
+    expect(dette.offen,
+      `famille ${JSON.stringify(famille)} : la dette doit être ${famille.length > 0 ? "ouverte" : "soldée"}`)
+      .toBe(famille.length > 0);
+    if (!famille.length) expect(dette.soldiert && dette.soldiert.am, "soldée sans dire quand ni par quoi").toBeTruthy();
     const parPorte = new Map(TORE.map((t) => [t.porte, t]));
     const paramVon = (porte) => {
       const t = parPorte.get(porte); if (!t) return null;
@@ -1519,11 +1642,106 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     // ② ET LA PREUVE QU'ELLE DÉRIVE : on lui donne un relevé AMPUTÉ d'une des
     //    portes de la famille, et la famille doit RÉTRÉCIR d'exactement elle.
     //    Une constante rendrait la même liste et cette garde rougirait.
-    const victime = famille[0];
-    const ampute = einzelparameterTore(TORE.filter((t) => t.porte !== victime));
+    //    05.11.2026 : quand la famille réelle est vide, l'amputation se joue
+    //    sur la famille INJECTÉE de ③ — sans quoi elle ne prouverait rien.
+
+    // ③ ET LA PREUVE QU'UN VIDE N'EST PAS UNE PANNE (05.11.2026). Les portes
+    //    de forme A, relues depuis FAKTEN et les sources, sont injectées en
+    //    `modus: "objet"` dans un relevé synthétique ajouté au vrai : la
+    //    dérivation doit les rendre TOUTES (plus la famille réelle), et
+    //    aucune autre. CE QUE ③ PROUVE, ET CE QU'IL NE PROUVE PAS (relecture
+    //    adverse du 05.11) : il prouve que la dérivation lit FAKTEN, les
+    //    sources et le canal `zusatz` ; il ne prouve PAS qu'elle lit les
+    //    FICHIERS du relevé — `zusatz` est un chemin indépendant d'eux, et
+    //    une lecture de fichiers cassée (dossier vide, plus aucun `aufruf`)
+    //    passerait ③ en rendant [] sur le vrai relevé, donc en soldant la
+    //    dette. C'est ④ plus bas qui ferme ce trou, par des mutations du
+    //    relevé RÉEL passées par `dir`.
+    const formeA = TORE.map((t) => t.porte).filter((porte) => {
+      const e = FAKTEN[porte] && FAKTEN[porte].eingabe;
+      if (!e || typeof e !== "object" || Array.isArray(e)) return false;
+      const last = Object.keys(e).filter((k) => k !== "basis");
+      if (last.length !== 1) return false;
+      try { return last[0] === paramVon(porte); } catch { return false; }
+    }).sort();
+    expect(formeA.length, "plus aucune porte de forme A : la dérivation n'a plus rien à mesurer").toBeGreaterThan(0);
+    const injecte = formeA.map((tor) => ({ tor, aufruf: { modus: "objet", objekt: null } }));
+    const reapparue = einzelparameterTore(TORE, { zusatz: injecte });
+    expect([...reapparue].sort(),
+      "injectées en mode objet, les portes de forme A ne font pas réapparaître la famille : la dérivation ne lit plus le relevé")
+      .toEqual([...new Set([...formeA, ...famille])].sort());
+    // Une seule porte injectée : elle seule s'ajoute. Et un tor inconnu ou un
+    // autre modus n'ajoute rien.
+    const une = einzelparameterTore(TORE, { zusatz: [
+      injecte[0],
+      { tor: "porte.inexistante", aufruf: { modus: "objet" } },
+      ...formeA.slice(1).map((tor) => ({ tor, aufruf: { modus: "adaptateur" } })),
+    ] });
+    expect([...une].sort()).toEqual([...new Set([formeA[0], ...famille])].sort());
+    // Le mémo n'a pas été pollué par l'injection.
+    expect([...einzelparameterTore()]).toEqual([...famille]);
+
+    const base = famille.length ? famille : reapparue;
+    const zusatz = famille.length ? null : injecte;
+    const victime = base[0];
+    const ampute = einzelparameterTore(TORE.filter((t) => t.porte !== victime), zusatz ? { zusatz } : {});
     expect([...ampute].sort(),
       `la dérivation ne répond pas à son relevé : amputée de ${victime}, elle rend la même famille — c'est une constante déguisée`)
-      .toEqual(famille.filter((p) => p !== victime).sort());
+      .toEqual(base.filter((p) => p !== victime).sort());
+
+    // ④ UNE LECTURE CASSÉE NE SOLDE PAS LA DETTE (05.11.2026, relecture
+    //    adverse de eb16d576f). Mutations du relevé RÉEL, passées par `dir`
+    //    — le chemin des fichiers, pas `zusatz`.
+    const tmp = mkdtempSync(join(tmpdir(), "einzel-"));
+    try {
+      // (a) dossier vide : aucun fichier lu → indéterminable, pas soldé.
+      const leer = join(tmp, "leer"); mkdirSync(leer);
+      expect(einzelparameterTore(TORE, { dir: leer }),
+        "relevé VIDE : la famille doit être indéterminable (null), pas [] — sinon une lecture cassée solde la dette").toBeNull();
+      // (b) copie d'un vrai BEWEIS-BANC dont on a retiré `aufruf` : le fichier
+      //     se lit, mais il ne dit plus rien du mode d'appel → null.
+      const quelle = [...BEWEISE.banc.dateien].sort()[0];
+      expect(quelle, "aucun BEWEIS-BANC au relevé").toBeTruthy();
+      const stumm = join(tmp, "stumm"); mkdirSync(stumm);
+      const ohne = beweisZeilen(quelle).map((l) => {
+        if (!l.trim()) return l;
+        let o; try { o = JSON.parse(l); } catch { return l; }
+        delete o.aufruf; return JSON.stringify(o);
+      });
+      writeFileSync(join(stumm, quelle), ohne.join("\n"));
+      expect(einzelparameterTore(TORE, { dir: stumm }),
+        `${quelle} sans \`aufruf\` : la famille doit être indéterminable (null), pas []`).toBeNull();
+      // (c) garde positive : le corpus posé porte bien `aufruf` — sans quoi
+      //     la famille réelle elle-même serait null et ① rougirait.
+      let mitAufruf = 0;
+      for (const datei of BEWEISE.banc.dateien) {
+        for (const l of beweisZeilen(datei)) {
+          if (!l.includes('"aufruf"')) continue;
+          let o; try { o = JSON.parse(l); } catch { continue; }
+          if (o && o.aufruf) { mitAufruf += 1; break; }
+        }
+        if (mitAufruf) break;
+      }
+      expect(mitAufruf, "le corpus posé n'a plus AUCUNE ligne avec `aufruf`").toBeGreaterThanOrEqual(1);
+      // (d) psa rejouée en objet, par un FICHIER passé via `dir` (pas zusatz) :
+      //     la famille réapparaît par le chemin des fichiers.
+      const PSA = "verwaltungRepository.psaBestellungLiefern";
+      expect(formeA, `${PSA} n'est plus de forme A : (d) ne prouverait rien`).toContain(PSA);
+      const rejeu = join(tmp, "rejeu"); mkdirSync(rejeu);
+      writeFileSync(join(rejeu, "BEWEIS-BANC-2099-01-01.jsonl"),
+        JSON.stringify({ tor: PSA, aufruf: { modus: "objet", objekt: null } }) + "\n");
+      expect([...einzelparameterTore(TORE, { dir: rejeu })],
+        `${PSA} rejouée en objet dans un FICHIER du relevé : la famille ne réapparaît pas`).toEqual([PSA]);
+      // Le mémo n'a été touché par aucune des mutations.
+      expect([...einzelparameterTore()]).toEqual([...famille]);
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+    // `offen` est un GETTER sur la dérivation, et sa règle est einzelOffen :
+    // seule une famille mesurée vide solde.
+    const desc = Object.getOwnPropertyDescriptor(dette, "offen");
+    expect(desc && typeof desc.get, "`offen` n'est plus un getter : il redevient posé à la main").toBe("function");
+    expect(einzelOffen([])).toBe(false);
+    expect(einzelOffen(null)).toBe(true);
+    expect(einzelOffen(["x"])).toBe(true);
   });
 
   it("⑳ bis GARDE — les deux jambes de la bascule SONT mesurées, et `offen` se dérive d'elles", () => {
@@ -1633,7 +1851,14 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     // La phrase est donc tenue par ses DEUX bouts : les lignes de source qui
     // la fondent, et la mesure qui la confirme. Si l'un des deux change, ce
     // banc le dit, et `HORS_BANC` doit être relu — jamais l'inverse.
-    expect(HORS_BANC.length, "plus aucune déclaration hors banc : relire la mesure avant de la supprimer").toBeGreaterThan(0);
+    // 05.11.2026 (gate-sweep) : la mesure a démenti la seule déclaration. Le banc
+    // joue STALE VERSION/CAS sur un serveur à versions (banc/teamspeicher.mjs),
+    // et la colonne banc porte des verts ET des rouges mesurés. La garde se
+    // retourne : plus AUCUNE déclaration, et la mesure le confirme.
+    expect(HORS_BANC).toEqual([]);
+    const staleBanc = { PASS: 0, FAIL: 0 };
+    for (const t of JSON.parse(readFileSync(ZIEL, "utf8")).tore) { const c = t.kontrollen["STALE VERSION/CAS"]; if (c && c.banc && staleBanc[c.banc.stand] != null) staleBanc[c.banc.stand]++; }
+    expect(staleBanc.PASS, "STALE VERSION/CAS n'a aucun vert au banc : le serveur à versions ne joue plus").toBeGreaterThan(0);
     for (const h of HORS_BANC) {
       expect(SEITEN).toContain(h.seite);
       expect(KONTROLLEN).toContain(h.kontrolle);
@@ -1778,10 +2003,18 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(temoin.summe.banc.nichtGespielt, "une preuve d'écran a coloré le banc").toBe(TORE.length * KONTROLLEN.length);
     rmSync(bac, { recursive: true, force: true });
 
-    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST : zéro vert à l'écran, et aucune
-    // ligne d'écran perdue en silence (celles qui existent nomment des ancres,
-    // pas des portes — elles comptent dans l'autre registre).
-    expect(SPALTEN.summe.ecran.pass, "la colonne écran est verte sans que le jeu l'ait remplie").toBe(0);
+    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST. Jusqu'au 05.11.2026 l'écran n'avait
+    // pas été joué et ce banc exigeait zéro vert. Depuis le jeu réel (Inhaber,
+    // « tu dois tout rejouer » : BEWEIS-<jour>.jsonl de spielen.mjs), la colonne
+    // se remplit : chaque vert doit porter SA preuve, et la ligne citée doit
+    // porter le geste cité, vérifié sur l'octet du fichier — jamais un vert nu.
+    // Et aucune ligne d'écran perdue en silence.
+    const verts = SPALTEN.tore.flatMap((t) => Object.values(t.kontrollen).map((k) => k.ecran)).filter((c) => c && c.stand === PASS);
+    expect(verts.length, "le compte des verts d'écran diffère de la somme").toBe(SPALTEN.summe.ecran.pass);
+    for (const c of verts) {
+      expect(gruenMitBeweis(c), "une cellule d'écran est verte sans porter sa preuve entière").toBe(true);
+      expect(beweisTraegtSeinGeste(c.beweis), "la ligne d'écran citée ne porte pas le geste cité").toBe(true);
+    }
     expect(SPALTEN.quellen.ecran.nichtZuordenbar, "une ligne d'écran ne se range nulle part").toBe(0);
     expect(SPALTEN.quellen.ecran.unlesbar).toBe(0);
   });

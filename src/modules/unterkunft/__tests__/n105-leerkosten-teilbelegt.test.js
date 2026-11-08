@@ -40,11 +40,11 @@ describe("n°105 · une maison à moitié vide dit ce qu'elle coûte pour rien",
     const f = fund(haus(), zuord(3), "unterbelegt");
     expect(f.leerePlaetze).toBe(9);
     expect(f.leerKostenMonat).toBe(2250);
-    expect(f.text).toContain("2250,00 €/Monat für 9 leere Plätze");
+    expect(f.text).toContain("2.250,00 €/Monat für 9 leere Plätze");
   });
 
   it("② le coût par tête reste dit — les deux chiffres, pas l'un OU l'autre", () => {
-    expect(fund(haus(), zuord(3), "unterbelegt").text).toContain("1000,00 € je Kopf");
+    expect(fund(haus(), zuord(3), "unterbelegt").text).toContain("1.000,00 € je Kopf");
   });
 
   it("③ une maison ENTIÈREMENT vide garde sa phrase d'origine", () => {
@@ -135,10 +135,15 @@ describe("n°105 bis · la ligne et le KPI disent le même euro", () => {
   it("⑫ le total du KPI est bien la somme des deux maisons", () => {
     const a = sollIstLeerstand({ soll: 3000, kapazitaet: 12, tatsaechlich: 3 }).leerstandKosten;
     const b = sollIstLeerstand({ soll: 900, kapazitaet: 4, tatsaechlich: 0 }).leerstandKosten;
-    expect(a + b, "le « 3150,00 € » lu à l'écran").toBe(3150);
+    expect(a + b, "le « 3.150,00 € » lu à l'écran").toBe(3150);
   });
 
   it("⑬ une maison pleine ne compte pour rien dans le Leerstand", () => {
     expect(sollIstLeerstand({ soll: 3000, kapazitaet: 12, tatsaechlich: 12 }).leerstandKosten).toBe(0);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

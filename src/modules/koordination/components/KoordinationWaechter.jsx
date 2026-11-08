@@ -33,12 +33,13 @@
 //  « plus aucune escalade », et sans ce garde le premier render effacerait
 //  toutes les relances en cours.
 // ============================================================
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useKoordination } from "../hooks.js";
-import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN } from "../logic.js";
+import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
+  naechsteEskalationsZeit } from "../logic.js";
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
 
 export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {
   const ko = useKoordination();
@@ -47,10 +48,30 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
   // Partir de `""` ferait taire le tout premier tour dans ce cas précis.
   const zuletzt = useRef(null);
 
+  // R3.3 · 27.10.2026 — LE GARDE SE RÉVEILLE AVEC L'HEURE, PAS SEULEMENT
+  // AVEC LES DONNÉES. `jetzt` avance quand la prochaine Aufgabe franchit son
+  // délai (`naechsteEskalationsZeit`) : un minuteur unique, refait à chaque
+  // changement et défait au démontage. Il ne fait que recalculer — l'écriture
+  // reste gardée par la signature ci-dessous, donc une fois par fait.
+  const [jetzt, setJetzt] = useState(() => Date.now());
+  useEffect(() => {
+    if (!ko.gelesen) return undefined;
+    // Mesuré depuis `jetzt` (l'heure du dernier calcul) : une Aufgabe déjà
+    // due en temps réel mais pas encore à `jetzt` réveille le garde dans la
+    // seconde — le calcul n'est jamais en retard sur l'horloge.
+    const ziel = naechsteEskalationsZeit(ko.todos, new Date(jetzt), stunden);
+    if (ziel == null) return undefined;
+    // +1 s : on se réveille APRÈS la limite ; plafonné à la borne d'un
+    // setTimeout (≈ 24,8 jours), au-delà on se réarme simplement.
+    const warte = Math.min(Math.max(ziel - Date.now() + 1000, 1000), 2147483000);
+    const h = setTimeout(() => setJetzt(Date.now()), warte);
+    return () => clearTimeout(h);
+  }, [ko.todos, ko.gelesen, stunden, jetzt]);
+
   const notifs = useMemo(() => aufgabeEskalationNotifikationen(
-    eskalationsFaelligeAufgaben(ko.todos, new Date(), stunden),
+    eskalationsFaelligeAufgaben(ko.todos, new Date(jetzt), stunden),
     { poseurVon: aufgabePoseur, stunden }),
-  [ko.todos, stunden]);
+  [ko.todos, stunden, jetzt]);
 
   useEffect(() => {
     // 13.10.2026 (M7, constat de Quittance B.2) — LA GARDE ÉTAIT SUR LE
@@ -86,7 +107,7 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
       // On repose la signature a `null` : le prochain tour, sur le meme fait,
       // reessaie. (`null` et non `""` : une signature VIDE est un etat
       // legitime, voir plus haut.)
-      zuletzt.current = null;
+      if (!istVerweigerung(e)) zuletzt.current = null;   // R3.4 : un refus de droit ne se rejoue pas sans geste
       console.warn("[koordination] waechter", e);
     });
   }, [notifs, ko.gelesen]);

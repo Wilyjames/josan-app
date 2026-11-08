@@ -1,0 +1,198 @@
+// ============================================================
+//  04.11.2026 · AUD-D16-G5-012 / -013 (Business-Audit) — LES ENTRÉES DU
+//  LOHN-MONAT, NOMMÉES À UN SEUL ENDROIT.
+//
+//  MESURÉ au staging le 04.11 (Lohn-Konto, novembre 2026) : la sous-vue
+//  « Lohn-Monat » du menu Lohn & Gehalt (App.jsx, LohnMonatView — elle se dit
+//  « Unteransicht derselben Berechnung ») peignait 3.357,60 € ; l'entrée
+//  « Lohn (automatisch) › Lohn-Monat » (LohnBereich.jsx, MonatTab) 2.556,80 €.
+//  Δ 800,80 € = 388,00 € (une Schicht NON CONFIRMÉE payée d'un côté) +
+//  412,80 € (une ligne d'absence payée d'un côté seulement).
+//
+//  CAUSE. Les deux écrans appelaient bien LE MÊME agrégateur
+//  (`berechneLohnMonat`), mais chacun lui fabriquait SES arguments :
+//   · la sous-vue passait `statusMap: null` — la porte « nur bestätigt » de
+//     `zaehltMit` tombait, toute Schicht du plan était payée ;
+//   · elle pré-filtrait les Einsätze sur `wirk.zaehlt` et construisait la
+//     carte des catégories depuis la prop `antraege` de l'App et
+//     `useVerwaltung()`, quand le module lit `state:antraege` et la
+//     Verwaltung sous ses propres clés ;
+//   · ni l'AZK-Geld (B-13) ni la borne du jour (AUD-D16-G5-010) n'y entraient.
+//  Une seule fonction, deux jeux d'entrées : deux vérités.
+//
+//  CE FICHIER EST LE JEU D'ENTRÉES. `lohnEinsaetzeAus`, `lohnMonatKonfig`,
+//  `kategorienJeMaBauer` et `lohnMonatArgumente` sont purs ; les deux hooks
+//  tiennent les lectures (MÊMES clés de cache que LohnBereich : aucune requête
+//  de plus quand les deux écrans sont ouverts). LohnBereich ET LohnMonatView
+//  passent par ici — le banc `aud-d16-lohn-monat-eine-quelle.test.js` le lit.
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { allEinsaetze } from "../../lib/woche.js";
+import { dayDate, heuteIso } from "../../lib/dates.js";
+import { namensSchluessel } from "../../lib/format.js";
+import { baustellenPersonal } from "../../lib/einsatzbereich.js";
+import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { sGet } from "../../lib/storage.js";
+import { kategorienAusDaten } from "./nachweis.js";
+import { normLohnKonfig, statusMapAlle, berechneLohnMonat, zaehltMit } from "./logic.js";
+import { ausgleichFuer as ausgleichKette, naechsterMonat } from "./lohnAusgleich.js";
+import { azkAuszahlungBauer } from "./azkAuszahlungMonat.js";
+import { netMinutes, mitPausenregelAb } from "../../lib/lohn.js";
+import { bereitsAusgezahltAltMonate, sdOhneAbgleich } from "../../lib/lnAbgleich.js";
+import { useLohnKonfig, useLohnSonderfaelle } from "./hooks.js";
+import { useAzkAuszahlung } from "./useAzkAuszahlung.js";
+import { verwaltungRepository } from "../verwaltung/repository.js";
+import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
+
+/** Les Einsätze de la paie : datés, et JAMAIS une remarque de la Dispo écrite
+ *  dans une colonne de nom (« Kein Bestellung », lib/dispo/wocheErsetzenPlan.js
+ *  l. 66-86). AUD-D16-G5-013 : elle sortait au Lohn-Monat comme un homme
+ *  « 1× NICHT BESTÄTIGT · 7:30 ». */
+export function lohnEinsaetzeAus(data) {
+  return allEinsaetze(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
+    .filter((e) => e.date && !istKeinName(e.name));
+}
+
+/** La Konfig du calcul : la Konfig de la maison, normalisée, bornée au jour de
+ *  Berlin (AUD-D16-G5-010). `heute` = AAAA-MM-JJ ; `null` = pas de borne. */
+export function lohnMonatKonfig(konfigRoh, heute = heuteIso()) {
+  return normLohnKonfig({ ...(konfigRoh || {}), ...(heute ? { bisTag: heute } : {}) });
+}
+
+// 27.10.2026 · R3.4 Lohn-Perf — LA CARTE DES CATÉGORIES, UNE FOIS PAR MOIS.
+// (Déplacée ici le 04.11.2026 depuis LohnBereich.jsx, qui la ré-exporte : la
+// sous-vue de l'App la lit désormais aussi, et l'App ne charge pas LohnBereich.)
+// n°321 : la carte est posée sous le nom des STAMMDATEN et demandée sous le
+// nom de la ligne de paie — `namensSchluessel` des deux côtés.
+export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, einsaetze }) {
+  const jeMonat = new Map();
+  return (monat) => {
+    if (jeMonat.has(monat)) return jeMonat.get(monat);
+    const map = new Map();
+    const schulungen = (verwaltung && verwaltung.schulungen) || [];
+    const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+    for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {   // EXT-15 : Büro-Personal → Lohn › Büro
+      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd });
+      if (kats.length) map.set(namensSchluessel(ma.name), kats);
+    }
+    jeMonat.set(monat, map);
+    return map;
+  };
+}
+
+/** LES ARGUMENTS de `berechneLohnMonat` pour un mois — les mêmes pour tous les
+ *  écrans. `kategorienJeMaFuer` et `azkAuszahlungFuer` sont des fonctions du
+ *  mois (le Prüfassistent demande aussi les mois d'avant). */
+export function lohnMonatArgumente({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null,
+  kategorienJeMaFuer = null, befund = null, sonderfaelle = undefined, azkAuszahlungFuer = null, ausgleichFuer = null } = {}) {
+  const ausgleich = typeof ausgleichFuer === "function" ? ausgleichFuer(monat) : null;   // LN-ABGLEICH : der Ausgleich eines wieder geöffneten Vormonats (lohnAusgleich.js)
+  return {
+    einsaetze, sd, konfig, ist, monat, statusMap,
+    kategorienJeMa: typeof kategorienJeMaFuer === "function" ? kategorienJeMaFuer(monat) : null,
+    befund, sonderfaelle,
+    azkAuszahlungJeMa: typeof azkAuszahlungFuer === "function" ? azkAuszahlungFuer(monat) : null,
+    ...(ausgleich && ausgleich.jeMa ? { ausgleichJeMa: ausgleich.jeMa } : {}),
+  };
+}
+
+/** LN-ABGLEICH — die Einsätze nach der ALTEN Pausenregel : nur das Netto einer Schicht, deren Netto das des Plans
+ *  ist (eine Ist-/Durchführungs-Korrektur bleibt, sie rechnet `berechneLohnMonat` selbst unter derselben Regel). */
+export function einsaetzeAlteRegel(einsaetze, sdAlt) {
+  const neuNetto = (einsaetze || []).map((e) => (e && e.von && e.bis ? netMinutes(e.von, e.bis, e.date || null) : null));
+  return mitPausenregelAb(sdAlt, () => (einsaetze || []).map((e, i) => {
+    if (neuNetto[i] == null || e.net !== neuNetto[i]) return e;
+    const alt = netMinutes(e.von, e.bis, e.date || null);
+    return alt === e.net ? e : { ...e, net: alt };
+  }));
+}
+
+/** LN-ABGLEICH — ein Monat nach der ALTEN Regel (LN-ABGLEICH aus), mit denselben Quellen wie der Schirm.
+ *  `quellen` : { antraege, verwaltung, azkEinstellungen, merk, azkKorrekturen } (dieselben Lesungen wie
+ *  kategorienJeMaBauer / useAzkAuszahlung). Rend `(monat) => berechneLohnMonat(...)`. Rein, synchron. */
+export function lohnMonatAltRechner({ einsaetze = [], sd, quellen = {}, ...argumente } = {}) {
+  const sdAlt = sdOhneAbgleich(sd);
+  let eAlt = null; const jeMonat = new Map();
+  return (monat) => {
+    if (jeMonat.has(monat)) return jeMonat.get(monat);
+    if (!eAlt) eAlt = einsaetzeAlteRegel(einsaetze, sdAlt);
+    const res = mitPausenregelAb(sdAlt, () => {
+      const kat = kategorienJeMaBauer({ antraege: quellen.antraege || null, verwaltung: quellen.verwaltung || null, sd: sdAlt, einsaetze: eAlt });
+      const azk = azkAuszahlungBauer({ sd: sdAlt, einsaetze: eAlt, kategorienJeMaFuer: kat, ist: argumente.ist || {}, befund: argumente.befund || null,
+        azkEinstellungen: quellen.azkEinstellungen || [], merk: quellen.merk || {}, azkKorrekturen: quellen.azkKorrekturen || [] });
+      return berechneLohnMonat(lohnMonatArgumente({ ...argumente, einsaetze: eAlt, sd: sdAlt, monat, kategorienJeMaFuer: kat, azkAuszahlungFuer: azk, ausgleichFuer: null }));
+    });
+    jeMonat.set(monat, res);
+    return res;
+  };
+}
+
+/** LN-ABGLEICH 04.11.2026 (Inhaber « B ») — der Ausgleich je Monat, mit DENSELBEN Argumenten wie der Schirm :
+ *  `abschluesse` = state:monatsabschluss (alle Monate) ; ohne Photo zählen auch die Monate « nach der alten Regel
+ *  ausgezahlt » (`bezahltAlt`, Standard : bereitsAusgezahltAltMonate(sd) — lib/lnAbgleich.js), gerechnet mit
+ *  `altQuellen` (lohnMonatAltRechner). Rend `(monat) => lohnAusgleich(...) | null` — für
+ *  `lohnMonatArgumente({ …, ausgleichFuer })` und für die Anzeige (bereits ausgezahlt · neu · Ausgleich) ;
+ *  `fuer.eigen(monat)` : der Stand DES Monats selbst (sein Ausgleich, der im Folgemonat ankommt), `fuer.bezahltAlt`. */
+export function lohnAusgleichBauer({ abschluesse = null, bezahltAlt = undefined, altQuellen = null, ...argumente } = {}) {
+  const jeMonat = new Map();
+  const liste = Array.isArray(bezahltAlt) ? bezahltAlt : bereitsAusgezahltAltMonate(argumente.sd);
+  const rechneAlt = liste.length && altQuellen ? lohnMonatAltRechner({ ...argumente, quellen: altQuellen }) : null;
+  const fuer = (monat) => {
+    if (!monat || !abschluesse) return null;   // die Abschlüsse noch nicht gelesen : keine Ausgleich-Zahl, die eine Photo gleich widerlegen könnte
+    if (!jeMonat.has(monat)) jeMonat.set(monat, ausgleichKette({ monat, abschluesse, rechneAlt, bezahltAlt: liste,
+      rechne: (m, ausgleichJeMa) => berechneLohnMonat({ ...lohnMonatArgumente({ ...argumente, monat: m }), ...(ausgleichJeMa ? { ausgleichJeMa } : {}) }) }));
+    return jeMonat.get(monat);
+  };
+  fuer.eigen = (monat) => fuer(naechsterMonat(monat));
+  fuer.bezahltAlt = liste;
+  return fuer;
+}
+
+export const LOHN_CONFMAP_QK = ["lohn", "confmap"];
+export const LOHN_ANTRAEGE_QK = ["antraege", "lohn"];
+export const LOHN_VERWALTUNG_QK = ["verwaltung", "uebersicht"];   // W2 P12 : la clé canonique de useVerwaltung
+
+/** La carte des confirmations (S011 : quand « nur bestätigt » est actif, elle
+ *  existe TOUJOURS — vide tant que la lecture n'est pas là : le verrou échoue
+ *  fermé). Rend aussi la lecture brute (Smoke R3 : `fremdJeWoche`). */
+export function useLohnStatusMap(data, kfg) {
+  const confQ = useQuery({
+    queryKey: LOHN_CONFMAP_QK,
+    queryFn: async () => { const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]); return { conf, conf2 }; },   // R3.4 : ensemble, plus l'une après l'autre
+    enabled: !!(kfg && kfg.nurBestaetigt),
+  });
+  const statusMap = useMemo(
+    () => (kfg && kfg.nurBestaetigt
+      ? statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {})
+      : null),
+    [kfg, confQ.data, data]);
+  return { statusMap, confQ };
+}
+
+/** 06.11.2026 · AUDIT L-M7 — la porte « cette Schicht compte-t-elle dans le Lohn ? » pour les écrans de COÛT
+ *  (Statistik, GF-Cockpit) : la MÊME que la paie (`zaehltMit`, Bestätigung « nur bestätigt »).
+ *  Rend `null` tant que la configuration est en lecture (rien n'est jugé sur une absence). */
+export function useLohnZaehlt(data) {
+  const kf = useLohnKonfig(); const heute = heuteIso();
+  const konfig = useMemo(() => lohnMonatKonfig(kf.konfig, heute), [kf.konfig, heute]);
+  const { statusMap } = useLohnStatusMap(data, konfig);
+  const ohneBis = useMemo(() => ({ ...konfig, bisTag: null }), [konfig]);   // le coût d'un chantier planifié reste visible : seule la Bestätigung juge, pas « après aujourd'hui »
+  return useMemo(() => (kf.laedt ? null : (e) => zaehltMit(e, ohneBis, statusMap)), [kf.laedt, ohneBis, statusMap]);
+}
+
+/** Pour un écran HORS du module (App.jsx, LohnMonatView) : tout ce que
+ *  LohnBereich passe à `berechneLohnMonat`, lu par les mêmes clés. */
+export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
+  const sd = data && data.stammdaten;
+  const kf = useLohnKonfig(); const sfall = useLohnSonderfaelle();
+  const heute = heuteIso();
+  const konfig = useMemo(() => lohnMonatKonfig(kf.konfig, heute), [kf.konfig, heute]);
+  const einsaetze = useMemo(() => lohnEinsaetzeAus(data), [data]);
+  const { statusMap } = useLohnStatusMap(data, konfig);
+  const antraegeQ = useQuery({ queryKey: LOHN_ANTRAEGE_QK, queryFn: () => sGet("state:antraege", []) });
+  const vwQ = useQuery({ queryKey: LOHN_VERWALTUNG_QK, queryFn: () => verwaltungRepository.uebersicht() });
+  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),
+    [antraegeQ.data, vwQ.data, sd, einsaetze]);
+  const { fuer: azkAuszahlungFuer } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });
+  return { einsaetze, konfig, statusMap, sonderfaelle: sfall.karte ?? undefined, kategorienJeMaFuer, azkAuszahlungFuer, laedt: !!kf.laedt };
+}

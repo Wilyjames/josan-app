@@ -44,7 +44,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
+import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen, darfPruefungAufheben,
   // 04.09.2026 (19 h 55 / 20 h 00) - le CYCLE DE SUIVI : Ruckmeldung de
@@ -72,6 +72,8 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // (Baustelle, Schicht), le complement date apres depot et sa cloche. La
   // porte ne recopie aucune de ces regles : elle les lit.
   darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
+  // 27.10.2026 · R3.3 — les états finaux d une Aufgabe (Inhaber-Entscheid).
+  istEndzustand, aufgabeWiedergeoeffnetNotifs, wiederoeffnenNr,
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -86,7 +88,7 @@ import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { zielGesendetNotif } from "../notifications/zielAdresseNotif.js";   // HOTFIX Nr. 3 : module propre (ereignisse.js reste à 2081 lignes)
 import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
   aufgabeGeloeschtNotif,
   // 04.09.2026 - R6 : le porteur apprend que l acceptation est reprise.
@@ -106,7 +108,7 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
   // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
   entscheidungVertagtNotif, entscheidungAbgelehntNotif,
-  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js";
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -247,6 +249,35 @@ const kv = {
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id);
+    // GF-03 (07.11.2026, relectures C.aud-gf r1/r2 puis d1/d2) : le profil qui propose (qm, Wortlaut 287)
+    // ne pose pas de tâche chez un autre service. On juge le profil de SESSION (verlaufAkteur().drole, comme
+    // torWache), jamais un champ fourni par l'appelant ; hors session, rien n'est jugé. Est refusée, pour
+    // ce profil, une tâche dont le besitzerRolle qui en RÉSULTE n'est pas le sien et qui
+    //   - est NOUVELLE ou change de besitzerRolle, quelle que soit `quelle` (d1, d2) ;
+    //   - ou DEVIENT « zugewiesen ».
+    // L'édition sans changement de besitzerRolle et les tâches de la QM elle-même passent (r2).
+    const _sitzungGf03 = verlaufAkteur();
+    const _droleGf03 = _sitzungGf03 && _sitzungGf03.drole ? String(_sitzungGf03.drole).trim() : "";
+    if (_droleGf03 && !darfAufgabeZuweisen(_droleGf03)) {
+      // Le porteur est le TRIPLET besitzerRolle / besitzerId / besitzerName (relecture vh7e,
+      // p1/p2 : todoFehler admet une tâche confiée à une seule personne). Ce que l'appelant ne
+      // nomme pas est conservé (règle `uebernehmen` plus bas) ; vide = absent.
+      const leer = (v) => (v == null || String(v).trim() === "" ? null : String(v).trim());
+      const PORTEUR = ["besitzerRolle", "besitzerId", "besitzerName"];
+      const vorher = PORTEUR.map((f) => (bisher ? leer(bisher[f]) : null));
+      const nachher = PORTEUR.map((f, i) => (t[f] !== undefined ? leer(t[f]) : vorher[i]));
+      const besitzerNachher = nachher[0];
+      const quelleNachher = t.quelle !== undefined ? t.quelle : (bisher ? bisher.quelle : undefined);
+      const neuOderUmgehaengt = nachher.some((v, i) => v !== vorher[i]);
+      const wirdZugewiesen = quelleNachher === "zugewiesen" && (!bisher || bisher.quelle !== "zugewiesen");
+      if (besitzerNachher !== _droleGf03 && (neuOderUmgehaengt || wirdZugewiesen))
+        throw new Error("Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu");
+    }
+    // 27.10.2026 · R3.3 (Inhaber-Entscheid) — une correction ne fait pas
+    // sortir une tâche close de son état final : seul `todoStatus` le peut,
+    // par le Wiederöffnen (motif, GF/Administrator).
+    if (bisher && istEndzustand(bisher) && t.status !== undefined && t.status !== bisher.status)
+      throw new Error("Abgeschlossene Aufgabe — Status nur über „Wieder öffnen“ änderbar");
     // « Une correction de titre efface la delegation (quelle, zugewiesenVon,
     // status, deadline, organisation) » (02.09.2026, agents). La leçon des
     // quatre champs du Bloc 26 — « une édition du titre n'efface pas la
@@ -379,7 +410,7 @@ const kv = {
     // reçoit la notification (organiser + tenir la Frist).
     if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
       await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
-        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon }));
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id })); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); }   // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
     return neu;
   },
 
@@ -403,7 +434,7 @@ const kv = {
   //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
   //     n'a pas donné la tâche.
   // ------------------------------------------------------------
-  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis }) {
+  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund }) {
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
@@ -437,14 +468,25 @@ const kv = {
     const alsRolle = urteilRolle(rolle);
     const nb = clean(nachbesserung);
     const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
-      nachbesserung: nb, blockGrund, nachweis, todos: S.todos });
+      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund });
     if (verbot) throw new Error(verbot);
+    // 05.11.2026 — LE MÊME STATUT, DEUX FOIS, N'EST PAS DEUX ÉTAPES. Un rejeu
+    // (ou un double clic) de « erledigt » sur une tâche déjà « erledigt »
+    // ajoutait une ligne erledigt→erledigt au Verlauf. Rien de neuf : la
+    // tâche est rendue telle quelle.
+    if (t.status === status && !nb
+      && (status !== "blockiert" || !clean(blockGrund) || clean(blockGrund) === t.blockGrund)
+      && (status !== "erledigt" || !clean(nachweis) || clean(nachweis) === t.nachweis)) return t;
+    // 27.10.2026 · R3.3 (Inhaber-Entscheid) — le WIEDERÖFFNEN d'une tâche
+    // close : la porte ci-dessus a déjà exigé GF/Administrator et le motif.
+    const wieder = istEndzustand(t) && status !== t.status;
+    const wGrund = wieder ? clean(grund) : "";
     // La rolle entre dans l'histoire LOCALE : sans elle, « qui a rendu
     // compte » n'est lisible que par le nom de la personne — et deux profils
     // d'une même personne se confondraient. C'est cette ligne que relit
     // `melderDerErledigung`, donc la garde ci-dessus.
     const eintrag = { von: t.status || "offen", nach: status, wer: wer || null,
-      rolle: alsRolle || null, ts: jetzt() };
+      rolle: alsRolle || null, ts: jetzt(), ...(wieder ? { grund: wGrund } : {}) };
     const neu = { ...t, status, updatedAt: jetzt(),
       statusVerlauf: [...(t.statusVerlauf || []), eintrag],
       // Le motif du blocage vit tant que la tâche est bloquée, et s'efface
@@ -455,7 +497,19 @@ const kv = {
         : { blockGrund: null, blockiertAm: null }),
       // La preuve, elle, RESTE : elle est le fait, pas une consigne.
       ...(status === "erledigt" && clean(nachweis) ? { nachweis: clean(nachweis) } : {}),
-      erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm),
+      // 27.10.2026 · R3.3 — une tâche REPARTIE (rouverte, blockiert,
+      // unzureichend) n'est plus faite : `erledigtAm` s'efface. Geprüft et
+      // storniert gardent la date à laquelle le travail avait été rendu.
+      erledigtAm: status === "erledigt" ? jetzt()
+        : (["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"].includes(status) ? null : t.erledigtAm),
+      // Le Wiederöffnen d'une tâche geprüft : la marque cesse d'affirmer, et
+      // le fait reste daté — même forme que `todoPruefungAufheben`.
+      ...(wieder && t.status === "geprueft"
+        ? { geprueftVon: null, geprueftAm: null,
+            pruefungVerlauf: [...(t.pruefungVerlauf || []),
+              { von: t.geprueftVon || null, am: t.geprueftAm || null,
+                aufgehobenVon: wer || alsRolle || null, aufgehobenAm: jetzt(), grund: wGrund }] }
+        : {}),
       // Ce qui reste à compléter vit sur la tâche tant qu'elle est rendue, et
       // s'efface dès qu'elle repart : une consigne périmée sous les yeux du
       // porteur vaudrait un écran qui ment.
@@ -486,6 +540,7 @@ const kv = {
       vorher: t.status || "offen", nachher: status,
       ...(status === "unzureichend" ? { grund: nb } : {}),
       ...(status === "blockiert" ? { grund: blockG } : {}),
+      ...(wieder ? { grund: wGrund } : {}),
       details: { titel: t.titel || null, quelle: t.quelle || null,
         besitzerRolle: t.besitzerRolle || null,
         zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null,
@@ -494,6 +549,7 @@ const kv = {
         // garde « qui a rendu compte ne juge pas » serait invérifiable au
         // journal — on lirait un refus possible sans savoir contre qui.
         alsRolle: alsRolle || null,
+        ...(wieder ? { wiedergeoeffnet: true, wiederGrund: wGrund } : {}),
         ...(status === "blockiert" ? { blockGrund: blockG } : {}),
         ...(status === "erledigt" && neu.nachweis ? { nachweis: clean(neu.nachweis) } : {}),
         ...(status === "unzureichend" ? { nachbesserung: nb } : {}),
@@ -517,6 +573,15 @@ const kv = {
     if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
         status, nachbesserung: nb || null, wer: wer || null }));
+    // 27.10.2026 · R3.3 — storniert/verworfen rouverte : les anciens
+    // responsables et le poseur l'apprennent, une cloche par Vorgang.
+    if (wieder && t.status !== "geprueft")
+      for (const n of aufgabeWiedergeoeffnetNotifs(t, { nr: wiederoeffnenNr(t),
+        grund: wGrund, wer: wer || alsRolle || null, status }))
+        await melde(n);
+    if (wieder && t.status === "geprueft" && t.besitzerRolle)
+      await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
+        titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }));
     if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
     // 29.09.2026 — D2 : LE RAPPEL S'ÉTEINT AVEC LE FAIT. Une tâche close
     // garderait sinon sa relance sous les yeux de son porteur jusqu'à la
@@ -561,6 +626,12 @@ const kv = {
       throw new Error("Diese Aufgabe ist abgeschlossen — keine Organisation mehr");
     if (rolle !== undefined && rolle !== null && rolle !== "" && !darfAufgabeMelden(t, rolle))
       throw new Error("Nur die zuständige Abteilung kann sich auf eine Frist festlegen");
+    // 05.11.2026 — LA MÊME PROPOSITION, DEUX FOIS, N'EST PAS DEUX PROPOSITIONS
+    // (banc LAUF 4, DOUBLE CLICK : une seconde ligne de Verlauf et une seconde
+    // cloche au demandeur, qui s'empile faute d'id). Déjà « vorgeschlagen »
+    // avec la même Frist : rien de neuf, la tâche est rendue telle quelle.
+    if (t.organisationStatus === "vorgeschlagen"
+      && (organisationDeadline || t.deadline || null) === (t.organisationDeadline || null)) return t;
     const status = t.status === "offen" ? "in_arbeit" : t.status;
     // « Proposer une organisation change le statut SANS trace au Verlauf »
     // (02.09.2026, agents). `todoStatus` inscrit { von, nach, wer, ts } à
@@ -671,6 +742,9 @@ const kv = {
   //     (« les signatures survivent : elles datent un fait »). L'écran cesse
   //     d'affirmer ; le journal continue de savoir.
   // ------------------------------------------------------------
+  // 27.10.2026 R3.3: bleibt, kein Inhaber-Entscheid für Verengung; „Wiederöffnen
+  // nur GF/Admin“ betrifft End-Zustände, nicht das Aufheben der Endabnahme
+  // (auch Teamleiter und geprueftVon dürfen aufheben, darfPruefungAufheben).
   async todoPruefungAufheben({ id, wer, grund, status = "erledigt" }) {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
@@ -918,8 +992,8 @@ const kv = {
       // d'avant ce soir sont tous nés de l'écran `ziele`, celui du Teamleiter.
       gesetztVon: uebernehmen("gesetztVon", ZIEL_POSEUR_STANDARD),
     };
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
-    // ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
+    if (felder.rolle === ZIEL_AN_ALLE || (z.empfaenger && typeof z.empfaenger === "object")) return zielAnAlleSchreiben(S, felder, alt, z);   // HOTFIX Nr. 3 : plusieurs Empfänger = un Ziel par cible, UNE écriture (voir fin de fichier)
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme objectif posaient 2 objectifs dans la semaine 48, et le taux d'atteinte comptait deux fois le meme objectif.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1146,7 +1220,7 @@ const kv = {
     if (z.rolle)
       await melde(zielZugewiesenNotif(z.rolle, { zielId: id, titel: z.titel,
         periode: z.periode, datum: z.datum, status, urteil: true,
-        nachbesserung: nb || null }));
+        nachbesserung: nb || null })); else if (z.an) await melde(zielGesendetNotif(z.an, { zielId: id, titel: z.titel, periode: z.periode, datum: z.datum, status, urteil: true, nachbesserung: nb || null }));   // HOTFIX Nr. 3 : le verdict sonne aussi à l'adresse
     // 04.09.2026 (19 h 55) — LA QUESTION EST RÉPONDUE, LA CLOCHE PART. Le
     // poseur avait été appelé par la Rückmeldung ; il vient de trancher, donc
     // l'avis « bitte prüfen » ne dit plus rien de vrai et il est RETIRÉ
@@ -1198,7 +1272,7 @@ const kv = {
     }
     // 04.09.2026 (19 h 55) — la TROISIÈME cloche du Ziel : celle qui remonte.
     // Un poseur invité à « prüfen » un objectif effacé cliquerait dans le vide.
-    if (z) await ziehZurueck(`ziel:${id}:rueckmeldung`);
+    if (z) await ziehZurueck(`ziel:${id}:rueckmeldung`); if (z && z.an) { await ziehZurueck(`ziel:${id}:${z.an}`); await ziehZurueck(`ziel:${id}:${z.an}:status`); }   // HOTFIX Nr. 3 : la cloche d'une adresse (dispo, ma:*, ma:<id>) part avec le Ziel
     return { id };
   },
 
@@ -2082,4 +2156,38 @@ export async function seedeDemoKoordination(jetztD = new Date()) {
   try {
     queryClient.invalidateQueries({ queryKey: ["koordination"] });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  30.10.2026 · HOTFIX Nr. 3 (#43) — PLUSIEURS EMPFÄNGER, DÉPLIÉS EN UNE FOIS.
+//  Appelée par `zielSpeichern` APRÈS `zielFehler`, le contrôle du statut et la
+//  garde de la porte (domaine « ziele ») : elle ne juge aucun droit elle-même.
+//  Le plan est pur (`zielAnAllePlan`, logic.js) ; ici, les trois effets — et
+//  chacun UNE fois, au lieu de N écritures concurrentes sur la même clef :
+//    · UNE écriture de `state:koordination` (tous les Ziele dépliés) ;
+//    · UNE ligne au Verlauf (`ziel_angelegt`, ref = la clef de l'envoi, qui
+//      nomme chaque Ziel et sa cible) — pas N écritures du journal ;
+//    · UN lot de cloches (`sendeAlle` : une seule photo de la liste), à l'id
+//      déterministe `ziel:<id>:<cible>`.
+//  Un rejeu dont toutes les clefs existent déjà n'écrit RIEN.
+// ============================================================
+async function zielAnAlleSchreiben(S, felder, alt, z) {
+  if (alt) throw new Error("Ein bestehendes Ziel kann nicht an mehrere Empfänger oder alle Abteilungen gehen — bitte neu anlegen");
+  const auswahl = (z.empfaenger && typeof z.empfaenger === "object") ? z.empfaenger : { alleAbteilungen: true };
+  const plan = zielAnAllePlan(S.ziele, { ...felder, rolle: null }, { clientRequestId: z.clientRequestId,
+    neueId: uid, jetztIso: jetzt(), auswahl });
+  if (!plan.angelegt.length) return plan.alle;
+  await sSet(KOORD_KEY, { ...S, ziele: plan.ziele });
+  await spure({ aktion: "ziel_angelegt", ref: plan.gruppe, vorher: null, nachher: felder.titel || null,
+    details: { titel: felder.titel || null, rolle: null, mehrereEmpfaenger: true,
+      rollen: plan.angelegt.filter((x) => x.rolle).map((x) => x.rolle),
+      adressen: plan.angelegt.filter((x) => x.an).map((x) => x.an),
+      ziele: plan.angelegt.map((x) => ({ id: x.id, rolle: x.rolle || null, an: x.an || null })),
+      periode: felder.periode || null, datum: felder.datum || null,
+      status: felder.status || null, gesetztVon: felder.gesetztVon || null } });
+  const glocken = plan.angelegt.map((x) => (x.rolle
+    ? zielZugewiesenNotif(x.rolle, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum, status: x.status, neu: true })
+    : zielGesendetNotif(x.an, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum }))).filter(Boolean);
+  try { if (glocken.length) await notificationsRepository.sendeAlle(glocken); } catch { /* notif indisponible */ }
+  return plan.alle;
 }

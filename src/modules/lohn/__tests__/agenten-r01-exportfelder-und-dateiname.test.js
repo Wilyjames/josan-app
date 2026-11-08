@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  R01 · A13 (LA TRACE) + A5 (LES BORDS) — CE QUE LE FICHIER DU
 //  STEUERBERATER LAISSE PASSER, ET COMMENT IL S'APPELLE.
@@ -113,7 +114,7 @@ describe("R01 · KETTE · le nom des fichiers de paie", () => {
     const aout = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-08");
     const sept = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-09");
     expect(aout).not.toBe(sept);
-    expect(aout).toBe("Josan_Verlauf_Hans-M-ller_2026-08.csv");
+    expect(aout).toBe("Josan_Verlauf_Hans-Mueller_2026-08.csv");   // AUD-D18-001 (04.11.2026) : ä/ö/ü/ß translittérés (lib/format.js dateiSicher), jamais « M-ller »
     // Le nom est nettoye : un « / » ou un « ; » n'entre plus dans le download.
     expect(lohnDateiname("Verlauf_A/B;C", "monat", "2026-08"))
       .toBe("Josan_Verlauf_A-B-C_2026-08.csv");
@@ -125,9 +126,9 @@ describe("R01 · A5 · les bords d'un champ texte dans le fichier DATEV", () => 
   // « le \r survit » devient donc son contraire.
   it("③ un retour chariot dans un nom ne coupe plus la ligne du fichier DATEV", () => {
     const csv = csvDatev(einMann("Meier\rSchmidt"), { mitarbeiter: [] }, null);
-    expect(csv).not.toContain("\r");
+    expect(csv.replace(/\r\n/g, "\n")).not.toContain("\r");   // E06-4 : le CRLF de fin de ligne est la règle ; aucun \r SEUL ne coupe un champ
     // Un lecteur CSV qui coupe sur \r y voit une ligne de plus.
-    const zeilenLf = csv.split("\n").filter(Boolean).length;
+    const zeilenLf = csv.split(/\r?\n/).filter(Boolean).length;
     const zeilenCr = csv.split(/\r\n|\r|\n/).filter(Boolean).length;
     expect(zeilenCr).toBe(zeilenLf);
   });
@@ -138,16 +139,18 @@ describe("R01 · A5 · les bords d'un champ texte dans le fichier DATEV", () => 
     const nom = "=1+1";
     const datev = csvDatev(einMann(nom), { mitarbeiter: [] }, null);
     const monat = csvMonat(einMann(nom), { mitarbeiter: [] }, null);
-    expect(datev.split("\n")[1].startsWith("'=1+1;")).toBe(true);
-    expect(monat.split("\n")[1].startsWith('"\'=1+1";')).toBe(true);
-    expect(monat.split("\n")[1].startsWith('"=')).toBe(false);
+    // 28.10.2026 · EXT-06b (Koordinator #23) : la Personalnummer ne retombe plus sur le nom — la
+    // colonne 1 est vide (Stammdaten vides), le nom désamorcé vit dans la colonne Name.
+    expect(datev.split(/\r?\n/)[1].startsWith(";'=1+1;")).toBe(true);
+    expect(monat.split(/\r?\n/)[1].startsWith('"\'=1+1";')).toBe(true);
+    expect(monat.split(/\r?\n/)[1].startsWith('"=')).toBe(false);
     // Un champ texte d'un fichier comptable ne doit jamais s'ouvrir en formule.
-    expect(datev.split("\n")[1].startsWith("=")).toBe(false);
+    expect(datev.split(/\r?\n/)[1].startsWith("=")).toBe(false);
   });
 
   it("SAIN · le point-virgule, le guillemet et le saut de ligne sont bien neutralises", () => {
     const csv = csvDatev(einMann('Meier;"Schmidt"\nBerlin'), { mitarbeiter: [] }, null);
-    const zeilen = csv.split("\n").filter(Boolean);
+    const zeilen = csv.split(/\r?\n/).filter(Boolean);
     expect(zeilen).toHaveLength(3);               // en-tete + Grundlohn 1000 + Abzug 2000
     expect(zeilen[1].split(";")).toHaveLength(13); // 8 colonnes + 5 du Vermerk
     expect(zeilen[1]).not.toContain('"');

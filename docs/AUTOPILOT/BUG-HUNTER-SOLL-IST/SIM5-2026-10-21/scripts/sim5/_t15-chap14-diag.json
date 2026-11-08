@@ -1,0 +1,101 @@
+{
+  "quand": "2026-10-25T11:51:04.119Z",
+  "build_servi": "index-BpVJWF4F.js",
+  "etapes": [
+    {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/material/kw43-2026"
+    },
+    {
+      "volets_ancres": [
+        "mat-volet-woche",
+        "mat-volet-bestand",
+        "mat-volet-verbrauch",
+        "mat-volet-abgleich"
+      ]
+    },
+    {
+      "volets_libelles": [
+        "Woche (bearbeiten)",
+        "Verlauf",
+        "Bestand & Radar",
+        "Material-Lage mit Verbrauch",
+        "📷 QR-Verfolgung",
+        "📉 Lage & Analyse",
+        "⚖️ Lager-Abgleich"
+      ]
+    },
+    {
+      "bestand_sections": [
+        "INVENTAR — LAGERBESTAND (34)",
+        "NACHBESTELL-RADAR (1)",
+        "RÜCKGABE-RADAR (19) — DRAUSSEN: 1965,00 €"
+      ]
+    },
+    {
+      "bestand_ancres": [
+        "menue-eintrag-material",
+        "mat-volet-woche",
+        "mat-volet-bestand",
+        "mat-volet-verbrauch",
+        "mat-volet-abgleich",
+        "mat-verbrauchsart-2326aa26-9fb1-467f-a63c-b09d27eb63bb",
+        "mat-verbrauchsart-2326aa26-9fb1-467f-a63c-b09d27eb63bb-wahl",
+        "mat-verbrauchsart-2326aa26-9fb1-467f-a63c-b09d27eb63bb-offen",
+        "mat-verbrauchsart-std-buero-schrank",
+        "mat-verbrauchsart-std-buero-schrank-wahl",
+        "mat-verbrauchsart-std-buero-schrank-offen",
+        "mat-verbrauchsart-std-atws-se",
+        "mat-verbrauchsart-std-atws-se-wahl",
+        "mat-verbrauchsart-std-atws-se-offen",
+        "mat-verbrauchsart-std-atws-se-td",
+        "mat-verbrauchsart-std-atws-se-td-wahl",
+        "mat-verbrauchsart-std-atws-se-td-offen",
+        "mat-verbrauchsart-std-atws-zollner",
+        "mat-verbrauchsart-std-atws-zollner-wahl",
+        "mat-verbrauchsart-std-atws-zollner-offen",
+        "mat-verbrauchsart-std-atws-zollner-td",
+        "mat-verbrauchsart-std-atws-zollner-td-wahl",
+        "mat-verbrauchsart-std-atws-zollner-td-offen",
+        "mat-verbrauchsart-b9d8a89e-0279-4ddc-b2d9-753a68d288c3",
+        "mat-verbrauchsart-b9d8a89e-0279-4ddc-b2d9-753a68d288c3-wahl",
+        "mat-verbrauchsart-b9d8a89e-0279-4ddc-b2d9-753a68d288c3-offen",
+        "mat-verbrauchsart-std-buero-tisch",
+        "mat-verbrauchsart-std-buero-tisch-wahl",
+        "mat-verbrauchsart-std-buero-tisch-offen",
+        "mat-verbrauchsart-std-box",
+        "mat-verbrauchsart-std-box-wahl",
+        "mat-verbrauchsart-std-box-offen",
+        "mat-verbrauchsart-std-buero-stuhl",
+        "mat-verbrauchsart-std-buero-stuhl-wahl",
+        "mat-verbrauchsart-std-buero-stuhl-offen",
+        "mat-verbrauchsart-std-buero-computer",
+        "mat-verbrauchsart-std-buero-computer-wahl",
+        "mat-verbrauchsart-std-buero-computer-offen",
+        "mat-verbrauchsart-std-buero-handy",
+        "mat-verbrauchsart-std-buero-handy-wahl"
+      ]
+    },
+    {
+      "verfolgung_sections": [
+        "ECHTZEIT-ÜBERSICHT — MATERIAL (125)",
+        "RÜCKGABEN OFFEN (23)"
+      ]
+    },
+    {
+      "verfolgung_ancres": [
+        "menue-eintrag-material",
+        "mat-volet-woche",
+        "mat-volet-bestand",
+        "mat-volet-verbrauch",
+        "mat-volet-abgleich",
+        "material-qr-scannen",
+        "material.material.ausgabe-stornieren",
+        "material-transferieren",
+        "mobbar-material"
+      ]
+    },
+    {
+      "nb_articles_listes": 0
+    }
+  ]
+}

@@ -61,6 +61,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { bezugText } from "../../../lib/konsequenzen.js";
+import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../../verwaltung/mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
 import { SCHREIB_BEREICHE, FUHRPARK_SCHREIBT, schreibRollen } from "../../../lib/roles.js";
 import {
   fuehrerscheinSperre, fuehrerscheinStatus, fuehrerscheinSperrText,
@@ -261,16 +262,35 @@ describe("S45 · le ROUGE de la confirmation, nommé pour ce qu'il est", () => {
     // Pourquoi « les 10 premières options » ne pouvaient PAS contenir le témoin :
     // `add()` concatène à la FIN, et le select du Fuhrpark rend `mitarbeiter`
     // dans l'ordre reçu, sans tri ni filtre.
-    expect(APP).toContain("const add=()=>{const m=neuerMitarbeiterMitSpur();mitarbeiterSchreiben(frisch=>({...frisch,");
-    expect(APP).toContain("mitarbeiter:[...(frisch.mitarbeiter||[]),m]}))");
-    expect(APP, "la fiche naît sans nom propre et se remplit ensuite")
-      .toContain('name:"Neuer Mitarbeiter"');
+    // 25.10.2026 — BORNE DERIVEE, PLUS RECOPIEE (lecon L01/R22 : une signature
+    // recopiee ment des qu'elle bouge, et ce banc mesure un FAIT, pas un texte).
+    // Le hotfix STAMM-NEUE-FICHE-ZWEIMAL a rendu la mutation idempotente (la
+    // file rejoue le rappel dix fois) : elle n'appende plus aveuglement. LE
+    // FAIT QUE CE BANC MESURE EST INTACT — quand la fiche n'est pas deja la,
+    // elle part EN FIN de liste.
+    expect(APP).toContain("const add=()=>{const m=neuerMitarbeiterMitSpur();");
+    expect(APP, "appendue a la FIN, derriere la garde d'idempotence")
+      .toMatch(/\[\.\.\.\(frisch\.mitarbeiter\|\|\[\]\),m\]/);
+    // 31.10.2026 · K1-BAU-BANK6 (r363.5) — LE LIEU A CHANGÉ, PAS LE FAIT.
+    // Depuis M16 (`fix/m16-kette-wurzel` 5f227f484) la fabrique de la fiche et
+    // sa borne `mitarbeiter_angelegt` vivent dans
+    // modules/verwaltung/mitarbeiterAnlegen.js ; la fermeture d'App.jsx
+    // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
+    // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
+    // JOUE la fabrique au lieu de croire un commentaire.
+    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
+      .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
+    const borne = [];
+    const fiche = ficheMitSpur({ sperre: null, uid: () => "neu-1", logEreignis: (z) => { borne.push(z); return Promise.resolve(); } });
+    expect(fiche.name, "la fiche naît sans nom propre et se remplit ensuite").toBe("Neuer Mitarbeiter");
     expect(BEREICH, "aucun tri, aucun filtre : l'ordre du magasin est l'ordre du select")
       .toContain("const fahrerOptionen = (mitarbeiter || []).map((m) => (");
     // Pourquoi le Verlauf ne portait QUE « Mitarbeiter geändert » : c'est la
     // signature d'une fiche remplie champ par champ, un événement par champ.
     expect(APP).toContain('aktion:"mitarbeiter_geaendert"');
-    expect(APP).toContain('aktion:"mitarbeiter_angelegt"');
+    expect(borne.map((z) => [z.domaene, z.aktion, z.ref]), "et sa naissance est UNE ligne mitarbeiter_angelegt")
+      .toEqual([["stammdaten", "mitarbeiter_angelegt", "neu-1"]]);
     // Et pourquoi le libellé change entre deux passages : sans permis il porte
     // « ⛔ … », avec un permis valable il n'est QUE le nom.
     expect(BEREICH).toContain("fahrerOptionLabel(m.name, fsVon(m.id), tt)");

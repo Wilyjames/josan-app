@@ -35,7 +35,7 @@ import { dayDate, berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName, euro } from "../../lib/format.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
-import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar } from "./logic.js";
+import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar, betragVorschlag } from "./logic.js";
 
 /** D ou vient la consommation d une estimation. `keine` : rien ne la dit. */
 export const VERBRAUCH_QUELLE = Object.freeze({ FAHRZEUG: "fahrzeug", FLOTTE: "flotte", KEINE: "keine" });
@@ -176,8 +176,15 @@ export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}
 }
 
 /** Un trajet chiffre : km aller et retour, litres, euros. Ce qui manque
- *  reste `null` AVEC son motif. */
-export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL = null } = {}) {
+ *  reste `null` AVEC son motif.
+ *
+ *  ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
+ *  AUSSI à l'estimation — même fabricant (`betragVorschlag`), même règle lue
+ *  (`verbrauchRegeln().wegToleranzProzent`, portée par l'appelant), jamais un
+ *  second chiffre. Ainsi l'écart mesuré par l'alarme (ausgezahlt ↔ Schätzung)
+ *  redevient ce qu'il était à tolérance égale. Les LITRES restent physiques
+ *  (km réels × l/100) : la tolérance majore l'argent du trajet, pas le moteur. */
+export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL = null, wegToleranzProzent = 0 } = {}) {
   const d = planungsDistanz(matrix, { art: MATRIX_ART.MA_BAU, von: fahrt && fahrt.von, nach: fahrt && fahrt.nach });
   if (d.km == null) {
     const grund = d.grund === DISTANZ_GRUND.ADRESSE_FEHLT || !clean(fahrt && fahrt.von) || !clean(fahrt && fahrt.nach)
@@ -188,7 +195,7 @@ export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL
   const l100 = verbrauch && verbrauch.l100;
   if (!(l100 > 0)) return { ...fahrt, km, liter: null, eur: null, grund: SCHAETZ_WORT.keinVerbrauch };
   const liter = r2(km * l100 / 100);
-  const eur = preisEurL > 0 ? r2(liter * preisEurL) : null;
+  const eur = preisEurL > 0 ? betragVorschlag(km, l100, preisEurL, wegToleranzProzent) : null;
   return { ...fahrt, km, liter, eur, grund: eur == null ? SCHAETZ_WORT.preisFehlt : "" };
 }
 
@@ -215,11 +222,75 @@ function tagDerAnfrage(a) {
   return isNaN(d) ? "" : berlinTag(d);
 }
 
+// ------------------------------------------------------------
+//  Q13b (04.11.2026, décision du propriétaire · AUD-D11-411) — « AVERTIR À
+//  L'ANNAHME SI AUCUN VÉHICULE N'EST PLANIFIÉ (SANS BLOQUER) ».
+//  Mesuré en KW 45 : deux Tankgelder de Schicht versés, puis découverts dans
+//  le Verbrauch sous « AUSGEZAHLT (OHNE AUTO) · keine Fahrt im Plan ». La
+//  question se pose AVANT l'argent : ce Mitarbeiter a-t-il, CE jour-là, une
+//  Schicht dont la case « Auto » du Wochenplan est cochée ? C'est la MÊME
+//  donnée que la ventilation du Verbrauch (`mitAuto`, `e.auto`).
+//  @returns {{ geplant: true|false|null, datumIso: string }} — `null` quand on
+//  ne sait pas (plan non lu, semaine absente, jour illisible) : on ne crie
+//  pas sur une inconnue.
+// ------------------------------------------------------------
+export function fahrzeugGeplant(anfrage, weeks = []) {
+  const unbekannt = { geplant: null, datumIso: "" };
+  if (!anfrage || !Array.isArray(weeks) || !weeks.length) return unbekannt;
+  let datumIso = "";
+  const k = !anfrage.besonderheit ? schichtKoordinaten(anfrage.schichtId) : null;
+  if (k) {
+    const w = weeks.find((x) => x && x.tag === k.tag);
+    const d = w ? dayDate(w.monday, k.d) : null;
+    datumIso = d ? berlinTag(d) : "";
+  } else datumIso = tagDerAnfrage(anfrage);
+  if (!datumIso) return unbekannt;
+  const woche = weeks.find((w) => w && wochenTage(w).includes(datumIso));
+  if (!woche) return unbekannt;
+  const tag = wochenTage(woche).indexOf(datumIso);
+  const geplant = weekEinsaetze(woche).some((e) => e && e.tag === tag && e.auto
+    && (e.id === anfrage.schichtId || gleicheMa(anfrage, e.maId, e.name)));
+  return { geplant, datumIso };
+}
+
 /** Les sept jours ISO d une semaine du plan, ou [] si la semaine n a pas de lundi. */
 export function wochenTage(week) {
   const out = [];
   for (let t = 0; t < 7; t++) { const d = dayDate(week && week.monday, t); if (d) out.push(berlinTag(d)); }
   return out.length === 7 ? out : [];
+}
+
+// ------------------------------------------------------------
+//  LE RESTE (decision Inhaber, lot kraftstoff-rest, 07.11.2026).
+//  « le reste c est l argent qu il a recu - l argent qu il a reellement
+//  depense pour la transaction dont il a fait l Anfrage » (Wilfrid).
+//  Pour chaque Anfrage PAYEE (une transaction existe, montant non nul) :
+//   . avec Tankbeleg (statut autre que « fehlt », belegBetrag lisible) :
+//     ausgezahlt - belegBetrag entre dans la somme ; negatif si le plein a
+//     coute plus que l argent recu, et on l affiche tel quel ;
+//   . sans Tankbeleg : hors de la somme, listee dans `ohneBeleg`
+//     (« Tankbeleg fehlt »). Un reste ne se devine pas.
+//  Une Anfrage non payee n entre nulle part. `rest` vaut `null` quand
+//  aucune Anfrage avec Beleg ne le porte (semaine vide, ou tout manque).
+//  ausgezahlt = transaktion.betrag, sinon betragFreigegeben (le meme juge
+//  que `auszahlungOhneBeleg`).
+// ------------------------------------------------------------
+export function restDerAnfragen(anfragen = []) {
+  let restCt = 0, mitBeleg = 0;
+  const ohneBeleg = [];
+  for (const a of anfragen || []) {
+    if (!a || !a.transaktion) continue;
+    const t = a.transaktion.betrag != null ? +a.transaktion.betrag
+      : a.betragFreigegeben != null ? +a.betragFreigegeben : NaN;
+    if (!Number.isFinite(t)) continue;
+    const b = a.beleg;
+    const belegDa = b && b.status && b.status !== "fehlt" && b.belegBetrag != null
+      && Number.isFinite(+b.belegBetrag);
+    if (belegDa) { restCt += Math.round(t * 100) - Math.round(+b.belegBetrag * 100); mitBeleg++; continue; }
+    if (t === 0) continue;   // 0,00 EUR verse : rien a justifier (n 108)
+    ohneBeleg.push({ id: a.id || null, ausgezahlt: Math.round(t * 100) / 100 });
+  }
+  return { rest: mitBeleg ? restCt / 100 : null, mitBeleg, ohneBeleg };
 }
 
 // ------------------------------------------------------------
@@ -230,15 +301,21 @@ export function wochenTage(week) {
  *   { maId, name, verbrauch: { l100, quelle, fahrzeug },
  *     tage: [7 x { km, liter, eur, fahrten, offen }],
  *     schaetzung: { km, liter, eur, offen, vollstaendig },
- *     ausgezahlt, rest, abweichungPz, ueberSchwelle,
+ *     ausgezahlt, rest, restSchaetzung, abweichungPz, ueberSchwelle,
  *     ohneAuto (Tankgeld d une Schicht du plan sans la case « Auto », a part),
  *     ausserhalb: { materialabholung, werkstatt, buero, sonstiges, summe },
  *     fahrten: [...] }
- *  `rest` et `abweichungPz` sont `null` quand l estimation n est pas
- *  complete : un reste calcule sur une moitie de semaine mentirait.
+ *  `restSchaetzung` (defalque 416 ③ / 419 ④ = Schaetzung - Ausgezahlt) et
+ *  `abweichungPz` sont `null` quand l estimation n est pas complete.
+ *  `rest` (decision Inhaber, lot kraftstoff-rest) = somme, sur les Anfragen
+ *  payees de la semaine, de (ausgezahlt - Tankbeleg) ; `restOhneBeleg` liste
+ *  les payees sans Beleg, hors de la somme. Voir `restDerAnfragen`.
  */
 export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, matrix = {},
-  fahrzeuge = [], preisEurL = null, anfragen = [], schwelleProzent = VERBRAUCH_SCHWELLE_STANDARD } = {}) {
+  fahrzeuge = [], preisEurL = null, anfragen = [], schwelleProzent = VERBRAUCH_SCHWELLE_STANDARD,
+  // Ordre du 24.10 : la Weg-Toleranz de la règle Kraftstoff, portée par
+  // l'appelant (ce fichier est PUR — il ne lit aucun magasin). 0 = hier.
+  wegToleranzProzent = 0 } = {}) {
   const tage = wochenTage(week);
   const weekTag = week ? week.tag : null;
   const schwelle = +schwelleProzent > 0 ? +schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;
@@ -273,7 +350,7 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
 
   const zeilen = [...jeMa.values()].map((z) => {
     const verbrauch = verbrauchDesMitarbeiters(fahrzeuge, z.maId);
-    const fahrten = z.fahrten.map((f) => fahrtSchaetzen(f, { matrix, verbrauch, preisEurL }));
+    const fahrten = z.fahrten.map((f) => fahrtSchaetzen(f, { matrix, verbrauch, preisEurL, wegToleranzProzent }));
     const tagZeilen = tage.map((iso) => {
       const fs = fahrten.filter((f) => f.datumIso === iso);
       const offen = fs.filter((f) => f.eur == null).length;
@@ -305,12 +382,23 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
     const ausgezahlt = ausgezahltCt / 100;
     const ohneAuto = ohneAutoCt / 100;
     const vergleichbar = schaetzung.vollstaendig && fahrten.length > 0;
-    const rest = vergleichbar ? r2(schaetzung.eur - ausgezahlt) : null;
+    // Decision Inhaber (lot kraftstoff-rest) : le reste n est plus
+    // « Schaetzung - Ausgezahlt », c est l argent recu moins l argent
+    // reellement depense, Anfrage par Anfrage (voir `restDerAnfragen`).
+    const restStand = restDerAnfragen(z.anfragen);
+    const rest = restStand.rest;
+    // Verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd (B-1) : la
+    // defalque des clauses 416 ③ / 419 ④ reste, sous son propre nom. Elle est
+    // `null` quand l estimation n est pas complete : un reste calcule sur une
+    // moitie de semaine mentirait. Le negatif se voit.
+    const restSchaetzung = vergleichbar ? r2(schaetzung.eur - ausgezahlt) : null;
     const abweichungPz = vergleichbar && schaetzung.eur > 0
       ? Math.round(((ausgezahlt - schaetzung.eur) / schaetzung.eur) * 1000) / 10 : null;
     return {
       maId: z.maId, name: z.name, verbrauch, tage: tagZeilen, schaetzung,
-      ausgezahlt, rest, abweichungPz,
+      ausgezahlt, rest, restSchaetzung, abweichungPz,
+      // Les Anfragen payees sans Tankbeleg : hors du reste, affichees « Tankbeleg fehlt ».
+      restOhneBeleg: restStand.ohneBeleg,
       // Tankgeld d une Schicht du plan SANS la case « Auto » : a part, sous
       // son propre nom, ni sur l estimation ni parmi les motifs hors plan.
       ohneAuto,
@@ -322,7 +410,7 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
       ausserhalb, fahrten,
     };
   }).sort((a, b) => (b.ueberSchwelle - a.ueberSchwelle) || String(a.name).localeCompare(String(b.name), "de"));
-  return { weekTag, tage, schwelle, zeilen };
+  return { weekTag, tage, schwelle, wegToleranzProzent: +wegToleranzProzent > 0 ? +wegToleranzProzent : 0, zeilen };
 }
 
 // ------------------------------------------------------------
@@ -379,7 +467,7 @@ export const KS_SCHAETZ_EMPFAENGER = Object.freeze(["kraftstoff"]);
 /** Le prefixe d UNE semaine : le balayage ne touche qu a elle. */
 export const ksSchaetzPraefixDerWoche = (weekTag) => `${KS_SCHAETZ_PRAEFIX}${weekTag}:`;
 
-export const ksSchaetzGlockenId = (weekTag, maId) => `${ksSchaetzPraefixDerWoche(weekTag)}${maId}`;
+export const ksSchaetzGlockenId = (weekTag, maId, drole = KS_SCHAETZ_HISTORISCH) => (drole === KS_SCHAETZ_HISTORISCH ? `${ksSchaetzPraefixDerWoche(weekTag)}${maId}` : `${ksSchaetzPraefixDerRolle(weekTag, drole)}${maId}`); // 27.10.2026 (audit, défaut 7) : le rôle entre dans l'id — voir `ksSchaetzPraefixDerRolle` en fin de fichier
 
 const zahlDe = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
 // 08.10.2026 · n°91 : aucun euro ne se compose a la main ; la porte de format.js.
@@ -391,7 +479,7 @@ const euroDe = (x) => euro(Math.round(x * 100) / 100);
  *  `jeWoche` porte UNE entree par semaine LUE (meme sans alerte) : la sortie
  *  ne balaie que les semaines qu elle a effectivement regardees.
  */
-export function verbrauchAlarmGlocken(wochen = [], { tt = (x) => x } = {}) {
+export function verbrauchAlarmGlocken(wochen = [], { tt = (x) => x, empfaenger = KS_SCHAETZ_EMPFAENGER } = {}) {
   const lot = [], jeWoche = [];
   let ohneId = 0;
   for (const w of wochen || []) {
@@ -400,8 +488,8 @@ export function verbrauchAlarmGlocken(wochen = [], { tt = (x) => x } = {}) {
     for (const z of w.zeilen || []) {
       if (!z.ueberSchwelle) continue;
       if (!z.maId) { ohneId += 1; continue; }
-      for (const drole of KS_SCHAETZ_EMPFAENGER) {
-        const id = ksSchaetzGlockenId(w.weekTag, z.maId);
+      for (const drole of empfaenger) {
+        const id = ksSchaetzGlockenId(w.weekTag, z.maId, drole);
         sollIds.push(id);
         lot.push({
           id, an: "dispo:" + drole, typ: VERBRAUCH_PRUEF_TYP, prioritaet: "warnung",
@@ -429,4 +517,22 @@ export function aktuelleWoche(weeks = [], heuteIsoTag = "") {
 export function zeileDesMitarbeiters(woche, { maId = "", name = "" } = {}) {
   return ((woche && woche.zeilen) || []).find((z) =>
     (maId && z.maId === maId) || (name && gleicherName(z.name, name))) || null;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 7, F1 latent) — UN ID PAR
+//  DESTINATAIRE. La boucle sur `KS_SCHAETZ_EMPFAENGER` fabriquait le MÊME
+//  id pour chaque profil : au premier rôle ajouté, `sendeAlle` (qui remplace
+//  par id) n'aurait gardé que la cloche du dernier. Le rôle entre donc dans
+//  l'id, sous son propre préfixe `ks-schaetzung:<semaine>:<rôle>:` (un
+//  balayage par rôle reste possible).
+//  COMPATIBILITÉ : le profil historique « kraftstoff » garde l'id d'hier
+//  (`ks-schaetzung:<semaine>:<maId>`) — aucune cloche vivante ne change
+//  d'identifiant, donc aucune ne repart « neuve » au déploiement. Le
+//  balayage de la semaine (`jeWoche[].praefix`, le préfixe de la SEMAINE)
+//  couvre les deux formes : un ancien id hors soll s'en va comme avant.
+// ------------------------------------------------------------
+const KS_SCHAETZ_HISTORISCH = "kraftstoff";
+export function ksSchaetzPraefixDerRolle(weekTag, drole) {
+  return `${ksSchaetzPraefixDerWoche(weekTag)}${drole}:`;
 }

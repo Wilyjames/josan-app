@@ -1,0 +1,15 @@
+{
+  "familie": "tor-notificationsRepository-quittungZuruecknehmen",
+  "schirm": "ma",
+  "braucht": ["id", "grund"],
+  "toren": ["notificationsRepository.quittungZuruecknehmen"],
+  "schritte": [
+    { "klick": "schale-glocke-knopf" },
+    { "warte": "schale-glocke-panel" },
+    { "klick": "[data-anker=\"glocke.entscheidung-aendern\"][data-id=\"${eingabe.id}\"]", "nav": true },
+    { "fuelle": "[data-anker=\"glocke.korrektur-grund\"][data-id=\"${eingabe.id}\"]", "wert": "$eingabe.grund" },
+    { "klick": ".nc-rueck:has([data-anker=\"glocke.korrektur-grund\"][data-id=\"${eingabe.id}\"]) button:has-text(\"Quittung zurücknehmen\")" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Cloche de la coque (écran du Mitarbeiter). Ancres : schale-glocke-knopf = NotificationBell.jsx:246, schale-glocke-panel = :287, glocke.entscheidung-aendern = NotificationCenter.jsx:82 (data-id={n.id}), glocke.korrektur-grund = :90 (data-id={n.id}). Le bouton « ↩ Quittung zurücknehmen » (NotificationCenter.jsx:105-118, rendu seulement si n.bestaetigt_am) n'a pas d'ancre : visé par son libellé source dans le .nc-rueck du champ de CETTE notification (le champ porte data-id). Son clic OUVRE une boîte frage (titre « Quittung zurücknehmen? », gefahr, okLabel « Ja, Quittung zurücknehmen », :107-113) : le pas bestaetige la confirme, et c'est elle qui appelle onKorrigieren(n,\"quittung\",grund) -> NotificationBell.jsx:217 quittungZuruecknehmen(n.id, grund). Le libellé du bouton de la boîte n'est pas dans le sélecteur du pas ⑤ (la boîte est hors .nc-rueck). Id de notification réel, rendu par data-id."
+}

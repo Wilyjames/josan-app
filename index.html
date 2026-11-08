@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1523">
 <title>JOSAN Cockpit — Einsatzplanung</title>
@@ -39,6 +41,14 @@
   --fs-3xs:9px;--fs-xxs:10px;--fs-xs:11px;--fs-sm:12px;--fs-md:13px;--fs-lg:15px;--fs-xl:17px;--fs-2xl:19px;--fs-3xl:22px;--fs-4xl:26px;--fs-5xl:30px;
 }
 html,body{margin:0;font-family:var(--jf)}
+/* 28.10.2026 (EXT-51) : APK = TWA, Chrome-Pull-to-refresh aus ab dem ersten Frame (Ladebildschirm inklusive). */
+html,body{overscroll-behavior-y:none}
+/* 05.11.2026 · Lot E5 — PAS DE FLASH BLANC AU DÉMARRAGE. Tant que le voile de
+   chargement (#boot0) est là, la page entière porte SA couleur (celle du
+   manifeste et de l'écran de lancement) : plus de bande blanche avant qu'il
+   peigne, ni entre le splash du téléphone et le voile. Le voile parti, la
+   règle tombe d'elle-même et l'app peint son propre fond. */
+:root:has(#boot0),:root:has(#boot0) body{background-color:#0C1826}
 /* 04.09.2026 (00 h 30), R24 A9 mesuré par sonde : le voile n'avait qu'un dégradé (fond
    « jamais peint » pour un lecteur de contraste) et son sous-titre gris tombait à 4,25:1 ;
    à 360 px la marque débordait à gauche. Fond plein sous le dégradé, encre relevée, marque
@@ -47,9 +57,8 @@ html,body{margin:0;font-family:var(--jf)}
   background-color:#0C1826;
   background-image:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);color:#9AA6B5}
 #boot0 .b0c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:b0in .6s ease;max-width:100%;padding:0 12px;box-sizing:border-box}
-#boot0 .b0logo{height:64px;width:auto;background:#fff;padding:14px 22px;border-radius:20px;
-  box-shadow:0 24px 56px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
-  animation:b0float 2.8s ease-in-out infinite}
+#boot0 .b0logo{display:block;width:200px;height:auto;overflow:visible;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55))}   /* 06.11 design : le trait or, plus la pastille blanche. 07.11 hotfix (Wilfrid : « au chargement de la page comme c est rapide il faut laisser le logo non animé ») : plus de flottement ni de tracé, le logo est posé, entier */
+#boot0 .b0logo path{stroke-dasharray:none;stroke-dashoffset:0}
 #boot0 .b0mark{display:flex;flex-direction:column;align-items:center;gap:4px}
 #boot0 .b0mark b{color:#EFE6CE;font-weight:900;font-size:23px;letter-spacing:6px;padding-left:6px}
 #boot0 .b0mark i{color:#C29A4B;font-style:normal;font-weight:800;font-size:11px;letter-spacing:9px}
@@ -58,30 +67,17 @@ html,body{margin:0;font-family:var(--jf)}
   background:linear-gradient(90deg,transparent,#C29A4B,#EAD9AE,transparent);animation:b0slide 1.25s ease-in-out infinite}
 #boot0 .b0sub{font-size:12px;letter-spacing:2.5px;color:#9AA6B5;text-transform:uppercase}
 @keyframes b0in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes b0float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes b0slide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}
 </style>
 </head>
-<body>
+<!-- 04.11.2026 · Inhaber : « l'app doit ignorer les systèmes de traduction automatique … la seule langue sur l'app c'est l'allemand ». translate="no" + notranslate + meta google : Chrome/Google Translate, Edge, Safari et Samsung Internet ne réécrivent plus le DOM (ce qui cassait la mise en page et React). -->
+<body translate="no" class="notranslate">
 <div id="root"><div id="boot0"><div class="b0c">
-  <img class="b0logo" src="/logo.png" alt="Josan Cockpit"/>
+  <svg class="b0logo" viewBox="24 76 560 236" width="200" height="84" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Josan-Bahnbetrieb"><defs><linearGradient id="b0g" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="584" y2="0"><stop offset="0" stop-color="#C29A4B" stop-opacity=".4"/><stop offset=".14" stop-color="#F3E3B8"/><stop offset=".42" stop-color="#D9B36A"/><stop offset=".72" stop-color="#C29A4B"/><stop offset="1" stop-color="#A9823D" stop-opacity="0"/></linearGradient></defs><g stroke="url(#b0g)"><path pathLength="1" d="M580 150 C 460 130, 330 120, 250 127 C 175 135, 118 167, 92 199 C 81 214, 92 227, 118 225 L 580 186" stroke-width="8"/><path pathLength="1" d="M206 106 C 290 86, 400 88, 490 112" stroke-width="6"/><path pathLength="1" d="M134 168 C 150 150, 172 142, 204 140 L 192 160 C 172 162, 152 166, 134 168 Z" stroke-width="6"/><path pathLength="1" d="M232 158 C 330 141, 450 143, 580 160" stroke-width="5.5"/><path pathLength="1" d="M188 190 C 300 167, 430 163, 580 174" stroke-width="5.5"/><path pathLength="1" d="M84 242 C 220 232, 400 214, 580 196" stroke-width="7"/><path pathLength="1" d="M36 264 L 330 227" stroke-width="5.5"/><path pathLength="1" d="M58 286 L 440 232" stroke-width="5.5"/><path pathLength="1" d="M180 302 L 580 214" stroke-width="6.5"/></g></svg>
   <div class="b0mark"><b>JOSAN</b><i>COCKPIT</i></div>
   <div class="b0bar"><span></span></div>
   <div class="b0sub">wird geladen</div>
 </div></div></div>
-<!-- 03.09.2026 (17 h 30), R24 A8 : le voile a froid est le SEUL texte vu avant
-     que l app ne parle — il ne parlait qu allemand. Il suit desormais la langue
-     de connexion enregistree (josan_login_lang, AuthGate) ou celle du
-     navigateur ; l allemand reste le repli ecrit dans la page. Six mots, en
-     dur : aucun dictionnaire n est charge a cet instant. -->
-<script>
-try{
-  var b0l=(localStorage.getItem("josan_login_lang")||navigator.language||"de").slice(0,2).toLowerCase();
-  var b0m={de:"wird geladen",fr:"chargement",en:"loading",tr:"yükleniyor",pl:"ładowanie",ro:"se încarcă"};
-  var b0e=document.querySelector("#boot0 .b0sub");
-  if(b0e&&b0m[b0l])b0e.textContent=b0m[b0l];
-}catch(e){}
-</script>
-<script type="module" src="/src/main.jsx"></script>
+<script async src="/boot-wache.js"></script><script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

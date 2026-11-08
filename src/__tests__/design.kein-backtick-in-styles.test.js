@@ -31,41 +31,55 @@ import path from "node:path";
 import process from "node:process";
 
 const FICHIER = path.resolve(process.cwd(), "src/styles.js");
+// B-04 v3 (Auflage 6, Urteil K4-PRÜFER-29 #43 6539912547) : les feuilles
+// sœurs sous src/styles/ (tablet.js, signatur-quer.js, …) sont interpolées
+// dans le même template literal et portent le même piège.
+const DOSSIER = path.resolve(process.cwd(), "src/styles");
+const FICHIERS = [FICHIER, ...fs.readdirSync(DOSSIER).filter((f) => f.endsWith(".js")).sort().map((f) => path.join(DOSSIER, f))];
+
+/** Les lignes d'un fichier où un backtick se trouve dans un commentaire CSS. */
+function backticksImKommentar(datei) {
+  const src = fs.readFileSync(datei, "utf8");
+  const zeilen = src.split(/\r?\n/);
+
+  // On ne parse pas le JS : on suit l'état « dans un commentaire /* … */ »,
+  // ce qui suffit — les backticks fautifs ont toujours été là.
+  let imKommentar = false;
+  const treffer = [];
+  zeilen.forEach((z, i) => {
+    let rest = z;
+    while (rest.length) {
+      if (!imKommentar) {
+        const auf = rest.indexOf("/*");
+        if (auf < 0) break;
+        rest = rest.slice(auf + 2);
+        imKommentar = true;
+      } else {
+        const zu = rest.indexOf("*/");
+        const teil = zu < 0 ? rest : rest.slice(0, zu);
+        if (teil.includes("`")) {
+          treffer.push(`${i + 1}: ${z.trim().slice(0, 70)}`);
+        }
+        if (zu < 0) break;
+        rest = rest.slice(zu + 2);
+        imKommentar = false;
+      }
+    }
+  });
+  return treffer;
+}
 
 describe("styles.js — le CSS vit dans un template literal", () => {
   it("aucun backtick dans un commentaire CSS", () => {
-    const src = fs.readFileSync(FICHIER, "utf8");
-    const zeilen = src.split(/\r?\n/);
-
-    // On ne parse pas le JS : on suit l'état « dans un commentaire /* … */ »,
-    // ce qui suffit — les backticks fautifs ont toujours été là.
-    let imKommentar = false;
-    const treffer = [];
-    zeilen.forEach((z, i) => {
-      let rest = z;
-      while (rest.length) {
-        if (!imKommentar) {
-          const auf = rest.indexOf("/*");
-          if (auf < 0) break;
-          rest = rest.slice(auf + 2);
-          imKommentar = true;
-        } else {
-          const zu = rest.indexOf("*/");
-          const teil = zu < 0 ? rest : rest.slice(0, zu);
-          if (teil.includes("`")) {
-            treffer.push(`${i + 1}: ${z.trim().slice(0, 70)}`);
-          }
-          if (zu < 0) break;
-          rest = rest.slice(zu + 2);
-          imKommentar = false;
-        }
-      }
-    });
-
-    expect(treffer,
+    expect(backticksImKommentar(FICHIER),
       "un backtick de commentaire ferme le template literal — "
       + "citer sans backticks dans ce fichier").toEqual([]);
   });
+
+  it.each(FICHIERS.slice(1).map((f) => [path.relative(process.cwd(), f), f]))(
+    "B-04 v3 : aucun backtick dans un commentaire CSS de %s", (_n, f) => {
+      expect(backticksImKommentar(f), "même piège que styles.js").toEqual([]);
+    });
 
   it("le fichier reste importable — la garde ci-dessus n'est pas décorative", async () => {
     // Si le premier banc passe et que celui-ci tombe, la cause est ailleurs :

@@ -469,7 +469,17 @@ function reihenfolgeFusion(lauf, kB, kM, kS, gemeinsam) {
  * chemins différents se comparent sur la MÊME forme.
  */
 export function planZusammenfuehren(basis, meins, server) {
-  const norm = (w) => unpackWeek(packWeek(w || { tag: "", monday: null, blocks: [] }));
+  // 05.11.2026 · LAUF 4 — UNE SEMAINE ABSENTE N'A PAS DÉCIDÉ D'UN TAG VIDE.
+  // L'index peut nommer une semaine que personne n'a encore écrite (l'index
+  // part avant la semaine). Le serveur rend alors `null`, normalisé ici en
+  // semaine vide : avec `tag: ""`, la fusion lisait « le collègue a vidé le
+  // tag » et l'imposait — la semaine s'écrivait SANS tag, et toutes ses
+  // confirmations (clés `${tag}_${name}`) devenaient introuvables (mesuré :
+  // 103 confirmations du 30.11 au 09.12 relues « offen »). Une semaine absente
+  // porte le tag que les deux autres connaissent ; un tag n'est jamais un
+  // choix de personne.
+  const tagBekannt = (meins && meins.tag) || (basis && basis.tag) || (server && server.tag) || "";
+  const norm = (w) => unpackWeek(packWeek(w || { tag: tagBekannt, monday: null, blocks: [] }));
   const B = norm(basis), M = norm(meins), S = norm(server);
   const lauf = neuerLauf();
 
@@ -580,7 +590,36 @@ export function planZusammenfuehren(basis, meins, server) {
   // et que ni l'un ni l'autre n'a cité (un Kasten supprimé d'un côté).
   const reihe = ordnung === "meins" ? kM : kS;
   const andere = ordnung === "meins" ? kS : kM;
-  for (const k of reihe) lege(k);
+  // EXT-26 · 28.10.2026 (RETEST-354d) — LE KASTEN NEUF DE L'AUTRE CÔTÉ SE POSE
+  // DERRIÈRE SON VOISIN DE GAUCHE, pas à la fin. Une insertion pure laisse
+  // l'ordre des Kästen communs intact (`m === b`) : l'ordre « server » menait
+  // la marche et la copie de « Duplizieren » (daneben) partait au bout, alors
+  // que `dupB` venait de décaler state:ln & co. d'un cran — le LN du Kasten 3
+  // pendait au Kasten 4. Les Kästen neufs de `andere` (ni base, ni `reihe`)
+  // suivent donc le Kasten qui les précède dans `andere` ; ceux d'avant le
+  // premier voisin connu ouvrent la marche. L'ordre strittig, lui, ne change pas.
+  const inReihe = new Set(reihe);
+  const nurAndere = (k) => !idxB.has(k) && !inReihe.has(k);
+  const folger = new Map();
+  let links = null;
+  const vorne = [];
+  for (const k of andere) {
+    if (nurAndere(k)) { if (links === null) vorne.push(k); else folger.get(links).push(k); continue; }
+    if (!inReihe.has(k)) continue;   // un voisin absent de la marche (supprimé de l'autre côté) n'ancre rien : le précédent tient
+    links = k;
+    if (!folger.has(k)) folger.set(k, []);
+  }
+  for (const k of vorne) lege(k);
+  // Égalité (les deux côtés ajoutent derrière le même voisin) : les Kästen
+  // neufs de `reihe` d'abord, ceux de `andere` ensuite — comme avant (W2 ⑧).
+  let offen = [];
+  for (const k of reihe) {
+    if (!idxB.has(k) && !folger.has(k)) { lege(k); continue; }   // neuf de ce côté seul
+    for (const n of offen) lege(n);
+    lege(k);
+    offen = folger.get(k) || [];
+  }
+  for (const n of offen) lege(n);
   for (const k of andere) lege(k);
   for (const k of kB) lege(k);
   verschwundeneKaesten.forEach((kf, n) => { kf.pfad = `blocks.${blocks.length + n}`; });

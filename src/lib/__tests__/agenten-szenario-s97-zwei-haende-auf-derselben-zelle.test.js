@@ -74,10 +74,11 @@ describe("① S97 · le conflit se dit en phrases, jamais en clefs de magasin", 
       expect(satz, `la cause « ${g} » doit être une phrase`).not.toBe(g);
       expect(satz.split(" ").length, `« ${g} » : au moins cinq mots`).toBeGreaterThan(4);
     }
-    // Le conflit nomme le fait — quelqu'un d'autre a écrit — et il dit que la
-    // saisie N'A PAS été envoyée. C'est la cellule « dit en clair ».
+    // Le conflit nomme le fait — quelqu'un d'autre a écrit — et, depuis le
+    // 22.10 (Wilfrid : « tout automatiquement, sans OK »), ce qui va se passer :
+    // la saisie est fusionnée et envoyée seule. C'est la cellule « dit en clair ».
     expect(haltGrundSatz("kollision")).toMatch(/gespeichert/);
-    expect(haltGrundSatz("kollision")).toMatch(/nicht gesendet/);
+    expect(haltGrundSatz("kollision")).toMatch(/automatisch zusammengeführt und gesendet/);
     // Une cause inconnue ne se maquille pas : elle retombe sur celle du tunnel.
     expect(haltGrundSatz("was-auch-immer")).toBe(haltGrundSatz("netz"));
     expect(haltGrundSatz(null)).toBe(haltGrundSatz("netz"));
@@ -218,8 +219,10 @@ describe("③ S97 · deux mains sur la même cellule, joué par la vraie porte",
     const file = ausstehendeSchreibungen().filter((x) => x.key === KEY2);
     expect(file.length, "la saisie refusée n'est pas perdue").toBe(1);
     expect(file[0].grund).toBe("kollision");
-    // « elle ne se renvoie jamais toute seule par-dessus la valeur du serveur »
-    expect(file[0].wartetAufBestaetigung, "0 envoi automatique").toBe(true);
+    // 22.10 : elle ne repart pas TELLE QUELLE par-dessus le serveur, mais elle
+    // n'attend plus un OK : le prochain envoi la relit et la fusionne (banc
+    // urgence-2210-nichts-wartet-auf-ok ②, le même champ des deux côtés).
+    expect(file[0].wartetAufBestaetigung, "plus aucun OK à donner").toBe(false);
     // Et voici la cellule du tableau d'impact, lue là où le scénario la lit :
     // le bandeau (WarteschlangeFuss) et la Diagnose montrent CE TEXTE-LÀ.
     const z = haltZeile(file[0]);
@@ -238,9 +241,10 @@ describe("③ S97 · deux mains sur la même cellule, joué par la vraie porte",
 // ------------------------------------------------------------
 describe("④ S97 · le semis qui ne survivait pas au F5 : l'échec a enfin une voix", () => {
   it("`persistAll` ne s'arrête plus au premier refus : chaque semaine tente sa chance", () => {
-    const bloc = APP.slice(APP.indexOf("const persistAll=async(d)=>{"),
+    // 30.10.2026 · W1-h 05-H1 : persistAll(d,nur) n'écrit que les semaines nommées (planTeilSchreiben.js).
+    const bloc = APP.slice(APP.indexOf("const persistAll=async(d,nur)=>{"),
       APP.indexOf("const saveWeekDebounced="));
-    expect(bloc, "la boucle des semaines est sous try/catch").toMatch(/for\(const w of d\.weeks\)\{\s*try\{await planungRepository\.writeWeek/);
+    expect(bloc, "la boucle des semaines est sous try/catch").toMatch(/for\(const w of teil\.wochen\)\{\s*try\{await planungRepository\.writeWeek/);
     expect(bloc, "les refus sont ramassés, pas avalés").toMatch(/fehler\.push/);
     expect(bloc, "et ce qui n'est pas parti se NOMME").toMatch(/fehler\.map\(f=>f\.was\)/);
     // L'ancienne forme — celle qui abandonnait — ne doit plus exister.
@@ -251,9 +255,10 @@ describe("④ S97 · le semis qui ne survivait pas au F5 : l'échec a enfin une 
     // Sept appels en tout : cinq sous `await` (leur appelant est asynchrone et
     // porte déjà l'erreur) et DEUX qui ne pouvaient pas attendre — ceux-là ont
     // maintenant leur `.catch`. Aucun appel nu ne subsiste.
-    const alle = (APP.match(/persistAll\(nd\)/g) || []).length;
+    // 30.10.2026 · W1-h 05-H1 : persistAll(d,nur) n'écrit que les semaines nommées (planTeilSchreiben.js).
+    const alle = (APP.match(/persistAll\(nd[,)]/g) || []).length;
     const bewacht = (APP.match(/await persistAll\(nd\)/g) || []).length;
-    const gefangen = (APP.match(/persistAll\(nd\)\.catch\(/g) || []).length;
+    const gefangen = (APP.match(/persistAll\(nd(?:,\{[^}]*\})?\)\.catch\(/g) || []).length;
     expect(gefangen, "addWeek ET copyWeek").toBe(2);
     expect(bewacht + gefangen, "aucun `persistAll(nd)` nu").toBe(alle);
     expect(APP).toMatch(/\[plan\] Woche nicht angelegt/);
@@ -267,8 +272,17 @@ describe("④ S97 · le semis qui ne survivait pas au F5 : l'échec a enfin une 
   it("la collision du magasin relit la ligne gagnante et l'accroche au refus", () => {
     expect(SUPA, "plus aucun `throw k` nu pour une collision")
       .not.toMatch(/const k = new Error\("Kollision: " \+ key\); k\.kollision = true; throw k;/);
-    expect((SUPA.match(/throw await kollisionsFehler\(key\)/g) || []).length,
-      "les deux chemins de collision (CAS et clef neuve)").toBe(2);
+    // H2 (06.11.2026, grappe « lecture ») a ajouté EXPRÈS quatre chemins de collision nommés — même
+    // énumération que sim5-t6s ⑨ (2efe503db) : tout AUTRE chemin fait tomber le banc.
+    const H2_WEGE = [
+      "if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+      "if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);",
+      "if (!zeile && erwV != null) throw await kollisionsFehler(key);",
+      "if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+    ];
+    for (const w of H2_WEGE) expect(SUPA, "chemin H2 nommé").toContain(w);
+    expect((SUPA.match(/throw (?:Object\.assign\()?await kollisionsFehler\(key\)/g) || []).length,
+      "les deux chemins de collision (CAS et clef neuve) + les quatre chemins H2 énumérés").toBe(2 + H2_WEGE.length);
     expect(SUPA).toMatch(/f\.serverStand = stand/);
     // Best-effort : la relecture ne doit JAMAIS transformer le refus.
     expect(SUPA).toMatch(/Serverstand nach Kollision nicht lesbar/);

@@ -1,0 +1,5488 @@
+{
+ "revision": "40211a70b",
+ "domaine": "assistenz",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  "src/components/Kompass.jsx",
+  "src/legacy/App.jsx",
+  "src/modules/assistent/anker.js",
+  "src/modules/assistent/components/AssistentFrage.jsx",
+  "src/modules/assistent/components/AuftraegeListe.jsx",
+  "src/modules/assistent/components/AuftragKarte.jsx",
+  "src/modules/assistent/components/HeuteReiter.jsx",
+  "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+  "src/modules/assistent/index.js",
+  "src/modules/assistent/ki.js",
+  "src/modules/assistent/kiFluss.js",
+  "src/modules/assistent/stimme.js",
+  "src/modules/assistent/verstanden.css.txt",
+  "src/modules/lohn/components/PruefassistentPanel.jsx",
+  "src/modules/lohn/pruefassistent.css.txt",
+  "src/modules/lohn/pruefassistent.js",
+  "src/modules/notifications/components/PushEinladung.jsx",
+  "src/modules/smart/anker.js",
+  "src/modules/smart/bilanz.css.txt",
+  "src/modules/smart/components/BilanzSchirm.jsx",
+  "src/modules/smart/components/BilanzWoche.jsx",
+  "src/modules/smart/components/Herkunft.jsx",
+  "src/modules/smart/components/JosanBand.jsx",
+  "src/modules/smart/components/KatalogSchirm.jsx",
+  "src/modules/smart/components/Lage.jsx",
+  "src/modules/smart/components/LageMitarbeiter.jsx",
+  "src/modules/smart/components/LageZiele.jsx",
+  "src/modules/smart/components/StartIcon.jsx",
+  "src/modules/smart/herkunft.css.txt",
+  "src/modules/smart/katalog.css.txt",
+  "src/modules/smart/lage-ma.css.txt",
+  "src/modules/smart/lageZiele.js"
+ ],
+ "perimetre": {
+  "dateien": [
+   {
+    "datei": "src/components/Kompass.jsx",
+    "rolle": "lage › Kompass",
+    "eintraege": 29
+   },
+   {
+    "datei": "src/legacy/App.jsx",
+    "rolle": "lage (Dispo › view lage) [lignes [[5683, 5698]]]; assistent (Dispo › view assistent) [lignes [[5969, 6010]]]; ma-tab:heute (MA › LageMitarbeiter) [lignes [[19961, 19963]]]",
+    "eintraege": 6
+   },
+   {
+    "datei": "src/modules/assistent/anker.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+    "rolle": "assistent (+ champ du Wochenplan)",
+    "eintraege": 51
+   },
+   {
+    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+    "rolle": "assistent / lage › Aufträge",
+    "eintraege": 13
+   },
+   {
+    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+    "rolle": "assistent › Befehl",
+    "eintraege": 11
+   },
+   {
+    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+    "rolle": "assistent › Reiter Heute",
+    "eintraege": 12
+   },
+   {
+    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+    "rolle": "assistent › Rückmeldung",
+    "eintraege": 7
+   },
+   {
+    "datei": "src/modules/assistent/index.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/assistent/ki.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/assistent/kiFluss.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/assistent/stimme.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/assistent/verstanden.css.txt",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+    "rolle": "lohnauto › Prüfassistent",
+    "eintraege": 14
+   },
+   {
+    "datei": "src/modules/lohn/pruefassistent.css.txt",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/lohn/pruefassistent.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "rolle": "lage / lage-ma (PushEinladung)",
+    "eintraege": 4
+   },
+   {
+    "datei": "src/modules/smart/anker.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/smart/bilanz.css.txt",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+    "rolle": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+    "eintraege": 7
+   },
+   {
+    "datei": "src/modules/smart/components/BilanzWoche.jsx",
+    "rolle": "lage › Bilanz (lage.bilanz-tor)",
+    "eintraege": 5
+   },
+   {
+    "datei": "src/modules/smart/components/Herkunft.jsx",
+    "rolle": "lage (Herkunft, composant partagé)",
+    "eintraege": 9
+   },
+   {
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "rolle": "lage (JosanSatz › Satz, partagé avec la bande — COQUE) [fonctions ['Satz', 'JosanSatz', 'JosanMarke']]",
+    "eintraege": 8
+   },
+   {
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "rolle": "assistent › Katalog (katalog.tor)",
+    "eintraege": 7
+   },
+   {
+    "datei": "src/modules/smart/components/Lage.jsx",
+    "rolle": "lage",
+    "eintraege": 46
+   },
+   {
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "rolle": "ma-tab:heute (lage-ma)",
+    "eintraege": 24
+   },
+   {
+    "datei": "src/modules/smart/components/LageZiele.jsx",
+    "rolle": "lage › Ziele der Abteilung",
+    "eintraege": 3
+   },
+   {
+    "datei": "src/modules/smart/components/StartIcon.jsx",
+    "rolle": "lage / lage-ma (icône)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/smart/herkunft.css.txt",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/smart/katalog.css.txt",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/smart/lage-ma.css.txt",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   },
+   {
+    "datei": "src/modules/smart/lageZiele.js",
+    "rolle": "logique / styles / table (aucun rendu)",
+    "eintraege": 0
+   }
+  ],
+  "schirme": [
+   "lage (Dispo, écran d'arrivée : Kompass, horizons, dimensions, « Zu erledigen » = todos de la Lage, Ziele, Aufträge, Bilanz)",
+   "assistent (Josan-Assistent : briefing, fil, Reiter Heute, Befehle, Rückmeldung ; Katalog ; tor du Wörterbuch)",
+   "ma-tab:heute › lage-ma (Lage du Mitarbeiter)",
+   "lohnauto › Prüfassistent (PruefassistentPanel)"
+  ],
+  "methode": "git archive 40211a70b (src) puis AST @babel/parser : attributs data-anker / data-testid / data-geste, props anker= / ankerName= passés à un composant qui les rend ; identifiants const résolus, tables SMART_ANKER résolues, gabarits gardés tels quels (dynamisch). bedingung = chaîne des && / ?: / if / .map englobants jusqu'au composant.",
+  "regleExistence": "présente à 40211a70b = nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() exécuté sur le git archive de 40211a70b, ou gabarit dynamique du domaine, ou résolution docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json vers une ancre présente.",
+  "regleDomaine": "recette : schirm ∈ {lage, assistent} ou cite une ancre du domaine. Drehbuch : lesen[] dont l'ancre est du domaine (nom, gabarit ou registre) ou dont le schirm commence par « lage » / « assistent » ou nomme le Prüfassistent.",
+  "hors": [
+   "src/legacy/App.jsx:10269 plan-assistent-knopf et src/modules/einsatzsteuerung/components/AssistentPanel.jsx (Planungsassistent du Wochenplan) : relevé DISPO",
+   "WoerterbuchSchirm (monté sous woerterbuch.tor de l'écran assistent) : relevé KOMMUNIKATION ; seul le tor est ici",
+   "JosanBand/JosanKnopf/JosanTiroir, DossierListe/DossierSchirm : relevé COQUE ; ici seuls JosanSatz/JosanMarke rendus dans la Lage",
+   "écran todos/todosall (AufgabeSchirm, TodoEcke, module koordination) : hors périmètre ; les « Todos de la Lage » sont start.erledigen / start.aufgaben / lage.ziele / lage.auftraege",
+   "src/modules/gemeinsam/JosanWahl.jsx (HeuteReiter) : aucune ancre posée dans ce périmètre (data-anker non transmis)"
+  ],
+  "recoupements": [
+   "PruefassistentPanel.jsx aussi au relevé LOHN",
+   "JosanBand.jsx (JosanSatz) aussi au relevé COQUE",
+   "Kompass.jsx, Herkunft.jsx, PushEinladung.jsx : composants partagés, rendus par la Lage"
+  ]
+ },
+ "zaehlung": {
+  "eintraege": 256,
+  "namenDistinkt": 244,
+  "literal": 236,
+  "dynamisch": 10,
+  "gabarite": [
+   "assistent.geste-${x.id}",
+   "assistent.reiter-${id}",
+   "assistent.verstanden-${x.feld}",
+   "herkunft.stand-${herkunft.stand}",
+   "katalog-domaene-${g.id}",
+   "katalog-satz-${e.id}",
+   "lohn-pruef-nach-${k}"
+  ],
+  "jeArt": {
+   "data-anker": 248,
+   "prop:anker": 8
+  },
+  "jeDatei": {
+   "src/modules/assistent/components/AssistentFrage.jsx": 51,
+   "src/modules/smart/components/Lage.jsx": 46,
+   "src/components/Kompass.jsx": 29,
+   "src/modules/smart/components/LageMitarbeiter.jsx": 24,
+   "src/modules/lohn/components/PruefassistentPanel.jsx": 14,
+   "src/modules/assistent/components/AuftraegeListe.jsx": 13,
+   "src/modules/assistent/components/HeuteReiter.jsx": 12,
+   "src/modules/assistent/components/AuftragKarte.jsx": 11,
+   "src/modules/smart/components/Herkunft.jsx": 9,
+   "src/modules/smart/components/JosanBand.jsx": 8,
+   "src/modules/assistent/components/RueckmeldungLeiste.jsx": 7,
+   "src/modules/smart/components/BilanzSchirm.jsx": 7,
+   "src/modules/smart/components/KatalogSchirm.jsx": 7,
+   "src/legacy/App.jsx": 6,
+   "src/modules/smart/components/BilanzWoche.jsx": 5,
+   "src/modules/notifications/components/PushEinladung.jsx": 4,
+   "src/modules/smart/components/LageZiele.jsx": 3
+  },
+  "literalNichtImCodeAnker": [
+   "assistent.antwort",
+   "assistent.praezisierung",
+   "assistent.refus"
+  ]
+ },
+ "anker": [
+  {
+   "anker": "{anker}",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 36,
+   "schirm": "lage › Kompass",
+   "komponente": "Fehlt",
+   "art": "data-anker",
+   "element": "<span> {tt(wort)}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "{anker}",
+   "attribute": {},
+   "propQuelle": "anker",
+   "imCodeAnker": null
+  },
+  {
+   "anker": "kompass-aufgabe",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 48,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<li> <div className=\"kp-a-kopf\"> <span className=\"kp-ic\" aria-hidden=\"true\">{a.ic}</span> <b cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{a.regel}",
+    "data-entscheidung": "{a.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-anzahl",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 54,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<span> {a.anzahl}",
+   "bedingung": [
+    "a.anzahl != null && a.anzahl > 1"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-namen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 65,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<div> {namen.join(\" · \")}",
+   "bedingung": [
+    "namen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-verantwortlich",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 71,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<dd> {a.verantwortlichFehlt ? <Fehlt anker=\"kompass-ohne-verantwortlichen\" wort={OHNE_VERANTWOR…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-ohne-verantwortlichen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 73,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "prop:anker",
+   "element": "<Fehlt>",
+   "bedingung": [
+    "a.verantwortlichFehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "wort": "{OHNE_VERANTWORTLICHEN}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-frist",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 77,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<dd> {a.fristFehlt ? <Fehlt anker=\"kompass-ohne-frist\" wort={OHNE_FRIST} /> : anzeigeTag(a.fris…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-ohne-frist",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 79,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "prop:anker",
+   "element": "<Fehlt>",
+   "bedingung": [
+    "a.fristFehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "wort": "{OHNE_FRIST}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-abschluss",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 83,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<dd> {a.abschlussFehlt ? <Fehlt anker=\"kompass-ohne-abschluss\" wort={OHNE_ABSCHLUSS} /> : tt(a.…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-ohne-abschluss",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 85,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "prop:anker",
+   "element": "<Fehlt>",
+   "bedingung": [
+    "a.abschlussFehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "wort": "{OHNE_ABSCHLUSS}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-vertagt",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 92,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<p> <span>{tt(\"Vertagt bis\")}</span> <b>{anzeigeTag(vertagt.bis)}</b> <span className=\"sm-sub\"…",
+   "bedingung": [
+    "vertagt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-abgelehnt",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 98,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<p> <span>{tt(\"Abgelehnt — die Pflicht bleibt bestehen\")}</span> <span className=\"sm-sub\"> · {…",
+   "bedingung": [
+    "letzterRefus"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-ablehnungen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 102,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<span> {refus.length}",
+   "bedingung": [
+    "letzterRefus",
+    "refus && refus.length > 1"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-oeffnen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 108,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Öffnen\")}",
+   "bedingung": [
+    "typeof onGehZu === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-entscheidung": "{a.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-vertagen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 114,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Vertagen\")}",
+   "bedingung": [
+    "typeof onVertagen === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-entscheidung": "{a.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufgabe-ablehnen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 119,
+   "schirm": "lage › Kompass",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Mit Grund ablehnen\")}",
+   "bedingung": [
+    "typeof onAblehnen === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-entscheidung": "{a.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 137,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"kp-h\"><span>{tt(titel)}</span></h3> <div className=\"sm-stumm\" data-anker=\"k…",
+   "bedingung": [
+    "!kompass || kompass.gelesen !== true"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-ungelesen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 139,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<div> <span className=\"sm-stumm-t\">{tt(\"Entscheidungs-Warteschlange\")}</span> <em className=\"sm-…",
+   "bedingung": [
+    "!kompass || kompass.gelesen !== true"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 149,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"kp-h\"> <span>{tt(titel)}</span> {aufgaben.length ? <span className=\"sm-chip…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-anzahl",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 153,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<span> {aufgaben.length}",
+   "bedingung": [
+    "aufgaben.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-luecken",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 160,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<div> {kompass.ohneVerantwortlichen > 0 ? <span data-anker=\"kompass-luecken-verantwortlich\"> <sp…",
+   "bedingung": [
+    "kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-luecken-verantwortlich",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 162,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<span> <span className=\"sm-chip\">{kompass.ohneVerantwortlichen}</span> {\" \"} {tt(OHNE_VERANTWORTL…",
+   "bedingung": [
+    "kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0",
+    "kompass.ohneVerantwortlichen > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-luecken-frist",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 167,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<span> <span className=\"sm-chip\">{kompass.ohneFrist}</span> {\" \"} {tt(OHNE_FRIST)}",
+   "bedingung": [
+    "kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0",
+    "kompass.ohneFrist > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-liste",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 175,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<ul> {aufgaben.map((a) => ( <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onVertagen={onVertagen}…",
+   "bedingung": [
+    "aufgaben.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-leer",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 180,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen.\")}",
+   "bedingung": [
+    "!(aufgaben.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-vertagt-box",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 186,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<details> <summary> <span>{tt(\"Vertagt\")}</span> <span className=\"sm-chip\">{vertagt.length}</span> <…",
+   "bedingung": [
+    "vertagt.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-stumm",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 201,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<div> <span className=\"sm-stumm-t\">{tt(\"Nicht gemessen\")}</span> {stumm.map((a) => ( <span key={…",
+   "bedingung": [
+    "stumm.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-stumm-punkt",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 204,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<span> {tt(a.text)}",
+   "bedingung": [
+    "stumm.length",
+    "je Element von stumm"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{a.regel}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "kompass-aufschuebe-stumm",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 212,
+   "schirm": "lage › Kompass",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "element": "<div> <span className=\"sm-stumm-t\">{tt(\"Vertagungen und Ablehnungen\")}</span> <em className=\"sm-…",
+   "bedingung": [
+    "kompass.aufschuebeGelesen === false"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5683,
+   "schirm": "lage (Dispo › view lage)",
+   "komponente": "Dispo",
+   "art": "data-anker",
+   "element": "<div> <LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||\"\"} jetzt={new Date().toISO…",
+   "bedingung": [
+    "view===\"lage\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.bilanz-tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5688,
+   "schirm": "lage (Dispo › view lage)",
+   "komponente": "Dispo",
+   "art": "data-anker",
+   "element": "<div> <BilanzWoche wochen={bilanzW.wochen} fileJetzt={bilanzFile} verlauf={verlaufBilanzQ.isSucc…",
+   "bedingung": [
+    "view===\"lage\"",
+    "bilanzSichtbar"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5969,
+   "schirm": "assistent (Dispo › view assistent)",
+   "komponente": "Dispo",
+   "art": "data-anker",
+   "element": "<div> <AssistentFrage gross ki={kiUmschreiben} sprache={LANG} key={assistentStart.t} startText={…",
+   "bedingung": [
+    "view===\"assistent\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "katalog.tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6006,
+   "schirm": "assistent (Dispo › view assistent)",
+   "komponente": "Dispo",
+   "art": "data-anker",
+   "element": "<div> <KatalogSchirm profil={drole} onOeffnen={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)…",
+   "bedingung": [
+    "view===\"assistent\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "woerterbuch.tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6007,
+   "schirm": "assistent (Dispo › view assistent)",
+   "komponente": "Dispo",
+   "art": "data-anker",
+   "element": "<div> <WoerterbuchSchirm liste={smartWb.liste} nurLesen={false} onAnnehmen={async(id)=>{const r=…",
+   "bedingung": [
+    "view===\"assistent\"&&istAdmin(drole)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma.tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19961,
+   "schirm": "ma-tab:heute (MA › LageMitarbeiter)",
+   "komponente": "MA",
+   "art": "data-anker",
+   "element": "<div> <LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab(\"plan\")} zurUnte…",
+   "bedingung": [
+    "tab===\"heute\"&&!maDokId"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.block",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 115,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Block",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"ja-block-t\"> <span>{tt(b.titel)}</span> {b.zahl ? <span className=\"ja-zahl\"…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-block": "{b.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.satz",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 123,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Block",
+   "art": "data-anker",
+   "element": "<li> <span className=\"ja-karte-kopf\"> <b className=\"ja-name\">{k.name}</b> {k.pastille ? <span c…",
+   "bedingung": [
+    "karten.length",
+    "je Element von karten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.satz",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 134,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Block",
+   "art": "data-anker",
+   "element": "<ul> {liste.map((n, i) => <li key={i} className=\"ja-nam\">{n}</li>)}",
+   "bedingung": [
+    "liste.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.satz",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 138,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Block",
+   "art": "data-anker",
+   "element": "<p> {s.text}",
+   "bedingung": [
+    "je Element von b.saetze"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.mehr",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 140,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Block",
+   "art": "data-anker",
+   "element": "<button> {offen ? tt(\"Weniger zeigen\") : `${tt(\"Alle zeigen\")} (+${rest})`}",
+   "bedingung": [
+    "rest > 0 || offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.quelle",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 145,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Block",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Quelle\")} : {b.quellen.join(\" · \")}",
+   "bedingung": [
+    "b.quellen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.verstanden",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 185,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "VerstandenLeiste",
+   "art": "data-anker",
+   "element": "<div> <span className=\"ja-quelle\">{tt(\"Verstanden\")}</span> <div className=\"ja-chips\"> {liste.ma…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.verstanden-ok",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 199,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "VerstandenLeiste",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Übernehmen\")}",
+   "bedingung": [
+    "je Element von liste",
+    "offen === i"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.verstanden-${x.feld}",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 203,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "VerstandenLeiste",
+   "art": "data-anker",
+   "element": "<button> <span className=\"ja-vst-wort\">{tt(FELD_WORT[x.feld] || x.feld)}</span> {\": \"} {x.feld === …",
+   "bedingung": [
+    "je Element von liste",
+    "!(offen === i)"
+   ],
+   "dynamisch": true,
+   "gabarit": "assistent.verstanden-${x.feld}",
+   "attribute": {
+    "type": "\"button\"",
+    "title": "{tt(\"Falsch verstanden? Hier ändern.\")}"
+   },
+   "imCodeAnker": null
+  },
+  {
+   "anker": "assistent.antwort",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 225,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<article> <header className=\"ja-antwort-kopf\"> <span className=\"ja-marke\" aria-hidden=\"true\">{tt(\"J\"…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": false
+  },
+  {
+   "anker": "assistent.praezisierung",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 225,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<article> <header className=\"ja-antwort-kopf\"> <span className=\"ja-marke\" aria-hidden=\"true\">{tt(\"J\"…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": false
+  },
+  {
+   "anker": "assistent.refus",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 225,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<article> <header className=\"ja-antwort-kopf\"> <span className=\"ja-marke\" aria-hidden=\"true\">{tt(\"J\"…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": false
+  },
+  {
+   "anker": "assistent.vorlesen",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 231,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<button> <span aria-hidden=\"true\">{spricht ? \"■\" : \"🔊\"}</span>",
+   "bedingung": [
+    "kannLesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{spricht}",
+    "title": "{tt(spricht ? \"Vorlesen stoppen\" : \"Antwort vorlesen\")}",
+    "aria-label": "{tt(spricht ? \"Vorlesen stoppen\" : \"Antwort vorlesen\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.grenze",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 240,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<p> {g.kopf.text}",
+   "bedingung": [
+    "g.kopf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.satz",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 240,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<p> {g.kopf.text}",
+   "bedingung": [
+    "g.kopf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.quelle",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 243,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Quelle\")} : {g.kopf.quelleText}",
+   "bedingung": [
+    "g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === \"antwort\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.hinweise",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 247,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<aside> <h4 className=\"ja-hinweise-t\">{tt(\"Zu beachten\")}</h4> {g.hinweise.map((s, i) => <p key={i…",
+   "bedingung": [
+    "g.hinweise.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.grenze",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 249,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<p> {s.text}",
+   "bedingung": [
+    "g.hinweise.length",
+    "je Element von g.hinweise"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.rueckfrage",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 253,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<div> <p className=\"ja-rueck-t\">{g.rueckfrage.text}</p> {f.vorschlaege && f.vorschlaege.length ?…",
+   "bedingung": [
+    "g.rueckfrage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.vorschlag",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 258,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<button> {v.text}",
+   "bedingung": [
+    "g.rueckfrage",
+    "f.vorschlaege && f.vorschlaege.length",
+    "je Element von f.vorschlaege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.verfeinern",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 266,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<div> <p className=\"ja-quelle\">{tt(\"Verfeinern\")}</p> <div className=\"ja-chips\"> {f.vorschlaege.…",
+   "bedingung": [
+    "!g.rueckfrage && f.vorschlaege && f.vorschlaege.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.vorschlag",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 270,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<button> {v.text}",
+   "bedingung": [
+    "!g.rueckfrage && f.vorschlaege && f.vorschlaege.length",
+    "je Element von f.vorschlaege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.relais",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 280,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<div> <p className=\"ja-relais-t\">{tt(relais.text)}</p> {relais.an.length ? ( <> <p className=\"ja…",
+   "bedingung": [
+    "relais"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.relais-an",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 284,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Zuständig\")} : {relais.anLabel.join(\", \")}",
+   "bedingung": [
+    "relais",
+    "relais.an.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.relais-ja",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 288,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Ja, fragen\")}",
+   "bedingung": [
+    "relais",
+    "relais.an.length",
+    "typeof onRelais === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{laeuft}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.gesten",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 298,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<div> {f.gesten.map((x, i) => ( <button key={`${x.id}-${i}`} type=\"button\" className=\"ja-btn\" da…",
+   "bedingung": [
+    "f.gesten && f.gesten.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.geste-${x.id}",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 300,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "Antwort",
+   "art": "data-anker",
+   "element": "<button> {x.text} {x.titelDossier ? ` · ${x.titelDossier}` : \"\"}",
+   "bedingung": [
+    "f.gesten && f.gesten.length",
+    "je Element von f.gesten"
+   ],
+   "dynamisch": true,
+   "gabarit": "assistent.geste-${x.id}",
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{laeuft || !!x.refus}",
+    "title": "{x.refus ? tt(x.refus.text) : (x.titelDossier || \"\")}"
+   },
+   "imCodeAnker": null
+  },
+  {
+   "anker": "assistent.feld",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 616,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<section> {gross ? ( <header className=\"ja-buehne\" data-anker=\"assistent.buehne\"> <span className=\"j…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.buehne",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 618,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<header> <span className=\"ja-marke ja-marke-gross\" aria-hidden=\"true\">{tt(\"J\")}</span> <div classNa…",
+   "bedingung": [
+    "gross"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.reiter",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 630,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<nav> {[[\"heute\", \"Heute\"], [\"gespraech\", \"Unterhaltung\"], [\"auftraege\", \"Aufträge\"], [\"favorite…",
+   "bedingung": [
+    "gross"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.reiter-${id}",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 632,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> {tt(label)}",
+   "bedingung": [
+    "gross",
+    "je Element von [[\"heute\", \"Heute\"], [\"gespraech\", \"Unterhaltung\"], [\"auftraege\", \"Aufträge\"], [\"favoriten\", \"Favori…"
+   ],
+   "dynamisch": true,
+   "gabarit": "assistent.reiter-${id}",
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{reiter === id}"
+   },
+   "imCodeAnker": null
+  },
+  {
+   "anker": "assistent.favoriten",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 655,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> {favoriten === null ? <p className=\"ja-stumm\">{tt(\"Die Favoriten dieses Geräts sind nicht …",
+   "bedingung": [
+    "gross && reiter === \"favoriten\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.verlauf",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 669,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> {verlauf === null ? <p className=\"ja-stumm\">{tt(\"Der Verlauf dieses Geräts ist nicht lesba…",
+   "bedingung": [
+    "gross && reiter === \"verlauf\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.verlauf-leeren",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 681,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Verlauf auf diesem Gerät löschen\")}",
+   "bedingung": [
+    "gross && reiter === \"verlauf\"",
+    "!(verlauf === null)",
+    "!(!verlauf.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.faden",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 688,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> {gross && !faden.length ? ( <div className=\"ja-start\"> <p className=\"ja-start-t\"> {liste.l…",
+   "bedingung": [
+    "reiter === \"gespraech\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.relais-antwort",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 704,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> {relaisAntworten.map((m, i) => ( <p key={m.id || i} className=\"ja-relais-zeile\"> <span cla…",
+   "bedingung": [
+    "reiter === \"gespraech\"",
+    "relaisAntworten.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.briefing",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 716,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Das Wichtigste für heute\")}",
+   "bedingung": [
+    "reiter === \"gespraech\"",
+    "je Element von faden",
+    "gross && x.briefing"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.frage",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 719,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> <span className=\"ja-frage-t\">{x.text}</span> <button type=\"button\" className={\"ja-ic\" + (i…",
+   "bedingung": [
+    "reiter === \"gespraech\"",
+    "je Element von faden",
+    "gross && !x.briefing"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.stern",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 721,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> <span aria-hidden=\"true\">{istFavorit(favoriten, x.text) ? \"★\" : \"☆\"}</span>",
+   "bedingung": [
+    "reiter === \"gespraech\"",
+    "je Element von faden",
+    "gross && !x.briefing"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{istFavorit(favoriten, x.text)}",
+    "title": "{tt(istFavorit(favoriten, x.text) ? \"Favorit entfernen\" : \"Als Favorit merken\")}",
+    "aria-label": "{tt(istFavorit(favoriten, x.text) ? \"Favorit entfernen\" : \"Als Favorit merken\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.plan-satz",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 743,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> <button type=\"button\" className=\"ja-btn ja-btn-stark\" data-anker=\"assistent.plan-satz-oeff…",
+   "bedingung": [
+    "reiter === \"gespraech\"",
+    "je Element von faden",
+    "!x.briefing && tueren && typeof tueren.gehZu === \"function\" && planSatz(x.text).erkannt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.plan-satz-oeffnen",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 744,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Im Planungsassistenten als Entwurf öffnen\")}",
+   "bedingung": [
+    "reiter === \"gespraech\"",
+    "je Element von faden",
+    "!x.briefing && tueren && typeof tueren.gehZu === \"function\" && planSatz(x.text).erkannt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.ergebnis",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 766,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<p> {ergebnis.ok ? (ergebnis.art === \"meldung\" ? (ergebnis.spur === false ? tt(\"Die Anfrage is…",
+   "bedingung": [
+    "reiter === \"gespraech\"",
+    "je Element von faden",
+    "i === faden.length - 1 && ergebnis"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.zustimmung",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 783,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> <p>{tt(\"Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnah…",
+   "bedingung": [
+    "zustimmung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"dialog\"",
+    "aria-label": "{tt(\"Spracheingabe erlauben\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.zustimmung-ja",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 786,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Erlauben\")}",
+   "bedingung": [
+    "zustimmung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.beispiele",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 794,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<div> {liste.filter((id) => FRAGEN[id]).map((id) => ( <button key={id} type=\"button\" className=\"…",
+   "bedingung": [
+    "reiter === \"gespraech\" && liste.length && (!gross || !faden.length || !text)",
+    "gross"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.beispiel",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 796,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> {tt(FRAGEN[id].beispiel)}",
+   "bedingung": [
+    "reiter === \"gespraech\" && liste.length && (!gross || !faden.length || !text)",
+    "gross",
+    "je Element von liste.filter((id) => FRAGEN[id])"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.eingabe",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 805,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<input>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "id": "\"assistent-eingabe\"",
+    "value": "{text}",
+    "placeholder": "{hoert ? tt(\"Ich höre zu …\") : eingabePh}",
+    "title": "{hoert ? undefined : eingabeTitel}",
+    "aria-label": "{tt(\"Frage an Josan\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.mikro",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 811,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> <span aria-hidden=\"true\">{hoert ? \"■\" : \"🎤\"}</span>",
+   "bedingung": [
+    "kannDiktieren"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{hoert}",
+    "title": "{tt(hoert ? \"Aufnahme beenden\" : \"Frage einsprechen\")}",
+    "aria-label": "{tt(hoert ? \"Aufnahme beenden\" : \"Frage einsprechen\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.fragen",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 817,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Fragen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!String(text).trim()}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.stimme-fehlt",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 825,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<p> {tt(STIMME_TEXT[stimmFehler] || \"Das Vorlesen ist nicht möglich.\")} {stimmCode ? <span dat…",
+   "bedingung": [
+    "stimmFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"alert\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.stimme-code",
+   "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+   "zeile": 827,
+   "schirm": "assistent (+ champ du Wochenplan)",
+   "komponente": "AssistentFrage",
+   "art": "data-anker",
+   "element": "<span> ( {stimmCode} )",
+   "bedingung": [
+    "stimmFehler",
+    "stimmCode"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftraege",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 53,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<section> <div className=\"jaa-kopf\"> <b className=\"jaa-t\">{tt(\"Aufträge\")}</b> {gelesen ? <span clas…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftraege.zahl",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 57,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<span> {auftraege.length}",
+   "bedingung": [
+    "gelesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftraege.wartet",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 64,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Etwas wartet seit gestern auf dein Ja.\")}",
+   "bedingung": [
+    "gelesen && wartet.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftraege.ungelesen",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 69,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<p> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "!gelesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftraege.leer",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 71,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Noch nichts aufgetragen.\")}",
+   "bedingung": [
+    "!(!gelesen)",
+    "auftraege.length === 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 79,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<li> <b className=\"jaa-zeile-t\">{txt(a.titel)}</b> <span className=\"jaa-p\" data-anker=\"assisten…",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-stand": "{txt(a.stand)}",
+    "data-stufe": "{txt(a.stufe)}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag.stufe",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 82,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<span> {tt(STUFE_WORT[txt(a.stufe)] || txt(a.stufe))}",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag.stand",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 84,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<span> {tt(STAND_WORT[txt(a.stand)] || txt(a.stand))}",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag.wer",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 86,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<span> {txt(a.person)}",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag.zeit",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 87,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<span> {uhr(a.zeit)}",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag.grund",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 91,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<em> {tt(txt(a.grund))}",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege",
+    "txt(a.grund)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag.annehmen",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 96,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Ja, ausführen\")}",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege",
+    "jaNoetig"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy || !onAnnehmen}",
+    "title": "{onAnnehmen ? \"\" : tt(\"Dieser Bildschirm kann diesen Schritt nicht ausführen.\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.auftrag.verwerfen",
+   "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
+   "zeile": 100,
+   "schirm": "assistent / lage › Aufträge",
+   "komponente": "AuftraegeListe",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Verwerfen\")}",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(auftraege.length === 0)",
+    "je Element von auftraege",
+    "jaNoetig"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy || !onVerwerfen}",
+    "title": "{onVerwerfen ? \"\" : tt(\"Dieser Bildschirm kann diesen Schritt nicht ausführen.\")…"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "{anker}",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 24,
+   "schirm": "assistent › Befehl",
+   "komponente": "Bericht",
+   "art": "data-anker",
+   "element": "<ol> {bericht.map((b, i) => ( <li key={i} className={\"jab-schritt jab-\" + b.stand}> <span>{tt(b…",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "{anker}",
+   "attribute": {},
+   "propQuelle": "anker",
+   "imCodeAnker": null
+  },
+  {
+   "anker": "assistent.befehl",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 52,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"jab-t\">{tt(befehl.titel || \"Auftrag\")}</h4> {!a ? ( <div data-anker=\"assist…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-auftrag": "{a ? a.id : (befehl.titel || \"\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.fehlt",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 55,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<div> <p className=\"ja-hinweis\">{tt(\"Josan kann diesen Auftrag so noch nicht ausführen.\")}</p> <…",
+   "bedingung": [
+    "!a"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.vorschau",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 62,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<ol> {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}",
+   "bedingung": [
+    "!(!a)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.ja",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 68,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Ja, ausführen\")}",
+   "bedingung": [
+    "!(!a)",
+    "stand === \"offen\"",
+    "typeof onJa === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.nein",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 71,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Nein\")}",
+   "bedingung": [
+    "!(!a)",
+    "stand === \"offen\"",
+    "typeof onNein === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.verworfen",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 75,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Nicht ausgeführt: du hast Nein gesagt.\")}",
+   "bedingung": [
+    "!(!a)",
+    "stand === \"nein\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.bericht",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 81,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "prop:anker",
+   "element": "<Bericht>",
+   "bedingung": [
+    "lauf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "bericht": "{lauf.bericht || []}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.zurueck-vorschau",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 86,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<div> <p className=\"jab-sub\">{tt(\"Rückgängig machen hieße:\")}</p> <ol className=\"jab-vorschau\">{…",
+   "bedingung": [
+    "lauf && widerrufbar && stand === \"lauf\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.zurueck",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 90,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Ja, rückgängig machen\")}",
+   "bedingung": [
+    "lauf && widerrufbar && stand === \"lauf\"",
+    "typeof onZurueck === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.befehl.zurueck-bericht",
+   "datei": "src/modules/assistent/components/AuftragKarte.jsx",
+   "zeile": 97,
+   "schirm": "assistent › Befehl",
+   "komponente": "AuftragKarte",
+   "art": "prop:anker",
+   "element": "<Bericht>",
+   "bedingung": [
+    "zurueck"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "bericht": "{zurueck.bericht || []}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.heute",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 60,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<div> <section className=\"jah-teil\" data-anker=\"assistent.heute.morgen\"> <h4 className=\"jah-h\">{…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.heute.morgen",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 61,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"jah-h\">{tt(\"Das Wichtigste für heute\")}</h4> {!morgen ? <p className=\"ja-st…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.heute.abend",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 75,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"jah-h\">{tt(\"Der Bericht des Abends\")}</h4> <ul className=\"jah-liste\"> {aben…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.heute.dauer",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 87,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"jah-h\">{tt(\"Daueraufträge\")}</h4> <p className=\"jah-sub\">{tt(\"Josan bereite…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer.faellig",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 92,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<ul> {dauer.faellig.map((f) => ( <li key={f.auftrag.id} className=\"jah-zeile jah-faellig\"> <spa…",
+   "bedingung": [
+    "dauer && dauer.faellig.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer.vorbereiten",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 99,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Jetzt vorbereiten\")}",
+   "bedingung": [
+    "dauer && dauer.faellig.length",
+    "je Element von dauer.faellig",
+    "typeof onVorbereiten === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 107,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<ul> {dauerListe.map((a) => ( <li key={a.id} className={\"jah-zeile jah-\" + a.stand}> <span clas…",
+   "bedingung": [
+    "Array.isArray(dauerListe) && dauerListe.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer.pause",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 115,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<button> {tt(a.stand === DAUER_STAND.AKTIV ? \"Pausieren\" : \"Fortsetzen\")}",
+   "bedingung": [
+    "Array.isArray(dauerListe) && dauerListe.length",
+    "je Element von dauerListe",
+    "typeof onStand === \"function\" && a.stand !== DAUER_STAND.BEENDET"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer.beenden",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 118,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Beenden\")}",
+   "bedingung": [
+    "Array.isArray(dauerListe) && dauerListe.length",
+    "je Element von dauerListe",
+    "typeof onStand === \"function\" && a.stand !== DAUER_STAND.BEENDET"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer.leer",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 125,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Noch kein Dauerauftrag auf diesem Gerät.\")}",
+   "bedingung": [
+    "!(Array.isArray(dauerListe) && dauerListe.length)",
+    "Array.isArray(dauerListe)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer.neu",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 127,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<div> <input className=\"inp\" value={satz} placeholder={tt(\"Was soll Josan regelmäßig vorbereiten…",
+   "bedingung": [
+    "typeof onNeu === \"function\" && Array.isArray(dauerListe)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.dauer.anlegen",
+   "datei": "src/modules/assistent/components/HeuteReiter.jsx",
+   "zeile": 135,
+   "schirm": "assistent › Reiter Heute",
+   "komponente": "HeuteReiter",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Anlegen\")}",
+   "bedingung": [
+    "typeof onNeu === \"function\" && Array.isArray(dauerListe)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!satz.trim()}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.rueckmeldung",
+   "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+   "zeile": 30,
+   "schirm": "assistent › Rückmeldung",
+   "komponente": "RueckmeldungLeiste",
+   "art": "data-anker",
+   "element": "<div> <span className=\"jar-f\">{tt(\"War das hilfreich?\")}</span> <button type=\"button\" className=…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.rueckmeldung.hilfreich",
+   "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+   "zeile": 32,
+   "schirm": "assistent › Rückmeldung",
+   "komponente": "RueckmeldungLeiste",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Ja\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{gewaehlt === URTEIL.HILFREICH}",
+    "disabled": "{busy || !onUrteil}",
+    "title": "{onUrteil ? \"\" : tt(\"Dieser Bildschirm kann diesen Schritt nicht ausführen.\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.rueckmeldung.nicht",
+   "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+   "zeile": 39,
+   "schirm": "assistent › Rückmeldung",
+   "komponente": "RueckmeldungLeiste",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Nein\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{gewaehlt === URTEIL.NICHT}",
+    "disabled": "{busy || !onUrteil}",
+    "title": "{onUrteil ? \"\" : tt(\"Dieser Bildschirm kann diesen Schritt nicht ausführen.\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.rueckmeldung.dank",
+   "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+   "zeile": 47,
+   "schirm": "assistent › Rückmeldung",
+   "komponente": "RueckmeldungLeiste",
+   "art": "data-anker",
+   "element": "<em> {tt(\"Danke, notiert.\")}",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.kennzahl",
+   "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+   "zeile": 54,
+   "schirm": "assistent › Rückmeldung",
+   "komponente": "RueckmeldungLeiste",
+   "art": "data-anker",
+   "element": "<span> {kennzahl.anteilHilfreich == null ? <em data-anker=\"assistent.kennzahl.ohne\">{tt(\"Noch nic…",
+   "bedingung": [
+    "kennzahl"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.kennzahl.ohne",
+   "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+   "zeile": 56,
+   "schirm": "assistent › Rückmeldung",
+   "komponente": "RueckmeldungLeiste",
+   "art": "data-anker",
+   "element": "<em> {tt(\"Noch nichts beurteilt.\")}",
+   "bedingung": [
+    "kennzahl",
+    "kennzahl.anteilHilfreich == null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "assistent.kennzahl.quelle",
+   "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
+   "zeile": 63,
+   "schirm": "assistent › Rückmeldung",
+   "komponente": "RueckmeldungLeiste",
+   "art": "data-anker",
+   "element": "<em> {tt(\"Diese Zahl zählt dieses Gerät.\")}",
+   "bedingung": [
+    "kennzahl"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-beifahrer",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 132,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> <span className=\"pa-marke\"><JosanMarke /><b>{tt(\"Assistent\")}</b></span> {kopf.geschlossen…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-beifahrer-geschlossen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 134,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<span> {tt(\"Monat geschlossen\")} {kopf.geschlossen.am ? ` ${tt(\"am\")} ${kopf.geschlossen.am}` : \"…",
+   "bedingung": [
+    "kopf.geschlossen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-beifahrer-frei",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 136,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<span> {tt(\"Keine Auffälligkeiten — der Monat kann abgeschlossen werden.\")}",
+   "bedingung": [
+    "!(kopf.geschlossen)",
+    "kopf.abschliessbar"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-beifahrer-offen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 137,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<span> {tt(\"Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließ…",
+   "bedingung": [
+    "!(kopf.geschlossen)",
+    "!(kopf.abschliessbar)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pa-stunden",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 152,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> <b className=\"tnum\">{zahlDe(sim.stunden)} h</b> {sim.abwesenheitStunden > 0 && <small clas…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pa-konstat-offen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 181,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> ⏳ {konstatOffen} {tt(\"Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt\")}",
+   "bedingung": [
+    "konstatOffen > 0 || (bstStand && bstStand.unbestaetigt > 0)",
+    "konstatOffen > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pa-unbestaetigt",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 181,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> ✋ {bstStand.unbestaetigt} {tt(\"Schichten nicht bestätigt — nicht bezahlt\")} {bstStand.frem…",
+   "bedingung": [
+    "konstatOffen > 0 || (bstStand && bstStand.unbestaetigt > 0)",
+    "bstStand && bstStand.unbestaetigt > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-gruppierung",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 184,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> {[[\"ursache\", \"Nach Ursache\"], [\"person\", \"Nach Person\"]].map(([k, w]) => ( <button key={k…",
+   "bedingung": [
+    "anomalien.length > 0 || nullEuro.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"tablist\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-nach-${k}",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 186,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<button> {tt(w)}",
+   "bedingung": [
+    "anomalien.length > 0 || nullEuro.length > 0",
+    "je Element von [[\"ursache\", \"Nach Ursache\"], [\"person\", \"Nach Person\"]]"
+   ],
+   "dynamisch": true,
+   "gabarit": "lohn-pruef-nach-${k}",
+   "attribute": {
+    "type": "\"button\"",
+    "role": "\"tab\"",
+    "aria-selected": "{nach === k ? \"true\" : \"false\"}"
+   },
+   "imCodeAnker": null
+  },
+  {
+   "anker": "lohn-pruef-ursachen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 192,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> {gruppen.map((g) => { const inhalt = <> <span className={\"kf-chip \" + (g.blockiert ? \"rot\"…",
+   "bedingung": [
+    "(anomalien.length > 0 || nullEuro.length > 0) && nach === \"ursache\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-ursache",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 200,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> <div className=\"kf-item-h\"> {g.ziel && onZiel ? <button type=\"button\" className=\"kf-item-z…",
+   "bedingung": [
+    "(anomalien.length > 0 || nullEuro.length > 0) && nach === \"ursache\"",
+    "je Element von gruppen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-ursache": "{g.key}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-gedaechtnis",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 314,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> <div className=\"lbl\">{tt(\"Kommt wieder\")} <span className=\"pa-erfahrung\">· {tt(\"Erfahrung\"…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-gedaechtnis-stumm",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 317,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "!gedaechtnis.gemessen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lohn-pruef-wiederholt",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 321,
+   "schirm": "lohnauto › Prüfassistent",
+   "komponente": "PruefassistentPanel",
+   "art": "data-anker",
+   "element": "<div> <div className=\"kf-item-h\"><b className=\"kf-item-t\">👤 {w.name}</b><span className=\"grow\" …",
+   "bedingung": [
+    "!(!gedaechtnis.gemessen)",
+    "gedaechtnis.wiederholt.length",
+    "je Element von gedaechtnis.wiederholt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.push-installieren",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 49,
+   "schirm": "lage / lage-ma (PushEinladung)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<aside> <span className=\"push-einladung-zeichen\" aria-hidden=\"true\">📲</span> <div className=\"push…",
+   "bedingung": [
+    "installHinweisZeigen(status, weg, iosOhneInstallation())"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Benachrichtigungen\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.push-installieren.ja",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 56,
+   "schirm": "lage / lage-ma (PushEinladung)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<a> {tt(\"So geht’s\")}",
+   "bedingung": [
+    "installHinweisZeigen(status, weg, iosOhneInstallation())"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "href": "\"/download/\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.push-einladung",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 85,
+   "schirm": "lage / lage-ma (PushEinladung)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<aside> <span className=\"push-einladung-zeichen\" aria-hidden=\"true\">🔔</span> <div className=\"push…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Benachrichtigungen\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.push-einladung.ja",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 93,
+   "schirm": "lage / lage-ma (PushEinladung)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<button> {busy ? \"…\" : tt(\"Benachrichtigungen aktivieren\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz-eintrag",
+   "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+   "zeile": 26,
+   "schirm": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+   "komponente": "Eintrag",
+   "art": "data-anker",
+   "element": "<li> <span className=\"bz-was\">{e.text ? tt(e.text) : (e.regel || e.id)}</span> {e.grund && list…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{e.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz",
+   "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+   "zeile": 39,
+   "schirm": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+   "komponente": "BilanzSchirm",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"bz-t\">{tt(\"Was hat Josan verhindert?\")}</h3> <p className=\"bz-leer\" data-an…",
+   "bedingung": [
+    "!bilanz || bilanz.stand === BILANZ_STAND.NICHT_GELESEN"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz-ungelesen",
+   "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+   "zeile": 41,
+   "schirm": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+   "komponente": "BilanzSchirm",
+   "art": "data-anker",
+   "element": "<p> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "!bilanz || bilanz.stand === BILANZ_STAND.NICHT_GELESEN"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz",
+   "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+   "zeile": 46,
+   "schirm": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+   "komponente": "BilanzSchirm",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"bz-t\">{tt(\"Was hat Josan verhindert?\")}</h3> {bilanz.zeitraum ? <p classNam…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz-liste",
+   "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+   "zeile": 54,
+   "schirm": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+   "komponente": "BilanzSchirm",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"bz-h\"> <span>{tt(l.titel)}</span> {x.gelesen ? <span className=\"bz-zahl\" da…",
+   "bedingung": [
+    "je Element von BILANZ_LISTEN"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-liste": "{l.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz-zahl",
+   "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+   "zeile": 57,
+   "schirm": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+   "komponente": "BilanzSchirm",
+   "art": "data-anker",
+   "element": "<span> {x.liste.length}",
+   "bedingung": [
+    "je Element von BILANZ_LISTEN",
+    "x.gelesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz-stumm",
+   "datei": "src/modules/smart/components/BilanzSchirm.jsx",
+   "zeile": 61,
+   "schirm": "lage › Bilanz (BilanzWoche › BilanzSchirm)",
+   "komponente": "BilanzSchirm",
+   "art": "data-anker",
+   "element": "<p> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "je Element von BILANZ_LISTEN",
+    "!x.gelesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz.tor",
+   "datei": "src/modules/smart/components/BilanzWoche.jsx",
+   "zeile": 38,
+   "schirm": "lage › Bilanz (lage.bilanz-tor)",
+   "komponente": "BilanzWoche",
+   "art": "data-anker",
+   "element": "<section> {zeitraeume === null ? <p className=\"bz-leer\" data-anker=\"bilanz.wochen-ungelesen\">{tt(\"Di…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Was hat Josan verhindert?\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz.wochen-ungelesen",
+   "datei": "src/modules/smart/components/BilanzWoche.jsx",
+   "zeile": 40,
+   "schirm": "lage › Bilanz (lage.bilanz-tor)",
+   "komponente": "BilanzWoche",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Die Momentaufnahmen wurden nicht gelesen.\")}",
+   "bedingung": [
+    "zeitraeume === null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz.wochen-leer",
+   "datei": "src/modules/smart/components/BilanzWoche.jsx",
+   "zeile": 42,
+   "schirm": "lage › Bilanz (lage.bilanz-tor)",
+   "komponente": "BilanzWoche",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.\")}",
+   "bedingung": [
+    "!(zeitraeume === null)",
+    "!zeitraeume.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz.wochen",
+   "datei": "src/modules/smart/components/BilanzWoche.jsx",
+   "zeile": 44,
+   "schirm": "lage › Bilanz (lage.bilanz-tor)",
+   "komponente": "BilanzWoche",
+   "art": "data-anker",
+   "element": "<div> {zeitraeume.map((x) => ( <button key={x.woche} type=\"button\" role=\"tab\" aria-selected={x =…",
+   "bedingung": [
+    "!(zeitraeume === null)",
+    "!(!zeitraeume.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"tablist\"",
+    "aria-label": "{tt(\"Woche\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "bilanz.woche",
+   "datei": "src/modules/smart/components/BilanzWoche.jsx",
+   "zeile": 46,
+   "schirm": "lage › Bilanz (lage.bilanz-tor)",
+   "komponente": "BilanzWoche",
+   "art": "data-anker",
+   "element": "<button> {tt(\"KW\")} {x.kw != null ? String(x.kw).padStart(2, \"0\") : x.woche}",
+   "bedingung": [
+    "!(zeitraeume === null)",
+    "!(!zeitraeume.length)",
+    "je Element von zeitraeume"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "role": "\"tab\"",
+    "aria-selected": "{x === z}",
+    "data-woche": "{x.woche}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.knopf",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 40,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Warum?\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-expanded": "{offen}",
+    "title": "{tt(\"Woher kommt diese Zahl?\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.blatt",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 47,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<div> <header className=\"hk-kopf\"> <span className=\"hk-titel\">{titel ? tt(titel) : tt(\"Woher kom…",
+   "bedingung": [
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.stand-${herkunft.stand}",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 50,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<span> {tt(STAND_WORT[herkunft.stand] || herkunft.stand)}",
+   "bedingung": [
+    "offen"
+   ],
+   "dynamisch": true,
+   "gabarit": "herkunft.stand-${herkunft.stand}",
+   "attribute": {},
+   "imCodeAnker": null
+  },
+  {
+   "anker": "herkunft.regel",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 56,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<p> {tt(herkunft.regel)}",
+   "bedingung": [
+    "offen",
+    "herkunft.regel"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.grund",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 60,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<p> {tt(herkunft.grund)}",
+   "bedingung": [
+    "offen",
+    "herkunft.grund"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.quellen",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 63,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"hk-h\">{tt(\"Quellen\")}</h4> <ul className=\"hk-liste\"> {herkunft.quellen.map(…",
+   "bedingung": [
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.rechnung",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 79,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<section> <h4 className=\"hk-h\">{tt(\"Rechnung\")}</h4> <ul className=\"hk-liste\"> {herkunft.rechnung.ma…",
+   "bedingung": [
+    "offen",
+    "herkunft.rechnung.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.fehlt",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 93,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Diese Zahl wäre vollständig, sobald das gelesen ist:\")} {\" \"} {fehlt.map((q) => tt(q.…",
+   "bedingung": [
+    "offen",
+    "fehlt.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "herkunft.simulation",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 100,
+   "schirm": "lage (Herkunft, composant partagé)",
+   "komponente": "Herkunft",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Was wäre, wenn …\")}",
+   "bedingung": [
+    "offen",
+    "typeof onSimulation === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-satz",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 59,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<li> <div className=\"jd-zeile\"> <span className=\"jd-dim\" data-anker=\"josan-dimension\" title={d …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{s.regel}",
+    "data-dimension": "{s.dimension}",
+    "data-entscheidung": "{s.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-dimension",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 62,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<span> <span aria-hidden=\"true\">{d ? d.ic : \"\"}</span> {tt(dimensionWort(s.dimension))}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{d ? tt(d.satz) : \"\"}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-satz-anzahl",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 67,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<span> {s.anzahl}",
+   "bedingung": [
+    "s.anzahl != null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-warum",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 71,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Warum?\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-expanded": "{offen}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-erledigen",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 74,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Erledigen\")}",
+   "bedingung": [
+    "onGehZu && s.aktion && s.aktion.view"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-spaeter",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 78,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Später\")}",
+   "bedingung": [
+    "onSpaeter"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-warum-text",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 83,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<div> {s.ursache ? <p>{tt(s.ursache)}</p> : null} {d ? <p className=\"jd-warum-dim\">{tt(d.satz)}<…",
+   "bedingung": [
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "josan-dossier",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 95,
+   "schirm": "lage (JosanSatz › Satz, partagé avec la bande — COQUE)",
+   "komponente": "Satz",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Dossier öffnen\")}",
+   "bedingung": [
+    "offen",
+    "onDossier"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "katalog",
+   "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+   "zeile": 70,
+   "schirm": "assistent › Katalog (katalog.tor)",
+   "komponente": "KatalogSchirm",
+   "art": "data-anker",
+   "element": "<section> <header className=\"kat-kopf\"> <h2 className=\"kat-titel\">{tt(\"Was kann ich dich fragen?\")}<…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "katalog-suche",
+   "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+   "zeile": 79,
+   "schirm": "assistent › Katalog (katalog.tor)",
+   "komponente": "KatalogSchirm",
+   "art": "data-anker",
+   "element": "<input>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"search\"",
+    "value": "{suche}",
+    "placeholder": "{tt(\"Suchen …\")}",
+    "aria-label": "{tt(\"Im Katalog suchen\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "katalog-gesperrt",
+   "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+   "zeile": 88,
+   "schirm": "assistent › Katalog (katalog.tor)",
+   "komponente": "KatalogSchirm",
+   "art": "data-anker",
+   "element": "<label> <input type=\"checkbox\" checked={zeigeGesperrt} onChange={(e) => setZeigeGesperrt(e.target.…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "katalog-leer",
+   "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+   "zeile": 99,
+   "schirm": "assistent › Katalog (katalog.tor)",
+   "komponente": "KatalogSchirm",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Kein Satz passt zu dieser Suche.\")}",
+   "bedingung": [
+    "gruppen.length === 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "katalog-domaene-${g.id}",
+   "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+   "zeile": 103,
+   "schirm": "assistent › Katalog (katalog.tor)",
+   "komponente": "KatalogSchirm",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"kat-gruppe-titel\">{tt(g.titel)}</h3> <ul className=\"kat-liste\"> {g.saetze.m…",
+   "bedingung": [
+    "je Element von gruppen"
+   ],
+   "dynamisch": true,
+   "gabarit": "katalog-domaene-${g.id}",
+   "attribute": {},
+   "imCodeAnker": null
+  },
+  {
+   "anker": "katalog-satz-${e.id}",
+   "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+   "zeile": 112,
+   "schirm": "assistent › Katalog (katalog.tor)",
+   "komponente": "KatalogSchirm",
+   "art": "data-anker",
+   "element": "<li> <span className={`kat-marke kat-marke-${e.art}`}>{marke}</span> {klickbar ? <button type=\"…",
+   "bedingung": [
+    "je Element von gruppen",
+    "je Element von g.saetze"
+   ],
+   "dynamisch": true,
+   "gabarit": "katalog-satz-${e.id}",
+   "attribute": {},
+   "imCodeAnker": null
+  },
+  {
+   "anker": "katalog-oeffnen",
+   "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+   "zeile": 119,
+   "schirm": "assistent › Katalog (katalog.tor)",
+   "komponente": "KatalogSchirm",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Öffnen\")}",
+   "bedingung": [
+    "je Element von gruppen",
+    "je Element von g.saetze",
+    "e.darf && e.zeigt && e.zeigt.anker && typeof onOeffnen === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.dimension",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 59,
+   "schirm": "lage",
+   "komponente": "Dimension",
+   "art": "data-anker",
+   "element": "<li> <div className=\"lage-dim-kopf\"> <span className=\"lage-dim-ic\" aria-hidden=\"true\">{d.ic}</s…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-dimension": "{d.id}",
+    "data-gemessen": "{gemessen ? \"ja\" : \"nein\"}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.dimension.zahl",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 65,
+   "schirm": "lage",
+   "komponente": "Dimension",
+   "art": "data-anker",
+   "element": "<span> {d.zahl}",
+   "bedingung": [
+    "gemessen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.dimension.stumm",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 66,
+   "schirm": "lage",
+   "komponente": "Dimension",
+   "art": "data-anker",
+   "element": "<span> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "!(gemessen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{d.grund ? tt(d.grund) : \"\"}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.dimension.oeffnen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 72,
+   "schirm": "lage",
+   "komponente": "Dimension",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Öffnen\")}",
+   "bedingung": [
+    "onGehZu && d.ziel"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "{anker}",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 84,
+   "schirm": "lage",
+   "komponente": "Stat",
+   "art": "data-anker",
+   "element": "<div> <b className=\"sx-stat-n\">{ZAHL_FMT(zahl)}</b> <span className=\"sx-stat-w\">{tt(wort)}</span…",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "{anker}",
+   "attribute": {},
+   "propQuelle": "anker",
+   "imCodeAnker": null
+  },
+  {
+   "anker": "start.heute",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 96,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<section> <div className=\"sx-karte-kopf\"> <h3 className=\"sx-h\" id=\"sx-heute-t\"><StartIcon name=\"helm…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-labelledby": "\"sx-heute-t\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.plan",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 99,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Tagesplan öffnen\")} <StartIcon name=\"pfeil\" groesse={16} />",
+   "bedingung": [
+    "onPlan"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.ohne-plan",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 103,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Für diese Woche ist noch kein Plan angelegt.\")}",
+   "bedingung": [
+    "!h.plan"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.leer",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 105,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Heute ist niemand eingeplant.\")}",
+   "bedingung": [
+    "!(!h.plan)",
+    "!h.schichten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.zahlen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 107,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<div> <Stat zahl={h.leute} wort={h.leute === 1 ? \"Person\" : \"Leute\"} anker=\"start.heute.leute\" /…",
+   "bedingung": [
+    "!(!h.plan)",
+    "!(!h.schichten)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.leute",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 108,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "prop:anker",
+   "element": "<Stat>",
+   "bedingung": [
+    "!(!h.plan)",
+    "!(!h.schichten)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "zahl": "{h.leute}",
+    "wort": "{h.leute === 1 ? \"Person\" : \"Leute\"}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.baustellen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 109,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "prop:anker",
+   "element": "<Stat>",
+   "bedingung": [
+    "!(!h.plan)",
+    "!(!h.schichten)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "zahl": "{h.baustellen.length}",
+    "wort": "{h.baustellen.length === 1 ? \"Baustelle\" : \"Baustellen\"}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.schichten",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 110,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "prop:anker",
+   "element": "<Stat>",
+   "bedingung": [
+    "!(!h.plan)",
+    "!(!h.schichten)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "zahl": "{h.schichten}",
+    "wort": "{h.schichten === 1 ? \"Schicht\" : \"Schichten\"}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.beginn",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 111,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<div> <b className=\"sx-stat-n\">{h.beginn}</b> <span className=\"sx-stat-w\">{tt(\"erster Beginn\")}<…",
+   "bedingung": [
+    "!(!h.plan)",
+    "!(!h.schichten)",
+    "h.beginn"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.unbestaetigt",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 121,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<span> <i aria-hidden=\"true\" /> {b.unbestaetigt} {tt(\"unbestätigt\")}",
+   "bedingung": [
+    "!(!h.plan)",
+    "!(!h.schichten)",
+    "je Element von liste",
+    "b.unbestaetigt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.heute.baustelle",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 125,
+   "schirm": "lage",
+   "komponente": "Heute",
+   "art": "data-anker",
+   "element": "<li> {onPlan ? <button type=\"button\" className=\"sx-zeile\" onClick={onPlan} title={b.namen.join(…",
+   "bedingung": [
+    "!(!h.plan)",
+    "!(!h.schichten)",
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.erledigen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 142,
+   "schirm": "lage",
+   "komponente": "Erledigen",
+   "art": "data-anker",
+   "element": "<section> <div className=\"sx-karte-kopf\"> <h3 className=\"sx-h\" id=\"sx-erl-t\"><StartIcon name=\"blitz\"…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-labelledby": "\"sx-erl-t\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.erledigen.meter",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 158,
+   "schirm": "lage",
+   "komponente": "Erledigen",
+   "art": "data-anker",
+   "element": "<span> <span className=\"sx-meter-bahn\"><span className=\"sx-meter-fuell\" style={{ inlineSize: `${M…",
+   "bedingung": [
+    "je Element von zeilen",
+    "z.meter"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"img\"",
+    "aria-label": "{`${z.meter.wert} / ${z.meter.von} ${tt(z.meter.wort)}`}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.erledigen.zeile",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 168,
+   "schirm": "lage",
+   "komponente": "Erledigen",
+   "art": "data-anker",
+   "element": "<li> {onGehZu ? <button type=\"button\" className=\"sx-tun-zeile\" onClick={() => onGehZu({ view: z…",
+   "bedingung": [
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{z.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.schirm",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 223,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<section> <header className=\"lage-kopf sx-kopf\" data-anker=\"lage.kopf\"> <div className=\"sx-kopf-text…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.kopf",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 224,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<header> <div className=\"sx-kopf-text\"> <p className=\"sx-wo\" data-anker=\"start.datum\"> <StartIcon n…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.datum",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 226,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<p> <StartIcon name={nachts ? \"mond\" : \"sonne\"} groesse={16} /> <span>{startDatum(zeit)}</span…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.kw",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 229,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<b> {kw}",
+   "bedingung": [
+    "kw"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.gruss",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 231,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<h2> {tt(grussFuer(zeit))} {vn ? `, ${vn}` : \"\"}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.satz",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 233,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Heute arbeiten\")} <b>{heute.leute}</b> {tt(heute.leute === 1 ? \"Person\" : \"Leute\")} {…",
+   "bedingung": [
+    "heute && heute.plan && heute.schichten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.stand",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 239,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<p> <span className=\"sx-live\" aria-hidden=\"true\" /> {tt(\"Aktualisiert\")} {startStand(zeit)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.aufgaben",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 250,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<section> <div className=\"sx-karte-kopf\"> <h3 className=\"sx-h start-aufgaben-kopf\" id=\"sx-auf-t\"><St…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-labelledby": "\"sx-auf-t\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.aufgaben.zahl",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 253,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<span> {offen}",
+   "bedingung": [
+    "offen !== null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.nicht-gelesen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 255,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Die Warteschlange wurde nicht gelesen.\")}",
+   "bedingung": [
+    "offen === null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.kacheln",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 257,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<ul> {gruppen.map((g) => { const ton = SCHWERE_TON[g.schwere] || \"info\"; const e = g.erste; // …",
+   "bedingung": [
+    "!(offen === null)",
+    "gruppen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Nach Art\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.kachel",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 273,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<li> {geh ? <button type=\"button\" className=\"sx-tun-zeile\" data-anker=\"start.dringend.oeffnen\" …",
+   "bedingung": [
+    "!(offen === null)",
+    "gruppen.length",
+    "je Element von gruppen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{g.regel}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.dringend.oeffnen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 274,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<button> {inhalt}",
+   "bedingung": [
+    "!(offen === null)",
+    "gruppen.length",
+    "je Element von gruppen",
+    "geh"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.aufgaben.stumm",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 284,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<p> <span className=\"sm-stumm-t\">{tt(\"Nicht gemessen\")}</span> {\" \"} {[...new Set(k.stumm.map(…",
+   "bedingung": [
+    "k && k.gelesen && Array.isArray(k.stumm) && k.stumm.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.alle",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 290,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<details> <summary className=\"start-alle-knopf sx-alle-knopf\" data-anker=\"start.alle.oeffnen\"> <span…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "open": "{alleAuf}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.alle.oeffnen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 292,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<summary> <span>{tt(alleAuf ? \"Aufgaben einklappen\" : \"Alle Aufgaben\")}</span> {offen !== null ? <sp…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.kompass",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 296,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<div> <Kompass kompass={l.kompass} titel=\"Kompass\" onGehZu={onGehZu ? (v, anker) => onGehZu({ vi…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.mehr",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 307,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<details> <summary className=\"sx-mehr-knopf\"><span className=\"sx-mehr-t\">{tt(\"Mehr\")}</span><span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.horizonte",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 310,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<section> <div className=\"lage-tabs\" role=\"tablist\"> {HORIZONTE.map((h) => ( <button key={h} type=\"b…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Vorschau\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.horizont",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 313,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<button> <span>{tt(HORIZONT_WORT[h])}</span> {l.gelesen ? <span className=\"sm-chip\">{l.horizontZahl…",
+   "bedingung": [
+    "je Element von HORIZONTE"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "role": "\"tab\"",
+    "aria-selected": "{horizont === h}",
+    "data-horizont": "{h}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.horizont.leer",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 328,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Für diesen Horizont steht nichts an.\")}",
+   "bedingung": [
+    "!(!l.gelesen)",
+    "!(saetze.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.dossiers",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 334,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"lage-h\">{tt(\"Deine Dossiers\")}</h3> {dossiers && dossiers.gelesen ? ( <div …",
+   "bedingung": [
+    "typeof onDossiers === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Deine Dossiers\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.dossiers.oeffnen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 339,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<button> <span className=\"lage-dossier-zahl\">{dossiers.zahlen[k]}</span> <span className=\"lage-doss…",
+   "bedingung": [
+    "typeof onDossiers === \"function\"",
+    "dossiers && dossiers.gelesen",
+    "je Element von [[\"offen\", \"Offen\"], [\"aufgeschoben\", \"Aufgeschoben\"], [\"erledigt\", \"Erledigt\"]]"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "data-stapel": "{k}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.dimensionen",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 352,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"lage-h\">{tt(\"Die sieben Dimensionen\")}</h3> <ul className=\"lage-dim-liste\">…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Die sieben Dimensionen\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.bilanz",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 359,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<section> {bilanz}",
+   "bedingung": [
+    "bilanz"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.auftraege",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 361,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"lage-h\">{tt(\"Deine Aufträge an Josan\")}</h3> <p className=\"lage-beruf start…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Deine Aufträge an Josan\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.beruf",
+   "datei": "src/modules/smart/components/Lage.jsx",
+   "zeile": 363,
+   "schirm": "lage",
+   "komponente": "Lage",
+   "art": "data-anker",
+   "element": "<p> <JosanMarke /> <span>{tt(berufFuer(drole))}</span>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-horizont",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 49,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Horizont",
+   "art": "data-anker",
+   "element": "<li> <span className=\"lma-h-t\">{tt(h.wort)}</span> {h.stand === LAGE_STAND.NICHT_GELESEN ? <em …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-horizont": "{h.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-offen",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 59,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Horizont",
+   "art": "data-anker",
+   "element": "<span> <b>{h.offen ?? h.kompass.punkte.length}</b> {tt(\"offen\")}",
+   "bedingung": [
+    "!(h.stand === LAGE_STAND.NICHT_GELESEN)",
+    "!(h.stand === LAGE_STAND.LEER)",
+    "h.kompass.gelesen || h.unbestaetigt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-punkt",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 71,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Horizont",
+   "art": "data-anker",
+   "element": "<li> <span aria-hidden=\"true\">{p.ic || \"•\"}</span> {tt(p.text || \"\")} {p.baustelle ? <span clas…",
+   "bedingung": [
+    "!(h.stand === LAGE_STAND.NICHT_GELESEN)",
+    "!(h.stand === LAGE_STAND.LEER)",
+    "h.kompass.punkte.length",
+    "je Element von h.kompass.punkte.slice(0, MAX_PUNKTE)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{p.regel}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-nachweis",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 82,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Horizont",
+   "art": "data-anker",
+   "element": "<li> <span aria-hidden=\"true\">🔭</span> {tt((d && d.stueck && d.stueck.name) || \"Nachweis\")} {d…",
+   "bedingung": [
+    "!(h.stand === LAGE_STAND.NICHT_GELESEN)",
+    "!(h.stand === LAGE_STAND.LEER)",
+    "h.nachweise.liste.length",
+    "je Element von h.nachweise.liste.slice(0, MAX_PUNKTE)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.countdown",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 150,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<span> {tt(cd.wort)} {cd.wert ? ` ${cd.wert}` : \"\"}",
+   "bedingung": [
+    "n",
+    "cd"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 170,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<section> <header className=\"sx-kopf sx-kopf-ma\"> <div className=\"sx-kopf-text\"> <p className=\"sx-wo…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.kw",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 173,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<b> {startKw(zeit)}",
+   "bedingung": [
+    "startKw(zeit)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.stand",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 176,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<p> <span className=\"sx-live\" aria-hidden=\"true\" /> {tt(\"Aktualisiert\")} {startStand(zeit)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.naechste",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 181,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<button> {naechsteInhalt}",
+   "bedingung": [
+    "planGelesen",
+    "typeof onPlan === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.naechste",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 182,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<div> {naechsteInhalt}",
+   "bedingung": [
+    "planGelesen",
+    "!(typeof onPlan === \"function\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.heute",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 183,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<section> <div className=\"sx-karte-kopf\"> <h3 className=\"sx-h\" id=\"sx-ma-tun\"><StartIcon name=\"blitz…",
+   "bedingung": [
+    "planGelesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-labelledby": "\"sx-ma-tun\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.tun",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 201,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<li> {z.tuer ? <button type=\"button\" className=\"sx-tun-zeile\" onClick={z.tuer}>{inhalt}</button…",
+   "bedingung": [
+    "planGelesen",
+    "tun.length",
+    "je Element von tun"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{z.id}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.alles",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 207,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<p> <StartIcon name=\"kreishaken\" /> {tt(zurUnterschrift && zurUnterschrift.gemessen && Array.i…",
+   "bedingung": [
+    "planGelesen",
+    "!(tun.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.ohne-plan",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 212,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<p> {tt(\"Dein Plan wurde noch nicht geladen.\")}",
+   "bedingung": [
+    "!(planGelesen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.woche",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 214,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<section> <div className=\"sx-karte-kopf\"> <h3 className=\"sx-h\" id=\"sx-ma-woche\"><StartIcon name=\"kal…",
+   "bedingung": [
+    "woche"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-labelledby": "\"sx-ma-woche\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.woche.zahl",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 217,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<span> {woche.reduce((s, t) => s + t.schichten.length, 0)}",
+   "bedingung": [
+    "woche"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.tag",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 223,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "Begruessung",
+   "art": "data-anker",
+   "element": "<li> <span className=\"sx-tag-kopf\"><span className=\"sx-tag-wt\">{t.kurz}</span><b className=\"sx-…",
+   "bedingung": [
+    "woche",
+    "je Element von woche"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-tag": "{t.tag}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 246,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "LageMitarbeiter",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"lma-t\">{tt(\"Deine Lage\")}</h3> <p className=\"lma-leer\" data-anker=\"lage-ma-…",
+   "bedingung": [
+    "!lage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-stumm",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 248,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "LageMitarbeiter",
+   "art": "data-anker",
+   "element": "<p> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "!lage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "start.ma.mehr",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 254,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "LageMitarbeiter",
+   "art": "data-anker",
+   "element": "<details> <summary className=\"sx-mehr-knopf\"><span className=\"sx-mehr-t\">{tt(\"Deine Lage\")}</span><s…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 256,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "LageMitarbeiter",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"lma-t\">{tt(\"Deine Lage\")}</h3> <ul className=\"lma-horizonte\"> {lage.horizon…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-dimension",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 273,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "LageMitarbeiter",
+   "art": "data-anker",
+   "element": "<li> {typeof onDimension === \"function\" && d.gemessen ? <button type=\"button\" className=\"lma-d-…",
+   "bedingung": [
+    "je Element von lage.dimensionen.filter((d) => d.gemessen || d.grund !== OHNE_QUELLE)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-dimension": "{d.id}",
+    "title": "{d.gemessen ? (t && t.satz ? tt(t.satz) : \"\") : tt(d.grund || \"\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-dimension-oeffnen",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 277,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "LageMitarbeiter",
+   "art": "data-anker",
+   "element": "<button> {inhalt}",
+   "bedingung": [
+    "je Element von lage.dimensionen.filter((d) => d.gemessen || d.grund !== OHNE_QUELLE)",
+    "typeof onDimension === \"function\" && d.gemessen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage-ma-grund",
+   "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+   "zeile": 297,
+   "schirm": "ma-tab:heute (lage-ma)",
+   "komponente": "LageMitarbeiter",
+   "art": "data-anker",
+   "element": "<p> {namen.join(\", \")} {\" · \"} {tt(grund || \"nicht gemessen\")}",
+   "bedingung": [
+    "je Element von [...je.entries()]"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.ziele",
+   "datei": "src/modules/smart/components/LageZiele.jsx",
+   "zeile": 26,
+   "schirm": "lage › Ziele der Abteilung",
+   "komponente": "LageZieleTafel",
+   "art": "data-anker",
+   "element": "<section> <h3 className=\"lage-h\"><StartIcon name=\"ziel\" />{tt(\"Deine Ziele\")} <span className=\"sx-za…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Deine Ziele\")}"
+   },
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.ziel",
+   "datei": "src/modules/smart/components/LageZiele.jsx",
+   "zeile": 32,
+   "schirm": "lage › Ziele der Abteilung",
+   "komponente": "LageZieleTafel",
+   "art": "data-anker",
+   "element": "<li> <b>{z.titel}</b> <span className=\"fns\">· {tt(z.periode === \"tag\" ? \"heute\" : \"diese Woche\"…",
+   "bedingung": [
+    "je Element von offen.slice(0, 5)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "imCodeAnker": true
+  },
+  {
+   "anker": "lage.ziele.oeffnen",
+   "datei": "src/modules/smart/components/LageZiele.jsx",
+   "zeile": 37,
+   "schirm": "lage › Ziele der Abteilung",
+   "komponente": "LageZieleTafel",
+   "art": "data-anker",
+   "element": "<button> {tt(\"Alle Ziele öffnen\")}",
+   "bedingung": [
+    "onGehZu"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "imCodeAnker": true
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bilanzRepository-wochenbildVormerken.json",
+   "familie": "tor-bilanzRepository-wochenbildVormerken",
+   "schirm": "lage",
+   "toren": [
+    "bilanzRepository.wochenbildVormerken"
+   ],
+   "anker": [],
+   "schritteNurCss": 0,
+   "schritteGeh": [
+    "lage"
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-woerterbuchRepository-ablehnen.json",
+   "familie": "tor-woerterbuchRepository-ablehnen",
+   "schirm": "assistent",
+   "toren": [
+    "woerterbuchRepository.ablehnen"
+   ],
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "attribut": "data-anker",
+     "anker": "woerterbuch-vorschlag",
+     "vorhanden": true,
+     "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:56",
+     "domaene": false
+    },
+    {
+     "schritt": "fuelle",
+     "attribut": "data-anker",
+     "anker": "woerterbuch-grund",
+     "vorhanden": true,
+     "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:68",
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "attribut": "data-anker",
+     "anker": "woerterbuch-vorschlag",
+     "vorhanden": true,
+     "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:56",
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "attribut": "data-anker",
+     "anker": "woerterbuch-ablehnen",
+     "vorhanden": true,
+     "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:73",
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 1,
+   "schritteGeh": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-woerterbuchRepository-annehmen.json",
+   "familie": "tor-woerterbuchRepository-annehmen",
+   "schirm": "assistent",
+   "toren": [
+    "woerterbuchRepository.annehmen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "attribut": "data-anker",
+     "anker": "woerterbuch-vorschlag",
+     "vorhanden": true,
+     "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:56",
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "attribut": "data-anker",
+     "anker": "woerterbuch-annehmen",
+     "vorhanden": true,
+     "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:63",
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 0,
+   "schritteGeh": [],
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 439,
+  "gesamtLesenAlleDomaenen": 13622,
+  "aufDomaenenAnker": 342,
+  "aufDomaenenSchirmAndereAnker": 97,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), gesten[].lesen[] selon regleDomaine",
+  "jeDatei": {
+   "2026-11-26.deckung.json": 10,
+   "2026-11-26.kontrolle.json": 7,
+   "2026-11-26.stoerung.json": 1,
+   "2026-11-26.v3.json": 4,
+   "2026-11-27.deckung.json": 11,
+   "2026-11-27.kontrolle.json": 12,
+   "2026-11-27.v3.json": 5,
+   "2026-11-28.deckung.json": 11,
+   "2026-11-28.kontrolle.json": 52,
+   "2026-11-28.stoerung.json": 1,
+   "2026-11-28.v3.json": 5,
+   "2026-11-29.deckung.json": 16,
+   "2026-11-29.v3.json": 6,
+   "2026-11-30.deckung.json": 14,
+   "2026-11-30.stoerung.json": 5,
+   "2026-11-30.v3.json": 3,
+   "2026-12-01.deckung.json": 12,
+   "2026-12-01.stoerung.json": 3,
+   "2026-12-01.v3.json": 1,
+   "2026-12-02.deckung.json": 8,
+   "2026-12-02.stoerung.json": 5,
+   "2026-12-03.deckung.json": 11,
+   "2026-12-03.v3.json": 2,
+   "2026-12-04.deckung.json": 11,
+   "2026-12-04.kontrolle.json": 11,
+   "2026-12-04.stoerung.json": 4,
+   "2026-12-04.v3.json": 2,
+   "2026-12-05.deckung.json": 11,
+   "2026-12-06.deckung.json": 10,
+   "2026-12-06.v3.json": 1,
+   "2026-12-07.deckung.json": 11,
+   "2026-12-08.deckung.json": 13,
+   "2026-12-09.deckung.json": 13,
+   "2026-12-09.v3.json": 5,
+   "2026-12-10.deckung.json": 13,
+   "2026-12-10.stoerung.json": 1,
+   "2026-12-10.woche3.json": 2,
+   "2026-12-11.deckung.json": 9,
+   "2026-12-11.woche3.json": 5,
+   "2026-12-12.deckung.json": 7,
+   "2026-12-12.woche3.json": 4,
+   "2026-12-13.deckung.json": 9,
+   "2026-12-13.stoerung.json": 1,
+   "2026-12-13.woche3.json": 9,
+   "2026-12-14.deckung.json": 14,
+   "2026-12-14.woche3.json": 9,
+   "2026-12-15.deckung.json": 16,
+   "2026-12-15.stoerung.json": 1,
+   "2026-12-15.woche3.json": 3,
+   "2026-12-16.deckung.json": 11,
+   "2026-12-16.woche3.json": 28
+  },
+  "parAnker": [
+   {
+    "anker": "lage",
+    "anzahl": 219,
+    "vorhanden": true,
+    "wie": "ANKER-RESOLUTION-LAUF3 -> lage.schirm",
+    "domaene": true,
+    "schirme": {
+     "lage": 219
+    },
+    "gesten": 218
+   },
+   {
+    "anker": "dossier.geste",
+    "anzahl": 46,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/DossierSchirm.jsx:220",
+    "domaene": false,
+    "schirme": {
+     "lage": 46
+    },
+    "gesten": 40
+   },
+   {
+    "anker": "schale-glocke-panel",
+    "anzahl": 22,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/notifications/components/NotificationBell.jsx:287",
+    "domaene": false,
+    "schirme": {
+     "lage › lage": 17,
+     "lage": 5
+    },
+    "gesten": 22
+   },
+   {
+    "anker": "assistent.tor",
+    "anzahl": 16,
+    "vorhanden": true,
+    "wie": "code-anker src/legacy/App.jsx:5969",
+    "domaene": true,
+    "schirme": {
+     "assistent": 15,
+     "telefon-hochformat-474": 1
+    },
+    "gesten": 16
+   },
+   {
+    "anker": "bilanz",
+    "anzahl": 16,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/BilanzSchirm.jsx:39",
+    "domaene": true,
+    "schirme": {
+     "bilanz": 15,
+     "telefon-hochformat-474": 1
+    },
+    "gesten": 16
+   },
+   {
+    "anker": "lohn-pruef-ursachen",
+    "anzahl": 11,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/lohn/components/PruefassistentPanel.jsx:192",
+    "domaene": true,
+    "schirme": {
+     "lohnmonat": 4,
+     "lohn": 3,
+     "lohnauto": 3,
+     "loehne": 1
+    },
+    "gesten": 9
+   },
+   {
+    "anker": "bilanz.tor",
+    "anzahl": 8,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/BilanzWoche.jsx:38",
+    "domaene": true,
+    "schirme": {
+     "lage": 8
+    },
+    "gesten": 7
+   },
+   {
+    "anker": "dossier.tor",
+    "anzahl": 8,
+    "vorhanden": true,
+    "wie": "code-anker src/legacy/App.jsx:5652",
+    "domaene": false,
+    "schirme": {
+     "lage": 8
+    },
+    "gesten": 7
+   },
+   {
+    "anker": "woerterbuch-ablehnen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:73",
+    "domaene": false,
+    "schirme": {
+     "assistent": 7
+    },
+    "gesten": 6
+   },
+   {
+    "anker": "woerterbuch-annehmen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:63",
+    "domaene": false,
+    "schirme": {
+     "assistent": 7
+    },
+    "gesten": 6
+   },
+   {
+    "anker": "assistent.befehl",
+    "anzahl": 5,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AuftragKarte.jsx:52",
+    "domaene": true,
+    "schirme": {
+     "assistent-befehl": 3,
+     "assistent-heute": 1,
+     "assistent": 1
+    },
+    "gesten": 4
+   },
+   {
+    "anker": "lohn-pruef-ursache",
+    "anzahl": 5,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/lohn/components/PruefassistentPanel.jsx:201",
+    "domaene": true,
+    "schirme": {
+     "lohnauto › Prüfassistent": 4,
+     "lohnauto › Lohnabzüge": 1
+    },
+    "gesten": 5
+   },
+   {
+    "anker": "assistent.ergebnis",
+    "anzahl": 4,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AssistentFrage.jsx:766",
+    "domaene": true,
+    "schirme": {
+     "assistent": 4
+    },
+    "gesten": 4
+   },
+   {
+    "anker": "assistent.kennzahl",
+    "anzahl": 4,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/RueckmeldungLeiste.jsx:54",
+    "domaene": true,
+    "schirme": {
+     "assistent": 4
+    },
+    "gesten": 4
+   },
+   {
+    "anker": "assistent.quelle",
+    "anzahl": 4,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AssistentFrage.jsx:145",
+    "domaene": true,
+    "schirme": {
+     "assistent": 4
+    },
+    "gesten": 4
+   },
+   {
+    "anker": "bilanz-liste",
+    "anzahl": 4,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/BilanzSchirm.jsx:54",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 4
+    },
+    "gesten": 3
+   },
+   {
+    "anker": "bilanz.woche",
+    "anzahl": 4,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/BilanzWoche.jsx:48",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 4
+    },
+    "gesten": 2
+   },
+   {
+    "anker": "lage-ma.tor",
+    "anzahl": 4,
+    "vorhanden": true,
+    "wie": "code-anker src/legacy/App.jsx:19961",
+    "domaene": true,
+    "schirme": {
+     "ma-heute": 3,
+     "ma-tab:heute": 1
+    },
+    "gesten": 4
+   },
+   {
+    "anker": "lage.dimensionen",
+    "anzahl": 4,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:352",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 3,
+     "lage": 1
+    },
+    "gesten": 4
+   },
+   {
+    "anker": "assistent.antwort",
+    "anzahl": 3,
+    "vorhanden": true,
+    "wie": "releve",
+    "domaene": true,
+    "schirme": {
+     "assistent": 3
+    },
+    "gesten": 3
+   },
+   {
+    "anker": "josan-band",
+    "anzahl": 3,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/JosanBand.jsx:137",
+    "domaene": false,
+    "schirme": {
+     "lage": 3
+    },
+    "gesten": 3
+   },
+   {
+    "anker": "josan-satz",
+    "anzahl": 3,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/JosanBand.jsx:59",
+    "domaene": true,
+    "schirme": {
+     "lage": 2,
+     "entscheidungen": 1
+    },
+    "gesten": 3
+   },
+   {
+    "anker": "lohn-pruef-gruppierung",
+    "anzahl": 3,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/lohn/components/PruefassistentPanel.jsx:184",
+    "domaene": true,
+    "schirme": {
+     "lohnmonat": 1,
+     "lohnauto": 1,
+     "loehne": 1
+    },
+    "gesten": 3
+   },
+   {
+    "anker": "lohn-pruefassistent",
+    "anzahl": 3,
+    "vorhanden": false,
+    "wie": null,
+    "domaene": true,
+    "schirme": {
+     "lohnauto": 2,
+     "lohnmonat": 1
+    },
+    "gesten": 3
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 3,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/notifications/components/NotificationBell.jsx:235",
+    "domaene": false,
+    "schirme": {
+     "lage › lage": 2,
+     "lage": 1
+    },
+    "gesten": 3
+   },
+   {
+    "anker": "kompass-gfcockpit",
+    "anzahl": 2,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/koordination/components/GfCockpit.jsx:500",
+    "domaene": true,
+    "schirme": {
+     "gfcockpit": 2
+    },
+    "gesten": 2
+   },
+   {
+    "anker": "lage.dimension",
+    "anzahl": 2,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:59",
+    "domaene": true,
+    "schirme": {
+     "lage": 2
+    },
+    "gesten": 2
+   },
+   {
+    "anker": "lage.horizonte",
+    "anzahl": 2,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:310",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 2
+    },
+    "gesten": 2
+   },
+   {
+    "anker": "lage.kompass",
+    "anzahl": 2,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:296",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 2
+    },
+    "gesten": 2
+   },
+   {
+    "anker": "lage.schirm",
+    "anzahl": 2,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:223",
+    "domaene": true,
+    "schirme": {
+     "lage": 2
+    },
+    "gesten": 2
+   },
+   {
+    "anker": "assistent.briefing",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AssistentFrage.jsx:716",
+    "domaene": true,
+    "schirme": {
+     "lage": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "assistent.eingabe",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AssistentFrage.jsx:805",
+    "domaene": true,
+    "schirme": {
+     "assistent": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "assistent.heute.morgen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/HeuteReiter.jsx:61",
+    "domaene": true,
+    "schirme": {
+     "assistent › assistent-heute": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "assistent.kennzahl.quelle",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/RueckmeldungLeiste.jsx:63",
+    "domaene": true,
+    "schirme": {
+     "assistent": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "assistent.satz",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AssistentFrage.jsx:123",
+    "domaene": true,
+    "schirme": {
+     "assistent": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "assistent.vorlesen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AssistentFrage.jsx:231",
+    "domaene": true,
+    "schirme": {
+     "assistent": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "bilanz.wochen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/BilanzWoche.jsx:44",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "josan-spaeter",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/JosanBand.jsx:78",
+    "domaene": true,
+    "schirme": {
+     "lage": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "josan-tiroir",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/JosanTiroir.jsx:50",
+    "domaene": false,
+    "schirme": {
+     "assistent": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "josan-warum",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/JosanBand.jsx:71",
+    "domaene": true,
+    "schirme": {
+     "entscheidungen": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "lage.bilanz",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:359",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "lage.dossiers",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:334",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 1
+    },
+    "gesten": 1
+   },
+   {
+    "anker": "lage.kopf",
+    "anzahl": 1,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:224",
+    "domaene": true,
+    "schirme": {
+     "lage › lage": 1
+    },
+    "gesten": 1
+   }
+  ],
+  "drehbuchRezeptZitate": [
+   {
+    "anker": "lage",
+    "anzahl": 68,
+    "gesten": 68,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "ANKER-RESOLUTION-LAUF3 -> lage.schirm"
+   },
+   {
+    "anker": "dossier.geste",
+    "anzahl": 40,
+    "gesten": 40,
+    "domaene": false,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/DossierSchirm.jsx:220"
+   },
+   {
+    "anker": "bilanz.tor",
+    "anzahl": 7,
+    "gesten": 7,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/BilanzWoche.jsx:38"
+   },
+   {
+    "anker": "dossier.tor",
+    "anzahl": 6,
+    "gesten": 6,
+    "domaene": false,
+    "vorhanden": true,
+    "wie": "code-anker src/legacy/App.jsx:5652"
+   },
+   {
+    "anker": "woerterbuch-ablehnen",
+    "anzahl": 6,
+    "gesten": 6,
+    "domaene": false,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:73"
+   },
+   {
+    "anker": "woerterbuch-annehmen",
+    "anzahl": 6,
+    "gesten": 6,
+    "domaene": false,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/WoerterbuchSchirm.jsx:63"
+   },
+   {
+    "anker": "assistent.befehl",
+    "anzahl": 2,
+    "gesten": 2,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/assistent/components/AuftragKarte.jsx:52"
+   },
+   {
+    "anker": "einsatzleiter-plan-kasten-poser",
+    "anzahl": 2,
+    "gesten": 2,
+    "domaene": false,
+    "vorhanden": false,
+    "wie": null
+   },
+   {
+    "anker": "assistent.tor",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/legacy/App.jsx:5969"
+   },
+   {
+    "anker": "bilanz",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/BilanzSchirm.jsx:39"
+   },
+   {
+    "anker": "einsatzleiter-plan-material-auto",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": false,
+    "vorhanden": true,
+    "wie": "code-anker src/legacy/App.jsx:10574"
+   },
+   {
+    "anker": "josan-spaeter",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/JosanBand.jsx:78"
+   },
+   {
+    "anker": "lage-ma.tor",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/legacy/App.jsx:19961"
+   },
+   {
+    "anker": "lage.dimensionen",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:352"
+   },
+   {
+    "anker": "lage.schirm",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": true,
+    "vorhanden": true,
+    "wie": "code-anker src/modules/smart/components/Lage.jsx:223"
+   },
+   {
+    "anker": "lohn-pruefassistent",
+    "anzahl": 1,
+    "gesten": 1,
+    "domaene": true,
+    "vorhanden": false,
+    "wie": null
+   }
+  ],
+  "ankerVorschlaege": {
+   "hinweis": "rezept.ankerVorschlag des gestes du domaine : noms de fiche PROPOSÉS, non des ancres (code-anker.mjs) ; hors `fehlend`",
+   "liste": [
+    {
+     "anker": "einsatzleiter-plan-kasten-poser",
+     "anzahl": 2,
+     "domaene": false,
+     "vorhanden": false,
+     "wie": null
+    },
+    {
+     "anker": "assistent-befehl",
+     "anzahl": 1,
+     "domaene": true,
+     "vorhanden": true,
+     "wie": "ANKER-RESOLUTION-LAUF3 -> assistent.befehl"
+    },
+    {
+     "anker": "assistent-heute",
+     "anzahl": 1,
+     "domaene": true,
+     "vorhanden": true,
+     "wie": "ANKER-RESOLUTION-LAUF3 -> assistent.heute"
+    },
+    {
+     "anker": "assistent.stimme",
+     "anzahl": 1,
+     "domaene": true,
+     "vorhanden": false,
+     "wie": null
+    },
+    {
+     "anker": "bilanz",
+     "anzahl": 1,
+     "domaene": true,
+     "vorhanden": true,
+     "wie": "code-anker src/modules/smart/components/BilanzSchirm.jsx:39"
+    },
+    {
+     "anker": "einsatzleiter-plan-material-auto",
+     "anzahl": 1,
+     "domaene": false,
+     "vorhanden": true,
+     "wie": "code-anker src/legacy/App.jsx:10574"
+    },
+    {
+     "anker": "lage",
+     "anzahl": 1,
+     "domaene": true,
+     "vorhanden": true,
+     "wie": "ANKER-RESOLUTION-LAUF3 -> lage.schirm"
+    },
+    {
+     "anker": "pruefassistent",
+     "anzahl": 1,
+     "domaene": true,
+     "vorhanden": false,
+     "wie": null
+    }
+   ]
+  }
+ },
+ "fehlend": [
+  "lohn-pruefassistent",
+  "einsatzleiter-plan-kasten-poser"
+ ],
+ "fehlendDetail": [
+  {
+   "anker": "lohn-pruefassistent",
+   "rezepte": [],
+   "drehbuch": 3,
+   "drehbuchSchirme": {
+    "lohnauto": 2,
+    "lohnmonat": 1
+   },
+   "domaene": true,
+   "drehbuchRezept": 1
+  },
+  {
+   "anker": "einsatzleiter-plan-kasten-poser",
+   "rezepte": [],
+   "drehbuch": 0,
+   "drehbuchSchirme": {},
+   "domaene": false,
+   "drehbuchRezept": 2
+  }
+ ]
+}

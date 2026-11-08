@@ -174,7 +174,7 @@ describe("ABW-X18-DST-01 ④ — /plan la monte vraiment", () => {
     const lignes = APP.split("\n");
     const BORNE = "// --- Montage assure par src/main.jsx (App deja exporte plus haut) ---";
     expect(lignes.filter((l) => l === BORNE), "la borne de fin est unique").toHaveLength(1);
-    expect(lignes.indexOf(BORNE) + 1, "la dernière ligne du fichier cité n'a pas bougé").toBe(22161);
+    expect(lignes.indexOf(BORNE) + 1, "la dernière ligne du fichier cité n'a pas bougé").toBe(22088);
     expect(lignes.length, "on ajoute après la fin, on n'enlève rien").toBeGreaterThanOrEqual(22162);
   });
 });

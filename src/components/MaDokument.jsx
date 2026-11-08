@@ -31,13 +31,14 @@
 //  une zone qui s'ouvrirait sous les doigts d'un visiteur serait exactement
 //  cela.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { einmalJeTab } from "../lib/dokument/einmalJeTab.js";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
-import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } from "../lib/dokument/ablage.js";
-import { ausstehendeSchreibungen, frischGelesen, gelesenVersion, kontoAktuell } from "../lib/storage.js";
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } from "../lib/dokument/ablage.js"; import { useEinDokument, vomServer } from "../lib/dokument/useEinDokument.js";   // EXT-28 D2 : la fiche et sa chaîne par einDokument (read_from["kvs:dokumente"] = tables), sinon le catalogue
+import { ausstehendeSchreibungen, gelesenVersion, kontoAktuell } from "../lib/storage.js"; import { dokumenteFrisch } from "../lib/dokument/dokumenteFrisch.js";   // R3638 (NOTFALL Prod) : la lecture par les portes serveur compte comme fraîche — sinon chaque geste en ligne partait en file
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
+import { useVolleVersionsKette } from "../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
 import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
@@ -46,13 +47,13 @@ import { darfZoneUnterschreiben, zonenVon } from "../lib/dokument/unterschrift.j
 import { einsaetzeDesDokuments, kontakteDerSchicht, zusatzDerSchicht } from "../lib/sakra-mappe.js";
 // 08.10.2026 · Wortlaut 513 — le nom du Bauüberwacher proposé depuis le Kasten.
 import { ansprechpartnerVorschlag } from "../lib/dokument/bauueberwacher.js";
-import { fassungUeberholt } from "../lib/dokument/fassungStand.js";
+import { fassungUeberholt } from "../lib/dokument/fassungStand.js"; import { lnMaWeiter, lnAktualisierungFordern, lnAktualisierungRefus } from "../lib/dokument/lnAktualisierung.js"; import { notificationsRepository } from "../modules/notifications/repository.js";
 import DokumentAnsicht from "../modules/dateien/components/DokumentAnsicht.jsx";
 // L5 · 01.10.2026 — le mode client (§3.5).
 import {
   kundenModusPruefen, kundenModusSitzung, kundenModusMerken, kundenModusVergessen, kundenModusSchreiben,
   kundenModusGesteFehler, kundenZonen, wartetAufNetz, geraetHinweis,
-} from "../lib/dokument/kundenmodus.js";
+} from "../lib/dokument/kundenmodus.js"; import { eigeneGesteKennung } from "../lib/dokument/eigeneGeste.js";
 import KundenModus from "./KundenModus.jsx";
 // L6 · 01.10.2026 — le terrain sans réseau (concept LN digital §8) : le geste
 // pris hors ligne part dans la file de l'appareil, jamais à la porte, et
@@ -110,24 +111,29 @@ export default function MaDokument({
   /** Le geste part-il dans la file de l'appareil ? Jugé AU GESTE, pas au rendu. */
   const inDieFile = () => gesteGehtInDieFile({
     quelle,
-    frisch: frischGelesen(DOKUMENTE_KEY),
+    frisch: dokumenteFrisch(),
     online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false,
   });
 
   // `null` = PAS ENCORE LU ; `[]` = lu et vide. La distinction est tout le
   // n°450 : « ce document n'existe plus » affirmé sur une lecture qui n'a pas
   // eu lieu est un inconnu montré comme un fait.
-  const alle = Array.isArray(dokumente) ? dokumente : null;
+  const alle = Array.isArray(dokumente) ? dokumente : null; const ein = useEinDokument(clean(id), alle);   // EXT-28 D2 : null en kv (rien ne change)
 
   const dokument = useMemo(
-    () => (alle === null ? null : alle.find((d) => d && d.id === clean(id)) || null),
-    [alle, id]);
-  const kette = useMemo(
-    () => (alle === null || !dokument ? [] : versionsKette(alle, dokument.wurzel || dokument.id)),
-    [alle, dokument]);
+    () => (vomServer(ein) ? ein.dokument : alle === null ? null : alle.find((d) => d && d.id === clean(id)) || null),
+    [alle, id, ein]);
+  const ketteRoh = useMemo(
+    () => (vomServer(ein) ? ein.kette : alle === null || !dokument ? [] : versionsKette(alle, dokument.wurzel || dokument.id)),
+    [alle, dokument, ein]);
+  // DOK-SCHLANK A (#43 6533064417) — LA CHAÎNE ENTIÈRE, ARCHIVE COMPRISE.
+  // Les versions dépassées quittent `state:dokumente` : sans ce rechargement,
+  // le volet « Versionen » montrerait 1 version pour une chaîne de 71.
+  // R3 (#36) : le crochet lit l'archive SANS regarder l'interrupteur — le passage du script n'en dépend pas, donc éteint, l'archive peut être pleine. Rien à ajouter ⇒ la MÊME référence, aucun re-rendu.
+  const kette = useVolleVersionsKette(ketteRoh, dokument && (dokument.wurzel || dokument.id));
   // Le gabarit se RECONSTRUIT par le modèle du document (`gabarite.js`) : un
   // champ `dokument.gabarit` n'existe sur aucun document rangé.
-  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]);
+  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]); const unterschriftKennungen = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai
   // Les Schichten du document : c'est sur elles que se juge la zone d'une SA
   // ou d'une Sakra (Wortlaut 245 : le nom EFFECTIF de la ligne). `null` quand
   // le plan n'a pas été lu — et une zone de fonction se refuse alors, elle ne
@@ -137,8 +143,8 @@ export default function MaDokument({
   // 08.10.2026 · Wortlaut 452 : une version que le Wochenplan a dépassée ne se
   // signe pas, ni par le Sakra ni par le client sur son appareil. Le refus dit
   // quand et par qui le plan a changé (fassungStand.js).
-  const ueberholt = useMemo(
-    () => (dokument ? fassungUeberholt(dokument, data && data.weeks) : null), [data, dokument]);
+  const ueberholtRoh = useMemo(
+    () => (dokument ? fassungUeberholt(dokument, data && data.weeks, data ? data.stammdaten : undefined) : null), [data, dokument]); const [lnInformiert, setLnInformiert] = useState(""); const lnWeiter = () => (nurLesen ? null : lnMaWeiter({ dokument, kette, ueberholt: ueberholtRoh, pruefe: (x) => fassungUeberholt(x, data && data.weeks, data ? data.stammdaten : undefined) })); useEffect(() => { /* R35 · 28.10.2026 (c) : une version plus récente, non dépassée, s'ouvre d'elle-même — une navigation, ni écriture ni cloche */ const w = lnWeiter(); if (w && w.art === "wechseln" && typeof onOeffnen === "function") onOeffnen(w.id); }, [ueberholtRoh, kette, nurLesen]); const ueberholt = ueberholtRoh && lnInformiert ? lnAktualisierungRefus(ueberholtRoh) : ueberholtRoh; const lnMelden = () => { /* R35 (a)+(b) : AU GESTE « In der App unterschreiben » refusé (DokumentAnsicht#onGesteVerweigert) — UNE cloche (id stable), puis la phrase */ const w = lnWeiter(); if (!w || w.art !== "melden") return; lnAktualisierungFordern(w.dokument, ueberholtRoh, { person, sende: (m) => notificationsRepository.sende(m) }).then((r) => { if (r && r.refus && r.refus.informiert) { setLnInformiert(w.quelleId); sag(r.refus.text); } }); }; // eslint-disable-line react-hooks/exhaustive-deps -- lnWeiter et onOeffnen se relisent à chaque rendu ; seul un changement de version ou de plan relance le saut
   // 08.10.2026 · Wortlaut 513 — le nom proposé pour le Bauüberwacher : les
   // contacts du Zusatz et l'Ansprechpartner de la cellule du Kasten, des
   // Schichten de CE document. "" quand rien n'est connu : le champ se tape.
@@ -165,8 +171,8 @@ export default function MaDokument({
   // fraîche. L'ouverture hors ligne n'est donc pas consignée (rapport L6, offen).
   useEffect(() => {
     if (!dokId || nurLesen) return;
-    if (gesteGehtInDieFile({ quelle, frisch: frischGelesen(DOKUMENTE_KEY), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return;
-    dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && person.id) || null });
+    if (gesteGehtInDieFile({ quelle, frisch: dokumenteFrisch(), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return; if (!einmalJeTab("geoeffnet|" + dokId + "|" + (((person && (person.maId || person.id)) || clean(person && person.name)) || ""))) return;   // R3.4 : une tentative par document et par personne dans cet onglet — `person` change d'identité à chaque rendu, et un échec (statement timeout, Staging) se rejouait à chaque fois
+    dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && (person.maId || person.id)) || null });   // r3638 (#43 6550385670) : la personne de l'hôte est `unterschriftPerson` ({ name, maId, drole }, sans `id`) — la maId est celle du serveur (unterschriftKennung.js)
   }, [dokId, nurLesen, person, quelle]);
 
   const sag = (t) => { if (typeof toast === "function" && t) toast(t); };
@@ -359,7 +365,7 @@ export default function MaDokument({
   // clic (pour que la zone dise pourquoi elle refuse), puis la porte le rejuge
   // au moment du geste. Aucun domaine de la matrice.
   const unterschriftFaeden = nurLesen ? {} : {
-    unterschriftPruefen: (zone, o) =>
+    onGesteVerweigert: () => lnMelden(), unterschriftPruefen: (zone, o) =>
       ueberholt || darfZoneUnterschreiben(zone, person, dokument, einsaetze || [], o),
     onUnterschreiben: async (dokId, { zone, bild, kundenName = "" } = {}) => {
       if (ueberholt) return { refus: ueberholt };
@@ -377,9 +383,9 @@ export default function MaDokument({
         if (r.refus) return r;
         return { ausstehend: true, lokal: true, geste: r.geste, wiederholung: r.wiederholung === true };
       }
+      const { ereignisId, zeit } = eigeneGesteKennung(unterschriftKennungen, { dokId, zone, bild });   // Audit 13-M3 : même Kennung au double toucher et au nouvel essai
       const r = await dokumentAblage.unterschreiben(dokId, gabarit, {
-        zone, bild, person, kundenName, einsaetze: einsaetze || [],
-      });
+        zone, bild, person, kundenName, einsaetze: einsaetze || [], ereignisId, zeit, });
       frisch();
       // L6 — la règle de L5, étendue : « gespeichert » seulement quand la clé
       // des documents a quitté la file P8 (`false`) ; `true` attend le réseau.

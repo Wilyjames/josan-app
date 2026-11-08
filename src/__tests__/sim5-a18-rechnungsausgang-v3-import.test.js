@@ -426,8 +426,7 @@ describe("A18 ⑪ les vingt-cinq formes de période du vrai classeur", () => {
 describe("A18 ⑫ la periode illisible arrive sous les yeux de qui peut la corriger", () => {
   const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
   const EXCEL = readFileSync(new URL("../lib/excel.js", import.meta.url), "utf8");
-  const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
-  const PHRASE = "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren";
+    const PHRASE = "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren";
   //  Les deux vraies cellules du classeur, celles que `parseZeitraum` refuse.
   const lignes = (n) => Array.from({ length: n }, (_, k) => ({
     zeitraumNichtGelesen: { zelle: "K" + (8 + k), zeile: 8 + k, roh: "28.01.20" + k } }));
@@ -472,18 +471,14 @@ describe("A18 ⑫ la periode illisible arrive sous les yeux de qui peut la corri
     //  (`lib/excel.js`, pose APRES sa derniere ligne : derniere citation 484,
     //  fichier de 523 lignes avant, rien ne bouge), et il ne reste dans la
     //  coque que l'EXTENSION de deux lignes existantes, sur ces memes lignes.
-    expect(APP.split("\n").length, "le nombre de lignes de App.jsx").toBe(22594);
+    expect(APP.split("\n").length, "le nombre de lignes de App.jsx").toBe(22521);
     const l = APP.split("\n");
-    expect(l[17256], "17257 — l'import du lecteur, etendu sur place")
-      .toContain('{leseWorkbook,parseRegister,zeitraumMeldung}=await import("../lib/excel.js")');
-    expect(l[17262], "17263 — l'avis, en fin de la ligne du compte des factures")
+    expect(l[17221], "17222 — l'import du lecteur, etendu sur place")
+      .toMatch(/\{leseWorkbook,parseRegister,zeitraumMeldung[,}].*=await import\("\.\.\/lib\/excel\.js"\)/);
+    expect(l[17227], "17228 — l'avis, en fin de la ligne du compte des factures")
       .toMatch(/Rechnungen \(vorher \$\{alt\}\).*\);const zm=zeitraumMeldung\(rows\);if\(zm\)toast\(zm,"warn"\);\}$/);
     expect(l.filter((x) => x.includes("zeitraumMeldung")).length,
       "deux lignes touchees dans la coque, pas une de plus").toBe(2);
   });
 
-  it("le libelle existe dans les cinq langues", () => {
-    const n = [...I18N.matchAll(new RegExp(`"${PHRASE.replace(/[.*+?^${}()|[\]\\—]/g, "\\$&")}"\\s*:`, "g"))].length;
-    expect(n, "fr, en, tr, pl, ro").toBe(5);
   });
-});

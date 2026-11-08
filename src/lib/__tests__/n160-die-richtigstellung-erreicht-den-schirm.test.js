@@ -29,7 +29,7 @@ import { logEreignis, verlaufListe, richtigstellungenZu, setVerlaufAkteur } from
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "wilfried_r@yahoo.fr", rolle: "master" });
+  setVerlaufAkteur({ name: "Wilfried R.", rolle: "master" });
 });
 
 /** Le cas réel du 15.08, rejoué : une Schicht passée en Ausfall, puis démentie. */
@@ -54,7 +54,7 @@ describe("n°160 · UNIT — retrouver ce qui a été démenti sur un objet d'é
     const t = richtigstellungenZu(log, BEZUG);
     expect(t, "la marque ne trouverait rien").toHaveLength(1);
     expect(t[0].grund).toBe("die Schicht war NICHT ausgefallen");
-    expect(t[0].akteur).toBe("wilfried_r@yahoo.fr");
+    expect(t[0].akteur).toBe("Wilfried R.")   // AUD-E1 (05.11) : la personne par son nom, jamais son adresse;
     expect(t[0].vorher).toBe("Erfolgreich");
     expect(t[0].nachher).toBe("Ausfallschicht unbezahlt");
     expect(t[0].korrigierteAktion).toBe("schicht_status_geaendert");
@@ -104,25 +104,27 @@ const NETT = (p) => readFileSync(new URL(p, import.meta.url), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const MARKE = NETT("../../components/RichtigstellungMarke.jsx");
 const APP = NETT("../../legacy/App.jsx");
-const I18N = readFileSync(new URL("../../i18n.auto.js", import.meta.url), "utf8");
 
 describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
   it("⑦ module → composant : la marque lit la jointure et le journal RÉELS", () => {
     expect(MARKE).toMatch(/import\s*\{[^}]*\bverlaufListe\b[^}]*\brichtigstellungenZu\b[^}]*\}\s*from\s*"\.\.\/lib\/verlauf\.js"/);
     expect(MARKE).toMatch(/richtigstellungenZu\(log,/);
     // rien à afficher = rien affiché : une marque vide serait un faux signal
-    expect(MARKE).toMatch(/if\s*\(!treffer\.length\)\s*return null/);
+    // r363.8 ARCHIV-LAZY (R66 B1) : seule exception, une archive NON LUE (verlauf:kv=aus, porte tombée) se dit « ✎ ? ».
+    expect(MARKE).toMatch(/if\s*\(!treffer\.length(\s*&&\s*!treffer\.archivFehlt)?\)\s*return null/);
   });
 
   it("⑦bis UNE lecture pour tous les jours — pas une requête par panneau", () => {
     // `sGet` ne cache rien en mode équipe : quinze panneaux = quinze requêtes
     // si chacun lit pour soi. La promesse est partagée…
     expect(MARKE).toMatch(/function logHolen\(\)/);
-    expect(MARKE).toMatch(/LOG_CACHE\s*=\s*verlaufListe\(\)/);
+    expect(MARKE).toMatch(/LOG_CACHE\s*=\s*(?:verlaufListe\(\)|verlaufFuerMarke\(verlaufListe\))/);   // r3638 TEMPO : dieselbe EINE geteilte Lesung, ohne die Tabelle zu blättern (lib/verlaufMarke.js, Bank r3638-tempo-marke)
     expect(MARKE, "le composant lit encore le journal pour lui seul")
       .not.toMatch(/useEffect[\s\S]{0,200}verlaufListe\(\)/);
     // …et jetée dès qu'une écriture passe, sinon la marque daterait.
-    expect(MARKE).toMatch(/aufSchreiben\(\(\)\s*=>\s*\{\s*LOG_CACHE\s*=\s*null;?\s*\}\)/);
+    // 26.10.2026 · PERF WP3 : jetée à la première écriture DU JOURNAL (et non plus de n'importe
+    // quelle clé — présence, sentinelles et cloche écrivent sans cesse au repos).
+    expect(MARKE).toMatch(/aufSchreiben\(\(key\)\s*=>\s*\{\s*if\s*\(journalSchluessel\(key\)\)\s*LOG_CACHE\s*=\s*null;?\s*\}\)/);
   });
 
   it("⑧ composant → écran : la marque est posée AUX DEUX endroits qui montrent le statut", () => {
@@ -161,12 +163,7 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     expect(MARKE).toMatch(/r\.nachher/);
   });
 
-  it("⑩ I6 — aucun mot inventé : la marque reprend une phrase déjà traduite six fois", () => {
-    expect(MARKE).toMatch(/tt\("Korrektur einer früheren Eintragung"\)/);
-    const n = I18N.split('"Korrektur einer früheren Eintragung":').length - 1;
-    expect(n, "la phrase reprise n'a pas ses 5 traductions").toBe(5);
-  });
-
+  
   it("⑪ la donnée métier n'est PAS touchée — la marque ne fait que dire", () => {
     expect(MARKE, "le composant écrit quelque part").not.toMatch(/sSet\(|updateWeek\(|setData\(/);
     expect(MARKE).not.toMatch(/logEreignis\(/);

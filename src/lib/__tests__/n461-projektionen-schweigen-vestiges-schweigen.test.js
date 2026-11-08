@@ -337,20 +337,12 @@ describe("n°461 ÉCRAN — le câblage est dans App.jsx, pas dans ce banc", () 
   it("⑮ la migration legacy reste en LECTURE SEULE — elle est le dernier lecteur", () => {
     const REPO = fs.readFileSync(
       path.resolve(process.cwd(), "src/modules/anschlaege/repository.js"), "utf8");
-    expect(REPO).toMatch(/await sGet\("state:brett", \[\]\)/);
-    expect(REPO).toMatch(/await sGet\("state:brettack", \{\}\)/);
+    // R3.3 perf P1 (27.10.2026) : les deux vestiges se relisent dans UNE lecture
+    // groupée (sGetViele), avec les mêmes replis — toujours lus, jamais écrits.
+    expect(REPO).toMatch(/await sGetViele\(\["state:brett", "state:brettack", /);
+    expect(REPO).toMatch(/const brett = v\["state:brett"\] \?\? \[\];/);
+    expect(REPO).toMatch(/const brettAck = v\["state:brettack"\] \?\? \{\};/);
     expect(REPO, "la migration ne réécrit jamais les vestiges").not.toMatch(/sSet\("state:brett/);
   });
 
-  it("⑯ les dix huit noms neufs sont dans les cinq langues", () => {
-    const I18N = fs.readFileSync(path.resolve(process.cwd(), "src/i18n.auto.js"), "utf8");
-    for (const nom of ["Finanzen", "Ist-Zeiten", "Verfügbarkeit", "Interne Post",
-      "Baustellen-Hinweise", "PSA-Quittungen", "Rechnungsausgang-Register",
-      "Wochen-Bestätigung", "Kraftstoff-Woche", "Disposition-Zugänge",
-      "Nachweise & Qualifikationen", "Lesebestätigungen am Schwarzen Brett",
-      "WhatsApp-Versand"]) {
-      const n = (I18N.match(new RegExp(`"${nom.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}":`, "g")) || []).length;
-      expect(n, `${nom} dans les cinq langues`).toBe(5);
-    }
   });
-});

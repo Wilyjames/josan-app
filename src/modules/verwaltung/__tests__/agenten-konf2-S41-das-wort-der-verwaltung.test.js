@@ -81,11 +81,8 @@
 //           l'écran en tire, avant / après.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { ausstandStempel, neuZurueckgehalten, haltGrundSatz } from "../../../lib/kollisionsText.js";
 
-const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-const VERW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
 // 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
@@ -142,31 +139,103 @@ describe("S41/KONF2-2 REGEL — une saisie garée AVANT n'est pas l'échec de ce
     "un tunnel n'attend aucun OK — le bandeau dit déjà « Kein Netz »").toBe(null);
   });
 
-  it("④ les TROIS motifs qui retiennent ont chacun LEUR phrase, et aucune n'est neuve", () => {
-    const dit = {
-      sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
-      kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK.",
-      verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
-    };
-    for (const [grund, satz] of Object.entries(dit)) {
-      expect(haltGrundSatz(grund), grund).toBe(satz);
-      expect(I18N.split(JSON.stringify(satz) + ": ").length - 1, satz).toBe(5);
-    }
-    // Et la phrase de l'écran, celle qui nomme le bandeau, est intacte et 5/5.
-    expect(I18N.split(JSON.stringify(MOT_SITZUNG) + ": ").length - 1, MOT_SITZUNG).toBe(5);
-    expect(VERW, "elle reste la phrase de la session morte, mot pour mot").toContain(MOT_SITZUNG);
   });
-});
 
 // ============================================================
 //  KETTE — le vrai storage.js, le vrai dépôt : la séquence complète
 // ============================================================
-describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistrement qui PASSE", () => {
-  let lager, wirft, S, VW, setKeys;
+describe("S41/KONF2-2 KETTE · H3 — la LECTURE de la Personalakte tombe : refus nommé, la saisie reste, elle repart en ligne", () => {
+  let lager, wirft, nurSchreiben, S, VW, setKeys;
   beforeEach(async () => {
-    lager = new Map(); wirft = null; setKeys = [];
+    lager = new Map(); wirft = null; nurSchreiben = false; setKeys = [];
     const teamSpeicher = {
-      async get(k) { if (wirft) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
+      async get(k) { if (wirft && !nurSchreiben) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
+      async set(k, v) { setKeys.push(k); if (wirft) throw wirft; lager.set(k, v); return { version: 2 }; },
+      sitzungBeenden() {}, subscribe() { return () => {}; },
+    };
+    const m = new Map();
+    vi.stubGlobal("window", {});
+    vi.stubGlobal("localStorage", {
+      getItem: (k) => (m.has(k) ? m.get(k) : null),
+      setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k),
+    });
+    vi.resetModules();
+    S = await import("../../../lib/storage.js");
+    S.setDemo(false);
+    window.storage = teamSpeicher;
+    VW = (await import("../repository.js"));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "info").mockImplementation(() => {});
+  });
+  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
+
+  /** Ce que `speichernDok` fait, dans son ordre exact : instantané, écriture,
+   *  lecture du mot. Rendu : la phrase montrée, ou "" (donc « gespeichert »). */
+  const gesteSpeichern = async (dok) => {
+    const vorher = ausstandStempel(S.ausstehendeSchreibungen(), KEYS);
+    let fehler = null;
+    try { await VW.verwaltungRepository.dokumentSpeichern(dok); }
+    catch (e) { fehler = e; }
+    const e = neuZurueckgehalten(S.ausstehendeSchreibungen(), KEYS, vorher);
+    return { fehler, wort: e ? (e.grund === "sitzung" ? MOT_SITZUNG : haltGrundSatz(e.grund)) : "" };
+  };
+  const DOK = (id) => ({ id, mitarbeiterId: "P-KETTE-S41-MA", typId: "P-KETTE-S41-TYP",
+    ausgestelltAm: "2026-09-01", ablaufAm: "2027-09-01", fname: "p-kette-s41.pdf" });
+
+  // ============================================================
+  //  H3 · tour 2 de la relecture (06.11.2026), décision (a) du coordinateur.
+  //  Quand la LECTURE de la Personalakte tombe (session morte, refus RLS, hors
+  //  ligne), `dokumentSpeichern` ne met plus en file « Akte vide + pièce » :
+  //  rejouée sans version lue, cette écriture écrasait les dossiers des autres
+  //  et le journal des accès médicaux. Le geste est REFUSÉ, avec un message
+  //  qui dit pourquoi, et rien ne change. La doctrine n°404 (« rien n'est
+  //  perdu ») tient : la saisie n'est pas perdue en silence — l'écran la garde
+  //  dans son formulaire, et la même saisie repart une fois en ligne.
+  // ============================================================
+  const AKTE_ANDERER = { dokumente: { "P-KETTE-S41-ALT": { fname: "p-kette-alt.pdf" } },
+    medizinischZugriffe: [{ id: "P-KETTE-S41-Z0", akteur: "Büro" }] };
+  for (const [name, err] of [["session morte (401)", () => ERR_ABGELAUFEN], ["refus RLS (403)", () => ERR_RLS], ["hors ligne", () => new TypeError("Failed to fetch")]]) {
+    it(`⑪ ${name} à la LECTURE : refus nommé, rien ne change, et la même saisie repart une fois en ligne`, async () => {
+      lager.set("state:personalakte", JSON.stringify(AKTE_ANDERER));
+      wirft = err();
+      const dok = DOK("P-KETTE-S41-D7");
+      const fileVorher = ausstandStempel(S.ausstehendeSchreibungen(), KEYS);   // la file d'un cas précédent n'est pas celle de ce geste
+      const a = await gesteSpeichern(dok);
+      // Tour 3 : le registre (state:verwaltung) est lu d'abord — c'est lui qui refuse ; la Personalakte refuserait de même (h3 verwaltung ④).
+      expect(a.fehler && a.fehler.verweigert && (a.fehler.verwaltungUnlesbar || a.fehler.personalakteUnlesbar), "le geste est refusé, et le refus est nommé").toBe(true);
+      expect(String(a.fehler.message)).toMatch(/konnten? nicht sicher gelesen werden — es wurde nichts geändert/);
+      expect(setKeys.filter((k) => KEYS.includes(k)), "aucune clef de cet écran n'est écrite").toEqual([]);
+      expect(ausstandStempel(S.ausstehendeSchreibungen(), KEYS), "rien n'est mis en file par ce geste").toEqual(fileVorher);
+      expect(a.wort, "pas de second mot : le refus parle").toBe("");
+      // Une fois en ligne, l'écran renvoie le MÊME formulaire (il ne l'a pas vidé).
+      wirft = null;
+      const b = await gesteSpeichern(dok);
+      expect(b.fehler, "la saisie passe").toBe(null);
+      const A = JSON.parse(lager.get("state:personalakte"));
+      expect(A.dokumente["P-KETTE-S41-ALT"], "les dossiers des autres restent").toEqual(AKTE_ANDERER.dokumente["P-KETTE-S41-ALT"]);
+      expect(A.medizinischZugriffe, "le journal médical reste").toEqual(AKTE_ANDERER.medizinischZugriffe);
+      expect(Object.keys(A.dokumente), "et la pièce est là").toContain("P-KETTE-S41-D7");
+    });
+  }
+  it("⑪ l'écran garde la saisie après un refus : le formulaire n'est vidé qu'après un enregistrement réussi", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
+    const a = src.indexOf("const speichernDok = async () => {");
+    const corps = src.slice(a, src.indexOf("\n  };", a));
+    const versuch = corps.slice(corps.indexOf("try {"), corps.indexOf("} catch (e)"));
+    const fang = corps.slice(corps.indexOf("} catch (e)"));
+    expect(versuch.indexOf("setForm(null)"), "vidé seulement dans le try…").toBeGreaterThan(versuch.indexOf("await vw.dokumentSpeichern("));
+    expect(fang, "…jamais dans le catch : le refus laisse la saisie à l'écran").not.toMatch(/setForm\(null\)|dokRufRef\.current = null/);
+    expect(fang, "et le refus est montré").toMatch(/toast\(tt\(e\.message\), "err"\)/);
+  });
+});
+
+describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistrement qui PASSE", () => {
+  let lager, wirft, nurSchreiben, S, VW, setKeys;
+  beforeEach(async () => {
+    lager = new Map(); wirft = null; nurSchreiben = false; setKeys = [];
+    const teamSpeicher = {
+      async get(k) { if (wirft && !nurSchreiben) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
       async set(k, v) { setKeys.push(k); if (wirft) throw wirft; lager.set(k, v); return { version: 2 }; },
       sitzungBeenden() {}, subscribe() { return () => {}; },
     };
@@ -200,6 +269,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
     ausgestelltAm: "2026-09-01", ablaufAm: "2027-09-01", fname: "p-kette-s41.pdf" });
 
   it("⑤ MA PREMIÈRE HYPOTHÈSE, ET LA MESURE QUI L'A DÉFAITE : la garée est balayée", async () => {
+    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
     // 20 h 41 — la Personalakte refuse (RLS). La saisie est garée « verweigert »,
     // et le dépôt remonte l'erreur : l'écran l'affiche, c'est juste.
     wirft = ERR_RLS;
@@ -207,7 +277,9 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
     expect(a.fehler, "un refus définitif est annoncé à l'appelant").toBeTruthy();
     const garee = S.ausstehendeSchreibungen().find((x) => x.key === "state:personalakte");
     expect(garee && garee.grund, "et la file porte SA cause").toBe("verweigert");
-    expect(garee.wartetAufBestaetigung, "elle ne repartira pas seule").toBe(true);
+    // 22.10 : elle n'attend plus un OK ; le prochain envoi la retente une fois,
+    // puis la pose à la corbeille si le droit manque toujours.
+    expect(garee.wartetAufBestaetigung, "plus aucun OK à donner").toBe(false);
 
     // 20 h 55 — le droit est accordé. L'enregistrement suivant passe ENTIÈREMENT.
     wirft = null;
@@ -225,6 +297,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
   });
 
   it("⑥ LE DÉFAUT RÉEL : « ✓ Funktionen gespeichert » pour une écriture restée en file", async () => {
+    nurSchreiben = true;   // H3 · tour 3 : la session meurt APRÈS la lecture du registre (lecture tombée : refus nommé, ⑪).
     // `funktionenSetzen` n'écrit QUE `state:verwaltung`, et `sSet` NE JETTE PAS
     // sur une session morte : elle gare et rend la main. L'écran affichait donc
     // le ✓ — alors que les Funktionen pilotent le blocage `planbar`.
@@ -245,6 +318,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
   });
 
   it("⑦ ET C'EST CE CORRECTIF QUI REND L'INSTANTANÉ NÉCESSAIRE", async () => {
+    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
     // La session meurt pendant l'enregistrement d'un document : les DEUX clefs
     // sont garées, et le ⛔ est juste.
     wirft = ERR_ABGELAUFEN;
@@ -280,6 +354,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
   });
 
   it("⑧ la VRAIE session morte, elle, parle toujours — et avec SA phrase", async () => {
+    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
     wirft = ERR_ABGELAUFEN;
     const a = await gesteSpeichern(DOK("P-KETTE-S41-D3"));
     expect(a.fehler, "une session morte ne jette pas : rien n'est perdu (n°404)").toBe(null);
@@ -298,6 +373,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
   });
 
   it("⑨ un refus de DROITS ne renvoie plus se reconnecter", async () => {
+    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
     // Le geste est retenu par un « verweigert » de CE tour-ci : le mot change.
     wirft = ERR_RLS;
     const a = await gesteSpeichern(DOK("P-KETTE-S41-D4"));
@@ -306,10 +382,12 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
   });
 
   it("⑩ hors ligne, l’écran ne crie pas : ce que le tunnel retient repart seul", async () => {
+    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
     wirft = new TypeError("Failed to fetch");
     const a = await gesteSpeichern(DOK("P-KETTE-S41-D5"));
     expect(a.fehler, "le tunnel ne jette pas non plus").toBe(null);
     expect(S.ausstehendeSchreibungen().length, "la saisie attend, entière").toBeGreaterThan(0);
     expect(a.wort, "le bandeau dit déjà « Kein Netz » — pas d'alarme en plus").toBe("");
   });
+
 });

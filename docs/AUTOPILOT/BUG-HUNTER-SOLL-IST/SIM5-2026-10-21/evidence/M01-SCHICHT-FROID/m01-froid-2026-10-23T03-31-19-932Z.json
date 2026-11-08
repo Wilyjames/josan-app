@@ -1,0 +1,653 @@
+{
+  "quand_debut": "2026-10-23T03:30:56.037Z",
+  "nom": "Alice Muster",
+  "heure_login_debut_ouverture": "2026-10-23T03:30:56.037Z",
+  "heure_login_maison_confirmee": "2026-10-23T03:31:02.414Z",
+  "build_servi": "index-6_SYAMZ3.js",
+  "ecritures_a_l_ouverture_du_kasten": [
+    {
+      "horodatage": "2026-10-23T03:31:06.404Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5069&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":460,\\\"stand\\\":\\\"2026-10-23T03:31:06.115Z\\\"}\",\"version\":5070,\"updated_at\":\"2026-10-23T03:31:06.115Z\"}"
+    }
+  ],
+  "etat_avant_geste": {
+    "bi": 0,
+    "jours": [
+      "Mo"
+    ],
+    "uhrzeit": "08:00-16:30",
+    "gemeldets": [
+      {
+        "zeile": "0",
+        "valeur": ""
+      },
+      {
+        "zeile": "1",
+        "valeur": ""
+      }
+    ]
+  },
+  "heure_clic_sur_le_nom": "2026-10-23T03:31:08.186Z",
+  "heure_apres_blur": "2026-10-23T03:31:08.262Z",
+  "valeur_relue_juste_apres": "Alice Muster",
+  "attente_ecriture_reseau": {
+    "vue": true,
+    "elapsed_ms": 300
+  },
+  "toasts": [],
+  "ecritures_apres_geste": [
+    {
+      "horodatage": "2026-10-23T03:31:08.289Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5071&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":462,\\\"stand\\\":\\\"2026-10-23T03:31:08.136Z\\\"}\",\"version\":5072,\"updated_at\":\"2026-10-23T03:31:08.136Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:08.787Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22752&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:08.979Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5072&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":463,\\\"stand\\\":\\\"2026-10-23T03:31:08.800Z\\\"}\",\"version\":5073,\"updated_at\":\"2026-10-23T03:31:08.823Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:09.335Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Anotifv2&version=eq.6186&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablauf\\\",\\\"titel\\\":\\\"Dein Dokument läuft ab\\\",\\\"text\\\":\\\"Psychologische Untersuchung — gültig bis 30.09.2026 · Bitte lade das neue Dokument in deiner Personalakte hoch.\\\",\\\"textTeile\\\":[{\\\"v\\\":\\\"Psychologische Untersuchung\\\"},{\\\"v\\\":\\\"—\\\"},{\\\"t\\\":\\\"gültig bis\\\"},{\\\"v\\\":\\\"30.09.2026\\\"},{\\\"v\\\":\\\"·\\\"},{\\\"t\\\":\\\"Bitte lade das neue Dokument in deiner Personalakte hoch.\\\"}],\\\"ziel\\\":{\\\"tab\\\":\\\"profil\\\"}},{\\\"id\\\":\\\"nx-1790222421410-ndxghr\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:21.410Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m01\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222424587-pe0ne3\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:24.587Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m02\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222432760-5rldvj\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:32.760Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m03\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222435967-ojq522\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:35.967Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m04\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222444124-wwcr0l\\\",\\\"created_at\\\":"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:09.499Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22753&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:09.656Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5073&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":464,\\\"stand\\\":\\\"2026-10-23T03:31:09.499Z\\\"}\",\"version\":5074,\"updated_at\":\"2026-10-23T03:31:09.499Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:10.139Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22754&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:10.351Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5074&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":465,\\\"stand\\\":\\\"2026-10-23T03:31:10.153Z\\\"}\",\"version\":5075,\"updated_at\":\"2026-10-23T03:31:10.176Z\"}"
+    }
+  ],
+  "kasten_juste_apres": {
+    "bi": 0,
+    "jours": [
+      "Mo"
+    ],
+    "uhrzeit": "08:00-16:30",
+    "gemeldets": [
+      {
+        "zeile": "0",
+        "valeur": "Alice Muster"
+      },
+      {
+        "zeile": "1",
+        "valeur": ""
+      }
+    ]
+  },
+  "heure_clic_fermeture_kasten": "2026-10-23T03:31:11.115Z",
+  "kasten_apres_reload": {
+    "bi": 0,
+    "jours": [
+      "Mo"
+    ],
+    "uhrzeit": "08:00-16:30",
+    "gemeldets": [
+      {
+        "zeile": "0",
+        "valeur": ""
+      },
+      {
+        "zeile": "1",
+        "valeur": ""
+      }
+    ]
+  },
+  "schicht_apparait": false,
+  "perte_a_froid_reproduite": true,
+  "toutes_les_ecritures": [
+    {
+      "horodatage": "2026-10-23T03:31:02.942Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5066&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":457,\\\"stand\\\":\\\"2026-10-23T03:19:03.335Z\\\"}\",\"version\":5067,\"updated_at\":\"2026-10-23T03:31:02.672Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:03.189Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"au-fehlt:a1790222406897-ndj6mt:14\",\"an\":\"ma:m02\",\"typ\":\"au_fehlt\",\"prioritaet\":\"kritisch\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Bitte umgehend nachreichen oder mit der Verwaltung klären. (24.09.2026 – 24.09.2026)\",\"ziel\":{\"tab\":\"antr\"}},{\"id\":\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\",\"an\":\"dispo:verwaltung\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Emre Kaya: 24.09.2026 – 24.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790222406897-ndj6mt:14:lohn\",\"an\":\"dispo:lohn\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Emre Kaya: 24.09.2026 – 24.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790308805359-uqy627:14\",\"an\":\"ma:m10\",\"typ\":\"au_fehlt\",\"prioritaet\":\"kritisch\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Bitte umgehend nachreichen oder mit der Verwaltung klären. (25.09.2026 – 25.09.2026)\",\"ziel\":{\"tab\":\"antr\"}},{\"id\":\"au-fehlt:a1790308805359-uqy627:14:verwaltung\",\"an\":\"dispo:verwaltung\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Tobias Reim: 25.09.2026 – 25.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790308805359-uqy627:14:lohn\",\"an\":\"dispo:lohn\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Tobias Reim: 25.09.2026 – 25.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790308805915-b21g42:14\",\"an\":\"ma:m06\",\"typ\":\"au_fehlt\",\"prioritaet\":\"kritisch\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Bitte umgehend nachreichen oder mit der Verwaltung klären. (25.09.2026 – 25.09.2026)\",\"ziel\":{\"tab\":\"antr\"}},{\"id\":\"au-fehlt:a1790308805915-b21g42:14:verwaltung\",\"an\":\"dispo"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.136Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"aufgabe-eskal:2002ff6a-336d-4e41-afa1-bc28dd980094:teamleiter\",\"an\":\"dispo:teamleiter\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:2002ff6a-336d-4e41-afa1-bc28dd980094:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:a10df623-115c-428d-87cd-4bf42281ccab:teamleiter\",\"an\":\"dispo:teamleiter\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung) — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:a10df623-115c-428d-87cd-4bf42281ccab:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung) — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:e7b9e50f-4061-4ea9-804e-924c12567154:teamleiter\",\"an\":\"dispo:teamleiter\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung) — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:e7b9e5"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.136Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.plan%3Apraesenz%3A19.10-25.10.26&version=eq.168&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"sz-ad60fdca-30d\\\":{\\\"name\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"kasten\\\":\\\"\\\",\\\"seit\\\":\\\"2026-10-23T03:31:02.673Z\\\",\\\"bis\\\":1792726352673}}\",\"version\":169,\"updated_at\":\"2026-10-23T03:31:03.808Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.180Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_ids\":[\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:fuhrpark\",\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:chefin\",\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:fuhrpark\",\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:chefin\"]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.224Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:fuhrpark\",\"an\":\"dispo:fuhrpark\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"KL-VT 2607 · Kombi Kaiserslautern — TÜV läuft in weniger als 2 Monaten ab (2026-12-07).\",\"ziel\":{\"view\":\"fzwartung\"}},{\"id\":\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"KL-VT 2607 · Kombi Kaiserslautern — TÜV läuft in weniger als 2 Monaten ab (2026-12-07).\",\"ziel\":{\"view\":\"fzwartung\"}},{\"id\":\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:fuhrpark\",\"an\":\"dispo:fuhrpark\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"SB-VT 2604 · Kombi Saarbrücken — TÜV läuft in weniger als 2 Monaten ab (2026-12-03).\",\"ziel\":{\"view\":\"fzwartung\"}},{\"id\":\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"SB-VT 2604 · Kombi Saarbrücken — TÜV läuft in weniger als 2 Monaten ab (2026-12-03).\",\"ziel\":{\"view\":\"fzwartung\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.381Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-leerstand:unterkunft:28aa440a-5e3d-4d30-99a4-aab5f7e3e641\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung 2026-10-07 #1: leer — 111,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-leerstand:verwaltung:28aa440a-5e3d-4d30-99a4-aab5f7e3e641\",\"an\":\"dispo:verwaltung\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung 2026-10-07 #1: leer — 111,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-leerstand:unterkunft:b733afe7-be61-4200-8ecb-4bb267b07b68\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung-weg 2026-10-07 #1: leer — 222,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-leerstand:verwaltung:b733afe7-be61-4200-8ecb-4bb267b07b68\",\"an\":\"dispo:verwaltung\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung-weg 2026-10-07 #1: leer — 222,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.381Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-pruefung:jonas weber|vt2609-b05 darmstadt|2026-10-03\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B05 Darmstadt — 9 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:jonas weber|vt2609-b01 frankfurt|2026-09-27\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B01 Frankfurt — 6 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:lukas brandt|vt2609-b07 kaiserslautern|2026-10-04\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Lukas Brandt · VT2609-B07 Kaiserslautern — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:tobias reim|vt2609-b03 karlsruhe|2026-09-29\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Tobias Reim · VT2609-B03 Karlsruhe — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:kamil nowak|vt2609-b07 kaiserslautern|2026-09-28\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Kamil Nowak · VT2609-B07 Kaiserslautern — täglich pendeln ≈ 1500,00 € für 5 Tage ; Unterkunft lohnt sich bis 1200,00 € · Unterkunft vorhanden, aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause · 5 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen · Unterkunft vorhanden (VT2609-U04 Nürnberg), aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.382Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"material-rg-faellig:vt2609-art-absperr:vt2609-b01-frankfurt:2026-09-24:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Absperrmaterial · 3 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-signal:vt2609-b01-frankfurt:2026-09-24:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Signalmittel · 3 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-warn:vt2609-b05-darmstadt:2026-09-24:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Warnmittel · 4 · VT2609-B05 Darmstadt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-warn:vt2609-b01-frankfurt:2026-09-25:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Warnmittel · 1 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-verbrauch:vt2609-b01-frankfurt:2026-09-25:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Verbrauchsmaterial · 1 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-verbrauch:vt2609-b02-mannheim:2026-09-25:dispo\",\"an\":\"dispo:material\","
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.383Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"ks-beleg-mahnung:78c9c331-abbd-41c2-9f1e-2060ad756471:14\",\"an\":\"ma:m01\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"kritisch\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Bitte umgehend hochladen oder mit dem Kraftstoff-Manager klären. (offen seit 07.10.2026)\",\"ziel\":{\"tab\":\"antr\",\"bereich\":\"kraftstoff\"}},{\"id\":\"ks-beleg-mahnung:78c9c331-abbd-41c2-9f1e-2060ad756471:14:kf\",\"an\":\"dispo:kraftstoff\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"wichtig\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Jonas Weber: ohne Beleg seit 07.10.2026 — bitte klären.\",\"ziel\":{\"view\":\"fuel\"}},{\"id\":\"ks-beleg-mahnung:d5d46526-cfd0-4161-b678-b3546f750f64:14\",\"an\":\"ma:m01\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"kritisch\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Bitte umgehend hochladen oder mit dem Kraftstoff-Manager klären. (offen seit 07.10.2026)\",\"ziel\":{\"tab\":\"antr\",\"bereich\":\"kraftstoff\"}},{\"id\":\"ks-beleg-mahnung:d5d46526-cfd0-4161-b678-b3546f750f64:14:kf\",\"an\":\"dispo:kraftstoff\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"wichtig\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Jonas Weber: ohne Beleg seit 07.10.2026 — bitte klären.\",\"ziel\":{\"view\":\"fuel\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.400Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-pruefung:jonas weber|vt2609-b05 darmstadt|2026-10-03\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B05 Darmstadt — 9 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:jonas weber|vt2609-b01 frankfurt|2026-09-27\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B01 Frankfurt — 6 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:lukas brandt|vt2609-b07 kaiserslautern|2026-10-04\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Lukas Brandt · VT2609-B07 Kaiserslautern — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:tobias reim|vt2609-b03 karlsruhe|2026-09-29\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Tobias Reim · VT2609-B03 Karlsruhe — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:kamil nowak|vt2609-b07 kaiserslautern|2026-09-28\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Kamil Nowak · VT2609-B07 Kaiserslautern — täglich pendeln ≈ 1500,00 € für 5 Tage ; Unterkunft lohnt sich bis 1200,00 € · Unterkunft vorhanden, aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause · 5 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen · Unterkunft vorhanden (VT2609-U04 Nürnberg), aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:04.854Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Asentinelle&version=eq.5221&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"konstate\\\":[{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog\\\",\\\"am\\\":\\\"2026-10-22T04:47:44.443Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog_stand\\\",\\\"am\\\":\\\"2026-10-22T04:47:44.978Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:19.10-25.10.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:39.424Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:23.11-29.11.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:39.923Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog\\\",\\\"am\\\":\\\"2026-10-22T04:48:40.331Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:notifv2\\\",\\\"am\\\":\\\"2026-10-22T04:48:40.749Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog_stand\\\",\\\"am\\\":\\\"2026-10-22T04:48:41.313Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:23.11-29.11.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:57.666Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:kaskade_journal\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.007Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.368Z\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:05.241Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22748&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:05.368Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.plan%3Apraesenz%3A02.11-08.11.26&version=eq.582&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"sz-ad60fdca-30d\\\":{\\\"name\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"kasten\\\":\\\"\\\",\\\"seit\\\":\\\"2026-10-23T03:31:04.799Z\\\",\\\"bis\\\":1792726354799}}\",\"version\":583,\"updated_at\":\"2026-10-23T03:31:05.171Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:05.500Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5068&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":459,\\\"stand\\\":\\\"2026-10-23T03:31:05.289Z\\\"}\",\"version\":5069,\"updated_at\":\"2026-10-23T03:31:05.309Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:05.531Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Anotifv2&version=eq.6184&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablauf\\\",\\\"titel\\\":\\\"Dein Dokument läuft ab\\\",\\\"text\\\":\\\"Psychologische Untersuchung — gültig bis 30.09.2026 · Bitte lade das neue Dokument in deiner Personalakte hoch.\\\",\\\"textTeile\\\":[{\\\"v\\\":\\\"Psychologische Untersuchung\\\"},{\\\"v\\\":\\\"—\\\"},{\\\"t\\\":\\\"gültig bis\\\"},{\\\"v\\\":\\\"30.09.2026\\\"},{\\\"v\\\":\\\"·\\\"},{\\\"t\\\":\\\"Bitte lade das neue Dokument in deiner Personalakte hoch.\\\"}],\\\"ziel\\\":{\\\"tab\\\":\\\"profil\\\"}},{\\\"id\\\":\\\"nx-1790222421410-ndxghr\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:21.410Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m01\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222424587-pe0ne3\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:24.587Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m02\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222432760-5rldvj\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:32.760Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m03\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222435967-ojq522\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:35.967Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m04\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222444124-wwcr0l\\\",\\\"created_at\\\":"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:05.539Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Asentinelle&version=eq.5222&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"konstate\\\":[{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog_stand\\\",\\\"am\\\":\\\"2026-10-22T04:47:44.978Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:19.10-25.10.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:39.424Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:23.11-29.11.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:39.923Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog\\\",\\\"am\\\":\\\"2026-10-22T04:48:40.331Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:notifv2\\\",\\\"am\\\":\\\"2026-10-22T04:48:40.749Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog_stand\\\",\\\"am\\\":\\\"2026-10-22T04:48:41.313Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:23.11-29.11.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:57.666Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:kaskade_journal\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.007Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.368Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:notifv2\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.891Z\\\",\\\"w"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:06.097Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22749&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:06.404Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5069&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":460,\\\"stand\\\":\\\"2026-10-23T03:31:06.115Z\\\"}\",\"version\":5070,\"updated_at\":\"2026-10-23T03:31:06.115Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:07.144Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.plan%3Apraesenz%3A19.10-25.10.26&version=eq.169&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{}\",\"version\":170,\"updated_at\":\"2026-10-23T03:31:06.970Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:07.304Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22750&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:07.527Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5070&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":461,\\\"stand\\\":\\\"2026-10-23T03:31:07.315Z\\\"}\",\"version\":5071,\"updated_at\":\"2026-10-23T03:31:07.335Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:07.660Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Anotifv2&version=eq.6185&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablauf\\\",\\\"titel\\\":\\\"Dein Dokument läuft ab\\\",\\\"text\\\":\\\"Psychologische Untersuchung — gültig bis 30.09.2026 · Bitte lade das neue Dokument in deiner Personalakte hoch.\\\",\\\"textTeile\\\":[{\\\"v\\\":\\\"Psychologische Untersuchung\\\"},{\\\"v\\\":\\\"—\\\"},{\\\"t\\\":\\\"gültig bis\\\"},{\\\"v\\\":\\\"30.09.2026\\\"},{\\\"v\\\":\\\"·\\\"},{\\\"t\\\":\\\"Bitte lade das neue Dokument in deiner Personalakte hoch.\\\"}],\\\"ziel\\\":{\\\"tab\\\":\\\"profil\\\"}},{\\\"id\\\":\\\"nx-1790222421410-ndxghr\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:21.410Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m01\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222424587-pe0ne3\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:24.587Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m02\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222432760-5rldvj\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:32.760Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m03\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222435967-ojq522\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:35.967Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m04\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222444124-wwcr0l\\\",\\\"created_at\\\":"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:07.908Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.plan%3Apraesenz%3A02.11-08.11.26&version=eq.583&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{}\",\"version\":584,\"updated_at\":\"2026-10-23T03:31:07.750Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:08.107Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22751&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:08.289Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5071&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":462,\\\"stand\\\":\\\"2026-10-23T03:31:08.136Z\\\"}\",\"version\":5072,\"updated_at\":\"2026-10-23T03:31:08.136Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:08.787Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22752&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:08.979Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5072&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":463,\\\"stand\\\":\\\"2026-10-23T03:31:08.800Z\\\"}\",\"version\":5073,\"updated_at\":\"2026-10-23T03:31:08.823Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:09.335Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Anotifv2&version=eq.6186&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablauf\\\",\\\"titel\\\":\\\"Dein Dokument läuft ab\\\",\\\"text\\\":\\\"Psychologische Untersuchung — gültig bis 30.09.2026 · Bitte lade das neue Dokument in deiner Personalakte hoch.\\\",\\\"textTeile\\\":[{\\\"v\\\":\\\"Psychologische Untersuchung\\\"},{\\\"v\\\":\\\"—\\\"},{\\\"t\\\":\\\"gültig bis\\\"},{\\\"v\\\":\\\"30.09.2026\\\"},{\\\"v\\\":\\\"·\\\"},{\\\"t\\\":\\\"Bitte lade das neue Dokument in deiner Personalakte hoch.\\\"}],\\\"ziel\\\":{\\\"tab\\\":\\\"profil\\\"}},{\\\"id\\\":\\\"nx-1790222421410-ndxghr\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:21.410Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m01\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222424587-pe0ne3\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:24.587Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m02\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222432760-5rldvj\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:32.760Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m03\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222435967-ojq522\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:35.967Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m04\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222444124-wwcr0l\\\",\\\"created_at\\\":"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:09.499Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22753&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:09.656Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5073&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":464,\\\"stand\\\":\\\"2026-10-23T03:31:09.499Z\\\"}\",\"version\":5074,\"updated_at\":\"2026-10-23T03:31:09.499Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:10.139Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22754&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:10.351Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5074&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":465,\\\"stand\\\":\\\"2026-10-23T03:31:10.153Z\\\"}\",\"version\":5075,\"updated_at\":\"2026-10-23T03:31:10.176Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:10.787Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.plan%3Apraesenz%3A02.11-08.11.26&version=eq.584&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"sz-ad60fdca-30d\\\":{\\\"name\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"kasten\\\":\\\"Musterstadt A - déroulement nominal\\\",\\\"seit\\\":\\\"2026-10-23T03:31:10.364Z\\\",\\\"bis\\\":1792726360364}}\",\"version\":585,\"updated_at\":\"2026-10-23T03:31:10.560Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:10.837Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Anotifv2&version=eq.6187&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablauf\\\",\\\"titel\\\":\\\"Dein Dokument läuft ab\\\",\\\"text\\\":\\\"Psychologische Untersuchung — gültig bis 30.09.2026 · Bitte lade das neue Dokument in deiner Personalakte hoch.\\\",\\\"textTeile\\\":[{\\\"v\\\":\\\"Psychologische Untersuchung\\\"},{\\\"v\\\":\\\"—\\\"},{\\\"t\\\":\\\"gültig bis\\\"},{\\\"v\\\":\\\"30.09.2026\\\"},{\\\"v\\\":\\\"·\\\"},{\\\"t\\\":\\\"Bitte lade das neue Dokument in deiner Personalakte hoch.\\\"}],\\\"ziel\\\":{\\\"tab\\\":\\\"profil\\\"}},{\\\"id\\\":\\\"nx-1790222421410-ndxghr\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:21.410Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m01\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222424587-pe0ne3\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:24.587Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m02\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222432760-5rldvj\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:32.760Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m03\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222435967-ojq522\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:35.967Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m04\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222444124-wwcr0l\\\",\\\"created_at\\\":"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:10.911Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22755&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:11.069Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5075&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":466,\\\"stand\\\":\\\"2026-10-23T03:31:10.911Z\\\"}\",\"version\":5076,\"updated_at\":\"2026-10-23T03:31:10.911Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:11.700Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22756&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:11.708Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-bedarf:unterkunft:vt2609-b05-darmstadt\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_bedarf_offen\",\"prioritaet\":\"warnung\",\"titel\":\"Unterkunft-Bedarf offen\",\"text\":\"VT2609-B05 Darmstadt: 1 Personen mit Bedarf, 0 Plätze vorgesehen — 1 ohne Unterkunft\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-bedarf:einsatzleiter:vt2609-b05-darmstadt\",\"an\":\"dispo:einsatzleiter\",\"typ\":\"unterkunft_bedarf_offen\",\"prioritaet\":\"warnung\",\"titel\":\"Unterkunft-Bedarf offen\",\"text\":\"VT2609-B05 Darmstadt: 1 Personen mit Bedarf, 0 Plätze vorgesehen — 1 ohne Unterkunft\",\"ziel\":{\"view\":\"unterkunft\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:15.113Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5076&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":467,\\\"stand\\\":\\\"2026-10-23T03:31:11.708Z\\\"}\",\"version\":5077,\"updated_at\":\"2026-10-23T03:31:14.842Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:15.523Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"au-fehlt:a1790222406897-ndj6mt:14\",\"an\":\"ma:m02\",\"typ\":\"au_fehlt\",\"prioritaet\":\"kritisch\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Bitte umgehend nachreichen oder mit der Verwaltung klären. (24.09.2026 – 24.09.2026)\",\"ziel\":{\"tab\":\"antr\"}},{\"id\":\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\",\"an\":\"dispo:verwaltung\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Emre Kaya: 24.09.2026 – 24.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790222406897-ndj6mt:14:lohn\",\"an\":\"dispo:lohn\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Emre Kaya: 24.09.2026 – 24.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790308805359-uqy627:14\",\"an\":\"ma:m10\",\"typ\":\"au_fehlt\",\"prioritaet\":\"kritisch\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Bitte umgehend nachreichen oder mit der Verwaltung klären. (25.09.2026 – 25.09.2026)\",\"ziel\":{\"tab\":\"antr\"}},{\"id\":\"au-fehlt:a1790308805359-uqy627:14:verwaltung\",\"an\":\"dispo:verwaltung\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Tobias Reim: 25.09.2026 – 25.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790308805359-uqy627:14:lohn\",\"an\":\"dispo:lohn\",\"typ\":\"au_fehlt\",\"prioritaet\":\"wichtig\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Tobias Reim: 25.09.2026 – 25.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.\",\"ziel\":{\"view\":\"abwesenheiten\"}},{\"id\":\"au-fehlt:a1790308805915-b21g42:14\",\"an\":\"ma:m06\",\"typ\":\"au_fehlt\",\"prioritaet\":\"kritisch\",\"titel\":\"AU-Bescheinigung seit zwei Wochen offen\",\"text\":\"Bitte umgehend nachreichen oder mit der Verwaltung klären. (25.09.2026 – 25.09.2026)\",\"ziel\":{\"tab\":\"antr\"}},{\"id\":\"au-fehlt:a1790308805915-b21g42:14:verwaltung\",\"an\":\"dispo"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:15.843Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.plan%3Apraesenz%3A02.11-08.11.26&version=eq.585&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"sz-ad60fdca-30d\\\":{\\\"name\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"kasten\\\":\\\"Musterstadt A - déroulement nominal\\\",\\\"seit\\\":\\\"2026-10-23T03:31:10.364Z\\\",\\\"bis\\\":1792726360364},\\\"sz-c19f8442-295\\\":{\\\"name\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"kasten\\\":\\\"\\\",\\\"seit\\\":\\\"2026-10-23T03:31:14.843Z\\\",\\\"bis\\\":1792726364843}}\",\"version\":586,\"updated_at\":\"2026-10-23T03:31:15.499Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:15.855Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:fuhrpark\",\"an\":\"dispo:fuhrpark\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"KL-VT 2607 · Kombi Kaiserslautern — TÜV läuft in weniger als 2 Monaten ab (2026-12-07).\",\"ziel\":{\"view\":\"fzwartung\"}},{\"id\":\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"KL-VT 2607 · Kombi Kaiserslautern — TÜV läuft in weniger als 2 Monaten ab (2026-12-07).\",\"ziel\":{\"view\":\"fzwartung\"}},{\"id\":\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:fuhrpark\",\"an\":\"dispo:fuhrpark\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"SB-VT 2604 · Kombi Saarbrücken — TÜV läuft in weniger als 2 Monaten ab (2026-12-03).\",\"ziel\":{\"view\":\"fzwartung\"}},{\"id\":\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"fz_tuev\",\"prioritaet\":\"normal\",\"titel\":\"TÜV-Termin planen\",\"text\":\"SB-VT 2604 · Kombi Saarbrücken — TÜV läuft in weniger als 2 Monaten ab (2026-12-03).\",\"ziel\":{\"view\":\"fzwartung\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:15.904Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-pruefung:jonas weber|vt2609-b05 darmstadt|2026-10-03\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B05 Darmstadt — 9 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:jonas weber|vt2609-b01 frankfurt|2026-09-27\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B01 Frankfurt — 6 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:lukas brandt|vt2609-b07 kaiserslautern|2026-10-04\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Lukas Brandt · VT2609-B07 Kaiserslautern — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:tobias reim|vt2609-b03 karlsruhe|2026-09-29\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Tobias Reim · VT2609-B03 Karlsruhe — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:kamil nowak|vt2609-b07 kaiserslautern|2026-09-28\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Kamil Nowak · VT2609-B07 Kaiserslautern — täglich pendeln ≈ 1500,00 € für 5 Tage ; Unterkunft lohnt sich bis 1200,00 € · Unterkunft vorhanden, aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause · 5 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen · Unterkunft vorhanden (VT2609-U04 Nürnberg), aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:15.904Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-bedarf:unterkunft:vt2609-b05-darmstadt\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_bedarf_offen\",\"prioritaet\":\"warnung\",\"titel\":\"Unterkunft-Bedarf offen\",\"text\":\"VT2609-B05 Darmstadt: 1 Personen mit Bedarf, 0 Plätze vorgesehen — 1 ohne Unterkunft\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-bedarf:einsatzleiter:vt2609-b05-darmstadt\",\"an\":\"dispo:einsatzleiter\",\"typ\":\"unterkunft_bedarf_offen\",\"prioritaet\":\"warnung\",\"titel\":\"Unterkunft-Bedarf offen\",\"text\":\"VT2609-B05 Darmstadt: 1 Personen mit Bedarf, 0 Plätze vorgesehen — 1 ohne Unterkunft\",\"ziel\":{\"view\":\"unterkunft\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:15.997Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-bedarf:unterkunft:vt2609-b05-darmstadt\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_bedarf_offen\",\"prioritaet\":\"warnung\",\"titel\":\"Unterkunft-Bedarf offen\",\"text\":\"VT2609-B05 Darmstadt: 1 Personen mit Bedarf, 0 Plätze vorgesehen — 1 ohne Unterkunft\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-bedarf:einsatzleiter:vt2609-b05-darmstadt\",\"an\":\"dispo:einsatzleiter\",\"typ\":\"unterkunft_bedarf_offen\",\"prioritaet\":\"warnung\",\"titel\":\"Unterkunft-Bedarf offen\",\"text\":\"VT2609-B05 Darmstadt: 1 Personen mit Bedarf, 0 Plätze vorgesehen — 1 ohne Unterkunft\",\"ziel\":{\"view\":\"unterkunft\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.140Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"aufgabe-eskal:2002ff6a-336d-4e41-afa1-bc28dd980094:teamleiter\",\"an\":\"dispo:teamleiter\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:2002ff6a-336d-4e41-afa1-bc28dd980094:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:a10df623-115c-428d-87cd-4bf42281ccab:teamleiter\",\"an\":\"dispo:teamleiter\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung) — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:a10df623-115c-428d-87cd-4bf42281ccab:chefin\",\"an\":\"dispo:chefin\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung) — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:e7b9e50f-4061-4ea9-804e-924c12567154:teamleiter\",\"an\":\"dispo:teamleiter\",\"typ\":\"aufgabe_eskaliert\",\"prioritaet\":\"kritisch\",\"titel\":\"Aufgabe eskaliert — keine Rückmeldung\",\"text\":\"Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung) — verwaltung hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.\",\"ziel\":{\"view\":\"ueberwachung\"}},{\"id\":\"aufgabe-eskal:e7b9e5"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.277Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"ks-beleg-mahnung:78c9c331-abbd-41c2-9f1e-2060ad756471:14\",\"an\":\"ma:m01\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"kritisch\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Bitte umgehend hochladen oder mit dem Kraftstoff-Manager klären. (offen seit 07.10.2026)\",\"ziel\":{\"tab\":\"antr\",\"bereich\":\"kraftstoff\"}},{\"id\":\"ks-beleg-mahnung:78c9c331-abbd-41c2-9f1e-2060ad756471:14:kf\",\"an\":\"dispo:kraftstoff\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"wichtig\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Jonas Weber: ohne Beleg seit 07.10.2026 — bitte klären.\",\"ziel\":{\"view\":\"fuel\"}},{\"id\":\"ks-beleg-mahnung:d5d46526-cfd0-4161-b678-b3546f750f64:14\",\"an\":\"ma:m01\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"kritisch\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Bitte umgehend hochladen oder mit dem Kraftstoff-Manager klären. (offen seit 07.10.2026)\",\"ziel\":{\"tab\":\"antr\",\"bereich\":\"kraftstoff\"}},{\"id\":\"ks-beleg-mahnung:d5d46526-cfd0-4161-b678-b3546f750f64:14:kf\",\"an\":\"dispo:kraftstoff\",\"typ\":\"tankbeleg_mahnung\",\"prioritaet\":\"wichtig\",\"titel\":\"Tankbeleg seit zwei Wochen offen\",\"text\":\"Jonas Weber: ohne Beleg seit 07.10.2026 — bitte klären.\",\"ziel\":{\"view\":\"fuel\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.284Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-pruefung:jonas weber|vt2609-b05 darmstadt|2026-10-03\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B05 Darmstadt — 9 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:jonas weber|vt2609-b01 frankfurt|2026-09-27\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Jonas Weber · VT2609-B01 Frankfurt — 6 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:lukas brandt|vt2609-b07 kaiserslautern|2026-10-04\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Lukas Brandt · VT2609-B07 Kaiserslautern — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:tobias reim|vt2609-b03 karlsruhe|2026-09-29\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Tobias Reim · VT2609-B03 Karlsruhe — 7 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren\",\"ziel\":{\"tab\":\"dispo\",\"bereich\":\"unterkunft\"}},{\"id\":\"uk-pruefung:kamil nowak|vt2609-b07 kaiserslautern|2026-09-28\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_pruefung_kandidat\",\"prioritaet\":\"info\",\"titel\":\"Unterkunft prüfen\",\"text\":\"Kamil Nowak · VT2609-B07 Kaiserslautern — täglich pendeln ≈ 1500,00 € für 5 Tage ; Unterkunft lohnt sich bis 1200,00 € · Unterkunft vorhanden, aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause · 5 Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen · Unterkunft vorhanden (VT2609-U04 Nürnberg), aber für eine andere Baustelle (VT2609-B06 Nürnberg) — die Fahrt beginnt dort, nicht zu Hause"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.285Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"uk-leerstand:unterkunft:28aa440a-5e3d-4d30-99a4-aab5f7e3e641\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung 2026-10-07 #1: leer — 111,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-leerstand:verwaltung:28aa440a-5e3d-4d30-99a4-aab5f7e3e641\",\"an\":\"dispo:verwaltung\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung 2026-10-07 #1: leer — 111,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-leerstand:unterkunft:b733afe7-be61-4200-8ecb-4bb267b07b68\",\"an\":\"dispo:unterkunft\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung-weg 2026-10-07 #1: leer — 222,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}},{\"id\":\"uk-leerstand:verwaltung:b733afe7-be61-4200-8ecb-4bb267b07b68\",\"an\":\"dispo:verwaltung\",\"typ\":\"unterkunft_leerstand_warnung\",\"prioritaet\":\"warnung\",\"titel\":\"Leerstand: Haus ohne Belegung\",\"text\":\"BE-UK zahlung-weg 2026-10-07 #1: leer — 222,00 €/Monat für niemanden\",\"ziel\":{\"view\":\"unterkunft\"}}]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.370Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_ids\":[\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:fuhrpark\",\"fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:chefin\",\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:fuhrpark\",\"fz-tuev:vt2609-fz-04:2026-12-03:60:dispo:chefin\"]}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.370Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Asentinelle&version=eq.5223&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"konstate\\\":[{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:19.10-25.10.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:39.424Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:23.11-29.11.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:39.923Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog\\\",\\\"am\\\":\\\"2026-10-22T04:48:40.331Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:notifv2\\\",\\\"am\\\":\\\"2026-10-22T04:48:40.749Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog_stand\\\",\\\"am\\\":\\\"2026-10-22T04:48:41.313Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"plan:praesenz:23.11-29.11.26\\\",\\\"am\\\":\\\"2026-10-22T04:48:57.666Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:kaskade_journal\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.007Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:eventlog\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.368Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:notifv2\\\",\\\"am\\\":\\\"2026-10-22T04:48:58.891Z\\\",\\\"was\\\":\\\"une écriture de base est partie avant le premier geste de l'utilisateur (famille i)\\\"},{\\\"art\\\":\\\"schreiben_beim_laden\\\",\\\"schluessel\\\":\\\"state:notifv2\\\",\\\"am\\\":\\\"2026-10-22T05:07:22.812Z\\\",\\\"was\\\":\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.381Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "requete": "",
+      "statut": 200,
+      "corps": "{\"p_liste\":[{\"id\":\"material-rg-faellig:vt2609-art-absperr:vt2609-b01-frankfurt:2026-09-24:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Absperrmaterial · 3 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-signal:vt2609-b01-frankfurt:2026-09-24:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Signalmittel · 3 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-warn:vt2609-b05-darmstadt:2026-09-24:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Warnmittel · 4 · VT2609-B05 Darmstadt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-warn:vt2609-b01-frankfurt:2026-09-25:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Warnmittel · 1 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-verbrauch:vt2609-b01-frankfurt:2026-09-25:dispo\",\"an\":\"dispo:material\",\"typ\":\"material_rueckgabe_faellig\",\"prioritaet\":\"wichtig\",\"titel\":\"Material-Rückgabe fällig\",\"text\":\"VT2609 Verbrauchsmaterial · 1 · VT2609-B01 Frankfurt — seit über 7 Tagen draußen (Einsatz läuft noch). Zurückholen oder Träger anschreiben.\",\"ziel\":{\"view\":\"matverfolgung\"}},{\"id\":\"material-rg-faellig:vt2609-art-verbrauch:vt2609-b02-mannheim:2026-09-25:dispo\",\"an\":\"dispo:material\","
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.775Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22757&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:16.983Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5077&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":468,\\\"stand\\\":\\\"2026-10-23T03:31:16.782Z\\\"}\",\"version\":5078,\"updated_at\":\"2026-10-23T03:31:16.804Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:17.408Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Anotifv2&version=eq.6188&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablauf\\\",\\\"titel\\\":\\\"Dein Dokument läuft ab\\\",\\\"text\\\":\\\"Psychologische Untersuchung — gültig bis 30.09.2026 · Bitte lade das neue Dokument in deiner Personalakte hoch.\\\",\\\"textTeile\\\":[{\\\"v\\\":\\\"Psychologische Untersuchung\\\"},{\\\"v\\\":\\\"—\\\"},{\\\"t\\\":\\\"gültig bis\\\"},{\\\"v\\\":\\\"30.09.2026\\\"},{\\\"v\\\":\\\"·\\\"},{\\\"t\\\":\\\"Bitte lade das neue Dokument in deiner Personalakte hoch.\\\"}],\\\"ziel\\\":{\\\"tab\\\":\\\"profil\\\"}},{\\\"id\\\":\\\"nx-1790222421410-ndxghr\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:21.410Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m01\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222424587-pe0ne3\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:24.587Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m02\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B05 Darmstadt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":0,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222432760-5rldvj\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:32.760Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m03\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222435967-ojq522\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:35.967Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m04\\\",\\\"typ\\\":\\\"schicht_zuweisung\\\",\\\"titel\\\":\\\"Neue Schicht zugewiesen\\\",\\\"text\\\":\\\"VT2609-B01 Frankfurt — bitte bestätigen.\\\",\\\"ziel\\\":{\\\"tab\\\":\\\"plan\\\",\\\"wi\\\":0,\\\"weekTag\\\":\\\"21.09-27.09.26\\\",\\\"block\\\":1,\\\"tag\\\":3}},{\\\"id\\\":\\\"nx-1790222444124-wwcr0l\\\",\\\"created_at\\\":"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:17.502Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22758&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:17.657Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5078&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":469,\\\"stand\\\":\\\"2026-10-23T03:31:17.502Z\\\"}\",\"version\":5079,\"updated_at\":\"2026-10-23T03:31:17.502Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:18.245Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.plan%3Apraesenz%3A02.11-08.11.26&version=eq.586&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"sz-ad60fdca-30d\\\":{\\\"name\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"kasten\\\":\\\"Musterstadt A - déroulement nominal\\\",\\\"seit\\\":\\\"2026-10-23T03:31:10.364Z\\\",\\\"bis\\\":1792726360364}}\",\"version\":587,\"updated_at\":\"2026-10-23T03:31:18.068Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:18.354Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22759&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:18.531Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5079&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":470,\\\"stand\\\":\\\"2026-10-23T03:31:18.348Z\\\"}\",\"version\":5080,\"updated_at\":\"2026-10-23T03:31:18.348Z\"}"
+    },
+    {
+      "horodatage": "2026-10-23T03:31:19.076Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog&version=eq.22760&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"[{\\\"id\\\":\\\"212a050b-c829-4884-b03b-945e3ed14f66\\\",\\\"ts\\\":\\\"2026-10-23T03:17:06.676Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"02.11-08.11.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"02.11-08.11.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"f1de39ba-e64b-4905-b74f-89d91122f6cc\\\",\\\"ts\\\":\\\"2026-10-23T03:19:01.574Z\\\",\\\"domaene\\\":\\\"plan\\\",\\\"aktion\\\":\\\"plan_kasten_uebernommen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"ref\\\":\\\"19.10-25.10.26\\\",\\\"details\\\":{\\\"tag\\\":\\\"19.10-25.10.26\\\",\\\"kasten\\\":\\\"\\\"},\\\"demo\\\":false},{\\\"id\\\":\\\"5b23dfe4-2211-4ddc-a172-fcef8ef7efd6\\\",\\\"ts\\\":\\\"2026-10-23T03:19:02.962Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\"nachher\\\":\\\"abgebrochen\\\",\\\"grund\\\":\\\"kollision\\\",\\\"ref\\\":\\\"state:notifv2\\\",\\\"details\\\":{\\\"key\\\":\\\"state:notifv2\\\",\\\"grund\\\":\\\"kollision\\\",\\\"gesendet\\\":0,\\\"offen\\\":3,\\\"zurueckgehalten\\\":2,\\\"fremd\\\":0},\\\"demo\\\":false},{\\\"id\\\":\\\"ddfb0a03-c01d-4b23-a2fc-d1f44a098040\\\",\\\"ts\\\":\\\"2026-10-23T03:25:51.034Z\\\",\\\"domaene\\\":\\\"notifications\\\",\\\"aktion\\\":\\\"notifications_gesendet\\\",\\\"akteur\\\":\\\"p-rolle-fuhrpark@josan-test.invalid\\\",\\\"rolle\\\":\\\"fuhrpark\\\",\\\"vorher\\\":\\\"2193\\\",\\\"nachher\\\":\\\"2196\\\",\\\"ref\\\":\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"details\\\":{\\\"anzahl\\\":3,\\\"ids\\\":[\\\"au-fehlt:a1790222406897-ndj6mt:14:verwaltung\\\",\\\"au-fehlt:a1790308805359-uqy627:14:verwaltung\\\",\\\"au-fehlt:a1790308805915-b21g42:14:verwaltung\\\"],\\\"typen\\\":[\\\"au_fehlt\\\"],\\\"an\\\":[\\\"dispo:verwaltung\\\"]},\\\"demo\\\":false},{\\\"id\\\":\\\"c6cabec2-d603-43fd-9fb8-ff34d4588964\\\",\\\"ts\\\":\\\"2026-10-23T03:31:04.551Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-einsatzleiter@josan-test.invalid\\\",\\\"rolle\\\":\\\"einsatzleiter\\\",\\\"vorher\\\":\\\"nachsenden\\\",\\\""
+    },
+    {
+      "horodatage": "2026-10-23T03:31:19.344Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "requete": "?key=eq.state%3Aeventlog_stand&version=eq.5080&select=version",
+      "statut": 200,
+      "corps": "{\"value\":\"{\\\"anzahl\\\":471,\\\"stand\\\":\\\"2026-10-23T03:31:19.075Z\\\"}\",\"version\":5081,\"updated_at\":\"2026-10-23T03:31:19.076Z\"}"
+    }
+  ],
+  "erreurs_console": [],
+  "quand_fin": "2026-10-23T03:31:19.370Z"
+}

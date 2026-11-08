@@ -119,7 +119,9 @@
     "von": "08:00",
     "bis": "18:29",
     "datum": "2026-12-07",
-    "fall": "Ausgleich dérivé, 569 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 569 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -164,34 +166,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Lukas Brandt"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:29"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -778,7 +753,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-07",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -823,34 +800,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "325 BÜP"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Camille Perrin"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "13:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "19:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1740,9 +1690,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m01"
+     "konto": "p-vt2609-m01",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -1849,9 +1800,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m02"
+     "konto": "p-vt2609-m02",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2060,9 +2012,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m04"
+     "konto": "p-vt2609-m04",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2169,9 +2122,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m06"
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2278,9 +2232,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m07"
+     "konto": "p-vt2609-m07",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2387,9 +2342,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m08"
+     "konto": "p-vt2609-m08",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2496,9 +2452,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m09"
+     "konto": "p-vt2609-m09",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2689,7 +2646,7 @@
     {
      "profil": "verwaltung",
      "schirm": "fzliste",
-     "anker": "fuhrpark-tuev-radar",
+     "anker": "fp.tuev-faellig",
      "ankerArt": "be"
     }
    ],
@@ -2708,7 +2665,7 @@
     "anker": [
      "fuhrpark-ereignis-anlegen",
      "fp.fahrzeug",
-     "fuhrpark-tuev-radar"
+     "fp.tuev-faellig"
     ],
     "schirm": "fzereignis",
     "schritte": [
@@ -2791,9 +2748,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m10"
+     "konto": "p-vt2609-m10",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2900,9 +2858,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m11"
+     "konto": "p-vt2609-m11",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3009,9 +2968,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m12"
+     "konto": "p-vt2609-m12",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3118,9 +3078,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m13"
+     "konto": "p-vt2609-m13",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3206,7 +3167,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-tuev-radar",
+     "anker": "fp.tuev-faellig",
      "ankerArt": "be"
     },
     {
@@ -3246,7 +3207,7 @@
    "rezept": {
     "anker": [
      "fp.fahrzeug",
-     "fuhrpark-tuev-radar",
+     "fp.tuev-faellig",
      "kraftstoff.reiter-anfragen"
     ],
     "schirm": "fzwartung",
@@ -3322,9 +3283,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m14"
+     "konto": "p-vt2609-m14",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3495,7 +3457,7 @@
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "master-mitarbeiter-crud",
+     "anker": "stammdaten.mitarbeiter",
      "ankerArt": "be"
     },
     {
@@ -4168,7 +4130,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft",
-     "anker": "uu-r1",
+     "anker": "unterkunft.uebersicht.kennzahlen",
      "ankerArt": "be"
     },
     {
@@ -4204,7 +4166,7 @@
    "rezept": {
     "anker": [
      "unterkunft.seg-vertraege",
-     "uu-r1",
+     "unterkunft.uebersicht.kennzahlen",
      "fg.vorschlaege"
     ],
     "schirm": "unterkunft",
@@ -4343,8 +4305,9 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzfahrten",
-     "anker": "hoch474-fzfahrten",
-     "ankerArt": "be"
+     "anker": "fzfahrten",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1933"
     }
    ],
    "kontrollen": [
@@ -4408,7 +4371,8 @@
     "datum": "2026-12-07",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4454,27 +4418,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "anker": [
-     "buero-erfassung-tag"
-    ],
-    "schirm": "lohnauto",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": "buero-erfassung-tag",
-      "nav": true
-     },
-     {
-      "fuelle": "input[type='time']",
-      "wert": "08:00"
-     },
-     {
-      "klick": ".uk-karte button.btn-prim, .sec button.btn-prim"
-     }
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -4485,17 +4430,17 @@
    "nach": []
   },
   {
-   "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
+   "id": "2026-12-07|gf|buero-pruefen|M03#v3",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T12:40",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lohn/0",
    "prosa": "Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M03 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M03 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -4541,23 +4486,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "anker": [
-     "buero-erfassung-tag"
-    ],
-    "schirm": "lohnauto",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": "buero-erfassung-tag",
-      "nav": true
-     },
-     {
-      "klick": ".uk-karte button.btn-ghost, .sec button.btn-ghost"
-     }
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-07|lohn|buero-erfassen|M03#v3"
@@ -4915,7 +4845,7 @@
     "schirm": "defizit",
     "schritte": [
      {
-      "geh": "defizit"
+      "geh": "statistik.wirtschaft"
      },
      {
       "klick": ".sec button.btn-ghost.sm.no-print",
@@ -4986,7 +4916,7 @@
     "schirm": "defizit",
     "schritte": [
      {
-      "geh": "defizit"
+      "geh": "statistik.wirtschaft"
      },
      {
       "klick": ".sec button.btn-ghost.sm.no-print"
@@ -5425,8 +5355,9 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
@@ -5437,14 +5368,15 @@
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
-     "anker": "hoch474-urlaubverw",
+     "anker": "urlaubverw",
      "ankerArt": "be"
     },
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -5709,8 +5641,9 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
@@ -5721,14 +5654,15 @@
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
-     "anker": "hoch474-urlaubverw",
+     "anker": "urlaubverw",
      "ankerArt": "be"
     },
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -5977,8 +5911,9 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
@@ -5989,14 +5924,15 @@
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
-     "anker": "hoch474-urlaubverw",
+     "anker": "urlaubverw",
      "ankerArt": "be"
     },
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -6364,7 +6300,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6540,9 +6476,10 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzfahrten",
-     "anker": "hoch474-fzfahrten",
+     "anker": "fzfahrten",
      "ankerArt": "be",
-     "was": "Effizienz Fahrzeug"
+     "was": "Effizienz Fahrzeug",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1933"
     }
    ],
    "kontrollen": [
@@ -6631,7 +6568,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],

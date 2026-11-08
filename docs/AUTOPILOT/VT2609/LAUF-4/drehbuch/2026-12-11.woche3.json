@@ -694,12 +694,12 @@
     "schirm": "plan",
     "schritte": [
      {
-      "klick": "einsatzleiter-plan-kasten-nommer"
+      "klick": "kasten-adresse"
      }
     ],
     "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-nommer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 8 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; nommer le chantier et son adresse »",
     "ankerVorschlag": [
-     "einsatzleiter-plan-kasten-nommer"
+     "kasten-adresse"
     ]
    }
   },
@@ -2319,7 +2319,8 @@
    ],
    "nach": [
     "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3",
-    "2026-12-11|verwaltung|konto-einladen|M16#woche3"
+    "2026-12-11|verwaltung|konto-einladen|M16#woche3",
+    "2026-12-10|teamleiter|onboarding-aufgabe|M16-dokumente#woche3"
    ],
    "liens": [
     "koordination › verwaltung"
@@ -3194,7 +3195,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "wert": "kein Fahrzeug",
      "konto": "p-vt2609-m11"
     },
@@ -3362,7 +3363,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "wert": "MA-VT 2602 (2027-01-04 – 2027-01-08)",
      "konto": "p-vt2609-m09"
     },
@@ -3541,7 +3542,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "wert": "MA-VT 2602 ab 04.01.2027",
      "konto": "p-vt2609-m11"
     },
@@ -5716,7 +5717,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege",
+     "anker": "verwaltung-unterkunft-vertrag",
      "wert": "U03 Dezember bezahlt"
     }
    ],
@@ -5836,7 +5837,7 @@
     "schirm": "koord",
     "schritte": [
      {
-      "klick": "teamleiter-berichte-lesen"
+      "klick": "koordination.koordination.bericht-als-gelesen"
      }
     ],
     "quelle": "fiche BE|teamleiter|teamleiter-berichte-lesen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme"
@@ -6008,7 +6009,7 @@
     "schirm": "rentab",
     "schritte": [
      {
-      "klick": "teamleiter-entscheidung-umsetzen"
+      "klick": "entscheidung.status-weiter"
      }
     ],
     "quelle": "fiche BE|teamleiter|teamleiter-entscheidung-umsetzen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme"

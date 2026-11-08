@@ -119,7 +119,7 @@ describe("La forme des noms, parce qu'un nom mal formé se lit comme une classe"
     // Le relevé AVANT du redessin (docs/AUTOPILOT/REDESIGN-311) : zéro et zéro.
     expect(UNTERKUNFT_UEBERSICHT_ANKER.length).toBeGreaterThanOrEqual(9);
     expect(UNTERKUNFT_HAEUSER_ANKER.length).toBeGreaterThanOrEqual(6);
-    expect(UNTERKUNFT_SEG_ANKER.length).toBe(5);
+    expect(UNTERKUNFT_SEG_ANKER.length).toBe(8);   // K1 30.10.2026 : + seg-woche, seg-adressen ; r363.6 (31.10) : + seg-bedarf
     // Les cinq onglets du module, et c'est par là qu'une recette entre.
     for (const s of ["entscheidung", "uebersicht", "haeuser", "zuordnungen", "vertraege"])
       expect(UNTERKUNFT_SEG_ANKER).toContain(`unterkunft.seg-${s}`);

@@ -39,6 +39,7 @@
 //  mode équipe. Jamais supposé.
 // ============================================================
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";   // R33 Etappe 2 : 🧹 verlangt ein Dispo-Profil mit Schreibrecht „meldungen“
 import process from "node:process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -69,7 +70,9 @@ const methodeKoerper = (nom) => {
 
 const WHO = { art: "dispo", drole: "verwaltung" };
 
+afterEach(() => setVerlaufAkteur(null));
 beforeEach(() => {
+  setVerlaufAkteur({ name: "Test", drole: "master" });   // R33 Etappe 2 : Aufräumen nur mit Dispo-Sitzung
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo && _resetDemo();

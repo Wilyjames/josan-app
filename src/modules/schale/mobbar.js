@@ -41,7 +41,7 @@
 //  Sans cela, un téléphone dont les quatre sont calmes laisserait croire
 //  que tout est calme.
 // ============================================================
-import { startAnsicht, DISPO_ALLOW, istProfil } from "../../lib/roles.js";
+import { startAnsicht, DISPO_ALLOW, istProfil, ansichtenVon } from "../../lib/roles.js";
 import { zaehlerFuerMenue, pastille } from "./zaehler.js";
 
 /** Combien d'entrées la barre porte avant « Mehr ». Quatre, dit la règle. */
@@ -93,7 +93,7 @@ export function mobbarAnsichten(drole, nav) {
     return { ansichten: aus, quelle: "erklaert" };
   }
   nimm(startAnsicht(drole));
-  const eigene = istProfil(drole) && Array.isArray(DISPO_ALLOW[drole]) ? DISPO_ALLOW[drole] : [];
+  const eigene = istProfil(drole) && Array.isArray(DISPO_ALLOW[drole]) ? ansichtenVon(drole) : [];   // W4 · 27.10.2026 : le menu vivant (`ansicht.<vue>`)
   for (const id of eigene) nimm(id);
   // Un profil dont la matrice ne dit rien garde tout de même une barre :
   // l'ordre du menu qu'il a sous les yeux. Sans ce repli, la barre serait

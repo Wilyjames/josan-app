@@ -1,3 +1,4 @@
+import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  SIM5 · X18 — UNE NUIT DE CHANGEMENT D'HEURE SE COMPTE EN TEMPS ÉCOULÉ.
 //

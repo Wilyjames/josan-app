@@ -241,7 +241,9 @@
      "Einsatzleitung"
     ],
     "frist": "2026-12-14T07:30",
-    "bezug": "VT2609-B08 Ludwigshafen, Schicht 04.01.2027"
+    "bezug": "VT2609-B08 Ludwigshafen, Schicht 04.01.2027",
+    "besitzerRolle": "verwaltung",
+    "zugewiesenVon": "teamleiter"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -314,6 +316,10 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-zuweisen"
     ]
+   },
+   "empfaengerAngeglichen": {
+    "grund": "todoFehler (koordination/logic.js:152) verlangt besitzerRolle (« Empfänger (Rolle) wählen ») ; die Verwaltung erledigt sie am 14.12, also ist sie der Empfänger. « zugewiesen » bleibt stehen.",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -608,7 +614,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "wert": "Nadia Schäfer · rien à confirmer"
     }
    ],

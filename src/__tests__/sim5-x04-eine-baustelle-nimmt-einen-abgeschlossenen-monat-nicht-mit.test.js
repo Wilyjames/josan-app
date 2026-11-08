@@ -126,7 +126,8 @@ describe("SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos", () => 
       expect(corps("planMonatsStopp")).not.toBe("");
       expect(corps("planMonatsStopp")).toContain("ersterGesperrterMonat");
       expect(corps("planMonatsStopp")).toContain("abschlussRepository.istGeschlossen");
-      expect(DELB).toContain("await planMonatsStopp(data.weeks,plan.refs)");
+      // R3.4 P1 : le plan nomme TOUTES les semaines (écran + hors écran), et le mois se lit sur elles.
+      expect(DELB).toContain("await planMonatsStopp(plan.quellWochen,plan.refs)");
     });
     it("sur les mois des semaines que son PLAN nomme, pas la seule affichée", () => {
       expect(corps("planMonatsStopp")).toMatch(/refs[\s\S]{0,200}wochenMonate\(/);

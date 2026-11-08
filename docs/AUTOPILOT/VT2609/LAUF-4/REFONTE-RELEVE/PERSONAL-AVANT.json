@@ -1,0 +1,5767 @@
+{
+ "revision": "40211a70b",
+ "domaine": "personal",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  "src/modules/abwesenheit/ausDurchfuehrung.js",
+  "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx",
+  "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+  "src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx",
+  "src/modules/abwesenheit/deckung.js",
+  "src/modules/abwesenheit/krankIst.js",
+  "src/modules/abwesenheit/logic.js",
+  "src/modules/abwesenheit/regeln.js",
+  "src/modules/abwesenheit/repository.js",
+  "src/modules/abwesenheit/urlaubGenehmigung.js",
+  "src/modules/abwesenheit/useAbwesenheitsPruefer.js",
+  "src/modules/abwesenheit/useUrlaubVorschau.js",
+  "src/modules/abwesenheit/wirkung.js",
+  "src/modules/antraege/aktionen.js",
+  "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+  "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+  "src/modules/antraege/hooks.js",
+  "src/modules/antraege/index.js",
+  "src/modules/antraege/logic.js",
+  "src/modules/antraege/repository.js",
+  "src/modules/antraege/timeline.js",
+  "src/modules/stammdaten/FicheLueckenHinweis.jsx",
+  "src/modules/stammdaten/KontoUmhaengen.jsx",
+  "src/modules/stammdaten/ficheLuecken.js",
+  "src/modules/stammdaten/kontoUmhaengen.js",
+  "src/modules/verwaltung/BefaehigungFelder.jsx",
+  "src/modules/verwaltung/ablaufBestand.js",
+  "src/modules/verwaltung/angefragteSperren.js",
+  "src/modules/verwaltung/antragZuordnung.js",
+  "src/modules/verwaltung/bestaetigungenAkte.js",
+  "src/modules/verwaltung/components/FunktionsListe.jsx",
+  "src/modules/verwaltung/components/RueckwegKnopf.jsx",
+  "src/modules/verwaltung/components/SchulungOrtFeld.jsx",
+  "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "src/modules/verwaltung/components/schreibWache.js",
+  "src/modules/verwaltung/einladung.js",
+  "src/modules/verwaltung/funktionenRepository.js",
+  "src/modules/verwaltung/hooks.js",
+  "src/modules/verwaltung/index.js",
+  "src/modules/verwaltung/logic.js",
+  "src/modules/verwaltung/medizinSicht.js",
+  "src/modules/verwaltung/medizinmaske.js",
+  "src/modules/verwaltung/meldungen.js",
+  "src/modules/verwaltung/mitarbeiterAnlegen.js",
+  "src/modules/verwaltung/nachweisUebernahme.js",
+  "src/modules/verwaltung/neueFiche.js",
+  "src/modules/verwaltung/oeffnenPflege.js",
+  "src/modules/verwaltung/regimeVorschau.js",
+  "src/modules/verwaltung/repository.js",
+  "src/modules/verwaltung/scheinNachzug.js",
+  "src/modules/verwaltung/schulungAvis.js",
+  "src/modules/verwaltung/schulungBetraege.js",
+  "src/modules/verwaltung/schulungPose.js",
+  "src/modules/verwaltung/urlaubAnspruch.js",
+  "src/modules/verwaltung/zugaengeLesen.js",
+  "src/legacy/App.jsx:5825-5834 (Dispo › view antr)",
+  "src/legacy/App.jsx:5839-5858 (Dispo › view abwesenheiten (volets))",
+  "src/legacy/App.jsx:13147-13649 (ANTRAG_META + Antraege)",
+  "src/legacy/App.jsx:17637-17667 (ZertPflege)",
+  "src/legacy/App.jsx:19011-19200 (Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN)",
+  "src/legacy/App.jsx:19206-19243 (Stammdaten › NACHWEISE — SPERRREGEL)",
+  "src/legacy/App.jsx:19280-19424 (Stammdaten › MITARBEITER)",
+  "src/legacy/App.jsx:19425-19435 (Stammdaten › Mitarbeiter nach Funktion einordnen)",
+  "src/legacy/App.jsx:19439-19441 (Stammdaten › NACHWEISE & ZERTIFIKATE JE MITARBEITER (ZertPflege))",
+  "src/legacy/App.jsx:21467-21561 (MA › MaAntraege)",
+  "src/legacy/App.jsx:21911-22131 (MA › AntragModal)"
+ ],
+ "perimetre": {
+  "module": [
+   "src/modules/verwaltung/** (hors __tests__, hors KundenStammdaten.jsx et BestaetigungenTab.jsx)",
+   "src/modules/abwesenheit/** (hors __tests__)",
+   "src/modules/antraege/** (hors __tests__)",
+   "src/modules/stammdaten/FicheLueckenHinweis.jsx + ficheLuecken.js, KontoUmhaengen.jsx + kontoUmhaengen.js (montés dans Stammdaten › MITARBEITER, App.jsx:19308 et :19361 — ajoutés à la critique de complétude ; le reste de src/modules/stammdaten n'est pas du personnel : BaustellenAdressenPanel = LOGISTIK, StammKopf ne pose aucun data-anker)"
+  ],
+  "app": [
+   "src/legacy/App.jsx Dispo › view antr 5825-5834",
+   "src/legacy/App.jsx Dispo › view abwesenheiten (volets) 5839-5858",
+   "src/legacy/App.jsx ANTRAG_META + Antraege 13147-13649",
+   "src/legacy/App.jsx ZertPflege 17637-17667",
+   "src/legacy/App.jsx Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN 19011-19200",
+   "src/legacy/App.jsx Stammdaten › NACHWEISE — SPERRREGEL 19206-19243",
+   "src/legacy/App.jsx Stammdaten › MITARBEITER 19280-19424",
+   "src/legacy/App.jsx Stammdaten › Mitarbeiter nach Funktion einordnen 19425-19435",
+   "src/legacy/App.jsx Stammdaten › NACHWEISE & ZERTIFIKATE JE MITARBEITER (ZertPflege) 19439-19441",
+   "src/legacy/App.jsx MA › MaAntraege 21467-21561",
+   "src/legacy/App.jsx MA › AntragModal 21911-22131"
+  ],
+  "montage": [
+   "App.jsx:5568 <AbwesenheitWaechter> (Schale)",
+   "App.jsx:5825-5834 view==\"antr\" → Antraege + SonstigeAntraegeBereich",
+   "App.jsx:5839-5869 view==\"abwesenheiten\" → volets + AbwesenheitenView (volet zeit = Zeiterfassung, module zeitbefund, hors périmètre)",
+   "App.jsx:6019 view==\"stamm\" → Stammdaten (sections du personnel seulement)",
+   "App.jsx:6061-6063 view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} → VerwaltungBereich",
+   "App.jsx:19427 FunktionsListe (stamm › Mitarbeiter nach Funktion einordnen)",
+   "App.jsx:20023 MA tab==\"antr\" → MaAntraege ; :20066 AntragModal ; :21506 MaSonstigeAntraege",
+   "App.jsx:19308 <FicheLueckenHinweis> et :19361 <KontoUmhaengen> (stamm › MITARBEITER)"
+  ],
+  "geteilteRenderer": [
+   "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})",
+   "src/legacy/App.jsx:882 (<section className=\"sec\" data-anker={anker||undefined}>)",
+   "src/modules/audit/components/NachfassMarke.jsx:40 (<span wchip amber data-anker={anker}>, défaut « nachfassen.marke »)",
+   "src/components/GeduldigesFeld.jsx:119 (\"data-anker\": ankerName)",
+   "src/modules/gemeinsam/JosanWahl.jsx:212 (`${data-anker}.blatt`)"
+  ],
+  "horsPerimetre": [
+   "src/modules/verwaltung/components/BestaetigungenTab.jsx : relevé dans DISPO-AVANT (bestaetigungen)",
+   "src/modules/verwaltung/components/KundenStammdaten.jsx : Kunden, pas du personnel",
+   "App.jsx Stammdaten hors sections du personnel (Demo, Excel, Parameter, Soziale Medien, Pausenregel, Kunden, Baustellen-Adressen, Vorschau-Horizont, Schreibrechte, Alle Rechte, Disposition-Zugänge, PSA je Funktion) et 19442-19476 (LohnSaetze dans la Sec Nachweise = LOHN)",
+   "App.jsx MaProfil 21562-21868 (profil MA) et MaPlan (DISPO/MA)",
+   "src/modules/lohn/components/EinsatzbereichFeld.jsx et BueroPersonal.jsx (montés dans la table MITARBEITER ; relevés par LOHN-AVANT)",
+   "src/modules/kraftstoff/** (ma-tab:antr › Kraftstoff = FUHRPARK)",
+   "src/modules/zeitbefund/** (volet abwesenheiten › Zeiterfassung)"
+  ],
+  "schirme": [
+   "abwesenheiten (volets)",
+   "abwesenheiten › Übersicht",
+   "antr (Anträge)",
+   "antr › Sonstige Anträge",
+   "dokumente",
+   "dokumente › Akte des MA",
+   "dokumente › Akte des MA (Anfordern)",
+   "dokumente › Akte des MA (Formular / eingereichte Nachweise)",
+   "dokumente › Dokumenttypen",
+   "dokumente › Übersicht",
+   "kosten",
+   "ma-tab:antr",
+   "ma-tab:antr › Sonstige Anträge / Check-in",
+   "medizinisch",
+   "psakleidung",
+   "schulungen",
+   "schulungen (Formular)",
+   "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "stamm › MITARBEITER",
+   "stamm › Mitarbeiter nach Funktion einordnen",
+   "stamm › NACHWEISE — SPERRREGEL",
+   "urlaubverw",
+   "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "verwaltung (Rückweg-Knopf, partagé)"
+  ],
+  "regleExistence": "présente à 40211a70b = nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() exécuté sur un git archive de 40211a70b:src (3345 noms), ou nom relevé dans le périmètre (props rendus, noms abgeleitet `.blatt`, défauts), ou gabarit dynamique du domaine (partie littérale ≥3 car.), ou préfixe littéral (≥3 car.) d'un nom cité avec ${…}, ou résolution ANKER-RESOLUTION-LAUF3.json",
+  "regleSchirm": "recette/lecture du domaine = ancre du domaine (nom ou gabarit), OU schirm abwesenheiten|antr|ma-antr|ma:antr|ma/antr|ma-tab:antr|urlaubverw|dokumente|kosten|medizinisch|psakleidung|schulungen (hors sous-écrans Kraftstoff), OU schirm stamm*/Stammdaten avec une ancre au vocabulaire du personnel (mitarbeiter|funktion|dokument|nachweis|kombination|urlaub|personal|fnl-|ma-) — l'écran stamm porte aussi Rechte/Kunden/Tutorial, non comptés —, OU (recettes) famille verwaltung|antraege|antrag|urlaub|funktionen|abwesenheit|personalakte (hors Kraftstoff)",
+  "bedingungHinweis": "garde de rendu calculée par un balayage JSX (&&, ?:, case, .map, if(...) return en tête de composant) ; heuristique, à relire au besoin dans le fichier:ligne"
+ },
+ "zaehlung": {
+  "ankerElemente": 141,
+  "ankerDistinkt": 140,
+  "ankerDynamisch": 6,
+  "ankerProps": 17,
+  "testid": 71,
+  "geste": 0,
+  "rezepte": 43,
+  "rezepteAlleVorhanden": 43,
+  "drehbuchLesen": 1168,
+  "drehbuchAnkerDistinkt": 100,
+  "fehlend": 18,
+  "fehlendZitate": 233,
+  "bedingungNichtErmittelt": 0
+ },
+ "anker": [
+  {
+   "anker": "abw-volet",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5847,
+   "schirm": "abwesenheiten (volets)",
+   "komponente": "Dispo",
+   "element": "<div> <button role=\"tab\" aria-selected={abwVolet===\"uebersicht\"} …",
+   "bedingung": [
+    "view===\"abwesenheiten\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "tablist"
+   },
+   "wie": "attribut",
+   "bereich": "Dispo › view abwesenheiten (volets)"
+  },
+  {
+   "anker": "abw-volet-uebersicht",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5849,
+   "schirm": "abwesenheiten (volets)",
+   "komponente": "Dispo",
+   "element": "<button> 👥 {tt(\"Übersicht\")}",
+   "bedingung": [
+    "view===\"abwesenheiten\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "tab",
+    "aria-selected": "{abwVolet===\"uebersicht\"}"
+   },
+   "wie": "attribut",
+   "bereich": "Dispo › view abwesenheiten (volets)"
+  },
+  {
+   "anker": "abw-volet-zeit",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5852,
+   "schirm": "abwesenheiten (volets)",
+   "komponente": "Dispo",
+   "element": "<button> 🕐 {tt(\"Zeiterfassung\")}",
+   "bedingung": [
+    "view===\"abwesenheiten\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "tab",
+    "aria-selected": "{abwVolet===\"zeit\"}"
+   },
+   "wie": "attribut",
+   "bereich": "Dispo › view abwesenheiten (volets)"
+  },
+  {
+   "anker": "antr",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 13501,
+   "schirm": "antr (Anträge)",
+   "komponente": "Antraege",
+   "element": "<div> {limited&&darfEntscheiden(\"krank\")&&<div className=\"hint\" s…",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5825)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "ANTRAG_META + Antraege"
+  },
+  {
+   "anker": "verwaltung-abwesenheit-telefonisch",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 13504,
+   "schirm": "antr (Anträge)",
+   "komponente": "Antraege",
+   "element": "<section sec> (Sec) tt(\"TELEFONISCH GEMELDET — ABSENZ ERFASSEN\")",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5825)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop",
+   "rendu": "src/legacy/App.jsx:882 (<section className=\"sec\" data-anker={anker||undefined}>)",
+   "bereich": "ANTRAG_META + Antraege"
+  },
+  {
+   "anker": "teamleiter-antrag-urlaub",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 13534,
+   "schirm": "antr (Anträge)",
+   "komponente": "Antraege",
+   "element": "<div> <span className=\"antrag-ic\" style={{background:M.c}}>{M.ic}",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5825)",
+    "je Element von groups",
+    "list.length",
+    "je Element von list"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}",
+    "data-typ": "{a.typ}"
+   },
+   "wie": "attribut",
+   "bereich": "ANTRAG_META + Antraege"
+  },
+  {
+   "anker": "antr.nachgefasst",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 13541,
+   "schirm": "antr (Anträge)",
+   "komponente": "Antraege",
+   "element": "<NachfassMarke>",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5825)",
+    "je Element von groups",
+    "list.length",
+    "je Element von list",
+    "(st===\"eingereicht\"||st===\"in_pruefung\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop",
+   "rendu": "src/modules/audit/components/NachfassMarke.jsx:40 (<span wchip amber data-anker={anker}>, défaut « nachfassen.marke »)",
+   "bereich": "ANTRAG_META + Antraege"
+  },
+  {
+   "anker": "einsatzleiter-antr-krank-decider",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 13556,
+   "schirm": "antr (Anträge)",
+   "komponente": "Antraege",
+   "element": "<div> <div className=\"fns\"><b>⚠ {tt(\"Auswirkungen\")}:",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5825)",
+    "je Element von groups",
+    "list.length",
+    "je Element von list",
+    "(a.typ===\"urlaub\"||a.typ===\"krank\")&&(st===\"eingereicht\"||st===\"in_pruefung\"||st===\"rueckfrage\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}",
+    "data-anzahl": "{imp.anzahl}"
+   },
+   "wie": "attribut",
+   "bereich": "ANTRAG_META + Antraege"
+  },
+  {
+   "anker": "einsatzleiter-antr-urlaub-voir",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 13599,
+   "schirm": "antr (Anträge)",
+   "komponente": "Antraege",
+   "element": "<span> ⏳ {tt(\"Entscheidung: Geschäftsführung / Teamleiter\")}",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5825)",
+    "je Element von groups",
+    "list.length",
+    "je Element von list",
+    "(st===\"eingereicht\"||st===\"in_pruefung\"||st===\"rueckfrage\")",
+    "!(darfEntscheiden(a.typ))"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}"
+   },
+   "wie": "attribut",
+   "bereich": "ANTRAG_META + Antraege"
+  },
+  {
+   "anker": "stammdaten.kombinationen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19116,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<div> <table className=\"tbl\"> <thead><tr><th className=\"num\">{tt(…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.zeile",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19136,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<tr> <td className=\"num\"><input className=\"inp cell mat-mg\" data…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.code",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19137,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.kuerzel",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19139,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.erste",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19141,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<td> {wahl(\"erste\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.zweite",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19141,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<td> {wahl(\"zweite\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.aktiv",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19145,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.gueltigab",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19147,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<DatumFeld>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.verdikt",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19152,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<span> {g.ok ?(aktiveCodes.has(g.wert.code) ?<b>{g.wert.code} {g.w…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.entfernen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19159,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<button> {tt(\"×\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "stammdaten.kombinationen.hinzufuegen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19165,
+   "schirm": "stamm › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN",
+   "komponente": "Stammdaten",
+   "element": "<button> ＋ {tt(\"Kombination hinzufügen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfRegelnAendern&&funktionenDarf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › FUNKTIONEN / DOPPELFUNKTIONEN / KOMBINATIONEN"
+  },
+  {
+   "anker": "verwaltung.dokumentregel.${r}",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19210,
+   "schirm": "stamm › NACHWEISE — SPERRREGEL",
+   "komponente": "Stammdaten",
+   "element": "<input> <span><b>{tt(dokumentRegelLabel(r))}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "darfDokRegel",
+    "je Element von DOKUMENT_REGELN"
+   ],
+   "dynamisch": true,
+   "gabarit": "verwaltung.dokumentregel.${r}",
+   "attribute": {},
+   "wie": "ausdruck",
+   "bereich": "Stammdaten › NACHWEISE — SPERRREGEL",
+   "werte": [
+    "verwaltung.dokumentregel.nur_abgelaufen",
+    "verwaltung.dokumentregel.auch_fehlend"
+   ],
+   "werteQuelle": "src/modules/verwaltung/logic.js:260 DOKUMENT_REGELN"
+  },
+  {
+   "anker": "stammdaten.mitarbeiter",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19280,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "Stammdaten",
+   "element": "<section sec> (Sec) `MITARBEITER (${sd.mitarbeiter.length",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop",
+   "rendu": "src/legacy/App.jsx:882 (<section className=\"sec\" data-anker={anker||undefined}>)",
+   "bereich": "Stammdaten › MITARBEITER"
+  },
+  {
+   "anker": "stammdaten.mitarbeiter-suche",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19301,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "Stammdaten",
+   "element": "<input> <button type=\"button\" className=\"btn-addp\" style={{width:\"a…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER"
+  },
+  {
+   "anker": "stamm.ma-eintritt",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19331,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "Stammdaten",
+   "element": "<td> <DatumFeld className=\"inp cell\" disabled={!maDarf} value={m…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "!(!maPasst(m,maSuche))",
+    "je Element von sd.mitarbeiter"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lbl": "{tt(\"Eintritt\")}"
+   },
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER"
+  },
+  {
+   "anker": "ma-urlaubtage",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19336,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "Stammdaten",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "!(!maPasst(m,maSuche))",
+    "je Element von sd.mitarbeiter"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop",
+   "rendu": "src/components/GeduldigesFeld.jsx:119 (\"data-anker\": ankerName)",
+   "bereich": "Stammdaten › MITARBEITER"
+  },
+  {
+   "anker": "stammdaten.verbunden-oeffnen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19365,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "Stammdaten",
+   "element": "<button> 🔗",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "!(!maPasst(m,maSuche))",
+    "je Element von sd.mitarbeiter"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER"
+  },
+  {
+   "anker": "stammdaten.verbunden-tiroir",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19371,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "Stammdaten",
+   "element": "<td> <VerbundenPanel ergebnis={verbundenFuer({art:\"person\",name:…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)",
+    "!(!maPasst(m,maSuche))",
+    "je Element von sd.mitarbeiter",
+    "verbundenFuerMa===m.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER"
+  },
+  {
+   "anker": "stammdaten.fiche-luecken",
+   "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
+   "zeile": 17,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "FicheLueckenHinweis",
+   "element": "<details> <summary> ⚠ {r.liste.length} / {r.aktiv} {tt(\"aktive Mitarbeiter-Fichen unvollständig…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, <FicheLueckenHinweis> (App.jsx:19308)",
+    "!(!r || !r.liste.length) (sonst return null ; r=null tant que laedt)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
+  },
+  {
+   "anker": "stammdaten.konto-umhaengen",
+   "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
+   "zeile": 28,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "KontoUmhaengen",
+   "element": "<button> {tt(\"Umhängen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, colonne Konto, <KontoUmhaengen> (App.jsx:19361)",
+    "(isAdmin||darfEinladen) · je Element von sd.mitarbeiter · isAdmin&&a",
+    "!(!konto || !konto.id || konto.role !== \"mitarbeiter\") (sonst return null)",
+    "!offen",
+    "disabled={gesperrt || busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Dieses Konto einer anderen Personalakte zuordnen\")}"
+   },
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
+  },
+  {
+   "anker": "stammdaten.konto-umhaengen.wahl",
+   "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
+   "zeile": 31,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "KontoUmhaengen",
+   "element": "<span> {ziele.length ? <JosanWahl … aria-label={tt(\"Neue Personalakte\")}> …",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, colonne Konto, <KontoUmhaengen> (App.jsx:19361)",
+    "(isAdmin||darfEinladen) · je Element von sd.mitarbeiter · isAdmin&&a",
+    "!(!konto || !konto.id || konto.role !== \"mitarbeiter\") (sonst return null)",
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
+  },
+  {
+   "anker": "stammdaten.konto-umhaengen.ok",
+   "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
+   "zeile": 38,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "KontoUmhaengen",
+   "element": "<button> {busy ? \"…\" : tt(\"Umhängen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, colonne Konto, <KontoUmhaengen> (App.jsx:19361)",
+    "(isAdmin||darfEinladen) · je Element von sd.mitarbeiter · isAdmin&&a",
+    "!(!konto || !konto.id || konto.role !== \"mitarbeiter\") (sonst return null)",
+    "offen",
+    "disabled={!ziel || busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
+  },
+  {
+   "anker": "stammdaten.funktionen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19425,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "Stammdaten",
+   "element": "<section sec> (Sec) Mitarbeiter nach Funktion einordnen",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop",
+   "rendu": "src/legacy/App.jsx:882 (<section className=\"sec\" data-anker={anker||undefined}>)",
+   "bereich": "Stammdaten › Mitarbeiter nach Funktion einordnen"
+  },
+  {
+   "anker": "ma-antrag-kraftstoff",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21510,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> ⛽<span>{tt(\"Kraftstoff\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "ma-antrag-urlaub",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21517,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> 🏖<span>{tt(\"Urlaub\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "antrag-urlaub"
+   },
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "mitarbeiter-gespraech",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21519,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> 💬<span>{tt(\"Gespräch\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "antrag-gespraech"
+   },
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "mitarbeiter-sonstige",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21525,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<span> {tt(\"Sonstiger Antrag\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "mitarbeiter-tausch",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21526,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> 🔄<span>{tt(\"Schicht-Tausch\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "einsatzleiter-freigabe-decider",
+   "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+   "zeile": 216,
+   "schirm": "abwesenheiten › Übersicht",
+   "komponente": "EinsatzFreigaben",
+   "element": "<div> {",
+   "bedingung": [
+    "[Montage] view===\"abwesenheiten\" && abwVolet===\"uebersicht\" (App.jsx:5856)",
+    "!(!offen.length && !entschieden.length) (sonst return null)",
+    "je Element von offen",
+    "darfEntscheiden"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.antragId}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "einsatzleiter-freigabe-zuruecknehmen",
+   "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+   "zeile": 294,
+   "schirm": "abwesenheiten › Übersicht",
+   "komponente": "EinsatzFreigaben",
+   "element": "<button> {tt(\"↩ Entscheidung zurücknehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"abwesenheiten\" && abwVolet===\"uebersicht\" (App.jsx:5856)",
+    "!(!offen.length && !entschieden.length) (sonst return null)",
+    "!!entschieden.length",
+    "je Element von entschieden",
+    "darfEntscheiden && (f.status === \"freigegeben\" || f.status === \"abgelehnt\")",
+    "disabled={busy === f.antragId}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "chefin-einsatzfreigabe-zurueck",
+    "data-id": "{f.antragId}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "abwesenheiten",
+   "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+   "zeile": 515,
+   "schirm": "abwesenheiten › Übersicht",
+   "komponente": "AbwesenheitenView",
+   "element": "<div> <section className=\"sec\"> <div className=\"sec-h\"><span clas…",
+   "bedingung": [
+    "[Montage] view===\"abwesenheiten\" && abwVolet===\"uebersicht\" (App.jsx:5856)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "mitarbeiter-checkin",
+   "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+   "zeile": 57,
+   "schirm": "ma-tab:antr › Sonstige Anträge / Check-in",
+   "komponente": "CheckinBlock",
+   "element": "<div> <div className=\"kf-item-h\"><b className=\"kf-item-t\">{tt(DAY…",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" › MaAntraege (App.jsx:21506)",
+    "!(!schichten.length) (sonst return <…>)",
+    "je Element von schichten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{s.ref}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "mitarbeiter-tausch-antwort",
+   "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+   "zeile": 408,
+   "schirm": "ma-tab:antr › Sonstige Anträge / Check-in",
+   "komponente": "MaSonstigeAntraege",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">🔄 {a.n…",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" › MaAntraege (App.jsx:21506)",
+    "!(!me) (sonst return <…>)",
+    "ansicht === \"tausch\" && anMich.length > 0",
+    "je Element von anMich"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "antrag.${a.id}",
+   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+   "zeile": 168,
+   "schirm": "antr › Sonstige Anträge",
+   "komponente": "AntragKarte",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">{ti.ic…",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5832)"
+   ],
+   "dynamisch": true,
+   "gabarit": "antrag.${a.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "antrag.kollege-antwort-grund",
+   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+   "zeile": 287,
+   "schirm": "antr › Sonstige Anträge",
+   "komponente": "AntragKarte",
+   "element": "<textarea>",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5832)",
+    "a.typ === \"tausch\" && a.kollegeAntwort && !a.umgesetztVon && a.status !== \"umgesetzt\" && a.status !== \"genehmigt\"",
+    "kannBearbeiten(drole, a.typ)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "antrag.kollege-antwort-zuruecknehmen",
+   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+   "zeile": 289,
+   "schirm": "antr › Sonstige Anträge",
+   "komponente": "AntragKarte",
+   "element": "<button> ↩ {tt(\"Antwort des Kollegen zurücknehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"antr\" (App.jsx:5832)",
+    "a.typ === \"tausch\" && a.kollegeAntwort && !a.umgesetztVon && a.status !== \"umgesetzt\" && a.status !== \"genehmigt\"",
+    "kannBearbeiten(drole, a.typ)",
+    "disabled={!clean(notiz)}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.nachweise-eingereicht",
+   "datei": "src/modules/verwaltung/BefaehigungFelder.jsx",
+   "zeile": 45,
+   "schirm": "dokumente › Akte des MA (Formular / eingereichte Nachweise)",
+   "komponente": "EingereichteNachweise",
+   "element": "<div> <div className=\"kf-item-h\"><b className=\"kf-item-t\">📥 {tt(\"…",
+   "bedingung": [
+    "[Montage] view===\"dokumente\" (VerwaltungBereich › MaDokumente)",
+    "!(!offen.length) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 233,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <div className=\"schirm-kopf fnl-kopf\" data-anker=\"funktions…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "funktionsliste"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.kopf",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 234,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <div className=\"fnl-kopf-text\"> <h2>{tt(\"Funktionen der Mit…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.wozu",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 239,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {tt(\"Wozu: Die Planung schlägt nur eingeordnete Namen zuers…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.zahlen",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 243,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <span className=\"wchip slate\">{liste.zahl.gesamt} {tt(\"Mita…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-zahlen"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.zeitraum",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 258,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {tt(\"Schichten und Dispo werden über den geladenen Plan gez…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "liste.quellenGelesen.plan && liste.zeitraum"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-zeitraum"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.unbekannt",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 269,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {!liste.quellenGelesen.schein ? tt(\"Die Scheine sind nicht …",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "(!liste.quellenGelesen.schein || !liste.quellenGelesen.plan)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-unbekannt"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.filter",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 275,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <label className=\"field fnl-feld\"> <span>{tt(\"Suche\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-filter"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.suche",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 278,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop",
+   "rendu": "src/components/GeduldigesFeld.jsx:119 (\"data-anker\": ankerName)"
+  },
+  {
+   "anker": "funktionsliste.suche",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 279,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-suche"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.funktion.blatt",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 284,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div role=listbox> (JosanWahl, Blatt geöffnet)",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "Auswahlblatt offen (offen===true)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "abgeleitet",
+   "rendu": "src/modules/gemeinsam/JosanWahl.jsx:212 (data-anker={anker ? anker + \".blatt\" : undefined})"
+  },
+  {
+   "anker": "funktionsliste.funktion",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 285,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"Alle Funktionen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-funktion"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.sortierung",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 291,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<label> <input type=\"checkbox\" checked={zuerst} onChange={(e) => se…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.refus",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 299,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> {refusText}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "refusText"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert",
+    "data-testid": "fnl-refus"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.liste",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 301,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> {zeilen.map((z) => ( <div key={z.maId || z.name} className=…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-liste"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.zeile",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 304,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <div className=\"fnl-kopfzeile\"> <span className=\"fnl-name\">…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-zeile-\" + (z.maId || z.name)}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.nicht-eingeordnet",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 308,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<span> {tt(\"nicht eingeordnet\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.nichtEingeordnet"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-offen-\" + (z.maId || z.name)}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.bestaetigt",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 313,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<span> {",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!(z.nichtEingeordnet)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.funktion-weg",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 326,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"×\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!(z.nichtEingeordnet)",
+    "je Element von z.bestaetigt",
+    "!!z.maId && !z.ausgetreten && darfSchreiben",
+    "disabled={laeuft !== \"\"}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-weg-\" + z.maId + \"-\" + c}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.vorschlaege",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 350,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <h4 className=\"fnl-titel\">{tt(\"Vorschläge des Systems\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.vorgeschlagen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.vorschlag",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 353,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <span className={\"wchip \" + (QUELLE_CHIP[v.quelle] || \"slat…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.vorgeschlagen.length > 0",
+    "je Element von z.vorgeschlagen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-vorschlag-\" + (z.maId || z.name) + \"-\" + v.code}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.uebernehmen",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 367,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"Übernehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.vorgeschlagen.length > 0",
+    "je Element von z.vorgeschlagen",
+    "disabled={!darfSchreiben || laeuft !== \"\"}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-uebernehmen-\" + (z.maId || z.name) + \"-\" + v.code}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.von-hand",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 385,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <h4 className=\"fnl-titel\">{tt(\"Von Hand zuordnen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!!z.maId && !z.ausgetreten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.von-hand-wahl",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 394,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> {wahlListe(z).map((f) => ( <label key={f} className=\"fnl-wa…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!!z.maId && !z.ausgetreten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.zuordnen",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 413,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {gewaehlte(z).length > 1 ? `${tt(\"Zuordnen\")} (${gewaehlte(…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!!z.maId && !z.ausgetreten",
+    "disabled={!darfSchreiben || laeuft !== \"\" || !gewaehlte(z).length}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-zuordnen-\" + z.maId}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.rueckweg",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 434,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <p className=\"fnl-rueckweg-was\" data-testid={\"fnl-was-\" + z…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && rueckwegFuer(z.maId)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.grund",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 444,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && rueckwegFuer(z.maId)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-grund-\" + z.maId}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.zuruecknehmen",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 451,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && rueckwegFuer(z.maId)",
+    "disabled={!clean(grund) || laeuft !== \"\"}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-zurueck-ok-\" + z.maId}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.rueckweg-auf",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 462,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"Einordnung zurücknehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && !rueckwegFuer(z.maId)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "{\"fnl-zurueck-\" + z.maId}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste.ausgetretene",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 482,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<details> <summary>{liste.ausgetretene.length} {tt(\"ausgeschiedene Mi…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "liste.ausgetretene.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fnl-ausgetretene"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "{anker}",
+   "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
+   "zeile": 72,
+   "schirm": "verwaltung (Rückweg-Knopf, partagé)",
+   "komponente": "RueckwegKnopf",
+   "element": "<button> {tt(label)}",
+   "bedingung": [
+    "[Montage] monté par VerwaltungBereich (voir les appelants wie=prop)",
+    "!(!darf) (sonst return null)",
+    "disabled={busy}"
+   ],
+   "dynamisch": true,
+   "gabarit": "{anker} (prop)",
+   "attribute": {
+    "data-testid": "{testId}",
+    "data-id": "{datenId}"
+   },
+   "wie": "prop-rendu",
+   "werte": [
+    "urlaubvorlage-entfernen",
+    "verwaltung-dokument-entfernen-retour",
+    "verwaltung-dokumenttyp-loeschen-retour",
+    "verwaltung-kosten-loeschen-retour",
+    "verwaltung-psa-artikel",
+    "verwaltung-psa-bestellung-loeschen-retour",
+    "verwaltung-psa-livraison",
+    "verwaltung-schulung-loeschen-retour",
+    "verwaltung-verfall-aufheben",
+    "{\"dok-endgueltig-\" + d.id}",
+    "{\"dok-zurueck-\" + d.id}",
+    "{\"dokumenttyp-endgueltig-\" + t.id}",
+    "{\"dokumenttyp-zurueck-\" + t.id}",
+    "{\"kosten-zurueck-\" + p.id}",
+    "{\"psa-artikel-zurueck-\" + a.id}",
+    "{\"psa-bestellung-zurueck-\" + b.id}",
+    "{\"psa-lieferung-zurueck-\" + b.id}",
+    "{\"schulung-zurueck-\" + s.id}",
+    "{\"verfall-zurueck-\" + now.getFullYear()}"
+   ],
+   "werteQuelle": "Aufrufer mit anker=\"…\" (siehe Einträge wie=prop)"
+  },
+  {
+   "anker": "verwaltung.schulung-ort",
+   "datei": "src/modules/verwaltung/components/SchulungOrtFeld.jsx",
+   "zeile": 26,
+   "schirm": "schulungen (Formular)",
+   "komponente": "SchulungOrtFeld",
+   "element": "<label> {tt(\"Ort (optional)\")} <input className=\"inp\" data-testid=\"…",
+   "bedingung": [
+    "[Montage] view===\"schulungen\" (VerwaltungBereich)",
+    "!(!form) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument-anfordern",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 181,
+   "schirm": "dokumente › Akte des MA (Anfordern)",
+   "komponente": "AnfordernKnopf",
+   "element": "<button> 📨 {tt(\"Dokument anfordern\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(!maId || !typId) (sonst return null)",
+    "disabled={laeuft || zu}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-radare-dokumente",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 296,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<div> <section className=\"sec\"> <div className=\"sec-h\"><span clas…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "vorschau.verwaltung",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 415,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📅…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "vorschau"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "vorschau.verwaltung.ungelesen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 424,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<div> <span className=\"empty-ic\">❓",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "vorschau",
+    "!Array.isArray(vorschau.dossiers)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "vorschau.verwaltung.leer",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 431,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<div> <span className=\"empty-ic\">✅",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "vorschau",
+    "!(!Array.isArray(vorschau.dossiers))",
+    "!vorschau.dossiers.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "vorschau.verwaltung.dossier.${d.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 441,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<div> <div className=\"kf-item-h\"> {",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "vorschau",
+    "!(!Array.isArray(vorschau.dossiers))",
+    "!(!vorschau.dossiers.length)",
+    "je Element von vorschau.dossiers"
+   ],
+   "dynamisch": true,
+   "gabarit": "vorschau.verwaltung.dossier.${d.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "vorschau.verwaltung.schichten.${d.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 470,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<div> {d.schichten.slice(0, VORSCHAU_SCHICHT_FENSTER).map((s) => …",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "vorschau",
+    "!(!Array.isArray(vorschau.dossiers))",
+    "!(!vorschau.dossiers.length)",
+    "je Element von vorschau.dossiers"
+   ],
+   "dynamisch": true,
+   "gabarit": "vorschau.verwaltung.schichten.${d.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "vorschau.verwaltung.aktion.${a.code}.${d.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 488,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<button> {tt(aktionLabel(a))}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "vorschau",
+    "!(!Array.isArray(vorschau.dossiers))",
+    "!(!vorschau.dossiers.length)",
+    "je Element von vorschau.dossiers",
+    "typeof onVorschauAktion === \"function\"",
+    "je Element von d.aktionen"
+   ],
+   "dynamisch": true,
+   "gabarit": "vorschau.verwaltung.aktion.${a.code}.${d.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "verwaltung.unterlagenkasten",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 514,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🗄…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.ma-wahl",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 524,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"— Mitarbeiter wählen —\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.ma-wahl.blatt",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 524,
+   "schirm": "dokumente",
+   "komponente": "DokumenteTab",
+   "element": "<div role=listbox> (JosanWahl, Blatt geöffnet)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "Auswahlblatt offen (offen===true)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "abgeleitet",
+   "rendu": "src/modules/gemeinsam/JosanWahl.jsx:212 (data-anker={anker ? anker + \".blatt\" : undefined})"
+  },
+  {
+   "anker": "verwaltung.uebersicht",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 603,
+   "schirm": "dokumente › Übersicht",
+   "komponente": "MaDokUebersicht",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📊…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.uebersicht.zeile",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 625,
+   "schirm": "dokumente › Übersicht",
+   "komponente": "MaDokUebersicht",
+   "element": "<tr> { } <td className=\"b\"><span className=\"ma-dok-name\"><span>👤…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "button"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.uebersicht.gesperrt",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 636,
+   "schirm": "dokumente › Übersicht",
+   "komponente": "MaDokUebersicht",
+   "element": "<span> {sperrChipText(gesperrtJeMa.get(ma.id))}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von zeilen",
+    "gesperrtJeMa.has(ma.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.verwaltung.dokument-typ-pflicht-umschalten",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 894,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<button> {pflichtFuerAlle(t) ? \"⚠ \" + tt(\"Pflicht\") : \"·\"}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von vw.dokumentTypen",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-pressed": "{!!pflichtFuerAlle(t)}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.verwaltung.dokument-typ-loeschen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 900,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von vw.dokumentTypen",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-dokumenttyp-loeschen-retour",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 928,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!korb.length",
+    "je Element von korb"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{t.id}",
+    "data-testid": "{\"dokumenttyp-zurueck-\" + t.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-funktionen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1227,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> <div className=\"kf-item-z\" style={{ marginBottom: 8 }}> <sp…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.aufnahme-schirm",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1276,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> <AufgabenKetteBlock code={KETTE_AUFNAHME} kontext={{ maId, …",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "aufnahme.gelesen && !aufnahme.planbar && !!maId"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "pflichten.wirt",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1300,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> <PflichtenDeckung objekt={pflichtObjekt} taetigkeit={fn} qu…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument-neu",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1320,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<button> ＋ {tt(\"Dokument hinzufügen\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!form && !wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument-form",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1324,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> <div className=\"fp-form\"> <label className=\"lbl\">{tt(\"Dokum…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument-speichern",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1349,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<button> {tt(\"Speichern\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form",
+    "!wacheFehler",
+    "disabled={dokBusy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1358,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">{istMe…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument.status",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1373,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<span> <StatusChip status={d.status} tage={d.tage} />",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.verwaltung.dokument-loeschen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1376,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-verwaltung-key": "{d.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-dokument-pruefen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1386,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> <span className={\"kf-chip \" + (pr === \"geprueft\" ? \"gruen\" …",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{d.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument-geprueft",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1397,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<button> ✓ {tt(\"geprüft\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs",
+    "!wacheFehler && pr !== \"geprueft\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.dokument-unklar",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1398,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<button> ? {tt(\"unklar\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs",
+    "!wacheFehler && pr !== \"unklar\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-dokument-entfernen-retour",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1434,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!archiviert.length",
+    "je Element von archiviert"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{d.id}",
+    "data-testid": "{\"dok-zurueck-\" + d.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-schulung-anlegen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1669,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<tr> <td className=\"b\" data-lbl={tt(\"Thema\")}>🎓 {s.thema}{s.noti…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von list"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{s.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.schulung-bearbeiten",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1685,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<button> ✎",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von list",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{s.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.schulung-loeschen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1685,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von list",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{s.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-schulung-loeschen-retour",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1713,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!korb.length",
+    "je Element von korb"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{s.id}",
+    "data-testid": "{\"schulung-zurueck-\" + s.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-urlaub-dossier-wahl",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1945,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<JosanWahl> {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-urlaub-dossier-wahl.blatt",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1945,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<div role=listbox> (JosanWahl, Blatt geöffnet)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "Auswahlblatt offen (offen===true)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "abgeleitet",
+   "rendu": "src/modules/gemeinsam/JosanWahl.jsx:212 (data-anker={anker ? anker + \".blatt\" : undefined})"
+  },
+  {
+   "anker": "verwaltung-urlaub-jahreswechsel-fehler",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2004,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<div> ⚠ {tt(\"Jahreswechsel nicht übernommen: die Zahlen unten sin…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!uebernahmeFehler[m.id] && +k.jahr > 0 && +k.jahr < now.getFullYear()"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-urlaub-jahreswechsel-wieder",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2008,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<button> ↻ {tt(\"erneut übernehmen\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!uebernahmeFehler[m.id] && +k.jahr > 0 && +k.jahr < now.getFullYear()",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "urlaub-anspruch",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2103,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<td> {anspr.wert == null ? <>—<div className=\"fns orange\" data-t…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von mitarbeiter",
+    "!(inEdit)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lbl": "{tt(\"Anspruch\")}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "urlaub-uebertrag",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2117,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<td> {(+k.uebertrag > 0 && !uebGueltig) ? 0 : (+k.uebertrag || 0…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von mitarbeiter",
+    "!(inEdit)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lbl": "{tt(\"Übertrag\")}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-urlaubskonto-bearbeiten",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2125,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<button> ✎ {tt(\"bearbeiten\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von mitarbeiter",
+    "!(inEdit)",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-verfall-aufheben",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2149,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.uebertragVerfallGebucht || {})[now.getFullYear()]"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{now.getFullYear()}",
+    "data-testid": "{\"verfall-zurueck-\" + now.getFullYear()}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-kosten-erfassen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2318,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<div> <div className=\"kf-item-h\"><b className=\"kf-item-t\">💶 {tt(\"…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.kosten-beleg-anhaengen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2366,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<button> 📎 {form.fname ? form.fname : tt(\"Beleg (optional)\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form",
+    "disabled={belegLaeuft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.kosten-beleg-entfernen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2366,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<button> ✕",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form",
+    "form.fname",
+    "disabled={belegLaeuft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.kosten-beleg-oeffnen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2401,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<button> 📎 {p.fname || tt(\"Beleg\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!rows.length",
+    "je Element von rows",
+    "p.dateiId"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.verwaltung.kosten-loeschen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2402,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!rows.length",
+    "je Element von rows"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-verwaltung-key": "{p.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-kosten-loeschen-retour",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2446,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.kostenPapierkorb || []).length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{p.id}",
+    "data-testid": "{\"kosten-zurueck-\" + p.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-medizinisch-hochladen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2566,
+   "schirm": "medizinisch",
+   "komponente": "MedizinischTab",
+   "element": "<button> ＋ {tt(\"Hochladen\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!form && !wacheFehler && medTypen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "master-personalakte-trennen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2625,
+   "schirm": "medizinisch",
+   "komponente": "MedizinischTab",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">🔒 {d.t…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-dokument": "{d.id}",
+    "data-id": "{d.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-medizinisch-oeffnen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2631,
+   "schirm": "medizinisch",
+   "komponente": "MedizinischTab",
+   "element": "<button> 🔓 {tt(\"Öffnen (protokolliert)\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von docs"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{d.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.verwaltung.psa-artikel-loeschen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2833,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-psa-bestellung-anlegen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2855,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<button> ＋ {tt(\"Bestellung\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!bestForm && !wacheBestellung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung.verwaltung.psa-bestellung-liefern",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2916,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<button> 📦 {tt(\"geliefert\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von bestRows",
+    "b.status !== \"geliefert\" && !wacheBestellung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-psa-livraison",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2925,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von bestRows",
+    "b.status === \"geliefert\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{b.id}",
+    "data-testid": "{\"psa-lieferung-zurueck-\" + b.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung.verwaltung.psa-bestellung-loeschen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2935,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von bestRows",
+    "!wacheBestellung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-psa-artikel",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2953,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.psaArtikelPapierkorb || []).length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}",
+    "data-testid": "{\"psa-artikel-zurueck-\" + a.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-psa-bestellung-loeschen-retour",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2977,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<RueckwegKnopf>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.psaBestellungenPapierkorb || []).length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{b.id}",
+    "data-testid": "{\"psa-bestellung-zurueck-\" + b.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "urlaubverw",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 3101,
+   "schirm": "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "komponente": "VerwaltungBereich",
+   "element": "<div> <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={a…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(vw.laedt) (sonst return <…>)",
+    "case \"urlaubverw\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kosten",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 3102,
+   "schirm": "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "komponente": "VerwaltungBereich",
+   "element": "<div> <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustelle…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(vw.laedt) (sonst return <…>)",
+    "case \"kosten\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "psakleidung",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 3103,
+   "schirm": "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "komponente": "VerwaltungBereich",
+   "element": "<div> <PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(vw.laedt) (sonst return <…>)",
+    "case \"psakleidung\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "medizinisch",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 3104,
+   "schirm": "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "komponente": "VerwaltungBereich",
+   "element": "<div> <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akte…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(vw.laedt) (sonst return <…>)",
+    "case \"medizinisch\"",
+    "liestGesundheit(rolle)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "bestaetigungen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 3108,
+   "schirm": "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "komponente": "VerwaltungBereich",
+   "element": "<div> <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(vw.laedt) (sonst return <…>)",
+    "case \"bestaetigungen\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "dokumente",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 3110,
+   "schirm": "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "komponente": "VerwaltungBereich",
+   "element": "<div> <DokumenteTab vw={medizinSicht(vw, rolle)} mitarbeiter={ma}…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(vw.laedt) (sonst return <…>)",
+    "case \"dokumente\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  }
+ ],
+ "testidAnker": [
+  {
+   "anker": "antrag-urlaub",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21517,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> 🏖<span>{tt(\"Urlaub\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "ma-antrag-urlaub"
+   },
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "antrag-krank",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21518,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> 🤒<span>{tt(\"Krankmeldung\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "antrag-gespraech",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21519,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> 💬<span>{tt(\"Gespräch\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "mitarbeiter-gespraech"
+   },
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "antrag-sonstige",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21524,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<button> 📝<span data-anker=\"mitarbeiter-sonstige\">{tt(\"Sonstiger Ant…",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "antr-ln-anfragen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21531,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<div> {lnAnfragen.map(a=>( <div key={a.id} className=\"antr-item\" …",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)",
+    "lnAnfragen.length>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "antr-meine",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21543,
+   "schirm": "ma-tab:antr",
+   "komponente": "MaAntraege",
+   "element": "<div> {meine.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urla…",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" (App.jsx:20023)",
+    "meine.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › MaAntraege"
+  },
+  {
+   "anker": "sonstige-text",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 22052,
+   "schirm": "ma-tab:antr › Antrag-Formular (Modal)",
+   "komponente": "AntragModal",
+   "element": "<textarea> <label className=\"lbl\">{tt(\"Foto / Dokument (optional)\")}",
+   "bedingung": [
+    "[Montage] MA modal gesetzt (App.jsx:20066, setModal(typ) depuis MaAntraege)",
+    "typ===\"sonstige\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "MA › AntragModal"
+  },
+  {
+   "anker": "chefin-einsatzfreigabe-zurueck",
+   "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+   "zeile": 294,
+   "schirm": "abwesenheiten › Übersicht",
+   "komponente": "EinsatzFreigaben",
+   "element": "<button> {tt(\"↩ Entscheidung zurücknehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"abwesenheiten\" && abwVolet===\"uebersicht\" (App.jsx:5856)",
+    "!(!offen.length && !entschieden.length) (sonst return null)",
+    "!!entschieden.length",
+    "je Element von entschieden",
+    "darfEntscheiden && (f.status === \"freigegeben\" || f.status === \"abgelehnt\")",
+    "disabled={busy === f.antragId}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "einsatzleiter-freigabe-zuruecknehmen",
+    "data-id": "{f.antragId}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "antrag-urlaub-vorschau",
+   "datei": "src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx",
+   "zeile": 11,
+   "schirm": "antr (Urlaub-Vorschau einer Antragszeile)",
+   "komponente": "UrlaubVorschauZeile",
+   "element": "<div> 🏖 {tt(vorschauZeile(v))}",
+   "bedingung": [
+    "[Montage] view===\"antr\" (Antraege, App.jsx:13540)",
+    "!(!v) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{id}",
+    "data-art": "{v.art}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "antrag-senden",
+   "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+   "zeile": 259,
+   "schirm": "ma-tab:antr › Sonstige Anträge / Check-in",
+   "komponente": "AntragBlock",
+   "element": "<button> {sendet ? tt(\"Wird gesendet …\") : tt(\"Antrag senden\")}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" › MaAntraege (App.jsx:21506)",
+    "disabled={!!fehler || nurLesen || sendet}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "antrag-absage",
+   "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+   "zeile": 272,
+   "schirm": "ma-tab:antr › Sonstige Anträge / Check-in",
+   "komponente": "AntragBlock",
+   "element": "<div> {absage}",
+   "bedingung": [
+    "[Montage] MA tab===\"antr\" › MaAntraege (App.jsx:21506)",
+    "absage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktionsliste",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 233,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <div className=\"schirm-kopf fnl-kopf\" data-anker=\"funktions…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-zahlen",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 243,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <span className=\"wchip slate\">{liste.zahl.gesamt} {tt(\"Mita…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.zahlen"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-zeitraum",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 258,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {tt(\"Schichten und Dispo werden über den geladenen Plan gez…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "liste.quellenGelesen.plan && liste.zeitraum"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.zeitraum"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-unbekannt",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 269,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {!liste.quellenGelesen.schein ? tt(\"Die Scheine sind nicht …",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "(!liste.quellenGelesen.schein || !liste.quellenGelesen.plan)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.unbekannt"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-filter",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 275,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <label className=\"field fnl-feld\"> <span>{tt(\"Suche\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.filter"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-suche",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 279,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.suche"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-funktion",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 285,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"Alle Funktionen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.funktion"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-zuerst",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 293,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<input> <span>{tt(\"Nicht eingeordnete zuerst\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-refus",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 299,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> {refusText}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "refusText"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert",
+    "data-anker": "funktionsliste.refus"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-liste",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 301,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> {zeilen.map((z) => ( <div key={z.maId || z.name} className=…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.liste"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-zeile-${(z.maId || z.name)}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 304,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <div className=\"fnl-kopfzeile\"> <span className=\"fnl-name\">…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-zeile-${(z.maId || z.name)}",
+   "attribute": {
+    "data-anker": "funktionsliste.zeile"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-offen-${(z.maId || z.name)}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 309,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<span> {tt(\"nicht eingeordnet\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.nichtEingeordnet"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-offen-${(z.maId || z.name)}",
+   "attribute": {
+    "data-anker": "funktionsliste.nicht-eingeordnet"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-weg-${z.maId}-${c}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 327,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"×\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!(z.nichtEingeordnet)",
+    "je Element von z.bestaetigt",
+    "!!z.maId && !z.ausgetreten && darfSchreiben",
+    "disabled={laeuft !== \"\"}"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-weg-${z.maId}-${c}",
+   "attribute": {
+    "data-anker": "funktionsliste.funktion-weg"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-quelle-${(z.maId || z.name)}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 343,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {z.quelleBestaetigt === \"verwaltung\" ? tt(\"Zuordnung der Ve…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && z.quelleBestaetigt"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-quelle-${(z.maId || z.name)}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-vorschlag-${(z.maId || z.name)}-${v.code}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 354,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <span className={\"wchip \" + (QUELLE_CHIP[v.quelle] || \"slat…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.vorgeschlagen.length > 0",
+    "je Element von z.vorgeschlagen"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-vorschlag-${(z.maId || z.name)}-${v.code}",
+   "attribute": {
+    "data-anker": "funktionsliste.vorschlag"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-uebernehmen-${(z.maId || z.name)}-${v.code}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 368,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"Übernehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.vorgeschlagen.length > 0",
+    "je Element von z.vorgeschlagen",
+    "disabled={!darfSchreiben || laeuft !== \"\"}"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-uebernehmen-${(z.maId || z.name)}-${v.code}",
+   "attribute": {
+    "data-anker": "funktionsliste.uebernehmen"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-nichts-${(z.maId || z.name)}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 379,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {tt(\"Kein Schein, keine geleistete Schicht, kein Dispo-Eint…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "z.ohneHinweis"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-nichts-${(z.maId || z.name)}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-wahl-${z.maId}-${f}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 401,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<input> <span>{codeTitel(f)}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!!z.maId && !z.ausgetreten",
+    "je Element von wahlListe(z)",
+    "disabled={!darfSchreiben || laeuft !== \"\"}"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-wahl-${z.maId}-${f}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-alle-${z.maId}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 407,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {tt(\"Diese Person trägt bereits jede Funktion des Katalogs.…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!!z.maId && !z.ausgetreten",
+    "!wahlListe(z).length"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-alle-${z.maId}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-zuordnen-${z.maId}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 413,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {gewaehlte(z).length > 1 ? `${tt(\"Zuordnen\")} (${gewaehlte(…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!!z.maId && !z.ausgetreten",
+    "disabled={!darfSchreiben || laeuft !== \"\" || !gewaehlte(z).length}"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-zuordnen-${z.maId}",
+   "attribute": {
+    "data-anker": "funktionsliste.zuordnen"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-was-${z.maId}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 435,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {rueckwegFuer(z.maId).code ? `${tt(\"Diese Funktion zurückne…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && rueckwegFuer(z.maId)"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-was-${z.maId}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-grund-${z.maId}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 444,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && rueckwegFuer(z.maId)"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-grund-${z.maId}",
+   "attribute": {
+    "data-anker": "funktionsliste.grund"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-zurueck-ok-${z.maId}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 452,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && rueckwegFuer(z.maId)",
+    "disabled={!clean(grund) || laeuft !== \"\"}"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-zurueck-ok-${z.maId}",
+   "attribute": {
+    "data-anker": "funktionsliste.zuruecknehmen"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-zurueck-${z.maId}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 463,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<button> {tt(\"Einordnung zurücknehmen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "je Element von zeilen",
+    "!z.nichtEingeordnet && darfSchreiben && !rueckwegFuer(z.maId)"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-zurueck-${z.maId}",
+   "attribute": {
+    "data-anker": "funktionsliste.rueckweg-auf"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "fnl-leer",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 471,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<p> {clean(suche) || clean(funktion) ? tt(\"Kein Mitarbeiter pas…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "!zeilen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-ausgetretene",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 482,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<details> <summary>{liste.ausgetretene.length} {tt(\"ausgeschiedene Mi…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "liste.ausgetretene.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "funktionsliste.ausgetretene"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fnl-aus-${z.maId}",
+   "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+   "zeile": 486,
+   "schirm": "stamm › Mitarbeiter nach Funktion einordnen",
+   "komponente": "FunktionsListe",
+   "element": "<div> <span className=\"fnl-name\">{z.name}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec « Mitarbeiter nach Funktion einordnen » (App.jsx:19427)",
+    "liste.ausgetretene.length > 0",
+    "je Element von liste.ausgetretene"
+   ],
+   "dynamisch": true,
+   "gabarit": "fnl-aus-${z.maId}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "{testId}",
+   "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
+   "zeile": 72,
+   "schirm": "verwaltung (Rückweg-Knopf, partagé)",
+   "komponente": "RueckwegKnopf",
+   "element": "<button> {tt(label)}",
+   "bedingung": [
+    "[Montage] monté par VerwaltungBereich (voir les appelants wie=prop)",
+    "!(!darf) (sonst return null)",
+    "disabled={busy}"
+   ],
+   "dynamisch": true,
+   "gabarit": "{testId} (prop)",
+   "attribute": {
+    "data-anker": "{anker}",
+    "data-id": "{datenId}"
+   },
+   "wie": "prop-rendu",
+   "werte": [
+    "urlaubvorlage-entfernen",
+    "verwaltung-dokument-entfernen-retour",
+    "verwaltung-dokumenttyp-loeschen-retour",
+    "verwaltung-kosten-loeschen-retour",
+    "verwaltung-psa-artikel",
+    "verwaltung-psa-bestellung-loeschen-retour",
+    "verwaltung-psa-livraison",
+    "verwaltung-schulung-loeschen-retour",
+    "verwaltung-verfall-aufheben",
+    "{\"dok-endgueltig-\" + d.id}",
+    "{\"dok-zurueck-\" + d.id}",
+    "{\"dokumenttyp-endgueltig-\" + t.id}",
+    "{\"dokumenttyp-zurueck-\" + t.id}",
+    "{\"kosten-zurueck-\" + p.id}",
+    "{\"psa-artikel-zurueck-\" + a.id}",
+    "{\"psa-bestellung-zurueck-\" + b.id}",
+    "{\"psa-lieferung-zurueck-\" + b.id}",
+    "{\"schulung-zurueck-\" + s.id}",
+    "{\"verfall-zurueck-\" + now.getFullYear()}"
+   ],
+   "werteQuelle": "Aufrufer mit anker=\"…\" (siehe Einträge wie=prop)"
+  },
+  {
+   "anker": "schulung-ort",
+   "datei": "src/modules/verwaltung/components/SchulungOrtFeld.jsx",
+   "zeile": 28,
+   "schirm": "schulungen (Formular)",
+   "komponente": "SchulungOrtFeld",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] view===\"schulungen\" (VerwaltungBereich)",
+    "!(!form) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "uebersicht-angefragt-gesperrt",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 636,
+   "schirm": "dokumente › Übersicht",
+   "komponente": "MaDokUebersicht",
+   "element": "<div> 🔒 {angefragt}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von zeilen",
+    "angefragt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 755,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<div> 🔒 {wacheFehler}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "dokumenttyp-warnstufen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 774,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "dokumenttyp-funktion-${f.code}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 812,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<input> {f.code} {f.kuerzel}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form",
+    "!form.pflicht",
+    "je Element von FUNKTIONS_KATALOG"
+   ],
+   "dynamisch": true,
+   "gabarit": "dokumenttyp-funktion-${f.code}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "dokumenttyp-funktionen-${t.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 871,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<div> ⚙ {tt(\"Voraussetzung für\")} {typFunktionenText(t)}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von vw.dokumentTypen",
+    "!pflichtFuerAlle(t) && !!typFunktionenText(t)"
+   ],
+   "dynamisch": true,
+   "gabarit": "dokumenttyp-funktionen-${t.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "dokumenttyp-stufen-${t.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 876,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<td> {warnungTageParsen(t.warnungTage).length ? warnungTageParse…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von vw.dokumentTypen"
+   ],
+   "dynamisch": true,
+   "gabarit": "dokumenttyp-stufen-${t.id}",
+   "attribute": {
+    "data-lbl": "{tt(\"Warnung (Tage vor Ablauf)\")}"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "dokumenttyp-zurueck-${t.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 928,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!korb.length",
+    "je Element von korb"
+   ],
+   "dynamisch": true,
+   "gabarit": "dokumenttyp-zurueck-${t.id}",
+   "attribute": {
+    "data-id": "{t.id}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "dokumenttyp-endgueltig-${t.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 937,
+   "schirm": "dokumente › Dokumenttypen",
+   "komponente": "DokumentTypen",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!korb.length",
+    "je Element von korb"
+   ],
+   "dynamisch": true,
+   "gabarit": "dokumenttyp-endgueltig-${t.id}",
+   "attribute": {},
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-ma-dokumente-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1220,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> 🔒 {wacheFehler}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "funktions-lage",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1260,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<div> {lage.map((f) => ( <div key={f.funktion} className={\"kf-ite…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!lage.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "dok-zurueck-${d.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1434,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!archiviert.length",
+    "je Element von archiviert"
+   ],
+   "dynamisch": true,
+   "gabarit": "dok-zurueck-${d.id}",
+   "attribute": {
+    "data-id": "{d.id}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "dok-endgueltig-${d.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1452,
+   "schirm": "dokumente › Akte des MA",
+   "komponente": "MaDokumente",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!archiviert.length",
+    "je Element von archiviert"
+   ],
+   "dynamisch": true,
+   "gabarit": "dok-endgueltig-${d.id}",
+   "attribute": {},
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-schulungen-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1571,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<div> 🔒 {wacheFehler}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "schulung-kosten-verteilung",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1580,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<div> {tt(\"davon allgemein\")}: {euro(allgemein)} · {tt(\"davon Bau…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "euroSicht"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "schulung-baustelle",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1617,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"— allgemeine Kosten —\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "form"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "schulung-zurueck-${s.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1713,
+   "schirm": "schulungen",
+   "komponente": "SchulungenTab",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!korb.length",
+    "je Element von korb"
+   ],
+   "dynamisch": true,
+   "gabarit": "schulung-zurueck-${s.id}",
+   "attribute": {
+    "data-id": "{s.id}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-urlaub-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1912,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<div> 🔒 {wacheFehler}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "urlaubvorlage-entfernen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 1924,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "vw.urlaubVorlage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "urlaub-anspruch-quelle",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2096,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<div> {tt(entwurf.hinweis || \"\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von mitarbeiter",
+    "inEdit"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "urlaub-anspruch-fehlt",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2103,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<div> {tt(\"Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen\")}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von mitarbeiter",
+    "!(inEdit)",
+    "anspr.wert == null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "urlaub-uebertrag-verfallen",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2117,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<div> {tt(\"verfallen am\")} {uebertragVerfaelltAm(k.jahr || now.ge…",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von mitarbeiter",
+    "!(inEdit)",
+    "(+k.uebertrag > 0 && !uebGueltig)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verfall-zurueck-${now.getFullYear()}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2149,
+   "schirm": "urlaubverw",
+   "komponente": "UrlaubTab",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.uebertragVerfallGebucht || {})[now.getFullYear()]"
+   ],
+   "dynamisch": true,
+   "gabarit": "verfall-zurueck-${now.getFullYear()}",
+   "attribute": {
+    "data-id": "{now.getFullYear()}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-kosten-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2270,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<div> 🔒 {wacheFehler}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kosten-zurueck-${p.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2446,
+   "schirm": "kosten",
+   "komponente": "KostenTab",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.kostenPapierkorb || []).length"
+   ],
+   "dynamisch": true,
+   "gabarit": "kosten-zurueck-${p.id}",
+   "attribute": {
+    "data-id": "{p.id}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "verwaltung-medizinisch-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2569,
+   "schirm": "medizinisch",
+   "komponente": "MedizinischTab",
+   "element": "<div> 🔒 {wacheFehler}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-psa-artikel-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2794,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<div> 🔒 {wacheFehler}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-psa-bestellung-schreibwache-refus",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2858,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<div> 🔒 {wacheBestellung}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "wacheBestellung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "psa-lieferung-zurueck-${b.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2925,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "je Element von bestRows",
+    "b.status === \"geliefert\""
+   ],
+   "dynamisch": true,
+   "gabarit": "psa-lieferung-zurueck-${b.id}",
+   "attribute": {
+    "data-id": "{b.id}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "psa-artikel-zurueck-${a.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2953,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.psaArtikelPapierkorb || []).length"
+   ],
+   "dynamisch": true,
+   "gabarit": "psa-artikel-zurueck-${a.id}",
+   "attribute": {
+    "data-id": "{a.id}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "psa-bestellung-zurueck-${b.id}",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 2977,
+   "schirm": "psakleidung",
+   "komponente": "PsaKleidungTab",
+   "element": "<RueckwegKnopf> (testId)",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!!(vw.psaBestellungenPapierkorb || []).length"
+   ],
+   "dynamisch": true,
+   "gabarit": "psa-bestellung-zurueck-${b.id}",
+   "attribute": {
+    "data-id": "{b.id}"
+   },
+   "wie": "prop-testid",
+   "rendu": "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})"
+  },
+  {
+   "anker": "medizinisch-ohne-recht",
+   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "zeile": 3104,
+   "schirm": "verwaltung (Rahmen : dokumente|schulungen|urlaubverw|kosten|psakleidung|medizinisch|bestaetigungen)",
+   "komponente": "VerwaltungBereich",
+   "element": "<div> 🔒 {tt(MEDIZIN_GESPERRT_TEXT)}",
+   "bedingung": [
+    "[Montage] view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} (App.jsx:6061)",
+    "!(vw.laedt) (sonst return <…>)",
+    "case \"medizinisch\"",
+    "!(liestGesundheit(rolle))"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  }
+ ],
+ "gesteAnker": [],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-verwaltung-dokumenttypen-montage.json",
+   "familie": "rz-verwaltung-dokumenttypen-montage",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "warte",
+     "anker": "verwaltung.uebersicht",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-verwaltung-personalakte-trennen.json",
+   "familie": "rz-verwaltung-personalakte-trennen",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "warte",
+     "anker": "verwaltung.uebersicht",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-funktionenRepository-funktionenBestaetigen.json",
+   "familie": "tor-funktionenRepository-funktionenBestaetigen",
+   "schirm": "stamm",
+   "anker": [
+    {
+     "schritt": "warte",
+     "anker": "funktionsliste.liste",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-wahl-${eingabe.maId}-${eingabe.codes.0}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-wahl-${eingabe.maId}-${eingabe.codes.1}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-wahl-${eingabe.maId}-${eingabe.codes.2}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-wahl-${eingabe.maId}-${eingabe.codes.3}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-wahl-${eingabe.maId}-${eingabe.codes.4}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-wahl-${eingabe.maId}-${eingabe.codes.5}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-zuordnen-${eingabe.maId}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-funktionenRepository-funktionenZuruecknehmen.json",
+   "familie": "tor-funktionenRepository-funktionenZuruecknehmen",
+   "schirm": "stamm",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fnl-weg-${eingabe.maId}-${eingabe.codes.0}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fnl-grund-${eingabe.maId}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fnl-zurueck-ok-${eingabe.maId}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-nichtkonformitaetenRepository-erklaerungAbgeben.json",
+   "familie": "tor-nichtkonformitaetenRepository-erklaerungAbgeben",
+   "schirm": "ma:antr",
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "anker": "ma.nk-erklaerung",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ma.nk-erklaerung-text",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "ma.nk-erklaerung",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "ma.nk-erklaerung-senden",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepo-tauschKollegeAntwortZuruecknehmen.json",
+   "familie": "tor-sonstigeAntraegeRepo-tauschKollegeAntwortZuruecknehmen",
+   "schirm": "antr",
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "anker": "antrag.kollege-antwort-grund",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "antrag.kollege-antwort-zuruecknehmen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-abzugStornieren.json",
+   "familie": "tor-sonstigeAntraegeRepository-abzugStornieren",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.storno-oeffnen.${eingabe.id}.${eingabe.abzugIndex}",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "lohn-abzuege.vorschuss.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "lohn-abzuege.storno-grund",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.vorschuss.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.storno-bestaetigen",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-antragStellen.json",
+   "familie": "tor-sonstigeAntraegeRepository-antragStellen",
+   "schirm": "ma/antr",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "antrag-senden",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-checkinBuchen.json",
+   "familie": "tor-sonstigeAntraegeRepository-checkinBuchen",
+   "schirm": "ma:antr",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "mitarbeiter-checkin",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-genehmigungZuruecknehmen.json",
+   "familie": "tor-sonstigeAntraegeRepository-genehmigungZuruecknehmen",
+   "schirm": "antr",
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "anker": "antrag.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "antrag.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-tauschKollegeAntwort.json",
+   "familie": "tor-sonstigeAntraegeRepository-tauschKollegeAntwort",
+   "schirm": "ma:antr",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "mitarbeiter-tausch-antwort",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-tauschUmsetzen.json",
+   "familie": "tor-sonstigeAntraegeRepository-tauschUmsetzen",
+   "schirm": "antr",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "antrag.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-tauschZurueckziehen.json",
+   "familie": "tor-sonstigeAntraegeRepository-tauschZurueckziehen",
+   "schirm": "antr",
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "anker": "antrag.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "antrag.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-vorschussAbziehen.json",
+   "familie": "tor-sonstigeAntraegeRepository-vorschussAbziehen",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.vorschuss.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltung-dokumentRegelSetzen.json",
+   "familie": "tor-verwaltung-dokumentRegelSetzen",
+   "schirm": "stammdaten",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "verwaltung.dokumentregel.${eingabe.regel}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-dokumentEndgueltigLoeschen.json",
+   "familie": "tor-verwaltungRepository-dokumentEndgueltigLoeschen",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "waehle",
+     "anker": "verwaltung.ma-wahl",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "dok-endgueltig-*",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true,
+     "praefix": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-dokumentTypEndgueltigLoeschen.json",
+   "familie": "tor-verwaltungRepository-dokumentTypEndgueltigLoeschen",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "dokumenttyp-endgueltig-*",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true,
+     "praefix": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-dokumentTypLoeschen.json",
+   "familie": "tor-verwaltungRepository-dokumentTypLoeschen",
+   "schirm": "dokumente",
+   "anker": [],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-dokumentTypSpeichern.json",
+   "familie": "tor-verwaltungRepository-dokumentTypSpeichern",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "anker": "dokumenttyp-warnstufen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "dokumenttyp-warnstufen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "dokumenttyp-warnstufen",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "dokumenttyp-warnstufen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-dokumentTypWiederherstellen.json",
+   "familie": "tor-verwaltungRepository-dokumentTypWiederherstellen",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "dokumenttyp-zurueck-*",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true,
+     "praefix": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-dokumentWiederherstellen.json",
+   "familie": "tor-verwaltungRepository-dokumentWiederherstellen",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "waehle",
+     "anker": "verwaltung.ma-wahl",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "dok-zurueck-*",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true,
+     "praefix": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-funktionenSetzen.json",
+   "familie": "tor-verwaltungRepository-funktionenSetzen",
+   "schirm": "dokumente",
+   "anker": [
+    {
+     "schritt": "waehle",
+     "anker": "verwaltung.ma-wahl",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "verwaltung.unterlagenkasten",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "verwaltung.unterlagenkasten",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "verwaltung.unterlagenkasten",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-kostenSpeichern.json",
+   "familie": "tor-verwaltungRepository-kostenSpeichern",
+   "schirm": "kosten",
+   "anker": [],
+   "schritteNurCss": 8,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-kostenWiederherstellen.json",
+   "familie": "tor-verwaltungRepository-kostenWiederherstellen",
+   "schirm": "kosten",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "kosten-zurueck-*",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true,
+     "praefix": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-mitarbeiterEntfernt.json",
+   "familie": "tor-verwaltungRepository-mitarbeiterEntfernt",
+   "schirm": "stamm",
+   "anker": [],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaArtikelLoeschen.json",
+   "familie": "tor-verwaltungRepository-psaArtikelLoeschen",
+   "schirm": "psakleidung",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "verwaltung.verwaltung.psa-artikel-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaArtikelSpeichern.json",
+   "familie": "tor-verwaltungRepository-psaArtikelSpeichern",
+   "schirm": "psakleidung",
+   "anker": [],
+   "schritteNurCss": 7,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaArtikelWiederherstellen.json",
+   "familie": "tor-verwaltungRepository-psaArtikelWiederherstellen",
+   "schirm": "psakleidung",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "psa-artikel-zurueck-${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaBestellungLiefern.json",
+   "familie": "tor-verwaltungRepository-psaBestellungLiefern",
+   "schirm": "psakleidung",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "verwaltung.verwaltung.psa-bestellung-liefern",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaBestellungLoeschen.json",
+   "familie": "tor-verwaltungRepository-psaBestellungLoeschen",
+   "schirm": "psakleidung",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "verwaltung.verwaltung.psa-bestellung-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaBestellungSpeichern.json",
+   "familie": "tor-verwaltungRepository-psaBestellungSpeichern",
+   "schirm": "psakleidung",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "verwaltung-psa-bestellung-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 7,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaBestellungWiederherstellen.json",
+   "familie": "tor-verwaltungRepository-psaBestellungWiederherstellen",
+   "schirm": "psakleidung",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "psa-bestellung-zurueck-${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-psaLieferungStornieren.json",
+   "familie": "tor-verwaltungRepository-psaLieferungStornieren",
+   "schirm": "psakleidung",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "psa-lieferung-zurueck-${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-schulungLoeschen.json",
+   "familie": "tor-verwaltungRepository-schulungLoeschen",
+   "schirm": "schulungen",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "verwaltung.schulung-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-schulungSpeichern.json",
+   "familie": "tor-verwaltungRepository-schulungSpeichern",
+   "schirm": "schulungen",
+   "anker": [],
+   "schritteNurCss": 7,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-schulungWiederherstellen.json",
+   "familie": "tor-verwaltungRepository-schulungWiederherstellen",
+   "schirm": "schulungen",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "schulung-zurueck-${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-uebertragVerfallAufheben.json",
+   "familie": "tor-verwaltungRepository-uebertragVerfallAufheben",
+   "schirm": "urlaubverw",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "verfall-zurueck-*",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true,
+     "praefix": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-uebertragVerfallBuchen.json",
+   "familie": "tor-verwaltungRepository-uebertragVerfallBuchen",
+   "schirm": "urlaubverw",
+   "anker": [
+    {
+     "schritt": "warte",
+     "anker": "urlaubverw",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-urlaubStornieren.json",
+   "familie": "tor-verwaltungRepository-urlaubStornieren",
+   "schirm": "antr",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "teamleiter-antrag-urlaub",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-urlaubVerbuchen.json",
+   "familie": "tor-verwaltungRepository-urlaubVerbuchen",
+   "schirm": "antr",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "teamleiter-antrag-urlaub",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-urlaubVorlageEntfernen.json",
+   "familie": "tor-verwaltungRepository-urlaubVorlageEntfernen",
+   "schirm": "urlaubverw",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "urlaubvorlage-entfernen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-verwaltungRepository-urlaubVorlageSetzen.json",
+   "familie": "tor-verwaltungRepository-urlaubVorlageSetzen",
+   "schirm": "urlaubverw",
+   "anker": [],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-zeitbefundRepository-abwesenheitEintragen.json",
+   "familie": "tor-zeitbefundRepository-abwesenheitEintragen",
+   "schirm": "abwesenheiten",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "abw-volet-zeit",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "ze-schirm",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-abwesenheit",
+     "vorhanden": true,
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 1168,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), gesten[].lesen[] dont l'écran ou l'ancre est du domaine",
+  "aufDomaenenAnker": 853,
+  "aufDomaenenSchirmAndereAnker": 315,
+  "aufDomaenenSchirm": 1068,
+  "jeDatei": {
+   "2026-11-26.deckung.json": 1,
+   "2026-11-26.kontrolle.json": 162,
+   "2026-11-26.v3.json": 64,
+   "2026-11-27.deckung.json": 4,
+   "2026-11-27.kontrolle.json": 96,
+   "2026-11-27.stoerung.json": 5,
+   "2026-11-27.v3.json": 60,
+   "2026-11-28.deckung.json": 4,
+   "2026-11-28.kontrolle.json": 1,
+   "2026-11-28.v3.json": 32,
+   "2026-11-29.deckung.json": 3,
+   "2026-11-29.kontrolle.json": 17,
+   "2026-11-29.stoerung.json": 6,
+   "2026-11-29.v3.json": 50,
+   "2026-11-30.deckung.json": 3,
+   "2026-11-30.kontrolle.json": 28,
+   "2026-11-30.v3.json": 47,
+   "2026-12-01.deckung.json": 4,
+   "2026-12-01.kontrolle.json": 9,
+   "2026-12-01.v3.json": 33,
+   "2026-12-02.deckung.json": 2,
+   "2026-12-02.kontrolle.json": 4,
+   "2026-12-02.v3.json": 27,
+   "2026-12-03.kontrolle.json": 30,
+   "2026-12-03.v3.json": 17,
+   "2026-12-04.deckung.json": 1,
+   "2026-12-04.kontrolle.json": 45,
+   "2026-12-04.stoerung.json": 2,
+   "2026-12-04.v3.json": 35,
+   "2026-12-05.deckung.json": 1,
+   "2026-12-05.stoerung.json": 1,
+   "2026-12-05.v3.json": 17,
+   "2026-12-06.v3.json": 15,
+   "2026-12-07.deckung.json": 1,
+   "2026-12-07.kontrolle.json": 54,
+   "2026-12-07.v3.json": 64,
+   "2026-12-08.deckung.json": 2,
+   "2026-12-08.v3.json": 25,
+   "2026-12-09.deckung.json": 3,
+   "2026-12-09.v3.json": 20,
+   "2026-12-10.deckung.json": 3,
+   "2026-12-10.woche3.json": 21,
+   "2026-12-11.deckung.json": 1,
+   "2026-12-11.woche3.json": 28,
+   "2026-12-12.deckung.json": 1,
+   "2026-12-12.woche3.json": 5,
+   "2026-12-13.deckung.json": 3,
+   "2026-12-13.stoerung.json": 3,
+   "2026-12-13.woche3.json": 6,
+   "2026-12-14.deckung.json": 2,
+   "2026-12-14.woche3.json": 32,
+   "2026-12-15.deckung.json": 3,
+   "2026-12-15.stoerung.json": 10,
+   "2026-12-15.woche3.json": 23,
+   "2026-12-16.deckung.json": 1,
+   "2026-12-16.woche3.json": 26,
+   "2027-01-04.regression.json": 2,
+   "2027-01-07.kontrolle.json": 3
+  },
+  "parAnker": [
+   {
+    "anker": "bestaetigungen",
+    "anzahl": 97,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-checkin",
+    "anzahl": 94,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "antr",
+    "anzahl": 50,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "abw-volet-uebersicht",
+    "anzahl": 48,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "teamleiter-antrag-urlaub",
+    "anzahl": 42,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-krank",
+    "anzahl": 34,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "mitarbeiter-vorschuss",
+    "anzahl": 33,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "mitarbeiter-urlaub",
+    "anzahl": 33,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung-schulung-anlegen",
+    "anzahl": 31,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-urlaubskonto-bearbeiten",
+    "anzahl": 31,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-beleg",
+    "anzahl": 31,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung-radare-dokumente",
+    "anzahl": 27,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-anfrage",
+    "anzahl": 26,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "chefin-vorschuss",
+    "anzahl": 25,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung-psa-artikel",
+    "anzahl": 23,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+    "anzahl": 23,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung-dokumenttyp-loeschen-retour",
+    "anzahl": 22,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "urlaubverw",
+    "anzahl": 21,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "einsatzleiter-antr-urlaub-voir",
+    "anzahl": 21,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-psa-livraison",
+    "anzahl": 19,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-psa-bestellung-loeschen-retour",
+    "anzahl": 17,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "einsatzleiter-antr-krank-decider",
+    "anzahl": 17,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-dokument-entfernen-retour",
+    "anzahl": 16,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "stammdaten.funktionen",
+    "anzahl": 16,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-schulung-loeschen-retour",
+    "anzahl": 16,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-urlaub-vorlage",
+    "anzahl": 15,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "ma-antrag-urlaub",
+    "anzahl": 15,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung.dokument-neu",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "einsatzleiter-freigabe-decider",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-kosten-loeschen-retour",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-dokument-pruefen",
+    "anzahl": 13,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "abwesenheiten",
+    "anzahl": 13,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-funktionen",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-kosten-erfassen",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "einsatzleiter-freigabe-zuruecknehmen",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "stammdaten.mitarbeiter",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-tausch-antwort",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-abwesenheit-telefonisch",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-verfall-aufheben",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "stammdaten.mitarbeiter-suche",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-medizinisch-oeffnen",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung.verwaltung.dokument-typ-pflicht-umschalten",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-psa-bestellung-anlegen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "objekt",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung-dokument-endgueltig",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "einsatzleiter-antr-au-fehlt",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "ze-ruecknahme",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "ma.nk-erklaerung-senden",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "dokumenttyp-warnstufen",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung.dokumentregel.auch_fehlend",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "schale-glocke-panel",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung.dokument-anfordern",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "ze-abwesenheit",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "abw-volet",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "psakleidung",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "schulungen",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "hoch474-ma-antr",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "pflichten.deckung",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "dokumente",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-stamm-nouveau-mitarbeiter",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "mitarbeiter-tausch",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "akte.schirm",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "hoch474-dokumente",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "hoch474-schulungen",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "hoch474-medizinisch",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "pflichten.grenzen",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "ma-antrag-kraftstoff",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "antrag-krank",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-sonstige",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "ma/antr",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung-medizinisch-hochladen",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kosten",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "medizinisch",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "vorschuss-summe-abgezogen",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "funktionsliste.zeile",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "antr-ln-anfragen",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung.dokument",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "pflichten.nicht-gemessen",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "pflichten.liste",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung.uebersicht.gesperrt",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "funktionsliste.ausgetretene",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-gespraech",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "stammdaten.verbunden-oeffnen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "tutorial.leiste",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.halo",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.stand",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.ende",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "funktionsliste.bestaetigt",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-ln",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "funktionsliste.rueckweg",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "funktions-lage",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "funktionsliste.funktion",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "akte.dokument-oeffnen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "master-personalakte-trennen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "pflichten.offen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "abw-volet-zeit",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.meine-anfragen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "verwaltung.dokument.status",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung.unterlagenkasten",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   }
+  ]
+ },
+ "fehlend": [
+  {
+   "anker": "mitarbeiter-krank",
+   "zitiertVon": {
+    "drehbuch": 34
+   },
+   "gesamt": 34
+  },
+  {
+   "anker": "mitarbeiter-urlaub",
+   "zitiertVon": {
+    "drehbuch": 33
+   },
+   "gesamt": 33
+  },
+  {
+   "anker": "mitarbeiter-vorschuss",
+   "zitiertVon": {
+    "drehbuch": 33
+   },
+   "gesamt": 33
+  },
+  {
+   "anker": "mitarbeiter-kraftstoff-anfrage",
+   "zitiertVon": {
+    "drehbuch": 26
+   },
+   "gesamt": 26
+  },
+  {
+   "anker": "chefin-vorschuss",
+   "zitiertVon": {
+    "drehbuch": 25
+   },
+   "gesamt": 25
+  },
+  {
+   "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+   "zitiertVon": {
+    "drehbuch": 23
+   },
+   "gesamt": 23
+  },
+  {
+   "anker": "verwaltung-urlaub-vorlage",
+   "zitiertVon": {
+    "drehbuch": 15
+   },
+   "gesamt": 15
+  },
+  {
+   "anker": "einsatzleiter-antr-au-fehlt",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "objekt",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "verwaltung-dokument-endgueltig",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "hoch474-ma-antr",
+   "zitiertVon": {
+    "drehbuch": 4
+   },
+   "gesamt": 4
+  },
+  {
+   "anker": "schulungen",
+   "zitiertVon": {
+    "drehbuch": 4
+   },
+   "gesamt": 4
+  },
+  {
+   "anker": "hoch474-dokumente",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-medizinisch",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-schulungen",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "verwaltung-stamm-nouveau-mitarbeiter",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "ma/antr",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "mitarbeiter-ln",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  }
+ ],
+ "angrenzend": [
+  {
+   "anker": "bk-hinweis-abwesenheit",
+   "ort": "src/modules/lohn/components/BueroKalender.jsx:420"
+  },
+  {
+   "anker": "bk-summe-abwesend",
+   "ort": "src/modules/lohn/components/BueroKalender.jsx:407"
+  },
+  {
+   "anker": "lohn-abwesenheit-hinweise",
+   "ort": "src/modules/lohn/components/AbwesenheitHinweise.jsx:38"
+  },
+  {
+   "anker": "lohn-abzuege.vorschuss.",
+   "ort": "src/modules/lohn/components/LohnabzuegeTab.jsx:488"
+  },
+  {
+   "anker": "lohn-urlaub-kuerzung-unbezahlt",
+   "ort": "src/modules/lohn/components/AbwesenheitHinweise.jsx:44"
+  },
+  {
+   "anker": "lohn-urlaubsentgelt",
+   "ort": "src/modules/lohn/components/LohnBereich.jsx:2316"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:282"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.alter",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:299"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.grenze",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:284"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.knopf",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:307"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.laedt",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:290"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.leer",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:314"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.liste",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:292"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.meldung",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:317"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.ueberfaellig",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:302"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.verweigert",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:287"
+  },
+  {
+   "anker": "qm.nachfassen-urlaub.zeile",
+   "ort": "src/modules/audit/components/QmUebersicht.jsx:294"
+  },
+  {
+   "anker": "verwaltung-datencenter-anfordern",
+   "ort": "src/modules/datencenter/components/DokumentPruefDialog.jsx:170"
+  },
+  {
+   "anker": "verwaltung-unterkunft-vertrag",
+   "ort": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:282"
+  },
+  {
+   "anker": "verwaltung-unterkunft-vertrag-aus-hausdaten",
+   "ort": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:261"
+  },
+  {
+   "anker": "verwaltung-unterkunft-vertrag-uebernehmen",
+   "ort": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:268"
+  },
+  {
+   "anker": "vorschuss-summe-abgezogen",
+   "ort": "src/modules/lohn/components/LohnabzuegeTab.jsx:468"
+  },
+  {
+   "anker": "ze-abwesenheit",
+   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1051"
+  },
+  {
+   "anker": "ze-chip-abwesenheit",
+   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1132"
+  }
+ ],
+ "kritikVollstaendigkeit": {
+  "datum": "2026-11-05",
+  "ergaenzt": [
+   "stammdaten.fiche-luecken",
+   "stammdaten.konto-umhaengen",
+   "stammdaten.konto-umhaengen.wahl",
+   "stammdaten.konto-umhaengen.ok"
+  ],
+  "grund": "composants de src/modules/stammdaten montés dans la plage App.jsx Stammdaten › MITARBEITER (19308, 19361) mais hors des fichiers balayés ; aucun autre relevé REFONTE-RELEVE ne les portait. Aucune recette ni lecture Drehbuch ne les cite à 40211a70b (rezepte/drehbuchLesen/fehlend inchangés).",
+  "geprueft": "git grep data-anker|anker=|ankerName|data-testid sur verwaltung/abwesenheit/antraege + plages App.jsx : tous les noms (statiques, dynamiques, props) déjà au relevé ; 186 recettes balayées : seules rz-ma-kraftstoff-anfrage (Kraftstoff, exclu par règle) et rz-rechte-schreibrecht-setzen (Rechte) touchent un écran du domaine sans y être, conformément à la règle de domaine."
+ }
+}

@@ -961,7 +961,7 @@
     "besitzerRolle": "verwaltung",
     "prioritaet": "wichtig",
     "deadline": "2026-12-10",
-    "zugewiesenVon": "Teamleiter"
+    "zugewiesenVon": "teamleiter"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1028,6 +1028,169 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-zuweisen"
     ]
+   },
+   "zugewiesenVonAngeglichen": {
+    "vorher": "Teamleiter",
+    "grund": "aufgabePoseur (koordination/logic.js) vergleicht den Rollen-CODE ; mit dem Anzeigenamen kann niemand die Aufgabe prüfen",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   }
+  },
+  {
+   "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-dokumente#woche3",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:31",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1743",
+   "eingabe": {
+    "titel": "Eintritt M16: Dokumente und Konto (Teamleiter, 10.12)",
+    "besitzerRolle": "verwaltung",
+    "prioritaet": "wichtig",
+    "deadline": "2026-12-11",
+    "zugewiesenVon": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Aufgabe",
+      "wert": "zugewiesen à verwaltung, Frist 2026-12-11"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zeile",
+     "wert": "Eintritt M16: Dokumente und Konto (Teamleiter, 10.12)",
+     "zustand": "offen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR"
+   ],
+   "deckt": [
+    "kette:T17",
+    "tor:koordinationRepository.todoSpeichern"
+   ],
+   "nach": [],
+   "liens": [
+    "koordination › todo"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "T17 : le Teamleiter confie à la Verwaltung les pièces et le compte de M16, clos le 11.12",
+   "rezept": {
+    "familie": "onboarding-aufgaben",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "klick": "teamleiter-aufgabe-zuweisen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   },
+   "zugewiesenVonAngeglichen": {
+    "vorher": "Teamleiter",
+    "grund": "aufgabePoseur (koordination/logic.js) vergleicht den Rollen-CODE ; mit dem Anzeigenamen kann niemand die Aufgabe prüfen",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   },
+   "hinzugefuegt": {
+    "grund": "das Drehbuch erledigt und prüft diese Aufgabe, aber keine Geste gab sie ; die App schließt nur, was geschrieben ist",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   }
+  },
+  {
+   "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-ankunft#woche3",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:32",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1743",
+   "eingabe": {
+    "titel": "tâche d'arrivée de Nadia Schäfer confiée à la Verwaltung le 10.12 (fiche, pièces, Unterweisung, Akte)",
+    "besitzerRolle": "verwaltung",
+    "prioritaet": "wichtig",
+    "deadline": "2026-12-16",
+    "zugewiesenVon": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Aufgabe",
+      "wert": "zugewiesen à verwaltung, Frist 2026-12-16"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zeile",
+     "wert": "tâche d'arrivée de Nadia Schäfer confiée à la Verwaltung le 10.12 (fiche, pièces, Unterweisung, Akte)",
+     "zustand": "offen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR"
+   ],
+   "deckt": [
+    "kette:T17",
+    "tor:koordinationRepository.todoSpeichern"
+   ],
+   "nach": [],
+   "liens": [
+    "koordination › todo"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "T17 : le Teamleiter confie à la Verwaltung la tâche d'arrivée de M16 (fiche, pièces, Unterweisung, Akte), close le 16.12",
+   "rezept": {
+    "familie": "onboarding-aufgaben",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "klick": "teamleiter-aufgabe-zuweisen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   },
+   "zugewiesenVonAngeglichen": {
+    "vorher": "Teamleiter",
+    "grund": "aufgabePoseur (koordination/logic.js) vergleicht den Rollen-CODE ; mit dem Anzeigenamen kann niemand die Aufgabe prüfen",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   },
+   "hinzugefuegt": {
+    "grund": "das Drehbuch erledigt und prüft diese Aufgabe, aber keine Geste gab sie ; die App schließt nur, was geschrieben ist",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -1048,7 +1211,7 @@
     "besitzerRolle": "lohn",
     "prioritaet": "wichtig",
     "deadline": "2026-12-11",
-    "zugewiesenVon": "Teamleiter"
+    "zugewiesenVon": "teamleiter"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1113,6 +1276,11 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-zuweisen"
     ]
+   },
+   "zugewiesenVonAngeglichen": {
+    "vorher": "Teamleiter",
+    "grund": "aufgabePoseur (koordination/logic.js) vergleicht den Rollen-CODE ; mit dem Anzeigenamen kann niemand die Aufgabe prüfen",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -1133,7 +1301,7 @@
     "besitzerRolle": "einsatzleiter",
     "prioritaet": "wichtig",
     "deadline": "2026-12-14",
-    "zugewiesenVon": "Teamleiter"
+    "zugewiesenVon": "teamleiter"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1198,6 +1366,11 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-zuweisen"
     ]
+   },
+   "zugewiesenVonAngeglichen": {
+    "vorher": "Teamleiter",
+    "grund": "aufgabePoseur (koordination/logic.js) vergleicht den Rollen-CODE ; mit dem Anzeigenamen kann niemand die Aufgabe prüfen",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -1394,13 +1567,13 @@
     {
      "profil": "gf",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "wert": "150 SA 58 €/h"
     },
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "150 SA 58 €/h"
     }
    ],
@@ -1433,12 +1606,12 @@
     "schirm": "projekte",
     "schritte": [
      {
-      "klick": "pm-katalog-preis"
+      "klick": "projekte.preiskatalog."
      }
     ],
     "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
     "ankerVorschlag": [
-     "pm-katalog-preis"
+     "projekte.preiskatalog."
     ]
    }
   },
@@ -1478,13 +1651,13 @@
     {
      "profil": "gf",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "wert": "175 SA W 60 €/h"
     },
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "175 SA W 60 €/h"
     }
    ],
@@ -1517,12 +1690,12 @@
     "schirm": "projekte",
     "schritte": [
      {
-      "klick": "pm-katalog-preis"
+      "klick": "projekte.preiskatalog."
      }
     ],
     "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
     "ankerVorschlag": [
-     "pm-katalog-preis"
+     "projekte.preiskatalog."
     ]
    }
   },
@@ -1562,13 +1735,13 @@
     {
      "profil": "gf",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "wert": "200 ARB 52 €/h"
     },
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "200 ARB 52 €/h"
     }
    ],
@@ -1601,12 +1774,12 @@
     "schirm": "projekte",
     "schritte": [
      {
-      "klick": "pm-katalog-preis"
+      "klick": "projekte.preiskatalog."
      }
     ],
     "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
     "ankerVorschlag": [
-     "pm-katalog-preis"
+     "projekte.preiskatalog."
     ]
    }
   },
@@ -1956,7 +2129,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "14 500,00 €"
     },
     {
@@ -3015,8 +3188,10 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.neuerMitarbeiterMitSpur",
-   "torOrt": "src/legacy/App.jsx:2451",
+   "torOrt": "src/legacy/App.jsx:2441",
+   "torDatei": "src/modules/verwaltung/mitarbeiterAnlegen.js",
    "eingabe": {
+    "maId": "m16",
     "name": "Nadia Schäfer",
     "personalNr": "P-VT2609-M16",
     "funktionen": [
@@ -3097,8 +3272,8 @@
     "stammdaten › unterkunft"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "porte inexistante : fermeture locale d'App.jsx, exportee nulle part. Mesure du 13.10 : neuerMitarbeiterMitSpur est declare const a src/legacy/App.jsx:18229 et n apparait qu a :18223 (son seul appelant) et dans un commentaire ; aucun export, aucun module ne peut l appeler, donc aucun banc ne joue ce geste par une porte. L acte persiste pourtant (la fiche est ecrite), c est le cas (2) du registre TORE-AUSSER-REGISTER.json : la porte reste a creer. Ce geste se joue a l ECRAN seulement."
+    "spielbar": true,
+    "hinweis": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③) : la porte existe : src/modules/verwaltung/mitarbeiterAnlegen.js exporte la même anlage que « + Mitarbeiter » (App.jsx l'appelle), sous une clef FIXE (maId m16). Motif d'avant, gardé : porte inexistante : fermeture locale d'App.jsx, exportee nulle part. Mesure du 13.10 : neuerMitarbeiterMitSpur est declare const a src/legacy/App.jsx:18229 et n apparait qu a :18223 (son seul appelant) et dans un commentaire ; aucun export, aucun module ne peut l appeler, donc aucun banc ne joue ce geste par une porte. L acte persiste pourtant (la fiche est ecrite), c est le cas (2) du registre TORE-AUSSER-REGISTER.json : la porte reste a creer. Ce geste se joue a l ECRAN seulement."
    },
    "ecran": {
     "spielbar": true
@@ -3119,7 +3294,7 @@
      "verwaltung-stamm-nouveau-mitarbeiter"
     ]
    },
-   "torHinweis": "torOrt montre l ECRIVAIN REEL, selon la regle du registre signe le 12.10 (TORE-AUSSER-REGISTER.json, namen_signiert : stammdaten.neuerMitarbeiterMitSpur a pour schreiber App.mutiereStammdaten) : App.jsx:2416 porte bien mutiereStammdaten, et c est ce que la regle demande. La fermeture locale, elle, est a App.jsx:18229."
+   "torHinweis": "torOrt montre l ECRIVAIN REEL, selon la regle du registre signe le 12.10 (TORE-AUSSER-REGISTER.json, namen_signiert : stammdaten.neuerMitarbeiterMitSpur a pour schreiber App.mutiereStammdaten) : la citation nomme donc la DEFINITION de mutiereStammdaten, src/legacy/App.jsx:2441 (const mutiereStammdaten=useCallback). 31.10.2026 (K1-M16-BAU) : la fermeture locale d App.jsx delegue desormais a src/modules/verwaltung/mitarbeiterAnlegen.js, et m16-kette-wurzel.test.js le mesure. 31.10.2026 (FEHLER 82, clauses 5/6) : ce torOrt avait ete repointe sur ce module SANS ligne. Deux choses a la fois : le ⑨ ne lisait plus la citation, et le module ne porte PAS l ecrivain signe (mutiereStammdaten n y est que dans un commentaire, l. 23) : une ligne ajoutee aurait cite un commentaire. Tant que le registre signe nomme App.mutiereStammdaten, la citation lui appartient. Le jour ou la maison signe la porte du module, c est le registre qui change d abord, puis cette citation."
   },
   {
    "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
@@ -3135,6 +3310,7 @@
    "tor": "funktionenRepository.funktionenBestaetigen",
    "torOrt": "src/modules/verwaltung/funktionenRepository.js:103",
    "eingabe": {
+    "maId": "m16",
     "mitarbeiter": "Nadia Schäfer (P-VT2609-M16)",
     "codes": [
      "150",
@@ -3207,6 +3383,10 @@
      }
     ],
     "quelle": "FunktionsListe.jsx:395 ; la vue bestaetigungen monte VerwaltungBereich (inventaire)"
+   },
+   "kennungAngeglichen": {
+    "grund": "funktionenBestaetigen({ maId, codes }) verlangt die Kennung (« Mitarbeiter wählen ») ; der Anzeigename bleibt in « mitarbeiter »",
+    "quelle": "31.10.2026 · K1-M16-BAU"
    }
   },
   {
@@ -3847,6 +4027,7 @@
    "torOrt": "src/modules/lohn/repository.js:788",
    "eingabe": {
     "kondition": {
+     "mitarbeiterId": "m16",
      "mitarbeiter": "Nadia Schäfer (P-VT2609-M16)",
      "art": "grundlohn",
      "wert": 40.8,
@@ -3930,6 +4111,10 @@
      }
     ],
     "quelle": "fiche BE|lohn|lohn-stundenloehne de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme"
+   },
+   "kennungAngeglichen": {
+    "grund": "konditionFehler (lohn/konditionen.js) verlangt kondition.mitarbeiterId (« Mitarbeiter ist Pflicht ») ; der Anzeigename bleibt in « mitarbeiter »",
+    "quelle": "31.10.2026 · K1-M16-BAU"
    }
   },
   {

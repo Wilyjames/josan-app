@@ -33,6 +33,7 @@
 //  langues.
 // ============================================================
 import { funktionAnzeige } from "../lib/funktionen.js";
+import { MaIcon } from "../modules/ma/maPlanSchirm.jsx";   // 03.11. DESIGN PLAN : Strich-Icons statt führender Emoji
 import { kontaktText, einweisungText, materialText } from "../lib/planNachricht.js";
 
 const namenListe = (liste) => liste.map((p) => p.name).join(", ");
@@ -41,17 +42,20 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
   if (!m || m.ausfall) return null;
   const f = m.fahrzeug || { du: false, mit: [], keins: true };
   return (<>
-    {m.addr ? <div className="mc-line" data-anker="ma-schicht-adresse">🗺 {tt("Adresse")}: <b>{m.addr}</b></div> : null}
-    {m.artDerArbeit ? <div className="mc-line">🛠 {tt("Art der Arbeit")}: {m.artDerArbeit}</div> : null}
+    {m.addr ? <div className="mc-line" data-anker="ma-schicht-adresse"><MaIcon n="karte" />{tt("Adresse")}: <b>{m.addr}</b></div> : null}
+    {m.artDerArbeit ? <div className="mc-line"><MaIcon n="doc" />{tt("Art der Arbeit")}: {m.artDerArbeit}</div> : null}
     {/* A4 (Wilfrid 23.10, 04 h 43) : SAP-Nummer et Share-ID pour CHAQUE
-        Mitarbeiter, en lecture seule. Les lignes restent quand la valeur
-        manque : une valeur absente se dit « — », jamais inventée (F2). */}
-    <div className="mc-line" data-anker="ma-schicht-sap">🔢 {tt("SAP-Nr.")}: <b>{m.sap || "—"}</b></div>
-    <div className="mc-line" data-anker="ma-schicht-share">🔗 {tt("Share-ID")}: <b>{m.shareId || "—"}</b></div>
+        Mitarbeiter, en lecture seule — ce sont les numéros de la SCHICHT, lus
+        du jour du Wochenplan (D.sap / D.shareId). 03.11 (Inhaber : « le Share-ID
+        et le SAP-Nummer font quoi dans le Konto ? … c'est le SAP-Nummer du
+        Schicht ») : une ligne n'apparaît que si le plan porte le numéro ; un
+        tiret vide sur chaque carte n'apprenait rien. Jamais inventé (F2). */}
+    {m.sap ? <div className="mc-line" data-anker="ma-schicht-sap"><MaIcon n="doc" />{tt("SAP-Nr.")}: <b>{m.sap}</b></div> : null}
+    {m.shareId ? <div className="mc-line" data-anker="ma-schicht-share"><MaIcon n="doc" />{tt("Share-ID")}: <b>{m.shareId}</b></div> : null}
     {(m.kontakte || []).map((k, i) => (
-      <div key={"k" + i} className="mc-line">📞 {tt(k.art)}: {kontaktText(k)}</div>))}
+      <div key={"k" + i} className="mc-line"><MaIcon n="tel" />{tt(k.art)}: {kontaktText(k)}</div>))}
     {m.team.length > 0 ? (
-      <div className="mc-kollegen" data-anker="ma-schicht-team">👥 {tt("Team")}:{" "}
+      <div className="mc-kollegen" data-anker="ma-schicht-team"><MaIcon n="team" />{tt("Team")}:{" "}
         {m.team.map((p, i) => {
           const fn = funktionAnzeige(p.funktion, p.zweitfunktion);
           return (<span key={p.name + i} data-sakra={p.sakra ? "ja" : undefined}
@@ -61,7 +65,7 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
         })}
       </div>) : null}
     <div className={"autochip mc-fahrzeug" + (f.keins ? " keins" : "")} data-anker="ma-schicht-fahrzeug">
-      🚗 {f.du
+      <MaIcon n="auto" />{f.du
         ? <>{tt("Fahrer")}: <b>{tt("Du")}</b>{f.mit.length ? <> · {tt("mit Auto")}: <b>{namenListe(f.mit)}</b></> : null}</>
         : f.mit.length ? <>{tt("Fahrzeug")}: <b>{namenListe(f.mit)}</b></> : tt("Ohne Fahrzeug")}
     </div>
@@ -69,15 +73,15 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
         ATWS) et le statut du jour posé ou déduit au Schicht-Detail : « Warnkegel
         3 Stück, Vorhaltung (LKW 7) ». */}
     {m.material.length > 0 ? (
-      <div className="mc-line mc-material" data-anker="ma-schicht-material">🧰 {tt("Material")}:
+      <div className="mc-line mc-material" data-anker="ma-schicht-material"><MaIcon n="weste" />{tt("Material")}:
         {m.material.map((mm, i) => <div key={"m" + i}>• {materialText(mm, tt)}</div>)}
       </div>) : null}
-    {m.einweisung ? <div className="mc-line">🎓 {tt("Einweisung")}: {einweisungText(m.einweisung)}</div> : null}
-    {m.betra ? <div className="mc-line">📑 {tt("Betra")}: {m.betra}</div> : null}
-    {m.sipla ? <div className="mc-line">📐 {tt("SiPla")}: {m.sipla}</div> : null}
-    {m.unterlagen ? <div className="mc-line">📎 {tt("Unterlagen")}: {m.unterlagen}</div> : null}
+    {m.einweisung ? <div className="mc-line"><MaIcon n="doc" />{tt("Einweisung")}: {einweisungText(m.einweisung)}</div> : null}
+    {m.betra ? <div className="mc-line"><MaIcon n="doc" />{tt("Betra")}: {m.betra}</div> : null}
+    {m.sipla ? <div className="mc-line"><MaIcon n="doc" />{tt("SiPla")}: {m.sipla}</div> : null}
+    {m.unterlagen ? <div className="mc-line"><MaIcon n="doc" />{tt("Unterlagen")}: {m.unterlagen}</div> : null}
     {(m.zusatzHinweise || []).map((h, i) => (
       <div key={"h" + i} className={h.kritisch ? "ma-warn" : "mc-hinweis"}>{h.kritisch ? "⚠️" : "⚑"} {h.text}</div>))}
-    {(m.bemerkungen || []).map((b, i) => <div key={"b" + i} className="mc-line">📝 {b}</div>)}
+    {(m.bemerkungen || []).map((b, i) => <div key={"b" + i} className="mc-line"><MaIcon n="doc" />{b}</div>)}
   </>);
 }

@@ -11,7 +11,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { planungRepository } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { kraftstoffRepository } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
@@ -24,6 +24,9 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../unterkunft/repository.js";
 import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
+// Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
+// règle lue (verbrauchRegeln), jamais un second chiffre.
+import { wegToleranzWert } from "./wegToleranz.js";
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
@@ -55,13 +58,13 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
-      einreichen: async (anfrage) => {
-        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId });
+      einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
+        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
         refresh();
         return r;
       },
-      belegEinreichen: async (args) => {
-        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId });
+      belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
+        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
         refresh();
         return r;
       },
@@ -96,7 +99,7 @@ export function useKraftstoff(me) {
   }, [maId, maName, q.data, q.isLoading]);
 }
 
-export function useFahrzeuge() {
+function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
   const q = useQuery({
     queryKey: ["kraftstoff", "fahrzeuge"],
     queryFn: () => kraftstoffRepository.fahrzeuge(),
@@ -132,14 +135,17 @@ export function useVerbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = 
   const ukFertig = ukQ.isSuccess || ukQ.isError;
   const bereit = !!enabled && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && liste != null;
   const schwelleProzent = regelnQ.data ? regelnQ.data.schwelleProzent : null;
+  // Weg-Toleranz (ordre du 24.10) : `bereit` exige regelnQ.isSuccess, donc la
+  // règle est LUE quand on calcule — jamais un défaut d'écran à sa place.
+  const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
   const wochen = useMemo(() => {
     if (!bereit) return null;
     const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
     return (weeks || []).filter(Boolean).map((week) => wochenVerbrauch({
       week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, fahrzeuge: fz.fahrzeuge,
-      preisEurL, anfragen: liste, schwelleProzent,
+      preisEurL, anfragen: liste, schwelleProzent, wegToleranzProzent,
     }));
-  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent]);
+  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent, wegToleranzProzent]);
   return {
     // BUGS-947 S150-5 : l echec de la lecture du PARC compte comme les autres.
     // Sans lui, `laedt` restait vrai sans fin et l ecran n avait rien a dire.
@@ -198,8 +204,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       konten: daten.konten,
       chats: daten.chats,
       refresh,
-      annehmen: entscheidung((a) => kraftstoffRepository.annehmen(a)),
-      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen(a)),
+      annehmen: entscheidung((a) => kraftstoffRepository.annehmen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),   // R3.4 : `geschrieben` voyage dans les arguments ; la relecture part à l'écriture
+      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),
       schreibRechte,
       // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
       // 04.09) — la porte de retour que le module n'avait pas.
@@ -231,7 +237,18 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       bewegungStornieren: revision((a) => kraftstoffRepository.bewegungStornieren(a)),
       belegverlustZuruecknehmen: revision((a) => kraftstoffRepository.belegverlustZuruecknehmen(a)),
       rueckzahlungWiederOeffnen: revision((a) => kraftstoffRepository.rueckzahlungWiederOeffnen(a)),
-      aufrechnungFreischalten: aktion((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
+      // Zug r363.4s — DIE TÜR VERLANGT DAS RECHT, DAS RELAIS LIEFERTE ES NICHT.
+      // `fix/cockpit-k4-k13-aufrechnung-tor` (`d32c6633e`, Cockpit K13.14b) hat
+      // an der Tür `entscheidungsRechtFehler(rolle, schreibRechte)` gesät
+      // (repository.js:2253) ; das Relais hier blieb `aktion`, das NUR
+      // `bearbeiter` weitergibt. Die Tür konnte also nichts ablehnen, weil sie
+      // nichts zu entscheiden bekam — genau die Lücke, die diese Bank sucht.
+      // Sie rührt den LOHN an (sie meldet dem MA die Verrechnung), also trägt
+      // sie `entscheidung` wie die drei anderen Geldentscheide. `...args` steht
+      // im Relais zuletzt : der Aufrufer, der sein `rolle` schon selbst mitgibt
+      // (LeitstandBelege.jsx:584), behält die Hand. Kein neues Recht, kein
+      // Recht gelockert — nur das bestehende kommt jetzt immer an.
+      aufrechnungFreischalten: entscheidung((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
@@ -279,7 +296,7 @@ export function useLeitstandBadge(enabled) {
  *  adresse du Kasten > adresse Baustelle des Stammdaten > nom de la Baustelle. */
 export function zielAdresseVon(week, e, sd) {
   return clean(week && week.blocks[e.block] && week.blocks[e.block].addr)
-    || clean(sd && sd.baustellenAdr && sd.baustellenAdr[e.baustelle])
+    || baustellenAdresse(sd && sd.baustellenAdr, e.baustelle)   // K1 30.10 : die Lesefunktion (Name ohne Rücksicht auf NFC/NFD, Groß/klein, Leerzeichen)
     || e.baustelle;
 }
 

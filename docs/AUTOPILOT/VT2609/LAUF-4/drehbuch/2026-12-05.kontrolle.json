@@ -12,9 +12,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1206)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1305)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1206",
+   "torOrt": "src/modules/chat/repository.js:1305",
    "eingabe": {
     "drole": "lohn",
     "michId": "d:vt2609.lohn@josan.de",
@@ -57,7 +57,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -74,7 +74,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1206",
+     "zeile": "src/modules/chat/repository.js:1305",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -82,7 +82,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1241",
+     "zeile": "src/modules/chat/repository.js:1340",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -92,7 +92,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1269",
+     "zeile": "src/modules/chat/repository.js:1368",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, le fil est déjà à l'index : chatIndexEintragen rend { ok, schon } sans écrire, aucune seconde ligne de Verlauf, la liste rendue est identique",
@@ -102,11 +102,11 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1279",
+     "zeile": "src/modules/chat/repository.js:1378",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "chatindex_repariert",
-     "quelle": "src/modules/chat/repository.js:1135"
+     "quelle": "src/modules/chat/repository.js:1188"
     },
     {
      "porte": "chatRepository.abteilungPosteingang",
@@ -167,9 +167,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1206)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1305)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1206",
+   "torOrt": "src/modules/chat/repository.js:1305",
    "eingabe": {
     "drole": "statistiker",
     "michId": "d:vt2609.lohn@josan.de",
@@ -185,7 +185,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
-    "quelle": "src/modules/chat/components/DispoPosteingang.jsx:46"
+    "quelle": "src/modules/chat/components/DispoPosteingang.jsx:72"
    },
    "lesen": [
     {
@@ -203,11 +203,11 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1269",
+     "zeile": "src/modules/chat/repository.js:1368",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
-     "quelle": "src/modules/chat/components/DispoPosteingang.jsx:46",
+     "quelle": "src/modules/chat/components/DispoPosteingang.jsx:72",
      "sieht": true,
      "garde": "eigen"
     }
@@ -247,9 +247,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1206)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1305)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1206",
+   "torOrt": "src/modules/chat/repository.js:1305",
    "eingabe": {
     "drole": "chefin",
     "michId": "d:vt2609.gf@josan.de",
@@ -263,7 +263,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/chat/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -294,12 +294,12 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:243",
+     "zeile": "src/modules/chat/repository.js:247",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/chat/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -334,9 +334,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1277)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1178",
+   "torOrt": "src/modules/chat/repository.js:1277",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -392,9 +392,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1277)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1178",
+   "torOrt": "src/modules/chat/repository.js:1277",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -435,7 +435,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -450,7 +450,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -458,7 +458,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1181",
+     "zeile": "src/modules/chat/repository.js:1280",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -468,11 +468,11 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1184",
+     "zeile": "src/modules/chat/repository.js:1283",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faden_archiviert",
-     "quelle": "src/modules/chat/repository.js:822"
+     "quelle": "src/modules/chat/repository.js:875"
     },
     {
      "porte": "chatRepository.archivieren",
@@ -525,9 +525,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1277)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1178",
+   "torOrt": "src/modules/chat/repository.js:1277",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -563,7 +563,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -609,9 +609,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1277)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1178",
+   "torOrt": "src/modules/chat/repository.js:1277",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Bettina Rau",
@@ -627,7 +627,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -658,12 +658,12 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1183",
+     "zeile": "src/modules/chat/repository.js:1282",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -698,9 +698,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:799)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:799",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -776,7 +776,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -784,7 +784,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:953",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1078",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -799,27 +799,27 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:698",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:804",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer korrekturMelden sur une mesure déjà gemeldet est refusé (schon_gemeldet) avant toute écriture : aucune seconde marque, aucune seconde ligne",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:701"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:714"
     },
     {
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:970",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1095",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_korrektur_gemeldet",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:709"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:722"
     },
     {
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:971",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -859,7 +859,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -871,9 +871,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:799)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:799",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -893,7 +893,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -912,13 +912,13 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
-     "bereich": "nichtkonformitaet"
+     "bereich": "nichtkonformitaet_massnahme"
     }
    ],
    "deckt": [
@@ -937,7 +937,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
@@ -959,9 +959,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:799)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:799",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -981,7 +981,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1012,14 +1012,14 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1094",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:107",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -1042,14 +1042,14 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
    ]
   },
   {
-   "id": "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle",
+   "id": "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:10",
    "akteur": {
@@ -1062,9 +1062,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "nachrichten",
-    "rolle": "lohn",
+    "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.nachrichten.lohn",
+    "zelle": "schreibrecht.nachrichten.einsatzleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -1072,7 +1072,7 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -1089,7 +1089,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Nachrichten & Abteilungs-Postfach » à Sabine Krug pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Nachrichten & Abteilungs-Postfach » à Marek Wolf pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1099,19 +1099,19 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:11",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1206)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1305)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1206",
+   "torOrt": "src/modules/chat/repository.js:1305",
    "eingabe": {
-    "drole": "lohn",
+    "drole": "einsatzleiter",
     "michId": "d:vt2609.lohn@josan.de",
     "basis": {
      "art": "rest",
@@ -1124,12 +1124,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "msgs",
      "anker": "msgs",
      "ort": "Mitteilungen › Posteingang der Mitarbeiter"
@@ -1143,12 +1143,12 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1269",
+     "zeile": "src/modules/chat/repository.js:1368",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1162,13 +1162,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.abteilungPosteingang : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.abteilungPosteingang : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
    },
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1177,19 +1177,19 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.alsGelesen#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:12",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1124)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1223)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1124",
+   "torOrt": "src/modules/chat/repository.js:1223",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -1202,12 +1202,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
      "ort": "Chat › Schichten › fil ouvert (lecture automatique à l'ouverture)"
@@ -1221,12 +1221,12 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1240,19 +1240,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.alsGelesen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.alsGelesen : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1261,21 +1261,21 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:13",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1277)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1178",
+   "torOrt": "src/modules/chat/repository.js:1277",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
-    "drole": "lohn",
+    "akteur": "Marek Wolf",
+    "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
     "basis": {
      "art": "rest",
@@ -1288,12 +1288,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "msgs",
      "anker": "msgs",
      "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
@@ -1307,12 +1307,12 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1326,13 +1326,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.archivieren : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.archivieren : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
    },
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1341,17 +1341,17 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:14",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1362)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1467)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1362",
+   "torOrt": "src/modules/chat/repository.js:1467",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8,
@@ -1362,17 +1362,17 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1387"
+     "quelle": "src/modules/chat/repository.js:1492"
     }
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "plan",
      "anker": "einsatzleiter-plan-kasten-dupliquer",
      "ort": "Wochenplan › Kasten dupliquer"
@@ -1386,12 +1386,12 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1405,7 +1405,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.bloeckeVerschieben : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.bloeckeVerschieben : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -1417,7 +1417,7 @@
     "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer"
    ],
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1426,17 +1426,95 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.dispoSenden#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.direktOeffnen#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:15",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1011)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1461)",
+   "tor": "chatRepository.direktOeffnen",
+   "torOrt": "src/modules/chat/repository.js:1461",
+   "eingabe": {
+    "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
+    "michName": "Kamil Nowak",
+    "partnerName": "<nom de M14>",
+    "partnerProfilId": "<id de profil de M14>"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "ort": "Chat › Schichten › un collègue › fil privé"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "chatRepository.direktOeffnen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/chat/repository.js:1532",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:chatRepository.direktOeffnen|LIVE RIGHT REMOVED",
+    "tor:chatRepository.direktOeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.direktOeffnen : refus",
+   "rezept": {
+    "schirm": "ma:chat",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
+   },
+   "funktion": [
+    "BE|mitarbeiter|mitarbeiter-chat-schicht"
+   ],
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:16",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1110)",
    "tor": "chatRepository.dispoSenden",
-   "torOrt": "src/modules/chat/repository.js:1011",
+   "torOrt": "src/modules/chat/repository.js:1110",
    "eingabe": {
     "konvId": "<id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>",
     "msg": {
@@ -1459,12 +1537,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "msgs",
      "anker": "einsatzleiter-msgs-envoyer",
      "ort": "Mitteilungen › Disposition-Chat › un fil ouvert › ➤"
@@ -1478,12 +1556,12 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1497,19 +1575,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.dispoSenden : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.dispoSenden : refus",
    "rezept": {
     "schirm": "msgs",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-msgs-envoyer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ » ; ancre non trouvée dans le code : « einsatzleiter-msgs-envoyer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-msgs-envoyer"
    ],
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1518,17 +1596,17 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:16",
+   "uhr": "2026-12-05T18:17",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1152)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1251)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1152",
+   "torOrt": "src/modules/chat/repository.js:1251",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -1543,12 +1621,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
      "ort": "Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren)"
@@ -1562,12 +1640,12 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1581,19 +1659,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.lesungZuruecknehmen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.lesungZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1602,17 +1680,17 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:17",
+   "uhr": "2026-12-05T18:18",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1144)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1243)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1144",
+   "torOrt": "src/modules/chat/repository.js:1243",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -1629,12 +1707,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
      "ort": "Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min)"
@@ -1648,12 +1726,12 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1667,19 +1745,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtBearbeiten : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.nachrichtBearbeiten : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1688,17 +1766,17 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:18",
+   "uhr": "2026-12-05T18:19",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1148)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1247)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1148",
+   "torOrt": "src/modules/chat/repository.js:1247",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -1715,12 +1793,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
      "ort": "Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht)"
@@ -1734,12 +1812,12 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1753,19 +1831,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtZuruecknehmen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.nachrichtZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1774,21 +1852,21 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:19",
+   "uhr": "2026-12-05T18:20",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1291)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1291",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
-    "drole": "lohn",
+    "akteur": "Marek Wolf",
+    "drole": "einsatzleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1800,12 +1878,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "msgs",
      "anker": "msgs",
      "ort": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen"
@@ -1819,12 +1897,12 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1838,13 +1916,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.reaktivieren : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.reaktivieren : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
    },
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1853,19 +1931,19 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:20",
+   "uhr": "2026-12-05T18:21",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:997)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:997",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "msg": {
      "vonId": "m07",
      "vonName": "Kamil Nowak",
@@ -1887,12 +1965,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
      "ort": "Chat › Schichten › fil de la Baustelle › ➤ Senden"
@@ -1906,12 +1984,12 @@
      "porte": "chatRepository.senden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
+     "halter": "einsatzleiter",
      "bereich": "nachrichten"
     }
    ],
@@ -1925,19 +2003,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.senden : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.senden : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1946,9 +2024,912 @@
    }
   },
   {
-   "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|lohn#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.antworten#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:21",
+   "uhr": "2026-12-05T18:22",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.antworten (src/modules/dispoteam/nachrichtenRepository.js:191)",
+   "tor": "dispoNachrichtenRepository.antworten",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:191",
+   "eingabe": {
+    "id": "dm-frage-lauf4-01",
+    "wert": "Ja",
+    "wer": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Frage reçue › Ja / Nein / la réponse"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.antworten",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.antworten|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.antworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.antworten : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.antworten : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Frage reçue › Ja / Nein / la réponse »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:23",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeAbgelehnt (src/modules/dispoteam/nachrichtenRepository.js:230)",
+   "tor": "dispoNachrichtenRepository.aufgabeAbgelehnt",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:230",
+   "eingabe": {
+    "id": "dm-aufg-lauf4-03",
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Aufgabe d'un expéditeur sans droit › « Nicht übernommen »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeAbgelehnt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeAbgelehnt|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.aufgabeAbgelehnt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeAbgelehnt : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeAbgelehnt : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Aufgabe d'un expéditeur sans droit › « Nicht übernommen » »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeErledigt (src/modules/dispoteam/nachrichtenRepository.js:204)",
+   "tor": "dispoNachrichtenRepository.aufgabeErledigt",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:204",
+   "eingabe": {
+    "id": "dm-aufg-lauf4-01",
+    "wer": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Aufgabe › « Erledigt »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeErledigt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeErledigt|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.aufgabeErledigt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeErledigt : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeErledigt : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Aufgabe › « Erledigt » »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:25",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:232)",
+   "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:232",
+   "eingabe": {
+    "id": "dm-empf-lauf4-01",
+    "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.aufgabeVermerken"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeVermerken : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeVermerken : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen » »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle",
+    "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:26",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.erinnerungAbsagen (src/modules/dispoteam/nachrichtenRepository.js:216)",
+   "tor": "dispoNachrichtenRepository.erinnerungAbsagen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:216",
+   "eingabe": {
+    "id": "dm-erin-lauf4-01",
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Erinnerung planifiée › « Absagen »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.erinnerungAbsagen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.erinnerungAbsagen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.erinnerungAbsagen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.erinnerungAbsagen : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.erinnerungAbsagen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Erinnerung planifiée › « Absagen » »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:27",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:115)",
+   "tor": "dispoNachrichtenRepository.gelesen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:115",
+   "eingabe": {
+    "ich": "marek.wolf@josan.app",
+    "ids": [
+     "dm-lauf4-01"
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.gelesen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.gelesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.gelesen : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.gelesen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule) »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.reagieren#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:28",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.reagieren (src/modules/dispoteam/nachrichtenRepository.js:162)",
+   "tor": "dispoNachrichtenRepository.reagieren",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:162",
+   "eingabe": {
+    "id": "dm-lauf4-01",
+    "emoji": "👍",
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › un message › appui long › 👍"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.reagieren",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.reagieren|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.reagieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.reagieren : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.reagieren : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › un message › appui long › 👍 »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:29",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.senden (src/modules/dispoteam/nachrichtenRepository.js:85)",
+   "tor": "dispoNachrichtenRepository.senden",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:85",
+   "eingabe": {
+    "id": "dm-lauf4-01",
+    "von": "marek.wolf@josan.app",
+    "vonName": "Marek Wolf",
+    "an": [
+     "annie@josan.app"
+    ],
+    "text": "LAUF 4, essai : kannst du KW48 gegenprüfen?",
+    "art": "nachricht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "dispoteam.senden",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.senden|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.senden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.senden : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "anker": [
+     "dispoteam.senden"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/dispoteam/components/DispoTeamPanel.jsx:590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.senden : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤ »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.uebernehmen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:124)",
+   "tor": "dispoNachrichtenRepository.uebernehmen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:124",
+   "eingabe": {
+    "alt": [],
+    "neu": [
+     {
+      "id": "sr-lauf4-01",
+      "from": "marek.wolf@josan.app",
+      "to": [
+       "annie@josan.app"
+      ],
+      "cc": [],
+      "text": "LAUF 4, essai Showroom",
+      "ts": "2026-11-28T10:00:00.000Z",
+      "readBy": [
+       "marek.wolf@josan.app"
+      ]
+     }
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Showroom › un message posté"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.uebernehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.uebernehmen : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.uebernehmen : ansicht « msgs », chemin « Mitteilungen › Showroom › un message posté »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:31",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.zuruecknehmen (src/modules/dispoteam/nachrichtenRepository.js:136)",
+   "tor": "dispoNachrichtenRepository.zuruecknehmen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:136",
+   "eingabe": {
+    "id": "dm-lauf4-01",
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "grund": "LAUF 4, essai : au mauvais collègue",
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › mon message › « Zurücknehmen » (motif Pflicht)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.zuruecknehmen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.zuruecknehmen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.zuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.zuruecknehmen : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.zuruecknehmen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › mon message › « Zurücknehmen » (motif Pflicht) »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zustellen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:32",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.zustellen (src/modules/dispoteam/nachrichtenRepository.js:154)",
+   "tor": "dispoNachrichtenRepository.zustellen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:154",
+   "eingabe": {
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team (la réception se pose seule, à l'ouverture ou au signal)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.zustellen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.zustellen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.zustellen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.zustellen : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.zustellen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team (la réception se pose seule, à l'ouverture ou au signal) »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|einsatzleiter#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1959,9 +2940,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "nachrichten",
-    "rolle": "lohn",
+    "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.nachrichten.lohn",
+    "zelle": "schreibrecht.nachrichten.einsatzleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -1969,7 +2950,7 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -1986,7 +2967,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Nachrichten & Abteilungs-Postfach » à Sabine Krug",
+   "text": "Le Master rend le droit « Nachrichten & Abteilungs-Postfach » à Marek Wolf",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1995,30 +2976,494 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.dispoSenden#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
-    "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle"
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.alsGelesen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.archivieren#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.direktOeffnen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.reaktivieren#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.antworten#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.reagieren#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.uebernehmen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zustellen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:34",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nichtkonformitaet_massnahme",
+    "rolle": "qm",
+    "an": false,
+    "zelle": "schreibrecht.nichtkonformitaet_massnahme.qm",
+    "vorher": "checked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht entzogen"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master retire le droit « Maßnahmen zu Nichtkonformitäten erfassen & melden » à Qualitätsmanagement pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:35",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:799)",
+   "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:799",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "massnahmeId": "NK-20261202-0001-M01",
+    "text": "PSA-Ausgabe erfolgt nun mit Unterschriftenliste.",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.korrekturMelden",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.korrekturMelden|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.korrekturMelden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.korrekturMelden : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:36",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:691)",
+   "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:691",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "art": "korrektur",
+    "text": "PSA-Ausgabe künftig mit Unterschriftenliste dokumentieren.",
+    "verantwortlich": "Tim Reuter",
+    "frist": "2026-12-10",
+    "aufgabeId": null,
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.massnahme",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.massnahmeHinzufuegen|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.massnahmeHinzufuegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeHinzufuegen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.massnahme"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:37",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:765)",
+   "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:765",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "massnahmeId": "NK-20261202-0001-M02",
+    "grund": "LAUF 4, essai : mesure ajoutée par erreur (doublon)",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.massnahmeZurueckziehen|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.massnahmeZurueckziehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.zuruecknehmen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:38",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:636)",
+   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:636",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.sofort",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.sofortmassnahme",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.sofortmassnahme|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.sofortmassnahme"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.sofortmassnahme : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.sofort"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|master|rechte-rueckgabe|nichtkonformitaet_massnahme|qm#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:39",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nichtkonformitaet_massnahme",
+    "rolle": "qm",
+    "an": true,
+    "zelle": "schreibrecht.nichtkonformitaet_massnahme.qm",
+    "vorher": "unchecked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master rend le droit « Maßnahmen zu Nichtkonformitäten erfassen & melden » à Qualitätsmanagement",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
    ]
   },
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:22",
+   "uhr": "2026-12-05T18:40",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1206)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1305)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1206",
+   "torOrt": "src/modules/chat/repository.js:1305",
    "eingabe": {
     "drole": "lohn",
     "michId": "d:vt2609.lohn@josan.de",
@@ -2078,15 +3523,15 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:23",
+   "uhr": "2026-12-05T18:41",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1277)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1178",
+   "torOrt": "src/modules/chat/repository.js:1277",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2148,15 +3593,15 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:24",
+   "uhr": "2026-12-05T18:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:799)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:799",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -2215,7 +3660,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
@@ -2224,15 +3669,15 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:25",
+   "uhr": "2026-12-05T18:43",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1291)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1291",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2290,15 +3735,15 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:26",
+   "uhr": "2026-12-05T18:44",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:765)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:765",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2357,21 +3802,21 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:27",
+   "uhr": "2026-12-05T18:45",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1291)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1291",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2411,7 +3856,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -2428,7 +3873,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2436,7 +3881,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1195",
+     "zeile": "src/modules/chat/repository.js:1294",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2446,11 +3891,11 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1199",
+     "zeile": "src/modules/chat/repository.js:1298",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faden_wieder_geoeffnet",
-     "quelle": "src/modules/chat/repository.js:837"
+     "quelle": "src/modules/chat/repository.js:890"
     },
     {
      "porte": "chatRepository.reaktivieren",
@@ -2532,15 +3977,15 @@
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:28",
+   "uhr": "2026-12-05T18:46",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1291)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1291",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2575,7 +4020,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1532",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -2615,15 +4060,15 @@
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:29",
+   "uhr": "2026-12-05T18:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1291)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1291",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Jonas Weber",
@@ -2638,7 +4083,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -2669,12 +4114,12 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1198",
+     "zeile": "src/modules/chat/repository.js:1297",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -2703,15 +4148,15 @@
   {
    "id": "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:30",
+   "uhr": "2026-12-05T18:48",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:765)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:765",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2750,7 +4195,7 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:663",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:769",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund: warum wird die Maßnahme zurückgezogen?",
@@ -2773,21 +4218,21 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:31",
+   "uhr": "2026-12-05T18:49",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:765)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:765",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2807,7 +4252,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -2826,13 +4271,13 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
-     "bereich": "nichtkonformitaet"
+     "bereich": "nichtkonformitaet_massnahme"
     }
    ],
    "deckt": [
@@ -2851,7 +4296,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
@@ -2867,15 +4312,15 @@
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:32",
+   "uhr": "2026-12-05T18:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:765)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:765",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2896,7 +4341,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -2927,14 +4372,14 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1094",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Maßnahme ist bereits zurückgezogen.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:98",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -2957,7 +4402,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
@@ -2966,15 +4411,15 @@
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:33",
+   "uhr": "2026-12-05T18:51",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:799)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:799",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -3037,7 +4482,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"

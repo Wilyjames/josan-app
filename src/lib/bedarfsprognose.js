@@ -326,11 +326,11 @@ export function bedarfsprognose({
       if (l) l.push(d); else docsJePerson.set(k, [d]);
     }
   }
-  const planbarCache = new Map();
+  const planbarCache = new Map(); const maSchluessel = new Map(mitarbeiter.map((ma) => [ma, { maId: text(ma.id), nk: namensSchluessel(ma.name) }])), frei = new Map();   // R3.4 perf : l'identité de chacun lue une fois ; congé/formation jugés une fois par (personne, jour), pas une fois par fonction
   const planbarAm = (maId, code, datum, iso) => {
     const k = `${maId}|${code}|${iso}`;
     if (planbarCache.has(k)) return planbarCache.get(k);
-    const v = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd).planbar;
+    const v = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }).planbar;   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     planbarCache.set(k, v);
     return v;
   };
@@ -352,8 +352,8 @@ export function bedarfsprognose({
       for (const t of tage) {
         bedarf += t.bedarf.get(code) || 0;
         for (const ma of mitarbeiter) {
-          const maId = text(ma.id);
-          const nk = namensSchluessel(ma.name);
+          const { maId, nk } = maSchluessel.get(ma);
+          let fr = frei.get(t); if (!fr) { fr = new Map(); frei.set(t, fr); } let ft = fr.get(ma); if (ft === undefined) { ft = Array.isArray(antraege) && abwesenheitAm({ antraege }, ma, t.iso) ? 1 : Array.isArray(schulungen) && schulungAm({ schulungen }, ma, t.iso) ? 2 : 0; fr.set(ma, ft); }
           // S044-7 : on interroge par identifiant d'abord, par nom ensuite.
           const belegt = (maId ? t.belegt.get(`id:${maId}`) : null) || t.belegt.get(`name:${nk}`) || null;
           const schonHier = !!belegt && belegt.funktionen.has(code);
@@ -369,10 +369,10 @@ export function bedarfsprognose({
           };
 
           // ① LES EXCLUSIONS DURES, dans l'ordre de la porte du planning.
-          if (Array.isArray(antraege) && abwesenheitAm({ antraege }, ma, t.iso)) {
+          if (ft === 1) {
             merken(ausgenommen, AUSNAHME.ABWESEND); continue;
           }
-          if (Array.isArray(schulungen) && schulungAm({ schulungen }, ma, t.iso)) {
+          if (ft === 2) {
             merken(ausgenommen, AUSNAHME.SCHULUNG); continue;
           }
           // ② LES PIÈCES, JUGÉES À LA DATE DU JOUR — par les deux juges, jamais

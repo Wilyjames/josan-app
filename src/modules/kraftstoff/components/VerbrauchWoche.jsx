@@ -13,7 +13,7 @@
 //     `VerbrauchMeineWoche.jsx`, et reprend les trois cases d ici.
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -22,6 +22,7 @@ import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
 // ne servaient plus qu'au controle editable, desormais dans Einstellungen
 // (KraftstoffEinstellungen.jsx) -- ce fichier ne les importe plus.
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
   FAHRT_MOTIVE, SCHAETZ_WORT, VERBRAUCH_QUELLE, wochenTage, aktuelleWoche,
@@ -31,7 +32,7 @@ import {
 const zahl = (x, n = 1) => (x == null ? "" : String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ","));
 const wocheVon = (w) => {
   const t = wochenTage(w);
-  return t.length ? `${w.tag} · ${dateLabel(revDate(t[0]))}` : String((w && w.tag) || "");
+  return t.length ? (String((w && w.tag) || "").includes(dateLabel(revDate(t[0])).slice(0, 5)) ? String(w.tag) : `${w.tag} · ${dateLabel(revDate(t[0]))}`) : String((w && w.tag) || "");   // AUD-D11-409 (04.11.2026) : « 02.11-08.11.26 · 02.11.26 » répétait le lundi ; le libellé de la semaine le porte déjà.
 };
 const sortiertNachLundi = (weeks) => [...(weeks || [])]
   .filter((w) => w && wochenTage(w).length)
@@ -63,9 +64,20 @@ export function Schaetzung({ s }) {
   );
 }
 
+// La defalque 416 ③ / 419 ④ (Schaetzung - Ausgezahlt), sous son propre libelle
+// (verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd). Le negatif se voit.
+export function RestSchaetzung({ z }) {
+  if (z.restSchaetzung == null) return <span className="kfv-leer">—</span>;
+  return <b className={"tnum" + (z.restSchaetzung < 0 ? " kfv-neg" : "")}>{euro(z.restSchaetzung)}</b>;
+}
+
+// Decision Inhaber (lot kraftstoff-rest) : Rest = somme (ausgezahlt - Tankbeleg)
+// des Anfragen payees ; une payee sans Beleg se dit « Tankbeleg fehlt », hors somme.
 export function Rest({ z }) {
-  if (z.rest == null) return <span className="kfv-leer">—</span>;
-  return <b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>;
+  const ohne = (z.restOhneBeleg || []).length;
+  const fehlt = ohne ? <span className="kfv-offen" data-anker="kfv-rest-beleg-fehlt">{`${ohne} × ${tt("Tankbeleg fehlt")}`}</span> : null;
+  if (z.rest == null) return <span><span className="kfv-leer">—</span>{fehlt}</span>;
+  return <span><b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>{fehlt}</span>;
 }
 
 /** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
@@ -137,8 +149,8 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
 
   return (
     <section className="sec kfv" data-anker="kraftstoff.verbrauch">
-      <div className="sec-h"><span className="sec-n">⛽</span>
-        <span className="sec-t">{tt("VERBRAUCH DER WOCHE — SCHÄTZUNG UND AUSZAHLUNG")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
+        <span className="sec-t">{tt("Verbrauch der Woche — Schätzung und Auszahlung")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Die Schätzung kommt aus dem Wochenplan: jede Schicht mit Auto, hin und zurück, mal den Verbrauch des zugeordneten Fahrzeugs. Jede Auszahlung für eine Schicht der Woche wird abgezogen; Fahrten außerhalb des Plans zählen getrennt.")}</div>
         <div className="kfv-wahl no-print" data-anker="kraftstoff.verbrauch-woche-wahl">
@@ -165,6 +177,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                   {w.tage.map((iso, i) => <th key={iso} scope="col" className="kfv-tag">{tt(DAYS_S[i])}</th>)}
                   <th scope="col">{tt("Ausgezahlt (Schicht)")}</th>
                   <th scope="col" className="kfv-aus" title={tt("Tankgeld für Schichten, bei denen der Einsatzplaner kein Auto angehakt hat")}>{tt("Ausgezahlt (ohne Auto)")}</th>
+                  <th scope="col">{tt("Schätzung − Ausgezahlt")}</th>
                   <th scope="col">{tt("Rest")}</th>
                   <th scope="col">{tt("Abweichung")}</th>
                   {FAHRT_MOTIVE.map((m) => <th key={m.id} scope="col" className="kfv-aus">{tt(m.wort)}</th>)}
@@ -182,6 +195,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                         {!t.fahrten ? "" : (t.eur == null ? "?" : euro(t.eur))}</td>))}
                     <td className="tnum">{euro(z.ausgezahlt)}{z.ohnePlan && <span className="kfv-offen">{tt("ohne Fahrt im Plan")}</span>}</td>
                     <td className="kfv-aus tnum">{z.ohneAuto ? euro(z.ohneAuto) : ""}</td>
+                    <td><RestSchaetzung z={z} /></td>
                     <td><Rest z={z} /></td>
                     <td className="tnum">
                       {z.abweichungPz == null ? "—" : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}
@@ -224,15 +238,17 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   //  Chaque semaine se balaie sous SON prefixe : une semaine plus ancienne,
   //  que ce volet ne regarde plus, garde sa cloche tant que son fait dure.
   // ============================================================
+  // 26.10.2026 · PERF WP3 : la cloche ne repart que sur un soll NEUF, un tour à la fois.
+  const [tor] = useState(() => waechterTor());
   useEffect(() => {
     if (!wochen) return;
     const g = verbrauchAlarmGlocken(wochen, { tt });
-    (async () => {
+    tor.lauf(sollSignatur(g.lot, g.jeWoche), async () => {
       if (g.lot.length) await notificationsRepository.sendeAlle(g.lot);
       for (const w of g.jeWoche)
         await notificationsRepository.raeumeAuf({ praefix: w.praefix,
           typen: [VERBRAUCH_PRUEF_TYP], sollIds: w.sollIds });
-    })().catch((e) => console.warn("[kraftstoff] Wochenschätzung Cloche", e));
+    }).catch((e) => console.warn("[kraftstoff] Wochenschätzung Cloche", e));
   }, [wochen]);
   if (!alarme.length) return null;
   return (

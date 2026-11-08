@@ -295,7 +295,7 @@ async function reconnecterSiNecessaire(page, mail, pw) {
   await page.reload({ waitUntil: "domcontentloaded" });
   await new Promise((s) => setTimeout(s, 3000));
   if (await surFormulaireConnexion(page)) { await anmelden(page, mail, pw); await new Promise((s) => setTimeout(s, 1500)); }
-  const okRenav = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Scheine", { p: page });
+  const okRenav = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Befähigungen", { p: page });
   if (!okRenav) throw new Error("re-navigation 'Dokumente & Scheine' apres reconnexion a echoue");
   await stabil(page, { minMs: 400 });
 }
@@ -368,7 +368,7 @@ try {
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
 
-  const okNav1 = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Scheine", { p: page });
+  const okNav1 = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Befähigungen", { p: page });
   if (!okNav1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 

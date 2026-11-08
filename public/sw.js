@@ -1,6 +1,7 @@
-// Service Worker Josan Cockpit — stratégie "réseau d'abord, cache en secours".
-// En ligne : toujours la dernière version depuis Cloudflare.
-// Hors ligne : dernière page vue. Les appels externes (Supabase, etc.) ne sont pas interceptés.
+// Service Worker Josan Cockpit — fichiers hachés (/assets/*) : cache d'abord (immuables) ;
+// pages : réseau d'abord avec échéance (NETZ_FRIST_MS), cache en secours (O01, 26.10.2026).
+// En ligne : toujours la dernière version de la page depuis Cloudflare.
+// Hors ligne ou réseau lent : dernière page vue. Les appels externes (Supabase, etc.) ne sont pas interceptés.
 // + Web Push (PLAN-V2 §4.5/§5) : handlers `push` (affichage) et `notificationclick`
 //   (deep-link data.url) — payload JSON envoyé par l'Edge Function push-dispatch.
 const CACHE = "josan-cockpit-v2";
@@ -34,7 +35,7 @@ const BUILD = "__BUILD__";
 //  dont l'onglet tourne encore sur le build précédent garde ainsi ses
 //  fichiers ; c'est le build d'il y a trois semaines qui part.
 // ---------------------------------------------------------------------------
-const MAX_ASSETS = 120;
+const MAX_ASSETS = 140; // 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
 function zuVielAssets(urls, max) {
@@ -57,6 +58,23 @@ async function beschneideCache() {
 // Le ménage coûte un parcours du cache : on ne le refait pas à chaque
 // fichier téléchargé, seulement de loin en loin (et à chaque activation).
 let seitLetztemSchnitt = 0;
+
+// 03.11.2026 (Inhaber, Safari) — die Seiten, die frühere Worker je Adresse abgelegt haben (« /ma/plan »,
+// « /lage » …), sind HTML eines alten Builds. Bei der Aktivierung gehen sie : es bleiben die Dateien
+// (/assets, Bilder) und die Schale KERN, die install() eben frisch geholt hat.
+async function alteSeitenWeg() {
+  try {
+    const c = await caches.open(CACHE);
+    const eintraege = await c.keys();
+    const kern = new Set(KERN.map((u) => new URL(u, self.location.origin).href));
+    const weg = eintraege.filter((r) => {
+      const u = new URL(r.url);
+      return !kern.has(u.origin + u.pathname) && !/\.[a-z0-9]{2,5}$/i.test(u.pathname);
+    });
+    await Promise.all(weg.map((r) => c.delete(r)));
+    return weg.length;
+  } catch { return 0; }
+}
 // Coquille précachée à l'installation (P8 offline) : l'app démarre hors ligne
 // même si la page n'a jamais été revisitée ; les JS/CSS hachés entrent dans le
 // cache au premier chargement en ligne (handler fetch ci-dessous).
@@ -75,6 +93,22 @@ const KERN = ["/", "/index.html", "/manifest.webmanifest", "/logo.png", "/icon-1
 // `/favicon.svg` laissait ZÉRO entrée en cache — ni `/`, ni `/index.html`, ni
 // le manifeste — et le `.catch(() => {})` rendait l'échec muet. On pose donc
 // les fichiers UN PAR UN : ce qui répond entre, ce qui manque est NOMMÉ.
+// 04.11.2026 · AUD-D20-G5-004 (Business-Audit) — LE DÉMARRAGE HORS LIGNE RENDAIT UNE PAGE BLANCHE (net::ERR_FAILED).
+// Cloudflare répond à « /index.html » par 307 → « / » (assets.html_handling = auto-trailing-slash, défaut ; staging vérifié
+// le 04.11). `fetch` suit la redirection et rend une réponse `redirected = true` ; elle entrait au cache telle quelle, et
+// c'est ELLE que `ausCache` sert à toute page. Une navigation a le mode de redirection « manual » : le navigateur rejette
+// une réponse redirigée venue du worker comme une erreur réseau — la coquille hors ligne n'arrivait jamais.
+// `sauber` en refait une réponse simple (même corps, même statut, mêmes en-têtes) : à l'écriture ET à la lecture, pour
+// guérir les caches qu'un worker précédent a déjà remplis. (`ablegen` n'en reçoit jamais : une navigation suit les
+// redirections en mode « manual », sa réponse redirigée est opaque, non `ok`, donc refusée par la garde `abgelehnt`.)
+async function sauber(res) {
+  if (!res || !res.redirected) return res;
+  try {
+    const koerper = await res.blob();
+    return new Response(koerper, { status: res.status, statusText: res.statusText, headers: res.headers });
+  } catch { return res; }
+}
+
 async function kernVorladen() {
   const fehlt = [];
   try {
@@ -82,7 +116,7 @@ async function kernVorladen() {
     for (const u of KERN) {
       try {
         const res = await fetch(u);
-        if (res && res.ok) await c.put(u, res);
+        if (res && res.ok) await c.put(u, await sauber(res));   // AUD-D20-G5-004 : jamais une copie redirigée
         else fehlt.push(u + " (" + (res && res.status) + ")");
       } catch { fehlt.push(u + " (Netz)"); }
     }
@@ -91,6 +125,74 @@ async function kernVorladen() {
   // Un Service Worker n'a pas de Verlauf — la console est sa seule trace.
   if (fehlt.length) console.warn("[sw] Offline-Schale unvollstaendig:", fehlt.join(", "));
   return fehlt;
+}
+
+// 06.11.2026 · FAUL-HORS-LIGNE (LAUF 4) — LES ÉCRANS DU MA, HORS LIGNE SANS VISITE PRÉALABLE.
+// Treize écrans du MA arrivent par `faul(() => import(…))` : sans ce vorrat, un écran jamais ouvert
+// en ligne ne s'ouvrait pas au sous-sol. `scripts/lib/ma-vorrat.mjs` remplace le marqueur par la liste
+// des chunks (fermeture d'imports + CSS) au build. Posée ici, dans le SW, APRÈS l'activation (m-3 ci-dessous) :
+//  · jamais hors ligne (`onLine === false`) ni en données économisées (`saveData`) ;
+//  · `fetch` seulement — aucun `import()`, donc jamais de `vite:preloadError` ni de hartNeuLaden (B-1bis) ;
+//  · un échec est NOMMÉ en console et ne retire rien du cache ; un fichier déjà là n'est pas retéléchargé.
+const MA_VORRAT = [] /*__MA_VORRAT__*/;
+const VORRAT_FRIST_MS = 15000;   // échéance d'UN fichier
+// m-2 (relecture T1) : un budget pour TOUT le vorrat. En « lie-fi » (onLine vrai, rien ne répond), 20 × 15 s
+// dépassaient la limite d'événement du navigateur (~5 min). Au-delà du budget on abandonne proprement :
+// les fichiers restants sont nommés, rien n'est retiré, le prochain passage reprend où l'on s'est arrêté.
+const VORRAT_BUDGET_MS = 60000;
+// m-3 (relecture T1) : le vorrat ne retarde plus `install` ni donc `skipWaiting` — une mise à jour reste
+// immédiate (décision du 06.09 et Wilfrid le 14.10 : « quand on fait un update pendant que quelqu'un
+// travaille, ça le déconnecte », voir `activate`). Il part au premier `fetch` de la page servi par ce worker (FetchEvent.waitUntil le garde en
+// vie), après VORRAT_VERZUG_MS : le démarrage de la page passe d'abord, et les fichiers qu'elle a déjà
+// mis au cache ne sont pas retéléchargés. Pas dans `activate` : tant qu'il n'est pas résolu, les `fetch`
+// de la page attendent. Un passage incomplet est repris au plus tôt VORRAT_PAUSE_MS plus tard.
+const VORRAT_VERZUG_MS = 8000;
+const VORRAT_PAUSE_MS = 60000;
+
+/** Décision pure — le vorrat peut-il partir ? */
+function vorratErlaubt(nav) {
+  if (!nav) return true;
+  if (nav.onLine === false) return false;
+  if (nav.connection && nav.connection.saveData) return false;
+  return true;
+}
+
+async function maVorratLaden(liste = MA_VORRAT, nav = self.navigator, { budgetMs = VORRAT_BUDGET_MS, fristMs = VORRAT_FRIST_MS, uhr = Date.now } = {}) {
+  if (!liste.length || !vorratErlaubt(nav)) return { geholt: 0, fehlt: [] };
+  const fehlt = []; let geholt = 0;
+  const ende = uhr() + budgetMs;
+  try {
+    const c = await caches.open(CACHE);
+    for (const u of liste) {
+      if (!vorratErlaubt(nav)) { fehlt.push(u + " (offline)"); continue; }   // le réseau tombe en route : on s'arrête de demander
+      const rest = ende - uhr();
+      if (rest <= 0) { fehlt.push(u + " (Budget)"); continue; }   // m-2 : budget épuisé, on n'attend plus rien
+      try {
+        if (await c.match(u)) continue;
+        const ab = typeof AbortController === "function" ? new AbortController() : null;
+        const t = ab ? setTimeout(() => ab.abort(), Math.min(fristMs, rest)) : null;
+        let res;
+        try { res = await fetch(u, ab ? { signal: ab.signal } : undefined); } finally { if (t) clearTimeout(t); }
+        if (res && res.ok) { await c.put(u, await sauber(res)); geholt++; }
+        else fehlt.push(u + " (" + (res && res.status) + ")");
+      } catch { fehlt.push(u + " (Netz)"); }
+    }
+  } catch { return { geholt, fehlt }; }
+  if (fehlt.length) console.warn("[sw] MA-Vorrat unvollstaendig:", fehlt.join(", "));
+  return { geholt, fehlt };
+}
+
+// m-3 : le déclencheur, appelé par le handler `fetch`. Un seul passage à la fois ; fini une fois complet.
+let vorratLauf = null; let vorratFertig = false; let vorratNaechster = 0;
+function vorratAnstossen(e, { nav = self.navigator, laden = maVorratLaden, verzugMs = VORRAT_VERZUG_MS, uhr = Date.now } = {}) {
+  if (vorratFertig || vorratLauf || !MA_VORRAT.length || uhr() < vorratNaechster || !vorratErlaubt(nav)) return null;
+  vorratLauf = new Promise((r) => setTimeout(r, verzugMs))
+    .then(() => laden(MA_VORRAT, nav))
+    .then((r) => { if (r && !r.fehlt.length) vorratFertig = true; else vorratNaechster = uhr() + VORRAT_PAUSE_MS; })
+    .catch(() => { vorratNaechster = uhr() + VORRAT_PAUSE_MS; })   // m-1 : un vorrat qui lève ne fait jamais tomber le worker
+    .finally(() => { vorratLauf = null; });
+  try { e.waitUntil(vorratLauf); } catch { /* événement déjà fini : le passage court quand même */ }
+  return vorratLauf;
 }
 
 // Décision du 06.09.2026 : une mise à jour ne demande plus de confirmation.
@@ -102,7 +204,7 @@ const UPDATE_MARKER = "/__josan-sw-update__";
 self.addEventListener("install", (e) => {
   const istUpdate = !!self.registration.active;
   e.waitUntil((async () => {
-    await kernVorladen();
+    await kernVorladen();   // 06.11 FAUL-HORS-LIGNE (m-3) : le vorrat du MA ne part plus ici, voir vorratAnstossen
     try {
       const c = await caches.open(UPDATE_CACHE);
       await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));
@@ -123,6 +225,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   const alle = await caches.keys();
   await Promise.all(alle.filter((k) => k.startsWith("josan-cockpit-") && k !== CACHE).map((k) => caches.delete(k)));
   // …et, DANS le cache courant, les fichiers des builds révolus.
+  await alteSeitenWeg();   // 03.11. : alte Seiten je Adresse (vor diesem Build) verlassen den Cache
   await beschneideCache();
   seitLetztemSchnitt = 0;
   await self.clients.claim();
@@ -186,9 +289,44 @@ self.addEventListener("push", (e) => {
     data: { url: d.url || "/" },
     // kritisch (§5 : accusé obligatoire) reste affiché jusqu'à interaction.
     requireInteraction: d.prioritaet === "kritisch",
+    ...pushSignal(d),
   };
-  e.waitUntil(self.registration.showNotification(titel, opts));
+  e.waitUntil((async () => {
+    await self.registration.showNotification(titel, opts);
+    await pushNachher(d);
+  })());
 });
+
+// 05.11.2026 · Lot E5 — SON, VIBRATION, PASTILLE, CLOCHE OUVERTE.
+// Le téléphone vibrait selon son seul réglage par défaut, l'icône de l'app ne
+// portait aucun chiffre tant que l'app était fermée, et une app OUVERTE
+// apprenait l'avis par le temps réel seulement (ou 20 s plus tard). Le son
+// reste celui du système (`silent: false`) : une notification web ne peut pas
+// en choisir un autre. Le résumé (`josan-sammel`) remplace le précédent ET
+// sonne de nouveau (`renotify`). La pastille compte les avis encore dans la
+// barre de notifications (ou `anzahl` du résumé, si plus grand) ; l'app,
+// dès qu'elle s'ouvre, y pose le compte exact des non lus (NotificationBell).
+// Le banc extrait ces deux fonctions du fichier livré (e5-push-sammeln-und-sw).
+function pushSignal(d) {
+  const p = d && d.prioritaet === "hoch" ? "wichtig" : d && d.prioritaet;
+  const vibrate = p === "kritisch" ? [300, 120, 300, 120, 300] : p === "wichtig" ? [200, 100, 200] : [120];
+  const aus = { vibrate, silent: false, timestamp: Date.now() };
+  if (d && d.tag && /^josan-sammel/.test(String(d.tag))) aus.renotify = true;
+  return aus;
+}
+async function pushNachher(d) {
+  try {
+    if (self.navigator && typeof self.navigator.setAppBadge === "function") {
+      const offen = await self.registration.getNotifications();
+      const n = Math.max(offen.length, Number(d && d.anzahl) || 0);
+      await self.navigator.setAppBadge(n);
+    }
+  } catch { /* pas de pastille sur ce système : la notification suffit */ }
+  try {
+    const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const w of fenster) { try { w.postMessage({ typ: "push-eingang", id: (d && d.id) || null }); } catch { /* fermée */ } }
+  } catch { /* aucune fenêtre */ }
+}
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
@@ -253,6 +391,10 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co.
+  // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du
+  // serveur, jamais une copie. 06.11 (notif-bout-en-bout P7) : ce garde était
+  // tombé DANS le commentaire de la ligne précédente et ne tournait pas.
+  if (url.searchParams.has("frisch")) return;
   // AUDIT 08.08 — on mettait TOUTE réponse en cache, y compris le repli SPA.
   // Après un déploiement, un ancien fichier `…-D5j_lkT-.js` n'existe plus et
   // le serveur répond `index.html` (200, text/html). On enregistrait donc du
@@ -260,6 +402,7 @@ self.addEventListener("fetch", (e) => {
   // toujours, bien après la correction. Une réponse dont le TYPE ne
   // correspond pas à ce qui était demandé n'a rien à faire dans le cache.
   const istSkript = /\.(js|mjs|css)$/i.test(url.pathname);
+  try { vorratAnstossen(e); } catch { /* m-1 : jamais au prix de la requête */ }   // 06.11 FAUL-HORS-LIGNE (m-3) : les écrans du MA, après le démarrage, réseau présent seulement
   // 02.09.2026 — décision de Wilfrid, les 245 : la garde `fehlgeleitet`
   // reçoit sa JUMELLE EN LECTURE. La règle écrite juste au-dessus ne valait
   // que pour l'ÉCRITURE — « une réponse dont le TYPE ne correspond pas à ce
@@ -272,41 +415,117 @@ self.addEventListener("fetch", (e) => {
   // elle attend des octets). Le repli SPA n'a de sens que pour une PAGE ; une
   // URL de FICHIER se reconnaît à son extension, et `.html` reste une page.
   const istDatei = istSkript || (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname));
-  e.respondWith(
-    fetch(req)
-      .then((res) => {
-        const typ = res.headers.get("content-type") || "";
-        const fehlgeleitet = istSkript && /text\/html/i.test(typ);
-        // « Une réponse que le serveur a REFUSÉE (503/404/401) est écrite dans
-        // le cache et devient l'app hors ligne » (02.09.2026, agents). Le
-        // filtre `fehlgeleitet` ci-dessus ne regarde que le croisement
-        // type/extension : un 503 `text/html` sur « / » n'est pas un script,
-        // donc il entrait en cache — et le lendemain, dans un tunnel, le
-        // repli de la l.155 servait la page d'erreur d'hier comme si elle
-        // était l'app. Même trou pour un 404 `text/plain` sous une URL de
-        // chunk. On ne garde que ce que le serveur a VRAIMENT servi : `ok`
-        // (200-299), et jamais un 206 — un fragment n'est pas un fichier, et
-        // le vrai `Cache.put` le refuse de toute façon.
-        const abgelehnt = !res.ok || res.status === 206;
-        if (!fehlgeleitet) {
-          if (!abgelehnt) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-            // Le cache reste borné même sans nouvelle activation (un onglet
-            // resté ouvert des semaines télécharge, lui aussi, sans fin).
-            if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
-          }
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((r) => {
-        if (r) return r;
-        // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
-        // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
-        // import de module échouer avec un message lisible — plutôt qu'un
-        // écran mort dont rien ne dit la cause.
-        if (istDatei) return new Response("", { status: 504, statusText: "Offline", headers: { "content-type": "text/plain" } });
-        return caches.match("/index.html");
-      }))
-  );
+  // ------------------------------------------------------------------
+  //  26.10.2026 · O01 — LE SECOURS N'ATTEND PLUS L'ÉCHEC DU RÉSEAU.
+  //  Avant : TOUT passait par `fetch(req)` d'abord, le cache n'était lu que
+  //  dans le `catch`. Sur un réseau dégradé (tunnel, edge), chaque fichier haché
+  //  attendait le délai du navigateur avant de retomber sur une copie qui, elle,
+  //  ne change JAMAIS : le nom porte l'empreinte. Maintenant :
+  //   · /assets/* (nom haché, immuable) : CACHE D'ABORD — une copie saine est
+  //     rendue sans toucher au réseau ; absente, on va chercher et on garde.
+  //   · pages (« / », « /loehne », *.html) : RÉSEAU D'ABORD avec une échéance
+  //     (NETZ_FRIST_MS). Passé ce délai, la copie en cache est servie (si elle
+  //     existe) et le réseau continue en arrière-plan pour la remettre à jour ;
+  //     sans copie, on attend le réseau comme avant.
+  //   · autres fichiers (/ocr, images, vidéo) : réseau d'abord, comme avant.
+  //  Les gardes d'écriture (type, refus, 206) et le 504 honnête restent ceux
+  //  de 02.09 : ils vivent dans `ablegen` et `ausCache` ci-dessous.
+  // ------------------------------------------------------------------
+  const NETZ_FRIST_MS = 1500; // R3.5.5 O01 : 3500 → 1500 (Koordinator #20 6483262740, Warmstart-Messung #35)
+  const istGehasht = istDatei && url.pathname.startsWith("/assets/");
+  // Un fragment (Range, vidéo de fond) ne se rend pas depuis le cache : la copie
+  // serait entière (200) là où le navigateur attend un 206.
+  const teilAnfrage = !!(req.headers && typeof req.headers.get === "function" && req.headers.get("range"));
+  const ablegen = (res) => {
+    const typ = res.headers.get("content-type") || "";
+    const fehlgeleitet = istSkript && /text\/html/i.test(typ);
+    // « Une réponse que le serveur a REFUSÉE (503/404/401) est écrite dans
+    // le cache et devient l'app hors ligne » (02.09.2026, agents). Le
+    // filtre `fehlgeleitet` ci-dessus ne regarde que le croisement
+    // type/extension : un 503 `text/html` sur « / » n'est pas un script,
+    // donc il entrait en cache — et le lendemain, dans un tunnel, le
+    // repli servait la page d'erreur d'hier comme si elle était l'app.
+    // Même trou pour un 404 `text/plain` sous une URL de chunk. On ne
+    // garde que ce que le serveur a VRAIMENT servi : `ok` (200-299), et
+    // jamais un 206 — un fragment n'est pas un fichier, et le vrai
+    // `Cache.put` le refuse de toute façon.
+    const abgelehnt = !res.ok || res.status === 206;
+    if (!fehlgeleitet) {
+      if (!abgelehnt) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        // 03.11.2026 (Inhaber, Safari) : jede frische Seite wird AUCH die eine Kopie /index.html, aus der
+        // ausCache Seiten liefert — nie mehr die alte Seite einer Adresse (/ma/plan …) nach einem Deploy.
+        if (!istDatei && /text\/html/i.test(typ) && url.pathname !== "/index.html") { const seite = res.clone(); caches.open(CACHE).then((c) => c.put("/index.html", seite)).catch(() => {}); }
+        // Le cache reste borné même sans nouvelle activation (un onglet
+        // resté ouvert des semaines télécharge, lui aussi, sans fin).
+        if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
+      }
+    }
+    return res;
+  };
+  const vomNetz = () => fetch(req).then(ablegen);
+  const ausCache = () => (istDatei ? caches.match(req) : caches.match("/index.html").then((r) => r || caches.match(req)).then((r) => r || caches.match("/"))).then((r) => {   // 03.11. : Seiten aus der EINEN frischen Kopie · AUD-D20-G5-004 : sonst die Schale « / » aus KERN
+    if (r) return istDatei ? r : sauber(r);   // AUD-D20-G5-004 : eine Seite nie als umgeleitete Antwort (Navigation = ERR_FAILED)
+    // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
+    // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
+    // import de module échouer avec un message lisible — plutôt qu'un
+    // écran mort dont rien ne dit la cause.
+    if (istDatei) return new Response("", { status: 504, statusText: "Offline", headers: { "content-type": "text/plain" } });
+    return caches.match("/index.html");
+  });
+
+  if (istGehasht && !teilAnfrage) {
+    e.respondWith(caches.match(req).then((r) => {
+      // Une copie du mauvais type (HTML sous une URL de script, écrite par un
+      // très ancien worker) ne vaut rien : on la contourne.
+      const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
+      if (r && !(istSkript && /text\/html/i.test(typ))) return r;
+      return vomNetz().catch(ausCache);
+    }, () => vomNetz().catch(ausCache)));
+    return;
+  }
+
+  // 03.11.2026 (PERF, audit client) — LES POLICES : nom NON haché (/fonts/inter.css,
+  // /fonts/inter-latin.woff2…), mais déclarées `immutable` dans _headers. Elles
+  // passaient par « réseau d'abord » : à chaque démarrage, un aller-retour avant la
+  // première peinture du texte. CACHE D'ABORD AVEC REVALIDATION EN FOND : la copie
+  // part tout de suite, le réseau la remplace pour le démarrage suivant (via `ablegen`,
+  // donc avec les mêmes gardes : type, refus, 206). Sans copie : réseau, comme avant.
+  // Ni pages ni /index.html ne passent ici : hartNeuLaden/alteSeitenWeg sont intacts.
+  if (istDatei && url.pathname.startsWith("/fonts/") && !teilAnfrage) {
+    e.respondWith(caches.match(req).then((r) => {
+      const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
+      if (r && !(istSkript && /text\/html/i.test(typ))) {
+        e.waitUntil(vomNetz().then(() => {}, () => {}));
+        return r;
+      }
+      return vomNetz().catch(ausCache);
+    }, () => vomNetz().catch(ausCache)));
+    return;
+  }
+
+  if (!istDatei) {
+    const netz = vomNetz();
+    e.waitUntil(netz.then(() => {}, () => {})); // le worker vit tant que le réseau travaille : la copie se rafraîchit
+    e.respondWith(new Promise((fertig) => {
+      let erledigt = false;
+      const timer = setTimeout(() => {
+        if (erledigt) return;
+        ausCache().then((r) => { if (r && !erledigt) { erledigt = true; fertig(r); } }, () => {});
+      }, NETZ_FRIST_MS);
+      netz.then((res) => {
+        clearTimeout(timer);
+        if (!erledigt) { erledigt = true; fertig(res); }
+      }, () => {
+        clearTimeout(timer);
+        if (erledigt) return;
+        erledigt = true;
+        ausCache().then(fertig, () => fertig(undefined));
+      });
+    }));
+    return;
+  }
+
+  e.respondWith(vomNetz().catch(ausCache));
 });

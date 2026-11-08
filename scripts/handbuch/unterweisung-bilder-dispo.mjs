@@ -42,7 +42,7 @@ const CAMPAGNE = [
   ["fuhrpark", [["fzliste", "Fahrzeugliste"], ["fzwartung", "TÜV & Wartung"], ["fzprotokoll", "Übergabe-Protokolle"], ["fzfuehrerschein", "Führerscheine"]]],
   ["material", [["material", "Material"], ["matverfolgung", "Material-QR"]]],
   ["lnb", [["ln", "Leistungsnachweise"], ["speicher", "Speicher"]]],
-  ["verwaltung", [["dokumente", "Dokumente & Scheine"], ["urlaubverw", "Urlaub"], ["schulungen", "Schulungen"], ["medizinisch", "Medizin. Unterlagen"]]],
+  ["verwaltung", [["dokumente", "Dokumente & Befähigungen"], ["urlaubverw", "Urlaub"], ["schulungen", "Schulungen"], ["medizinisch", "Medizin. Unterlagen"]]],
   ["lohn", [["lohnauto", "Lohn (automatisch)"], ["lohnmonat", "Lohn-Monat"], ["loehne", "Stundenlöhne"]]],
   ["statistiker", [["rentab", "Rentabilität je Baustelle"], ["defizit", "Defizit-Analyse"], ["statzuord", "Kosten-Zuordnung"]]],
   ["projektmanager", [["projekte", "Projekte & Nachträge"]]],

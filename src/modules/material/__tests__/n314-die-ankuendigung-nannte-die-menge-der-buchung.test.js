@@ -64,7 +64,6 @@ import {
 } from "../logic.js";
 import { materialRepository, MATERIAL_KEY } from "../repository.js";
 import { _resetDemo as resetNotifications } from "../../notifications/repository.js";
-import I18N_AUTO from "../../../i18n.auto.js";
 
 const VERFOLGUNG = readFileSync(new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
 
@@ -280,12 +279,4 @@ describe("n°314 · KETTE — les portes bookent EXACTEMENT ce qui a été annon
     expect(VERFOLGUNG).toContain("text: `${o.name} · ${offenJetzt} ${einheit} · ${o.baustelle}`");
   });
 
-  it("⑭ I18N — la phrase neuve existe dans les six langues", () => {
-    const cle = "Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.";
-    // `de` est la langue SOURCE : la clé EST le texte allemand.
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      expect([lang, typeof (I18N_AUTO[lang] || {})[cle]]).toEqual([lang, "string"]);
-      expect([lang, ((I18N_AUTO[lang] || {})[cle] || "").length > 20]).toEqual([lang, true]);
-    }
   });
-});

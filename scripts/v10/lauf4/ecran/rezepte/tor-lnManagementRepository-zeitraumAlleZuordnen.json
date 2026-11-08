@@ -1,0 +1,24 @@
+{
+  "familie": "tor-lnManagementRepository-zeitraumAlleZuordnen",
+  "schirm": "ln",
+  "braucht": [
+    "boxRecs"
+  ],
+  "toren": [
+    "lnManagementRepository.zeitraumAlleZuordnen"
+  ],
+  "schritte": [
+    {
+      "klick": "ln.bereich-zuordnung",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"lnb-zeitraum-multi\"][data-id=\"${eingabe.boxRecs.0.key}\"]",
+      "nav": true
+    },
+    {
+      "klick": ".ln-card:has([data-anker=\"lnb-zeitraum-multi\"][data-id=\"${eingabe.boxRecs.0.key}\"]) .ln-panel:has-text(\"auf alle Baustellen der Periode\") button.btn-mini.green"
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:<fichier>). Onglets : div.seg2.wrap.ln-reiter (src/modules/ln/components/LnManagementView.jsx:1199), boutons « Nach Tag » data-gruppe=eingang (:1202), « Ohne LN (Zeitraum) » data-gruppe=zuordnung (:1200), « Tankbelege » data-gruppe=abrechnung (:1214), « Dateien » data-gruppe=archiv (:1230) — un setSeg, d'où nav:true ; scopés par .ln-reiter et data-gruppe car « Ohne LN (Zeitraum) » existe aussi en linkbtn (:1158). Boîte de question : src/components/Bestaetigen.jsx:78 (.frage-box) et :115 (input.inp.frage-voll quand eingabe sans mehrzeilig). Onglet « Ohne LN (Zeitraum) » : bouton data-anker=\"lnb-zeitraum-multi\" data-id={box.key} « 🗓 Zeitraum auf alle Baustellen » (src/modules/ln/components/LnManagementView.jsx:964) → alleStart(box) (:497, setState : aVon=box.vonD, aBis=box.bisD) d'où nav. Panneau .ln-panel « Leistungszeitraum einstellen → auf alle Baustellen der Periode » (:1026-1060), bouton btn-mini green « ✓ Auf alle anwenden (n) » (:1053-1056) → alleSenden (:498-504) → mgmt.zeitraumAufAlleAnwenden(von, bis) → src/modules/ln/hooks.js:500-545 → lnManagementRepository.zeitraumAlleZuordnen({tag, von, bis, boxRecs, baustellen, anzahlTage, akteur, anr}) (:540). La box d'ouverture est boxRecs[0].key (clef `tag|bi|box`, management.js:387) ; la période reste celle proposée par le panneau (vonD/bisD de cette box), qui est exactement rec.vonD/rec.bisD du geste (src/modules/ln/hooks.js:519 écrit vonD: box.vonD) — vérifié sur les deux gestes ok (26.11→29.11 = 3→6). La variante lnb|monat-zu (boxRecs vide) n'est pas jouable par cette recette : le juge la refuse (chemin boxRecs.0 introuvable), aucun clic. — 06.11.2026 (écran LAUF 4, lot E3, journaux du 26.11 sur index-_QzisGY6 et index-DcAJKrTi) : LES CINQ BEREICHE CACHENT LES ONGLETS DES AUTRES. Depuis le 03.11 l'écran ln porte cinq cartes de Bereich (src/modules/ln/components/LnBereiche.jsx:21, data-anker `ln.bereich-<id>`, clic → onWahl(ersterReiter(id)), src/modules/ln/lnBereiche.js:14-28) et la barre d'onglets porte data-ln-gruppe=bereichVon(seg) (src/modules/ln/components/LnManagementView.jsx:1198) : tout onglet d'un autre groupe y est display:none (src/styles/lnModul.js:24-28). L'écran s'ouvre sur seg « zeitraum » (LnManagementView.jsx:132), groupe « zuordnung » : l'onglet visé était « présent mais invisible ». Le pas qui ouvre le Bereich parent passe donc AVANT l'onglet, par son ancre ; quand l'onglet visé est le PREMIER de son Bereich (zeitraum, lnw, rechnung), le clic sur le Bereich l'ouvre seul et le libellé traduit de l'onglet n'est plus visé. Ancre présente dans les deux copies figées (LnManagementView-*.js)."
+}

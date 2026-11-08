@@ -22,6 +22,7 @@
 import { useState, useEffect } from "react";
 import { C } from "../../../styles.js";
 import { adresseAusText } from "../../../lib/geo.js";
+import { ADRESS_MOTIV_WORT, vorschlagLage } from "../adressVorschlag.js";
 
 // ============================================================
 //  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple
@@ -32,26 +33,9 @@ import { adresseAusText } from "../../../lib/geo.js";
 //  elle n entre dans le champ qu au clic « Übernehmen ». Rien trouve, pas de
 //  reseau, trop de questions : l ecran le dit, le texte tape reste.
 // ============================================================
-export const ADRESS_MOTIV_WORT = Object.freeze({
-  offline: "Offline — Adresse wird später gesucht",
-  netz: "Adressdienst: kein Netz",
-  zu_viele_anfragen: "Adressdienst: zu viele Anfragen, später erneut",
-  server: "Adressdienst antwortet nicht",
-  abgelehnt: "Adressdienst antwortet nicht",
-  antwort_unlesbar: "Adressdienst antwortet nicht",
-});
-
-/** L etat de la proposition pour un texte, a partir de la reponse du helper :
- *  `motiv` (la source n a pas repondu, le motif se nomme), `nichts` (les sources
- *  ont repondu, aucune ne connait ce lieu en Allemagne), `gefunden`, ou
- *  `gleich` quand l adresse trouvee est deja celle qui est ecrite. */
-export function vorschlagLage(text, r) {
-  const t = String(text || "").trim();
-  if (!r || r.grund) return { fuer: t, status: "motiv", adresse: null, grund: (r && r.grund) || "server" };
-  if (!r.adresse || !r.adresse.anzeige) return { fuer: t, status: "nichts", adresse: null, grund: null };
-  if (r.adresse.anzeige.trim().toLowerCase() === t.toLowerCase()) return { fuer: t, status: "gleich", adresse: r.adresse, grund: null };
-  return { fuer: t, status: "gefunden", adresse: r.adresse, grund: null };
-}
+// R3.3 (Lint, ohne Verhaltensaenderung) : `ADRESS_MOTIV_WORT` und `vorschlagLage`
+// wohnen in `../adressVorschlag.js` — eine Komponenten-Datei exportiert nur
+// Komponenten (react-refresh/only-export-components).
 
 /** La proposition sous UN champ. `signal` change quand le champ est quitte :
  *  c est alors, et seulement alors, que la question part (cadence Nominatim). */
@@ -61,8 +45,12 @@ export function AdressVorschlag({ wert, signal = 0, onUebernehmen, tt, suchen = 
   useEffect(() => {
     if (!signal || !text || text === lage.fuer) return;
     let lebt = true;
-    setLage({ fuer: text, status: "sucht", adresse: null, grund: null });
-    Promise.resolve().then(() => suchen(text)).then(
+    // R3.3 (Lint react-hooks/set-state-in-effect) : « sucht » wird im selben
+    // Mikrotask gesetzt, der die Suche startet — nicht synchron im Effekt.
+    Promise.resolve().then(() => {
+      if (lebt) setLage({ fuer: text, status: "sucht", adresse: null, grund: null });
+      return suchen(text);
+    }).then(
       (r) => { if (lebt) setLage(vorschlagLage(text, r)); },
       () => { if (lebt) setLage(vorschlagLage(text, { grund: "server" })); });
     return () => { lebt = false; };

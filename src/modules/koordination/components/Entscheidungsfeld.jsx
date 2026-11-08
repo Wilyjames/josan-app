@@ -55,8 +55,11 @@ import { faktFadenEroeffnung } from "../../chat/faktFaden.js";
 import { KOORD_UEBER } from "../logic.js";
 import {
   entscheidungenFuer, zaehlerUnvollstaendig, uebernahmeAufgabe,
-  aufgabeZurEntscheidung, NICHT_GEMESSEN,
+  NICHT_GEMESSEN,
 } from "../../../lib/entscheidungen.js";
+
+// R3.3 — la clef d'un Vorgang et la tâche OUVERTE d'un fait : voir sichten.js.
+import { offeneAufgabeZurEntscheidung, vorgangsSchluessel } from "../sichten.js";
 
 /** La pastille d'une sévérité. Le MOT y est écrit : une couleur seule ne se
  *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. */
@@ -559,6 +562,13 @@ export default function Entscheidungsfeld({
       return;
     }
     if (rolle) entwurf.besitzerRolle = rolle;
+    const offen = offeneAufgabeZurEntscheidung(todos, e.id);
+    if (offen) {
+      melden(tt("Diese Entscheidung hat bereits eine Aufgabe.") + " " + (clean(offen.titel) || ""));
+      return;
+    }
+    entwurf.clientRequestId = vorgangsSchluessel(todos, e.id);
+    const start = Date.now();
     setBusy(true);
     // BUGS-947 S140-3 — LA PHRASE DU FIL MANQUANT S'EFFACAIT TOUTE SEULE.
     // Sans `toast`, `melden` ecrit dans `fehler` ; le `setFehler("")` de la
@@ -568,7 +578,17 @@ export default function Entscheidungsfeld({
     // que quand il n'y a rien a dire.
     let fadenFehlt = false;
     try {
-      await onAufgabe(entwurf, e);
+      const ergebnis = await onAufgabe(entwurf, e);
+      // La porte a rendu une tâche DÉJÀ née (liste pas encore lue, autre
+      // onglet) : on le dit, et rien d'autre ne s'écrit à son nom.
+      const geboren = ergebnis && Date.parse(ergebnis.createdAt || "");
+      if (ergebnis && typeof ergebnis === "object"
+        && ((ergebnis.besitzerRolle && ergebnis.besitzerRolle !== entwurf.besitzerRolle)
+          || (Number.isFinite(geboren) && geboren < start - 2000))) {
+        melden(`${tt("Diese Entscheidung hat bereits eine Aufgabe.")} ${tt("Zuständig")}: ${clean(ergebnis.besitzerRolle) || "—"}`);
+        setOffenBox("");
+        return;
+      }
       // BUGS-947 S140-2 — LA TRACE NE DEFAIT PAS L'ACTE. `logEreignis` etait
       // attendu DANS le meme try que l'ecriture : un journal indisponible
       // faisait donc dire « Die Aufgabe wurde nicht gespeichert » pour une
@@ -608,7 +628,7 @@ export default function Entscheidungsfeld({
     } finally {
       setBusy(false);
     }
-  }, [onAufgabe, akteur, melden, onFadenEroeffnen, profil]);
+  }, [onAufgabe, akteur, melden, onFadenEroeffnen, profil, todos]);
 
   const schliessen = useCallback(async (e, grund) => {
     if (typeof onEntscheidungSchliessen !== "function") {
@@ -720,7 +740,7 @@ export default function Entscheidungsfeld({
                 key={e.id}
                 e={e}
                 erreichbar={!!istErreichbar(e.ziel)}
-                aufgabe={aufgabeZurEntscheidung(todos, e.id)}
+                aufgabe={offeneAufgabeZurEntscheidung(todos, e.id)}
                 rollen={abteilungen}
                 busy={busy}
                 offenBox={offenBox}

@@ -48,6 +48,7 @@
 //  Usage : node scripts/v10/balayage/zeugen-wiederherstellen.mjs [--pruefen]
 //          node scripts/v10/balayage/zeugen-wiederherstellen.mjs --anwenden
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
@@ -459,5 +460,6 @@ const main = async () => {
 };
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  historischGesperrt("zeugen-wiederherstellen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
   main().catch((e) => { console.error(`\nREFUS : ${e.message}`); process.exit(1); });
 }

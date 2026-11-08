@@ -1,0 +1,323 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T03:42:26.610Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "écran /loehne"
+  },
+  "attente_pose": {
+    "ok": true,
+    "versuche": 4
+  },
+  "nb_tables": 3,
+  "recherche_presente": true,
+  "lignes_filtre_muster": [
+    {
+      "texte": "— — — — — — 1× eigen — — — — — 2× eigen",
+      "titles": []
+    },
+    {
+      "texte": "Alice Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "100 SI",
+        "150 SA",
+        "175 SA W",
+        "200 HELFER",
+        "225 ARB W",
+        "250 BAE",
+        "275 MO LF",
+        "300 SAS",
+        "325 BÜP",
+        "350 HBÜP",
+        "375 HIB",
+        "400 ATWS BED",
+        "425 WS HFE"
+      ]
+    },
+    {
+      "texte": "Benoit Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "100 SI",
+        "150 SA",
+        "175 SA W",
+        "200 HELFER",
+        "225 ARB W",
+        "250 BAE",
+        "275 MO LF",
+        "300 SAS",
+        "325 BÜP",
+        "350 HBÜP",
+        "375 HIB",
+        "400 ATWS BED",
+        "425 WS HFE"
+      ]
+    },
+    {
+      "texte": "Cem Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "100 SI",
+        "150 SA",
+        "175 SA W",
+        "200 HELFER",
+        "225 ARB W",
+        "250 BAE",
+        "275 MO LF",
+        "300 SAS",
+        "325 BÜP",
+        "350 HBÜP",
+        "375 HIB",
+        "400 ATWS BED",
+        "425 WS HFE"
+      ]
+    },
+    {
+      "texte": "Daria Muster± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "100 SI",
+        "150 SA",
+        "175 SA W",
+        "200 HELFER",
+        "225 ARB W",
+        "250 BAE",
+        "275 MO LF",
+        "300 SAS",
+        "325 BÜP",
+        "350 HBÜP",
+        "375 HIB",
+        "400 ATWS BED",
+        "425 WS HFE"
+      ]
+    }
+  ],
+  "lignes_filtre_beispiel": [
+    {
+      "texte": "— — — — — — 1× eigen — — — — — 2× eigen",
+      "titles": []
+    },
+    {
+      "texte": "Elena Beispiel± Zusätze — kein Vertrag — ▾ — ▾",
+      "titles": [
+        "Funktions-Zusätze dieses Mitarbeiters einstellen",
+        "— kein Vertrag —",
+        "Lohnsteuerklasse 1–6 (§38b EStG)",
+        "—",
+        "100 SI",
+        "150 SA",
+        "175 SA W",
+        "200 HELFER",
+        "225 ARB W",
+        "250 BAE",
+        "275 MO LF",
+        "300 SAS",
+        "325 BÜP",
+        "350 HBÜP",
+        "375 HIB",
+        "400 ATWS BED",
+        "425 WS HFE"
+      ]
+    }
+  ],
+  "cinq_noms_vus": [
+    "Alice Muster",
+    "Benoit Muster",
+    "Cem Muster",
+    "Daria Muster",
+    "Elena Beispiel"
+  ],
+  "aucun_nom_etranger": true,
+  "navigation_lohnauto": {
+    "ok": true,
+    "grund": "écran /lohnauto"
+  },
+  "texte_lohnauto_releve": "🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG 131 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 120 Datencenter Kraftstoff 11 KOMMUNIKATION 14 › ▾ Bestätigungen 14 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben VERWALTUNG › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ Abmelden Lohn (automatisch) 63 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohn ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 3 Lage öffnen Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-10 ✓ abschlussbereit Assistent Keine Auffälligkeiten — der Monat kann abgeschlossen werden. Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 9897,60 € Brutto gesamt 0 h Stunden 0 Null-Euro-Schicht +1526,40 € gegenüber Vormonat (18.23 %) ✓ Keine Auffälligkeiten — der Monat kann abgeschlossen werden. KOMMT WIEDER · ERFAHRUNG Nichts wiederholt sich in den gelesenen Monaten. Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH ‹ Oktober 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter ",
+  "lohnauto_mentionne_freigeben_saisie": false,
+  "lohnauto_pas_de_bouton_freigeben": false,
+  "refus_lu": null,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T03:42:31.880Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:31.897Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:32.118Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:32.119Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:32.307Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:32.313Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:32.392Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:32.560Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:32.588Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:36.295Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:36.735Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:37.055Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:37.055Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:37.058Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:37.058Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:37.061Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:37.061Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:39.032Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:39.385Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:39.530Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:41.322Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:42.286Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:42.460Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:42.569Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:42.725Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:42.794Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:43.875Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T03:42:44.188Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

@@ -66,6 +66,7 @@ const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;}
 //  changement a la premiere ouverture. Sans cela, une fiche posee par un autre
 //  chemin garde l'ancien trou. C'est signale a la coordination.
 // ------------------------------------------------------------
+// 27.10.2026 (R3.2) : l'import ne l'appelle plus (plus aucun PIN posé) ; gardé pour son banc.
 export function neuePin(){
   const c=globalThis.crypto;
   if(c&&typeof c.getRandomValues==="function"){
@@ -82,7 +83,8 @@ export function pickVal(ws,b,r,label){
   for(let o=0;o<=8;o++){const x=vv(ws,b+o,r);if(x&&x!==label)return x;}
   return "";}
 export function parseWorkbook(wb){
-  const weeks=[];let stammdaten={mitarbeiter:[],verbrauch:8,preis:2,dispoPin:"2026",loehne:{},psa:{},rollen:{...ROLLEN_DEF}};
+  // 27.10.2026 (R3.2) : l'import ne pose plus de PIN (ni dispoPin « 2026 », ni PIN de fiche) — la connexion PIN est éteinte.
+  const weeks=[];let stammdaten={mitarbeiter:[],verbrauch:8,preis:2,loehne:{},psa:{},rollen:{...ROLLEN_DEF}};
   // 16.09.2026 : ce que le classeur a VRAIMENT fourni, distinct des défauts
   // ci-dessus — la fusion (stammdatenZusammenfuehren) ne remplace un réglage
   // de la maison que par une valeur lue dans une cellule.
@@ -96,7 +98,7 @@ export function parseWorkbook(wb){
     if(name){const tel=normTel(cellV(sd,`J${r}`));
       const gebRaw=cellV(sd,`T${r}`);
       const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw));
-      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||neuePin(),
+      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,
         // 16.09.2026 : la langue reste VIDE quand la cellule l'est. Le « de » par
         // défaut se pose à la fusion, et seulement pour une fiche NOUVELLE —
         // sinon un classeur sans colonne U remettait chaque Mitarbeiter en allemand.
@@ -224,18 +226,19 @@ const ohneLeere=(o)=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!=
 export function stammdatenZusammenfuehren(alt,neu,{blatt={},dateiName="Import",wochen=0,jetzt=new Date()}={}){
   const n=neu&&typeof neu==="object"?neu:{mitarbeiter:[]};
   const eintrag={name:dateiName,ts:jetzt.toISOString(),n:wochen};
-  const neueFiche=(m)=>({...m,sprache:clean(m&&m.sprache)||"de"});
-  if(!alt||typeof alt!=="object")return{...n,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};
+  // 27.10.2026 (R3.2) : un PIN venu du fichier n'entre pas (connexion PIN éteinte) ; celui d'une fiche connue reste jusqu'au script de retrait.
+  const ohnePin=(m)=>{const{pin,...r}=m||{};return r;};
+  const neueFiche=(m)=>({...ohnePin(m),sprache:clean(m&&m.sprache)||"de"});
+  if(!alt||typeof alt!=="object"){const{dispoPin,...nOhne}=n;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}
   const byId=new Map((alt.mitarbeiter||[]).map(m=>[m.id,m]));
   (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id);
-    byId.set(m.id,o?{...o,...ohneLeere(m),pin:o.pin||m.pin}:neueFiche(m));});
+    byId.set(m.id,o?{...o,...ohneLeere(ohnePin(m))}:neueFiche(m));});
   const prevImp=Array.isArray(alt.imports)?alt.imports:[];
   const b=blatt||{};
   return{...alt,
     mitarbeiter:[...byId.values()],
     verbrauch:b.verbrauch!=null?b.verbrauch:(alt.verbrauch!=null?alt.verbrauch:n.verbrauch),
     preis:b.preis!=null?b.preis:(alt.preis!=null?alt.preis:n.preis),
-    dispoPin:alt.dispoPin||n.dispoPin||"2026",
     rollen:{...ROLLEN_DEF,...(alt.rollen||{})},
     imports:[...prevImp.filter(x=>!x||x.name!==dateiName),eintrag]};}
 /** Les SEMAINES : on accumule (continuité annuelle). Une semaine ré-importée
@@ -554,3 +557,60 @@ export function zeitraumMeldung(rows,grenze=6){
   return tt("Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren")
     +" ("+stumm.length+"): "+stumm.slice(0,grenze)
       .map(r=>r.zeitraumNichtGelesen.zelle+" „"+r.zeitraumNichtGelesen.roh+"“").join(", ");}
+// ============================================================
+//  SIM5 · #10 — L'ARGENT QUE LA PORTE N'A PAS SU LIRE SE DIT.
+//
+//  `parseRegister` pose sur chaque ligne dont une cellule d'argent ne se lit
+//  pas un drapeau `geldNichtGelesen` : la colonne, la cellule, la ligne du
+//  classeur, le texte brut. La valeur reste 0 — on ne devine pas un montant.
+//  Mesure du 24.10 : ce drapeau n'avait AUCUN lecteur hors bancs. Celui qui
+//  importait le registre apprenait « N Rechnungen · Eingegangen netto gesamt
+//  X € » — un total qui compte ces cellules pour zero — et jamais « Netto E8
+//  « ca. 2974 » non lu ». Le zero n'etait plus muet dans la donnee ; il
+//  l'etait encore a l'ecran.
+//
+//  Suit le patron exact de `zeitraumMeldung` ci-dessus : pose APRES la
+//  derniere ligne du fichier (rien ne glisse d'un cran), et la coque ne garde
+//  que l'extension de deux lignes existantes. Deux differences avec son aine :
+//  le drapeau d'argent est une LISTE (netto, brutto, encaisse et ouvert
+//  peuvent manquer sur une meme facture), donc on compte les CELLULES, pas
+//  les lignes ; et la cellule est nommee avec sa FEUILLE, sinon « E8 » n'est
+//  pas trouvable dans un classeur a douze mois.
+//
+//  Rend "" quand il n'y a rien a dire : l'ecran se tait alors, au lieu
+//  d'annoncer zero probleme.
+// ============================================================
+export function geldMeldung(rows,grenze=6){
+  const zellen=[];
+  for(const r of rows||[]){
+    if(!r||!Array.isArray(r.geldNichtGelesen))continue;
+    for(const f of r.geldNichtGelesen){
+      if(!f)continue;
+      zellen.push((r.blatt?r.blatt+"!":"")+(f.zelle||"Z"+f.zeile)+" „"+f.roh+"“");}}
+  if(!zellen.length)return"";
+  return tt("Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren")
+    +" ("+zellen.length+"): "+zellen.slice(0,grenze).join(", ");}
+
+// ============================================================
+//  r35 (28.10.2026, Koordination, Inhaber-Entscheid) — L'E-MAIL D'UNE FICHE
+//  EST L'IDENTITÉ DU COMPTE (login, réinitialisation du mot de passe). Le
+//  Teamleiter garde l'import des Stammdaten (schreiben.stammdaten_import),
+//  mais l'e-mail ne change que par la Verwaltung : sans ce droit, l'import
+//  garde l'e-mail de la base (et n'en pose aucune sur une fiche nouvelle) et
+//  COMPTE ce qu'il n'a pas repris, pour que l'écran le dise. Le serveur fait
+//  la même chose de son côté (20261029181000, groupe « email »).
+// ============================================================
+export function importEmailBehalten(alt, neu, darfEmail) {
+  if (darfEmail || !neu || !Array.isArray(neu.mitarbeiter)) return { sd: neu, behalten: 0 };
+  const altMail = new Map((alt && Array.isArray(alt.mitarbeiter) ? alt.mitarbeiter : []).filter((m) => m && m.id).map((m) => [m.id, m.email]));
+  let behalten = 0;
+  const mitarbeiter = neu.mitarbeiter.map((m) => {
+    if (!m || !m.id) return m;
+    const a = altMail.get(m.id);
+    if ((m.email || "") === (a || "")) return m;
+    behalten++;
+    const rest = { ...m }; delete rest.email;
+    return a ? { ...rest, email: a } : rest;
+  });
+  return { sd: { ...neu, mitarbeiter }, behalten };
+}

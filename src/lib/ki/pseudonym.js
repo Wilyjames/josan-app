@@ -1,0 +1,86 @@
+// ============================================================
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Cloudflare
+//  Workers AI », « Répondre + proposer »). CE QUI SORT DE LA MAISON.
+//
+//  La décision 56 (« aucune donnée ne sort de la maison ») cède sur UN point,
+//  et un seul : la PHRASE de l'utilisateur, quand le moteur local ne l'a pas
+//  comprise, part au modèle pour être REFORMULÉE. Elle part pseudonymisée :
+//  chaque nom connu de la maison (personne, Baustelle, client) devient un
+//  jeton « ⟦P1⟧ », « ⟦B1⟧ », « ⟦K1⟧ » ; une adresse e-mail, un numéro de
+//  téléphone, un IBAN, un montant deviennent « ⟦E1⟧ », « ⟦T1⟧ », « ⟦I1⟧ »,
+//  « ⟦G1⟧ ». La table qui les relie ne quitte jamais l'appareil.
+//
+//  Rien d'autre ne part : ni faits, ni plan, ni Lohn. Le modèle ne répond
+//  jamais lui-même — il rend une phrase que le moteur local relit, avec ses
+//  droits et son « oui » (lib/assistent, inchangé).
+//
+//  Pur : aucune importation, aucun effet.
+// ============================================================
+
+const JETON = (art, n) => `⟦${art}${n}⟧`;
+const JETON_RE = /⟦([A-Z])(\d{1,3})⟧/g;
+
+const ersetzbar = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+
+/** Les motifs des données qui ne sont pas des noms. L'ordre compte : l'IBAN
+ *  avant le téléphone (il porte des chiffres), le montant avant le téléphone. */
+const MUSTER = [
+  ["E", /[\p{L}\d._%+-]+@[\p{L}\d.-]+\.[\p{L}]{2,}/gu],
+  ["I", /\b[A-Z]{2}\d{2}(?:\s?[A-Z\d]{4}){3,7}(?:\s?[A-Z\d]{1,4})?\b/g],
+  ["G", /(?:€\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|(?:EUR|Euro)\b))/giu],
+  ["T", /(?:\+\d{1,3}[\s/-]?)?(?:\(?0\d{2,5}\)?[\s/-]?)\d{3,}(?:[\s/-]?\d{2,})+/g],
+];
+
+/**
+ *  La phrase, sans ce qui est à la maison.
+ *  @param text    la phrase de l'utilisateur
+ *  @param woerter `{ personen, baustellen, kunden }` (woerterDerWelt)
+ *  @returns `{ text, karte }` — `karte` : jeton → texte d'origine.
+ */
+export function pseudonymisieren(text, woerter = null) {
+  let t = String(text == null ? "" : text);
+  const karte = {};
+  const zaehler = {};
+  const vergeben = new Map();
+  const jetonFuer = (art, original) => {
+    const k = art + "\u0000" + original.toLowerCase();
+    if (vergeben.has(k)) return vergeben.get(k);
+    zaehler[art] = (zaehler[art] || 0) + 1;
+    const j = JETON(art, zaehler[art]);
+    vergeben.set(k, j);
+    karte[j] = original;
+    return j;
+  };
+  for (const [art, re] of MUSTER) t = t.replace(re, (m) => jetonFuer(art, m));
+
+  const w = woerter || {};
+  const namen = [];
+  const dazu = (liste, art, mitTeilen) => {
+    for (const n of Array.isArray(liste) ? liste : []) {
+      const s = String(n || "").trim();
+      if (s.length < 2) continue;
+      namen.push({ s, art });
+      // Un prénom ou un nom seul désigne aussi la personne (« Jonas »).
+      if (mitTeilen) for (const teil of s.split(/\s+/)) if (teil.length >= 3 && teil !== s) namen.push({ s: teil, art });
+    }
+  };
+  dazu(w.personen, "P", true);
+  dazu(w.baustellen, "B", false);
+  dazu(w.kunden, "K", false);
+  // Le plus long d'abord : « Musterstadt Hbf » avant « Musterstadt ».
+  namen.sort((a, b) => b.s.length - a.s.length);
+  for (const { s, art } of namen) {
+    const re = new RegExp(`(^|[^\\p{L}\\d⟦])(${ersetzbar(s)})(?=$|[^\\p{L}\\d])`, "giu");
+    t = t.replace(re, (_m, vor, hit) => vor + jetonFuer(art, hit));
+  }
+  return { text: t, karte };
+}
+
+/** Les jetons d'un texte, dans l'ordre. */
+export const jetonsVon = (text) => [...String(text == null ? "" : text).matchAll(JETON_RE)].map((m) => m[0]);
+
+/** Le texte avec ses noms rendus. Un jeton inconnu reste un jeton : il se
+ *  verra, il ne se devinera pas. */
+export function zuruecksetzen(text, karte = {}) {
+  return String(text == null ? "" : text).replace(JETON_RE, (j) => (Object.prototype.hasOwnProperty.call(karte, j) ? karte[j] : j));
+}

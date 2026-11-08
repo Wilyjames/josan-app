@@ -1,0 +1,23 @@
+-- =============================================================================
+-- LOT S2 (03.11.2026) — VORSCHLAG : EINE OFFENE, UNTÄTIGE TRANSAKTION ENDET
+-- NACH 60 SEKUNDEN.
+-- =============================================================================
+-- BEFUND (Prod + Staging 03.11.2026, pg_db_role_setting) : authenticated trägt
+--  statement_timeout = 8s, aber kein idle_in_transaction_session_timeout. Eine
+--  Sitzung, die eine Transaktion öffnet und dann schweigt, hält ihre Sperren
+--  unbegrenzt (Sperren auf app_state / mitarbeiter blockieren jeden Schreiber).
+--
+-- WAS : alter role authenticated set idle_in_transaction_session_timeout = '60s'.
+--  Wirkt für NEUE Sitzungen der Rolle und für PostgREST, das die Einstellungen
+--  der angenommenen Rolle je Anfrage setzt. Eine Anfrage der App ist eine
+--  kurze Transaktion (statement_timeout 8 s) : nichts in der App wartet 60 s
+--  untätig in einer Transaktion. service_role, postgres und die Uhren (pg_cron)
+--  sind NICHT betroffen.
+--  Ein VORSCHLAG des Lots : nicht anwenden, solange der Inhaber nicht
+--  zugestimmt hat ; die Migration ist unabhängig von den anderen S2-Dateien.
+--
+-- ROLLBACK : alter role authenticated reset idle_in_transaction_session_timeout;
+-- Bank : src/__tests__/s2/s2-rechte-pglite.test.js
+-- =============================================================================
+
+alter role authenticated set idle_in_transaction_session_timeout = '60s';

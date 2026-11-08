@@ -1,0 +1,97 @@
+{
+  "schema": "t15b-bilan-lot-v1",
+  "lot": "T15-B",
+  "quand": "2026-10-25T09:05:57.529Z",
+  "perimetre": "chapitres 18 a 29 (moitie haute) - 56 instances NOT_RUN",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "production_jamais_jointe": true,
+  "totaux": {
+    "instances": 56,
+    "PASS": 2,
+    "PASS_PARTIEL": 15,
+    "BLOCKED_AMONT": 39,
+    "FAILED": 0,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  },
+  "par_chapitre": {
+    "18": {
+      "n": 3,
+      "PASS": 2,
+      "BLOCKED_AMONT": 1
+    },
+    "19": {
+      "n": 2,
+      "BLOCKED_AMONT": 2
+    },
+    "20": {
+      "n": 1,
+      "PASS_PARTIEL": 1
+    },
+    "21": {
+      "n": 5,
+      "PASS_PARTIEL": 2,
+      "BLOCKED_AMONT": 3
+    },
+    "22": {
+      "n": 11,
+      "BLOCKED_AMONT": 11
+    },
+    "23": {
+      "n": 5,
+      "BLOCKED_AMONT": 5
+    },
+    "24": {
+      "n": 7,
+      "BLOCKED_AMONT": 7
+    },
+    "25": {
+      "n": 5,
+      "BLOCKED_AMONT": 5
+    },
+    "27": {
+      "n": 4,
+      "PASS_PARTIEL": 2,
+      "BLOCKED_AMONT": 2
+    },
+    "28": {
+      "n": 3,
+      "BLOCKED_AMONT": 3
+    },
+    "29": {
+      "n": 10,
+      "PASS_PARTIEL": 10
+    }
+  },
+  "assertions_fermees_sur_preuve_ecran": [
+    "S089.DENY (M04, M05)",
+    "S098.P01/P02/P03/N01 (chantier A)",
+    "S103.P01/P03/N01",
+    "S106.P01/P02/N01",
+    "S114.N01",
+    "S116.N02",
+    "S118.N02 (x5)",
+    "S123.N01",
+    "S132.P02",
+    "S132.N01",
+    "S135.N01",
+    "S141.P01 (x5)",
+    "S141.P03 (x5)",
+    "S142.P01 moitie bon objet (x5)",
+    "reprise de connexion (x5)"
+  ],
+  "a_remonter_a_la_coordination": [
+    "Projets SIM-* dupliques : dix pour trois attendus (SIM-A x4, SIM-B x3, SIM-C x3), budgets differents selon l exemplaire. Heurte identity_rule.",
+    "Langues assignees de M02 a M05 non en place (fr/tr/pl/ro attendues, les cinq comptes affichent de-DE). S141.P02 et S141.N01 ineprouvables.",
+    "Neue Audit-Mappe desactive pour le QM ET pour l Administrator, sans motif affiche. Hypothese non eprouvee : il faudrait un dossier clos.",
+    "Une partie du jeu vit en KW45 (vehicule de C date 04-05.11.2026) et l Einsatz de A en KW39 (23.09) : mesurer dans la semaine courante ne montre rien.",
+    "Les vacations sont assignees mais NON CONFIRMEES : l onglet Plan des salaries reste vide tant que Bestaetigen n est pas joue. Prealable le moins couteux pour debloquer beaucoup d instances."
+  ],
+  "limites_du_lot": [
+    "Aucune ecriture : toutes les assertions exigeant un geste qui ecrit sont rendues non observees, jamais devinees. Raison principale des 39 BLOCKED_AMONT.",
+    "Quatre parts explicitement non etablies : porte de creation sur /kosten (S121), Kosten-Inventar (S124.P02), auteur et motif dans le Verlauf (S140.P02), traversee d un lien partage (S141.N02).",
+    "Deux lectures hatives corrigees en cours de route et laissees visibles : l existence de B et C (addendum), et nicht gemessen qui n est pas l etat des dimensions de la Lage mais le pied du menu."
+  ],
+  "correction_transversale": "A, B et C existent et sont operationnels (materiel sorti, vehicules affectes, vacations assignees, vus dans la cloche des cinq comptes). Ils n ont simplement pas de Postfach pour B/C, leurs vacations ne sont pas confirmees, et leurs dates sont hors de la semaine courante. La ou le document dit l objet n existe pas, lire : l objet existe mais n est pas joue jusqu au point que le step mesure."
+}

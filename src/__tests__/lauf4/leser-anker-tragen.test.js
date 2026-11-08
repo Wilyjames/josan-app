@@ -67,11 +67,18 @@ describe("LAUF 4 · le port des résolus de la table signée", () => {
     // propre : `selektorVon` les consommerait, mais le répétiteur à sec et le
     // banc ⑩ résolvent au relevé littéral — mesuré, deux gestes du 14.12
     // devenaient ANKER_FEHLT). Deux motifs, aucun au jugé.
-    expect(draussen.length).toBe(8);
+    // 05.11.2026 : HUIT → CINQ. Trois noms ont quitté le tas parce que leurs
+    // gestes nomment désormais l'ancre que l'app porte (remaps relus des
+    // ancres introuvables, preuve fichier:ligne) : statistiker-projekte-lecture
+    // et pm-katalog-preis (préfixe projekte.preiskatalog.), chat-abt-karte
+    // (classe .chat-abt-karte). Les cinq restants gardent leurs deux motifs.
+    // Puis CINQ → TROIS le même jour : mitarbeiter-vorschuss et chefin-vorschuss
+    // (préfixe antrag.) sont posés sous leur nom (SonstigeAntraegeBereich.jsx).
+    expect(draussen.length).toBe(3);
     const praefixe = draussen.filter((d) => istPraefix(d.anker));
     const selektoren = draussen.filter((d) => /^(?:classe|klasse)\s|^attribut\s/.test(d.anker));
-    expect(praefixe.length).toBe(5);
-    expect(selektoren.length).toBe(3);
+    expect(praefixe.length).toBe(1);
+    expect(selektoren.length).toBe(2);
     expect(praefixe.length + selektoren.length).toBe(draussen.length);
     for (const d of draussen) expect(String(d.grund).length, d.nom).toBeGreaterThan(20);
     // ils sont donc encore dans le Drehbuch sous leur nom de fiche

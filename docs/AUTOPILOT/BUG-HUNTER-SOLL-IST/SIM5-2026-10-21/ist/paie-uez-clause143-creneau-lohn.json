@@ -1,0 +1,34 @@
+{
+  "mission": "Créneau Lohn (RELAIS, ordre : S1-planung -> S1-ma -> Lohn -> ...) : UNE connexion couvrant Soll + clause 143 + PREUVE ÜZ (ordre PAIE n°2 de Wilfrid, §0 bis 23h20 narratif)",
+  "connexion": {
+    "compte": "p-rolle-lohn",
+    "debut_reel_utc": "2026-10-22T18:35:50Z",
+    "fin_reel_utc": "2026-10-22T18:39:12Z",
+    "build_servi": "index-Bm9QYjqY.js (confirmé == build attendu)"
+  },
+  "soll": {
+    "statut": "pré-vérifié hors connexion (git log, aucune session navigateur nécessaire) avant d'ouvrir le créneau, pour ne pas consommer la ressource partagée sur des impasses déjà connues",
+    "100_si_catalogue": "toujours NON corrigé -- dernier commit pertinent reste a3909161f (8e tentative, PT409 confirmé avec corps complet). Rien de nouveau.",
+    "s080": "toujours ABSENT de tout l'historique (git log --all --oneline | grep -i S080 ne renvoie que mes propres mentions antérieures). S081/S082 restent donc BLOCKED_ENV en cascade, inchangé.",
+    "chapitres_26_28": "toujours bloqués calendrier (dates futures au 22.10), rien n'a changé, pas re-vérifiés à l'écran (inutile tant que la date n'est pas atteinte)"
+  },
+  "clause_143": {
+    "partie_a_tentee_a_l_ecran": true,
+    "resultat": "BLOCKED_ENV",
+    "preuve": "navigation vers /loehne, build confirmé correct, mais AUCUNE table rendue sous 30 s (wiederholtPruefen, taktMs=1000) -- requête pendante au sens de la consigne de 22h50 (narratif)/20h50 (réel). Même symptôme que celui rapporté par S1-ma sur son créneau juste avant le mien (compte p-sim5-m01, écran bloqué en permanence sur « Lädt … », zéro onglet rendu).",
+    "partie_b": "toujours BLOCKED_CALENDAR (06.11.2026 futur), sans changement",
+    "statut_fiche": "reste PARTIEL (ist/wortlaut-clauses-lohn.json inchangé) -- aucune preuve nouvelle à verser, ni positive ni négative, juste une tentative échouée pour cause d'environnement, pas de regression du statut"
+  },
+  "preuve_uez_ordre_paie_2": {
+    "resultat": "BLOCKED_ENV -- preuve impossible a obtenir cette passe",
+    "detail": "Après le même build correct, navigation vers /lohnauto a réussi (écran atteint), mais l'onglet « Nachweis » n'est jamais apparu avant les timeouts (60 s puis vérif directe) -- échec identique en nature au blocage de /loehne juste avant (ni 503 ni 429 explicite observé côté script, mais comportement d'une requête qui ne finit jamais, cohérent avec ABW-CPU-SIGNAL-FANOUT déjà documenté par S1-bureau et par la coordination).",
+    "verdict_ABW_LOHN_UEZ_01": "PAS DE VERDICT CETTE PASSE (ni PASS ni FAILED) -- la preuve d'écran est un prérequis absolu avant toute conclusion (règle rappelée explicitement par Wilfrid : « Ne corrige rien : Istzeiten (calcul) et O4 (écran) attendent ta preuve. »). Le candidat de lecture de code (nachweis.js n°282, uez figé à 0 depuis la rétractation du régime Zuschlag, Wortlaut 154) RESTE un candidat, pas une preuve, tant que l'écran n'a pas pu être lu.",
+    "script_utilisé": "scripts/sim5/chap-paie-uez-azk-preuve.mjs (étendu cette passe avec le geste clause 143), aucune modification de code applicatif, lecture seule intégrale",
+    "ecritures_reseau": "aucune capture d'écran prise (rien n'a assez rendu pour filtrer en sécurité un sujet unique) -- aucun risque §7"
+  },
+  "diagnostic_environnement": {
+    "constat": "Deuxième ligne consécutive (après S1-ma) à rapporter des écrans qui ne finissent jamais de charger sur ce build pourtant confirmé correct -- la congestion signalée par S1-bureau (ABW-CPU-SIGNAL-FANOUT) et par la coordination (20h35 réel) semble toujours active au moment de mon créneau, malgré le lot CPU posé sur les deux mondes à 22h45 narratif.",
+    "action": "créneau rendu avec cette preuve, sans insister (règle explicite), conformément à la discipline une-connexion-par-créneau. Processus Chromium vérifiés : aucune fuite (ps aux propre après coup)."
+  },
+  "prochaine_action_exacte": "Si un tour suivant revient à Lohn : retenter dans l'ordre (a) clause 143 partie a sur /loehne, (b) preuve ÜZ sur /lohnauto -- les deux restent à faire, rien n'a été validé ni invalidé cette passe. Ne pas fabriquer de verdict en l'absence d'écran."
+}

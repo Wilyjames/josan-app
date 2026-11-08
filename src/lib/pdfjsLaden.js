@@ -4,7 +4,7 @@
 //  l'aperçu du vrai PDF des documents (lib/dokument/geraet.js, Wortlaut 258).
 //
 //  30.09.2026 — MESURÉ, PAS SUPPOSÉ, aux deux étages :
-//  · au BUILD, `import("pdfjs-dist/build/pdf.worker.min.mjs?url")` rend
+//  · au BUILD, `import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url")` rend
 //    l'adresse du fichier émis (« /assets/pdf.worker.min-….mjs ») : c'est ce
 //    que pdf.js attend dans `workerSrc` ;
 //  · au SERVEUR DE DÉVELOPPEMENT de Vite 8, ce même import rend le script du
@@ -18,6 +18,17 @@
 //  Le chargement se fait UNE fois : deux lecteurs qui poseraient chacun leur
 //  worker se marcheraient dessus dans `GlobalWorkerOptions`, qui est partagé.
 // ============================================================
+//
+//  03.11.2026 · HOTFIX — LA VERSION « LEGACY » DE PDF.JS, TOUJOURS.
+//  Inhaber, au téléphone : « les documents n'arrivent pas à être lus ».
+//  Mesuré : la version moderne de pdf.js 6 appelle `Map.prototype.
+//  getOrInsertComputed`, `Math.sumPrecise`, `Uint8Array.fromBase64` — des
+//  fonctions que la WebView Android, Samsung Internet et un Chrome pas à
+//  jour n'ont pas encore. pdf.js y jetait « getOrInsertComputed is not a
+//  function » dès l'ouverture, et l'aperçu retombait sur un cadre vide.
+//  La version `legacy/` du même paquet porte ses polyfills (core-js) : même
+//  moteur, mêmes appels, elle tourne aussi sur ces appareils.
+// ============================================================
 let bereit = null;
 
 /** pdf.js prêt à lire, son worker posé. Un échec ne se garde pas : l'appel
@@ -28,16 +39,16 @@ export function pdfjsLaden() {
 }
 
 async function laden() {
-  const pdfjs = await import("pdfjs-dist");
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const G = pdfjs.GlobalWorkerOptions;
   if (G.workerPort || G.workerSrc) return pdfjs;
-  const url = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
+  const url = (await import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url")).default;
   if (typeof url === "string" && url) {
     G.workerSrc = url;
     return pdfjs;
   }
   if (import.meta.env && import.meta.env.DEV) {
-    const { default: PdfWorker } = await import("pdfjs-dist/build/pdf.worker.min.mjs?worker");
+    const { default: PdfWorker } = await import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker");
     G.workerPort = new PdfWorker();
     return pdfjs;
   }

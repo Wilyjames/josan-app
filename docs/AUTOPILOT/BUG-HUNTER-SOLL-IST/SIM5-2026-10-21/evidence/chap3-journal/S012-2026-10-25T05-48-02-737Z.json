@@ -1,0 +1,95 @@
+{
+  "quand": "2026-10-25T05:38:46.709Z",
+  "S012": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /profil"
+      },
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 46
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /profil"
+      },
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 46
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /profil"
+      },
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 46
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /profil"
+      },
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 46
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /profil"
+      },
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 46
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    }
+  }
+}

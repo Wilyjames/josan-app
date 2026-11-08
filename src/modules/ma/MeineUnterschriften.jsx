@@ -1,0 +1,39 @@
+// ============================================================
+//  Q6 (04.11.2026, décision du propriétaire) · AUD-D20-G5-009 —
+//  « MEINE UNTERSCHRIFTEN » dans le Profil de l'app Mitarbeiter.
+//
+//  La liste de SES signatures (Leistungsnachweise, Checklisten, Kontrollen,
+//  confirmations PSA) : quoi, quand (TT.MM.JJJJ), dans quel état, et le
+//  document s'ouvre en lecture par la même porte que la Mappe du jour
+//  (`onOeffnen` → MaDokument). Aucune lecture neuve, aucun droit neuf : la
+//  liste vient de ce que l'écran tient déjà (meineUnterschriften.js).
+// ============================================================
+import { tt } from "../../i18n.js";
+import { meineUnterschriften } from "./meineUnterschriften.js";
+
+export default function MeineUnterschriften({ dokumente, person, psaq = null, weeks = null, onOeffnen = null }) {
+  // Sans mémo : quelques dizaines de documents au plus, et le Profil se rend rarement.
+  const r = meineUnterschriften({ dokumente, person, psaq, weeks });
+  return (
+    <section className="sec" data-anker="ma-profil.meine-unterschriften">
+      <div className="sec-h"><span className="sec-n">✍</span><span className="sec-t">{tt("MEINE UNTERSCHRIFTEN")}</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Was du in der App unterschrieben oder bestätigt hast — nur zum Lesen.")}</div>
+        {!r.gemessen
+          ? <div className="hint" data-stand="laedt">{tt("wird geladen …")}</div>
+          : !r.liste.length
+            ? <div className="hint" data-stand="keine">{tt("Noch keine Unterschrift in der App.")}</div>
+            : r.liste.map((z) => (
+              <div key={z.id} className="drow" data-anker="ma-profil.meine-unterschriften.zeile" data-art={z.art}>
+                <span className="b w150">{tt(z.titel)}</span>
+                <span className="mono">{z.datumText}</span>
+                {z.status && <span className={"wchip" + (z.status === "abgelehnt" ? " red" : z.status === "unterschrieben" || z.status === "bestätigt" ? " green" : "")}>{tt(z.status)}</span>}
+                {z.neuere && <span className="wchip amber">{tt("neuere Fassung vorhanden")}</span>}
+                {z.zusatz && <span className="fns">{z.zusatz}</span>}
+                {z.oeffnen && onOeffnen && <button type="button" className="linkbtn" data-anker="ma-profil.meine-unterschriften.oeffnen"
+                  onClick={() => onOeffnen(z.id)}>{tt("Ansehen")}</button>}
+              </div>))}
+      </div>
+    </section>
+  );
+}

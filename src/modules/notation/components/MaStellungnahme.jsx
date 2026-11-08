@@ -28,7 +28,7 @@
 //  quelqu'un : le texte part avec la langue active, la Disposition la lit
 //  écrite à côté du texte (`SchuldZeile`), et personne ne réécrit ses mots.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 // `LANG` est une liaison VIVE du module i18n (réassignée par `setActiveLang`,
 // n°348) : la lire au moment de l'envoi donne la langue dans laquelle il vient
 // d'écrire, pas celle du chargement de l'écran.
@@ -102,7 +102,7 @@ export default function MaStellungnahme({ me, toast, nurLesen = false }) {
   };
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✍</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt("Stellungnahme erbeten")} ({st.offen.length})</span></div>
       <div className="sec-b">
         <div className="kf-liste">

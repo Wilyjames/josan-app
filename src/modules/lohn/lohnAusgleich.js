@@ -1,0 +1,178 @@
+// ============================================================
+//  04.11.2026 · LN-ABGLEICH — « BEREITS AUSGEZAHLT » UND DER AUSGLEICH IM FOLGEMONAT.
+//
+//  Befund der Koordination (echte Daten, nur gelesen) : Oktober 2026 ist schon nach der ALTEN
+//  Regel ausgezahlt (jede Stunde sofort). Entscheid des Inhabers (« B ») : Oktober wird WIEDER
+//  GEÖFFNET und nach den neuen Regeln neu gerechnet ; der NOVEMBER gleicht aus, was schon
+//  ausgezahlt ist. Allgemein, für jeden wieder geöffneten Monat M :
+//   · « bereits ausgezahlt » = was die Photo des Abschlusses (die ERSTE, die ausgezahlte —
+//     `schnappschuss.bereitsAusgezahlt`, beim Wieder-Schließen vererbt, abschluss/logic.js) je
+//     Person als Brutto trägt ;
+//   · « neu » = das Brutto von M nach den heutigen Regeln (dieselbe Tür wie der Schirm,
+//     `berechneLohnMonat`), MIT dem Ausgleich, den M selbst aus einem wieder geöffneten M−1 trägt
+//     (Kette : September und Oktober beide alt ausgezahlt und beide wieder geöffnet → der
+//     Ausgleich des Septembers steckt im neuen Oktober und kommt so im November an,
+//     `ausgleichFuer`) ; « bereits ausgezahlt » ist ebenso alles, was die Photo trug ;
+//   · AUSGLEICH in M+1 = neu − bereits ausgezahlt (Lohnarten 1012 + 1013, lib/lohnarten.js).
+//
+//  KEINE AZK-STUNDE ZWEIMAL BEZAHLT. Der Aufbau, den M nach den neuen Regeln einbehält
+//  (`A.azkAufbauEuro`), den die ausgezahlte Photo aber NICHT einbehalten hat (alte Regel : alles
+//  sofort bezahlt ; eine Photo ohne Feld `azkEinbehalten` hat nichts einbehalten), ist « bereits
+//  ausgezahlt ». M+1 zahlt ihn nach der Kette als « AZK-Aufbau Vormonat » (1008) aus — die Zeile
+//  1012 « AZK-Aufbau Vormonat bereits ausgezahlt » zieht ihn wieder ab (Stunden und Euro, sichtbar
+//  auf dem Lohn-Schirm und im DATEV). Der Rest des Ausgleichs (1013 « Ausgleich Vormonat
+//  (Nachberechnung) ») ist die Wirkung der übrigen Regeln (Zuschläge, Pause, Feiertag …).
+//  1012 + 1013 = neu − bereits ausgezahlt, auf den Cent.
+//
+//  « NACH DER ALTEN REGEL AUSGEZAHLT », OHNE PHOTO (Befund prod 04.11.2026 : kein Abschluss, September und
+//  Oktober offen, aber alt ausgezahlt). Ein Monat der Liste `bereitsAusgezahltAltMonate(sd)` (lib/lnAbgleich.js :
+//  Konstante LN_BEREITS_AUSGEZAHLT_ALT, Stammdaten `bereitsAusgezahltAlt`, « aus ») gilt wie wieder geöffnet ;
+//  « bereits ausgezahlt » = das Brutto je Person nach der ALTEN Regel (`rechneAlt`, LN-ABGLEICH aus). Eine
+//  Abschluss-Photo geht vor (`auszahlungsStand`).
+//
+//  DIE KETTE ENDET IM ERSTEN NICHT AUSGEZAHLTEN MONAT. Ein ausgezahlter Monat zahlt nichts mehr aus : sein
+//  « neu » ist nur gerechnet. Was dort vom Ausgleich des Vormonats « offen » bliebe (Brutto ≥ 0,
+//  `A.ausgleichOffen`), wandert mit (`offenWeiter`) — er wird nie in einem schon ausgezahlten Monat
+//  verschluckt ; erst der erste offene Monat deckelt, und sein Rest steht sichtbar als `ausgleichOffen`.
+//  Ausgezahlt Sep. (alt) + Okt. (alt) + Nov. = Sep. neu + Okt. neu + Nov. neu + Ausgleich offen (Nov.).
+//
+//  Nur für einen WIEDER GEÖFFNETEN Monat (`wiedergeoeffnetAm` oder ein « geoeffnet » im Verlauf
+//  des Abschlusses) : ein geschlossener, nie geöffneter Monat bleibt, was er war. Rein : weder
+//  Magazin noch Netz ; die Spur im Verlauf schreibt MonatsAbschluss.jsx beim Wieder-Schließen.
+// ============================================================
+import { geldLinie } from "../../lib/lohn.js";
+import { namensSchluessel } from "../../lib/format.js";
+import { bereitsAusgezahltAus } from "../abschluss/logic.js";
+
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
+
+/** Wurde der Monat (Eintrag aus state:monatsabschluss) nach einem Abschluss wieder geöffnet ? */
+export function wiedergeoeffnet(abschluss) {
+  return !!(abschluss && (abschluss.wiedergeoeffnetAm
+    || (Array.isArray(abschluss.verlauf) && abschluss.verlauf.some((v) => v && v.aktion === "geoeffnet"))));
+}
+
+/** Der Stand « bereits ausgezahlt » eines Abschluss-Eintrags : die vererbte erste Photo, sonst die Photo selbst.
+ *  `{ erstelltAm, brutto, jeMitarbeiter: [{ maId, name, brutto, ausgleich, azkEinbehalten, azkEinbehaltenStunden }] }` oder null. */
+export function bereitsAusgezahltStand(abschluss) {
+  const s = abschluss && abschluss.schnappschuss;
+  return s && (s.bereitsAusgezahlt || s.lohn) ? bereitsAusgezahltAus(s) : null;
+}
+
+/** Braucht der Folgemonat einen Ausgleich ? Wieder geöffnet UND ein ausgezahlter Stand. */
+export const ausgleichNoetig = (abschluss) => { const st = bereitsAusgezahltStand(abschluss); return !!st && (wiedergeoeffnet(abschluss) || !!abschluss.alteRegel || !!st.alteRegel); };   // 05.11.2026 : ein geschlossener Monat der Liste « alte Regel » (Photo mit bereitsAusgezahlt.alteRegel) gleicht aus, auch nie geöffnet
+
+/** 05.11.2026 · LN-ABGLEICH — DER ERSTE ABSCHLUSS EINES MONATS « NACH DER ALTEN REGEL AUSGEZAHLT ».
+ *  Die Photo ginge vor ; photographierte sie nur das neue Brutto, wäre der Ausgleich alt → neu verloren. Darum hält der
+ *  erste Abschluss eines Monats aus `bezahltAlt` (ohne frühere Photo) « bereits ausgezahlt » = das Brutto je Person nach der
+ *  ALTEN Regel fest (`eigen` = lohnAusgleichBauer(...).eigen(monat), mit `bereitsAusgezahlt.alteRegel`) ; `lohn` bleibt das
+ *  neue Brutto (der Stand heute). Ein Wieder-Schließen erbt die erste Photo (schnappschuss `vorher`) : nie überschrieben.
+ *  Rend `{ vorher, abschluss, sperre }` : `vorher` für schnappschuss(), `abschluss` für lohnAusgleich() (die Spur im
+ *  Verlauf), `sperre` = Grund, nicht zu schließen (der Stand « alte Regel » ist noch nicht gerechnet). */
+export function abschlussVorher({ monat, abschluss = null, bezahltAlt = null, eigen = null } = {}) {
+  const s = abschluss && abschluss.schnappschuss;
+  if (s && (s.bereitsAusgezahlt || s.lohn)) return { vorher: s, abschluss, sperre: null };
+  if (!Array.isArray(bezahltAlt) || !bezahltAlt.includes(monat)) return { vorher: null, abschluss, sperre: null };
+  const st = eigen && eigen.alteRegel && eigen.bereitsAusgezahlt;
+  if (!st || !Array.isArray(st.jeMitarbeiter)) return { vorher: null, abschluss, sperre: "Dieser Monat ist nach der alten Regel ausgezahlt; der Stand « bereits ausgezahlt (alte Regel) » ist noch nicht berechnet — bitte einen Moment warten und erneut schließen." };
+  const vorher = { monat, bereitsAusgezahlt: st };
+  return { vorher, abschluss: { ...(abschluss || {}), monat, alteRegel: true, schnappschuss: vorher }, sperre: null };
+}
+
+/** Der Stand « bereits ausgezahlt (alte Regel) » eines offenen Monats ohne Photo : `resAlt` = berechneLohnMonat nach der
+ *  alten Regel. Jede Person mit ihrem Brutto (auch 0 €) ; die alte Regel behält keinen AZK-Aufbau ein. */
+export function altRegelAbschluss(monat, resAlt) {
+  const rows = (resAlt && Array.isArray(resAlt.rows) ? resAlt.rows : []).filter((A) => A && A.name);
+  const jeMitarbeiter = rows.map((A) => ({ maId: A.maId || null, name: A.name, brutto: geldLinie(+A.brutto || 0), ausgleich: +A.ausgleich || 0,
+    azkEinbehalten: Math.max(0, +A.azkAufbauEuro || 0), azkEinbehaltenStunden: Math.max(0, +A.azkAufbauStunden || 0) }));
+  return { monat, status: "offen", alteRegel: true, schnappschuss: { monat, bereitsAusgezahlt: { erstelltAm: null, alteRegel: true,
+    brutto: R2(jeMitarbeiter.reduce((s, j) => s + j.brutto, 0)), jeMitarbeiter } } };
+}
+
+/** Der Auszahlungsstand eines Monats für den Ausgleich : die Photo des Abschlusses geht vor (wieder geöffnet → sie ;
+ *  geschlossen, nie geöffnet → nichts) ; ohne Photo und in `bezahltAlt` → die alte Regel (`rechneAlt(monat)`). */
+export function auszahlungsStand({ monat, abschluesse = null, rechneAlt = null, bezahltAlt = [] } = {}) {
+  const ab = abschluesse && monat ? abschluesse[monat] : null;
+  if (ab && ab.schnappschuss && (ab.schnappschuss.bereitsAusgezahlt || ab.schnappschuss.lohn)) return ausgleichNoetig(ab) ? ab : null;
+  if (typeof rechneAlt !== "function" || !Array.isArray(bezahltAlt) || !bezahltAlt.includes(monat)) return null;
+  const r = rechneAlt(monat);
+  return r && Array.isArray(r.rows) ? altRegelAbschluss(monat, r) : null;
+}
+
+/** Die Photo vor dem Ende des Monats (z. B. « geschlossen am 08.10. ») ist kein Auszahlungsstand : das wird gesagt. */
+function vorMonatsende(monat, erstelltAm) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat || ""));
+  if (!m || !erstelltAm) return false;
+  const naechster = Number(m[2]) === 12 ? `${+m[1] + 1}-01` : `${m[1]}-${String(+m[2] + 1).padStart(2, "0")}`;
+  return String(erstelltAm).slice(0, 7) < naechster;
+}
+
+/** DER AUSGLEICH. `monat` : der wieder geöffnete Monat M ; `abschluss` : sein Eintrag (state:monatsabschluss) ;
+ *  `res` : `berechneLohnMonat` für M (heute). Rend null (nichts auszugleichen) oder
+ *  `{ monat, stand: { erstelltAm, vorMonatsende }, jeMa: Map namensSchluessel → Zeile, summe }` ;
+ *  Zeile = `{ name, maId, monat, bereitsAusgezahlt, neu, ausgleich, azkBereitsAusgezahltStunden,
+ *  azkBereitsAusgezahltEuro, nachberechnung, unbekannt }` (Euro ; `ausgleich` = neu − bereits ausgezahlt). */
+export function lohnAusgleich({ monat, abschluss, res } = {}) {
+  if (!ausgleichNoetig(abschluss) || !res || !Array.isArray(res.rows)) return null;
+  const stand = bereitsAusgezahltStand(abschluss);
+  const jm = stand.jeMitarbeiter || [];
+  const jeMa = new Map();
+  const genutzt = new Set();
+  const findePhoto = (A) => {
+    let i = A.maId ? jm.findIndex((j, k) => !genutzt.has(k) && j.maId && String(j.maId) === String(A.maId)) : -1;
+    if (i < 0) i = jm.findIndex((j, k) => !genutzt.has(k) && namensSchluessel(j.name) === namensSchluessel(A.name));
+    if (i >= 0) genutzt.add(i);
+    return i >= 0 ? jm[i] : null;
+  };
+  const zeile = (name, maId, A, j) => {
+    const neu = A ? geldLinie(+A.brutto || 0) : 0;
+    const unbekannt = !!j && j.brutto == null;   // eine Photo-Zeile ohne Brutto : unbekannt, nicht 0 (n°240) — kein Ausgleich erfunden
+    const bereits = j && !unbekannt ? geldLinie(+j.brutto || 0) : 0;
+    const offenWeiter = A ? geldLinie(Math.max(0, +A.ausgleichOffen || 0)) : 0;   // M ist ausgezahlt : was sein « neu » vom Vormonats-Ausgleich nicht verrechnen konnte, geht weiter
+    const ausgleich = unbekannt ? 0 : geldLinie(neu - offenWeiter - bereits);
+    const rJetzt = A ? Math.max(0, +A.azkAufbauEuro || 0) : 0, hJetzt = A ? Math.max(0, +A.azkAufbauStunden || 0) : 0;
+    const rDamals = j ? Math.max(0, zahl(j.azkEinbehalten) || 0) : 0, hDamals = j ? Math.max(0, zahl(j.azkEinbehaltenStunden) || 0) : 0;
+    const azkEuro = j && !unbekannt ? geldLinie(Math.max(0, rJetzt - rDamals)) : 0;
+    const azkStunden = azkEuro ? R2(Math.max(0, hJetzt - hDamals)) : 0;
+    return { name, maId: maId || null, monat, bereitsAusgezahlt: j && !unbekannt ? bereits : (j ? null : 0), neu, ausgleich,
+      azkBereitsAusgezahltStunden: azkStunden, azkBereitsAusgezahltEuro: azkEuro, nachberechnung: geldLinie(ausgleich + azkEuro), offenWeiter, unbekannt };
+  };
+  const alle = [];   // jede Person, auch ohne Ausgleich (die Tafel : bereits ausgezahlt = Brutto alt für JEDE Zeile)
+  for (const A of res.rows) {
+    if (!A || !A.name) continue;
+    const z = zeile(A.name, A.maId, A, findePhoto(A)); alle.push(z);
+    if (z.ausgleich || z.azkBereitsAusgezahltEuro || z.unbekannt) jeMa.set(namensSchluessel(A.name), z);
+  }
+  jm.forEach((j, k) => {   // ausgezahlt, heute ohne Zeile (z. B. der Monat hat seine Schichten verloren) : alles zurück
+    if (genutzt.has(k) || !j || !j.name) return;
+    const z = zeile(j.name, j.maId, null, j); alle.push(z);
+    if (z.ausgleich || z.unbekannt) jeMa.set(namensSchluessel(j.name), z);
+  });
+  const zs = [...jeMa.values()];
+  const summe = { bereitsAusgezahlt: R2(zs.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)), neu: R2(zs.reduce((s, z) => s + z.neu, 0)),
+    ausgleich: R2(zs.reduce((s, z) => s + z.ausgleich, 0)), azkBereitsAusgezahltEuro: R2(zs.reduce((s, z) => s + z.azkBereitsAusgezahltEuro, 0)),
+    azkBereitsAusgezahltStunden: R2(zs.reduce((s, z) => s + z.azkBereitsAusgezahltStunden, 0)), personen: zs.length };
+  const gesamt = { bereitsAusgezahlt: R2(alle.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)), neu: R2(alle.reduce((s, z) => s + z.neu, 0)),
+    ausgleich: summe.ausgleich, personen: alle.length };
+  const alteRegel = !!(abschluss.alteRegel || stand.alteRegel);
+  return { monat, alteRegel, bereitsAusgezahlt: stand, stand: { erstelltAm: stand.erstelltAm || null, vorMonatsende: !alteRegel && vorMonatsende(monat, stand.erstelltAm), alteRegel }, jeMa, alle, summe, gesamt };
+}
+
+const monatDavor = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 1 ? `${+t[1] - 1}-12` : `${t[1]}-${String(+t[2] - 1).padStart(2, "0")}`; };
+
+/** Der Ausgleich, den `monat` aus seinem Vormonat trägt — die KETTE : ist auch der Monat davor ausgezahlt (wieder
+ *  geöffnet oder « alte Regel »), rechnet der Vormonat mit SEINEM Ausgleich (`rechne(m, ausgleichJeMa)` =
+ *  berechneLohnMonat des Schirms). `abschluesse` : state:monatsabschluss (alle Monate) ; `rechneAlt(m)` : derselbe
+ *  Monat nach der ALTEN Regel ; `bezahltAlt` : die Monate « nach der alten Regel ausgezahlt » (lib/lnAbgleich.js).
+ *  Rend `lohnAusgleich(...)` oder null. */
+export function ausgleichFuer({ monat, abschluesse = {}, rechne, rechneAlt = null, bezahltAlt = [], tiefe = 24 } = {}) {
+  const vm = monatDavor(monat);
+  if (!vm || tiefe <= 0 || typeof rechne !== "function") return null;
+  const ab = auszahlungsStand({ monat: vm, abschluesse, rechneAlt, bezahltAlt });
+  if (!ab) return null;
+  const davor = ausgleichFuer({ monat: vm, abschluesse, rechne, rechneAlt, bezahltAlt, tiefe: tiefe - 1 });
+  return lohnAusgleich({ monat: vm, abschluss: ab, res: rechne(vm, davor ? davor.jeMa : null) });
+}
+
+export const naechsterMonat = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 12 ? `${+t[1] + 1}-01` : `${t[1]}-${String(+t[2] + 1).padStart(2, "0")}`; };

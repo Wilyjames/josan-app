@@ -108,7 +108,7 @@ export async function lohnMonat(W, monat) {
     const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
     kats.set(ma.name, kategorienAusDaten({ monat, ma, antraege: W.antraege,
       schulungen: W.schulungen, einsaetze: W.einsaetze,
-      feiertage: W.sd.zuschlaege.feiertage }));
+      feiertage: W.sd.zuschlaege.feiertage, sd: W.sd }));   // 04.11.2026 · LN-ABGLEICH : MIT den Stammdaten der Welt (lnAbgleichAb « aus ») — ohne sd las der Feiertag (25.12.) den Standard 01.09.2026, wie keine Tür der App
   }
   const res = berechneLohnMonat({ einsaetze: W.einsaetze, sd: W.sd, konfig: W.konfig,
     ist: W.ist, monat, kategorienJeMa: kats });
@@ -667,10 +667,14 @@ export async function beschriebeneGestenMessen(W) {
   //    « stammdaten.neuerMitarbeiterMitSpur » et le place à App.jsx:2416 ; ce nom n'est exporté
   //    nulle part et la fonction est une fermeture locale de l'écran. Aucun banc ne peut jouer ce
   //    geste par une porte : c'est une limite du banc, pas un défaut de l'app.
-  out.pforten.einstellung = { porte: w3.einstellung.porte, spielbarAmBanc: false,
-    exporte: wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/),
+  //    31.10.2026 · K1-M16-BAU — LA PORTE EXISTE DÉSORMAIS (src/modules/verwaltung/mitarbeiterAnlegen.js,
+  //    `stammdaten.neuerMitarbeiterMitSpur`) : la mesure le DIT au lieu de répéter l'ancien constat.
+  const exporte = wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/);
+  out.pforten.einstellung = { porte: w3.einstellung.porte, tuer: w3.einstellung.tuer || null, spielbarAmBanc: exporte > 0,
+    exporte,
     vorkommen: wortZaehlen(["src/legacy/App.jsx"], /neuerMitarbeiterMitSpur/),
-    grund: "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
+    grund: exporte > 0 ? "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
+      : "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
 
   // L'ARGENT APRÈS : c'est ici que « aucun euro » se prouve ou tombe.
   out.nachher = await geld();
@@ -1026,7 +1030,7 @@ export async function verriegelungMessen() {
   const [g1, g2, g3, g4, g5, g6] = v.schritte;
   const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
     catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
-  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.", datum: v.datum, quelle: v.quelle };
+  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).", datum: v.datum, quelle: v.quelle };
 
   // L'état des verrous AVANT : lu, jamais supposé. Novembre est clos depuis le 03.12.
   out.vorher = {};
@@ -1056,12 +1060,14 @@ export async function verriegelungMessen() {
 
   // ③ LE CONSTAT A : la facture de B05 dont le Leistungszeitraum COMMENCE dans octobre rouvert et
   //   FINIT dans novembre CLOS. `bestaetigen` ne donne que zrVon au verrou : la période passe.
+  //   28.10.2026 (Inhaber-Entscheid) : elle passe par la RÈGLE, et le dépôt note novembre clos.
   const kasten = await kastenSchluessel(g3);
   out.endetImGeschlossenenMonat = { kasten, zrVon: g3.zrVon, zrBis: g3.zrBis,
     ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
       key: kasten, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
       baustelle: baustelleName(g3.baustelle), zrVon: g3.zrVon, zrBis: g3.zrBis })))) };
   out.zeitraumImDepot = await zeitraumGelesen(kasten);
+  out.vermerkImDepot = await vermerkGelesen(kasten);
 
   // ④ Le constat pris, le rattachement est retiré par son Rückweg.
   out.zuordnungAufheben = { ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.aufheben({
@@ -1083,11 +1089,14 @@ export async function verriegelungMessen() {
     monatImText: (sql.match(/monat/gi) || []).length, zeilen: sql.split("\n").length };
 
   // ⑦ LE TÉMOIN CONTRAIRE (le mien, pas un geste du Drehbuch) : la même porte, un DÉBUT dans le
-  //   mois clos. Elle refuse et dit son motif : la règle est bien lue sur zrVon seul.
+  //   mois clos. Jusqu'au 28.10.2026 elle refusait et disait son motif (la règle lue sur zrVon
+  //   seul). Depuis l'Inhaber-Entscheid du 28.10.2026 elle accepte et NOTE le mois : le témoin
+  //   prouve désormais le Vermerk, pas un refus.
   out.beginntImGeschlossenenMonat = { zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis,
     ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
       key: `${kasten}|probe`, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
-      baustelle: baustelleName(g3.baustelle), zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis })))) };
+      baustelle: baustelleName(g3.baustelle), zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis })))),
+    vermerk: await vermerkGelesen(`${kasten}|probe`) };
   return out;
 }
 
@@ -1101,6 +1110,12 @@ async function kastenSchluessel(g) {
   const k = kaestenDerWoche(w || {}).find((x) => String(x.title || "").includes(name));
   if (!k) throw new Error(`verriegelung: aucun Kasten de ${name} dans la semaine ${g.woche}`);
   return k.key;
+}
+
+/** 28.10.2026 · EXT-05b — le mois de paie clos que la Zuordnung a NOTÉ (`nach_abschluss`), ou null. */
+async function vermerkGelesen(key) {
+  const r = ((await rechnungRepository.list()) || {})[key];
+  return r && Array.isArray(r.nach_abschluss) ? r.nach_abschluss : null;
 }
 
 /** Ce que le dépôt GARDE du Leistungszeitraum : la preuve que le geste 3 a bien écrit. */
@@ -1217,7 +1232,7 @@ export async function winterGesteMessen(W) {
   const m01 = DATENSATZ.mitarbeiter[0];
   const ma01 = W.sd.mitarbeiter.find((x) => x.id === m01.id);
   const kats = (monat) => kategorienAusDaten({ monat, ma: ma01, antraege: W.antraege,
-    schulungen: W.schulungen, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage });
+    schulungen: W.schulungen, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage, sd: W.sd });
 
   const o = { _: "Ce que les moteurs répondent aux neuf gestes des sept jours d'hiver (K8). Le monde ne porte AUCUN Feiertag : la règle FZ reste active à 125 % et ne mord sur rien, ce qui est le fait du calendrier. Les jours des gestes sont hors fenêtre : aucun euro de chantier n'y entre." };
 

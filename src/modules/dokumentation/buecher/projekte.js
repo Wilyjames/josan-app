@@ -46,7 +46,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     const meineNt = nachtraege.filter((n) => n.projektId === p.id);
     const ntImZ = meineNt.filter((n) => imZeitraum(dat(n, "ts", "createdAt", "datum"), spanne));
     let ist;
-    try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} }); } catch { ist = null; }
+    try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: stichtag || null }); } catch { ist = null; }   // AUD-D14-004 : l'Ist au jour du livre, jamais l'avenir planifié
     const budget = budgetStand(p, ist, meineNt);
     const aktivImZ = ntImZ.length || imZeitraum(dat(p, "ts", "createdAt"), spanne) || (ist && Array.isArray(ist.schichten) && ist.schichten.some((s) => imZeitraum(s.datum || (s.date && s.date.toISOString ? s.date.toISOString() : ""), spanne)));
     if (!aktivImZ && !/laufend|aktiv|offen/i.test(String(p.status || "laufend"))) continue;

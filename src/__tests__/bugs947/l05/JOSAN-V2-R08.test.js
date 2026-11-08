@@ -36,6 +36,7 @@ const welt = ({ gestohlen = false } = {}) => {
   return {
     w, spuren,
     host: {
+      bestaetigt: async () => true,   // AUDIT-2 S4 : il avait confirmé, le second message lui est dû
       weeks: () => [w],
       updateWeek: (i, mut) => {
         if (gestohlen) { w.blocks[0].pers[0].perDay[1].gemeldet = "Malik Sow"; w.blocks[0].pers[0].perDay[1].maId = "m2"; }

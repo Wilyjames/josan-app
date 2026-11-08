@@ -1,0 +1,28 @@
+{
+  "journal": [
+    {
+      "etape": "build_servi",
+      "ok": true,
+      "detail": "index-6_SYAMZ3.js",
+      "t": "2026-10-23T03:26:07.976Z"
+    },
+    {
+      "etape": "bouton-protokoll-VC-trouve",
+      "ok": true,
+      "detail": "count=1",
+      "t": "2026-10-23T03:26:13.368Z"
+    },
+    {
+      "etape": "geometrie-volet",
+      "ok": true,
+      "detail": "{\"clientHeight\":828,\"scrollHeight\":1361,\"overflowRisk\":533,\"canvasBox\":{\"x\":515,\"y\":1050.3125,\"width\":410,\"height\":150,\"top\":1050.3125,\"right\":925,\"bottom\":1200.3125,\"left\":515},\"btnBox\":{\"x\":508,\"y\":1285.3125,\"width\":424,\"height\":45,\"top\":1285.3125,\"right\":932,\"bottom\":1330.3125,\"left\":508},\"innerHeight\":900}",
+      "t": "2026-10-23T03:26:13.711Z"
+    },
+    {
+      "etape": "ABW-FUHRPARK-02-toujours-reproductible",
+      "ok": true,
+      "detail": "overflowRisk=533px (seuil 50px) — RISQUE GEOMETRIQUE TOUJOURS PRESENT, ne pas signer",
+      "t": "2026-10-23T03:26:13.711Z"
+    }
+  ]
+}

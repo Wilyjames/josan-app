@@ -45,6 +45,32 @@
 //  « la porte est appelée au chargement » est épinglé par lecture de source
 //  (⑪), exactement comme le fait déjà le banc voisin S33 bord (2), ⑧ — un
 //  banc n'est pas un navigateur.
+//
+//  HOTFIX 06.11.2026 (incident staging, nuit du 05 au 06.11) — CE BANC EST
+//  RÉÉCRIT, PAS AFFAIBLI. La porte qu'il mesurait (`baustelleKaskadenWieder-
+//  aufnehmen`, appelée au montage, au réseau, à l'acteur puis au premier
+//  geste) n'existe plus : sur une semaine qui portait encore les Kästen, ce
+//  rejeu renumérotait ist/anwesen et vidait conf du Kasten suivant
+//  (lib/baustelleCascade.js, « LA REPRISE NE PART PLUS JAMAIS D'ELLE-MÊME » ;
+//  banc hotfix-kaskade-la-cascade-ouverte-ne-repart-jamais-seule). Le
+//  chargement ne fait plus que LIRE (`offeneKaskadenHinweise`, l'avis
+//  « Löschung unterbrochen – prüfen ») ; la reprise est un geste explicite,
+//  APRÈS son aperçu (`kaskadeWiederaufnahmeVorschau` puis
+//  `baustelleKaskadeWiederaufnehmen`). Ce qui change ici, test par test :
+//   · ③ la session porte un rôle (H1.1 : un rôle inconnu est un refus) et le
+//     faux serveur répond au verrou des mois clos et à la sonde comme le
+//     vrai (une liste, un texte) — un `null` y est désormais une lecture
+//     TOMBÉE, qui arrête la cascade (point 1, H1.2) ; le refus de `tabellen`
+//     arrête la cascade AVANT le lot (1 bis) : il manque donc `speicher`,
+//     `glocke` et `tabellen`, plus seulement `tabellen` ;
+//   · ④ à ⑩ ne mesurent plus « une reprise par fenêtre » mais « AUCUNE
+//     écriture au chargement », et la reprise explicite là où elle a lieu ;
+//   · ⑪ épingle le nouveau câblage (lecture au montage, aucun rejeu) ;
+//   · tour 3 : Kasten encore planifié, la reprise ne rejoue RIEN (⑤) ; ⑥ et
+//     ⑦ jouent la reprise dans le seul monde où elle court (suppression par
+//     nom, plus aucun Kasten planifié).
+//  ① et ② (l'Abklingzeit du journal) ne changent pas : la porte du journal
+//  existe toujours, seul son appelant automatique est parti.
 // ============================================================
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -56,11 +82,17 @@ const konstrukteur = (wert) => ({
 });
 vi.mock("../../supabase.js", () => ({
   supabase: {
-    rpc: (nom) => {
-      RPC_RUFE.push(nom);
+    rpc: (nom, args) => {
+      // HOTFIX 06.11.2026, tour 5 : la passe à blanc (`p_trocken:true`) ne supprime rien ;
+      //  elle est notée à part, pour que « rien supprimé au second étage » reste vrai à la lettre.
+      RPC_RUFE.push(nom === "baustelle_tabellen_loeschen" && args && args.p_trocken === true ? "baustelle_tabellen_loeschen(trocken)" : nom);
       if (nom === "baustellen_loeschlauf_oeffnen")
         return konstrukteur({ data: null,
           error: { code: "42501", message: "Diese Rolle darf keinen Loeschlauf oeffnen" } });
+      // HOTFIX 06.11.2026 : le verrou et la sonde répondent comme le vrai serveur — un
+      // `null` serait une lecture TOMBÉE, qui arrête désormais la cascade (point 1, H1.2).
+      if (nom === "baustelle_lohnmonate_gesperrt") return konstrukteur({ data: [], error: null });
+      if (nom === "app_state_probe") return konstrukteur({ data: "ok", error: null });
       return konstrukteur({ data: null, error: null });
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -81,49 +113,54 @@ vi.mock("../storage.js", async (orig) => {
 const { MEM, sGet, sSet, setDemo, setGlobalDemo, setzeSchreibBeobachter } = await import("../storage.js");
 const { bewaffneLadewache, beobachteSchreiben, istLadeSchreiben, konstatiere, liesKonstate,
   LADEFENSTER_MS } = await import("../sentinelle.js");
-const { baustellenLoeschplan, baustelleSidecarsLoeschen, baustelleKaskadenWiederaufnehmen,
+const { baustellenLoeschplan, baustelleSidecarsLoeschen, offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau,
+  baustelleKaskadeWiederaufnehmen, kaskadePlanAbdruck, KASKADE_UNTERBROCHEN, KASKADE_SPERRWORT,
+  KASKADE_WIEDERAUFNAHME_OHNE_ZIEL, KASKADE_WIEDERAUFNAHME_POSITIONEN, KASKADE_TABELLEN_ABGEBROCHEN,
   KASKADE_ART_BAUSTELLE, KASKADE_ZWEIGE, BAUSTELLE_DELETE_AUDIT_KEY } = await import("../baustelleCascade.js");
 const { KASKADE_JOURNAL_KEY, KASKADE_ABKLINGZEIT_MS, absichtSchreiben, kaskadeId, kaskadeLesen,
   offeneKaskaden, offeneZweige, wiederaufnahmeFaellig, wiederaufnahmeVermerken,
-  zweigErledigt } = await import("../kaskade-journal.js");
-const { EVENTLOG_KEY } = await import("../verlauf.js");
+  zweigErledigt, zweigGescheitert } = await import("../kaskade-journal.js");
+const { EVENTLOG_KEY, setVerlaufAkteur } = await import("../verlauf.js");
 
 const ZIEL = "P-4102";
 const KID = kaskadeId(KASKADE_ART_BAUSTELLE, [ZIEL]);
 const block = (t) => ({ titles: [t, "", "", "", "", "", ""], days: [{ anr: "A-1" }], pers: [], mat: [] });
 const vorWochen = () => [{ tag: "KW38", blocks: [block(ZIEL)] }];
-/** Le monde APRÈS que l'écran a écrit le plan : le Kasten n'est plus là, il ne
- *  reste que des purges à rejouer. C'est EXACTEMENT le cas de la production —
- *  « les Kästen ne sont plus dans aucune semaine ». */
-const nachWochen = () => [{ tag: "KW38", blocks: [] }];
 const plan = () => baustellenLoeschplan(vorWochen(), { weekTag: "KW38", bi: 0, baustelle: ZIEL });
 const audit = async () => (await sGet(BAUSTELLE_DELETE_AUDIT_KEY, []));
 const journal = async () => (await sGet(KASKADE_JOURNAL_KEY, []));
 const verlaufCodes = async (code) =>
   (await sGet(EVENTLOG_KEY, [])).filter((e) => e && e.aktion === code);
+/** HOTFIX 06.11.2026 (H1.1) : la session porte son rôle — un rôle inconnu est un refus. */
+const MASTER = { name: "Nina Brandt", rolle: "master", drole: "master" };
+const EINSATZ = { name: "Osman Yilmaz", rolle: "einsatzleiter", drole: "einsatzleiter" };
 
 async function sol() {
   await sSet("state:material", { inventar: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit: [],
     bewegungen: [{ id: "m1", artikelId: "a1", typ: "ausgabe", menge: 3, baustelle: ZIEL }] });
 }
 
-/** LE GESTE HUMAIN : l'Einsatzleitung supprime son chantier depuis
- *  l'Einsatzplanung. Comme les trois appelants réels (legacy/App.jsx l.1755 et
- *  l.5076, einsatzsteuerung/SaatPanel.jsx l.223), l'écran ne déclare AUCUN
- *  `drole` — `darfKaskade(null)` rend `{ok:true, geprueft:false}` et la
- *  cascade part. C'est le serveur, et lui seul, qui dira non. */
+/** LE GESTE HUMAIN : la Disposition supprime son chantier depuis
+ *  l'Einsatzplanung. Comme les trois appelants réels, l'écran ne déclare
+ *  AUCUN `drole` : depuis le hotfix du 06.11, c'est le rôle de la SESSION qui
+ *  est jugé (H1.1). Le serveur, lui, refuse la branche `tabellen`. */
 const geste = () => baustelleSidecarsLoeschen(plan(), { wer: "Nina Brandt", grund: "storniert" })
   .then(() => null, (e) => e);
+/** HOTFIX 06.11.2026, tour 3 — une reprise ne court que si la Baustelle n'a
+ *  plus AUCUN Kasten planifié (sinon `tabellen` retirerait la ligne
+ *  plan_bloecke et la semaine relue des tables se compacterait). Le même
+ *  geste, par NOM, sur une semaine qui ne porte plus le Kasten : c'est le
+ *  monde où la reprise demandée a encore un sens (⑤ à ⑦). */
+const ohneKasten = () => [{ tag: "KW38", blocks: [block("P-4101")] }];
+const namensGeste = () => baustelleSidecarsLoeschen(baustellenLoeschplan(ohneKasten(), { baustellen: [ZIEL] }),
+  { wer: "Nina Brandt", grund: "storniert" }).then(() => null, (e) => e);
 
-/** UN CHARGEMENT DE PAGE, dans l'ordre exact de `main.jsx` : la fenêtre de
- *  chargement s'ouvre, le crochet d'écriture du storage s'inscrit, PUIS la
- *  porte du bandeau est appelée.
- *  Le témoin de ce banc applique la décision EXACTE de S1
- *  (`istLadeSchreiben`) mais n'écrit pas le journal de la garde : sinon une
- *  écriture de constat d'un tour précédent, qui part en file, viendrait
- *  polluer le compte du tour suivant. Que la VRAIE garde constate bien cette
- *  chaîne-là est mesuré à part, en ⑩. */
-async function seitenaufruf(optionen = {}) {
+/** UN CHARGEMENT DE PAGE, dans l'ordre de `main.jsx` : la fenêtre de
+ *  chargement s'ouvre, le crochet d'écriture du storage s'inscrit, PUIS ce
+ *  que le bandeau fait au montage — depuis le 06.11, une LECTURE
+ *  (`offeneKaskadenHinweise`), plus aucun rejeu. Le témoin applique la
+ *  décision EXACTE de S1 (`istLadeSchreiben`) ; la vraie garde est en ⑩. */
+async function seitenaufruf(akteur = MASTER) {
   const gesehen = [];
   const w = bewaffneLadewache(null);        // sans DOM : aucun geste humain
   setzeSchreibBeobachter((key) => {
@@ -132,9 +169,17 @@ async function seitenaufruf(optionen = {}) {
       gesehen.push(k);
   });
   try {
-    const raus = await baustelleKaskadenWiederaufnehmen(nachWochen(), optionen);
-    return { gesehen, raus };
+    const hinweise = await offeneKaskadenHinweise(akteur);
+    return { gesehen, hinweise };
   } finally { setzeSchreibBeobachter(null); }
+}
+/** LE GESTE EXPLICITE (le bouton de l'avis) : l'aperçu, puis la reprise avec CET aperçu. */
+async function reprise(akteur = MASTER, weeks = vorWochen()) {
+  const vorschau = await kaskadeWiederaufnahmeVorschau(KID, { weeks, akteur });
+  if (!vorschau.erlaubt) return { vorschau, fehler: null, ergebnis: null };
+  const ergebnis = await baustelleKaskadeWiederaufnehmen(KID, { vorschau, weeks, akteur })
+    .then((r) => ({ r, e: null }), (e) => ({ r: null, e }));
+  return { vorschau, fehler: ergebnis.e, ergebnis: ergebnis.r };
 }
 
 describe("n°454 · la reprise d'une cascade infermable repartait à chaque ouverture de page", () => {
@@ -142,6 +187,7 @@ describe("n°454 · la reprise d'une cascade infermable repartait à chaque ouve
     setDemo(false); setGlobalDemo(false);
     Object.keys(MEM).forEach((k) => delete MEM[k]);
     RPC_RUFE = []; PANNE_SUR_CLEF = null; setzeSchreibBeobachter(null);
+    setVerlaufAkteur(MASTER);
   });
 
   // ---------------- ① UNIT : la décision, sans monde ----------------
@@ -189,87 +235,91 @@ describe("n°454 · la reprise d'une cascade infermable repartait à chaque ouve
   // ---------------- ③ KETTE : la cause, nommée ----------------
   it("③ KETTE — un rôle sans `config.write` laisse l'intention OUVERTE, et le serveur dit pourquoi", async () => {
     await sol();
-    await geste();
+    const e = await geste();
     expect(RPC_RUFE, "la branche `tabellen` a bien appelé le serveur").toContain("baustellen_loeschlauf_oeffnen");
     expect(RPC_RUFE, "et elle n'a RIEN supprimé au second étage").not.toContain("baustelle_tabellen_loeschen");
+    expect(e && e.message, "HOTFIX 06.11 (1 bis) : le refus des tables ARRÊTE la cascade, nommé").toContain(KASKADE_TABELLEN_ABGEBROCHEN);
     const offen = await offeneKaskaden(KASKADE_ART_BAUSTELLE);
     expect(offen, "une intention, et elle est OUVERTE").toHaveLength(1);
-    expect(offeneZweige(offen[0]), "la seule branche qui manque est celle que le serveur refuse")
-      .toEqual(["tabellen"]);
+    expect(offeneZweige(offen[0]), "1 bis : le lot ne part pas après le refus — speicher et glocke attendent avec tabellen")
+      .toEqual(["speicher", "glocke", "tabellen"]);
     expect(offen[0].fehler.tabellen.grund, "et le refus est NOMMÉ, pas avalé").toMatch(/Loeschlauf|42501/);
-    expect(offen[0].wiederaufnahmen, "aucun rejeu automatique pour l'instant").toBe(0);
+    expect(offen[0].wiederaufnahmen, "aucun rejeu automatique").toBe(0);
+    expect(offen[0].planAbdruck, "l'intention porte l'empreinte de son plan").toBe(kaskadePlanAbdruck(plan()));
     expect((await audit()).filter((a) => !a.wiederaufnahme), "le geste humain a sa ligne d'audit").toHaveLength(1);
   });
 
-  // ------ ④ LE ROUGE : le comportement d'AVANT, rendu par `abklingzeit:0` ------
-  it("④ KETTE · CONTRE-ESSAI — sans Abklingzeit, trois ouvertures = TROIS rejeux", async () => {
+  // ------ ④ LE CHARGEMENT N'ÉCRIT PLUS RIEN, ni à la première ouverture ni aux suivantes ------
+  it("④ KETTE — trois ouvertures = ZÉRO rejeu, ZÉRO écriture ; l'avis est LU à chacune", async () => {
     await sol();
     await geste();
-    const a = await seitenaufruf({ abklingzeit: 0 });
-    const b = await seitenaufruf({ abklingzeit: 0 });
-    const c = await seitenaufruf({ abklingzeit: 0 });
-    for (const [nr, lauf] of [[1, a], [2, b], [3, c]]) {
-      expect(lauf.raus[0].wiederaufgenommen, `ouverture ${nr} : la cascade a rejoué`).toBe(true);
-      expect(lauf.gesehen, `ouverture ${nr} : le journal est réécrit AU CHARGEMENT`)
-        .toContain(KASKADE_JOURNAL_KEY);
-      expect(lauf.gesehen, `ouverture ${nr} : et l'audit aussi`).toContain(BAUSTELLE_DELETE_AUDIT_KEY);
+    const journalVorher = JSON.stringify(await journal());
+    const auditVorher = JSON.stringify(await audit());
+    for (const nr of [1, 2, 3]) {
+      const lauf = await seitenaufruf();
+      expect(lauf.gesehen, `ouverture ${nr} : AUCUNE écriture née du chargement`).toEqual([]);
+      expect(lauf.hinweise.map((h) => h.id), `ouverture ${nr} : l'avis nomme la cascade ouverte`).toEqual([KID]);
+      expect(lauf.hinweise[0].text, "avec le mot de l'avis").toBe(KASKADE_UNTERBROCHEN);
     }
-    // Et le compteur tient bon malgré les CINQ branches remarquées à chaque
-    // tour : c'est la nuance `warOffen` de `zweigErledigt`. Sans elle, ce
-    // nombre serait 0 et toute l'Abklingzeit serait morte-née.
-    expect((await kaskadeLesen(KID)).wiederaufnahmen, "le journal compte trois rejeux STÉRILES").toBe(3);
-    expect(await verlaufCodes("kaskade_wiederaufgenommen"),
-      "et le Verlauf porte une ligne par ouverture — la signature mesurée en production").toHaveLength(3);
-    expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE),
-      "l'intention n'est toujours pas fermable : le rond est bouclé").toHaveLength(1);
+    expect(JSON.stringify(await journal()), "le journal n'a pas bougé d'un octet").toBe(journalVorher);
+    expect(JSON.stringify(await audit()), "l'audit non plus").toBe(auditVorher);
+    expect(await verlaufCodes("kaskade_wiederaufgenommen"), "et le Verlauf ne porte aucun rejeu").toHaveLength(0);
+    expect(RPC_RUFE.filter((n) => n === "baustellen_loeschlauf_oeffnen"),
+      "le serveur n'a vu que le geste humain").toHaveLength(1);
   });
 
-  // ------ ⑤ LE VERT : avec l'Abklingzeit, une seule reprise par fenêtre ------
-  it("⑤ KETTE — la 1re ouverture reprend, les suivantes N'ÉCRIVENT RIEN, et rien n'est abandonné", async () => {
+  // ------ ⑤ LA REPRISE EXPLICITE : l'aperçu n'écrit rien, la reprise écrit une fois ------
+  it("⑤ KETTE — l'aperçu n'écrit rien ; Kasten encore planifié : AUCUNE reprise, pas même `tabellen` ; sans Kasten, la reprise demandée rejoue tout ce qui manque", async () => {
     await sol();
     await geste();
+    const gesehen = [];
+    setzeSchreibBeobachter((k) => gesehen.push(String(k)));
+    let vorschau;
+    try { vorschau = await kaskadeWiederaufnahmeVorschau(KID, { weeks: vorWochen(), akteur: MASTER }); }
+    finally { setzeSchreibBeobachter(null); }
+    expect(gesehen, "l'aperçu est une LECTURE").toEqual([]);
+    // HOTFIX 06.11.2026, tour 3 (2 bis) : le Kasten est encore planifié — rien ne se rejoue.
+    expect(vorschau.erlaubt, "Kasten encore planifié : refus").toBe(false);
+    expect(String(vorschau.grund), "nommé").toContain(KASKADE_WIEDERAUFNAHME_POSITIONEN);
+    RPC_RUFE = [];
+    const nein = await baustelleKaskadeWiederaufnehmen(KID, { vorschau: { ...vorschau, erlaubt: true, marke: "m1:0" }, weeks: vorWochen(), akteur: MASTER })
+      .then(() => null, (e) => e);
+    expect(nein && nein.message, "la reprise refuse aussi").toContain(KASKADE_WIEDERAUFNAHME_POSITIONEN);
+    expect(RPC_RUFE.filter((n) => n !== "baustelle_lohnmonate_gesperrt" && n !== "baustelle_loeschen_vorschau"),
+      "aucune RPC d'écriture, ni ouverture de passage ni suppression de tables").toEqual([]);
 
-    const eins = await seitenaufruf();
-    expect(eins.raus[0].wiederaufgenommen, "la première reprise a bien lieu").toBe(true);
-    expect(eins.gesehen, "elle écrit, et c'est LÉGITIME : elle rejoue un geste humain")
-      .toContain(KASKADE_JOURNAL_KEY);
-
-    const journalNach1 = JSON.stringify(await journal());
-    const auditNach1 = JSON.stringify(await audit());
-    const verlaufNach1 = (await verlaufCodes("kaskade_wiederaufgenommen")).length;
-
-    const zwei = await seitenaufruf();
-    const drei = await seitenaufruf();
-    for (const [nr, lauf] of [[2, zwei], [3, drei]]) {
-      expect(lauf.gesehen, `ouverture ${nr} : PLUS AUCUNE écriture née du chargement`).toEqual([]);
-      expect(lauf.raus[0].wiederaufgenommen, `ouverture ${nr} : rien n'a rejoué`).toBe(false);
-      expect(lauf.raus[0].abklingend, `ouverture ${nr} : et le sommeil se DIT, il n'est pas muet`).toBe(true);
-    }
-    expect(JSON.stringify(await journal()), "le journal n'a pas bougé d'un octet").toBe(journalNach1);
-    expect(JSON.stringify(await audit()), "l'audit non plus").toBe(auditNach1);
-    expect((await verlaufCodes("kaskade_wiederaufgenommen")).length, "et le Verlauf non plus").toBe(verlaufNach1);
-
-    // ET LA GARDE N'EST PAS AFFAIBLIE : l'intention reste OUVERTE, la
-    // suppression n'est pas déclarée finie, et la reprise revient d'elle-même.
+    // Sans Kasten (suppression par nom) : la reprise demandée rejoue ce qui manque — et le serveur refuse encore.
+    Object.keys(MEM).forEach((k) => delete MEM[k]);
+    await sol();
+    await namensGeste();
+    const v2 = await kaskadeWiederaufnahmeVorschau(KID, { weeks: ohneKasten(), akteur: MASTER });
+    expect(v2.erlaubt, String(v2.grund)).toBe(true);
+    expect(v2.nurZweige, "tout ce qui manque").toEqual(["speicher", "glocke", "tabellen"]);
+    RPC_RUFE = [];
+    const r = await baustelleKaskadeWiederaufnehmen(KID, { vorschau: v2, weeks: ohneKasten(), akteur: MASTER })
+      .then(() => null, (e) => e);
+    expect(RPC_RUFE, "la reprise demandée rejoue la branche serveur").toContain("baustellen_loeschlauf_oeffnen");
+    expect(r && r.message, "le serveur refuse encore : la reprise le DIT").toContain(KASKADE_TABELLEN_ABGEBROCHEN);
+    expect((await sGet("state:material", {})).bewegungen[0].baustelleEntfallen,
+      "et le lot n'est pas parti après le refus (1 bis) : la sortie n'est pas marquée").toBeFalsy();
     expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE), "rien n'est fermé de force").toHaveLength(1);
-    const spaeter = await seitenaufruf({ jetzt: Date.now() + KASKADE_ABKLINGZEIT_MS + 1000 });
-    expect(spaeter.raus[0].wiederaufgenommen, "passé l'Abklingzeit, elle reprend d'elle-même").toBe(true);
   });
 
   // ------ ⑥ L'audit d'une reprise se COMPTE au lieu de s'empiler ------
-  it("⑥ KETTE — trois rejeux tiennent dans UNE ligne d'audit ; celle du GESTE HUMAIN est intacte", async () => {
+  it("⑥ KETTE — trois reprises demandées tiennent dans UNE ligne d'audit ; celle du GESTE HUMAIN est intacte", async () => {
     await sol();
-    await geste();
+    await namensGeste();   // tour 3 : sans Kasten planifié, seule forme où une reprise court
     const menschlich = (await audit()).find((a) => !a.wiederaufnahme);
     expect(menschlich, "le geste humain a écrit sa ligne").toBeTruthy();
     const abdruck = JSON.stringify(menschlich);
 
-    await seitenaufruf({ abklingzeit: 0 });
-    await seitenaufruf({ abklingzeit: 0 });
-    await seitenaufruf({ abklingzeit: 0 });
+    for (let i = 0; i < 3; i += 1) {
+      const lauf = await reprise(MASTER, ohneKasten());
+      expect(lauf.vorschau.erlaubt, `reprise ${i + 1} : l'aperçu la permet`).toBe(true);
+    }
 
     const reprisen = (await audit()).filter((a) => a.wiederaufnahme);
-    expect(reprisen, "trois rejeux, UNE ligne — SANS le correctif il y en aurait trois").toHaveLength(1);
+    expect(reprisen, "trois reprises, UNE ligne").toHaveLength(1);
     expect(reprisen[0].wiederaufnahmeVersuche, "et elle compte ses essais au lieu de les empiler").toBe(3);
     expect(reprisen[0].ersterVersuchAm, "elle garde la date du premier").toBeTruthy();
     expect(reprisen[0].kaskade, "elle dit de quelle cascade elle parle").toBe(KID);
@@ -278,123 +328,106 @@ describe("n°454 · la reprise d'une cascade infermable repartait à chaque ouve
     expect(menschlich.wiederaufnahmeVersuche, "un geste humain n'a rien rejoué : zéro").toBe(0);
   });
 
-  // ------ ⑦ LE PIÈGE : un second clic HUMAIN ne gèle pas le filet ------
-  it("⑦ KETTE — un DEUXIÈME CLIC de la personne ne gèle pas sa propre reprise", async () => {
-    // `versuche` monte sur les essais HUMAINS aussi. Si l'Abklingzeit le
-    // regardait, quelqu'un qui reclique « Löschen » perdrait six heures de
-    // filet — exactement le contraire du S33. Le compteur du rejeu est à part.
+  // ------ ⑦ UN SECOND CLIC HUMAIN : une seule intention, et la reprise reste demandable ------
+  it("⑦ KETTE — un DEUXIÈME CLIC de la personne : une seule intention, aucun rejeu, l'aperçu tout de suite", async () => {
     await sol();
-    await geste();
-    await geste();                    // la personne réessaie, tout de suite
+    await namensGeste();
+    await namensGeste();              // la personne réessaie, tout de suite
     const eintrag = await kaskadeLesen(KID);
     expect(eintrag.versuche, "deux essais humains, une seule intention").toBe(2);
     expect(eintrag.wiederaufnahmen, "et AUCUN rejeu automatique").toBe(0);
-
-    const eins = await seitenaufruf();
-    expect(eins.raus[0].wiederaufgenommen, "la reprise part quand même, tout de suite").toBe(true);
-    expect(eins.raus[0].abklingend, "elle ne dort pas").toBeFalsy();
+    // tour 3 : sans Kasten planifié (sinon la reprise refuse, ⑤)
+    const v = await kaskadeWiederaufnahmeVorschau(KID, { weeks: ohneKasten(), akteur: MASTER });
+    expect(v.erlaubt, "la reprise demandée n'attend aucune Abklingzeit").toBe(true);
   });
 
-  // ---- ⑧ LES DEUX SORTIES MUETTES : elles comptent quand même leur tour ----
-  it("⑧ KETTE — une cascade qui sort AVANT d'écrire son intention est comptée, et donc espacée", async () => {
-    // C'est l'objection qui a déplacé le compteur. `versuche` est tenu par
-    // `absichtSchreiben` (baustelleCascade.js l.413) ; or les deux sorties les
-    // plus muettes de la cascade rendent AVANT cette ligne — le refus de droit
-    // (l.397, qui jette) et l'intention sans cible (le rejoueur rend
-    // « ohne Ziel » sans rien toucher). Un compteur posé là ne bougerait
-    // jamais et la reprise repartirait à CHAQUE chargement, pour toujours.
-    // ⓐ LE REFUS DE DROIT. Il écrit une ligne de Verlauf à chaque passage :
-    // c'est une vraie tempête, mesurable.
+  // ---- ⑧ LES DEUX SORTIES MUETTES : au chargement, elles ne coûtent plus rien ----
+  it("⑧ KETTE — refus de droit et intention sans cible : rien au chargement, un refus NOMMÉ au geste", async () => {
+    // ⓐ LE REFUS DE DROIT. L'intention a été ouverte par l'Einsatzleitung ; le
+    // droit se juge sur l'acteur COURANT (H1.1), jamais sur `eintrag.drole`.
     await absichtSchreiben({ id: KID, art: KASKADE_ART_BAUSTELLE, ziele: [ZIEL],
-      zweige: KASKADE_ZWEIGE, wer: "Nina Brandt", drole: "einsatzleiter", grund: "storniert" });
-    const a1 = await seitenaufruf();
-    expect(a1.raus[0].fehler, "le rejoueur a bien été refusé par la garde de rôle").toBeTruthy();
-    expect(await verlaufCodes("baustelle_loeschen_verweigert"), "et le refus laisse sa ligne").toHaveLength(1);
-    expect((await kaskadeLesen(KID)).versuche,
-      "`versuche` n'a PAS bougé : la cascade est sortie avant d'écrire son intention").toBe(1);
-    expect((await kaskadeLesen(KID)).wiederaufnahmen, "le compteur du rejeu, lui, a bougé").toBe(1);
+      zweige: KASKADE_ZWEIGE, wer: "Osman Yilmaz", drole: "einsatzleiter", grund: "storniert",
+      planAbdruck: kaskadePlanAbdruck(plan()) });
+    setVerlaufAkteur(EINSATZ);
+    const a1 = await seitenaufruf(EINSATZ);
+    expect(a1.hinweise, "sans « Baustelle überall löschen », aucun avis").toEqual([]);
+    expect(a1.gesehen, "et rien n'est écrit").toEqual([]);
+    const v1 = await kaskadeWiederaufnahmeVorschau(KID, { weeks: vorWochen(), akteur: EINSATZ });
+    expect(v1.erlaubt, "l'aperçu refuse").toBe(false);
+    expect(v1.grund, "avec le mot du droit").toBe(KASKADE_SPERRWORT);
+    expect(await verlaufCodes("kaskade_wiederaufnahme_verweigert"), "l'aperçu est une lecture : pas de ligne").toHaveLength(0);
+    const e1 = await baustelleKaskadeWiederaufnehmen(KID, { vorschau: { marke: "x" }, weeks: vorWochen(), akteur: EINSATZ })
+      .then(() => null, (e) => e);
+    expect(e1 && e1.verweigert, "le geste explicite est refusé").toBe(true);
+    expect(await verlaufCodes("kaskade_wiederaufnahme_verweigert"), "et ce refus-là laisse UNE ligne").toHaveLength(1);
+    setVerlaufAkteur(MASTER);
+    const a2 = await seitenaufruf(MASTER);
+    expect(a2.hinweise.map((h) => h.id), "la session qui PEUT reprendre voit l'avis").toEqual([KID]);
+    expect(a2.gesehen, "et le chargement n'écrit toujours rien").toEqual([]);
 
-    const a2 = await seitenaufruf();
-    expect(a2.raus[0].abklingend, "la page suivante ne rejoue plus").toBe(true);
-    expect(a2.gesehen, "et elle n'écrit RIEN — plus de ligne de refus par chargement").toEqual([]);
-    expect(await verlaufCodes("baustelle_loeschen_verweigert"), "toujours une seule ligne").toHaveLength(1);
-
-    // ⓑ L'INTENTION SANS CIBLE. Le rejoueur rend « ohne Ziel » sans toucher au
-    // journal. Le tour se compte quand même — et ce tour COÛTE une écriture
-    // qu'il ne coûtait pas avant : on l'assume, elle vaut une fois par six
-    // heures contre une reprise par ouverture de page, et elle est dite ici
-    // plutôt que tue.
+    // ⓑ L'INTENTION SANS CIBLE : l'aperçu la refuse, nommée, sans rien écrire.
     Object.keys(MEM).forEach((k) => delete MEM[k]);
     await absichtSchreiben({ art: KASKADE_ART_BAUSTELLE, ziele: [], zweige: KASKADE_ZWEIGE, wer: "Banc" });
     const leerId = kaskadeId(KASKADE_ART_BAUSTELLE, []);
-    const b1 = await seitenaufruf();
-    expect(b1.raus[0].ergebnis, "le rejoueur n'a rien à faire, et il le dit")
-      .toEqual({ uebersprungen: "ohne Ziel" });
-    expect((await kaskadeLesen(leerId)).wiederaufnahmen, "le tour est compté malgré tout").toBe(1);
-    expect(b1.gesehen, "une seule clef écrite : la marque du tour").toEqual([KASKADE_JOURNAL_KEY]);
-
-    const b2 = await seitenaufruf();
-    expect(b2.raus[0].abklingend, "et la page suivante dort").toBe(true);
-    expect(b2.gesehen, "sans rien écrire du tout").toEqual([]);
+    const gesehen = [];
+    setzeSchreibBeobachter((k) => gesehen.push(String(k)));
+    let v2;
+    try { v2 = await kaskadeWiederaufnahmeVorschau(leerId, { weeks: vorWochen(), akteur: MASTER }); }
+    finally { setzeSchreibBeobachter(null); }
+    expect(v2.grund, "« ohne Ziel » se dit").toBe(KASKADE_WIEDERAUFNAHME_OHNE_ZIEL);
+    expect(gesehen, "sans rien écrire du tout").toEqual([]);
+    expect((await kaskadeLesen(leerId)).wiederaufnahmen, "et aucun tour n'est compté").toBe(0);
   });
 
-  // ------ ⑨ UNE REPRISE QUI TRAVAILLE N'EST JAMAIS ESPACÉE ------
-  it("⑨ KETTE — la reprise qui rattrape une branche repart AUSSITÔT ; celle qui ne fait rien attend", async () => {
-    // Une cascade porte SIX branches. Une reprise qui en rattrape une par
-    // passage TRAVAILLE : l'espacer l'abandonnerait à une branche de la fin.
+  // ------ ⑨ 2 bis : le lot tombé sous un Kasten encore planifié ne se rejoue pas ------
+  it("⑨ KETTE — `speicher` tombé alors que le Kasten est encore planifié : la reprise refuse, nommée, sans rien écrire", async () => {
     await sol();
-    PANNE_SUR_CLEF = "state:material";        // le lot tombe : `speicher` reste ouverte
-    await geste();
-    const nachGeste = await kaskadeLesen(KID);
-    expect(offeneZweige(nachGeste).sort(), "deux branches manquent").toEqual(["speicher", "tabellen"]);
-
-    PANNE_SUR_CLEF = null;                    // le réseau revient
-    const eins = await seitenaufruf();
-    expect(eins.raus[0].wiederaufgenommen, "la reprise part").toBe(true);
-    const nach1 = await kaskadeLesen(KID);
-    expect(offeneZweige(nach1), "`speicher` est rattrapée ; `tabellen` reste refusée").toEqual(["tabellen"]);
-    expect(nach1.wiederaufnahmen,
-      "elle a TRAVAILLÉ : son budget lui est rendu, elle ne sera pas espacée").toBe(0);
-
-    const zwei = await seitenaufruf();
-    expect(zwei.raus[0].wiederaufgenommen, "la page suivante reprend TOUT DE SUITE").toBe(true);
-    expect((await kaskadeLesen(KID)).wiederaufnahmen, "ce tour-là, lui, n'a rien fait avancer").toBe(1);
-
-    const drei = await seitenaufruf();
-    expect(drei.raus[0].abklingend, "alors seulement elle dort").toBe(true);
+    // L'état qu'un lot tombé laisse (R08, K-1690) : `tabellen` faite, `speicher`
+    // TOMBÉE — une partie des magasins est déjà renumérotée — et l'écran, qui a
+    // reçu une erreur, n'a pas réécrit la semaine : le Kasten y est encore.
+    await absichtSchreiben({ id: KID, art: KASKADE_ART_BAUSTELLE, ziele: [ZIEL], zweige: KASKADE_ZWEIGE,
+      wer: "Nina Brandt", drole: "master", grund: "storniert", planAbdruck: kaskadePlanAbdruck(plan()) });
+    for (const z of ["chat", "dateien", "dateiindex", "tabellen"]) await zweigErledigt(KID, z);
+    await zweigGescheitert(KID, "speicher", new Error("state:material"));
+    const gesehen = [];
+    setzeSchreibBeobachter((k) => gesehen.push(String(k)));
+    let v;
+    try { v = await kaskadeWiederaufnahmeVorschau(KID, { weeks: vorWochen(), akteur: MASTER }); }
+    finally { setzeSchreibBeobachter(null); }
+    expect(v.erlaubt, "la reprise renumérotait une SECONDE fois : refusée").toBe(false);
+    expect(v.grund, "nommée").toContain(KASKADE_WIEDERAUFNAHME_POSITIONEN);
+    expect(gesehen, "et l'aperçu n'a rien écrit").toEqual([]);
+    expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE), "l'intention reste ouverte, rien n'est abandonné").toHaveLength(1);
   });
 
   // ------ ⑩ La VRAIE garde de chargement, sur la vraie chaîne ------
-  it("⑩ KETTE · S1 — la garde de chargement constate bien CES deux clés-là", async () => {
+  it("⑩ KETTE · S1 — la garde de chargement ne constate plus AUCUNE écriture de cette chaîne", async () => {
     await sol();
     await geste();
     bewaffneLadewache(null);
     setzeSchreibBeobachter(beobachteSchreiben);
     try {
-      await baustelleKaskadenWiederaufnehmen(nachWochen());
+      await offeneKaskadenHinweise(MASTER);
       // La file de constats est SÉQUENTIELLE : attendre un constat postérieur
       // garantit que les précédents sont écrits.
       await konstatiere("banc_spuelung", "n454");
       const geschrieben = (await liesKonstate())
         .filter((x) => x && x.art === "schreiben_beim_laden").map((x) => x.schluessel);
-      expect(geschrieben, "les deux clés mesurées en production sont bien celles de cette chaîne")
-        .toEqual(expect.arrayContaining([KASKADE_JOURNAL_KEY, BAUSTELLE_DELETE_AUDIT_KEY]));
-      // Le dédoublonnage de S1 est « une fois par clé et par onglet » : c'est
-      // pourquoi le SILENCE des ouvertures suivantes se mesure au crochet
-      // d'écriture (⑤) et non au journal de la garde.
+      expect(geschrieben, "le journal ne s'écrit plus au chargement").not.toContain(KASKADE_JOURNAL_KEY);
+      expect(geschrieben, "l'audit non plus").not.toContain(BAUSTELLE_DELETE_AUDIT_KEY);
     } finally { setzeSchreibBeobachter(null); }
   });
 
-  // ------ ⑪ SOURCE : la porte est câblée, et la garde n'a pas été touchée ------
-  it("⑪ SOURCE — l'appel est DANS l'effet de montage, la garde est armée, personne ne s'exempte d'elle", () => {
+  // ------ ⑪ SOURCE : le montage LIT, la reprise est un clic, la garde n'a pas été touchée ------
+  it("⑪ SOURCE — l'effet de montage lit l'avis et ne rejoue rien ; la garde est armée, personne ne s'exempte d'elle", () => {
     const nu = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     const LEISTE = nu(readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8"));
-    const effekt = (LEISTE.match(/useEffect\(\(\) => \{[\s\S]*?\}, \[\]\);/) || [""])[0];
-    expect(effekt, "l'appel est DANS l'effet de montage — c'est le chargement")
-      .toMatch(/baustelleKaskadenWiederaufnehmen\(\)/);
-    expect(effekt, "et le retour du réseau la rappelle").toMatch(/addEventListener\("online"/);
-    expect(effekt, "le compte du bandeau ne compte QUE ce qui a rejoué").toMatch(/wiederaufgenommen/);
-    expect(effekt, "et le sommeil se dit avec son motif").toMatch(/abklingend/);
+    const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
+    expect(effekt, "l'effet de montage existe").not.toBe("");
+    expect(effekt, "il LIT les cascades ouvertes").toMatch(/offeneKaskadenHinweise\(\)/);
+    expect(effekt, "il ne rejoue plus rien").not.toMatch(/Wiederaufnehm|Wiederaufnahme|kaskadenGeste|kaskadenVormerken/);
+    expect(effekt, "le retour du réseau relit l'avis").toMatch(/addEventListener\("online"/);
+    expect(LEISTE, "la reprise ne part que du bouton de l'avis").toMatch(/onClick=\{\(\) => \{[^}]*kaskadePruefen\(/);
 
     const MAIN = nu(readFileSync(new URL("../../main.jsx", import.meta.url), "utf8"));
     expect(MAIN, "la fenêtre de chargement s'ouvre au démarrage").toMatch(/bewaffneLadewache\(\)/);
@@ -402,8 +435,7 @@ describe("n°454 · la reprise d'une cascade infermable repartait à chaque ouve
       .toMatch(/setzeSchreibBeobachter\(beobachteSchreiben\)/);
     expect(LADEFENSTER_MS, "la fenêtre de la garde est celle de la maison").toBe(8000);
 
-    // AUCUNE EXEMPTION N'EST APPARUE. Se faire taire aurait été la solution
-    // facile et la mauvaise : le constat qui reste est JUSTE.
+    // AUCUNE EXEMPTION N'EST APPARUE.
     const WACHE = readFileSync(new URL("../sentinelle.js", import.meta.url), "utf8");
     expect(WACHE, "S1 ne connaît qu'une seule clé exemptée : la sienne")
       .toMatch(/if \(String\(key\) === SENTINELLE_KEY\) return false;/);

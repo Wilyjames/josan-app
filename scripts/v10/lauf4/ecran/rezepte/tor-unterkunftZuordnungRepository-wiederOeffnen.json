@@ -1,0 +1,32 @@
+{
+  "familie": "tor-unterkunftZuordnungRepository-wiederOeffnen",
+  "schirm": "unterkunft",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "unterkunftZuordnungRepository.wiederOeffnen"
+  ],
+  "schritte": [
+    {
+      "klick": "unterkunft.seg-zuordnungen",
+      "nav": true
+    },
+    {
+      "klick": "details.uk-beendete > summary[data-testid=\"zuordnungen-beendete\"]",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"unterkunft-zuordnung-wieder-oeffnen\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": ".frage-box textarea.frage-voll[aria-label=\"Grund\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « unterkunft » = UnterkunftBereich ; onglet « 🏗 Baustellen » data-anker=\"unterkunft.seg-zuordnungen\" src/modules/unterkunft/components/UnterkunftBereich.jsx:300 (nav) → UnterkunftZuordnungen src/modules/unterkunft/components/UnterkunftBereich.jsx:347-348. Boîte de question src/components/Bestaetigen.jsx:111-118 (input ou textarea .frage-voll si mehrzeilig, aria-label=tt(eingabe.label)), validée par le pas bestaetige. Les Zuordnungen beendet vivent dans <details className=\"uk-beendete\"> src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:290, ouvert par son <summary data-testid=\"zuordnungen-beendete\"> :291 (nav). Bouton « ↺ » data-anker=\"unterkunft-zuordnung-wieder-oeffnen\" data-id={z.id} src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:312 (rendu si darfIchSchreiben) → wiederOeffnen src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:~131-139 : frage(titel « Zuordnung wieder öffnen — warum? (Pflicht) » :133, eingabe label tt(\"Grund\") pflicht MEHRZEILIG :136 → textarea.frage-voll) → unterkunftZuordnungRepository.wiederOeffnen(z.id, grund, akteur) src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:139. Limite : eingabe.id est aujourd'hui un libellé (« <id de la Zuordnung …> » / « {id du cas …} ») dans le Drehbuch : tant qu'il n'est pas résolu, le bouton n'est pas trouvé et rien n'est écrit."
+}

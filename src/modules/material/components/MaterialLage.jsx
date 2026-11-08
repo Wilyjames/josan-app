@@ -8,7 +8,7 @@
 //  prévision (6.1), le retour par exception (6.4) et la cascade Storniert
 //  (6.5) se jouent dans les écrans où le geste a lieu — pas ici.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -89,7 +89,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
     <div className="kf-lt mat-lage">
       {/* ---------- 6.3 ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📦</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>
           <span className="sec-t">{tt("BESTANDSLAGE")}</span>
           <span className="sec-act fns">{lage.gesamt} {tt("Einheiten")}</span>
         </div>
@@ -112,7 +112,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
 
       {/* ---------- 6.2 ---------- */}
       <section className="sec" data-anker="material-lage-reutilisation">
-        <div className="sec-h"><span className="sec-n">♻</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("♻")}</span>
           <span className="sec-t">{tt("VOR DEM NEU-AUSGEBEN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.")}</div>
@@ -142,7 +142,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
 
       {/* ---------- 6.6 ---------- */}
       <section className="sec" data-anker="material-lage-cout-pour-rien">
-        <div className="sec-h"><span className="sec-n">📉</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📉")}</span>
           <span className="sec-t">{tt("WAS DAS MATERIAL UMSONST KOSTET")}</span>
           <span className="sec-act fns">{tt(analyse.text)}</span>
         </div>

@@ -1,0 +1,21 @@
+{
+  "quand": "2026-10-25T08:37:15.892Z",
+  "S042_decision_complement": {
+    "previsu_ouverte_au_depart": false,
+    "ligne_trouvee": true,
+    "verrou_avant": true,
+    "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"teamleiter-antrag-urlaub\"][data-typ=\"krank\"]').filter({ hasText: 'Alice Muster' }).filter({ hasText: '2026-12-01' }).first().getByRole('button', { name: /^Bestätigen$/ })\u001b[22m\n\u001b[2m    - locator resolved to <button disabled class=\"ok\" title=\"📎 zuerst öffnen\">Bestätigen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+  },
+  "S044_chefin_krank": {
+    "section_presente": false,
+    "page_texte": "Profil wird geladen … ⚠ STAGING · TEST"
+  },
+  "S044_chefin_urlaub": {
+    "section_presente": false,
+    "page_texte": "Profil wird geladen … ⚠ STAGING · TEST"
+  },
+  "S044_teamleiter_krank_diag": {
+    "section_presente": false,
+    "page_texte": "Profil wird geladen … ⚠ STAGING · TEST"
+  }
+}

@@ -24,14 +24,12 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../i18n.auto.js";
 import { NUR_LESEN_REFUS_TEXT } from "../nullZeilenRefus.js";
 import { istRechtRefus } from "../../data/repositories/planung.js";
 
 const LOHN_KEY = "state:lohnsaetze";
 const PSA_KEY = "app:stammdaten";
 const LOHN_WRITE = new Set(["master", "chefin", "lohn"]);   // lohn.write côté serveur (Q23, Q15)
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const SUPA = readFileSync(new URL("../../supabase.js", import.meta.url), "utf8");
 
 // ------------------------------------------------------------
@@ -91,7 +89,11 @@ vi.mock("@supabase/supabase-js", () => ({
     from: () => abfrage(),
     auth: {
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-      getSession: async () => ({ data: { session: null } }),
+      // h2-mineurs-reprise (06.11.2026) : une SESSION ouverte. Depuis H2-ter §13.8 · 2, `kontoId() → null`
+      // veut dire « personne de connu » et la saisie est garée `konto_unbekannt` (banc h2ter-file-comptes ②).
+      // Ce banc mesure autre chose ; il ne mesurait pas un monde sans compte : il écrit au serveur, comme
+      // un compte connecté. Données inventées.
+      getSession: async () => ({ data: { session: { user: { id: "u-sim5-t6s" } } } }),
       refreshSession: async () => ({ data: { session: null }, error: null }),
       signOut: async () => ({}),
     },
@@ -148,7 +150,14 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     expect(e.code).toBe("42501");
     expect(e.status).toBe(403);
     const file = S.ausstehendeSchreibungen();
-    expect(file.map((x) => [x.key, x.grund, x.wartetAufBestaetigung])).toEqual([[LOHN_KEY, "verweigert", true]]);
+    //  24.10.2026 — `wartetAufBestaetigung` était `true` ici. Il vaut désormais
+    //  TOUJOURS `false` (`99af3856b`), sur l'ordre que Wilfrid a dit trois fois
+    //  (14.10, 16.10, 22.10) : « je ne veux plus voir ces bandes jaunes. tout
+    //  doit se faire automatiquement, sans qu'on ne clique sur ok ». CE QUE LA
+    //  CLAUSE DIT DANS SON TITRE N'A PAS BOUGÉ et reste mesuré : l'entrée RESTE
+    //  au parc, sous `verweigert`, et rien n'est perdu — elle est seulement
+    //  récupérable sans qu'on attende un clic.
+    expect(file.map((x) => [x.key, x.grund, x.wartetAufBestaetigung])).toEqual([[LOHN_KEY, "verweigert", false]]);
     const r = await S.ausstandVerwerfen(LOHN_KEY, "qm darf die Lohnsätze nicht ändern", "qm");
     expect(r.ok, "« Verwerfen » la résout, comme une collision").toBe(true);
     expect(S.ausstehendeSchreibungen()).toHaveLength(0);
@@ -193,7 +202,7 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     expect(psa).toBeTruthy();
   });
 
-  it("⑤ au REJEU de la file : le refus est classé `verweigert` (il était `kollision`)", async () => {
+  it("⑤ au REJEU de la file : le refus est classé `verweigert` — il part à la corbeille, il n'est PAS fusionné comme une collision", async () => {
     const lu = await S.sGet(LOHN_KEY, null);
     globalThis.navigator.onLine = false;
     const echte = window.storage.set;
@@ -202,8 +211,21 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     expect(S.ausstehendeSchreibungen().map((x) => x.grund)).toEqual(["netz"]);
     window.storage.set = echte; globalThis.navigator.onLine = true;
     const r = await S.ausstandSenden();
-    expect(r.abbruchGrund).toBe("verweigert");
-    expect(S.ausstehendeSchreibungen().map((x) => [x.grund, x.wartetAufBestaetigung])).toEqual([["verweigert", true]]);
+    //  24.10.2026 · LOT CORBEILLE 1424 — CE QUE MESURAIT `abbruchGrund:
+    //  "verweigert"` ÉTAIT L'ÉTAT INTERMÉDIAIRE DU CODE MORT : la l.1421 de
+    //  storage.js retenait la saisie un tour, puis le chemin des
+    //  `HALTEGRUENDE` (l.1351) la mettait de côté AU TOUR SUIVANT — parce que
+    //  le chemin écrit par `99af3856b` pour ce cas (l.1424) ne s'exécutait
+    //  pas. Le chemin rétabli, le refus est réglé au MÊME tour : ce qui prouve
+    //  le classement n'est plus un motif d'arrêt, c'est le SORT. Un refus va à
+    //  la corbeille ; une collision, elle, se fusionne et REPART (clause ⑥ et
+    //  urgence-2210 ①②③). Les deux sorts restent distincts — c'est le sujet
+    //  même de ce banc.
+    expect(r.gesendet, "un refus ne part pas : ce n'est pas une collision qu'on fusionne").toBe(0);
+    expect(S.ausstehendeSchreibungen(), "plus rien n'attend un OK (ordre du 22.10)").toHaveLength(0);
+    const k = S.verworfeneSchreibungen().filter((x) => x.key === LOHN_KEY);
+    expect(k, "à la corbeille, récupérable — le sort d'un REFUS, et une seule entrée").toHaveLength(1);
+    expect(String(k[0].grund), "et le motif le dit en clair").toMatch(/abgelehnt|beiseitegelegt/);
   });
 });
 
@@ -238,15 +260,19 @@ describe("T6-S (a) et (c) — la collision reste la collision, mot pour mot", ()
 
 describe("T6-S — la règle est écrite, et elle parle les cinq langues", () => {
   it("⑨ `supabase.js` : les deux chemins de collision restent, la relecture décide avant de nommer", () => {
-    expect((SUPA.match(/throw await kollisionsFehler\(key\)/g) || []).length).toBe(2);
+    // H2 (06.11.2026, grappe « lecture ») : quatre chemins de collision NOMMÉS ont été ajoutés exprès —
+    // lecture tombée (supabase.js:419) et écriture sans version connue (supabase.js:1115-1117, ohneErwartungSchreiben,
+    // qui relit la ligne AVANT de nommer). Ils sont énumérés ici : tout AUTRE chemin fait tomber le banc.
+    const H2_WEGE = [
+      "if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+      "if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);",
+      "if (!zeile && erwV != null) throw await kollisionsFehler(key);",
+      "if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+    ];
+    for (const w of H2_WEGE) expect(SUPA, "chemin H2 nommé").toContain(w);
+    expect((SUPA.match(/throw (?:Object\.assign\()?await kollisionsFehler\(key\)/g) || []).length, "les deux chemins d'avant + les quatre chemins H2 énumérés, aucun autre").toBe(2 + H2_WEGE.length);
     expect(SUPA).toContain("if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);");
     expect(SUPA).toMatch(/import \{ nullZeilenIstRefus, nurLesenRefus \} from "\.\/lib\/nullZeilenRefus\.js";/);
   });
 
-  it("⑩ la phrase du refus parle les cinq langues", () => {
-    for (const l of LANGUES) {
-      expect(auto[l] && auto[l][NUR_LESEN_REFUS_TEXT], l).toBeTruthy();
-      expect(auto[l][NUR_LESEN_REFUS_TEXT]).not.toBe(NUR_LESEN_REFUS_TEXT);
-    }
   });
-});

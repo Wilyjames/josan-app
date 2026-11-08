@@ -79,7 +79,7 @@ describe("n°123 · une Maßnahme a une porte de sortie", () => {
   it("⑨ seul un profil qui écrit peut supprimer", () => {
     const i = ECRAN.indexOf("onClick={projektLoeschen}");
     expect(ECRAN.slice(Math.max(0, i - 400), i), "le bouton est sous condition de droit")
-      .toMatch(/darfSchreiben &&/);
+      .toMatch(/darfProjekt &&/);   // PJ-01 (07.11.2026) : supprimer un PROJET relève de « Projekte & Kataloge » (`darfProjekt`), plus du circuit Nachtrag (`darfSchreiben`)
   });
 
   it("⑩ l'écran se referme après coup — on ne reste pas sur un objet mort", () => {

@@ -1,0 +1,35 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-wirksamkeitPruefen",
+  "schirm": "abweichungen",
+  "braucht": [
+    "id",
+    "wirksam",
+    "nachweis",
+    "text"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.wirksamkeitPruefen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.wirksamkeit\"]",
+      "nav": true
+    },
+    {
+      "waehle": ":root:has([data-anker=\"nk.filter.offen\"][aria-pressed=\"${eingabe.wirksam}\"]) [data-anker=\"nk.panel.wirksam\"]",
+      "wert": "ja"
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.nachweis\"] input",
+      "wert": "$eingabe.nachweis"
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.wirksamkeit-text\"] textarea",
+      "wert": "$eingabe.text"
+    },
+    {
+      "klick": "nk.panel.senden"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx (lu à 1b043f71b) : dossier nk.dossier/data-nk (:321-322) ; bouton nk.geste.wirksamkeit (:493-499, rendu si !geschlossen, verdict pas encore « wirksam » ET toutes les mesures déclarées faites) → panel « wirksamkeit » (:766-790) : JosanWahl dans nk.panel.wirksam (:774-780, options « ja »/« nein »), input dans nk.panel.nachweis (:781-784), textarea dans nk.panel.wirksamkeit-text (:785-787) ; nk.panel.senden (:570-572, kannSenden = verdict && nachweis) → onPorte(\"wirksamkeitPruefen\", {id, wirksam: wirksam === \"ja\", nachweis, text: eins}) (:771-773). LE BOOLÉEN, même garde que tor-nichtkonformitaetenRepository-bewerten : « ja » n'est choisi que si nk.filter.offen (:229-244, aria-pressed, filtre par défaut « offen » :139) porte aria-pressed égal à eingabe.wirksam, donc seulement si wirksam vaut true ; un geste à wirksam=false (variante gf|veraltet) échoue nommément (liste absente) au lieu de jouer le mauvais verdict."
+}

@@ -38,6 +38,7 @@ import {
 // 07.10.2026 · SMART lot C partie 2 — le SECOND lecteur. Il ne remplace pas
 // les motifs : il prend la phrase que les motifs n'ont pas reconnue.
 import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
+import { fachFrageStellen, fachFrageErkennen, FACH, prozedurDarf, fachDarfPlan } from "./fachfragen.js";
 import { dayDate, isoDay, isoWeek, berlinTag } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
@@ -47,7 +48,7 @@ import { naehe } from "../geo.js";
 import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { kandidatenLage } from "../ketten/abwesenheit.js";
-import { DISPO_PLAN_SCHREIBT, ansichtenVon } from "../roles.js";
+import { schreibRollen, ansichtenVon } from "../roles.js";
 import { sakraMappe, stummeAbschnitte } from "../sakra-mappe.js";
 // 01.10.2026 · QM5 (lot G) — le registre des écarts se lit par le MODULE qui
 // le sert déjà : la file de décision, l Audit-Probe et la chronique lisent ces
@@ -56,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { istBuero } from "../einsatzbereich.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -347,12 +348,13 @@ const imText = (text, namen) => {
 //  le droit de PLANIFIER dans `DISPO_PLAN_SCHREIBT`. L'assistant ne s'en donne
 //  aucun autre : il ne montre que ce que l'écran du profil montre déjà.
 // ------------------------------------------------------------
+const BEKANNT_NEUN = "Bekannt sind neun Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind; zwei Zeiträume oder Baustellen vergleichen; was wäre wenn jemand ausfällt; Auffälligkeiten; eine Prozedur Schritt für Schritt.";
 export const REFUS = Object.freeze({
   leer: { code: "leer", text: "Bitte eine Frage eingeben." },
   nicht_erkannt: {
     code: "nicht_erkannt",
     text: "Diese Frage kenne ich nicht.",
-    ausgang: "Bekannt sind fünf Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind.",
+    ausgang: BEKANNT_NEUN,
   },
   kein_recht_abweichungen: {
     code: "kein_recht",
@@ -381,7 +383,7 @@ export const REFUS = Object.freeze({
   },
 });
 
-const darfPlanen = (k) => (k && DISPO_PLAN_SCHREIBT.includes(txt(k.drole)) ? null : REFUS.kein_recht_planung);
+const darfPlanen = (k) => (k && schreibRollen("plan", null).includes(txt(k.drole)) ? null : REFUS.kein_recht_planung);
 const darfLn = (k) => (k && ansichtenVon(txt(k.drole)).includes("ln") ? null : REFUS.kein_recht_ln);
 const darfPlanLesen = (k) => (k && ansichtenVon(txt(k.drole)).includes("plan") ? null : REFUS.kein_recht_plan);
 const personVon = (k) => (k && k.person && txt(k.person.name) ? { name: txt(k.person.name), maId: txt(k.person.maId) } : null);
@@ -456,9 +458,9 @@ function wocheMitAnfrage(week, tag, { name, von, bis, funktion, ort }) {
 /** Les lacunes de repos que la Schicht demandée CRÉE pour cette personne :
  *  la différence entre les deux mesures, avant et après. `null` quand la
  *  semaine ne se mesure pas — jamais « repos suffisant » sur rien. */
-export function ruheFuerAnfrage(week, tag, anfrage) {
-  const vorher = arbzgMessung(week, anfrage.name);
-  const nachher = arbzgMessung(wocheMitAnfrage(week, tag, anfrage), anfrage.name);
+export function ruheFuerAnfrage(week, tag, anfrage, { einsaetze = null, vorher: schonGemessen = null, vorwoche = null } = {}) {   // 27.10.2026 : options du brouillon — Einsätze lus une fois, mesure d'avant gardée, semaine précédente (repos du dimanche soir)
+  const vorher = schonGemessen || arbzgMessung(week, anfrage.name, vorwoche, { einsaetze });
+  const mitAnfrage = wocheMitAnfrage(week, tag, anfrage); const nachher = arbzgMessung(mitAnfrage, anfrage.name, vorwoche, { einsaetze: Array.isArray(einsaetze) ? einsaetze.concat(anfrageEinsaetze(mitAnfrage)) : null });
   if (!vorher.gemessen || !nachher.gemessen) return null;
   const rest = vorher.ruheLuecken.map((l) => `${l.tag}|${l.minuten}`);
   const neu = [];
@@ -608,6 +610,9 @@ function frageGeste(person, a) {
     titel: "Verfügbarkeit angefragt",
     text: "Die Disposition fragt, ob du an diesem Tag arbeiten kannst. Bitte trage deine Verfügbarkeit ein.",
     stuecke: { datum: a.datum, von: a.von, bis: a.bis, funktion: a.funktion, ort: a.ort || null },
+    //  AUDIT-2 S7 (07.11) : le clic n'ouvrait rien. La disponibilité se saisit
+    //  dans « Profil » (MaProfil, App.jsx) : la cloche y mène.
+    ziel: { tab: "profil" },
   } };
 }
 
@@ -921,7 +926,7 @@ export function tagesAntwort(p, welt) {
   // décidé), et des Anträge non lus ne retirent personne non plus.
   const weg = new Set((abwesend || []).filter((x) => x.genehmigt).map((x) => x.name.toLowerCase()));
   const frei = liste === null ? null : liste
-    .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten)
+    .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !istBuero(m))   // EXT-15 : Büro-Personal ist nie « frei für die Baustelle »
     .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
   // Wortlaut 323 (« erweitern les question qu on peut poser ») et
   // Wortlaut 327 — QUI PEUT TRAVAILLER, au-delà de ce qui est planifié : pour
@@ -1107,6 +1112,45 @@ export const FRAGEN = Object.freeze({
     ansicht: "plan",
     darf: darfPlanLesen,
   }),
+  // K3/fn-assistent — les quatre familles de `fachfragen.js` : annoncées par
+  // leur puce d'exemple, jugées par le même droit qu'à la réponse.
+  [FACH.VERGLEICH]: Object.freeze({
+    id: FACH.VERGLEICH,
+    beispiel: "Vergleiche Oktober mit September",
+    parameter: ["mass", "a", "b"],
+    pflicht: [],
+    quelle: "assistent/vergleichen.vergleichen",
+    ansicht: "plan",
+    darf: fachDarfPlan,
+  }),
+  [FACH.SIMULATION]: Object.freeze({
+    id: FACH.SIMULATION,
+    beispiel: "Was wäre wenn Adel Muster ausfällt?",
+    parameter: ["art", "ohne"],
+    pflicht: [],
+    quelle: "assistent/simulieren.simulieren",
+    ansicht: "plan",
+    darf: fachDarfPlan,
+  }),
+  [FACH.ANOMALIE]: Object.freeze({
+    id: FACH.ANOMALIE,
+    beispiel: "Gibt es Auffälligkeiten?",
+    parameter: ["mass"],
+    pflicht: [],
+    quelle: "assistent/anomalien.anomalien",
+    ansicht: "plan",
+    darf: fachDarfPlan,
+  }),
+  [FACH.PROZEDUR]: Object.freeze({
+    id: FACH.PROZEDUR,
+    beispiel: "Meine Prozedur Schritt für Schritt",
+    parameter: ["prozedur"],
+    pflicht: [],
+    quelle: "assistent/prozeduren.prozedurStand",
+    // Les étapes ouvrent des vues propres à la procédure, pas une vue unique.
+    ansicht: null,
+    darf: prozedurDarf,
+  }),
 });
 
 /** La vue du menu que cette question vise, ou `null` (le Mitarbeiter a des
@@ -1183,6 +1227,20 @@ export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
   if (!txt(text)) return { ...leer, refus: REFUS.leer };
+  //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
+  //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
+  //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
+  //  seule : voir `fachfragen.js`. `null` quand la phrase n'est d'aucune des
+  //  quatre familles, et tout continue comme avant.
+  //  LA GARDE « PLAN » VIENT AVANT TOUTE LECTURE du monde (même `woerterDerWelt`),
+  //  puis le droit du registre (`def.darf`) ; chaque famille juge encore le sien.
+  const fachArt = fachFrageErkennen(text);
+  if (fachArt) {
+    const recht = (fachArt.art === FACH.PROZEDUR ? null : darfPlanLesen(kontext)) || FRAGEN[fachArt.art].darf(kontext);
+    if (recht) return { ...leer, erkannt: true, frage: fachArt.art, spracheDerFrage: "de", refus: recht, verstanden: [] };
+  }
+  const fach = fachFrageStellen(text, kontext, welt, woerterDerWelt(welt));
+  if (fach) return { ...leer, ...fach, verstanden: [] };
   //  L'ORDRE DES DEUX LECTEURS. Les motifs d'abord : ils sont sûrs. La
   //  grammaire ensuite, dans DEUX cas seulement — quand les motifs n'ont rien
   //  reconnu, et quand ils sont tombés sur leur règle LARGE (« le mot et la
@@ -1262,3 +1320,15 @@ export const frageSchluessel = (ergebnis) => (ergebnis && ergebnis.frage
   ? [ergebnis.frage, ...(ergebnis.parameter ? Object.values(ergebnis.parameter) : [])
     .map((v) => slug(txt(v)) || "-")].join(":")
   : null);
+
+/** 27.10.2026 — Les Einsätze du SEUL Kasten que `wocheMitAnfrage` ajoute en
+ *  fin de semaine : `weekEinsaetze` lit un tableau creux sans ses trous, et
+ *  l'indice du Kasten (`block`) reste celui de la semaine entière. Ajoutés aux
+ *  Einsätze déjà lus de la semaine, ils donnent exactement ceux de la semaine
+ *  avec la demande — sans relire tout le plan pour chaque candidat. */
+function anfrageEinsaetze(mitAnfrage) {
+  const n = mitAnfrage.blocks.length - 1;
+  const nur = new Array(n);
+  nur.push(mitAnfrage.blocks[n]);
+  return weekEinsaetze({ ...mitAnfrage, blocks: nur });
+}

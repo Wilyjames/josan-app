@@ -197,10 +197,13 @@ describe("UNITÉ · Wortlaut 263 ② — une cellule se pose à la main, avec sa
 describe("UNITÉ · Wortlaut 263 ② — ce qui se corrige, et ce qui ne se corrige pas", () => {
   it("les colonnes du bureau du donneur d'ordre et la signature du salarié ne se corrigent pas ; la remarque, oui", () => {
     const { gabarit } = lnw(LNW_INFRAGO);
-    for (const feld of ["svs", "nk", "uez", "nz", "sz", "fz", "pkwKm"]) {
+    for (const feld of ["nk", "sz", "pkwKm"]) {
       const nein = K.darfZelleAendern(gabarit, "blatt1", feld);
       expect(nein && nein.code, feld).toBe("spalte_nicht_korrigierbar");
     }
+    // LN-ZUSCHLAG (Inhaber 30.10.2026) : SVS, ÜZ, NZ et FZ sont remplies par la
+    // Vorbereitung, et le LN-Manager peut les corriger.
+    for (const feld of ["svs", "uez", "nz", "fz"]) expect(K.darfZelleAendern(gabarit, "blatt1", feld), feld).toBeNull();
     expect(K.darfZelleAendern(gabarit, "blatt1", "bemerkungen")).toBeNull();
     expect(K.darfZelleAendern(gabarit, "blatt1", "pause")).toBeNull();
     expect(K.darfZelleAendern(gabarit, "blatt1", "gsmr")).toBeNull();
@@ -248,7 +251,7 @@ describe("UNITÉ · Wortlaut 263 ② — ce qui se corrige, et ce qui ne se corr
     // Un ordre impossible au MILIEU du lot : tout tombe, rien n'est appliqué.
     const kaputt = K.korrekturPruefenAlle(gabarit, dok, [
       { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "Aufbau" },
-      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "svs", wert: "8,00" },
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "nk", wert: "8,00" },
     ]);
     expect(kaputt.refus.code).toBe("spalte_nicht_korrigierbar");
     expect(kaputt.aenderungen).toBeUndefined();
@@ -453,7 +456,7 @@ describe("CHAÎNE · Wortlaut 263 ② — la correction passe la porte, une fois
     expect(wieder.refus.code).toBe("keine_aenderung");
     expect(W.version("state:dokumente"), "un second clic n'écrit pas").toBe(nach);
     const buero = await dokumentAblage.korrigieren(dok.id, gabarit, {
-      aenderungen: [{ art: "zelle", tabelle: "blatt1", zeile: 0, feld: "svs", wert: "8,00" }],
+      aenderungen: [{ art: "zelle", tabelle: "blatt1", zeile: 0, feld: "nk", wert: "8,00" }],
     });
     expect(buero.refus.code).toBe("spalte_nicht_korrigierbar");
     expect(W.version("state:dokumente")).toBe(nach);
@@ -461,8 +464,8 @@ describe("CHAÎNE · Wortlaut 263 ② — la correction passe la porte, une fois
     // vordruck ouvre et que personne ici ne remplit. Elle ne porte surtout pas
     // le « 8,00 » refusé. (Un inconnu se dit `null` ; il ne disparaît pas.)
     const zeile = W.lies("state:dokumente").find((x) => x.id === dok.id).tabellen.blatt1[0];
-    expect(zeile.svs).toBeNull();
-    expect(Array.isArray(zeile.frei) && zeile.frei.includes("svs"), "pas davantage blanche par règle").toBe(false);
+    expect(zeile.nk).toBeNull();
+    expect(Array.isArray(zeile.frei) && zeile.frei.includes("nk"), "pas davantage blanche par règle").toBe(false);
   });
 });
 

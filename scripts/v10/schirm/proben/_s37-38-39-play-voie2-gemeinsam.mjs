@@ -244,7 +244,7 @@ const probeS39 = {
 
     // ---- (3) Administrator : Personalakte de Daniel Frei — documents.
     const rAdmin = await profilWechseln(page, o, "Administrator");
-    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(navD.ok, `S39 : Dokumente & Scheine atteint sous Administrator${navD.ok ? "" : ` — ${navD.grund}`}`);
     if (navD.ok) {
       await o.attendre(2000);

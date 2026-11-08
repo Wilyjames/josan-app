@@ -1,0 +1,3173 @@
+{
+ "schema": "sim5-couverture-25-10-v1",
+ "consolide_le": "2026-10-25",
+ "par": "sous-agent sim5-bilan-couverture (d2)",
+ "source_baseline": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/COUVERTURE.md (21.10.2026 19:29:47)",
+ "branches_depouillees": [
+  "sim5-remesure-s1@08a39f44d",
+  "sim5-remesure-s1b@0d2ae156f",
+  "sim5-remesure-s1c@7b2319393",
+  "sim5-remesure-s2@53391eaeb",
+  "sim5-remesure-s2b@3f37a44a3",
+  "sim5-remesure-s3@538c74091",
+  "sim5-remesure-s4@c72f5137d",
+  "sim5-remesure-s4b@2f4390811",
+  "sim5-remesure-s5@a2a236e17",
+  "sim5-remesure-s5b@d0cc145e4",
+  "sim5-korrektur-lohn@7771d0a42",
+  "verif-anforderungen-2410@b59756e36"
+ ],
+ "regle": "un statut n'est posé que si une branche le declare explicitement pour cet id precis ; sinon NOT_RUN (jamais devine).",
+ "denominateurs": {
+  "step_instances": {
+   "total": 436,
+   "totaux_par_statut": {
+    "PASS": 36,
+    "FAILED": 6,
+    "BLOCKED_ENV": 22,
+    "BLOCKED_CALENDAR": 39,
+    "SOLL_TO_DECIDE": 1,
+    "NOT_RUN": 332
+   },
+   "not_run_groupe_par_cause": {
+    "partiel": [
+     "S003",
+     "S054-M01",
+     "S054-M05",
+     "S057",
+     "S144"
+    ],
+    "jamais_joue": [
+     "S004-M04",
+     "S004-M05",
+     "S012-M01",
+     "S012-M02",
+     "S012-M03",
+     "S012-M04",
+     "S012-M05",
+     "S018-M01",
+     "S018-M02",
+     "S018-M03",
+     "S018-M04",
+     "S018-M05",
+     "S038-M04",
+     "S038-M05",
+     "S042-M01",
+     "S042-M03",
+     "S042-M04",
+     "S042-M05",
+     "S046-M01",
+     "S046-M02",
+     "S048-M01",
+     "S048-M02",
+     "S049-M02",
+     "S049-M03",
+     "S049-M04",
+     "S049-M05",
+     "S050-M01",
+     "S050-M02",
+     "S050-M04",
+     "S050-M05",
+     "S053-M02",
+     "S053-M03",
+     "S053-M04",
+     "S054-M02",
+     "S054-M03",
+     "S054-M04",
+     "S056-M01",
+     "S056-M02",
+     "S056-M03",
+     "S056-M04",
+     "S056-M05",
+     "S063-M01",
+     "S063-M02",
+     "S063-M03",
+     "S063-M05",
+     "S065-M01",
+     "S065-M02",
+     "S066-M01",
+     "S066-M02",
+     "S066-M03",
+     "S066-M04",
+     "S066-M05",
+     "S068",
+     "S069-M01",
+     "S069-M02",
+     "S069-M03",
+     "S069-M04",
+     "S069-M05",
+     "S070-M01",
+     "S070-M02",
+     "S070-M03",
+     "S070-M04",
+     "S070-M05",
+     "S071-M04",
+     "S071-M05",
+     "S072",
+     "S073-M02",
+     "S073-M03",
+     "S079-M04",
+     "S079-M05",
+     "S089-M04",
+     "S089-M05",
+     "S098",
+     "S103",
+     "S104",
+     "S105",
+     "S106",
+     "S107",
+     "S108-M02",
+     "S108-M03",
+     "S108-M04",
+     "S108-M05",
+     "S109-M01",
+     "S109-M02",
+     "S109-M03",
+     "S109-M04",
+     "S109-M05",
+     "S110",
+     "S111"
+    ],
+    "non_classe": [
+     "S006-M01",
+     "S006-M02",
+     "S006-M03",
+     "S006-M04",
+     "S006-M05",
+     "S008-M01",
+     "S008-M02",
+     "S008-M03",
+     "S008-M04",
+     "S008-M05",
+     "S010",
+     "S011-M01",
+     "S011-M02",
+     "S011-M03",
+     "S011-M04",
+     "S011-M05",
+     "S013-M03",
+     "S013-M04",
+     "S013-M05",
+     "S014-M01",
+     "S014-M02",
+     "S014-M03",
+     "S014-M04",
+     "S014-M05",
+     "S015-M01",
+     "S015-M02",
+     "S015-M03",
+     "S015-M04",
+     "S015-M05",
+     "S016-M01",
+     "S016-M02",
+     "S016-M03",
+     "S016-M04",
+     "S016-M05",
+     "S017-M01",
+     "S017-M02",
+     "S017-M04",
+     "S017-M05",
+     "S019-M02",
+     "S019-M03",
+     "S019-M04",
+     "S019-M05",
+     "S022-M01",
+     "S022-M02",
+     "S022-M03",
+     "S022-M04",
+     "S022-M05",
+     "S023",
+     "S024",
+     "S025",
+     "S026",
+     "S034-M01",
+     "S034-M02",
+     "S034-M03",
+     "S034-M04",
+     "S034-M05",
+     "S035-M01",
+     "S035-M02",
+     "S035-M03",
+     "S035-M04",
+     "S035-M05",
+     "S036",
+     "S037-M01",
+     "S037-M02",
+     "S037-M03",
+     "S037-M04",
+     "S037-M05",
+     "S039-M01",
+     "S039-M02",
+     "S039-M03",
+     "S039-M04",
+     "S039-M05",
+     "S040-M01",
+     "S040-M02",
+     "S040-M03",
+     "S040-M04",
+     "S040-M05",
+     "S041-M01",
+     "S041-M02",
+     "S041-M03",
+     "S041-M04",
+     "S041-M05",
+     "S043-M01",
+     "S043-M02",
+     "S043-M03",
+     "S043-M04",
+     "S043-M05",
+     "S044-M01",
+     "S044-M02",
+     "S044-M03",
+     "S044-M04",
+     "S044-M05",
+     "S045-M01",
+     "S045-M02",
+     "S045-M03",
+     "S045-M04",
+     "S045-M05",
+     "S047-M01",
+     "S047-M02",
+     "S047-M03",
+     "S047-M04",
+     "S047-M05",
+     "S058",
+     "S059-M01",
+     "S059-M02",
+     "S059-M03",
+     "S059-M04",
+     "S059-M05",
+     "S060",
+     "S061-M01",
+     "S061-M02",
+     "S061-M03",
+     "S061-M04",
+     "S061-M05",
+     "S062",
+     "S074-M01",
+     "S074-M02",
+     "S074-M03",
+     "S074-M04",
+     "S074-M05",
+     "S075-M01",
+     "S075-M02",
+     "S075-M03",
+     "S075-M04",
+     "S075-M05",
+     "S076-M01",
+     "S076-M02",
+     "S076-M03",
+     "S076-M04",
+     "S076-M05",
+     "S077-M01",
+     "S077-M02",
+     "S077-M03",
+     "S077-M04",
+     "S077-M05",
+     "S078-M01",
+     "S078-M02",
+     "S078-M03",
+     "S078-M04",
+     "S078-M05",
+     "S080-M01",
+     "S080-M02",
+     "S080-M03",
+     "S080-M04",
+     "S080-M05",
+     "S083-M01",
+     "S083-M02",
+     "S083-M03",
+     "S083-M04",
+     "S083-M05",
+     "S087",
+     "S088",
+     "S091",
+     "S096",
+     "S097",
+     "S113",
+     "S114",
+     "S115",
+     "S116",
+     "S117",
+     "S118-M01",
+     "S118-M02",
+     "S118-M03",
+     "S118-M04",
+     "S118-M05",
+     "S119",
+     "S120",
+     "S121",
+     "S122",
+     "S123",
+     "S124",
+     "S125",
+     "S132",
+     "S133",
+     "S134",
+     "S135",
+     "S136",
+     "S139",
+     "S140",
+     "S141-M01",
+     "S141-M02",
+     "S141-M03",
+     "S141-M04",
+     "S141-M05",
+     "S142-M01",
+     "S142-M02",
+     "S142-M03",
+     "S142-M04",
+     "S142-M05"
+    ],
+    "kw45": [
+     "S021-M01",
+     "S021-M02",
+     "S021-M03",
+     "S021-M04",
+     "S021-M05",
+     "S028-M02",
+     "S028-M03",
+     "S028-M04",
+     "S028-M05",
+     "S032-M01",
+     "S032-M02",
+     "S032-M03",
+     "S032-M04",
+     "S032-M05",
+     "S033-M01",
+     "S033-M02",
+     "S033-M03",
+     "S033-M04",
+     "S033-M05",
+     "S046-M04",
+     "S046-M05",
+     "S048-M04",
+     "S048-M05",
+     "S064",
+     "S073-M04",
+     "S073-M05",
+     "S079-M01",
+     "S079-M02",
+     "S079-M03",
+     "S112-M01",
+     "S112-M02",
+     "S112-M03",
+     "S112-M04",
+     "S112-M05"
+    ],
+    "upstream_s028": [
+     "S029",
+     "S030",
+     "S031",
+     "S067-M01",
+     "S067-M02",
+     "S067-M03",
+     "S067-M04",
+     "S067-M05",
+     "S089-M01",
+     "S089-M02",
+     "S089-M03",
+     "S100",
+     "S101",
+     "S102"
+    ],
+    "contradiction": [
+     "S143"
+    ]
+   },
+   "instances": {
+    "S001": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "16 comptes existent (indirect)"
+    },
+    "S002-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "5 fiches MA stables (indirect)"
+    },
+    "S002-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "5 fiches MA stables (indirect)"
+    },
+    "S002-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "5 fiches MA stables (indirect)"
+    },
+    "S002-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "5 fiches MA stables (indirect)"
+    },
+    "S002-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "5 fiches MA stables (indirect)"
+    },
+    "S003": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "partiel : 1 ligne (verwaltung) sur 15 domaines × 16 profils lue ; BLANC-REMESURE-S1-S003-COMPLET"
+    },
+    "S004-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "adresse saisie et persistée (ferme BLANC-S1B-S004-S012-PROFIL-ADRESSE)"
+    },
+    "S004-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "adresse saisie et persistée (ferme BLANC-S1B-S004-S012-PROFIL-ADRESSE)"
+    },
+    "S004-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "adresse saisie et persistée (ferme BLANC-S1B-S004-S012-PROFIL-ADRESSE)"
+    },
+    "S004-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "écran confirmé présent/peuplé, sous-geste d'écriture non rejoué (hors mandat lecture S1C)"
+    },
+    "S004-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "écran confirmé présent/peuplé, sous-geste d'écriture non rejoué (hors mandat lecture S1C)"
+    },
+    "S005-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "rôles assignés aux 5 (indirect)"
+    },
+    "S005-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "rôles assignés aux 5 (indirect)"
+    },
+    "S005-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "rôles assignés aux 5 (indirect)"
+    },
+    "S005-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "rôles assignés aux 5 (indirect)"
+    },
+    "S005-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "rôles assignés aux 5 (indirect)"
+    },
+    "S006-M01": {
+     "status": "NOT_RUN"
+    },
+    "S006-M02": {
+     "status": "NOT_RUN"
+    },
+    "S006-M03": {
+     "status": "NOT_RUN"
+    },
+    "S006-M04": {
+     "status": "NOT_RUN"
+    },
+    "S006-M05": {
+     "status": "NOT_RUN"
+    },
+    "S007": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "droits Kombinationen corrects, sigles renommés affichés"
+    },
+    "S008-M01": {
+     "status": "NOT_RUN"
+    },
+    "S008-M02": {
+     "status": "NOT_RUN"
+    },
+    "S008-M03": {
+     "status": "NOT_RUN"
+    },
+    "S008-M04": {
+     "status": "NOT_RUN"
+    },
+    "S008-M05": {
+     "status": "NOT_RUN"
+    },
+    "S009": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "KUNDE-MUSTER présent, type LNW=FWD conforme"
+    },
+    "S010": {
+     "status": "NOT_RUN"
+    },
+    "S011-M01": {
+     "status": "NOT_RUN"
+    },
+    "S011-M02": {
+     "status": "NOT_RUN"
+    },
+    "S011-M03": {
+     "status": "NOT_RUN"
+    },
+    "S011-M04": {
+     "status": "NOT_RUN"
+    },
+    "S011-M05": {
+     "status": "NOT_RUN"
+    },
+    "S012-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "artefact SIM5-S012-… déjà présent, posé par une session antérieure non identifiée — pas un verdict rendu par S1B elle-même"
+    },
+    "S012-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC-S1B-S012-M02-JAMAIS-JOUE : aucun artefact, seul vrai blanc des trois comptes"
+    },
+    "S012-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "idem M01 : artefact déjà présent, non re-vérifié par S1B elle-même"
+    },
+    "S012-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste d'écriture non rejoué (hors mandat lecture)"
+    },
+    "S012-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste d'écriture non rejoué (hors mandat lecture)"
+    },
+    "S013-M01": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10 : Speichern cliqué, zéro requête réseau"
+    },
+    "S013-M02": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10 : Speichern cliqué, zéro requête réseau"
+    },
+    "S013-M03": {
+     "status": "NOT_RUN"
+    },
+    "S013-M04": {
+     "status": "NOT_RUN"
+    },
+    "S013-M05": {
+     "status": "NOT_RUN"
+    },
+    "S014-M01": {
+     "status": "NOT_RUN"
+    },
+    "S014-M02": {
+     "status": "NOT_RUN"
+    },
+    "S014-M03": {
+     "status": "NOT_RUN"
+    },
+    "S014-M04": {
+     "status": "NOT_RUN"
+    },
+    "S014-M05": {
+     "status": "NOT_RUN"
+    },
+    "S015-M01": {
+     "status": "NOT_RUN"
+    },
+    "S015-M02": {
+     "status": "NOT_RUN"
+    },
+    "S015-M03": {
+     "status": "NOT_RUN"
+    },
+    "S015-M04": {
+     "status": "NOT_RUN"
+    },
+    "S015-M05": {
+     "status": "NOT_RUN"
+    },
+    "S016-M01": {
+     "status": "NOT_RUN"
+    },
+    "S016-M02": {
+     "status": "NOT_RUN"
+    },
+    "S016-M03": {
+     "status": "NOT_RUN"
+    },
+    "S016-M04": {
+     "status": "NOT_RUN"
+    },
+    "S016-M05": {
+     "status": "NOT_RUN"
+    },
+    "S017-M01": {
+     "status": "NOT_RUN"
+    },
+    "S017-M02": {
+     "status": "NOT_RUN"
+    },
+    "S017-M03": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "idem, même écart de persistance"
+    },
+    "S017-M04": {
+     "status": "NOT_RUN"
+    },
+    "S017-M05": {
+     "status": "NOT_RUN"
+    },
+    "S018-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC-S1B-S018-AUCUNE-UNTERWEISUNG : aucune Unterweisung affichée"
+    },
+    "S018-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC-S1B-S018-AUCUNE-UNTERWEISUNG : aucune Unterweisung affichée"
+    },
+    "S018-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC-S1B-S018-AUCUNE-UNTERWEISUNG : aucune Unterweisung affichée"
+    },
+    "S018-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "écran peuplé, sous-geste non rejoué"
+    },
+    "S018-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "écran peuplé, sous-geste non rejoué"
+    },
+    "S019-M01": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "idem"
+    },
+    "S019-M02": {
+     "status": "NOT_RUN"
+    },
+    "S019-M03": {
+     "status": "NOT_RUN"
+    },
+    "S019-M04": {
+     "status": "NOT_RUN"
+    },
+    "S019-M05": {
+     "status": "NOT_RUN"
+    },
+    "S020": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "idem"
+    },
+    "S021-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC dépend de S032 (KW45 vide)"
+    },
+    "S021-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC dépend de S032 (KW45 vide)"
+    },
+    "S021-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC dépend de S032 (KW45 vide)"
+    },
+    "S021-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée (KW43-45), rien à vérifier"
+    },
+    "S021-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée (KW43-45), rien à vérifier"
+    },
+    "S022-M01": {
+     "status": "NOT_RUN"
+    },
+    "S022-M02": {
+     "status": "NOT_RUN"
+    },
+    "S022-M03": {
+     "status": "NOT_RUN"
+    },
+    "S022-M04": {
+     "status": "NOT_RUN"
+    },
+    "S022-M05": {
+     "status": "NOT_RUN"
+    },
+    "S023": {
+     "status": "NOT_RUN"
+    },
+    "S024": {
+     "status": "NOT_RUN"
+    },
+    "S025": {
+     "status": "NOT_RUN"
+    },
+    "S026": {
+     "status": "NOT_RUN"
+    },
+    "S027": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "3 chantiers Musterstadt A/B/C existent sur KW45"
+    },
+    "S028-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "Alice Muster (inéligible) correctement refusée, alerte lisible"
+    },
+    "S028-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)/sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "voir S1B (M02/M03 BLANC KW45) et S1C (M04/M05 BLANC KW45)"
+    },
+    "S028-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)/sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "voir S1B (M02/M03 BLANC KW45) et S1C (M04/M05 BLANC KW45)"
+    },
+    "S028-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)/sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "voir S1B (M02/M03 BLANC KW45) et S1C (M04/M05 BLANC KW45)"
+    },
+    "S028-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)/sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "voir S1B (M02/M03 BLANC KW45) et S1C (M04/M05 BLANC KW45)"
+    },
+    "S029": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "NOT_RUN explicite (S1) ; dépend du test d'une affectation ALLOW réelle sur S028, jamais obtenue"
+    },
+    "S030": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "NOT_RUN explicite (S1) ; dépend du test d'une affectation ALLOW réelle sur S028, jamais obtenue"
+    },
+    "S031": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "NOT_RUN explicite (S1) ; dépend du test d'une affectation ALLOW réelle sur S028, jamais obtenue"
+    },
+    "S032-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC-S1B-S032-S033-KW45-VIDE : 0 Einsätze KW45"
+    },
+    "S032-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC-S1B-S032-S033-KW45-VIDE : 0 Einsätze KW45"
+    },
+    "S032-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "BLANC-S1B-S032-S033-KW45-VIDE : 0 Einsätze KW45"
+    },
+    "S032-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "0 Einsätze KW43/44/45 constaté sur 3 semaines"
+    },
+    "S032-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "0 Einsätze KW43/44/45 constaté sur 3 semaines"
+    },
+    "S033-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "idem S032"
+    },
+    "S033-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "idem S032"
+    },
+    "S033-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "idem S032"
+    },
+    "S033-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "0 Einsätze KW43/44/45 constaté sur 3 semaines"
+    },
+    "S033-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "0 Einsätze KW43/44/45 constaté sur 3 semaines"
+    },
+    "S034-M01": {
+     "status": "NOT_RUN"
+    },
+    "S034-M02": {
+     "status": "NOT_RUN"
+    },
+    "S034-M03": {
+     "status": "NOT_RUN"
+    },
+    "S034-M04": {
+     "status": "NOT_RUN"
+    },
+    "S034-M05": {
+     "status": "NOT_RUN"
+    },
+    "S035-M01": {
+     "status": "NOT_RUN"
+    },
+    "S035-M02": {
+     "status": "NOT_RUN"
+    },
+    "S035-M03": {
+     "status": "NOT_RUN"
+    },
+    "S035-M04": {
+     "status": "NOT_RUN"
+    },
+    "S035-M05": {
+     "status": "NOT_RUN"
+    },
+    "S036": {
+     "status": "NOT_RUN"
+    },
+    "S037-M01": {
+     "status": "NOT_RUN"
+    },
+    "S037-M02": {
+     "status": "NOT_RUN"
+    },
+    "S037-M03": {
+     "status": "NOT_RUN"
+    },
+    "S037-M04": {
+     "status": "NOT_RUN"
+    },
+    "S037-M05": {
+     "status": "NOT_RUN"
+    },
+    "S038-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépôt congé self-service, EINGEREICHT, ferme BLANC-S1B-S038-JAMAIS-AUTOSERVICE"
+    },
+    "S038-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépôt congé self-service, EINGEREICHT, ferme BLANC-S1B-S038-JAMAIS-AUTOSERVICE"
+    },
+    "S038-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépôt congé self-service, EINGEREICHT, ferme BLANC-S1B-S038-JAMAIS-AUTOSERVICE"
+    },
+    "S038-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S038-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S039-M01": {
+     "status": "NOT_RUN"
+    },
+    "S039-M02": {
+     "status": "NOT_RUN"
+    },
+    "S039-M03": {
+     "status": "NOT_RUN"
+    },
+    "S039-M04": {
+     "status": "NOT_RUN"
+    },
+    "S039-M05": {
+     "status": "NOT_RUN"
+    },
+    "S040-M01": {
+     "status": "NOT_RUN"
+    },
+    "S040-M02": {
+     "status": "NOT_RUN"
+    },
+    "S040-M03": {
+     "status": "NOT_RUN"
+    },
+    "S040-M04": {
+     "status": "NOT_RUN"
+    },
+    "S040-M05": {
+     "status": "NOT_RUN"
+    },
+    "S041-M01": {
+     "status": "NOT_RUN"
+    },
+    "S041-M02": {
+     "status": "NOT_RUN"
+    },
+    "S041-M03": {
+     "status": "NOT_RUN"
+    },
+    "S041-M04": {
+     "status": "NOT_RUN"
+    },
+    "S041-M05": {
+     "status": "NOT_RUN"
+    },
+    "S042-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué (répartition de charge)"
+    },
+    "S042-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "Krankmeldung, AU jointe, EINGEREICHT"
+    },
+    "S042-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué (répartition de charge)"
+    },
+    "S042-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S042-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S043-M01": {
+     "status": "NOT_RUN"
+    },
+    "S043-M02": {
+     "status": "NOT_RUN"
+    },
+    "S043-M03": {
+     "status": "NOT_RUN"
+    },
+    "S043-M04": {
+     "status": "NOT_RUN"
+    },
+    "S043-M05": {
+     "status": "NOT_RUN"
+    },
+    "S044-M01": {
+     "status": "NOT_RUN"
+    },
+    "S044-M02": {
+     "status": "NOT_RUN"
+    },
+    "S044-M03": {
+     "status": "NOT_RUN"
+    },
+    "S044-M04": {
+     "status": "NOT_RUN"
+    },
+    "S044-M05": {
+     "status": "NOT_RUN"
+    },
+    "S045-M01": {
+     "status": "NOT_RUN"
+    },
+    "S045-M02": {
+     "status": "NOT_RUN"
+    },
+    "S045-M03": {
+     "status": "NOT_RUN"
+    },
+    "S045-M04": {
+     "status": "NOT_RUN"
+    },
+    "S045-M05": {
+     "status": "NOT_RUN"
+    },
+    "S046-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S046-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S046-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "sondé : Plan KW45 non publié, « keine Einsätze »"
+    },
+    "S046-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée"
+    },
+    "S046-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée"
+    },
+    "S047-M01": {
+     "status": "NOT_RUN"
+    },
+    "S047-M02": {
+     "status": "NOT_RUN"
+    },
+    "S047-M03": {
+     "status": "NOT_RUN"
+    },
+    "S047-M04": {
+     "status": "NOT_RUN"
+    },
+    "S047-M05": {
+     "status": "NOT_RUN"
+    },
+    "S048-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S048-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S048-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "sondé : « DIESE WOCHE KEINE EINGEPLANTEN SCHICHTEN »"
+    },
+    "S048-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée"
+    },
+    "S048-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée"
+    },
+    "S049-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "Vorschuss 150€, confirmé par le journal réseau (PATCH app_state + rpc glocke_senden)"
+    },
+    "S049-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S049-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S049-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S049-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S050-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S050-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S050-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "Gespräch, EINGEREICHT"
+    },
+    "S050-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S050-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S051-M01": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "aucune Schicht du jour (24.10, samedi) — bloqué calendaire tant qu'aucune Schicht du jour n'existe"
+    },
+    "S051-M02": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "aucune Schicht du jour (24.10, samedi) — bloqué calendaire tant qu'aucune Schicht du jour n'existe"
+    },
+    "S051-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "aucune Schicht du jour (24.10, samedi) — bloqué calendaire tant qu'aucune Schicht du jour n'existe"
+    },
+    "S051-M04": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "idem, samedi 24.10 sans Schicht"
+    },
+    "S051-M05": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "idem, samedi 24.10 sans Schicht"
+    },
+    "S052": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "fiche véhicule, permis lié, TÜV-Ampel, Verbrauch paramétrés"
+    },
+    "S053-M01": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "même écart que DEP-fuhrpark-M01 (ABW-FUHRPARK-03) : aucun véhicule affiché bien qu'assigné"
+    },
+    "S053-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC : permis non saisi (M02) ou aucune Übernahme jamais tentée (M03/M04) — prérequis manquant, pas un écart"
+    },
+    "S053-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC : permis non saisi (M02) ou aucune Übernahme jamais tentée (M03/M04) — prérequis manquant, pas un écart"
+    },
+    "S053-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC : permis non saisi (M02) ou aucune Übernahme jamais tentée (M03/M04) — prérequis manquant, pas un écart"
+    },
+    "S053-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "Elena/SIM5-VC correctement liée"
+    },
+    "S054-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "PARTIEL : remise (Übernahme) signée, mais aucune restitution (Rückgabe) après mission trouvée — instance non complète"
+    },
+    "S054-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC : rien tenté"
+    },
+    "S054-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC : rien tenté"
+    },
+    "S054-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC : rien tenté"
+    },
+    "S054-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "PARTIEL : remise (Übernahme) signée, mais aucune restitution (Rückgabe) après mission trouvée — instance non complète"
+    },
+    "S055": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "Fahrzeugpostfach, ADAC, TÜV & Wartung confirmés pour les 3 véhicules SIM5"
+    },
+    "S056-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-CH11-01 : aucun des 13 Ereignisse n'est lié à SIM5-VA/VB/VC — panne jamais posée sur ce monde/build, à confirmer"
+    },
+    "S056-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-CH11-01 : aucun des 13 Ereignisse n'est lié à SIM5-VA/VB/VC — panne jamais posée sur ce monde/build, à confirmer"
+    },
+    "S056-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-CH11-01 : aucun des 13 Ereignisse n'est lié à SIM5-VA/VB/VC — panne jamais posée sur ce monde/build, à confirmer"
+    },
+    "S056-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-CH11-01 : aucun des 13 Ereignisse n'est lié à SIM5-VA/VB/VC — panne jamais posée sur ce monde/build, à confirmer"
+    },
+    "S056-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-CH11-01 : aucun des 13 Ereignisse n'est lié à SIM5-VA/VB/VC — panne jamais posée sur ce monde/build, à confirmer"
+    },
+    "S057": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "PASS pour le volet Fuhrpark (assurance, Kfz-Kosten X04 PASS, Fahrten) ; volet P05 Verwaltung resté BLANC (hors compte S4) — instance globale non complète"
+    },
+    "S058": {
+     "status": "NOT_RUN"
+    },
+    "S059-M01": {
+     "status": "NOT_RUN"
+    },
+    "S059-M02": {
+     "status": "NOT_RUN"
+    },
+    "S059-M03": {
+     "status": "NOT_RUN"
+    },
+    "S059-M04": {
+     "status": "NOT_RUN"
+    },
+    "S059-M05": {
+     "status": "NOT_RUN"
+    },
+    "S060": {
+     "status": "NOT_RUN"
+    },
+    "S061-M01": {
+     "status": "NOT_RUN"
+    },
+    "S061-M02": {
+     "status": "NOT_RUN"
+    },
+    "S061-M03": {
+     "status": "NOT_RUN"
+    },
+    "S061-M04": {
+     "status": "NOT_RUN"
+    },
+    "S061-M05": {
+     "status": "NOT_RUN"
+    },
+    "S062": {
+     "status": "NOT_RUN"
+    },
+    "S063-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "section Unterkunft absente du Profil pour les trois comptes"
+    },
+    "S063-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "section Unterkunft absente du Profil pour les trois comptes"
+    },
+    "S063-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "section Unterkunft absente du Profil pour les trois comptes"
+    },
+    "S063-M04": {
+     "status": "SOLL_TO_DECIDE",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "écriture réelle « Problem melden » réussie sans logement assigné, 2 lectures possibles (écart ou choix assumé) — tranchage demandé à d2/Wilfrid, pas encore rendu"
+    },
+    "S063-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "lecture seule du formulaire (pas d'écriture tentée sur M05)"
+    },
+    "S064": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "BLANC B1 : aucune proposition analysable, KW45 non assignée"
+    },
+    "S065-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "TRIP-A (conducteur M01) existe mais objet non modifié/vérifié par S5B — lié à l'écart candidat E1"
+    },
+    "S065-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "écart candidat E1/B6 : M02 absent de TRIP-A comme passager attendu"
+    },
+    "S065-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "TRIP-B créé et corrigé (conducteur Cem/M03), relu identique après rechargement"
+    },
+    "S065-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "passagère Daria/M04 ajoutée à TRIP-B, relue après rechargement"
+    },
+    "S065-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "TRIP-C créé (conducteur Elena/M05), relu identique"
+    },
+    "S066-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "section Fahrgemeinschaft absente du Profil"
+    },
+    "S066-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "section Fahrgemeinschaft absente du Profil"
+    },
+    "S066-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "section Fahrgemeinschaft absente du Profil"
+    },
+    "S066-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune Fahrgemeinschaft confirmée"
+    },
+    "S066-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune Fahrgemeinschaft confirmée"
+    },
+    "S067-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "BLANC B5 : dépend de S064 (rien n'est encore Bestätigt)"
+    },
+    "S067-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "BLANC B5 : dépend de S064 (rien n'est encore Bestätigt)"
+    },
+    "S067-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "BLANC B5 : dépend de S064 (rien n'est encore Bestätigt)"
+    },
+    "S067-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "BLANC B5 : dépend de S064 (rien n'est encore Bestätigt)"
+    },
+    "S067-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "même cause"
+    },
+    "S068": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "non explicitement rendu PASS/FAILED par S4B (hors du tableau Chiffres détaillé)"
+    },
+    "S069-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "conservation du stock confirmée globalement (34 articles, 0 rupture) mais pas de verdict par instance S069-M0x nommé explicitement"
+    },
+    "S069-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "conservation du stock confirmée globalement (34 articles, 0 rupture) mais pas de verdict par instance S069-M0x nommé explicitement"
+    },
+    "S069-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "conservation du stock confirmée globalement (34 articles, 0 rupture) mais pas de verdict par instance S069-M0x nommé explicitement"
+    },
+    "S069-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "conservation du stock confirmée globalement (34 articles, 0 rupture) mais pas de verdict par instance S069-M0x nommé explicitement"
+    },
+    "S069-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "conservation du stock confirmée globalement (34 articles, 0 rupture) mais pas de verdict par instance S069-M0x nommé explicitement"
+    },
+    "S070-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "aucune carte Übergabe visible (matériel déjà « NOCH BEI MIR » sans geste de réception proposé)"
+    },
+    "S070-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "aucune carte Übergabe visible (matériel déjà « NOCH BEI MIR » sans geste de réception proposé)"
+    },
+    "S070-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "aucune carte Übergabe visible (matériel déjà « NOCH BEI MIR » sans geste de réception proposé)"
+    },
+    "S070-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S070-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S071-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "retour Material soumis, toast, conservation du stock respectée"
+    },
+    "S071-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "retour Material soumis, toast, conservation du stock respectée"
+    },
+    "S071-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "retour Material soumis, toast, conservation du stock respectée"
+    },
+    "S071-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S071-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S072": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "Lager-Abgleich/soldes A/B/C lus (FA Normal, Erdungsgarnitur...), aucun écart — mais pas rendu comme un verdict PASS explicite de l'instance S072 elle-même"
+    },
+    "S073-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "assistant 5 étapes mené jusqu'au récapitulatif correct (0,4km, 0,07€), refus propre « Monat 2026-10 ist abgeschlossen » (garde-fou hors périmètre, pas un écart)"
+    },
+    "S073-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué séparément (même cause mois fermé attendue)"
+    },
+    "S073-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué séparément"
+    },
+    "S073-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée, étape 1 bloquée"
+    },
+    "S073-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "aucune mission assignée, étape 1 bloquée"
+    },
+    "S074-M01": {
+     "status": "NOT_RUN"
+    },
+    "S074-M02": {
+     "status": "NOT_RUN"
+    },
+    "S074-M03": {
+     "status": "NOT_RUN"
+    },
+    "S074-M04": {
+     "status": "NOT_RUN"
+    },
+    "S074-M05": {
+     "status": "NOT_RUN"
+    },
+    "S075-M01": {
+     "status": "NOT_RUN"
+    },
+    "S075-M02": {
+     "status": "NOT_RUN"
+    },
+    "S075-M03": {
+     "status": "NOT_RUN"
+    },
+    "S075-M04": {
+     "status": "NOT_RUN"
+    },
+    "S075-M05": {
+     "status": "NOT_RUN"
+    },
+    "S076-M01": {
+     "status": "NOT_RUN"
+    },
+    "S076-M02": {
+     "status": "NOT_RUN"
+    },
+    "S076-M03": {
+     "status": "NOT_RUN"
+    },
+    "S076-M04": {
+     "status": "NOT_RUN"
+    },
+    "S076-M05": {
+     "status": "NOT_RUN"
+    },
+    "S077-M01": {
+     "status": "NOT_RUN"
+    },
+    "S077-M02": {
+     "status": "NOT_RUN"
+    },
+    "S077-M03": {
+     "status": "NOT_RUN"
+    },
+    "S077-M04": {
+     "status": "NOT_RUN"
+    },
+    "S077-M05": {
+     "status": "NOT_RUN"
+    },
+    "S078-M01": {
+     "status": "NOT_RUN"
+    },
+    "S078-M02": {
+     "status": "NOT_RUN"
+    },
+    "S078-M03": {
+     "status": "NOT_RUN"
+    },
+    "S078-M04": {
+     "status": "NOT_RUN"
+    },
+    "S078-M05": {
+     "status": "NOT_RUN"
+    },
+    "S079-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend de S032 (M01 ALLOW, M03 ALLOW) ; écran ambigu pour le cas DENY M02"
+    },
+    "S079-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend de S032 (M01 ALLOW, M03 ALLOW) ; écran ambigu pour le cas DENY M02"
+    },
+    "S079-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend de S032 (M01 ALLOW, M03 ALLOW) ; écran ambigu pour le cas DENY M02"
+    },
+    "S079-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "DENY attendu non distinguable d'ALLOW faute de Schicht du jour pour M04 ET M05 (même cause)"
+    },
+    "S079-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "ALLOW attendu non distinguable, même cause"
+    },
+    "S080-M01": {
+     "status": "NOT_RUN"
+    },
+    "S080-M02": {
+     "status": "NOT_RUN"
+    },
+    "S080-M03": {
+     "status": "NOT_RUN"
+    },
+    "S080-M04": {
+     "status": "NOT_RUN"
+    },
+    "S080-M05": {
+     "status": "NOT_RUN"
+    },
+    "S081-M01": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-CH16-01 : inféré (chaîne S081/S082→S080→S028), non ré-écranné"
+    },
+    "S081-M02": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-CH16-01 : inféré (chaîne S081/S082→S080→S028), non ré-écranné"
+    },
+    "S081-M03": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-CH16-01 : inféré (chaîne S081/S082→S080→S028), non ré-écranné"
+    },
+    "S081-M04": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-CH16-01 : inféré (chaîne S081/S082→S080→S028), non ré-écranné"
+    },
+    "S081-M05": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-CH16-01 : inféré (chaîne S081/S082→S080→S028), non ré-écranné"
+    },
+    "S082-M01": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "S082-M02": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "S082-M03": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "S082-M04": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "S082-M05": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "S083-M01": {
+     "status": "NOT_RUN"
+    },
+    "S083-M02": {
+     "status": "NOT_RUN"
+    },
+    "S083-M03": {
+     "status": "NOT_RUN"
+    },
+    "S083-M04": {
+     "status": "NOT_RUN"
+    },
+    "S083-M05": {
+     "status": "NOT_RUN"
+    },
+    "S084": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-S028-01 : S028 toujours non joué, /ln/kw45-2026 affiche « Niemand ist eingeplant »"
+    },
+    "S085": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-S028-01 : S028 toujours non joué, /ln/kw45-2026 affiche « Niemand ist eingeplant »"
+    },
+    "S086": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "BLANC-S2-REMESURE-S028-01 : S028 toujours non joué, /ln/kw45-2026 affiche « Niemand ist eingeplant »"
+    },
+    "S087": {
+     "status": "NOT_RUN"
+    },
+    "S088": {
+     "status": "NOT_RUN"
+    },
+    "S089-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend de S028 et S084 (dépôt scan LNW), aucune preuve que S084 ait eu lieu"
+    },
+    "S089-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend de S028 et S084 (dépôt scan LNW), aucune preuve que S084 ait eu lieu"
+    },
+    "S089-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend de S028 et S084 (dépôt scan LNW), aucune preuve que S084 ait eu lieu"
+    },
+    "S089-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S089-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S090-M01": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué), chaîne S090→S028"
+    },
+    "S090-M02": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué), chaîne S090→S028"
+    },
+    "S090-M03": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué), chaîne S090→S028"
+    },
+    "S090-M04": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué), chaîne S090→S028"
+    },
+    "S090-M05": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué), chaîne S090→S028"
+    },
+    "S091": {
+     "status": "NOT_RUN"
+    },
+    "S092": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué)"
+    },
+    "S093": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué)"
+    },
+    "S094": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué)"
+    },
+    "S095": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "même cause (S028 non joué)"
+    },
+    "S096": {
+     "status": "NOT_RUN"
+    },
+    "S097": {
+     "status": "NOT_RUN"
+    },
+    "S098": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "délai de chargement insuffisant (4s) dans le script S1 — à rejouer"
+    },
+    "S099": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "Datencenter fonctionnel (filtres, tri, recherche) sous Verwaltung"
+    },
+    "S100": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "dépendent d'un document/checklist qui n'existe pas, faute de la persistance Verwaltung réparée"
+    },
+    "S101": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "dépendent d'un document/checklist qui n'existe pas, faute de la persistance Verwaltung réparée"
+    },
+    "S102": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "dépendent d'un document/checklist qui n'existe pas, faute de la persistance Verwaltung réparée"
+    },
+    "S103": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "délai de chargement insuffisant (4s) dans le script S1 — à rejouer"
+    },
+    "S104": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "NOT_RUN explicite (S1)"
+    },
+    "S105": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint, contenu lu, mais le geste d'écriture propre à l'instance n'a pas été exercé cette passe (portée volontaire : lecture seule)"
+    },
+    "S106": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint, contenu lu, mais le geste d'écriture propre à l'instance n'a pas été exercé cette passe (portée volontaire : lecture seule)"
+    },
+    "S107": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint, contenu lu, mais le geste d'écriture propre à l'instance n'a pas été exercé cette passe (portée volontaire : lecture seule)"
+    },
+    "S108-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "Abweichung signalée (Erfasst), un seul signalement réel autorisé par d2"
+    },
+    "S108-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué (un seul signalement réel suffisait)"
+    },
+    "S108-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "non rejoué"
+    },
+    "S108-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S108-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "sous-geste non rejoué"
+    },
+    "S109-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint (dossier unique lu), geste Bewerten/Erklärung anfordern non exercé"
+    },
+    "S109-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint (dossier unique lu), geste Bewerten/Erklärung anfordern non exercé"
+    },
+    "S109-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint (dossier unique lu), geste Bewerten/Erklärung anfordern non exercé"
+    },
+    "S109-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint (dossier unique lu), geste Bewerten/Erklärung anfordern non exercé"
+    },
+    "S109-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint (dossier unique lu), geste Bewerten/Erklärung anfordern non exercé"
+    },
+    "S110": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint, contenu lu, mais le geste d'écriture propre à l'instance n'a pas été exercé cette passe (portée volontaire : lecture seule)"
+    },
+    "S111": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "écran atteint, contenu lu, mais le geste d'écriture propre à l'instance n'a pas été exercé cette passe (portée volontaire : lecture seule)"
+    },
+    "S112-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend des missions assignées (chat de Schicht non ouvert)"
+    },
+    "S112-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend des missions assignées (chat de Schicht non ouvert)"
+    },
+    "S112-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1b@0d2ae156f (25.10, lot 3)",
+     "note": "dépend des missions assignées (chat de Schicht non ouvert)"
+    },
+    "S112-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "même cause"
+    },
+    "S112-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "même cause"
+    },
+    "S113": {
+     "status": "NOT_RUN"
+    },
+    "S114": {
+     "status": "NOT_RUN"
+    },
+    "S115": {
+     "status": "NOT_RUN"
+    },
+    "S116": {
+     "status": "NOT_RUN"
+    },
+    "S117": {
+     "status": "NOT_RUN"
+    },
+    "S118-M01": {
+     "status": "NOT_RUN"
+    },
+    "S118-M02": {
+     "status": "NOT_RUN"
+    },
+    "S118-M03": {
+     "status": "NOT_RUN"
+    },
+    "S118-M04": {
+     "status": "NOT_RUN"
+    },
+    "S118-M05": {
+     "status": "NOT_RUN"
+    },
+    "S119": {
+     "status": "NOT_RUN"
+    },
+    "S120": {
+     "status": "NOT_RUN"
+    },
+    "S121": {
+     "status": "NOT_RUN"
+    },
+    "S122": {
+     "status": "NOT_RUN"
+    },
+    "S123": {
+     "status": "NOT_RUN"
+    },
+    "S124": {
+     "status": "NOT_RUN"
+    },
+    "S125": {
+     "status": "NOT_RUN"
+    },
+    "S126-M01": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN (02-06.11) encore future au 24.10"
+    },
+    "S126-M02": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN (02-06.11) encore future au 24.10"
+    },
+    "S126-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN (02-06.11) encore future au 24.10"
+    },
+    "S126-M04": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN (02-06.11) encore future au 24.10"
+    },
+    "S126-M05": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN (02-06.11) encore future au 24.10"
+    },
+    "S127-M01": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S127-M02": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S127-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S127-M04": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S127-M05": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S128-M01": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S128-M02": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S128-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S128-M04": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S128-M05": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S129-M01": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S129-M02": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S129-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S129-M04": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S129-M05": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S130-M01": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S130-M02": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S130-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S130-M04": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S130-M05": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S131-M01": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S131-M02": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S131-M03": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S131-M04": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S131-M05": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "semaine FIN encore future"
+    },
+    "S132": {
+     "status": "NOT_RUN"
+    },
+    "S133": {
+     "status": "NOT_RUN"
+    },
+    "S134": {
+     "status": "NOT_RUN"
+    },
+    "S135": {
+     "status": "NOT_RUN"
+    },
+    "S136": {
+     "status": "NOT_RUN"
+    },
+    "S137": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "clôture mensuelle possible seulement à partir du 30.11.2026"
+    },
+    "S138": {
+     "status": "BLOCKED_CALENDAR",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "clôture mensuelle possible seulement à partir du 30.11.2026"
+    },
+    "S139": {
+     "status": "NOT_RUN"
+    },
+    "S140": {
+     "status": "NOT_RUN"
+    },
+    "S141-M01": {
+     "status": "NOT_RUN"
+    },
+    "S141-M02": {
+     "status": "NOT_RUN"
+    },
+    "S141-M03": {
+     "status": "NOT_RUN"
+    },
+    "S141-M04": {
+     "status": "NOT_RUN"
+    },
+    "S141-M05": {
+     "status": "NOT_RUN"
+    },
+    "S142-M01": {
+     "status": "NOT_RUN"
+    },
+    "S142-M02": {
+     "status": "NOT_RUN"
+    },
+    "S142-M03": {
+     "status": "NOT_RUN"
+    },
+    "S142-M04": {
+     "status": "NOT_RUN"
+    },
+    "S142-M05": {
+     "status": "NOT_RUN"
+    },
+    "S143": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "DENY_VERIFIE pour le refus Administrator côté unterkunft ; même remarque de contradiction de périmètre que S141"
+    },
+    "S144": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "PARTIEL explicite par S5 elle-même (« le reste du chapitre appartient aux autres lignes »)"
+    }
+   }
+  },
+  "department_checks": {
+   "total": 80,
+   "totaux_par_statut": {
+    "PASS": 24,
+    "FAILED": 2,
+    "BLOCKED_ENV": 5,
+    "BLOCKED_CALENDAR": 0,
+    "SOLL_TO_DECIDE": 0,
+    "NOT_RUN": 49
+   },
+   "not_run_groupe_par_cause": {
+    "jamais_joue": [
+     "DEP-master-M01",
+     "DEP-master-M02",
+     "DEP-master-M03",
+     "DEP-master-M04",
+     "DEP-master-M05",
+     "DEP-chefin-M01",
+     "DEP-chefin-M02",
+     "DEP-chefin-M03",
+     "DEP-chefin-M04",
+     "DEP-chefin-M05",
+     "DEP-teamleiter-M01",
+     "DEP-teamleiter-M02",
+     "DEP-teamleiter-M03",
+     "DEP-teamleiter-M04",
+     "DEP-teamleiter-M05",
+     "DEP-einsatzleiter-M01",
+     "DEP-einsatzleiter-M02",
+     "DEP-einsatzleiter-M03",
+     "DEP-einsatzleiter-M04",
+     "DEP-einsatzleiter-M05",
+     "DEP-verwaltung-M01",
+     "DEP-verwaltung-M02",
+     "DEP-verwaltung-M03",
+     "DEP-verwaltung-M04",
+     "DEP-verwaltung-M05",
+     "DEP-projektmanager-M01",
+     "DEP-projektmanager-M02",
+     "DEP-projektmanager-M03",
+     "DEP-projektmanager-M04",
+     "DEP-projektmanager-M05",
+     "DEP-statistiker-M01",
+     "DEP-statistiker-M02",
+     "DEP-statistiker-M03",
+     "DEP-statistiker-M04",
+     "DEP-statistiker-M05",
+     "DEP-kraftstoff-M01",
+     "DEP-kraftstoff-M02",
+     "DEP-kraftstoff-M03",
+     "DEP-kraftstoff-M04",
+     "DEP-kraftstoff-M05",
+     "DEP-fuhrpark-M02",
+     "DEP-fuhrpark-M03",
+     "DEP-fuhrpark-M04",
+     "DEP-fahrgemeinschaft-M02",
+     "DEP-mitarbeiter-M01",
+     "DEP-mitarbeiter-M02",
+     "DEP-mitarbeiter-M03",
+     "DEP-mitarbeiter-M04",
+     "DEP-mitarbeiter-M05"
+    ]
+   },
+   "instances": {
+    "DEP-master-M01": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-master-M02": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-master-M03": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-master-M04": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-master-M05": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-chefin-M01": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-chefin-M02": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-chefin-M03": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-chefin-M04": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-chefin-M05": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-teamleiter-M01": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-teamleiter-M02": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-teamleiter-M03": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-teamleiter-M04": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-teamleiter-M05": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-einsatzleiter-M01": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-einsatzleiter-M02": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-einsatzleiter-M03": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-einsatzleiter-M04": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-einsatzleiter-M05": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-verwaltung-M01": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-verwaltung-M02": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-verwaltung-M03": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-verwaltung-M04": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-verwaltung-M05": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "répartition S1 (30 contrôles) — aucun RENDU S1/S1B/S1C ne rend un verdict explicite PASS/FAILED pour ces cellules (le monde est bâti partiellement, mais la mesure des droits elle-même n'a pas été rejouée par S1 cette passe)"
+    },
+    "DEP-lohn-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "10/10 PASS (menu + écrans interdits, niveau porte) — méthodologie identique à S3 (voir note méthodologique)"
+    },
+    "DEP-lohn-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "10/10 PASS (menu + écrans interdits, niveau porte) — méthodologie identique à S3 (voir note méthodologique)"
+    },
+    "DEP-lohn-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "10/10 PASS (menu + écrans interdits, niveau porte) — méthodologie identique à S3 (voir note méthodologique)"
+    },
+    "DEP-lohn-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "10/10 PASS (menu + écrans interdits, niveau porte) — méthodologie identique à S3 (voir note méthodologique)"
+    },
+    "DEP-lohn-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "10/10 PASS (menu + écrans interdits, niveau porte) — méthodologie identique à S3 (voir note méthodologique)"
+    },
+    "DEP-projektmanager-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem"
+    },
+    "DEP-projektmanager-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem"
+    },
+    "DEP-projektmanager-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem"
+    },
+    "DEP-projektmanager-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem"
+    },
+    "DEP-projektmanager-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem"
+    },
+    "DEP-statistiker-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem kraftstoff"
+    },
+    "DEP-statistiker-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem kraftstoff"
+    },
+    "DEP-statistiker-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem kraftstoff"
+    },
+    "DEP-statistiker-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem kraftstoff"
+    },
+    "DEP-statistiker-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "idem kraftstoff"
+    },
+    "DEP-lnb-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "DEP-lnb-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "DEP-lnb-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "DEP-lnb-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "DEP-lnb-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s2@53391eaeb (24.10)",
+     "note": "idem"
+    },
+    "DEP-qm-M01": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05"
+    },
+    "DEP-qm-M02": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05"
+    },
+    "DEP-qm-M03": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05"
+    },
+    "DEP-qm-M04": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05"
+    },
+    "DEP-qm-M05": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s2b@3f37a44a3 (24.10)",
+     "note": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05"
+    },
+    "DEP-kraftstoff-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "porte/menu confirmée PASS par S3, mais la dimension « objet du salarié retrouvé » reste explicitement hors périmètre de cette re-mesure des droits — non close par S3 elle-même"
+    },
+    "DEP-kraftstoff-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "porte/menu confirmée PASS par S3, mais la dimension « objet du salarié retrouvé » reste explicitement hors périmètre de cette re-mesure des droits — non close par S3 elle-même"
+    },
+    "DEP-kraftstoff-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "porte/menu confirmée PASS par S3, mais la dimension « objet du salarié retrouvé » reste explicitement hors périmètre de cette re-mesure des droits — non close par S3 elle-même"
+    },
+    "DEP-kraftstoff-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "porte/menu confirmée PASS par S3, mais la dimension « objet du salarié retrouvé » reste explicitement hors périmètre de cette re-mesure des droits — non close par S3 elle-même"
+    },
+    "DEP-kraftstoff-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "porte/menu confirmée PASS par S3, mais la dimension « objet du salarié retrouvé » reste explicitement hors périmètre de cette re-mesure des droits — non close par S3 elle-même"
+    },
+    "DEP-fuhrpark-M01": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "ABW-FUHRPARK-03 reconfirmé — « niemand zugeordnet » malgré Übernahme signée ; re-confirmé une 3e fois par S1B sur un nouveau build (index-BofGVxvM.js)"
+    },
+    "DEP-fuhrpark-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-REMESURE-05/06 : prérequis (permis saisi / Übernahme tentée) manquant"
+    },
+    "DEP-fuhrpark-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-REMESURE-05/06 : prérequis (permis saisi / Übernahme tentée) manquant"
+    },
+    "DEP-fuhrpark-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-REMESURE-05/06 : prérequis (permis saisi / Übernahme tentée) manquant"
+    },
+    "DEP-fuhrpark-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "SIM5-VC bien assigné (observation secondaire non tranchée sur une colonne Führerschein-Datenbank, sans conséquence)"
+    },
+    "DEP-material-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets"
+    },
+    "DEP-material-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets"
+    },
+    "DEP-material-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets"
+    },
+    "DEP-material-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets"
+    },
+    "DEP-material-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets"
+    },
+    "DEP-unterkunft-M01": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "10/10 PASS (menu 17/17, 0/24 interdits servis) — avant repartage de comptes"
+    },
+    "DEP-unterkunft-M02": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "10/10 PASS (menu 17/17, 0/24 interdits servis) — avant repartage de comptes"
+    },
+    "DEP-unterkunft-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "10/10 PASS (menu 17/17, 0/24 interdits servis) — avant repartage de comptes"
+    },
+    "DEP-unterkunft-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "10/10 PASS (menu 17/17, 0/24 interdits servis) — avant repartage de comptes"
+    },
+    "DEP-unterkunft-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "10/10 PASS (menu 17/17, 0/24 interdits servis) — avant repartage de comptes"
+    },
+    "DEP-fahrgemeinschaft-M01": {
+     "status": "FAILED",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "E1 : TRIP-A existe mais sans le passager M02 attendu par la fixture — candidat non arbitré, signalé à la coordination"
+    },
+    "DEP-fahrgemeinschaft-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "B6 : M02 absent de TRIP-A, même cause que E1"
+    },
+    "DEP-fahrgemeinschaft-M03": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "conducteur/passagère retrouvés avec identité, véhicule et période justes"
+    },
+    "DEP-fahrgemeinschaft-M04": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "conducteur/passagère retrouvés avec identité, véhicule et période justes"
+    },
+    "DEP-fahrgemeinschaft-M05": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "conducteur/passagère retrouvés avec identité, véhicule et période justes"
+    },
+    "DEP-mitarbeiter-M01": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "jamais mesuré par une ligne dédiée (répartition S1, non trouvé dans les RENDUs dépouillés)"
+    },
+    "DEP-mitarbeiter-M02": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "jamais mesuré par une ligne dédiée (répartition S1, non trouvé dans les RENDUs dépouillés)"
+    },
+    "DEP-mitarbeiter-M03": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "jamais mesuré par une ligne dédiée (répartition S1, non trouvé dans les RENDUs dépouillés)"
+    },
+    "DEP-mitarbeiter-M04": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "jamais mesuré par une ligne dédiée (répartition S1, non trouvé dans les RENDUs dépouillés)"
+    },
+    "DEP-mitarbeiter-M05": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "jamais mesuré par une ligne dédiée (répartition S1, non trouvé dans les RENDUs dépouillés)"
+    }
+   }
+  },
+  "crosscuts": {
+   "total": 20,
+   "totaux_par_statut": {
+    "PASS": 4,
+    "FAILED": 0,
+    "BLOCKED_ENV": 1,
+    "BLOCKED_CALENDAR": 0,
+    "SOLL_TO_DECIDE": 0,
+    "NOT_RUN": 15
+   },
+   "not_run_groupe_par_cause": {
+    "jamais_joue": [
+     "X01-GOOD-ACTOR",
+     "X05-MISSING-REASON",
+     "X06-CAS",
+     "X07-DOUBLE-CLICK",
+     "X08-IDEMPOTENCE",
+     "X09-AUDIT",
+     "X10-NOTIFICATION",
+     "X11-RETURN",
+     "X13-OFFLINE",
+     "X14-ACCOUNT",
+     "X17-EXPORT",
+     "X19-ORIGIN",
+     "X20-MANUAL"
+    ],
+    "partiel": [
+     "X02-WRONG-ACTOR",
+     "X04-CLOSED-MONTH"
+    ]
+   },
+   "instances": {
+    "X01-GOOD-ACTOR": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "confirmé seulement pour les 3 profils de S3 (menu+écran propre) ; aucune consolidation des 5 lignes trouvée dans les branches dépouillées"
+    },
+    "X02-WRONG-ACTOR": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "(b) mutation refusée : PASS pour S3 (0/0) ; (c) fuite réseau couche 4 : non rejouée cette passe (preuves du 21.10 réputées valides) ; (a) refus avant écriture réelle : toujours BLOCKED_ENV. Mixte, non close globalement."
+    },
+    "X03-LIVE-RIGHT": {
+     "status": "BLOCKED_ENV",
+     "src": "sim5-remesure-s3@538c74091 (24.10)",
+     "note": "attend toujours une main master/chefin/teamleiter habilitée (DARF_RECHTE_AENDERN), terrain prêt (cible serveur nommée, latences écrites)"
+    },
+    "X04-CLOSED-MONTH": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10) + sim5-remesure-s1b@0d2ae156f (25.10, lot 3) + sim5-korrektur-lohn@7771d0a42 (24-25.10)",
+     "note": "mesuré par domaine, pas consolidé globalement : Fuhrpark PASS (refus correct 15.09 fermé) ; Kraftstoff refus correct (« Monat 2026-10 ist abgeschlossen », S1B/S073-M01) ; Material ambigu (aucune garde monatsWache détectée, BLANC-S4-REMESURE-02, à trancher voulu/manque réel) ; Lohn bloqué en amont (aucune Schicht, KORREKTUR-LOHN)"
+    },
+    "X05-MISSING-REASON": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "aucune mention explicite trouvée dans les RENDUs dépouillés"
+    },
+    "X06-CAS": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "aucune mention explicite trouvée"
+    },
+    "X07-DOUBLE-CLICK": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "S1C a observé une absence de déduplication au double clic sur S063 (deux Senden = deux notifications) — candidat lié, pas un verdict global sur X07/X08"
+    },
+    "X08-IDEMPOTENCE": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s1c@7b2319393 (25.10)",
+     "note": "idem X07 — même observation S063, pas un verdict global"
+    },
+    "X09-AUDIT": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "aucune mention explicite trouvée"
+    },
+    "X10-NOTIFICATION": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "aucune mention explicite trouvée (hors glocke_senden observés en passant, jamais testés comme assertion X10)"
+    },
+    "X11-RETURN": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "aucune mention explicite trouvée"
+    },
+    "X12-PERSIST": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10) + sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "460 lignes stables avant/après rechargement (artefact de chargement écarté, pas un défaut) ; favoris/Regeln confirmés persistants. Note : le sous-cas « langue au device, pas au compte » reste une décision déjà tranchée SOLL_TO_DECIDE par Wilfrid (fix/ABW-X12-PERSIST-01.md), non remise en cause ici."
+    },
+    "X13-OFFLINE": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "aucune mention explicite trouvée"
+    },
+    "X14-ACCOUNT": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10) + sim5-remesure-s1@08a39f44d (25.10)",
+     "note": "BL-X14-REMESURE-01 : non rejoué (exige deux comptes dans le même contexte navigateur, cassé par le repartage du 24.10) ; volet salarié (p-sim5-m0x) jamais mesuré par S1 non plus"
+    },
+    "X15-EMPTY": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "distinction inconnu/vide/zéro confirmée sur /fahrgemeinschaft — relevé identique au 21.10, non périmé. Évidence limitée au domaine unterkunft/fahrgemeinschaft ; pas de corroboration trouvée sur les autres domaines."
+    },
+    "X16-LANG": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10) + sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
+     "note": "0 écart (6 langues × 2 largeurs × 17 écrans, confirmé FIXED) ; 375px confirmé sans recouvrement réel (artefact de capture écarté)"
+    },
+    "X17-EXPORT": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-REMESURE-03 : aucune commande d'export identifiée sur 7 écrans/300+ commandes inventoriées — à confirmer si une non-implémentation ou un export existant ailleurs"
+    },
+    "X18-DST": {
+     "status": "PASS",
+     "src": "sim5-remesure-s5@a2a236e17 (24.10)",
+     "note": "phrase de règle affichée et traduite correctement en de/fr/ro ; confirmé FIXED"
+    },
+    "X19-ORIGIN": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4@c72f5137d (24.10)",
+     "note": "BLANC-S4-REMESURE-04 : hors des comptes de S4, acteur du contrat = Verwaltung (S1), jamais relu"
+    },
+    "X20-MANUAL": {
+     "status": "NOT_RUN",
+     "src": null,
+     "note": "aucune mention explicite trouvée"
+    }
+   }
+  },
+  "numeric_oracles": {
+   "total": 56,
+   "totaux_par_statut": {
+    "PASS": 3,
+    "FAILED": 0,
+    "BLOCKED_ENV": 0,
+    "BLOCKED_CALENDAR": 0,
+    "SOLL_TO_DECIDE": 0,
+    "NOT_RUN": 53
+   },
+   "not_run_groupe_par_cause": {
+    "upstream_s028": [
+     "SHIFT-GROSS-M01",
+     "SHIFT-GROSS-M02",
+     "SHIFT-GROSS-M03",
+     "SHIFT-GROSS-M04",
+     "SHIFT-GROSS-M05"
+    ],
+    "non_classe": [
+     "UP-M03",
+     "BUERO-M05",
+     "PAID-MINUTES",
+     "GROSS-ALL",
+     "MONTH-GROSS-M01",
+     "MONTH-GROSS-M02",
+     "MONTH-GROSS-M03",
+     "MONTH-GROSS-M04",
+     "MONTH-GROSS-M05",
+     "OTHER-COSTS",
+     "WAGES-A",
+     "COST-A",
+     "REVENUE-A",
+     "RESULT-A",
+     "WAGES-B",
+     "COST-B",
+     "REVENUE-B",
+     "RESULT-B",
+     "WAGES-C",
+     "COST-C",
+     "REVENUE-C",
+     "RESULT-C",
+     "PROJECT-COST",
+     "PROJECT-REVENUE",
+     "PROJECT-RESULT",
+     "COMPANY-COST",
+     "COMPANY-RESULT",
+     "C-EXTRA-REVENUE",
+     "C-EXTRA-COST",
+     "C-FINAL-COST",
+     "C-FINAL-REVENUE",
+     "C-FINAL-RESULT",
+     "COMPANY-FINAL-COST",
+     "COMPANY-FINAL-REVENUE",
+     "COMPANY-FINAL-RESULT",
+     "C-PROFIT-DELTA",
+     "FINAL-MONTH-GROSS-M05",
+     "FINAL-GROSS-ALL",
+     "FINAL-PAID-MINUTES",
+     "FUEL-PROPOSAL",
+     "FUEL-BALANCE",
+     "ADVANCE-REMAINDER",
+     "ADVANCE-AFTER-STORNO",
+     "AZK-CLOSING",
+     "RATE-AFTER",
+     "NIGHT-NET"
+    ],
+    "jamais_joue": [
+     "PSA-STOCK-DELIVERED",
+     "PSA-COST"
+    ]
+   },
+   "instances": {
+    "SHIFT-GROSS-M01": {
+     "status": "NOT_RUN",
+     "src": "sim5-korrektur-lohn@7771d0a42 (24-25.10)",
+     "note": "Grand scénario n°15 mesuré 25.10 : 0 des 8 situations n'a d'instance — aucune Schicht nommée/confirmée pour aucun des 5 sujets (recherche nominative, KW43/44/45, /monat tous à 0) ; cause en amont, S028 jamais joué"
+    },
+    "SHIFT-GROSS-M02": {
+     "status": "NOT_RUN",
+     "src": "sim5-korrektur-lohn@7771d0a42 (24-25.10)",
+     "note": "Grand scénario n°15 mesuré 25.10 : 0 des 8 situations n'a d'instance — aucune Schicht nommée/confirmée pour aucun des 5 sujets (recherche nominative, KW43/44/45, /monat tous à 0) ; cause en amont, S028 jamais joué"
+    },
+    "SHIFT-GROSS-M03": {
+     "status": "NOT_RUN",
+     "src": "sim5-korrektur-lohn@7771d0a42 (24-25.10)",
+     "note": "Grand scénario n°15 mesuré 25.10 : 0 des 8 situations n'a d'instance — aucune Schicht nommée/confirmée pour aucun des 5 sujets (recherche nominative, KW43/44/45, /monat tous à 0) ; cause en amont, S028 jamais joué"
+    },
+    "SHIFT-GROSS-M04": {
+     "status": "NOT_RUN",
+     "src": "sim5-korrektur-lohn@7771d0a42 (24-25.10)",
+     "note": "Grand scénario n°15 mesuré 25.10 : 0 des 8 situations n'a d'instance — aucune Schicht nommée/confirmée pour aucun des 5 sujets (recherche nominative, KW43/44/45, /monat tous à 0) ; cause en amont, S028 jamais joué"
+    },
+    "SHIFT-GROSS-M05": {
+     "status": "NOT_RUN",
+     "src": "sim5-korrektur-lohn@7771d0a42 (24-25.10)",
+     "note": "Grand scénario n°15 mesuré 25.10 : 0 des 8 situations n'a d'instance — aucune Schicht nommée/confirmée pour aucun des 5 sujets (recherche nominative, KW43/44/45, /monat tous à 0) ; cause en amont, S028 jamais joué"
+    },
+    "UP-M03": {
+     "status": "NOT_RUN"
+    },
+    "BUERO-M05": {
+     "status": "NOT_RUN"
+    },
+    "PAID-MINUTES": {
+     "status": "NOT_RUN"
+    },
+    "GROSS-ALL": {
+     "status": "NOT_RUN"
+    },
+    "MONTH-GROSS-M01": {
+     "status": "NOT_RUN"
+    },
+    "MONTH-GROSS-M02": {
+     "status": "NOT_RUN"
+    },
+    "MONTH-GROSS-M03": {
+     "status": "NOT_RUN"
+    },
+    "MONTH-GROSS-M04": {
+     "status": "NOT_RUN"
+    },
+    "MONTH-GROSS-M05": {
+     "status": "NOT_RUN"
+    },
+    "OTHER-COSTS": {
+     "status": "NOT_RUN"
+    },
+    "WAGES-A": {
+     "status": "NOT_RUN"
+    },
+    "COST-A": {
+     "status": "NOT_RUN"
+    },
+    "REVENUE-A": {
+     "status": "NOT_RUN"
+    },
+    "RESULT-A": {
+     "status": "NOT_RUN"
+    },
+    "WAGES-B": {
+     "status": "NOT_RUN"
+    },
+    "COST-B": {
+     "status": "NOT_RUN"
+    },
+    "REVENUE-B": {
+     "status": "NOT_RUN"
+    },
+    "RESULT-B": {
+     "status": "NOT_RUN"
+    },
+    "WAGES-C": {
+     "status": "NOT_RUN"
+    },
+    "COST-C": {
+     "status": "NOT_RUN"
+    },
+    "REVENUE-C": {
+     "status": "NOT_RUN"
+    },
+    "RESULT-C": {
+     "status": "NOT_RUN"
+    },
+    "PROJECT-COST": {
+     "status": "NOT_RUN"
+    },
+    "PROJECT-REVENUE": {
+     "status": "NOT_RUN"
+    },
+    "PROJECT-RESULT": {
+     "status": "NOT_RUN"
+    },
+    "COMPANY-COST": {
+     "status": "NOT_RUN"
+    },
+    "COMPANY-RESULT": {
+     "status": "NOT_RUN"
+    },
+    "C-EXTRA-REVENUE": {
+     "status": "NOT_RUN"
+    },
+    "C-EXTRA-COST": {
+     "status": "NOT_RUN"
+    },
+    "C-FINAL-COST": {
+     "status": "NOT_RUN"
+    },
+    "C-FINAL-REVENUE": {
+     "status": "NOT_RUN"
+    },
+    "C-FINAL-RESULT": {
+     "status": "NOT_RUN"
+    },
+    "COMPANY-FINAL-COST": {
+     "status": "NOT_RUN"
+    },
+    "COMPANY-FINAL-REVENUE": {
+     "status": "NOT_RUN"
+    },
+    "COMPANY-FINAL-RESULT": {
+     "status": "NOT_RUN"
+    },
+    "C-PROFIT-DELTA": {
+     "status": "NOT_RUN"
+    },
+    "FINAL-MONTH-GROSS-M05": {
+     "status": "NOT_RUN"
+    },
+    "FINAL-GROSS-ALL": {
+     "status": "NOT_RUN"
+    },
+    "FINAL-PAID-MINUTES": {
+     "status": "NOT_RUN"
+    },
+    "FUEL-PROPOSAL": {
+     "status": "NOT_RUN"
+    },
+    "FUEL-BALANCE": {
+     "status": "NOT_RUN"
+    },
+    "ADVANCE-REMAINDER": {
+     "status": "NOT_RUN"
+    },
+    "ADVANCE-AFTER-STORNO": {
+     "status": "NOT_RUN"
+    },
+    "AZK-CLOSING": {
+     "status": "NOT_RUN"
+    },
+    "MATERIAL-STOCK-ISSUED": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "loi de conservation vérifiée sur 34 articles (0 rupture) ; le scénario fixture exact (3/5/10 pièces) n'est plus ré-isolable après tant de passes cumulées, mais la loi tient — PASS explicite de S4B"
+    },
+    "MATERIAL-STOCK-PARTIAL": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "loi de conservation vérifiée sur 34 articles (0 rupture) ; le scénario fixture exact (3/5/10 pièces) n'est plus ré-isolable après tant de passes cumulées, mais la loi tient — PASS explicite de S4B"
+    },
+    "MATERIAL-STOCK-RETURNED": {
+     "status": "PASS",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "loi de conservation vérifiée sur 34 articles (0 rupture) ; le scénario fixture exact (3/5/10 pièces) n'est plus ré-isolable après tant de passes cumulées, mais la loi tient — PASS explicite de S4B"
+    },
+    "PSA-STOCK-DELIVERED": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "aucun article PSA dans l'inventaire Material actuel — dépend d'une commande Verwaltung non encore livrée"
+    },
+    "PSA-COST": {
+     "status": "NOT_RUN",
+     "src": "sim5-remesure-s4b@2f4390811 (24.10)",
+     "note": "aucun article PSA dans l'inventaire Material actuel — dépend d'une commande Verwaltung non encore livrée"
+    },
+    "RATE-AFTER": {
+     "status": "NOT_RUN"
+    },
+    "NIGHT-NET": {
+     "status": "NOT_RUN"
+    }
+   }
+  }
+ },
+ "ecarts_confirmes_ouverts": [
+  {
+   "id": "ABW-S013-VERWALTUNG-LATENZ-EXTREME-25-10",
+   "titre": "latence extreme et variable de l'ecriture Verwaltung",
+   "instances": [
+    "S013-M01",
+    "S013-M02",
+    "S017-M03",
+    "S019-M01",
+    "S020"
+   ],
+   "source": "sim5-kw45-deblocage@d0e6fd054 (temps 5 bis) ; banc lot-file-cliente-latenz",
+   "etat": "confirme, ouvert",
+   "mesure": "staging, n=5 : ~20 s / 111 s / 118 s / 127 s / 135 s — le geste ABOUTIT a chaque fois. PRODUCTION NON MESUREE.",
+   "cause": "le VOLUME, pas un verrou. Temps 5 bis : fil non bloque (derive mediane 0 ms sur 1 190 battements a 100 ms, aucun au-dela de 500 ms), serveur rapide (~108 ms), PATCH metier servie en 0,6 s pour 219 610 octets. Mais 133,0 Mo de corps de requete pour UN geste, 278 ecritures, dont 129,2 Mo (97 %) sur state:eventlog_archiv_tag_<jour> — l'archive du jour du journal, reecrite ENTIEREMENT a chaque debordement (45 fois, ~2,9 Mo par reecriture). L'ecriture utile pese 0,16 % des octets emis.",
+   "remplace": "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10",
+   "hors_cause": "storage.js et sa file par clef : la derive du battement les met hors de cause (temps 5 bis §1). Serveur : hors de cause (~108-260 ms, les deux mondes indiscernables).",
+   "correctif_propose": "lot-file-cliente-latenz : la tranche d'archive porte l'HEURE et non plus le seul jour (verlauf.js, archivScheibeKey). Banc : src/__tests__/sim5-file-cliente-01-das-tagesarchiv-das-sich-ganz-neu-schreibt.test.js. Mesure au banc : le cout d'une ligne cesse de dependre de l'heure qu'il est (rapport 5,9x -> 1,0x), et le geste emet 26 fois moins d'octets.",
+   "non_pose": "correctif non pose : il entre par un train, la fenetre POSE pose.",
+   "compte_reel": "45 reecritures d'archive pour UN geste, et le compte est explique : le paquet du n°484 est plafonne par `alle.length - 1` (la tranche du JOUR), donc quand liveScheiben() revient TRONQUEE (plafond du serveur) et que la tranche du jour est presque vide, chaque acte archive ~1 entree et reecrit l'archive entiere. Mesure au banc (clause 7) : 10 actes -> 10 ecritures d'archive. 45 x ~2,9 Mo = les 129,2 Mo de KW45.",
+   "gain_mesure": "dans ce regime reel, meme semence jouee sur un arbre temoin a 5037cec25 (avant) et sur la correction (apres) : octets d'archive emis 40 697 590 -> 9 692, soit x4 199. Le chiffre x26 annonce d'abord etait calcule sur le compte THEORIQUE (une reecriture pour 50 lignes) ; il est corrige ici sur le compte REEL.",
+   "assise_staging_verifiee": "git diff 0b36408ba 5037cec25 -- src/lib/verlauf.js est VIDE et EVENTLOG_RAND=50 est dans l'assise : le staging a bien le n°484. L'hypothese « bundle anterieur » est ELIMINEE."
+  },
+  {
+   "id": "ABW-FUHRPARK-03",
+   "instances": [
+    "DEP-fuhrpark-M01",
+    "S053-M01"
+   ],
+   "source": "sim5-remesure-s1b@0d2ae156f (3e confirmation)",
+   "etat": "confirme, ouvert",
+   "cause": "assignation Fahrzeug perdue entre Ubernahme et affichage"
+  },
+  {
+   "id": "DEP-fahrgemeinschaft-M01 (E1)",
+   "instances": [
+    "DEP-fahrgemeinschaft-M01",
+    "DEP-fahrgemeinschaft-M02",
+    "S065-M01",
+    "S065-M02"
+   ],
+   "source": "sim5-remesure-s5b@d0cc145e4",
+   "etat": "candidat, non arbitre",
+   "cause": "TRIP-A sans passager M02 attendu par la fixture"
+  }
+ ],
+ "ecarts_candidats_non_arbitres": [
+  {
+   "id": "ABW-N484-PAQUET-NE-BORNE-PAS-25-10",
+   "titre": "le paquet de la fenetre vive ne borne pas quand la lecture par prefixe est tronquee",
+   "source": "lot-file-cliente-latenz, clause 7 du banc sim5-file-cliente-01",
+   "etat": "etabli au banc, NON absorbe — demande son propre lot",
+   "cause": "verlauf.js : `kopf = alle.slice(0, Math.min(Math.max(genug, zuviel), alle.length - 1))` plafonne le paquet par la tranche du JOUR. Depuis le n°484 la fenetre vive est une FAMILLE dont le total vit dans un compteur ; les jours precedents n'entrent dans le paquet que par liveScheiben(), une lecture par prefixe. Tronquee (plafond du serveur), scheiben vaut null et chaque acte n'archive qu'une poignee d'entrees — soit « 101 ecritures pour cent actes », le defaut meme que le n°484 cite comme celui qu'il ferme.",
+   "portee": "multiplie par ~45 le cout de tout ce que le journal ecrit ; frappe aussi state:eventlog (fenetre vive reecrite entiere, ~146 ko par ligne) — vraisemblablement le meme chantier que l'ecart S024.",
+   "banc": "src/__tests__/sim5-file-cliente-01-das-tagesarchiv-das-sich-ganz-neu-schreibt.test.js clause 7 — reproduit le regime en trois lignes de semence."
+  },
+  {
+   "id": "S063-M04-SOLL_TO_DECIDE",
+   "source": "sim5-remesure-s1c@7b2319393",
+   "etat": "SOLL_TO_DECIDE, tranchage demande a d2/Wilfrid"
+  },
+  {
+   "id": "ABW-CANDIDAT-ASSISTENT-URLAUB-STORNIERT-01",
+   "source": "sim5-remesure-s1b@0d2ae156f",
+   "etat": "candidat, non contre-verifie"
+  },
+  {
+   "id": "ABW-CANDIDAT-NACHWEIS-DOUBLON-M01-01",
+   "source": "sim5-remesure-s1b@0d2ae156f",
+   "etat": "candidat, cause non tranchee"
+  },
+  {
+   "id": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01",
+   "source": "sim5-korrektur-lohn@7771d0a42",
+   "etat": "candidat avec reserve ecrite (possible ecart de perimetre, pas un bug)"
+  },
+  {
+   "id": "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01",
+   "source": "sim5-korrektur-lohn@7771d0a42",
+   "etat": "trou de regle metier identifie, decision a prendre, pas un defaut mesure"
+  }
+ ],
+ "ecarts_fermes": [
+  "ABW-LOHN-CATALOGUE-100SI-01",
+  "ABW-LOHN-MO5-ZUSATZ-INDIVIDUEL-FEST-01",
+  "BLANC-LOHN-CATALOGUE-FUNKTION-01",
+  "BLANC-S1B-S004-S012-PROFIL-ADRESSE",
+  "BLANC-S1B-S038-JAMAIS-AUTOSERVICE",
+  "X16 (25 ecarts 21.10)",
+  "ABW-X18-DST-01",
+  "BL-X12-01",
+  "ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01 (non reproduit)",
+  "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10 (non reproductible : « l'ecriture ne part jamais / zero requete » dementi le 25.10 au staging — PATCH /rest/v1/app_state state:verwaltung -> 200, toast « Dokument gespeichert », document retrouve apres rechargement ; les mesures d'avant abandonnaient a 1,5 s / 4 s. Remplace par ABW-S013-VERWALTUNG-LATENZ-EXTREME-25-10. Voir REMESURE-25-10/KW45/06-TEMPS4-CORRECTION.md et 09-TEMPS5B-BLOQUE-OU-ATTEND.md, sim5-kw45-deblocage@d0e6fd054)"
+ ],
+ "verif_anforderungen_2410_hors_denominateurs": [
+  {
+   "desc": "MA peut bestatigen le dimanche avant envoi",
+   "etat": "ferme (train 11)"
+  },
+  {
+   "desc": "semaine Plan senden ouvre dimanche pas lundi Berlin",
+   "etat": "ferme (kw44-releve@bee692b87)"
+  },
+  {
+   "desc": "Plan senden affirme a tort Alle Eingeplanten haben den Plan erhalten",
+   "etat": "ferme (kw44-releve@bee692b87)"
+  },
+  {
+   "desc": "miroir serveur Weg-Toleranz (migration RPC) ecrit mais non joue",
+   "etat": "ouvert"
+  }
+ ],
+ "ambiguites_methodologiques": [
+  "DEP 80 controles : S2/S5 ferment au niveau porte (menu+ecrans interdits) ; S3 refuse explicitement ce niveau comme preuve suffisante pour ses 15 cellules — desaccord non tranche",
+  "S141-M0x/S142-M0x (10 instances du referentiel) jamais mesures par salarie ; S5 rend un verdict sur deux verifications bureau uniques du meme nom, sans mapping",
+  "S141-S144 : S2B dit qu'elles appartiennent toutes a p-rolle-chefin (S1) ; S5 les mesure sous ses propres comptes — contradiction de perimetre non resolue",
+  "X04-CLOSED-MONTH : 1 ID, verdicts par domaine disperses (Fuhrpark PASS, Kraftstoff refus correct, Material ambigu, Lohn bloque en amont) — non ferme globalement",
+  "X02-WRONG-ACTOR : mixte (b PASS, c non rejoue, a BLOCKED_ENV inchange)",
+  "RUN/ist/profils-80.json n'existe sur AUCUNE des 12 branches : la consolidation finale des 80 controles (confiee a S3 par PERIMETRES-SIM5.md) n'a jamais ete ecrite, par S3 ni par aucune des 4 autres lignes qui en tiennent une part"
+ ],
+ "grand_scenario_15_korrektur_lohn_hors_denominateurs": {
+  "desc": "Grand scenario n15 - Lohn complet (ANFORDERUNGEN-WORTLAUT.md:3178), hors du contrat des 436 etapes : aucune de ses 8 lignes n'a d'ID dans paket/02-SOLL-144-ETAPES.json",
+  "source": "sim5-korrektur-lohn@7771d0a42 (25.10, build index-BmqQyz9R.js)",
+  "constat": "0 des 8 lignes du scenario n'a d'instance jouable",
+  "cause": "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01 : S028 (affectation du personnel) non posee, aucune Schicht KW43/44/45 pour M01-M05 ; meme chaine S028 qui bloque deja 14 etapes + 5 oracles ailleurs dans ce document",
+  "blanc_decision_annexe": "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01 : ligne 3 du scenario sans regle de calcul dans statusWirkung, decision Wilfrid attendue avant toute instance"
+ }
+}

@@ -47,16 +47,28 @@ import { pflichtId } from "../../lib/pflichten/registre.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { dokumentRegel } from "../verwaltung/logic.js";
+import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
 import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js";
 
 /** Les résultats qui ouvrent un fait AVANT une vacation. Les mêmes que S1
  *  (`OEFFNET_ENTSCHEIDUNG` : manquant, échu, refusé ou en conflit), traduits
  *  dans les huit mots du §8 où « refusé » et « en conflit » sont deux. Un
  *  « non évalué » n'ouvre pas d'alarme : la file ne reproche à personne une
- *  source qu'elle n'a pas lue ; « à vérifier » a déjà sa règle
- *  (`kontrolle_offen`). */
+ *  source qu'elle n'a pas lue.
+ *
+ *  « À VÉRIFIER » N'OUVRE PAS DE CAS ICI, ET IL NE SE TAIT PAS NON PLUS
+ *  (28.10.2026 · EXT-10b, ordre Koordinator « ein Grund, ein Fall »). Le texte
+ *  disait « a déjà sa règle (`kontrolle_offen`) » : c'est faux, mesuré —
+ *  `kontrolle_offen` est la règle des BAUSTELLENKONTROLLEN (`audit/qmLage.js`)
+ *  et personne ne produit sa source. La règle qui nomme une pièce non
+ *  contrôlée est `ma_nicht_planbar` (« Nachweis … nicht kontrolliert ») : le
+ *  cas, c'est elle. La lage porte donc ces pièces À PART (`pruefungOffen`) :
+ *  la personne y paraît NON einsatzbereit, comme à la porte du plan, avec le
+ *  renvoi vers ce cas-là, et la file ne reçoit pas de doublon. */
 export const OEFFNET_VOR_EINSATZ = Object.freeze([DECKUNG.FEHLT, DECKUNG.ABGELAUFEN, DECKUNG.ABGELEHNT, DECKUNG.KONFLIKT]);
+
+/** Le cas vers lequel renvoie une pièce non contrôlée (voir au-dessus). */
+export const PRUEFUNG_OFFEN_REGEL = "ma_nicht_planbar";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -86,7 +98,7 @@ export function einsaetzeImFenster(weeks, fenster) {
       const tag = d ? isoDay(d) : "";
       if (!tag || tag < fenster.vonIso || tag > fenster.bisIso) continue;
       out.push({ einsatzId: txt(e.id), name, maId: txt(e.maId), funktion: txt(e.funktion),
-        baustelle: txt(e.baustelle), tag, weekTag: txt(w.tag) });
+        zweitfunktion: txt(e.zweitfunktion), baustelle: txt(e.baustelle), tag, weekTag: txt(w.tag) });
     }
   }
   return out.sort((a, b) => a.tag.localeCompare(b.tag) || a.name.localeCompare(b.name));
@@ -107,10 +119,28 @@ function personVon(e, mitarbeiter) {
     // a personne à qui demander. La branche du NOM, juste en dessous, rendait
     // déjà `null` dans le même cas. `ohnePerson` compte ces pièces (plus bas)
     // : elles ne disparaissent pas du récit, elles cessent d'accuser.
-    return m ? { id: txt(m.id), name: txt(m.name) || e.name } : null;
+    return m ? { id: txt(m.id), name: txt(m.name) || e.name, ma: m } : null;
   }
   const gleich = liste.filter((x) => x && txt(x.name).toLowerCase() === e.name.toLowerCase());
-  return gleich.length === 1 ? { id: txt(gleich[0].id), name: txt(gleich[0].name) } : null;
+  return gleich.length === 1 ? { id: txt(gleich[0].id), name: txt(gleich[0].name), ma: gleich[0] } : null;
+}
+
+// ============================================================
+//  28.10.2026 · EXT-10b — LA COUVERTURE POSE LA QUESTION DE LA PORTE.
+//
+//  Mesuré sur le monde VT2609 (banc `ext10b-eine-aussage-ueberall`) : la
+//  porte du plan (`darfEingeplantWerden`) juge la PAIRE de fonctions d'une
+//  cellule (décision de Wilfrid du 17.09 : qui travaille aussi comme Bahnerder
+//  a besoin des pièces du Bahnerder) et, pour une cellule SANS fonction, les
+//  fonctions INSCRITES de la personne. Ce fichier ne passait que `funktion`,
+//  ou rien : le plan refusait « SIM5 … (fehlt) » pendant que le cockpit
+//  ne levait aucun cas « Pflicht vor Einsatz ». Même liste, même réponse.
+// ============================================================
+/** Les fonctions qu'une vacation exige, comme la porte du plan les lit. */
+export function einsatzFunktionen(e, ma, maFunktionen) {
+  const f = clean(e && e.funktion), z = clean(e && e.zweitfunktion);
+  if (!f) return [...mitStandardFunktion(funktionenVon(ma, maFunktionen))];   // Meldung 10
+  return z && z !== f ? [f, z] : [f];
 }
 
 /**
@@ -135,7 +165,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   if (!Array.isArray(mitarbeiter)) fehlendeQuellen.push("app:stammdaten");
   const stand = { quelle: "deckungsLage", jetzt: jetzt ? String(jetzt instanceof Date ? jetzt.toISOString() : jetzt) : null,
     fehlendeQuellen: fenster ? fehlendeQuellen : null, horizont: fenster };
-  if (!fenster || fehlendeQuellen.length) return { stand, katalog: null, faelle: null, heute: null };
+  if (!fenster || fehlendeQuellen.length) return { stand, katalog: null, faelle: null, pruefungOffen: null, heute: null };
 
   const regime = dokumentRegel(stammdaten);
   const katalog = katalogAusHaus({ dokumentTypen: verwaltung.dokumentTypen, einstellungen: { ...(stammdaten && typeof stammdaten === "object" ? stammdaten : {}), dokumentRegel: regime } });
@@ -145,6 +175,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   });
   const einsaetze = einsaetzeImFenster(weeks, fenster);
   const jeFall = new Map();
+  const jePruefung = new Map();   // EXT-10b : pièce présente, non contrôlée — porte fermée, aucun cas
   let ohnePerson = 0;
   for (const e of einsaetze) {
     const p = personVon(e, mitarbeiter);
@@ -152,8 +183,18 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
     const d = deckungAusLesung({ eintraege: lesung.eintraege, stand: lesung.stand, typen: verwaltung.dokumentTypen,
       regime, autoritaet: katalog.anforderungen.find((a) => a.familie === "dokument")
         ? katalog.anforderungen.find((a) => a.familie === "dokument").autoritaet : null,
-      ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: e.funktion ? [e.funktion] : [], zugriff });
+      ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: einsatzFunktionen(e, p.ma, verwaltung.maFunktionen), zugriff });
     for (const r of d.ergebnisse) {
+      if (!r.nichtAnwendbar && r.ergebnis === DECKUNG.PRUEFUNG && r.blockierend === true) {
+        const code = r.anforderung.code, key = `${p.id}|${code}`;
+        if (!jePruefung.has(key)) jePruefung.set(key, { maId: p.id, person: p.name, code,
+          bezeichnung: r.anforderung.bezeichnung || code, ergebnis: r.ergebnis, blockierend: true,
+          verweis: PRUEFUNG_OFFEN_REGEL, ersteSchicht: { tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId },
+          schichten: [], belege: Array.isArray(r.belege) ? r.belege.slice() : [] });
+        jePruefung.get(key).schichten.push({ tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId,
+          ergebnis: r.ergebnis, blockierend: true });
+        continue;
+      }
       if (r.nichtAnwendbar || !OEFFNET_VOR_EINSATZ.includes(r.ergebnis)) continue;
       const code = r.anforderung.code;
       const key = `${p.id}|${code}`;
@@ -212,11 +253,13 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
       if (neueFrist && (!f.frist || neueFrist < f.frist)) f.frist = neueFrist;
     }
   }
-  const faelle = [...jeFall.values()].sort((a, b) => a.ersteSchicht.tag.localeCompare(b.ersteSchicht.tag) || a.person.localeCompare(b.person));
+  const nachTag = (a, b) => a.ersteSchicht.tag.localeCompare(b.ersteSchicht.tag) || a.person.localeCompare(b.person);
+  const faelle = [...jeFall.values()].sort(nachTag);
   return {
     stand: { ...stand, einsaetze: einsaetze.length, ohnePerson },
     katalog: regelStand(katalog),
     faelle,
+    pruefungOffen: [...jePruefung.values()].sort(nachTag),
     heute: fenster.vonIso,
   };
 }
@@ -233,7 +276,13 @@ export function pflichtVorEinsatzAusLage(lage) {
     titel: f.bezeichnung,
     baustelle: f.ersteSchicht.baustelle,
     tag: f.ersteSchicht.tag,
-    frist: f.frist || "",
+    // 28.10.2026 · R3.4 S6 — le Zahlen-Cockpit lisait « FRIST 2026-09-30 »
+    // pour un Einsatz du 03.11 : `f.frist` est la date où la pièce a EXPIRÉ
+    // (`gueltig.bis`), pas l'échéance de l'action. L'action doit être faite
+    // AVANT le premier Einsatz touché : c'est lui, la Frist. L'expiration
+    // voyage à part, sous son nom.
+    frist: f.ersteSchicht.tag || "",
+    abgelaufenAm: f.ergebnis === DECKUNG.ABGELAUFEN ? (f.frist || "") : "",
     // LE MOTIF EST UNE CLÉ ALLEMANDE (la file s'affiche en six langues) : la
     // phrase du résultat, jamais un nombre ni un nom glissé dedans.
     grund: DECKUNG_SATZ[f.ergebnis],
@@ -245,13 +294,35 @@ export function pflichtVorEinsatzAusLage(lage) {
   }));
 }
 
+/** AUD-D19-G1-014 (04.11.2026) — LA SOURCE `pflichtVorEinsatz` À PARTIR DE CE
+ *  QUE L'HÔTE TIENT DÉJÀ (state:verwaltung, app:stammdaten, le plan).
+ *
+ *  CE QUI MANQUAIT, MESURÉ À L'ÉCRAN. Le Cockpit GF montrait « 🛡 Pflicht nicht
+ *  gedeckt vor dem Einsatz » avec la Verwaltung pour VERANTWORTLICH ; la Lage
+ *  de la Verwaltung n'en disait rien. La règle est juste et la Verwaltung
+ *  atteint son écran (`dokumente`) : c'est le monde de la COQUE
+ *  (`menueWeltBau`, legacy/App.jsx) qui ne portait pas la source — seul
+ *  GfCockpit la bâtissait. La file rendait donc la règle « nicht gemessen »
+ *  pour tous les profils qui ne passent pas par le cockpit GF.
+ *
+ *  UN SEUL BÂTISSEUR : GfCockpit et la coque appellent cette fonction, avec
+ *  les mêmes trois sources ; un fait, un identifiant, quel que soit l'écran.
+ *  `undefined` tant qu'une source manque (la file dit « nicht gemessen »). */
+export function pflichtVorEinsatzFuerSchale({ verwaltung = null, stammdaten = null, weeks = null, mitarbeiter, jetzt = new Date() } = {}) {
+  const ma = mitarbeiter !== undefined ? mitarbeiter
+    : (stammdaten && Array.isArray(stammdaten.mitarbeiter) ? stammdaten.mitarbeiter : null);
+  return pflichtVorEinsatzAusLage(personenDeckungsLage({ verwaltung, mitarbeiter: ma,
+    weeks: Array.isArray(weeks) ? weeks : null, stammdaten: stammdaten || null, jetzt }));
+}
+
 /** LE RADAR « NICHT PLANBAR » POUR AUJOURD'HUI, lu dans la même lage : les
  *  hommes dont une exigence BLOQUANTE n'est pas couverte pour une vacation
  *  d'aujourd'hui. `null` quand la lage n'est pas mesurée. */
 export function radarAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle) || !lage.heute) return null;
   const heute = new Set();
-  for (const f of lage.faelle) {
+  // EXT-10b : une pièce non contrôlée ferme aussi la porte d'aujourd'hui.
+  for (const f of [...lage.faelle, ...(lage.pruefungOffen || [])]) {
     // 16.10.2026 · BUGS-947 S104-1 — LE RADAR JUGEAIT UN JOUR AVEC UN DRAPEAU
     // DE CAS. Il demandait `f.blockierend` (le cas) PUIS une vacation au jour
     // dit (le jour) : deux mesures de deux objets differents. Comme le cas

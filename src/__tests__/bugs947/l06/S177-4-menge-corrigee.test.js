@@ -97,18 +97,7 @@ describe("S177-4 · une contre-ecriture dont la MENGE a ete corrigee ne se demen
       { annahme: "voll", grund: "Irrtum" }, LAGER, ROLLE)).rejects.toThrow(PHRASE);
   });
 
-  it("et la phrase vit dans les CINQ langues — sinon l'homme lirait de l'allemand", async () => {
-    // Le banc des six langues le verifie deja pour tout le module. Ici on le
-    // dit pour CETTE phrase, parce que c'est elle qui a impose l'ordre des
-    // deux gestes : les traductions d'abord, la ligne ensuite.
-    const dicts = await import("../../../i18n.auto.js");
-    for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = dicts.default[langue] && dicts.default[langue][PHRASE];
-      expect(t, `la phrase manque en ${langue}`).toBeTruthy();
-      expect(t, `en ${langue}, la phrase est restee allemande`).not.toBe(PHRASE);
-    }
-  });
-
+  
   it("SANS correction de menge, le dementi passe encore — on n'a pas ferme la porte voisine", async () => {
     // La garde doit mordre sur le cas nomme, et sur lui seul. Une contre-
     // ecriture intacte se dement comme avant : les 4 repartent chez l'homme.

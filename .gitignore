@@ -129,3 +129,16 @@ docs/AUTOPILOT/V10/BILD-SWEEP/**/index*.json
 # LAUF 4 · K2 : le verrou de concurrence du joueur de jour porte un PID vivant.
 # C est un etat de course, jamais un artefact : il ne se commite pas.
 docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_coureur.json
+
+# 30.10.2026 · Audit 19-H1 (W1-a Datenschutz) : PROD-SICHERUNGEN BLEIBEN LOKAL.
+# Die Skripte unter scripts/dispo/ und scripts/v10/balayage/ legen vor jedem
+# Prod-Eingriff `docs/AUTOPILOT/<NAME>-prod-<ISO>.json` ab, mit dem vollen
+# KV-Blob, also Personen-Stammdaten. 33 solche Dateien sind schon verfolgt
+# (Altbestand, Entscheid des Inhabers offen) ; jede neue bleibt draußen.
+# Die Wache scripts/datenschutz/prod-sicherungen.mjs (pre-commit + Bank)
+# weist auch ein `git add -f` ab.
+*-prod-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*Z.json
+*-production-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*Z.json
+docs/AUTOPILOT/*SAUVEGARDE*-prod-*.json
+# 06.11.2026 (relecture R6 tour 3, m-5) : le fichier de secours du Verlauf, TOUS les mondes (staging compris).
+VERLAUF-SECOURS-*.json

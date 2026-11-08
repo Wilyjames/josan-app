@@ -67,8 +67,9 @@ describe("R04 · A1 — qui voit, qui approuve, qui corrige un compteur", () => 
     expect(ansichtenVon("einsatzleiter"), "l'Einsatzleitung ne corrige pas un compteur")
       .not.toContain("urlaubverw");
     expect(ansichtenVon("teamleiter")).not.toContain("urlaubverw");
-    expect(ansichtenVon("lohn"), "le Lohn LIT le compte par le Nachweis, il ne l'écrit pas")
-      .not.toContain("urlaubverw");
+    // 30.10.2026 · QCM B7 b (Inhaber) : « la paie voit les jours des congés » — le Lohn a l'écran du compte.
+    expect(ansichtenVon("lohn"), "le Lohn voit le compte des congés (QCM B7)")
+      .toContain("urlaubverw");
   });
 
   it("② la libération d'une Schicht est le droit de l'EINSATZLEITUNG, et de personne d'autre", () => {
@@ -121,19 +122,18 @@ describe("R04 · A4 — le 30.03, la coupe des reports, la relance d'AU", () => 
     expect(c.schonGebucht).toBe(false);
   });
 
-  it("② MESURE — l'effet du 30.03 précède d'un jour la ligne qui le documente", () => {
-    // L'EFFET : le report est mort dès le 30.03 à 00:00 (règle dérivée, juste).
+  it("② l'effet du Verfall et la ligne qui le documente tombent le MÊME jour (01.04)", () => {
+    // 27.10.2026 · R3.2 F3 — DÉCISION DU PROPRIÉTAIRE (QCM, via le coordinateur) : le
+    // report vaut JUSQU'AU 31.03 inclus et tombe le 01.04 (avant : le 30.03 à 00:00).
     const konto = { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 };
-    expect(uebertragGueltig(konto, new Date("2026-03-30T00:00:00"))).toBe(false);
-    expect(urlaubRest(konto, new Date("2026-03-30T09:00:00"))).toBe(24);
-    // LE DÉCLENCHEUR d'écriture, lui, est gardé par `isoDay(now) <= "<jahr>-03-30"`
-    // (VerwaltungBereich.jsx l.702) : le 30.03 il RENONCE, et la ligne
-    // « urlaub_uebertrag_verfallen » n'arrive qu'à partir du 31.
-    const garde = (now) => isoDay(now) <= `${now.getFullYear()}-03-30`;
-    expect(garde(new Date("2026-03-29T12:00:00")), "le 29 : rien à documenter, le report vit").toBe(true);
-    expect(garde(new Date("2026-03-30T12:00:00")), "le 30 : le report est MORT et rien ne l'écrit").toBe(true);
-    expect(garde(new Date("2026-03-31T12:00:00"))).toBe(false);
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragGueltig(konto, new Date("2026-03-31T23:00:00"))).toBe(true);
+    expect(uebertragGueltig(konto, new Date("2026-04-01T00:00:00"))).toBe(false);
+    expect(urlaubRest(konto, new Date("2026-04-01T09:00:00"))).toBe(24);
+    // Le déclencheur d'écriture (VerwaltungBereich.jsx) lit la MÊME date que la règle.
+    const garde = (now) => isoDay(now) < uebertragVerfaelltAm(now.getFullYear());
+    expect(garde(new Date("2026-03-31T12:00:00")), "le 31.03 : rien à documenter, le report vit").toBe(true);
+    expect(garde(new Date("2026-04-01T12:00:00")), "le 01.04 : le report est mort, et la ligne s'écrit").toBe(false);
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
   });
 
   it("③ n°213 — la relance ne réclame QUE le possible : trois étages, le plus haut seul", () => {

@@ -1,0 +1,89 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc3d-reparation-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto_ouvert": "p-rolle-einsatzleiter",
+ "konto_habituel": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:52:59.575Z",
+ "ce_que_j_ai_casse": "une ligne de poste VIDE de fonction « 150 SA » sur la carte n°0 de KW45 (lundi 02.11.2026), supprimée par un clic involontaire sur `kasten.person-loeschen` que mon sélecteur de REPLI a trouvé dans le <td> de la cellule de nom (App.jsx:10852). `delPersonenZeile` ne demande de motif que si la ligne porte des noms ; une ligne vide part en silence",
+ "ce_qui_n_a_PAS_ete_perdu": "aucun nom, donc aucune Bestätigung : le code le dit lui-même (App.jsx:9481-9482, « une rangée sans aucun nom n'a pas de réponse à perdre »)",
+ "la_lecon": "plus aucun `closest()`, plus aucun « premier bouton trouvé », plus aucun focus sur un champ de nom sur cet écran. Une prise NOMMÉE, ou rien. C'est la sixième fois qu'un gabarit me prend dans cette campagne, et la première où cela a causé une écriture",
+ "ecritures_assumees": "exactement deux gestes : ajouter une ligne de poste (button.btn-addp) et poser sa fonction (select[data-anker=k2-funktion]). Rien d'autre",
+ "etapes": [
+  {
+   "pas": "① état AVANT la réparation",
+   "lignes": [
+    {
+     "fonction": "100 SI",
+     "zeile": "0",
+     "tag": "Mon Nov 02 2026"
+    }
+   ],
+   "boutons_ajouter": 2,
+   "build": "index-CYE75cJk.js"
+  },
+  {
+   "pas": "② clic « + Mitarbeiter »",
+   "ok": true,
+   "nb_boutons": 2,
+   "texte": "+ Mitarbeiter",
+   "lignes_avant": 1
+  },
+  {
+   "pas": "③ état après l'ajout",
+   "lignes": [
+    {
+     "fonction": "100 SI",
+     "zeile": "0",
+     "tag": "Mon Nov 02 2026"
+    },
+    {
+     "fonction": "",
+     "zeile": "3",
+     "tag": "Mon Nov 02 2026"
+    }
+   ],
+   "boutons_ajouter": 2,
+   "build": "index-CYE75cJk.js"
+  },
+  {
+   "pas": "④ pose de la fonction « 150 SA »",
+   "ok": true,
+   "zeile": "3",
+   "tag": "Mon Nov 02 2026",
+   "valeur_posee": "150 SA"
+  },
+  {
+   "pas": "⑤ état APRÈS rechargement complet",
+   "lignes": [
+    {
+     "fonction": "100 SI",
+     "zeile": "0",
+     "tag": "Mon Nov 02 2026"
+    },
+    {
+     "fonction": "150 SA",
+     "zeile": "3",
+     "tag": "Mon Nov 02 2026"
+    }
+   ],
+   "boutons_ajouter": 2,
+   "build": "index-CYE75cJk.js"
+  }
+ ],
+ "verdict": {
+  "attendu": "deux lignes de poste sur la carte n°0 : « 150 SA » et « 100 SI »",
+  "lu": [
+   "100 SI",
+   "150 SA"
+  ],
+  "reparation_tenue": true
+ },
+ "requetes_d_ecriture_observees": 60,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

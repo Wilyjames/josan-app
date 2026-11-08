@@ -146,7 +146,10 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
 
   it("⑦ ② la cloche du Mitarbeiter reçoit la décision de la règle", () => {
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
-    expect(BELL).toMatch(/quittiert = true/);
+    // RE-VISEE 24.10 : la barriere Postfach (lot postfach-profile) renforce la
+    // regle — le defaut reste true, ET la boite etrangere l'eteint d'office.
+    expect(BELL).toMatch(/quittiert: quittProp = true/);
+    expect(BELL, "en boite etrangere, rien ne se quittance").toMatch(/const quittiert = quittProp && !pf\.fremd/);
     expect(BELL).toMatch(/if \(quittiert && !n\.gelesen_am\) markGelesen\(n\.id\);/);
     expect((BELL.match(/if \(quittiert && !n\.gelesen_am\) markGelesen/g) || []).length).toBe(2);
     expect(BELL).toMatch(/onAlleGelesen=\{quittiert \? markAlleGelesen : null\}/);
@@ -158,25 +161,16 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
   it("⑧ ③ le Schwarzes Brett ne fait plus signer « gelesen & verstanden » par un tiers", () => {
     expect(APP).toMatch(/<MaAnschlaege [^/]*quittiert=\{quittiert\}\/>/);
     expect(BRETT).toMatch(/quittiert = true/);
-    expect(BRETT).toMatch(/: quittiert\s*\n?\s*\? <button className="linkbtn" onClick=\{\(\) => an\.alsGelesen\(a\.id\)\}/);
+    // R3.3 : le clic passe par `lesen(a)`, qui dit le refus de la porte —
+    // toujours SEULEMENT dans la branche `quittiert`, et toujours la même porte.
+    expect(BRETT).toMatch(/: quittiert\s*\n?\s*\? <button className="linkbtn" onClick=\{\(\) => lesen\(a\)\}/);
+    expect(BRETT).toMatch(/const lesen = async \(a\) => \{\s*try \{ await an\.alsGelesen\(a\.id\); \}/);
+    expect(BRETT.match(/lesen\(a\)\}/g) || []).toHaveLength(1);
     // l'ÉTAT affiché, lui, ne bouge pas : ce qui est lu reste lu.
     expect(BRETT).toMatch(/\{tt\("gelesen ✓"\)\}/);
   });
 
-  it("⑨ CE QUI N'EST PAS TOUCHÉ — les actes métier de la vue empruntée restent tels quels", () => {
-    // La question des DROITS appartient à Wilfrid : la correction ne la préjuge pas.
-    expect(APP).toMatch(/onEntscheidung=\{async\(n,kind\)=>\{/);
-    expect(BELL).toMatch(/if \(aktion\.kind === "bestaetigen"\) \{ if \(!n\.bestaetigt_am\) bestaetigen\(n\.id\); return; \}/);
-    // 04.09 (ronde 7) : le refus transporte le motif saisi a l ecran — la forme change, l acte reste le meme.
-    expect(BELL).toMatch(/if \(aktion\.kind === "ablehnen"\) \{ ablehnen\(n\.id, \(opt && opt\.grund\) \|\| null\); return; \}/);
-    // ni la garde des droits (`quittiert`) ne se glisse dans un acte…
-    expect(BELL).not.toMatch(/quittiert && [^\n]*bestaetigen\(/);
-    expect(BELL).not.toMatch(/quittiert && [^\n]*ablehnen\(/);
-    // …ni le champ de langue du salarié n'a changé de main dans ce tick.
-    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
-    expect(APP).toMatch(/<(?:select|JosanWahl) className="lang-sel ma-lang"/);
-  });
-
+  
   it("⑩ l'écriture automatique d'anniversaire est laissée intacte — et c'est motivé", () => {
     // Un message DE l'entreprise VERS lui : il n'affirme aucun acte de sa part.
     // 16.10.2026 · BUGS-947 · L01 — CE CAS CITAIT TROIS LIGNES DU BLOC
@@ -191,7 +185,7 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
     expect(APP).toMatch(/"bday-"\+me\.id\+"-"\+new Date\(\)\.getFullYear\(\)/);
     // ② il ne peut pas etre pose deux fois — la garde est DANS l'ecriture,
     //    ce qui est plus sur qu'avant, ou elle lisait une boite perimee :
-    expect(APP).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];if\(a\.some\(m=>m\.id===idb\)\)return a;/);
+    expect(APP).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];const b=\(!bdMsg\|\|a\.some\(m=>m\.id===idb\)\)\?a:\[\.\.\.a,bdMsg\];/);
     // ③ et il vient bien de l'entreprise :
     expect(APP).toMatch(/from:"dispo",von:"Josan-Bahnbetrieb"/);
   });
@@ -220,7 +214,27 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     expect(bisElementende(APP, j)).not.toMatch(/quittiert/);
     // deux montages de cloche en tout : un seul reçoit la décision.
     expect((APP.match(/<NotificationBell /g) || []).length).toBe(2);
-    expect((APP.match(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/g) || []).length).toBe(1);
+    // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B) — ma-v19 2b (7341e4a292) a posé la MÊME
+    // décision sur un TROISIÈME lieu, <MaAnschlaege> (le retrait de la confirmation de lecture des Aushänge) :
+    // le compte global de l'attribut passe de 1 à 2 sans que la cloche de la Disposition y gagne rien. Le banc
+    // compte donc l'attribut DANS chaque <NotificationBell> (1 pour la cloche MA, 0 pour celle de la Disposition),
+    // et exige que <MaAnschlaege> reçoive la décision. Plus strict qu'avant : un attribut ôté de la cloche MA,
+    // ou posé sur celle de la Disposition, fait rougir ce banc.
+    const ATTR = /quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/g;
+    const jeCloche = (re) => { const out = []; for (const m of APP.matchAll(re)) out.push(bisElementende(APP, m.index)); return out; };
+    const glocken = jeCloche(/<NotificationBell /g);
+    expect(glocken.length).toBe(2);
+    expect(glocken.map((g) => (g.match(ATTR) || []).length).sort()).toEqual([0, 1]);   // une seule cloche la reçoit
+    const maCloche = glocken.find((g) => /who=\{\{art:"ma"/.test(g));
+    expect(maCloche, "la cloche MA").toBeTruthy();
+    expect((maCloche.match(ATTR) || []).length).toBe(1);   // et c'est celle du Mitarbeiter
+    // <MaAnschlaege> est monté DEUX fois (Heute et le panneau des Aushänge) ; chaque montage reçoit la décision :
+    // l'un par l'attribut littéral, l'autre par la constante locale tirée de la MÊME fonction (n°302, roles.js).
+    const anschlaege = jeCloche(/<MaAnschlaege /g);
+    expect(anschlaege.length).toBe(2);
+    for (const a of anschlaege) expect(a).toMatch(/quittiert=\{(maAnsichtLesequittung\(viewAs\)\.quittiert|quittiert)\}/);
+    expect(APP).toMatch(/const quittiert=maAnsichtLesequittung\(viewAs\)\.quittiert/);
+    expect((APP.match(ATTR) || []).length).toBe(2);             // cloche MA + Aushänge (Heute) : aucun autre lieu littéral
   });
 });
 

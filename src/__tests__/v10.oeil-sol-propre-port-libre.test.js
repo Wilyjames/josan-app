@@ -35,12 +35,13 @@
 //  aucun rapport ecrit, l'ecluse CHROME jamais prise. Les lois L1..L6 et
 //  M1..M4 se prouvent par leurs propres laufs.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { createServer } from "node:net";
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execPath } from "node:process";
+import process, { execPath } from "node:process";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PORT_HABITUEL = 4173;
@@ -64,8 +65,43 @@ function jouer(args) {
   return { statut: r.status, sortie, sol: sol && sol[1], rapport: rapport && rapport[1] };
 }
 
+// ------------------------------------------------------------
+//  06.11.2026 (lot rouges-charge, point 6) — LE SOL A BESOIN DE dist/, ET LE
+//  BANC LE CONSTRUIT LUI-MEME.
+//
+//  `--sol` monte un VRAI `vite preview` (oeil.mjs demarrerServeur,
+//  mobil.mjs) : sans `dist/index.html`, les deux outils refusent (« dist/
+//  absent », exit 2) et les trois bancs tombaient ROUGES pour une raison
+//  qui n'est pas la leur — un conteneur frais, un clone propre, la suite
+//  entiere jouee avant tout build. Un faux rouge use la confiance dans les
+//  vrais.
+//
+//  Tranche : le banc construit `dist/` par la commande officielle
+//  (`npm run build`, la meme que le deploiement) quand il manque, UNE fois,
+//  avant les trois bancs. Il ne saute jamais : si la construction echoue,
+//  le banc echoue en le disant, avec la fin de la sortie du build. Un
+//  `dist/` deja la est servi tel quel (on ne reconstruit pas sous les pieds
+//  d'un mesureur qui le sert). Aucun autre banc de la suite ne lit ni
+//  n'ecrit `dist/`. Le delai du hook est celui des decors lourds de la
+//  maison ; aucun delai de banc n'a bouge.
+// ------------------------------------------------------------
+//  L'echec du build ne leve rien dans le hook (vitest marquerait alors les
+//  bancs « skipped ») : il est NOTE, et chaque banc l'affirme en premier —
+//  trois rouges nommes, jamais un saut.
+let BAU_FEHLER = null;
+beforeAll(() => {
+  if (existsSync(join(repo, "dist", "index.html"))) return;
+  const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+  const b = spawnSync(npm, ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 280000, shell: process.platform === "win32" });
+  const fin = `${b.stdout || ""}\n${b.stderr || ""}`.slice(-1500);
+  if (b.status !== 0) BAU_FEHLER = `dist/ absent et \`npm run build\` a echoue (statut ${b.status}${b.error ? ", " + b.error.message : ""}) :\n${fin}`;
+  else if (!existsSync(join(repo, "dist", "index.html"))) BAU_FEHLER = `npm run build n'a pas produit dist/index.html :\n${fin}`;
+}, 300000);
+const distDa = () => expect(BAU_FEHLER, BAU_FEHLER || "").toBe(null);
+
 describe("n436 — le sol des mesureurs d'ecran se prend, il ne s'emprunte pas", () => {
   it("l'ŒIL demenage quand 4173 est pris, et son rapport garde le nom que la ronde lit", async () => {
+    distDa();
     const tenu = await occuper(PORT_HABITUEL);
     try {
       const r = jouer(["scripts/v10/oeil/oeil.mjs", "--serveur", "--sol"]);
@@ -82,6 +118,7 @@ describe("n436 — le sol des mesureurs d'ecran se prend, il ne s'emprunte pas",
   }, 130000);
 
   it("le VOLET MOBILE demenage aussi, et garde le nom de son rapport", async () => {
+    distDa();
     const tenu = await occuper(PORT_HABITUEL);
     try {
       const r = jouer(["scripts/v10/oeil/mobil.mjs", "--sol"]);
@@ -94,6 +131,7 @@ describe("n436 — le sol des mesureurs d'ecran se prend, il ne s'emprunte pas",
   }, 130000);
 
   it("4173 libre : les deux outils y restent — le demenagement est un recours, pas une habitude", async () => {
+    distDa();
     // La regle inverse compte autant : un outil qui changerait de port
     // sans motif rendrait le sol imprevisible pour la Porte, qui prend
     // 4173 avant d'appeler l'Œil (porte.mjs, P4).

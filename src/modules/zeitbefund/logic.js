@@ -46,6 +46,7 @@
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
 import { DURCH_STATUS, praesenzGrundFehler } from "../durchfuehrung/logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export const ZEITBEFUND_KEY = "state:zeitbefunde";
 export const ZEITBEFUND_QK = ["zeitbefund"];
@@ -255,7 +256,7 @@ export function korrekturFehler({ kategorie = "", text = "" } = {}) {
 
 /** Ce qui empêche de poser le « gesehen » — "" si la personne peut le poser. */
 export function gesehenFehler(rolle) {
-  return GESEHEN_ROLLEN.includes(clean(rolle).toLowerCase()) ? "" : GESEHEN_FALSCHE_ROLLE;
+  return rechtOderStandard("sonder.korrektur_gesehen", clean(rolle).toLowerCase(), GESEHEN_ROLLEN) ? "" : GESEHEN_FALSCHE_ROLLE;   // W4 · 27.10.2026 : `sonder.korrektur_gesehen`
 }
 
 // ------------------------------------------------------------
@@ -339,12 +340,31 @@ export function wasFehlt(zb) {
   if (zb.praesenz && zb.praesenz.status === "offen") out.push("praesenz");
   if (zb.praesenz && zb.praesenz.status === "abwesend" && !clean(zb.praesenz.grund))
     out.push("abwesenheitsgrund");
-  if (zb.durchfuehrung && zb.durchfuehrung.status === "offen") out.push("durchfuehrung");
+  // 27.10.2026 (R3.3) : le constat n'existe QUE sur une Schicht — la porte le
+  // refuse sans `ort` (DURCHFUEHRUNG_OHNE_SCHICHT). Le réclamer d'une journée
+  // d'absence sans Schicht bloquait la clôture du mois sans aucun geste possible.
+  if (zb.ort && zb.durchfuehrung && zb.durchfuehrung.status === "offen") out.push("durchfuehrung");
   // L'Ist ne se réclame que d'une personne qu'on dit PRÉSENTE : réclamer les
   // heures d'un absent, c'est réclamer des heures qui n'existent pas.
   if (zb.praesenz && zb.praesenz.status === "anwesend"
     && !(zb.ist && clean(zb.ist.von) && clean(zb.ist.bis))) out.push("ist");
+  // 06.11.2026 · ZF-04 — UNE IST-ZEIT NON TRANCHÉE N'EST PAS UNE IST-ZEIT RÉGLÉE. La clôture ne regardait
+  // que les bornes : l'Ist du Sakra (07–19 pour un plan 07–15) passait, le mois fermait, la paie restait
+  // au plan et personne n'avait tranché. Des heures sans « ok » qui sont « offen », ou qui s'écartent du
+  // plan (anciennes cases écrites sans marque), restent à trancher par l'Einsatzleitung.
+  if (istUnentschieden(zb)) out.push("ist_entscheidung");
   return out;
+}
+
+/** ZF-04 — l'Ist porte deux bornes, n'est pas « ok », et il est « offen » ou s'écarte du plan. */
+export function istUnentschieden(zb) {
+  const ist = zb && zb.ist;
+  if (!ist || !clean(ist.von) || !clean(ist.bis)) return false;
+  const marke = clean(ist.abgleich != null ? ist.abgleich : ist.st);
+  if (marke === "ok") return false;
+  if (marke === "offen") return true;
+  const plan = zb.plan || null;
+  return !plan || clean(plan.von) !== clean(ist.von) || clean(plan.bis) !== clean(ist.bis);
 }
 
 /** Les personnes encore `offen` d'un lot — ce que la clôture de mois NOMME

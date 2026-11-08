@@ -87,12 +87,13 @@ describe("PORTE — un Antrag refusé retourne en Prüfung", () => {
   });
 
   it("le chemin passe, avec son motif et sa trace", async () => {
+    // 27.10.2026 — le Vorschuss se décide chez la GF et le Lohn (Inhaber, §6.17 ①).
     const a = await vorschuss();
     await sonstigeAntraegeRepository.antragBearbeiten({
-      id: a.id, status: "abgelehnt", notiz: "Keine Bescheinigung", bearbeitetVon: "teamleiter" });
+      id: a.id, status: "abgelehnt", notiz: "Keine Bescheinigung", bearbeitetVon: "lohn" });
 
     const neu = await sonstigeAntraegeRepository.antragBearbeiten({
-      id: a.id, status: "pruefung", notiz: MOTIF, bearbeitetVon: "teamleiter" });
+      id: a.id, status: "pruefung", notiz: MOTIF, bearbeitetVon: "lohn" });
 
     expect(neu.status).toBe("pruefung");
     const e = (await antraegeVerlauf()).find((x) => x.aktion === "antrag_pruefung");

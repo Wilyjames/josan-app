@@ -382,11 +382,55 @@ export function nachfassLage(u, datum = new Date()) {
 //  Zuordnungen priment quand il y en a ; sinon les Belegungen — aucune
 //  donnée ancienne n'est perdue.
 // ------------------------------------------------------------
+/** R33 — für das GELD eines Monats heisst « beendet » « endet am `bis` ».
+ *  `beenden` setzt `beendet` UND `bis` ; `aufteilungJeBaustelle` fragte nur
+ *  `!z.beendet` und strich damit auch die VERGANGENEN Monate : der Mietanteil
+ *  fiel rückwirkend in den Leerstand, die Baustelle verlor ihn in der
+ *  Statistik. Mit Terme zählt sie bis zu ihm ; ohne Terme (Altbestand) bleibt
+ *  sie aus. Die Tagesleser (Kapazität HEUTE, n°315) behalten `!z.beendet` :
+ *  « heute beendet » räumt die Überbelegung von heute, das ist gewollt. */
+export function zuordnungZaehlt(z) {
+  return !!z && (!z.beendet || !!tag(z.bis));
+}
+
+// ============================================================
+//  04.11.2026 · AUD-D12-002 — LA MÊME AFFECTATION, DEUX FOIS.
+//  Staging, maison 49409da8… : deux Zuordnungen « (FSG) Mannheim Bf,
+//  01.11–15.11, 5 geplant » posées par deux envois avant la clef d'envoi.
+//  La capacité comptait 10 têtes sur 4 places, et la clé de répartition
+//  aussi : le Leerstand de la maison valait 0,00 € au lieu de 168,75 €
+//  (450 € × (1 − 5×15 ÷ (4×30))) — 168,75 € déplacés sur un chantier.
+//  Une affectation est (maison, Baustelle, von, bis) ; la seconde copie
+//  identique ne compte NULLE PART (capacité, têtes, répartition) — elle
+//  reste au magasin, se signale (`zuordnungDoppel`) et se termine à la main.
+// ============================================================
+const zuordnungSchluessel = (z) => [clean(z && z.unterkunftId), clean(z && z.baustelle).toLowerCase(),
+  tag(z && z.von), tag(z && z.bis)].join("|");
+
+/** Les copies identiques (la PREMIÈRE posée fait foi) : [{ original, doppel }]. */
+export function zuordnungDoppel(zuordnungen = []) {
+  const erste = new Map(), out = [];
+  for (const z of zuordnungen || []) {
+    if (!zuordnungZaehlt(z)) continue;
+    const k = zuordnungSchluessel(z);
+    if (erste.has(k)) out.push({ original: erste.get(k), doppel: z });
+    else erste.set(k, z);
+  }
+  return out;
+}
+
+/** La liste sans ses copies identiques — l'ordre et les objets sont gardés. */
+export function zuordnungenOhneDoppel(zuordnungen = []) {
+  if (!Array.isArray(zuordnungen)) return zuordnungen;
+  const doppelt = new Set(zuordnungDoppel(zuordnungen).map((d) => d.doppel));
+  return doppelt.size ? zuordnungen.filter((z) => !doppelt.has(z)) : zuordnungen;
+}
+
 export function koepfeAm(u, datum, zuordnungen = null) {
   const heute = tag(datum);
   if (Array.isArray(zuordnungen) && zuordnungen.length) {
-    const eigene = zuordnungen.filter((z) => z && z.unterkunftId === (u && u.id)
-      && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));
+    const eigene = zuordnungenOhneDoppel(zuordnungen).filter((z) => z && z.unterkunftId === (u && u.id)
+      && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));   // AUD-D12-002
     if (eigene.length) {
       const geplant = eigene.reduce((s, z) => s + (+z.geplant || 0), 0);
       const echt = eigene.reduce((s, z) => s + (+z.tatsaechlich || 0), 0);
@@ -483,7 +527,7 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
  *  `quelle: "vertrag"` quand la collection répond, `"fiche"` pour le repli. */
 export function vertragsZeitraum(u, vertraege = null, datum = new Date()) {
   const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
-    && clean(v.status) !== "Beendet");
+    && clean(v.status) !== "Beendet" && !vertragStorniert(v));
   if (eigene.length) {
     // ============================================================
     //  BUGS-947 · S198-4 — LE REPLI PRÉFÉRAIT L'AVENIR AU PASSÉ.
@@ -662,10 +706,10 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
       if (rest >= 0 && rest <= warnTage)
         funde.push({ typ: "vertrag_endet", unterkunftId: u.id, name: u.name,
           vertragsEnde: term.ende, tage: rest,
-          text: `${u.name}: Vertrag endet in ${rest} Tagen (${term.ende})` });
+          text: `${u.name}: Vertrag endet in ${rest} Tagen (${datumDe(term.ende)})` });   // AUD-D12-005
       else if (rest < 0 && (kosten > 0 || belegt > 0))
         funde.push({ typ: "vertrag_abgelaufen", unterkunftId: u.id, name: u.name,
-          vertragsEnde: term.ende, text: `${u.name}: Vertrag ist am ${term.ende} abgelaufen` });
+          vertragsEnde: term.ende, text: `${u.name}: Vertrag ist am ${datumDe(term.ende)} abgelaufen` });
     }
   }
   return funde;
@@ -910,6 +954,21 @@ export function zahlungsStand(u, bisMonat, zahlungen = null, vertraege = null) {
   return { zeilen, summeOffen };
 }
 
+/** 04.11.2026 · AUD-D12-009 — UNE DETTE, UNE LIGNE.
+ *  L'Übersicht listait les échéances ouvertes (une ligne par contrat et par
+ *  mois) PUIS, pour la même maison, la ligne « Miete offen » de
+ *  `zahlungsStand` sur les MÊMES mois : deux contrats à 98 € donnaient trois
+ *  lignes « 98,00 € offen » (294 €) pour 196 € réellement dus en base. Un
+ *  mois tenu par une échéance se lit à l'échéance ; la ligne de la maison ne
+ *  garde que les mois SANS échéance (le loyer d'une maison sans plan). */
+export function rueckstandOhneFaelligkeit(u, bisMonat, zahlungen = null, vertraege = null) {
+  const stand = zahlungsStand(u, bisMonat, zahlungen, vertraege);
+  const gehalten = new Set((Array.isArray(zahlungen) ? zahlungen : [])
+    .filter((z) => z && z.unterkunftId === (u && u.id) && z.monat).map((z) => z.monat));
+  const zeilen = stand.zeilen.filter((z) => !gehalten.has(z.monat));
+  return { zeilen, summeOffen: R2(zeilen.reduce((s, z) => s + Math.max(0, z.soll - z.ist), 0)) };
+}
+
 /** ============================================================
  *  05.09.2026 · S54 (« Teilzahlung, Restsoll und das je Kopf ohne Nenner »)
  *  — LE RESTE D'UN MOIS, UNE SEULE AUTORITÉ.
@@ -1044,6 +1103,19 @@ export const regelnMitStandard = (r) => ({ ...REGELN_STANDARD, ...(r || {}) });
 
 const R2 = (x) => Math.round(x * 100) / 100;
 
+/** 04.11.2026 · AUD-D12-005 — une date ISO À L'ÉCRAN : « 2026-11-30 » se lit
+ *  « 30.11.2026 », un mois « 2026-11 » se lit « 11.2026 ». Lecture de chaîne,
+ *  aucun fuseau (une date de contrat n'a pas d'heure) ; ce qui n'est pas une
+ *  date ISO ressort tel quel. Les DONNÉES restent ISO. */
+export function datumDe(x) {
+  const t = String(x == null ? "" : x).trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  if (m) return `${m[3]}.${m[2]}.${m[1]}`;
+  m = /^(\d{4})-(\d{2})$/.exec(t);
+  if (m) return `${m[2]}.${m[1]}`;
+  return t;
+}
+
 /** Deux périodes ISO se chevauchent-elles ? Bornes incluses, bis vide = ouvert. */
 export function zeitraumUeberlappt(aVon, aBis, bVon, bBis) {
   const av = tag(aVon), ab = tag(aBis), bv = tag(bVon), bb = tag(bBis);
@@ -1074,14 +1146,16 @@ export function naechteImMonat(von, bis, monat) {
 export function kapazitaetsBilanz(u, zuordnungen = [], datum = new Date()) {
   const heute = tag(datum);
   const kapazitaet = +(u && u.plaetze) || 0;
-  const aktive = (zuordnungen || []).filter((z) =>
+  const aktive = zuordnungenOhneDoppel(zuordnungen || []).filter((z) =>   // AUD-D12-002 : une copie ne prend pas de place
     z && z.unterkunftId === (u && u.id) && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));
   let geplant = 0, tatsaechlich = 0;
   for (const z of aktive) {
     geplant += +z.geplant || 0;
     tatsaechlich += +z.tatsaechlich || 0;
   }
-  if (!aktive.length) tatsaechlich = belegungAm(u, heute).length;
+  // R33 · 27.10.2026 : wer heute im Haus schläft, zählt — auch neben einer Zuordnung, die ihn (noch) nicht zählt
+  // (Hauskarte « 1/3 belegt », Übersicht « 0/5 » und « KRITISCH LEER … noch niemand eingezogen » für dasselbe Haus).
+  tatsaechlich = Math.max(tatsaechlich, belegungAm(u, heute).length);
   const frei = Math.max(0, kapazitaet - Math.max(geplant, tatsaechlich));
   return { kapazitaet, geplant, tatsaechlich, frei,
     ueberplant: kapazitaet > 0 && geplant > kapazitaet,
@@ -1117,6 +1191,32 @@ export function belegungSagen(bilanz, belegtMindestens = 0) {
   return { belegt, kapazitaet, geplant, frei: +b.frei || 0,
     // On ne dit `geplant` que s'il ajoute un fait : sinon c'est du bruit.
     zeigeGeplant: geplant > belegt };
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DER KPI ZÄHLTE NUR DIE ZUORDNUNGEN.
+//  Rolle Unterkunft, Übersicht « Kapazität gesamt » : « 0/5 », während die
+//  Hauskarte « 1/3 belegt » sagte. Die Karte nimmt für « belegt » das Maximum
+//  aus Zuordnung (tatsächlich) und den Belegungen des Tages
+//  (`belegungsAnzeige(…, belegt.length)`) ; der KPI addierte nur
+//  `tatsaechlich` der Zuordnungen. Wer im Haus schläft, ohne dass die
+//  Zuordnung ihn zählt, fehlte im KPI. Jetzt dieselbe Regel je Haus, dann die
+//  Summe. Die Wurzel lag in `kapazitaetsBilanz` (Belegungen nur ohne aktive
+//  Zuordnung) ; sie zählt sie jetzt immer, und diese Summe liest nur sie.
+// ============================================================
+/** Die Kapazität aller Häuser, die zählen (nicht Beendet / Nicht verfügbar). */
+export function kapazitaetGesamt(unterkuenfte = [], zuordnungen = [], datum = new Date()) {
+  let kapazitaet = 0, geplant = 0, tatsaechlich = 0, frei = 0, ueber = 0;
+  for (const u of unterkuenfte || []) {
+    const s = unterkunftStatus(u, zuordnungen, datum);
+    if (s === "Beendet" || s === "Nicht verfügbar") continue;
+    const b = kapazitaetsBilanz(u, zuordnungen, datum);
+    kapazitaet += b.kapazitaet; geplant += b.geplant;
+    tatsaechlich += b.tatsaechlich; frei += b.frei;
+    // n°106 : l'excédent d'une maison sur-réservée se compte à part.
+    ueber += Math.max(0, b.geplant - b.kapazitaet);
+  }
+  return { kapazitaet, geplant, tatsaechlich, frei, ueber };
 }
 
 /** La même chose pour UNE maison, bilan compris. */
@@ -1323,9 +1423,23 @@ export function maHausStatus({ maStart, baustellenAdr, unterkuenfte = [], maIdOd
 /** Le contrat ACTIF d'une Unterkunft à une date (le plus récent qui couvre). */
 export function vertragAktivAm(vertraege = [], unterkunftId, datum = new Date()) {
   const heute = tag(datum);
-  const passend = (vertraege || []).filter((v) => v && v.unterkunftId === unterkunftId
-    && zeitraumUeberlappt(v.von, v.bis, heute, heute) && clean(v.status) !== "Beendet");
-  return passend.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0] || null;
+  // R33 — « Beendet » HEISST « ENDET AM `bis` », NICHT « HAT NIE BESTANDEN ».
+  // `beenden` setzt Status UND Terme ; der Filter auf den Status allein
+  // löschte das Soll ALLER vergangenen Monate (offene Mieten, Statistik, auch
+  // geschlossene Monate), sobald jemand « Vertrag beenden » drückte. Ein
+  // beendeter Vertrag mit Terme zählt also bis zu ihm ; nur einer OHNE Terme
+  // (Altbestand) bleibt aus.
+  return vertraegeImZeitraum(vertraege, unterkunftId, heute, heute)[0] || null;
+}
+
+/** 04.11.2026 · AUD-D12-001 — les contrats (non stornés) d'une maison qui
+ *  touchent une période, le plus récent d'abord : la règle de `vertragAktivAm`
+ *  posée sur une PÉRIODE au lieu d'un jour. */
+export function vertraegeImZeitraum(vertraege = [], unterkunftId, von, bis) {
+  return (vertraege || []).filter((v) => v && v.unterkunftId === unterkunftId
+    && zeitraumUeberlappt(v.von, v.bis, von, bis)
+    && (clean(v.status) !== "Beendet" || !!tag(v.bis)) && !vertragStorniert(v))
+    .sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")));
 }
 
 /** Le Soll d'un MOIS : le contrat actif fait foi ; sans contrat, le champ
@@ -1351,13 +1465,101 @@ export function sollKostenMonat(u, vertraege = [], monat) {
   //  centime et par la même porte.
   // ============================================================
   if (!monat) return monatsKostenAm(u, vertraege, new Date());
+  // ============================================================
+  //  04.11.2026 · AUD-D12-001 / Q2 — DÉCISION DU PROPRIÉTAIRE (04.11, ~06:10) :
+  //  « compter ce qui est versé (196 € pour deux contrats sur le mois) ».
+  //  Deux contrats (non stornés) de la même maison qui touchent le même mois
+  //  — une prolongation, un second bail — sont DEUX loyers : le plan pose une
+  //  échéance par contrat (repository.planErzeugen, betrag + nebenkosten) et
+  //  le bailleur encaisse les deux. Le Soll du mois est donc leur SOMME, la
+  //  même que le plan ; Übersicht (aufteilungJeBaustelle), Statistik
+  //  (sammler.kostenAusUnterkunft) et monatsTore lisent tous cette porte.
+  //  Un seul contrat dans le mois : la règle d'avant, inchangée au centime.
+  // ============================================================
+  if (u && u.id) {
+    const imMonat = vertraegeImZeitraum(vertraege, u.id, `${monat}-01`, monatsEnde(monat));
+    if (imMonat.length > 1)
+      return R2(imMonat.reduce((s, v) => s + (+v.betrag || 0) + (+v.nebenkosten || 0), 0));
+  }
   const mitte = monatsKostenAm(u, vertraege, `${monat}-15`);
   if (mitte > 0) return mitte;
   for (const tagImMonat of [`${monat}-01`, monatsEnde(monat)]) {
     const k = monatsKostenAm(u, vertraege, tagImMonat);
     if (k > 0) return k;
   }
+  // ============================================================
+  //  04.11.2026 · AUD-D12-001 — TROIS SONDES NE SONT PAS « UN JOUR
+  //  QUELCONQUE DU MOIS ».
+  //  Le commentaire ci-dessus promet qu'un contrat qui couvre un jour
+  //  quelconque du mois fait le Soll ; les sondes ne regardaient que le 15,
+  //  le 1er et le dernier. La Pension de la simulation (contrats 11.–12.11
+  //  et 12.–13.11, 98 €) n'est active à AUCUNE des trois : le mois retombait
+  //  sur la fiche legacy, sinon sur 0, pendant que les échéances du plan
+  //  réclamaient 2 × 98 €. On lit donc enfin la période entière — le contrat
+  //  qui la touche (s'il y en a deux, la somme plus haut : décision Q2).
+  // ============================================================
+  if (u && u.id) {
+    const v = vertraegeImZeitraum(vertraege, u.id, `${monat}-01`, monatsEnde(monat))[0];
+    if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  }
   return mitte;
+}
+
+/** 04.11.2026 · AUD-D12-001 — DEUX CONTRATS SUR UN MOIS : L'ÉCART QUI RESTE.
+ *  Décision Q2 (04.11) : le Soll du mois est la SOMME des contrats du mois,
+ *  comme le plan d'échéances. L'écart « plan 2 loyers / Soll 1 » n'existe
+ *  donc plus ; ne sort ici qu'une maison dont le plan posé (`zahlplan`,
+ *  échéances modifiées à la main…) diffère encore de ce qui est compté
+ *  comme coût (`gezaehlt`), avec ce qui est versé (`bezahlt`). */
+export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zahlungen = [], monat) {
+  const out = [];
+  if (!monat) return out;
+  for (const u of unterkuenfte || []) {
+    if (!u || !u.id) continue;
+    const im = vertraegeImZeitraum(vertraege, u.id, `${monat}-01`, monatsEnde(monat));
+    if (im.length < 2) continue;
+    const ids = new Set(im.map((v) => v.id));
+    const eigene = (zahlungen || []).filter((z) => z && z.unterkunftId === u.id && z.monat === monat
+      && (!z.vertragId || ids.has(z.vertragId)));
+    const zeile = { unterkunftId: u.id, name: u.name, monat, vertraege: im,
+      zahlplan: R2(eigene.reduce((s, z) => s + (+z.betragSoll || 0), 0)),
+      bezahlt: R2(eigene.reduce((s, z) => s + (+z.betragIst || 0), 0)),
+      gezaehlt: sollKostenMonat(u, vertraege, monat) };
+    // Q2 : plan = Soll → plus rien à dire (sans plan posé non plus).
+    if (eigene.length && Math.round(zeile.zahlplan * 100) !== Math.round(zeile.gezaehlt * 100)) out.push(zeile);
+  }
+  return out;
+}
+
+/** 04.11.2026 · AUD-D17-009 — DEUX LECTURES DE LA MÊME MAISON VIDE, DITES.
+ *  Sans Zuordnung ni Belegung dans le mois, l'Übersicht compte le loyer 100 %
+ *  Leerstand ; la Statistik (Wortlaut 45, « regard historique ») le pose sur le
+ *  chantier de rattachement, ou en pauschal sans chantier. Le montant ne bouge
+ *  pas ici : chaque maison concernée est NOMMÉE, avec ce que la Statistik en
+ *  fait. La règle unique est une proposition à part (vorschlag-g4a-leerstand). */
+export function leerstandStatistikAbweichung(unterkuenfte = [], zuordnungen = [], vertraege = [], monat) {
+  const out = [];
+  if (!monat) return out;
+  for (const u of unterkuenfte || []) {
+    if (!u || !u.id) continue;
+    const t = aufteilungJeBaustelle({ unterkunft: u, zuordnungen, monat, vertraege });
+    if (!(t.betragMonat > 0) || t.teile.length || t.naechtePlaetze) continue;
+    out.push({ unterkunftId: u.id, name: u.name, monat, betrag: t.betragMonat,
+      statistikBaustelle: clean(u.baustelle) || null });
+  }
+  return out;
+}
+
+/** 04.11.2026 · AUD-D12-003/010 — le statut d'un contrat À UNE DATE. Le
+ *  statut stocké reste « Aktiv » après `bis` ; l'Übersicht, elle, compte ce
+ *  contrat « ABGELAUFEN ». Un seul mot pour les deux écrans. */
+export function vertragStatusAm(v, datum = new Date()) {
+  if (!v) return "";
+  if (vertragStorniert(v)) return VERTRAG_STORNIERT;
+  if (clean(v.status) === "Beendet") return "Beendet";
+  const b = tag(v.bis);
+  if (b && b < tag(datum)) return "Abgelaufen";
+  return clean(v.status) || "Aktiv";
 }
 
 /** Le dernier jour d'un mois « AAAA-MM », en clair. */
@@ -1406,8 +1608,8 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   // seule écriture, lue par les deux branches ci-dessous.
   const quoteVon = (nP) => (kapazitaet > 0 && naechteMonat > 0
     ? Math.min(1, nP / (kapazitaet * naechteMonat)) : 1);
-  const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && !z.beendet
-    && naechteImMonat(z.von, z.bis, monat) > 0);
+  const aktive = zuordnungenOhneDoppel(zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && zuordnungZaehlt(z)
+    && naechteImMonat(z.von, z.bis, monat) > 0);   // AUD-D12-002 : une copie identique ne pèse pas dans la clé
   if (!aktive.length) {
     // ============================================================
     //  22.08 · DÉFAUT n°327 — LA MAISON HABITÉE ÉTAIT DÉCLARÉE VIDE
@@ -1586,6 +1788,12 @@ export const zahlungBetragFehler = (text) => {
   return n != null && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
 };
 
+/** R33 — LE MONTANT ENREGISTRÉ EST CELUI QUE LA GARDE A LU. La garde lisait
+ *  « 1.200 » avec `zahlAusDe` (1 200 €) et l'écran enregistrait
+ *  `replace(",", ".")` (1,20 €) ; « 1.234,56 » passait la garde puis partait
+ *  en NaN. Une seule lecture : celle-ci. `null` = illisible. */
+export const zahlungBetragZahl = (text) => zahlAusDe(text);
+
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
 export function kuendigungsDeadline(v) {
   const ende = tag(v && v.bis);
@@ -1721,6 +1929,26 @@ export function anteilSummeFehler(zuordnungen = [], kandidat = null) {
   const summe = R2(mitAnteil.reduce((s, z) => s + (+z.anteilProzent || 0), 0));
   if (summe === 100) return null;
   return `Manuelle Anteile müssen zusammen 100 % ergeben — aktuell ${summe} %.`;
+}
+
+/** R33 · DÉCISION DU 27.10 — « VERTRAG STORNIEREN ». Un contrat qui n'a pas
+ *  COMMENCÉ ne peut pas être « beendet » (la fin tomberait avant le début) et
+ *  ne se supprime pas (règle 13). Il s'annule : status « Storniert », jamais
+ *  de Soll, motif Pflicht, trace au Verlauf. */
+export const VERTRAG_STORNIERT = "Storniert";
+export const vertragStorniert = (v) => clean(v && v.status) === VERTRAG_STORNIERT;
+
+/** Peut-on annuler ce contrat AUJOURD'HUI ? Le message allemand, ou null.
+ *  `heute` = jour ISO de Berlin. */
+export function vertragStornoFehler(v, heute, zahlungen = []) {
+  if (!v) return "Vertrag nicht gefunden.";
+  if (vertragStorniert(v)) return "Vertrag ist bereits storniert.";
+  if (clean(v.status) === "Beendet") return "Ein beendeter Vertrag wird nicht storniert.";
+  if (!tag(v.von) || !(tag(v.von) > tag(heute)))
+    return "Stornieren nur vor Vertragsbeginn — ein laufender Vertrag wird beendet.";
+  if ((zahlungen || []).some((z) => z && z.vertragId === v.id && +z.betragIst > 0))
+    return "Für diesen Vertrag sind bereits Zahlungen erfasst — erst korrigieren.";
+  return null;
 }
 
 export function vertragFehler(v) {
@@ -1879,7 +2107,9 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
   const bedarfsEnde = eigene.map((z) => tag(z.bis)).sort().pop();
   if (!bedarfsEnde || bedarfsEnde < heute) return null;   // déjà fini : c'est du Leerstand, pas une résiliation
   const v = vertragAktivAm(vertraege, u && u.id, datum);
-  if (!v) return null;
+  // R33 : un contrat déjà terminé ne se résilie plus — il compte jusqu'à son
+  // terme (vertragAktivAm), il n'appelle aucune Kündigung.
+  if (!v || clean(v.status) === "Beendet") return null;
   const vertragsEnde = tag(v.bis);
   // Un contrat qui finit AVANT le besoin n'appelle aucune résiliation.
   if (vertragsEnde && vertragsEnde <= bedarfsEnde) return null;
@@ -1895,8 +2125,88 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
   const verpasst = !!(deadline && deadline < heute);
   return { unterkunftId: u.id, name: u.name, bedarfsEnde, vertragsEnde, deadline,
     monatsKosten, unnoetigKosten, dringend, verpasst,
-    text: `${u.name}: wird nach dem ${bedarfsEnde} voraussichtlich nicht mehr gebraucht`
-      + (deadline ? ` · kündbar bis ${deadline}` : "")
+    text: `${u.name}: wird nach dem ${datumDe(bedarfsEnde)} voraussichtlich nicht mehr gebraucht`   // AUD-D12-005
+      + (deadline ? ` · kündbar bis ${datumDe(deadline)}` : "")
       + (unnoetigKosten > 0 ? ` · sonst ${euro(unnoetigKosten)} unnötig` : "")
       + (verpasst ? " — Frist bereits verstrichen" : "") };
+}
+
+// ============================================================
+//  R34 · U3 (Écran-Test, 27.10) — « 600 €/Monat gespeichert (sichtbar unter
+//  „Ändern“), aber NICHT auf der Hauskarte ». La carte lisait le loyer
+//  d'AUJOURD'HUI (`monatsKostenAm`, n°150 : hors de sa vie une maison ne
+//  coûte rien) : un bail qui commence en novembre valait 0 le 27.10, et la
+//  pastille se taisait. Le coût du jour reste 0 — c'est juste pour les
+//  alertes — mais la carte DIT le loyer convenu, et depuis quand il court.
+// ============================================================
+/** `{ betrag, ab }` : le loyer à afficher sur la carte. `ab` = null quand il
+ *  court déjà, sinon le premier jour où il courra. `null` sans loyer connu. */
+export function mieteAnzeige(u, vertraege = null, datum = new Date()) {
+  const heute = tag(datum);
+  const jetzt = monatsKostenAm(u, vertraege, heute);
+  if (jetzt > 0) return { betrag: jetzt, ab: null };
+  const kuenftig = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
+    && !vertragStorniert(v) && tag(v.von) && tag(v.von) > heute)
+    .sort((a, b) => tag(a.von).localeCompare(tag(b.von)))[0];
+  if (kuenftig) {
+    const b = R2((+kuenftig.betrag || 0) + (+kuenftig.nebenkosten || 0));
+    if (b > 0) return { betrag: b, ab: tag(kuenftig.von) };
+  }
+  const legacy = R2(+(u && u.kostenMonat) || 0);
+  if (legacy <= 0) return null;
+  const ab = tag(u && u.vertragsBeginn) || (aktivAb(u) ? `${aktivAb(u)}-01` : "");
+  return { betrag: legacy, ab: ab && ab > heute ? ab : null };
+}
+
+// ============================================================
+//  R34 · U5 (Écran-Test, 27.10) — « le Mitarbeiter ne voit NULLE PART son
+//  logement à venir ». Le profil ne lisait qu'aujourd'hui (`maUnterkunftAm`
+//  au jour J), et la carte de la Schicht en KW45 ne disait ni maison, ni
+//  adresse, ni contact. La même comparaison que `maUnterkunftAm` (id OU nom)
+//  sert les deux lectures ; aucun chiffre d'argent (Konzept 07.08 §10).
+// ============================================================
+/** Les séjours de la personne qui ne sont PAS ceux d'aujourd'hui et ne sont
+ *  pas finis : ceux qui commencent après `heute`, triés par début. */
+export function kommendeAufenthalte(unterkuenfte, { maId = "", name = "" } = {}, heute = new Date()) {
+  const t = tag(heute);
+  const id = clean(maId), nm = clean(name);
+  const aus = [];
+  for (const u of unterkuenfte || []) {
+    for (const b of (u && u.belegungen) || []) {
+      if (!b || !b.von) continue;
+      const meins = (id && b.maId === id) || (nm && gleicherName(b.name, nm));
+      if (meins && tag(b.von) > t) aus.push({ unterkunft: u, belegung: b });
+    }
+  }
+  return aus.sort((a, b) => tag(a.belegung.von).localeCompare(tag(b.belegung.von)));
+}
+
+// ============================================================
+//  R34 · Unterkunft (Écran-Test, 27.10) — « „+ einquartieren“ ne se voit
+//  qu'après rechargement („1 Änderung wartet“) ». L'écran attendait que
+//  l'écriture atteigne le serveur. Le séjour se pose d'abord dans la liste en
+//  cache, marqué `vorlaeufig`, et l'écran le retire si la porte refuse.
+// ============================================================
+/** Les maisons avec les séjours provisoires `vorlaeufige` ([{unterkunftId,
+ *  belegung}]) que le serveur ne porte pas ENCORE — reconnus par leur clef
+ *  de geste (`clientRequestId`). Dès que la lecture les contient, le
+ *  provisoire s'efface de lui-même : pas de doublon, pas de nettoyage. */
+export function mitVorlaeufigenBelegungen(unterkuenfte, vorlaeufige = []) {
+  if (!Array.isArray(unterkuenfte) || !Array.isArray(vorlaeufige) || !vorlaeufige.length) return unterkuenfte;
+  return unterkuenfte.map((u) => {
+    if (!u) return u;
+    const da = new Set((u.belegungen || []).map((b) => b && b.clientRequestId).filter(Boolean));
+    const neu = vorlaeufige.filter((v) => v && v.unterkunftId === u.id && v.belegung
+      && !(v.belegung.clientRequestId && da.has(v.belegung.clientRequestId)));
+    if (!neu.length) return u;
+    return { ...u, belegungen: [...(u.belegungen || []), ...neu.map((v) => ({ ...v.belegung,
+      id: `vorlaeufig:${v.belegung.clientRequestId}`, vorlaeufig: true }))] };
+  });
+}
+
+/** Les provisoires encore utiles : ceux que la lecture ne porte pas encore. */
+export function offeneVorlaeufige(unterkuenfte, vorlaeufige = []) {
+  const da = new Set((unterkuenfte || []).flatMap((u) => ((u && u.belegungen) || [])
+    .map((b) => b && b.clientRequestId)).filter(Boolean));
+  return (vorlaeufige || []).filter((v) => v && v.belegung && !da.has(v.belegung.clientRequestId));
 }

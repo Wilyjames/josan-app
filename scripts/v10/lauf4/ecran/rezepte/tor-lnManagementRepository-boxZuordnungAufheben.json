@@ -1,0 +1,14 @@
+{
+  "familie": "tor-lnManagementRepository-boxZuordnungAufheben",
+  "schirm": "ln",
+  "braucht": ["baustelle", "grund"],
+  "toren": ["lnManagementRepository.boxZuordnungAufheben"],
+  "schritte": [
+    { "klick": "button:has-text(\"Ohne LN (Zeitraum)\")", "nav": true },
+    { "klick": "details.ln-done > summary", "nav": true },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")) button[data-anker=\"lnb-box-zuordnung-aufheben\"]", "nav": true },
+    { "fuelle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")) .ln-panel input.inp", "wert": "$eingabe.grund" },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")) .ln-panel button.btn-mini:has-text(\"Zurücknehmen\")" }
+  ],
+  "anmerkung": "28.10.2026 (EXT-34, train 3.5.5) : le chemin VALIDE « ok, vermerkt nachAbschluss » (L-B1-rück, Inhaber-Entscheid 28.10 14:5xZ, #20) n'avait aucun gabarit (avant 3.5.4 le geste attendu était un refus, que le juge laisse passer sans pas d'écran). Source : src/modules/ln/components/LnManagementView.jsx — onglet « Ohne LN (Zeitraum) », <details class=\"ln-done\"> des boxes déjà zugeordnet (même parcours que boxNeuZuordnen), carte scopée par titre de Baustelle, bouton data-anker=\"lnb-box-zuordnung-aufheben\" (:1098, box.bestaetigt) → .ln-panel (:1103-) input.inp « Grund (Pflicht) » → bouton « Zurücknehmen » (:1109-) → mgmt.boxZuordnungAufheben. Pas de sélecteur de semaine posé : eingabe porte le tag (semaine 23.11-29.11.26, celle par défaut)."
+}

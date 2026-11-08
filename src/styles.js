@@ -3,33 +3,33 @@
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
-export const C={
-  shell:"#0C1826", shell2:"#13233A", shell3:"#1B324E",
-  ink:"#1A2738", ink2:"#28384B", body:"#45505F",
-  prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
-  // 07.10.2026 · Wortlaut 374 : le bordeaux de la Schicht incomplète et les
-  // teintes du Wochenplan en lignes, en jetons (le plafond des couleurs en
-  // dur de la feuille ne monte pas).
-  bordeaux:"#7F1D1D", bordeauxPale:"#FCEEEE", bordeauxHell:"#FBE3E3",
-  wmLinie:"#EBE4D7", wmWe:"#A9A399", wmHeute:"#8F6E2C", wmLeer:"#E6DFD2",
-  nachtFlaeche:"#161C26", nachtLinie:"#28323F", nachtTief:"#12171F", nachtText:"#9AA6B4",
-  nachtRot:"#2A1416", nachtRotLinie:"#C04848", nachtRotText:"#F2B8B8",
-  sky:"#E4D3A6", skyPale:"#F7F1E3",
-  paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
-  slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
-  // 05.09 : #3E7A4C rendait 4,36:1 sur le beige de la maison (#F1ECE2, pastille
-  // « BEREIT ») et 4,50:1 tout juste sur greenSoft — mesuré par a9-r01 à P5.
-  // Un ton plus sombre, même vert : ≥ 4,9:1 sur les deux fonds.
-  green:"#376E44", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
-  amber:"#8A5119", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
-};
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+// 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
+// Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
+// commentaires). main.jsx n'en voulait que la couleur C, et l'importait
+// statiquement : toute la chaîne partait donc dans le paquet d'entrée, avant
+// même l'écran de connexion (qui a sa propre feuille, AuthGate CSS). Les
+// jetons (C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA) vivent maintenant
+// dans src/styles/tokens.js ; main.jsx, AuthGate et lib/ui-schrift.js n'y
+// importent plus que lui. Ce fichier les RÉ-EXPORTE : tous les importeurs
+// existants (et les bancs) continuent de marcher sans changement.
+// La feuille css elle-même ne se charge qu'avec l'App (après la connexion).
+// ZEILENNEUTRAL : ces lignes remplacent 1:1 l'ancien bloc de la palette, pour
+// que les citations par numéro de ligne (styles.js:83, :1147 …) tiennent.
+// Les lignes 23 et 24 de la palette sont citées par des bancs : elles sont
+// maintenant dans styles/tokens.js, aux MÊMES numéros de ligne.
+// Ajouter une couleur : dans tokens.js (jamais ici). Ajouter une règle :
+// dans css ci-dessous, à la place voulue de la cascade — l'ordre compte.
+//
+// (fin du bloc de la palette)
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
 // génère (08.08.2026). Les écrans héritent de var(--jf) — défini dans
 // index.html ; les fenêtres d'impression et les PDF n'héritent de rien, on
 // leur passe donc la même pile en clair, par cette constante.
-export const FONT_STACK = "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-export const FONT_MONO = "ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace";
+// FONT_STACK et FONT_MONO : voir styles/tokens.js (ré-exportés plus haut).
+// (les documents imprimés les importent d ici comme avant.)
 
 // L'ÉCHELLE TYPOGRAPHIQUE (08.08.2026). L'app portait 34 tailles éparses —
 // 12, 12.5, 13, 13.5, 11, 11.5, 10, 10.5 … — posées au coup par coup : deux
@@ -38,11 +38,11 @@ export const FONT_MONO = "ui-monospace,'SFMono-Regular',Consolas,'Liberation Mon
 // corps de texte n'a bougé que d'un demi-pixel : on range, on ne redessine
 // pas. Les documents IMPRIMÉS gardent leurs valeurs en dur — ce sont des
 // pages autonomes, avec leurs propres contraintes de mise en page.
-export const FS_SKALA = {
-  "--fs-3xs": 9, "--fs-xxs": 10, "--fs-xs": 11, "--fs-sm": 12, "--fs-md": 13,
-  "--fs-lg": 15, "--fs-xl": 17, "--fs-2xl": 19, "--fs-3xl": 22,
-  "--fs-4xl": 26, "--fs-5xl": 30,
-};
+// FS_SKALA, l'échelle des tailles de texte : voir styles/tokens.js (ré-exportée
+// plus haut). Onze paliers --fs-3xs … --fs-5xl, de 9 à 30 px ; fsVariablen
+// (lib/ui-schrift.js) les recalcule au cran de lecture choisi.
+//
+//
 
 // ============================================================
 //  CLAUSE 441 (07.10.2026, citee 437 par erreur jusqu au 08.10) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
@@ -71,11 +71,11 @@ export const FS_SKALA = {
 //  dessin. La colonne passe donc de 236 a 280 px, soit le besoin mesure plus
 //  huit pixels de marge pour les cinq autres langues ; la colonne etroite
 //  (sous 1020 px) suit dans la meme proportion.
-export const SEITE_SKALA = {
-  "--side-w": 280,      // la colonne du menu au bureau
-  "--side-w-eng": 236,  // la meme sous 1020 px, ou l'ecran est compte
-  "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
-};
+// SEITE_SKALA, les trois largeurs de la colonne du menu (280 / 236 / 320 px) :
+// voir styles/tokens.js (ré-exportée plus haut). Le commentaire ci-dessus
+// (clauses 441, 443 et 459) dit pourquoi elles suivent l'échelle de la police.
+//
+//
 
 export const css=`
 :root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
@@ -89,9 +89,9 @@ export const css=`
 .boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:var(--jf);
   background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)}
 .boot-c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:bootin .6s ease}
-.boot-logo{height:60px;width:auto;background:#fff;padding:14px 22px;border-radius:20px;
-  box-shadow:0 22px 52px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
-  animation:bootfloat 2.8s ease-in-out infinite}
+.boot-logo{background:none;padding:0;border-radius:0;   /* 06.11 design : le trait or (LinienLogo), plus la pastille blanche */
+  filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));
+  animation:none}
 .boot-mark{display:flex;flex-direction:column;align-items:center;gap:4px}
 .boot-mark b{color:var(--nacht-creme);font-weight:900;font-size:var(--fs-3xl);letter-spacing:8px}
 .boot-mark i{color:${C.prim};font-style:normal;font-weight:800;font-size:var(--fs-xs);letter-spacing:9px}
@@ -168,7 +168,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 /* Lot H3 (Wortlaut 473, U-ZE-04 et U-ZE-05) : au telephone le toast prend toute la largeur en bas
    et couvrait le bouton ze-ruecknahme, que le doigt ne pouvait plus atteindre. Un toast ne porte
    aucun geste : il laisse passer le doigt (pointer-events:none). */
-.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}
+.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}.app-bg:has(.maapp>.tabbar)>.toasts{bottom:calc(80px + env(safe-area-inset-bottom))/* EXT-11 28.10 : a la tablette aussi le toast tombait sur la barre d onglets du Mitarbeiter (banc ext11 2, 768 px) */}
 .toast{background:${C.shell};color:#fff;padding:11px 16px;border-radius:12px;font-size:var(--fs-md);font-weight:700;box-shadow:var(--sh2);animation:tin .18s ease}
 .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
 @keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
@@ -291,7 +291,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .content{padding:22px 26px 80px;max-width:1440px}
 .wp{display:flex;gap:6px;align-items:center}
 .wp select{border:1.5px solid ${C.line};border-radius:10px;padding:8px 11px;font-size:var(--fs-md);font-weight:800;background:#fff}
-.wp button{border:1.5px solid ${C.line};background:#fff;border-radius:10px;width:34px;height:36px;font-size:var(--fs-xl)}
+.wp button{border:1.5px solid ${C.line};background:#fff;border-radius:10px;width:40px;height:var(--tap);font-size:var(--fs-xl)}
 .wp button:disabled{opacity:.35}
 
 /* ---------- Cockpit ---------- */
@@ -450,7 +450,7 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}
+.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}/* R35 Cockpit HEUTE IM EINSATZ (Inhaber, Prod 3.4 ; retour coordination 7510e72b4) : une table calme. Grille aux colonnes FIXES : heure, nom (une ligne, le texte entier au survol), fonction JUSTE apres le nom, puis la Baustelle et le groupe des marques. Les marques (Sakra, presence, voiture, kritisch) forment UN groupe aligne a droite, dans cet ordre, sans trou pour une marque absente. La disposition suit la largeur de la CARTE (requete de conteneur) : une ligne des 700 px ; deux lignes de 380 a 699 px (la carte du Cockpit a 1280 px en fait 476), la Baustelle et les marques sous le nom ; trois en dessous (marques toujours a droite). Sous 1020 px la carte touche le bord droit : marge a droite pour que rien ne passe sous le bouton flottant de l assistant. */.cock-cols .sec-b{container-type:inline-size}.drow.heute-zeile{display:grid;grid-template-columns:6.6rem minmax(0,12rem) 5.2rem minmax(0,1fr);grid-template-areas:"zeit name fn ." ". z2 z2 z2";grid-template-rows:26px 26px;column-gap:10px;row-gap:2px;align-items:center;flex-wrap:nowrap}.drow.heute-zeile>.time-pill{grid-area:zeit;text-align:center;overflow:hidden;text-overflow:ellipsis}.drow.heute-zeile>.w150{grid-area:name;width:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drow.heute-zeile>.tagfn{grid-area:fn;justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis}.heute-z2{grid-area:z2;display:flex;align-items:center;gap:10px;min-width:0}.drow.heute-zeile .heute-z2>.grow{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.heute-marken{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}.heute-marken>*{white-space:nowrap}.heute-marken>.hm-auto{line-height:1}.heute-marken:empty{display:none}@container (min-width:700px){.drow.heute-zeile{grid-template-columns:7rem minmax(0,12rem) 5.2rem minmax(0,1fr);grid-template-areas:"zeit name fn z2";grid-template-rows:30px}}@container (max-width:379px){.drow.heute-zeile{grid-template-columns:6.6rem minmax(0,1fr);grid-template-areas:"zeit name" "fn bst" ". mk";grid-template-rows:26px 22px 26px}.drow.heute-zeile>.tagfn{justify-self:start}.heute-z2{display:contents}.drow.heute-zeile .heute-z2>.grow{grid-area:bst}.heute-z2>.heute-marken{grid-area:mk;margin-left:0;justify-self:end}}@media(max-width:1020px){.drow.heute-zeile{padding-right:3.75rem}}
 /* 01.10.2026 — LE PLANCHER DE LA COLONNE DE TEXTE (Wortlaut 308 : « ca par
    exemple c est une honte », capture du Baustellen-Postfach au telephone).
    CE QUE LE 04.09 VOULAIT, et qui reste vrai : un nom compose ou un nom de
@@ -523,7 +523,7 @@ td.r,th.r{white-space:nowrap}
 .edpers{padding-left:88px}
 .edp-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .edp-row .ed-in{min-width:168px}
-.edp-del{background:transparent;border:none;color:${C.red};font-size:var(--fs-2xl);line-height:1}
+.edp-del{background:transparent;border:none;color:${C.red};font-size:var(--fs-2xl);line-height:1} fieldset.nur-lesen,fieldset.zs-lesend{border:0;padding:0;margin:0;min-width:0}
 .btn-addp{background:${C.lineSoft};border:1.5px dashed ${C.slate2};color:${C.ink2};padding:8px 14px;border-radius:10px;font-size:var(--fs-sm);font-weight:700;transition:all .13s}
 .btn-addp:hover{border-color:${C.prim};color:${C.prim}}
 
@@ -808,7 +808,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .ma-week{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .ma-hsum{font-size:var(--fs-sm);font-weight:800;color:var(--tx-muted)}
 .next-card{border-radius:var(--r2);padding:14px 16px;color:#fff;background:linear-gradient(135deg,${C.shell2},${C.shell});box-shadow:var(--sh2);margin-bottom:10px}
-.next-card.d1,.next-card.today{background:linear-gradient(135deg,#7A1A1A,${C.red})}
+.next-card.d1,.next-card.today{background:linear-gradient(155deg,#7A1A1A,${C.red})}
 .next-card.d3{background:linear-gradient(135deg,#9A4E17,${C.amber})}
 .next-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .next-kick{font-size:var(--fs-3xs);font-weight:900;letter-spacing:1.4px;color:rgba(255,255,255,.8)}
@@ -855,7 +855,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .acc-list.safe li:before{content:"›";color:${C.prim}}
 .cbar{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:100%;max-width:520px;padding:12px 14px;background:linear-gradient(transparent,${C.paper} 30%);z-index:25}
 .cbtn{width:100%;background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:14px;border-radius:14px;font-size:var(--fs-lg);font-weight:900;box-shadow:0 8px 22px rgba(47,107,51,.35)}
-.cbtn:disabled{background:${C.slate2};box-shadow:none}
+.cbtn:disabled{background:${C.slate2};box-shadow:none;color:${C.ink}} /* W3 · 27.10 : blanc sur gris = 2,6:1 (« Diese Woche keine Einsätze ») ; l'encre passe 6:1 dans les deux thèmes */
 .cok{width:100%;background:#fff;color:${C.green};border:2px solid ${C.green};padding:12px;border-radius:14px;font-size:var(--fs-lg);font-weight:900;text-align:center}
 .konto .kpis{grid-template-columns:repeat(2,1fr);margin-bottom:14px}
 .spark{width:100%;display:block}
@@ -957,7 +957,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .seg2 button{border:none;background:transparent;padding:9px 16px;border-radius:9px;font-weight:800;font-size:var(--fs-sm);color:var(--tx-muted);cursor:pointer;font-family:inherit}
 .seg2 button.on{background:#fff;color:var(--tx-gold);box-shadow:0 1px 5px rgba(10,27,46,.14)}
 .seg2.wide{display:flex;width:100%;margin-bottom:12px}
-.seg2.wide button{flex:1}
+.seg2.wide button{flex:1 1 auto}
 .mp{display:inline-flex;align-items:center;gap:8px}
 .mp.center{display:flex;justify-content:center;margin-bottom:14px}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
@@ -980,7 +980,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
    Une ligne selectionnee se dit par sa BARRE laterale, l idiome des listes,
    qui ne recouvre aucun point : le fond reste celui du repos dans les deux
    themes. */
-.msgs-item.on{box-shadow:inset 3px 0 0 var(--akzent);font-weight:700}
+.msgs-item.on{box-shadow:inset 3px 0 0 var(--fokus);font-weight:700}
 .mi-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .mi-body b{font-size:var(--fs-md);color:${C.ink}}
 .mi-body em{font-style:normal;font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1013,7 +1013,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .team-pill em{font-style:normal}
 /* P6 — Chat par Schicht (liste des Schichten = fils de discussion) */
 .chat-schichtliste{display:flex;flex-direction:column;gap:10px}
-.chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s}
+.chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s;flex-shrink:0}/* 26.10.2026 — « corrige ceci urgemment » : depuis fcf0c2e11 (25.10, D2) la liste est bornée et défile, et au téléphone « button{min-height:44px} » (l.4856) remplace le minimum automatique d'un élément flex — les cartes, des <button>, s'écrasaient à 44 px et l'équipe passait SOUS la carte suivante (mesuré : boîte 47 px, contenu 98 px, 9/9). Une carte ne rétrécit jamais : c'est la liste qui défile. Posé en fin de ligne : le fichier garde ses 21440 lignes. */
 .chat-schicht-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
 /* 12.09.2026 — LE COURRIER DES MITARBEITER (ordre de Wilfrid : écrire à une
    Abteilung, et un écran de réception côté Disposition). */
@@ -1055,13 +1055,13 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .cfh-titel .fns{font-size:var(--fs-xs)}
 .chat-team-strip .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit}
 .chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
-.chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px}
+.chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px;flex:0 0 auto}.chat-team-zeile .chat-team-pill em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chat-team-strip,.chat-team-liste{margin-bottom:10px}
-.chat-team-liste{display:flex;flex-direction:column;gap:8px}
-.chat-team-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px}
-.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}
-.cfh-contact{flex:0 0 auto}
+.chat-team-liste{display:flex;flex-direction:column;gap:8px;--ctz-pastille:minmax(0,13.5rem);--ctz-geste:32px}
+.chat-team-zeile{display:grid;grid-template-columns:var(--ctz-pastille) max-content;align-items:center;gap:10px;justify-content:start}
+.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;box-sizing:border-box;width:100%;min-width:0;justify-content:flex-start;overflow:hidden}
+.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}.chat-team-aktionen{display:flex;align-items:center;justify-self:start}.chat-team-aktionen .contact-actions{flex-wrap:nowrap;gap:var(--sp-2)}
+.cfh-contact{flex:0 0 auto}.chat-team-aktionen .ca-btn{box-sizing:border-box;flex:0 0 auto;width:var(--ctz-geste);height:var(--ctz-geste);min-height:var(--ctz-geste);padding:0;justify-content:center}@media(max-width:820px){.chat-team-liste{--ctz-pastille:minmax(0,1fr);--ctz-geste:var(--tap)}}
 [data-theme=dark] .chat-team-zeile .chat-team-pill{background:#1B222D;border-color:#28323F}
 .chat-datei{font-weight:700;opacity:.85}
 .lohn-form{display:grid;grid-template-columns:1fr 150px 1fr auto;gap:10px;align-items:center}
@@ -1305,7 +1305,7 @@ html{scroll-behavior:smooth}
 .modal>.lbl{margin-left:22px;margin-right:22px}
 /* Les champs pleine largeur (width:100%) enfants directs du modal débordaient
    du cadre : 100% + 44px de marges. On retranche les marges pour qu'ils tiennent. */
-.modal>.inp,.modal>.filebtn.full{width:calc(100% - 44px)}
+.modal>.inp,.modal>.jw.inp,.modal>.filebtn.full{width:calc(100% - 44px)/* EXT-11 28.10 : .jw.inp{width:100%} passait devant, la boite Art sortait de 22 px a 768 px (banc ext11 1) */}
 .modal>.m-actions{margin:18px 0 0;padding:14px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(19,26,38,.07);background:linear-gradient(180deg,rgba(246,247,249,.6),rgba(241,243,246,.9))}
 .m-actions .btn-prim{background:var(--gold);min-width:150px}
 @media(min-width:720px){
@@ -1463,7 +1463,7 @@ html{scroll-behavior:smooth}
 .stpill{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
 /* MA: freie Tage + Geburtstag */
 .frei-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#F1F6F1;border:1px dashed #CFE4D0;border-radius:12px;padding:8px 12px;margin-bottom:12px}
-.fs-l{font-size:var(--fs-sm);font-weight:900;color:${C.green}}
+.fs-l{font-size:var(--fs-sm);font-weight:900;color:var(--green)} /* W3 · 27.10 : C.green sur fond sombre = 2,9:1 — le jeton du thème suit le mode */
 .fs-day{background:#fff;border:1px solid #DCE9DD;border-radius:999px;padding:3px 10px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-body)}
 .bday-banner{background:linear-gradient(90deg,#C29A4B,#E3C57F,#C29A4B);color:#221A08;text-align:center;font-weight:900;font-size:var(--fs-lg);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;letter-spacing:.3px;animation:bdayShine 3s linear infinite;background-size:200% 100%}
 @keyframes bdayShine{0%{background-position:0% 0}100%{background-position:200% 0}}
@@ -1509,7 +1509,7 @@ html{scroll-behavior:smooth}
    (bord a 1,43 sur son fond). Corrige par la POSITION et non par un gain de
    specificite : un selecteur alourdi pour gagner un duel d ordre est une
    dette, la bonne place en est la reponse. */
-.tchip.on{border-color:var(--akzent);color:var(--akzent-tx);box-shadow:inset 0 0 0 1px var(--akzent)}
+.tchip.on{border-color:var(--fokus);color:var(--akzent-tx);box-shadow:inset 0 0 0 1px var(--fokus)}
 /* 12.10.2026 : cette reprise posait l APLAT or du sombre, celui sur lequel
    les six teintes rataient. Le contour ci-dessus passe par --akzent et
    --akzent-tx, qui portent deja leurs deux themes : elle n a plus rien a
@@ -1554,7 +1554,7 @@ html{scroll-behavior:smooth}
 .vlf-folgen{margin-top:4px;font-size:var(--fs-sm);font-weight:700;color:${C.primDeep}}
 .vlf-korrigiert,.vlf-korrektur{margin-top:4px;font-size:var(--fs-xs);font-weight:800;
   color:${C.amber}}
-.vlf-korrigiert{opacity:.9}
+.vlf-korrigiert{opacity:.9}.vlf-luecke{font-weight:800;color:${C.amber}} /* 26.10.2026 P16 : la lecture incomplète se voit (ambre, comme la correction) */
 .vlf-korr-akt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
 .vlf-ref{margin-top:2px;word-break:break-word}
 [data-theme=dark] .vlf-e{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
@@ -1690,7 +1690,7 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .verf-day.vx{background:#2A1B19;border-color:#4A2B27}
 [data-theme=dark] .verf-day.vp{background:#28220F;border-color:#4A3F1E}
 [data-theme=dark] .verf-day .vd-d{color:#C4CEDA}
-[data-theme=dark] .notfall{background:#241719;border-color:#41262A}
+[data-theme=dark] .notfall{background:#241719;border-color:#41262A} [data-theme=dark] .notfall b{color:var(--tx-body)} /* W3 · 27.10 : C.red sur #241719 = 2,5:1 — le titre se lit, le bouton 112 garde le rouge */
 [data-theme=dark] .geld-hero{background:linear-gradient(135deg,#233732,#1B2A26);border-color:#2E4038}
 [data-theme=dark] .sb-bar{background:#232D3A}
 [data-theme=dark] .cok{background:#16281C;color:#7FC08B}
@@ -1719,7 +1719,7 @@ html{scroll-behavior:smooth}
  .hinweis-row{flex-wrap:wrap}
  .fin-form{flex-direction:column;align-items:stretch}
  .fin-form .inp{flex:0 0 auto;width:100%}
- .drow .w150{width:100%}
+ .drow .w150{width:100%}.drow>.ma-punkt+.w150{width:auto;flex:1 1 calc(100% - 40px);min-width:0}
  .plan-toolbar{flex-wrap:wrap;gap:8px}
  .ed-line2{flex-direction:column}
  .edp-row{flex-wrap:wrap}
@@ -1738,8 +1738,8 @@ html{scroll-behavior:smooth}
    n'engage donc jamais. body coupe désormais par overflow-x:clip, qui ne crée
    aucun conteneur de défilement ; html garde hidden (le viewport reste le seul
    à défiler). */
-html{max-width:100vw;overflow-x:hidden}
-body{max-width:100vw;overflow-x:clip}
+html{max-width:100vw;overflow-x:hidden;overscroll-behavior-y:none}
+body{max-width:100vw;overflow-x:clip;overscroll-behavior-y:none}
 img,svg,canvas,video{max-width:100%;height:auto}
 .shell,.content,.login,.lg-brand,.lg-brand-in,.lg-form,.sec,.sec-b,.mainbar,.kpis,.cock-cols,.msgs-layout,.bcard{min-width:0}
 .burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid rgba(19,26,38,.14);background:rgba(255,255,255,.92);font-size:var(--fs-2xl);line-height:1;cursor:pointer;color:#12253D;flex:0 0 auto;padding:0}
@@ -1789,7 +1789,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .mode-badge,.mode-badge.team{max-width:100%;white-space:normal;height:auto;line-height:1.4}
  .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
  .table-scroll{overflow:auto;-webkit-overflow-scrolling:touch;max-width:100%;max-height:70vh}
- .content{overflow-x:hidden}
+ .content{overflow-x:hidden;overflow-x:clip}/* W2 · 26.10.2026 : « hidden » faisait de .content un conteneur de défilement (overflow-y passe à auto) qui ne défile jamais — et tout position:sticky dessous (barre des jours du Wochenplan, en-têtes) collait à LUI, donc à rien. « clip » coupe pareil sans créer de conteneur ; « hidden » reste le repli des navigateurs anciens. */
 }
 @media(max-width:540px){
  .lg-brand h1{font-size:clamp(22px,7.2vw,31px)!important}
@@ -2275,7 +2275,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-state .wm-sd{width:5px;height:5px;border-radius:50%}
 .wm-state.st-g{background:#EAF2EB;color:${C.green}}.wm-state.st-g .wm-sd{background:#3E7A4C}
 .wm-state.st-b{background:#E9F0F7;color:#3C6598}.wm-state.st-b .wm-sd{background:#3C6598}
-.wm-state.st-a{background:#F8EFE3;color:#8A5119}.wm-state.st-a .wm-sd{background:#8A5119}
+.wm-state.st-a{background:#F8EFD8;color:#7A5A12}.wm-state.st-a .wm-sd{background:#7A5A12}
 .wm-state.st-r{background:#F7E9E7;color:#A2332F}.wm-state.st-r .wm-sd{background:#A2332F}
 .wm-state.st-x{background:#F1ECE2;color:var(--tx-muted)}.wm-state.st-x .wm-sd{background:#9AA0A8}
 .wm-meta{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden;margin:7px 0 9px;font-size:var(--fs-xs);color:#45505F;font-weight:500;flex-shrink:0}
@@ -2304,7 +2304,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-tick.on{color:${C.green};border-color:#BBD8BD;background:#EAF2EB}
 .wm-conf{margin-left:auto;font-size:var(--fs-xxs);font-weight:700;color:#5F656F}
 .wm-conf.done{color:#3E7A4C}
-.wm-warn{color:#8A5119;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
+.wm-warn{color:#7A5A12;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
 /* Emplacement vide raffiné */
 .wm-slot{background:transparent;border:1px dashed #E0D6C4;border-left:1px dashed #E0D6C4;border-radius:13px;height:186px;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 10px;box-shadow:none;cursor:pointer;
@@ -2391,7 +2391,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .datei-vorschau-h{border-color:#2D3948}
 [data-theme=dark] .datei-vorschau-inhalt{background:#0E151F}
 [data-theme=dark] .datei-mini-hinweis{background:linear-gradient(145deg,#1E2937,#121A25);border-color:#5B4824;color:#EAF0F6}.datei-mini-hinweis>small{color:#8D98A6}
-@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .btn-ghost{font-size:0}.datei-vorschau-h .btn-ghost:first-letter{font-size:var(--fs-xl)}}
+@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .dv-knopf{padding:6px 10px;gap:5px;font-size:var(--fs-xs)}.datei-vorschau-h .dv-knopf>span[aria-hidden]{font-size:var(--fs-lg)}.datei-vorschau-h>b{font-size:var(--fs-md)}}
 [data-theme=dark] .k2-span{background:#221D12;border-color:#4A3D22;color:#E4C98D}
 [data-theme=dark] .k2-mini{background:#222E3C;color:#E4C98D}
 [data-theme=dark] .k2-mini:hover{background:#2A3644}
@@ -2485,7 +2485,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
    du panneau, coupee au milieu d'un mot. */
 .nc-head{display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap;padding:13px 15px 10px;border-bottom:1px solid ${C.lineSoft}}
 .nc-head b{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.2px;color:${C.ink};margin-right:auto}
-.nc-alle{background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
+.nc-alle{background:none;border:none;color:${C.primDeep};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
 .nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}
 /* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
@@ -2828,8 +2828,8 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-chip{font-size:var(--fs-xxs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
-.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
-.sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
+.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}.tbl td>:is(.kf-chip,.wchip){display:inline-block}
+.sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:6px 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
 /* 12.10.2026 · LAUF 4, phase D · LES PASTILLES DE STATUT NE SUIVAIENT PAS LE
    THEME (M4 : 8 occurrences au Diagnose). Les cinq modifiers peignaient avec
    des constantes de build, et seul l orange avait sa reprise sombre : une
@@ -2919,7 +2919,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
   scrollbar-width:thin;max-width:100%}
  .seg2.wrap.ln-reiter>button{flex:none}
 }
-[data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}
+[data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}@media(max-width:430px){.seg2.mat-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;max-width:100%}.seg2.mat-reiter>button{flex:none}}/* 11-K2 : les sept onglets Material défilent comme ln-reiter, bloc à part */
 [data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
 [data-theme=dark] .ln-vrow{border-color:#232C39}
@@ -3041,7 +3041,7 @@ td.red,td.red b{color:${C.red}}
 .kf-lt-b b{font-size:var(--fs-xl);color:${C.ink}}
 .kf-lt-b.frei{background:${C.primPale};border-color:${C.primSoft}}
 .kf-lt-b.frei .inp.kf-betrag{width:130px}
-.kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kf-lt-akt>label.fns{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .kf-lt-form{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;border-top:1px dashed ${C.line};padding-top:9px}
 .kf-datei{display:inline-flex;flex-direction:column;gap:6px}
 .kf-datei-bild{max-width:min(340px,100%);border:1px solid ${C.line};border-radius:11px;box-shadow:var(--sh)}
@@ -3083,7 +3083,7 @@ td.red,td.red b{color:${C.red}}
    Et sous 820 px, ou l'en-tete disparait, chaque cellule dit son nom par data-l ; sous 640 px la
    ligne s'empile en une seule colonne. */
 .ki-tabelle{background:${C.card};border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh);overflow:hidden}
-.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) auto minmax(128px,.9fr) minmax(96px,auto);gap:12px;align-items:center;padding:10px 14px}
+.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) 150px minmax(128px,.9fr) 128px;gap:12px;align-items:center;padding:10px 14px}   /* 27.10.2026 : Status 150px et Betrag 128px FIXES — chaque .ki-zeile est sa propre grille, « auto » faisait sauter les colonnes d'une ligne a l'autre */
 .ki-kopf{font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted);background:${C.lineSoft};border-bottom:1px solid ${C.line}}
 .ki-kopf>span:nth-child(4),.ki-kopf>span:nth-child(5){text-align:right}
 .ki-zeile{border-top:1px solid ${C.line}}
@@ -3365,7 +3365,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .st-warnhint{background:${C.amberSoft};color:${C.amber};font-weight:600}
 /* Formulaire eigene Kosten */
 .stk .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;margin-top:10px}
-.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
+.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}.stk .st-form label.chk{flex-direction:row;align-items:center;gap:8px;min-height:42px;text-transform:none;letter-spacing:0;font-size:var(--fs-sm)}/* 30.10.2026 K1-LOHN-AZK-CSS (Inhaber, Foto 5) : case et legende en ligne, alignees sur les champs voisins */.stk .st-form label.chk{flex-direction:row;align-items:center;gap:8px;min-height:var(--tap);align-self:end}
 .stk .st-form .btn{align-self:end;height:42px}
 /* Verdict Defizit-Analyse */
 .stk .st-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:var(--fs-md);margin-bottom:14px}
@@ -3401,8 +3401,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .mainbar-t:before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(180deg,${C.primSoft},${C.prim});box-shadow:0 0 10px rgba(194,154,75,.5);flex:0 0 auto}
 /* --- Boutons-outils (pastilles raffinées, mobile) --- */
 .mainbar-tools{gap:7px}
-.burger,.mbt,.mbt-lang{border:1px solid rgba(19,26,38,.10)!important;background:linear-gradient(180deg,#ffffff,#eef1f5)!important;box-shadow:0 2px 6px -3px rgba(16,26,44,.4),0 1px 0 rgba(255,255,255,.85) inset!important;transition:transform .13s,box-shadow .13s,border-color .13s,background .13s!important}
-.burger:hover,.mbt:hover,.mbt-lang:hover{transform:translateY(-1px);border-color:rgba(194,154,75,.55)!important;box-shadow:0 7px 16px -7px rgba(16,26,44,.55)!important}
+.burger,.mbt,.mbt-lang{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;transition:background .13s,border-color .13s!important}
+.burger:hover,.mbt:hover,.mbt-lang:hover{background:color-mix(in srgb,var(--tinte) 7%,transparent)!important}
 .burger:active,.mbt:active{transform:translateY(0) scale(.95)!important}
 /* Marque JOSAN Cockpit (Wortlaut 18.07 : « redesign josan cockpit dans l'app,
    plus beau, desktop » + logo rempli de couleur & lignes d'or retracées). */
@@ -3483,8 +3483,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .mainbar{background:linear-gradient(180deg,rgba(19,24,32,.94),rgba(13,17,23,.86));border-bottom:1px solid rgba(194,154,75,.16)}
 [data-theme=dark] .mainbar:after{background:linear-gradient(90deg,transparent,rgba(194,154,75,.4),transparent)}
 [data-theme=dark] .mainbar-t{color:var(--nacht-creme)}
-[data-theme=dark] .burger,[data-theme=dark] .mbt,[data-theme=dark] .mbt-lang{background:linear-gradient(180deg,#212832,#161c23)!important;border-color:rgba(194,154,75,.32)!important;box-shadow:0 2px 8px -4px rgba(0,0,0,.65)!important}
-[data-theme=dark] .burger:hover,[data-theme=dark] .mbt:hover,[data-theme=dark] .mbt-lang:hover{border-color:rgba(194,154,75,.62)!important}
+[data-theme=dark] .burger,[data-theme=dark] .mbt,[data-theme=dark] .mbt-lang{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+[data-theme=dark] .burger:hover,[data-theme=dark] .mbt:hover,[data-theme=dark] .mbt-lang:hover{background:color-mix(in srgb,var(--tinte) 8%,transparent)!important}
 
 /* ============================================================
    P8 — QA MOBILE (Wortlaut 18.07 : « la vue téléphone n'est pas bonne …
@@ -3601,7 +3601,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    besoin d'environ 170 px pour poser son grand chiffre ET sa sous-ligne ;
    a 400 px d'ecran, deux colonnes laissaient 175 px moins les gouttieres et
    le grand chiffre repliait au milieu d'un montant. Une colonne sous 420. */
-@media(max-width:420px){.kpis:not(.dz-kpis),.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) */
+@media(max-width:420px){.kpis:not(.dz-kpis):not(.big),:not(.co-monat)>.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) ; 06.11 K3 : sauf aussi les tuiles de Monat, a deux par rangee comme au bloc 540 */
 
 /* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
 .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -3700,7 +3700,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .sec-h{
   background:linear-gradient(180deg,#FFFFFF 0%,#FAF6EC 100%);
   border-bottom:1px solid #ECE3D2;
-  align-items:center;flex-wrap:wrap;row-gap:2px;position:relative;
+  align-items:center;flex-wrap:wrap;row-gap:2px;position:relative;padding-right:14px;
 }
 .sec-h:after{content:"";position:absolute;left:0;right:auto;bottom:-1px;
   width:48px;height:2.5px;border-radius:0 3px 3px 0;
@@ -3772,7 +3772,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
     rien a battre, et l ecran du chat garde la sienne, plus specifique. */
  .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px 8px}
  .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
- .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
+ .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}.sec-h>.sec-act{padding-left:14px}
 }
 
 /* ===================================================================
@@ -3895,7 +3895,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* ---------- Material-Verfolgung QR (mobile-first) ---------- */
 .mat-verf .mat-qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.mat-verf .mat-qr-karte{display:flex;gap:12px;align-items:center}
+.mat-verf .mat-qr-karte{display:flex;gap:12px;align-items:center}.mat-qr-eindeutig{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-size:var(--fs-xxs);font-weight:700}.mat-qr-doppelt{margin:0 0 12px;padding:14px 16px;border:1px solid var(--st-gefahr);border-left-width:4px;border-radius:14px;background:var(--st-gefahr-fl);color:var(--tinte)}.mat-qr-doppelt-kopf{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}.mat-qr-doppelt-ico{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--fs-md)}.mat-qr-doppelt-kopf b{display:block;color:var(--st-gefahr);font-size:var(--fs-md);line-height:1.3}.mat-qr-doppelt-kopf small{display:block;margin-top:3px;color:var(--tx-muted);font-size:var(--fs-xxs);line-height:1.4}.mat-qr-doppelt-liste{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.mat-qr-doppelt-zeile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:11px;background:var(--flaeche);box-shadow:var(--sh-1)}.mat-qr-doppelt-code{padding:4px 9px;border-radius:8px;background:var(--st-gefahr-fl);color:var(--st-gefahr);font-family:var(--jf-mono);font-weight:800;font-size:var(--fs-sm);letter-spacing:.5px;white-space:nowrap}.mat-qr-doppelt-artikel{display:flex;flex-direction:column;gap:6px;min-width:0}.mat-qr-doppelt-eintrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;min-width:0}.mat-qr-doppelt-eintrag b{font-size:var(--fs-sm);overflow-wrap:break-word;min-width:0}.mat-qr-neu-knopf{margin-top:4px}.mat-qr-doppelt-eintrag .btn-ghost,.mat-qr-doppelt-eintrag .linkbtn{margin-top:0}.mat-qr-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}.mat-qr-werkzeug>.linkbtn,.mat-qr-werkzeug>.btn-ghost{margin-top:0}.mat-qr-aendern{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:10px 12px;border:1px solid var(--st-neutral-fl);border-radius:12px;background:var(--st-neutral-fl)}.mat-qr-aendern-feld{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-xxs);font-weight:700;color:var(--tx-muted)}.mat-qr-aendern-eingabe{display:flex;align-items:stretch;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);overflow:hidden}.mat-qr-aendern-eingabe:focus-within{border-color:var(--st-info);box-shadow:0 0 0 3px var(--st-info-fl)}.mat-qr-aendern-praefix{display:flex;align-items:center;padding:0 10px;background:var(--flaeche-tief);color:var(--tx-muted);font-family:var(--jf-mono);font-weight:800}.mat-qr-aendern-eingabe input{flex:1;min-width:0;min-height:40px;border:0;outline:0;padding:0 10px;font-family:var(--jf-mono);font-size:var(--fs-md);font-weight:800;letter-spacing:2px;text-transform:uppercase;background:transparent;color:var(--tinte)}.mat-qr-aendern-hinweis{font-size:var(--fs-xxs);line-height:1.4;color:var(--tx-muted)}.mat-qr-aendern-hinweis.fehler{color:var(--st-gefahr);font-weight:700}.mat-qr-aendern-hinweis.ok{color:var(--st-ok);font-weight:700}.mat-qr-aendern-akt{display:flex;align-items:center;gap:12px}.mat-qr-verlauf{margin-top:4px;font-size:var(--fs-xxs);color:var(--tx-muted)}.mat-qr-verlauf s{margin-left:6px;font-family:var(--jf-mono);opacity:.8}[data-theme=dark] .mat-qr-doppelt{color:var(--tinte)}[data-theme=dark] .mat-qr-aendern-eingabe{background:var(--flaeche-tief);border-color:var(--linie-stark)}[data-theme=dark] .mat-qr-aendern-praefix{background:var(--flaeche-hoch)}[data-theme=dark] .mat-qr-aendern-eingabe input{color:var(--tinte)}
 .mat-verf .mat-qr-karte .qr-wrap{flex:0 0 auto}
 .mat-verf .seg2.wrap{flex-wrap:wrap}
 .mat-verf .seg2 button{white-space:nowrap}
@@ -3993,7 +3993,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .neg{color:${C.red}}
 /* État « en attente » réutilisable (remplace les styles inline #FFF6E9). */
 .okrow.warte{background:${C.amberSoft};color:${C.amber};border-radius:9px;padding:8px 10px}
-[data-theme=dark] .okrow.warte{background:#2E2412;color:#E4C98D}
+[data-theme=dark] .okrow.warte{background:#2E2412;color:#E4C98D}.ma-mat-ungesendet{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin:0 0 10px;padding:10px 12px;border:1px solid var(--st-gefahr);border-left-width:4px;border-radius:12px;background:var(--st-gefahr-fl);color:var(--st-gefahr)}.ma-mat-ungesendet-ico{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--fs-sm)}.ma-mat-ungesendet b{display:block;font-size:var(--fs-sm);line-height:1.3}.ma-mat-ungesendet small{display:block;margin-top:3px;color:var(--tx-muted);font-size:var(--fs-xxs);line-height:1.4;font-weight:600}
 /* ---------- Dark mode des blocs matériel (aucune règle n'existait) ---------- */
 [data-theme=dark] .mat-pruef-details,[data-theme=dark] .ma-mat-handover-info,[data-theme=dark] .antrag-upload-pruefung{background:#1B222D;border-color:#28323F;color:#C7D0DB}
 [data-theme=dark] .mat-qr-settings{background:#171D26;border-color:#4A3A1E}
@@ -4024,7 +4024,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    cartes crème, reliefs doux, transitions calmes. Dark inclus.
    ============================================================ */
 /* ---- Onglets du suivi (segments) : pilules raffinées, actif or ---- */
-.mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none}
+.mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none;align-self:stretch}
 .mat-verf .seg2 button{border:1px solid ${C.line};background:#fff;border-radius:999px;padding:8px 14px;
   font-size:var(--fs-xs);font-weight:800;letter-spacing:.02em;color:var(--tx-body);box-shadow:0 1px 2px rgba(26,39,56,.05);
   transition:border-color .15s,box-shadow .15s,transform .13s,background .15s}
@@ -4285,10 +4285,10 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    la fonte qu'il propose : App.jsx ecrit le selecteur DANS la police choisie
    et chaque option dans la sienne. Aucune ligne de plus au pied. */
 .schrift-sel{border-color:rgba(194,154,75,.38)!important;color:#E7DCC2!important;
-  background:linear-gradient(180deg,rgba(26,39,64,.92),rgba(17,27,46,.92))!important}
-.schrift-sel:hover,.schrift-sel:focus{border-color:rgba(194,154,75,.66)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0))!important}
+.schrift-sel:hover,.schrift-sel:focus{border-color:rgba(194,154,75,.45)!important;
   color:#F2E3BE!important;
-  background:linear-gradient(180deg,rgba(31,46,74,.96),rgba(21,33,54,.96))!important}
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.06))!important}
 /* 12.09.2026, ordre de Wilfrid : « la selection doit etre dans le meme theme
    que la nav, bleu nuit or ». La liste deroulante est rendue par le systeme,
    pas par la page : sans ces deux regles Windows la peint en blanc, et le
@@ -4309,7 +4309,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* -- Fuhrpark 23.07 : signature sur téléphone + clauses du protocole -- */
 .signatur-wrap{border:1.5px dashed #C9A85E;border-radius:14px;background:#FFFDF8;padding:6px}
-.signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair}
+.signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair;height:var(--sig-h,150px);height:min(var(--sig-h,150px),max(72px,26dvh))/* HOTFIX 4 (#43) : la hauteur voulue (--sig-h, posee par SignaturPad), bornee a 26 % d un ecran bas ; padMessen lit la hauteur reelle */}
 .signatur-fuss{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 2px}
 [data-theme=dark] .signatur-wrap{background:#171D26;border-color:#8E7135}
 [data-theme=dark] .signatur-pad{background:#E9EDF2}
@@ -5243,7 +5243,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* ---- ronde RESPONSIVE (Wilfrid 20 h 25 : « toute l app mobile responsive, d urgence ») — regles rendues par les constructeurs ---- */
 /* Dispo legacy : la table qui devient carte sous 620 px */
 .table-scroll.ts-karten{overflow:auto}
-.tbl.tbl-karten{width:100%}
+.tbl.tbl-karten{width:100%} .tbl.zr-regeln td{vertical-align:middle;padding:7px 6px}.tbl.zr-regeln th{padding:7px 6px}.tbl.zr-regeln td.zr-satz{white-space:nowrap}.tbl.zr-regeln td.zr-satz>.inp.lohn{width:calc(6ch + 24px);margin-right:4px;vertical-align:middle}.tbl.zr-regeln td.zr-satz>.jw{vertical-align:middle;width:calc(4ch + 44px)}.tbl.zr-regeln td.zr-satz .jw-knopf{min-width:0;width:100%}.tbl.zr-regeln .inp.w-zeit{width:calc(5ch + 26px)}.tbl.zr-regeln .datum-feld.inp.cell{width:calc(12ch + 40px)}.tbl.zr-regeln td.zr-tage{white-space:normal;width:20ch;min-width:18ch}.tbl.zr-regeln .inp.w-monat{width:calc(12ch + 26px)}.zr-tage .chk{display:inline-flex;margin:0 6px 2px 0}.tbl.zr-regeln .inp.zr-lohnart{width:calc(5ch + 28px)}.tbl.zr-regeln td.zr-name .wchip{white-space:normal;display:inline-block;margin-top:4px}.zr-wrap.tbl-wrap{max-height:none}.tbl.zr-regeln td.zr-art{width:20ch;min-width:16ch}.tbl.zr-regeln td.zr-art .jw{width:100%}.tbl.zr-regeln td.zr-art .jw-knopf{height:auto;min-height:40px}.tbl.zr-regeln td.zr-art .jw-wert{white-space:normal;text-align:left;line-height:1.2}@media(max-width:620px){.tbl.zr-regeln td.zr-tage,.tbl.zr-regeln td.zr-satz{width:100%;min-width:0}.tbl.zr-regeln td.zr-tage,.tbl.zr-regeln td.zr-name{flex-wrap:wrap;justify-content:flex-start}.tbl.zr-regeln tbody td.zr-tage[data-lbl]:before{flex:0 0 100%;width:100%}.tbl.zr-regeln td.zr-name>.zr-uez{flex:1 1 100%}.tbl.zr-regeln td.zr-satz>.inp.lohn{width:calc(8ch + 24px)}.tbl.zr-regeln td .inp.w-monat{width:100%}.zr-tage .chk{margin:0 12px 6px 0}}   /* K1-LOHN-ZUSCHLAG 30.10.2026 (Inhaber Foto 1) : Zuschlag-Regeln ohne waagerechtes Scrollen, NAME ≥ 12 Zeichen, LOHNART ganz sichtbar, Karten unter 620 px */
 /* 29.09.2026 — ECART 5 DU SWEEP : replier un tableau en cartes ne doit pas
    lui retirer sa SORTIE DE SECOURS. overflow:visible effacait les deux
    axes d un coup ; si une cellule restait plus large que le cadre, plus
@@ -5259,7 +5259,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:620px){.tbl.tbl-karten td{border-bottom:0;padding:5px 0;text-align:left}.tbl.tbl-karten td.r{text-align:left}}
 @media(max-width:620px){.tbl.tbl-karten td[data-lbl]:before{content:attr(data-lbl);display:block;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);margin-bottom:3px}}
 @media(max-width:620px){.tbl.tbl-karten td .inp,.tbl.tbl-karten td .datum-feld,.tbl.tbl-karten td select.inp{width:100%;max-width:100%;min-height:44px}}
-@media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}}
+@media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}.tbl.tbl-karten tbody td[data-lbl]:last-child,.tbl.tbl-karten tbody td[data-label]:last-child{justify-content:space-between}}
 @media(max-width:620px){.tbl.tbl-karten td .konto-st{gap:10px}.tbl.tbl-karten td .konto-st .linkbtn{min-height:44px;display:inline-flex;align-items:center}}
 [data-theme=dark] .tbl.tbl-karten tbody tr{background:#1B222D;border-color:#28323F}
 /* les largeurs nommees qui remplacent les px du JSX */
@@ -5278,7 +5278,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    deux jetons differents : c est la taille RENDUE qui compte, pas le nom
    du jeton. */
 @media(max-width:620px){.tbl.loehne{font-size:var(--fs-xs)}.tbl.loehne th,.tbl.loehne td{padding:5px 4px}.tbl.loehne th small{font-size:var(--fs-xs)}}
-@media(max-width:620px){.tbl.loehne input.lohn,.tbl.loehne .inp.lohn{width:64px;min-height:44px}.tbl.loehne .inp.cell{min-height:44px}.tbl.loehne .inp.cell.stkl{max-width:96px}}
+@media(max-width:620px){.tbl.loehne input.lohn,.tbl.loehne .inp.lohn{width:64px;min-height:44px}.tbl.loehne .inp.cell{min-height:44px}.tbl.loehne .inp.cell.stkl{max-width:96px}}/* EXT-08 Tarif-Matrix (Anzeige 3.5) : kopf und erste spalte kleben auf dem jeton der flaeche (hell und dunkel), die ecke liegt ueber den kopfzellen, zahlen rechts in tabellenziffern, ziele 44 px bis zum tablet */.table-scroll.tarif-matrix thead th,.table-scroll.tarif-matrix .tbl td.b:first-child{background:var(--flaeche)}.table-scroll.tarif-matrix thead th:first-child,.table-scroll .tbl.loehne thead th:first-child{z-index:4}.tarif-matrix .tarif-zahl{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:1024px){.tarif-matrix .inp.cell,.tarif-matrix .linkbtn,.tarif-matrix .edp-del{min-height:44px}.tarif-matrix .linkbtn{display:inline-flex;align-items:center}}/* EXT-06 3.5.1 (Koordinator 23, RETEST Lohn ff22fba06) : am Telefon lag das Feld DATEV-PNr. samt Hinweis unter der klebenden Namensspalte ; der Hinweis bricht in der Breite des Feldes um statt die Zelle zu dehnen, die Namensspalte ist begrenzt (Namen brechen zwischen den Woertern, nie mitten im Wort, v10), und das Rollen beim Fokus haelt rechts von ihr an ; die Ecke steht auf 4, ueber den Kopfzellen auch am Tablett (dort 3) */.tbl.loehne td .hint[role]{white-space:normal;width:0;min-width:100%;text-align:left}@media(max-width:620px){.table-scroll .tbl.loehne td.b:first-child,.table-scroll .tbl.loehne thead th:first-child{max-width:9rem;white-space:normal;overflow-wrap:break-word}.table-scroll.tarif-matrix{scroll-padding-left:9.75rem}}
 /* Wochenplan : la mosaique defile DANS son cadre */
 @media(max-width:620px){.wm-scroll{max-width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:10px}}
 @media(max-width:620px){.wm-grid{grid-template-columns:repeat(7,152px);min-width:max-content;gap:8px}}
@@ -5335,9 +5335,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .tbl.tbl-karten tbody{display:block}
  .tbl.tbl-karten tbody tr{display:block;border:1px solid ${C.line};border-radius:12px;padding:9px 11px;margin-bottom:8px;background:${C.paper}}
  .tbl.tbl-karten tbody tr:hover td{background:transparent}
- .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
- .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted)}
- .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0}
+ .tbl.tbl-karten tbody td{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
+ .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);text-align:left}
+ .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0;text-align:left}
  .tbl.tbl-karten tbody td:first-child{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};padding:0 0 6px;margin-bottom:5px;border-bottom:1px solid ${C.lineSoft}}
  .tbl.tbl-karten tbody td:first-child:before{content:none}
  .tbl.tbl-karten tbody td.r{text-align:right}
@@ -5355,7 +5355,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:min(100%,18ch)}
 @media(max-width:760px){.sec-h>.lbl{flex:1 1 100%;margin:0 14px 6px}}
 /* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
-@media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
+@media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten.lohn-tbl tbody td.satz-leer[data-lbl]{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}/* INHABER 30.10.2026 (K1-LOHN-STUNDENLOHN) : die Matrix liest Stundenloehne ; geerbt grau, echte 0 markiert, Kopf und Namen lesbar, 390 px als Karten */.satz-matrix .tbl.loehne td.satz-geerbt{color:var(--tx-muted)}.satz-matrix .tbl.loehne td.satz-null,.satz-abweichungen .satz-null{color:var(--st-warn);font-weight:700}.satz-matrix .tbl.loehne td.satz-stundenlohn{font-weight:600}.satz-matrix .tbl.loehne td .hint.fn-liste{background:none;border:0;box-shadow:none;padding:0;margin:2px 0 0;font-size:var(--fs-xs);color:var(--tx-muted);white-space:normal}.satz-matrix .tbl.loehne td.b{white-space:normal;overflow-wrap:break-word;min-width:10rem}.satz-matrix .tbl.loehne thead th{font-size:var(--fs-xs);vertical-align:bottom}.satz-matrix .tbl.loehne thead th small{white-space:nowrap;font-weight:600}@media(min-width:621px){.satz-matrix{overflow-x:auto}.satz-matrix .tbl.loehne td.b:first-child,.satz-matrix .tbl.loehne thead th:first-child{position:sticky;left:0;z-index:1;background:var(--flaeche)}}@media(max-width:620px){.satz-matrix .tbl.tbl-karten.lohn-tbl tbody td.b:first-child{display:block;text-align:left}}.satz-abweichungen .satz-abw-liste{margin:4px 0 6px;padding-left:18px;columns:2 18rem;column-gap:var(--sp-5)}.satz-abweichungen .satz-abw-liste li{break-inside:avoid;overflow-wrap:break-word}
 .fgrid>.lbl:has(textarea.inp.ta){grid-column:1/-1}
 .ub-meta>.fns{flex:1 1 100%;min-width:0;overflow-wrap:break-word}
 @media(max-width:820px){.ub-btns .btn-wa{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
@@ -5493,7 +5493,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
      barre plus haute ne laisse pas cette regle derriere elle. Le !important
      etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
-  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden}
+  .content{padding:10px 10px 0!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */ /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : unten kein eigener Abstand mehr - die Fussleiste reserviert .mobbar-platz (Fussleistenhoehe plus Zone sure), sonst lagen 62 px Leere unter der letzten Zeile. Bank design.scroll-ueberall-2. Die verborgene .print-title am Ende zaehlt nicht als letztes Kind (Wochenplan, 18 px). */ .content>:last-child,.content>:last-child>:last-child,.content>:last-child>:last-child>:last-child,.content>:last-child>:nth-last-child(1 of :not(.print-title)),.content>:last-child>:nth-last-child(1 of :not(.print-title))>:last-child{margin-bottom:0}
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -5549,12 +5549,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .modal>.m-actions,.modal .m-actions{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
   .m-actions>button,.m-actions .btn,.m-actions .btn-ghost,.m-actions .btn-prim{width:100%;min-width:0;min-height:44px;justify-content:center}
   .modal .inp,.modal>.inp,.modal textarea.inp{width:100%;max-width:100%}
-  .modal>.inp,.modal>.filebtn.full{width:calc(100% - 24px)}
+  .modal>.inp,.modal>textarea.inp,.modal>.jw.inp,.modal>.filebtn.full,.modal>.lbl{width:calc(100% - 24px)/* EXT-11 28.10 : textarea, choix et libelle sortaient de 12 px a droite de la modale (banc ext11 1) */}
   .modal>.inp,.modal>.row2,.modal>.hint,.modal>.filebtn,.modal>.linkbtn,.modal>.lbl{margin-left:12px;margin-right:12px}
 
   /* 7 · TOASTS — en bas, pleine largeur : sur 390 px une phrase de 60 signes
         collee a droite sortait de l ecran. */
-  .toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:stretch}
+  .toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:stretch}.app-bg:has(.maapp>.tabbar)>.toasts{bottom:calc(80px + env(safe-area-inset-bottom))}.app-bg:has(.modal)>.toasts{top:calc(10px + env(safe-area-inset-top));bottom:auto/* EXT-11 28.10 : chez le Mitarbeiter au-dessus de la barre d onglets, modale ouverte en haut, jamais sur Senden (banc ext11 2) */}
   .toast{width:100%;text-align:center}
 
   /* 8 · PROFIL WAEHLEN — une carte par ligne, cibles au pouce. */
@@ -6517,7 +6517,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    7 + 44 + 7 = 58 px ; l en-tete se calait 18 px trop haut et passait derriere
    elle des le premier defilement. */
 @media(max-width:820px){
- .mainbar .wp button{width:44px;min-width:44px}
+ .mainbar .wp button{width:44px;min-width:44px}.mainbar .plansend{height:var(--tap);min-height:var(--tap)}
  .demoact .mainbar{top:calc(58px + env(safe-area-inset-top))}
 }
 /* ---- fin coquille & navigation — premium 05.09 ---- */
@@ -7033,11 +7033,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
  transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr),background var(--tr)}
 .wp button:hover:not(:disabled){border:var(--bd-strong);box-shadow:var(--sh-2)}
 .wp button:active:not(:disabled){transform:scale(.97);box-shadow:var(--sh-1)}
-.wp button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.wp button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}.mainbar .plansend{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;box-sizing:border-box;border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);background:var(--st-info-fl);color:var(--st-info);font-family:inherit;font-size:var(--fs-sm);font-weight:var(--fw-stark);white-space:nowrap;cursor:pointer;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr),opacity var(--tr)}.mainbar .plansend:hover:not(:disabled){border:var(--bd-strong);box-shadow:var(--sh-2)}.mainbar .plansend:active:not(:disabled){transform:scale(.97);box-shadow:var(--sh-1)}.mainbar .plansend:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}.mainbar .plansend[aria-busy="true"]{opacity:.62;cursor:progress}
 .wp select{border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);
  font-variant-numeric:tabular-nums;transition:border-color var(--tr),box-shadow var(--tr)}
 .wp select:hover{border:var(--bd-strong)}
-.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}
+.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.mainbar .plansend:focus-visible{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.plansend-i{font-size:var(--fs-md);line-height:1;flex:0 0 auto}.plansend-t{flex:0 0 auto}.plansend-n{flex:0 0 auto;min-width:20px;padding:0 5px;border-radius:999px;background:var(--st-info);color:var(--st-info-fl);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;line-height:18px;text-align:center}
 [data-theme=dark] .wp button,[data-theme=dark] .wp select{border-color:#303C4C}
 .plan-toolbar .conf-pill{border:var(--bd);border-radius:999px;box-shadow:var(--sh-1);
  color:#8F6E2C;font-variant-numeric:tabular-nums}
@@ -7173,7 +7173,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .frage-t{margin:var(--sp-2) 0 0;font-size:var(--fs-lg);line-height:1.5}
 .frage-det{margin-top:var(--sp-3);white-space:pre-line}
 .frage-blk{margin-top:var(--sp-3)}
-.frage-lbl{margin-bottom:var(--sp-2)}
+.frage-lbl{margin-bottom:var(--sp-2)}.frage-blk>.hint.frage-lbl{background:transparent;padding:0;margin-top:0;border-radius:0;font-weight:600}/* B-13 Folge-2 (R6) : das Etikett über dem Feld ist ein Etikett, kein graues Kästchen, das wie ein zweites Eingabefeld aussieht */
 .frage-geheim{display:flex;gap:var(--sp-2);align-items:stretch}
 .inp.frage-voll{width:100%;max-width:100%}
 @media(max-width:560px){
@@ -8071,7 +8071,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — LA CELLULE D ACTION d une ligne de paie : ses commandes tiennent sur une
      ligne au poste, et le bouton garde sa largeur propre. — */
-.lohn-zeile-akt{white-space:nowrap}
+.lohn-zeile-akt{white-space:nowrap}td.r.lohn-zeile-akt{white-space:normal;text-align:right}td.r.lohn-zeile-akt>*{white-space:nowrap}
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-prim,
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-ghost{width:auto}
 
@@ -8103,7 +8103,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   line-height:1.25;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);
   border-bottom:var(--bd-soft)}
  /* Chaque fait tient sur une ligne : son nom a gauche, sa valeur a droite. */
- .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex;align-items:baseline;
+ .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex;align-items:center;
   justify-content:space-between;gap:var(--sp-3);padding:var(--sp-1) 0;text-align:right}
  .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]:before{margin-bottom:0;flex:0 0 auto;
   text-align:left}
@@ -8889,7 +8889,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ckl-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
 .ckl-warn{border-left:3px solid ${C.amber};color:${C.amber}}
 .ckl-klein{font-size:var(--fs-xs);color:${C.slate}}
-.ckl-quelle{font-family:${FONT_MONO};font-size:var(--fs-xs)}
+/* R35 27.10.2026 : la source du bandeau Zwei Vorlagen a quitte l ecran de la Checkliste (Inhaber, Vorlage a) */
 .ckl-leer{font-size:var(--fs-sm)}
 .ckl-mini{margin-left:6px}
 /* La grille de l'en-tete : deux colonnes au bureau, une sous 430 px. */
@@ -9146,7 +9146,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.shell}}
 [data-theme=dark] .lnwv-empf{background:${C.shell3}}
-[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}}
+[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}} /* W2 · 27.10 — quittance : un point quitte la liste rouge (liseré vert, clair et sombre) et ses lignes grises se lisent en sombre (C.slate tombait sous AA) */ .lnwv-offen.pflicht-ok li{border-left-color:var(--green)} [data-theme=dark] .lnwv-offen li span{color:var(--tx-muted)}
 
 /* ============================================================
    C5 · 29.09.2026 — L'AKTE (.akt-*) et LE PANNEAU DE LA PHASE C (.phc-*).
@@ -9435,7 +9435,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
     les six teintes au-dessus de 3:1 sur #1B222D en les gardant
     distinguables entre elles. */
  --tc-aufhellung:79%;
- --fokus:${C.prim};
+ --fokus:${C.primDeep};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
     jamais ce qu un bouton peint. */
@@ -9506,7 +9506,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   --grund:${C.paper};--flaeche:${C.card};--flaeche-hoch:${C.card};
   --flaeche-tief:${C.lineSoft};--tinte:${C.ink};
   --linie:${C.line};--linie-weich:${C.lineSoft};--linie-stark:#E2D9C8;
-  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.prim};
+  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.primDeep};
   --st-ok:${C.green};--st-ok-fl:${C.greenSoft};
   --st-warn:${C.amber};--st-warn-fl:${C.amberSoft};
   --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
@@ -9837,7 +9837,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   gap:var(--sp-2);margin-top:var(--sp-4);
   padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten));
   background:var(--grund);border-top:1px solid var(--linie-weich)}
- .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
+ .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center} /* EXT-24, 28.10.2026 (3.5.5) : mit fester Fussleiste (Dispo .mobbar, MA .tabbar) klebt die Aktionsleiste UEBER ihr - bottom:0 legte sie beim Scrollen hinter die Leiste. */ /* EXT-24 28.10.2026 : auch die klebende Eingabe des Assistenten (.ja-gross .ja-eingabe) steckte unterwegs 62 px unter der Fussleiste ; RETEST-355-5-Bank. */ body:has(.mobbar,.maapp>.tabbar) .aktionen-unten,body:has(.mobbar) .ja-gross .ja-eingabe{bottom:calc(64px + var(--sicher-unten))}
 }
 /* ---- fin ANKER-P0-SPRACHE ---- */
 /* ============================================================
@@ -10088,7 +10088,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    commentaire y compterait comme une declaration. */
 [data-theme=dark] .ef-rot{background:${C.red};color:${C.redSoft}}
 [data-theme=dark] .ef-orange{background:${C.amber};color:${C.amberSoft}}
-[data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
+[data-theme=dark] .ef-grau{background:${C.shell3};color:var(--tx-body)}
 [data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}
 /* 01.10.2026 - S2 : le bloc des vacations touchees avait recu SON fond
@@ -10274,7 +10274,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .akt-kopf-sub,.ckl-kopf-sub,.dka-meta,.kvb-meta,.kst-hinweis,.lnwv-hinweis,
 .akt-klein,.ckl-klein,.akt-e-grund,.ckl-e-grund,.dka-e-grund,.kvb-e-grund,
 .akt-leer,.ckl-leer,.dka-leer,.kvb-leer,.kst-leer,.lnwv-leer,
-.akt-quelle,.ckl-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
+.akt-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
 .akt-paar dt,.ckl-paar dt,.dka-label,.kvb-label{
  color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-stark);
  text-transform:uppercase;letter-spacing:.06em;line-height:var(--lh-eng)}
@@ -11386,7 +11386,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  color:var(--tinte);line-height:var(--lh-eng)}
 .suche-zeile .fns{font-size:var(--t-klein);color:var(--tx-body)}
 .suche-zeile .suche-pfeil{color:var(--tx-body);flex:0 0 auto}
-.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--fokus)}
 .suche-zeile-aktiv b,.suche-zeile-aktiv .suche-pfeil{color:var(--tinte)}
 .suche-zeile-aktiv .fns{color:var(--tx-body)}
 /* LA MESURE A CORRIGE CETTE REGLE AVANT QU ELLE N ENTRE.
@@ -11398,7 +11398,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    seul des qu on eteignait la lumiere. Voici sa jumelle, a specificite
    egale et plus bas dans la feuille. Les jetons, eux, s inversent : on ne
    reecrit pas une couleur, on redit le role. */
-[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--fokus)}
 /* L icone du resultat : une taille de l echelle, pas une valeur au jugé. */
 .suche-zeile .suche-ic{font-size:var(--t-titel);line-height:1;flex:0 0 auto}
 
@@ -11696,7 +11696,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    cellule de la grille et sa cible au doigt tombe sous le minimum. */
 .lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
 .lnp-nur input{width:18px;height:18px;flex:none}
-.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
 .lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
@@ -11705,13 +11705,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
 .lnp-zeile-an{border-color:${C.prim}}
 .lnp-kopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
-.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
+span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
  overflow-wrap:break-word}
 .lnp-nr{color:${C.slate2};font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
-.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0}
+.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0;font-size:var(--fs-sm)}
 .lnp-naechste{display:flex;flex-wrap:wrap;gap:var(--sp-2);color:${C.slate};
  font-size:var(--fs-xs);overflow-wrap:break-word}
-.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0;align-items:flex-start}.lnp-akt>.lnp-form{order:1;flex:1 1 100%}
 .lnp-akt>button{min-height:44px}
 .lnp-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  padding:var(--sp-2);border-top:1px solid ${C.line}}
@@ -11732,7 +11732,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    [data-theme=dark] ne reprenait ces classes lnp (zero occurrence, mesure).
    LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
    --tx-body valent exactement ces constantes en clair et portent deja leur
-   valeur sombre (celle des jetons de styles.js:15). Poser une reprise par-dessus la
+   valeur sombre (celle des jetons de styles/tokens.js:15). Poser une reprise par-dessus la
    constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
    constante de build n est pas un theme : c est tout ce que le jeton apporte.
    .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME
@@ -12138,7 +12138,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* -- LES SIX FILTRES. Une rangee de choix discrets : le chip de la maison,
       sa cible au pouce, et son compteur en chiffres tabulaires. -- */
-.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}@media(min-width:621px){.modnav .aufg-filter>.lbl:first-child{flex:0 0 8.5rem;margin:0}}
 .aufg-filter .chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
 .aufg-f-z{min-width:22px;padding:0 6px;border-radius:var(--r-voll);
  background:var(--flaeche-tief);color:var(--tx-muted);
@@ -13296,7 +13296,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    ============================================================ */
 .lnd{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .lnd-kopf-t{min-width:0}
-.lnd-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnd-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)} .lnd-gutschrift{margin-top:var(--sp-1);font-size:var(--fs-sm);color:var(--tx-muted)}
 
 /* LA BALANCE DE LA FILE. Chaque marque montre ce qu elle retiendrait
    SEULE ; un etat inconnu se compte a part, jamais range dans un voisin. */
@@ -15024,8 +15024,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-grid.wm-zeilen.wm-linien{display:block;min-width:0;--wm-karte-h:150px;--wm-abstand:8px}
 .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:122px}
 .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:64px}
-.wm-linien .wm-kopfzeile{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);position:sticky;top:0;z-index:3;background:${C.paper};padding:2px 0 8px}
-.wm-linien .wm-kopfzeile .wm-kopf{position:static;box-shadow:none}
+.wm-linien .wm-kopfzeile{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);position:sticky;top:0;z-index:3;background:${C.paper};padding:2px 0 8px}@media screen and (min-width:621px){.wm-scroll:has(.wm-linien):not([style*="max-height"]){overflow:visible}.wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:var(--wm-kopf-oben,0px)}}/* W2 · 26.10.2026 — « la Datumsleiste reste FIXÉE ». Mesuré sur Staging : sans Kasten ouvert le style « maxH » est nul et c'est la PAGE qui défile ; or « .wm-scroll » (overflow:auto, pour l'horizontal) restait le conteneur de référence du sticky, et l'en-tête partait avec la page. Au-dessus de 620 px les colonnes sont en minmax(0,1fr) : rien ne déborde à l'horizontale, la boîte n'a pas à défiler, et l'en-tête colle à la PAGE juste sous la barre du haut (--wm-kopf-oben, mesurée par WochenboardGrid). Kasten ouvert (maxHeight en ligne) : la boîte défile elle-même et l'en-tête colle à son bord (top:0). Au téléphone, la boîte défile à l'horizontale (une colonne par écran) et c'est la barre des jours « .wm-tage-leiste » qui reste fixée sous la barre du haut. Impression non touchée. Posé en fin de ligne : le fichier garde ses 21440 lignes. */
+.wm-linien .wm-kopfzeile .wm-kopf{position:static;box-shadow:none}[data-theme=dark] .wm-linien .wm-kopfzeile{background:${C.nachtTief};box-shadow:0 1px 0 ${C.nachtLinie}}.wm-linien .wm-kopfzeile{box-shadow:0 1px 0 ${C.lineSoft}}[data-theme=dark] .wm-tage-leiste{background:${C.nachtTief};border-bottom-color:${C.nachtLinie}}/* W2 : l'en-tête fixé et la barre des jours du téléphone portaient le fond CLAIR en mode nuit ; et un filet le sépare des Baustellen qui passent dessous. */
 .wm-linie{background:${C.card};border:1px solid ${C.wmLinie};border-radius:12px;margin:0 0 12px;overflow:hidden}
 .wm-linie.wm-zl-rot{box-shadow:inset 3px 0 0 ${C.red}}
 .wm-band{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:1px solid ${C.lineSoft}}
@@ -15635,9 +15635,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
    elles-memes, puisque la grille est en auto-fit. Une ligne de plus vaut mieux
    qu un mot coupe en deux. */
 @media screen and (max-width:620px){
- .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));
+ .seg2:not(.ln-reiter):not(.mat-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));
   gap:6px;padding:4px}
- .seg2:not(.ln-reiter)>button{min-width:0;white-space:normal;
+ .seg2:not(.ln-reiter):not(.mat-reiter)>button{min-width:0;white-space:normal;
   padding-left:8px;padding-right:8px;font-size:var(--fs-sm)}
 }
 /* ---- fin LES MENUS DE CHAQUE MODULE ---- */
@@ -17976,7 +17976,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-style:normal;
  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:430px){
- .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))}
+ .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : am Telefon mit Fussleiste sitzt der Knopf IN der Leiste, rechts, in einem eigenen Platz (Hoehe der Leiste wie .mobbar-platz 64 px) - er liegt nie ueber einer Zeile, auch auf Seiten ohne Scroll. In der MA-Ansicht (Reiterleiste) blendet er sich am Seitenende aus (reines CSS, ohne Unterstuetzung wie bisher). */ body:has(.mobbar) .jd-knopf{width:var(--tap);height:var(--tap);right:calc(var(--sp-1) + var(--sicher-rechts));bottom:calc((64px - var(--tap)) / 2 + var(--sicher-unten));z-index:41} body:has(.jd-knopf) .mobbar{padding-right:calc(var(--tap) + var(--sp-2) + var(--sicher-rechts))} @supports (animation-timeline:scroll()){.maapp .jd-knopf{animation:jd-ende linear both;animation-timeline:scroll(root block);animation-range:calc(100% - 96px) 100%}} @keyframes jd-ende{to{opacity:0;visibility:hidden;pointer-events:none}}
  .jd-gesten .jd-g{flex:1 1 auto}
 }
 @media print{
@@ -18141,7 +18141,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    puces vit chez .maapp (la doctrine « plus de cadres dans des cadres »
    la recouvre ici de toute facon, un remede pose sous elle mentirait). */
 .lma-t{margin:0;font-size:var(--t-klein);font-weight:var(--fw-stark);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
-.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;
+.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;align-items:start;
  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--sp-2);min-width:0}
 .lma-h{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd);
  border-radius:var(--r-s);background:var(--flaeche);min-width:0}
@@ -19504,7 +19504,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    hors du defilement. Le tiroir du telephone garde sa propre hauteur.
    ============================================================ */
 @media (min-width:621px){
- .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:contain;
+ .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:auto;/* EXT-24, 28.10.2026 (Scrollen ueberall, Teil 2) : auto statt contain, wie die gemeinsame Regel (EXT-22) - am Ende des Assistenten dreht das Mausrad die Seite weiter. Bank design.scroll-ueberall-2. */
   padding-right:var(--sp-1);scrollbar-gutter:stable}
 }
 /* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile
@@ -19588,7 +19588,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 @media (min-width:621px){
  .maapp .tabbar{gap:var(--sp-1)}
- .maapp .tabbar button{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-s);font-size:var(--t-klein)}
+ .maapp .tabbar button{min-height:var(--tap);padding:0 var(--sp-1);border-radius:var(--r-s);font-size:var(--t-klein)/* EXT-11 28.10 : sp-4 de chaque cote laissait 39 px au mot dans une barre de 520 px (621 a 899 px) : Stun..., Mat..., Antr... (banc ext11 5) */}
  .maapp .tabbar button:hover{background:var(--flaeche-tief)}
  .maapp .tabbar button.on{background:none}
  /* Au bureau, la Mappe du jour s alignait 24 px en retrait de la bande
@@ -20059,7 +20059,7 @@ input[type=checkbox]:checked,.k2-days .daychip.on,[aria-pressed=true]{animation:
  .btn:active:not(:disabled),.btn-ghost:active:not(:disabled),.btn-prim:active:not(:disabled),.btn-addp:active:not(:disabled),
  .k2-mini:active:not(:disabled),.k2-chk:active,.k2-close:active,.k2-tag-dup:active,.k2-days .daychip:active,.k2-zusatz .linkbtn:active{transform:none}
 }
-/* ---- fin WORTLAUT 444 ---- */
+/* ---- fin WORTLAUT 444 ---- */ /* ============================================================ R3.5.5 EXT-27 : ouverture rendue (corps orphelin)
    CLAUSE 396 . 08.10.2026 - L AUDIT-MAPPE (lot Q6, avec Q7 branche).
    « il doi avoir tout les outils necessaires pour preparer un audit de la
    DB ». Quatre pas numerotes, une carte par chantier qui s ouvre sur ses
@@ -20226,7 +20226,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     ses pareilles : une liste de faits dans un panneau. */
  .qmu-liste{max-height:min(52vh,520px)}
  .fnl-wahlliste{max-height:min(34vh,300px)}
- .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none/* EXT-11 28.10 : la meme exception qu au telephone (Ausnahme genehmigt, Koordinator 28.10.2026), a la tablette Unterschrift speichern tombait a 779 sous une borne de 400 px (banc ext11 3, 768 px) */}
  .table-scroll.mv-journal-wrap{max-height:min(64vh,600px)}
  .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:auto;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
@@ -20253,8 +20253,8 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .wb-liste{max-height:min(56vh,480px)}
  .mat-engpass-grid{max-height:min(52vh,440px)}
  .qmu-liste{max-height:min(64vh,560px)}
- .fnl-wahlliste{max-height:min(40vh,320px)}
- .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}
+ .fnl-wahlliste{max-height:min(40vh,320px)} /* EXT-24, 28.10.2026 (3.5.5, Entscheid A, Koordinator PR 33) : am Telefon keine Liste in der Liste - die Funktionsliste ist hier keine eigene Scrollflaeche, die Seite scrollt ; die Wahllisten bleiben begrenzt. Gleiche Linie wie Klausel 311 und Wortlaut 507. Der Selektor wiegt mehr als die gemeinsame Regel (EXT-22), die unveraendert bleibt. Bank design.scroll-ueberall-2. */ .fnl .fnl-liste{max-height:none;overflow-y:visible}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none/* EXT-11 28.10 : pad ouvert, la borne 442 se leve, Unterschrift speichern reste dans la page (banc ext11 3). Ausnahme genehmigt, Koordinator 28.10.2026. Le commentaire vit DANS le bloc : place apres, il collait au selecteur suivant et wortlaut-442 ne lisait plus la borne de .table-scroll.mv-journal-wrap */}
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
   overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
@@ -20421,7 +20421,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jt-liste{max-height:min(52vh,440px)}
  .jah-neu .inp,.jah-neu .ja-btn{flex:1 1 100%}
 }
-/* ---- fin WORTLAUT 455 LOT C ---- */
+/* ---- fin WORTLAUT 455 LOT C ---- */ /* ============================================================ R3.5.5 EXT-27 : ouverture rendue (corps orphelin)
    WORTLAUT 454 . 08.10.2026 - LE SYSTEME DES DOSSIERS.
    « Le system des dossier doit etre programmer.. » : le dossier dure, il a
    un etat, des decisions, des gestes avec leur oui, et une liste en trois
@@ -21061,7 +21061,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 
  /* 9 · LE BOUTON FLOTTANT DE JOSAN se range au-dessus de la barre, plus
     petit, pour ne plus recouvrir la derniere ligne d une carte. */
- .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))}
+ .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ /* EXT-24 28.10.2026 : die Reiterleiste ist 65 px hoch ; .cbar klebte mit 58 px unterwegs 7 px unter ihr ; RETEST-355-5-Bank. */ .maapp .macontent{padding-bottom:calc(65px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));left:auto;transform:none;margin:0 auto} .macontent>:last-child,.macontent>:last-child>:last-child{margin-bottom:0} /* RETEST-355 R2, 29.10.2026 : MA > Plan bei 360 px scrollt nicht, also blendet sich der J-Knopf nie aus und lag ueber dem Notfall-Block (letzter Block). Der Block haelt rechts den Platz des Knopfs frei - nichts darunter ist verdeckt. */ .maapp .notfall{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
 
  /* 10 · 17.10.2026, Wilfrid : « la fenetre heute version mobile est trop
     touffu et doit etre premium, rafiner, beau soft ». Les composants de
@@ -21105,8 +21105,128 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     « pas de Schicht » parle doucement — un filet, pas une boite. */
  .maapp .sm-kopf{row-gap:2px}
  .maapp .sm-frei{border:0;border-left:2px solid var(--linie-stark);border-radius:0;background:none;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);color:var(--tx-muted)}
-}
+}@media (min-width:621px) and (max-width:1024px){.maapp{--fs-3xs:11px;--fs-xxs:11.5px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--t-display:var(--fs-3xl);--t-titel:var(--fs-2xl);--t-kopf:var(--fs-lg);--t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xs)/* EXT-11 28.10 (Koordinator, FRAGE 1) : la typographie du telephone (echelle sous 640 px, roles du bloc 495) etendue au Mitarbeiter jusqu a 1024 px ; a 768 px 56 textes de Heute et 77 du Profil etaient a 9 ou 10 px. Sous .maapp seulement : la Disposition ne bouge pas. Aucune taille nouvelle (banc ext11 6) */}.maapp .macontent :is(small,.fns,.kf-entry small,.ma-mat-meta span,.csk-meta,.ze-funktion,.ze-name,.lbl,.ma-an-item small,.antr-item small){font-size:var(--t-klein)}.maapp .macontent :is(.wchip,.tagfn,.vd-w,.vd-d,.csk-tag,.csk-ini,.st-chip,.kf-chip,.next-kick,.fs-wert,.today-dot,em){font-size:var(--t-mikro)}}
 /* ---- fin WORTLAUT 495 ---- */
+
+/* ============================================================
+   == ANKER-D2-LANGE-LISTEN == 25.10.2026 — LE DEFILEMENT STANDARD DES
+   LONGUES LISTES.
+
+   ORDRE DE WILFRID, 25.10.2026 : « la ou il ya des longues liste qui fait a
+   ce qu on doit bcp scroller..tu repare cela..je t ai dit que la taille des
+   info doit avoir un taille standart..et puis pourque la taille ne soit pas
+   indefinie il faut mettre un systeme de scrollage..repere dans tout l
+   application les zone a long defilement et met ce systeme de scrollage ».
+
+   LA LOI ETAIT DEJA ECRITE ET N ETAIT PAS TENUE. Le bloc de la l.3515 porte
+   depuis le 18.07 : « les tableaux ne doivent pas etre unendlich grand —
+   40 Mitarbeiter -> taille fixe et on scrolle », et la feuille a l idiome
+   (.tbl-wrap min(64vh,600px), .kf-liste min(60vh,560px), .table-scroll 62vh,
+   .feed-scroll 58vh, .nc-body min(58vh,480px)). Onze listes de l application
+   ne l avaient jamais recu, et chacune ecrivait sa hauteur dans la PAGE.
+
+   MESURE AU NAVIGATEUR, staging train 12, compte master, 1440 x 900
+   (scrollHeight du document, puis du conteneur) :
+     unterkunft     92 013 px (102,2 ecrans)  .uke-liste   91 033 px, 90 cas
+     stamm          68 794 px ( 76,4)         .fnl-liste   58 954 px, 125
+     datencenter    55 659 px ( 61,8)         .dz-tabelle  53 962 px, 340
+     msgs           10 770 px ( 12,0)         .msgs-list    7 523 px, 125
+     durchfuehrung   9 611 px ( 10,7)         .pkx          6 309 px, 26
+     assistent       9 234 px ( 10,3)         .kat-wrap     7 674 px, 17
+     lohnmonat       8 687 px (  9,7)         .sec-b>.drow  7 410 px, 192
+     ln              7 887 px (  8,8)         .sec-b>.ln-card 6 163 px, 26
+     antr            7 092 px (  7,9)         .sec-b>.antrag-row
+     todos           5 537 px (  6,2)         .aufg-liste   2 652 px, 35
+     abwesenheiten   5 060 px (  5,6)         .sec-b>.kf-item 3 930 px, 19
+     qmcockpit       3 450 px (  3,8)         .qmu-raeume   1 316 px, 6
+   et, relevee apres la pose en balayant ce qui restait non borne :
+     stamm (PSA)                              .sec-b>.psa-row 1 438 px, 13
+
+   UNE SEULE REGLE, UN SEUL JETON — pas dix regles ad hoc. La taille standard
+   est celle que la maison ecrit DEJA pour .kf-liste, « LA liste de l
+   application » (139 emplois dans 45 fichiers, note de la l.17819) : le jour
+   ou Wilfrid veut une autre hauteur, une seule valeur change.
+
+   ELLE EST INERTE QUAND LA LISTE EST COURTE : max-height ne s active que si
+   le contenu depasse (c est la phrase du bloc de la l.3515). Une liste de
+   trois cartes ne bouge pas d un pixel.
+
+   LA TAILLE DES BLOCS D INFO, MESUREE (hauteur mediane d un item, meme
+   mesure) : msgs 59, todos 68, durchfuehrung 222, assistent 428, stamm 449
+   — tous tiennent dans la fenetre standard. UN SEUL n y tient pas :
+   .uke-fall, le cas d un Mitarbeiter dans l Unterkunft, 972 px de mediane
+   (939 au plus court, 1 112 au plus long), presque DEUX fenetres. La liste
+   reste bornee — sans elle la page faisait cent deux ecrans — mais on y lit
+   un cas a la fois. C est l autre moitie de l ordre du 25.10, « la taille
+   des info doit avoir un taille standart », et elle ne se tient pas dans la
+   feuille : il faut raccourcir ou replier LE CAS (son composant,
+   UnterkunftEntscheidung.jsx). Question posee, pas tranchee.
+
+   POURQUOI CE N EST PAS LA « FAUTE 6 DE L ETALON » (un cadre qui defile DANS
+   une page qui defile, cf. les notes des l.16246 et l.16760) : la page
+   revient a un ecran et demi, donc l ascenseur de la liste devient le SEUL
+   long defilement de l ecran. La faute 6 naissait d une lucarne etroite dans
+   une page de trois ecrans ; ici elle disparait avec les cent deux ecrans.
+
+   LE DATENCENTER EST DANS CE GROUPE, ET C EST UNE REPONSE, PAS UN OUBLI DE
+   LA CLAUSE 311. Son tableau des documents (.dz-tabelle, 340 lignes,
+   53 962 px, la page a 55 659 px soit 61,8 ecrans) est la deuxieme plus
+   longue zone de l application, et sa borne avait ete retiree PAR CLAUSE :
+   la clause 311 du Wortlaut, « le cadre du tableau ne defile plus en hauteur
+   dans la page » (l.16760-16762), tenue par le banc
+   wortlaut-311-redesign-fenetre-3 ET son MUTANT — c est ce MUTANT qui a
+   arrete la premiere pose, et qui a fait poser la question au lieu de
+   passer outre. La question a ete posee avec sa mesure, et la reponse est
+   tombee dans la fenetre du lot le 25.10 : « corrige et continu ». La borne
+   revient donc, AU BUREAU SEULEMENT (a 1024 et 1440) : la page tombe de
+   55 659 a 2 236 px, 61,8 -> 2,5 ecrans.
+
+   LA CLAUSE 311 N EST PAS EFFACEE, ELLE EST RE-VISEE. Sa raison etait la
+   « faute 6 de l etalon » — un cadre qui defile DANS une page qui defile —
+   mesuree quand le tableau faisait 1 599 px pour un cadre de 558. A 53 962 px
+   la faute a change de camp : c est la PAGE qui defile de soixante-deux
+   ecrans, et borner le cadre la supprime au lieu de la creer. AU TELEPHONE
+   (sous 620 px) rien ne bouge : .table-scroll.tbl-karten garde son
+   max-height:none !important (l.8273), les lignes sont des CARTES et une
+   lucarne de 60 vh y serait le defaut que la clause 311 nommait. La ligne
+   d origine (l.16762) est laissee en place, intacte ; c est celle d ici qui
+   la couvre, et elle se retire en une ligne.
+   ============================================================ */
+:root{--h-lange-liste:min(60vh,560px)}
+.lange-liste,
+.uke-liste,.fnl-liste,.msgs-list,.aufg-liste,.pkx,.kat-wrap,.qmu-raeume,
+.chat-schichtliste,
+.sec-b:has(>.drow),.sec-b:has(>.ln-card),.sec-b:has(>.antrag-row),.sec-b:has(>.kf-item),
+.sec-b:has(>.psa-row),
+.dz-tabelle>.table-scroll{
+ max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:auto} /* EXT-22, 28.10.2026 (Scrollen ueberall) : DIE GEMEINSAME REGEL. contain hielt das Mausrad fest - eine begrenzte Liste am Ende (Funktionen in den Stammdaten) oder eine Liste, die gar nicht ueberlaeuft (Anträge, Speicher), gab nichts an die Seite weiter : die Seite stand still, ihr Ende war nicht erreichbar. auto gibt am Ende der Liste an die Seite weiter (wie Wortlaut 507). Bank design.scroll-ueberall. */
+/* A L IMPRESSION, RIEN N EST COUPE : le jeton passe a none et la hauteur
+   redevient automatique, donc overflow:auto ne rogne plus rien. Un seul
+   endroit a changer, pour les quinze selecteurs ci-dessus — la maison le dit
+   deja pour .table-scroll (l.899). */
+@media print{:root{--h-lange-liste:none}}
+/* LA RECHERCHE D UNE LISTE BORNEE RESTE SOUS LES YEUX. .msgs-list porte SON
+   champ de recherche DANS la liste (App.jsx l.13824) : bornee sans rien
+   d autre, le champ partait vers le haut au premier coup de molette et on
+   cherchait un Mitarbeiter sans voir ou taper. Sa marge haute tombe a zero,
+   sinon le contenu defilerait dans les deux pixels laisses au-dessus. Son
+   fond est deja pose (l.1445 et l.1523, clair et sombre). */
+.msgs-list>.inp.msearch{position:sticky;top:0;z-index:2;margin-top:0}
+/* LE CAS DE L UNTERKUNFT SE REPLIE — l autre moitie de l ordre du 25.10,
+   « la taille des info doit avoir un taille standart ». Mesure du jour,
+   hauteur MEDIANE d un item : msgs 59 px, todos 68, durchfuehrung 222,
+   assistent 428, stamm 449 — tous tiennent dans la fenetre standard. Le cas
+   de l Unterkunft, lui, mesure 972 px de mediane (939 a 1 112) sur 90 cas :
+   presque DEUX fenetres. Borner la liste ne suffisait pas, on y lisait la
+   moitie d un cas ; il se replie donc, et ce depliant est celui que l ecran
+   emploie deja pour la Suchfiche (.uke-fiche-auf, l.14238) — meme cible de
+   pouce, meme forme, aucun idiome neuf. */
+.uke-fall-mehr{min-width:0}
+.uke-fall-mehr-auf{cursor:pointer;min-height:var(--tap);display:inline-flex;align-items:center;
+ gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.uke-fall-mehr-auf:hover,.uke-fall-mehr[open]>.uke-fall-mehr-auf{color:var(--tx-body)}
+.uke-fall-mehr-auf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* ---- fin ANKER-D2-LANGE-LISTEN ---- */
 
 /* ============================================================
    17.10.2026, suite de la passe Heute : « mm version computer desktop
@@ -21115,12 +21235,12 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    filet haut flottant, leurs titres au meme poids que les chiffres, et
    les puces d etat un semis de mots nus. Au-dessus de 620 px seulement :
    le filet haut tombe (l air separe les colonnes, le rail d accent reste
-   seul a parler pour l etat), le titre d horizon devient une
-   mini-etiquette, les chiffres montent d un cran, et les puces
-   reprennent la pilule douce de la passe du telephone — un fond, jamais
-   un lisere. Jetons seuls, aucune couleur en dur. */
+   seul a parler pour l etat), le titre devient une mini-etiquette, les
+   chiffres montent d un cran, et les puces reprennent la pilule douce du
+   telephone. T10, 24.10 : ce rail (box-shadow inset de 2px, l.19662) avait
+   perdu sa gouttiere ici — le padding ci-dessous la rend. Jetons seuls. */
 @media (min-width:621px){
- .maapp .lma-h{border-top:0;padding:var(--sp-1) 0}
+ .maapp .lma-h{border-top:0;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3)}
  .maapp .lma-h-t{font-size:var(--fs-xs);font-weight:var(--fw-stark);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
  .maapp .lma-zahlen{font-size:var(--t-text)}
  .maapp .lma-dimensionen{gap:var(--sp-2)}
@@ -21236,7 +21356,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    ============================================================ */
 .dle-mitte{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
 .dle-mitte>.dle-flaeche{flex:1 1 auto;min-height:120px}
-.dle-pad{box-sizing:border-box;flex:0 0 auto;max-height:58%;overflow-y:auto;overscroll-behavior:contain;
+.dle-pad{box-sizing:border-box;flex:0 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;/* HOTFIX 4 (#43) : 58 % coupait Fertig a 360 x 740 (778 pour 740) ; le pad prend sa hauteur, la feuille garde ses 120 px */
  padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
  border-top:1px solid var(--linie);background:var(--flaeche)}
 .dka-kpad{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -21244,7 +21364,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dka-kpad-name>span{font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--akzent-tx)}
 .dka-kpad-name>.inp{min-height:var(--tap);font-size:var(--fs-md)}
 .dka-kpad .signatur-pad{width:100%;box-sizing:border-box}
-.dka-kpad-fertig{min-height:var(--tap);width:100%}
+.dka-kpad-fertig{min-height:var(--tap);width:100%;position:sticky;bottom:0;z-index:1}
 .dka-bauue{white-space:normal}
 .dka-unterschrift-leiste{margin-top:var(--sp-2)}
 .dka-unterschrift-leiste>.dka-e-grund{flex:1 1 100%;margin:0}
@@ -21253,16 +21373,16 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 @media (max-height:500px) and (orientation:landscape){
  .dle-mitte{flex-direction:row}
  .dle-mitte>.dle-flaeche{min-height:0}
- .dle-pad{flex:0 0 46%;max-height:none;max-width:420px;border-top:0;border-left:1px solid var(--linie);
+ .dle-pad{flex:0 0 60%;max-height:none;max-width:560px;border-top:0;border-left:1px solid var(--linie);
   padding-bottom:var(--sp-2)}
- .dka-kpad{gap:var(--sp-1)}
+ .dka-kpad{gap:var(--sp-1) var(--sp-2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-auto-flow:row dense;align-items:start}.dka-kpad>.dka-kpad-name{grid-column:1}.dka-kpad>.signatur-wrap{grid-column:2;grid-row:1/span 3}.dka-kpad>.dka-kpad-fertig{grid-column:2;grid-row:4}.dka-kpad>[role=alert]{grid-column:1/-1/* HOTFIX 4 (#43) : couche, 337 px pour 394 de pad, Fertig a 394..439 sous le bord ; les noms a gauche, le trait et Fertig a droite */}
 }
 @media (min-width:1024px) and (min-height:600px){
  .dle-voile:has(.dle-pad){background:var(--flaeche)}
  .dle-pad{max-height:46%}
 }
 /* ---- fin WORTLAUT 513 ---- */
-
+/* B-04 v2 : Unterschrift quer im Vollbild, eigene Datei (src/styles/signatur-quer.js) */${SIGNATUR_QUER_CSS}${UK_BEDARF_CSS}
 /* ============================================================
    WORTLAUT 512, 08.10.2026 : LES LISTES RENDENT LEURS LIGNES ECRASEES.
    « regarde les erreur c est a corriger....il ya bcp d erreur comme ca
@@ -21317,4 +21437,4 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 
-`;
+`+TABLET_CSS+QUALITAET_CSS;

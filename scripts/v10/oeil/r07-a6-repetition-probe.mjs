@@ -326,7 +326,7 @@ try {
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
 
-  const okNav1 = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Scheine", { p: page });
+  const okNav1 = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Befähigungen", { p: page });
   if (!okNav1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 
@@ -398,7 +398,7 @@ try {
   }
   if (!repriseOk) throw new Error("la reprise apres F5 n'a pas rendu le side-nav (session perdue ou ecran fige)");
   await stabil(page, { minMs: 400 });
-  const okRenav = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Scheine", { p: page });
+  const okRenav = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Befähigungen", { p: page });
   if (!okRenav) throw new Error("re-navigation 'Dokumente & Scheine' apres F5 a echoue");
   await stabil(page, { minMs: 400 });
   await ouvrirUnterlagenkasten(page);
@@ -424,7 +424,7 @@ try {
   // ============================================================
   // 03.09 : le retour au registre etait clique sans jamais etre lu -- un
   // clic rate faisait mesurer la bascule Pflicht sur le mauvais ecran.
-  const okRetourTypen = await klick("Dokumente & Scheine", { p: page });
+  const okRetourTypen = await klick("Dokumente & Befähigungen", { p: page });
   if (!okRetourTypen) throw new Error("retour au registre 'Dokumente & Scheine' a echoue avant la double bascule");
   await stabil(page, { minMs: 300 });
   const avantBasculeStorage = await lireStorage(page);

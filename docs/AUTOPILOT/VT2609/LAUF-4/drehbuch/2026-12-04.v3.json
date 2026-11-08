@@ -24,7 +24,9 @@
     "funktion": "175 SA W",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-04"
+    "datum": "2026-12-04",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -69,22 +71,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -115,7 +102,9 @@
     "funktion": "225 ARB W",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-04"
+    "datum": "2026-12-04",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -160,22 +149,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -195,18 +169,20 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/einsatzleiter/4",
-   "prosa": "Schicht M12 · VT2609-B04 Saarbrücken · 200 ARB · 06:00-18:00",
-   "text": "L'Einsatzleitung planifie M12 (Ioana Dumitru) sur VT2609-B04 Saarbrücken, fonction 200 ARB, de 06:00 à 18:00",
+   "prosa": "Schicht M12 · VT2609-B04 Saarbrücken · 200 HELFER · 06:00-18:00",
+   "text": "L'Einsatzleitung planifie M12 (Ioana Dumitru) sur VT2609-B04 Saarbrücken, fonction 200 HELFER, de 06:00 à 18:00",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
    "eingabe": {
     "maId": "m12",
     "baustelle": "B04",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-04"
+    "datum": "2026-12-04",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -251,22 +227,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -834,7 +795,11 @@
     "baustelle": "B04",
     "betrag": 300,
     "fall": "véhicule changé",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "startAdresse": "Bahnhofstraße 1, 66111 Saarbrücken",
+    "zielAdresse": "Bahnhofstraße 1, 66111 Saarbrücken"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -876,42 +841,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -1025,7 +955,11 @@
     "baustelle": "B04",
     "betrag": 300,
     "fall": "Startpunkt changé",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "startAdresse": "Bahnhofstraße 1, 66111 Saarbrücken",
+    "zielAdresse": "Bahnhofstraße 1, 66111 Saarbrücken"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1067,42 +1001,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -1545,7 +1444,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -1627,7 +1526,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -1890,7 +1789,9 @@
     "von": "08:00",
     "bis": "16:00",
     "datum": "2026-12-04",
-    "fall": "Ausgleich dérivé, 450 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 450 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1935,22 +1836,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1982,7 +1868,9 @@
     "von": "08:00",
     "bis": "15:38",
     "datum": "2026-12-04",
-    "fall": "Ausgleich dérivé, 428 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 428 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Burak Şahin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2027,22 +1915,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2272,7 +2145,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-04",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2317,22 +2192,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2460,7 +2320,10 @@
     "nr": 15,
     "maId": "m12",
     "betrag": 300,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "betragFreigegeben": 300
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2509,25 +2372,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr15#v3"
@@ -2558,7 +2403,10 @@
     "nr": 16,
     "maId": "m12",
     "betrag": 300,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "betragFreigegeben": 300
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2607,25 +2455,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr16#v3"
@@ -2842,7 +2672,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen",
+     "anker": "verwaltung.dokument-neu",
      "ankerArt": "be"
     },
     {
@@ -2965,9 +2795,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m01"
+     "konto": "p-vt2609-m01",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3062,9 +2893,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m03"
+     "konto": "p-vt2609-m03",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3219,9 +3051,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m13"
+     "konto": "p-vt2609-m13",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -5112,7 +4945,8 @@
     "datum": "2026-12-04",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5158,27 +4992,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -5188,17 +5003,17 @@
    }
   },
   {
-   "id": "2026-12-04|lohn|buero-pruefen|M09#v3",
+   "id": "2026-12-04|gf|buero-pruefen|M09#v3",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T12:40",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/lohn/0",
    "prosa": "Bürotag M09 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M09 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M09 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -5244,23 +5059,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-04|lohn|buero-erfassen|M09#v3"
@@ -5385,7 +5185,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › blicke-suche",
-     "anker": "dcb-r1",
+     "anker": "datencenter.blicke",
      "ankerArt": "be"
     }
    ],
@@ -5432,7 +5232,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › blicke-suche",
-     "anker": "dcb-r2",
+     "anker": "datencenter.suche.stand",
      "ankerArt": "be"
     }
    ],
@@ -5478,7 +5278,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › dossiers",
-     "anker": "dcd-r1",
+     "anker": "datencenter.dossiers",
      "ankerArt": "be"
     }
    ],
@@ -5525,7 +5325,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › dossiers",
-     "anker": "dcd-r2",
+     "anker": "datencenter.dossiers.system",
      "ankerArt": "be"
     }
    ],
@@ -5571,7 +5371,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › fiche",
-     "anker": "dcf-r1",
+     "anker": "datencenter.fiche",
      "ankerArt": "be"
     }
    ],
@@ -5618,7 +5418,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › zu-klaeren",
-     "anker": "dcz-r1",
+     "anker": "datencenter.situationen",
      "ankerArt": "be"
     }
    ],
@@ -5665,8 +5465,9 @@
     {
      "profil": "master",
      "schirm": "datencenter › zu-klaeren",
-     "anker": "dcz-r2",
-     "ankerArt": "be"
+     "anker": "datencenter.suche.volltext",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:518"
     }
    ],
    "kontrollen": [],
@@ -5679,7 +5480,10 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+   "ankerProsa": [
+    "dcz-r2"
+   ]
   },
   {
    "id": "2026-12-04|master|datencenter-zu-klaeren|dcz-r3#v3",
@@ -5711,7 +5515,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › zu-klaeren",
-     "anker": "dcz-r3",
+     "anker": "datencenter.situationen.quellen",
      "ankerArt": "be"
     }
    ],
@@ -5774,7 +5578,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -5959,7 +5763,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6682,7 +6486,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6764,7 +6568,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6846,7 +6650,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7289,7 +7093,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],

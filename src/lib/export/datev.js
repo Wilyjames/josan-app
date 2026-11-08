@@ -1,7 +1,8 @@
 // ============================================================
 //  Export DATEV (493/633) — deux fichiers exploitables par le Steuerberater.
 //  Conventions DATEV/allemandes : séparateur « ; », décimale virgule,
-//  dates JJMMAAAA, encodage à sauver en UTF-8 (BOM ajouté au download).
+//  dates JJMMAAAA, encodage UTF-8. Le BOM ne se pose qu'au download, et
+//  jamais sur un fichier DATEV (règle du 27.10, `brand.js#csvMitBom`).
 //
 //   1) datevLohnCsv   — récap Lohn par Mitarbeiter (Personalnr, Stunden, Brutto)
 //                       pour l'import en préparation de paie.
@@ -13,6 +14,8 @@
 //  Fonctions PURES et testées. Le déclenchement du download est séparé
 //  (csvDownload) pour rester testable sans DOM.
 // ============================================================
+import { csvMitBom } from "./brand.js";
+
 const two = (n) => String(n).padStart(2, "0");
 
 // 03.09.2026, agents (rejeu du refus R01) — UN BELEGDATUM ALLEMAND PARTAIT
@@ -362,11 +365,18 @@ export function buchungsstapelSaetze({ regRows = [], manuelle = [], usedNr = nul
 }
 
 // ============================================================
-//  Download (avec BOM UTF-8 pour Excel/DATEV)
+//  Download
+//  28.10.2026 · EXT-06 · BEFUND E06-2 — LE BOM PARTAIT AUSSI DANS LE DATEV.
+//  Cette porte posait « \uFEFF » devant TOUT fichier, donc devant
+//  `DATEV_Lohn_*.csv` et `DATEV_Buchungen_*.csv` (Statistik) : l'en-tête EXTF
+//  commençait par « \uFEFFEXTF ». La règle du 27.10 (Koordinator) est écrite
+//  dans `brand.js#csvMitBom` — BOM pour Excel, jamais pour un fichier DATEV —
+//  et les portes de la paie la suivaient déjà. On la DEMANDE ici, sans la
+//  recopier : le Rentabilität-CSV (n°88) garde son BOM.
 // ============================================================
 export function csvDownload(text, dateiname) {
   if (typeof document === "undefined") return;
-  const blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob([csvMitBom(dateiname, text)], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = dateiname;

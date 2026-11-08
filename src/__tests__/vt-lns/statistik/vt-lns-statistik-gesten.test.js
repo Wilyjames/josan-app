@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  VT-LNS · STATISTIK ② — LES GESTES DU STATISTIKER, LES DEUX SENS
 //
@@ -200,15 +201,20 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
   // contrôlé portent désormais un SECOND mouvement chacune : treize positions
   // deviennent quinze, sans qu'un seul euro change de camp — les totaux, eux,
   // sont vérifiés inchangés aux assertions d'argent de ce même fichier.
-  it("au départ : quinze Vorschläge ouverts, tous « direkt », rien de pauschal", () => {
+  // R3.4 S3 (28.10.2026) : les sept positions Kraftstoff portent leur Baustelle
+  // à la source (l'Anfrage) — « automatisch zugeordnet », plus une proposition
+  // ouverte. Quinze positions, huit Vorschläge ouverts ; l'argent ne bouge pas.
+  it("au départ : quinze positions, huit Vorschläge ouverts + sept automatisch, tous « direkt », rien de pauschal", () => {
     const liste = kostenZuordnungListe({ kostenPositionen: W.kostenPositionen,
       decisions: W.stat.zuordnungen, einstellungen: W.stat.einstellungen,
       baustellen: W.rent.zeilen.map((z) => ({ baustelle: z.baustelle, anr: z.anr })) });
     expect(liste).toHaveLength(15);
-    expect([...new Set(liste.map((x) => x.status))]).toEqual(["vorschlag"]);
+    expect([...new Set(liste.map((x) => x.status))].sort()).toEqual(["automatisch", "vorschlag"]);
+    expect(liste.filter((x) => x.status === "automatisch").every((x) => x.kategorie === "kraftstoff")).toBe(true);
+    expect(liste.filter((x) => x.status === "vorschlag")).toHaveLength(8);
     expect([...new Set(liste.map((x) => x.wirkung))]).toEqual(["direkt"]);
     expect(liste.every((x) => x.zielBaustelle && !x.pauschal)).toBe(true);
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(15);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(8);
   });
 
   it("① Vorschlag übernehmen — l'argent ne bouge pas, l'état devient « bestätigt »", async () => {
@@ -223,7 +229,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
       expect(E2(zeile(r, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
     // Une décision prise sur quinze — décision 33, deux mouvements par Anfrage
     // contrôlée ; le nombre change, pas l'euro (vérifié juste au-dessus).
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(14);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(7);
   });
 
   it("② manuell zuordnen — 300,00 € quittent B01 pour B02, et B03 ne bouge pas", async () => {
@@ -283,7 +289,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     for (const key of KEYS)
       expect(E2(zeile(res, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
     expect(res.pauschal.gesamt).toBe(0);
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(15);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(8);
     // Le motif est OBLIGATOIRE : défaire une décision d'argent en est une.
     await expect(statistikRepository.zuordnungenZuruecksetzen({ kostenIds: [kp.id],
       akteur: AKTEURE.statistiker.name, drole: "statistiker", grund: "" }))
@@ -325,10 +331,12 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     const res = await rentabilitaetFrisch();
     expect(E2(res.pauschal.gesamt)).toBe(1000);
     expect(E2(res.summe.kosten), "la masse ne change pas").toBe(24035);
-    // Les colonnes « Sonstige » ne portent plus que le logement.
+    // Les colonnes « Sonstige » sont vides ; le logement a SA colonne (R3.4 S2).
     expect(E2(zeile(res, "NW-B01").sonstige)).toBe(0);
-    expect(E2(zeile(res, "NW-B02").sonstige)).toBe(700);
-    expect(E2(zeile(res, "NW-B03").sonstige)).toBe(1000);
+    expect(E2(zeile(res, "NW-B02").sonstige)).toBe(0);
+    expect(E2(zeile(res, "NW-B03").sonstige)).toBe(0);
+    expect(E2(zeile(res, "NW-B02").unterkunft)).toBe(700);
+    expect(E2(zeile(res, "NW-B03").unterkunft)).toBe(1000);
   });
 
   it("⑦ le Rückweg d'ensemble — tout se défait, et le journal dit qui, quoi, pourquoi", async () => {
@@ -455,11 +463,11 @@ describe("§16 · Wirtschafts-Regeln — le seuil se règle, puis « Standard he
 //  ⑧ §16 — LES EXPORTS, AU NIVEAU DES DONNÉES PRODUITES
 // ============================================================
 describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () => {
-  it("CSV : onze colonnes, trois lignes et une Summe qui vaut le pied du tableau", () => {
+  it("CSV : douze colonnes (R3.4 S2 : + Unterkunft), trois lignes et une Summe qui vaut le pied du tableau", () => {
     const txt = rentabilitaetCsv(W.rent);
     const lignes = txt.trim().split("\r\n");
     expect(lignes[0].split(";")).toEqual(["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff",
-      "Material", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"]);
+      "Material", "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"]);
     expect(lignes).toHaveLength(5);
     const nombre = (s) => E2(+String(s).replace(/\./g, "").replace(",", "."));
     for (const key of KEYS) {
@@ -468,18 +476,19 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
       expect(nombre(c[2]), `${key} Erlös`).toBe(E2(z.erloes));
       expect(nombre(c[3]), `${key} Lohn`).toBe(E2(z.lohn));
       expect(nombre(c[5]), `${key} Material`).toBe(E2(z.material));
-      expect(nombre(c[8]), `${key} Kosten`).toBe(E2(z.kosten));
-      expect(nombre(c[9]), `${key} Gewinn`).toBe(E2(z.gewinn));
+      expect(nombre(c[6]), `${key} Unterkunft`).toBe(E2(z.unterkunft));
+      expect(nombre(c[9]), `${key} Kosten`).toBe(E2(z.kosten));
+      expect(nombre(c[10]), `${key} Gewinn`).toBe(E2(z.gewinn));
     }
     const s = lignes[4].split(";");
     expect(s[0]).toBe("Summe");
     expect(nombre(s[3]), "Lohn").toBe(18000);
-    expect(nombre(s[8]), "Kosten Gesamt (24.100 du cahier §14 − 65,00 rendus, LNS-009)").toBe(24035);
-    expect(nombre(s[9]), "Gewinn").toBe(E2(W.rent.summe.gewinn));
+    expect(nombre(s[9]), "Kosten Gesamt (24.100 du cahier §14 − 65,00 rendus, LNS-009)").toBe(24035);
+    expect(nombre(s[10]), "Gewinn").toBe(E2(W.rent.summe.gewinn));
     // La ligne Summe du fichier EST celle de l'écran, colonne par colonne.
-    expect([2, 3, 4, 5, 6, 7, 8, 9].map((i) => nombre(s[i])))
+    expect([2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => nombre(s[i])))
       .toEqual([W.rent.summe.erloes, W.rent.summe.lohn, W.rent.summe.kraftstoff,
-        W.rent.summe.material, W.rent.summe.sonstige, W.rent.summe.pauschalUmlage,
+        W.rent.summe.material, W.rent.summe.unterkunft, W.rent.summe.sonstige, W.rent.summe.pauschalUmlage,
         W.rent.summe.kosten, W.rent.summe.gewinn].map(E2));
   });
 
@@ -940,7 +949,7 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
     for (const s of summen) expect(s).toBe(kopf);
   });
 
-  it("…et les cinq listes comptent enfin ONZE : en-tête, lignes, pied, alignement, format, largeurs", () => {
+  it("…et les cinq listes comptent enfin DOUZE (R3.4 S2) : en-tête, lignes, pied, alignement, format, largeurs", () => {
     // RESSERRÉ (BEFUND LNS-008, réparé le 05.09 au soir). Ce banc gardait la
     // mesure d'avant — en-tête 11, lignes 11, pied 10, sur les DEUX exports —
     // et les trois voisines du même oubli : `ausrichtung` (PDF), `format` et
@@ -951,11 +960,11 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
     // trou se rouvrir.
     const seg = tab();
     const kopf = felder(seg, seg.indexOf("const kopf = ["));
-    expect(kopf, "Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material · Sonstige "
-      + "· davon Pauschal · Kosten · Gewinn · Marge %").toBe(11);
+    expect(kopf, "Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material · Unterkunft (R3.4 S2) "
+      + "· Sonstige · Pauschal · Kosten · Gewinn · Marge %").toBe(12);
     const pdfZeilen = seg.indexOf("zeilen: res.zeilen.map((r) => [");
     expect(felder(seg, pdfZeilen + "zeilen: res.zeilen.map((r) => ".length),
-      "les lignes de données").toBe(11);
+      "les lignes de données").toBe(12);
     let p = -1;
     const summen = [];
     while ((p = seg.indexOf('summe: [tt("Summe")', p + 1)) !== -1) summen.push(felder(seg, p));
@@ -972,17 +981,19 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
     // qu'à l'œil, sur la feuille imprimée.
     const kopf = ["Baustelle", "Kunde", "Erlös", "Lohn", "Kraftstoff", "Material",
       "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge %"];
+    // L'ancienne colonne « Sonstige » portait aussi l'Unterkunft (avant R3.4 S2).
+    const alteSonstige = (r) => Math.round(((+r.sonstige || 0) + (+r.unterkunft || 0)) * 100) / 100;
     const zeilen = W.rent.zeilen.map((r) => [r.baustelle, r.kunde, r.erloes, r.lohn,
-      r.kraftstoff, r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge]);
+      r.kraftstoff, r.material, alteSonstige(r), r.pauschalUmlage, r.kosten, r.gewinn, r.marge]);
     // Le pied tel que l'écran le compose aujourd'hui — Material manque.
     const summeWieImScreen = ["Summe", "", W.rent.summe.erloes, W.rent.summe.lohn,
-      W.rent.summe.kraftstoff, W.rent.summe.sonstige, W.rent.summe.pauschalUmlage,
+      W.rent.summe.kraftstoff, alteSonstige(W.rent.summe), W.rent.summe.pauschalUmlage,
       W.rent.summe.kosten, W.rent.summe.gewinn, W.rent.summe.marge];
     const b = tabelleBlock({ kopf, zeilen, summe: summeWieImScreen });
     expect(b.summe).toHaveLength(10);
     expect(b.kopf).toHaveLength(11);
     // Ce que le lecteur voit : sous « Material », le total des Sonstige.
-    expect(b.summe[kopf.indexOf("Material")]).toBe(String(W.rent.summe.sonstige));
+    expect(b.summe[kopf.indexOf("Material")]).toBe(String(alteSonstige(W.rent.summe)));
     expect(b.summe[kopf.indexOf("Material")], "2.700 € annoncés là où 1.600 € sont dus")
       .toBe("2700");
     // …et sous « Kosten », le bénéfice.

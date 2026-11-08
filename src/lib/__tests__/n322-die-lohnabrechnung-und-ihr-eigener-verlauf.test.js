@@ -200,7 +200,7 @@ describe("n°322 · UNIT ② — la règle EXISTAIT, dans le module, à côté",
 describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même question", () => {
   it("`maAll` demande `gleicherName`, et la forme brute a disparu de cette ligne", () => {
     expect(APP, "la ligne 6977 corrigée")
-      .toMatch(/const maAll=all\.filter\(e=>gleicherName\(e\.name,selMa\)\);/);
+      .toMatch(/const maAll=(useMemo\(\(\)=>)?all\.filter\(e=>gleicherName\(e\.name,selMa\)\)/);   // R3.4 Lohn-Perf : tenu par useMemo, même filtre
     expect(APP, "…et son ancienne forme n'existe plus nulle part")
       .not.toMatch(/all\.filter\(e=>e\.name===selMa\)/);
   });
@@ -223,8 +223,9 @@ describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même questi
     // Élargir l'identité sur la porte d'entrée est une décision de RÈGLE.
     // Elle appartient à Wilfrid ; le banc la GÈLE pour qu'un balayage futur
     // ne la franchisse pas par distraction.
-    expect(APP, "`onMA` compare toujours à l'octet, volontairement")
-      .toMatch(/onMA=\{\(name,pin\)=>\{const m=data\?\.stammdaten\?\.mitarbeiter\.find\(x=>x\.name===name\);/);
+    // 27.10.2026 (R3.2) : plus étroite encore — la porte PIN est éteinte, `onMA` n'ouvre rien.
+    expect(APP, "`onMA` n'ouvre aucune fiche").toMatch(/      onMA=\{\(\)=>\{\n[^\n]*\n        return false;/);
+    expect(APP).not.toMatch(/onMA=\{\(name,pin\)=>/);
   });
 
   it("SONDE PERMANENTE — aucune comparaison brute de nom ne rentre sans son motif", () => {

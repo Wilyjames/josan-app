@@ -67,7 +67,7 @@ import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
   sammelFreigabe, schrittNeu, schrittStand, schrittVon, ketteStand, ketteZaehler,
   schrittAusfuehrbar, schrittUmkehrbar, schrittWiederholbar, schrittRefus,
-  basisSignatur, kettenVorschau, dossierAbschluss,
+  basisSignatur, kettenVorschau, dossierAbschluss, KETTE_ABBRECHEN_VERBOTEN,
 } from "./kette.js";
 import {
   ABWESENHEIT_KETTE, KETTE_ABWESENHEIT, BEDINGUNG, bestaetigungNachErsatz,
@@ -715,20 +715,24 @@ const _kettenRoh = {
     const darf = darfBereichFuer(rolle);
     const am = txt(jetzt) || new Date().toISOString();
     let rang = naechsterRang(k);
-    const gegeben = [], verweigert = [];
+    const gegeben = [], verweigert = [], schon = [];
     const schrittListe = nurListe(k.schritte).map((s) => {
       if (!nurListe(schritte).map(txt).includes(s.code)) return s;
       const d = schrittVon(def, s.code);
       if (!d) { verweigert.push({ code: s.code, grund: "unbekannt" }); return s; }
       if (!darf(d.bereich)) { verweigert.push({ code: s.code, grund: "falsche_rolle", bereich: d.bereich }); return s; }
       if (s.stand === "erledigt") { verweigert.push({ code: s.code, grund: "schon_erledigt" }); return s; }
+      // LE SECOND CLIC N'EST PAS UN SECOND OUI : un oui déjà posé par la même
+      // personne ne se réinscrit pas (ni rang neuf, ni ligne de Verlauf).
+      if (s.freigabe && txt(s.freigabe.von) === person) { schon.push(s.code); return s; }
       gegeben.push(s.code);
       return { ...s, stand: s.stand === "offen" ? "zu_genehmigen" : s.stand,
         freigabe: freigabeMachen({ von: person, rolle, am, rang: rang++, sammel }) };
     });
     if (!gegeben.length) {
       await glockeFuerFehlendeFreigabe(k, verweigert);
-      return { gegeben: [], verweigert, kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
+      return { gegeben: [], verweigert, schon, unveraendert: schon.length > 0,
+        kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
     }
     const neu = { ...k, schritte: schrittListe, geaendertAm: am };
     await sSet(KETTEN_KEY, alt.map((x) => (x.id === k.id ? neu : x)));
@@ -745,7 +749,7 @@ const _kettenRoh = {
         details: { kette: k.kette, schritt: code, sammel: !!sammel,
           rang: f && f.freigabe ? f.freigabe.rang : null } });
     }
-    return { gegeben, verweigert, kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
+    return { gegeben, verweigert, schon, kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
   },
 
   /**
@@ -1020,7 +1024,15 @@ const _kettenRoh = {
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     if (k.abgebrochen) return kRefus("schon_abgebrochen");
-    const { person, rolle } = handelnde(von, drole);
+    const { person } = handelnde(von, drole);
+    // K3/fn-kette : interrompre une chaîne relève du domaine « kette » de la
+    // matrice (roles.js « Handlungsketten »), surcharge des Stammdaten comprise,
+    // comme l'écran (`darfKetteSteuern`). Un profil vide est REFUSÉ, même quand
+    // la session en porte un : le profil AGISSANT est celui passé à la porte,
+    // jamais celui de la session pris en repli (K3/mineurs).
+    const rolle = txt(drole) || null;
+    if (!rolle || !darfSchreiben(KETTEN_BEREICH, rolle, schreibRechteAktuell()))
+      return schrittRefus("falsche_rolle", { bereich: KETTEN_BEREICH, text: KETTE_ABBRECHEN_VERBOTEN });
     const am = txt(jetzt) || new Date().toISOString();
     const neu = { ...k, geaendertAm: am,
       abgebrochen: { am, von: person || null, rolle: rolle || null, grund: txt(grund),

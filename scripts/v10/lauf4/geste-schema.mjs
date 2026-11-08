@@ -87,7 +87,7 @@ const UHR = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
  *   tor:       "bestaetigungRepository.antwort" | null   la porte du bouton ; null = lecture
  *   eingabe:   { ... }                       les valeurs saisies
  *   erwartet:  { ergebnis: "ok" | "refus", motif?: "…", werte?: [{ was, wert, orakel? }] }
- *   lesen:     [{ profil, schirm, anker, wert?, zustand? }]   les lecteurs, dans les autres modules
+ *   lesen:     [{ profil, schirm, anker, wert?, zustand?, voletAnker? (une chaîne) }]   les lecteurs, dans les autres modules
  *   kontrollen:[ "GOOD ACTOR", … ]           les contrôles du Gate Sweep que ce passage prouve
  *   deckt:     [ "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen", "tor:…" ]
  *   rezept:    { familie: "…", anker: [ "…" ] }   la recette d'écran, si l'exécuteur générique ne suffit pas
@@ -114,7 +114,7 @@ export function pruefeGeste(g, ort = "") {
   if (g.akteur && !g.akteur.konto) nenne("akteur.konto absent : le compte qui joue doit être nommé");
   if (g.quelle && !QUELLEN.includes(g.quelle)) nenne(`quelle inconnue : ${g.quelle}`);
   if (g.erwartet) {
-    if (!["ok", "refus"].includes(g.erwartet.ergebnis)) nenne("erwartet.ergebnis vaut « ok » ou « refus »");
+    if (!["ok", "refus", "still"].includes(g.erwartet.ergebnis)) nenne("erwartet.ergebnis vaut « ok », « refus » ou « still » (porte silencieuse, R3.3 P2 : sautée sans le droit, rien écrit — Inhaber 28.10.2026)");
     if (g.erwartet.ergebnis === "refus" && !g.erwartet.motif) nenne("un refus attendu nomme son motif (refus = motif obligatoire)");
   }
   if (g.tor === undefined) nenne("tor absent : la porte appelée, ou null pour une lecture");
@@ -134,6 +134,12 @@ export function pruefeGeste(g, ort = "") {
   else for (const l of g.lesen || []) {
     if (!l || !l.profil || !l.schirm || !l.anker) nenne("chaque lecteur nomme profil, schirm et anker");
     else if (!PROFILE.includes(l.profil)) nenne(`profil de lecteur inconnu : ${l.profil}`);
+    // UNE ancre de volet, en chaîne : tout le code la lit ainsi (leseplan.mjs,
+    // probe.mjs, seite.mjs voletOeffnen). Un tableau s'y emboîtait ou posait
+    // une ancre « a,b » (défaut de 2cf0791dc) ; les ancres suivantes viennent
+    // de la porte de l'écran (p5.mjs), pas du lecteur.
+    if (l && l.voletAnker !== undefined && (typeof l.voletAnker !== "string" || !l.voletAnker.trim()))
+      nenne(`lesen[].voletAnker est UNE ancre en chaîne non vide ; reçu : ${JSON.stringify(l.voletAnker)} (${l.schirm})`);
   }
   if (g.nach !== undefined && !Array.isArray(g.nach))
     nenne(`nach est une liste d'ids ; reçu : ${JSON.stringify(g.nach)}`);

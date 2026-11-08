@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  AGENT R03 · 02.09.2026 — LA RETENUE QUI PAIE, ET LA RETENUE
 //  QUI N'ARRIVE JAMAIS.
@@ -152,9 +153,9 @@ describe("R03 · A5 — la dette negative que rien n'interdit", () => {
       monat: MONAT,
     });
     const ligne = csvDatev(mitAbzuegen(RES(), jeMa), SD, null)
-      .split("\n").find((l) => l.includes(";2000;"));
-    expect(ligne || "", ligne || "(aucune ligne 2000)").toMatch(/;-150\.00;/);
-    expect(ligne || "").not.toMatch(/;150\.00;/);
+      .split(/\r?\n/).find((l) => l.includes(";2000;"));
+    expect(ligne || "", ligne || "(aucune ligne 2000)").toMatch(/;-150,00;/);
+    expect(ligne || "").not.toMatch(/;150,00;/);
   });
 
   // 02.09.2026 — SAIN (preuve retournee). Cote carburant, le montant n'est

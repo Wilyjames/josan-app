@@ -13,6 +13,18 @@
 //
 //  L'hôte ne donne aucun droit : le rôle d'exercice est celui du profil, et
 //  le monde d'exercice n'écrit rien vers le serveur.
+//
+//  05.11.2026 · PHASE 2 (ordre de Wilfrid : « ça ne doit pas être un module
+//  séparé mais un tutoriel qui vit sur chaque écran et qui peut être
+//  activable sur chaque écran »). Hors du monde d'exercice, OUVRIR NE MONTRE
+//  PLUS LA PAGE D'ACCUEIL : l'entrée « Tutorial » du menu, le 🎓 du
+//  Mitarbeiter et l'amorce de chaque écran passent tous la vue courante
+//  (`onOeffnen(view)`, App.jsx inchangé), et l'hôte active SUR PLACE la
+//  visite de CET écran (tutorial-integriert/SeitenFuehrung.jsx). La page
+//  d'accueil ne vit plus que DANS le monde d'exercice (le bandeau
+//  « Kapitel »), où elle choisit le chapitre suivant. L'invitation de la
+//  première fois n'ouvre plus de feuille : c'est un pulse unique sur
+//  l'amorce (K16-PHASE2-ENTSCHEIDUNGEN.md, décision ④).
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
@@ -20,7 +32,9 @@ import TutorialStart from "./TutorialStart.jsx";
 import TutorialSpieler from "./TutorialSpieler.jsx";
 import { kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../../lib/tutorial/kapitel/index.js";
 import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
-import { auftragSetzen, profilVon, sichtAnker, schonAngeboten, angebotenMerken } from "../../lib/tutorial/welt.js";
+import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js";
+import { sichtKapitel } from "../../lib/tutorial/sichtRegister.js";
+import SeitenFuehrung from "../tutorial-integriert/SeitenFuehrung.jsx";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
 
 const geraet = () => { try { return window.localStorage; } catch { return null; } };
@@ -42,14 +56,12 @@ export function TutorialLeiste({ onUebersicht }) {
 /** Qui voit les chapitres de tous les profils : ceux qui en ont tous les droits. */
 const ALLES_SEHEN = ["master", "chefin"];
 
-/** La première fois (concept, 2.2) : seulement là où l'app est la vraie, ou
- *  quand l'adresse le demande pour la vérification. Les mondes de test
- *  n'ouvrent rien d'eux-mêmes : une feuille surgie masquerait leurs écrans. */
-function erstesMalHier() {
+/** La vue ouverte, quand l'appel ne la nomme pas : l'amorce de l'écran la porte. */
+function aktuelleSicht() {
   try {
-    if (/[?&]tutorial=auto\b/.test(window.location.search)) return true;
-    return window.location.hostname === "josan-cockpit.de";
-  } catch { return false; }
+    const el = document.querySelector('[data-anker="tutorial.anstoss"][data-sicht]');
+    return el ? el.getAttribute("data-sicht") : null;
+  } catch { return null; }
 }
 
 export default function TutorialHost({ session, demoOn, data, offen, sicht = null, sprache = "de", bereit = true, onOeffnen, onSchliessen, toast }) {
@@ -64,6 +76,9 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
     : []), [auftrag, profil]);
   const [fortschritt, setFortschritt] = useState(() => fortschrittLesen(geraet()));
   const [spielt, setSpielt] = useState(null);
+  // La liste de tous les chapitres (Wortlaut 360 tenu pour Administrator et
+  // Geschäftsführung), ouverte depuis la fin d'une visite, jamais d'office.
+  const [uebersicht, setUebersicht] = useState(false);
   const gestartet = useRef(false);
 
   // Le rôle d'exercice est pris par l'APP (Wortlaut 357) : il doit l'être avant
@@ -90,14 +105,6 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
     }, 250);
     return () => clearInterval(t);
   }, [auftrag, demoOn, data, session, onOeffnen]);
-
-  // L'invitation de la première fois, une seule fois par appareil.
-  useEffect(() => {
-    // Jamais sur une page sans chapitre : une feuille vide qui surgit n'apprend rien.
-    if (auftrag || demoOn || !session || !profil || !bereit || !(kapitel.length || weitere.length) || !erstesMalHier()) return;
-    if (schonAngeboten(geraet()) !== false) return;
-    if (angebotenMerken(geraet())) onOeffnen();
-  }, [auftrag, demoOn, session, profil, bereit, kapitel, weitere, onOeffnen]);
 
   const kapitelStarten = (k) => {
     // Le chapitre se joue dans le rôle de SON profil (celui de la personne, ou
@@ -131,6 +138,20 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
       onAbbruch={() => { setSpielt(null); onOeffnen(); }} />;
   }
   if (!offen) return null;
+  // Hors du monde d'exercice : la visite SUR PLACE de l'écran courant.
+  if (!auftrag) {
+    // La liste des chapitres attend une session prête (un Mitarbeiter en
+    // pleine première installation ne choisit pas encore de chapitre) ; la
+    // visite de l'écran, elle, s'ouvre toujours : un bouton d'aide n'est jamais mort.
+    if (uebersicht && bereit) {
+      return <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
+        uebung={false} onKapitel={kapitelStarten} onSchliessen={() => { setUebersicht(false); onSchliessen(); }} onBeenden={tutorialBeenden} />;
+    }
+    const hier = sicht || aktuelleSicht();
+    return <SeitenFuehrung key={profil + ":" + (hier || "")} profil={profil} sicht={hier} kapitel={sichtKapitel(profil, hier)}
+      onSchliessen={onSchliessen} onUeben={kapitelStarten} onAlle={kapitel.length || weitere.length ? () => setUebersicht(true) : null}
+      onFertig={(id) => { const neu = fortschrittMerken(geraet(), id); if (neu) setFortschritt(neu); }} />;
+  }
   return (
     <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
       uebung={!!auftrag} onKapitel={kapitelStarten} onSchliessen={onSchliessen} onBeenden={tutorialBeenden} />

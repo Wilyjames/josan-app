@@ -713,7 +713,7 @@
    "text": "Qualitätsmanagement essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "einsatzleiter-durch-alle-bestaetigen"
+     "df.alle-bestaetigen"
     ]
    }
   },
@@ -1428,12 +1428,12 @@
    "text": "Kraftstoff essaie fuhrparkRepository.kfzKostenLoeschen depuis « Kfz-Kosten » : refusé.",
    "rezept": {
     "anker": [
-     "fuhrpark-kfzkosten-loeschen"
+     "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
     "schirm": "fzkosten",
     "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-loeschen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
     "ankerVorschlag": [
-     "fuhrpark-kfzkosten-loeschen"
+     "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ]
    }
   }

@@ -81,7 +81,7 @@ export function baustelleAus(text) {
   const roh = m ? txt(m[1]) : "";
   if (!roh) return null;
   // Un sigle de fonction ou un nom de jour n'est pas un chantier.
-  if (wochentagAus(roh) != null) return null;
+  if (wochentagAus(roh) != null) { const ohneTag = roh.replace(/\s+(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)$/iu, ""); if (ohneTag === roh || !ohneTag || /^(?:am|an|den|fuer|für|von|ab|le|on)$/iu.test(ohneTag) || wochentagAus(ohneTag) != null) return null; return ohneTag; }   // 27.10.2026 : « Plane Hanau Montag … » (sans « am ») gardait le jour dans le nom et perdait le chantier
   const sigel = new Set(FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel).toUpperCase()));
   return sigel.has(roh.toUpperCase()) ? null : roh;
 }
@@ -103,7 +103,7 @@ export function planSatz(text, { week = null } = {}) {
 
   let d = wochentagAus(text);
   const dat = datumAus(text);
-  if (d == null && dat) {
+  if (dat) { const genannt = d;   // 27.10.2026 : un jour ET une date — la date décide, et un désaccord se nomme au lieu de ranger la Schicht sur le jour dit
     // Une date écrite : on cherche son jour dans la semaine affichée.
     d = null;
     if (week && week.monday) {
@@ -112,7 +112,7 @@ export function planSatz(text, { week = null } = {}) {
         if (x.getDate() === dat.tag && x.getMonth() + 1 === dat.monat && (dat.jahr == null || x.getFullYear() === dat.jahr)) { d = i; break; }
       }
     }
-    if (d == null) fehlend.push("tag_ausserhalb");
+    if (d == null) fehlend.push("tag_ausserhalb"); else if (genannt != null && genannt !== d) { fehlend.push("tag_widerspruch"); d = null; }
   } else if (d == null) fehlend.push("tag");
 
   const zeit = uhrzeitAus(text, dat ? dat.roh : "");

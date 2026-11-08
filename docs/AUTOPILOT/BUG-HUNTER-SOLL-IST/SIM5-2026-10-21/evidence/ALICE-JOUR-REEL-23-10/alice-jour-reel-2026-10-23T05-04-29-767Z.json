@@ -1,0 +1,49 @@
+{
+  "quand_debut": "2026-10-23T05:03:25.516Z",
+  "nom": "Alice Muster",
+  "jour_reel": "2026-10-23",
+  "heures_voulues": "08:00-18:30",
+  "build_servi": "index-6_SYAMZ3.js",
+  "cartographie_fr": [],
+  "creneau_choisi": null,
+  "statut": "NON_EXERCE",
+  "raison": "aucun Kasten actif le Fr de KW43 ne porte deja 08:00-18:30 et aucun n'est libre de toute personne -- poser cette heure toucherait un autre nom. Rien invente.",
+  "erreurs_console": [
+    {
+      "horodatage": "2026-10-23T05:03:46.148Z",
+      "type": "warning",
+      "texte": "[storage] Kollision beim Nachsenden — wartet auf Bestaetigung: state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-23T05:03:47.978Z",
+      "type": "warning",
+      "texte": "[storage] Kollision beim Nachsenden — wartet auf Bestaetigung: state:notifv2"
+    },
+    {
+      "horodatage": "2026-10-23T05:03:48.134Z",
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-23T05:03:50.387Z",
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-23T05:03:51.781Z",
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-23T05:04:05.849Z",
+      "type": "warning",
+      "texte": "[storage] Kollision beim Nachsenden — wartet auf Bestaetigung: state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-23T05:04:06.182Z",
+      "type": "warning",
+      "texte": "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
+    }
+  ],
+  "quand_fin": "2026-10-23T05:04:29.276Z"
+}

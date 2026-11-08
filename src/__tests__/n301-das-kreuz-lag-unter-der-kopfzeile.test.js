@@ -362,14 +362,22 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  `document.body`, et son en-tête dit pourquoi (la section qui coupe).
     //  Vérifiée ici : un seul appel, la cible est le corps, la raison écrite.
     // ============================================================
+    //  03.11.2026 · LE SEPTIÈME PORTAIL : le fenêtre du Dispo-Team
+    //  (`modules/dispoteam/components/DispoTeamKopf.jsx`) naît dans la
+    //  barre du haut, qui porte un backdrop-filter : sans portail, .modal-bg
+    //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
-        "modules/gemeinsam/JosanWahl.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
     expect(wahl, "JosanWahl.jsx : et il dit pourquoi").toMatch(/overflow:hidden/);
-    for (const [ordner, nom] of [["modules/tutorial", "TutorialSpieler.jsx"], ["modules/tutorial", "TutorialStart.jsx"], ["components", "DokumentLeser.jsx"]]) {
+    //  05.11.2026 · LE HUITIÈME PORTAIL : la visite sur place d'un écran
+    //  (`modules/tutorial-integriert/SeitenFuehrung.jsx`, tutoriel intégré,
+    //  phase 2). Son voile, son halo et sa carte couvrent tout l'écran,
+    //  barres comprises, comme le lecteur du Tutorial : même raison (n°301).
+    for (const [ordner, nom] of [["modules/tutorial", "TutorialSpieler.jsx"], ["modules/tutorial", "TutorialStart.jsx"], ["modules/tutorial-integriert", "SeitenFuehrung.jsx"], ["components", "DokumentLeser.jsx"]]) {
       const q = readFileSync(join(RACINE, ...ordner.split("/"), nom), "utf8");
       expect((q.match(/createPortal\(/g) || []).length, nom + " : un seul appel").toBe(1);
       expect(q, nom + " : le portail vise l écran, pas un conteneur quelconque").toMatch(/createPortal\([\s\S]*?,\s*document\.body\s*\)/);

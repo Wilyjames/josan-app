@@ -48,7 +48,12 @@ describe("R22 · garde-fou du banc — la forme lue est bien celle qui est écri
     // qui REFUSE (rend null) sur un registre pas encore lu au lieu de
     // reecrire le magasin avec un seul element. L'objet ecrit, lui, est
     // inchange au caractere pres : c'est lui que ce garde-fou epingle.
-    expect(APP).toContain('setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));');
+    // 27.10.2026 (Dokumente & Befähigungen, décision du Inhaber) : ZertPflege
+    // n'ÉCRIT plus — la saisie a déménagé sous Personal → Dokumente &
+    // Befähigungen. Les entrées « von: Disposition » d'avant restent dans
+    // `state:qualis` (rien n'est effacé) : c'est leur forme que ce banc garde.
+    expect(APP).not.toContain('setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));');
+    expect(APP).toContain("werden jetzt unter Personal → Dokumente & Befähigungen erfasst");
     expect(qualisMit([], { id: "q1", maId: "m1", name: "Sehtest G25", ablauf: "", von: "Disposition" }))
       .toEqual([{ id: "q1", maId: "m1", name: "Sehtest G25", ablauf: "", von: "Disposition" }]);
     expect(qualisMit(null, { id: "q1" }), "un registre pas lu ne recoit pas d'ajout").toBeNull();

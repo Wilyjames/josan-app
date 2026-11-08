@@ -8,16 +8,20 @@
 // ============================================================
 //  n°266 — et elle sait SORTIR : une TÜV renouvelée (ou un véhicule mis hors
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
-import { tuevMeldungStufen } from "../logic.js";
+import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
 export default function FuhrparkWaechter() {
   const fp = useFuhrpark();
   const gesendet = useRef(new Set());
+  // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
+  // (mesuré : `raeumeAuf` relisait `state:notifv2` à chaque relecture du parc).
+  const [tor] = useState(() => waechterTor());
 
   useEffect(() => {
     // ============================================================
@@ -27,15 +31,21 @@ export default function FuhrparkWaechter() {
     //  restaient dans les cloches (son `loeschen` ne les retire pas non plus).
     //  On ne sort donc que tant que la liste n est pas LUE.
     // ============================================================
+    // R33 — UND « NICHT GELESEN » IST NICHT « LEER ». Der Hook liefert beim
+    // Laden und nach einem Lesefehler `fahrzeuge: []` ; der Garde darunter
+    // griff also nie, und `raeumeAuf` mit leerem Soll zog JEDE TÜV-Glocke
+    // zurück (bei jedem Start, nach einem Lesefehler endgültig).
+    if (!fp.geladen) return;
     if (!fp.fahrzeuge) return;
     // On rassemble d'abord, on envoie ensuite EN UN LOT : avec vingt véhicules
     // à deux destinataires, la boucle relisait quarante fois la même liste.
     const lot = [];
     const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     const neueKeys = [];
+    const sig = []; // ce que la règle dirait, cache compris : la signature du tour
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
-      for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f)) {
+      for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f).slice(-1)) {   // Audit 09-M1 (30.10.2026) : nur die TIEFSTE erreichte Stufe steht im Soll — die höheren räumt `raeumeAuf` ab (vorher bis 6 Glocken je Fahrzeug)
         // ============================================================
         //  BUGS-947 S137-2 / S137-1 — LA CLE DISAIT MOINS QUE LA CLOCHE.
         //
@@ -53,8 +63,9 @@ export default function FuhrparkWaechter() {
         //  l etat (etage franchi, ou perime).
         // ============================================================
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
-        const empfaenger = ["dispo:fuhrpark", "dispo:chefin"];
+        const empfaenger = fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen });   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
         for (const an of empfaenger) soll.push(`${key}:${an}`);
+        sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;
         neueKeys.push(key);
         const text = tage < 0
@@ -71,7 +82,7 @@ export default function FuhrparkWaechter() {
             // et texte lisent maintenant la MÊME chose (`abgelaufen`/`tage`).
             prioritaet: abgelaufen || stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal",
             titel: abgelaufen ? "TÜV ist ABGELAUFEN" : stufe <= 7 ? "TÜV läuft JETZT ab" : "TÜV-Termin planen",
-            text, ziel: { view: "fzwartung" },
+            text, ziel: an.startsWith("ma:") ? { tab: "profil" } : { view: "fzwartung" },   // 09-M2 : der Fahrer landet auf « MEIN FAHRZEUG »
           });
         }
       }
@@ -79,7 +90,7 @@ export default function FuhrparkWaechter() {
     // n°266 — SORTIE (§11.1) : une TÜV repoussée, un véhicule `stillgelegt`,
     // et l'étage franchi ne concerne plus personne. La source est chargée (le
     // garde ci-dessus), donc une famille absente du soll est vraiment réglée.
-    (async () => {
+    tor.lauf(sollSignatur(sig, soll), async () => {
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       // BUGS-947 S137-3 — LE CACHE NE RETIENT QUE CE QUI EST PARTI. Les cles
       // etaient posees dans `gesendet` AVANT l envoi, et le `catch` ne faisait
@@ -89,8 +100,8 @@ export default function FuhrparkWaechter() {
       // succes ; une prochaine passe de l effet reessaiera.
       for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
-    })().catch((e) => console.warn("[fuhrpark] tuev notification", e));
-  }, [fp.fahrzeuge]);
+    }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
+  }, [fp.fahrzeuge, fp.protokolle, fp.geladen]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
   return null;
 }

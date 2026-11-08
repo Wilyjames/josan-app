@@ -1,0 +1,73 @@
+{
+ "schema": "t15-objet-salarie-v1",
+ "role": "teamleiter",
+ "konto": "p-rolle-teamleiter",
+ "ligne": "S1",
+ "t0_berlin": "2026-10-25T05:45:26.183Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resultats": [
+  {
+   "vue": "koord",
+   "pfad_demande": "/koord",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/koord",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 6453,
+   "salaries_trouves": [],
+   "extrait": "🎓 Tutorial SMART › ▾ «personne masquée» KOORDINATION › ▾ «personne masquée» STEUERUNG › ▾ «personne masquée» & «personne masquée» & Erlöse STATISTIK › ▾ Rentabilität je Baustelle PLANUNG 237 › ▾ «personne masquée» 177 «personne masquée» 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme KOMMUNIKATION 31 › ▾ «personne masquée» 14 «personne masquée» 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ «personne masquée» VERWALTUNG 11 › ▾ Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ «personne masquée» TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ 2 Änderungen warten «personne masquée» 99+ 🔎 🌙 Deutsch ▾ 🔑 KOORDINATION › Koordination ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🎯 KOORDINATION — LAGE HEUTE ＋ Aufgabe zuweisen Läuft alles reibungslos? Ziele erreicht, alle Anfragen beantwortet, keine Eskalation offen. ZIELE HEUTE 0/0 ZIELE WOCHE 0/0 AUFGABEN OFFEN 23 ÜBERFÄLLIG 12 Nicht alle Anfragen beantwortet: 9 Kraftstoff · 26 LN offen 🚨 ESKALATIONEN & RADAR (14) ⛓ Aufgabe blockiert OFFEN «personne masquée» VT2609 — Aufgabe bloquée (échéance dépassée, KW39) «personne masquée» ist blockiert — der Grund wartet auf eine Entscheidung. BAUSTELLE zu ergänzen SCHICHT zu ergänzen FRIST 25.09.26 VERANTWORTLICH 🎯 Teamleiter NACHWEIS Befund · todosBlockiert AUSWIRKUNG Termin 📄 LN fehlt KRITISCH Öffnen VT2609-B01 «personne masquée» einen geschuldeten Tag liegt kein Leistungsnachweis vor. BAUSTELLE VT2609-B01 Frankfurt SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ✅ LN-Management NACHWEIS Beleg · lnFehlt AUSWIRKUNG Geld 📄 LN fehlt KRITISCH Öffnen VT2609-B02 «personne masquée» einen geschuldeten Tag liegt kein Leistungsnachweis vor. BAUSTELLE VT2609-B02 Mannheim SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ✅ LN-Management NACHWEIS Beleg · lnFehlt AUSWIRKUNG Geld 📄 LN fehlt KRITISCH Öffnen VT2609-B03 «personne masquée» einen geschuldeten Tag liegt kein Leistungsnachweis vor. BAUSTELLE VT2609-B03 Karlsruhe SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ✅ LN-Management NACHWEIS Beleg · lnFehlt AUSWIRKUNG Geld 📄 LN fehlt KRITISCH Öffnen VT2609-B04 «personne masquée» einen geschuldeten Tag liegt kein Leistungsnachweis vor. BAUSTELLE VT2609-B04 Saarbrücken SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ✅ LN-Management NACHWEIS Beleg · lnFehlt AUSWIRKUNG Geld 📄 LN fehlt KRITISCH Öffnen VT2609-B05 «personne masquée» einen geschuldeten Tag liegt kein Leistungsnachweis vor. BAUSTELLE VT2609-B05 Darmstadt SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ✅ LN-Management NACHWEIS Beleg · lnFehlt AUSWIRKUNG Geld 📄 LN fehlt KRITISCH Öffnen VT2609-B06 «personne masquée» einen geschuldeten Tag liegt kein Leistungsnachweis vor. BAUSTELLE VT2609-B06 Nürnberg SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ✅ LN-Management NACHWEIS Beleg · lnFehlt AUSWIRKUNG Geld 📄 LN fehlt KRITISCH Öffnen VT2609-B07 «personne masquée» einen geschuldeten Tag liegt kein Leistungsnachweis vor. BAUSTELLE VT2609-B07 Kaiserslautern SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ✅ LN-Management NACHWEIS Beleg · lnFehlt AUSWIRKUNG Geld 🧾 Tankbeleg fehlt2 OFFEN «personne masquée» wurde kein Beleg nachgereicht. BAUSTELLE zu ergänzen SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ⛽ Kraftstoff NACHWEIS Beleg · belegeFehlen AUSWIRKUNG Geld ⛽ Kraftstoff-Anfrage offen9 OFFEN «personne masquée» eingereichte Kraftstoff-Anfrage wartet auf Entscheidung. BAUSTELLE zu ergänzen SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH ⛽ Kraftstoff NACHWEIS Beleg · kraftstoffOffen AUSWIRKUNG Geld ⏰ Aufgabe überfällig12 KRITISCH «personne masquée» maßgebliche Frist der Aufgabe ist verstrichen. BAUSTELLE zu ergänzen SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH 🎯 Teamleiter NACHWEIS Befund · todosUeberfaellig AUSWIRKUNG Termin ⛓ Aufgabe blockiert OFFEN «personne masquée» VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert «personne masquée» ist blockiert — der Grund wartet auf eine Entscheidung. BAUSTELLE zu ergänzen SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH 🎯 Teamleiter NACHWEIS Befund · todosBlockiert AUSWIRKUNG Termin ⛓ Aufgabe blockiert OFFEN «personne masquée» VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert «personne masquée» ist blockiert — der Grund wartet auf eine Entscheidung. BAUSTELLE zu ergänzen SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH 🎯 Teamleiter NACHWEIS Befund · todosBlockiert AUSWIRKUNG Termin 🕒 Schicht nicht bestätigt14 OFFEN «personne masquée» geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt. BAUSTELLE zu ergänzen SCHICHT zu ergänzen FRIST zu ergänzen VERANTWORTLICH 🧭 Einsatzleitung NACHWEIS Plan · bestaetigungOffen AUSWIRKUNG Termin NICHT GEMESSEN 📣 KRITISCHER BERICHT 🧯 EINWEISUNG FEHLT VOR SCHICHT 📅 NACHWEIS LÄUFT VOR EINER GEPLANTEN SCHICHT AB ✍ KORREKTUR AM LEISTUNGSNACHWEIS ANGEFORDERT 🔎 RÜCKLAUF LIEGT VOR — PRÜFUNG DURCH DEN MANAGER STEHT AUS ✍ UNTERSCHRIFT ODER SEITE FEHLT ⚠ ABWEICHENDE BAUSTELLE ODER FASSUNG — ZUORDNUNG PRÜFEN 💶 STUNDEN VOM LOHN-MANAGER ABGERECHNET — NOCH NICHT ANGESEHEN 📦 MATERIAL-RÜCKGABE IST ÜBERFÄLLIG 🌡 ABWESENHEIT UNGEKLÄRT 🗂 AUFFÄLLIGKEIT IN DEN DOKUMENTEN DES DATENCENTERS 🚗 FAHRGEMEINSCHAFT NACH PLANÄNDERUNG PRÜFEN 📤 FREIGEGEBENE FASSUNG OHNE EMPFÄNGER 📥 LEISTUNGSNACHWEIS OHNE ZUORDNUNG 📦 MATERIAL NICHT BEREIT 🏠 UNTERKUNFT NICHT GEBUCHT 📥 BERICHTE DER ABTEILUNGEN (3) «personne masquée» meldet ihre Lage hoch — hier laufen alle Berichte zusammen. 📄 BE-EL5 Lage des Tages 2026-10-07 EINSATZLEITUNG 👁 GELESEN ☀ TAGESBERICHT 07.10.2026 Einsatzleitung: Lage des Tages an die Leitung gemeldet (Bloc BE). 👁 gelesen von p-rolle-master@josan-test.invalid am 01.10.2026 📖 Lesen ◐ «personne masquée» ✓ Erledigt 🗂 Archivieren 📄 BE-TL Lagebericht lesen 0917105547 TEAMLEITER ● "
+  },
+  {
+   "vue": "ziele",
+   "pfad_demande": "/ziele",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/ziele",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 1274,
+   "salaries_trouves": [],
+   "extrait": "🎓 Tutorial SMART › ▾ «personne masquée» KOORDINATION › ▾ «personne masquée» STEUERUNG › ▾ «personne masquée» & «personne masquée» & Erlöse STATISTIK › ▾ Rentabilität je Baustelle PLANUNG 237 › ▾ «personne masquée» 177 «personne masquée» 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme KOMMUNIKATION 31 › ▾ «personne masquée» 14 «personne masquée» 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ «personne masquée» VERWALTUNG 11 › ▾ Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ «personne masquée» TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet «personne masquée» 🔎 🌙 Deutsch ▾ 🔑 KOORDINATION › Ziele ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen ＋ ZIELE — TAG & WOCHE ＋ Ziel anlegen «personne masquée» sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken. 🎯 TAGESZIELE HEUTE (0) 🎯 Noch keine Ziele in diesem Zeitraum. 🎯 WOCHENZIELE (0) 🎯 Noch keine Ziele in diesem Zeitraum. ⚠ STAGING · TEST"
+  },
+  {
+   "vue": "stamm",
+   "pfad_demande": "/stamm",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/stamm",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 73297,
+   "salaries_trouves": [
+    {
+     "id": "M01",
+     "nom": "Alice Muster"
+    },
+    {
+     "id": "M02",
+     "nom": "Benoit Muster"
+    },
+    {
+     "id": "M03",
+     "nom": "Cem Muster"
+    },
+    {
+     "id": "M04",
+     "nom": "Daria Muster"
+    },
+    {
+     "id": "M05",
+     "nom": "Elena Beispiel"
+    }
+   ],
+   "extrait": "🎓 Tutorial SMART › ▾ «personne masquée» KOORDINATION › ▾ «personne masquée» STEUERUNG › ▾ «personne masquée» & «personne masquée» & Erlöse STATISTIK › ▾ Rentabilität je Baustelle PLANUNG 237 › ▾ «personne masquée» 177 «personne masquée» 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme KOMMUNIKATION 31 › ▾ «personne masquée» 14 «personne masquée» 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ «personne masquée» VERWALTUNG 11 › ▾ Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ «personne masquée» TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet «personne masquée» 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Stammdaten ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren · Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle. Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR «personne masquée»: „ab X «personne masquée» → Y «personne masquée»\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → «personne masquée» × ab Std → «personne masquée» × ab Std → «personne masquée» × ＋ Stufe hinzufügen «personne masquée»: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 🧩 FUNKTIONEN — EIGENE ERGÄNZEN Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis. CODE KÜRZEL BEZEICHNUNG HERKUNFT 100 SI «personne masquée» (fest) 150 SA «personne masquée» (fest) 175 SA W «personne masquée» (fest) 200 HELFER «personne masquée» (fest) 225 ARB W «personne masquée» (fest) 250 BAE «personne masquée» (fest) 275 MO LF Monteur / «personne masquée» (fest) 300 SAS «personne masquée» (fest) 325 BÜP «personne masquée» (fest) 350 HBÜP «personne masquée» (fest) 375 HIB «personne masquée» (fest) 400 ATWS BED ATWS-«personne masquée» (fest) 425 WS HFE Weichenschließer / HFE Nachweis (fest) ＋ Funktion hinzufügen «personne masquée» ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. «personne masquée» wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt. 🧩 DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ «personne masquée» kann am selben Tag zwei Funktionen halten. «personne masquée» hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft. ERSTE FUNKTION (ZÄHLT FÜR DEN LOHN) ZWEITE FUNKTION IM MENÜ 150 SA ▾ 250 BAE ▾ SA/BAE × 300 SAS ▾ 250 BAE ▾ SAS/BAE × 100 SI ▾ 250 BAE ▾ SI/BAE × 375 HIB ▾ 100 SI ▾ HIB/SI × 150 SA ▾ 400 ATWS BED ▾ SA/ATWS BED × 200 HELFER ▾ 250 BAE ▾ HELFER/BAE × ＋ Paar hinzufügen 🔢 KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR «personne masquée» kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. «personne masquée» erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet. CODE KÜRZEL ERSTE FUNKTION (ZÄHLT FÜR DEN LOHN) ZWEITE FUNKTION AKTIV GÜLTIG AB IM MENÜ 300 SAS ▾ 250 BAE ▾ Datum wählen 📅 302 SAS/BAE × ＋ Kombination hinzufügen «personne masquée» zählt: SAS/BAE und BAE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard. 🤝 KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT «personne masquée» gilt je Kunde, mit welcher Version, welcher Periodizität und welchen Regeln für Ausfallschichten. Ein ungeregelter Kunde wird nicht geraten — er wird gefragt. Kunden ⓘ «personne masquée» LNW-Typ: 11 Für diese Kunden entsteht kein Leistungsnachweis, solange niemand den Typ wählt. «personne masquée» allein entscheidet nichts. DB «personne masquée» KUNDE-NORD (assume) KUNDE-OST (assume) KUNDE-SUED (assume) KUNDE-WEST (assume) «personne masquée» U310 Musterkunde ohne Typ AVG Karlsruhe INFRAGO — LEISTUNGSNACHWEIS DB Bahnbau ZU ERGÄNZEN DB InfraGO · RB Mitte INFRAGO — LEISTUNGSNACHWEIS DB InfraGO · RB Süd INFRAGO — LEISTUNGSNACHWEIS DB InfraGO · RB Südwest INFRAGO — LEISTUNGSNACHWEIS Fwd FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL · HEAG mobilo ANDERES MUSTER DES KUNDEN InfraGo INFRAGO — LEISTUNGSNACHWEIS · KUNDE-MUSTER FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL KUNDE-NORD (assume) ZU ERGÄNZEN KUNDE-OST (assume) ZU ERGÄNZEN KUNDE-SUED (assume) ZU ERGÄNZEN KUNDE-WEST (assume) ZU ERGÄNZEN «personne masquée» ZU ERGÄNZEN «personne masquée» FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL Sonstige ZU ERGÄNZEN Spitzke ZU ERGÄNZEN U310 Musterkunde FWD FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL U310 Musterkunde ohne Typ ZU ERGÄNZEN VT2609 FSG «personne masquée» FSG — TAGESNACHWEIS/-PROTOKOLL PERSONAL (FSG GMBH) NEUER KUNDE Anlegen 📋 NACHWEISE — SPERRREGEL FÜR DIE PLANUNG Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), od"
+  }
+ ]
+}

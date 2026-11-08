@@ -255,7 +255,7 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         maId: b.maId, datum: b.datum, von: b.von, bis: b.bis,
         notiz: "Bürotag", akteur: AKTEURE.lohn.name,
       });
-      await bueroRepository.pruefen(eintrag.id, AKTEURE.lohn.name);
+      await bueroRepository.pruefen(eintrag.id, AKTEURE.lohn.name + " · Prüfung");   // QCM B6 : vier Augen — validiert wird von einer zweiten Person
     }
   });
 

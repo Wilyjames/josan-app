@@ -1,0 +1,44 @@
+{
+  "konto": "p-sim5-m04",
+  "m": "M04",
+  "id": "S004-M04",
+  "connexion": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "formular": false,
+    "versuche": 4
+  },
+  "texte_maison": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 DM Heute Plan Stunden Chat 2 Material Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen",
+  "onglets": {
+    "heute": {
+      "pfad": "/ma/heute",
+      "vide": false
+    },
+    "plan": {
+      "pfad": "/ma/plan",
+      "vide": false
+    },
+    "stunden": {
+      "pfad": "/ma/stunden",
+      "vide": false
+    },
+    "chat": {
+      "pfad": "/ma/chat",
+      "vide": false
+    },
+    "material": {
+      "pfad": "/ma/material",
+      "vide": false
+    },
+    "antr": {
+      "pfad": "/ma/antr",
+      "vide": false
+    },
+    "profil": {
+      "pfad": "/ma/profil",
+      "vide": false
+    }
+  },
+  "profil_texte": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 1 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen ☺ PROFILFOTO DM Foto ändern Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition. ≡ MEINE LOHNABRECHNUNGEN Noch keine Lohnabrechnungen abgelegt — die Dis"
+}

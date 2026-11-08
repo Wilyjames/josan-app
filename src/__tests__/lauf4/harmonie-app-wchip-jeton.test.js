@@ -37,6 +37,9 @@ const APP = fs.readFileSync(
   path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
 const STYLES = fs.readFileSync(
   path.resolve(process.cwd(), "src/styles.js"), "utf8");
+// 26.10.2026 · P18 : la palette C vit dans src/styles/tokens.js (styles.js la ré-exporte).
+const TOKENS = fs.readFileSync(
+  path.resolve(process.cwd(), "src/styles/tokens.js"), "utf8");
 
 describe("M3-HARMONIE chantier D · App.jsx — les wchip en dur sortent au profit du jeton deja ecrit", () => {
   it("aucun wchip ne porte plus #E9F3EA ou #E7EEF6 en style — seul le commentaire qui nomme la regle les garde", () => {
@@ -84,16 +87,17 @@ describe("M3-HARMONIE chantier D · App.jsx — les wchip en dur sortent au prof
   });
 
   it("le clair ne bouge pas : --st-ok clair vaut C.green, la meme valeur que le hex retire portait a cote", () => {
-    // C.green = "#376E44" (styles.js:23). Le style en ligne retire
+    // C.green = "#376E44" (styles/tokens.js:23). Le style en ligne retire
     // (#E9F3EA, color:C.green) utilisait DEJA C.green pour le texte ;
     // seul le fond (#E9F3EA, non reference) changeait de main. Le fond du
     // jeton clair, --st-ok-fl, vaut C.greenSoft : proche de #E9F3EA mais
     // jamais egal (ecart d'1 par canal), donc le pixel du fond glisse d'un
     // ton imperceptible — mesure, jamais suppose.
-    const vert = STYLES.match(/green:"(#[0-9A-Fa-f]{6})"/);
-    const vertDoux = STYLES.match(/greenSoft:"(#[0-9A-Fa-f]{6})"/);
-    expect(vert[1]).toBe("#376E44");
-    expect(vertDoux[1]).toBe("#EAF2EB");
+    const vert = TOKENS.match(/green:"(#[0-9A-Fa-f]{6})"/);
+    const vertDoux = TOKENS.match(/greenSoft:"(#[0-9A-Fa-f]{6})"/);
+    // palette canvas v32 validée par Wilfrid le 05.11.2026 : vert #2A6B45, fond #E6F1EA.
+    expect(vert[1]).toBe("#2A6B45");
+    expect(vertDoux[1]).toBe("#E6F1EA");
     expect(vertDoux[1]).not.toBe("#E9F3EA");
   });
 });

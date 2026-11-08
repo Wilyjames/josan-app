@@ -51,7 +51,7 @@ import { schreibRechteAktuell } from "../../../lib/roles.js";
  *  elle le faisait un jour, un ecran mort serait un degat plus grand qu'un
  *  bouton de trop — et la PORTE, elle, refuse toujours. */
 export function schreibWacheFehler(bereich, porte) {
-  try { return torWache(bereich)(porte) || null; }
+  try { const w = torWache(bereich); return (w.still ? w.still(porte) : w(porte)) || null; }   // W4 · 27.10.2026 : sans trace — voir torwache.js (fin)
   catch { return null; }
 }
 

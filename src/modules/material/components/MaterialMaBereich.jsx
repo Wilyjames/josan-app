@@ -5,24 +5,25 @@
 //  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
 import { effektiveZelle } from "../../../lib/woche.js";
-import { berlinZeit } from "../../../lib/dates.js";
+import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep } from "../baustellenQr.js"; import { BaustellenAusgabeSheet } from "./BaustellenQr.jsx";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { matDeepLink } from "../../../lib/qr.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2026) */ import { matDeepLink } from "../../../lib/qr.js";
 // n°310 : le motif du verrou vient de SON autorité, pas d'un littéral
 // recopié. `MA_ANSICHT_SPERRWORT` existe « pour que le motif ne
 // vieillisse pas en six endroits différents » (roles.js l. 400-402) —
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -89,13 +90,14 @@ function meineBaustellen(weeks, maName) {
 //  matériel, le rendre, accepter ou REFUSER une remise sont des actes qui
 //  chargent ou déchargent une personne : ils ne naissent que d'elle. Restent
 //  lus : ce qu'elle détient, ses QR, son Verlauf, ses remises en attente.
-export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId, openEinheit=null, onOpenConsumed, updateWeek, nurLesen = false }) {
+export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId: openIdRoh, openEinheit=null, onOpenConsumed, updateWeek, nurLesen = false }) {
   const mat = useMaterial();
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
-  const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
+  const geparkt = useMemo(() => ausstandEintrag("state:material"), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- K1-MATERIAL-FIX : la file (et le Papierkorb) se relit avec le magasin
+  const wartendeRueckgabeIds = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } }; const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]); const ungesendet = useMemo(() => new Set([...nichtGesendetIds(geparkt), ...wartendeRueckgabeIds()]), [geparkt, mat.rueckgaben]); const hinweis = useMemo(() => new Set([...nichtGesendetHinweisIds(geparkt), ...wartendeRueckgabeIds()]), [geparkt, mat.rueckgaben]); /* AUD-D20-301 (04.11.2026) : une Rückgabe qui attend le réseau (file M2) n'est PAS « in Prüfung » — elle se dit « Nicht gesendet » */ // eslint-disable-line react-hooks/exhaustive-deps -- K1-BAU-MAT3 (L3) : neu eingereicht → der Hinweis geht   // K1-MATERIAL-FIX-2 : la saisie mise au Papierkorb se VOIT, « nicht gesendet »
   const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
-  const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]);
+  const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]); const { openId, bsAusgabe, setBsAusgabe, bsOeffnen } = useBaustellenQrDeep({ openIdRoh, laedt: mat.laedt, nurLesen, toast, onOpenConsumed, sperrwort: MA_ANSICHT_SPERRWORT });   // Meldung 11 : ?mat=bs.<jeton> ouvre la liste d'Ausgabe de la Baustelle
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
   // BUGS-947 · S171-5 — `undefined === undefined` EST VRAI, ET `"" === ""` AUSSI.
   //
@@ -112,8 +114,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
     return (zeileId, zeileName) => (!!id && clean(zeileId) === id)
       || (!!name && clean(zeileName).toLowerCase() === name);
   }, [maId, maName]);
-  const pruefung = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung"
-    && mirZugeordnet(r.maId, r.maName)), [rueckgaben, mirZugeordnet]);
+  const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung"
+    && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);   // K1-MATERIAL-FIX-2 : une Rückgabe garée n'est PAS « in Prüfung »
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   // ============================================================
   //  15.08 · DÉFAUT n°157 — UN REGISTRE À SENS UNIQUE.
@@ -178,12 +180,12 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
 
   useEffect(() => {
     if (!openId || !inventar.length) return;
-    const a = inventar.find((x) => x.id === openId);
+    const ziel = matDeepZiel(openId, inventar), a = ziel.artikel;   // K4-QR-NEU : un QR renouvelé rend l'ancien caduc
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
       if (a) {setAktivEinheit(openEinheit);setAktiv(a);}
-      else toast && toast(tt("Artikel nicht gefunden (QR veraltet?)"), "warn");
+      else toast && toast(tt(ziel.ersetzt ? MAT_QR_ERSETZT : "Artikel nicht gefunden (QR veraltet?)"), "warn");
       onOpenConsumed && onOpenConsumed();
     });
     return () => { cancelled = true; };
@@ -210,7 +212,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </div>
       </section>
 
-      {uebergaben.length>0&&<section className="sec"><div className="sec-h"><span className="sec-n">📍</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
+      {uebergaben.length>0&&<section data-anker="mitarbeiter-material-uebergabe" className="sec"><div className="sec-h"><span className="sec-n">{secIkone("📍")}</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
         <div className="sec-b"><div className="hint">{tt("Das Lager hat das Material am dokumentierten Ausgabeort abgelegt. Prüfe es vor Ort und bestätige erst dann den Empfang.")}</div>
           {/* n°312 : la carte annonce ce qui est ENCORE DEHORS, pas la
               quantité de l'écriture d'origine. Une remise de 4 dont 2 sont
@@ -304,7 +306,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   déjà traduite visiblement active tant que la photo n'est pas
                   ouverte, puisqu'elle dit déjà quoi faire. Elle se décide au
                   même endroit. */}
-              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)}
+              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="voll"
                 title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
@@ -313,8 +315,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
                   toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}}}>✓ {tt("Alles annehmen")}</button>
               {!uebergabeDetails[b.id]?.teil
-                ?<button className="btn-ghost sm" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
-                :<button className="btn-ghost sm" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
+                ?<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teil" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
+                :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                   if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{};
                   // DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
@@ -390,7 +392,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           </article>;})}</div></div></section>}
 
       <section className="sec ma-mat-open">
-        <div className="sec-h"><span className="sec-n">📦</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>
           <span className="sec-t">{tt("NOCH BEI MIR")} ({mein.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.")}</div>
@@ -414,22 +416,24 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             : <div className="ma-mat-grid">
                 {mein.map((m) => {
                   const a = inventar.find((x) => x.id === m.artikelId);
-                  const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName });
+                  const anz = maRueckgabeAnzeige({ rueckgaben, ungesendet, hinweis, artikelId: m.artikelId, baustelle: m.baustelle, maId, maName, menge: m.menge, offeneMenge: (l) => offeneRueckgabeMenge(l, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName }) }); const pending = anz.pending;   // K1-MATERIAL-FIX-2 : garée ≠ « wird geprüft »
                   return (
                     <article key={m.artikelId + "|" + m.baustelle} className="ma-mat-card">
                       <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{matKategorieIcon(m.kategorie)}</span>
                         <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
                         <strong className="ma-mat-qty">{m.menge}</strong></div>
-                      <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span></div>
+                      <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span>
+                        {kartenPuces(m).map((c) => <span key={c.art} className={"ma-mat-puce " + c.art} data-anker={"material-ma-puce-" + c.art}>{c.art === "frist" ? "🔔" : "🚗"} {tt(c.text)}</span>)}</div>
+                      {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}
                       {pending > 0 && <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
                         aria-label={`${tt("QR-Code")} ${m.name}`}>
-                        <QrCode value={matDeepLink(a.id)} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
+                        <QrCode value={matDeepLink(a.id, undefined, null, matQrKennung(a))} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
                         <span><b>{tt("Material-QR-Code")}</b><small>{tt("Antippen zum Öffnen oder Zurückbringen")}</small></span>
                       </button>}
-                      {a && <button className="ma-mat-return no-print" disabled={nurLesen || pending >= m.menge}
+                      {a && <button className="ma-mat-return no-print" data-anker="material-ma-rueckgabe-einreichen" data-id={a.id} disabled={nurLesen || pending >= m.menge}
                         title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                        onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {pending >= m.menge ? tt("Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
+                        onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {tt(anz.knopf)}</button>}
                     </article>
                   );
                 })}
@@ -439,18 +443,18 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
 
       {verlauf.length > 0 &&
         <section className="sec ma-mat-history-sec">
-          <div className="sec-h"><span className="sec-n">🕓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🕓")}</span>
             <span className="sec-t">{tt("MEIN VERLAUF")} ({verlauf.length})</span></div>
           <div className="sec-b"><div className="ma-mat-history">
             {verlauf.map((b) => (
-              <div className="ma-mat-history-row" key={b.id}>
+              <div className="ma-mat-history-row" data-anker="material-ma-mein-verlauf" data-id={b.id} key={b.id}>
                 <span className={b.typ === "ausgabe" ? "raus" : "rein"}>{b.typ === "rueckgabe" ? "↩" : b.typ === "pruefung" ? "✓" : "➡"}</span>
                 <div><b>{(inventar.find((x) => x.id === b.artikelId) || {}).name || b.artikelId}</b>
                   <small>{tt(b.typ === "rueckgabe"
                     ? (b.quelle === "storno" ? "Ausgabe storniert"
                       : b.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : "zurückgebracht")
                     : b.typ === "pruefung"
-                    ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung")
+                    ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : ungesendet.has(String(b.id).replace(/^pruefung:/, "")) ? NICHT_GESENDET_WORT : "Rückgabe in Prüfung")
                     : "mitgenommen")} · {b.baustelle || "—"}</small>
                   {/* n°157 : une Ausgabe annulée le DIT — et dit pourquoi (règle du 09.08 :
                       un refus exige son motif). Le motif vit déjà sur l'écriture. */}
@@ -468,16 +472,16 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </section>}
 
       {aktiv && (
-        <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={rueckgaben} maName={maName} maId={maId} baustellen={baustellen}
+        <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={ohneUngesendete(rueckgaben, ungesendet)} maName={maName} maId={maId} baustellen={baustellen}
           mein={mein} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
           onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
       {scan && (
-        <MaterialScan inventar={inventar} toast={toast}
+        <MaterialScan inventar={inventar} toast={toast} onBaustelle={(token) => { setScan(false); bsOeffnen(token); }}
           onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setAktiv(a);} }}
           onClose={() => setScan(false)} />
-      )}
+      )}{bsAusgabe && <BaustellenAusgabeSheet baustelle={bsAusgabe} inventar={inventar} bewegungen={bewegungen} mat={mat} maName={maName} maId={maId} gueltigeBaustellen={baustellen.length ? baustellen : undefined} toast={toast} nurLesen={nurLesen} onClose={() => setBsAusgabe(null)} />}
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
     </div>
   );
@@ -548,9 +552,9 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         const pf = await prepFile(foto, 1600);
         const fotoId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matfoto-" + Date.now();
         await saveFile(fotoId, pf);
-        await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
+        const rg = await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
           fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
-        toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));
+        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
       }
       onClose();
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -565,7 +569,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           {/* mat-sheet-kopf : masqué sur téléphone — on vient de SCANNER ce QR,
               l'action (Mitnehmen/Zurück) doit être immédiatement sous le titre. */}
           <div className="mat-sheet-kopf">
-            <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
+            <QrCode value={matDeepLink(artikel.id,undefined,einheitNr,matQrKennung(artikel))} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
             <div>
               <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
               <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b></div>
@@ -590,7 +594,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           )}
           {!modus && !nurLesen && (
             <div className="kf-lt-akt" style={{ marginTop: 12 }}>
-              {kannNehmen&&<button className="btn-prim" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
+              {kannNehmen&&<button className="btn-prim" data-anker="material-ma-mitnehmen" data-id={artikel.id} data-wert="oeffnen" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
               {/* S38 (11.09.2026) — un bouton gris sur « Zurückbringen » laissait
                   croire à un droit manquant. Il ne manque rien : l'homme n'a
                   simplement rien de cet article sur une Baustelle. */}
@@ -620,14 +624,14 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 <input className="inp" list="ma-mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
                 <datalist id="ma-mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr} onChange={(e) => setMenge(e.target.value)} /></label>
+                <ZahlFeld className="inp" min="0" value={menge} readOnly={!!einheitNr} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Mitnahme")} *
                 <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></JosanWahl></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}<input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 {/* S38 — trois manques, trois phrases ; celle du stock est déjà
                     affichée sous le formulaire, on la reprend telle quelle. */}
-                <button className="btn-prim" disabled={busy || !clean(baustelle) || nehmenUngueltig}
+                <button className="btn-prim" data-anker="material-ma-mitnehmen" data-id={artikel.id} data-wert="buchen" disabled={busy || !clean(baustelle) || nehmenUngueltig}
                   title={!clean(baustelle) ? tt("Zuerst die Baustelle angeben")
                     : (!(mengeNum > 0) ? tt("Zuerst eine Menge größer als 0 angeben")
                       : (mengeNum > stand.imLager ? tt("Diese Menge ist nicht im Lager verfügbar.") : ""))}
@@ -645,7 +649,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                   {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge})</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
+                <ZahlFeld className="inp" min="0" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Foto des zurückgegebenen Materials")} *
                 <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e) => setFoto(e.target.files && e.target.files[0])} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand bei Rückgabe")} *
@@ -657,7 +661,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 {/* S38 — les trois phrases existaient DÉJÀ sous le formulaire
                     (photo, quantité, contrôle en cours) ; le bouton les porte
                     maintenant lui aussi, dans le même ordre de priorité. */}
-                <button className="btn-prim" disabled={busy || rueckUngueltig || !foto}
+                <button data-anker="mitarbeiter-material-zurueck" className="btn-prim" disabled={busy || rueckUngueltig || !foto}
                   title={!(mengeNum > 0) ? tt("Zuerst eine Menge größer als 0 angeben")
                     : (mengeNum > rueckMax
                       ? (rueckMax <= 0 && schonPruefung > 0 ? tt("Diese Rückgabe wird bereits vollständig geprüft.") : tt("Du kannst nicht mehr zurückgeben, als dir zugeordnet ist."))

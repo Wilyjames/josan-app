@@ -1,0 +1,17 @@
+{
+  "familie": "tor-verwaltungRepository-psaBestellungSpeichern",
+  "schirm": "psakleidung",
+  "braucht": ["artikelId", "menge", "lieferant", "betrag", "datum", "status"],
+  "toren": ["verwaltungRepository.psaBestellungSpeichern"],
+  "schritte": [
+    { "klick": "[data-anker=\"verwaltung-psa-bestellung-anlegen\"]" },
+    { "waehle": "section.sec:has(.sec-t:has-text(\"BESTELLUNGEN\")) .fp-form label:has-text(\"Artikel\")", "wert": "$eingabe.artikelId" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"BESTELLUNGEN\")) .fp-form label:has-text(\"Menge\") input", "wert": "$eingabe.menge" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"BESTELLUNGEN\")) .fp-form label:has-text(\"Lieferant\") input", "wert": "$eingabe.lieferant" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"BESTELLUNGEN\")) .fp-form label:has-text(\"Betrag\") input", "wert": "$eingabe.betrag" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"BESTELLUNGEN\")) .fp-form label:has-text(\"Datum\") input", "wert": "$eingabe.datum" },
+    { "waehle": "section.sec:has(.sec-t:has-text(\"BESTELLUNGEN\")) .fp-form label:has-text(\"Status\")", "wert": "$eingabe.status" },
+    { "klick": "section.sec:has(.sec-t:has-text(\"BESTELLUNGEN\")) .kf-lt-akt button.btn-prim:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b, src/modules/verwaltung/components/VerwaltungBereich.jsx (PsaKleidungTab, :2694). Porte : bestSpeichern :2735-2738 → vw.psaBestellungSpeichern({...bestForm, betrag: zahl(bestForm.betrag), clientRequestId}). Section « BESTELLUNGEN » (.sec-t :2846, seul titre de l'écran qui contient ce mot ; « PSA-BESTAND » et « PSA UNTER MINDESTBESTAND » ne le contiennent pas) ; bouton ＋ Bestellung data-anker=\"verwaltung-psa-bestellung-anlegen\" :2855 (rendu si !bestForm && !wacheBestellung) ; formulaire .fp-form :2868-2889 : Artikel = JosanWahl dans le label :2870-2874 (option value=a.id, d'où wert=$eingabe.artikelId ; le champ « Bezeichnung (frei) » :2875 disparaît dès qu'un article est choisi), Menge input :2877, Lieferant input :2879, Betrag ZahlFeld (input text) :2881, Datum DatumFeld (input date) :2883, Status JosanWahl offen/bestellt :2885-2888 ; bouton btn-prim « Speichern » :2892 dans .kf-lt-akt. DOUTE : l'écran CRÉE une Bestellung (id frappé par la porte) ; eingabe.id n'est pas saisissable à l'écran. Les variantes gf|veraltet portent le même id que la passage (une correction) : jouées par ces pas, elles créent une seconde Bestellung au lieu d'éditer (le ✎ de la ligne :2917 n'est visé par aucune ancre propre) — le juge le verra au relevé."
+}

@@ -56,7 +56,7 @@ describe("§J — proposer une décision", () => {
     const notifs = await notificationsRepository.list({ art: "dispo", drole: "kraftstoff" });
     const n = notifs.find((x) => x.typ === "statistik_entscheidung");
     expect(n.text).toContain("2 Fahrgemeinschaften");
-    expect(n.text).toContain("1150");
+    expect(n.text).toContain("1.150");   // AUD-D17-301 (04.11.2026) : euro() de-DE « 1.150,00 € »
     const v = await verlaufListe();
     expect(v.some((x) => x.aktion === "entscheidung_vorgeschlagen")).toBe(true);
   });

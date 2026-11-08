@@ -19,7 +19,7 @@
 //     personnes connectées ». Sauvegarde COMPLÈTE d'abord, puis :
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
-import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js"; import { ersetzenMitLoeschGeste } from "../../lib/dokument/loeschGeste.js"; import { h3WerksResetVorher, h3MischSicher } from "./werksResetSicher.js";   // H3 · tour 5 : les magasins mixtes (werksResetSicher.js)
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "../../lib/roles.js";
@@ -47,6 +47,7 @@ import { queryClient } from "../../data/queryClient.js";
 // phrase entiere (une seule clef) ; la seconde porte le pli « A — B » que
 // `tt()` sait couper, donc deux clefs courtes et reutilisables.
 import { tt } from "../../i18n.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { leseReadFrom, readFromKarte } from "../../data/backendFlag.js"; import { neueSpeicherLeser, neueSpeicherSatz } from "./neuerSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; QCM F9 : la garde du nouveau stockage (imports posés sur une ligne existante — global.js est cité par numéro de ligne, LIENS-LAUF-4 :264 et :313)
 
 export const GLOBAL_DEMO_KEY = "app:demoglobal"; // hors préfixe — le drapeau vit dans le réel
 // R26 ⒟⒡ (02.09) : la clef vit désormais dans lib/backup.js, où vivent les
@@ -54,7 +55,7 @@ export const GLOBAL_DEMO_KEY = "app:demoglobal"; // hors préfixe — le drapeau
 export { WERKSRESET_BACKUP_KEY };
 
 const nurMaster = (rolle) => {
-  if (rolle !== "master") throw new Error(tt("Nur der Administrator (Master) darf das."));
+  if (!rechtOderStandard("sonder.werksreset", rolle, ["master"])) throw new Error(tt("Nur der Administrator (Master) darf das."));   // W4 · 27.10.2026 : `sonder.werksreset`
 };
 
 /** L'état du drapeau — lu par App au boot et par le temps réel. */
@@ -76,7 +77,7 @@ let imFlugAktivierung = null;
  *  des six lettres apparie « aktivi » a « deakti » et les manque) : la paire
  *  se declare, et l'instrument la VERIFIE contre le code.
  *  @rueckweg globalDemoDeaktivieren */
-export async function globalDemoAktivieren(akteur, rolle) {
+export async function globalDemoAktivieren(akteur, rolle) {   // QCM F9 / FEHLER 55 : die Tuer behaelt ihre ZWEI stellungsgebundenen Parameter. Ein dritter (`speicherWache`) liess `argumenteNachSignatur` abtreten (banc/aufrufer.mjs:1277 — `akteur` und `rolle` sind Sitzungsfelder, der dritte Name war durch kein Drehbuch zu fuellen), und der Rejeu rief die Tuer danach als OBJEKT auf: `rolle` war undefined und `nurMaster` wies ab. Die Bank steuert die Sperre ueber `_demoSpeicherWacheFuerBank` am Dateiende.
   nurMaster(rolle);
   // ============================================================
   //  R25 (03.09.2026, agents) — RALLUMER DEUX FOIS ÉCRIVAIT DANS LA COPIE.
@@ -104,7 +105,7 @@ export async function globalDemoAktivieren(akteur, rolle) {
   // voient les autres. Le geste devient idempotent — recliquer sur un ecran qui
   // n a pas encore repondu ne detruit plus le monde parallele.
   const durable = await globalDemoStatus();
-  if (durable && durable.aktiv) return { kopiert: 0, schonAktiv: true, seit: durable.ts || null };
+  if (durable && durable.aktiv) return { kopiert: 0, schonAktiv: true, seit: durable.ts || null }; await demoNeuerSpeicherPruefen(BANK_WACHE || {});   // QCM F9 : nach dem Freibrief der laufenden Demo, VOR jeder Fotografie — eine laufende Demo wird nicht gestört, eine neue nicht eingeschaltet (Aufruf auf der bestehenden Zeile: global.js ist nach Zeile zitiert)
   // 18.10.2026 · train 4 — DEUX CLICS EN VOL NE FONT QU'UNE PHOTOGRAPHIE. Le
   // drapeau durable (Q2) protège le second clic d'APRÈS ; deux appels partis
   // AVANT la première écriture lisaient tous deux « inactif » et
@@ -397,6 +398,12 @@ export const KOMPLETT_LEEREN = [
   // ============================================================
   "state:projekte", "state:nachtraege",          // les catalogues clients RESTENT
   "state:sonstige_antraege", "state:lohnklaerung", "state:verf",
+  // 27.10.2026 — W2 (Stufe C, mesuré en Production) : les DÉCISIONS
+  // d'hébergement et leurs candidats sont de la saisie — une maison neuve n'a
+  // décidé aucun hôtel. La clé survivait à la sortie d'usine (les tables
+  // unterkunft_entscheidungen / unterkunft_kandidaten la suivent, classe
+  // `betrieb`). Ses RÈGLES (`state:unterkunft_entscheidung_regeln`) restent.
+  "state:unterkunft_entscheidungen",
   // ============================================================
   //  03.09.2026 — LES DEUX DOCTRINES DE `state:monatsabschluss`, ÉCRITES
   //  AU MÊME ENDROIT, ET TRANCHÉES.
@@ -546,7 +553,7 @@ export async function demoRaumLeeren() {
     //  l autre. L effacement, lui, ne change pas d un iota : la clef est mise a
     //  `null` dans tous les cas, orpheline comprise.
     const vorhanden = (await sGet("demo:" + k, null)) != null;
-    await sSet("demo:" + k, null);
+    await ersetzenMitLoeschGeste("demo:" + k, null);   // EXT-26 3.5.4 : demo:state:* gardés (Listen-Wache) et demo:state:dokumente (Notbremse) — le vidage s'annonce
     if (vorhanden) n++;
   };
   for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);
@@ -641,7 +648,7 @@ export async function werksReset(akteur, rolle, grund) {
   const tabellenFoto = await tabellenFotografieren({
     art: "werksreset", wer: akteur, grund: grund || null, quelle: "werksreset",
   });
-  const kvFoto = await sammleBackup();
+  const h3WN = { versucht: new Set(), unsicher: new Set() }; const kvFoto = await sammleBackup({ h3Notiz: h3WN }); h3WerksResetVorher(h3WN);   // H3 · tours 5-6 : un magasin mixte lu en échec (jugé à SA lecture) → refus nommé AVANT toute destruction (werksResetSicher.js)
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
   const { backup, behalten: backupBehalten } = await sicherungAblegen(WERKSRESET_BACKUP_KEY, kvFoto);
 
@@ -710,7 +717,7 @@ export async function werksReset(akteur, rolle, grund) {
   }
 
   // 2) Les magasins d'exploitation : vidés.
-  for (const k of KOMPLETT_LEEREN) await sSet(k, LEER_WERT(k));
+  const glockeOhneKopie = (await import("../../data/backendFlag.js")).kvAus("notifications"); for (const k of KOMPLETT_LEEREN) { if (glockeOhneKopie && k === "state:notifv2") continue; await ersetzenMitLoeschGeste(k, LEER_WERT(k)); } if (glockeOhneKopie) { const { notificationsRepository: nr } = await import("../notifications/repository.js"); const ids = [...new Set(((await nr.meldungenVomTyp()) || []).map((n) => n && n.id).filter(Boolean))]; for (let i = 0; i < ids.length; i += 50) await nr.zurueckziehenAlle(ids.slice(i, i + 50)); }   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" leert der Werksreset nicht die Kopie, er zieht die Glocken in der Tabelle zurück — dieselben, die heute mit der Kopie verschwinden   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
 
   // 2 bis) 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // `state:eventlog_archiv` est dans KOMPLETT_LEEREN et le reste (l'archive
@@ -741,13 +748,14 @@ export async function werksReset(akteur, rolle, grund) {
   }
 
   // 3) Les magasins MIXTES : la configuration reste, les opérations partent.
-  const material = await sGet("state:material", {});
-  await sSet("state:material", { ...material, bewegungen: [], rueckgaben: [],
-    vorschlagEntscheidungen: {}, audit: [] });                    // l'inventaire du Lager RESTE
-  const fuhrpark = await sGet("state:fuhrpark", {});
-  await sSet("state:fuhrpark", { ...fuhrpark, ereignisse: [], kfzKosten: [],
-    zuordnungen: [] });                                           // les véhicules RESTENT
-  const verwaltung = await sGet("state:verwaltung", {});
+  const h3Aus = []; const material = await sGet("state:material", {}); const h3Ma = h3MischSicher("state:material", h3Aus);   // H3 · tour 5
+  if (h3Ma) await sSet("state:material", { ...material, bewegungen: [], rueckgaben: [],
+    vorschlagEntscheidungen: {}, audit: [],
+    verbrauch: [], nichtErhalten: [] });                          // l'inventaire du Lager RESTE — 06.11.2026 (AUDIT-KOSTEN K15) : consommation déclarée et « nicht erhalten » sont des SAISIES (artikelStand lit `verbrauch`)
+  const fuhrpark = await sGet("state:fuhrpark", {}); const h3Fp = h3MischSicher("state:fuhrpark", h3Aus);
+  if (h3Fp) await sSet("state:fuhrpark", { ...fuhrpark, ereignisse: [], kfzKosten: [],
+    zuordnungen: [], fahrzeugAnfragen: [], protokolle: [] });     // les véhicules RESTENT — 06.11.2026 (AUDIT-KOSTEN K15) : demandes de véhicule et protocoles (maId) sont des SAISIES
+  const verwaltung = await sGet("state:verwaltung", {}); const h3Vw = h3MischSicher("state:verwaltung", h3Aus);
   // Le DROIT à congé se paramètre (anspruch, uebertrag) : il reste. Ce qui a
   // été CONSOMMÉ pendant la recette part — `state:antraege` vient d'être vidé,
   // et `gebuchteAntraege` pointe précisément sur ces Anträge disparus. Garder
@@ -758,13 +766,13 @@ export async function werksReset(akteur, rolle, grund) {
     urlaubKonto[maId] = (k && typeof k === "object" && !Array.isArray(k))
       ? { ...k, genommen: 0, gebuchteAntraege: {} }
       : k;   // forme inattendue (ancien format) : on n'y touche pas
-  await sSet("state:verwaltung", { ...verwaltung, kostenPositionen: [],
+  if (h3Vw) await sSet("state:verwaltung", { ...verwaltung, kostenPositionen: [],
     schulungen: [], medizinischZugriffe: [],
     psaBestellungen: [],      // les commandes PSA de test — le CATALOGUE psaArtikel RESTE
     urlaubFreigaben: {},      // clés = antragId, tous supprimés ci-dessus
     urlaubKonto });                                               // Dokumente/Typen/Anspruch RESTENT
-  const statistik = await sGet("state:statistik", {});
-  await sSet("state:statistik", { ...statistik, eigeneKosten: [], zuordnungen: {} }); // le Kostenmodell RESTE
+  const statistik = await sGet("state:statistik", {}); const h3St = h3MischSicher("state:statistik", h3Aus);
+  if (h3St) await sSet("state:statistik", { ...statistik, eigeneKosten: [], zuordnungen: {} }); // le Kostenmodell RESTE
   // ============================================================
   //  12.09.2026 — LE CARNET À SOUCHES DES DOCUMENTATIONS : SES LIGNES PARTENT,
   //  SON COMPTEUR RESTE (Wortlaut n°217 ②).
@@ -788,8 +796,8 @@ export async function werksReset(akteur, rolle, grund) {
   //  neuve ne peut donc citer aucune documentation ancienne, et le prochain
   //  numéro qu'elle émettra sera le suivant, jamais un déjà sorti.
   // ============================================================
-  const dok = await sGet("state:dokumentationen", {});
-  await sSet("state:dokumentationen", { eintraege: [], zaehler: (dok && dok.zaehler) || {} });
+  const dok = await sGet("state:dokumentationen", {}); const h3Dk = h3MischSicher("state:dokumentationen", h3Aus);   // H3 · tour 6 : le compteur AKTE ne repart jamais d'un repli
+  if (h3Dk) await sSet("state:dokumentationen", { eintraege: [], zaehler: (dok && dok.zaehler) || {} });
   // 29.09.2026 — F1 (concept 219, décision 3) : le COMPTEUR des numéros de
   //  dossier AKTE vit dans CE carnet à souches, sous les clés « akte|<année> »
   //  (lib/akte.js) : il survit donc ici, avec ceux des documentations, et
@@ -817,22 +825,22 @@ export async function werksReset(akteur, rolle, grund) {
   //  LA FORME COMPTE : `kostenmodell` est une LISTE (`FIN_DEF`, lib/geld.js) et
   //  se parcourt avec `forEach` ; y laisser un objet ferait lever le calcul et
   //  viderait l'ecran des finances a l'affichage.
-  const finanzen = await sGet("state:finanzen", {});
-  await sSet("state:finanzen", { ...finanzen,
+  const finanzen = await sGet("state:finanzen", {}); const h3Fi = h3MischSicher("state:finanzen", h3Aus);   // H3 · tour 6
+  if (h3Fi) await sSet("state:finanzen", { ...finanzen,
     margeZiel: Number.isFinite(Number(finanzen && finanzen.margeZiel))
       ? finanzen.margeZiel : FIN_DEF.margeZiel,
     matpreise: (finanzen && finanzen.matpreise) || {},
     kostenmodell: Array.isArray(finanzen && finanzen.kostenmodell) ? finanzen.kostenmodell : [],
     reglinks: (finanzen && finanzen.reglinks) || {},
     rechnungen: [], ausgaben: [], regZeit: {} });
-  const fuelreq = await sGet("state:fuelreq", {});
-  await sSet("state:fuelreq", { ...fuelreq, anfragen: [], transaktionen: [],
+  const fuelreq = await sGet("state:fuelreq", {}); const h3Fr = h3MischSicher("state:fuelreq", h3Aus);   // H3 · tour 6
+  if (h3Fr) await sSet("state:fuelreq", { ...fuelreq, anfragen: [], transaktionen: [],
     belege: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
-    lohnabzuege: [], belegverluste: [] });
-  const unterkunft = await sGet("state:unterkunft", {});
-  await sSet("state:unterkunft", { unterkuenfte: ((unterkunft.unterkuenfte) || [])
+    lohnabzuege: [], belegverluste: [], doppelVersuche: [], doppelFreigaben: [] });   // 06.11.2026 (AUDIT-KOSTEN K01) : tentatives de doublon et Freigaben portent maId/belegId — des SAISIES, elles partent ; verbrauchRegeln RESTE
+  const unterkunft = await sGet("state:unterkunft", {}); const h3Uk = h3MischSicher("state:unterkunft", h3Aus);   // H3 · tour 6
+  if (h3Uk) await sSet("state:unterkunft", { unterkuenfte: ((unterkunft.unterkuenfte) || [])
     .map((u) => ({ ...u, belegungen: [], zahlungen: [] })) });    // les logements RESTENT
-  const koord = await sGet("state:koordination", {});
+  const koord = await sGet("state:koordination", {}); const h3Ko = h3MischSicher("state:koordination", h3Aus);   // H3 · tour 6
   // 12.09.2026 — `berichte` MANQUAIT, et une garde neuve l'a trouvé. Les tâches
   //  et les objectifs partaient, les RAPPORTS restaient. Or un rapport est une
   //  pièce PRODUITE pendant l'activité, au même titre qu'une tâche : le garder
@@ -840,7 +848,7 @@ export async function werksReset(akteur, rolle, grund) {
   //  Le second étage le disait déjà, lui : la table des rapports est classée
   //  « de la saisie » depuis le catalogue. Les deux étages se contredisaient,
   //  et c'est le premier qui avait tort.
-  await sSet("state:koordination", { ...koord, todos: [], ziele: [], berichte: [] });
+  if (h3Ko) await sSet("state:koordination", { ...koord, todos: [], ziele: [], berichte: [] });
 
   // 4) Le PLAN : toutes les semaines de test partent.
   const idx = await sGet("plan:index", []);
@@ -911,7 +919,7 @@ export async function werksReset(akteur, rolle, grund) {
   //    04.09.2026 : elle porte le MOTIF, et l'état d'avant/après en clair —
   //    n°158 (`vorher` / `nachher`), comme les deux gestes voisins.
   await logEreignis({ domaene: "system", aktion: "werksreset", akteur, grund: g || null,
-    vorher: "Betrieb mit Testdaten", nachher: "Werkszustand (Referenzdaten bleiben)",
+    vorher: "Betrieb mit Testdaten", nachher: h3Aus.length ? `Werkszustand TEILWEISE — nicht zurückgesetzt (nicht sicher gelesen): ${h3Aus.join(", ")}` : "Werkszustand (Referenzdaten bleiben)",   // H3 · tour 6 : une sortie partielle se dit au journal
     details: { backup: WERKSRESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten,
       // S107-2 / S107-3 (BUGS-947) : « + 8 » comptait une zone de moins que
       //  deux. L etape 3 remet a zero NEUF magasins mixtes (material,
@@ -919,7 +927,7 @@ export async function werksReset(akteur, rolle, grund) {
       //  unterkunft, koordination) et l etape 4 le PLAN : dix zones en plus de
       //  KOMPLETT_LEEREN. Un journal qui minore ce qu il a fait vaut un journal
       //  qui le majore : on ne le croit plus le jour ou il faut le croire.
-      bereiche: KOMPLETT_LEEREN.length + GEMISCHTE_BEREICHE + 1,
+      bereiche: KOMPLETT_LEEREN.length + GEMISCHTE_BEREICHE + 1 - h3Aus.length, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}),   // H3 · tour 6 : un magasin non réécrit n'est pas compté
       blobs: geloeschteBlobs, demo: demoGeleert } });
   // 6) LA CLOCHE. La chefin répond de l'entreprise : le jour où la maison
   //    repart de zéro, elle ne l'apprend pas par un écran qu'elle n'ouvre pas.
@@ -928,8 +936,8 @@ export async function werksReset(akteur, rolle, grund) {
     const { notificationsRepository } = await import("../notifications/repository.js");
     await notificationsRepository.sende({
       an: "dispo:chefin", typ: "werksreset", prioritaet: "hoch",
-      titel: "Werksreset ausgeführt",
-      text: `${akteur || "—"}${g ? " — " + g : ""}`,
+      titel: h3Aus.length ? "Werksreset unvollständig ausgeführt" : "Werksreset ausgeführt",   // H3 · tour 6
+      text: `${akteur || "—"}${g ? " — " + g : ""}${h3Aus.length ? " — nicht zurückgesetzt: " + h3Aus.join(", ") : ""}`,
       ziel: { view: "verlauf" } });
   } catch (e) { console.warn("[werksreset] Glocke", e); }
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
@@ -940,5 +948,119 @@ export async function werksReset(akteur, rolle, grund) {
   //   mesure la forme « un NOM DE CLÉ, constant » et l'écran relit `backup` :
   //   renommer aurait cassé les deux. `tabellen` dit ce que le second étage a
   //   fait, ou pourquoi il ne l'a pas fait.
-  return { backup: WERKSRESET_BACKUP_KEY, tabellen };
+  return { backup: WERKSRESET_BACKUP_KEY, tabellen, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}) };   // H3 · tour 5 : un magasin mixte non relu sûrement n'est pas réécrit, et se nomme
 }
+
+// ============================================================
+//  QCM F9 (Inhaber-Entscheid 30.10.2026) — DIE GLOBALE DEMO UND DER NEUE
+//  SPEICHER. « Bloquer son activation tant qu'un module lit le nouveau
+//  stockage, puis le limiter à l'ancien stockage. »
+//
+//  Diese Tür steht am Anfang von `globalDemoAktivieren` (Aufruf auf der
+//  Zeile des `schonAktiv`-Freibriefs, weil diese Datei nach Zeilennummer
+//  zitiert wird: LIENS-LAUF-4 nennt :264 und :313, die beiden
+//  `logEreignis`-Türen). Die Reihenfolge ist gewollt:
+//    1. nur der Master (`nurMaster`);
+//    2. eine LAUFENDE Demo bleibt unberührt — wer zweimal klickt, zerstört
+//       nichts (Q2, Wilfrid 03.09.2026);
+//    3. erst DANN diese Sperre, also vor jeder Fotografie.
+//  Eine schon laufende Demo wird damit nie durch eine Umstellung des
+//  Lesewegs abgewürgt; sie wird nur nicht NEU eingeschaltet.
+//
+//  DIE KARTE WIRD FRISCH GELESEN, nicht aus dem Fünf-Minuten-Zwischenspeicher
+//  von `backendFlag.js`: ein Schalter, der vor einer Minute auf `tables`
+//  gestellt wurde, muss hier schon gelten. Darum `leseReadFrom()` (eine
+//  Abfrage auf `app_config`, für jedes angemeldete Konto lesbar) und nicht
+//  `modusFuer`.
+//
+//  WENN DIE ABFRAGE SCHEITERT, entscheidet die Karte, die dieser Browser
+//  schon geladen hat (`readFromKarte()`, backendFlag.js am Dateiende):
+//  zeigt SIE einen neuen Leser, wird gesperrt. Zeigt sie keinen, wird
+//  durchgelassen — und das ist kein Loch: ohne Server kommt die Aktivierung
+//  ohnehin nicht durch, denn die Fotografie und die durable Fahne werden
+//  geschrieben. Wer hier zusperrte, würde also nichts schützen, aber jede
+//  Bank und jeden Offline-Start mit einer Fehlmeldung belegen. Gesperrt
+//  wird, was belegt ist; nicht, was unbekannt ist und ohne Server ohnehin
+//  scheitert.
+//
+//  « puis le limiter à l'ancien stockage »: das ist der zweite Schritt des
+//  Entscheids und greift erst, wenn der Umzug steht. Er hat hier seinen
+//  Namen (`ALTER_SPEICHER`, modules/demo/neuerSpeicher.js) und seine
+//  Messung; solange diese Sperre gilt, läuft die Demo ohnehin nur im KV,
+//  weil sie gar nicht anders anzugehen ist.
+// ============================================================
+
+/** Die Sperre selbst, getrennt prüfbar: sie wirft, oder sie schweigt.
+ *  @param {object} [opts]
+ *  @param {function} [opts.karte] — die Abfrage am Server (Bank: eigene);
+ *  @param {function} [opts.geladen] — die Karte dieses Browsers (Rückfall).
+ *  @returns {Promise<{leser: Array, quelle: "server"|"geladen"}>} */
+export async function demoNeuerSpeicherPruefen({ karte = leseReadFrom, geladen = readFromKarte } = {}) {
+  let readFrom; let quelle = "server";
+  try {
+    readFrom = await karte();
+  } catch {
+    // Kein Netz, keine Karte: die geladene Karte ist das Beste, was belegt
+    // ist (siehe den Block darüber — ohne Server scheitert die Aktivierung
+    // von selbst, einige Zeilen weiter, beim Schreiben).
+    quelle = "geladen";
+    try { readFrom = geladen(); } catch { readFrom = null; }
+  }
+  const leser = neueSpeicherLeser(readFrom);
+  if (leser.length) throw new Error(neueSpeicherSatz(leser));
+  return { leser: [], quelle };
+}
+
+// ============================================================
+//  FEHLER 55 (31.10.2026) — DIE SPERRE BEHÄLT IHRE ABSICHT, DIE TÜR IHRE
+//  SIGNATUR.
+//
+//  WAS GEMESSEN WAR. `5ad5ed3c6` hat die Sperre F9 richtig gesetzt, ihr aber
+//  einen DRITTEN Parameter an die Tür geschrieben (`speicherWache = {}`), nur
+//  damit die Bank die Karte einspeisen kann. Dieser Parameter hat den Rejeu
+//  von M4 umgelegt, und zwar nicht an der Sperre, sondern am AUFRUF:
+//  `argumenteNachSignatur` (scripts/v10/lauf4/banc/aufrufer.mjs:1277) füllt die
+//  Parameternamen der Tür aus der Sitzung und dem Drehbuch — `akteur` und
+//  `rolle` sind Sitzungsfelder (:871, :875), `speicherWache` ist keines und
+//  steht in keinem Drehbuch. Damit war `ganz = false`, der zweite Weg über
+//  zerlegte Parameter greift bei einem schlichten Namen ohne Felder auch nicht
+//  (:1294), und der Spieler fiel auf `modus: "objet"` zurück (:3146). Die Tür
+//  bekam EIN Objekt: `akteur` war das Objekt, `rolle` war `undefined`, und
+//  `nurMaster(rolle)` wies ab — „Nur der Administrator (Master) darf das."
+//  Der Refus kam also nie von F9. Die Sperre wurde auf diesem Weg nicht ein
+//  einziges Mal erreicht.
+//
+//  Das ist genau die Falle, die das Haus schon benannt hat:
+//  `scripts/v10/lauf4/k12-fail-banc-fuer-m4.mjs:168` — „la porte prend des
+//  paramètres POSITIONNELS et le banc l'a appelée en mode `objet`". Dort ist
+//  der Besitzer die Bank, weil die Tür zwei Parameter hatte und die Bank mit
+//  einem Objekt rief. HIER liegt es umgekehrt: die Bank ruft richtig, und die
+//  Tür hat ihre Signatur verlassen. Darum wird der Produktionscode repariert
+//  und die Befundzeile von M4 NICHT umgeschrieben.
+//
+//  DIE EINSPEISUNG LEBT JETZT NEBEN DER TÜR, NICHT IN IHR. Das ist das Idiom,
+//  das das Haus für genau diesen Zweck schon führt: `_readFromFuerBank`
+//  (data/backendFlag.js am Dateiende) setzt die Karte dieses Browsers für die
+//  Bank, ohne dass eine Tür dafür einen Parameter tragen muss. Die Sperre
+//  selbst bleibt unangetastet: sie steht an derselben Zeile, in derselben
+//  Reihenfolge (nur Master, dann der Freibrief der laufenden Demo, dann die
+//  Sperre), und sie wirft denselben Satz. Was wegfällt, ist allein ein
+//  Parameter, den die Tür selbst nie benutzt hat — ihr eigener Kommentar sagte
+//  es: „nur für die Bank".
+//
+//  KEIN WEG IN DIE PRODUKTION. Der Halter ist `null`, solange ihn niemand
+//  setzt, und `demoNeuerSpeicherPruefen` liest dann seine eigenen Vorgaben
+//  (`leseReadFrom` am Server, `readFromKarte` als Rückfall). Produktionscode
+//  ruft diesen Setzer nirgends — die einzige Nennung außerhalb dieser Datei
+//  ist die Bank.
+// ============================================================
+
+/** Der Halter der Einspeisung. `null` heißt: die Sperre liest selbst. */
+let BANK_WACHE = null;
+
+/** Bank: die Sperre der globalen Demo von außen beliefern (`karte`,
+ *  `geladen`), ohne der Tür einen Parameter zu geben. Ohne Argument wieder
+ *  abräumen — die Bank räumt in ihrem `afterEach` ab, damit keine Klausel die
+ *  Karte einer anderen erbt.
+ *  @param {{karte?: function, geladen?: function}|null} [opts] */
+export function _demoSpeicherWacheFuerBank(opts) { BANK_WACHE = opts || null; }

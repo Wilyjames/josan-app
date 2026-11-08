@@ -1,0 +1,110 @@
+[
+ {
+  "total_s": "2347.7",
+  "calls": 159408,
+  "mean_ms": "14.73",
+  "pct": "28.4",
+  "usr": "supabase_admin",
+  "qid": "-6711654414835120690",
+  "query": "SELECT wal->>$5 as type, wal->>$6 as schema, wal->>$7 as table, COALESCE(wal->>$8, $9) as columns, "
+ },
+ {
+  "total_s": "2149.7",
+  "calls": 6955,
+  "mean_ms": "309.08",
+  "pct": "26.0",
+  "usr": "authenticated",
+  "qid": "-1422252913110496623",
+  "query": "WITH pgrst_source AS ( SELECT \"public\".\"app_state\".\"key\", \"public\".\"app_state\".\"value\" FROM \"public\".\"app_state\" WHERE "
+ },
+ {
+  "total_s": "1611.2",
+  "calls": 311912,
+  "mean_ms": "5.17",
+  "pct": "19.5",
+  "usr": "authenticated",
+  "qid": "2170429588743292333",
+  "query": "WITH pgrst_source AS ( SELECT \"public\".\"app_state\".\"value\", \"public\".\"app_state\".\"version\" FROM \"public\".\"app_state\" WHE"
+ },
+ {
+  "total_s": "925.5",
+  "calls": 22704,
+  "mean_ms": "40.76",
+  "pct": "11.2",
+  "usr": "authenticated",
+  "qid": "1116727418686485740",
+  "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_tag"
+ },
+ {
+  "total_s": "409.3",
+  "calls": 36062,
+  "mean_ms": "11.35",
+  "pct": "4.9",
+  "usr": "authenticated",
+  "qid": "8881120003892857568",
+  "query": "WITH pgrst_source AS (UPDATE \"public\".\"app_state\" SET \"updated_at\" = \"pgrst_body\".\"updated_at\", \"value\" = \"pgrst_body\".\""
+ },
+ {
+  "total_s": "387.0",
+  "calls": 17819,
+  "mean_ms": "21.72",
+  "pct": "4.7",
+  "usr": "authenticated",
+  "qid": "826713827347872835",
+  "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_lis"
+ },
+ {
+  "total_s": "159.7",
+  "calls": 85974,
+  "mean_ms": "1.86",
+  "pct": "1.9",
+  "usr": "authenticated",
+  "qid": "-727259337918858997",
+  "query": "WITH pgrst_source AS ( SELECT \"public\".\"notifications\".\"id\", \"public\".\"notifications\".\"quelle_id\", \"public\".\"notificatio"
+ },
+ {
+  "total_s": "62.2",
+  "calls": 4291,
+  "mean_ms": "14.49",
+  "pct": "0.8",
+  "usr": "authenticated",
+  "qid": "-4826649112785523418",
+  "query": "WITH pgrst_source AS ( SELECT \"public\".\"app_state\".\"value\", \"public\".\"app_state\".\"version\", \"public\".\"app_state\".\"update"
+ },
+ {
+  "total_s": "43.0",
+  "calls": 906,
+  "mean_ms": "47.45",
+  "pct": "0.5",
+  "usr": "authenticated",
+  "qid": "-8261064707301775743",
+  "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_ids"
+ },
+ {
+  "total_s": "40.3",
+  "calls": 5723,
+  "mean_ms": "7.04",
+  "pct": "0.5",
+  "usr": "postgres",
+  "qid": "-7258247976279086570",
+  "query": "select public.push_uhr_ticken()"
+ },
+ {
+  "total_s": "38.6",
+  "calls": 181,
+  "mean_ms": "213.31",
+  "pct": "0.5",
+  "usr": "authenticator",
+  "qid": "-8856799461280935852",
+  "query": "WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, "
+ },
+ {
+  "total_s": "18.6",
+  "calls": 496058,
+  "mean_ms": "0.04",
+  "pct": "0.2",
+  "usr": "authenticated",
+  "qid": "5360251647081715348",
+  "query": "select set_config('search_path', $1, true), set_config($2, $3, true), set_config('role', $4, true), set_config('request."
+ }
+]

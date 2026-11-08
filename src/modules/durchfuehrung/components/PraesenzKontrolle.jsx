@@ -33,11 +33,14 @@ import { korrekturKontext, durchfuehrungRepository } from "../repository.js";
 // calcul vit dans la logique pure, pas dans le JSX.
 import { istAbweichung } from "../differenz.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
+import { istMarkeNachKorrektur } from "../../zeitbefund/abrechnung.js";
 import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
 // n'a pas tenu (collision de file comprise) ; on n'en ecrit pas un second.
-import { schreibFehlerText } from "../../../lib/storage.js";
+import { schreibFehlerText, sGet } from "../../../lib/storage.js";
+import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
 
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",
@@ -83,6 +86,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   const darf = rechteDienst.darf("durchfuehrung", drole, schreibRechte);
   // Qui décide : l'acteur de session (Bloc 2) — nom + rôle vont dans la trace.
   const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
+  // 04.11.2026 · AUD-D07-G2-008 — ce que l'écran AFFICHE et inscrit comme
+  // « bestätigt von » : une personne ou une fonction, jamais l'adresse de
+  // connexion du compte (la trace du Verlauf garde, elle, son acteur).
+  const akteurAnzeige = akteur && !/@/.test(akteur) ? akteur : (DROLE_LABEL[drole] || akteur || null);
   const [klaerungen, setKlaerungen] = useState([]);
   const [elk, setElk] = useState({});
   const [abschluesse, setAbschluesse] = useState({});
@@ -191,6 +198,25 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           return;
         }
       }
+      // 04.11.2026 · AUD-D07-G2-007 — « bestätigt » se juge aussi : pas avant
+      // le début de la Schicht ; et la boîte nomme qui n'est pas contrôlé et
+      // qui est présent malgré une absence ACCORDÉE (relue avant de juger).
+      if (status === "bestaetigt") {
+        const antraege = await sGet("state:antraege", []).catch(() => []);
+        const proId = new Map(wocheEinsaetzeG2(week).map((e) => [e.id, e]));
+        const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], monday: week.monday });
+        const pr = bestaetigenPruefung({ g, datumIso: gruppenDatum(g),
+          abwesend: (p) => abw(proId.get(p.id) || { name: p.name, tag: g.tag }) });
+        if (pr.fehler) { toast && toast("⛔ " + tt(pr.fehler), "err"); return; }
+        if (pr.ungeprueft.length || pr.widerspruch.length) {
+          const ja = await frage({ titel: tt("Situation trotzdem bestätigen?"), gefahr: true,
+            text: `${g.baustelle || "—"} · ${gruppenDatum(g) ? dateLabel(dayDate(week.monday, g.tag)) : ""}`,
+            details: [pr.ungeprueft.length ? `${tt("noch nicht geprüft")}: ${pr.ungeprueft.join(", ")}` : "",
+              ...pr.widerspruch.map((w) => `${w.name}: ${tt("vor Ort")} — ${tt("genehmigt")} ${w.typ}`)].filter(Boolean).join("\n"),
+            okLabel: tt("Trotzdem bestätigen") });
+          if (!ja) return;
+        }
+      }
       const dd = dayDate(week.monday, g.tag);
       const schichtDatum = gruppenDatum(g);
       const wann = dd ? dateLabel(dd) : (g.datum || "");
@@ -246,7 +272,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         bemerkung = a.text.trim() || null;
       }
       await kontrolleRepository.setzen({ tag: week.tag, bi: g.bi, d: g.tag, status,
-        wer: akteur || null, bemerkung, baustelle: g.baustelle,
+        wer: akteurAnzeige || null, bemerkung, baustelle: g.baustelle,
         // §5.2 : sans la DATE la commande ne sait pas si le mois est clos,
         // sans le PROFIL elle ne sait pas qui écrit.
         schichtDatum, rolle: drole });
@@ -462,11 +488,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               return;
             }
             // Une case videe ne se confirme pas : elle rend la valeur d'avant.
-            if (roh === "") { if (el) el.value = alt; return; }
+            if (roh === "") { if (el) el.value = alt; return; } let frei = true;
             if (wert !== String(alt || "")
-              && !await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
+              && !(frei = await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
                 text: tt(feld === "von" ? "Ist von" : "Ist bis"),
-                vorher: alt || "—", nachher: wert || "—" })) {
+                vorher: alt || "—", nachher: wert || "—" }))) {
               if (el) el.value = alt;
               return;
             }
@@ -474,13 +500,15 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             // moitie. `istRef` garde aussitot ce qu'on vient d'ecrire, pour
             // que la sortie de champ suivante parte de la.
             const jetzt = istRef.current || ist || {};
-            const neu = { ...jetzt,
-              [pk]: { ...(jetzt[pk] || {}), st: "ok",
-                von: feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "",
-                bis: feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "" } };
+            const nv = feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "";
+            const nb = feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "";
+            // R3.3 · F5 : « ok » (= payé sur l'Ist) seulement par un profil qui libère (sonder.ist_freigabe).
+            const st = istMarkeNachKorrektur({ rolle: drole, vorher: jetzt[pk] || null, von: nv, bis: nb, plan: p.geplant || null });   // ZF-04 : le plan dit s'il y a quelque chose à trancher
+            const { st: _altSt, ...ohneSt } = jetzt[pk] || {};
+            const neu = { ...jetzt, [pk]: { ...ohneSt, ...(st ? { st } : {}), von: nv, bis: nb } };
             istRef.current = neu;
             if (el) el.value = wert;
-            setIst && setIst(neu);
+            setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined);   // 27.10.2026 : la phrase du mois clos part avec l'heure
           };
           // ============================================================
           //  05.09.2026 · S05 — L'APPEL DU MATIN : 🔴 SANS UN MOT.
@@ -673,7 +701,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         {zu && darf && <div className="fns">🔒 {tt("Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.")}</div>}
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">
-          {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+          {st !== "abgeschlossen" && <button data-anker="teamleiter-praesenz-kontrolle" className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
             onClick={() => entscheiden(g, "bestaetigt")}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
           {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
             onClick={() => entscheiden(g, "abgeschlossen")}>{tt("🔒 Kontrolle abschließen")}</button>}

@@ -1,0 +1,163 @@
+// ============================================================
+//  07.11.2026 · HOTFIX « PLAN SENDEN » — LE JUGE PAR PERSONNE ET LA COPIE.
+//
+//  CONSTAT PROD (KW46) : un homme reçoit son plan et confirme ; six minutes
+//  plus tard l'Einsatzleitung retire UN COLLÈGUE du même Kasten. Le tampon
+//  `stand` est posé par Kasten-JOUR (lib/planStand.js) et compte toutes les
+//  lignes : la journée entière passe pour « changée après l'envoi », et
+//  `zelleSichtbar` vide les cases de l'homme dont RIEN n'a changé.
+//
+//  LE JUGE, PAR PERSONNE : pour un Mitarbeiter, une Schicht a changé
+//  seulement si change ce que LUI voit — la case du jour (heure, Kunde,
+//  Baustelle/titre, Treffpunkt, Ansprechpartner, numéros, statut, Zusatz,
+//  marques), l'adresse et le numéro du Kasten, et SA ligne (nom, fonction,
+//  voiture, Zweitfunktion). Jamais la ligne d'un collègue, jamais le
+//  matériel ni le Nachweis (que le Mitarbeiter saisit lui-même en partie),
+//  jamais les identifiants (maId), jamais la date `stand`.
+//
+//  LA COPIE : « Plan senden » garde, pour chaque homme servi et chaque case
+//  qui le porte, ce contenu-là (planKopieForm.js, index 17 du jour). Le monde
+//  du Mitarbeiter, la ligne Plan senden et le juge du serveur la lisent :
+//    · contenu actuel = copie  → il voit la case, telle quelle ;
+//    · contenu actuel ≠ copie  → il voit LA COPIE (ce qu'il a reçu), et il est
+//                                « veraltet » jusqu'au prochain envoi ;
+//    · pas de copie            → case ajoutée après l'envoi : invisible.
+// ============================================================
+import { schichtInhalt } from "./planStand.js";
+import { namensSchluessel } from "./format.js";
+import { kopieNormalisieren } from "./planKopieForm.js";
+
+const nk = (x) => namensSchluessel(x || "");
+
+/** Ce que l'homme de clé `k` voit de la Schicht (bloc `b`, jour `d`), ou
+ *  `null` s'il n'est pas sur cette case. Forme de `packWeek`, comparable. */
+export function personInhalt(b, d, k) {
+  if (!k) return null;
+  const s = schichtInhalt(b, d);
+  if (!s) return null;
+  const r = [];
+  for (const c of s.p) {
+    if (!Array.isArray(c)) continue;
+    if (![c[1], c[2]].some((n) => n && nk(n) === k)) continue;
+    r.push([c[0] || "", c[1] || "", c[2] || "", c[3] || "", c[6] || ""]);
+  }
+  if (!r.length) return null;
+  return {
+    z: s.zelle, t: s.titel || "", a: s.a || "", rn: s.rn || "",
+    r: r.map((x) => JSON.stringify(x)).sort().map((x) => JSON.parse(x)),
+  };
+}
+
+export const inhaltGleich = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null);
+
+/** L'entrée de copie de l'homme `k` pour ce jour, si elle vaut pour CE sid. */
+export function kopieVon(D, k) {
+  if (!D || !k || !D.sid) return null;
+  const g = kopieNormalisieren(D.gesendet, D.sid);
+  return (g && g[k]) || null;
+}
+
+/** L'homme `k` a-t-il reçu cette semaine SOUS LE RÉGIME DE LA COPIE ?
+ *  (au moins une copie à lui, quelque part dans la semaine). */
+export function hatKopieInWoche(week, k) {
+  for (const b of (week && week.blocks) || []) {
+    for (const D of (b && b.days) || []) if (kopieVon(D, k)) return true;
+  }
+  return false;
+}
+
+/** « Plan senden » : la semaine où chaque homme de `namen` porte la copie de
+ *  CE qu'il voit maintenant, case par case ; ses copies de cases qu'il a
+ *  quittées tombent. Les copies des autres hommes ne bougent pas : leur envoi
+ *  reste valide. Fonction pure. */
+export function kopieStempeln(week, namen, am) {
+  if (!week || !Array.isArray(week.blocks) || !am) return week;
+  const keys = [...new Set((namen || []).map(nk).filter(Boolean))];
+  if (!keys.length) return week;
+  const blocks = week.blocks.map((b) => {
+    if (!b || !Array.isArray(b.days)) return b;
+    const days = b.days.map((D, d) => {
+      if (!D || typeof D !== "object" || !D.sid) return D;
+      const g = { ...(kopieNormalisieren(D.gesendet, D.sid) || {}) };
+      for (const k of keys) {
+        const i = personInhalt(b, d, k);
+        if (i) g[k] = { s: D.sid, am, i }; else delete g[k];
+      }
+      //  Vide = EXPLICITEMENT vide ({}), pour qu'aucune base ancienne ne la
+      //  ressuscite à l'écriture (planung.js, kopieTragen).
+      return { ...D, gesendet: g };
+    });
+    return { ...b, days };
+  });
+  return { ...week, blocks };
+}
+
+/** La copie ne s'écrit pas depuis un écran : la porte d'écriture la reprend
+ *  de la semaine de base (même doctrine que `stand` : « la date que l'écran
+ *  envoie n'est jamais crue »). Un jour qui porte la clé `gesendet` (même
+ *  vide) la garde : c'est l'envoi, ou une semaine déjà rebâtie sur le
+ *  serveur. Un jour sans la clé reprend celle de la base, par sid. */
+export function kopieTragen(basis, neu) {
+  if (!neu || !Array.isArray(neu.blocks) || !basis || !Array.isArray(basis.blocks)) return neu;
+  const vorher = new Map();
+  for (const b of basis.blocks) for (const D of (b && b.days) || []) {
+    const g = D && D.sid ? kopieNormalisieren(D.gesendet, D.sid) : null;
+    if (g) vorher.set(D.sid, g);
+  }
+  if (!vorher.size) return neu;
+  let geaendert = false;
+  const blocks = neu.blocks.map((b) => {
+    if (!b || !Array.isArray(b.days)) return b;
+    let bg = false;
+    const days = b.days.map((D) => {
+      if (!D || typeof D !== "object" || "gesendet" in D || !D.sid || !vorher.has(D.sid)) return D;
+      bg = true;
+      return { ...D, gesendet: vorher.get(D.sid) };
+    });
+    if (!bg) return b;
+    geaendert = true;
+    return { ...b, days };
+  });
+  return geaendert ? { ...neu, blocks } : neu;
+}
+
+/** La semaine `ziel` portant, jour par jour (par sid), la copie de `quelle` ;
+ *  un jour que `quelle` ne connaît pas reçoit une copie explicitement vide. */
+export function kopieAus(quelle, ziel) {
+  if (!ziel || !Array.isArray(ziel.blocks)) return ziel;
+  const q = new Map();
+  for (const b of (quelle && quelle.blocks) || []) for (const D of (b && b.days) || []) {
+    if (D && D.sid) q.set(D.sid, kopieNormalisieren(D.gesendet, D.sid) || {});
+  }
+  return {
+    ...ziel,
+    blocks: ziel.blocks.map((b) => (b && Array.isArray(b.days)
+      ? { ...b, days: b.days.map((D) => (D && typeof D === "object" && D.sid
+        ? { ...D, gesendet: q.get(D.sid) || {} } : D)) }
+      : b)),
+  };
+}
+
+const ZELLE_FELDER = ["uhrzeit", "kunde", "anr", "ln", "lo", "re", "status", "kritisch", "tp", "ap", "pnr", "shareId", "sap"];
+
+/** La case du jour telle que l'homme l'a REÇUE (champs de `i.z`), posée sur
+ *  le jour actuel (sid, stand et copie gardés). */
+export function tagAusKopie(D, i) {
+  const z = (i && Array.isArray(i.z)) ? i.z : [];
+  const T = { ...(D || {}) };
+  ZELLE_FELDER.forEach((f, n) => { T[f] = z[n] || ""; });
+  if (z[13]) T.z = z[13]; else delete T.z;
+  if (z[14]) T.marken = z[14]; else delete T.marken;
+  return T;
+}
+
+/** SA ligne telle qu'il l'a reçue : la ligne de la copie qui porte les mêmes
+ *  noms, sinon la première. */
+export function zeileAusKopie(z, i) {
+  const r = (i && Array.isArray(i.r)) ? i.r : [];
+  const gleich = r.find((x) => (x[1] || "") === (z.gemeldet || "") && (x[2] || "") === (z.abgerechnet || "")) || r[0];
+  if (!gleich) return z;
+  const out = { ...z, funktion: gleich[0] || "", gemeldet: gleich[1] || "", abgerechnet: gleich[2] || "", auto: gleich[3] || "" };
+  if (gleich[4]) out.zweitfunktion = gleich[4]; else delete out.zweitfunktion;
+  return out;
+}

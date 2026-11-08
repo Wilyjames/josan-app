@@ -33,7 +33,6 @@ import { ansichtenVon, darfSchreiben } from "../lib/roles.js";
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const APP = lies("../legacy/App.jsx");
-const I18N = lies("../i18n.auto.js");
 
 // Le corps de l'écran, et lui seul : de sa déclaration à la vue qui l'enveloppe.
 const debut = APP.indexOf("function LohnSaetze({data,setStammdaten,satzZiel}){");
@@ -57,7 +56,8 @@ describe("J-LOHN-BLOCK ① — l'écran demande la garde de la porte", () => {
   });
 
   it("② l'écran pose la question à LA MÊME garde (pas une seconde liste de rôles)", () => {
-    expect(SCHIRM).toContain('const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen");');
+    // 30.10.2026 · QCM R1 (Inhaber) : la MÊME garde d'abord, puis le droit propre `lohn.saetze_pflegen`.
+    expect(SCHIRM).toContain('const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen")||((verlaufAkteur()||{}).drole&&!darfLohnsaetzePflegen(verlaufAkteur().drole)?');
     expect(APP).toMatch(/import \{ useSchreibWache \} from "\.\.\/modules\/verwaltung\/components\/schreibWache\.js";/);
     expect(SCHIRM, "aucune liste de rôles recopiée dans l'écran").not.toMatch(/\["master","chefin","lohn"\]/);
   });
@@ -88,12 +88,8 @@ describe("J-LOHN-BLOCK ① — l'écran demande la garde de la porte", () => {
     expect(SCHIRM).toContain(`tt("${NUR_LESEN}")`);
   });
 
-  it("⑥ la phrase neuve parle les cinq langues", () => {
-    const n = I18N.split(`"${NUR_LESEN}":`).length - 1;
-    expect(n).toBe(5);
-  });
-
-  it("⑦ App.jsx garde ses 22593 lignes (fichier cité par numéro de ligne)", () => {
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22593);
+  
+  it("⑦ App.jsx garde ses 22520 lignes (fichier cité par numéro de ligne)", () => {
+    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
   });
 });

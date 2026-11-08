@@ -1,0 +1,28 @@
+{
+  "familie": "tor-koordinationRepository-todoNachricht",
+  "schirm": "todosall",
+  "braucht": [
+    "titel",
+    "text"
+  ],
+  "toren": [
+    "koordinationRepository.todoNachricht"
+  ],
+  "schritte": [
+    {
+      "klick": ".taa-zeile:has(.taa-t:has-text(\"${eingabe.titel}\")) button:has-text(\"Kommentare\")",
+      "nav": true
+    },
+    {
+      "fuelle": ".taa-zeile:has(.taa-t:has-text(\"${eingabe.titel}\")) [data-anker=\"koordination.koordination.todo-nachricht\"]",
+      "wert": "$eingabe.text"
+    },
+    {
+      "klick": ".taa-zeile:has(.taa-t:has-text(\"${eingabe.titel}\")) [data-anker=\"koordination.koordination.todo-nachricht\"]"
+    },
+    {
+      "taste": "Enter"
+    }
+  ],
+  "anmerkung": "Vue todosall (Alle Aufgaben) › AufgabeZeile. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. Le bouton « 💬 Kommentare » (src/modules/koordination/components/TeamleiterBereich.jsx:881) n’a PAS d’ancre : il se vise par son libellé allemand dans la ligne (règle 1, faute d’ancre) ; il ouvre le fil (setMsgOpen), clic de navigation. Le champ : src/modules/koordination/components/TeamleiterBereich.jsx:913, <input data-anker=\"koordination.koordination.todo-nachricht\" data-koordination-key={t.id}> ; l’écriture part sur Entrée (onKeyDown, :915-925 : ko.todoNachricht({ id: t.id, von: akteur, text })), pas sur un bouton. fuelle quitte le champ (schritte.mjs:13) : le klick y rend le focus, puis taste Enter. von n’est pas dans braucht : l’écran passe akteur, celui de la session. LA LIGNE SE DÉSIGNE PAR SON TITRE, PAS PAR SON ID : la ligne AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:757, <div data-anker=\"chefin-aufgabe-pruefen\" className=\"taa-zeile kf-item …\">) ne porte aucune clef d’id, et l’id du geste est de la prose (« <id de la tâche « … » (…)> »), née par todoSpeichern, jamais écrivable d’avance — la forme de 732e86269 (berichtAlsGelesen). Le titre est rendu en src/modules/koordination/components/TeamleiterBereich.jsx:761 (<b className=\"taa-t\">{q.ic} {t.titel}</b>). BRAUCHT titel : tant que la table FAKTEN (kontrollen.mjs, lot K4) ne donne pas eingabe.titel à ces gestes, ils sont REFUSÉS, cause rezept, clef titel nommée — cause (ii), à K4. Réserve : un titre n’est unique que si le Drehbuch n’en pose pas deux pareils le même jour (has-text est une inclusion) ; si deux lignes répondent, Playwright refuse le clic au lieu d’en choisir une."
+}

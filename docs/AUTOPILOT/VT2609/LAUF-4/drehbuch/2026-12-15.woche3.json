@@ -47,7 +47,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "wert": "MA-VT 2602",
      "konto": "p-vt2609-m09"
     },
@@ -307,7 +307,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "wert": "aucune Schicht de Nadia Schäfer"
     }
    ],
@@ -399,7 +399,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "gleich"
     },
     {
@@ -2133,7 +2133,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen",
+     "anker": "bestaetigungen",
      "zustand": "Historie erhalten"
     },
     {
@@ -2722,7 +2722,7 @@
     {
      "profil": "statistiker",
      "schirm": "msgs",
-     "anker": "statistiker-mitteilungen",
+     "anker": "mitteilungen",
      "zustand": "Refus angezeigt"
     },
     {
@@ -2756,7 +2756,7 @@
    "rezept": {
     "familie": "aushang-refus",
     "anker": [
-     "statistiker-mitteilungen"
+     "mitteilungen"
     ]
    }
   },
@@ -3074,12 +3074,11 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "ergebnis": "ok",
     "werte": [
      {
       "was": "Urlaubskonto M16",
-      "wert": "unverändert"
+      "wert": "2026 · Anspruch 0 · Übertrag 0"
      }
     ]
    },
@@ -3088,21 +3087,21 @@
      "profil": "lohn",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
-     "zustand": "Refus, nur lesen"
+     "zustand": "Konto gesetzt (Lohn schreibt, QCM B7 b)"
     },
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
-     "zustand": "unverändert"
+     "zustand": "Konto 2026 · Anspruch 0 · Übertrag 0"
     }
    ],
    "kontrollen": [
-    "WRONG ACTOR"
+    "GOOD ACTOR"
    ],
    "deckt": [
     "tor:verwaltungRepository.urlaubSpeichern",
-    "kontrolle:verwaltungRepository.urlaubSpeichern|WRONG ACTOR",
+    "kontrolle:verwaltungRepository.urlaubSpeichern|GOOD ACTOR",
     "ansicht:urlaubverw",
     "kette:T17"
    ],
@@ -3113,14 +3112,20 @@
     "lohn › verwaltung"
    ],
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "GESTE RETIRÉE (décision R3 du Leitstand-3, 31.10.2026, suite au jugement de K3-PRÜFER-XY sur FEHLER 53, §7). Le monde du recette VT2609 NE PORTE PAS M16 : aucune geste n'y bâtit sa fiche, et 2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3 (stammdaten.neuerMitarbeiterMitSpur) est elle-même déclarée banc.spielbar: false. Jouée, cette geste rendait donc MONDE : « Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde » : depuis que FEHLER 53 a rendu ses trois positions à la porte (avant, l'appel mal formé levait et masquait l'absence). LES DEUX VOIES ÉTAIENT OUVERTES (§7) : donner la personne au monde du recette, ou retirer la geste en écrivant pourquoi. Le Leitstand-3 a tranché pour le retrait : on ne déplace pas une base de mesure. CE QUI PORTE LA COUVERTURE À SA PLACE, et c'est mesuré, pas supposé : la cellule verwaltungRepository.urlaubSpeichern | GOOD ACTOR du gate-sweep est VERTE sur BEWEIS-BANC-2026-11-27.jsonl:354 (2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle) ; la mesure propre au profil « lohn » : que le gate-sweep ne suit pas par profil : est figée dans la banque src/__tests__/lauf4/f53-aufrufer-urlaubkonto-trois-positions.test.js, dont la quatrième clause joue TOUT en akteurVonDrole(\"lohn\") et écrit le compte par la vraie porte. Aucune cellule ne perd donc son témoin. La déclaration `ecran` n'est PAS touchée : la table des jouables est le lot de F2/CET, à eux de la refléter s'ils le veulent.",
+    "zurueckgezogen": {
+     "am": "2026-10-31",
+     "durch": "R3 Leitstand-3",
+     "quelle": "#36 6537387851 §7 (Urteil K3-PRÜFER-XY zu FEHLER 53)"
+    }
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "La Lohnbuchhaltung, en relisant M16, essaie de poser elle-même son Urlaubskonto 2026 : le domaine est celui de la Verwaltung, la porte refuse et nomme le domaine",
+   "text": "La Lohnbuchhaltung, en relisant M16, pose elle-même son Urlaubskonto 2026 : depuis le QCM B7 b (Inhaber 30.10.2026 : « la paie voit les jours des congés et peut lire et écrire ») la porte est celle du domaine « urlaubkonto » et la laisse passer ; la Verwaltung relit le même konto. (L'id garde « refus » : il porte les preuves du banc.)",
    "rezept": {
-    "familie": "urlaubskonto-refus",
+    "familie": "urlaubskonto-setzen",
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ]
@@ -4710,7 +4715,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Aufgabe der Einsatzleitung zur Ankunft M16 (vom Teamleiter am 10.12)",
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
     "status": "erledigt",
     "rolle": "einsatzleiter",
     "nachweis": "Unterweisung am 14.12 gelesen, Aushang am 15.12 bestätigt, erste Schicht auf B08 für den 04.01.2027 vorgesehen"
@@ -4801,6 +4806,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16 (vom Teamleiter am 10.12)",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -4817,7 +4827,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
     "status": "geprueft",
     "rolle": "einsatzleiter",
     "basis": {
@@ -4882,6 +4892,11 @@
     ],
     "ankerQuelle": "src/modules/todo/aufgabe.js:396",
     "schirm": "todosall"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -4980,7 +4995,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
     "status": "geprueft",
     "rolle": "teamleiter",
     "wer": "Teamleiter"
@@ -5063,6 +5078,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {

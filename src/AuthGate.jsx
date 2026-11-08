@@ -1,13 +1,13 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
+import ZugVideo from "./components/ZugVideo.jsx";
 import { useState, useEffect, useRef } from "react";
-import JosanWahl from "./modules/gemeinsam/JosanWahl.jsx";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
-import { LOGO_GOLD } from "./lib/logo.js";
+import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Wilfrid) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
-import { tt, LANGS, setActiveLang } from "./i18n.js";
+import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
 
 // ============================================================
 //  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
@@ -20,7 +20,8 @@ import { tt, LANGS, setActiveLang } from "./i18n.js";
 // ============================================================
 const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
   && ((window.location.hash || "").includes("type=invite")
-    || (window.location.hash || "").includes("type=recovery"));
+    || (window.location.hash || "").includes("type=recovery")
+    || !!ankunftGemerkt().art);   // 04.11.2026 : retenue par lib/ankunft.js avant que l'auth n'efface le hash
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
 // S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
@@ -28,11 +29,11 @@ const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
 import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
   merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil,
   weltGueltig, weltZugang, sitzungsWelt, merkbareWelt, gemerkteWelt } from "./lib/profil-laden.js";
-import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
-import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
+import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import LadeWache from "./components/LadeWache.jsx"; import { ladeGrund, ladeWacheText, profilWacheAusgang } from "./lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15) : kein Spinner ohne Ende
+import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
 // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
 // module et jamais recopiees : un nom en dur divergerait au premier
 // renommage, et la demonstration survivrait de nouveau en silence.
@@ -43,11 +44,15 @@ import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
 // 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
 // « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
 // écran l'emporte pour rien au démarrage.
-import { kontoMelden } from "./lib/recht-gedaechtnis.js";
+import { kontoMelden } from "./lib/recht-gedaechtnis.js"; import { anzeigeBeiKontowechsel } from "./lib/ui-schrift.js";
 // S70 (05.09.2026) — la regle du veilleur de la PORTE D ENTREE vit dans son
 // module, sans import, pour la meme raison que ses soeurs : un banc doit la
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
+import { imLeerlauf } from "./lib/imLeerlauf.js";
+import { abmeldeGrundNehmen } from "./lib/abmeldeGrund.js";
+import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
+import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -82,26 +87,29 @@ const pushImSpiel = () => typeof navigator !== "undefined" && !!navigator.servic
 //  racine et l'ecran devient blanc, sans un mot.
 // ============================================================
 const App = faul(() => import("./legacy/App.jsx"));
+// R3.4 · 28.10.2026 (perf boot) — LE MORCEAU `App` PART DÈS QU'UNE SESSION EST
+// CONNUE, en même temps que la lecture du profil. Avant : seulement quand le
+// profil était là (boot-bank RTT 250 : ~200 ms de plus avant le menu, réseau
+// muet pendant le téléchargement). Même module, même import : `faul()` le
+// retrouve chargé. Un échec ici se tait — le rendu le refera, sous sa barrière.
+let appVorgeladen = false;
+// R3.5.5 · EXT-27 — Schalter `ma_schlank` (lib/maSchlank.js) : bei AN entscheidet der Merker der letzten Rolle, was
+// vor dem Profil vorlädt (App, der MA-Einstieg, ohne Merker nichts). Schalter AUS : genau wie bisher.
+const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; if (MA_SCHLANK_AN && vorladenZiel() !== "app") { appVorgeladen = false; if (vorladenZiel() === "ma") maVorladen(); return; } import("./legacy/App.jsx").catch(() => {}); };
+const MaSchlank = faul(() => import("./ma/MaSchlank.jsx"));
+let maVorgeladen = false;
+// K3-BOOT 29.10. (Befund Staging #35 6485009356 : warm AN langsamer als AUS) : bei AN startete die volle App erst,
+// wenn die Schale gemountet war (MaSchlank.jsx → ladeApp), und löste sie dann über einen zweiten Suspense ab —
+// seriell hinter Profil und Schale. Jetzt lädt sie mit der Schale (`App.vorladen()`, ohne Suspense) ; ist sie
+// beim Profil schon da (warm : HTTP-Cache), nimmt die Weiche gleich App. Kalt bleibt es bei der Schale.
+let appBereit = false;
+const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); App.vorladen().then(() => { appBereit = true; }, () => {}); };
+/** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
+const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
 
-// La langue de l'application est rangée dans l'état applicatif, qui n'existe
-// pas encore avant la connexion : cet écran garde donc la sienne à part.
-// Ordre : ce que la personne a choisi ici, sinon la langue du navigateur,
-// sinon l'allemand. Le choix survit à la fermeture de l'onglet.
-const LANGUES = LANGS.map(([k]) => k);
-// 13.09.2026 — le NOM de la clé se dit dans `lib/geraete-schluessel.js`, avec
-// celui des deux autres clés de l'appareil et, surtout, avec ce qu'elles sont :
-// une décision ne se balaie pas comme une copie (le vidage du cache la gardait
-// pourtant dans son filet). Le nom local ne change pas.
-const CLE_LANGUE = LOGIN_SPRACHE_KEY;
-function langueInitiale() {
-  try {
-    const gardee = localStorage.getItem(CLE_LANGUE);
-    if (gardee && LANGUES.includes(gardee)) return gardee;
-    const nav = (navigator.language || "de").slice(0, 2).toLowerCase();
-    if (LANGUES.includes(nav)) return nav;
-  } catch { /* stockage indisponible : on retombe sur l'allemand */ }
-  return "de";
-}
+// 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
+// (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
+// déclarée (filet du vidage de cache), mais plus rien ne la lit ni ne l'écrit.
 
 // ============================================================
 //  05.09.2026 · S57 — LA MÉMOIRE DE L'APPAREIL, POUR LE TUNNEL.
@@ -222,54 +230,13 @@ const CSS = `
    pour le PC. La page reconnait l app installee et le dit. Sur un telephone,
    la mention et les liens vivent SOUS la carte comme sur un ecran d ordinateur
    (voir le bloc 560 px) ; le double du pied de carte est parti le 24.09. */
-.jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
-  border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
-  font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
-.jg-lang:focus{outline:none;border-color:#B99A56}
-.jg-lang option{background:#0A1523;color:#D9E1EA}
-/* 08.10.2026 · CLAUSE 459 — LA LISTE MAISON SUR LA PORTE D ENTREE.
-   Le choix de la langue est passe de <select> a JosanWahl avec les 300
-   autres. Mais les regles .jw* vivent dans la feuille de l app, posee par
-   App.jsx APRES la connexion : ici elles n existaient pas, et la liste
-   s affichait NUE sur le premier ecran que voit un client. L agent qui a
-   converti les autres fichiers avait refuse celui-ci pour cette raison
-   exacte, et il avait raison.
-   Les regles sont donc recopiees ici, en valeurs POSEES : cet ecran vit
-   avant les jetons du theme, il porte deja toutes ses couleurs en dur, et la
-   digue des couleurs ne le compte pas. Leur source est le bloc CLAUSE 459 de
-   src/styles.js ; une teinte qui change la-bas se change ici aussi. */
-.jg-lang.jw{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;
-  width:max-content;max-width:calc(100vw - 28px);border:0;background:none;padding:0;backdrop-filter:none}
-.jg-lang.jw .jw-knopf{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;min-height:44px;
-  padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
-  background:rgba(10,21,35,.55);color:#D9E1EA;font-family:inherit;font-size:var(--fs-sm);
-  font-weight:700;cursor:pointer;backdrop-filter:blur(6px);text-align:left}
-.jg-lang.jw .jw-knopf:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
-.jg-lang.jw .jw-wert{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.jg-lang.jw .jw-pfeil{flex:0 0 auto;color:#9FB0C4}
-.jg-lang.jw .jw-blatt{position:absolute;z-index:4;top:calc(100% + 6px);right:0;left:auto;
-  min-width:100%;max-height:min(60vh,360px);overflow-y:auto;overscroll-behavior:contain;
-  background:#0A1523;border:1px solid rgba(255,255,255,.18);border-radius:12px;
-  box-shadow:0 18px 44px rgba(0,0,0,.55);padding:4px}
-.jg-lang.jw .jw-zeile{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;
-  padding:6px 10px;border:none;border-radius:8px;background:none;color:#D9E1EA;
-  font-family:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer}
-.jg-lang.jw .jw-zeiger:not(:disabled){background:rgba(255,255,255,.07)}
-.jg-lang.jw .jw-an{font-weight:800}
-.jg-lang.jw .jw-haken{flex:0 0 auto;color:#D4BC85}
-/* Les deux etats que le composant sait rendre et que j avais oublies au
-   premier jet : la valeur absente et la liste vide. Un ecran de connexion
-   ne doit pas montrer un texte sans couleur parce que personne n y a
-   pense. */
-.jg-lang.jw .jw-leer{color:#9FB0C4}
-.jg-lang.jw .jw-leer-text{margin:0;padding:10px;color:#9FB0C4;font-size:var(--fs-sm)}
 /* 05.09.2026, coquille premium — LES SIX ETATS SUR LA PORTE D'ENTREE (langue §7).
    L'anneau de focus manquait sur TOUT cet ecran — onglets, champs, bouton
    d'envoi, lien, langue, oeil du mot de passe : on y tabulait a l'aveugle, et
    c'est le premier ecran de l'app. 2 px, offset 2 px, dore de la maison.
    L'ecrasement et l'etat eteint suivent : opacite, jamais pointer-events nu. */
 .jg-tab:focus-visible,.jg-btn:focus-visible,.jg-link:focus-visible,
-.jg-lang:focus-visible,.jg-inp:focus-visible,.jg-eye:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
+.jg-inp:focus-visible,.jg-eye:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
 .jg-btn{transition:filter .17s cubic-bezier(.2,.7,.3,1),transform .17s cubic-bezier(.2,.7,.3,1)}
 .jg-btn:active:not(:disabled){transform:scale(.98)}
 .jg-btn:disabled{cursor:not-allowed}
@@ -298,7 +265,6 @@ const CSS = `
   .jg-inp{box-sizing:border-box;width:100%}
   .jg-hinweis{display:none}
   .jg-desktop-credit{margin-top:14px!important}
-  .jg-lang{top:max(12px,env(safe-area-inset-top));right:12px;border-radius:999px;padding:6px 14px}
   /* 04.09.2026 · ronde RESPONSIVE (coquille) — loi du pouce L2 : sur un
      telephone, TOUT ce qu on touche sur cet ecran fait au moins 44 px.
      Les onglets, le lien « Passwort vergessen » et le selecteur de langue
@@ -313,7 +279,7 @@ const CSS = `
 `;
 
 export default function AuthGate() {
-  const [session, setSession] = useState(undefined);
+  const [session, setSession] = useState(undefined); const [sitzungStill, setSitzungStill] = useState(false); const sitzungNeu = useRef(null);   // W2 O02
   const [profile, setProfile] = useState(undefined);   // le profil LU, quand il y en a un
   // ============================================================
   //  n°165 — TROIS FAITS, TROIS ÉTATS. Le module du n°57 les distingue déjà
@@ -325,7 +291,7 @@ export default function AuthGate() {
   //    "kein_profil" le serveur a répondu : ce compte n'a pas de rôle
   //    "ok"          profil lu
   // ============================================================
-  const [zustand, setZustand] = useState("laedt");
+  const [zustand, setZustand] = useState("laedt"); const [ladeGrundS, setLadeGrundS] = useState(null);   // K4-MA-SPINNER : der GRUND eines Lade-/Anmeldefehlers (lib/ladeWache.js#ladeGrund), sichtbar im Fehlerschirm
   const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
   // 14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — l'onglet n'est plus cosmétique :
   // celui qui est allumé, laissé ou choisi, LIE la session à son monde
@@ -347,27 +313,10 @@ export default function AuthGate() {
   const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
   const [showPw, setShowPw] = useState(false);           // afficher / masquer le mot de passe
   const [err, setErr] = useState("");
-  const [info, setInfo] = useState("");
+  // 04.11.2026 : un lien d'e-mail déjà consommé (scanner de messagerie, second clic) arrive
+  // avec `otp_expired` : l'écran le DIT au lieu d'afficher la connexion sans un mot.
+  const [info, setInfo] = useState(() => { const a = ankunftGemerkt(); if (a.fehler && !a.art) ankunftVergessen(); return a.fehler && !a.art ? tt("Dieser Link ist abgelaufen oder wurde schon benutzt (manche E-Mail-Programme öffnen Links vorab). Gib unten deine E-Mail ein und tippe auf „Passwort vergessen?“ — du bekommst einen neuen Link.") : ""; });
   const [busy, setBusy] = useState(false);
-  const [langue, setLangue] = useState(langueInitiale);
-  setActiveLang(langue);                                 // avant le rendu, comme dans App
-
-  // 13.09.2026 — LES TRADUCTIONS ARRIVENT MAINTENANT APRÈS LE PREMIER RENDU.
-  //  Le tableau des 7 051 chaînes (841 ko sur le fil) ne part plus au
-  //  démarrage : il est demandé quand la langue n'est pas l'allemand. Quand
-  //  la demande vient d'APRÈS le premier rendu — le dossier d'un salarié dit
-  //  « pl » alors que l'appareil est en allemand —, rien ne redemanderait à
-  //  React de redessiner, et l'écran resterait en allemand jusqu'au prochain
-  //  clic. Ce compteur n'existe que pour ça : il ne porte aucune donnée.
-  const [sprachStand, setSprachStand] = useState(0);
-  useEffect(() => {
-    if (typeof window === "undefined") return undefined;
-    const bereit = () => setSprachStand((n) => n + 1);
-    window.addEventListener("josan:sprache-bereit", bereit);
-    return () => window.removeEventListener("josan:sprache-bereit", bereit);
-  }, []);
-  void sprachStand;                                      // lu par React, pas par nous
-
   // ============================================================
   //  n°338 — LE DÉPART VOULU ET LE DÉPART SUBI NE SE RESSEMBLENT PAS.
   //
@@ -392,7 +341,7 @@ export default function AuthGate() {
   //                           PREMIÈRE fois s'entendrait dire que sa
   //                           session a expiré — l'inverse du service rendu.
   // ============================================================
-  const abmeldungGewollt = useRef(false);
+  const abmeldungGewollt = useRef(false); const notausgangRef = useRef(false); useStartWache({ session, aktiv: !!(session && profile && zustand === "ok"), notausgang: notausgangRef, onAbmelden: () => signOut(), onZurAnmeldung: () => { notausgangRef.current = false; sitzungOertlichSchliessen(); profilVergessen(); weltVergessen(); weltRef.current = null; setWelt(null); startseiteBeiAbmeldung(); setInfo(tt(START_WACHE_TEXT)); setProfile(null); setZustand("laedt"); setSession(null); } });   // 05.11 URGENT (lib/startWache.js) : « wird geladen » sans fin sur une session INCERTAINE (entrée par la mémoire de l'appareil, jeton échu) → la porte, la session locale effacée ; session confirmée → « Abmelden » offert
   const sitzungWarDa = useRef(false);
   // BUGS-947 · L16 #37 — POUR QUI LE PROFIL EN PLACE A-T-IL ETE LU.
   // Le `user.id` de la derniere session pour laquelle l'effet de chargement
@@ -405,6 +354,10 @@ export default function AuthGate() {
   // pouvoir l eteindre depuis la meme passe synchrone que la reponse.
   const anmeldeUhr = useRef(null);
   useEffect(() => () => clearTimeout(anmeldeUhr.current), []);
+  // R3.5.5 · EXT-27 · H2 — die Maske steht, niemand ist angemeldet : der App-Chunk
+  // (390 KB gz) lädt im Leerlauf, statt erst mit dem Token (boot-zeit 390 : ≈ 0,7 s).
+  // Dasselbe import() wie appVorladen beim Token ; ein Fehler schweigt, der Rendu holt nach.
+  useEffect(() => { if (session !== null) return undefined; return imLeerlauf(appVorladen, 1500); }, [session]);
 
   // 03.09.2026, agents (rejeu « nicht-app-lib ») — CES DEUX BLOCS SE LISAIENT
   // À L INTÉRIEUR de `signOut`. Ils en sont sortis : le banc n°338 ⑧
@@ -441,20 +394,20 @@ export default function AuthGate() {
     // l'erreur sans redire « je ne sais pas encore » faisait tomber l'écran
     // sur sa dernière branche — l'accusation. Un profil DÉJÀ lu, lui, reste :
     // on ne démonte pas l'app toutes les heures.
-    supabase.auth.getSession().then(({ data }) => {
+    const leser = sitzungsLeser({ still: setSitzungStill, frist: () => sitzungWartefrist({ online: netzDa() }), lesen: () => supabase.auth.getSession().then(({ data }) => {
       setZustand(zustandBeiNeuerSitzung); setSession(data.session);
       kontoMelden(kontoVonSitzung(data.session));        // 14.10 — l'appareil partagé
-      if (data.session) sitzungWarDa.current = true;     // n°338
-    });
+      if (data.session) sitzungWarDa.current = true; cacheIdentitaet(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04
+    }) }); sitzungNeu.current = leser.lauf; leser.lauf();   // W2 O02 — échéance + « Erneut versuchen »
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setZustand(zustandBeiNeuerSitzung);
-      setSession(s);
+      setSession(s); setLadeGrundS(null);
       // 14.10 — l'appareil partagé. Dans le MÊME tour synchrone que
       // l'événement : les deux lignes au-dessus ne font que programmer un
       // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
       // refus quand on l'ajuste ici. Et la règle de transition garde sa place
       // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
-      kontoMelden(kontoVonSitzung(s));
+      kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id); anzeigeBeiKontowechsel(kontoVonSitzung(s));   // 05.11 PERF S2 (c) : un AUTRE compte arrive → son affichage, sans attendre le réseau (lib/ui-schrift.js) · W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
       if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
       // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
@@ -463,7 +416,7 @@ export default function AuthGate() {
       if (event === "SIGNED_OUT") {
         // S57 — la mémoire hors ligne appartient à la SESSION qui l'a écrite.
         // Un départ, voulu ou subi, l'emporte : l'appareil suivant repart nu.
-        profilVergessen();
+        profilVergessen(); startseiteBeiAbmeldung();   // 05.11 (Inhaber) : nach der Abmeldung immer erst die Startseite (lib/startAnsicht.js)
         weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — le monde part avec la session
         const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
         abmeldungGewollt.current = false;
@@ -490,14 +443,14 @@ export default function AuthGate() {
       const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
       abmeldungGewollt.current = false;
       sitzungWarDa.current = false;
-      profilVergessen();   // S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
+      profilVergessen(); startseiteBeiAbmeldung();   // 05.11 : Startseite (lib/startAnsicht.js) · S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
       weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
-      setSession(null); setProfile(null); setZustand("laedt");
+      setSession(null); setProfile(null); setZustand("laedt"); cacheIdentitaet(null);   // W2 A04
       if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
     };
     window.addEventListener("josan:sitzung-tot", beiSitzungTot);
     return () => {
-      sub.subscription.unsubscribe();
+      sub.subscription.unsubscribe(); leser.ende();
       window.removeEventListener("josan:sitzung-tot", beiSitzungTot);
     };
   }, []);
@@ -583,6 +536,7 @@ export default function AuthGate() {
     //
     //  Le profil et l'etat suffisent : c'est eux, et eux seuls, que l'app lit
     //  pour decider des droits.
+    appVorladen(); if (letzteRolleLesen() === "mitarbeiter") maStartCodeVorladenBeimToken();   // r3638 TEMPO Folge 3) : der Code der MA-Startansicht schon beim Token (nur Chunks, keine Daten)
     const werJetzt = (session.user && session.user.id) || null;
     if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
       setProfile(undefined); setZustand("laedt");
@@ -604,7 +558,7 @@ export default function AuthGate() {
     if (werJetzt) profilFuer.current = werJetzt;
     let cancel = false;
     let erledigt = false;            // un fait est tombé — le veilleur peut dormir
-    let durchDenNotausgang = false;  // on est entré par la mémoire de l'appareil
+    let durchDenNotausgang = false; let sitzungTotGesehen = false;  // on est entré par la mémoire de l'appareil · K4-MA-SPINNER : 401/JWT gesehen, Ende der Sitzung noch nicht eingetreten
     // ============================================================
     //  05.09.2026 · S57 — LE VEILLEUR.
     //
@@ -622,18 +576,23 @@ export default function AuthGate() {
     const uhr = setTimeout(() => {
       if (cancel || erledigt) return;
       erledigt = true;
-      const gemerkt = profilErinnert(session.user.id);
-      if (profilNotausgang({ gemerkt }) === "offline_weiter") {
+      const gemerkt = profilErinnert(session.user.id); const ausgang = profilWacheAusgang({ sitzungTot: sitzungTotGesehen, gemerkt: profilNotausgang({ gemerkt }) === "offline_weiter" ? gemerkt : null });
+      if (ausgang === "offline_weiter") {
         // 14.10 — le monde choisi à la porte vaut aussi dans le tunnel.
         const w = weltDerSitzung(session, gemerkt.role);
         const zugang = weltZugang({ welt: w, role: gemerkt.role });
         if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
-        durchDenNotausgang = true;
+        durchDenNotausgang = true; notausgangRef.current = true;
         setWelt(w); setProfile(gemerkt); setZustand("ok");
-      } else { setProfile(null); setZustand("fehler"); }
+      } else { setLadeGrundS(ausgang === "sitzung" ? "sitzung" : "server"); setProfile(null); setZustand("fehler"); }
     }, profilWartefrist({ online: netzDa() }));
     const fertig = () => { erledigt = true; clearTimeout(uhr); };
-    supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
+    // R3.3 perf P1 (27.10.2026) : la lecture des multi-profils part AVEC celle
+    // du profil (avant : après elle, un aller-retour de plus avant le menu, banc
+    // scripts/r33/boot-bank). Même requête, même usage : best-effort, attendue
+    // plus bas à sa place d'avant ; un rejet n'est jamais orphelin.
+    const breit = supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv,droles").eq("id", session.user.id).maybeSingle().then((r) => r); const altBasis = (r) => !!(r && r.error && (/^(42703|PGRST204)$/.test(String(r.error.code || "")) || /droles/.test(String(r.error.message || "")))); const drolesLesung = breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle().then((x) => x, () => null) : r), () => null);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : EINE Lesung (`.then((r) => r)` : le builder postgrest relance la requête à CHAQUE then — une promesse, une requête) für Profil UND droles (vorher zwei in derselben Welle) ; Basis ohne Spalte → die zwei Lesungen von vorher
+    breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle() : (r && r.data && typeof r.data === "object" ? { ...r, data: Object.fromEntries(Object.entries(r.data).filter(([k]) => k !== "droles")) } : r)))
       .then(async ({ data, error, status }) => {
         if (cancel) return;
         // n°339 — BALAYAGE DE FAMILLE, mesuré à l'écran le 22.08 : un 401 sur
@@ -645,8 +604,10 @@ export default function AuthGate() {
         // compte ; personne ne lui avait appris à ne plus accuser le câble.
         // On ne pose aucun état : `SIGNED_OUT` va suivre et l'écran de
         // connexion dira l'expiration, comme au n°338.
-        if (istSitzungTot(error, status)) { fertig(); sitzungTotMelden(); return; }
+        if (istSitzungTot(error, status)) { sitzungTotGesehen = true; sitzungTotMelden(); return; }   // K4-MA-SPINNER : KEIN fertig() — endet die Sitzung nicht (schon gemeldet, Refresh « gelungen » und wieder 401, Refresh hängt), spricht der Veilleur
         const erg = profilLadeErgebnis({ error, data });
+        if (erg.zustand === "ok") maStartVorladen(data && data.role); if (erg.zustand === "ok") rechteWecken();   // r3638 TEMPO Folge 3) : die schlafende MA-Rechte-Lesung (20-M7) startet mit den Daten, nicht nach ihnen   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
+        if (erg.zustand === "ok") maSchlankNachProfil(data && data.role); if (erg.zustand === "ok") faulVorladen();   // LENTEUR B-1 : les 14 écrans faul au repos (hors ligne)   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
         if (erg.zustand !== "ok") {
           fertig();
           // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si
@@ -654,7 +615,7 @@ export default function AuthGate() {
           // lecture qui arrive en retard ne démonte pas l'app : il ne dit
           // rien du compte (n°57), et l'homme est au milieu d'une saisie.
           // Un « kein_profil », lui, est une RÉPONSE du serveur : elle passe.
-          if (erg.zustand === "fehler" && durchDenNotausgang) return;
+          if (erg.zustand === "fehler" && durchDenNotausgang) return; setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
           // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
           // du serveur ou d'un câble arraché.
@@ -666,8 +627,8 @@ export default function AuthGate() {
         // base plus ancienne → lecture SÉPARÉE best-effort, ignorée en cas d'erreur.
         let droles = null;
         try {
-          const r = await supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle();
-          if (!r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
+          const r = await drolesLesung;
+          if (r && !r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
         } catch { /* colonne absente : profil mono-rôle */ }
         fertig();
         if (!cancel) {
@@ -681,7 +642,7 @@ export default function AuthGate() {
           // S57 : c'est ICI, et seulement ici, que l'appareil apprend le rôle —
           // sur une lecture RÉUSSIE, sous le `user.id` qui l'a obtenue.
           profilMerken(session.user.id, voll);
-          setWelt(w); setProfile(voll); setZustand("ok");
+          setWelt(w); setProfile(voll); setZustand("ok"); notausgangRef.current = false;
         }
       })
       // Un rejet (fetch coupé) ne renvoie PAS `{error}` : il jette. Sans ce
@@ -690,7 +651,7 @@ export default function AuthGate() {
       .catch(() => {
         fertig();
         if (cancel || durchDenNotausgang) return;
-        setZustand("fehler");
+        setLadeGrundS("server"); setZustand("fehler");
         setProfile(null);
       });
     return () => { cancel = true; clearTimeout(uhr); };
@@ -868,7 +829,10 @@ export default function AuthGate() {
     //  jamais sur le push. Sans cle VAPID dans le build ni service worker,
     //  rien n est tente, et rien n attend.
     // ----------------------------------------------------------
-    if (pushImSpiel() && !weltGrund) {
+    //  05.11.2026 · E5 (AUD G30) : une fermeture pour INACTIVITÉ n'est pas un
+    //  départ de la personne — son téléphone reste abonné (lib/abmeldeGrund.js).
+    const inaktiv = abmeldeGrundNehmen() === "inaktiv";
+    if (pushImSpiel() && !weltGrund && !inaktiv) {
       await Promise.race([
         import("./modules/notifications/push.js").then((m) => m.pushAbmelden(), () => null),
         new Promise((fertig) => setTimeout(fertig, 2500)),
@@ -922,7 +886,7 @@ export default function AuthGate() {
     // ----------------------------------------------------------
     try {
       sessionStorage.removeItem(DEMO_KEY);
-      sessionStorage.removeItem(AUFTRAG_KEY);
+      sessionStorage.removeItem(AUFTRAG_KEY); ankunftVergessen(); startseiteBeiAbmeldung();   // 04.11 : Abmelden oublie aussi l'arrivée par lien · 05.11 (Inhaber) : la reconnexion commence à l'accueil (lib/startAnsicht.js)
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
@@ -938,7 +902,7 @@ export default function AuthGate() {
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
-    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
     // ----------------------------------------------------------
     //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
     //
@@ -998,8 +962,8 @@ export default function AuthGate() {
     if (error) { setBusy(false); setErr(anmeldeFehlerText(error)); return; }
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
-    setRecovery(false); setNp("");
-    try { window.history.replaceState(null, "", window.location.pathname); } catch {}
+    setRecovery(false); setNp(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
+    try { window.history.replaceState(null, "", "/");   /* 05.11 : nach dem neuen Passwort die Startseite */ } catch {}
     // 24.09.2026, DÉCISION DE WILFRID (« Abmelden » : appareil courant) : CETTE
     // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
     // c'est la fin d'un changement de mot de passe (lien d'invitation ou de
@@ -1065,21 +1029,21 @@ export default function AuthGate() {
   //  styles.js) : la coquille se reconnait d'un ecran a l'autre. Le mot ne
   //  change pas, la hauteur passe a 100svh (barre d'URL affichee : 100vh deborde
   //  sur un telephone), et le bandeau « Kein Netz » garde sa place au-dessus.
-  const loadingScreen = (txt) => (
+  const loadingScreen = (txt) => (<LadeWache key={txt} grund={ladeGrundS} onAbmelden={session ? signOut : null}>
     <div style={{ minHeight: "100svh", background: "radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center", color: "#8894A2", fontFamily: "var(--jf)", fontSize: "var(--fs-lg)", fontWeight: 600 }}>
       <NetzBand />
       <span>{txt}</span>
-    </div>
+    </div></LadeWache>
   );
-
+  const sitzungStilleScreen = () => (<div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}><NetzBand schonGesagt /><div style={{ fontSize: 44 }}>📡</div><div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div><div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Die Sitzung ließ sich noch nicht laden. Bitte Internet prüfen und erneut versuchen.")}</div><button onClick={() => { if (sitzungNeu.current) sitzungNeu.current(); }} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button></div>);   // W2 O02 — la première lecture de session a dit son silence
   // 1) Session en cours de chargement
-  if (session === undefined) return loadingScreen(tt("Lädt …"));
+  if (session === undefined && sitzungStill) return sitzungStilleScreen(); if (session === undefined) return loadingScreen(tt("Lädt …"));   // W2 O02
 
   // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
   if (recovery && session) return (
     <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
-      <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true"><source src="/rail-bg.mp4" type="video/mp4" /></video>
+      <ZugVideo aus={busy} className="jg-video" />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
@@ -1113,10 +1077,10 @@ export default function AuthGate() {
     if (zeigen === "netz") return (
       <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>📡</div>
-        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div>
-        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{ladeGrundS && ladeGrundS !== "server" ? tt(ladeWacheText(ladeGrundS)) : tt("Keine Verbindung zum Server")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{ladeGrundS && ladeGrundS !== "server" ? tt("Bitte erneut versuchen. Hilft das nicht: abmelden und neu anmelden.") : tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
         <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
-          <button onClick={() => { setProfile(undefined); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
+          <button onClick={() => { setProfile(undefined); setLadeGrundS(null); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
           <button onClick={signOut} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
         </div>
       </div>
@@ -1141,7 +1105,8 @@ export default function AuthGate() {
     // `weltZugang` ci-dessus le renvoie au formulaire).
     const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
     if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
-    return <App account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
+    startseiteBeiAnmeldung(profile.id);   /* 05.11 (Inhaber) : erste Ansicht nach jeder Anmeldung = Startseite, einmal je Anmeldung, vor dem Montieren (lib/startAnsicht.js) */ const Einstieg = schaleNehmen({ role: profile.role, konto: profile.id, appBereit }) ? MaSchlank : App;   // K4 29.10. : einmal Schale, bleibt Schale (kein Remount, lib/maSchlank.js)   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
+    return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 
   return (
@@ -1152,28 +1117,18 @@ export default function AuthGate() {
       <NetzBand />
 
       {/* Vidéo de fond (train sur voie ferrée) — muette, en boucle, autoplay ; poster affiché le temps du chargement */}
-      <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true">
-        <source src="/rail-bg.mp4" type="video/mp4" />
-      </video>
+      <ZugVideo aus={busy} className="jg-video" />   {/* R3.5 : affiche d'abord, vidéo après 1,5 s, retirée dès la connexion (components/ZugVideo.jsx) */}
 
       {/* Fond animé navy/or (par-dessus la vidéo) */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(100deg, rgba(185,154,86,.06) 0 2px, transparent 2px 46px)", animation: "josanRails 9s linear infinite", opacity: .7 }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} />
-
-      {/* Langue — avant la connexion, l'état applicatif n'existe pas encore :
-          ce sélecteur est le seul moyen de choisir, et le choix est conservé. */}
-      <JosanWahl className="jg-lang" value={langue} aria-label="Sprache / Language"
-        onChange={(e) => { setLangue(e.target.value); setActiveLang(e.target.value);
-          try { localStorage.setItem(CLE_LANGUE, e.target.value); } catch { /* stockage indisponible */ } }}>
-        {LANGS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-      </JosanWahl>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} /><style>{CSS_DESIGN}</style><div className="jg-voile-links" aria-hidden="true" /><div className="jg-rahmen" aria-hidden="true" />   {/* 06.11 design : ≥1024 px, voile gauche (n’éclaircit jamais) ; liseré or sur tous les écrans */}
 
       {/* Contenu */}
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
-        <img className="jg-in" src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{ width: "min(250px, 62vw)", height: "auto", display: "block", margin: "0 auto 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
+        <div className="jg-held"><LinienLogo farbe="gold" breite={260} animiert className="jg-in jg-marke" style={{ margin: "0 0 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
         <h1 className="jg-in" style={{ margin: 0, lineHeight: .92, fontWeight: 900, letterSpacing: -2, color: "#fff", fontSize: "clamp(40px, 10.5vw, 84px)" }}>
-          <span style={{ color: "#B99A56" }}>Josan</span> Cockpit
+          <span className="jg-gold" style={{ color: "#B99A56" }}>Josan</span> Cockpit
         </h1>
         <p className="jg-in2" style={{ color: "#C7D0DB", fontSize: "clamp(15px, 3.5vw, 19px)", fontWeight: 500, margin: "14px 0 3px", maxWidth: 480 }}>
           {tt("Willkommen zurück.")}
@@ -1186,9 +1141,9 @@ export default function AuthGate() {
             (defaut d'instrument K-1827). #AEBAC8 rend 6.77 contre le fond compose. */}
         <p className="jg-in2" style={{ color: "#AEBAC8", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
           {tt("Planung · Sicherheit · Team — alles im Blick.")}
-        </p>
+        </p><div className="jg-kopf"><span className="jg-kopf-datum">{(()=>{const d=new Date();const u=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const w=u.getUTCDay()||7;u.setUTCDate(u.getUTCDate()+4-w);const kw=Math.ceil(((u-Date.UTC(u.getUTCFullYear(),0,1))/864e5+1)/7);return d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · KW "+kw;})()}</span><span className="jg-kopf-pille"><i />{tt("Sichere Verbindung")}</span></div></div>
 
-        <form onSubmit={login} className="jg-in3" style={formStyle}>
+        <form data-anker="mitarbeiter-connexion" onSubmit={login} className="jg-in3" style={formStyle}>
           <div className="jg-tabs">
             <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} data-welt="mitarbeiter" aria-pressed={mode === "mitarbeiter"} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
             <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} data-welt="disposition" aria-pressed={mode === "disposition"} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
@@ -1213,8 +1168,8 @@ export default function AuthGate() {
             {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
         </form>
-        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
-          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
+        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.82)", fontSize: "var(--fs-sm)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
+          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#E8BE5C", fontWeight: 800, fontSize: "var(--fs-md)" }}>Romuald Wilfrid Nya</span>
           <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
         </div>
       </div>
@@ -1244,3 +1199,33 @@ const formStyle = {
 const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
 const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
 const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: "var(--fs-lg)", fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });
+
+// 06.11.2026 · design : en fin de fichier pour ne décaler aucune ligne des registres (liens.mjs)
+const CSS_DESIGN = `
+/* 06.11.2026 · design (maquettes validées par Wilfrid, docs/DESIGN/logo-accueil/) —
+   le trait or, « Josan » qui luit, le liseré or ; à partir de 1024 px, deux colonnes
+   (marque à gauche, carte + crédit + liens juste dessous à droite). En dessous :
+   une colonne centrée, comme avant. Rien n'est retiré, rien n'est éclairci. */
+.jg-held{display:flex;flex-direction:column;align-items:center;width:100%}
+.jg-marke svg{width:min(260px,62vw);height:auto}
+.jg-gold{background:linear-gradient(100deg,#C29A4B 0%,#F3E3B8 35%,#D9B36A 55%,#A9823D 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:jgGlanz 7s ease-in-out infinite}
+@keyframes jgGlanz{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.jg-rahmen{position:absolute;inset:10px;border:1px solid rgba(217,179,106,.24);border-radius:24px;pointer-events:none;z-index:1}
+.jg-voile-links{display:none}
+.jg-kopf{display:none}
+@media(min-width:640px){.jg-rahmen{inset:18px;border-radius:28px}}
+@media(min-width:1024px){
+  .jg-voile-links{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,14,23,.72) 0%,rgba(7,14,23,.5) 38%,rgba(7,14,23,0) 64%)}
+  .jg-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(360px,420px);grid-template-rows:auto auto;align-content:center;column-gap:clamp(40px,6vw,104px);max-width:1440px;margin:0 auto;padding:clamp(40px,7vh,88px) clamp(56px,6vw,104px)!important;text-align:left!important}
+  .jg-held{grid-column:1;grid-row:1/3;align-self:center;align-items:flex-start}
+  .jg-held .jg-marke{margin-left:-10px!important}
+  .jg-held h1{font-size:clamp(64px,6.4vw,104px)!important}
+  .jg-wrap>form{grid-column:2;grid-row:1;align-self:end;max-width:none!important}
+  .jg-wrap{min-height:100svh;box-sizing:border-box}.jg-kopf{display:flex!important;position:absolute;top:clamp(34px,5vh,56px);left:clamp(56px,6vw,104px);right:clamp(56px,6vw,104px);justify-content:flex-start;gap:22px;align-items:center;font-size:var(--fs-sm);letter-spacing:.04em;color:rgba(255,255,255,.86);text-shadow:0 1px 3px rgba(0,0,0,.9)}.jg-kopf-pille{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(10,20,32,.5);border:1px solid rgba(217,179,106,.35);font-weight:600;font-size:var(--fs-sm);letter-spacing:.04em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.jg-kopf-pille i{width:8px;height:8px;border-radius:50%;background:#5BD08A;box-shadow:0 0 8px #5BD08A}.jg-kopf-datum{padding-left:12px;border-left:2px solid rgba(217,179,106,.8);font-weight:600;letter-spacing:.03em;color:rgba(255,255,255,.86)}.jg-wrap>.jg-desktop-credit{position:absolute;left:0;right:0;bottom:clamp(30px,4.5vh,48px);margin:0!important;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:0;white-space:pre-wrap;font-size:var(--fs-md)!important;color:rgba(255,255,255,.9)!important;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.7)!important}.jg-wrap>.jg-desktop-credit>div{display:inline-flex;gap:4px;margin-left:18px;padding-left:18px;border-left:1px solid rgba(217,179,106,.45)}.jg-wrap>.jg-desktop-credit .jg-recht{color:rgba(255,255,255,.85);font-size:var(--fs-sm)}
+}
+@media(min-width:1440px){.jg-wrap{grid-template-columns:minmax(0,1fr) 460px!important;max-width:1520px!important}.jg-wrap>form{padding:30px!important}.jg-held .jg-marke svg{width:310px!important}.jg-held h1{font-size:94px!important}}
+@media(min-width:1440px) and (min-height:1050px){.jg-wrap{zoom:1.12;min-height:calc(100svh / 1.12)!important}}@media(min-width:1440px) and (min-height:1200px){.jg-wrap{zoom:1.25;min-height:calc(100svh / 1.25)!important}}@media(min-width:1440px) and (min-height:1380px){.jg-wrap{zoom:1.4;min-height:calc(100svh / 1.4)!important}}@media(min-width:1440px) and (min-height:1650px){.jg-wrap{zoom:1.6;min-height:calc(100svh / 1.6)!important}}@media(min-width:1440px) and (min-height:1950px){.jg-wrap{zoom:1.85;min-height:calc(100svh / 1.85)!important}}
+@media(min-width:1024px){.jg-kopf{position:fixed!important;top:38px!important;left:46px!important;right:46px!important;font-size:15px!important}.jg-kopf-pille{font-size:14px!important;padding:8px 16px!important}.jg-wrap>.jg-desktop-credit{position:fixed!important;font-size:15px!important}.jg-wrap>.jg-desktop-credit span{font-size:15px!important}.jg-wrap>form .jg-btn{font-size:17px!important}.jg-wrap>.jg-desktop-credit .jg-recht{font-size:14px!important}.jg-held p:first-of-type{font-size:20px!important}.jg-held p:nth-of-type(2){font-size:15.5px!important}.jg-wrap>form .jg-link{font-size:14px!important}.jg-wrap>form>.jg-hinweis{font-size:14px!important;text-align:center;margin:6px 0 0!important;color:#D5DCE4!important}.jg-wrap>form .jg-inp{font-size:16px!important}.jg-tabs button{font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){.jg-gold{animation:none}}
+@media(max-width:1023px){.jg-held p{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75)}.jg-voile-links{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,14,23,.42) 0%,rgba(7,14,23,.42) 48%,rgba(7,14,23,0) 72%)}}   /* tagline lisible sur la vidéo claire (≤1023 px) */
+`;

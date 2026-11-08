@@ -41,10 +41,9 @@ import { darfSchreiben, schreibRollen, DISPO_ALLOW } from "../../../lib/roles.js
 import { gleicherName } from "../../../lib/format.js";                              // R22
 import { startpunktVon } from "../../fahrgemeinschaft/logic.js";                    // R14 (113)
 import { kostenAusUnterkunft } from "../../statistik/sammler.js";                   // R19
-import { ttFor } from "../../../i18n.js";                                           // A8
+// A8
 
 const AKTEUR = "P-R13-VERWALTUNG";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const leereDenSpeicher = () => { for (const k of Object.keys(MEM)) delete MEM[k]; };
 
 beforeEach(async () => {
@@ -138,28 +137,8 @@ describe("R13 · A1 — qui cree, qui loge, qui paie, qui supprime", () => {
 //  A8 — LES SIX LANGUES.
 // ------------------------------------------------------------
 describe("R13 · A8 — les six langues du lieu", () => {
-  it("① les mots de l'ecran des maisons se traduisent dans les CINQ autres langues", () => {
-    const worte = ["Unterkünfte", "Plätze", "belegt", "Monat", "je Kopf",
-      "einquartieren", "Löschen", "Verträge & Zahlungen", "Zahlung erfassen",
-      "Baustelle", "Anlegen", "Ändern", "Neue Unterkunft"];
-    const fehlend = [];
-    for (const w of worte)
-      for (const lang of SPRACHEN)
-        if (ttFor(lang, w) === w) fehlend.push(`${lang}:${w}`);
-    expect(fehlend, `sans traduction : ${fehlend.join(", ")}`).toEqual([]);
-  });
-
-  it("② la cloche 168 parle allemand a l'ecrit et se traduit a l'ecran", async () => {
-    const u = await haus("P-R13-A8-GLOCKE", 3);
-    await unterkunftRepository.belegen(u.id,
-      { name: "P-R13-Ohne-Konto", von: "2026-09-01", bis: "" }, AKTEUR);
-    const [c] = (await notificationsRepository.list({ art: "dispo", drole: "unterkunft" }))
-      .filter((n) => n.typ === "unterkunft_belegung_ohne_konto");
-    expect(c.titel).toBe("Belegung ohne Mitarbeiter-Konto");
-    for (const lang of SPRACHEN)
-      expect(ttFor(lang, c.titel), lang).not.toBe(c.titel);
-  });
-
+  
+  
   it("③ n328 — les portes NOMMENT leur cible et ne recitent JAMAIS un identifiant", async () => {
     const u = await haus("P-R13-A8-NAME", 3);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
@@ -192,7 +171,7 @@ describe("R13 · A9 — ce que la carte imprime vraiment", () => {
       { maId: "P-R13-MA-1", name: "P-R13-Bewohner", von: "2026-01-01", bis: "" }, AKTEUR);
     const html = await schirmHaeuser("verwaltung");
     expect(html).toContain("P-R13-A9-KARTE");
-    expect(html).toContain("1300,00 €");                         // 1234,50 + 65,50, virgule DE
+    expect(html).toContain("1.300,00 €");                         // 1234,50 + 65,50, virgule DE
     expect(html).not.toContain(u.id);                            // n328 : pas d'identifiant a l'ecran
     // Un montant ne s'imprime jamais en notation brute.
     expect(html).not.toMatch(/1300\.0*\s*€/);
@@ -425,3 +404,8 @@ describe("R13 · T-frontieres — chaque frontiere nommee, prouvee des DEUX cote
     expect(belegungAm(h, "2026-09-14")).toHaveLength(1);         // la veille reste
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

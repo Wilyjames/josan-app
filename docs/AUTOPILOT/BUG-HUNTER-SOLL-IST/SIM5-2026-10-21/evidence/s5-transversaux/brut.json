@@ -1,0 +1,869 @@
+{
+ "schema": "sim5-s5-transversaux-v1",
+ "ligne": "S5",
+ "mesure_le": "2026-10-24T18:07:24.899Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "niveau_preuve": "BROWSER_STAGING",
+ "T0": "2026-10-21 (Europe/Berlin)",
+ "X12": {
+  "cas": [
+   {
+    "id": "X12-PERSIST/langue-bureau",
+    "fait": "le choix de langue du bureau (barre du haut)",
+    "compte": "p-rolle-unterkunft",
+    "soll": "une valeur relue apres rechargement ET dans une nouvelle session ; aucune valeur qui ne vivrait que dans l'etat local",
+    "avant": {
+     "htmlLang": "ro-RO",
+     "selecteur": "Română"
+    },
+    "pose": {
+     "ok": true,
+     "grund": "langue posee"
+    },
+    "apres_pose": {
+     "htmlLang": "ro-RO",
+     "selecteur": "Română"
+    },
+    "apres_rechargement": {
+     "htmlLang": "ro-RO",
+     "selecteur": "Română"
+    },
+    "clefs_locales_candidates": [
+     "josan:anzeige",
+     "spiegel:app:ui",
+     "spiegelstand:app:ui",
+     "spiegelstand:chat:konv:<personne masquee>_patherson-yonkeu-tchuizou",
+     "spiegelstand:chat:konv:<personne masquee>_salim-hamdaoui"
+    ],
+    "apres_retrait_des_clefs_locales_et_rechargement": {
+     "htmlLang": "de-DE",
+     "selecteur": "Deutsch"
+    },
+    "ist": "la langue est retombee sur « de-DE » des que les clefs d'affichage locales sont retirees : elle ne vit QUE dans le stockage local de cet appareil",
+    "clefs_locales_toutes": [
+     "ausstand:basis",
+     "ausstand:schreiben",
+     "ausstand:spur-offen",
+     "josan:anmelde-welt",
+     "josan:anzeige",
+     "josan:navigation",
+     "josan_profil_offline",
+     "sb-sbiwnyrmfroabvnbjslj-auth-token",
+     "spiegel:app:demoglobal",
+     "spiegel:app:stammdaten",
+     "spiegel:app:ui",
+     "spiegel:geo:025d5410eb8fc332349af30aa34eaef9",
+     "spiegel:geo:0834bf30701900ffca0cb5701223ab46",
+     "spiegel:geo:5102ca8f5855d851071d38cb11c2148b",
+     "spiegel:geo:76ee3ce8523052b217fd4b243d88c773",
+     "spiegel:geo:8b37f561166dace4f6bc27eacdae199b",
+     "spiegel:geo:a2b553bd6054eafa41ef0d320166ca46",
+     "spiegel:geo:c036bc71a83bd33099c9be0d0200bf79",
+     "spiegel:geo:e4d73d9236a011ed9a06a8501910f706",
+     "spiegel:geo:ea5f7cf478f4f30ba21f6e37613a6aec",
+     "spiegel:geo:f496597695ad29d466fb546a2fbd2c1c",
+     "spiegel:plan:index",
+     "spiegel:plan:week:02.11-08.11.26",
+     "spiegel:plan:week:05.10-11.10.26",
+     "spiegel:plan:week:07.09-13.09.26",
+     "spiegel:plan:week:09.11-15.11.26",
+     "spiegel:plan:week:12.10-18.10.26",
+     "spiegel:plan:week:14.09-20.09.26",
+     "spiegel:plan:week:19.10-25.10.26",
+     "spiegel:plan:week:21.09-27.09.26",
+     "spiegel:plan:week:23.11-29.11.26",
+     "spiegel:plan:week:26.10-01.11.26",
+     "spiegel:plan:week:28.09-04.10.26",
+     "spiegel:plan:week:30.11-06.12.26",
+     "spiegel:state:abschluss",
+     "spiegel:state:anschlaege",
+     "spiegel:state:anschlag_lesungen",
+     "spiegel:state:antraege",
+     "spiegel:state:anwesen",
+     "spiegel:state:bareme",
+     "spiegel:state:baustelle_delete_audit",
+     "spiegel:state:baustellenfotos",
+     "spiegel:state:baustellenfotos_papierkorb",
+     "spiegel:state:brett",
+     "spiegel:state:brettack",
+     "spiegel:state:chatindex",
+     "spiegel:state:conf",
+     "spiegel:state:conf2",
+     "spiegel:state:dateien_archiv",
+     "spiegel:state:dateien_status",
+     "spiegel:state:datencenter",
+     "spiegel:state:dispomsgs",
+     "spiegel:state:dispoprofiles",
+     "spiegel:state:distanzmatrix",
+     "spiegel:state:dokumentationen",
+     "spiegel:state:dokumente",
+     "spiegel:state:dokumentregister",
+     "spiegel:state:dokumentregister_zeiger",
+     "spiegel:state:durchfuehrung",
+     "spiegel:state:erinner",
+     "spiegel:state:eventlog",
+     "spiegel:state:eventlog_stand",
+     "spiegel:state:fahrgemeinschaft",
+     "spiegel:state:fahrgemeinschaft_papierkorb",
+     "spiegel:state:fahrgemeinschaft_probleme",
+     "spiegel:state:fahrgemeinschaft_regeln",
+     "spiegel:state:fahrgemeinschaft_vorschlaege",
+     "spiegel:state:fahrgemeinschaften",
+     "spiegel:state:finanzen",
+     "spiegel:state:fuelreq",
+     "spiegel:state:fuelwk",
+     "spiegel:state:fuhrpark",
+     "spiegel:state:hinweise",
+     "spiegel:state:ist",
+     "spiegel:state:kaskade_journal",
+     "spiegel:state:koordination",
+     "spiegel:state:ln",
+     "spiegel:state:ln_postfach",
+     "spiegel:state:lnklaerung",
+     "spiegel:state:material",
+     "spiegel:state:monatsabschluss",
+     "spiegel:state:msgs",
+     "spiegel:state:nichtkonformitaeten",
+     "spiegel:state:notation",
+     "spiegel:state:notifstatus",
+     "spiegel:state:notifv2",
+     "spiegel:state:planungsfaelle",
+     "spiegel:state:projekte",
+     "spiegel:state:psaq",
+     "spiegel:state:qualis",
+     "spiegel:state:rechnreg",
+     "spiegel:state:rechnungzuordnung",
+     "spiegel:state:sakrakanal",
+     "spiegel:state:showroom",
+     "spiegel:state:steuerfaelle",
+     "spiegel:state:tankbelegzuordnung",
+     "spiegel:state:unterkunft",
+     "spiegel:state:unterkunft_entscheidungen",
+     "spiegel:state:unterkunft_regeln",
+     "spiegel:state:unterkunft_vertraege",
+     "spiegel:state:unterkunft_zahlungen",
+     "spiegel:state:unterkunft_zuordnungen",
+     "spiegel:state:verf",
+     "spiegel:state:verwaltung",
+     "spiegel:state:wa",
+     "spiegel:state:warueck",
+     "spiegelstand:app:demoglobal",
+     "spiegelstand:app:stammdaten",
+     "spiegelstand:app:ui",
+     "spiegelstand:chat:konv:<personne masquee>_abdel-rahman-karche",
+     "spiegelstand:chat:konv:<personne masquee>_abdulkader-alhoumadi",
+     "spiegelstand:chat:konv:<personne masquee>_abel-zephyrin-moffo",
+     "spiegelstand:chat:konv:<personne masquee>_achile-colins-feunou-fotsing",
+     "spiegelstand:chat:konv:<personne masquee>_ahmed-mohamoud-abdullahi",
+     "spiegelstand:chat:konv:<personne masquee>_alain-pierre-nguemnang",
+     "spiegelstand:chat:konv:<personne masquee>_alex-bolzano-nguefack",
+     "spiegelstand:chat:konv:<personne masquee>_alice-muster",
+     "spiegelstand:chat:konv:<personne masquee>_alparslan-kolbasar",
+     "spiegelstand:chat:konv:<personne masquee>_amer-bervary",
+     "spiegelstand:chat:konv:<personne masquee>_amir-reza-hashemi",
+     "spiegelstand:chat:konv:<personne masquee>_andrei-popescu",
+     "spiegelstand:chat:konv:<personne masquee>_annie-flore-begue-kouam",
+     "spiegelstand:chat:konv:<personne masquee>_antoine-tchatchueng-kamdem",
+     "spiegelstand:chat:konv:<personne masquee>_artem-zuentin",
+     "spiegelstand:chat:konv:<personne masquee>_azem-alija",
+     "spiegelstand:chat:konv:<personne masquee>_aziz-daoudi",
+     "spiegelstand:chat:konv:<personne masquee>_bashar-alsaleh",
+     "spiegelstand:chat:konv:<personne masquee>_be-probe-verwaltung",
+     "spiegelstand:chat:konv:<personne masquee>_behzad-khairi",
+     "spiegelstand:chat:konv:<personne masquee>_benoit-j-muster",
+     "spiegelstand:chat:konv:<personne masquee>_benoit-muster",
+     "spiegelstand:chat:konv:<personne masquee>_bertan-bogazkaya",
+     "spiegelstand:chat:konv:<personne masquee>_besjan-berisha",
+     "spiegelstand:chat:konv:<personne masquee>_brice-tchouami-yaho",
+     "spiegelstand:chat:konv:<personne masquee>_burak-sahin",
+     "spiegelstand:chat:konv:<personne masquee>_callicles-merlo-nietcho",
+     "spiegelstand:chat:konv:<personne masquee>_camille-perrin",
+     "spiegelstand:chat:konv:<personne masquee>_cem-muster",
+     "spiegelstand:chat:konv:<personne masquee>_christian-nwanchan-tekoh",
+     "spiegelstand:chat:konv:<personne masquee>_cyrille-dubois-nono-nankap",
+     "spiegelstand:chat:konv:<personne masquee>_daniel-derr",
+     "spiegelstand:chat:konv:<personne masquee>_daria-muster",
+     "spiegelstand:chat:konv:<personne masquee>_darious-fonkou-tchoulla",
+     "spiegelstand:chat:konv:<personne masquee>_deniz-kevin-bubrowski",
+     "spiegelstand:chat:konv:<personne masquee>_dimitri-prado-deumeni-koungoue",
+     "spiegelstand:chat:konv:<personne masquee>_dino-islamovic",
+     "spiegelstand:chat:konv:<personne masquee>_edem-sleimani",
+     "spiegelstand:chat:konv:<personne masquee>_edmond-ngano",
+     "spiegelstand:chat:konv:<personne masquee>_elena-beispiel",
+     "spiegelstand:chat:konv:<personne masquee>_emmanuel-brice-wafo-fotso",
+     "spiegelstand:chat:konv:<personne masquee>_emre-kaya",
+     "spiegelstand:chat:konv:<personne masquee>_engin-muhacir",
+     "spiegelstand:chat:konv:<personne masquee>_epraim-okbai",
+     "spiegelstand:chat:konv:<personne masquee>_evrey-vaneck-nya-mendjiadeu",
+     "spiegelstand:chat:konv:<personne masquee>_fahad-ahmad",
+     "spiegelstand:chat:konv:<personne masquee>_fidan-berisha",
+     "spiegelstand:chat:konv:<personne masquee>_flaubert-ngogang-patio",
+     "spiegelstand:chat:konv:<personne masquee>_franck-victor-nami-tatchou",
+     "spiegelstand:chat:konv:<personne masquee>_garcia-lontsi",
+     "spiegelstand:chat:konv:<personne masquee>_gaspard-ngameleu",
+     "spiegelstand:chat:konv:<personne masquee>_georgios-karavasileiadis",
+     "spiegelstand:chat:konv:<personne masquee>_gokhan-boybeyi",
+     "spiegelstand:chat:konv:<personne masquee>_hamza-kaddouri",
+     "spiegelstand:chat:konv:<personne masquee>_hayreddin-ozturk-diyarbakis",
+     "spiegelstand:chat:konv:<personne masquee>_hiruy-mehari",
+     "spiegelstand:chat:konv:<personne masquee>_hodr-khodr",
+     "spiegelstand:chat:konv:<personne masquee>_honore-kaptchumen-nzoupet",
+     "spiegelstand:chat:konv:<personne masquee>_ilias-pirzada",
+     "spiegelstand:chat:konv:<personne masquee>_ioana-dumitru",
+     "spiegelstand:chat:konv:<personne masquee>_ishaq-gran",
+     "spiegelstand:chat:konv:<personne masquee>_jean-rodrigue-mongo",
+     "spiegelstand:chat:konv:<personne masquee>_jimmy-jevremovic",
+     "spiegelstand:chat:konv:<personne masquee>_job-franck-njanwouo-ndjampou",
+     "spiegelstand:chat:konv:<personne masquee>_jojo-marco-taguele-vougmo",
+     "spiegelstand:chat:konv:<personne masquee>_jonas-weber",
+     "spiegelstand:chat:konv:<personne masquee>_jurij-gette",
+     "spiegelstand:chat:konv:<personne masquee>_kaan-yilmazer",
+     "spiegelstand:chat:konv:<personne masquee>_kamal-soulimani",
+     "spiegelstand:chat:konv:<personne masquee>_kamil-nowak",
+     "spiegelstand:chat:konv:<personne masquee>_lea-martin",
+     "spiegelstand:chat:konv:<personne masquee>_lili-nidelle-diffo-eya-ane",
+     "spiegelstand:chat:konv:<personne masquee>_lukas-brandt",
+     "spiegelstand:chat:konv:<personne masquee>_lulzim-krasnici",
+     "spiegelstand:chat:konv:<personne masquee>_lutrin-keitchoum-nzouabet",
+     "spiegelstand:chat:konv:<personne masquee>_maarouf-sali",
+     "spiegelstand:chat:konv:<personne masquee>_marc-aurel-tatchim-kamgne",
+     "spiegelstand:chat:konv:<personne masquee>_maslah-yusuf",
+     "spiegelstand:chat:konv:<personne masquee>_medard-keitchoum-nyanda",
+     "spiegelstand:chat:konv:<personne masquee>_mehmet-y-ld-z",
+     "spiegelstand:chat:konv:<personne masquee>_melih-mufettisoglu",
+     "spiegelstand:chat:konv:<personne masquee>_mesut-akbas",
+     "spiegelstand:chat:konv:<personne masquee>_mike-wilhelm",
+     "spiegelstand:chat:konv:<personne masquee>_mohamed-el-chafik",
+     "spiegelstand:chat:konv:<personne masquee>_mohamed-yusuf",
+     "spiegelstand:chat:konv:<personne masquee>_mohammad-aitmad-ahmad-khan",
+     "spiegelstand:chat:konv:<personne masquee>_mohammad-haqnwaz-khan",
+     "spiegelstand:chat:konv:<personne masquee>_moses-berket",
+     "spiegelstand:chat:konv:<personne masquee>_mustafa-ahmed-zaki-al-baroodi",
+     "spiegelstand:chat:konv:<personne masquee>_nasri-mohamed-obsiye",
+     "spiegelstand:chat:konv:<personne masquee>_nazarius-ndong-njuhu",
+     "spiegelstand:chat:konv:<personne masquee>_nick-marvin-muller",
+     "spiegelstand:chat:konv:<personne masquee>_nour-almahdi-mieri",
+     "spiegelstand:chat:konv:<personne masquee>_oliver-grant",
+     "spiegelstand:chat:konv:<personne masquee>_patherson-yonkeu-tchuizou",
+     "spiegelstand:chat:konv:<personne masquee>_patrick-simo-tamo",
+     "spiegelstand:chat:konv:<personne masquee>_piotr-zielinski",
+     "spiegelstand:chat:konv:<personne masquee>_reza-ansari",
+     "spiegelstand:chat:konv:<personne masquee>_rodrigue-marc-wandji-nkami",
+     "spiegelstand:chat:konv:<personne masquee>_roman-sayeedi",
+     "spiegelstand:chat:konv:<personne masquee>_romuald-wilfrid-nya",
+     "spiegelstand:chat:konv:<personne masquee>_rudolf-danton-sihombing",
+     "spiegelstand:chat:konv:<personne masquee>_saad-mohammed",
+     "spiegelstand:chat:konv:<personne masquee>_said-al-shehab",
+     "spiegelstand:chat:konv:<personne masquee>_saif-mohamed",
+     "spiegelstand:chat:konv:<personne masquee>_salim-hamdaoui",
+     "spiegelstand:chat:konv:<personne masquee>_sarah-collins",
+     "spiegelstand:chat:konv:<personne masquee>_saron-afewerki",
+     "spiegelstand:chat:konv:<personne masquee>_simon-ngosso-ntoumba",
+     "spiegelstand:chat:konv:<personne masquee>_soufian-benali",
+     "spiegelstand:chat:konv:<personne masquee>_stefan-huber",
+     "spiegelstand:chat:konv:<personne masquee>_thierry-kaka-yaffo",
+     "spiegelstand:chat:konv:<personne masquee>_tobias-reim",
+     "spiegelstand:chat:konv:<personne masquee>_tobie-franck-manga-ndi",
+     "spiegelstand:chat:konv:<personne masquee>_tugce-krasnici",
+     "spiegelstand:chat:konv:<personne masquee>_u310-person-a",
+     "spiegelstand:chat:konv:<personne masquee>_u310-person-b",
+     "spiegelstand:chat:konv:<personne masquee>_ulrich-dumez-temgoua-koudjou",
+     "spiegelstand:chat:konv:<personne masquee>_umut-vedat-avsar",
+     "spiegelstand:chat:konv:<personne masquee>_valery-ngankam",
+     "spiegelstand:chat:konv:<personne masquee>_yannick-fongang-ngomo",
+     "spiegelstand:chat:konv:<personne masquee>_yasar-yaman",
+     "spiegelstand:chat:konv:<personne masquee>_yasser-bervary",
+     "spiegelstand:chat:konv:<personne masquee>_yvan-teddy-noumsi-kamgne",
+     "spiegelstand:chat:konv:<personne masquee>_yves-fabrice-ngassom-tchokouassi",
+     "spiegelstand:chat:konv:<personne masquee>_yves-mendoza-nganwoua-nanwa",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b0",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b1",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b10",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b11",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b12",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b13",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b14",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b15",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b16",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b17",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b18",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b19",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b2",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b20",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b21",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b22",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b23",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b24",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b25",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b3",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b4",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b5",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b6",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b7",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b8",
+     "spiegelstand:chat:konv:b_19-10-25-10-26_b9",
+     "spiegelstand:geo:025d5410eb8fc332349af30aa34eaef9",
+     "spiegelstand:geo:0834bf30701900ffca0cb5701223ab46",
+     "spiegelstand:geo:5102ca8f5855d851071d38cb11c2148b",
+     "spiegelstand:geo:76ee3ce8523052b217fd4b243d88c773",
+     "spiegelstand:geo:8b37f561166dace4f6bc27eacdae199b",
+     "spiegelstand:geo:a2b553bd6054eafa41ef0d320166ca46",
+     "spiegelstand:geo:c036bc71a83bd33099c9be0d0200bf79",
+     "spiegelstand:geo:e4d73d9236a011ed9a06a8501910f706",
+     "spiegelstand:geo:ea5f7cf478f4f30ba21f6e37613a6aec",
+     "spiegelstand:geo:f496597695ad29d466fb546a2fbd2c1c",
+     "spiegelstand:plan:index",
+     "spiegelstand:plan:week:02.11-08.11.26",
+     "spiegelstand:plan:week:05.10-11.10.26",
+     "spiegelstand:plan:week:07.09-13.09.26",
+     "spiegelstand:plan:week:09.11-15.11.26",
+     "spiegelstand:plan:week:12.10-18.10.26",
+     "spiegelstand:plan:week:14.09-20.09.26",
+     "spiegelstand:plan:week:19.10-25.10.26",
+     "spiegelstand:plan:week:21.09-27.09.26",
+     "spiegelstand:plan:week:21.12-27.12.26",
+     "spiegelstand:plan:week:23.11-29.11.26",
+     "spiegelstand:plan:week:26.10-01.11.26",
+     "spiegelstand:plan:week:28.09-04.10.26",
+     "spiegelstand:plan:week:30.11-06.12.26",
+     "spiegelstand:state:abschluss",
+     "spiegelstand:state:anschlaege",
+     "spiegelstand:state:anschlag_lesungen",
+     "spiegelstand:state:antraege",
+     "spiegelstand:state:anwesen",
+     "spiegelstand:state:bareme",
+     "spiegelstand:state:baustelle_delete_audit",
+     "spiegelstand:state:baustellenfotos",
+     "spiegelstand:state:baustellenfotos_papierkorb",
+     "spiegelstand:state:brett",
+     "spiegelstand:state:brettack",
+     "spiegelstand:state:chatindex",
+     "spiegelstand:state:conf",
+     "spiegelstand:state:conf2",
+     "spiegelstand:state:dateien_archiv",
+     "spiegelstand:state:dateien_status",
+     "spiegelstand:state:datencenter",
+     "spiegelstand:state:dispomsgs",
+     "spiegelstand:state:dispoprofiles",
+     "spiegelstand:state:distanzmatrix",
+     "spiegelstand:state:dokumentationen",
+     "spiegelstand:state:dokumente",
+     "spiegelstand:state:dokumentregister",
+     "spiegelstand:state:dokumentregister_zeiger",
+     "spiegelstand:state:dossiers",
+     "spiegelstand:state:durchfuehrung",
+     "spiegelstand:state:erinner",
+     "spiegelstand:state:eventlog",
+     "spiegelstand:state:eventlog_archiv",
+     "spiegelstand:state:eventlog_archiv_stand",
+     "spiegelstand:state:eventlog_archiv_tag_2026-10-24",
+     "spiegelstand:state:eventlog_stand",
+     "spiegelstand:state:fahrgemeinschaft",
+     "spiegelstand:state:fahrgemeinschaft_papierkorb",
+     "spiegelstand:state:fahrgemeinschaft_probleme",
+     "spiegelstand:state:fahrgemeinschaft_regeln",
+     "spiegelstand:state:fahrgemeinschaft_vorschlaege",
+     "spiegelstand:state:fahrgemeinschaften",
+     "spiegelstand:state:finanzen",
+     "spiegelstand:state:fuelreq",
+     "spiegelstand:state:fuelwk",
+     "spiegelstand:state:fuhrpark",
+     "spiegelstand:state:hinweise",
+     "spiegelstand:state:ist",
+     "spiegelstand:state:kaskade_journal",
+     "spiegelstand:state:ketten",
+     "spiegelstand:state:koordination",
+     "spiegelstand:state:lehren",
+     "spiegelstand:state:ln",
+     "spiegelstand:state:ln_postfach",
+     "spiegelstand:state:lnklaerung",
+     "spiegelstand:state:lohn",
+     "spiegelstand:state:lohnabschluss",
+     "spiegelstand:state:lohnexporte",
+     "spiegelstand:state:lohnkonditionen",
+     "spiegelstand:state:lohnkonfig",
+     "spiegelstand:state:lohnsaetze",
+     "spiegelstand:state:material",
+     "spiegelstand:state:monatsabschluss",
+     "spiegelstand:state:msgs",
+     "spiegelstand:state:nichtkonformitaeten",
+     "spiegelstand:state:notation",
+     "spiegelstand:state:notifstatus",
+     "spiegelstand:state:notifv2",
+     "spiegelstand:state:personalakte",
+     "spiegelstand:state:planungsfaelle",
+     "spiegelstand:state:projekte",
+     "spiegelstand:state:psaq",
+     "spiegelstand:state:qualis",
+     "spiegelstand:state:rechnreg",
+     "spiegelstand:state:rechnungzuordnung",
+     "spiegelstand:state:sakrakanal",
+     "spiegelstand:state:showroom",
+     "spiegelstand:state:steuerfaelle",
+     "spiegelstand:state:tankbelegzuordnung",
+     "spiegelstand:state:unterkunft",
+     "spiegelstand:state:unterkunft:elmarke",
+     "spiegelstand:state:unterkunft_entscheidung_regeln",
+     "spiegelstand:state:unterkunft_entscheidungen",
+     "spiegelstand:state:unterkunft_regeln",
+     "spiegelstand:state:unterkunft_vertraege",
+     "spiegelstand:state:unterkunft_zahlungen",
+     "spiegelstand:state:unterkunft_zuordnungen",
+     "spiegelstand:state:verf",
+     "spiegelstand:state:verwaltung",
+     "spiegelstand:state:wa",
+     "spiegelstand:state:warueck",
+     "spiegelstand:state:woerterbuch",
+     "spiegelstand:state:zeitbefunde",
+     "verlauf:offen"
+    ],
+    "clefs_session": [],
+    "note_confidentialite_24_10": "Correctif de releve (pas de Josan) : 128 noms de personnes reels, portes par les CLEFS (pas les valeurs) spiegel(stand):chat:konv:a_<slug>, masques avant commit (CONSIGNES SS7). Le harnais s5-transversaux.mjs (clesLocales/X12 langue-bureau) ne filtrait pas ces clefs : a signaler pour correction en amont."
+   },
+   {
+    "id": "X12-PERSIST/meme-fait-deux-consommateurs",
+    "fait": "les ecrans /unterkunft et /fahrgemeinschaft, lus par les DEUX profils de S5",
+    "soll": "le meme fait se relit a l'identique apres rechargement et chez l'autre consommateur",
+    "statut": "BLANC_NOMME",
+    "cause": "repartage de comptes du 24.10 (d2, 17h51) : p-rolle-fahrgemeinschaft est passe a la ligne S5B. Ce cas-ci exige les deux comptes dans le MEME contexte de mesure ; non joue solo pour ne pas inventer un second consommateur.",
+    "unterkunft_identique_apres_rechargement": false,
+    "nb_lignes": {
+     "unterkunft_chez_unterkunft": 460,
+     "unterkunft_apres_rechargement": 5
+    }
+   }
+  ]
+ },
+ "X14": {
+  "cas": [],
+  "statut": "BLANC_NOMME",
+  "cause": "repartage de comptes du 24.10 (d2, 17h51) : p-rolle-fahrgemeinschaft est passe a S5B. X14 exige une connexion successive aux DEUX comptes dans le MEME contexte navigateur ; je ne detiens plus que p-rolle-unterkunft et je ne me connecte pas au compte d'une autre ligne.",
+  "a_reprendre_par": "coordination (jointe S5+S5B) ou ligne qui detient les deux comptes"
+ },
+ "X15": {
+  "cas": [
+   {
+    "ecran": "/lage",
+    "statut": "MESURE",
+    "nb_total_lignes": 58,
+    "inconnu": {
+     "n": 4,
+     "exemples": []
+    },
+    "vide": {
+     "n": 3,
+     "exemples": [
+      "Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen.",
+      "Für diesen Horizont steht nichts an.",
+      "Noch nichts aufgetragen."
+     ]
+    },
+    "zero": {
+     "n": 1,
+     "exemples": [
+      "#"
+     ]
+    },
+    "tirets_seuls": 0,
+    "les_trois_sont_distincts": true
+   },
+   {
+    "ecran": "/unterkunft",
+    "statut": "MESURE",
+    "nb_total_lignes": 478,
+    "inconnu": {
+     "n": 13,
+     "exemples": [
+      "unbekannt",
+      "Entfernung unbekannt",
+      "Preis pro Nacht unbekannt",
+      "Fahrt oder Unterkunft unbekannt",
+      "Nicht gelesen — das ist nicht „keine Lehre“.",
+      "UNBEKANNT",
+      "Buchung: unbekannt",
+      "Entscheidungsfrist unbekannt",
+      "Zielort unbekannt"
+     ]
+    },
+    "vide": {
+     "n": 3,
+     "exemples": [
+      "Je Mitarbeiter und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht.",
+      "Nicht gelesen — das ist nicht „keine Lehre“."
+     ]
+    },
+    "zero": {
+     "n": 4,
+     "exemples": [
+      "Kein Prüfbedarf · #",
+      "#",
+      "# Tage − # = # Nächte",
+      "# Nächte"
+     ]
+    },
+    "tirets_seuls": 0,
+    "les_trois_sont_distincts": true
+   },
+   {
+    "ecran": "/fahrgemeinschaft",
+    "statut": "MESURE",
+    "nb_total_lignes": 30,
+    "inconnu": {
+     "n": 0,
+     "exemples": []
+    },
+    "vide": {
+     "n": 3,
+     "exemples": [
+      "— an diesem Tag niemand zu zweit —",
+      "Dieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.",
+      "Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+     ]
+    },
+    "zero": {
+     "n": 0,
+     "exemples": []
+    },
+    "tirets_seuls": 0,
+    "les_trois_sont_distincts": false
+   },
+   {
+    "ecran": "/monat",
+    "statut": "MESURE",
+    "nb_total_lignes": 52,
+    "inconnu": {
+     "n": 0,
+     "exemples": []
+    },
+    "vide": {
+     "n": 2,
+     "exemples": [
+      "Keine Daten.",
+      "Keine Status gesetzt."
+     ]
+    },
+    "zero": {
+     "n": 2,
+     "exemples": [
+      "#",
+      "# €"
+     ]
+    },
+    "tirets_seuls": 0,
+    "les_trois_sont_distincts": false
+   },
+   {
+    "ecran": "/bilanz",
+    "statut": "MESURE",
+    "nb_total_lignes": 142,
+    "inconnu": {
+     "n": 0,
+     "exemples": []
+    },
+    "vide": {
+     "n": 2,
+     "exemples": [
+      "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (#) läuft über \"Gemeldet als\".",
+      "Keine Doppelschichten."
+     ]
+    },
+    "zero": {
+     "n": 1,
+     "exemples": [
+      "#"
+     ]
+    },
+    "tirets_seuls": 0,
+    "les_trois_sont_distincts": false
+   }
+  ]
+ },
+ "X18": {
+  "cas": [
+   {
+    "ecran": "/plan",
+    "statut": "MESURE",
+    "nb_total_lignes": 167,
+    "dates_a_l_ecran": [
+     "KW # · #-#",
+     "Montag # – Sonntag #"
+    ],
+    "dates_brutes_nb": 2,
+    "contient_le_25_10_2026": true,
+    "contient_un_bord_de_mois": false,
+    "heures_affichees_nb": 30,
+    "regle_dite_a_l_ecran": [],
+    "regle_explicite": true,
+    "navigation_de_periode": [
+     {
+      "cle": "menue-eintrag-monat"
+     },
+     {
+      "cle": "menue-eintrag-plan"
+     },
+     {
+      "cle": "menue-eintrag-quartal"
+     },
+     {
+      "cle": "menue-eintrag-bilanz"
+     },
+     {
+      "cle": "Vorherige Woche"
+     },
+     {
+      "cle": "Nächste Woche"
+     },
+     {
+      "cle": "nav.faden-zurueck"
+     },
+     {
+      "cle": "nav.faden-schirm"
+     },
+     {
+      "cle": "Zur nächsten unvollständigen Schicht"
+     },
+     {
+      "cle": "mobbar-plan"
+     }
+    ]
+   },
+   {
+    "ecran": "/quartal",
+    "statut": "MESURE",
+    "nb_total_lignes": 214,
+    "dates_a_l_ecran": [
+     "#-#",
+     "#-#",
+     "#-#",
+     "#-#",
+     "#-#",
+     "#-#",
+     "#-#",
+     "#-#",
+     "#-#",
+     "#-#"
+    ],
+    "dates_brutes_nb": 25,
+    "contient_le_25_10_2026": true,
+    "contient_un_bord_de_mois": true,
+    "heures_affichees_nb": 30,
+    "regle_dite_a_l_ecran": [],
+    "regle_explicite": false,
+    "navigation_de_periode": [
+     {
+      "cle": "menue-eintrag-monat"
+     },
+     {
+      "cle": "menue-eintrag-plan"
+     },
+     {
+      "cle": "menue-eintrag-quartal"
+     },
+     {
+      "cle": "menue-eintrag-bilanz"
+     },
+     {
+      "cle": "mobbar-quartal"
+     }
+    ]
+   },
+   {
+    "ecran": "/bilanz",
+    "statut": "MESURE",
+    "nb_total_lignes": 142,
+    "dates_a_l_ecran": [
+     "KW # · #-#"
+    ],
+    "dates_brutes_nb": 1,
+    "contient_le_25_10_2026": true,
+    "contient_un_bord_de_mois": false,
+    "heures_affichees_nb": 30,
+    "regle_dite_a_l_ecran": [],
+    "regle_explicite": true,
+    "navigation_de_periode": [
+     {
+      "cle": "menue-eintrag-monat"
+     },
+     {
+      "cle": "menue-eintrag-plan"
+     },
+     {
+      "cle": "menue-eintrag-quartal"
+     },
+     {
+      "cle": "menue-eintrag-bilanz"
+     },
+     {
+      "cle": "Vorherige Woche"
+     },
+     {
+      "cle": "Nächste Woche"
+     },
+     {
+      "cle": "nav.faden-zurueck"
+     },
+     {
+      "cle": "nav.faden-schirm"
+     },
+     {
+      "cle": "mobbar-bilanz"
+     }
+    ]
+   },
+   {
+    "ecran": "/monat",
+    "statut": "MESURE",
+    "nb_total_lignes": 52,
+    "dates_a_l_ecran": [],
+    "dates_brutes_nb": 0,
+    "contient_le_25_10_2026": false,
+    "contient_un_bord_de_mois": false,
+    "heures_affichees_nb": 1,
+    "regle_dite_a_l_ecran": [
+     "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge."
+    ],
+    "regle_explicite": true,
+    "navigation_de_periode": [
+     {
+      "cle": "menue-eintrag-monat"
+     },
+     {
+      "cle": "menue-eintrag-plan"
+     },
+     {
+      "cle": "menue-eintrag-quartal"
+     },
+     {
+      "cle": "menue-eintrag-bilanz"
+     },
+     {
+      "cle": "Monat"
+     },
+     {
+      "cle": "September 2026"
+     },
+     {
+      "cle": "November 2026"
+     },
+     {
+      "cle": "mobbar-monat"
+     }
+    ]
+   }
+  ],
+  "note_horloge": "aucune horloge n'a ete touchee : les periodes mesurees sont des periodes REELLES (semaine du 19 au 25.10.2026, qui porte le passage a l'heure d'hiver du dimanche 25.10.2026 ; bord de mois octobre→novembre)."
+ },
+ "KAP29": {
+  "S141": {
+   "portee": "part bureau seulement (les cinq instances S141-M01..M05 sont PAR_MA : demandees a S1 dans RUN/DEMANDES-MA.jsonl)",
+   "par_le_menu": "/unterkunft",
+   "recherche": {
+    "bouton_present": true,
+    "champ_ouvert": false,
+    "placeholder": null
+   },
+   "par_le_lien": {
+    "adresse_rouverte_ok": true,
+    "pfad": "/unterkunft",
+    "grund": "maison posée"
+   },
+   "apres_rechargement": "/fahrgemeinschaft",
+   "apres_retour": "/unterkunft",
+   "retour_ramene_l_ecran_precedent": true
+  },
+  "S142": {
+   "portee": "part bureau seulement (S142-M01..M05 sont PAR_MA : demandees a S1)",
+   "cloche_presente": true,
+   "compteur": "#",
+   "panneau_ouvert": true,
+   "nb_lignes_du_panneau": 59,
+   "lignes_de_la_maison": [
+    "Benachrichtigungen",
+    "Alle als gelesen markieren",
+    "Heute",
+    "Woche",
+    "Monat",
+    "Alle",
+    "Schreibrecht erhalten",
+    "einzeln zeigen"
+   ],
+   "push": {
+    "statut": "BLOCKED_ENV",
+    "cause": "S142.P04 : « le push n'est eprouve que sur un appareil ou l'autorisation a ete donnee ». Ce conteneur est un Chromium sans notification autorisee et sans appareil : l'autorisation ne peut pas etre donnee, et l'inventer serait une preuve fausse."
+   }
+  },
+  "S143": {
+   "portee": "S143 est un pas d'Administrator (actors: [« Administrator »]). Les deux profils de S5 ne le sont pas : la mesure prouve le REFUS, elle n'ajoute AUCUN droit (CONSIGNES §5).",
+   "profil": "p-rolle-unterkunft",
+   "vues_du_profil": [
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "lage",
+    "assistent",
+    "monat",
+    "msgs",
+    "abwesenheiten",
+    "todos",
+    "abweichungen",
+    "dokumentation",
+    "konto",
+    "showroom"
+   ],
+   "essais": {
+    "diagnose": {
+     "dans_le_menu_du_profil": false,
+     "adresse_demandee": "/diagnose",
+     "l_app_est_sur": "/lage",
+     "tenu": false,
+     "refus_lu": null,
+     "grund": "l'adresse /diagnose n'a pas tenu (l'app est sur /lage) : « System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Unterkunft) » — rien par-dessus l'écran"
+    },
+    "speicher": {
+     "dans_le_menu_du_profil": false,
+     "adresse_demandee": "/speicher",
+     "l_app_est_sur": "/lage",
+     "tenu": false,
+     "refus_lu": null,
+     "grund": "l'adresse /speicher n'a pas tenu (l'app est sur /lage) : « System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Unterkunft) · Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Unterkunft) » — rien par-dessus l'écran"
+    }
+   },
+   "statut": "DENY_VERIFIE"
+  },
+  "S144": {
+   "portee": "S144 reunit « tous les collegues » : le Statistiker, la Lohnbuchhaltung et la direction n'appartiennent pas a S5. Part de S5 : ses deux metiers retrouvent-ils leurs objets et leurs etats.",
+   "ecrans_de_s5": {
+    "bilanz": {
+     "ok": true,
+     "nb_lignes": 124,
+     "nb_actions_visibles": 13,
+     "details_fermes": 0
+    },
+    "monat": {
+     "ok": true,
+     "nb_lignes": 36,
+     "nb_actions_visibles": 13,
+     "details_fermes": 0
+    },
+    "unterkunft": {
+     "ok": true,
+     "nb_lignes": 459,
+     "nb_actions_visibles": 710,
+     "details_fermes": 91
+    },
+    "fahrgemeinschaft": {
+     "ok": true,
+     "nb_lignes": 18,
+     "nb_actions_visibles": 15,
+     "details_fermes": 0
+    }
+   },
+   "statut": "PARTIEL"
+  }
+ },
+ "dernier_bloc_ecrit": "KAP29"
+}

@@ -55,10 +55,12 @@
 //  a bougé, ou une écriture a échoué ; 2 les arguments, l'accès ou le classeur
 //  sont en cause et rien n'a été touché.
 // ============================================================
+import { historischGesperrt } from "../lib/historisch.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import * as XLSX from "xlsx";
 import { readdirSync } from "node:fs";
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
@@ -168,7 +170,7 @@ async function main() {
   if (!sauvegardePfad) {
     console.error([
       "REFUS : la sauvegarde du pas 1 est obligatoire.",
-      "  --sauvegarde=<docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-....json>",
+      "  --sauvegarde=<$JOSAN_SICHERUNG_DIR/CLAUSE-377-SAUVEGARDE-prod-....json>",   // QCM F8 : hors du dépôt (scripts/lib/sicherungAblage.mjs)
       "  Elle n'est pas un confort : c'est elle qui porte les VERSIONS lues, et",
       "  c'est en les comparant qu'on sait si quelqu'un a planifié depuis.",
     ].join("\n"));
@@ -360,7 +362,7 @@ async function main() {
     console.log(`ATTENTION — la trace au Verlauf a échoué (${e && e.message ? e.message : e}). Les deux semaines SONT écrites ; seule la trace manque.`);
   }
 
-  const rapport = resolve(process.cwd(), `docs/AUTOPILOT/CLAUSE-377-ERSETZT-${welt}-${ts}.json`);
+  const rapport = sicherungZiel(`CLAUSE-377-ERSETZT-${welt}-${ts}.json`);   // QCM F8 : hors du dépôt
   mkdirSync(dirname(rapport), { recursive: true });
   writeFileSync(rapport, JSON.stringify({
     am: new Date().toISOString(), welt, werkzeug: WERKZEUG, photo: photoKey,
@@ -372,4 +374,5 @@ async function main() {
   process.exit(0);
 }
 
+historischGesperrt("kw41-42-ersetzen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });

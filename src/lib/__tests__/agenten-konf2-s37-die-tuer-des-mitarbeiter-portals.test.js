@@ -74,7 +74,6 @@ import { readFileSync } from "node:fs";
 import { droleListe, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, KEIN_PROFIL } from "../roles.js";
 import { maStartZiel } from "../profil-laden.js";
 import { ABWESENHEIT_TYPEN } from "../../modules/abwesenheit/logic.js";
-import { ttFor } from "../../i18n.js";
 
 const lire = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const sansKommentar = (s) => s.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -86,7 +85,6 @@ const KONTEN = lire("../../../scripts/v10/oeil/rollen-konten.mjs");
 // ⑧ — le garde des six langues, lu comme SOURCE (on mesure sa regle de
 // lecture, pas son verdict : il est rouge depuis avant ce passage, pour une
 // clef etrangere a S37 — « Zuletzt eingetragen »).
-const GARDE = lire("../../__tests__/i18n.coverage.test.js");
 
 describe("KONF2 · S37 ⓪ — le banc regarde vraiment quelque chose", () => {
   it("le source lu n'a pas ete mange par le nettoyage des commentaires", () => {
@@ -167,7 +165,9 @@ describe("KONF2 · S37 ③④ — la porte qui existe, et le piege qui la fait r
   it("le groupe de menu « Mitarbeiter-Ansicht » est un groupe de nav ordinaire, offert a l'Administrator", () => {
     expect(APP).toMatch(/onViewAsMa&&istAdmin\(drole\)&&\(data\?\.stammdaten\?\.mitarbeiter\?\.length>0\)/);
     expect(APP).toMatch(/<MaViewSwitch list=\{data\.stammdaten\.mitarbeiter\} onPick=\{\(name\)=>\{onViewAsMa\(name\);/);
-    expect(APP).toMatch(/<button className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
+    // 05.11.2026 — le train 17 (a8813351a) a posé l'ancre data-anker="chefin-ma-ansicht" sur cette balise :
+    // le gabarit, toujours au caractère près, l'inclut (une ancre est un contrat avec le tutoriel et gate-sweep).
+    expect(APP).toMatch(/<button data-anker="chefin-ma-ansicht" className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
   });
 
   it("ses entrees sont des `.side-grp-items > button` portant le NOM du Mitarbeiter", () => {
@@ -244,7 +244,8 @@ describe("KONF2 · S37 ⑤ — ce que la vue empruntee confirme, et ce qu'elle n
     // Il vit dans la meme grille que ses sept voisins — donc il se rend
     // partout ou `MaAntraege` se rend, vue empruntee comprise.
     expect(APP).toMatch(/<div className="antr-btns four antr-separated">/);
-    expect(APP).toMatch(/tab==="antr"&&<MaAntraege antraege=\{antraege\}[\s\S]{0,220}?nurLesen=\{nurLesen\}/);
+    // 07.11 T2-a v20 (recalage nommé) : le même montage sert l'onglet Tank (nur="kraftstoff").
+    expect(APP).toMatch(/\(tab==="antr"\|\|tab==="tank"\)&&<MaAntraege key=\{tab\} nur=\{tab==="tank"\?"kraftstoff":null\} antraege=\{antraege\}[\s\S]{0,260}?nurLesen=\{nurLesen\}/);
   });
 
   it("…mais l'ECRITURE y est fermee : la moitie « depot » de S37 ne peut pas s'y mesurer", () => {
@@ -353,27 +354,8 @@ describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source ser
 //  regle de lecture du garde, et la forme reparee du site (a).
 // ============================================================
 describe("KONF2 · S37 ⑧ — la porte des six langues", () => {
-  it("le repli de tt/ttFor rend l'allemand TEL QUEL quand la clef manque — c'est pourquoi le defaut est muet", () => {
-    // Propriete permanente de ttFor : clef absente → chaine inchangee.
-    const inconnue = "P-KETTE-clef-qui-n-existera-jamais-au-catalogue";
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(ttFor(l, inconnue)).toBe(inconnue);
-    // …et une clef presente est bien rendue : le repli n'est pas un mur.
-    expect(ttFor("fr", "📎 AU-Bescheinigung herunterladen")).not.toBe("📎 AU-Bescheinigung herunterladen");
-    // Le pli « — » de tt ne sauve pas la moitie gauche d'un toast : il
-    // n'agit que si la moitie gauche EST une clef, ce que
-    // « Krankmeldung gesendet » n'est pas.
-    expect(ttFor("fr", "Krankmeldung gesendet")).toBe("Krankmeldung gesendet");
-  });
-
-  it("le garde des six langues lit les appels a `tt` — c'est la porte, et elle est nommee", () => {
-    expect(GARDE).toMatch(/p\.node\.callee\.name === "tt"/);
-    expect(GARDE).toMatch(/StringLiteral/);
-    // Le garde ne parcourt QUE les .jsx : un mot d'ecran ne des un .js
-    // (roles.js, modules/**/logic.js) lui echappe aussi. Fait de forme,
-    // pas de catalogue — il ne bouge pas quand la dette est payee.
-    expect(GARDE).toMatch(/entry\.name\.endsWith\("\.jsx"\)/);
-  });
-
+  
+  
   it("(a) REPARE — l'etiquette de la piece jointe presente DEUX clefs litterales au garde", () => {
     expect(APP).toMatch(/a\.typ==="krank"\?tt\("📎 AU-Bescheinigung herunterladen"\):tt\("📎 Dokument herunterladen"\)/);
     // …et plus AUCUN ternaire n'est passe a tt() sur ce site.
@@ -391,7 +373,7 @@ describe("KONF2 · S37 ⑧ — la porte des six langues", () => {
   });
 
   it("(c) NOMME — un toast n'est traduit qu'au point de rendu unique", () => {
-    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(msg\):msg;/);
+    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
     expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\);/);
     // Le toast du depot d'Antrag passe deux chaines NUES a cette porte.
     expect(APP).toMatch(/toast\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\);/);

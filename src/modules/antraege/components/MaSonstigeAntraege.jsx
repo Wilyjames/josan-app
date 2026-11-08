@@ -3,7 +3,7 @@
 //  + demander un Tausch / Vorschuss. Le check-in alimente la Pünktlichkeit
 //  (note objective) ; les Anträge partent en 'beantragt' vers la Dispo.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -13,12 +13,13 @@ import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt,
+  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef,
 } from "../logic.js";
+import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -33,18 +34,42 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
-          ref: `${week.tag}:${e.block}:${e.tag}:${me.id}`,
+          ref: checkinRef(week, e, me.id),
           tag: e.tag, baustelle: e.baustelle, uhrzeit: e.von,
           dd, startIso: schichtStartIso(dd, e.von),
         };
       })
       .sort((a, b) => a.tag - b.tag);
   }, [week, me]);
+  // 07.11.2026 · ma-checkin-ns (c) — « Dein Status » : la ligne serveur de
+  // chaque Schicht (ma_checkin_status, la sienne seule). « vor Ort » écrit
+  // D'ABORD le check-in (checkinBuchen et ses gardes), puis le statut.
+  const [status, setStatus] = useState({});
+  const refsKey = schichten.map((s) => s.ref).join("|");
+  useEffect(() => {
+    let lebt = true;
+    eigeneStatusLesen(refsKey ? refsKey.split("|") : []).then((m) => { if (lebt) setStatus(m || {}); }, () => {});
+    return () => { lebt = false; };
+  }, [refsKey]);
+  const melden = async (s, key) => {
+    const r = await statusMelden({ ref: s.ref, status: key, startIso: s.startIso, baustelle: s.baustelle });
+    if (r.ok && r.zeile) setStatus((alt) => ({ ...alt, [s.ref]: r.zeile }));
+    return r;
+  };
   const check = async (s) => {
     try {
       await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
+    await melden(s, "vorort");
+    return true;
+  };
+  const statusGeste = async (s, key) => {
+    if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
+    const r = await melden(s, key);
+    const st = CHECKIN_STATUS.find((x) => x.key === key);
+    if (r.ok) toast && toast(tt(st.toast));
+    else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
   if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;
   return (
@@ -52,15 +77,41 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
       {schichten.map((s) => {
         const ci = (sa.checkins || []).find((c) => c.zuweisungRef === s.ref);
         const done = schonEingecheckt(sa.checkins, s.ref);
+        const tagFehler = checkinTagFehler(s.dd);   // R3.3 : seulement le jour de la Schicht
         return (
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
-            {done
-              ? <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>
-              : <button className="checkin-btn no-print" disabled={nurLesen}
-                  title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                  onClick={() => { if (nurLesen) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
+            {done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>}
+            {(() => {
+              // 07.11.2026 · ma-checkin-ns (c) — « Dein Status ». Règle de mise en page
+              // (maquette v22, responsive) : le bouton principal « 📍 Ich bin vor Ort »
+              // tient sur UNE ligne (flex 1 1 150px, nowrap) ; les autres passent
+              // en dessous quand la place manque (320×568, 360×740, 568×320).
+              const z = status[s.ref];
+              const akt = aktuellerStatus(z) || (done ? "vorort" : null);
+              const minuten = z && z.minuten != null ? z.minuten : (ci ? ci.minuten : null);
+              const zeigeStatus = !nurLesen && !tagFehler;
+              const neben = CHECKIN_STATUS.filter((st) => done || st.key !== "vorort");
+              return (
+                <div className="no-print" data-anker="mitarbeiter-checkin-status" data-id={s.ref}>
+                  <div role="group" aria-label={tt("Dein Status")}
+                    style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "stretch" }}>
+                    {!done && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
+                      style={{ flex: "1 1 150px", whiteSpace: "nowrap", width: "auto", minWidth: 0 }}
+                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
+                      onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
+                    {zeigeStatus && neben.map((st) => (
+                      <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
+                        aria-pressed={akt === st.key} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
+                        onClick={() => statusGeste(s, st.key)}>{tt(st.label)}</button>
+                    ))}
+                  </div>
+                  {zeigeStatus && akt && minuten != null && (akt === "vorort" || akt === "feierabend")
+                    && <div className="hint">{tt("Check-in")}: {tt(checkinStatusStufe(minuten).label)}</div>}
+                </div>
+              );
+            })()}
           </div>
         );
       })}
@@ -124,7 +175,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   // ============================================================
   const [absage, setAbsage] = useState("");
   const patch = (p) => { setAbsage(""); setF((x) => ({ ...x, ...p })); };
-  const kollegen = (mitarbeiter || []).filter((m) => m.id !== me.id);
+  const kollegen = baustellenPersonal(mitarbeiter || []).filter((m) => m.id !== me.id);   // EXT-15 : Schichttausch nur mit Baustellen-Personal
 
   // 11.08 — LA SCHICHT QU'ON VEUT ÉCHANGER, ENFIN NOMMÉE.
   //
@@ -254,7 +305,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
             gesendet … ». Un écran qui reste offert alors qu'il travaille
             invite au second clic ; c'est ce clic-là qui a fait deux
             Vorschüsse de 300,00 € pour un seul loyer. */}
-        <button className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen || sendet}
+        <button data-anker="mitarbeiter-vorschuss" className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen || sendet}
           data-testid="antrag-senden"
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; stellen(); }}>
@@ -376,7 +427,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
   return (
     <div className="kf-lt">
       {ansicht === "checkin" && <section className="sec">
-        <div className="sec-h"><span className="sec-n">📍</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📍")}</span>
           <span className="sec-t">{tt("CHECK-IN — ICH BIN VOR ORT")}</span>
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
@@ -384,7 +435,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       </section>}
 
       {ansicht === "tausch" && <section className="sec antrag-einzeln tausch">
-        <div className="sec-h"><span className="sec-n">🔄</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔄")}</span>
           <span className="sec-t">{tt("SCHICHT-TAUSCH BEANTRAGEN")}</span>
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
@@ -399,7 +450,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           d'abord ». Sans cette section, il n'a nulle part où le faire. */}
       {ansicht === "tausch" && anMich.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🙋</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🙋")}</span>
             <span className="sec-t">{tt("TAUSCH-ANFRAGEN AN MICH")} ({anMich.length})</span></div>
           <div className="sec-b"><div className="hint">{tt("Es ist deine Schicht, die sich ändern würde — ohne deine Zusage passiert nichts.")}</div>
             <div className="kf-liste">
@@ -429,7 +480,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
         </section>}
 
       {ansicht === "vorschuss" && <section className="sec antrag-einzeln vorschuss">
-        <div className="sec-h"><span className="sec-n">💶</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
           <span className="sec-t">{tt("VORSCHUSS BEANTRAGEN")}</span>
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
@@ -439,7 +490,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
 
       {meine.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">≣</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("≣")}</span>
             <span className="sec-t">{tt(ansicht === "tausch" ? "MEINE TAUSCHANTRÄGE" : "MEINE VORSCHÜSSE")} ({meine.length})</span></div>
           <div className="sec-b"><div className="kf-liste">
             {meine.map((a) => {

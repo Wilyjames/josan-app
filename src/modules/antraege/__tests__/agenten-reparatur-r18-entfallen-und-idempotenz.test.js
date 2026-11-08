@@ -175,8 +175,16 @@ describe("R18 réparé ① — la Schicht annulée ne laisse plus la demande dor
     await expect(repo.tauschUmsetzen({ id: g.id, umgesetztVon: "Vera Klein" }))
       .rejects.toThrow(/ist entfallen/);
     expect(await spuren("antrag_entfallen"), "une fin, une trace").toHaveLength(1);
-    expect(GESENDET.filter((n) => n.typ === "antrag_entfallen"),
-      "et deux cloches en tout, pas quatre").toHaveLength(2);
+    // Q-144 (ABW.6, 30.10.2026) : les lecteurs de la cloche viennent de
+    // l'écran Droits — leur NOMBRE n'est plus une constante du code. Ce que
+    // ce banc mesure est l'IDEMPOTENCE : une seule cloche PAR LECTEUR, pas
+    // deux. (Avant : 1 au demandeur + 1 à l'Einsatzleitung ; aujourd'hui
+    // 1 au demandeur + une à chaque profil qui tranche ce type.)
+    const fins = GESENDET.filter((n) => n.typ === "antrag_entfallen");
+    expect(new Set(fins.map((n) => n.id)).size, "aucune cloche posée deux fois")
+      .toBe(fins.length);
+    expect(fins.filter((n) => n.an === "ma:" + ANNA),
+      "une seule fin pour le demandeur").toHaveLength(1);
   });
 
   it("LA PORTE DE LA CASCADE `schichtStorniert` ferme le jour sans attendre un clic", async () => {

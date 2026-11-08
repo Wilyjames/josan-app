@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  R01 · A11 (L'ARGENT) + A2 (UN CHIFFRE SUIVI DE BOUT EN BOUT)
 //  LE REGLAGE « rundung » COUPE LA PORTE DE SORTIE EN DEUX EUROS.
@@ -64,7 +65,7 @@ function monatEuroGerundet() {
   return mitAbzuegen(res, new Map([["P-R01-RUNDUNG", 6.98]]));
 }
 
-const felder = (csv, i) => csv.split("\n")[i].split(";");
+const felder = (csv, i) => csv.split(/\r?\n/)[i].split(";");
 
 describe("R01 · l'arrondi 'euro' et les portes de sortie", () => {
   // 02.09.2026, REGLE RETENUE PAR WILFRID : arrondir l'Auszahlung SEULEMENT ;
@@ -84,7 +85,7 @@ describe("R01 · l'arrondi 'euro' et les portes de sortie", () => {
     // Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;
     // AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;<vermerk...>
     const l = felder(csv, 1);
-    const brutto = +l[7], abzuege = +l[8], auszahlung = +l[9], rundung = +l[10];
+    const brutto = +l[7].replace(",", "."), abzuege = +l[8].replace(",", "."), auszahlung = +l[9].replace(",", "."), rundung = +l[10].replace(",", ".");
     expect(brutto).toBe(202.51);
     expect(abzuege).toBe(6.98);
     expect(auszahlung).toBe(196);
@@ -104,7 +105,7 @@ describe("R01 · l'arrondi 'euro' et les portes de sortie", () => {
 
   it("③ le fichier DATEV porte sa ligne pour l'arrondi qu'il subit", () => {
     const csv = csvDatev(monatEuroGerundet(), { mitarbeiter: [] }, null);
-    const lohnarten = csv.split("\n").slice(1).filter(Boolean).map((z) => z.split(";")[4]);
+    const lohnarten = csv.split(/\r?\n/).slice(1).filter(Boolean).map((z) => z.split(";")[4]);
     expect(lohnarten).toEqual(["1000", "8100", "8101", "2000", "2001"]);
     // Un mois arrondi a l'euro doit pouvoir dire OU sont passes les 0,49 EUR.
     expect(lohnarten.some((la) => la !== "1000" && la !== "8100"
@@ -127,8 +128,8 @@ describe("R01 · l'arrondi 'euro' et les portes de sortie", () => {
         ausfallMin: 0, katStunden: 0, katBetrag: 0, mitarbeiter: 1, bruttoGerundet: 202.51 },
     }, new Map([["P-R01-RUNDUNG", 6.98]]));
     const l = felder(csvMonat(res, { mitarbeiter: [] }, null), 1);
-    expect(rund2(+l[7] - +l[8])).toBe(+l[9]);
-    expect(+l[10], "sans arrondi, aucun centime a expliquer").toBe(0);
+    expect(rund2(+l[7].replace(",", ".") - +l[8].replace(",", "."))).toBe(+l[9].replace(",", "."));
+    expect(+l[10].replace(",", "."), "sans arrondi, aucun centime a expliquer").toBe(0);
     const somme = rund2(datevZeilen(res, { mitarbeiter: [] }).reduce((s, z) => s + z.betrag, 0));
     expect(somme).toBe(res.rows[0].auszahlung);
   });

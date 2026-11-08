@@ -41,8 +41,8 @@
 //   · aucune adresse ne sort d'ici : on lit des montants, des jours et des
 //     noms de Baustelle, jamais un domicile.
 // ============================================================
-import { clean, euro, gleicherName } from "../../lib/format.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { clean, euro, gleicherName, anzahlText, namensSchluessel } from "../../lib/format.js";
+import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { periodenKey, betragDerAnfrage, schichtKoordinaten, kmDerAnfrage, rund2,
   GENEHMIGT_STATUS } from "../kraftstoff/logic.js";
@@ -130,6 +130,27 @@ export const TANK_SCHWELLEN_ENTSCHIEDEN = Object.freeze({ am: "30.09.2026", von:
  *  libellé affiché (`schichtInfo.datum`) n'est pas relu : c'est un texte
  *  mis en forme, pas une date. */
 export function tankTagIso(a, weeks = []) {
+  // r3638 TEMPO (01.11.2026, Profil Deploy kraftstoff/fuel) : gemerkt je (Wochen-Array, Anfrage) —
+  // der Leitstand fragt jede Anfrage bei jeder Prüfung jeder offenen Anfrage neu. Neue Wochen /
+  // neue Anfrage (neues Objekt) = neue Rechnung. Ergebnis ist ein Text (unveränderlich).
+  // GRENZE (R73 A1) : der Schlüssel ist die Objekt-Identität. Abgesichert (billig) : eine andere
+  //   Länge des Wochen-Arrays (push/splice an Ort und Stelle) und ein anderes schichtId/createdAt der
+  //   Anfrage rechnen neu. NICHT abgesichert : eine Woche, die an Ort und Stelle umgeschrieben wird
+  //   (w.tag / w.monday) — die App ersetzt Wochen immer durch neue Objekte (React-State) ; wer das
+  //   nicht tut, bekommt den alten Tag (Pin : r3638-tempo-tankgeld-memo.test.js).
+  if (a && typeof a === "object" && Array.isArray(weeks)) {
+    let je = TAG_MERK.get(weeks);
+    if (!je || je.n !== weeks.length) { je = { n: weeks.length, m: new WeakMap() }; TAG_MERK.set(weeks, je); }
+    const e = je.m.get(a);
+    if (e && e.sid === a.schichtId && e.c === a.createdAt) return e.r;
+    const r = tankTagIsoRoh(a, weeks);
+    je.m.set(a, { sid: a.schichtId, c: a.createdAt, r });
+    return r;
+  }
+  return tankTagIsoRoh(a, weeks);
+}
+const TAG_MERK = new WeakMap();
+function tankTagIsoRoh(a, weeks = []) {
   if (!a) return "";
   const k = schichtKoordinaten(a.schichtId);
   if (k) {
@@ -138,6 +159,10 @@ export function tankTagIso(a, weeks = []) {
     if (d) return isoDay(d);
   }
   const c = clean(a.createdAt);
+  // R33 : `createdAt` est un horodatage UTC (toISOString) — déposée lundi à
+  // 00:30 à Berlin, la demande en tranchait « dimanche », donc la semaine
+  // d'avant. Le jour est celui de Berlin (`berlinTag`, comme `periodenKey`).
+  if (/^\d{4}-\d{2}-\d{2}T/.test(c)) return berlinTag(c) || c.slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}/.test(c) ? c.slice(0, 10) : "";
 }
 
@@ -157,6 +182,34 @@ function derselbe(a, maId, name) {
   return !!clean(name) && gleicherName(a.name, name);
 }
 
+/** r3638 TEMPO (01.11.2026, Profil Deploy kraftstoff/fuel :502/:633) — die Anfragen, die `derselbe`
+ *  überhaupt treffen KÖNNEN, in ihrer Reihenfolge : ein Index je Anfragen-Array (Id, Name). Jede
+ *  Prüfung lief sonst durch ALLE Anfragen ; die Schleifen prüfen `derselbe` weiter selbst, der Index
+ *  ist nur eine Obermenge (Id gleich ; ohne Id der Name ; ohne gesuchte Id jeder gleiche Name). */
+const KAND_MERK = new WeakMap();
+function kandidaten(anfragen, maId, name) {
+  if (!Array.isArray(anfragen)) return anfragen || [];
+  // GRENZE (R73 A1) : je Array-Identität ; eine andere Länge (push an Ort und Stelle) baut neu.
+  //   Eine Anfrage, deren maId/name an Ort und Stelle umgeschrieben wird, bleibt im alten Fach.
+  let ix = KAND_MERK.get(anfragen);
+  if (!ix || ix.n !== anfragen.length) {
+    ix = { n: anfragen.length, id: new Map(), name: new Map(), nameOhneId: new Map() };
+    const dazu = (m, k, i) => { const l = m.get(k); if (l) l.push(i); else m.set(k, [i]); };
+    anfragen.forEach((a, i) => {
+      if (!a) return;
+      const id = clean(a.maId), nk = namensSchluessel(a.name);
+      if (id) dazu(ix.id, id, i); else dazu(ix.nameOhneId, nk, i);
+      dazu(ix.name, nk, i);
+    });
+    KAND_MERK.set(anfragen, ix);
+  }
+  const id = clean(maId), nk = clean(name) ? namensSchluessel(name) : null;
+  let idx;
+  if (id) idx = [...(ix.id.get(id) || []), ...((nk !== null && ix.nameOhneId.get(nk)) || [])].sort((x, y) => x - y);
+  else idx = nk !== null ? (ix.name.get(nk) || []) : [];
+  return idx.map((i) => anfragen[i]);
+}
+
 /** Une demande de TRAJET vers la Baustelle compte ; une Besonderheit
  *  (matériel à chercher, course particulière) n'est pas un trajet domicile
  *  chantier et ne se compare pas à un lit. Un refus ne coûte rien. */
@@ -166,6 +219,21 @@ const zaehlt = (a) => !!a && a.status !== "abgelehnt" && !a.besonderheit;
  *  semaines chargées. Un jour annulé (Storniert, Ausfall) ne compte pas :
  *  personne n'y roule. L'horaire dit si c'est la nuit. */
 export function planTageAufBaustelle({ weeks = [], maName = "", baustelle = "" } = {}) {
+  // r3638 TEMPO (01.11.2026, Profil Deploy kraftstoff/fuel :172) : gemerkt je (Wochen-Array, Name,
+  // Baustelle) — jede Prüfung lief durch alle Wochen × Blöcke × 7 Tage × Personen. Neues Wochen-Array
+  // = neue Rechnung ; der Aufrufer bekommt eine eigene Kopie der Tage (er darf sie verändern).
+  // GRENZE (R73 A1) : je Array-Identität ; eine andere Länge (push/splice an Ort und Stelle) rechnet
+  //   neu. Ein Block/Tag, der an Ort und Stelle umgeschrieben wird, bleibt gemerkt (die App ersetzt
+  //   Wochen durch neue Objekte ; Pin : r3638-tempo-tankgeld-memo.test.js).
+  if (!Array.isArray(weeks)) return planTageAufBaustelleRoh({ weeks, maName, baustelle });
+  let je = PLAN_MERK.get(weeks);
+  if (!je || je.n !== weeks.length) { je = { n: weeks.length, m: new Map() }; PLAN_MERK.set(weeks, je); }
+  const k = String(maName ?? "") + "\u0001" + String(baustelle ?? "");
+  let r = je.m.get(k); if (!r) { r = planTageAufBaustelleRoh({ weeks, maName, baustelle }); je.m.set(k, r); }
+  return { tage: r.tage.slice(), nacht: r.nacht };
+}
+const PLAN_MERK = new WeakMap();
+function planTageAufBaustelleRoh({ weeks = [], maName = "", baustelle = "" } = {}) {
   const tage = new Set();
   let nacht = null;
   const bs = clean(baustelle).toLowerCase();
@@ -205,7 +273,7 @@ export function tankDerWoche({ anfragen = [], weeks = [], maId = "", maName = ""
   const tage = new Set();
   let summe = 0, anzahl = 0, km = 0, kmBekannt = true;
   if (woche)
-    for (const a of anfragen || []) {
+    for (const a of kandidaten(anfragen, maId, maName)) {   // r3638 TEMPO : nur, wer `derselbe` sein kann (Obermenge, Reihenfolge gleich)
       if (!zaehlt(a) || !derselbe(a, maId, maName)) continue;
       if (bs && tankBaustelle(a).toLowerCase() !== bs) continue;
       const t = tankTagIso(a, weeks);
@@ -231,7 +299,7 @@ export function tankDerWoche({ anfragen = [], weeks = [], maId = "", maName = ""
 export function tankProTagAusVerlauf({ anfragen = [], weeks = [], maId = "", maName = "", baustelle = "" } = {}) {
   const bs = clean(baustelle).toLowerCase();
   const jeTag = new Map();
-  for (const a of anfragen || []) {
+  for (const a of kandidaten(anfragen, maId, maName)) {   // r3638 TEMPO : nur, wer `derselbe` sein kann (Obermenge, Reihenfolge gleich)
     if (!zaehlt(a) || !derselbe(a, maId, maName)) continue;
     if (!bs || tankBaustelle(a).toLowerCase() !== bs) continue;
     const t = tankTagIso(a, weeks);
@@ -316,7 +384,7 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   const kosten = vergleich.bekannt && t >= P.tankAufmerksamkeitAbTagen
     && vergleich.pendelnEuro >= P.tankAufmerksamkeitAbEuro;
   if (kosten)
-    gruende.push(`täglich pendeln ≈ ${euro(vergleich.pendelnEuro)} für ${t} Tage`
+    gruende.push(`täglich pendeln ≈ ${euro(vergleich.pendelnEuro)} für ${anzahlText(t, "Tag", "Tage")}`
       + (vergleich.lohntBisEuro > 0 ? ` ; Unterkunft lohnt sich bis ${euro(vergleich.lohntBisEuro)}` : ""));
   // 01.10.2026 — UN LIT AILLEURS N'EST PAS UN LIT ICI (logic.js,
   // `bettFuerBaustelle`). Il ne tait donc NI le signal de coût NI celui de
@@ -392,7 +460,7 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   //  dit « rien à signaler » finit par être affiché ailleurs sans sa garde.
   //  Une seule vérité par objet : pas de signal, pas de raison.
   const kurz = !aktiv ? "" : [
-    kosten ? `${euro(vergleich.pendelnEuro)} Tank für ${t} Tage` : null,
+    kosten ? `${euro(vergleich.pendelnEuro)} Tank für ${anzahlText(t, "Tag", "Tage")}` : null,
     ruhe ? (alsMitfahrer ? `${t} Tage in Folge unterwegs` : `${t} Tage in Folge am Steuer`) : null,
     alsMitfahrer && !kosten ? "Mitfahrer: kein eigener Fahrtpreis" : null,
     unterkunftAndereBaustelle && (kosten || ruhe) ? "Bett auf einer anderen Baustelle" : null,
@@ -624,7 +692,10 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
  *  engagé (GENEHMIGT_STATUS, la liste unique du module) ; « versé » = ce qui
  *  est parti (ausgezahlt et au-delà). Le budget ne se lit que d'une décision
  *  Unterkunft qui l'a dit ; sinon il est `null`, et rien ne se juge. */
-export const AUSGEZAHLT_STATUS = Object.freeze(["ausgezahlt", "beleg_erhalten", "abgeschlossen"]);
+// 06.11.2026 (AUDIT-KOSTEN K07) — même défaut que S-078 (kraftstoff/logic.js) : `annehmen()` pose
+// « angenommen » quand l'argent PART, personne n'écrit « ausgezahlt ». La liste propre excluait
+// « angenommen » : 80 € virés, « ausgezahlt: 0,00 € » au Leitstand. On lit la liste qui existe déjà.
+export const AUSGEZAHLT_STATUS = Object.freeze([...GENEHMIGT_STATUS]);
 
 export function missionTank({ anfrage = null, anfragen = [], weeks = [], maId = "", maName = "",
   baustelle = "", tagIso = "", entscheidung = null } = {}) {
@@ -661,7 +732,7 @@ export function missionTank({ anfrage = null, anfragen = [], weeks = [], maId = 
   //  qui l'affichent.
   // ============================================================
   let gezaehlt = 0, ausserhalb = 0;
-  for (const a of anfragen || []) {
+  for (const a of kandidaten(anfragen, maId, maName)) {   // r3638 TEMPO : nur, wer `derselbe` sein kann (Obermenge, Reihenfolge gleich)
     if (!zaehlt(a) || !derselbe(a, maId, maName) || (anfrage && a.id === anfrage.id)) continue;
     if (bs && tankBaustelle(a).toLowerCase() !== bs) continue;
     const t = tankTagIso(a, weeks);

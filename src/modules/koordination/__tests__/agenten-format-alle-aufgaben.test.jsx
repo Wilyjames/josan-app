@@ -108,7 +108,7 @@ const rendre = (props = {}, todos = TODOS) => renderToStaticMarkup(createElement
 describe("ALLE AUFGABEN · l'en-tête de la maison", () => {
   it("icône `.sec-n`, titre `.sec-t`, jeton de compte `.kf-chip`", () => {
     const html = rendre();
-    expect(html).toContain('<span class="sec-n">📋</span>');
+    expect(html).toContain('<span class="sec-n"><span class="sec-ic" aria-hidden="true"><svg class="linien-icon');
     expect(html).toContain('<span class="sec-t">ALLE AUFGABEN — ALLE ABTEILUNGEN</span>');
     // « 2 offen · 1 überfällig » : deux ouvertes (offen + in_arbeit), une en retard.
     expect(html).toMatch(/class="kf-chip rot">2 offen · 1 überfällig</);

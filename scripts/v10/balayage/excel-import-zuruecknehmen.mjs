@@ -73,11 +73,13 @@
 //  Le parseur de l'app tire i18n.js, qui laisse un minuteur vivant : le
 //  processus se termine donc par un exit explicite.
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
+import { planTabellenSchreiben } from "../../dispo/plan-tabellen.mjs";   // R3.4 : les semaines rejoignent aussi les tables
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -467,6 +469,7 @@ async function anwendenLauf(jeton, ref, welt, gelesen, plan, { tags = TAGS, impo
     const g = gelesen[key];
     await schluesselSchreiben(jeton, ref, key, JSON.stringify(plan.schreiben[key]), g.version);
     console.log(`  ÉCRIT  ${key}  (version ${g.version} → ${g.version + 1})`);
+    if (key.startsWith("plan:week:")) await tabellenNachziehen(jeton, ref, key.slice(10), plan.schreiben[key]);
   }
   const rekonstruiert = plan.bericht.wochen.filter((w) => w.geste === "wiederaufbau").map((w) => w.tag);
   await spurLegen(jeton, ref, verlaufEintrag({
@@ -481,6 +484,14 @@ async function anwendenLauf(jeton, ref, welt, gelesen, plan, { tags = TAGS, impo
   console.log(NL + `FAIT sur ${welt === "prod" ? "production" : "staging"}. Retour : --welt=${welt} --wiederherstellen=${stempel}`);
 }
 
+/** R3.4 — la semaine aussi dans les tables (plan-tabellen.mjs) ; un échec se DIT, le KV reste écrit. */
+async function tabellenNachziehen(jeton, ref, tag, gepackt) {
+  try {
+    const r = await planTabellenSchreiben((_w, q) => sql(jeton, ref, q), null, tag, gepackt);
+    console.log(r.ok ? `  TABLES ${tag}  écrites (plan_woche_schreiben)` : `  ATTENTION tables ${tag} NON écrites (${r.code}) — le KV l'est`);
+  } catch (e) { console.log(`  ATTENTION tables ${tag} NON écrites (${e && e.message ? e.message : e}) — le KV l'est`); }
+}
+
 async function wiederherstellenLauf(jeton, ref, welt, stempel) {
   const photoKey = PHOTO_PREFIX + stempel;
   const p = await schluesselLesen(jeton, ref, photoKey);
@@ -493,6 +504,7 @@ async function wiederherstellenLauf(jeton, ref, welt, stempel) {
     const jetzt = await schluesselLesen(jeton, ref, key);
     if (jetzt) await schluesselSchreiben(jeton, ref, key, alt.value, jetzt.version);
     else await schluesselAnlegen(jeton, ref, key, alt.value);
+    if (key.startsWith("plan:week:")) await tabellenNachziehen(jeton, ref, key.slice(10), jsonOderNull(alt.value));
     zurueck.push(key);
     console.log(`  RÉTABLIE  ${key}  (valeur de la photo, ${String(alt.value).length} caractères)`);
   }
@@ -525,6 +537,7 @@ const main = async () => {
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  historischGesperrt("excel-import-zuruecknehmen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
   // i18n.js (tiré par le parseur) laisse un minuteur vivant : on sort explicitement.
   main().then((code) => process.exit(code), (e) => { console.log(`ROUGE · ${e.message}`); process.exit(1); });
 }

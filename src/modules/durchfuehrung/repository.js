@@ -25,12 +25,12 @@ import { clean } from "../../lib/format.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { notationRepository } from "../notation/repository.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 // 05.09.2026 · S63 — le constat négatif touche le TRANSPORT du lendemain :
 // la règle du conducteur manquant vit chez la Fahrgemeinschaft et y reste,
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
-import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
+import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
 import { korrekturPruefen } from "./abschluss.js";
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
@@ -99,14 +99,14 @@ async function ziehOkGlockeZurueck(tag, schichtKey) {
 async function fahrerAusfall(maId, schichtDatum, { grund, akteur } = {}) {
   const tag = tagIso(schichtDatum);
   if (!maId || !tag) return;
-  try { await fahrerAusgefallen(maId, tag, { grund, akteur }); }
-  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); }
+  try { await fahrerAusgefallen(maId, tag, { grund, akteur, hintergrund: true }); }   // H3 · tour 2 : écrivain de fond (conséquence d'un constat), « inconnu » vaut « fermé »
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); fgKaskadeRefusMelden(e, "ausfall"); }
 }
 async function fahrerWiederDa(maId, schichtDatum, { akteur } = {}) {
   const tag = tagIso(schichtDatum);
   if (!maId || !tag) return;
-  try { await fahrerZurueck(maId, tag, { akteur }); }
-  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); }
+  try { await fahrerZurueck(maId, tag, { akteur, hintergrund: true }); }   // H3 · tour 2 : idem
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); fgKaskadeRefusMelden(e, "zurueck"); }
 }
 
 /** SCÉNARIO 1B, en un seul geste : la pénalité de fiabilité posée par un
@@ -163,19 +163,19 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } =
   const tag = tagIso(schichtDatum);
   const monat = tag.slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
-  let geschlossen;
+  let geschlossen, unlesbar = false;
   try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
-  catch { return null; } // magasin illisible : on ne transforme pas ça en refus
-  if (!geschlossen) return null;
+  catch { unlesbar = true; } // H3 · 06.11.2026, décision (b) du coordinateur : un magasin illisible n'est plus un mois ouvert — la règle du mois CLOS s'applique, et le refus le dit (abschluss/monatUnlesbar.js)
+  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen(); if (!geschlossen && !unlesbar) return null;
   // dernier jour du mois clos — la borne que lit korrekturPruefen
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
-  return korrekturPruefen({
+  return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({
     rolle: clean(rolle).toLowerCase(),
     grund: clean(notiz) || grundLabel(grundId) || "",
     schichtDatum: tag, monatsabschlussBis: bis,
     betrifftGeld: true, // un constat de Durchführung commande toujours la paie
-  });
+  }));
 }
 
 const _durchfuehrungRepositoryRoh = {
@@ -343,13 +343,13 @@ const _durchfuehrungRepositoryRoh = {
           grund: clean(notiz) || grundLabel(grund) || null,
           ref: { tag, name, schichtKey, schichtDatum },
           details: korrektur
-            ? { art: korrektur.art, wort: korrektur.wort,
+            ? { art: korrektur.art, wort: korrektur.wort, ...(korrektur.monatUnlesbar ? { monatUnlesbar: true, stand: MONAT_UNLESBAR } : {}),
               wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis }
             : { baustelle: baustelle || null, datum: datumLabel || null },
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
     }
-
+    if (status === "nicht_durchgefuehrt" && grund === "krank") { try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); } }   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
@@ -460,7 +460,7 @@ const _durchfuehrungRepositoryRoh = {
     //     trente cloches que personne n'a demandées. La cloche suit le geste
     //     NOMMÉ, ligne à ligne — celui de Nina qui clôt sa Kontrolle.
     // ------------------------------------------------------------
-    if (status === "durchgefuehrt" && maId) {
+    if (status === "durchgefuehrt" && maId && glockeFuerMaGesendet({ tag, name, waState: await sGet("state:wa", {}) })) {   // hotfix 06.11 c) : pas de cloche vers une Schicht jamais envoyée (le constat, lui, est écrit)
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
       await melde({
@@ -543,16 +543,16 @@ const _durchfuehrungRepositoryRoh = {
     };
     const geschlossen = new Set();
     for (const m of new Set(eintraege.map(monatVon).filter(Boolean))) {
-      try { if (await abschlussRepository.istGeschlossen(m)) geschlossen.add(m); }
-      catch { /* magasin illisible : on ne bloque pas */ }
+      try { if (await abschlussRepository.istGeschlossen(m) || !monatSicherGelesen()) geschlossen.add(m); }   // H3 · tour 2, décision (b) : le geste de MASSE ne porte pas de motif — un mois illisible est écarté comme un mois clos
+      catch { geschlossen.add(m); }
     }
     let irgendeinerZu = false;
     if (eintraege.some((e) => !monatVon(e))) {
       try {
         const alle = await abschlussRepository.list();
-        irgendeinerZu = Object.values(alle || {})
+        irgendeinerZu = !monatSicherGelesen() || Object.values(alle || {})
           .some((a) => a && a.status === "geschlossen");
-      } catch { /* magasin illisible : on ne bloque pas */ }
+      } catch { irgendeinerZu = true; }   // H3 · tour 2 : illisible = traité comme clos
     }
     const uebersprungen = eintraege.filter((e) => {
       const m = monatVon(e);

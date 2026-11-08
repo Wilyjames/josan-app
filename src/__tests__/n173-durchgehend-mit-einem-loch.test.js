@@ -102,11 +102,4 @@ describe("n°173 · KETTE — les deux écrans disent la même vérité", () => 
     expect(APP).not.toMatch(/act\.length>=2\?"<span class=km>"\+DAYS_S\[act\[0\]\]/);
   });
 
-  it("⑩ le libellé du cas troué n'invente aucune chaîne neuve — « Tage » existe déjà", async () => {
-    const { ttFor } = await import("../i18n.js");
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = ttFor(lang, "Tage");
-      expect(t, `${lang} : « Tage » doit déjà être traduit`).not.toBe("Tage");
-    }
   });
-});

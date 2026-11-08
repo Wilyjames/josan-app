@@ -1,0 +1,48 @@
+{
+  "familie": "rz-mat-ausgabe",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "artikelId",
+    "baustelle",
+    "menge",
+    "empfaenger"
+  ],
+  "toren": [
+    "materialRepository.bewegungBuchen"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-artikel",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"${eingabe.artikelId}\"]"
+    },
+    {
+      "klick": "material.ausgabe-starten"
+    },
+    {
+      "waehle": "material.ausgabe.baustelle",
+      "wert": "$eingabe.baustelle"
+    },
+    {
+      "fuelle": "material.ausgabe.menge",
+      "wert": "$eingabe.menge"
+    },
+    {
+      "waehle": "material.ausgabe.empfaenger",
+      "wert": "$eingabe.empfaenger"
+    },
+    {
+      "klick": "material.ausgabe-buchen",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"${eingabe.artikelId}\"]"
+    },
+    {
+      "warte": "[data-anker=\"material.draussen\"][data-baustelle=\"${eingabe.baustelle}\"]"
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep — joué pas à pas sur la démo locale (`?dev=dispo`, Materialwirtschaft › Material › QR-Verfolgung, aucune requête sortante) avant d'être écrit : « ✓ Ausgegeben an Bf Landau · 2 », et la fiche relue montre la ligne « dehors » qui n'y était pas avant. Le chemin : l'onglet « 📦 Artikel » (`material.verfolgung-tab-<k>`, MaterialVerfolgung.jsx ~833, ancre posée le 05.11 sur la ligne du TABS.map) ; la carte de l'article visée par son id (`material-ausgeben-direkt` + `data-artikel`, ~1651) ouvre MaterialAktionSheet ; « Materialausgabe starten » (`material.ausgabe-starten`) ; la Baustelle (JosanWahl `material.ausgabe.baustelle`, options = les chantiers de l'Einsatzplanung, data-wert = le nom) ; la Menge (ZahlFeld `material.ausgabe.menge`) ; le receveur (JosanWahl `material.ausgabe.empfaenger`, rendue quand le chantier a des gens planifiés — `geplanteAuf` ; data-wert = le NOM) ; « Ausgabe verbindlich buchen » (`material.ausgabe-buchen`) → mat.bewegungBuchen (MaterialAktionSheet.jsx:176). Le dernier pas ROUVRE la fiche et LIT la ligne « Aktuell auf Baustellen » du chantier (`material.draussen` + `data-baustelle`) : une sortie refusée ne la crée pas. Ce que l'écran fait autrement que le banc : l'Übergabeart reste « direkt » (la fiche n'offre que direkt/depot ; « qr » des gestes v3 est une étiquette que la porte enregistre sans comportement propre, repository.js:1002 — le scan d'un QR ouvre la même fiche). Limites dites : (1) si l'article est déjà dehors sur ce chantier, la lecture finale le trouve aussi — le banc compte les mouvements, pas l'écran ; (2) un receveur NON planifié passe par un champ texte et un motif obligatoire (« Warum NICHT ein Eingeplanter? ») que ce gabarit ne remplit pas : le geste échoue alors franchement au pas du receveur."
+}

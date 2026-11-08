@@ -12,8 +12,9 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { lesbar, lesbarAufHell } from "../../../lib/farbeLesbar.js";
+import { useEffect, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
 // 04.09.2026 — la question de la maison : les deux 🗑 de cet écran retiraient
@@ -22,7 +23,8 @@ import { frage } from "../../../lib/frage.js";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 // `isoDay` (BUGS-947 S154-5) : retrouver l'index du jour d'une période stockée.
-import { DAYS_S, dateLabel, isoDay } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel, isoDay, monthKey } from "../../../lib/dates.js";
+import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMonatSperre.js";   // R3.5.1 L-B1
 // 23.10.2026 · Wortlaut de Wilfrid — le bouton disait `öffnen` et TELECHARGEAIT.
 // Or ce clic-la GARDE la decision qui met une journee de travail en paiement :
 // « le juger sur la premiere page n est pas le juger » (commentaire de `oeffnen`
@@ -33,7 +35,7 @@ import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
-import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js";
+import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js"; import LnEinreichungen from "./LnEinreichungen.jsx"; import { lnEinreichungen } from "../lnTafelStand.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
   wochenTage, boxenImZeitraum, boxenNachAnr, anrDerBoxen,
@@ -42,11 +44,12 @@ import {
   dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt,
 } from "../management.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
-import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK } from "../klaerung.js";
+import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js";
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
-import RechnungAbgleich from "./RechnungAbgleich.jsx";
+import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx";   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
+import { verlaufVermerk } from "../rechnung.js";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
 // 29.09.2026 · Z4 (clause 226) — l'onglet « Präsenz » ouvre le MÊME écran que
@@ -57,7 +60,7 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
-import LnwTab from "./LnwTab.jsx";
+import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.
@@ -73,10 +76,10 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { sGet } from "../../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
-import { projekteRepository } from "../../projekte/repository.js";
+import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -85,27 +88,24 @@ const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akze
 // 30.09.2026 · P5 (clause 232) — une section peut porter son ancre, pour que
 // le registre des pages vise la PORTE d'un onglet et pas seulement son
 // contenu. Facultatif : sans `anker`, la section rend ce qu'elle rendait.
-function Sec({ n, t, sub, actions, children, anker }) {
+function Sec({ n, t, sub, actions, children, anker, rf }) {
   return (
-    <section className="sec" data-anker={anker || undefined}>
-      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
+    <section className={"sec" + (rf ? " " + rf : "")} data-anker={anker || undefined}>
+      <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{tt(t)}</span>
         {actions && <span className="sec-act">{actions}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
     </section>);
 }
-function Kpi({ l, v, c }) {
-  return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-    <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
-    <div className="kl">{tt(l)}</div></div>);
-}
+// r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
+const Kpi = KpiKachel;
 // Provenance d'un LN (Wortlaut §92 : 3 sources — Sakra, Mitarbeiter, ou upload
 // direct par le LN-Manager). Affichée dès qu'un LN est arrivé (rien à montrer
 // tant qu'il est seulement « angefordert »).
 function QuelleChip({ quelle }) {
   if (!quelle) return null;
   const m = quelleMeta(quelle);
-  return <span className="wchip" style={{ background: C.primPale, color: C.prim }}
+  return <span className="wchip" style={{ background: C.primPale, color: lesbarAufHell(C.primDeep) }}
     title={tt("Herkunft des Leistungsnachweises")}>{tt("Quelle")}: {m.ic} {tt(m.label)}</span>;
 }
 function ContactActions({ tel, mail }) {
@@ -120,6 +120,8 @@ export default function LnManagementView(props) {
   //  Les hooks se declarent AVANT le premier `return` conditionnel de l ecran
   //  (« Keine Woche vorhanden »), et dans le meme ordre a chaque rendu.
   const ansicht = useDateiAnsicht({ toast: props.toast });
+  // 04.11.2026 · AUD-D08-406 : les absences lues par l'hôte valent pour toute dérivation du LN de cette session (fassungStand, Postfach).
+  useEffect(() => { lnwAbwesenheitQuelleSetzen({ anwesen: props.anwesen, antraege: props.antraege }); }, [props.anwesen, props.antraege]);
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null,
     // 30.09.2026 · E3 (update 11, Wortlaut 219) — L'ÉCRAN DU LN-DOSSIER, PASSÉ
@@ -159,7 +161,7 @@ export default function LnManagementView(props) {
   //  carte a l'ecran et la marque — un surlignage qui s'eteint tout seul,
   //  pour ne pas rester allume sur une decision deja prise.
   // ------------------------------------------------------------
-  const [fokusKey, setFokusKey] = useState("");
+  const [fokusKey, setFokusKey] = useState(""); const [boxLaeuft, setBoxLaeuft] = useState(null);   // EXT-02b L4 : la box dont la confirmation est en route
   const [zielT, setZielT] = useState(null);
   const fokusRef = useRef(null);
   // AUDIT 06.08 (JOSAN-P1-016) — n°110(b) promet « X Schichten ohne LN » AU
@@ -173,8 +175,14 @@ export default function LnManagementView(props) {
   const fehltAndereWochen = fehltGesamt.filter((x) => x.weekTag !== (week && week.tag));
 
   const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });
-  const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt;
+  const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt; /* K1-AUSGABE-RUECKGABE (31.10.2026) — « Il n'y a pas un coin où … on voit */ /* les Rückgabe de Leistungsnachweis. Et ça doit être par Kalenderwoche. » */ /* Ein NEUER Reiter ; kein bestehender wird entfernt, umbenannt oder zum */ /* Standard gemacht. Die KW folgt der Kopfleiste (useOrdnung). */ const ar = mgmt.ausgabeRueckgabe || { ausgabe: [], rueckgabe: [], maAnfragen: [] }; const { nav: arNav, onKw: arOnKw } = useOrdnung("ln-ausgabe-rueckgabe", { weeks: data && data.weeks, week, setWi: props.setWi });
   const rgBilanz = (mgmt.rechnung && mgmt.rechnung.bilanz) || {};
+  // R3.5.1 · L-B1 — le mois clos d'une box, lu une fois (même autorité que la
+  // clôture). Inhaber-Entscheid 28.10 11:40Z : le LN s'accepte quand même ; la
+  // box DIT « Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung ».
+  const boxMonate = (b) => [b && b.von, b && b.bis].map((d) => (d ? monthKey(d) : null));
+  const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
+  const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu));
   // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
   const mich = { name: akteur, drole: drole || "lnb" };
 
@@ -198,6 +206,9 @@ export default function LnManagementView(props) {
   // Qui a le droit de revenir sur une décision LN. Le domaine « ln » n'existe
   // pas encore dans SCHREIB_BEREICHE : l'écran lit la MÊME liste que la porte
   // (`lnEntscheider`, managementRepository.js) — jamais une copie.
+  // R3.3 (c) — « RE setzen ✓ » nur, wer `ln` schreibt (role_permissions).
+  const darfLnSchreiben = darfSchreiben("ln", drole || null,
+    (data.stammdaten && data.stammdaten.schreibrechte) || null);
   const darfEntscheidungZurueck = lnEntscheider(
     (data.stammdaten && data.stammdaten.schreibrechte) || null).includes(drole || "");
   // ============================================================
@@ -550,7 +561,7 @@ export default function LnManagementView(props) {
     return (
       <div key={e.key} className="ln-card" ref={fokus ? fokusRef : null}
         style={fokus ? { outline: `2px solid ${C.amber}`, outlineOffset: 2, borderRadius: 10 } : undefined}>
-        {fokus && <div className="hint" style={{ color: C.amber, fontWeight: 700 }}>
+        {fokus && <div className="hint" style={{ color: lesbar(C.amber), fontWeight: 700 }}>
           ↳ {tt("Aus der Benachrichtigung geöffnet")}</div>}
         <div className="ln-card-h">
           <span className="ln-card-tag">{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
@@ -569,7 +580,7 @@ export default function LnManagementView(props) {
         {/* Sakra + contact */}
         <div className="ln-card-z">
           {e.sakra
-            ? <span className="ln-sakra">⭐ {e.sakra}<ContactActions tel={e.sakraTel} mail={e.sakraMail} /></span>
+            ? <span className="ln-sakra">⭐ {e.sakra}<ContactActions name={e.sakra} tel={e.sakraTel} mail={e.sakraMail} /></span>
             : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {e.team.join(", ") || "—"}</span>}
         </div>
 
@@ -578,7 +589,7 @@ export default function LnManagementView(props) {
         {e.ap && (e.ap.name || e.ap.tel || e.ap.mail) &&
           <div className="ln-card-z ln-ap">
             👤 {tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
-            <ContactActions tel={e.ap.tel} mail={e.ap.mail} />
+            <ContactActions name={e.ap.name} tel={e.ap.tel} mail={e.ap.mail} />
             {e.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
@@ -590,7 +601,7 @@ export default function LnManagementView(props) {
             {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
           </div>}
         {e.verdachtFalschZugeordnet && e.lnStatus === "eingereicht" &&
-          <div className="hint" style={{ color: C.amber }}>↔ {tt("Vom Sakra evtl. falscher Baustelle zugeordnet — ggf. neu zuordnen.")}</div>}
+          <div className="hint" style={{ color: lesbar(C.amber) }}>↔ {tt("Vom Sakra evtl. falscher Baustelle zugeordnet — ggf. neu zuordnen.")}</div>}
 
         {/* Fichiers reçus — Wortlaut 57 : un LN peut porter PLUSIEURS PDF. */}
         {e.fileId &&
@@ -598,7 +609,7 @@ export default function LnManagementView(props) {
             {dateienVon(e).map((d, di) =>
               <button key={d.fileId || di} className="linkbtn" data-anker="lnb-ouvrir-avant-decider" data-id={d.fileId || e.key} onClick={() => oeffnen(e, d)}>
                 {geoeffnet.current.has(d.fileId) ? "✓" : "📎"} {d.fname || tt("Nachweis ansehen")}</button>)}
-            {mussOeffnen(e) && <span className="fns" style={{ color: C.amber }}>
+            {mussOeffnen(e) && <span className="fns" style={{ color: lesbar(C.amber) }}>
               · {dateienVon(e).length > 1
                 ? `${ungelesen(e).length}/${dateienVon(e).length} ${tt("noch ungelesen")}`
                 : tt("zuerst öffnen")}</span>}
@@ -627,9 +638,9 @@ export default function LnManagementView(props) {
               data-anker="lnb-sakra-anschreiben" data-id={e.key}
               onClick={() => schreibenStart(e)}>📨 {zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>
             {!zz.ziele.length &&
-              <span className="fns" style={{ color: C.red, fontWeight: 700 }}>
+              <span className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</span>}
-            <button className="linkbtn" style={{ color: C.green }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
+            <button className="linkbtn" style={{ color: "var(--st-ok)" }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
           </>}
           {/* ============================================================
               04.09.2026 — UN LN ACCEPTÉ REDEVIENT EXAMINABLE.
@@ -660,8 +671,9 @@ export default function LnManagementView(props) {
           {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && entkZiel !== e.key && !!e.rec && e.rec.st === "geprueft" &&
             <button className="linkbtn" onClick={() => { setEntkZiel(e.key); setEntkGrund(""); }}>
               ⛓ {tt("Baustelle entfallen — entkoppeln")}</button>}
-          {e.needsRe &&
-            <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true)}>€ {tt("RE setzen ✓")}</button>}
+          {e.needsRe && darfLnSchreiben &&
+            <button className="linkbtn" style={{ color: "var(--st-ok)" }} onClick={() => mgmt.reSetzen(e, true, drole || null,
+              (data && data.stammdaten && data.stammdaten.schreibrechte) || null)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
             data-anker="lnb-klaerung-fragen" data-id={e.key}
             onClick={() => {
@@ -873,13 +885,13 @@ export default function LnManagementView(props) {
 
         <div className="ln-card-z">
           {box.sakra
-            ? <span className="ln-sakra">⭐ {box.sakra}<ContactActions tel={box.sakraTel} mail={box.sakraMail} /></span>
+            ? <span className="ln-sakra">⭐ {box.sakra}<ContactActions name={box.sakra} tel={box.sakraTel} mail={box.sakraMail} /></span>
             : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {bz.ziele.join(", ") || "—"}</span>}
         </div>
         {box.ap && (box.ap.name || box.ap.tel || box.ap.mail) &&
           <div className="ln-card-z ln-ap">
             👤 {tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
-            <ContactActions tel={box.ap.tel} mail={box.ap.mail} />
+            <ContactActions name={box.ap.name} tel={box.ap.tel} mail={box.ap.mail} />
             {box.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
@@ -917,7 +929,7 @@ export default function LnManagementView(props) {
             <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
             <div className="fns">{tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>
             {bNiemand &&
-              <div className="fns" style={{ color: C.red, fontWeight: 700 }}>
+              <div className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</div>}
             <div className="rowbtns no-print">
               <button className="btn-mini" disabled={bNiemand}
@@ -940,14 +952,15 @@ export default function LnManagementView(props) {
         {box.needsLn && boxHatUpload(box) &&
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
-            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div>
+            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
+            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}>🔒 {tt(boxZuGrund(box))}</div>}
             <div className="rowbtns no-print">
               {/* BUGS-947 S155-1 : le hook toaste déjà son propre refus, mais
                   la porte peut jeter avant lui — sans ce `.catch`, le rejet
                   partait en `unhandledrejection`. */}
-              <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key}
-                onClick={() => Promise.resolve(mgmt.boxAkzeptieren(box))
-                  .catch((err) => toast && toast(err.message, "err"))}>✓ {tt("Vorschlag akzeptieren")}</button>
+              <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
+                disabled={boxLaeuft === box.key} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
+                  .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `⏳ ${tt("Wird bestätigt …")}` : `✓ ${tt("Vorschlag akzeptieren")}`}</button>
               <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
               <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
               <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>
@@ -1131,7 +1144,7 @@ export default function LnManagementView(props) {
   };
 
   return (
-    <div className="ln-mgmt" data-anker="ln">
+    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={ar.rueckgabe.filter((e) => e.status === "zurueck").length} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
@@ -1140,20 +1153,20 @@ export default function LnManagementView(props) {
       {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
           il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le
           Tankbeleg-Manager. */}
-      {bilanz.ohneLn > 0 &&
+      {!mgmt.zaehlerLaedt && bilanz.ohneLn > 0 &&
         <div className="warn-gross" role="alert">
-          🚨 {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
+          <LinienIcon name="alert" size={16} className="warn-ic" /> {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
           <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("zeitraum")}>→ {tt("Ohne LN (Zeitraum)")}</button>
         </div>}
 
       {/* n°110(b) — TOUTES les semaines, pas seulement celle qu'on regarde. */}
       {fehltAndereWochen.length > 0 &&
         <div className="warn-gross" role="alert">
-          🚨 {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}
+          <LinienIcon name="alert" size={16} className="warn-ic" /> {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}
           <div className="hint" style={{ marginTop: 4 }}>
             {[...new Set(fehltAndereWochen.map((x) => x.weekTag))].slice(0, 6).join(" · ")}
           </div>
-        </div>}
+        </div>}<LnPlanLuecken data={data} />
 
       {/* §8.1 — PAR QUOI COMMENCER : la priorité (argent bloqué, ancienneté,
           refus), les différences des LN reçus, et ce qui a été fait sans
@@ -1174,66 +1187,66 @@ export default function LnManagementView(props) {
             ? <div className="k2-empty" data-anker="ln.zurueckgemeldet.refus"><span>{lnDossiers.fehler}</span></div>
             : <LnNachweisListe dossiers={zurueck} anker="ln.zurueckgemeldet" />}
         </Sec>}
-
+ {/* K1-AUSGABE-RUECKGABE : was Mitarbeiter eingereicht haben, oben, je Baustelle und KW. */} <MaAnfragen nav={arNav} anfragen={ar.maAnfragen} titel="Neue LN von Mitarbeitern" einheit={["Nachweis", "Nachweise"]} leer="Kein neuer Leistungsnachweis von Mitarbeitern offen." />
       {/* KPI-Bandeau */}
       <div className="kpis">
-        <Kpi l="Ohne LN" v={bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} />
-        <Kpi l="Ohne RE" v={bilanz.ohneRe} c={bilanz.ohneRe ? C.amber : C.green} />
-        <Kpi l="Zu prüfen" v={bilanz.zuPruefen} c={bilanz.zuPruefen ? C.blue : C.slate} />
-        <Kpi l="Komplett (LN & RE)" v={`${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />
+        <Kpi l="Ohne LN" v={mgmt.zaehlerLaedt ? "…" : bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
+        <Kpi l="Ohne RE" v={mgmt.zaehlerLaedt ? "…" : bilanz.ohneRe} c={bilanz.ohneRe ? C.amber : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
+        <Kpi l="Zu prüfen" v={mgmt.zaehlerLaedt ? "…" : bilanz.zuPruefen} c={bilanz.zuPruefen ? C.blue : C.slate} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
+        <Kpi l="Tage komplett (LN & RE)" v={mgmt.zaehlerLaedt ? "…" : `${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />{/* AUD-D08-410 (04.11.2026) : un mot = un ensemble (LnKopf.jsx) */}
       </div>
 
-      <div className="plan-toolbar no-print">
-        <div className="seg2 wrap ln-reiter" ref={reiterRef}>
-          <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
-            {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
-          <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
+      {/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: ar.rueckgabe.filter((e) => e.status === "zurueck").length, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
+        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {ar.rueckgabe.some((e) => e.status === "zurueck") && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{ar.rueckgabe.filter((e) => e.status === "zurueck").length}</span>}</button>
+          <button className={seg === "zeitraum" ? "on" : ""} data-gruppe="zuordnung" onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
+            {boxBilanz.ohneLn > 0 && <span className="seg-badge" title={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`} aria-label={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`}>{boxBilanz.ohneLn}</span>}</button>
+          <button className={seg === "offen" ? "on" : ""} data-gruppe="eingang" onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
           {/* 29.09.2026 · Z4, clause 232 — L'ANCRE, PARCE QUE CETTE PORTE EST
               MESURÉE. Les quatre autres entrées de la Zeiterfassung en portent
               une (`df-volet-zeit`, `abw-volet-zeit`, `lm-volet-zeit`,
               `ma-sakra-zeit`) ; celle-ci se visait par son libellé, donc par
               sa langue. Une recette qui vise un mot traduit ne mesure plus
               rien dès qu'on ouvre l'écran en turc. */}
-          <button className={seg === "praesenz" ? "on" : ""} data-anker="ln-volet-praesenz"
+          <button className={seg === "praesenz" ? "on" : ""} data-gruppe="abrechnung" data-anker="ln-volet-praesenz"
             onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
-          <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
+          <button className={seg === "rechnung" ? "on" : ""} data-gruppe="abrechnung" onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
-              <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
-          <button className={seg === "tankbelege" ? "on" : ""} onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}
+              <span className="seg-badge" title={`${(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)} ${tt("Rechnungen zu bestätigen")}`} aria-label={`${(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)} ${tt("Rechnungen zu bestätigen")}`}>{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
+          <button className={seg === "tankbelege" ? "on" : ""} data-gruppe="abrechnung" onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}
             {tankbelege.filter((b) => !b.zugeordnet).length > 0 &&
-              <span className="seg-badge">{tankbelege.filter((b) => !b.zugeordnet).length}</span>}</button>
+              <span className="seg-badge" title={`${tankbelege.filter((b) => !b.zugeordnet).length} ${tt("Tankbelege ohne Zuordnung")}`} aria-label={`${tankbelege.filter((b) => !b.zugeordnet).length} ${tt("Tankbelege ohne Zuordnung")}`}>{tankbelege.filter((b) => !b.zugeordnet).length}</span>}</button>
           {/* UPDATE 5 · 29.09.2026 (clause 219) — l'écran n°6 de la section 5.
               Une entrée NEUVE dans le bandeau de cet écran ; aucune des neuf
               existantes n'est retirée, renommée ni fondue (n°60). */}
-          <button className={seg === "lnw" ? "on" : ""} onClick={() => setSeg("lnw")}>{tt("LNW-Vorbereitung")}</button>
+          <button className={seg === "lnw" ? "on" : ""} data-gruppe="vorbereitung" onClick={() => setSeg("lnw")}>{tt("LNW-Vorbereitung")}</button>
           {/* 30.09.2026 · Wortlaut 266 — LE POSTFACH. Une entrée NEUVE dans le
               bandeau de cet écran ; aucune des existantes n'est retirée,
               renommée ni fondue (n°60). L'ancre vise la PORTE, pas son
               libellé : une recette qui vise un mot traduit ne mesure plus
               rien dès qu'on ouvre l'écran en turc (clause 232). */}
-          <button className={seg === "postfach" ? "on" : ""} data-anker="ln-volet-postfach"
+          <button className={seg === "postfach" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-postfach"
             onClick={() => setSeg("postfach")}>{tt("Postfach")}</button>
-          <button className={seg === "kanal" ? "on" : ""} onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
-          <button className={seg === "qualitaet" ? "on" : ""} onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
-          <button className={seg === "dateien" ? "on" : ""} onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
-          <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
+          <button className={seg === "kanal" ? "on" : ""} data-gruppe="vorbereitung" onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
+          <button className={seg === "qualitaet" ? "on" : ""} data-gruppe="archiv" onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
+          <button className={seg === "dateien" ? "on" : ""} data-gruppe="archiv" onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
+          <button className={seg === "verlauf" ? "on" : ""} data-gruppe="archiv" onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
           {/* E3 · 30.09.2026 (update 11, clause 219) — L'ÉCRAN n°13 DE LA
               SECTION 5. Une entrée NEUVE ; aucune des onze existantes n'est
               retirée, renommée ni fondue (n°60). Elle porte son ancre, comme
               `ln-volet-praesenz` : une recette qui vise un mot traduit ne
               mesure plus rien dès qu'on ouvre l'écran en turc. */}
-          {dossier && <button className={seg === "dossier" ? "on" : ""} data-anker="ln-volet-dossier"
+          {dossier && <button className={seg === "dossier" ? "on" : ""} data-gruppe="zuordnung" data-anker="ln-volet-dossier"
             onClick={() => setSeg("dossier")}>{tt("LN-Dossier")}</button>}
-          {klassisch && <button className={seg === "klassisch" ? "on" : ""} onClick={() => setSeg("klassisch")}>{tt("Klassisch")}</button>}
+          {klassisch && <button className={seg === "klassisch" ? "on" : ""} data-gruppe="zuordnung" onClick={() => setSeg("klassisch")}>{tt("Klassisch")}</button>}
         </div>
         {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
         {seg === "zeitraum" && <div className="conf-pill">{boxBilanz.komplett}/{boxBilanz.gesamt} {tt("Boxen komplett")}</div>}
-        {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("komplett")}</div>}
-      </div>
+        {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("Tage komplett")}</div>}
+      </div> {/* ---------- K1-AUSGABE-RUECKGABE : Ausgabe ↔ Rückgabe, je Baustelle, nach KW ---------- */} {seg === "ar" && <Sec n="⇄" t={`Leistungsnachweise · Ausgabe · Eingang · Bearbeitung · Zuordnung · ${week.tag}`} anker="ln.ausgabe-rueckgabe" rf="rf-ln-ausgabe-rueckgabe" sub="Vier Menüs: was an die Mitarbeiter ausgegeben ist (vorbereitet in der App oder Papier), was zurückgekommen ist, die Bearbeitung (zu prüfen, angenommen, abgelehnt) und die Zuordnung zum Leistungszeitraum. Jede Zeile öffnet ihre Dateien und klappt alle Werkzeuge der Box auf."> {/* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) : die Werkzeuge sind BoxCard und EintragCard dieses Schirms, unverändert. */} <LnZentrale boxen={boxen} lnState={lnState} nav={arNav} onKw={arOnKw} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} boxKarte={(box) => BoxCard(box)} schichtKarten={(box) => (mgmt.liste || []).filter((e) => e.bi === box.bi && (["eingereicht", "abgelehnt"].includes(e.lnStatus) || (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)))).map((e) => EintragCard(e))} /> <details className="ln-done" style={{ marginTop: 12 }}><summary className="fns">{tt("Wochenübersicht Ausgabe ↔ Rückgabe (alle Baustellen, nach KW)")}</summary> <AusgabeRueckgabe nav={arNav} onKw={arOnKw} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Nachweis", "Nachweise"]} worte={lnArWorte(arNav.filter)} status={LN_AR_STAND} /> </details> </Sec>}
 
       {/* ---------- File par Baustellenbox : LN sur Leistungszeitraum (P4-Korr) ---------- */}
       {seg === "zeitraum" &&
-        <Sec n="06" t={`BAUSTELLEN­BOXEN OHNE LN · ${week.tag}`}
+        <Sec n="06" t={`Baustellen­boxen ohne LN · ${week.tag}`}
           sub="Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.">
           {boxArbeit.length
             ? boxArbeit.map((box) => BoxCard(box))
@@ -1247,7 +1260,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- UPDATE 5 : préparer le LNW FWD / InfraGO ---------- */}
       {seg === "lnw" &&
-        <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN" anker="ln.lnw-vorbereitung"
+        <Sec n="LNW" t="Leistungsnachweis vorbereiten" anker="ln.lnw-vorbereitung" rf="rf-ln-lnw-vorbereitung"
           sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
           {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
               brouillon retomberait sur le prévu et partirait à la signature
@@ -1257,7 +1270,7 @@ export default function LnManagementView(props) {
               le formulaire l'imprime « zu ergänzen » alors que la maison le
               sait. `null` tant que la lecture n'a pas eu lieu : un registre
               non lu n'est pas un registre vide. */}
-          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur}
+          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur} anwesen={props.anwesen != null ? props.anwesen : undefined} antraege={Array.isArray(props.antraege) ? props.antraege : undefined}
             aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
             projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
             darfSchreiben={darfSchreiben("dateien", drole)}
@@ -1267,7 +1280,7 @@ export default function LnManagementView(props) {
                l'écriture ne l'est pas. */
             drole={drole}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
-            toast={toast}/>
+            toast={toast} onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined}/>
         </Sec>}
 
       {/* ---------- 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH ---------- */}
@@ -1275,7 +1288,7 @@ export default function LnManagementView(props) {
         <Sec n="266" t="LEISTUNGSNACHWEIS-POSTFACH" anker="ln.postfach"
           sub="Alle Leistungsnachweise an einem Ort, digital wie auf Papier: empfangen, öffnen, zuordnen und verfolgen — pro Tag, pro Woche, pro Monat oder pro Jahr. Dieselbe Ablage liest das Baustellen-Postfach: was hier zugeordnet wird, ist dort zugeordnet.">
           <LnPostfach
-            data={data}
+            data={data} week={week} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
             /* `null` = le flux classique n'a PAS été lu. La valeur par défaut
                de la prop de cet écran est `{}` (une carte vide), ce qui se
                lirait « lu, aucune entrée » : la distinction se rétablit ici,
@@ -1305,7 +1318,7 @@ export default function LnManagementView(props) {
       {/* Les fils restés ouverts sur une Schicht désormais complète : la
           décision finale se prend ici, sinon nulle part. */}
       {seg === "offen" && klaerNachzuegler.length > 0 &&
-        <Sec n="❓" t="OFFENE KLÄRUNGEN — SCHICHT BEREITS VOLLSTÄNDIG"
+        <Sec n="❓" t="Offene Klärungen — Schicht bereits vollständig"
           sub="Fragen an die Einsatzleitung, deren Schicht LN und RE inzwischen hat. Ein Faden bleibt offen, bis er mit einer Entscheidung geschlossen ist — er verschwindet nicht mit der Baustelle aus der Arbeitsliste.">
           {klaerNachzuegler.map((e) => EintragCard(e))}
         </Sec>}
@@ -1315,7 +1328,7 @@ export default function LnManagementView(props) {
            seulement le planning initial. Lecture seule ; les questions
            passent par la Klärung (accrochée à la Schicht). ---------- */}
       {seg === "praesenz" &&
-        <Sec n="⚖" t={`PRÄSENZ — PLAN ⇄ REALITÄT · ${week.tag}`}
+        <Sec n="⚖" t={`Präsenz — Plan ⇄ Realität · ${week.tag}`}
           sub="Die wirklich Anwesenden, Ersatz und echte Zeiten (Block 7) — die Grundlage der LN-Prüfung. Fragen über die Klärung an die Einsatzleitung.">
           {/* 06.09.2026 — l'onglet reste en LECTURE ici (aucun setter n'est
               passé : le module n'ouvre plus ses champs sans eux), et il lit le
@@ -1339,7 +1352,7 @@ export default function LnManagementView(props) {
               ist={props.ist != null ? props.ist : null}
               durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
               antraege={props.antraege != null ? props.antraege : null}
-              conf={props.conf2 != null ? props.conf2 : null}
+              conf={props.conf2 != null ? props.conf2 : null} data={data} setMsgs={setMsgs}   // 27.10.2026 (R3.2) : la suite d'une absence (compte, libération, message)
               // 12.10.2026 · M6 (U-ZE-10) — les Klärungen de la case. Cet
               // onglet lit DÉJÀ la file (`klaerQ`, l. 225) ; il la passait à
               // tout le monde sauf à la Zeiterfassung, dont la section
@@ -1367,7 +1380,7 @@ export default function LnManagementView(props) {
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
       {seg === "rechnung" &&
         <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast}
-          onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}
+          onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}{seg === "rechnung" && <ErloesSchirm data={data} week={week} rechnreg={rechnreg} drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
 
       {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}
       {/* 24.09.2026 — même domaine « ln » que `darfEntscheidungZurueck`
@@ -1496,7 +1509,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- Verlauf « qui a fait quoi » ---------- */}
       {seg === "verlauf" &&
-        <Sec n="⟲" t={`VERLAUF — WER HAT WAS GETAN (${verlauf.length})`}
+        <Sec n="⟲" t={`Verlauf — wer hat was getan (${verlauf.length})`}
           sub="Jede Aktion des LN-Managements (Prüfung, Ablehnung, Neu-Zuordnung, Löschung). Einsehbar für Administrator, Geschäftsführung und Teamleiter.">
           {verlauf.length
             ? <div className="ln-verlauf">{verlauf.map((v) => {
@@ -1522,6 +1535,8 @@ export default function LnManagementView(props) {
                   d.sammel && (d.baustellen || []).length && (d.baustellen || []).join(", "),
                   d.sammel && (d.empfaenger || []).length && `→ ${(d.empfaenger || []).join(", ")}`,
                   d.art === "tankbeleg" && "Tankbeleg",
+                  // 28.10.2026 · EXT-05b — « nach Abschluss zugeordnet » (Inhaber).
+                  verlaufVermerk(d),
                 ].filter(Boolean).join(" · ");
                 return (
                   <div key={v.id} className="ln-vrow">
@@ -1554,8 +1569,7 @@ export default function LnManagementView(props) {
           weeks={(props.data && props.data.weeks) || []}
           titel={tt("Datei an die Rückfrage anhängen")}
           onWaehlen={(dok) => {
-            setKlaerDateien((v) => (v.some((x) => x.fileId === dok.fileId) ? v
-              : [...v, { fileId: dok.fileId, fname: dok.fname || dok.name || "" }]));
+            setKlaerDateien((v) => anhangAusDatencenter(v, dok));
             setKlaerDcOffen(false);
           }}
           onSchliessen={() => setKlaerDcOffen(false)} />}
@@ -1759,7 +1773,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         <Kpi l="Baustellenkästen belegt" v={proKasten.length} c={C.blue} />
       </div>
 
-      <Sec n="⛽" t="TANKBELEGE OHNE KASTEN — ZUORDNEN"
+      <Sec n="⛽" t="Tankbelege ohne Kasten — zuordnen"
         sub="Vom Kraftstoff übergebene Tankbelege. Jeder Tankbeleg wird einem Baustellenkasten zugeordnet — mit erklärender Notiz. Mehrere Tankbelege dürfen zum selben Kasten gehören.">
         {offen.length
           ? offen.map((b) => Row(b))
@@ -1767,7 +1781,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
       </Sec>
 
       {proKasten.length > 0 &&
-        <Sec n="🛠" t={`TANKBELEGE PRO BAUSTELLENKASTEN (${proKasten.length})`}
+        <Sec n="🛠" t={`Tankbelege pro Baustellenkasten (${proKasten.length})`}
           sub="Mehrere Tankbelege je Baustellenkasten — mit Notiz. Bearbeiten oder Zuordnung aufheben jederzeit möglich.">
           {proKasten.map((g) => (
             <div key={g.key} className="ln-card">

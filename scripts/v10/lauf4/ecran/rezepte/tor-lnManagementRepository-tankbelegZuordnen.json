@@ -1,0 +1,42 @@
+{
+  "familie": "tor-lnManagementRepository-tankbelegZuordnen",
+  "schirm": "ln",
+  "braucht": [
+    "belegId",
+    "baustelleKey",
+    "note"
+  ],
+  "toren": [
+    "lnManagementRepository.tankbelegZuordnen"
+  ],
+  "schritte": [
+    {
+      "klick": "ln.bereich-abrechnung",
+      "nav": true
+    },
+    {
+      "klick": ".ln-reiter button[data-gruppe=\"abrechnung\"]:has-text(\"Tankbelege\")",
+      "nav": true
+    },
+    {
+      "klick": ".ln-card:has([data-anker=\"ln.ln-management.tankbeleg-karte\"][data-ln-management-key=\"${eingabe.belegId}\"]) .ln-card-actions button.btn-mini",
+      "nav": true
+    },
+    {
+      "klick": ".ln-card:has([data-anker=\"ln.ln-management.tankbeleg-karte\"][data-ln-management-key=\"${eingabe.belegId}\"]) .ln-panel button.btn-mini:has-text(\"Ein Kasten\")",
+      "nav": true
+    },
+    {
+      "waehle": ".ln-card:has([data-anker=\"ln.ln-management.tankbeleg-karte\"][data-ln-management-key=\"${eingabe.belegId}\"]) .ln-panel .jw",
+      "wert": "${eingabe.baustelleKey}"
+    },
+    {
+      "fuelle": ".ln-card:has([data-anker=\"ln.ln-management.tankbeleg-karte\"][data-ln-management-key=\"${eingabe.belegId}\"]) .ln-panel textarea.inp",
+      "wert": "$eingabe.note"
+    },
+    {
+      "klick": ".ln-card:has([data-anker=\"ln.ln-management.tankbeleg-karte\"][data-ln-management-key=\"${eingabe.belegId}\"]) .ln-panel > .rowbtns > button.btn-mini:has-text(\"Zuordnen\")"
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:<fichier>). Onglets : div.seg2.wrap.ln-reiter (src/modules/ln/components/LnManagementView.jsx:1199), boutons « Nach Tag » data-gruppe=eingang (:1202), « Ohne LN (Zeitraum) » data-gruppe=zuordnung (:1200), « Tankbelege » data-gruppe=abrechnung (:1214), « Dateien » data-gruppe=archiv (:1230) — un setSeg, d'où nav:true ; scopés par .ln-reiter et data-gruppe car « Ohne LN (Zeitraum) » existe aussi en linkbtn (:1158). Boîte de question : src/components/Bestaetigen.jsx:78 (.frage-box) et :115 (input.inp.frage-voll quand eingabe sans mehrzeilig). Onglet Tankbelege → <TankbelegZuordnung> (src/modules/ln/components/LnManagementView.jsx:1389-1391), section « TANKBELEGE OHNE KASTEN » (:1775-1780, Row(b) seulement pour !b.zugeordnet). Carte .ln-card (:1741) dont le bloc d'actions porte data-anker=\"ln.ln-management.tankbeleg-karte\" data-ln-management-key={b.belegId} (:1758) ; son premier button.btn-mini « 🛠 Baustellenkasten zuordnen » (:1759) appelle start(b) (setState seul, :1615-1645), d'où nav:true. Panneau .ln-panel (PickPanel, :1672-1738) : « 🛠 Ein Kasten » btn-mini (:1676, setModus manuell, nav) ; JosanWahl className=\"inp\" (rendue div.jw.inp, src/modules/gemeinsam/JosanWahl.jsx:231) options value={k.key} = baustelleKey (:1682-1684), choisie par data-wert ; textarea.inp de la note (:1732) ; bouton « Zuordnen » btn-mini dans le dernier .rowbtns (:1735) → senden(b) (:1646-1649) → mgmt.tankbelegZuordnen(b, pickKey, kastenTitel(pickKey), note) → src/modules/ln/hooks.js:938-946 → lnManagementRepository.tankbelegZuordnen({belegId, baustelleKey, baustelle, note, akteur}) (:941). « Zuordnen » scopé sous .ln-panel > .rowbtns parce que le bouton d'ouverture contient aussi « zuordnen ». Limite nommée : un Beleg DÉJÀ zugeordnet n'a pas cette carte (il est sous « pro Baustellenkasten », bouton ✎ ändern sans ancre) — la recette ne vise que la première attribution. — 06.11.2026 (écran LAUF 4, lot E3, journaux du 26.11 sur index-_QzisGY6 et index-DcAJKrTi) : LES CINQ BEREICHE CACHENT LES ONGLETS DES AUTRES. Depuis le 03.11 l'écran ln porte cinq cartes de Bereich (src/modules/ln/components/LnBereiche.jsx:21, data-anker `ln.bereich-<id>`, clic → onWahl(ersterReiter(id)), src/modules/ln/lnBereiche.js:14-28) et la barre d'onglets porte data-ln-gruppe=bereichVon(seg) (src/modules/ln/components/LnManagementView.jsx:1198) : tout onglet d'un autre groupe y est display:none (src/styles/lnModul.js:24-28). L'écran s'ouvre sur seg « zeitraum » (LnManagementView.jsx:132), groupe « zuordnung » : l'onglet visé était « présent mais invisible ». Le pas qui ouvre le Bereich parent passe donc AVANT l'onglet, par son ancre ; quand l'onglet visé est le PREMIER de son Bereich (zeitraum, lnw, rechnung), le clic sur le Bereich l'ouvre seul et le libellé traduit de l'onglet n'est plus visé. Ancre présente dans les deux copies figées (LnManagementView-*.js)."
+}

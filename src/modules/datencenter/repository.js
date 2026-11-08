@@ -11,7 +11,7 @@
 //  des catégories. Clé à part, sans effet sur les données métier.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { quellenLauf } from "./quellenTeil.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { darfSchreiben } from "../../lib/roles.js";
@@ -112,7 +112,7 @@ const _datencenterRepositoryRoh = {
     // ce qui était raconté ne disparaît. Rien n'a changé : on rend l'état.
     if (JSON.stringify(neu) === JSON.stringify(alt)) return alt;
     await sSet(DATENCENTER_KEY, neu);
-    try { queryClient.invalidateQueries({ queryKey: DATENCENTER_QK }); } catch { /* hors React */ }
+    try { queryClient.invalidateQueries({ queryKey: DATENCENTER_QK, exact: true }); } catch { /* hors React — W2 P13 : `exact`, un tri ne relit plus les seize sources (["datencenter","quellen"]) */ }
     // La trace part APRÈS l'écriture, jamais avant : un témoin ne parle pas
     // d'un fait qui n'a pas eu lieu.
     if (patch && patch.dokumente) await spure(alt.dokumente, neu.dokumente, akteur);
@@ -152,7 +152,7 @@ const _datencenterRepositoryRoh = {
   /** Les sidecars bruts dont le centre a besoin. Chaque lecture est isolée :
    *  un domaine indisponible (droits, clé absente) ne doit pas vider tout le
    *  centre — il fournit simplement zéro document. */
-  async quellen() {
+  async quellen({ nur = null } = {}) {
     // Fusion de l'Eingang (Wortlaut 24.07) : le centre reprend AUSSI les
     // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
     // de l'app en supprimant cet écran.
@@ -163,49 +163,49 @@ const _datencenterRepositoryRoh = {
     // plus muette : sa clé entre dans `_stand.fehlendeQuellen`, que le lecteur
     // commun (`lib/dokument/leser.js`, `stand`) rend à l'écran. Sans cela,
     // « aucune pièce » et « source illisible » avaient la même forme, `[]`.
-    const fehlend = [];
-    const isoliert = (quelle, leer) => () => { fehlend.push(quelle); return leer; };
+    const fehlend = []; // 26.10.2026 · W2 P02/P13 — `nur` : seules les sources demandées partent (la Nachführung Kraftstoff : 1 au lieu de 16) ;
+    const { nimm, stand } = quellenLauf(nur, fehlend); // les autres sont NON LUES (`_stand.nichtGelesen`), ni vides ni illisibles.
     const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm,
       anschlaege, koordination, lohnExporte, dateiArchiv, dokumentationen, ausgangsdokumente] =
       await Promise.all([
-        sGet(LN_KEY, {}).catch(isoliert("state:ln", {})),
-        sGet(FUELREQ_KEY, null).catch(isoliert("state:fuelreq", null)),
-        sGet(FUHRPARK_KEY, null).catch(isoliert("state:fuhrpark", null)),
+        nimm("state:ln", {}, () => sGet(LN_KEY, {})),
+        nimm("state:fuelreq", null, () => sGet(FUELREQ_KEY, null)),
+        nimm("state:fuhrpark", null, () => sGet(FUHRPARK_KEY, null)),
         // n°403 : la Personalakte est à part — la vue réunie porte le fichier
         // d'un document quand on a le droit de le voir, la clef nue jamais plus.
-        verwaltungRepository.uebersicht().catch(isoliert("state:verwaltung", null)),
-        sGet("state:antraege", []).catch(isoliert("state:antraege", [])),
-        sGet("state:qualis", []).catch(isoliert("state:qualis", [])),
-        sGet("state:lohn", []).catch(isoliert("state:lohn", [])),
-        sGet("state:baustellenfotos", {}).catch(isoliert("state:baustellenfotos", {})),
-        sGet("state:rechnungzuordnung", {}).catch(isoliert("state:rechnungzuordnung", {})),
+        nimm("state:verwaltung", null, () => verwaltungRepository.uebersicht()),
+        nimm("state:antraege", [], () => sGet("state:antraege", [])),
+        nimm("state:qualis", [], () => sGet("state:qualis", [])),
+        nimm("state:lohn", [], () => sGet("state:lohn", [])),
+        nimm("state:baustellenfotos", {}, () => sGet("state:baustellenfotos", {})),
+        nimm("state:rechnungzuordnung", {}, () => sGet("state:rechnungzuordnung", {})),
         // « La Zuordnung d'une pièce du personnel est une clé brute »
         // (02.09.2026, agents) : `verwaltung.maDokumente` ne porte que
         // `mitarbeiterId`, le NOM vit dans app:stammdaten. On lit ce blob pour
         // en tirer un annuaire {id, name} — et RIEN d'autre : ni salaires, ni
         // coordonnées n'entrent dans le cache du centre (n°370, la paie reste
         // derrière sa serrure, et elle n'est de toute façon pas dans ce blob).
-        sGet(STAMMDATEN_KEY, null).catch(isoliert("app:stammdaten", null)),
+        nimm("app:stammdaten", null, () => sGet(STAMMDATEN_KEY, null)),
         //  05.09.2026, S62 — la pièce jointe d'un Aushang est un document de la
         //  maison (Pflichtunterweisung, plan des lits) : elle entre au centre
         //  par sa source, comme toutes les autres. Clé LITTÉRALE et non import
         //  du repository voisin : ce module lit déjà `state:antraege` ainsi, et
         //  `anschlaege/repository.js` importe `dateien/repository.js` — un
         //  import croisé ferait un cycle pour une seule lecture de blob.
-        sGet("state:anschlaege", { items: [] }).catch(isoliert("state:anschlaege", { items: [] })),
+        nimm("state:anschlaege", { items: [] }, () => sGet("state:anschlaege", { items: [] })),
         //  05.09.2026 (09 h 05), ordre de Wilfrid — « tout Bericht porte une
         //  pièce jointe … archivée, jamais détruite ». Elle entre au centre par
         //  sa source, comme l'Aushang juste au-dessus, et pour la même raison
         //  de clé littérale : `koordination/repository.js` importe déjà
         //  `verwaltung/repository.js`, qu'on lit trois lignes plus haut — un
         //  import croisé ferait un cycle pour une seule lecture de blob.
-        sGet("state:koordination", { berichte: [] }).catch(isoliert("state:koordination", { berichte: [] })),
+        nimm("state:koordination", { berichte: [] }, () => sGet("state:koordination", { berichte: [] })),
         //  05.09.2026 · DÉCISION 28 — le DÉPÔT des fichiers de paie sortis. Il
         //  entre au centre par sa source, comme toutes les autres : le centre
         //  AGRÈGE la pièce, il ne la recopie pas. Lecture isolée comme ses
         //  onze voisines — un dépôt illisible fournit zéro pièce, il ne vide
         //  pas le centre.
-        lohnExportRepository.liste().catch(isoliert("state:lohnexporte", [])),
+        nimm("state:lohnexporte", [], () => lohnExportRepository.liste()),
         //  05.09.2026 · S77 — L'ARCHIVE DES PIÈCES D'UN CHANTIER DISPARU.
         //  Le centre AGRÈGE ses sources ; quand une source part avec le
         //  chantier (le Postfach d'un Kasten supprimé, son LN, sa Zuordnung
@@ -216,8 +216,8 @@ const _datencenterRepositoryRoh = {
         //  « Dateien & Postfach » archive). Lecture isolée comme ses douze
         //  voisines — une archive illisible fournit zéro pièce, elle ne vide
         //  pas le centre.
-        dateienRepository.archivList().catch(isoliert("state:dateien_archiv", {})),
-        sGet("state:dokumentationen", null).catch(isoliert("state:dokumentationen", null)),
+        nimm("state:dateien_archiv", {}, () => dateienRepository.archivList()),
+        nimm("state:dokumentationen", null, () => sGet("state:dokumentationen", null)),
         //  29.09.2026 · F4 — LES DOCUMENTS QUI SORTENT DE LA MAISON.
         //  Clé LITTÉRALE, comme `state:anschlaege` et `state:koordination`
         //  au-dessus, et pour la même raison : `lib/dokument/ablage.js`
@@ -226,7 +226,7 @@ const _datencenterRepositoryRoh = {
         //  ferait un aller de plus sans rien ajouter. Lecture isolée comme ses
         //  quatorze voisines : un magasin illisible fournit zéro pièce, il ne
         //  vide pas le centre.
-        sGet("state:dokumente", []).catch(isoliert("state:dokumente", [])),
+        nimm("state:dokumente", [], () => import("../../lib/dokument/listenLeser.js").then((m) => (m.koepfeAktiv() ? m.dokumenteListeAbfrage().queryFn() : sGet("state:dokumente", [])))),   // K4-GPT-PERF-D2 (22-datencenter H1) : unter tables die Köpfe (sammleDokumente/veille lesen nur Kopf-Felder), sonst die Zeile wie bisher
       ]);
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
@@ -252,7 +252,7 @@ const _datencenterRepositoryRoh = {
       // K0 (clause 267) : ce que cette lecture sait d'elle-même. Un nom qui
       // commence par « _ » : `sammleDokumente` ne le lit pas, rien ne change
       // pour les écrans d'aujourd'hui.
-      _stand: { gelesenAm: new Date().toISOString(), fehlendeQuellen: fehlend.slice().sort() } };
+      _stand: { gelesenAm: new Date().toISOString(), fehlendeQuellen: fehlend.slice().sort(), ...stand() } };
   },
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).

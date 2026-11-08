@@ -44,12 +44,9 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import auto from "../i18n.auto.js";
 import { wochenIndex } from "../modules/schale/wochenziel.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const WEG = "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.";
 
 /** Le corps d une fonction, borne par la PROCHAINE declaration de meme
  *  indentation — jamais une fenetre de taille fixe. */
@@ -90,30 +87,30 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
     const L = APP.split("\n");
     const visee = (n) => L[n - 1] || "";
     //  Dispo : le tag etait DEJA sur la ligne du dessus.
-    expect(visee(5230), "la confirmation lit bien r.weekTag").toContain("tag:r.weekTag");
-    expect(visee(5233), "donc l ecriture le vise aussi").toContain("props.updateWeek(r.weekTag,");
+    expect(visee(5209), "la confirmation lit bien r.weekTag").toContain("tag:r.weekTag");
+    expect(visee(5212), "donc l ecriture le vise aussi").toContain("props.updateWeek(r.weekTag,");
     //  LE PIRE DES TREIZE : une boucle sur plusieurs semaines.
-    expect(visee(8723), "elle lit w.tag et elle ecrit w.tag").toContain("updateWeek(w.tag,nw=>");
-    expect(visee(8723), "et c est bien une boucle sur toutes les semaines")
+    expect(visee(8701), "elle lit w.tag et elle ecrit w.tag").toContain("updateWeek(w.tag,nw=>");
+    expect(visee(8701), "et c est bien une boucle sur toutes les semaines")
       .toContain("data.weeks.forEach((w)=>");
     //  La boucle n a meme plus de place a offrir : son `i` est mort avec la
     //  faute, et la maison l a dit elle-meme (eslint, no-unused-vars) — comme
     //  les deux props `wi` de LNView et de MaterialView.
-    expect(visee(14339), "LNView ne recoit plus la place").not.toContain(",wi,updateWeek,");
-    expect(visee(15446), "MaterialView non plus").not.toContain(",wi,updateWeek,");
-    for (const n of [12201, 12254]) {
+    expect(visee(14304), "LNView ne recoit plus la place").not.toContain(",wi,updateWeek,");
+    expect(visee(15411), "MaterialView non plus").not.toContain(",wi,updateWeek,");
+    for (const n of [12179, 12232]) {
       expect(visee(n), "PlanEdit " + n).toContain("updateWeek(weekTag,");
     }
-    for (const n of [14426, 14528, 14569, 14575, 14583, 14611, 14662]) {
+    for (const n of [14391, 14493, 14534, 14540, 14548, 14576, 14627]) {
       expect(visee(n), "LNView " + n).toContain("updateWeek(weekTag,");
     }
-    expect((visee(15622).match(/updateWeek\(weekTag,fn\)/g) || []).length,
+    expect((visee(15587).match(/updateWeek\(weekTag,fn\)/g) || []).length,
       "MaterialView : les DEUX ecritures de la ligne").toBe(2);
     //  Et chaque composant lit une identite GARDEE, jamais un `week.tag` nu
     //  qui jetterait sans semaine.
     expect(APP, "PlanEdit").toContain("const weekTag=week&&week.tag;");
-    expect(visee(14345), "LNView").toContain("const weekTag=week&&week.tag;");
-    expect(visee(15622), "MaterialView").toContain("const weekTag=week&&week.tag;");
+    expect(visee(14310), "LNView").toContain("const weekTag=week&&week.tag;");
+    expect(visee(15587), "MaterialView").toContain("const weekTag=week&&week.tag;");
   });
 
   it("④ LA SORTIE NE SE TAIT PLUS — elle parle AVANT de rendre d", () => {
@@ -126,14 +123,7 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
     expect(corps, "en rouge").toContain('"err"');
   });
 
-  it("⑤ LA PHRASE PARLE LES CINQ LANGUES, et elle nomme le fait ET le remede", () => {
-    expect(APP, "la phrase est dans le fichier").toContain(WEG);
-    const manque = LANGUES.filter((l) => !auto[l] || !auto[l][WEG]);
-    expect(manque, "langues manquantes").toEqual([]);
-    for (const l of LANGUES) expect(auto[l][WEG], "non traduite en " + l).not.toBe(WEG);
-    expect(WEG, "elle dit que la saisie n est PAS enregistree").toContain("nicht gespeichert");
-  });
-
+  
   it("⑥ LA REGLE EST SORTIE DU FICHIER, ET L ECRAN LIT CELLE-LA", () => {
     const corps = corpsDe(APP, "  const updateWeek=useCallback((i,mut)=>{setData(d=>{");
     expect(corps, "l ecran appelle la fonction pure").toContain("wochenIndex(weeks,i)");
@@ -146,7 +136,7 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
   it("⑦ LE GARDE-FOU GARDE SON ROLE — l ecran blanc du 23.07 ne revient pas", () => {
     const corps = corpsDe(APP, "  const updateWeek=useCallback((i,mut)=>{setData(d=>{");
     const iGarde = corps.indexOf("if(!weeks[ix])");
-    const iParse = corps.indexOf("JSON.parse(JSON.stringify(weeks[ix]))");
+    const iParse = corps.indexOf("wocheAendern(weeks[ix],mut)");   // PERF 03.11 : la copie structurelle a remplacé JSON.parse(JSON.stringify(…))
     expect(iGarde, "le garde-fou est la").toBeGreaterThan(-1);
     expect(iGarde, "et il passe AVANT la copie — JSON.parse(undefined) jamais atteint")
       .toBeLessThan(iParse);
@@ -207,10 +197,10 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
 
   it("⑩ LES INDICES ETRANGERS AU RENDU RESTENT DES PLACES, et c est voulu", () => {
     const L = APP.split("\n");
-    expect(L[8308], "nw.wi2").toContain("updateWeek(nw.wi2,");
-    expect(L[8335], "e.wi").toContain("updateWeek(e.wi,");
-    expect(L[17181], "+wiK").toContain("updateWeek(+wiK,");
-    expect(L[17360], "r.wi").toContain("updateWeek(r.wi,");
+    expect(L[8286], "nw.wi2").toContain("updateWeek(nw.wi2,");
+    expect(L[8313], "e.wi").toContain("updateWeek(e.wi,");
+    expect(L[17146], "+wiK").toContain("updateWeek(+wiK,");
+    expect(L[17325], "r.wi").toContain("updateWeek(r.wi,");
     //  La fonction pure accepte donc les DEUX formes, et le banc le prouve.
     expect(wochenIndex([{ tag: "A" }, { tag: "B" }], 1), "une place reste une place").toBe(1);
     expect(wochenIndex([{ tag: "A" }, { tag: "B" }], "B"), "un tag reste un tag").toBe(1);

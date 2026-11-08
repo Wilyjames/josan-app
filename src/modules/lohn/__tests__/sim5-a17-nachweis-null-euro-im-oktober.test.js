@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  23.10.2026 · SIM5 lot A — POURQUOI LE NACHWEIS D'OCTOBRE VAUT 0,00 €,
 //  ET COMMENT L'ÉCRAN LE DIT DÉJÀ.

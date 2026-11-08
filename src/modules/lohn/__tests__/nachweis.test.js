@@ -165,10 +165,15 @@ describe("la chaîne AZK sur le Nachweis", () => {
   });
 
   it("sans contrat réglé : pas d'AZK inventé", () => {
-    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } });
+    // 30.10.2026 · K1-LOHN-AZK-CSS — Inhaber (21:30 Paris) : ce silence ne vaut plus que SANS Grundlohn. Avec un
+    // Grundlohn, le compte calcule contre la Standard-Referenz (8 h × 5 jours) et le dit (k1-inhaber-azk-grundlohn ③).
+    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: {} });
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdOhne, einsaetze: [einsatz()], azkVormonat: 4 });
     expect(n.azk.ohneVertrag).toBe(true);
     expect(n.azk.neu, "le solde traverse, immobile").toBe(4);
+    const mit = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } }), einsaetze: [einsatz()], azkVormonat: 4 });
+    expect(mit.azk.ohneVertrag, "mit Grundlohn : Standard-Referenz").toBeFalsy();
+    expect(mit.azk).toMatchObject({ soll: 173.33, sollQuelle: "standard-referenz" });
   });
 });
 
@@ -399,13 +404,16 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     expect(n.kopf.standArbeitsvertrag).toContain("Teilzeit 80");
     // Grundlohn (Stunden) : Einsätze 15,5 + UP/Urlaub/Feiertag 24 — le Krank ne
     // compte PAS (Teilzeit, n°64), il reste documenté.
+    // B-05 (K1E-16, 31.10.2026) : août 2026 est avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
     expect(n.kopf.grundlohnStunden).toBe(39.5);
     // 05.09.2026 · BEFUND LNS-N01 — « Ges. Lohn (Stunden) » recopiait le
     // premier compteur ; il porte désormais le total que le décodage du gabarit
     // lui donne, mot pour mot (docs/VORLAGE-NACHWEIS.md §5) : Grundlohn-Stunden
     // + Zus.-Stunden — ici les 8 h du code 250, qui portent un Funktionszusatz.
+    // 28.10.2026 · Inhaber : « Zulage-Stunden zählen nicht in Ges. Lohn Stunden »
+    // — Ges. Lohn = heures payées (39,5), les 8 h à Zulage gardent leur case.
     expect(n.kopf.zusLohnkStunden).toBe(8);
-    expect(n.kopf.gesLohnStunden).toBe(47.5);
+    expect(n.kopf.gesLohnStunden).toBe(39.5);
   });
 
   it("② la ligne journalière : Tag, Datum, Funktion, von, bis, Pause, Stunden, ÜZ/NZ/SZ/FZ, Baustelle, VMA", () => {

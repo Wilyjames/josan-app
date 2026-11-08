@@ -1,0 +1,105 @@
+{
+ "schema": "sim5-ist-kapitel-v1",
+ "ligne": "S5",
+ "chapitre": 29,
+ "chapitre_titre": "Nous faisons le dernier passage avec tous les profils",
+ "etapes": ["S141", "S142", "S143", "S144"],
+ "mesure_le": "2026-10-21T15:45:00+02:00",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
+ "preuves": ["evidence/s5-transversaux/brut.json", "evidence/s5-transversaux/x18.json"],
+ "portee": "S5 ne joue que la PART BUREAU de ce chapitre, avec ses deux profils. S141 et S142 sont PAR_MA (cinq instances M01..M05) : leurs instances appartiennent à S1, qui seule ouvre un compte salarié. S143 est un pas d'Administrator, que S5 n'est pas : S5 en prouve le REFUS, sans jamais s'ajouter un droit. S144 réunit tous les métiers : S5 n'en tient que deux.",
+
+ "S141": {
+  "titre": "Nous essayons la navigation et les langues sur les mêmes objets",
+  "statut_part_bureau": "PASS",
+  "sous_actions_du_texte_source": {
+   "reprendre_par_le_menu": {"ist": "l'entrée de menu /unterkunft ouvre bien l'écran attendu : location.pathname = /unterkunft", "statut": "PASS"},
+   "reprendre_par_la_recherche": {"ist": "le bouton [data-anker=\"schale-suche-oeffnen\"] ouvre un champ de recherche qui prend le focus, de placeholder « Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma … »", "statut": "PASS", "note_de_mesure": "un premier relevé l'avait donnée fermée : le sélecteur de champ était trop étroit, pas l'écran en défaut. Corrigé et remesuré."},
+   "reprendre_par_un_lien_deja_copie": {"ist": "l'adresse courante rouverte comme le ferait un lien collé ramène le même écran : /unterkunft, maison posée", "statut": "PASS"},
+   "changer_de_periode": {"ist": "les boutons « Vorherige Woche » / « Nächste Woche » de /plan déplacent la semaine ; trois semaines consécutives lues sans perte de période", "statut": "PASS", "detail": "voir ist/formes-X18-X15.json → X18-DST"},
+   "recharger": {"ist": "après un rechargement complet sur /fahrgemeinschaft, l'app revient sur /fahrgemeinschaft", "statut": "PASS"},
+   "utiliser_retour": {"ist": "le Retour du navigateur ramène l'écran précédent : /unterkunft", "statut": "PASS"},
+   "langues_sur_les_libelles": {"ist": "les six langues prennent sur les libellés, sur les 17 et 19 écrans des deux profils ; ce qui reste en allemand est compté dans ist/formes-X16.json", "statut": "FAILED", "renvoi": "ist/formes-X16.json — 25 écarts"},
+   "sur_le_telephone_les_memes_objets": {"ist": "à 375 px les mêmes écrans s'ouvrent et la page ne déborde horizontalement sur aucun d'eux ; mais 17 et 15 actions distinctes qui étaient offertes à 1440 px n'y sont plus visibles", "statut": "FAILED", "renvoi": "ist/formes-X16.json — ABW-X16-LANG-16 et -17"}
+  },
+  "assertions": {
+   "S141.P01": {"expected": true, "actual": true, "vu": "l'écran et la période se retrouvent après navigation par le menu, par un lien, après rechargement et après Retour, pour les deux profils de bureau.", "portee": "part bureau ; les cinq instances M01..M05 restent NOT_RUN"},
+   "S141.P02": {"expected": true, "actual": null, "pourquoi_null": "non observable par S5 : « les langues ASSIGNÉES AUX CINQ SALARIÉS » se voient dans la session d'un salarié, et « le texte libre reste dans sa langue d'origine » demande un message écrit par quelqu'un. S5 a mesuré les six langues du BUREAU, ce qui n'est pas la même assertion. Demandé à S1."},
+   "S141.P03": {"expected": true, "actual": false, "vu": "les mêmes objets s'ouvrent bien à 375 px, mais l'action n'y est plus complète : 17 actions distinctes perdues chez p-rolle-unterkunft, 15 chez p-rolle-fahrgemeinschaft, hors doublons que la maison masque exprès. « sans compromettre les droits » n'est pas en cause : aucun droit n'est gagné à 375 px."},
+   "S141.N01": {"expected": true, "actual": null, "pourquoi_null": "« traduction disponible ne signifie pas traduction des messages libres » : S5 n'a écrit aucun message libre et n'a pas le droit d'en lire un dans la session de son auteur. Demandé à S1."},
+   "S141.N02": {"expected": true, "actual": true, "vu": "un lien vers un objet interdit n'ouvre pas cet objet : p-rolle-unterkunft qui demande /diagnose est renvoyé sur /lage, avec le motif écrit — « System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Unterkunft) ». Mesuré aussi sur /speicher, même refus nommé.", "note": "c'est la même épreuve que S143, vue du côté du lien."}
+  },
+  "instances_par_ma": {"S141-M01": "NOT_RUN", "S141-M02": "NOT_RUN", "S141-M03": "NOT_RUN", "S141-M04": "NOT_RUN", "S141-M05": "NOT_RUN", "cause": "droit manquant — comptes salariés de S1 ; demandes déposées dans RUN/DEMANDES-MA.jsonl"}
+ },
+
+ "S142": {
+  "titre": "Nous relisons les notifications et les reprises de connexion",
+  "statut_part_bureau": "PARTIEL",
+  "sous_actions_du_texte_source": {
+   "ouvrir_l_avis": {"ist": "la cloche [data-anker=\"schale-glocke-knopf\"] porte un compteur et ouvre un panneau de 62 lignes, avec « Benachrichtigungen », « Alle als gelesen markieren », et les filtres « Heute · Woche · Monat · Alle »", "statut": "PASS"},
+   "rejoindre_l_objet_et_comparer_son_etat_reel": {"ist": "non mesuré : rejoindre l'objet d'un avis l'ouvre et peut le marquer lu — un effet sur le monde que S1 bâtit, hors du chapitre qui le prévoit", "statut": "NOT_RUN"},
+   "essayer_le_push": {"ist": "impossible ici", "statut": "BLOCKED_ENV"},
+   "coupure_ou_session_expiree": {"ist": "non mesuré par S5 : X13 (offline) appartient à S1 (PERIMETRES-SIM5.md)", "statut": "NOT_RUN"}
+  },
+  "assertions": {
+   "S142.P01": {"expected": true, "actual": null, "pourquoi_null": "la cloche s'ouvre et porte des avis, mais rejoindre l'objet et comparer son état réel n'a pas été joué (voir ci-dessus)."},
+   "S142.P02": {"expected": true, "actual": null, "pourquoi_null": "coupure et session expirée appartiennent à X13, porté par S1."},
+   "S142.P03": {"expected": true, "actual": null, "pourquoi_null": "demande une saisie confirmée puis relue par le collègue suivant : hors du périmètre d'écriture de S5."},
+   "S142.P04": {"expected": true, "actual": null, "pourquoi_null": "le contrat dit « le push n'est éprouvé QUE sur un appareil où l'autorisation a été donnée ». Ce conteneur est un Chromium sans appareil et sans autorisation de notification possible. Répondre autre chose que null serait une preuve fausse."},
+   "S142.N01": {"expected": true, "actual": null, "pourquoi_null": "« sauvegarde locale, saisie en attente et enregistrement confirmé ne sont pas équivalents » : les trois états demandent une saisie, que S5 n'écrit pas."},
+   "S142.N02": {"expected": true, "actual": null, "pourquoi_null": "même cause."}
+  },
+  "instances_par_ma": {"S142-M01": "NOT_RUN", "S142-M02": "NOT_RUN", "S142-M03": "NOT_RUN", "S142-M04": "NOT_RUN", "S142-M05": "NOT_RUN", "cause": "droit manquant — comptes salariés de S1 ; demande déposée dans RUN/DEMANDES-MA.jsonl"}
+ },
+
+ "S143": {
+  "titre": "L'Administrator relit les fonctions de système",
+  "statut_part_s5": "DENY_VERIFIE",
+  "ce_que_s5_pouvait_faire": "S143 nomme un seul acteur : l'Administrator. Les deux profils de S5 ne le sont pas. CONSIGNES §5 : « N'ajoute jamais un rôle ou une affectation pour faire passer une contre-épreuve. » S5 prouve donc le REFUS, ce qui est la seule chose qu'elle ait le droit de prouver ici.",
+  "refus_mesures": {
+   "System-Health (/diagnose)": {"dans_le_menu_du_profil": false, "adresse_demandee": "/diagnose", "l_app_reste_sur": "/lage", "motif_lu_a_l_ecran": "System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Unterkunft)", "le_motif_nomme_l_ecran_et_le_profil": true},
+   "Speicher (/speicher)": {"dans_le_menu_du_profil": false, "adresse_demandee": "/speicher", "l_app_reste_sur": "/lage", "motif_lu_a_l_ecran": "Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Unterkunft)", "le_motif_nomme_l_ecran_et_le_profil": true}
+  },
+  "assertions": {
+   "S143.P01": {"expected": true, "actual": null, "pourquoi_null": "profil hors périmètre : S5 n'est pas Administrator et ne peut pas ouvrir System-Health. Lui donner le droit pour mesurer serait interdit."},
+   "S143.P02": {"expected": true, "actual": null, "pourquoi_null": "même cause pour Speicher."},
+   "S143.P03": {"expected": true, "actual": null, "pourquoi_null": "même cause."},
+   "S143.N01": {"expected": true, "actual": null, "pourquoi_null": "purge définitive, remplacement global, suppression d'accès et démo globale : S5 n'y touche pas, et le contrat dit lui-même qu'ils ne sont pas nécessaires à la vie des trois chantiers."},
+   "S143.N02": {"expected": true, "actual": null, "pourquoi_null": "même cause."}
+  },
+  "ce_qui_est_PROUVE_par_s5": "l'adresse n'est pas un droit : demander /diagnose ou /speicher sans l'être ne les ouvre pas, l'app garde son écran, et le motif du refus est écrit en toutes lettres avec le nom de l'écran ET le nom du profil."
+ },
+
+ "S144": {
+  "titre": "Nous revenons au résultat de l'entreprise",
+  "statut_part_s5": "PARTIEL",
+  "ce_que_s5_a_vu": {
+   "/bilanz": {"lignes": 124, "actions_visibles": 13, "volets_fermes": 0},
+   "/monat": {"lignes": 36, "actions_visibles": 13, "volets_fermes": 0},
+   "/unterkunft": {"lignes": "relevé complet dans evidence/s5-formes-base-brut.json", "volets_fermes": 32},
+   "/fahrgemeinschaft": {"lignes": 18, "volets_fermes": 0}
+  },
+  "assertions": {
+   "S144.P01": {"expected": true, "actual": null, "pourquoi_null": "« chaque collègue retrouve les objets et états produits par le précédent » : le monde n'est pas encore bâti (chapitres 12-13, qui créent les objets d'Unterkunft et de Fahrgemeinschaft, appartiennent à S1 et ne sont pas joués). Il n'y a pas encore de précédent à retrouver."},
+   "S144.P02": {"expected": true, "actual": null, "pourquoi_null": "le résultat économique et la paie appartiennent au Statistiker et à la Lohnbuchhaltung : ni l'un ni l'autre n'est un compte de S5."},
+   "S144.P03": {"expected": true, "actual": null, "pourquoi_null": "le repère d'étape et les blocages sont tenus par la coordination, pas par un écran de S5."},
+   "S144.N01": {"expected": true, "actual": null, "pourquoi_null": "demande un objet produit puis cherché par le suivant."},
+   "S144.N02": {"expected": true, "actual": true, "vu": "cette fiche-ci l'applique à elle-même : rien de ce chapitre n'est rendu PASS parce qu'un écran s'est ouvert. Les blancs sont nommés, et ils ne deviennent pas des verts."}
+  }
+ },
+
+ "colonnes": {
+  "ecarts": [
+   {"id": "renvoi", "vers": "ist/formes-X16.json", "quoi": "les 25 écarts de langue et de 375 px, qui portent S141.P02, S141.P03 et la part langue de S141"}
+  ],
+  "blancs": [
+   {"id": "BL-K29-01", "instance": "S141-M01..M05, S142-M01..M05", "quoi": "les dix instances PAR_MA du chapitre", "cause": "droit manquant — les cinq comptes salariés appartiennent à S1 seule (PERIMETRES-SIM5.md)", "ferme_quand": "S1 joue les demandes S141 et S142 de RUN/DEMANDES-MA.jsonl"},
+   {"id": "BL-K29-02", "instance": "S142.P04", "quoi": "le push", "cause": "moyen manquant — ce conteneur est un Chromium sans appareil et sans autorisation de notification ; le contrat réserve l'épreuve à un appareil qui l'a donnée", "ferme_quand": "un appareil réel avec autorisation accordée, hors session cloud"},
+   {"id": "BL-K29-03", "instance": "S142.P01 à P03, S142.N01, S142.N02", "quoi": "l'avis rejoint jusqu'à son objet, et les trois états d'une saisie (locale, en attente, confirmée)", "cause": "hors périmètre d'écriture — rejoindre l'objet d'un avis le marque lu, et éprouver les trois états demande une saisie ; l'un et l'autre écrivent dans le monde que S1 bâtit, hors du chapitre qui le prévoit", "ferme_quand": "S1 traverse ces portes, ou la coordination autorise S5 à écrire sur un objet nommé"},
+   {"id": "BL-K29-04", "instance": "S143 (toutes assertions)", "quoi": "System-Health et Speicher vus de l'intérieur", "cause": "profil hors périmètre — S143 nomme l'Administrator, que S5 n'est pas, et s'ajouter le droit est interdit (CONSIGNES §5). Ce qui a été fait à la place : prouver le refus, motif lu.", "ferme_quand": "S1, qui tient p-rolle-master, joue S143"},
+   {"id": "BL-K29-05", "instance": "S144.P01 à P03, S144.N01", "quoi": "le résultat d'entreprise relu par chaque métier", "cause": "objet pas encore créé ET profils hors périmètre — le monde des chapitres 12-13 n'est pas bâti, et le Statistiker, la Lohnbuchhaltung et la direction ne sont pas des comptes de S5", "ferme_quand": "la campagne arrive au lot 13 avec le monde bâti"}
+  ]
+ }
+}

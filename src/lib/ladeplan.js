@@ -30,7 +30,13 @@ export function wochenFenster(idx, heute = today0(), { vorTage = 240, nachTage =
   const von = heute.getTime() - vorTage * 86400000;
   const bis = heute.getTime() + nachTage * 86400000;
   const sofort = [], spaeter = [];
+  // R4 (audit remontée, 06.11.2026) — UN TAG EN DOUBLE DANS plan:index (doublon de
+  // synchro) se lisait deux fois : la semaine était chargée deux fois, et la paie
+  // la comptait deux fois. Un tag ne vaut qu'une semaine : la première occurrence.
+  const vu = new Set();
   for (const tag of idx || []) {
+    if (vu.has(tag)) continue;
+    vu.add(tag);
     const e = tagEnde(tag);
     if (e && (e.getTime() < von || e.getTime() > bis)) spaeter.push(tag);
     else sofort.push(tag);
@@ -54,7 +60,7 @@ export function ordneNachIndex(idx, weeks) {
   for (const w of weeks || []) {
     if (w && w.tag != null && !byTag.has(w.tag)) byTag.set(w.tag, w);
   }
-  return (idx || []).map((t) => byTag.get(t)).filter(Boolean);
+  return [...new Set(idx || [])].map((t) => byTag.get(t)).filter(Boolean);   // R4 : un tag en double dans l'index ne range pas deux fois la même semaine
 }
 
 // ============================================================
@@ -205,4 +211,81 @@ export function indexMitWoche(idx, tag) {
   if (!ende) return [...liste, tag];
   const pos = liste.findIndex((t) => { const e = tagEnde(t); return e && e.getTime() > ende.getTime(); });
   return pos < 0 ? [...liste, tag] : [...liste.slice(0, pos), tag, ...liste.slice(pos)];
+}
+
+// ============================================================
+//  26.10.2026 · W2 P17 — LES LECTURES INDÉPENDANTES DU DÉMARRAGE PARTENT
+//  ENSEMBLE. Le boot attendait en série : la fenêtre des semaines, PUIS les
+//  Stammdaten, puis (après la vague des 25 états) la migration du Brett, puis
+//  les deux clefs de paie — autant d'allers-retours de 150 à 400 ms empilés
+//  avant le premier écran métier. `bootVorab` les lance toutes au même
+//  instant ; chacune est ATTENDUE à sa place d'avant (l'ordre des setters et
+//  le moment de `setLoaded` ne bougent pas : aucune somme ne s'affiche sur des
+//  données incomplètes). Un échec n'est pas avalé : il est rendu, tel quel, à
+//  l'endroit où l'ancien `await` l'aurait levé — et il ne déclenche pas de
+//  « unhandledrejection » pendant qu'on attend les semaines.
+//    const vorab = bootVorab({ sd: () => lesen() }); … const sd = await vorab.sd();
+// ============================================================
+export function bootVorab(lesungen) {
+  const aus = {};
+  for (const [name, fn] of Object.entries(lesungen || {})) {
+    const p = Promise.resolve().then(fn).then((v) => () => v, (e) => () => { throw e; });
+    aus[name] = () => p.then((f) => f());
+  }
+  return aus;
+}
+
+// ============================================================
+//  27.10.2026 · R3.3 PERF P1 — LA VAGUE DES ÉTATS PART AVEC LES SEMAINES,
+//  EN UNE LECTURE GROUPÉE.
+//
+//  MESURÉ (banc scripts/r33/boot-bank, réseau Staging modélisé : http/1.1,
+//  six connexions) : le démarrage lisait vingt-cinq clefs `state:` UNE PAR
+//  UNE, et seulement APRÈS la fenêtre des semaines — vingt-cinq requêtes
+//  derrière cinquante autres, ≈ 1,3 s de file sur six connexions. La relecture
+//  du temps réel les groupait déjà (`leseBuendel(sGetViele)`, W2 P03) ; le
+//  démarrage, non.
+//
+//  CE QUI NE CHANGE PAS : chaque clef rend exactement ce que `sGet(clef, repli)`
+//  rendait — `sGetViele` pose, clef par clef, la même version (CAS), le même
+//  miroir daté, la saisie en file qui passe devant le serveur ; absente ou
+//  nulle → une COPIE neuve du repli. Les setters gardent leur ordre et
+//  `setLoaded` son moment. La liste est l'ordre de déstructuration de l'hôte.
+// ============================================================
+export const BOOT_ZUSTAND = Object.freeze([
+  ["state:antraege", []], ["state:hinweise", {}], ["state:conf", {}], ["state:conf2", {}],
+  ["state:wa", {}], ["state:msgs", []], ["state:lohn", []], ["state:finanzen", null],
+  ["state:fuelwk", {}], ["state:lohnabschluss", {}], ["state:abschluss", {}], ["state:qualis", null],
+  ["state:rechnreg", { stand: "", rows: [] }], ["state:ln", {}], ["state:ist", {}], ["state:verf", {}],
+  ["state:brett", []], ["state:brettack", {}], ["state:psaq", {}], ["state:anwesen", {}],
+  ["state:dispoprofiles", {}], ["state:dispomsgs", []], ["state:showroom", []], ["state:durchfuehrung", {}],
+  ["state:zeitbefunde", {}],   // ZEITBEFUND_KEY (modules/zeitbefund/logic.js) — le banc vérifie l'égalité
+]);
+
+const repli = (fb) => (fb == null || typeof fb !== "object" ? fb : JSON.parse(JSON.stringify(fb)));
+
+/** Lit `liste` ([clef, repli]…) par `leseViele` (= storage.sGetViele) et rend
+ *  les valeurs DANS L'ORDRE de la liste, chacune avec son repli. */
+export async function bootZustandLesen(leseViele, liste = BOOT_ZUSTAND) {
+  const werte = await leseViele(liste.map(([k]) => k));
+  return liste.map(([k, fb]) => { const v = werte ? werte[k] : undefined; return v == null ? repli(fb) : v; });
+}
+
+// ============================================================
+//  R3.5.5 · EXT-27 · H3 (28.10.2026) — DEMO-FLAGGE UND WOCHENINDEX IN EINER WELLE.
+//  Der Boot las `app:demoglobal`, wartete, und las dann den Index : eine
+//  Welle (RTT + Server) für eine Flagge, die fast nie wechselt. Hier starten
+//  beide zugleich. Ändert die Flagge die Welt (Wortlaut 42 : dann kommt jede
+//  Lesung aus der Parallelwelt), wird der Index NACH dem Setzen neu gelesen ;
+//  das spekulative Ergebnis zählt nur, wenn die Welt dieselbe blieb.
+//  Banc : src/__tests__/r355-flagge-index-parallel.test.js
+// ============================================================
+export async function flaggeUndIndex({ flagge, setzen, index, weltJetzt }) {
+  const vorher = !!weltJetzt();
+  const fang = () => Promise.resolve().then(index).then((v) => ({ v }), (e) => ({ e }));
+  const spekulativ = fang();
+  try { const gf = await flagge(); setzen(!!(gf && gf.aktiv)); } catch { /* boot : die Welt bleibt */ }
+  const r = !!weltJetzt() === vorher ? await spekulativ : await fang();
+  if (r.e) throw r.e;
+  return r.v;
 }

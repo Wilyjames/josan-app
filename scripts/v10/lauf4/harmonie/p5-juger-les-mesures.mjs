@@ -87,9 +87,52 @@ function shaDe(chemin) {
     return execSync(`git log -1 --format=%H -- "${chemin}"`, { cwd: W, encoding: "utf8" }).trim() || null;
   } catch { return null; }
 }
-function estAncetre(a, b) {
+/**
+ * 25.10.2026 — UN CLONE TRONQUE REPOND « NON » QUAND IL VEUT DIRE « JE NE SAIS PAS ».
+ *
+ * Mesure du jour, dans une fenetre de nuage (clone `shallow`, HEAD a 371
+ * commits, « racines » toutes datees du 23.10) :
+ *
+ *   git merge-base --is-ancestor <hors profondeur> origin/v2-socle   -> exit 1
+ *   git merge-base --is-ancestor <vrai non-ancetre> origin/v2-socle  -> exit 1
+ *   git merge-base --is-ancestor origin/v2-socle origin/v2-socle     -> exit 0
+ *   git merge-base --is-ancestor deadbeef12 origin/v2-socle          -> exit 128
+ *
+ * LE CODE DE SORTIE NE DISTINGUE DONC PAS les deux premiers cas : seul 128 se
+ * reconnait. C'est la PROFONDEUR DU DEPOT qui tranche, et elle se lit avant la
+ * question, pas apres. L'ancien corps rendait `false` sur tout echec ; le
+ * chemin complet de la faute, mesure :
+ *
+ *   clone tronque -> estAncetre false -> `=== false` l.109 -> sortie_perimee TRUE
+ *   -> ce juge annonce « REGENERER, pas relire le code » sur un artefact SAIN.
+ *
+ * C'est exactement la faute que mon propre en-tete interdit : condamner pour un
+ * dossier incomplet. Et la regle ecrite plus bas la nommait deja — QUAND GIT EST
+ * MUET, LE CHAMP LE DIT AU LIEU DE MENTIR — sans que ce chemin l'applique.
+ *
+ * UN `true` RESTE FIABLE MEME TRONQUE : une histoire coupee ne peut produire
+ * qu'un faux NON, jamais un faux OUI. On ne perd donc rien a ne douter que des
+ * refus.
+ *
+ * Rend `true`, `false`, ou `null` quand la question n'est pas decidable ici.
+ */
+let _tronque = null;
+export function depotTronque() {
+  if (_tronque !== null) return _tronque;
+  try {
+    _tronque = execSync("git rev-parse --is-shallow-repository", { cwd: W, encoding: "utf8" }).trim() === "true";
+  } catch { _tronque = false; }   // hors depot : la question se pose ailleurs
+  return _tronque;
+}
+export function estAncetre(a, b) {
   if (!a || !b) return null;
-  try { execSync(`git merge-base --is-ancestor ${a} ${b}`, { cwd: W, stdio: "ignore" }); return true; } catch { return false; }
+  try {
+    execSync(`git merge-base --is-ancestor ${a} ${b}`, { cwd: W, stdio: "ignore" });
+    return true;                        // fiable meme sur un clone tronque
+  } catch (e) {
+    if (e && e.status === 1) return depotTronque() ? null : false;
+    return null;                        // 128 (objet inconnu) ou git muet
+  }
 }
 
 /**
@@ -106,7 +149,9 @@ function herkunftDuJuge(registreBrut) {
   const shaJuge = shaDe(MOI), shaReg = shaDe(REG), shaGen = shaDe(GEN);
   // Le generateur a-t-il bouge APRES sa sortie ? Alors la sortie est perimee, et
   // un « pas au registre » doit envoyer REGENERER et non relire le code.
-  const sortiePerimee = shaGen && shaReg ? estAncetre(shaGen, shaReg) === false : null;
+  // `null` traverse : un refus indecidable ne devient pas une peremption.
+  const genAvantReg = shaGen && shaReg ? estAncetre(shaGen, shaReg) : null;
+  const sortiePerimee = genAvantReg === null ? null : genAvantReg === false;
   // Lequel des deux a bouge en dernier, le juge ou sa source ?
   const juge_plus_recent = shaJuge && shaReg ? estAncetre(shaReg, shaJuge) : null;
   return {
@@ -123,11 +168,11 @@ function herkunftDuJuge(registreBrut) {
         ? "LE GENERATEUR EST A JOUR, SA SORTIE NON : le registre a ete genere AVANT le dernier changement de son generateur. Un « pas au registre » demande donc de le REGENERER, pas de relire le code. Un rouge d artefact n est pas un rouge de code."
         : sortiePerimee === false
           ? "la sortie est au moins aussi recente que son generateur : un « pas au registre » parle bien du code, pas d un artefact perime."
-          : "indecidable hors du depot.",
+          : "indecidable : hors du depot, ou histoire tronquee (clone shallow) — git ne peut pas distinguer un refus d un manque.",
     },
     lequel_a_bouge: juge_plus_recent === true ? "le JUGE est plus recent que son registre : si un constat surprend, c est mon critere qui a change, pas la table."
       : juge_plus_recent === false ? "le REGISTRE est plus recent que ce juge : si un constat surprend, c est la table qui a bouge sous lui — relire le critere avant d accuser une ligne."
-      : "indecidable hors du depot.",
+      : "indecidable : hors du depot, ou histoire tronquee (clone shallow) — git ne peut pas distinguer un refus d un manque.",
     la_regle: "QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR. Un constat sans sa tete est un numero de ligne sans sa branche.",
   };
 }

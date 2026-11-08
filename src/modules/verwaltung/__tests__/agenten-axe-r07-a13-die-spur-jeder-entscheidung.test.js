@@ -46,7 +46,9 @@ describe("R07 · A13 — chaque decision laisse SA ligne", () => {
   });
 
   it("② le document : QUI a depose (avec l'echeance), QUI a controle (avec le motif)", async () => {
-    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A13-Bahnarzt", kategorie: "medizinisch", pflicht: true });
+    // DROITS-FUITES B2 tour 2 (⑥b) : l'échéance d'une pièce MÉDICALE ne va plus au journal (voir la fin de ce
+    // cas) — la trace de l'échéance se vérifie sur une pièce ordinaire.
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A13-Fuehrerschein", kategorie: "schein", pflicht: true });
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: "P-A13-ma", typId: t.id, ausgestelltAm: "2026-01-01", ablaufAm: "2026-12-31",
     });
@@ -69,6 +71,15 @@ describe("R07 · A13 — chaque decision laisse SA ligne", () => {
     expect(geaendert.nachher).toBe("2027-12-31");
     const nachher = (await verwaltungRepository.uebersicht()).maDokumente.find((x) => x.id === d.id).pruefung.am;
     expect(nachher, "JOSAN-P1-025 : une date de controle ne bouge pas sans controle").toBe(vorher);
+
+    const tm = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A13-Bahnarzt", kategorie: "medizinisch", pflicht: true });
+    await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-A13-ma", typId: tm.id, ablaufAm: "2026-11-30" });
+    const med = await letzte("dokument_erfasst");
+    expect(med.nachher, "une pièce médicale : « Nachweis erfasst », ni échéance ni type").toBe("Nachweis erfasst");
+    expect(med.vorher).toBeNull();
+    expect(med.details.mitarbeiterId).toBe("P-A13-ma");
+    expect(JSON.stringify(med)).not.toContain("2026-11-30");
+    expect(JSON.stringify(med)).not.toContain(tm.id);
   });
 
   it("③ n220 — l'Absage ne meurt jamais en silence : « unklar » sans motif est REFUSE, et rien ne s'ecrit", async () => {

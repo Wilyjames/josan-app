@@ -86,13 +86,18 @@ async function partieVerwaltung() {
   const c = await ouvrirCompte(browser, "p-rolle-verwaltung", { pfad: "/antr" });
   const ecritures = [];
   const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
-  const dir = dossierPreuve("chap8-9-semis-absences");
   try {
     r.urlaub_m03 = await telefonischErfassen(c.page, { nom: "Cem Muster", typ: "urlaub", von: "2026-11-10", bis: "2026-11-10", notiz: "SIM5 chapitre 8 (semis Lohn) — Urlaub accordé selon fixture INC-B-LEAVE" });
-    await c.page.screenshot({ path: join(dir, "verwaltung-apres-urlaub-m03.png"), fullPage: false }).catch(() => {});
+    // 25.10.2026, T15 — RETIRÉ : capture même non-fullPage de /antr (la
+    // liste OFFEN/GENEHMIGT entière du staging est visible dans le
+    // viewport par défaut, roster réel complet — CONSIGNES-SIM5.md §7,
+    // trois captures de cette fonction constatées en leak et détruites ce
+    // jour, manquées par le balayage du coordinateur e9e8079ee). Scoper au
+    // panneau « telefonisch gemeldet » seul si une preuve visuelle est
+    // vraiment nécessaire ; le texte lu (toast + section) suffit ici.
     await navigieren(c.page, "/antr");
     r.krank_m04 = await telefonischErfassen(c.page, { nom: "Daria Muster", typ: "krank", von: "2026-11-11", bis: "2026-11-11", notiz: "SIM5 chapitre 9 (semis Lohn) — Krankmeldung selon fixture INC-B-SICK" });
-    await c.page.screenshot({ path: join(dir, "verwaltung-apres-krank-m04.png"), fullPage: false }).catch(() => {});
+    // 25.10.2026, T15 — RETIRÉ : même raison que ci-dessus.
   } catch (e) { r.erreur_fatale = e.message; }
   finally {
     r.ecritures = ecritures;
@@ -117,7 +122,6 @@ async function partieDecisionChefin() {
   const c = await ouvrirCompte(browser, "p-rolle-chefin", { pfad: "/antr" });
   const ecritures = [];
   const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
-  const dir = dossierPreuve("chap8-9-semis-absences");
   try {
     await navigieren(c.page, "/antr");
     await c.page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 20000 });
@@ -142,7 +146,10 @@ async function partieDecisionChefin() {
     await c.page.reload({ waitUntil: "domcontentloaded" });
     await navigieren(c.page, "/antr");
     await c.page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 20000 });
-    await c.page.screenshot({ path: join(dir, "chefin-apres-decision-et-reload.png"), fullPage: true }).catch(() => {});
+    // 25.10.2026, T15 — RETIRÉ : `page.screenshot({fullPage:true})` sur
+    // /antr montrait le roster réel complet (37+ Genehmigt, noms hors jeu)
+    // — CONSIGNES-SIM5.md §7. Détruite ce jour, script patché pour ne plus
+    // capturer que chaque ligne ciblée, jamais la page.
     const ligneUrlaubApres = await trouverLigne(c.page, { nom: "Cem Muster", typ: "urlaub" });
     r.urlaub_m03_statut_apres_reload = await ligneUrlaubApres.innerText().catch(() => null);
     const ligneKrankApres = await trouverLigne(c.page, { nom: "Daria Muster", typ: "krank" });

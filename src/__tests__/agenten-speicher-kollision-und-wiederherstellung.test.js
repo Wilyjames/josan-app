@@ -168,14 +168,58 @@ describe("SPEICHER · apres une collision, le tunnel", () => {
 
   it("① SOURCE — la garde s'arme sur `nachKollision`, et une lecture tombee oublie la version", () => {
     // La garde (l.250) : elle exige que la version soit ABSENTE pour refuser.
+    // 31.10.2026 (r363.6, K1-BAU-3636-A) — KERN v2 (U1, merge e857b9fd5,
+    // GRÜN pour AUS #43 6543001384) pose `!tuer&&` devant : sous la porte de
+    // la LIGNE, le CAS est celui de la ligne. La garde reste mot pour mot
+    // derrière, et `tuer` ne peut être vrai que si une porte est INSCRITE
+    // (`ZEILEN_TUEREN.length>0`) ET allumée (`t.an()`) : schalter AUS = la
+    // garde d'avant, intacte (②–⑤ la rejouent sans porte).
+    // DELTA (R47 #43 6547022090) : deux écritures équivalentes de la même
+    // garde coexistent — `if(!tuer&&!DEMO…` (r363.6) et `if(!tuer)if(!DEMO…`
+    // (KERN v2h, r363.7). La garde d'après `tuer` reste mot pour mot.
     expect(SPEICHER_SRC).toMatch(
-      /if\(!DEMO&&istTeamModus\(\)&&nachKollision\.has\(key\)&&!versionen\.has\(key\)\)/);
+      /if\(!tuer(?:&&|\)if\()!DEMO&&istTeamModus\(\)&&nachKollision\.has\(key\)&&!versionen\.has\(key\)\)/);
+    expect(SPEICHER_SRC).toMatch(
+      /export async function sSet\(rohKey,val,teil\)\{const key=echteKey\(rohKey\);[^\n]*?const tuer=zeilenTuerZu\(key\);/);
+    expect(SPEICHER_SRC).toMatch(
+      /function zeilenTuerZu\(key\)\{return ZEILEN_TUEREN\.length>0&&!!zeilenTuerFuer\(key\);\}/);
+    expect(SPEICHER_SRC).toMatch(
+      /function zeilenTuerFuer\(key\)\{if\(DEMO\|\|!istTeamModus\(\)\)return null;[^\n]*?if\(t\.passt\(key\)&&t\.an\(\)\)return (?:zeileEigen\(key\)\?null:)?t;/);
+    // (`fix/r3636-lohnkosten` : `return zeileEigen(key)?null:t;` — même porte,
+    // `passt&&an` reste exigé ; l'hôte n'est interrogé que porte ouverte.)
     // Et la lecture tombee (l.134) : elle SUPPRIME la version, sans jamais
     // toucher `nachKollision`. Les deux phrases se croisent : hors ligne, la
     // condition de la garde est vraie pour toujours.
     expect(SPEICHER_SRC).toMatch(/versionen\.delete\(key\);\s*\/\/ version inconnue/);
     // Le seul levier qui pourrait la lever est exporte... et appele nulle part.
-    expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(key\)\{versionen\.delete\(key\);\}/);
+    // H2-bis (06.11.2026) : le levier efface AUSSI zuletztBekannt et leseOhneVersion (le repli H2 · 492
+    // ne doit pas reprendre une attente que le geste vient d'oublier) — il commence toujours par la version.
+    expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(key\)\{versionen\.delete\(key\);(?:zuletztBekannt\.delete\(key\);leseOhneVersion\.delete\(key\);)?\}/);
+  });
+
+  // DELTA (R47 #43 6547022090) — le COMPORTEMENT à AUS, pas seulement le texte :
+  // en production les portes sont ANNONCÉES dès l'import, interrupteur coupé.
+  // Une porte qui accepte la clé mais dont `an()` est faux ne doit rien changer
+  // à la garde : le second geste du tunnel est refusé comme collision, et la
+  // saisie attend dans la file — exactement le scénario ② sans porte.
+  it("①ᵇ porte annoncée mais AUS (`an()` faux) : la garde s'arme comme sans porte", async () => {
+    const S = await laden();
+    S.zeilenTuerSetzen({ domaene: "banc-aus", passt: () => true, an: () => false });
+    U.saeen(WA, { "2026-08-31": { B1: ["P-R01"] } }, 1);
+    await S.sGet(WA, null);
+    U.andererSchreibt(WA, { "2026-08-31": { B1: ["P-R01", "P-R02"] } });
+    let refus = null;
+    try { await S.sSet(WA, { "2026-08-31": { B1: ["P-R01", "P-R09"] } }); }
+    catch (e) { refus = e; }
+    expect(S.istKollision(refus), "le premier refus est bien une collision").toBe(true);
+    U.zustand.offline = true;
+    await S.sGet(WA, null);
+    let zweiter = null;
+    try { await S.sSet(WA, { "2026-08-31": { B1: ["P-R01", "P-R09"] } }); }
+    catch (e) { zweiter = e; }
+    expect(S.istKollision(zweiter), "porte AUS : la garde du n°428 refuse comme avant").toBe(true);
+    expect(S.ausstehendeSchreibungen().map((e) => e.key), "la saisie attend dans la file").toEqual([WA]);
+    expect(U.gesehen.filter((g) => g.key === WA).length, "aucune écriture de plus que sans porte").toBe(1);
   });
 
   it("② dans le tunnel, la saisie refusee n'entre PAS dans la file — elle disparait", async () => {
@@ -277,17 +321,17 @@ describe("SPEICHER · un refus que le temps ne guerira pas", () => {
     // Trois reprises — un retour de tunnel, un montage d'app, un clic sur
     // « Jetzt senden ». Rien ne compte les echecs, rien ne les date, rien
     // n'abandonne : le bandeau redira « rien n'est perdu » indefiniment.
-    await S.ausstandSenden(); await S.ausstandSenden(); await S.ausstandSenden();
-    const rest = S.ausstehendeSchreibungen()[0];
-    expect(rest, "la saisie est toujours la").toBeTruthy();
     // Regle retenue : un refus de droits n'est ni un tunnel ni une session
     // morte — il porte son propre motif et n'est plus annonce comme « reseau ».
-    expect(rest.grund, "elle porte le motif du refus, pas celui du reseau").toBe("verweigert");
-    // Le n°404 a deja tranche le principe : ce qui ne peut pas repartir seul
-    // se signale et attend un geste (`wartetAufBestaetigung`). Un refus de
-    // droits est exactement de cette nature — et il ne le dit pas.
-    expect(rest.wartetAufBestaetigung,
-      "⑩ ce qui ne peut pas repartir seul le dit, comme au n°404").toBe(true);
+    expect(S.ausstehendeSchreibungen()[0].grund, "elle porte le motif du refus, pas celui du reseau").toBe("verweigert");
+    await S.ausstandSenden(); await S.ausstandSenden(); await S.ausstandSenden();
+    // 22.10.2026 (Wilfrid : « tout automatiquement, sans OK ») : le refus ne
+    // reste plus « en file » sous une promesse fausse, et n'attend plus un
+    // geste. Retenté une fois, il part à la corbeille de la file — récupérable,
+    // dit au Verlauf — et plus rien ne martèle le serveur.
+    expect(S.ausstehendeSchreibungen(), "plus de fausse promesse dans la file").toHaveLength(0);
+    const korb = S.verworfeneSchreibungen().find((x) => x.key === "state:tankbelegzuordnung");
+    expect(korb, "⑩ la saisie n'est pas perdue : elle est à la corbeille").toBeTruthy();
   });
 });
 
@@ -354,7 +398,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     // 11h00 — quelqu'un cree un projet, puis on decouvre que la matinee est
     // a jeter : on restaure la photo de 10h00.
     await S.sSet("state:projekte", [{ id: "P1", name: "Falsch angelegt" }]);
-    const r = await B.backupWiederherstellen(foto, { rolle: "master" });
+    const r = await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true });   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(r.geschrieben, "la restauration a bien travaille").toBeGreaterThan(0);
     // Or `if (v == null) continue` (l.282) saute precisement les magasins que
     // la photo a vus vides. L'etat rendu n'est celui d'AUCUN instant : les
@@ -391,7 +435,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     // `file:` ne sait pas attendre (n°416) — il JETTE, et la boucle s'arrete.
     U.zustand.nurDateien = true;
     let e = null;
-    try { await B.backupWiederherstellen(foto, { rolle: "master" }); } catch (x) { e = x; }
+    try { await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true }); } catch (x) { e = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(e, "la restauration s'est bien interrompue").toBeInstanceOf(Error);
     // ⒜ AUCUN ORPHELIN. Le binaire part le PREMIER, donc il tombe le premier :
     // ni son index, ni celui des semaines n'ont bouge. L'app n'affiche aucune
@@ -414,7 +458,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     U.zustand.nurDateien = false;
     U.zustand.verweigertAuf = new Set(["state:antraege"]);
     let e2 = null;
-    try { await B.backupWiederherstellen(foto, { rolle: "master" }); } catch (x) { e2 = x; }
+    try { await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true }); } catch (x) { e2 = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(e2, "la coupure du milieu s'annonce aussi").toBeInstanceOf(Error);
     expect(e2.geschrieben, "une cle est passee avant la coupure").toBe(1);
     expect(e2.keys, "et elle est nommee").toEqual(["file:F1"]);
@@ -449,7 +493,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     // bouge pas d'une cle. C'est le fait qui compte — un motif qui n'empeche
     // rien ne vaut pas mieux qu'un silence.
     let e = null;
-    try { await B.backupWiederherstellen(ohne, { rolle: "master" }); } catch (x) { e = x; }
+    try { await B.backupWiederherstellen(ohne, { rolle: "master", ohneRueckweg: true }); } catch (x) { e = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(e, "la restauration refuse d'ouvrir").toBeInstanceOf(Error);
     expect(e.message, "avec le motif de la porte").toMatch(/Versionsnummer/);
     expect(U.lies(WA), "et rien n'est parti dans le magasin").toBeNull();

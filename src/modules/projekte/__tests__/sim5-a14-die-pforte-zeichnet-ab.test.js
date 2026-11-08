@@ -111,10 +111,21 @@ describe("A14 ③ · une reprise GARDE SA TRACE", () => {
     await dossier(null);
     await aktenRepository.punktGeprueft(NR, "A.3.2", true, DROIT);
     const pose = (await lire())["A.3.2"];
-    setVerlaufAkteur({ name: "Autre Nom", rolle: "Teamleiter", drole: "teamleiter" });
-    await aktenRepository.punktGeprueft(NR, "A.3.2", false, { drole: "teamleiter" });
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter perd `projekte` (roles.js
+    // l.1575, metier du Projektmanager), et `punktGeprueft` demande CE domaine
+    // (projekte/repository.js l.205). Le SECOND ACTEUR de cette clause devient donc
+    // le Projektmanager : ce que la clause mesure — « decocher n efface ni qui avait
+    // coche ni quand » — ne depend pas de QUEL profil decoche, mais du fait qu un
+    // AUTRE que le premier le fasse. Le refus du Teamleiter est mesure juste apres.
+    setVerlaufAkteur({ name: "Autre Nom", rolle: "Projektmanager", drole: "projektmanager" });
+    await aktenRepository.punktGeprueft(NR, "A.3.2", false, { drole: "projektmanager" });
     const p = (await lire())["A.3.2"];
     expect(p.geprueft).toBe(false);
+    // Le refus du Teamleiter, mesure ici meme : `aktenRolle` (repository.js l.124)
+    // lit la ROLE DE LA SESSION en premier, donc la session change aussi.
+    setVerlaufAkteur({ name: "TL", rolle: "Teamleiter", drole: "teamleiter" });
+    await expect(aktenRepository.punktGeprueft(NR, "A.3.2", true, { drole: "teamleiter" }))
+      .rejects.toThrow();
     expect(p.geprueftVon, "l'aller reste").toBe(CHEF.name);
     expect(p.geprueftAm, "et son heure aussi").toBe(pose.geprueftAm);
     expect(p.zurueckVon, "la reprise se nomme").toBe("Autre Nom");

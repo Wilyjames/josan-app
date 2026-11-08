@@ -1,0 +1,12 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-vorschussAbziehen",
+  "schirm": "lohnauto",
+  "braucht": ["id"],
+  "toren": ["sonstigeAntraegeRepository.vorschussAbziehen"],
+  "schritte": [
+    { "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")", "nav": true },
+    { "klick": "[data-anker=\"lohn-abzuege.vorschuss.${eingabe.id}\"] .lohn-zeile-akt button.btn-prim:has-text(\"am 15. abgezogen\")" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b. Vue « lohnauto », onglet « Abzüge » (LohnBereich.jsx:2769-2778, 2799), ligne <tr data-anker={\"lohn-abzuege.vorschuss.\" + a.id}> (LohnabzuegeTab.jsx:488), cellule td.lohn-zeile-akt (:516). LE VORSCHUSS ENTIER SEULEMENT (eingabe.betrag === null) : bouton btn-prim « ✂ am 15. abgezogen » (:538-541, rendu si a.status === \"genehmigt\" && darfAbzug) → abziehen(a) (:347-372) : frage() gefahr, okLabel « Abziehen », SANS eingabe (:349-358) → { bestaetige } ; puis sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter, betrag: null, aenderungsGrund: \"\", … }) (:367-369). ⚠ LIMITE NOMMÉE : un geste à Teilbetrag (betrag chiffré) prend un autre chemin (« Teilbetrag » :543-546, puis input number + textarea + « ✂ abziehen » :547-563) que ce gabarit ne joue pas ; les 7 gestes appariés par la porte aujourd'hui portent tous betrag: null (les gestes à Teilbetrag nomment leur famille, rz-lohn-vorschuss-abziehen, et ne passent pas par ce gabarit, rezepte.mjs:106-108). Sans le droit lohn_abzuege le bouton n'est pas rendu (:535-536) : le pas 2 échoue sans écrire."
+}

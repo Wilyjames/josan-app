@@ -29,8 +29,8 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -44,9 +44,9 @@ import { berlinTag } from "../../lib/dates.js";
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -122,7 +122,7 @@ const uid = () =>
 // SORTIE. Or rien n'est sorti — c'est précisément le fait signalé. L'y poser
 // gonflerait « draußen » d'un matériel que personne n'a reçu.
 const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], nichtErhalten: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}),
+const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammdaten-Katalog wird abgeleitet, nie beim Lesen geschrieben (uebersicht)
   // 01.10.2026 · décision 38 — `verbrauchSaldo` est une LECTURE attachée par
   // `uebersicht`, jamais une donnée : retiré ici s'il a été écrit par mégarde.
   inventar: ((s && s.inventar) || []).map(ohneVerbrauchSaldo), bewegungen: (s && s.bewegungen) || [],
@@ -280,7 +280,7 @@ const mitStammdaten = (S) => {
   const nachName = new Set((S.inventar || []).map((a) => normName(a.name)));
   const fehlend = MATERIAL_STAMMDATEN
     .filter((d) => !geloescht.has(d.id) && !nachId.has(d.id) && !nachName.has(normName(d.name)))
-    .map((d) => ({ ...d, createdAt: new Date().toISOString() }));
+    .map((d) => abgeleitet({ ...d, createdAt: new Date().toISOString() }));   // R33 : gemerkt, damit eine Schreibung ihn nur mitnimmt, wenn die Geste ihn berührt
   return fehlend.length ? { ...S, inventar: [...(S.inventar || []), ...fehlend] } : S;
 };
 
@@ -300,32 +300,32 @@ const kv = {
     // semis écrit hors file, puis écrasé par la porte qui avait lu avant lui.
     // Le semis entre donc dans la file, et il RELIT DEDANS : la file ne sert à
     // rien si l'on y porte l'instantané d'avant (storage.js:1506).
-    let S = norm(await sGet(MATERIAL_KEY, null));
-    if (mitStammdaten(S) !== S) {
-      // TRAIN 2 (17.10.2026, Wilfrid : « une porte qui écrit demande un
-      // droit ») — LE SEMIS EST UNE ÉCRITURE, ET ELLE DEMANDE LE DROIT DU
-      // DOMAINE. L'acteur vient de la session (`verlaufAkteur`, le seul
-      // endroit qu'une porte de lecture peut lire sans changer tous ses
-      // appelants), et le droit se lit À CHAQUE APPEL sur la matrice du
-      // jour (`schreibRechteAktuell`, surcharges comprises) — jamais une
-      // liste recopiée. La mesure du 15.10 reste la loi : `qm` VOIT
-      // `material` sans l'écrire, donc un lecteur SANS droit
-      // reçoit la MÊME vue, DÉRIVÉE en mémoire, sans persister — son écran
-      // reste plein, et le magasin n'est écrit que par un ayant droit. Le
-      // semis persisté garde la file (`sSeriell`) et relit dedans.
-      const akteur = verlaufAkteur();
-      if (darfSchreiben("material", clean(akteur && akteur.drole), schreibRechteAktuell())) {
-        S = await sSeriell(MATERIAL_KEY, async () => {
-          const frisch = norm(await sGet(MATERIAL_KEY, null));
-          const gesaet = mitStammdaten(frisch);
-          if (gesaet !== frisch) await sSet(MATERIAL_KEY, gesaet);
-          return gesaet;
-        });
-      } else {
-        S = mitStammdaten(S);
-      }
-    }
-    const neu = S;
+    // R33 · 27.10.2026 (Koordinator, Sicherheitslücke state:material) — DIE
+    // LESUNG SCHREIBT NICHT MEHR. Der Semis der Stammdaten war die einzige
+    // Schreibung einer als `nurLesen` erklärten Tür ; deshalb blieb
+    // state:material außerhalb der Schreibmatrix (BUGS-947 L15). Er wird jetzt
+    // in `norm` ABGELEITET — für diese Lesung UND für jede Schreib-Tür, die
+    // das Magasin über `norm` liest. Persistiert wird der Katalog nur noch mit
+    // einer ECHTEN Geste, die ihn mitschreibt (Recht, Datei, Verlauf der
+    // Tür). Wer liest — qm, Teamleiter, ein Schreiber — sieht dieselbe volle
+    // Liste, und das Magasin bleibt unberührt. Der alte Weg (TRAIN 2,
+    // 17.10.2026 : Semis in der Datei, nur unter darfSchreiben) entfällt mit
+    // ihm : es gibt nichts mehr zu schreiben. Die Messung von BUGS-947 L06
+    // (« 23 vs 1 ») kann nicht mehr entstehen, weil diese Tür nicht schreibt.
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    if (!ausstandEintrag(MATERIAL_KEY)) gesendetAufraeumen(S.rueckgaben); const neu = { ...S, rueckgaben: mitGesendeten(S.rueckgaben) };   // K1-MATERIAL-FIX : un état garé ne connaît pas ce que la porte étroite a déjà remis — on l'ajoute, sans rien remplacer
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
@@ -801,10 +801,10 @@ const kv = {
     const clientRequestId = !artikel.id ? (clean(artikel.clientRequestId) || null) : null;
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
-    if (gleicherRuf) return gleicherRuf;
-    const neu = alt ? { ...alt, ...felder } : { id: artikel.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
+    if (gleicherRuf) return gleicherRuf; if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
+    const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
-      ...S,
+      ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
     });
     // 05.09.2026 · KONF2 · S43 — LA DERNIÈRE PORTE QUI JUGEAIT SUR LE
@@ -841,7 +841,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
     const neu = { ...alt, [feld]: wertNum };
-    await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });
+    await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
     // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
     // C'est ici que se règle le Mindestbestand : la relever est justement le
@@ -911,8 +911,17 @@ const kv = {
   /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
    *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
    *  ausgabe. Retourne la bewegung créée. */
-  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null }) {
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null, clientRequestId = null }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
+    // 06.11.2026 · AUDIT-KOSTEN K12 — LA CLEF D'ENVOI, comme Kraftstoff, Unterkunft et Fuhrpark.
+    // La seule garde était « même ligne que la DERNIÈRE, moins de 10 s » : un envoi rejoué
+    // après 10 s (réseau lent, renvoi après une erreur alors que la 1re écriture était passée)
+    // posait une 2e sortie — stock et coût du chantier doublés. Le même clientRequestId rend
+    // la bewegung déjà posée, AVANT toute garde (le stock a déjà baissé : le rejeu ne doit pas
+    // se faire refuser « nicht im Lager »).
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf ? S.bewegungen.find((b) => b && b.clientRequestId === ruf) : null;
+    if (schon) return schon;
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
@@ -952,7 +961,7 @@ const kv = {
     // SEULEMENT, comme celui de la Rückgabe avant le n°394. Il est passé au
     // juge pur, à qui l'on donne donc l'ARTICLE : un SEUL juge sert les deux
     // bouts, et l'écran refuse maintenant AVANT le formulaire.
-    const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ }, S.bewegungen);
+    const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ, baustelle }, S.bewegungen); // 27.10.2026 · audit n°8 ① — une unité rentre depuis SON chantier
     if (einheitProblem) throw new Error(einheitProblem);
     // Bloc 19 : « protégé contre les doubles scans » — la MÊME écriture
     // (artikel, typ, Baustelle, Menge, Empfänger) dans les 10 secondes est
@@ -978,7 +987,7 @@ const kv = {
     if (eben && eben.artikelId === artikelId && eben.typ === typ
       && normName(eben.baustelle) === normName(baustelle)
       && Number(eben.menge) === m && Number(eben.einheitNr || 0) === (unit || 0)
-      && clean(eben.empfaenger || "") === (typ === "ausgabe" ? clean(empfaenger || "") : "")
+      && clean(eben.empfaenger || "") === (typ === "ausgabe" ? clean(empfaenger || "") : "") && (clean(eben.zustand) || "einsatzbereit") === (clean(zustand) || "einsatzbereit") // 30.10.2026 · K1-MATERIAL — 1 ok + 1 defekt zurück sind ZWEI Buchungen, kein Doppel-Scan
       && Date.now() - new Date(eben.ts).getTime() < 10000)
       throw new Error("Doppelter Scan erkannt — diese Buchung wurde eben schon erfasst");
     const neu = {
@@ -1001,7 +1010,7 @@ const kv = {
       geplantFuer: geplant,
       uebergabeArt: clean(uebergabeArt) || "direkt",
       zustand: clean(zustand) || "einsatzbereit", notiz: clean(notiz) || null,
-      ts: new Date().toISOString(),
+      ts: new Date().toISOString(), ...(ruf ? { clientRequestId: ruf } : {}),   // K12
     };
     const audit = [...S.audit, {
       id: uid(), aktion: typ === "rueckgabe" ? "rueckgabe_gebucht" : "ausgabe_gebucht",
@@ -1038,9 +1047,9 @@ const kv = {
       materialMelden(materialMitgenommenNotif({ artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`,
         baustelle: neu.baustelle, maName: neu.wer, zustand: neu.zustand }));
     if (typ === "rueckgabe") {
-      const letzte = [...S.bewegungen].filter((b) => b.artikelId === artikelId && b.typ === "ausgabe"
-        && normName(b.baustelle) === normName(neu.baustelle)).sort((a,b)=>String(b.ts||"").localeCompare(String(a.ts||"")))[0];
-      if (letzte && letzte.empfaengerId) materialMelden(materialRueckgabeEntschiedenNotif(letzte.empfaengerId, {
+      // 27.10.2026 · audit n°14 — la cloche va aux porteurs que CE retour décharge (rejeu n°295/296), plus au dernier servi.
+      for (const t of entlasteteTraeger([...S.bewegungen, neu], neu)) if (t.empfaengerId)
+        materialMelden(materialRueckgabeEntschiedenNotif(t.empfaengerId, {
         artikel: artikel.name, status: "akzeptiert",
         notiz: `Zustand: ${neu.zustand}${neu.notiz ? " · " + neu.notiz : ""}`,
       }));
@@ -1165,11 +1174,11 @@ const kv = {
     // la porte l'ecrivait sans jamais le reclamer : un appel direct, un rejeu
     // de file ou un second ecran effacait la preuve d'un mouvement de stock
     // en laissant « grund: null » au journal.
-    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht"); await monatSperrePruefen(alt.ts, "Buchung löschen"); // 27.10.2026 · audit n°11 — LE MOIS CLOS, comme `inventarLoeschen` (R1-14) : retirer un mouvement réécrit la valeur d'un mois déjà payé
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
       // BUGS-947 · 009 (P3) — le repli fabrique est parti : voir `loeschAkteur`.
       wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
-    await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id), audit });
+    await sSet(MATERIAL_KEY, { ...S, inventar: loeschBestand(S, alt), bewegungen: S.bewegungen.filter((b) => b.id !== id), audit }); // 27.10.2026 · audit n°4 — ce que le mouvement avait retiré au Bestand lui revient (`loeschBestand`, fin de fichier)
     // 03.09.2026 — banc SPUR (A10). Le journal Material (audit) est PROPRE au
     // module : l'écran Verlauf, dont le titre annonce « Jede Entscheidung der
     // App steht hier », ne le lisait pas. Les deux histoires coexistent —
@@ -1195,7 +1204,7 @@ const kv = {
     // n'a rien emporte.
     if (!S.bewegungen.length && !(S.rueckgaben || []).length
       && !Object.keys(S.vorschlagEntscheidungen || {}).length)
-      return { anzahl: 0 };
+      return { anzahl: 0 }; for (const m of journalMonate(S)) await monatSperrePruefen(m, "Journal zurücksetzen"); // 27.10.2026 · audit n°11 — CHAQUE mois touché, comme `inventarLoeschen` (R1-14)
     const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
       // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal,
       // qui est la plus large des deux suppressions.
@@ -1298,7 +1307,7 @@ const kv = {
     const strittig = zurueck > 0 && !!vonBs;
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
-      baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: null,
+      baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — l'unité refusée rentre AUSSI à son registre
       // Bloc 21 : le refusé/défectueux repart DANS SON ÉTAT — pas « einsatzbereit ».
       // S42 : sauf s'il ne rentre pas au Lager du tout — la marchandise d'un
       // transfert en litige n'est pas au comptoir, elle ne peut pas y être
@@ -1715,7 +1724,7 @@ const kv = {
     if (alt.storniert) return alt; // idempotent
     if (!clean(grund)) throw new Error("Der Grund des Stornos ist Pflicht");
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
-    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+    const stand = stornoStand(artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }), alt, S.bewegungen); // 27.10.2026 · audit n°1 — le chantier VU PAR CETTE sortie (`stornoStand`, logic.js)
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     const m = Math.min(zahl(alt.menge), draussen);
@@ -1744,16 +1753,38 @@ const kv = {
     // d'empfaengerId) n'a personne a prevenir au-dela des acteurs du geste.
     if (clean(storniert.empfaengerId))
       await materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),
-        typ: "material_storno", prioritaet: "normal",
+        typ: "material_storno", prioritaet: "info", // 27.10.2026 · audit n°14 — « normal » n'est pas du vocabulaire (info / wichtig / kritisch)
         titel: "Ausgabe storniert",
         text: `${(artikel && artikel.name) || ""} · ${alt.baustelle || ""} — ${clean(grund)}`,
         ziel: { tab: "material" } });
     return { storniert, rueck };
   },
 
-  async qrEinzelKategorieSetzen(kategorie, aktiv, wer) {
+  async qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId = null) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const vorher = !!(S.qrEinzelKategorien || {})[kategorie];
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LE REGLAGE NE DOUBLAIT PAS, SON JOURNAL SI.
+    //
+    //  Le bloc ci-dessous a raison sur le REGLAGE : il POSE une valeur
+    //  (`[kategorie]: !!aktiv`), il n'empile rien, et reposer la meme valeur
+    //  ne double aucun reglage. Mais l'appel empile DEUX FOIS ailleurs : une
+    //  ligne de plus dans le journal prive `audit` et une ligne de plus au
+    //  Verlauf. Mesure du banc : deux departs du meme clic laissent 2 lignes
+    //  « qr_einzel_kategorie » pour un doigt qui a appuye une fois. Ce
+    //  journal-la est ce qui dit QUI a decide qu'un pan du Lager se compte
+    //  piece par piece : le lire double, c'est lire deux decisions.
+    //
+    //  LA CLEF VIENT DE L'EMETTEUR (`clientRequestId`, l'idiome de la maison
+    //  — `zeitbefundRepository.abrechnungNachtragen`, zeitbefund/repository.js
+    //  l.992-999) et se relit DANS le journal prive, qui est le magasin de
+    //  cette porte. Sans clef, le comportement d'hier tient : la ligne
+    //  « unveraendert » se pose et se nomme (doctrine K1690).
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && (S.audit || []).some((a) => a
+      && a.aktion === "qr_einzel_kategorie" && a.clientRequestId === ruf))
+      return S.qrEinzelKategorien || {};
     // 17.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC EST NOMME, PAS AVALE. J'ai
     // voulu le refuser ici ; le banc A13 tient la regle en clair : « on
     // n'invente pas un changement qui n'a pas eu lieu, et on ne cache pas
@@ -1765,7 +1796,7 @@ const kv = {
     // appuye sans que la maison change.
     const qrEinzelKategorien = { ...S.qrEinzelKategorien, [kategorie]: !!aktiv };
     const audit = [...S.audit, { id: uid(), aktion: "qr_einzel_kategorie", kategorie, aktiv: !!aktiv,
-      wer: clean(wer) || null, ts: new Date().toISOString() }];
+      wer: clean(wer) || null, clientRequestId: ruf, ts: new Date().toISOString() }];
     await sSet(MATERIAL_KEY, { ...S, qrEinzelKategorien, audit });
     // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Ce réglage décide si une catégorie entière
@@ -1794,9 +1825,9 @@ const kv = {
     if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
-    const pending = offeneRueckgabeMenge(S.rueckgaben, { artikelId, baustelle, maId, maName });
+    const pending = offeneRueckgabeMenge(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
     if (!offen || m > Math.max(0, offen.menge - pending))
-      throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge");
+      throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {
       id: uid(), artikelId, baustelle: clean(baustelle), menge: m,
       maId: clean(maId) || null, maName: clean(maName), fotoId, einheitNr: unit,
@@ -1813,7 +1844,7 @@ const kv = {
       nachher: { status: "Rückgabe in Prüfung" }, ts: neu.createdAt,
       daten: { ...neu, artikelName: artikel.name, einheit: artikel.einheit || "Stück" },
     }];
-    await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });
+    const tuer = !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
     // 11.09.2026 — « l'app doit être programmée de telle sorte que TOUT soit
     // documentable ». Le dépôt d'une Rückgabe était l'une des trois écritures
     // de ce module qui n'atteignaient que l'`audit` INTERNE : la décision
@@ -1821,13 +1852,13 @@ const kv = {
     // demande n'en avait aucune. Six mois plus tard, on lisait la réponse sans
     // jamais trouver la question. (Voir l'en-tête l.24 : `audit` sert le
     // module, `logEreignis` sert la maison — les deux, pas l'un OU l'autre.)
-    await logEreignis({ domaene: "material", aktion: "rueckgabe_eingereicht",
+    const meldeVerlauf = { domaene: "material", aktion: "rueckgabe_eingereicht",
       akteur: neu.maName, ref: neu.id,
       vorher: "bei Mitarbeiter", nachher: "Rückgabe in Prüfung",
       grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
       details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
-        baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } });
-    materialMelden(materialRueckgabePruefungNotif({ artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }));
+        baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } }; if (!wartet) await logEreignis({ ...meldeVerlauf, aktion: "rueckgabe_eingereicht" });   // r363.6 (K1-BAU-3636-A) : le code reste LITTÉRAL dans la porte — le balayage du Verlauf (aktionen-balayage.js) ne lit que `aktion:` DANS `logEreignis(…)` ; par la variable seule, le code vivant passait pour mort sans être historique
+    const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }; if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(materialRueckgabePruefungNotif(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
     return neu;
   },
 
@@ -1878,8 +1909,8 @@ const kv = {
       if (mein != null && (mengeZahl(alt.menge) || 0) > mein)
         throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
       if (alt.einheitNr != null) {
-        const saldo = S.bewegungen.filter((b) => b.artikelId === alt.artikelId && Number(b.einheitNr) === Number(alt.einheitNr))
-          .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
+        const saldo = einheitSaldo(alt.artikelId, alt.einheitNr, S.bewegungen);
+        // 27.10.2026 · audit n°5 — LA fonction de l'unité (storno/Fehlschlag écartés avec leur contre-écriture), plus une somme recopiée ici.
         if (saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager — Rückgabe bitte ablehnen");
       }
     }
@@ -2019,22 +2050,22 @@ const kv = {
       // zero et ne mesurerait rien. On compare la QUANTITE au disponible.)
       if (rueck) {
         const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
-        if ((zahl(rueck.menge) || 0) > stand.imLager)
+        if (rueck.zustand !== "defekt" && (zahl(rueck.menge) || 0) > stand.imLager) // 27.10.2026 · audit n°10 — un retour defekt n'est jamais entré au disponible : le retirer ne lui prend rien
           throw new Error("Diese Menge ist nicht im Lager verfügbar");
       }
       bewegungId = rueck ? rueck.id : null;
       bewegungen = rueck ? S.bewegungen.filter((b) => b.id !== rueck.id) : S.bewegungen;
     } else {
-      // Même verrou anti-double-retour que la première acceptation : on ne
-      // rend jamais plus que ce qui est encore dehors.
+      // Même verrou anti-double-retour que la première acceptation : on ne rend jamais plus que ce qui est encore dehors —
+      // ni plus que ce que CET homme porte encore (27.10.2026 · audit n°3 : le verrou S177-1 manquait ici).
       const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
       const key = Object.keys(standJetzt.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
       const nochDraussen = key ? standJetzt.jeBaustelle[key] : 0;
       if ((mengeZahl(alt.menge) || 0) > nochDraussen)
-        throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
+        throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen"); const mein = traegerBestand(S.bewegungen, { artikelId: alt.artikelId, baustelle: alt.baustelle, gesamtDraussen: nochDraussen, maId: alt.maId, maName: alt.maName }); if (mein != null && (mengeZahl(alt.menge) || 0) > mein) throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
       if (alt.einheitNr != null) {
-        const saldo = S.bewegungen.filter((b) => b.artikelId === alt.artikelId && Number(b.einheitNr) === Number(alt.einheitNr))
-          .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
+        const saldo = einheitSaldo(alt.artikelId, alt.einheitNr, S.bewegungen);
+        // 27.10.2026 · audit n°5 — LA fonction de l'unité, comme `rueckgabeEntscheiden` juste au-dessus.
         if (saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager — Rückgabe bitte ablehnen");
       }
       const rueckBewegung = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: alt.menge,
@@ -2160,7 +2191,7 @@ const kv = {
     // Lager les quatre pieces qu'il ne rapporte plus, et rien ne verifiait
     // qu'elles y sont encore. Le Lager pouvait passer sous zero — le meme
     // fantome que S177-2, par l'autre porte.
-    if (alt.typ === "rueckgabe" && delta < 0 && -delta > stand.imLager)
+    if (alt.typ === "rueckgabe" && alt.zustand !== "defekt" && delta < 0 && -delta > stand.imLager) // 27.10.2026 · audit n°10 — abaisser un retour defekt ne prend rien au disponible
       throw new Error("Diese Menge ist nicht im Lager verfügbar");
     const ts = new Date().toISOString();
     const neu = { ...alt, menge: neuM,
@@ -2277,7 +2308,7 @@ const kv = {
     // zero, donc on compare la QUANTITE au disponible, pas un stand negatif.)
     if (altRueck && !altRueck.transferId && !altStrittig) {
       const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
-      if ((zahl(altRueck.menge) || 0) > standJetzt.imLager)
+      if (altRueck.zustand !== "defekt" && (zahl(altRueck.menge) || 0) > standJetzt.imLager) // 27.10.2026 · audit n°10 — idem
         throw new Error("Diese Menge ist nicht im Lager verfügbar");
     }
     const zurueck = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;
@@ -2294,7 +2325,7 @@ const kv = {
     const korrStrittig = !!korrVonBs && zurueck > 0;
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
-      baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: null,
+      baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — idem à la correction
       zustand: (!korrStrittig && (zs === "defekt" || zs === "beschaedigt")) ? "defekt" : "einsatzbereit",
       notiz: `Annahme korrigiert — ${clean(grund)}`
         + (korrStrittig ? ` (strittig zurück auf ${korrVonBs}, nicht ins Lager)` : ""),
@@ -2437,7 +2468,7 @@ const kv = {
    *  l'autorité que `bewegungBuchen` interroge, l'exclut.
    *  ============================================================ */
   async verlustBuchen({ artikelId, art, baustelle, menge, grund, wer, fotoId, fotoName,
-    empfaenger, empfaengerId, rolle, schreibRechte }) {
+    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     if (art !== "verlust" && art !== "schaden") throw new Error("Unbekannte Bewegung");
@@ -2447,13 +2478,13 @@ const kv = {
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(grund)) throw new Error(art === "verlust"
       ? "Der Grund des Verlusts ist Pflicht" : "Die Beschreibung des Schadens ist Pflicht");
-    const m = zahl(menge);
+    const unit = einheitZahl(einheitNr); const m = unit ? 1 : zahl(menge); // 27.10.2026 · audit n°8 ③ — une unité perdue est UNE pièce, et nommée
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     if (m > draussen)
-      throw new Error("Auf dieser Baustelle liegt nicht so viel");
+      throw new Error("Auf dieser Baustelle liegt nicht so viel"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // audit n°8 ③ — l'unité doit être dehors, sur CE chantier
     // ============================================================
     //  05.09.2026, S43 — LE PORTEUR QUE LA PERTE DÉCHARGE (ordre de Wilfrid).
     //
@@ -2487,7 +2518,7 @@ const kv = {
     const neu = { id: uid(), artikelId, typ: art, menge: m,
       baustelle: clean(baustelle), wer: clean(wer) || null,
       empfaenger: traeger || null, empfaengerId: clean(empfaengerId) || null,
-      einheitNr: null,
+      einheitNr: unit, // 27.10.2026 · audit n°8 ③ — l'unité perdue se solde à SON registre (n°293), elle ne reste plus « bei mir »
       zustand: art === "schaden" ? "defekt" : "verloren",
       grund: clean(grund), notiz: (art === "verlust" ? "Verlust — " : "Schaden — ") + clean(grund),
       fotoId: fotoId || null, fotoName: clean(fotoName) || null, ts };
@@ -2737,7 +2768,7 @@ const _materialRepositoryRoh = {
   async fehlschlagVerbuchen(id, wer, grund) { return kv.fehlschlagVerbuchen(id, wer, grund); },
   // 04.09.2026, R6 — le retour du Fehlschlag passe par la MÊME file.
   async fehlschlagAufheben(id, wer, grund, opt) { return kv.fehlschlagAufheben(id, wer, grund, opt); },
-  async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
+  async qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   /** @rueckweg ausgabeStornieren — le dépôt suit la sortie qu'il rend ; annuler la sortie l'emporte. */
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },
@@ -2865,4 +2896,238 @@ export async function seedeDemoMaterial() {
   // personne n'ecoute.
   await Promise.all(semis);
   try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°4 — CE QU'UN MOUVEMENT RETIRÉ REND AU BESTAND.
+//
+//  `verlustBuchen` écrit le trou dans le patrimoine (`bestand − menge`, S43) ;
+//  son chemin de retour déclaré est `bewegungLoeschen` (`@rueckweg` de la
+//  façade). Le mouvement partait, la marchandise redevenait « draußen », et le
+//  Bestand restait amputé : 8 lampes réelles, 6 comptées, 4 disponibles au
+//  lieu de 6 (banc `audit-mat-04-…`). Ce que l'écriture avait retiré au
+//  patrimoine lui revient dans la MÊME écriture que le retrait.
+//
+//  Un Schaden, lui, n'avait rien pris au Bestand (la pièce cassée est au
+//  dépôt, S43) : le retirer ne rend rien — `defekt` se recalcule seul.
+// ============================================================
+function loeschBestand(S, alt) {
+  const inventar = (S && S.inventar) || [];
+  // 27.10.2026 · audit n°12 — une RÉPARATION retirée renvoie la pièce au
+  // defekt : elle doit donc être encore au Lager, sinon on la compterait deux
+  // fois (dehors chez celui qui l'a reprise ET defekt sur l'étagère). Même
+  // refus, même mot que `stornoAufheben`.
+  if (alt && alt.typ === "defekt_erledigt" && alt.art === "repariert") {
+    const artikel = inventar.find((a) => a && a.id === alt.artikelId);
+    if (artikel && (zahl(alt.menge) || 0) > artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).imLager)
+      throw new Error("Diese Menge ist nicht im Lager verfügbar");
+    return inventar;
+  }
+  // Une MISE AU REBUT retirée rend au patrimoine ce qu'elle lui avait pris,
+  // exactement comme un Verlust retiré.
+  const nimmtBestand = alt && (alt.typ === "verlust" || (alt.typ === "defekt_erledigt" && alt.art === "verschrottet"));
+  const zurueck = nimmtBestand ? (zahl(alt.menge) || 0) : 0;
+  if (!(zurueck > 0)) return inventar;
+  return inventar.map((a) => (a && a.id === alt.artikelId
+    ? { ...a, bestand: Math.round(((zahl(a.bestand) || 0) + zurueck) * 100) / 100 } : a));
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°11 — LES MOIS QUE LA REMISE À ZÉRO TOUCHE.
+//
+//  `bewegungenLeeren` emporte TOUS les mouvements et TOUTES les Rückgaben :
+//  chacun de leurs mois est interrogé, exactement comme `inventarLoeschen`
+//  (R1-14) le fait pour la cascade d'un article. Le mois se lit à Berlin.
+// ============================================================
+function journalMonate(S) {
+  return [...new Set([
+    ...((S && S.bewegungen) || []).filter(Boolean).map((b) => monatVonBerlin(b.ts)),
+    ...((S && S.rueckgaben) || []).filter(Boolean).map((r) => monatVonBerlin(r.createdAt || r.ts)),
+  ].filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort();
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°12 — LA PIÈCE DEFEKT A ENFIN UNE SORTIE.
+//
+//  Le 09.08, la maison a tranché que ce qui est cassé « EXISTE encore … il
+//  est physiquement au dépôt et quelqu'un doit décider de le réparer ou de le
+//  jeter. Il sort du DISPONIBLE, c'est tout » (`artikelStand`). La décision
+//  n'avait aucune porte : une perceuse réparée restait `defekt` pour
+//  toujours (jamais ressortable, le radar du Mindestbestand sonnait pour une
+//  pièce sur l'étagère), une perceuse jetée restait comptée au patrimoine, à
+//  son prix (banc `audit-mat-12-…`).
+//
+//  CE QUE LA PORTE ÉCRIT : un mouvement compensatoire `typ: "defekt_erledigt"`
+//  — sans Baustelle, sans porteur : il ne touche ni ce qui est dehors, ni la
+//  répartition des hommes — que `artikelStand` lit au compteur `defekt` :
+//   · « repariert »    → la pièce quitte `defekt` : elle redevient disponible ;
+//   · « verschrottet » → elle quitte `defekt` ET le patrimoine (`bestand −
+//     menge` sur la fiche, comme un Verlust) : le disponible ne perd AUCUNE
+//     pièce bonne.
+//
+//  LES CONTRÔLES, NOMMÉS (ceux des portes d'argent du 04.09) :
+//   · LE DROIT — `materialRechtFehler`, surcharge de la direction comprise ;
+//   · LE MOTIF — Pflicht : une pièce qui change de valeur dit pourquoi ;
+//   · LE PLAFOND — jamais plus que ce qui est `defekt` aujourd'hui ;
+//   · LE MOIS CLOS — l'écriture porte la date du jour, lue à Berlin ;
+//   · LE DOUBLE CLIC — `clientRequestId` (l'idiome de la maison) : un envoi
+//     déjà vu rend l'écriture déjà faite ;
+//   · LA TRACE — `audit` ET `logEreignis` ;
+//   · LE CHEMIN DE RETOUR — `bewegungLoeschen` retire le mouvement : la mise
+//     au rebut rend son Bestand (`loeschBestand`), la réparation n'est retirée
+//     que si la pièce est encore au Lager.
+//
+//  Elle est AJOUTÉE ici, après la façade, et enveloppée par la MÊME file et
+//  la MÊME garde que ses sœurs (`seriellesRepository`, `torWache`) : le corps
+//  du fichier ne change pas d'une ligne.
+// ============================================================
+export const DEFEKT_ERLEDIGT_ARTEN = ["repariert", "verschrottet"];
+// La porte d'abord, son corps ensuite : la file et la garde de ses sœurs, et
+// une méthode à part entière pour les bancs qui découpent la source par
+// méthode (n°158) — le corps qui trace est le SIEN, pas celui de la dernière
+// porte de la façade.
+const _defektTor = seriellesRepository(MATERIAL_KEY, {
+  /** @rueckweg bewegungLoeschen — une réparation ou une mise au rebut se retire, le Bestand rendu. */
+  async defektErledigen(a) { return defektErledigenRoh(a); },
+}, { wache: torWache("material") });
+materialRepository.defektErledigen = _defektTor.defektErledigen;
+async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, notiz = null,
+  clientRequestId = null, rolle, schreibRechte } = {}) {
+  const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+  if (rechtFehler) throw new Error(rechtFehler);
+  if (!DEFEKT_ERLEDIGT_ARTEN.includes(art)) throw new Error("Unbekannte Bewegung");
+  const S = norm(await sGet(MATERIAL_KEY, null));
+  const ruf = clean(clientRequestId) || null;
+  const schon = ruf ? S.bewegungen.find((b) => b && b.typ === "defekt_erledigt" && b.clientRequestId === ruf) : null;
+  if (schon) return schon;
+  const artikel = S.inventar.find((a) => a && a.id === artikelId);
+  if (!artikel) throw new Error("Artikel nicht gefunden");
+  const m = zahl(menge);
+  if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+  if (!clean(grund)) throw new Error(art === "verschrottet"
+    ? "Der Grund der Verschrottung ist Pflicht" : "Die Beschreibung der Reparatur ist Pflicht");
+  const ts = new Date().toISOString();
+  await monatSperrePruefen(ts, art === "verschrottet" ? "Verschrotten" : "Reparatur buchen");
+  const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+  if (m > stand.defekt) throw new Error("So viele defekte Teile liegen nicht im Lager");
+  const neu = { id: uid(), artikelId, typ: "defekt_erledigt", art, menge: m,
+    baustelle: null, wer: clean(wer) || null, empfaenger: null, empfaengerId: null, einheitNr: null,
+    zustand: art === "repariert" ? "einsatzbereit" : "verschrottet",
+    grund: clean(grund), notiz: (art === "repariert" ? "Repariert — " : "Verschrottet — ") + clean(grund)
+      + (clean(notiz) ? " · " + clean(notiz) : ""),
+    clientRequestId: ruf, ts };
+  const bestandVorher = zahl(artikel.bestand) || 0;
+  const bestandNachher = art === "verschrottet"
+    ? Math.round(Math.max(0, bestandVorher - m) * 100) / 100 : bestandVorher;
+  const artikelNeu = { ...artikel, bestand: bestandNachher };
+  const nachher = artikelStand(artikelNeu, [...S.bewegungen, neu], { verbrauch: S.verbrauch });
+  const audit = [...S.audit, { id: uid(), aktion: "material_defekt_erledigt", zielId: neu.id,
+    artikelId, artikel: artikel.name, baustelle: null, menge: m, wer: neu.wer, grund: neu.grund, ts,
+    vorher: { bestand: bestandVorher, defekt: stand.defekt, imLager: stand.imLager },
+    nachher: { bestand: bestandNachher, defekt: nachher.defekt, imLager: nachher.imLager, art },
+    daten: { ...neu } }];
+  await sSet(MATERIAL_KEY, { ...S,
+    inventar: S.inventar.map((a) => (a && a.id === artikelId ? artikelNeu : a)),
+    bewegungen: [...S.bewegungen, neu], audit });
+  await logEreignis({ domaene: "material", aktion: "material_defekt_erledigt",
+    akteur: neu.wer || "Material", rolle: rolle || null, grund: neu.grund, ref: neu.id,
+    vorher: `${bestandVorher} · defekt ${stand.defekt}`,
+    nachher: `${bestandNachher} · defekt ${nachher.defekt}`,
+    details: { artikelId, artikel: artikel.name, menge: m, art, einheit: artikel.einheit || "Stück",
+      wert: art === "verschrottet" ? Math.round((zahl(artikel.preis) || 0) * m * 100) / 100 : 0 } });
+  try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+  return neu;
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DER ABGELEITETE KATALOG GEHT NUR MIT EINER GESTE IN DAS
+//  MAGASIN. `norm` leitet die fehlenden Stammdaten-Artikel ab (siehe
+//  `uebersicht`) ; ohne diese Schranke würde JEDE Schreibung den ganzen Katalog
+//  mitschreiben. Ein abgeleiteter Artikel wird nur persistiert, wenn die Geste
+//  ihn VERÄNDERT hat (neues Objekt — die Türen kopieren, was sie ändern) oder
+//  ein Datensatz der Geste auf ihn zeigt (Bewegung, Rückgabe, Verbrauch,
+//  Nicht-erhalten). Am Dateiende : die Datei wird nach Zeilen zitiert.
+// ============================================================
+const ABGELEITET = new WeakSet();
+function abgeleitet(a) { ABGELEITET.add(a); return a; }
+function ohneUnberuehrtenKatalog(v) {
+  if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => ABGELEITET.has(a))) return v;
+  const benutzt = new Set();
+  for (const feld of ["bewegungen", "rueckgaben", "verbrauch", "nichtErhalten"])
+    for (const x of (Array.isArray(v[feld]) ? v[feld] : [])) if (x && x.artikelId) benutzt.add(x.artikelId);
+  return { ...v, inventar: v.inventar.filter((a) => !ABGELEITET.has(a) || benutzt.has(a.id)) };
+}
+function sSet(key, wert, ...rest) {
+  return sSetRoh(key, key === MATERIAL_KEY ? ohneUnberuehrtenKatalog(wert) : wert, ...rest);
+}
+
+// ============================================================
+//  r35 M1 (27.10.2026) — LE CODE DE L'ÉTIQUETTE EST UNIQUE. Il dérive de
+//  l'id (`matArtikelCode`) : une id frappée ici qui tomberait sur un code
+//  déjà porté est refrappée ; une id APPORTÉE par l'appelant (import,
+//  Stammdaten) qui le ferait est REFUSÉE en le nommant. Une modification ne
+//  change pas l'id, donc pas le code : les doublons d'avant restent
+//  modifiables (rapport : scripts/material-code-dubletten.mjs).
+//  `altbestand` : la reprise d'un inventaire EXISTANT (le monde VT2609 des
+//  bancs, une restauration) porte ses ids telles qu'elles sont — une
+//  collision qui existe déjà n'est pas créée par la reprise. L'écran ne
+//  pose jamais ce drapeau ; le serveur juge de son côté (trg_18).
+//  En fin de fichier : ce fichier est cité par ligne (LAUF 4, kontrollen ⑦).
+// ============================================================
+function artikelIdMitEindeutigemCode(artikel, inventar, altbestand) {
+  let neueId = artikel.id || uid();
+  for (let i = 0; !artikel.id && i < 5 && matCodeVergebenFehler({ id: neueId }, inventar); i++) neueId = uid();
+  const codeFehler = altbestand ? "" : matCodeVergebenFehler({ id: neueId }, inventar);
+  if (codeFehler) throw new Error(codeFehler);
+  return neueId;
+}
+// ============================================================
+//  K4-QR-NEU · 30.10.2026 — « NEUEN QR-CODE ERZEUGEN ». Passe par la porte
+//  `inventarSpeichern` (même droit `materialRechtFehler`, même file) avec
+//  `qrNeu: true`. Elle ne réécrit QUE la Kennung : jamais les champs du
+//  formulaire qu'un écran périmé porterait. `qrErsetzt` = la Kennung que
+//  l'écran montrait ("" pour le code dérivé de l'id) : si le magasin en porte
+//  déjà une autre, un autre clic ou un autre poste l'a renouvelée — on rend
+//  l'article tel quel, sans second tirage (pas deux QR coup sur coup).
+// ============================================================
+async function qrNeuErzeugen(alt, artikel, S, rolle) {
+  if (artikel.qrErsetzt !== undefined && String(artikel.qrErsetzt || "").toUpperCase() !== matQrKennung(alt)) return alt;
+  const wunsch = artikel.qrWunsch ? String(artikel.qrWunsch) : "";   // K1-MATERIAL-FIX-2 : le code choisi à la main (« QR-Code ändern »)
+  if (wunsch) { const f = matQrWunschFehler(wunsch, alt, S.inventar); if (f) throw new Error(f); }
+  const neu = matQrNeu(alt, S.inventar, { wunsch });
+  if (!neu) throw new Error(MAT_QR_KEIN_FREIER);
+  const ts = neu.qrNeuAm;
+  const wer = akteurPerson(verlaufAkteur()) || null;
+  const audit = [...S.audit, { id: uid(), aktion: "material_qr_neu", zielId: alt.id, artikelId: alt.id,
+    artikel: alt.name, wer, ts, vorher: { code: matArtikelCode(alt) }, nachher: { code: matArtikelCode(neu), art: wunsch ? "gewaehlt" : "gezogen" } }];
+  await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a && a.id === alt.id ? neu : a)), audit });
+  await logEreignis({ domaene: "material", aktion: "artikel_qr_neu", akteur: wer, rolle: rolle || null, ref: alt.id,
+    vorher: `${alt.name} · ${matArtikelCode(alt)}`, nachher: `${neu.name} · ${matArtikelCode(neu)}`,
+    details: { name: alt.name, codeVorher: matArtikelCode(alt), codeNachher: matArtikelCode(neu), art: wunsch ? "gewaehlt" : "gezogen" } });
+  return neu;
+}
+
+// ============================================================
+//  06.11.2026 · AUDIT-KOSTEN K05 — UN PRIX SAISI EN NOVEMBRE NE RÉÉCRIT PAS
+//  LE COÛT DE MARS. La sortie ne portait aucun prix : la Statistik
+//  (`kostenAusMaterial`) la valorisait au prix ACTUEL de l'article, et une
+//  hausse faisait bouger chaque mois passé, mois clos compris (décision 33 :
+//  « un mois clos ne bouge jamais »).
+//  Le point unique : le CHANGEMENT de prix (`inventarSpeichern`,
+//  `inventarFeld` — les deux seules portes qui l'écrivent). Juste avant, l'ANCIEN
+//  prix se fige sur chaque mouvement de l'article qui n'en porte pas encore
+//  (sorties, retours, Rückgaben refusées) : c'est exactement le prix en vigueur
+//  quand ils ont été écrits, puisqu'il n'avait pas changé depuis.
+//  Un ancien prix nul ou absent ne se fige pas : le premier prix saisi d'un
+//  article qui n'en avait pas COMPLÈTE l'historique, il ne le corrige pas
+//  (hypothèse la plus sûre, notée au RENDU). Rend les listes à réécrire, ou {}.
+// ============================================================
+function preisEinfrieren(S, alt, neuPreis) {
+  const p = Number(alt && alt.preis);
+  if (!(p > 0) || Number(neuPreis) === p) return {};
+  const stempeln = (x) => (x && x.artikelId === alt.id && x.preis == null ? { ...x, preis: p } : x);
+  return {
+    bewegungen: (S.bewegungen || []).map((b) => (b && (b.typ === "ausgabe" || b.typ === "rueckgabe") ? stempeln(b) : b)),
+    rueckgaben: (S.rueckgaben || []).map(stempeln),
+  };
 }

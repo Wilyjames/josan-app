@@ -65,6 +65,10 @@ export const AKTION_LABEL = {
   // 04.09.2026 (03 h 55), session — les portes de RETOUR construites a la ronde 6 (audit
   // ENTSCHEIDUNGEN-OHNE-RUECKWEG) emettent six codes neufs : leur libelle, sinon k1676 rougit.
   antrag_genehmigung_zurueckgenommen: "Genehmigung zurückgenommen",
+  // 31.10.2026 · FEHLER 71 (b) — `abwesenheitTor.zurueckziehen` : le Mitarbeiter
+  // reprend sa propre demande ouverte (schalter, Standard AUS). Code PROPRE,
+  // pour ne pas renommer les traces `antrag_storniert` de la Disposition.
+  antrag_zurueckgezogen: "Antrag vom Mitarbeiter zurückgezogen",
   // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
   // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
@@ -124,11 +128,12 @@ export const AKTION_LABEL = {
   bericht_gelesen_markiert: "Bericht als gelesen markiert",
   bericht_anlage_nachgereicht: "Bericht-Anhang nachgereicht",
   antrag_gestellt: "Antrag gestellt",
-  antrag_telefonisch: "Antrag telefonisch aufgenommen",
+  antrag_telefonisch: "Antrag telefonisch aufgenommen", antrag_aus_durchfuehrung: "Krankmeldung aus der Durchführung (zu klären)",
   artikel_angelegt: "Artikel angelegt",
   artikel_geaendert: "Artikel geändert",
-  artikel_geloescht: "Artikel gelöscht",
+  artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
+  aufgabe_abgelehnt: "Aufgabe abgelehnt (Dispo-Nachricht ohne Recht)",
   aufgabe_angelegt: "Aufgabe angelegt",
   // 29.09.2026 — MISSION D2 (F6), concept update 8. Trois verbes neufs, et
   // chacun dit ce que « Status der Aufgabe geändert » taisait : POURQUOI une
@@ -162,11 +167,17 @@ export const AKTION_LABEL = {
   // voisins, qui nomment les pièces ENTRANTES du dossier d'un salarié.
   ausgangsdokument_erzeugt: "Ausgangsdokument erzeugt",
   ausgangsdokument_version: "Neue Version des Ausgangsdokuments",
+  // 31.10.2026 · FEHLER 72 — DOK-SCHLANK (`lib/dokument/ablage.js#vorgaengerAuslagern`) :
+  // la version précédente, dépassée par la neuve et sans signature ni sortie,
+  // part aux archives. Le balayage voyait le code, la table non (k1676 ②).
+  ausgangsdokument_version_archiviert: "Vorversion des Ausgangsdokuments archiviert",
+  // r3638 · 01.11.2026 : la porte de l'archive a JETÉ (droit, réseau) — dit au Verlauf au lieu d'être avalé.
+  ausgangsdokument_version_archiv_fehler: "Vorversion nicht archiviert (Fehler der Archiv-Tür)",
   ausgangsdokument_exportiert: "Ausgangsdokument als PDF ausgegeben",
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
   // 30.09.2026 · Wortlaut 260 — une zone signée dans l'app, par sa personne.
-  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben",
+  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben", ausgangsdokument_unterschrift_nicht_uebernommen: "Unterschrift vom Server nicht übernommen",
   // 30.09.2026 · Wortlaut 263 — LE LN DIGITAL : la correction à la main du
   // Leistungsnachweis-Manager (②) et le retour du LN signé chez lui (⑥).
   ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
@@ -179,7 +190,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_papier_erfasst: "Papier-Leistungsnachweis erfasst",
   ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
   ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
-  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
+  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert", ln_korrektur_grundliste_geaendert: "Korrektur-Gründe als Auswahlliste umgestellt",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
   // TROIS CODES DE PLUS, et chacun est un FAIT que personne ne doit pouvoir
@@ -194,6 +205,10 @@ export const AKTION_LABEL = {
   // différentes pour un seul geste. L'envoi et le partage gardent de même leur
   // `…_gesendet`, qui porte son `weg` dans ses détails.
   ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
+  // W2 · 26.10.2026 — la quittance d'une Pflichtangabe par le LN-Manager
+  // (lib/dokument/quittung.js), motif obligatoire, et sa reprise.
+  ln_pflicht_quittiert: "Pflichtangabe des Leistungsnachweises als erledigt quittiert",
+  ln_pflicht_quittung_zurueck: "Quittung einer Pflichtangabe zurückgenommen",
   ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
   ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
   // 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU
@@ -234,6 +249,8 @@ export const AKTION_LABEL = {
   // K3 : les propositions de rattachement, une ligne par passage avec son
   // compte (même règle que le semis).
   dokumentregister_vorschlaege: "Zuordnungsvorschläge erzeugt",
+  datencenter_zurueckgestellt: "Auffälligkeit zurückgestellt (für alle Geräte)",
+  datencenter_zurueckgeholt: "Zurückgestellte Auffälligkeit zurückgeholt",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   // 01.10.2026 · décision 21-57 n°26 : l archivage a SON code, et pas celui du
   // changement d état. Un lecteur qui cherche pourquoi une feuille a quitté la
@@ -245,6 +262,9 @@ export const AKTION_LABEL = {
   // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
+  // 30.10.2026 · K1-AZK : les réglages de l'AZK (« gültig ab », append-only — lohn/azkEinstellungen.js).
+  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert",
+  azk_einstellung_zurueckgenommen: "AZK-Einstellung zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
   // 25.09.2026 — LE FILET QUI N A PAS PU ETRE POSE. Une restauration ecrit
@@ -270,11 +290,20 @@ export const AKTION_LABEL = {
   baustelle_name_entfernt: "Baustellen-Name entfernt",
   baustelle_teilweise_geloescht: "Baustelle teilweise gelöscht", // 03.09 (19 h), K-1691 : cascade partielle nommee
   baustelle_umbenannt: "Baustelle umbenannt",
+  // 31.10.2026 · FEHLER 72 — Meldung 11, la porte de retour du Ausgabe-QR
+  // (`material/baustellenQr.js#baustellenQrEntziehen`) : le jeton de la
+  // Baustelle est retiré, il ne vaut plus. Libellé pris au toast de l'écran
+  // (« Ausgabe-QR-Code gesperrt — er gilt nicht mehr »).
+  baustellen_qr_entzogen: "Ausgabe-QR-Code der Baustelle gesperrt",
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
+  // 06.11.2026 · hotfix des cascades (baustelleCascade.js, kaskadeVerweigern) : la reprise
+  // d'une cascade refusée (droit, ou cascade ouverte qui ne repart jamais seule) est un acte.
+  kaskade_wiederaufnahme_verweigert: "Wiederaufnahme der Kaskade verweigert",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
+  baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
@@ -295,7 +324,7 @@ export const AKTION_LABEL = {
   bestaetigt: "Bestätigt",
   bestaetigung_erinnert: "An die Bestätigung erinnert",
   bestaetigung_zurueckgenommen: "Bestätigung zurückgenommen",
-  bestaetigungen_verschoben: "Bestätigungen verschoben", // 03.09 (R08, Kasten dupliziert)
+  bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", zeitbefunde_umbenannt: "Zeitbefunde auf den neuen Namen umgehängt", lohn_sonderfaelle_umbenannt: "Lohn-Sonderfälle auf den neuen Namen umgehängt", lohn_freigaben_umbenannt: "Lohnfreigaben auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten) ; R3.3 (27.10.2026) : zeitbefunde/lohn_sonderfaelle/lohn_freigaben (client et mitarbeiter_umbenennen)
   bewegung_geloescht: "Bewegung gelöscht",
   bewertung_hinzugefuegt: "Bewertung hinzugefügt",
   bewertung_zurueckgenommen: "Bewertung zurückgenommen",
@@ -337,6 +366,14 @@ export const AKTION_LABEL = {
   distanzen_entfernt: "Entfernungen entfernt",
   distanzen_gesetzt: "Entfernungen gesetzt",
   distanzen_veraltet: "Entfernungen veraltet",
+  dispo_aufgabe_erledigt: "Dispo-Aufgabe erledigt",
+  dispo_empfehlung_als_aufgabe: "Dispo-Empfehlung als Aufgabe übernommen",
+  dispo_erinnerung_abgesagt: "Dispo-Erinnerung abgesagt",
+  dispo_frage_beantwortet: "Dispo-Frage beantwortet",
+  dispo_nachricht_gesendet: "Dispo-Nachricht gesendet",
+  dispo_nachricht_zurueckgenommen: "Dispo-Nachricht zurückgenommen",
+  dispo_nachrichten_uebernommen: "Dispo-Nachrichten abgeglichen",
+  dispo_reaktion: "Dispo-Reaktion",
   dokument_archiviert: "Dokument archiviert",
   // 05.09.2026, K-1676 ② (le libelle vit sur sa propre ligne : le balayage de
   // i18n.logik lit `^  code: "…",$` et ne verrait pas un commentaire de fin).
@@ -375,6 +412,12 @@ export const AKTION_LABEL = {
   personenzeile_geloescht: "Personenzeile gelöscht",
   zeile_verschoben: "Zeile im Wochenplan verschoben", // 08.10 (Wortlaut 455, lot E)
   verbrauch_schwelle_gespeichert: "Verbrauchsschwelle gespeichert",
+  // 24.10.2026 · le lot Weg-Toleranz (ordre de Wilfrid : « quand on calcule le
+  // Verbrauch par rapport au kilometre et au prix de l essence, on peut par
+  // exemple ajouter 5% sur le trajet ») emet ce code depuis
+  // kraftstoff/repository.js:1157. Le nom suit son voisin ci-dessus :
+  // le nom compose du reglage, puis le participe.
+  weg_toleranz_gespeichert: "Weg-Toleranz gespeichert",
   // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
   // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
   // correction déclarée et une efficacité vérifiée ont chacune leur code,
@@ -385,6 +428,8 @@ export const AKTION_LABEL = {
   nichtkonformitaet_ursache: "Ursachenanalyse festgehalten",
   nichtkonformitaet_massnahme: "Maßnahme zur Nichtkonformität erfasst",
   nichtkonformitaet_massnahme_zurueckgezogen: "Maßnahme zurückgezogen",
+  // 27.10.2026 R3.3 : zweite gleiche MA-Meldung ergaenzt den offenen Fall (Inhaber-Entscheid).
+  nichtkonformitaet_ergaenzt: "Nichtkonformität ergänzt",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
@@ -592,7 +637,7 @@ export const AKTION_LABEL = {
   kosten_geloescht: "Kosten gelöscht",
   kosten_zuordnung: "Kosten zugeordnet",
   kostenmodell_gesetzt: "Kostenmodell gesetzt",
-  kostenmodell_zurueckgesetzt: "Kostenmodell zurückgesetzt",
+  kostenmodell_zurueckgesetzt: "Kostenmodell zurückgesetzt", datev_einstellungen_gesetzt: "DATEV-Einstellungen gesetzt",   // EXT-06b · X1
   legacy_migriert: "Altdaten übernommen",
   ln_abgelehnt: "Leistungsnachweis abgelehnt",
   ln_akzeptiert: "Leistungsnachweis akzeptiert",
@@ -625,7 +670,7 @@ export const AKTION_LABEL = {
   // (modules/dateien/lohnexport.js). DEUX codes, parce que ce sont deux faits :
   // la pièce qui entre, et celle qu'un second export du même mois et du même
   // type remplace — cette dernière passe « archiviert », jamais détruite.
-  lohn_export_abgelegt: "Lohn-Export abgelegt",
+  lohn_ausgleich_vorgemerkt: "Lohn-Ausgleich für den Folgemonat vorgemerkt", lohn_export_abgelegt: "Lohn-Export abgelegt",
   lohn_export_ersetzt: "Lohn-Export ersetzt",
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",
@@ -672,7 +717,7 @@ export const AKTION_LABEL = {
   // 12.09.2026 — l'archivage des anciennes conversations (ordre de Wilfrid).
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
-  nachtrag_erfasst: "Nachtrag erfasst",
+  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",
@@ -749,7 +794,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
-  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet",
+  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
   rechnung_manuell_entfernt: "Von Hand erfasste Rechnung entfernt",
   rechnung_manuell_erfasst: "Rechnung von Hand erfasst",
   rechnung_manuell_zugeordnet: "Rechnung von Hand zugeordnet",
@@ -864,6 +909,7 @@ export const AKTION_LABEL = {
   vertrag_angelegt: "Vertrag angelegt",
   vertrag_beendet: "Vertrag beendet",
   vertrag_geaendert: "Vertrag geändert",
+  vertrag_storniert: "Vertrag storniert",   // R33 : unterkunftVertragRepository.stornieren (vor Beginn)
   "vertragsart geaendert": "Vertragsart geändert",
   "verwaister stundenlohn entfernt": "Verwaister Stundenlohn entfernt",
   vorschlaege_berechnet: "Vorschläge berechnet",
@@ -892,6 +938,7 @@ export const AKTION_LABEL = {
   zahlung_geplant: "Zahlung geplant",
   zahlung_in_klaerung: "Zahlung in Klärung",
   zahlung_klaerung_aufgehoben: "Klärung der Zahlung aufgehoben",
+  zahlungsplan_abgeglichen: "Zahlungsplan abgeglichen",   // 07.11 · train 24 : unterkunft-f2 (repository.js, Vertrag geändert → Zahlungsplan an den Vertrag angepasst)
   ziel_angelegt: "Ziel angelegt",
   ziel_geaendert: "Ziel geändert",
   ziel_geloescht: "Ziel gelöscht",
@@ -925,7 +972,7 @@ export const AKTION_LABEL = {
   ablehnung_aufgehoben: "Ablehnung aufgehoben",
   anfrage_wieder_geoeffnet: "Anfrage wieder geöffnet",
   ausgabe_fehlschlag_aufgehoben: "Fehlschlag der Ausgabe aufgehoben",
-  belegung_wieder_geoeffnet: "Belegung wieder geöffnet",
+  belegung_wieder_geoeffnet: "Belegung wieder geöffnet", aufenthalt_entfernt: "Aufenthalt entfernt",
   bestaetigung_aufgehoben: "Bestätigung aufgehoben",
   bewertung_geloescht: "Bewertung gelöscht",
   buero_pruefung_aufgehoben: "Büroprüfung aufgehoben",
@@ -962,8 +1009,11 @@ export const AKTION_LABEL = {
   zugang_aktiviert: "Zugang aktiviert",
   zugang_deaktiviert: "Zugang deaktiviert",
   zugang_eingeladen: "Zugang eingeladen",
+  einladung_erneut_gesendet: "Einladung erneut gesendet",   // AUD-D01-G1-009 (04.11.2026) : la trace serveur du renvoi (admin-accounts reinvite)
+  konto_umgehaengt: "Konto umgehängt",   // D9 (04.11.2026, décision n°9) : la trace serveur de « Konto umhängen » (admin-accounts kontoUmhaengen)
   zugang_geloescht: "Zugang gelöscht",
   zuordnung_angelegt: "Zuordnung angelegt",
+  zuordnung_nach_protokoll_offen: "Zuordnung nach Protokoll offen",
   zuordnung_beendet: "Zuordnung beendet",
   zuordnung_geaendert: "Zuordnung geändert",
   zuordnung_mit_hinweis: "Zuordnung mit Hinweis",
@@ -997,7 +1047,7 @@ export const AKTION_LABEL = {
   pausenregel_standard: "Pausenregel zurückgesetzt",
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
-  steuerklasse_geaendert: "Steuerklasse geändert",
+  steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
   vertragsart_geaendert: "Vertragsart geändert",
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert",
@@ -1021,8 +1071,8 @@ export const AKTION_LABEL = {
   //  au-dessus, marquées historiques : le Verlauf de production en porte
   //  depuis le 17.08.
   // ----------------------------------------------------------
-  absenz_regel_geaendert: "Abwesenheitsregel geändert",
-  absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt",
+  absenz_regel_geaendert: "Abwesenheitsregel geändert", urlaubsentgelt_geaendert: "Urlaubsentgelt-Regel geändert", up_regel_ab_geaendert: "UP-Regel-Stichtag geändert",
+  absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt", azk_auszahlung_geaendert: "AZK-Auszahlungsregel geändert",   // B-13 (K1E-17) : Abbau bezahlt / Aufbau ausgezahlt / gilt ab
   lohn_regel_geaendert: "Lohnregel geändert",
   nachweis_satz_geaendert: "Nachweissatz geändert",
   pausenregel_geaendert: "Pausenregel geändert",
@@ -1139,7 +1189,15 @@ export const AKTION_LABEL = {
   unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt",
   unterkunft_rueckblick_gesetzt: "Unterkunft-Rückblick festgehalten",
   unterkunft_schritt_gesetzt: "Unterkunft-Schritt gesetzt",
+  // 24.10.2026 · la marque que l'Einsatzleiter pose sur un couple (personne,
+  // chantier) depuis elMarke.js. Le nom suit le patron de ses voisins ci-dessus,
+  // « Unterkunft-<Nomen> <Partizip> » : pas « Recht », qui designe ailleurs dans
+  // l'app un droit d'ecriture et se lirait de travers dans le journal.
+  unterkunft_el_marke_gesetzt: "Unterkunft-EL-Marke gesetzt",
+  unterkunft_el_marke_entfernt: "Unterkunft-EL-Marke entfernt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
+  papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
+  papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
   buero_bearbeitet: "Büro-Eintrag bearbeitet",
@@ -1211,7 +1269,7 @@ export const AKTION_LABEL = {
   // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
   material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
-  material_verlust: "Material als verloren gemeldet",
+  material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
   machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",
@@ -1249,7 +1307,7 @@ export const AKTION_LABEL = {
   zeitbefund_ist_gesetzt: "Ist-Zeiten erfasst",
   zeitbefund_abwesenheit: "Abwesenheit eingetragen",
   zeitbefund_korrigiert: "Zeitbefund korrigiert",
-  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
+  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert", zeitbefund_korrigiert_monat_unlesbar: "Zeitbefund korrigiert — Monatsabschluss nicht lesbar, wie geschlossen behandelt",   // H3 · tour 3 : un mois que rien ne dit clos ne se dit pas « nach Monatsabschluss »
   zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
   // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
   // Pas de code « nach_abschluss » ici, et c'est la règle : un mois clos
@@ -1308,6 +1366,10 @@ export const AKTION_LABEL = {
   // `plan_halb_gespeichert` (App.jsx:22534) : l ecriture du plan n a passe
   // QU EN PARTIE, et chaque Hinweis dit lequel. Le detail est dans `grund`.
   plan_halb_gespeichert: "Plan nur teilweise gespeichert",
+  // `client_fehler` (diagnose/errorLog.js, LAUF 4 · sante-prod S2) : une erreur
+  // de l'appareil, NETTOYÉE (sans stack ni donnée personnelle), remontée au
+  // journal du serveur (domaene « system »). Le détail est dans `details`.
+  client_fehler: "Fehler auf einem Gerät gemeldet",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

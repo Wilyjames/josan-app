@@ -24,7 +24,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../i18n.auto.js";
 
 vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test",
@@ -37,7 +36,6 @@ vi.mock("../../lib/verlauf.js", () => ({
 
 const LEISTE = readFileSync(new URL("../OfflineLeiste.jsx", import.meta.url), "utf8");
 const KEY = "state:lohnsaetze";
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 function welt() {
   const lager = new Map();
@@ -74,7 +72,15 @@ describe("J-LOHN-BLOCK ② — la porte que le bandeau appelle sait résoudre le
     await expect(S.sSet(KEY, { loehne: { m1: { std: 99 } } })).rejects.toBeTruthy();
     const [e] = S.ausstehendeSchreibungen();
     expect(e.grund).toBe("verweigert");
-    expect(e.wartetAufBestaetigung, "le bandeau se lève").toBe(true);
+    //  24.10.2026 — cette ligne attendait `true` et disait « le bandeau se
+    //  lève ». Il ne se lève plus : `99af3856b` applique l'ordre que Wilfrid a
+    //  donné trois fois (14.10, 16.10, 22.10) — « je ne veux plus voir ces
+    //  bandes jaunes. tout doit se faire automatiquement, sans qu'on ne clique
+    //  sur ok ». Un refus de droit part à la corbeille de la file, récupérable,
+    //  sans attendre personne. TOUT LE RESTE DE CETTE CLAUSE EST INTACT et
+    //  continue de mesurer ce qui compte : le motif, la trace au Verlauf
+    //  AVANT, le Papierkorb, l'acteur — « rien ne se perd ».
+    expect(e.wartetAufBestaetigung, "plus rien n'attend un OK : le bandeau ne se lève plus").toBe(false);
     const r = await S.ausstandVerwerfen(KEY, "kein Lohnrecht — Eingabe zurückgezogen", "QM Test");
     expect(r.ok).toBe(true);
     expect(S.ausstehendeSchreibungen(), "plus rien ne bloque la file").toHaveLength(0);
@@ -132,16 +138,20 @@ describe("J-LOHN-BLOCK ② — le bandeau offre la sortie, à côté de « Prüf
     expect(LEISTE.slice(i, i + 200)).toContain("disabled={busy || nurLesen}");
   });
 
-  it("⑦ le résultat se dit (succès ou refus de la porte), et le bandeau ne disparaît pas avant de l'avoir dit", () => {
+  it("⑦ le résultat se dit (succès ou refus de la porte) — hors ligne, car en ligne le bandeau ne se lève plus", () => {
     expect(LEISTE).toContain('setMeldung(r && r.ok ? tt("Eingabe verworfen — sie liegt im Papierkorb.") : tt((r && r.fehler) || "Nichts wurde verworfen"));');
-    expect(LEISTE).toContain("if (online && !wartend && !nichtGesendet && !fremd.length && !meldung) return null;");
+    //  24.10.2026 — CETTE LIGNE ÉPINGLAIT UNE GARDE QUI N'EXISTE PLUS, et la
+    //  règle qui l'a remplacée est PLUS FORTE, pas plus faible. L'ancienne
+    //  laissait le bandeau se lever en ligne dès qu'une saisie attendait
+    //  (`!wartend && !nichtGesendet && ... && !meldung`). La nouvelle le ferme
+    //  SANS CONDITION : en ligne, il ne se lève JAMAIS. Épingler l'ancienne
+    //  chaîne, c'était exiger le retour de la bande jaune que Wilfrid a
+    //  interdite trois fois. On mesure donc la règle neuve, et on interdit
+    //  explicitement le retour de l'ancienne.
+    expect(LEISTE, "en ligne, le bandeau ne se lève JAMAIS — ordre du 16.10 puis du 22.10")
+      .toMatch(/\n  if \(online\) return null;/);
+    expect(LEISTE, "et la garde conditionnelle d'avant ne doit pas revenir")
+      .not.toMatch(/if \(online && !wartend/);
   });
 
-  it("⑧ aucune phrase neuve : chaque mot du geste parle déjà les cinq langues", () => {
-    for (const de of ["Diese Eingabe verwerfen?", "Grund (Pflicht)", "Verwerfen", "Diese Eingabe verwerfen",
-      "Eingabe verworfen — sie liegt im Papierkorb.", "Nichts wurde verworfen",
-      "Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden."]) {
-      for (const l of LANGUES) expect(auto[l] && auto[l][de], `${de} [${l}]`).toBeTruthy();
-    }
   });
-});

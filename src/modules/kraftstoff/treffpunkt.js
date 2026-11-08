@@ -34,6 +34,7 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
+import { punktAusKartenUrl, punktAusText, istKurzLink, istKartenLink } from "../../lib/kartenpunkt.js";
 import { plzVon } from "../../lib/geo.js";
 
 /** Le motif du refus — ce que le banc relit, et ce que l'ecran peut dire au
@@ -132,4 +133,142 @@ export function treffpunktFuerBaustelle({ baustelle = "", eintraege = [] } = {})
     kandidaten,
     quelle: "wochenplan",
   };
+}
+
+// ============================================================
+//  r363.8 · 01.11. — DER TREFFPUNKT DER SCHICHT WIRD DAS ZIEL.
+//
+//  Inhaber, 01.11. 02:03 Paris (Nachricht an den Koordinator K1, Screenshot
+//  MA « Neue Anfrage » ; Auftrag K1-BAU-FUELZIEL) : « Quand on fait le
+//  anfrage pour le carburant et qu'on choisit une mission qui est dans le
+//  wochebplan, le ziel adresse de la mission, c'est le treffpunkt qui est
+//  entré dans le Warenplan concernant cette mission. Corrige »
+//
+//  Dieser neuere Wortlaut geht der Regel « propose, jamais impose » vom 22.10.
+//  vor : der Treffpunkt DIESER Schicht belegt die Ziel-Adresse automatisch
+//  vor — sichtbar markiert, jederzeit aenderbar. Was bleibt, ist der Schutz
+//  vor der Uhrzeit : eingesetzt wird nur, was nach dem Entfernen von Etikett,
+//  Uhrzeiten und Datumsangaben NOCH eine Adresse ist. « Treffpunkt: 07:00 »
+//  bleibt draussen, auch wenn `treffpunktAdresse` es als Text gelten liesse.
+// ============================================================
+
+/** Woher die Ziel-Adresse kommt — die Marke am Feld liest das. */
+export const ZIEL_QUELLE = Object.freeze({
+  treffpunkt: "treffpunkt", baustelle: "baustelle", manuell: "manuell",
+});
+
+const ETIKETT_RE = /^\s*treffpunkt\s*(ist|am|um|:|-)?\s*/i;
+const UHRZEIT_RE = /\b(um|ab|gegen)?\s*\d{1,2}\s*[:.]\s*\d{2}(\s*(uhr|h)\b)?|\b(um|ab|gegen)?\s*\d{1,2}\s*uhr\b/gi;
+const DATUM_RE = /\b\d{1,2}\.\s*\d{1,2}\.(\s*\d{2,4})?/g;
+
+/** Der Treffpunkt als ZIEL-Adresse : der Adress-Text ohne Etikett, Uhrzeit
+ *  und Datum — oder `null`, wenn danach keine Adresse mehr uebrig ist. */
+export function treffpunktZiel(tp) {
+  const r = treffpunktAdresse(tp);
+  if (!r || !r.adresse) return null;
+  const rest = clean(r.adresse.replace(ETIKETT_RE, "").replace(DATUM_RE, " ").replace(UHRZEIT_RE, " ")
+    .replace(/\s*,(\s*,)+/g, ",").replace(/^[\s,;·-]+|[\s,;·-]+$/g, ""));
+  if (!rest || ZEIT_RE.test(rest)) return null;
+  if (!plzVon(rest) && !STRASSE_RE.test(rest)) return null;
+  return rest;
+}
+
+/** DIE ZIEL-ADRESSE BEI DER WAHL EINER SCHICHT. Rend `{ zielAdresse, zielQuelle }`.
+ *  ① Hat der MA das Ziel bei einer vorher gewaehlten Schicht selbst geaendert
+ *    (`zielQuelle === "manuell"`, nicht leer) : es bleibt.
+ *  ② Sonst : der Treffpunkt dieser Schicht, wenn er eine Adresse ist.
+ *  ③ Sonst : wie bisher die Adresse des Kastens/der Baustelle. */
+export function zielBeiSchichtwahl({ schicht = null, entwurf = {} } = {}) {
+  const s = schicht || {};
+  const e = entwurf || {};
+  if (!e.besonderheit && e.schichtId && e.zielQuelle === ZIEL_QUELLE.manuell && clean(e.zielAdresse))
+    return { zielAdresse: e.zielAdresse, zielQuelle: ZIEL_QUELLE.manuell };
+  return zielVorschlagDerSchicht(s);
+}
+
+/** Was die Schicht SELBST als Ziel vorschlaegt, ohne Ruecksicht auf eine
+ *  Eingabe des MA : der Treffpunkt, wenn er eine Adresse ist, sonst die
+ *  Adresse des Kastens/der Baustelle. */
+export function zielVorschlagDerSchicht(schicht) {
+  const s = schicht || {};
+  const ziel = treffpunktZiel(s.tp);
+  if (ziel) return { zielAdresse: ziel, zielQuelle: ZIEL_QUELLE.treffpunkt };
+  return { zielAdresse: s.zielAdresse, zielQuelle: ZIEL_QUELLE.baustelle };
+}
+
+/** Folge-Delta B (01.11.) : die Eingabe des MA ist beim Schichtwechsel
+ *  GEBLIEBEN (`zielBehalten`) und weicht vom Vorschlag der neuen Schicht ab.
+ *  Dann sagt das Ecran es und bietet den Vorschlag an — es ueberschreibt nie.
+ *  Rend den Vorschlag `{ zielAdresse, zielQuelle }` oder `null`. */
+export function zielBehaltenVorschlag(entwurf, schicht) {
+  const e = entwurf || {};
+  if (!e.zielBehalten || e.besonderheit || e.zielQuelle !== ZIEL_QUELLE.manuell || !schicht) return null;
+  const v = zielVorschlagDerSchicht(schicht);
+  if (!clean(v.zielAdresse) || clean(v.zielAdresse) === clean(e.zielAdresse)) return null;
+  return v;
+}
+
+// ============================================================
+//  r363.8 · 01.11. — KARTEN-LINK ODER KOORDINATE : DAS SYSTEM SUCHT DIE ADRESSE.
+//
+//  Inhaber, 01.11. ~02:10 Paris (Zusatz an den Koordinator K1, Auftrag
+//  K1-BAU-FUELZIEL, gekuerzt) : « Le trèffpunkt peut être un lien map ou un
+//  point cardinal. Il faudrait que le système puisse [trouver] de ce genre de
+//  choses l'adresse correspondante. … Mais le style adresse doit rester
+//  éditable. On doit pouvoir, malgré tout, mettre l'adresse qu'on veut. »
+//
+//  Die Reihenfolge : ① ein Adress-TEXT im Treffpunkt gewinnt (sofort, ohne
+//  Netz, `zielBeiSchichtwahl`) ; ② sonst ein Punkt — aus einem Karten-Link
+//  oder einer Koordinate im Text, ein Kurz-Link ueber den Server — und dessen
+//  Adresse (Rueckwaerts-Geocoding). Scheitert das, bleibt das heutige Ziel,
+//  und das Ecran sagt es, mit dem Link zum Oeffnen. Eine Uhrzeit ist nie ein
+//  Punkt (`punktAusText` verlangt drei Nachkommastellen).
+// ============================================================
+
+/** Was am Treffpunkt ein ORT ist, wenn er keine Adresse als Text ist.
+ *  `{ art: "punkt", punkt, url }` | `{ art: "kurzlink", url }` |
+ *  `{ art: "link", url }` (Karten-Link ohne lesbaren Punkt) | `null`. */
+export function treffpunktOrt(tp) {
+  const roh = clean(tp);
+  if (!roh || treffpunktZiel(roh)) return null;
+  const { text, url } = treffpunktTeile(roh);
+  if (url) {
+    const p = punktAusKartenUrl(url);
+    if (p) return { art: "punkt", punkt: p, url };
+    if (istKurzLink(url)) return { art: "kurzlink", url };
+  }
+  const pt = punktAusText(url ? text : roh);
+  if (pt) return { art: "punkt", punkt: pt, url: url || null };
+  if (url && istKartenLink(url)) return { art: "link", url };
+  return null;
+}
+
+/** Die ADRESSE zum Treffpunkt-Ort. Die Wege werden hineingereicht (Bank :
+ *  Netz gemockt) : `adresseAusPunkt` (lib/geo.js), `kurzLinkPunkt`
+ *  (lib/kartenlink.js). Rend `null` (kein Ort) oder
+ *  `{ adresse, url, punkt, grund }` — `adresse` null heisst : gescheitert. */
+export async function treffpunktZielAufloesen(tp, { adresseAusPunkt, kurzLinkPunkt } = {}) {
+  const ort = treffpunktOrt(tp);
+  if (!ort) return null;
+  let p = ort.punkt || null;
+  if (!p && ort.art === "kurzlink" && kurzLinkPunkt) {
+    try { const r = await kurzLinkPunkt(ort.url); p = (r && r.punkt) || null; } catch { p = null; }
+  }
+  if (!p) return { adresse: null, url: ort.url, punkt: null, grund: ort.art === "kurzlink" ? "kurzlink" : "kein_punkt" };
+  let a;
+  try { a = adresseAusPunkt ? await adresseAusPunkt(p) : null; } catch { a = null; }
+  const anzeige = clean(a && a.adresse && a.adresse.anzeige);
+  if (!anzeige || ZEIT_RE.test(anzeige))
+    return { adresse: null, url: ort.url, punkt: p, grund: (a && a.grund) || "keine_adresse" };
+  return { adresse: anzeige, url: ort.url, punkt: p, grund: "" };
+}
+
+/** Das Ergebnis der Aufloesung auf den Entwurf legen — NUR wenn noch dieselbe
+ *  Schicht gewaehlt ist und der MA das Ziel nicht inzwischen selbst geaendert
+ *  hat. Sonst bleibt der Entwurf, wie er ist (dasselbe Objekt). */
+export function zielNachAufloesung(entwurf, schichtId, ergebnis) {
+  const e = entwurf || {};
+  if (!ergebnis || !ergebnis.adresse) return e;
+  if (e.besonderheit || e.schichtId !== schichtId || e.zielQuelle === ZIEL_QUELLE.manuell) return e;
+  return { ...e, zielAdresse: ergebnis.adresse, zielQuelle: ZIEL_QUELLE.treffpunkt };
 }

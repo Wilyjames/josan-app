@@ -36,13 +36,19 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OEIL = readFileSync(join(RACINE, "scripts", "v10", "oeil", "oeil.mjs"), "utf8");
 const RONDE = readFileSync(join(RACINE, "scripts", "v10", "moteur", "ronde.mjs"), "utf8");
 const AUTH = readFileSync(join(RACINE, "src", "AuthGate.jsx"), "utf8");
+const ZUG = readFileSync(join(RACINE, "src", "components", "ZugVideo.jsx"), "utf8");
 
 describe("v10 · l'Œil et le gel de la video (n426)", () => {
   it("① l'Anmeldung pose bien un poster derriere sa video — la reference du banc", () => {
     // Si l'ecran perd son poster ou son preload, la double image disparait
     // et ce banc doit tomber ici plutot que garder une garde inutile.
-    expect(AUTH).toMatch(/poster=/);
-    expect(AUTH).toMatch(/preload="metadata"/);
+    // R3.5 · 28.10.2026 (perf (4)(c)) : la vidéo vit dans components/ZugVideo.jsx —
+    // d'abord l'affiche seule (<img>), la vidéo (poster + preload="none") après 1,5 s.
+    // Les deux images restent possibles au déclic : la garde de l'Œil reste due.
+    expect(AUTH).toMatch(/<ZugVideo /);
+    expect(ZUG).toMatch(/poster=/);
+    expect(ZUG).toMatch(/preload="none"/);
+    expect(ZUG).toMatch(/src="\/rail-bg\.jpg"/);
   });
 
   it("② l'Œil attend les DONNEES avant de figer, il ne se contente plus de seeker", () => {

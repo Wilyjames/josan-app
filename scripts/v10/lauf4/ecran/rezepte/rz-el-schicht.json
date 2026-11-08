@@ -1,0 +1,83 @@
+{
+  "familie": "rz-el-schicht",
+  "schirm": "plan",
+  "braucht": [
+    "datum",
+    "baustelleName",
+    "von",
+    "bis",
+    "funktion",
+    "maId",
+    "maName"
+  ],
+  "schritte": [
+    {
+      "warte": "wochenplan.raster"
+    },
+    {
+      "klick": "[data-anker=\"wochenplan.zeile\"][title=\"${eingabe.baustelleName}\"]",
+      "nav": true,
+      "wenn": "[data-anker=\"wochenplan.zeile\"][title=\"${eingabe.baustelleName}\"]"
+    },
+    {
+      "lies": "#k2-detail [data-anker=\"kasten-titel\"]",
+      "wert": "$eingabe.baustelleName",
+      "wenn": "[data-anker=\"wochenplan.zeile\"][title=\"${eingabe.baustelleName}\"]"
+    },
+    {
+      "klick": "einsatzleiter-plan-kasten-poser",
+      "wennNicht": "[data-anker=\"wochenplan.zeile\"][title=\"${eingabe.baustelleName}\"]"
+    },
+    {
+      "fuelle": "#k2-detail [data-anker=\"kasten-titel\"]",
+      "wert": "$eingabe.baustelleName",
+      "wennNicht": "[data-anker=\"wochenplan.zeile\"][title=\"${eingabe.baustelleName}\"]"
+    },
+    {
+      "klick": "#k2-detail [data-anker=\"kasten.tag\"][data-datum=\"${eingabe.datum}\"]:not(.on)",
+      "wenn": "#k2-detail [data-anker=\"kasten.tag\"][data-datum=\"${eingabe.datum}\"]:not(.on)"
+    },
+    {
+      "fuelle": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"kasten-uhrzeit\"]",
+      "wert": "${eingabe.von}-${eingabe.bis}"
+    },
+    {
+      "miss": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-funktion\"]",
+      "als": "zeilenVorher"
+    },
+    {
+      "miss": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-funktion\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.baustelleName}\"]",
+      "als": "maVorher"
+    },
+    {
+      "klick": "#k2-detail [data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]"
+    },
+    {
+      "miss": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-funktion\"]",
+      "soll": "$mess.zeilenVorher",
+      "plus": 1
+    },
+    {
+      "miss": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-funktion\"]",
+      "attr": "data-zeile",
+      "als": "neueZeile"
+    },
+    {
+      "waehle": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-funktion\"][data-zeile=\"${mess.neueZeile}\"][data-ma=\"\"]",
+      "text": "$eingabe.funktion"
+    },
+    {
+      "fuelle": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-gemeldet\"][data-zeile=\"${mess.neueZeile}\"][data-ma=\"\"] [data-anker=\"k2-gemeldet-feld\"]",
+      "wert": "$eingabe.maName"
+    },
+    {
+      "warte": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-funktion\"][data-zeile=\"${mess.neueZeile}\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.baustelleName}\"]"
+    },
+    {
+      "miss": "#k2-detail .k2-day:has([data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]) [data-anker=\"k2-funktion\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.baustelleName}\"]",
+      "soll": "$mess.maVorher",
+      "plus": 1
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep. Le chemin de l'écran qui pose une Schicht, joué pas à pas sur la démo locale (`?dev=dispo`, aucune requête sortante) avant d'être écrit ici : « + Baustelle » (`einsatzleiter-plan-kasten-poser`, App.jsx addB) ouvre UN Kasten neuf, le seul rendu en carte (`.bcard.k2`) — ses ancres sont donc uniques dans la page ; le nom du chantier (`kasten-titel`, StabilesFeld k2-name, App.jsx ~9892) ; la puce du jour visée par sa DATE (`kasten.tag` + `data-datum`, App.jsx ~10024) ; l'heure en UN champ « von-bis » (`kasten-uhrzeit`, GeduldigesFeld, App.jsx ~10236 ; l'interpolation `${eingabe.von}-${eingabe.bis}` existe dans schritte.mjs depuis le 12.10, le motif « sans concaténation » de l'ancien `ecran.spielbar:false` était périmé) ; « + Mitarbeiter » du MÊME jour (`kasten.mitarbeiter-plus` + `data-datum`, App.jsx ~10947) ; la Funktion, liste native (`k2-funktion`, App.jsx ~10785) ; le nom tapé en entier puis quitté — NamensWahl pose la personne unique qu'il désigne (mesuré : `data-ma` de la ligne passe à l'id). Le dernier pas LIT que la ligne porte le bon homme et le bon chantier : sans lui, un nom ambigu laisserait la cellule vide et le geste se dirait vert. Ce que le banc fait autrement : il réutilise le Kasten de (chantier, homme) s'il existe déjà dans la semaine ; l'écran en pose un neuf à chaque geste. Les lectures (homme, chantier, jour, heures) sont les mêmes ; le nombre de cartes diffère, et la différence est dite ici. 05.11.2026 — pas ancrés au Kasten OUVERT (#k2-detail, App.jsx:12183 : seul le Kasten ouvert rend son éditeur) et à la ligne VIDE de ce chantier (data-baustelle, data-ma=\"\"), au lieu du « premier élément visible ». Mesuré à blanc (écritures bloquées) : 150 SA / Camille Perrin pose m03 au blur (candidat unique, NamensWahl abschliessen). Les gestes 100 SI sont REFUSÉS au staging par la cellule elle-même : « nicht planbar als SI » faute du Dokumenttyp « SIM5 — Pièce de jeu (exercice S010) », obligatoire pour SI — écart de données du staging, pas défaut de recette. 05.11.2026 (soir) — DÉCISION DE WILFRID : LE KASTEN DU CHANTIER EST RÉUTILISÉ, comme au banc ; plus aucun jumeau. Les pas portent une CONDITION lue dans la page (`wenn` / `wennNicht`, schritte.mjs, lecture seule donc jouée aussi à blanc, avec 4 s d'attente pour ne pas lire « absent » pendant le chargement) : après le témoin `wochenplan.raster`, la ligne du chantier (`wochenplan.zeile`, son `title` est le nom du chantier, App.jsx ~6790, clic = openKasten de la tête de ligne) est cliquée SI elle existe, et le titre du Kasten ouvert est relu ; « + Baustelle » et la saisie du nom ne se jouent QUE si elle n'existe pas. La puce du jour n'est cliquée que si elle n'est pas déjà `.on` (toggleDay, App.jsx ~8783 : un second clic DÉSACTIVERAIT le jour et retirerait ses gens). L'heure, la ligne vide, la Funktion, le nom et la relecture finale sont visés DANS la carte du jour (`.k2-day:has(kasten.mitarbeiter-plus[data-datum])`) : un Kasten réutilisé porte plusieurs jours, et `kasten-uhrzeit` n'a pas de date. L'heure du jour est réécrite comme le banc la réécrit (aufrufer.mjs ~1478). Le banc réutilise le Kasten de (chantier, homme) ; l'écran prend la tête de ligne du chantier, que Wilfrid désigne. 05.11.2026 (relecture) — LA LIGNE AJOUTÉE, ET ELLE SEULE. Dans un Kasten réutilisé, une ANCIENNE ligne peut déjà porter le même homme, le même jour et le même chantier : la relecture finale « une ligne de cet homme existe » se disait verte sans que le geste ait écrit, et `data-ma=\"\"` visait la PREMIÈRE ligne vide, peut-être une ancienne. Les pas `miss` (schritte.mjs, lecture seule, joués aussi à blanc) lient désormais le geste à la ligne qu'il ajoute : avant « + », le nombre de lignes de la carte du jour (`zeilenVorher`) et celui des lignes de cet homme sur ce chantier (`maVorher`) ; après « + », il faut exactement une ligne de plus, et la ligne neuve est celle dont `data-zeile` est le plus grand (addP, App.jsx ~9492 : la ligne neuve prend l'indice `pers.length`, plus grand que tout indice existant ; `data-zeile` est l'indice dans `pers`, App.jsx ~10786 et ~10824, il n'est PAS contigu dans une carte, puisqu'une ligne vide d'un autre jour n'y est pas rendue). La Funktion, le nom et la relecture visent `data-zeile=${mess.neueZeile}` ; la relecture exige en plus `maVorher + 1` lignes de cet homme. Rejoué sur la doublure (ecran-spieler ⑫) : une ancienne ligne de l'homme + une ancienne ligne vide + un nom qui ne se résout pas → ROUGE (l'ancienne recette disait vert) ; nom résolu → vert, et c'est la ligne neuve qui porte l'homme."
+}

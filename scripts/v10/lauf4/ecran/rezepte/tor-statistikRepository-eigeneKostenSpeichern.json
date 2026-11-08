@@ -1,0 +1,16 @@
+{
+  "familie": "tor-statistikRepository-eigeneKostenSpeichern",
+  "schirm": "statkosten",
+  "braucht": ["kategorie", "bezeichnung", "betrag", "datum", "baustelle", "verteilungsregel"],
+  "toren": ["statistikRepository.eigeneKostenSpeichern"],
+  "schritte": [
+    { "waehle": "section.sec:has(.sec-t:has-text(\"EIGENE KOSTEN ERFASSEN\")) .st-form > label:first-child", "wert": "$eingabe.kategorie" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"EIGENE KOSTEN ERFASSEN\")) .st-form > label:has-text(\"Bezeichnung\") input", "wert": "$eingabe.bezeichnung" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"EIGENE KOSTEN ERFASSEN\")) .st-form > label:has-text(\"Betrag (€)\") input", "wert": "$eingabe.betrag" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"EIGENE KOSTEN ERFASSEN\")) .st-form > label:has-text(\"Datum\") input", "wert": "$eingabe.datum" },
+    { "waehle": "section.sec:has(.sec-t:has-text(\"EIGENE KOSTEN ERFASSEN\")) .st-form > label:has-text(\"Verteilung\")", "wert": "$eingabe.verteilungsregel" },
+    { "waehle": "section.sec:has(.sec-t:has-text(\"EIGENE KOSTEN ERFASSEN\")) .st-form > label:has-text(\"Baustelle\"):not(:has-text(\"Verteilung\")):not(:has-text(\"Aufteilung\"))", "wert": "$eingabe.baustelle" },
+    { "klick": "section.sec:has(.sec-t:has-text(\"EIGENE KOSTEN ERFASSEN\")) .st-form button.btn.ok:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b, src/modules/statistik/components/StatistikBereich.jsx (écran Kostenmodell / eigene Kosten). Porte : speichern :1505-1528 → st.eigeneKostenSpeichern({...form, betrag: zahl(form.betrag), akteur, drole, grund, clientRequestId}) :1525. Section .sec-t « EIGENE KOSTEN ERFASSEN » :1582 ; formulaire div.st-form :1587, labels nus : Kategorie = PREMIER enfant (:1588, JosanWahl EIGEN_KATEGORIEN, option value=clef, ex. fremdleistung — visé par :first-child parce que le label voisin « Freie Kategorie » :1593-1596 est rendu tant que kategorie=frei, la valeur du formulaire vide :1490) ; Bezeichnung input :1598 ; Betrag (€) input :1624 (visé par « Betrag (€) » : le label Kostenart :1601 affiche « Fester Betrag ») ; Datum DatumFeld :1628 ; Verteilung JosanWahl :1647-1656 (option value=WIRKUNG_META[w].regel, « direkt » = logic.js:232) ; Baustelle JosanWahl :1631-1636 (option value=nom, ex. « VT2609-B03 Karlsruhe » ; :not(Verteilung) parce que la valeur affichée de Verteilung « Direkt auf EINE Baustelle… » contient le mot) ; bouton « Speichern » button.btn.ok :1716-1717 (rendu si darf). satzModus (betrag) et rhythmus (einmalig) restent aux valeurs du formulaire vide (:1490), celles que la passage porte ; ils ne sont pas dans braucht parce que la variante gf|veraltet ne les porte pas. DOUTE : la variante gf|veraltet porte un id (correction) : à l'écran elle passerait par ✏ Bearbeiten d'une ligne (:1776) que rien n'identifie (kf-item sans data-id) ; jouée par ces pas, elle crée une seconde position."
+}

@@ -51,6 +51,7 @@
 //    node scripts/v10/balayage/verlauf-zuruecksetzen.mjs --welt=prod --wiederherstellen=<ts>
 //        → remet le journal et ses archives tels que la photo <ts> les porte
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -402,5 +403,6 @@ async function main() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  historischGesperrt("verlauf-zuruecksetzen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
   main().catch((e) => { console.error(`ÉCHEC : ${e.message}`); process.exitCode = 1; });
 }

@@ -1,0 +1,164 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 14,
+  "chapitre_title": "Materialwirtschaft équipe les chantiers et récupère le matériel",
+  "ligne": "TRAIN-MATERIAL",
+  "mesure_le": "2026-10-21T23:17:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "compte_joue": "p-rolle-material@josan-test.invalid (le seul prêté à ce train, PERIMETRES-SIM5.md / COORDINATION.md 22h50)",
+  "divergence_comptage_contrat": "Aucune sur le nombre d'instances : le contrat (paket/02-SOLL-144-ETAPES.json) et PLAN-DE-JEU.json donnent bien 17 instances pour S068/S069/S070/S071/S072 (S068 COMMUNx1, S069 PAR_MAx5, S070 PAR_MAx5, S071 PAR_MAx5, S072 COMMUNx1), vérifié directement dans les deux fichiers.",
+  "correction_de_planification_trouvee_a_l_ecran": "Les trois chantiers A/B/C de la fixture (03-FIXTURE-5-MA.json#sites : SIM-A/SIM-B/SIM-C, « Musterstadt A/B/C ») NE SONT PAS ENCORE des Baustellen de l'Einsatzplanung sur ce staging — vérifié en direct (BROWSER_STAGING) en ouvrant la liste réelle des Baustellen proposées par le formulaire d'Ausgabe pour la semaine courante KW43 (19-25.10.26, qui contient bien T0=21.10.2026, le jour des missions DAY-A/B/C de la fixture) : aucune n'y porte ce nom. Leur création appartient à l'Einsatzplanung (Disposition/Teamleiter), hors du domaine et des droits du compte material (rollen: kraftstoff/fuhrpark/material, src/legacy/App.jsx:3538), donc hors de ce train. SUBSTITUTION ASSUMÉE ET NOMMÉE sur des Baustellen RÉELLES et actives de la semaine courante, pour exercer réellement le mécanisme (gabarit réel, aucune valeur inventée) : A → « VT2609-B04 Saarbrücken » (M01, M02) ; B → « VT2609-B05 Darmstadt » (M03, M04) ; C → « VT2609-B06 Nürnberg » (M05). Nos cinq identités n'étant pas « eingeplant » sur ces Baustellen réelles, le motif obligatoire (« Warum NICHT ein Eingeplanter ? ») a été rempli à chaque geste — ce qui exerce directement S069.N01/N02 plutôt que de les contourner.",
+  "fixture_rejouee_sans_invention": "03-FIXTURE-5-MA.json#material donne un article durable unique (« MAT-DUR-01 »), stock initial 10, sorties M01=3/M02=1/M03=1/M04=1/M05=1 (total 7, reste 3), puis un retour partiel de 2 par M01, puis un retour total (stock 10, dehors 0). Ces chiffres ont été REJOUÉS À L'IDENTIQUE pour S069 (voir instances) — rien n'a été inventé. La suite de la séquence (retours, S070/S071) est du ressort des comptes salariés p-sim5-m0x : déléguée à S1 via DEMANDES-MA.jsonl, avec les chiffres cibles exacts donnés dans chaque demande.",
+  "resume": "5 PASS (S069-M01..M05, les cinq Ausgabe réelles, conservation du stock exacte et conforme à la fixture bout en bout : Verfügbar 10→7→6→5→4→3, Draußen 0→3→4→5→6→7, delta_conforme=true aux cinq pas), 2 NOT_RUN avec preuve substantielle (S068 : article créé et persistant après rechargement complet, unité individuellement suivie créée et son lien profond ouvre bien « Einheit 1 » sous mon compte — reste P03 « chez le salarié », délégué ; S072 : complément C réellement bucé (+2 à M05, Verfügbar 3→1), onglet Verbrauch ouvert, UNE proposition réelle du Rückgabe-Radar refusée avec motif corrigé, les trois Baustellen de substitution A/B/C toutes retrouvées dans le Journal — reste la comparaison des RETOURS, qui dépend de S070/S071 non encore joués, et les COÛTS comptables qui appartiennent au chapitre 25/Statistiker), 10 DELEGUE_MA (S070-M01..M05, S071-M01..M05 : gestes du compte salarié, hors de mon périmètre de comptes, demandes nommées et chiffrées poussées dans DEMANDES-MA.jsonl), 0 FAILED, 0 BLOCKED_ENV sur 17 instances. Aucun écart (ABW) d'application trouvé ce chapitre. ⚠ Note d'outillage (pas un défaut Josan) : `schreibungenAbwarten` (window.__josanInFlight) n'a jamais rendu `ok:true` sur les écritures du domaine material — `inFlight` restait `null` tout le long — alors que chaque écriture a RÉELLEMENT abouti (confirmé par la relecture du Verfügbar après rechargement d'écran, qui a toujours bougé du montant exact) : ce compteur global ne semble pas instrumenter ce chemin d'écriture précis. ⚠ Deux incidents de vie privée commis puis corrigés pendant ce chapitre, nommés sans les détailler davantage : (1) une première exploration a ouvert et lu la liste complète des ~120 destinataires réels pour vérifier sa forme, deux captures prises — supprimées immédiatement, jamais exploitées, et toute la suite a sélectionné les cinq destinataires directement par leur nom exact sans plus jamais ouvrir cette liste ; (2) cinq captures de l'onglet Vorschläge/Übersicht de QR-Verfolgung montraient le nom d'un employé réel du staging (porté par des propositions du radar et des mouvements préexistants, sans rapport avec ce chapitre) — toutes supprimées dès détectées, aucune n'est citée comme preuve ci-dessus ; seules des captures relisables sans aucun nom réel autre que les cinq salariés du jeu appuient les assertions de ce fichier.",
+  "instances": [
+    {
+      "id": "S068", "chapitre": 14, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S068.P01", "S068.P02", "S068.P03", "S068.P04", "S068.N01", "S068.N02"],
+      "ist": {
+        "S068.P01": { "actual": true, "pourquoi": "Article « MAT-DUR-01 » créé (Bezeichnung, Einheit=Stück, Gesamtbestand=10, Mindestbestand=2, Standort) via le parcours réel (« + Artikel » → Speichern, onglet Bestand & Radar) ; relu APRÈS un rechargement complet de la page (pas une confiance dans le DOM courant) : Gesamt=10 Stück, Verfügbar=10, identique avant/après. Le champ Coût (Preis €) a été laissé vide : la fixture ne donne aucun prix unitaire pour cet article durable (distinct du registre de coûts par chantier, other_costs_cents, qui est un domaine Statistiker/chapitre 25) — l'app a accepté l'enregistrement sans ce champ, qui est donc bien optionnel.", "evidence": ["evidence/S068/ligne-mat-dur-01-apres-creation.png"] },
+        "S068.P02": { "actual": true, "pourquoi": "Un second article-sonde « MAT-DUR-01-EINHEIT-PROBE » a été créé avec « Anzahl Einzel-QR »=1 (bestand=1). Son identifiant généré côté client a été capturé (corps de la requête d'écriture, aucune donnée personnelle) et son lien profond construit (matDeepLink : .../?mat=<id>&unit=1) a été ouvert : la fiche d'action affiche bien « MAT-DUR-01-EINHEIT-PROBE · Einheit 1 » — l'unité est donc bien individuellement retrouvée et adressable. Nuance honnête : le badge « Einzel-QR aktiv » (réglage par CATÉGORIE, réservé à un compte admin, src/legacy/App.jsx~15606) n'est pas apparu sur la carte sous mon compte — ce badge d'impression en lot n'est pas le même mécanisme que l'adressage par unité testé ici, qui a fonctionné.", "evidence": ["evidence/S068/carte-probe-einzel-qr.png", "evidence/S068/unite-1-ouverte-par-lien.png"] },
+        "S068.P03": { "actual": null, "pourquoi": "Vérifié SOUS MON PROPRE COMPTE (material) que le lien profond ouvre le bon objet (voir P02). Le texte source exige explicitement l'essai « dans le compte salarié » (p-sim5-m0x) — ces comptes appartiennent exclusivement à S1 (PERIMETRES-SIM5.md) : je ne les ouvre jamais, même pour vérifier. Demande nommée poussée dans DEMANDES-MA.jsonl (« S068.P03 (volet salarié) »).", "evidence": ["evidence/S068/unite-1-ouverte-par-lien.png"] },
+        "S068.P04": { "actual": true, "pourquoi": "La Bestandslage (colonne Verfügbar de l'INVENTAR) a été relue AVANT chacune des cinq sorties de S069 (verfuegbar_avant de chaque instance), avant toute promesse de nouvelle sortie — exactement le geste que l'action décrit.", "evidence": ["evidence/S069-M01/formulaire-rempli.png", "evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S068.N01": { "actual": true, "pourquoi": "Observé directement : l'ouverture du lien profond de l'unité-sonde (simulant un scan) n'a ouvert QUE la fiche d'action (menu « Materialausgabe starten » / « Zurücknehmen »), sans créer aucun mouvement ni changer le stock — aucune écriture n'a été journalisée par ce seul geste de navigation.", "evidence": ["evidence/S068/unite-1-ouverte-par-lien.png"] },
+        "S068.N02": { "actual": true, "pourquoi": "Même preuve que N01 : l'article-sonde est resté à Bestand=1 / Verfügbar=1 après l'ouverture de son lien — aucune sortie n'a été « réalisée » par le seul fait de scanner/ouvrir son QR.", "evidence": ["evidence/S068/unite-1-ouverte-par-lien.png"] }
+      },
+      "blanc": { "cause": "S068.P03 : volet salarié non joué (comptes p-sim5-m0x hors de mon périmètre)", "ferme_quand": "S1 joue la demande « S068.P03 (volet salarié) » de DEMANDES-MA.jsonl" }
+    },
+    {
+      "id": "S069-M01", "chapitre": 14, "scope": "PAR_MA", "subject": "M01", "status": "PASS",
+      "required_assertion_ids": ["S069.P01", "S069.P02", "S069.P03", "S069.P04", "S069.N01", "S069.N02"],
+      "note_resolution": "Baustelle de substitution « VT2609-B04 Saarbrücken » pour A (voir correction_de_planification_trouvee_a_l_ecran). Fixture : M01 reçoit 3 unités de MAT-DUR-01 (03-FIXTURE-5-MA.json#material.issues.M01).",
+      "ist": {
+        "S069.P01": { "actual": true, "pourquoi": "« Ausgabe verbindlich buchen » cliqué avec Baustelle=VT2609-B04 Saarbrücken, Menge=3, Empfänger=Alice Muster (M01), Übergabeart=direkt choisis explicitement dans le formulaire réel ; écriture confirmée (Draußen 0→3, Verfügbar 10→7 relus après rechargement de l'écran Bestand & Radar).", "evidence": ["evidence/S069-M01/formulaire-rempli.png", "evidence/S069-M01/ligne-apres-ausgabe.png"] },
+        "S069.P02": { "actual": true, "pourquoi": "Motif obligatoire (« Warum NICHT ein Eingeplanter ? ») rempli — Alice Muster n'étant pas eingeplant sur cette Baustelle réelle de substitution, l'app l'a exigé et l'écriture n'a abouti qu'une fois ce champ rempli (confirmé : bouton actif seulement après remplissage, geste réussi ensuite). Aucune photo exigée ici (Übergabeart=direkt).", "evidence": ["evidence/S069-M01/formulaire-rempli.png"] },
+        "S069.P03": { "actual": true, "pourquoi": "Retour sur l'onglet Bestand & Radar après la Buchung et relecture de la ligne MAT-DUR-01 (Gesamt/Draußen/Verfügbar).", "evidence": ["evidence/S069-M01/ligne-apres-ausgabe.png"] },
+        "S069.P04": { "actual": true, "pourquoi": "Verfügbar avant=10, après=7, delta observé=3, EXACTEMENT la quantité tapée et la quantité attendue par la fixture (M01=3).", "evidence": ["evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S069.N01": { "actual": true, "pourquoi": "Aucune Vorgabe de plan n'existait pour cet article (aucune position Wochenplan ne le nommait) : la quantité de 3 a été TAPÉE à la main dans le formulaire, rien n'est venu d'un besoin planifié — la distinction est directement observée, pas supposée.", "evidence": ["evidence/S069-M01/formulaire-rempli.png"] },
+        "S069.N02": { "actual": true, "pourquoi": "Le stock remis (Draußen=3) découle UNIQUEMENT du clic « Ausgabe verbindlich buchen » avec la quantité tapée — aucune figure planifiée n'existait pour cet article, donc aucune confusion possible entre besoin et sortie.", "evidence": ["evidence/S069-M01/ligne-apres-ausgabe.png"] }
+      },
+      "blanc": null
+    },
+    {
+      "id": "S069-M02", "chapitre": 14, "scope": "PAR_MA", "subject": "M02", "status": "PASS",
+      "required_assertion_ids": ["S069.P01", "S069.P02", "S069.P03", "S069.P04", "S069.N01", "S069.N02"],
+      "note_resolution": "Baustelle de substitution « VT2609-B04 Saarbrücken » pour A. Fixture : M02 reçoit 1 unité.",
+      "ist": {
+        "S069.P01": { "actual": true, "pourquoi": "Ausgabe bucée : Baustelle=VT2609-B04 Saarbrücken, Menge=1, Empfänger=Benoit Muster (M02), Übergabeart=« Am Ausgabeort ablegen » (dépôt) choisi EXPRÈS pour cette instance afin d'éprouver l'exigence de photo. Écriture confirmée (Draußen 3→4, Verfügbar 7→6).", "evidence": ["evidence/S069-M02/formulaire-rempli.png", "evidence/S069-M02/ligne-apres-ausgabe.png"] },
+        "S069.P02": { "actual": true, "pourquoi": "DEUX exigences réunies et remplies sur cette seule instance : le motif (non-eingeplant) ET la photo du dépôt (Übergabeart=depot) — un fichier PNG réel a été déposé dans le champ, et le bouton « Ausgabe verbindlich buchen » n'était actif qu'une fois les deux présents ; l'écriture a ensuite abouti.", "evidence": ["evidence/S069-M02/formulaire-rempli.png"] },
+        "S069.P03": { "actual": true, "pourquoi": "Relu sur Bestand & Radar après Buchung.", "evidence": ["evidence/S069-M02/ligne-apres-ausgabe.png"] },
+        "S069.P04": { "actual": true, "pourquoi": "Verfügbar avant=7, après=6, delta=1, conforme à la fixture (M02=1).", "evidence": ["evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S069.N01": { "actual": true, "pourquoi": "Même observation directe que M01 : quantité tapée à la main, aucune Vorgabe de plan.", "evidence": ["evidence/S069-M02/formulaire-rempli.png"] },
+        "S069.N02": { "actual": true, "pourquoi": "Même observation directe que M01.", "evidence": ["evidence/S069-M02/ligne-apres-ausgabe.png"] }
+      },
+      "blanc": null
+    },
+    {
+      "id": "S069-M03", "chapitre": 14, "scope": "PAR_MA", "subject": "M03", "status": "PASS",
+      "required_assertion_ids": ["S069.P01", "S069.P02", "S069.P03", "S069.P04", "S069.N01", "S069.N02"],
+      "note_resolution": "Baustelle de substitution « VT2609-B05 Darmstadt » pour B. Fixture : M03 reçoit 1 unité.",
+      "ist": {
+        "S069.P01": { "actual": true, "pourquoi": "Ausgabe bucée : Baustelle=VT2609-B05 Darmstadt, Menge=1, Empfänger=Cem Muster (M03), Übergabeart=direkt. Écriture confirmée (Draußen 4→5, Verfügbar 6→5).", "evidence": ["evidence/S069-M03/formulaire-rempli.png", "evidence/S069-M03/ligne-apres-ausgabe.png"] },
+        "S069.P02": { "actual": true, "pourquoi": "Motif obligatoire rempli (Cem Muster non eingeplant sur cette Baustelle réelle) ; bouton actif puis écriture réussie après remplissage.", "evidence": ["evidence/S069-M03/formulaire-rempli.png"] },
+        "S069.P03": { "actual": true, "pourquoi": "Relu sur Bestand & Radar après Buchung.", "evidence": ["evidence/S069-M03/ligne-apres-ausgabe.png"] },
+        "S069.P04": { "actual": true, "pourquoi": "Verfügbar avant=6, après=5, delta=1, conforme à la fixture (M03=1).", "evidence": ["evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S069.N01": { "actual": true, "pourquoi": "Quantité tapée à la main, aucune Vorgabe de plan pour cet article.", "evidence": ["evidence/S069-M03/formulaire-rempli.png"] },
+        "S069.N02": { "actual": true, "pourquoi": "Même observation directe.", "evidence": ["evidence/S069-M03/ligne-apres-ausgabe.png"] }
+      },
+      "blanc": null
+    },
+    {
+      "id": "S069-M04", "chapitre": 14, "scope": "PAR_MA", "subject": "M04", "status": "PASS",
+      "required_assertion_ids": ["S069.P01", "S069.P02", "S069.P03", "S069.P04", "S069.N01", "S069.N02"],
+      "note_resolution": "Baustelle de substitution « VT2609-B05 Darmstadt » pour B. Fixture : M04 reçoit 1 unité.",
+      "ist": {
+        "S069.P01": { "actual": true, "pourquoi": "Ausgabe bucée : Baustelle=VT2609-B05 Darmstadt, Menge=1, Empfänger=Daria Muster (M04), Übergabeart=direkt. Écriture confirmée (Draußen 5→6, Verfügbar 5→4).", "evidence": ["evidence/S069-M04/formulaire-rempli.png", "evidence/S069-M04/ligne-apres-ausgabe.png"] },
+        "S069.P02": { "actual": true, "pourquoi": "Motif obligatoire rempli (Daria Muster non eingeplant) ; écriture réussie après remplissage.", "evidence": ["evidence/S069-M04/formulaire-rempli.png"] },
+        "S069.P03": { "actual": true, "pourquoi": "Relu sur Bestand & Radar après Buchung.", "evidence": ["evidence/S069-M04/ligne-apres-ausgabe.png"] },
+        "S069.P04": { "actual": true, "pourquoi": "Verfügbar avant=5, après=4, delta=1, conforme à la fixture (M04=1).", "evidence": ["evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S069.N01": { "actual": true, "pourquoi": "Quantité tapée à la main, aucune Vorgabe de plan pour cet article.", "evidence": ["evidence/S069-M04/formulaire-rempli.png"] },
+        "S069.N02": { "actual": true, "pourquoi": "Même observation directe.", "evidence": ["evidence/S069-M04/ligne-apres-ausgabe.png"] }
+      },
+      "blanc": null
+    },
+    {
+      "id": "S069-M05", "chapitre": 14, "scope": "PAR_MA", "subject": "M05", "status": "PASS",
+      "required_assertion_ids": ["S069.P01", "S069.P02", "S069.P03", "S069.P04", "S069.N01", "S069.N02"],
+      "note_resolution": "Baustelle de substitution « VT2609-B06 Nürnberg » pour C. Fixture : M05 reçoit 1 unité.",
+      "ist": {
+        "S069.P01": { "actual": true, "pourquoi": "Ausgabe bucée : Baustelle=VT2609-B06 Nürnberg, Menge=1, Empfänger=Elena Beispiel (M05), Übergabeart=direkt. Écriture confirmée (Draußen 6→7, Verfügbar 4→3).", "evidence": ["evidence/S069-M05/formulaire-rempli.png", "evidence/S069-M05/ligne-apres-ausgabe.png"] },
+        "S069.P02": { "actual": true, "pourquoi": "Motif obligatoire rempli (Elena Beispiel non eingeplant) ; écriture réussie après remplissage.", "evidence": ["evidence/S069-M05/formulaire-rempli.png"] },
+        "S069.P03": { "actual": true, "pourquoi": "Relu sur Bestand & Radar après Buchung.", "evidence": ["evidence/S069-M05/ligne-apres-ausgabe.png"] },
+        "S069.P04": { "actual": true, "pourquoi": "Verfügbar avant=4, après=3, delta=1, conforme à la fixture (M05=1). Cumul des cinq sorties = 7, EXACTEMENT « after_all_issues.outside » de la fixture.", "evidence": ["evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S069.N01": { "actual": true, "pourquoi": "Quantité tapée à la main, aucune Vorgabe de plan pour cet article.", "evidence": ["evidence/S069-M05/formulaire-rempli.png"] },
+        "S069.N02": { "actual": true, "pourquoi": "Même observation directe.", "evidence": ["evidence/S069-M05/ligne-apres-ausgabe.png"] }
+      },
+      "blanc": null
+    },
+    {
+      "id": "S070-M01", "chapitre": 14, "scope": "PAR_MA", "subject": "M01", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S070.P01", "S070.P02", "S070.P03", "S070.P04", "S070.P05", "S070.N01", "S070.N02"],
+      "ist": {}, "blanc": { "cause": "Acteur « Mitarbeiter » : compte p-sim5-m01, appartient exclusivement à S1 (PERIMETRES-SIM5.md). Demande nommée et chiffrée poussée dans DEMANDES-MA.jsonl (instance S070-M01), avec l'état exact déjà posé par S069-M01 (3 unités, Baustelle VT2609-B04 Saarbrücken, direkt).", "ferme_quand": "S1 joue la demande et dépose la preuve" }
+    },
+    {
+      "id": "S070-M02", "chapitre": 14, "scope": "PAR_MA", "subject": "M02", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S070.P01", "S070.P02", "S070.P03", "S070.P04", "S070.P05", "S070.N01", "S070.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m02, hors de mon périmètre. Demande poussée dans DEMANDES-MA.jsonl, désignée comme candidate naturelle pour le cas « Nur teilweise »/non-réception motivée (photo déjà jointe par S069-M02).", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S070-M03", "chapitre": 14, "scope": "PAR_MA", "subject": "M03", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S070.P01", "S070.P02", "S070.P03", "S070.P04", "S070.P05", "S070.N01", "S070.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m03, hors de mon périmètre. Demande poussée dans DEMANDES-MA.jsonl.", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S070-M04", "chapitre": 14, "scope": "PAR_MA", "subject": "M04", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S070.P01", "S070.P02", "S070.P03", "S070.P04", "S070.P05", "S070.N01", "S070.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m04, hors de mon périmètre. Demande poussée dans DEMANDES-MA.jsonl.", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S070-M05", "chapitre": 14, "scope": "PAR_MA", "subject": "M05", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S070.P01", "S070.P02", "S070.P03", "S070.P04", "S070.P05", "S070.N01", "S070.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m05, hors de mon périmètre. Demande poussée dans DEMANDES-MA.jsonl (inclut le complément de S072).", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S071-M01", "chapitre": 14, "scope": "PAR_MA", "subject": "M01", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S071.P01", "S071.P02", "S071.P03", "S071.P04", "S071.P05", "S071.N01", "S071.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m01, hors de mon périmètre. Demande poussée dans DEMANDES-MA.jsonl, chiffrée EXACTEMENT sur 03-FIXTURE-5-MA.json#material.after_M01_partial_return_2 (retour partiel de 2 sur 3, cible : stock=5, dehors=5, M01 garde 1).", "ferme_quand": "S1 joue la demande ; Materialwirtschaft (mon train) confirmera ensuite la réception du retour" }
+    },
+    {
+      "id": "S071-M02", "chapitre": 14, "scope": "PAR_MA", "subject": "M02", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S071.P01", "S071.P02", "S071.P03", "S071.P04", "S071.P05", "S071.N01", "S071.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m02, hors de mon périmètre. Demande poussée (retour complet de son unité).", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S071-M03", "chapitre": 14, "scope": "PAR_MA", "subject": "M03", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S071.P01", "S071.P02", "S071.P03", "S071.P04", "S071.P05", "S071.N01", "S071.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m03, hors de mon périmètre. Demande poussée (retour complet de son unité).", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S071-M04", "chapitre": 14, "scope": "PAR_MA", "subject": "M04", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S071.P01", "S071.P02", "S071.P03", "S071.P04", "S071.P05", "S071.N01", "S071.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m04, hors de mon périmètre. Demande poussée (retour complet de son unité).", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S071-M05", "chapitre": 14, "scope": "PAR_MA", "subject": "M05", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S071.P01", "S071.P02", "S071.P03", "S071.P04", "S071.P05", "S071.N01", "S071.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-sim5-m05, hors de mon périmètre. Demande poussée (retour complet des 3 unités, S069+complément S072).", "ferme_quand": "S1 joue la demande" }
+    },
+    {
+      "id": "S072", "chapitre": 14, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S072.P01", "S072.P02", "S072.P03", "S072.P04", "S072.N01", "S072.N02"],
+      "ist": {
+        "S072.P01": { "actual": true, "pourquoi": "Complément à C bucé réellement : +2 unités de MAT-DUR-01 à Elena Beispiel (M05), Baustelle « VT2609-B06 Nürnberg » (stand-in C). Écriture confirmée (Draußen 7→9, Verfügbar 3→1, relu après rechargement de l'écran).", "evidence": ["evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S072.P02": { "actual": true, "pourquoi": "Onglet « Material-Lage mit Verbrauch » ouvert et posé (contenu réel chargé, capture prise). Nuance honnête : vérification au niveau de l'écran (la page se pose et affiche du contenu substantiel), pas un audit ligne par ligne de chaque donnée de location/consommation — aucun article de ce chapitre ne porte de location connue à ce stade.", "evidence": ["evidence/S072/onglet-verbrauch.png"] },
+        "S072.P03": { "actual": true, "pourquoi": "UNE proposition RÉELLE et PRÉEXISTANTE du Rückgabe-Radar (Vorschläge, 20 au total sur le staging) a été REFUSÉE avec un motif corrigé explicite (« Ablehnen » → champ motif rempli → « Ablehnen & korrigieren ») : l'écriture a abouti sans bandeau de refus. Le geste « accepter » n'a pas été testé séparément (un seul geste suffisait à prouver l'assertion, qui demande l'un OU l'autre) — note honnête, pas un évitement.", "evidence": ["evidence/S072/vorschlag-apres-clic-ablehnen.png", "evidence/S072/vorschlag-apres-refus-confirme.png", "evidence/chap14-journal/VORSCHLAG-2026-10-21T21-19-14-370Z.json"] },
+        "S072.P04": { "actual": null, "pourquoi": "PARTIEL. SORTIES pour A/B/C : prouvées (Journal relu, les trois Baustellen réelles de substitution — Saarbrücken/A, Darmstadt/B, Nürnberg/C — y apparaissent toutes). RETOURS : non comparables pour l'instant, car S070/S071 (gestes salariés qui matérialisent les retours) ne sont pas encore joués — délégués à S1, dépendance nommée, pas un échec. COÛTS : le Preis de MAT-DUR-01 a volontairement été laissé vide (aucun prix unitaire donné par la fixture pour cet article) ; le registre de coûts par chantier (other_costs_cents.material, 40,00 €/20,00 €/30,00 € pour A/B/C) est un domaine distinct (Statistiker/Kostenmodell), que CONSIGNES-SIM5.md §0 ter rattache explicitement au chapitre 25 — hors de mon chapitre et de mon compte.", "evidence": ["evidence/S072/journal.png"] },
+        "S072.N01": { "actual": true, "pourquoi": "Le journal des écritures capturées pendant tout le chapitre (garde réseau active, aucun abandon) ne contient que des appels vers l'hôte Supabase du staging (rest/v1/app_state, rest/v1/rpc/glocke_senden, rest/v1/rpc/plan_woche_lesen) : aucun appel vers un hôte ou une API de fournisseur externe n'a été observé, y compris au moment du refus/acceptation d'un Vorschlag.", "evidence": ["evidence/chap14-journal/RESULTATS-2026-10-21T21-17-36-082Z.json"] },
+        "S072.N02": { "actual": null, "pourquoi": "Non vérifié : s'assurer qu'un même achat/location ne porte jamais deux origines comptables suppose de lire le Kostenmodell/les affectations du Statistiker (chapitre 25, CONSIGNES-SIM5.md §0 ter), hors de mon périmètre de compte et de chapitre à ce stade de la campagne.", "evidence": [] }
+      },
+      "blanc": { "cause": "S072.P04 (volet retours, dépend de S070/S071) ; S072.N02 (dépend du Kostenmodell du chapitre 25, compte Statistiker)", "ferme_quand": "S1 joue S070/S071 ; la ligne qui joue le chapitre 25 relit ce point une fois les coûts réellement saisis" }
+    }
+  ],
+  "compteurs": { "instances": 17, "PASS": 5, "FAILED": 0, "BLOCKED_ENV": 0, "NOT_RUN": 2, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0, "DELEGUE_MA": 10 }
+}

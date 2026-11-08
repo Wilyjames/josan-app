@@ -1,0 +1,11 @@
+{
+  "familie": "tor-erloesSchichtRepository-zuordnen",
+  "schirm": "defizit",
+  "braucht": ["keys", "nr"],
+  "toren": ["erloesSchichtRepository.zuordnen"],
+  "schritte": [
+    { "warte": "erloes-schirm" },
+    { "waehle": "[data-anker=\"erloes-schicht-${eingabe.keys.0}\"] .jw-knopf", "wert": "$eingabe.nr" }
+  ],
+  "anmerkung": "Vue defizit (Wirtschaft) : StatistikBereich.jsx:2127 monte ErloesSchirm sous data-anker=statistik.wirtschaft. Ancres : erloes-schirm = src/modules/ln/components/ErloesSchirm.jsx:82 ; la ligne de Schicht porte data-anker={\"erloes-schicht-\" + s.key} (:102) et s.key = la clé de Schicht « semaine|bloc|jour » que le geste porte telle quelle dans eingabe.keys[0] (:66 : keys: [s.key]) ; la liste de la ligne est une JosanWahl (:107-112, option value = clean(r.nr), data-wert = value, JosanWahl.jsx:217) dont le onChange appelle setzen(s, nr) -> erloesSchichtRepository.zuordnen({keys:[s.key], nr, ...}) (:66) quand nr n'est pas vide. Un seul pas qui agit, par l'option dont data-wert = eingabe.nr ; aucune confirmation sur ce chemin. Aucun objet en dur : la ligne est visée par SA clé ; si la semaine affichée n'est pas celle de la clé (le sélecteur de semaine, :86, vaut standardWoche par défaut) la ligne n'existe pas et le pas échoue franchement, sans cliquer à côté. baustelle/akteur ne sont pas lus (l'écran les recalcule : s.baustelle, verlaufAkteur()). DOUTE : le choix de semaine n'est pas posé par le gabarit (la clé n'en donne pas l'option sans sous-chaîne) ; une clé d'une semaine non affichée échoue au pas ②."
+}

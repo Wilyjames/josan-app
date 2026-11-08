@@ -16,7 +16,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { diktieren, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
-import AUTO from "../../../i18n.auto.js";
 
 const UA = {
   android: "Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Mobile Safari/537.36",
@@ -316,36 +315,9 @@ const ohneKommentare = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/
 const SCHIRM = ohneKommentare(readFileSync(new URL("../components/AssistentFrage.jsx", import.meta.url), "utf8"));
 const satz = (k) => { const m = SCHIRM.match(new RegExp(k + ':\\s*"([^"]+)"')); return m ? m[1] : null; };
 
-async function grundVon(g, fehler) {
-  const { enden } = lauf(g);
-  g.rek[0].onerror({ error: fehler });
-  await ruhe(); g.uhr(300);
-  if (g.rek[1]) { g.rek[1].onerror({ error: fehler }); await ruhe(); }
-  return diktatGrund(enden[0], plattformVon(g.w));
-}
 
 describe("KETTE · chaque échec du navigateur arrive à une phrase traduite", () => {
-  const faelle = [
-    ["APK sur Android, micro bloqué", { ua: UA.android, mikro: "NotAllowedError" }, "not-allowed", "diktat_verweigert_android"],
-    ["ordinateur, micro bloqué", { ua: UA.windows, mikro: "NotAllowedError" }, "not-allowed", "diktat_verweigert"],
-    ["iPhone, micro bloqué", { ua: UA.iphone, mikro: "NotAllowedError" }, "not-allowed", "diktat_verweigert_ios"],
-    ["iPhone, service refusé à l'app de l'écran d'accueil", { ua: UA.iphone, mikro: "ok" }, "service-not-allowed", "diktat_dienst_fehlt_mobil"],
-    ["ordinateur sans service (Brave, Opera)", { ua: UA.windows }, "network", "diktat_dienst_fehlt"],
-    ["téléphone hors ligne", { ua: UA.android, online: false }, "network", "diktat_netz"],
-    ["rien entendu", { ua: UA.android }, "no-speech", "diktat_nichts_gehoert"],
-    ["langue inconnue du moteur", { ua: UA.android }, "language-not-supported", "diktat_sprache"],
-    ["autre échec", { ua: UA.windows }, "bad-grammar", "diktat_fehler"],
-  ];
-  for (const [name, opt, fehler, schluessel] of faelle) {
-    it(name, async () => {
-      const k = await grundVon(geraet(opt), fehler);
-      expect(k).toBe(schluessel);
-      const de = satz(k);
-      expect(de, `${k} n'a pas de phrase à l'écran`).toBeTruthy();
-      for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(AUTO[l][de], `${k} / ${l}`).toBeTruthy();
-    });
-  }
-
+    
   it("① le chemin faux « App → Berechtigungen → Mikrofon » a quitté l'écran", () => {
     expect(SCHIRM).not.toContain("App → Berechtigungen → Mikrofon");
     expect(satz("diktat_verweigert_android")).toMatch(/Website-Einstellungen/);

@@ -214,7 +214,7 @@ describe("R7 · ④ l'écran RENDU : le droit décide, la lecture ne change pas"
     expect(ohneRecht).not.toMatch(/Vertrag wieder öffnen/);
     // LA LECTURE NE CHANGE PAS.
     expect(ohneRecht, "le partenaire reste lisible").toMatch(/H\. Berger/);
-    expect(ohneRecht, "le mois de l'échéance reste lisible").toMatch(/2026-07/);
+    expect(ohneRecht, "le mois de l'échéance reste lisible").toMatch(/07\.2026/);   // 04.11.2026 · AUD-D12-005 : MM.JJJJ
   });
 
   it("le ↺ ne s'offre QUE sur un contrat beendet, et le ⏹ QUE sur un actif", () => {

@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query";
@@ -23,7 +23,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { buildGeld, normFin } from "../../../lib/geld.js";
+import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js"; import { useLohnPforte } from "../../statistik/lohnPforte.js"; import { lohnkostenRepository, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // GF-01 (07.11.2026) : l'Erlös zugeordnet à la Schicht, comme la Statistik
 // 29.09.2026 · D4 — LES DEUX COCKPITS LISENT LA MÊME SOURCE. `problemSchichten`
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
@@ -56,7 +56,7 @@ import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js";
 // K2 et K3 (01.10.2026) : la file de decision recoit ENFIN un producteur pour
 // `pflicht_vor_einsatz`, et la veille des incoherences du Datencenter.
-import { personenDeckungsLage, pflichtVorEinsatzAusLage } from "../../datencenter/deckungLage.js";
+import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
 import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
@@ -66,6 +66,7 @@ import { kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../../statistik/logi
 import { useMaterial } from "../../material/hooks.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
+  darfAufgabeZuweisen,   // GF-03 (07.11.2026)
   KOORD_ROLLEN, TODO_PRIO,
   gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
   letzteBerichte, prioInfo,
@@ -171,13 +172,13 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null }) {
+function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []);
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -200,22 +201,25 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     //  cesse d'etre muet : `geldFehler` voyage avec les chiffres, et l'ecran
     //  dit que l'argent n'a pas pu etre mesure au lieu de le chiffrer a zero.
     // ------------------------------------------------------------
-    let geldFehler = false;
+    let geldFehler = false, jahr = null;
     try {
       if (data && data.weeks && data.weeks.length) {
-        const G = buildGeld(data, fin, { fuelwk });
-        for (const id in G.erloes) erloese += +G.erloes[id] || 0;
-        for (const id in G.lohnBy) lohn += +G.lohnBy[id] || 0;
-        for (const id in G.fuelBy) kraftstoff += +G.fuelBy[id] || 0;
-        // Ce cockpit ne filtre AUCUNE période : toutes les semaines qui ont
-        // versé du carburant entrent dans le total, donc toutes le qualifient.
+        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
+        erloese = +S.erloes || 0;
+        lohn = +S.lohn || 0;   // les chantiers + les seaux de paie « ohne Baustelle » (plancher 8 h, absences payées, Büro)
+        kraftstoff = +S.kraftstoff || 0;   // payé, sinon estimation (echterKraftstoff)
+        // La qualification du carburant reste celle de toutes les semaines qui
+        // ont versé du carburant (le mot, pas la somme, qui est celle de l'année).
         fuelModus = G.fuelModus || {};
+        const jahrNr = new Date().getFullYear();   // GF-04 (07.11.2026) : les heures de la MÊME période que les euros (l'année en cours)
         for (const e of G.valid || []) {
+          const eTag = e.date instanceof Date ? e.date : new Date(e.date);
+          if (isNaN(eTag) || eTag.getFullYear() !== jahrNr) continue;
           stundenJeName.set(e.name, (stundenJeName.get(e.name) || 0) + (+e.net || 0));
-          const b = baustellen.get(e.baustelle) || { erloes: 0, kosten: 0 };
-          b.erloes += +G.erloes[e.id] || 0;
-          b.kosten += (+G.lohnBy[e.id] || 0) + (+G.fuelBy[e.id] || 0);
-          baustellen.set(e.baustelle, b);
+          // 26.10.2026 : le verdict « + / − » par chantier se lit désormais sur
+          // les lignes de l'année (`jahr.res.zeilen`), plus bas — la règle de la
+          // Statistik, Kosten complets compris, et plus une seconde règle ici.
+          void baustellen;
         }
       }
     } catch (e) {
@@ -224,9 +228,9 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       console.warn("[koordination] buildGeld", e);
     }
 
-    const kfz = kfzKostenSumme(fp.kfzKosten);
-    const verwaltungKosten = kostenSumme(vw.kostenPositionen);
-    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten });
+    const kfz = jahr ? +jahr.res.summe.kfz || 0 : kfzKostenSumme(fp.kfzKosten);   // 26.10.2026 : le poste Kfz de l'année (LNS-007), sinon le parc seul
+    const verwaltungKosten = jahr ? (Math.round((+jahr.res.summe.kosten || 0) * 100) - Math.round(lohn * 100) - Math.round(kraftstoff * 100) - Math.round(kfz * 100)) / 100 : kostenSumme(vw.kostenPositionen);   // tout le reste de l'année : Material, Unterkunft, Verwaltung, Gemeinkosten
+    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten }); if (jahr) kennzahlen.posten = kostenPostenAus(jahr.res.summe); if (jahr && jahr.lohnFehlt && !kennzahlen.posten.some((p) => p.key === "lohn")) kennzahlen.posten.unshift({ key: "lohn", label: "Lohn", betrag: 0 });   // 27.10.2026 · Smoke R3 : sans taux ni agrégat, le Lohn n'est pas mesuré   // chaque poste sous son nom, Σ = Kosten de l'année
 
     // Statistiker : chantiers dans le plus / dans le moins.
     //
@@ -243,9 +247,9 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     // Un chantier sans AUCUNE recette saisie n'est ni « + » ni « − » : il
     // attend sa facture, et il se compte à part.
     let plus = 0, minus = 0, ohneErloes = 0;
-    for (const b of baustellen.values()) {
-      if (!(b.erloes > 0) && b.kosten > 0) { ohneErloes++; continue; }
-      if (b.erloes - b.kosten >= 0) plus++; else minus++;
+    for (const z of (jahr ? jahr.res.zeilen : [])) {   // 26.10.2026 : le verdict de la Statistik « Jahr », ligne pour ligne
+      if (z.erloesFehlt) { ohneErloes++; continue; }
+      if (z.defizit) minus++; else plus++;
     }
 
     const anfragen = lt.anfragen || [];
@@ -302,7 +306,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 },
       ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
-      statistiker: { gewinn: kennzahlen.gewinn, plus, minus, ohneErloes },
+      statistiker: { gewinn: jahr && jahr.lohnFehlt ? null : kennzahlen.gewinn, plus, minus, ohneErloes },   // GF-02 : sans Lohn, pas de Gewinn
     });
 
     // ============================================================
@@ -339,12 +343,12 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       // fait). `vorschauQuelle` rend `undefined` de lui-meme quand rien n a ete
       // lu : les deux gardes disent la meme chose, et aucune ne ment.
       nachweisLaeuftAb: Array.isArray(qualis) ? vorschauQuelle(vorschau) : undefined,
-      pflichtVorEinsatz: pflichtVorEinsatzAusLage(personenDeckungsLage({ verwaltung: vw, mitarbeiter, weeks: (data && Array.isArray(data.weeks)) ? data.weeks : null, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() })),
+      pflichtVorEinsatz: pflichtVorEinsatzFuerSchale({ verwaltung: vw, mitarbeiter, weeks: data && data.weeks, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() }),
       dokumentAuffaelligkeiten: dokVeille,
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler,
+      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler, lohnFehlt: !!(jahr && jahr.lohnFehlt),
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -354,7 +358,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis]);
 }
@@ -384,7 +388,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
   };
   return (
     <section className="sec" data-anker="gf.aufgabe">
-      <div className="sec-h"><span className="sec-n">📌</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📌")}</span>
         <span className="sec-t">{tt("AUFGABE ZUWEISEN")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print koo-sec-btn" data-anker="gf.aufgabe-neu"
@@ -446,6 +450,10 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   // ------------------------------------------------------------
   const geldStumm = !!zahlen.geldFehler;
   const geld = (wert) => (geldStumm ? tt("nicht gemessen") : euro(wert));
+  // GF-02 (07.11.2026) — R3.3, la règle de « Kosten & Erlöse » (`ohneLohnKeinGewinn`) : sans le Lohn
+  // (ni calculé ni déposé), Kosten gesamt, Gewinn et Marge seraient chiffrés sans la main-d'œuvre,
+  // trop hauts en silence. Ils disent « nicht gemessen », comme le poste Lohn.
+  const ohneLohn = !!zahlen.lohnFehlt;
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({
@@ -496,7 +504,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null });
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt ko-schirm ko-gfcockpit">
       <section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"
@@ -505,16 +513,16 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       </section>
       {/* Gewinn-Header */}
       <section className="sec" data-anker="gf.gesamtlage">
-        <div className="sec-h"><span className="sec-n">💼</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("💼")}</span>
           <span className="sec-t">{tt("ZAHLEN-COCKPIT — GESAMTLAGE")}</span>
           <span className="grow" />
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
               la pastille se tait au lieu d'annoncer 0 %. */}
-          {!geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
-          {geldStumm && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
+          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+          {(geldStumm || ohneLohn) && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung.")}</div>
+          <div className="hint">{tt("Alle Abteilungen auf einen Blick. Geld: laufendes Jahr, dieselbe Rechnung wie die Statistik (Jahr) — Gewinn = Erlöse − alle Kosten.")}</div>
           {/* 05.09.2026 — LES MONTANTS S'ALIGNENT (tabular-nums, langue de
               design §5.3) : deux euros l'un sous l'autre se comparent à l'œil.
               `var(--gruen,#2F6B33)` / `var(--rot,#b3261e)` : deux variables
@@ -523,16 +531,16 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               et C.red, et elles ont leur pendant sombre. */}
           <div className="kf-lt-betraege koo-betraege">
             <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
-            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{geld(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{ohneLohn ? tt("nicht gemessen") : geld(k.kostenGesamt)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (geldStumm ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{geld(k.gewinn)}</b></div>
+              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : geld(k.gewinn)}</b></div>
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">
               {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
                   Kraftstoff, le seul des quatre qui soit une estimation
                   répartie dans le temps par une règle qu'on peut nommer. */}
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{geld(p.betrag)}</b>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{p.key === "lohn" && zahlen.lohnFehlt ? tt("nicht gemessen") : geld(p.betrag)}</b>
                 {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
           )}
@@ -541,7 +549,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
-        <div className="sec-h"><span className="sec-n">🌅</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
           <span className="sec-t">{tt("MORGEN-DIGEST")} ({digest.fakten.length + digest.ausserhalb.length})</span></div>
         <div className="sec-b">
           {(() => {
@@ -624,7 +632,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           zone : une sonde d'écran ouvre cette section par son nom, pas par la
           position d'un `nth-child`. */}
       <section className="sec" data-anker={D4_ANKER.kacheln}>
-        <div className="sec-h"><span className="sec-n">📊</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📊")}</span>
           <span className="sec-t" data-anker="gf.abteilungen">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
         <div className="sec-b">
           <div className="gf-kacheln">
@@ -681,7 +689,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 
       {/* Dashboard par Mitarbeiter */}
       <section className="sec" data-anker="gf.ma-dashboard">
-        <div className="sec-h"><span className="sec-n">👥</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
           <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.")}</div>
@@ -725,7 +733,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
         </div>
       </section>
 
-      <ZuweisenBox ko={ko} akteur={akteur} toast={toast} />
+      {darfAufgabeZuweisen(akteur) && <ZuweisenBox ko={ko} akteur={akteur} toast={toast} />}   {/* GF-03 : le qm propose, il n'ordonne pas (Wortlaut 287) */}
     </div>
   );
 }
@@ -862,7 +870,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   // ------------------------------------------------------------
   const archivieren = async (b) => {
     try {
-      await ko.berichtArchivieren({ id: b.id, rolle: akteur });
+      await ko.berichtArchivieren({ id: b.id, akteur: wer, rolle: akteur });   // 27.10.2026 : la personne signe, comme chez le Teamleiter (BUGS-947 S141-6, qui n'avait corrigé que la copie de TeamleiterBereich)
       toast && toast("✓ " + tt("Bericht archiviert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -877,7 +885,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
     // `eingabe` → la réponse est `{ ok, text }`, jamais la chaîne nue.
     if (!a || !a.ok || !String(a.text || "").trim()) return;
     try {
-      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, rolle: akteur });
+      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, akteur: wer, rolle: akteur });
       toast && toast("✓ " + tt("Bericht wiederhergestellt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -895,7 +903,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
       // Le lecteur de rapport a trente-six ancres à lui ; l'endroit d'où il
       // s'ouvre n'en avait aucune, et sa recette ne pouvait donc pas dire
       // qu'elle y était arrivée.
-      <div className="kf-lt" data-anker="gf-bericht-leser">
+      <div className="kf-lt ko-schirm ko-berichte" data-anker="gf-bericht-leser">
         <BerichtLeser
           bericht={offen} akteur={wer} drole={drole}
           aufgaben={ko.todos || null}
@@ -916,9 +924,9 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   }
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt ko-schirm ko-berichte">
       <section className="sec" data-anker="gf.berichte">
-        <div className="sec-h"><span className="sec-n">📥</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
@@ -944,7 +952,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗂</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
           <span className="sec-t">{tt("ALLE BERICHTE")}</span>
           <span className="grow" />
         </div>
@@ -991,7 +999,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                   {/* 🗂 Archivieren — REVERSIBLE, donc sans question de danger :
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
-                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
+                  <button data-anker="chefin-bericht-archivieren" data-id={b.id} className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
                   <button className="linkbtn" data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
@@ -1005,7 +1013,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
           Ce qui est rangé reste LISIBLE (📖) et REVIENT (↩), avec un motif.
           ------------------------------------------------------------ */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗂</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
           <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
           <span className="grow" />
           <button className="btn-ghost sm no-print" onClick={() => setArchivOffen((o) => !o)}>
@@ -1028,7 +1036,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                 </div>
                 <div className="kf-lt-akt no-print">
                   <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
-                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
+                  <button data-anker="chefin-bericht-wiederherstellen" data-id={b.id} className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
                 </div>
               </div>
             ))}
@@ -1106,7 +1114,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // alors la clé ABSENTE et la file écrit « nicht gemessen ». Un `null` par
   // défaut dirait la même chose, mais un `[]` ferait annoncer « aucun écart »
   // à qui n'a rien lu — le n°450 sur une règle qui parle d'argent.
-  lohnAbrechnungUngesehen = undefined,
+  lohnAbrechnungUngesehen = undefined, rechnreg = undefined, ist = undefined,   // 26.10.2026 : les factures et l'Ist, comme la Statistik « Jahr »
   // 01.10.2026 · S2 (Wortlaut 274) — LES TITRES, POUR LA VORSCHAU D'UNE
   // ÉCHÉANCE. `state:qualis` est la seule source que ce cockpit n'a pas et dont
   // la Vorschau a besoin : il tient déjà le plan, l'effectif, le réglage et le
@@ -1118,12 +1126,13 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // source de la file reste ABSENTE, et la file écrit « nicht gemessen ». Un
   // `[]` par défaut ferait dire « aucun titre n'arrive à échéance » à qui n'a
   // rien lu — le n°450 sur une règle qui parle de sécurité.
+  befund = null,   // LAUF 4 · R2 : le Zeitbefund, quand l'hôte le donne (App.jsx : jeton demandé)
   qualis = null }) {
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : `berichte_lesen` garde la
   // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
   // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
   const ko = useKoordination({ drole: akteur, akteur });
-  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis });
+  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist, befund });
   // ============================================================
   //  29.09.2026 · D4 — LES TÂCHES ENTRENT DANS LE MONDE ICI, ET PAS AVANT.
   //

@@ -6,12 +6,12 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { useState } from "react";
+import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
-import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
+import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
-import { doppelSignal } from "../doppelbeleg.js";
+import { doppelSignal } from "../doppelbeleg.js"; import { erinnerungRufHalter } from "../erinnerungRuf.js";
 import DateiLink from "./DateiLink.jsx";
 // LOT 523 : la Schicht de la demande, lue sur son instantane.
 import { belegSchichtAngabe } from "../belegSchicht.js";
@@ -21,7 +21,7 @@ import RevisionKnopf from "./RevisionKnopf.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
 // (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
 import TransaktionsChat from "./TransaktionsChat.jsx";
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
@@ -98,7 +98,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
       const r = await belegPruefen({ belegId: b.id, ...args, ...recht });
       toast && toast(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}`
         + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : ""));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
 
@@ -129,7 +129,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
            saisie du Mitarbeiter fait foi. */}
       {luecken.dateien.length > 0 && (
         <span className="kf-ocr warn">
-          ⚠️ {luecken.dateien.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}
+          ⚠️ {luecken.dateien.length} {tt(luecken.dateien.length === 1 ? "Datei ohne lesbaren Betrag" : "Dateien ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}
           {": "}{luecken.dateien
             .map((d) => d.datei + (d.ticket ? "" : ` (${tt("nichts erkannt")})`)).join(" · ")}
         </span>)}
@@ -176,7 +176,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
         <div className="fns" style={{ marginTop: 4 }}>
           {b.ocrTickets.map((t, i) => (
             <div key={i}>🎫 {t.datei}{t.seite ? ` · S.${t.seite}` : ""} — {[
-              t.betrag != null && euro(t.betrag), t.datum, t.station, t.kraftstoff,
+              t.betrag != null && euro(t.betrag), datumDe(t.datum), t.station, t.kraftstoff,
               t.menge != null && `${String(t.menge).replace(".", ",")} L`,
               t.ticketNr && `Nr. ${t.ticketNr}`, t.fahrzeug, t.waehrung,
             ].filter(Boolean).join(" · ") || tt("nichts erkannt")}
@@ -198,14 +198,14 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
         </button>
         {b.ocrBetrag != null &&
-          <button className="btn-ghost sm" disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+          <button className="btn-ghost sm" data-anker="kraftstoff-tankbeleg-pruefen" data-wert="ocr" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>
             🔍 {tt("OCR übernehmen")} ({euro(b.ocrBetrag)})
           </button>}
-        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} data-anker="kraftstoff-tankbeleg-pruefen" data-wert="korrigieren" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
           onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
         {korrOffen && <>
-          <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+          <ZahlFeld className="inp kf-betrag" min="0" geld
             value={korrektur} placeholder={tt("Betrag €")} onChange={(e) => setKorrektur(e.target.value)} />
           <button className="bst-ok" disabled={busy || !darf || !String(korrektur).trim()} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => {
@@ -236,7 +236,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       && b.refId === a.transaktion.id
       && !(lt.bewegungen || []).some((g) => g.grund === "storno_vorschuss_storno" && g.refId === b.id))
     : null;
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const rufRef = useRef(null); if (!rufRef.current) rufRef.current = erinnerungRufHalter();
   const schichtAngabe = belegSchichtAngabe(a);
   // DEFAUT n248 — §4.3 BELEGVERLUST. Le motif est OBLIGATOIRE (le repository
   // le refuse sans), donc il se saisit ICI, sur la carte, comme la correction
@@ -256,13 +256,13 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         akteur: wer || "Kraftstoff", rolle: drole });
       setVerlustAn(false); setVerlustGrund("");
       toast && toast("🚫 " + tt("Belegverlust erfasst — die Beleg-Verfolgung ist beendet."));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
-  const erinnere = async () => {
-    setBusy(true);
+  const erinnere = async () => { // 05.11.2026 : une clef d'envoi par relance (rejeu = même clef)
+    setBusy(true); const ruf = rufRef.current.nehmen(); // la clef survit 2 s au succès : un double clic rejoue (erinnerungRuf.js)
     try {
-      const r = await lt.erinnern({ belegId: a.beleg.id });
+      const r = await lt.erinnern({ belegId: a.beleg.id, clientRequestId: ruf }); rufRef.current.erfolg();
       // 09.08 : le message compte comme le bouton, pas comme la base.
       // En interne, `erinnerungsStufe` vaut 1 dès la CRÉATION du Beleg, avant
       // tout rappel — le nombre de rappels envoyés est donc `stufe - 1`. Le
@@ -270,8 +270,8 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       // la valeur brute : au tout premier rappel il annonçait « Stufe 2 »
       // pendant que le bouton, à trois centimètres, disait « 1× erinnert ».
       // Deux compteurs pour la même chose, deux nombres différents.
-      toast && toast(`🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`);
-    } catch (e) { toast && toast(e.message, "err"); }
+      toast && toast(r && r.schon ? tt("Diese Erinnerung ist schon gesendet — nichts erneut verschickt.") : `🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`);
+    } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
 
@@ -287,7 +287,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         <span className="kf-item-g" style={{ margin: 0 }} data-beleg-schicht={schichtAngabe.art}>
           {schichtAngabe.art === "schicht"
             ? "🛠 " + [schichtAngabe.baustelle,
-                [schichtAngabe.tagLabel ? tt(schichtAngabe.tagLabel) : "", schichtAngabe.datum || ""].filter(Boolean).join(" "),
+                [schichtAngabe.tagLabel ? tt(schichtAngabe.tagLabel) : "", datumDe(schichtAngabe.datum || "")].filter(Boolean).join(" "),
                 schichtAngabe.uhrzeit].filter(Boolean).join(" · ")
             : schichtAngabe.art === "schicht_ohne_angaben"
               ? "🛠 " + tt("Schicht") + " · " + tt("Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert")
@@ -354,7 +354,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
           🔔 {tt("Erinnern")}{a.beleg && a.beleg.erinnerungsStufe > 1 ? ` (${a.beleg.erinnerungsStufe - 1}× ${tt("erinnert")})` : ""}
         </button>
         {darfVerlust && !verlustAn &&
-          <button className="btn-ghost sm" disabled={busy} onClick={() => setVerlustAn(true)}
+          <button className="btn-ghost sm" data-anker="kraftstoff-belegverlust" data-wert="melden" data-id={a.beleg && a.beleg.id} disabled={busy} onClick={() => setVerlustAn(true)}
             title={tt("§4.3: einmal pro Monat und Mitarbeiter, nur durch den Kraftstoff-Manager, mit Grund")}>
             🚫 {tt("Beleg verloren")}
           </button>}
@@ -364,7 +364,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
           <label className="lbl grow">{tt("Grund des Verlusts")}
             <textarea className="inp ta" rows={3} value={verlustGrund}
               onChange={(e) => setVerlustGrund(e.target.value)} /></label>
-          <button className="bst-ok" disabled={busy || !verlustGrund.trim()} onClick={verlustErfassen}>
+          <button className="bst-ok" data-anker="kraftstoff-belegverlust" data-wert="erfassen" data-id={a.beleg && a.beleg.id} disabled={busy || !verlustGrund.trim()} onClick={verlustErfassen}>
             ✓ {tt("Verlust erfassen")}
           </button>
           <button className="btn-ghost sm" disabled={busy}
@@ -407,7 +407,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
 
 const PHASEN_UI = [
   ["eingereicht", "⏳", "NOCH NICHT FREIGEGEBEN"],
-  ["freigegeben", "🧾", "FREIGEGEBEN — BELEG FEHLT"],
+  ["freigegeben", "🧾", "FREIGEGEBEN — BELEG NOCH NICHT DA"],   // AUD-D11-404 (04.11.2026) : la section contient aussi les Schichten à venir et les Freigaben à 0 € ; « fehlt » se dit au badge rouge (`belegFehlt`), comme au bandeau
   ["beleg_erhalten", "🔍", "BELEG ERHALTEN — PRÜFUNG"],
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
@@ -484,7 +484,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
          partout ailleurs. */}
     {(lt.tankbelegPapierkorb || []).length > 0 && (
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗑</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
           <span className="sec-t">{tt("PAPIERKORB — TANKBELEGE")} ({(lt.tankbelegPapierkorb || []).length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Entfernte Tankbelege werden nicht vernichtet — Betrag, Notiz und Datei bleiben lesbar und lassen sich wiederherstellen.")}</div>
@@ -528,8 +528,8 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       if (!gemessen.length) return null;
       return (
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⛽</span>
-            <span className="sec-t">{tt("TATSÄCHLICHER VERBRAUCH — VON TANK ZU TANK")} ({gemessen.length})</span></div>
+          <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
+            <span className="sec-t">{tt("Tatsächlicher Verbrauch — von Tank zu Tank")} ({gemessen.length})</span></div>
           <div className="sec-b">
             <div className="hint">
               {tt("Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer gegen getankte Liter. Genau so rechnet ein Fahrer mit dem Heft — nur automatisch. Sprünge über 2 500 km werden übersprungen (dann fehlt ein Beleg).")}
@@ -549,10 +549,10 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                       ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</span>}
                   {z.verworfen > 0 &&
                     <span className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.")}>
-                      ⚠ {z.verworfen} {tt("Abschnitt(e) verworfen — km-Stand prüfen")}</span>}
+                      ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</span>}
                   <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
                     {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
-                  <span className="kf-bew-d">{z.messungen} {tt("Messung(en)")}</span>
+                  <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}</span>
                 </div>
               );
             })}
@@ -574,14 +574,14 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
             {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}
           </button>
           <label className={"kf-frei-tgl no-print" + (s.aufrechnung ? " on" : "")}>
-            <input type="checkbox" checked={s.aufrechnung}
+            <input type="checkbox" data-anker="kraftstoff-aufrechnung" data-id={s.maId} checked={s.aufrechnung}
               disabled={!darfRevidieren || lohnLaeuft(s.maId)}
               onChange={async (e) => {
                 const an = e.target.checked;
                 if (lohnLaeuft(s.maId)) return;
                 lohnNimm(s.maId);
                 try {
-                  await lt.aufrechnungFreischalten({ maId: s.maId, an });
+                  await lt.aufrechnungFreischalten({ maId: s.maId, an, rolle: drole, schreibRechte: (lt && lt.schreibRechte) || null });
                   toast && toast(an
                     ? `✓ ${tt("Aufrechnung freigeschaltet")} — ${s.name}`
                     : `${tt("Aufrechnung gestoppt")} — ${s.name}`);
@@ -604,7 +604,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
               // le KV sans verrou : deux clics au meme instant passaient tous
               // les deux. Le droit se juge comme ailleurs sur cet ecran, et le
               // bouton se tait pendant que la demande court.
-              : <button className="btn-ghost sm" disabled={!darfRevidieren || lohnLaeuft(s.maId)}
+              : <button className="btn-ghost sm" data-anker="kraftstoff-lohnabzug-vorschlagen" data-id={s.maId} disabled={!darfRevidieren || lohnLaeuft(s.maId)}
                   title={!darfRevidieren ? tt("Keine Berechtigung") : ""}
                   onClick={async () => {
                     if (lohnLaeuft(s.maId)) return;

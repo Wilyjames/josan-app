@@ -26,9 +26,9 @@
 //  fabrique une pièce à la demande. Il se rend donc hors ligne
 //  (react-dom/server) sans Provider — c'est ce que le banc mesure.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { clean } from "../../../lib/format.js";
@@ -44,19 +44,21 @@ import {
 import { dokumentationRepository, hatBuch } from "../repository.js";
 import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
 import { SCHWELLEN } from "../regeln.js";
+import { hatRecht } from "../../../lib/rechte.js";
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{ic}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
         {chip != null && <span className="sec-act">{chip}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
     </section>);
 }
 
-/** Les profils qui règlent les seuils (décision ⑥) — la même porte que le dépôt. */
-const REGELT_SCHWELLEN = ["master", "chefin"];
+/** Qui règle les seuils (décision ⑥) : le droit nommé `sonder.doku_schwellen`
+ *  (role_permissions, migration r33 20261029130000) — la même porte que le dépôt. */
+const DOKU_SCHWELLEN_RECHT = "sonder.doku_schwellen";
 
 /** 23.09.2026 (Gate Sweep ⑦) — la clef d'UN envoi (`clientRequestId`). */
 const neuerSendeRuf = () => "dok-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
@@ -87,7 +89,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const gewaehlt = meine.find((a) => a.id === abteilungId) || null;
   const dateiname = gewaehlt ? dokuDateiname({ abteilungId, spanne, fokus }) : "";
   const sagen = (txt, stil) => { if (toast) toast(stil ? tt(txt) : "✓ " + tt(txt), stil); };
-  const darfRegeln = REGELT_SCHWELLEN.includes(drole);
+  const darfRegeln = hatRecht(DOKU_SCHWELLEN_RECHT, drole);
   const kundenVariante = abteilungId === "einsatzleitung";
 
   useEffect(() => {
@@ -207,6 +209,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         variante: dokFuer !== r.dok ? "ohneBetraege" : "",
         akteur, drole, schreibRechte: schreibRechte || null,
         clientRequestId: (vorschau && vorschau.sendeRuf) || null,
+        betraege: dokFuer === r.dok && !!(r.varianten && r.varianten.ohneBetraege),   // R33
       });
       // L'envoi est parti : le suivant, s'il est voulu, est un NOUVEL envoi —
       // il reçoit sa propre clef (deux envois délibérés restent deux envois).
@@ -222,10 +225,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   };
 
   // 12.09.2026 (⑮) — l'archive de cette Abteilung : numéro, version, ce qui a changé.
-  const [archiv, setArchiv] = useState([]);
+  const [archiv, setArchiv] = useState([]); const [archivFehler, setArchivFehler] = useState(false);   // G6 / 21 F11 : une lecture tombée n'est pas une archive vide
   const ladeArchiv = () => {
     if (!abteilungId) return;
-    dokumentationRepository.archivListe({ abteilungIds: [abteilungId] }).then((l) => setArchiv(l || [])).catch(() => setArchiv([]));
+    dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => { setArchivFehler(false); setArchiv(l || []); }).catch(() => { setArchiv([]); setArchivFehler(true); });
   };
   useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
   //  23.10.2026 — la piece d archive se REGARDE. Elle tombait dans le dossier
@@ -262,7 +265,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
      mais sur une enveloppe `.jt-tor`, la classe `display:contents` de la maison
      (`styles.js:20207`, comme `App.jsx:6174`) : aucune boîte, aucun pixel. */
   return (
-    <div className="jt-tor" data-anker="dokumentation">
+    <div className="jt-tor rf-qm-doku" data-anker="dokumentation">
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
       sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
       chip={<span className="kf-chip grau">{tt(DROLE_LABEL[drole] || drole)}</span>}>
@@ -452,7 +455,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
             Le compte de lignes ne bouge pas : le bloc parti en bas est
             remplace ligne pour ligne (LAUF 4 : remplacer, jamais inserer). */}
         {archiv.length === 0
-          ? <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>
+          ? (archivFehler ? <LeseFehlerHinweis fehler onErneut={ladeArchiv} className="hint" text={tt("Das Archiv konnte nicht gelesen werden — es ist also nicht unbedingt leer.")} /> : <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>)
           : <ArchivTabelle archiv={archiv} oeffnen={archivOeffnen} />}
       </details>
     </Sec>

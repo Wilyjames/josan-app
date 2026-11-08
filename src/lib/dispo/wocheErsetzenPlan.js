@@ -24,7 +24,7 @@
 //       candidats d'un côté ou de l'autre) ne garde rien : un nouveau `sid`
 //       vaut mieux qu'un document posé sur la mauvaise Schicht.
 // ============================================================
-import { unpackWeek } from "../woche.js";
+import { unpackWeek } from "../woche.js"; import { standardFunktion } from "../funktionen.js";
 
 const t = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
@@ -35,7 +35,12 @@ const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
 //  fiche ? », Wilfrid répond « Oui, les six ». Les identifiants sont ceux que
 //  le plan joué sur la production a imprimés (sauvegarde 11-49-37).
 export const NAMEN_ENTSCHIEDEN = Object.freeze([
-  Object.freeze({ von: "Demeuni Prado Dimitri", nach: "Dimitri Deumeni", maId: "0pufre4", klausel: 432 }),
+  //  Clause 432 (09.10.2026) : « Demeuni Prado Dimitri » → « Dimitri Deumeni »
+  //  (fiche 0pufre4). 06.11.2026, décision du coordinateur (Wilfrid absent,
+  //  « gère tout seul »), sur l'essai à blanc d'octobre : Wilfrid a dit le
+  //  06.11 « demeuni c'est kounge », et la fiche 0pufre4 n'existe plus en
+  //  production. L'entrée vise désormais « Prado Koungoue » (uv0sq6l).
+  Object.freeze({ von: "Demeuni Prado Dimitri", nach: "Prado Koungoue", maId: "uv0sq6l", klausel: 432, am: "2026-11-06" }),
   Object.freeze({ von: "Rodrigue Marc Wandji", nach: "Rodrigue Marc Wandji Nkami", maId: "wandji-nkami-marc", klausel: 528 }),
   Object.freeze({ von: "Hononore Nzoupet", nach: "Honnore Nzoupet Kaptuemen", maId: "honnore-nzoupet-kaptuemen", klausel: 528 }),
   //  09.10.2026, classeur (8) : la même personne, écrite sans la faute.
@@ -44,6 +49,14 @@ export const NAMEN_ENTSCHIEDEN = Object.freeze([
   Object.freeze({ von: "Tchouami Brice", nach: "Brice Tchouami Yaho", maId: "eci14so", klausel: 528 }),
   Object.freeze({ von: "Mbatchou Boris", nach: "Boris Kevin Mbatchou Tchenko", maId: "e1ht2ha", klausel: 528 }),
   Object.freeze({ von: "Keitchoum Lutrin", nach: "Lutrin Keitchoum Nzouabet", maId: "ijjn63x", klausel: 528 }),
+  //  06.11.2026 · OKT-ENTSCHEIDUNGEN — décisions du coordinateur (Wilfrid
+  //  absent : « gère tout seul »), prises sur l'essai à blanc d'octobre.
+  Object.freeze({ von: "Dimitri Deumeni", nach: "Prado Koungoue", maId: "uv0sq6l", am: "2026-11-06" }),
+  Object.freeze({ von: "Arten Zuntin", nach: "Artem Zuentin", maId: "artem-zuentin", am: "2026-11-06" }),
+  Object.freeze({ von: "Franck Manga Ndi", nach: "Franck Manga", maId: "v7entnk", am: "2026-11-06" }),
+  Object.freeze({ von: "Medard Keitchoum", nach: "Medard Nyanda", maId: "ioucze1", am: "2026-11-06" }),
+  Object.freeze({ von: "Medard Keitchoum Nyanda", nach: "Medard Nyanda", maId: "ioucze1", am: "2026-11-06" }),
+  Object.freeze({ von: "Josan und Bezad", nach: "Behzad Khairi", maId: "80ziq1g", am: "2026-11-06" }),
 ]);
 
 //  09.10.2026 · clause 528 : « Frau von Juri » (Abgerechnet als, Pforzheim,
@@ -52,14 +65,101 @@ export const NAMEN_ENTSCHIEDEN = Object.freeze([
 //  (`neuerMitarbeiterMitSpur`, App.jsx) : un identifiant, le nom, start, tel
 //  et email vides. Aucun accès de connexion n'est créé ici : un compte de
 //  connexion est un autre geste, dans l'écran des comptes.
-export const FICHES_ANLEGEN = Object.freeze([Object.freeze({ name: "Frau von Juri", klausel: 528 })]);
+export const FICHES_ANLEGEN = Object.freeze([Object.freeze({ name: "Frau von Juri", klausel: 528 }),
+  //  06.11.2026 · OKT-ENTSCHEIDUNGEN : deux fiches décidées par le coordinateur.
+  Object.freeze({ name: "Ringo Fischer", am: "2026-11-06" }),
+  Object.freeze({ name: "Tchapda Romeo", am: "2026-11-06" })]);
+
+// ------------------------------------------------------------
+//  06.11.2026 · OKT-ENTSCHEIDUNGEN — LES NOMS QUI RESTENT SANS FICHE.
+//  Décision du coordinateur (Wilfrid absent : « gère tout seul ») sur l'essai
+//  à blanc d'octobre. Pour ces textes, AUCUNE fiche n'est créée ni reliée,
+//  même égale ou proche : la case reste telle que le classeur l'écrit, et
+//  l'outil la liste. Liste littérale et gelée, comme KEINE_NAMEN.
+//  `OFFEN_BLEIBEN` : le nom reste à trancher (rapporté « mehrdeutig »), sans
+//  fiche, même quand aucune fiche ne lui ressemble.
+// ------------------------------------------------------------
+export const OHNE_FICHE = Object.freeze(["78", "Josan", "JOSAN", "Saif", "Nya Wilfried"]);
+export const OFFEN_BLEIBEN = Object.freeze(["Kaka Yaffo Thierry"]);
+const literalIn = (liste, roh) => liste.some((x) => t(x) === t(roh).replace(/\s+/g, " "));
+export const istOhneFiche = (roh) => literalIn(OHNE_FICHE, roh);
+export const istOffenBleiben = (roh) => literalIn(OFFEN_BLEIBEN, roh);
+
+// ------------------------------------------------------------
+//  06.11.2026 · OKT-ENTSCHEIDUNGEN — LE MATÉRIEL RATTACHÉ AU LAGER.
+//  Décision du coordinateur : ces écritures du classeur désignent l'article
+//  du Lager ; le nom devient le sien et `artikelId` son identifiant.
+//  Le reste du texte (« + 10 Seilen », « MIT SCHIENENBEFESTIGUNG ») ne doit
+//  pas se perdre. L'entrée matériel n'a AUCUN champ libre (tag, name, menge,
+//  status, standort, artikelId, empfaenger*, einheit, boxen, regel : woche.js
+//  packWeek/unpackWeek) ; détourner `standort` ou `status` mentirait. Pour
+//  ces écritures-là, le texte du classeur est donc GARDÉ dans `name`,
+//  `artikelId` est posé, et le reste est déclaré (`textGehalten`).
+//  Tout autre matériel reste tel quel, sans artikelId. Liste littérale.
+// ------------------------------------------------------------
+export const MATERIAL_ENTSCHIEDEN = Object.freeze([
+  ...["erdungsgarniture", "Erungsgarnituren"].map((von) => Object.freeze({ von, nach: "Erdungsgarnitur", artikelId: "std-erdungsgarnitur", rest: "" })),
+  Object.freeze({ von: "Erdungsgarnitur + 10 Seilen", nach: "Erdungsgarnitur", artikelId: "std-erdungsgarnitur", rest: "+ 10 Seilen" }),
+  Object.freeze({ von: "Erdungsgarniture + 4 Seilen", nach: "Erdungsgarnitur", artikelId: "std-erdungsgarnitur", rest: "+ 4 Seilen" }),
+  ...["Sh2 Scheiben", "Sh2 Sheiben", "Sh2 scheiben"].map((von) => Object.freeze({ von, nach: "SH2 Scheibe", artikelId: "std-sh2-scheibe", rest: "" })),
+  Object.freeze({ von: "Sh2 Scheiben MIT SCHIENENBEFESTIGUNG", nach: "SH2 Scheibe", artikelId: "std-sh2-scheibe", rest: "MIT SCHIENENBEFESTIGUNG" }),
+  //  Les écritures déjà justes ne changent pas de nom ; elles reçoivent l'identifiant.
+  Object.freeze({ von: "Erdungsgarnitur", nach: "Erdungsgarnitur", artikelId: "std-erdungsgarnitur", rest: "" }),
+  Object.freeze({ von: "SH2 Scheibe", nach: "SH2 Scheibe", artikelId: "std-sh2-scheibe", rest: "" }),
+]);
+
+/** Applique MATERIAL_ENTSCHIEDEN sur une semaine DÉPLIÉE (modifiée). */
+export function materialAnwenden(week, liste = MATERIAL_ENTSCHIEDEN) {
+  const treffer = [], textGehalten = [];
+  (week.blocks || []).forEach((b, bi) => (b.mat || []).forEach((m, mi) => {
+    if (!m) return;
+    const roh = t(m.name).replace(/\s+/g, " ");
+    const e = liste.find((x) => x.von === roh);
+    if (!e) return;
+    if (e.rest) { m.artikelId = e.artikelId; textGehalten.push({ bi, mi, name: roh, artikelId: e.artikelId, rest: e.rest }); }
+    else { m.name = e.nach; m.artikelId = e.artikelId; }
+    treffer.push({ bi, mi, von: roh, nach: e.rest ? roh : e.nach, artikelId: e.artikelId });
+  }));
+  return { treffer, textGehalten };
+}
+
+// ------------------------------------------------------------
+//  24.10.2026 (relève KW44) — UN TEXTE QUI N'EST PAS UN NOM NE DEVIENT PAS
+//  UN SALARIÉ.
+//
+//  MESURÉ, pas supposé. La sauvegarde de production du 16.10
+//  (`docs/AUTOPILOT/KW-MATERIAL-SAUVEGARDE-1910251026-prod-2026-10-16T12-22-05-979Z.json`,
+//  clé `plan:week:19.10-25.10.26`, version 28) porte QUATRE cases
+//  `blocks[8].p[1][1..4]` de la forme
+//    ['300 SAS', 'Kein Bestellung', '', '', 'dzhwyb0', '', '250 BAE']
+//  « Kein Bestellung » — « pas de commande » — est une REMARQUE de la Dispo
+//  écrite dans une colonne de NOM. Aucune fiche ne partageait un mot de
+//  quatre lettres avec elle, donc `alleNamenAufloesen` a fait ce qu'elle fait
+//  pour un nom inconnu sans candidat : elle a CRÉÉ la fiche (`dzhwyb0`). La
+//  semaine suivante l'a trouvée par égalité exacte et l'a classée « gleich » —
+//  une affectation ordinaire. Chaque import la confirmait davantage, et
+//  l'Einsatzleiter lisait une Schicht 300 SAS POURVUE là où le classeur
+//  disait justement qu'il n'y a pas de commande.
+//
+//  LA LISTE EST LITTÉRALE ET GELÉE : on ne devine pas une famille (« Kein… »
+//  pourrait commencer un vrai nom). Un texte s'ajoute ici quand Wilfrid le
+//  nomme, comme pour `NAMEN_ENTSCHIEDEN`.
+//
+//  CE QUE FAIT LA GARDE, et pas plus : aucune fiche n'est créée pour ces
+//  textes, et chaque case qui les porte est RENDUE (`keineNamen`) pour que
+//  l'outil l'imprime. Vider la case, ou déplacer le texte dans les
+//  `bemerkungen` de la Schicht, est une décision de contenu : elle reste à la
+//  main qui pose, jamais à cette fonction.
+// ------------------------------------------------------------
+export const KEINE_NAMEN = Object.freeze(["Kein Bestellung"]);
+export const istKeinName = (roh) => KEINE_NAMEN.some((x) => norm(x) === norm(roh));
 
 /** Les fiches à créer qui n'existent pas encore (casse mise à part). Idempotent :
  *  une fiche déjà là n'est jamais créée deux fois. `idGeber` fabrique l'identifiant. */
 export function fichenPlanen(mitarbeiter, idGeber, anlegen = FICHES_ANLEGEN) {
   const da = new Set((mitarbeiter || []).map((m) => norm(m && m.name)));
   return anlegen.filter((f) => !da.has(norm(f.name)))
-    .map((f) => ({ id: idGeber(), name: f.name, start: "", tel: "", email: "" }));
+    .map((f) => ({ id: idGeber(), name: f.name, start: "", tel: "", email: "", funktionen: [standardFunktion()] }));   // Meldung 10 : Helfer par défaut
 }
 
 /** ① Applique les noms tranchés sur une semaine DÉPLIÉE. Rend la liste des cases touchées. */
@@ -196,6 +296,9 @@ export function namenZuordnen(week, mitarbeiter) {
       const roh = t(x[feld]);
       if (!roh) continue;
       if (t(x[idFeld])) { melden(roh, "schon-entschieden", { name: roh, id: x[idFeld] }); continue; }
+      //  06.11.2026 : décidé sans fiche, ou laissé ouvert — rien n'est relié.
+      if (istOhneFiche(roh)) { melden(roh, "ohne-fiche", null); continue; }
+      if (istOffenBleiben(roh)) { melden(roh, "mehrdeutig", null); continue; }
       const e = exakt.get(norm(roh)) || [];
       if (e.length === 1) { x[feld] = t(e[0].name); x[idFeld] = e[0].id; melden(roh, "gleich", e[0]); continue; }
       const u = umgestellt.get(wortSchluessel(roh)) || [];
@@ -228,7 +331,7 @@ export function namenZuordnen(week, mitarbeiter) {
 export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
   const probe = JSON.parse(JSON.stringify(week));
   const bericht = namenZuordnen(probe, mitarbeiter);
-  const neueFiches = [], verknuepft = [], offen = [];
+  const neueFiches = [], verknuepft = [], offen = [], keineNamen = [], ohneFiche = [];
   const ziel = new Map(); // nom brut normalisé → fiche
   const fichesNachText = new Map((mitarbeiter || []).filter((m) => m && t(m.id)).map((m) => [`${t(m.name)} (${m.id})`, m]));
   //  Plusieurs fiches proches, mais UNE SEULE porte tous les mots du classeur
@@ -239,13 +342,22 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
     const w = new Set(woerter(m.name)); return woerter(roh).every((x) => w.has(x));
   };
   for (const n of bericht) {
+    //  Le texte qui n'est pas un nom : il est DIT, et aucune fiche ne naît
+    //  pour lui. S'il porte déjà une fiche (`schon-entschieden`, le cas de
+    //  « Kein Bestellung » depuis le 09.10), la garde ne la défait pas — elle
+    //  la nomme, pour que la main qui pose la voie.
+    if (istKeinName(n.roh)) {
+      keineNamen.push({ roh: n.roh, art: n.art, maId: n.maId || "", zellen: n.zellen });
+      continue;
+    }
+    if (n.art === "ohne-fiche") { ohneFiche.push({ roh: n.roh, zellen: n.zellen }); continue; }
     const voll = n.art === "unbekannt" && n.kandidaten.length > 1 ? n.kandidaten.filter((k) => alleWoerter(n.roh, k)) : [];
     if (voll.length === 1) n.kandidaten = voll;
     if (n.art === "unbekannt" && n.kandidaten.length === 1 && fichesNachText.get(n.kandidaten[0])) {
       const m = fichesNachText.get(n.kandidaten[0]);
       ziel.set(norm(n.roh), m); verknuepft.push({ roh: n.roh, nach: t(m.name), maId: m.id, zellen: n.zellen });
     } else if (n.art === "unbekannt" && n.kandidaten.length === 0) {
-      const f = { id: idGeber(), name: t(n.roh).replace(/\s*,\s*/g, " ").replace(/\s+/g, " "), start: "", tel: "", email: "" };
+      const f = { id: idGeber(), name: t(n.roh).replace(/\s*,\s*/g, " ").replace(/\s+/g, " "), start: "", tel: "", email: "", funktionen: [standardFunktion()] };   // Meldung 10
       ziel.set(norm(n.roh), f); neueFiches.push(f);
     } else if (n.art === "unbekannt" || n.art === "mehrdeutig") offen.push(n);
   }
@@ -256,5 +368,5 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
       if (m && !t(x[idFeld])) { x[feld] = t(m.name); x[idFeld] = m.id; }
     }
   })));
-  return { neueFiches, verknuepft, offen };
+  return { neueFiches, verknuepft, offen, keineNamen, ohneFiche };
 }

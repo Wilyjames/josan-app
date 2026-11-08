@@ -1,0 +1,26 @@
+[
+  {
+    "etape": "S055.P02-adac",
+    "ok": true,
+    "detail": "{\"SIM5-VA\":\"🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) 🛟 ADAC · ADAC-SIM5-VA · BIS 2027-10-31 ✎ Bearbeiten 📮 ADAC-Ausweis hochladen\",\"SIM5-VB\":\"🚐 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B) 🛟 ADAC · ADAC-SIM5-VB · BIS 2027-10-31 ✎ Bearbeiten 📮 ADAC-Ausweis hochladen\",\"SIM5-VC\":\"🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) 🛟 ADAC · ADAC-SIM5-VC · BIS 2027-10-31 ✎ Bearbeiten 📮 ADAC-Ausweis hochladen\"}",
+    "t": "2026-10-21T21:25:51.172Z"
+  },
+  {
+    "etape": "S055.P01-upload-fahrzeugschein-VA",
+    "ok": true,
+    "detail": "document « piece-sim5.png » (Fahrzeugschein) déposé dans le Postfach de SIM5-VA",
+    "t": "2026-10-21T21:25:55.991Z"
+  },
+  {
+    "etape": "S055.P03-tuev-echeances",
+    "ok": false,
+    "detail": "{\"SIM5-VA\":\"🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) VERFÜGBAR 31.12.26 ✓ IN ORDNUNG\",\"SIM5-VB\":\"🚐 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B) VERFÜGBAR 31.12.26 ✓ IN ORDNUNG\",\"SIM5-VC\":\"🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) VERFÜGBAR 31.12.26 ✓ IN ORDNUNG\"}",
+    "t": "2026-10-21T21:25:58.664Z"
+  },
+  {
+    "etape": "S055.P04-correction-tuev",
+    "ok": false,
+    "detail": "ligne SIM5-VA après correction (31.12.26 -> 31.12.27, transcription corrigée) : 🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) VERFÜGBAR 31.12.27 ✓ IN ORDNUNG",
+    "t": "2026-10-21T21:26:04.639Z"
+  }
+]

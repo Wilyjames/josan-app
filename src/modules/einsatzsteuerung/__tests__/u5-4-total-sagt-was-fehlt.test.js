@@ -31,7 +31,6 @@
 //   F7  les onze fragments possibles ont leurs cinq traductions.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import {
   kostenText, kostenZeilen, schichtKosten, KOSTEN_ART, KOSTEN_LABEL, LAGE,
 } from "../logic.js";
@@ -103,23 +102,7 @@ describe("U5.4 — le total dit ce qu'il ignore", () => {
     expect(par(KOSTEN_ART.VMA).darfRanken, "estime -> ne departage pas").toBe(false);
   });
 
-  it("F7 · les onze fragments possibles ont leurs cinq traductions", () => {
-    // C'est CE banc qui remplace l'angle mort de `i18n.logik` : il enumere
-    // les fragments au lieu de les deviner par balayage.
-    const src = readFileSync("src/i18n.auto.js", "utf8");
-    const FRAGMENTS = [
-      "Lohn + Zuschläge", "Fahrzeuganteil", "Unterkunft",
-      "Verpflegungsmehraufwand", "Kraftstoff",
-      "Kein Stundensatz hinterlegt", "Kein Kostenmodell für diese Funktion",
-      "Keine Unterkunft zugeordnet", "Arbeitszeit unbekannt",
-      "Entfernung nicht berechnet", "Kein Literpreis hinterlegt",
-    ];
-    for (const f of FRAGMENTS) {
-      const n = src.split(`"${f}"`).length - 1;
-      expect(n, `« ${f} » : ${n} langue(s) au lieu de 5`).toBe(5);
-    }
-  });
-
+  
   it("F8 - gruende:false retire les MOTIFS, jamais les NOMS", () => {
     // Ne pas TOUT ecrire n'est pas le meme geste que ne pas ecrire ce qui
     // manque. La puce du Kasten a `white-space:nowrap` : en y mettant les

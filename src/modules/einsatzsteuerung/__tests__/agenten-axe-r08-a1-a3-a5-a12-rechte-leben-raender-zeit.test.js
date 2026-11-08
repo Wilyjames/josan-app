@@ -60,7 +60,8 @@ const semaine = () => ({ tag: TAG, monday: MONDAY, blocks: [kasten("P-R08-BAUSTE
 
 describe("A1 · R08 — les droits du lieu : qui ecrit dans le plan, qui n'ecrit jamais", () => {
   it("la liste de ceux qui ECRIVENT le plan est fermee, et elle ne contient aucun profil de lecture", () => {
-    expect(DISPO_PLAN_SCHREIBT).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire » ; le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) et garde les deux VUES. Clause remplacee 1:1.
+    expect(DISPO_PLAN_SCHREIBT).toEqual(["master", "chefin", "einsatzleiter"]);
     for (const nur of ["statistiker", "lohn", "kraftstoff", "fuhrpark", "verwaltung",
       "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft"]) {
       expect(DISPO_PLAN_SCHREIBT, `${nur} ne doit pas ecrire le plan`).not.toContain(nur);

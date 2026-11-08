@@ -533,7 +533,7 @@ export function depecheAlsText(premier, second, portes, tronq = []) {
   L.push("Deux chaînes ont été **relues à la main**, caractère par caractère, pour que la famille ne");
   L.push("repose pas sur le seul mot de l'outil :");
   L.push("");
-  L.push("- `sonstigeAntraegeRepository.schichtStorniert` (`src/modules/antraege/repository.js:1636`)");
+  L.push("- `sonstigeAntraegeRepository.schichtStorniert` (`src/modules/antraege/repository.js:1664`)");
   L.push("  → `kv.schichtStorniert` (:1329) → `antraegeEntfallenLassen` (:182) → **`sSet` (:193)**.");
   L.push("- `notificationsRepository.markGelesen` (`src/modules/notifications/repository.js:1369`)");
   L.push("  → le backend choisi par un index calculé (:450) → `this._setStatusErstmals` (:605) →");

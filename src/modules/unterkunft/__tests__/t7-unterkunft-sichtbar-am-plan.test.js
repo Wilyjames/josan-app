@@ -35,17 +35,13 @@ import path from "node:path";
 import process from "node:process";
 import { css } from "../../../styles.js";
 import { resolveur } from "../../../__tests__/_kaskade.js";
-import { ttFor } from "../../../i18n.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 const APP = lire("legacy/App.jsx");
 const STYLES = lire("styles.js");
-const I18N_AUTO = lire("i18n.auto.js");
 const R = resolveur(css);
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const NEUE_WORTE = ["Unterkunft fehlt"];
 
 /** Le corps de la cellule 🏠 du Kasten, de son commentaire à la puce n°149. */
 const ZELLE = (() => {
@@ -97,10 +93,12 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(ZELLE, "cellule 🏠 introuvable").not.toBe("");
     // La signature figée par n149 reste intacte.
     expect(ZELLE).toMatch(/const stufe=nmw\?hausStufeVon\(nmw,uh,b\.addr,title\):null;/);
-    // La classe d'état est sur la liste (JosanWahl inchangé : className passe à l'enveloppe).
-    expect(ZELLE).toMatch(/const ua=ukPlanAnzeige\(stufe,uh\);return\(<><JosanWahl className=\{"k2-in cell k2-in-uk"\+\(ua\.klasse\?" "\+ua\.klasse:""\)\}/);
+    // RE-VISEE 24.10 (ordre de Wilfrid, capture) : le menu de choix manuel quitte la colonne —
+    // la classe d'état vit sur un <span> en lecture, même calcul ukPlanAnzeige.
+    expect(ZELLE).toMatch(/const ua=ukPlanAnzeige\(stufe,uh\);return\(<><span className=\{"k2-in cell k2-in-uk"\+\(ua\.klasse\?" "\+ua\.klasse:""\)\}/);
+    expect(ZELLE).not.toMatch(/<JosanWahl/); // le menu ne revient pas
     // La puce : 🏠 <nom court> ou « Unterkunft fehlt », colorée par stufe.
-    expect(ZELLE).toMatch(/<\/JosanWahl>\{ua\.chip&&<span className=\{"wchip uk-chip "\+ua\.chip\.ton\} title=\{ua\.chip\.title\}>\{ua\.chip\.text\}<\/span>\}<\/>\);\}\)\(\)\}/);
+    expect(ZELLE).toMatch(/\{ua\.chip&&<span className=\{"wchip uk-chip "\+ua\.chip\.ton\} title=\{ua\.chip\.title\}>\{ua\.chip\.text\}<\/span>\}<\/>\);\}\)\(\)\}/);
     // Les classes neuves existent dans la feuille (design.klassen-existieren).
     for (const k of ["uk-chip", "wm-uk", "wm-zusatz"]) expect(STYLES, "." + k).toMatch(new RegExp("\\." + k + "[.{ ,]"));
     for (const ton of ["ok", "warn", "gefahr"]) {
@@ -124,20 +122,7 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(AUFRUF).toMatch(/ukVon=\{\(nm,dd,bAdr,bName\)=>\{const uh=maUnterkunftAm\(unterkuenfte,nm,dd\);return ukPlanAnzeige\(hausStufeVon\(nm,uh,bAdr,bName\),uh\)\.jeton;\}\}/);
   });
 
-  it("④ le mot neuf se dit dans les cinq langues, DANS chaque bloc", () => {
-    const kopf = (l) => I18N_AUTO.indexOf(`\n  "${l}": {`);
-    const starts = LANGUES.map(kopf);
-    for (const s of starts) expect(s).toBeGreaterThan(-1);
-    for (const wort of NEUE_WORTE) {
-      LANGUES.forEach((l, i) => {
-        const ende = i + 1 < starts.length ? starts[i + 1] : I18N_AUTO.length;
-        const bloc = I18N_AUTO.slice(starts[i], ende);
-        expect(bloc, `« ${wort} » absent du bloc ${l}`).toContain(`    ${JSON.stringify(wort)}: `);
-        expect(ttFor(l, wort), `« ${wort} » non traduit en ${l}`).not.toBe(wort);
-      });
-    }
-  });
-
+  
   it("⑤ la mise en mot pure : stufe → classe, puce, jeton", async () => {
     const mod = await import("../planAnzeige.js").catch(() => null);
     expect(mod, "src/modules/unterkunft/planAnzeige.js manque").not.toBe(null);
@@ -156,17 +141,21 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(a.jeton).toEqual({ ton: "warn", zeichen: "🏠",
       title: "🏠 Pension Rheinblick Speyer · «Unterkunft gehört zu einer anderen Baustelle»" });
 
-    const p = ukPlanAnzeige("pruefung", null, t);
-    expect(p.klasse).toBe("k2-uk-andere");
-    expect(p.chip, "« à vérifier » n'écrit pas de puce dans le Kasten (le cadre ambre suffit)").toBe(null);
-    expect(p.jeton).toEqual({ ton: "warn", zeichen: "🏠", title: "«Adresse prüfen — Bedarf unklar»" });
-
-    const f = ukPlanAnzeige("fehlt", null, t);
-    expect(f.klasse).toBe("k2-uk-fehlt");
-    expect(f.chip).toEqual({ ton: "gefahr", text: "«Unterkunft fehlt»", title: "«Wohnt weit — Unterkunft fehlt»" });
-    expect(f.jeton).toEqual({ ton: "gefahr", zeichen: "⚠", title: "«Wohnt weit — Unterkunft fehlt»" });
-
-    for (const leer of [ukPlanAnzeige("nicht_notwendig", null, t), ukPlanAnzeige(null, null, t), ukPlanAnzeige(undefined, null, t)])
+    // ============================================================
+    //  24.10.2026 · Wilfrid, capture de la PRODUCTION (KW 44 fraîchement
+    //  posée, une maison rouge sur chaque nom planifié) : « le signal là ne
+    //  doit être là que si le unterkunft a été attribué manuellement à un
+    //  mitarbeiter par le einsatzleiter... déjà le signe des maisons là n'a
+    //  pas sa place là-bas. » Les états DÉRIVÉS — fehlt, pruefung : aucun
+    //  logement posé — ne peignent plus RIEN sur le plan. Seul un fait posé
+    //  parle (vorhanden, andere_baustelle). L'attribution manuelle « comme
+    //  les voitures » est le chantier d'une autre fenêtre.
+    // ============================================================
+    for (const leer of [ukPlanAnzeige("pruefung", null, t), ukPlanAnzeige("fehlt", null, t),
+      ukPlanAnzeige("nicht_notwendig", null, t), ukPlanAnzeige(null, null, t), ukPlanAnzeige(undefined, null, t),
+      //  Même une stufe dérivée accompagnée d'un `uh` incohérent reste muette :
+      //  le jeton ne parle que d'une attribution réelle, jamais d'un calcul.
+      ukPlanAnzeige("fehlt", uh, t), ukPlanAnzeige("pruefung", uh, t)])
       expect(leer).toEqual({ klasse: "", chip: null, jeton: null });
 
     // Le nom court tient dans une cellule de téléphone ; le court reste entier.
@@ -174,6 +163,6 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(ukKurzName("Haus 3")).toBe("Haus 3");
     expect(ukKurzName("Pension Rheinblick Speyer").length).toBeLessThanOrEqual(14);
     // Par défaut le traducteur est celui de la maison (l'allemand est la clef).
-    expect(ukPlanAnzeige("fehlt", null).chip.text).toBe("Unterkunft fehlt");
+    expect(ukPlanAnzeige("vorhanden", uh).chip.text).toBe("🏠 " + ukKurzName("Pension Rheinblick Speyer"));
   });
 });

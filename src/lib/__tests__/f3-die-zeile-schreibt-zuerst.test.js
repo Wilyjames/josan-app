@@ -32,8 +32,10 @@ vi.mock("../../supabase.js", () => ({
   get supabase() { return globalThis.__f3zSupabase; },
 }));
 
-// Le faux magasin : `lohnsaetze.js` n'importe de `storage.js` que ces quatre
-// choses, et le banc les tient toutes — sinon il mesurerait le vrai reseau.
+// Le faux magasin : la chaîne n'attend de `storage.js` que ces six choses —
+// cinq que `lohnsaetze.js` lit pendant les gestes mesurés, plus
+// `zeilenTuerSetzen` que `verlauf.js` (importé par `lohnsaetze.js`) appelle
+// au chargement — et le banc les tient toutes, sinon il mesurerait le vrai reseau.
 vi.mock("../storage.js", () => ({
   get DEMO() { return false; },
   sGet: (...a) => globalThis.__f3zMagazin.sGet(...a),
@@ -43,6 +45,11 @@ vi.mock("../storage.js", () => ({
   // `storage.js` les tient séparés.
   dualSchreiben: () => globalThis.__f3zMagazin.spiegel,
   zeilenZuerst: () => globalThis.__f3zMagazin.zeilenWeg,
+  // 31.10.2026 (r363.6, wie FEHLER 130) : lohnsaetze.js importiert verlauf.js, und verlauf.js
+  // meldet beim Import die eventlog-Tür am KERN an (U1 c52, zeilenTuerSetzen auf Modulebene).
+  // Ohne sie im Mock fällt jeder Import von lohnsaetze.js (7/20 rot). Stub = Tür nie angemeldet,
+  // also der Weg von heute ; keine Erwartung geändert.
+  zeilenTuerSetzen: () => {},
 }));
 
 beforeEach(() => {

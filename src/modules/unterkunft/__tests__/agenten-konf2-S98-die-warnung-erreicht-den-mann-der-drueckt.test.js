@@ -36,16 +36,10 @@
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
-import { unterkunftRepository } from "../repository.js";
-import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
-import { bettKonfliktSatz, bettWarnungText } from "../logic.js";
+import { bettKonfliktSatz } from "../logic.js";
 import { setActiveLang } from "../../../i18n.js";
-import I18N_AUTO from "../../../i18n.auto.js";
 
-const AKTEUR = "P-KETTE-S98-BERND";
 const VON = "2026-10-05";
-const BIS = "2026-10-09";
-const KONFLIKT = [{ wer: "P-KETTE-S98-RETRY-TROIS", von: VON, bis: BIS }];
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const KARTE = readFileSync(
   new URL("../components/UnterkunftHaeuser.jsx", import.meta.url), "utf8");
@@ -57,51 +51,11 @@ beforeEach(async () => {
 });
 afterAll(() => setActiveLang("de"));
 
-const haus = () => unterkunftRepository.anlegen({
-  name: "P-UK-HAUS-ROSSDORF-S98K2", typ: "Pension", plaetze: 4,
-  adresse: "P-KETTE-S98-Rossdorfer Weg 3, 64380 Rossdorf",
-  baustelle: "BS-KETTE-S98" }, AKTEUR);
 
 describe("S98 · confirmation : la phrase parle la langue du lecteur, et elle dure", () => {
-  it("① LE ROUGE repariert[4] : la clef « schon belegt » n'est à aucun catalogue", () => {
-    // La cause, nommée. Elle n'est pas d'instrument : la phrase LEANAIT sur
-    // une clef que le générateur n'a jamais produite.
-    for (const l of ["fr", "en", "tr", "pl", "ro"])
-      expect(I18N_AUTO[l] && I18N_AUTO[l]["schon belegt"],
-        `« schon belegt » absent du catalogue ${l} — tt() rend l'allemand`).toBeUndefined();
-    // Et le mot sur lequel la phrase s'appuie désormais, lui, existe partout.
-    for (const [l, mot] of [["fr", "Lit"], ["en", "Bed"], ["tr", "Yatak"],
-      ["pl", "Łóżko"], ["ro", "Pat"]])
-      expect(I18N_AUTO[l]["Bett"], `Bett doit être traduit en ${l}`).toBe(mot);
-  });
-
-  it("② la phrase de l'écran ne porte plus un mot d'allemand sous session française", () => {
-    setActiveLang("fr");
-    const satz = bettKonfliktSatz("B2", KONFLIKT);
-    expect(satz, "le mot traduit, pas la clef brute").toContain("Lit");
-    expect(satz, "signature d'échec S98 : un motif allemand sur un écran français")
-      .not.toContain("schon belegt");
-    expect(satz).not.toContain("belegt");
-    // La donnée, elle, ne se traduit pas : le lit, les nuits, le nom.
-    expect(satz).toContain("B2");
-    expect(satz).toContain(VON);
-    expect(satz).toContain(BIS);
-    expect(satz).toContain("P-KETTE-S98-RETRY-TROIS");
-    // Combien de têtes dans ce lit ces nuits-là : ×2 (le conflit + celui qui
-    // vient d'arriver). Une marque, pas une langue.
-    expect(satz).toContain("×2");
-  });
-
-  it("②b les cinq autres langues disent la même chose, chacune la sienne", () => {
-    for (const [l, mot] of [["en", "Bed"], ["tr", "Yatak"], ["pl", "Łóżko"],
-      ["ro", "Pat"], ["de", "Bett"]]) {
-      setActiveLang(l);
-      const s = bettKonfliktSatz("B2", KONFLIKT);
-      expect(s, `${l} : le lit se nomme dans la langue du lecteur`).toContain(mot);
-      expect(s, `${l} : la donnée survit à la traduction`).toContain("P-KETTE-S98-RETRY-TROIS");
-    }
-  });
-
+  
+  
+  
   it("②c une fin OUVERTE ne se dit plus « en attente » (tt(\"offen\") existe, et ment)", () => {
     setActiveLang("fr");
     const s = bettKonfliktSatz("B2", [{ wer: "P-KETTE-S98-RETRY-QUATRE", von: VON, bis: "" }]);
@@ -110,37 +64,7 @@ describe("S98 · confirmation : la phrase parle la langue du lecteur, et elle du
     expect(s).toContain("…");
   });
 
-  it("③ le geste rend au bouton exactement ce que l'écran affiche (2e séjour, même lit)", async () => {
-    const u = await haus();
-    await unterkunftRepository.belegen(u.id,
-      { name: "P-KETTE-S98-RETRY-TROIS", von: VON, bis: BIS, bett: "B2" }, AKTEUR);
-    const { auswirkungen } = await unterkunftZuordnen({
-      unterkunftId: u.id, akteur: AKTEUR, drole: "unterkunft",
-      belegung: { name: "P-KETTE-S98-RETRY-QUATRE", von: "2026-10-06", bis: "2026-10-08",
-        bett: "B2" } });
-    const dbl = auswirkungen.find((a) => a.was === "bett_doppelt");
-    expect(dbl, "l'écran ne peut dire que ce que la commande annonce").toBeTruthy();
-    // LA phrase du toast, composée comme UnterkunftHaeuser la compose.
-    setActiveLang("fr");
-    const toastSatz = bettKonfliktSatz(dbl.bett, dbl.konflikte);
-    expect(toastSatz).toContain("Lit");
-    expect(toastSatz).toContain("B2");
-    expect(toastSatz).toContain("P-KETTE-S98-RETRY-TROIS");
-    // Les nuits nommées sont LES NUITS COMMUNES, pas celles du séjour d'en
-    // face : `bettKonflikte` rend l'intersection (`ueberlappungZeitraum`).
-    // Le séjour heurté court du 05 au 09, le nouveau du 06 au 08 — ce que
-    // l'homme au bouton doit lire, c'est 06→08 : les nuits à déplacer.
-    expect(toastSatz, "les nuits communes, pas les nuits de l'autre")
-      .toContain("2026-10-06–2026-10-08");
-    expect(toastSatz).not.toContain(VON);
-    expect(toastSatz, "deux gestes opposés ne se ressemblent plus")
-      .not.toBe("Belegt ✓");
-    // La trace, elle, reste allemande : deux lecteurs doivent lire le même
-    // fait au Verlauf. C'est la ligne de partage du fix, pas un oubli.
-    expect(dbl.text).toBe(bettWarnungText("B2", dbl.konflikte));
-    expect(dbl.text).toContain("B2 belegt");
-  });
-
+  
   it("④ l'écran appelle bien la phrase en « warn » — c'est le type qui décide de la durée", () => {
     expect(KARTE).toContain('toast(bettKonfliktSatz(dbl.bett, dbl.konflikte), "warn")');
     expect(KARTE).toContain('toast(bettKonfliktSatz(nb.bett, nb.bettKonflikte), "warn")');

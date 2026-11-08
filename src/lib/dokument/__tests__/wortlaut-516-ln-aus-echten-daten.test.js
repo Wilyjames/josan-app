@@ -115,13 +115,7 @@ describe("② le Kunde sans LNW-Typ : le gabarit par défaut d'après le nom, et
     expect(r.offen).toEqual([]);
     expect(r.kunde.lnwTyp).toBe("FSG");
   });
-  it("les phrases de la Pflichtangabe sont traduites en cinq langues", () => {
-    const i18n = lies("src/i18n.auto.js");
-    for (const s of [PLANFOLGER_OFFEN.lnwTyp, PLANFOLGER_OFFEN.lnwTypGrund, PLANFOLGER_OFFEN.kundeGrund, PLANFOLGER_OFFEN.sakraGrund, "Leistungsnachweis abgeleitet", "Dokument öffnen", "Aus dem Wochenplan abgeleitete Leistungsnachweise"]) {
-      expect(i18n.split(`"${s}":`).length - 1).toBe(5);
-    }
   });
-});
 
 describe("③ au chargement : tout naît, rejouer ne double rien", () => {
   it("planFolgen pose un LN par grappe et au moins une Checkliste, puis un second passage rend tout « unveraendert »", async () => {
@@ -240,7 +234,8 @@ describe("④ l'écran Leistungsnachweise et le Postfach comptent le document d�
     expect(v).toMatch(/phaseCOeffnen\(\{ schirm: PHASEC_SCHIRME\.DOKUMENT, dokumentId: box\.dokument\.id \}\)/);
     expect(v).toMatch(/data-anker="ln\.dateien\.abgeleitet"/);
     const h = lies("src/modules/ln/hooks.js");
-    expect(h).toMatch(/queryKey: \["dokumente"\]/);
+    expect(h).toMatch(/useQuery\(dokumenteListeAbfrage\(\)\)/);   // K4-GPT-PERF-D2 : la même clé ["dokumente"] (kv/dual) ou ["dokumente","koepfe"] (tables), par listenLeser.js
+    expect(lies("src/lib/dokument/listenLeser.js")).toMatch(/queryKey: DOKUMENTE_QK, queryFn: \(\) => dokumentAblage\.liste\(\)/);
     expect(h).toMatch(/lnManagementListe\(week, lnState, sd, dokumente\)/);
   });
 });

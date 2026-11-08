@@ -77,7 +77,8 @@ describe("LNS-007 · le poste « Kfz » ne nomme plus que le PARC", () => {
     // correctif : un seul écran change de mots, celui que le cahier décrit.
     expect(kostenSpalte("fremdleistung")).toBe("sonstigeCt");
     expect(kostenSpalte("steuern")).toBe("sonstigeCt");
-    expect(kostenSpalte("unterkunft")).toBe("sonstigeCt");
+    // R3.4 S2 (28.10.2026, ordre du test d'écran) : l'Unterkunft a SA colonne.
+    expect(kostenSpalte("unterkunft")).toBe("unterkunftCt");
     expect(kostenSpalte("material")).toBe("materialCt");
     expect(kostenSpalte("kraftstoff")).toBe("kraftstoffCt");
   });
@@ -92,13 +93,13 @@ describe("LNS-007 · la ligne de chantier porte le chemin de retour du poste", (
     kp("k5", "fremdleistung", 500, "B02"),
   ], { e1: 4000, e2: 400 });
 
-  it("⑥ les trois sous-totaux de « Sonstige » se recomposent au centime", () => {
+  it("⑥ les sous-totaux de « Sonstige » se recomposent au centime (Unterkunft à part, R3.4 S2)", () => {
     const z = zeile(res(), "B01");
-    expect(z.sonstige, "Fremdleistung + Unterkunft + Steuern").toBe(3350);
-    expect(z.unterkunft).toBe(200);
+    expect(z.sonstige, "Fremdleistung + Steuern").toBe(3150);
+    expect(z.unterkunft, "sa propre colonne").toBe(200);
     expect(z.kfz, "le parc, et lui seul").toBe(150);
     expect(z.sonstigeRest, "la sous-traitance, sous son propre nom").toBe(3000);
-    expect(z.unterkunft + z.kfz + z.sonstigeRest).toBe(z.sonstige);
+    expect(z.kfz + z.sonstigeRest).toBe(z.sonstige);
   });
 
   it("⑦ la ligne NOMME ses catégories, triées par poids, et sans un nom d'homme", () => {

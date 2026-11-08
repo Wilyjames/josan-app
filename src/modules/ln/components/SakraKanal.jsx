@@ -7,7 +7,7 @@
 //  P6 : annonces ÉPINGLÉES de la direction (gepinnt), temps réel (broadcast)
 //  et boutons d'appel (tel:/WhatsApp) sur chaque membre — Wortlaut §14 + §16.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
@@ -99,7 +99,7 @@ export default function SakraKanal({ data, mich, toast }) {
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">💬</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("💬")}</span><span className="sec-t">{tt("SAKRA-Kanal — Gruppe mit allen SAKRAs und BÜPs")}</span></div>
       <div className="sec-sub">{tt("Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.")}</div>
       <div className="sec-b">
         <div className="kanal">
@@ -114,8 +114,8 @@ export default function SakraKanal({ data, mich, toast }) {
             </span>
           </div>
 
-          {/* Liste des membres avec contact direct (WhatsApp/E-Mail) — destinataires précis.
-              Décision 18.07 « laisse les appels » : plus de bouton d'appel ici. */}
+          {/* Liste des membres avec contact direct (📞 Anrufen, WhatsApp, E-Mail) — destinataires précis.
+              06.11.2026 : l'appel revient (ContactActions l'active par défaut), la décision 18.07 est remplacée. */}
           {zeigeMitglieder && (
             <div className="kanal-mitglieder">
               {kanal.mitglieder.length
@@ -155,15 +155,17 @@ export default function SakraKanal({ data, mich, toast }) {
 
           <div className="kanal-thread">
             <div className="kanal-msgs">
-              {kanal.nachrichten.length
-                ? kanal.nachrichten.map((m) => {
+              {/* 04.11.2026 · AUD-D08-419 : un message épinglé se lit UNE fois, en tête (4 messages → 6 blocs) */}
+              {kanal.nachrichten.some((m) => !m.gepinnt)
+                ? kanal.nachrichten.filter((m) => !m.gepinnt).map((m) => {
                     const mine = kanal.michId && m.vonId === kanal.michId;
                     const rolle = m.vonRolle && m.vonRolle !== "sakra";
+                    const rolleText = rolle ? tt(ROLLE_LABEL[m.vonRolle] || m.vonRolle) : "";   // AUD-D08-419 : « LN-Management · LN-Management » — le rôle ne se répète pas
                     return (
                       <div key={m.id} className={"kanal-b" + (mine ? " mine" : rolle ? " rolle" : "") + (m.gepinnt ? " gepinnt" : "")}>
                         <div className="kanal-b-h">
                           <span className="kanal-b-von">{ROLLE_IC[m.vonRolle] || "⭐"} {m.vonName}
-                            {rolle ? ` · ${tt(ROLLE_LABEL[m.vonRolle] || m.vonRolle)}` : ""}</span>
+                            {rolle && String(rolleText).trim() !== String(m.vonName || "").trim() ? ` · ${rolleText}` : ""}</span>
                           <span className="kanal-b-ts">
                             {m.gepinnt && <span title={tt("angepinnt")}>📌 </span>}{zeit(m.ts)}
                             {kanal.darfPinnen && (
@@ -182,7 +184,7 @@ export default function SakraKanal({ data, mich, toast }) {
                         <div>{m.text}</div>
                       </div>);
                   })
-                : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div>}
+                : kanal.gepinnt.length ? null : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div>}
               <div ref={endRef} />
             </div>
             <div className="kanal-compose no-print">

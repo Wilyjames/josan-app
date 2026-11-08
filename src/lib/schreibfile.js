@@ -160,6 +160,22 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
       for (const k of keys) if (await jetztSchreiben(k)) n += 1;
       return n;
     },
+    /** K4-PLUS (29.10.2026) : rend une promesse tenue quand cette clé n'a plus
+     *  rien en attente NI en vol — la valeur est partie (succès ou échec, la
+     *  voix `aufFehler` a parlé). D'abord un tour de tâche : la mise à l'écran
+     *  qui appelle `plane` peut encore être dans la file de React. Ne lève
+     *  jamais ; au plus `maxRunden` attentes (une frappe continue relance le
+     *  repos à chaque fois). */
+    async fertig(schluessel, maxRunden = 50) {
+      const k = String(schluessel);
+      await new Promise((r) => setTimeout(r, 0));
+      for (let i = 0; i < maxRunden; i++) {
+        if (laeuft.has(k)) { try { await laeuft.get(k); } catch { /* la voix a déjà parlé */ } continue; }
+        if (wartend.has(k)) { await new Promise((r) => setTimeout(r, verzoegerung)); continue; }
+        return true;
+      }
+      return false;
+    },
     /** Cette clé est-elle en cours de frappe ? (garde anti-écho du 06.08) */
     hatOffene(schluessel) { return wartend.has(String(schluessel)); },
     /** Ce qui attend encore — pour un écran qui veut le dire. */

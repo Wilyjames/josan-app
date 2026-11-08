@@ -1,0 +1,32 @@
+{
+  "familie": "tor-lnManagementRepository-tankbelegZuordnungVerwerfen",
+  "schirm": "ln",
+  "braucht": [
+    "belegId",
+    "grund"
+  ],
+  "toren": [
+    "lnManagementRepository.tankbelegZuordnungVerwerfen"
+  ],
+  "schritte": [
+    {
+      "klick": "ln.bereich-abrechnung",
+      "nav": true
+    },
+    {
+      "klick": ".ln-reiter button[data-gruppe=\"abrechnung\"]:has-text(\"Tankbelege\")",
+      "nav": true
+    },
+    {
+      "klick": ".drow[data-ln-management-key=\"${eingabe.belegId}\"] [data-anker=\"ln.ln-management.tankbeleg-zuordnung-verwerfen\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:<fichier>). Onglets : div.seg2.wrap.ln-reiter (src/modules/ln/components/LnManagementView.jsx:1199), boutons « Nach Tag » data-gruppe=eingang (:1202), « Ohne LN (Zeitraum) » data-gruppe=zuordnung (:1200), « Tankbelege » data-gruppe=abrechnung (:1214), « Dateien » data-gruppe=archiv (:1230) — un setSeg, d'où nav:true ; scopés par .ln-reiter et data-gruppe car « Ohne LN (Zeitraum) » existe aussi en linkbtn (:1158). Boîte de question : src/components/Bestaetigen.jsx:78 (.frage-box) et :115 (input.inp.frage-voll quand eingabe sans mehrzeilig). Onglet Tankbelege → <TankbelegZuordnung> (src/modules/ln/components/LnManagementView.jsx:1389-1391). Ligne div.drow data-ln-management-key={b.belegId} (:1793), bouton data-anker=\"ln.ln-management.tankbeleg-zuordnung-verwerfen\" (:1810-1811, rendu si b.vorschlagOffen && darfFreigeben) → mgmt.tankbelegZuordnungVerwerfen(b) → src/modules/ln/hooks.js:1003-1019 : frage() eingabe {Grund, pflicht} (:1010) → lnManagementRepository.tankbelegZuordnungVerwerfen({belegId, akteur, grund}) (:1014). — 06.11.2026 (écran LAUF 4, lot E3, journaux du 26.11 sur index-_QzisGY6 et index-DcAJKrTi) : LES CINQ BEREICHE CACHENT LES ONGLETS DES AUTRES. Depuis le 03.11 l'écran ln porte cinq cartes de Bereich (src/modules/ln/components/LnBereiche.jsx:21, data-anker `ln.bereich-<id>`, clic → onWahl(ersterReiter(id)), src/modules/ln/lnBereiche.js:14-28) et la barre d'onglets porte data-ln-gruppe=bereichVon(seg) (src/modules/ln/components/LnManagementView.jsx:1198) : tout onglet d'un autre groupe y est display:none (src/styles/lnModul.js:24-28). L'écran s'ouvre sur seg « zeitraum » (LnManagementView.jsx:132), groupe « zuordnung » : l'onglet visé était « présent mais invisible ». Le pas qui ouvre le Bereich parent passe donc AVANT l'onglet, par son ancre ; quand l'onglet visé est le PREMIER de son Bereich (zeitraum, lnw, rechnung), le clic sur le Bereich l'ouvre seul et le libellé traduit de l'onglet n'est plus visé. Ancre présente dans les deux copies figées (LnManagementView-*.js)."
+}

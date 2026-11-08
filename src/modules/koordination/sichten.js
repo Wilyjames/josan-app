@@ -53,7 +53,7 @@
 // ============================================================
 import {
   entscheidungenFuer, regelVon, ENTSCHEIDUNG_ANKER, ENTSCHEIDUNG_REGELN,
-  zielFuer, NICHT_GEMESSEN,
+  zielFuer, NICHT_GEMESSEN, ENTSCHEIDUNG_REF_TABELLE,
 } from "../../lib/entscheidungen.js";
 import { BERICHT_ZIEL } from "./logic.js";
 
@@ -346,3 +346,40 @@ export function faktenJeRegel(profil, welt) {
 //  Exporté pour que l'écran, le banc et la file citent la même chaîne.
 // ------------------------------------------------------------
 export { NICHT_GEMESSEN };
+
+// ------------------------------------------------------------
+//  R3.3 · 27.10.2026 — UN NOUVEAU VORGANG, UNE NOUVELLE TÂCHE ; UN DOUBLE
+//  CLIC, TOUJOURS LA MÊME.
+//
+//  La clef d'appel était l'id du fait, POUR TOUJOURS. Deux torts :
+//   ① un fait dont la tâche est close (erledigt, geprüft, storniert) mais
+//     qui revient ou persiste ne pouvait plus jamais être repris : la ligne
+//     disait « Bereits übernommen », et la porte rendait la vieille tâche ;
+//   ② quand l'écran ne voyait pas encore la tâche (liste pas encore lue,
+//     autre onglet), « Delegieren » recevait EN SILENCE l'ancienne tâche,
+//     avec son ancienne Abteilung — et écrivait pourtant
+//     « entscheidung_delegiert » au journal et ouvrait un fil vers la
+//     nouvelle Abteilung, pour une tâche qui ne la concerne pas.
+//  Désormais : seule une tâche OUVERTE bloque. Le n-ième Vorgang porte la
+//  clef `<id>#<n>` (le premier garde l'id nu, comme avant) : deux clics sur
+//  le même écran lisent le même n et rendent la même tâche. Et si la porte
+//  rend malgré tout une tâche existante, l'écran le DIT et n'écrit ni
+//  journal ni fil.
+// ------------------------------------------------------------
+const AUFGABE_ZU = ["erledigt", "geprueft", "storniert", "verworfen"];
+/** Toutes les tâches nées de ce fait, dans l'ordre du magasin. */
+export function aufgabenZurEntscheidung(todos, id) {
+  if (!Array.isArray(todos) || !id) return [];
+  return todos.filter((t) => t && typeof t === "object"
+    && String(t.refTabelle || "") === ENTSCHEIDUNG_REF_TABELLE && String(t.refId || "") === String(id));
+}
+/** La tâche OUVERTE de ce fait, s'il y en a une (c'est elle qui bloque). */
+export function offeneAufgabeZurEntscheidung(todos, id) {
+  return aufgabenZurEntscheidung(todos, id).find((t) => !AUFGABE_ZU.includes(t.status)) || null;
+}
+/** La clef d'appel du prochain Vorgang : l'id nu pour le premier, puis
+ *  `<id>#<n>` — stable tant que la liste ne change pas (double clic). */
+export function vorgangsSchluessel(todos, id) {
+  const n = aufgabenZurEntscheidung(todos, id).length;
+  return n ? `${id}#${n + 1}` : id;
+}

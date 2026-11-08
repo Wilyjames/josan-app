@@ -1,0 +1,123 @@
+{
+ "schema": "sim5-s3-index-v1",
+ "ligne": "S3",
+ "maj_le": "2026-10-21T14:31:54.063Z",
+ "monde_vide": true,
+ "profils": [
+  {
+   "role": "master",
+   "fichier": "ist/profile-master.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S1",
+   "pousse": false
+  },
+  {
+   "role": "chefin",
+   "fichier": "ist/profile-chefin.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S1",
+   "pousse": false
+  },
+  {
+   "role": "teamleiter",
+   "fichier": "ist/profile-teamleiter.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S1",
+   "pousse": false
+  },
+  {
+   "role": "einsatzleiter",
+   "fichier": "ist/profile-einsatzleiter.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S1",
+   "pousse": false
+  },
+  {
+   "role": "verwaltung",
+   "fichier": "ist/profile-verwaltung.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S1",
+   "pousse": false
+  },
+  {
+   "role": "lohn",
+   "fichier": "ist/profile-lohn.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S2",
+   "pousse": false
+  },
+  {
+   "role": "projektmanager",
+   "fichier": "SIM5-2026-10-21/ist/profile-projektmanager.json",
+   "mesurable_par_S3": true,
+   "tenu_par": "S3",
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "statistiker",
+   "fichier": "SIM5-2026-10-21/ist/profile-statistiker.json",
+   "mesurable_par_S3": true,
+   "tenu_par": "S3",
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "lnb",
+   "fichier": "ist/profile-lnb.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S2",
+   "pousse": false
+  },
+  {
+   "role": "qm",
+   "fichier": "ist/profile-qm.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S2",
+   "pousse": false
+  },
+  {
+   "role": "kraftstoff",
+   "fichier": "SIM5-2026-10-21/ist/profile-kraftstoff.json",
+   "mesurable_par_S3": true,
+   "tenu_par": "S3",
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "fuhrpark",
+   "fichier": "ist/profile-fuhrpark.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S4",
+   "pousse": false
+  },
+  {
+   "role": "material",
+   "fichier": "ist/profile-material.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S4",
+   "pousse": false
+  },
+  {
+   "role": "unterkunft",
+   "fichier": "ist/profile-unterkunft.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S5",
+   "pousse": false
+  },
+  {
+   "role": "fahrgemeinschaft",
+   "fichier": "ist/profile-fahrgemeinschaft.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S5",
+   "pousse": false
+  },
+  {
+   "role": "mitarbeiter",
+   "fichier": "ist/profile-mitarbeiter.json",
+   "mesurable_par_S3": false,
+   "tenu_par": "S1",
+   "pousse": false
+  }
+ ]
+}

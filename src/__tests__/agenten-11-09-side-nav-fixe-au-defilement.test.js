@@ -67,7 +67,7 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
     // 08.10.2026 · charte du menu (181549454) : la colonne est un jeton, `--side-w`,
     // défini une fois avec ses deux variantes. La garde tient la grille, pas le chiffre.
     expect(styles).toMatch(/\.shell\{display:grid;grid-template-columns:var\(--side-w\) 1fr;min-height:100vh\}/);
-    expect(styles).toMatch(/"--side-w":\s*\d+/);
+    expect(lire("src/styles/tokens.js")).toMatch(/"--side-w":\s*\d+/); // 26.10.2026 · P18 : SEITE_SKALA vit dans styles/tokens.js
   });
 
   it("body n'est PAS un conteneur de defilement : overflow-x:clip, jamais hidden (mesure d'ecran du 11.09, 17 h 20 : la barre defilait avec le contenu)", () => {
@@ -82,8 +82,9 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
     // que ce banc garde : seul un « body{ » nu (debut de ligne ou apres « } »)
     // compte, un body descendant d une classe d etat ne compte pas.
     expect(styles).not.toMatch(/(^|\})[ \t]*body\{[^}]*overflow(-x|-y)?:hidden/m);
-    expect(styles).toMatch(/(^|[\s}])body\{max-width:100vw;overflow-x:clip\}/m);
-    expect(styles).toMatch(/(^|[\s}])html\{max-width:100vw;overflow-x:hidden\}/m);
+    // 29.10.2026, EXT-51 (APK = TWA, décision du propriétaire) : html et body portent aussi overscroll-behavior-y:none — le tirer-pour-recharger est coupé ; le reste de la règle ne change pas.
+    expect(styles).toMatch(/(^|[\s}])body\{max-width:100vw;overflow-x:clip;overscroll-behavior-y:none\}/m);
+    expect(styles).toMatch(/(^|[\s}])html\{max-width:100vw;overflow-x:hidden;overscroll-behavior-y:none\}/m);
   });
 
   it("le panneau .side est position:sticky, colle en haut, sur toute la hauteur de la fenetre, avec un z-index explicite", () => {

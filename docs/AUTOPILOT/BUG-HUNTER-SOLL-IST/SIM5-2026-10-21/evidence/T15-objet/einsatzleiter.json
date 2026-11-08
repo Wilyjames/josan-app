@@ -1,0 +1,94 @@
+{
+ "schema": "t15-objet-salarie-v1",
+ "role": "einsatzleiter",
+ "konto": "p-rolle-einsatzleiter",
+ "ligne": "S1",
+ "t0_berlin": "2026-10-25T05:45:39.783Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resultats": [
+  {
+   "vue": "material",
+   "pfad_demande": "/material",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/material/kw43-2026",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 5414,
+   "salaries_trouves": [],
+   "extrait": "🎓 Tutorial PLANUNG 215 › ▾ «personne masquée» 177 «personne masquée» 19 Material-QR 19 Notation & Stellungnahme KOMMUNIKATION 24 › ▾ «personne masquée» 14 «personne masquée» 1 Anträge 9 Abwesenheiten SMART › ▾ «personne masquée» STEUERUNG › ▾ «personne masquée» & Statistik MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ «personne masquée» FUHRPARK › ▾ «personne masquée» ↔ «personne masquée» ADAC TÜV & «personne masquée» je Fahrzeug VERWALTUNG 11 › ▾ «personne masquée» 11 QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet «personne masquée» ‹ KW 43 · 19.10-25.10.26 ▾ › 99+ 🔎 🌙 Deutsch ▾ 🔑 PLANUNG › Material › KW 43 ☆ 🔗 Link kopieren JOSAN DENKT MIT +16 🧭 KOMPASS 📦 Material nicht bereit VT2609-B04 Saarbrücken · 2026-10-13 · VT2609 BE · Probe 20260917T060623 Warum? «personne masquée» 🧭 KOMPASS 📦 Material nicht bereit Ludwigsburg · 2026-10-26 · EL6 «personne masquée»? «personne masquée» 🧭 KOMPASS 📦 Material nicht bereit ( FSG ) «personne masquée» · 2026-10-26 · «personne masquée»? «personne masquée» (bearbeiten) «personne masquée» & «personne masquée» mit Verbrauch 📷 QR-Verfolgung 📉 Lage & Analyse ⚖️ Lager-Abgleich 📦 1 Positionen · KW 43 · 19.10-25.10.26 ! Materialprüfung vor Einsatz erforderlich Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus. FA NICHT IM LAGERBESTAND ANGELEGT VT2609 BE · Probe 20260917T060623 NICHT IM LAGERBESTAND ANGELEGT FA NICHT IM LAGERBESTAND ANGELEGT Erdungsgarniture + 2 Seilen NICHT IM LAGERBESTAND ANGELEGT ATWS «personne masquée» NICHT IM LAGERBESTAND ANGELEGT SH2 Scheibe FEHLT 36 STÜCK EL6 Signal FEHLT 20 STÜCK SH2 Scheibe FEHLT 8 STÜCK FA Normal FEHLT 6 STÜCK GMSR FEHLT 5 STÜCK Erdungsgarnitur FEHLT 4 STÜCK SH2 Scheibe FEHLT 4 STÜCK SH2 Scheibe FEHLT 4 STÜCK Erdungsgarnitur FEHLT 3 STÜCK FA Normal FEHLT 2 STÜCK Erdungsgarnitur FEHLT 1 STÜCK Erdungsgarnitur FEHLT 1 STÜCK Erdungsgarnitur FEHLT 1 STÜCK Erdungsgarnitur FEHLT 1 STÜCK 01 VT2609-B01 FRANKFURT Baustellen-Tage: Mo 19.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 02 VT2609-B07 KAISERSLAUTERN Baustellen-Tage: Mo 19.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 03 VT2609-B01 FRANKFURT Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 04 VT2609-B05 DARMSTADT Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 05 VT2609-B02 MANNHEIM Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 06 VT2609-B07 KAISERSLAUTERN Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 07 VT2609-B03 KARLSRUHE Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 08 VT2609-B04 SAARBRÜCKEN Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 09 VT2609-B03 KARLSRUHE Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 10 VT2609-B07 KAISERSLAUTERN Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 11 VT2609-B04 SAARBRÜCKEN Baustellen-Tage: Di 20.10.26 TAG · DATUM MATERIAL MENGE BOX STATUS STANDORT Di ▾ 20.10.26 Automatisch: nicht im Bestand ▾ QR · nicht im Bestand × + Material 📋 Bedarf aus der Historie 12 VT2609-B06 NÜRNBERG Baustellen-Tage: Di 20.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 13 VT2609-B05 DARMSTADT Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 14 VT2609-B05 DARMSTADT Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 15 VT2609-B01 FRANKFURT Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 16 VT2609-B01 FRANKFURT Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 17 VT2609-B01 FRANKFURT Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 18 VT2609-B02 MANNHEIM Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 19 VT2609-B06 NÜRNBERG Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 20 VT2609-B03 KARLSRUHE Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 21 VT2609-B02 MANNHEIM Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 22 VT2609-B02 MANNHEIM Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 23 VT2609-B03 KARLSRUHE Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 24 VT2609-B04 SAARBRÜCKEN Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 25 VT2609-B04 SAARBRÜCKEN Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der Historie 26 VT2609-B06 NÜRNBERG Baustellen-Tage: Mi 21.10.26 «personne masquée» erfasst. + Material 📋 Bedarf aus der «personne masquée» werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. «personne masquée» geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind. 19 ⚠ STAGING · TEST"
+  },
+  {
+   "vue": "matverfolgung",
+   "pfad_demande": "/matverfolgung",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/matverfolgung",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 17750,
+   "salaries_trouves": [
+    {
+     "id": "M01",
+     "nom": "Alice Muster"
+    },
+    {
+     "id": "M02",
+     "nom": "Benoit Muster"
+    },
+    {
+     "id": "M03",
+     "nom": "Cem Muster"
+    },
+    {
+     "id": "M04",
+     "nom": "Daria Muster"
+    },
+    {
+     "id": "M05",
+     "nom": "Elena Beispiel"
+    }
+   ],
+   "extrait": "🎓 Tutorial SMART › ▾ «personne masquée» STEUERUNG › ▾ «personne masquée» & Statistik PLANUNG 215 › ▾ «personne masquée» 177 «personne masquée» 19 Material-QR 19 Notation & Stellungnahme KOMMUNIKATION 24 › ▾ «personne masquée» 14 «personne masquée» 1 Anträge 9 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ «personne masquée» FUHRPARK › ▾ «personne masquée» ↔ «personne masquée» ADAC TÜV & «personne masquée» je Fahrzeug VERWALTUNG 11 › ▾ «personne masquée» 11 QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ «personne masquée» 🔎 🌙 Deutsch ▾ 🔑 PLANUNG › Material-QR ☆ 🔗 Link kopieren JOSAN DENKT MIT +16 🔭 VORSCHAU 📦 Material-Rückgabe ist überfällig BE-EL2 Probekasten 2026-10-07 Warum? «personne masquée» 🔭 VORSCHAU 📦 Material-Rückgabe ist überfällig BE-EL2 Probekasten 2026-10-07 Warum? «personne masquée» 🔭 VORSCHAU 📦 Material-Rückgabe ist überfällig BE-EL2 Probekasten 2026-10-07 Warum? «personne masquée» 📷 Scannen 📊 Übersicht ✅ Prüfung (4) 🤖 Vorschläge (34) 📋 Bericht 🕓 Journal 📦 Artikel 8 ARTIKEL DRAUSSEN 11 BAUSTELLEN MIT MATERIAL 62 MENGE DRAUSSEN 19 ÜBERFÄLLIG 📡 ECHTZEIT-ÜBERSICHT — MATERIAL (125) — alle Status — ▾ «personne masquée» sagt: was, wie viel, wo, für welche Baustelle, bei wem, letzte Bewegung, wann, Status — live aus QR-Bewegungen UND Einsatzplan (Mosaik). MATERIAL MENGE STANDORT BAUSTELLE EMPFÄNGER LETZTE BEWEGUNG DATUM STATUS 📦 SH2 Scheibe 0 VT2609-B07 Kaiserslautern VT2609-B07 Kaiserslautern — Plan (Mosaik) 26.11.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 3 Musterstadt C - évolution de commande Musterstadt C - évolution de commande — Plan (Mosaik) 06.11.2026 AUSGABE GEPLANT 📦 ATWS «personne masquée» 1 — Musterstadt B - imprévus — Plan (Mosaik) 05.11.2026 NICHT IM BESTAND 📦 SH2 Scheibe 4 Musterstadt E - essai materiel Musterstadt E - essai materiel — Plan (Mosaik) 05.11.2026 AUSGABE GEPLANT 📦 FA Normal 2 Musterstadt B - imprévus Musterstadt B - imprévus — Plan (Mosaik) 04.11.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 4 Musterstadt E - essai materiel Musterstadt E - essai materiel — Plan (Mosaik) 04.11.2026 AUSGABE GEPLANT 📦 FA Normal 6 Musterstadt A - déroulement nominal Musterstadt A - déroulement nominal — Plan (Mosaik) 03.11.2026 AUSGABE GEPLANT 📦 GMSR 5 Musterstadt D - essai reseau Musterstadt D - essai reseau — Plan (Mosaik) 03.11.2026 AUSGABE GEPLANT 📦 FA Normal 4 Musterstadt A - déroulement nominal Musterstadt A - déroulement nominal — Plan (Mosaik) 02.11.2026 AUSGABE GEPLANT 📦 FA 2 — Musterstadt C - évolution de commande — Plan (Mosaik) 02.11.2026 NICHT IM BESTAND 📦 GMSR 5 Musterstadt D - essai reseau Musterstadt D - essai reseau — Plan (Mosaik) 02.11.2026 AUSGABE GEPLANT 📦 FA 100 — ( FSG ) «personne masquée» — Plan (Mosaik) 01.11.2026 NICHT IM BESTAND 📦 Erdungsgarniture + 2 Seilen 1 — «personne masquée» — Plan (Mosaik) 01.11.2026 NICHT IM BESTAND 📦 SH2 Scheibe 8 «personne masquée» — Plan (Mosaik) 01.11.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 1 «personne masquée» — Plan (Mosaik) 31.10.2026 AUSGABE GEPLANT 📦 FA 100 — ( FSG ) «personne masquée» — Plan (Mosaik) 31.10.2026 NICHT IM BESTAND 📦 Erdungsgarniture + 2 Seilen 1 — «personne masquée» — Plan (Mosaik) 31.10.2026 NICHT IM BESTAND 📦 SH2 Scheibe 8 «personne masquée» — Plan (Mosaik) 31.10.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 1 FFM FFM — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 4 FFM FFM — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mosaik) 30.10.2026 AUSGABE GEPLANT 📦 FA 100 — ( FSG ) «personne masquée» — Plan (Mosaik) 30.10.2026 NICHT IM BESTAND 📦 Erdungsgarnitur 1 «personne masquée» — Plan (Mosaik) 29.10.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 29.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 29.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mosaik) 29.10.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 29.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 29.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mosaik) 29.10.2026 AUSGABE GEPLANT 📦 FA 100 — ( FSG ) «personne masquée» — Plan (Mosaik) 29.10.2026 NICHT IM BESTAND 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 28.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 28.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mosaik) 28.10.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 28.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 28.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mosaik) 28.10.2026 AUSGABE GEPLANT 📦 FA 100 — ( FSG ) «personne masquée» — Plan (Mosaik) 28.10.2026 NICHT IM BESTAND 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 27.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 27.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mosaik) 27.10.2026 AUSGABE GEPLANT 📦 Erdungsgarnitur 2 «personne masquée» — Plan (Mosaik) 27.10.2026 AUSGABE GEPLANT 📦 EL6 Signal 10 «personne masquée» — Plan (Mosaik) 27.10.2026 AUSGABE GEPLANT 📦 SH2 Scheibe 18 «personne masquée» — Plan (Mos"
+  },
+  {
+   "vue": "stamm",
+   "pfad_demande": "/stamm",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/stamm",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 57525,
+   "salaries_trouves": [
+    {
+     "id": "M01",
+     "nom": "Alice Muster"
+    },
+    {
+     "id": "M02",
+     "nom": "Benoit Muster"
+    },
+    {
+     "id": "M03",
+     "nom": "Cem Muster"
+    },
+    {
+     "id": "M04",
+     "nom": "Daria Muster"
+    },
+    {
+     "id": "M05",
+     "nom": "Elena Beispiel"
+    }
+   ],
+   "extrait": "🎓 Tutorial PLANUNG 215 › ▾ «personne masquée» 177 «personne masquée» 19 Material-QR 19 Notation & Stellungnahme KOMMUNIKATION 24 › ▾ «personne masquée» 14 «personne masquée» 1 Anträge 9 Abwesenheiten SMART › ▾ «personne masquée» STEUERUNG › ▾ «personne masquée» & Statistik MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ «personne masquée» FUHRPARK › ▾ «personne masquée» ↔ «personne masquée» ADAC TÜV & «personne masquée» je Fahrzeug VERWALTUNG 11 › ▾ «personne masquée» 11 QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet «personne masquée» 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Stammdaten ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 39 Lage öffnen ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR «personne masquée»: „ab X «personne masquée» → Y «personne masquée»\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → «personne masquée» × ab Std → «personne masquée» × ab Std → «personne masquée» × ＋ Stufe hinzufügen «personne masquée»: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 🤝 KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT «personne masquée» gilt je Kunde, mit welcher Version, welcher Periodizität und welchen Regeln für Ausfallschichten. Ein ungeregelter Kunde wird nicht geraten — er wird gefragt. Kunden ⓘ «personne masquée» LNW-Typ: 11 Für diese Kunden entsteht kein Leistungsnachweis, solange niemand den Typ wählt. «personne masquée» allein entscheidet nichts. DB «personne masquée» KUNDE-NORD (assume) KUNDE-OST (assume) KUNDE-SUED (assume) KUNDE-WEST (assume) «personne masquée» U310 Musterkunde ohne Typ AVG Karlsruhe INFRAGO — LEISTUNGSNACHWEIS DB Bahnbau ZU ERGÄNZEN DB InfraGO · RB Mitte INFRAGO — LEISTUNGSNACHWEIS DB InfraGO · RB Süd INFRAGO — LEISTUNGSNACHWEIS DB InfraGO · RB Südwest INFRAGO — LEISTUNGSNACHWEIS Fwd FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL · HEAG mobilo ANDERES MUSTER DES KUNDEN InfraGo INFRAGO — LEISTUNGSNACHWEIS · KUNDE-MUSTER FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL KUNDE-NORD (assume) ZU ERGÄNZEN KUNDE-OST (assume) ZU ERGÄNZEN KUNDE-SUED (assume) ZU ERGÄNZEN KUNDE-WEST (assume) ZU ERGÄNZEN «personne masquée» ZU ERGÄNZEN «personne masquée» FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL Sonstige ZU ERGÄNZEN Spitzke ZU ERGÄNZEN U310 Musterkunde FWD FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL U310 Musterkunde ohne Typ ZU ERGÄNZEN VT2609 FSG «personne masquée» FSG — TAGESNACHWEIS/-PROTOKOLL PERSONAL (FSG GMBH) MA MITARBEITER (125) NAME STARTPUNKT TELEFON GEBURTSTAG E-MAIL SPRACHE / LANGUAGE URLAUB/J. SAP-NR. SHARE-ID Di., 01.03.1994 📅 DE ▾ 🔗 × So., 01.01.1995 📅 DE ▾ 🔗 × Fr., 08.11.1985 📅 DE ▾ 🔗 × So., 10.02.1991 📅 DE ▾ 🔗 × Fr., 23.08.1991 📅 DE ▾ 🔗 × Mo., 13.01.1975 📅 DE ▾ 🔗 × Di., 26.07.1994 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Fr., 01.05.1998 📅 DE ▾ 🔗 × Sa., 01.04.1995 📅 DE ▾ 🔗 × Sa., 04.11.2006 📅 DE ▾ 🔗 × Datum wählen 📅 RO ▾ 🔗 × Di., 04.05.1982 📅 DE ▾ 🔗 × Mo., 02.04.1973 📅 DE ▾ 🔗 × Do., 15.12.1983 📅 DE ▾ 🔗 × Mo., 22.02.1993 📅 DE ▾ 🔗 × Sa., 03.05.1997 📅 DE ▾ 🔗 × Di., 28.01.2003 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Di., 01.01.2002 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Sa., 07.09.2002 📅 DE ▾ 🔗 × So., 28.04.1991 📅 DE ▾ 🔗 × Do., 02.01.1997 📅 DE ▾ 🔗 × Datum wählen 📅 TR ▾ 🔗 × Mi., 06.02.1991 📅 DE ▾ 🔗 × Datum wählen 📅 FR ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Mi., 03.01.1979 📅 DE ▾ 🔗 × Mi., 29.07.1998 📅 DE ▾ 🔗 × Di., 06.08.2002 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Mo., 07.11.1994 📅 DE ▾ 🔗 × So., 19.02.1995 📅 DE ▾ 🔗 × Di., 15.08.1989 📅 DE ▾ 🔗 × Mo., 03.01.2000 📅 DE ▾ 🔗 × Do., 10.10.2002 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Fr., 04.08.2000 📅 DE ▾ 🔗 × Datum wählen 📅 TR ▾ 🔗 × Mi., 17.06.1992 📅 DE ▾ 🔗 × Mo., 09.04.1979 📅 DE ▾ 🔗 × Mo., 18.09.1995 📅 DE ▾ 🔗 × Sa., 18.11.1995 📅 DE ▾ 🔗 × Mi., 18.03.1987 📅 DE ▾ 🔗 × Mi., 18.09.1963 📅 DE ▾ 🔗 × So., 14.01.1996 📅 DE ▾ 🔗 × Di., 12.03.2002 📅 DE ▾ 🔗 × Mi., 21.12.1994 📅 DE ▾ 🔗 × Sa., 09.02.1980 📅 DE ▾ 🔗 × Di., 13.08.1991 📅 DE ▾ 🔗 × Mi., 18.08.1999 📅 DE ▾ 🔗 × Do., 02.04.1992 📅 DE ▾ 🔗 × So., 26.06.1977 📅 DE ▾ 🔗 × Mi., 18.09.1996 📅 DE ▾ 🔗 × Sa., 23.02.1980 📅 DE ▾ 🔗 × So., 16.11.2003 📅 DE ▾ 🔗 × Datum wählen 📅 RO ▾ 🔗 × Fr., 29.08.1986 📅 DE ▾ 🔗 × Di., 10.02.1998 📅 DE ▾ 🔗 × So., 09.07.1989 📅 DE ▾ 🔗 × Mi., 16.11.1988 📅 DE ▾ 🔗 × Do., 03.08.2000 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Sa., 15.03.1969 📅 DE ▾ 🔗 × Mo., 10.04.2000 📅 DE ▾ 🔗 × Mi., 14.09.1977 📅 DE ▾ 🔗 × Datum wählen 📅 PL ▾ 🔗 × Datum wählen 📅 FR ▾ 🔗 × Di., 04.01.1977 📅 DE ▾ 🔗 × Datum wählen 📅 DE ▾ 🔗 × Sa., 23.05.1987 📅 DE ▾ 🔗 × Do., 02.07.1992 📅 DE ▾ 🔗 × Do., 24.03.2005 📅 DE ▾ 🔗 × Fr., 07.02.1997 📅 DE ▾ 🔗 × Fr., 12.09.1997 📅 DE ▾ 🔗 × Mi., 24.01.1990 📅 DE ▾ 🔗 × Datum wählen 📅 TR ▾ 🔗 × Mi., 12.04.2006 📅 DE ▾ 🔗 × Mi., 23.11.1994 📅 DE ▾ 🔗 × Sa., 08.02.1992 📅 DE ▾ 🔗 × Sa., 03.07.1993 📅 DE ▾ 🔗 × Mo., 28.06.1993 📅 DE ▾ 🔗 × Di., 19.08.1997 📅 DE ▾ 🔗 × So., 27.03.199"
+  }
+ ]
+}

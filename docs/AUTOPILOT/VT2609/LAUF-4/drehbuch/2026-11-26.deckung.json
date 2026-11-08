@@ -464,6 +464,258 @@
    "text": "Qualitätsmanagement ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-qm-fzzuord#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzzuord",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzzuord",
+     "anker": "fzzuord"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzzuord"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzprotokoll#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzprotokoll",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzprotokoll",
+     "anker": "fzprotokoll"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzprotokoll"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzfuehrerschein#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzfuehrerschein",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzfuehrerschein",
+     "anker": "fzfuehrerschein"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfuehrerschein"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Führerscheine » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzadac#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzadac",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzadac",
+     "anker": "fzadac"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzadac"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « ADAC » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzwartung#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzwartung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzwartung",
+     "anker": "fzwartung"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzwartung"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « TÜV & Wartung » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzereignis#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzereignis",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzereignis",
+     "anker": "fzereignis"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzereignis"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Ereignisse » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzfahrten#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzfahrten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzfahrten",
+     "anker": "fzfahrten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfahrten"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzversicherung#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzversicherung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzversicherung",
+     "anker": "fzversicherung"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzversicherung"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Versicherung » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
+   "id": "2026-11-26|k10-qm-fzkosten#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/fzkosten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "fzkosten",
+     "anker": "fzkosten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzkosten"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Kfz-Kosten » et en consulte le contenu, en lecture seule (R33, décision b de la coordination, 27.10.2026)."
+  },
+  {
    "id": "2026-11-26|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-checkinbuchen#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T10:48",
@@ -699,7 +951,7 @@
    "text": "Statistiker essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -1295,7 +1547,7 @@
    "text": "LN-Management essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "kontrolle-vorbereiten-r8"
+     "kontrolle.freigeben"
     ]
    }
   },

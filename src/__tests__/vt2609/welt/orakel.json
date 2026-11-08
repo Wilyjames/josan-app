@@ -1,6 +1,6 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-10-22",
+  "erzeugt": "2026-11-07",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
@@ -315,8 +315,8 @@
     },
     "m12": {
       "2026-11": 2886.4,
-      "2026-12": 4071.4,
-      "kumuliert": 6957.8
+      "2026-12": 3677.8,
+      "kumuliert": 6564.2
     },
     "m13": {
       "2026-11": 2773.2,
@@ -333,7 +333,7 @@
       "2026-12": 3031.2,
       "kumuliert": 5809.32
     },
-    "summeKumuliert": 127872.02
+    "summeKumuliert": 127478.42
   },
   "absenzenBezahlt": {
     "_": "Krank / Urlaub / UP au Grundlohn nu (katBetrag) — Krank NON payé pour un Teilzeit (n°64, M12).",
@@ -383,7 +383,7 @@
     },
     "m12": {
       "2026-11": 0,
-      "2026-12": 787.2
+      "2026-12": 393.6
     },
     "m13": {
       "2026-11": 0,
@@ -397,7 +397,7 @@
       "2026-11": 403.2,
       "2026-12": 806.4
     },
-    "summe": 29577.6
+    "summe": 29184
   },
   "zuschlaege": {
     "_": "Les majorations par homme et par mois : les dimanches 2026-11-29, 2026-12-06, 2026-12-13, trois nuits (M03 03.12, M09 01.12, M14 03.12), et AUCUN Feiertag dans la fenêtre.",
@@ -548,7 +548,7 @@
     },
     "m12": {
       "2026-11": 2886.4,
-      "2026-12": 3921.4
+      "2026-12": 3527.8
     },
     "m13": {
       "2026-11": 2723.2,
@@ -662,7 +662,7 @@
       },
       "m12": {
         "2026-11": 2763.4,
-        "2026-12": 3923.8
+        "2026-12": 3530.2
       },
       "m13": {
         "2026-11": 2653.2,
@@ -724,7 +724,7 @@
       "lohn": 13600,
       "kraftstoff": 1300,
       "material": 928.33,
-      "sonstige": 2511.57,
+      "sonstige": 1411.57,
       "unterkunft": 1100,
       "kfz": 794.42,
       "gewinn": 9160.1,
@@ -738,7 +738,7 @@
       "lohn": 14900,
       "kraftstoff": 1500,
       "material": 1219.4,
-      "sonstige": 4213.44,
+      "sonstige": 3013.44,
       "unterkunft": 1200,
       "kfz": 564.68,
       "gewinn": 8767.16,
@@ -752,7 +752,7 @@
       "lohn": 12400,
       "kraftstoff": 1200,
       "material": 816.14,
-      "sonstige": 6027.58,
+      "sonstige": 4127.58,
       "unterkunft": 1900,
       "kfz": 403.81,
       "gewinn": -1943.72,
@@ -780,9 +780,9 @@
       "lohn": 16700,
       "kraftstoff": 1900,
       "material": 1322.19,
-      "sonstige": 7034.08,
+      "sonstige": 5134.08,
       "unterkunft": 1900,
-      "kfz": 373.97,
+      "kfz": 2573.97,
       "gewinn": 11643.73,
       "marge": 30.2,
       "defizit": false,
@@ -794,9 +794,9 @@
       "lohn": 8900,
       "kraftstoff": 800,
       "material": 714.98,
-      "sonstige": 2124.75,
+      "sonstige": 1324.75,
       "unterkunft": 800,
-      "kfz": 309.9,
+      "kfz": 559.9,
       "gewinn": 6160.27,
       "marge": 32.9,
       "defizit": false,
@@ -806,10 +806,10 @@
       "lohn": 91500,
       "kraftstoff": 8400,
       "material": 6100,
-      "sonstige": 24830,
+      "sonstige": 17930,
       "unterkunft": 6900,
-      "kfz": 3560,
-      "sonstigeRest": 14370,
+      "kfz": 6010,
+      "sonstigeRest": 11920,
       "pauschalUmlage": 0,
       "kosten": 130830,
       "erloes": 189300,
@@ -849,12 +849,12 @@
       "B06": {
         "material": 1322.19,
         "unterkunft": 1900,
-        "kfz": 373.97
+        "kfz": 2573.97
       },
       "B07": {
         "material": 714.98,
         "unterkunft": 800,
-        "kfz": 309.9
+        "kfz": 559.9
       }
     }
   },
@@ -1612,7 +1612,7 @@
           "lohn": 3187.16,
           "kraftstoff": 500,
           "material": 714.98,
-          "sonstige": 1504.75,
+          "sonstige": 704.75,
           "unterkunft": 800,
           "kfz": 89.9,
           "gewinn": -5906.89,
@@ -1640,7 +1640,7 @@
           "lohn": 5999.8,
           "kraftstoff": 600,
           "material": 816.14,
-          "sonstige": 5827.58,
+          "sonstige": 3927.58,
           "unterkunft": 1900,
           "kfz": 203.81,
           "gewinn": 5256.48,
@@ -1654,7 +1654,7 @@
           "lohn": 7084.8,
           "kraftstoff": 600,
           "material": 2019.4,
-          "sonstige": 3793.44,
+          "sonstige": 2593.44,
           "unterkunft": 1200,
           "kfz": 144.68,
           "gewinn": 14502.36,
@@ -1668,7 +1668,7 @@
           "lohn": 5578.96,
           "kraftstoff": 950,
           "material": 1228.33,
-          "sonstige": 2111.57,
+          "sonstige": 1011.57,
           "unterkunft": 1100,
           "kfz": 394.42,
           "gewinn": 17631.14,
@@ -1696,7 +1696,7 @@
           "lohn": 8896.72,
           "kraftstoff": 900,
           "material": 1322.19,
-          "sonstige": 4834.08,
+          "sonstige": 2934.08,
           "unterkunft": 1900,
           "kfz": 373.97,
           "gewinn": 22647.01,
@@ -1708,7 +1708,7 @@
           "lohn": 43605.48,
           "kraftstoff": 5080,
           "material": 7500,
-          "sonstige": 20340,
+          "sonstige": 13440,
           "unterkunft": 6900,
           "kfz": 1820,
           "kosten": 76525.48,
@@ -1780,15 +1780,15 @@
       },
       "absenzenJeMonat": {
         "2026-11": 1276.8,
-        "2026-12": 11366.4
+        "2026-12": 10972.8
       },
       "bruttoJeMonat": {
         "2026-11": 46955.28,
-        "2026-12": 37396.3
+        "2026-12": 37002.7
       },
       "auszahlungJeMonat": {
         "2026-11": 46730.28,
-        "2026-12": 37331.3
+        "2026-12": 36937.7
       },
       "bruttoJeMitarbeiter": {
         "m01": {
@@ -1837,7 +1837,7 @@
         },
         "m12": {
           "2026-11": 2886.4,
-          "2026-12": 1878.4
+          "2026-12": 1484.8
         },
         "m13": {
           "2026-11": 2773.2,
@@ -1899,7 +1899,7 @@
         },
         "m12": {
           "2026-11": 0,
-          "2026-12": 393.6
+          "2026-12": 0
         },
         "m13": {
           "2026-11": 0,
@@ -1961,7 +1961,7 @@
         },
         "m12": {
           "2026-11": 2886.4,
-          "2026-12": 1878.4
+          "2026-12": 1484.8
         },
         "m13": {
           "2026-11": 2723.2,
@@ -1993,7 +1993,7 @@
           "lohn": 6316.56,
           "kraftstoff": 800,
           "material": 874.98,
-          "sonstige": 1724.75,
+          "sonstige": 924.75,
           "unterkunft": 800,
           "kfz": 309.9,
           "gewinn": -9716.29,
@@ -2021,7 +2021,7 @@
           "lohn": 8681.6,
           "kraftstoff": 1200,
           "material": 816.14,
-          "sonstige": 6027.58,
+          "sonstige": 4127.58,
           "unterkunft": 1900,
           "kfz": 403.81,
           "gewinn": 1774.68,
@@ -2035,7 +2035,7 @@
           "lohn": 11203.8,
           "kraftstoff": 1000,
           "material": 2019.4,
-          "sonstige": 4213.44,
+          "sonstige": 3013.44,
           "unterkunft": 1200,
           "kfz": 564.68,
           "gewinn": 9563.36,
@@ -2049,7 +2049,7 @@
           "lohn": 9549.96,
           "kraftstoff": 1300,
           "material": 1228.33,
-          "sonstige": 2511.57,
+          "sonstige": 1411.57,
           "unterkunft": 1100,
           "kfz": 794.42,
           "gewinn": 12910.14,
@@ -2063,9 +2063,9 @@
           "lohn": 12563.9,
           "kraftstoff": 1900,
           "material": 1442.19,
-          "sonstige": 7034.08,
+          "sonstige": 5134.08,
           "unterkunft": 1900,
-          "kfz": 373.97,
+          "kfz": 2573.97,
           "gewinn": 15659.83,
           "marge": 40.6,
           "defizit": false,
@@ -2089,9 +2089,9 @@
           "lohn": 67694.66,
           "kraftstoff": 7900,
           "material": 7980,
-          "sonstige": 24430,
+          "sonstige": 17530,
           "unterkunft": 6900,
-          "kfz": 3560,
+          "kfz": 5760,
           "kosten": 108004.66,
           "erloes": 147000,
           "gewinn": 38995.34,
@@ -2161,15 +2161,15 @@
       },
       "absenzenJeMonat": {
         "2026-11": 1276.8,
-        "2026-12": 18000
+        "2026-12": 17606.4
       },
       "bruttoJeMonat": {
         "2026-11": 46955.28,
-        "2026-12": 70615.94
+        "2026-12": 70222.34
       },
       "auszahlungJeMonat": {
         "2026-11": 46730.28,
-        "2026-12": 69250.94
+        "2026-12": 68857.34
       },
       "bruttoJeMitarbeiter": {
         "m01": {
@@ -2218,7 +2218,7 @@
         },
         "m12": {
           "2026-11": 2886.4,
-          "2026-12": 4071.4
+          "2026-12": 3677.8
         },
         "m13": {
           "2026-11": 2773.2,
@@ -2280,7 +2280,7 @@
         },
         "m12": {
           "2026-11": 0,
-          "2026-12": 787.2
+          "2026-12": 393.6
         },
         "m13": {
           "2026-11": 0,
@@ -2342,7 +2342,7 @@
         },
         "m12": {
           "2026-11": 2886.4,
-          "2026-12": 3921.4
+          "2026-12": 3527.8
         },
         "m13": {
           "2026-11": 2723.2,
@@ -2374,7 +2374,7 @@
           "lohn": 12400,
           "kraftstoff": 1200,
           "material": 816.14,
-          "sonstige": 6027.58,
+          "sonstige": 4127.58,
           "unterkunft": 1900,
           "kfz": 403.81,
           "gewinn": -1943.72,
@@ -2388,9 +2388,9 @@
           "lohn": 8900,
           "kraftstoff": 800,
           "material": 714.98,
-          "sonstige": 2124.75,
+          "sonstige": 1324.75,
           "unterkunft": 800,
-          "kfz": 309.9,
+          "kfz": 559.9,
           "gewinn": 6160.27,
           "marge": 32.9,
           "defizit": false,
@@ -2416,7 +2416,7 @@
           "lohn": 14900,
           "kraftstoff": 1500,
           "material": 1219.4,
-          "sonstige": 4213.44,
+          "sonstige": 3013.44,
           "unterkunft": 1200,
           "kfz": 564.68,
           "gewinn": 8767.16,
@@ -2430,7 +2430,7 @@
           "lohn": 13600,
           "kraftstoff": 1300,
           "material": 928.33,
-          "sonstige": 2511.57,
+          "sonstige": 1411.57,
           "unterkunft": 1100,
           "kfz": 794.42,
           "gewinn": 9160.1,
@@ -2444,9 +2444,9 @@
           "lohn": 16700,
           "kraftstoff": 1900,
           "material": 1322.19,
-          "sonstige": 7034.08,
+          "sonstige": 5134.08,
           "unterkunft": 1900,
-          "kfz": 373.97,
+          "kfz": 2573.97,
           "gewinn": 11643.73,
           "marge": 30.2,
           "defizit": false,
@@ -2470,9 +2470,9 @@
           "lohn": 91500,
           "kraftstoff": 8400,
           "material": 6100,
-          "sonstige": 24830,
+          "sonstige": 17930,
           "unterkunft": 6900,
-          "kfz": 3560,
+          "kfz": 6010,
           "kosten": 130830,
           "erloes": 189300,
           "gewinn": 58470,
@@ -2542,15 +2542,15 @@
       },
       "absenzenJeMonat": {
         "2026-11": 1276.8,
-        "2026-12": 28300.8
+        "2026-12": 27907.2
       },
       "bruttoJeMonat": {
         "2026-11": 46955.28,
-        "2026-12": 80916.74
+        "2026-12": 80523.14
       },
       "auszahlungJeMonat": {
         "2026-11": 46730.28,
-        "2026-12": 79551.74
+        "2026-12": 79158.14
       },
       "bruttoJeMitarbeiter": {
         "m01": {
@@ -2599,7 +2599,7 @@
         },
         "m12": {
           "2026-11": 2886.4,
-          "2026-12": 4071.4
+          "2026-12": 3677.8
         },
         "m13": {
           "2026-11": 2773.2,
@@ -2661,7 +2661,7 @@
         },
         "m12": {
           "2026-11": 0,
-          "2026-12": 787.2
+          "2026-12": 393.6
         },
         "m13": {
           "2026-11": 0,
@@ -2723,7 +2723,7 @@
         },
         "m12": {
           "2026-11": 2886.4,
-          "2026-12": 3921.4
+          "2026-12": 3527.8
         },
         "m13": {
           "2026-11": 2723.2,
@@ -2755,7 +2755,7 @@
           "lohn": 12400,
           "kraftstoff": 1200,
           "material": 816.14,
-          "sonstige": 6027.58,
+          "sonstige": 4127.58,
           "unterkunft": 1900,
           "kfz": 403.81,
           "gewinn": -1943.72,
@@ -2769,9 +2769,9 @@
           "lohn": 8900,
           "kraftstoff": 800,
           "material": 714.98,
-          "sonstige": 2124.75,
+          "sonstige": 1324.75,
           "unterkunft": 800,
-          "kfz": 309.9,
+          "kfz": 559.9,
           "gewinn": 6160.27,
           "marge": 32.9,
           "defizit": false,
@@ -2797,7 +2797,7 @@
           "lohn": 14900,
           "kraftstoff": 1500,
           "material": 1219.4,
-          "sonstige": 4213.44,
+          "sonstige": 3013.44,
           "unterkunft": 1200,
           "kfz": 564.68,
           "gewinn": 8767.16,
@@ -2811,7 +2811,7 @@
           "lohn": 13600,
           "kraftstoff": 1300,
           "material": 928.33,
-          "sonstige": 2511.57,
+          "sonstige": 1411.57,
           "unterkunft": 1100,
           "kfz": 794.42,
           "gewinn": 9160.1,
@@ -2825,9 +2825,9 @@
           "lohn": 16700,
           "kraftstoff": 1900,
           "material": 1322.19,
-          "sonstige": 7034.08,
+          "sonstige": 5134.08,
           "unterkunft": 1900,
-          "kfz": 373.97,
+          "kfz": 2573.97,
           "gewinn": 11643.73,
           "marge": 30.2,
           "defizit": false,
@@ -2851,9 +2851,9 @@
           "lohn": 91500,
           "kraftstoff": 8400,
           "material": 6100,
-          "sonstige": 24830,
+          "sonstige": 17930,
           "unterkunft": 6900,
-          "kfz": 3560,
+          "kfz": 6010,
           "kosten": 130830,
           "erloes": 189300,
           "gewinn": 58470,
@@ -3240,7 +3240,7 @@
     },
     "bruttoJeMonat": {
       "2026-11": 46955.28,
-      "2026-12": 81050.24
+      "2026-12": 80656.64
     },
     "statistik": {
       "B01": {
@@ -3438,7 +3438,7 @@
     },
     "bruttoJeMonat": {
       "2026-11": 41214.22,
-      "2026-12": 70881.02
+      "2026-12": 70535.42
     },
     "statistik": {
       "B01": {
@@ -3604,7 +3604,7 @@
     },
     "bruttoJeMonat": {
       "2026-11": 41214.22,
-      "2026-12": 71014.52
+      "2026-12": 70668.92
     },
     "statistik": {
       "B01": {
@@ -4280,7 +4280,7 @@
     "vorher": {
       "brutto": {
         "2026-11": 46955.28,
-        "2026-12": 80916.74
+        "2026-12": 80523.14
       },
       "rechnungen": 8,
       "rechnungenSumme": 189300,
@@ -4429,16 +4429,17 @@
       },
       "einstellung": {
         "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
-        "spielbarAmBanc": false,
-        "exporte": 0,
-        "vorkommen": 3,
-        "grund": "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint"
+        "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
+        "spielbarAmBanc": true,
+        "exporte": 2,
+        "vorkommen": 5,
+        "grund": "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
       }
     },
     "nachher": {
       "brutto": {
         "2026-11": 46955.28,
-        "2026-12": 80916.74
+        "2026-12": 80523.14
       },
       "rechnungen": 8,
       "rechnungenSumme": 189300,
@@ -6305,7 +6306,7 @@
     ]
   },
   "monatsverriegelung": {
-    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.",
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).",
     "datum": "2026-12-16",
     "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
     "vorher": {
@@ -6351,9 +6352,12 @@
       "von": "2026-10-28",
       "bis": "2026-11-30"
     },
+    "vermerkImDepot": [
+      "2026-11"
+    ],
     "zuordnungAufheben": {
-      "ergebnis": "refusé",
-      "motif": "Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+      "ergebnis": "accepté",
+      "motif": null
     },
     "oktoberSchliessen": {
       "monat": "2026-10",
@@ -6376,8 +6380,11 @@
     "beginntImGeschlossenenMonat": {
       "zrVon": "2026-11-02",
       "zrBis": "2026-11-20",
-      "ergebnis": "refusé",
-      "motif": "Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+      "ergebnis": "accepté",
+      "motif": null,
+      "vermerk": [
+        "2026-11"
+      ]
     }
   },
   "dokumentAblauf": {

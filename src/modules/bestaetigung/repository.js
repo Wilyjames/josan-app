@@ -23,7 +23,12 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js";
-import { isoWeek } from "../../lib/dates.js";
+import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
+import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js";
+// AUD-D05-G2-002 (04.11.2026) : le jour de la Schicht, lisible (« Mi 04.11.26 »), pour l'avis de réponse.
+const SCHICHT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const schichtDatumText = (weekTag, tag) => { const d = dayDate(montagVonWeekTag(weekTag), tag);
+  return d ? `${SCHICHT_TAGE[Number(tag)] || ""} ${dateLabel(d)}`.trim() : ""; };
 import { clean, gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -32,11 +37,11 @@ import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
+import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
  *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
@@ -177,6 +182,10 @@ const kv = {
     const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";
     const eintrag = { st: status, ts, quelle: quelle || "app" };
     if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+    // 07.11.2026 · PS-02 : un refus (ou « pendeln ») porte l'empreinte de la
+    // version refusée — modifiée ensuite par la Dispo, la Schicht redevient une
+    // question (statusFuer, logic.js).
+    else if ((status === "abgelehnt" || status === "pendeln") && snap) { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
     if (status === "abgelehnt" && grund) eintrag.grund = grund;
     // 03.09.2026 · R09/A13 — LA PROCURATION PORTE LE NOM DE QUI ÉCRIT.
     // l.167 du Wortlaut : « le einsatzplanner peut néanmoins confirmer à sa
@@ -361,7 +370,7 @@ const _bestaetigungRepositoryRoh = {
       // plus bas pour solder la cloche — il ne manquait qu'au keyage.
       melde(zuweisungStatusNotif({ name: args.name, maId: args.maId || null,
         status: args.status, baustelle: args.baustelle,
-        tag: args.tag, schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
+        tag: args.tag, datum: schichtDatumText(args.tag, args.ziel && args.ziel.tag), schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
     // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
     // le chemin (carte du plan, cloche, procuration). Best-effort.
     if (args && args.status && args.maId && args.ziel)
@@ -513,8 +522,8 @@ const _bestaetigungRepositoryRoh = {
     // ci-dessus l'ignore (elle ne commence pas par `tag + "_"`).
     if (ruf) neu.__verschiebungen = { ...(conf2.__verschiebungen || {}),
       [tag]: { ...rufe, [ruf]: verschoben } };
-    if (!verschoben) { if (ruf) await sSet(CONF2_KEY, neu); return 0; }
-    await sSet(CONF2_KEY, neu);
+    if (!verschoben) { if (ruf) await positionsUmbau(() => sSet(CONF2_KEY, neu)); return 0; }
+    await positionsUmbau(() => sSet(CONF2_KEY, neu));   // UMZUG U6 R9 : Duplikation nummeriert um
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
       vorher: `b>=${ab}`, nachher: `b>=${ab + 1}`,
       details: { tag, abBlock: ab, verschoben } });
@@ -566,7 +575,7 @@ const _bestaetigungRepositoryRoh = {
     // (gate-sweep.json, contrôle MISSING REASON) et par le banc du Wortlaut
     // 456 ③. Elle est désormais couverte par celle du dessus.
     if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" };
-    await sSet(CONF2_KEY, r.speicher[CONF2_KEY]);
+    await positionsUmbau(() => sSet(CONF2_KEY, r.speicher[CONF2_KEY]));   // UMZUG U6 R9 : Zeilen-Löschung nummeriert um
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
       // 18.10.2026 · train 4 — le motif vivait dans `details`, invisible à la
       // colonne Grund que l'écran du Verlauf relit : il monte au premier
@@ -896,10 +905,23 @@ const _rueckRepositoryRoh = {
   async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date() }) {
     if (!week || !week.tag || typeof istAbwesend !== "function")
       return { faelle: [], notifs: [] };
+    // AUD-D19-G1-004 (04.11.2026) : le rapprochement automatique écrivait
+    // state:conf2 et state:planungsfaelle AVANT tout geste (l'écran le lance en
+    // s'ouvrant). Il attend le premier geste ou la fin du chargement, PUIS lit :
+    // idempotent, il ne perd rien à partir quelques secondes plus tard.
+    await nachLadefenster();
     const [conf, conf2, bestand] = await Promise.all([
       sGet(CONF_KEY, {}), sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]);
     const statusMap = wochenStatus(week, conf, conf2);
-    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId);
+    // PS-05 (07.11.2026) : jamais une Schicht d'un mois clos. Les mois clos se
+    // lisent dans state:monatsabschluss (abschluss/repository.js ABSCHLUSS_KEY) ;
+    // illisible → tout est réputé clos (fail-closed : un écrivain automatique
+    // ne fabrique pas un changement de paie dans le doute).
+    let abschluss = null;
+    try { abschluss = await sGet("state:monatsabschluss", {}); } catch { abschluss = null; }
+    const geschlossen = (monat) => !abschluss || typeof abschluss !== "object"
+      || ((abschluss[monat] || {}).status === "geschlossen");
+    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen });
     if (!konflikte.length) return { faelle: [], notifs: [] };
     // dédup sur les fälle « abwesenheit » ENCORE ouverts (un conflit re-jugé
     // après clôture peut légitimement re-remonter).
@@ -940,6 +962,7 @@ const _rueckRepositoryRoh = {
         quelle: "abwesenheit", created_at: ts,
       });
       notifs.push(abwesenheitNotif(k));
+      { const maN = abwesenheitMaNotif(k); if (maN) notifs.push(maN); }   // AUD-D05-G2-007
     }
     if (!neueFaelle.length) return { faelle: [], notifs: [] };
     await sSet(CONF2_KEY, neuConf2);

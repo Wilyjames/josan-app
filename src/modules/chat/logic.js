@@ -23,13 +23,15 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay, DAYS_S, montagVonWeekTag } from "../../lib/dates.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
+import { spracheFeld } from "./sprache/vertrag.js";   // B.ma2 t-3
 import { maByName } from "../../lib/lohn.js";
 // 04.09.2026 — ronde ABC : le droit d'écrire sur un fil de chantier depuis la
 // Disposition (S61) vient de la MATRICE, jamais d'une liste recopiée ici.
 // 05.09.2026 — S61 : `dpAvatarId` est la clé d'identité D'UN ACCÈS Dispo
 // (roles.js l.69), déjà utilisée par la photo et le Showroom. On ne s'en
 // invente pas une seconde ici.
-import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId } from "../../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId, dispoName, personName } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
 //  Identités de conversation (stables, sûres pour clé KV / topic broadcast)
@@ -445,7 +447,9 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
 //
 //  LE NOM N'EST JAMAIS UN LIBELLÉ DE RÔLE (Wortlaut 19.07, roles.js l.72-75 :
 //  « JAMAIS le libellé de rôle »). `dispoName` retomberait dessus quand le
-//  profil est vide ; ici on retombe sur l'E-MAIL, qui désigne une personne.
+//  profil est vide ; ici on retombait sur l'E-MAIL — 06.11.2026 (Inhaber :
+//  « qu'on ne voie plus les e-mails ») : sur le nom tiré de l'e-mail
+//  (nameAusEmail, « anna.meier » → « Anna Meier »), sinon « Kollege ».
 //  L'ID, lui, est celui de l'accès (`dpAvatarId`) : il ne peut pas entrer en
 //  collision avec un id de Mitarbeiter (préfixe `d:`), et il n'atteint jamais
 //  `empfaengerMaIds` — il ne sert qu'à SE reconnaître (bulle, quittance de
@@ -456,9 +460,18 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
 export function dispoIch(email, dispoProfiles) {
   const e = clean(email);
   if (!e) return null;
-  const p = (dispoProfiles || {})[e.toLowerCase()];
-  const name = clean(p && p.name);
-  return { id: dpAvatarId(e), name: name || e };
+  // 06.11 (relecture P2C, B1) : LA fonction des noms — jamais l'e-mail, jamais une adresse de fonction (« Gemeinsames Konto »).
+  return { id: dpAvatarId(e), name: personName(e, dispoProfiles) };
+}
+
+/** 06.11.2026 (relecture M2) : le nom d'un message ancien. Depuis S61 (05.09),
+ *  un accès Dispo sans nom signait de son E-MAIL (`vonName`). Il se lit
+ *  désormais par le registre, l'e-mail pour clé, puis par la chaîne
+ *  d'affichage — jamais l'adresse. Un nom sans @ reste tel quel. */
+export function vonNameAnzeige(vonName, dispoProfiles = null) {
+  const roh = typeof vonName === "string" ? vonName.trim() : "";
+  if (!roh.includes("@")) return roh;
+  return dispoName(roh, dispoProfiles || {});
 }
 
 /** Le canal de cloche d'un profil Dispo. `chatNachrichtNotifs` adresse l'avis
@@ -650,8 +663,57 @@ export function abteilungAusKonvId(konvId) {
 export function chatAbteilungenFuer(drole) {
   const r = clean(drole);
   if (!r) return [];
-  if (CHAT_ALLES_LESER.includes(r)) return [...CHAT_ABTEILUNGEN];
+  if (rechtOderStandard("sonder.chat_alle_abteilungen", r, CHAT_ALLES_LESER)) return [...CHAT_ABTEILUNGEN];   // W4 · 27.10.2026 : `sonder.chat_alle_abteilungen`
   return CHAT_ABTEILUNGEN.filter((a) => a.rollen.includes(r));
+}
+
+/** SIM5 (24.10.2026) — LE SECOND AXE DE LA BOÎTE : PAR MITARBEITER.
+ *
+ *  ORDRE DE WILFRID : « le Postfach général doit devenir des sous-Postfächer
+ *  PAR PROFIL et PAR MITARBEITER ». L'axe par profil était posé des deux
+ *  côtés — la cloche a ses sous-Postfächer (`notifications/postfach.js`) et
+ *  cette boîte-ci est bornée au profil du lecteur depuis le n°440
+ *  (`chatAbteilungenFuer`), avec son filtre par Abteilung depuis le train 13.
+ *  L'axe par HOMME manquait : celui qui a écrit à trois Abteilungen faisait
+ *  trois lignes qu'aucune vue ne rassemblait.
+ *
+ *  C'EST UNE LECTURE, ET RIEN D'AUTRE. Chaque fil porte déjà son expéditeur
+ *  (`wer`, `maId` — `abteilungPosteingang`), donc ce groupement n'invente
+ *  aucune donnée, n'ouvre aucune boîte que le droit du profil fermait, et ne
+ *  touche pas la liste qu'il reçoit : il la rend groupée. Aucune table, aucune
+ *  migration.
+ *
+ *  L'IDENTITÉ D'UN HOMME est son `maId` quand le fil le porte, son nom sinon
+ *  — le courrier d'un homme qui a quitté la maison n'a plus d'id (n°442) et
+ *  reste dans la boîte. Les deux ne se mélangent pas : deux ids distincts font
+ *  deux hommes même sous un nom identique, parce que le registre les distingue
+ *  (S099-5) et qu'une vue n'a pas à les fondre une seconde fois.
+ *
+ *  LE COMPTE DES NON-LUS N'ADDITIONNE QUE L'OUVERT : une affaire archivée
+ *  n'attend pas de réponse (train 13), mais elle reste rangée sous son nom —
+ *  elle se relit, elle n'est pas perdue. L'ordre est celui du dernier mot
+ *  reçu, le plus récent d'abord : c'est ce qui dit à qui répondre, là où
+ *  l'alphabet ne dit rien. */
+export function posteingangNachMitarbeiter(faeden) {
+  const liste = Array.isArray(faeden) ? faeden.filter(Boolean) : [];
+  const nach = new Map();
+  for (const f of liste) {
+    const wer = clean(f.wer);
+    // Un fil sans id ET sans nom ne désigne personne : il ne fonde pas un
+    // groupe commun à tous les anonymes (même esprit que le slug vide, S099-5).
+    const id = clean(f.maId) || wer;
+    if (!id) continue;
+    let g = nach.get(id);
+    if (!g) { g = { id, wer, ungelesen: 0, letzteTs: null, faeden: [] }; nach.set(id, g); }
+    g.faeden.push(f);
+    if (!f.archiviert) g.ungelesen += Number(f.ungelesen) || 0;
+    const ts = String(f.letzteTs || "");
+    if (ts && ts > String(g.letzteTs || "")) g.letzteTs = f.letzteTs;
+    // Le nom se lit sur le fil le plus récent qui en porte un : le registre
+    // peut avoir changé d'orthographe, le dernier mot dit le nom d'aujourd'hui.
+    if (!g.wer && wer) g.wer = wer;
+  }
+  return [...nach.values()].sort((a, b) => String(b.letzteTs || "").localeCompare(String(a.letzteTs || "")));
 }
 
 /** CE profil peut-il écrire sur le fil de CETTE Abteilung ? « Vice versa »
@@ -687,7 +749,7 @@ export function abteilungEmpfaenger(konvId, vonRolle = null) {
 // ------------------------------------------------------------
 /** Fabrique un message de chat normalisé (groupe ou privé). `dateiId` référence
  *  une pièce jointe (photo d'accès, LN, défaut matériel) stockée via saveFile. */
-export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel } = {}) {
+export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel, umfrageId, sprache } = {}) {
   // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
   // 02.09.2026, agents) : l'id était fabriqué par le message LUI-MÊME
   // (Date.now + Math.random), donc l'appelant ne pouvait proposer aucune clé
@@ -709,6 +771,10 @@ export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, date
     dateiId: dateiId || null,
     gepinnt: !!gepinnt,
     gelesenVon: [],
+    // 07.11.2026 · B.ma2 t-2 : l'Umfrage (ma_chat_umfragen) que la bulle porte ; seulement si elle existe.
+    ...(clean(umfrageId) ? { umfrageId: clean(umfrageId) } : {}),
+    // 07.11.2026 · B.ma2 t-3 : la Sprachnachricht (ma_chat_sprachnachrichten) — id, durée, forme d'onde ; jamais le son.
+    ...(spracheFeld(sprache) ? { sprache: spracheFeld(sprache) } : {}),
   };
 }
 

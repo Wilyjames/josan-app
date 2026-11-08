@@ -1,0 +1,101 @@
+{
+  "quand_reel_utc": "2026-10-23T02:58:28.162Z",
+  "compte": "p-sim5-m01",
+  "build_attendu": "index-6_SYAMZ3.js",
+  "etapes": {
+    "nav_heute": {
+      "nav": {
+        "ok": true,
+        "attente_ms": 6892
+      },
+      "heure_reelle": "2026-10-23T02:58:37.639Z"
+    },
+    "schicht_a_venir": {
+      "trouvee": false,
+      "texte": null
+    },
+    "carte_sakra_zeiterfassung": {
+      "visible": false
+    }
+  },
+  "build_servi": "index-6_SYAMZ3.js",
+  "mois_clos": {
+    "clos": true,
+    "iso_utc": "2026-10-23T02:58:30.747Z"
+  },
+  "conclusion": "AUCUNE SCHICHT TROUVÉE pour ce sujet (ni à venir dans `ma-plan-naechste`, ni carte Sakra du jour) -- à dire tel quel : S1-planung doit en planifier une. Aucune écriture tentée.",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-23T02:58:31.803Z",
+      "methode": "POST",
+      "chemin": "/auth/v1/token",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.342Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.346Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.571Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.605Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.611Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.615Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.616Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.621Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.622Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.622Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T02:58:34.623Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  SZENARIO S09 · « Der Cent des Sonntagsabends » (Zuschlaege kumuliert)
 //  Correcteur, 05.09.2026 — REMESURE du rendu ROUGE de la premiere vague.
@@ -234,29 +236,29 @@ describe("S09 ③ — bord (1) : la somme du fichier DATEV EST l'euro verse", ()
 
   it("le CSV du mois dit les MEMES chiffres que l'ecran, colonne par colonne", () => {
     const res = monat();
-    const zeile = csvMonat(res, SD).split("\n").find((l) => l.includes(ELENA));
+    const zeile = csvMonat(res, SD).split(/\r?\n/).find((l) => l.includes(ELENA));
     // Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;
     // AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;…
     const c = zeile.split(";");
     expect(c[1]).toBe("1");
     expect(c[2]).toBe("8");
-    expect(c[3]).toBe("69.50");
-    expect(c[4]).toBe("938.25");
-    expect(c[5]).toBe("47.01");
-    expect(c[7]).toBe("985.26");
-    expect(c[8]).toBe("0.00");
-    expect(c[9]).toBe("985.00");
-    expect(c[10]).toBe("-0.26");
+    expect(c[3]).toBe("69,50");
+    expect(c[4]).toBe("938,25");
+    expect(c[5]).toBe("47,01");
+    expect(c[7]).toBe("985,26");
+    expect(c[8]).toBe("0,00");
+    expect(c[9]).toBe("985,00");
+    expect(c[10]).toBe("-0,26");
     // La ligne se REFERME : Brutto - Abzuege + Rundung = Auszahlung.
-    expect(Math.round((+c[7] - +c[8] + +c[10]) * 100) / 100).toBe(+c[9]);
+    expect(Math.round((+c[7].replace(",", ".") - +c[8].replace(",", ".") + +c[10].replace(",", ".")) * 100) / 100).toBe(+c[9].replace(",", "."));
   });
 
   it("le CSV DATEV porte les quatre Lohnarten d'Elena, en allemand", () => {
     const txt = csvDatev(monat(), SD);
-    expect(txt).toContain(";1000;Grundlohn;69.50;938.25;");
-    expect(txt).toContain(";8100;Nachtzuschlag;2.79;9.40;");
-    expect(txt).toContain(";8101;Sonntagszuschlag;5.57;37.61;");
-    expect(txt).toContain(";2001;Rundung (Auszahlung);0.00;-0.26;");
+    expect(txt).toContain(";1000;Grundlohn;69,50;938,25;");
+    expect(txt).toContain(";8100;Nachtzuschlag;2,79;9,40;");
+    expect(txt).toContain(";8101;Sonntagszuschlag;5,57;37,61;");
+    expect(txt).toContain(";2001;Rundung (Auszahlung);0,00;-0,26;");
   });
 });
 

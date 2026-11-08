@@ -28,7 +28,7 @@ import {
   fuehrerscheinSperre, fuehrerscheinStatus, fahrzeugNutzungssperre,
 } from "../logic.js";
 import { fuehrerscheinPruefen } from "../../fahrgemeinschaft/logic.js";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 // 04.09.2026, SUPERVISEUR — CE BANC ROUGISSAIT CHAQUE NUIT, DE MINUIT A 02 H.
 // `toISOString()` rend la date en UTC ; l'application, elle, juge en heure
@@ -59,7 +59,13 @@ import { berlinTag } from "../../../lib/dates.js";
 // mesuree ne bouge pas d un mot — elle vaut maintenant sous n importe quel
 // fuseau. (La racine, `lib/dates.js#isoDay`, est hors du perimetre de ce
 // lot et routee a la coordination.)
-const tag = (t) => berlinTag(new Date(Date.now() + t * 86400000));
+// 28.10.2026 · train-r355 (EXT-14) — DES JOURS DU CALENDRIER, PAS DES TRANCHES DE 24 H.
+// `Date.now() + t * 86400000` franchit le 25.10 (passage CEST → CET, journee de 25 h) :
+// le 28.10 entre 23 h et minuit a Berlin, `tag(-4)` et `tag(-3)` nommaient TOUS DEUX le
+// 25.10, et « ⑤ avant : rien » accusait l app (rouge aussi sur 3.5.4.1, a la meme heure).
+// Le jour de Berlin d aujourd hui, puis `berlinTagPlus` (l autorite de lib/dates.js) :
+// la promesse mesuree ne bouge pas d un mot.
+const tag = (t) => berlinTagPlus(berlinTag(new Date()), t);
 
 const basis = () => ({
   fahrzeuge: [{ id: "F1", kennzeichen: "P-R12 20", name: "P-Bank-Auto", typ: "auto",

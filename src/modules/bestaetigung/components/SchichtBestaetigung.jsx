@@ -8,9 +8,9 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { farbeFuer } from "../logic.js";
+import { farbeFuer, uhrzeitMarke, uhrzeitMarkeGesehen, uhrzeitMarkeQuittieren } from "../logic.js";
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
-
+import RueckzugHinweis from "./RueckzugHinweis.jsx"; // T9 : la confirmation défaite se dit au MA
 /** La valeur d'un changement, telle qu'elle se LIT.
  *
  *  11.08 — un Treffpunkt porte souvent son lien de carte dans le même champ.
@@ -34,16 +34,33 @@ const LABEL = {
   pendeln: ["⏳", "unsicher"],
   geaendert: ["⚠", "neu zu bestätigen"],
   offen: ["·", "offen"],
-};
+}; /* W3 · 27.10.2026 — POURQUOI on ne peut pas répondre, dit SUR la carte (le code arrive par `status.sperre` : la ligne d'App.jsx et son `busy` sont épinglés) : un bouton gris sans un mot est un clic mort, un bouton actif que la porte refuse aussi. */ export const SPERRE = Object.freeze({ plan: "Noch nicht freigegeben — du kannst bestätigen, sobald die Einsatzplanung dir den Plan geschickt hat.", vorbei: "Vorbei — die Einsatzleitung bestätigt" });
 
 export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
   const [grund, setGrund] = useState("");
+  // R34 · B5 — « Uhrzeit geändert » sur une Schicht confirmée (ordre du 22.10 :
+  // l'heure ne se re-signe pas, elle se DIT). Mémoire locale, rien au serveur.
+  // EXT-02b (28.10) — LA MARQUE RESTE JUSQU'AU GESTE « Verstanden ». Avant, un
+  // `useEffect` posait « déjà vu » au MONTAGE ; or `MaPlan` monte toute la
+  // semaine à la connexion : la marque se consommait avant d'être lue, et la
+  // carte remontée en suivant la cloche ne la montrait plus (test d'écran 3.4,
+  // connexion fraîche). Le rendu ne pose rien ; la mémoire dit QUI a vu.
+  const marke = uhrzeitMarke(status, e);
+  const [quittiert, setQuittiert] = useState(null); // le changement retiré par le geste, dans cette vue
+  const markeZeigen = !!marke && quittiert !== marke.schluessel && !uhrzeitMarkeGesehen(marke);
+  const markeQuittieren = () => {
+    if (!marke || busy) return;               // vue empruntée, semaine non libérée : on lit, on ne pose rien
+    uhrzeitMarkeQuittieren(marke);            // le seul écrit — au geste, par personne et par changement
+    setQuittiert(marke.schluessel);
+  };
+  // (aucun effet : rien ne s'écrit à l'ouverture)
+  //
   // storniert / ausgefallen : rien à bestätigen. MAIS une Schicht simplement
   // PAS ENCORE confirmée porte aussi zaehlt:false (la porte de confirmation) —
   // cacher son bloc, c'est retirer le seul bouton qui permet de la confirmer.
   if (!e || !e.wirk || (!e.wirk.zaehlt && !e.unbestaetigt)) return null;
-  const st = (status && status.st) || "offen";
+  const st = (status && status.st) || "offen"; const sperre = (status && SPERRE[status.sperre]) || null;
   const farbe = farbeFuer(st);
 
   const sende = (s, g) => {
@@ -52,7 +69,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   };
 
   return (
-    <div className="bst no-print" data-anker="bestaetigung.zeile">
+    <div className="bst no-print" data-anker="bestaetigung.zeile" data-status={st}>
       {st === "geaendert" && (
         <div className="bst-band">
           <b>⚠ {tt("Geändert — bitte neu bestätigen")}</b>
@@ -70,6 +87,13 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
               {tt(a.feld)}: <s>{lesbar(a.alt)}</s> → <b>{lesbar(a.neu)}</b>
             </span>
           ))}
+        </div>
+      )}<RueckzugHinweis status={status} />
+      {markeZeigen && (
+        <div className="bst-band" data-anker="bestaetigung.uhrzeit-geaendert">
+          <b>🕒 {tt("Uhrzeit geändert")}</b>
+          <span className="bst-diff">{tt("Uhrzeit")}: <s>{marke.alt}</s> → <b>{marke.neu || "—"}</b></span>
+          <span className="bst-hint">{tt("Deine Bestätigung bleibt gültig.")}</span><button type="button" className="btn-ghost sm" disabled={busy} onClick={markeQuittieren}>{tt("Verstanden")}</button>
         </div>
       )}
       <div className="bst-row">
@@ -110,13 +134,20 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
             d'autre a signé (« telefonisch bestätigt, Akku leer »). */}
         {(st === "abgelehnt" || (status && status.stellvertretend)) && status.grund
           && <span className="bst-grund">„{status.grund}“</span>}
-        {st !== "bestaetigt" && (
+        {!sperre && st !== "bestaetigt" && (
           <button className="bst-ok" data-anker="bestaetigung.ja" disabled={busy}
             onClick={() => sende("bestaetigt")}>
             ✓ {tt(st === "geaendert" ? "Neu bestätigen" : "Bestätigen")}
           </button>
         )}
-        {st !== "abgelehnt" && (
+        {/* Audit 03-K2 (30.10.2026) : le troisième état n'est plus caché
+            derrière « Ablehnen » — qui hésite le dit d'un geste, sans passer
+            par le chemin du refus. Δ3 : avant « Ablehnen » (tab = ordre lu). */}
+        {!sperre && st !== "pendeln" && !ablehnenOffen && (
+          <button className="bst-later" data-testid="bst-unsicher-zeile" disabled={busy}
+            onClick={() => sende("pendeln")}>⏳ {tt("Noch unsicher")}</button>
+        )}
+        {sperre ? <span className="bst-hint" data-testid="bst-sperre" data-sperre={status.sperre}><svg className="bst-schloss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg> {tt(sperre)}</span> : st !== "abgelehnt" && (
           <button className="bst-nein" data-anker="bestaetigung.nein" disabled={busy}
             onClick={() => setAblehnenOffen((v) => !v)}>
             ✕ {tt("Ablehnen")}

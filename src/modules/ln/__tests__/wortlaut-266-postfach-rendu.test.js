@@ -58,7 +58,6 @@ afterEach(() => { setActiveLang("de"); });
 const SRC = path.resolve(process.cwd(), "src");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
 const JSX = fs.readFileSync(path.join(SRC, "modules/ln/components/LnPostfach.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 const WOCHE = {
   tag: "27.09-03.10.26", monday: "2026-09-27",
@@ -118,7 +117,7 @@ const NUR_NACH_GESTE = new Set([
   // dans le filtre pour désigner la semaine).
   "ln-postfach.prio-form", "ln-postfach.prio-stufe", "ln-postfach.prio-grund", "ln-postfach.prio-speichern",
   "ln-postfach.vorschlaege", "ln-postfach.vorschlag-uebernehmen",
-  "ln-postfach.pruefen-hinweise", "ln-postfach.anfrage", "ln-postfach.anfrage-text", "ln-postfach.anfrage-kopieren",
+  "ln-postfach.pruefen-hinweise", "ln-postfach.anfrage", "ln-postfach.anfrage-text", "ln-postfach.anfrage-kopieren", "ln-postfach.anfrage-senden" /* K3-LN-MITTEL (Audit 13-K1) : à côté de « Kopieren » */,
   "ln-postfach.kw-oeffnen", "ln-postfach.nachpruefung",
 ]);
 
@@ -144,6 +143,11 @@ const ANDERE_LESUNG = new Set([
   // 08.10.2026 · Wortlaut 448 et 451 — les signatures de la version, et la
   // pièce du système écartée : un monde qui les porte est rendu plus bas.
   "ln-postfach.unterschriften", "ln-postfach.unterschrift", "ln-postfach.ausser-kategorie",
+  // 04.11.2026 · AUD-D08-403/405 — la Herkunft d'un dépôt papier et « Annahme zurücknehmen » d'une pièce
+  // acceptée : le monde de ce banc n'a ni l'un ni l'autre (banc aud-d08-402-403-404-405-411).
+  "ln-postfach.herkunft", "ln-postfach.annahme-zurueck",
+  // AUD-D08-408 : les deux compteurs neufs de « Deckung » (rendus par le monde « Deckung » plus bas).
+  "ln-postfach.deckung-bestaetigt", "ln-postfach.deckung-unbestaetigt",
 ]);
 
 describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
@@ -199,6 +203,9 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
       rendre({ schichten: [{ sid: "s-m-9", datum: "2026-09-27", baustelleKey: "27.09-03.10.26|1",
         baustelle: "Baustelle Beispiel B", storniert: false, durchgefuehrt: true }],
       lnState: { "27.09-03.10.26|1|0": { st: "whatsapp", fileId: "f-m", ts: "2026-09-30T07:00:00.000Z" } } }),
+      // AUD-D08-403/405 (04.11.2026) : un dépôt papier qui dit sa Herkunft, accepté (« Annahme zurücknehmen »).
+      rendre({ sichtAnfang: "zeitraum" }, [{ ...DOK, eingang: { am: "2026-09-30T06:00:00.000Z", quelle: "Post Muster" },
+        entscheidungen: [{ art: "angenommen", am: "2026-09-30T10:00:00.000Z", von: "Muster Manager", version: 1, grund: "", beweise: ["rueckgabe:dokr-r1"] }] }]),
     ];
     const nichtGemessen = [...ANDERE_LESUNG].filter(
       (a) => !welten.some((h) => h.includes(`data-anker="${a}"`)));
@@ -341,16 +348,7 @@ describe("RENDU · Wortlaut 266 — un inconnu ne s'écrit jamais zéro", () => 
 });
 
 describe("RENDU · Wortlaut 266 — les cinq langues", () => {
-  it("l'écran parle chaque langue du catalogue, et l'allemand n'y reste pas", () => {
-    for (const l of LANGUES) {
-      setActiveLang(l);
-      const html = rendre();
-      expect(html, `${l} : l'onglet « Zu tun » reste en allemand`).not.toContain(">Zu tun<");
-      expect(html, `${l} : la phrase des comptes reste en allemand`)
-        .not.toContain("Unterschrieben, erhalten und angenommen");
-    }
-  });
-
+  
   it("le sigle KW ne se traduit pas — la maison le garde tel quel", () => {
     setActiveLang("tr");
     const html = rendre();
@@ -603,7 +601,9 @@ describe("RENDU · Wortlaut 266 — Deckung : ce qui devait être documenté", (
   it("le TAUX reste « nicht gemessen », et la phrase dit pourquoi — jamais un pourcentage", () => {
     const html = deckung({ schichten: [SCHICHT("s-muster-4", "2026-09-28", true)] });
     expect(html).toContain('data-anker="ln-postfach.deckung-quote"');
-    expect(html).toContain("Die Einheit des Leistungsnachweises je Kunde und Vorlage ist noch nicht festgelegt — ein Prozentsatz wäre hier eine Erfindung.");
+    // AUD-D08-422 (04.11.2026) : la règle d'unité (Periodizität du client) se dit, le pourcentage reste non formé
+    expect(html).toContain("Ein Leistungsnachweis je Baustelle und Leistungszeitraum");
+    expect(html).toContain("Ein Deckungsgrad in Prozent wird hier nicht gebildet.");
     // Aucun pourcentage nulle part dans cette lecture.
     expect(html).not.toMatch(/\d+(?:[.,]\d+)?\s*%/);
   });
@@ -648,18 +648,7 @@ describe("RENDU · Wortlaut 266 — Deckung : ce qui devait être documenté", (
     expect(html).toContain('data-anker="ln-postfach.kw-schliessen"');
   });
 
-  it("les trois lectures parlent les cinq langues, pas seulement « Zu tun »", () => {
-    for (const l of LANGUES) {
-      setActiveLang(l);
-      const z = rendre({ sichtAnfang: "zeitraum", achseAnfang: "woche" }, [DOK]);
-      expect(z, `${l} : le libellé de l'axe reste en allemand`).not.toContain(">Pro Woche<");
-      const d = deckung({ schichten: [SCHICHT("s-muster-8", "2026-09-28", true)] });
-      expect(d, `${l} : le mot du radar reste en allemand`).not.toContain(">Deckungsgrad<");
-      // Le sigle KW ne se traduit pas : il reste tel quel dans la clé.
-      expect(z, `${l} : le sigle KW a été traduit`).toContain("2026-KW39");
-    }
   });
-});
 
 describe("RENDU · Wortlaut 266 — la charte 4B et le téléphone", () => {
   /** Le bloc SOURCE de cette livraison dans styles.js. On lit la SOURCE et

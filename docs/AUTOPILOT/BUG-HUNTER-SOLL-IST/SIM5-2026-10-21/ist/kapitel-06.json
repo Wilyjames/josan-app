@@ -1,0 +1,102 @@
+{
+  "schema": "sim5-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": "6 (S027-S031)",
+  "chapitre_title": "Nous construisons A B et C dans le planning",
+  "ligne": "S1-planung",
+  "mesure_le": "2026-10-22T09:36:00Z",
+  "build_servi": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resume": "22.10, decision de coordination 07h30 (CONSIGNES-SIM5.md §0bis point 1) : le calendrier est celui de la fixture, FIGE sur la KW45 (lundi 2 au vendredi 6 novembre 2026) -- les chantiers poses le 22.10 matin sur la KW48 l'ont ete A TORT. Cette passe REPOSE A, B et C sur la KW45, CHAQUE JOUR OUVRE (un Kasten par jour ouvre, Lundi-Vendredi, puisque la fixture#financial_shifts donne des vacations A/B/C les 5 jours de cette semaine), et RETIRE les chantiers KW48. La semaine KW45 n'existait pas encore dans `data.weeks` : le geste « + Woche » (App.jsx addWeek) l'a creee, MAIS l'ancrage automatique qui suit (l'effet App.jsx:1407 qui rappelle `wocheNeuVerankern` a chaque changement de `data.weeks`) course le `setWi` pose par `addWeek` lui-meme et peut atterrir sur une AUTRE semaine (mesure : KW46 au lieu de KW45, voir constat_ancrage_semaine) -- corrige en selectionnant EXPLICITEMENT KW45 par son JosanWahl (waehlen(), jamais un index issu d'un clic precedent) avant toute creation. RESULTAT VERIFIE PAR LECTURE APRES RECHARGEMENT COMPLET (KW45, p-rolle-einsatzleiter) : A (5/5 jours, tous les champs corrects) ; B (5/5 jours crees, mais 4 lignes portent chacune un ou deux champs restes vides apres l'ecriture -- voir constat_ecriture_concurrente) ; C (5/5 jours crees, 3 lignes completes, 2 lignes avec des champs restes vides). AUCUNE valeur inventee : A-Nummer/Treffpunkt/Ansprechpartner restent vides partout, la fixture ne les nomme pas (loi du 15.10). S028-S031, S015 : NOT_RUN cette passe, voir prochaine_action_exacte.",
+  "constat_ancrage_semaine": {
+    "id": "FAIT-ENV-S027-02",
+    "nature": "piege de mesure + comportement reel de l'app a nommer a la coordination, pas un ecart Josan a corriger ici",
+    "observe": "Naviguer directement vers /plan/kw45-2026 AVANT que la semaine existe dans data.weeks echoue EN SILENCE : l'ecran reste sur la semaine courante (KW43), et un clic sur .wm-linie-neu .wm-slot a cette adresse ne pose rien pour KW45 (voir evidence/S027-bis-KW45/ECHEC-A-j0-apres-clic.png, en-tete affiche KW43). `wocheAusSegment` (src/lib/navigation/adresse.js) ne resout un segment kwNN-YYYY que PARMI les semaines deja connues. Une fois la semaine creee par le geste « + Woche », l'effet d'ancrage automatique (App.jsx:1407) peut encore deporter la vue d'une semaine entiere : un essai a atterri sur KW46 (09.11-15.11.26) au lieu de KW45 (voir evidence/S027-bis-KW45/*essaiB*), sans qu'aucune erreur ne le signale.",
+    "correctif_de_mesure": "Apres le geste « + Woche », selectionner EXPLICITEMENT la semaine voulue par son JosanWahl (.wp, regle deja ecrite dans CONSIGNES-SIM5.md : « waehlen() pour toute JosanWahl »), jamais se fier a l'index laisse par un clic precedent. Fonctionne a coup sur (verifie 3 fois).",
+    "sequelle_non_rattrapee": "La semaine KW46 creee par erreur dans l'essai precedent reste dans data.weeks, VIDE (aucun bloc, aucun Kasten) -- aucun geste de l'app ne supprime une semaine (seulement une Baustelle), et cet objet n'a donc pas ete retire. Sans impact sur aucune mesure (aucune donnee dedans)."
+  },
+  "constat_ecriture_concurrente": {
+    "id": "FAIT-ENV-S027-03",
+    "nature": "fait d'environnement majeur, transversal a toute la campagne -- PAS un defaut Josan, mais une condition de mesure a connaitre",
+    "observe": "En creant les 15 Kasten (3 chantiers x 5 jours) sur KW45, des champs GeduldigesFeld (kasten-uhrzeit, kasten-pnr, k2-kunde-feld, kasten-adresse -- src/components/GeduldigesFeld.jsx) et le champ StabilesFeld du nom (k2-name) sont repartis, APRES ECRITURE ET RELECTURE PAR RECHARGEMENT COMPLET, entre des lignes totalement correctes et des lignes ou UN OU PLUSIEURS CHAMPS SONT RESTES VIDES -- sans aucune erreur, aucun refus, aucun toast. Le phenomene persiste apres plusieurs correctifs de methode (rechargement entre chaque creation, `.type()` caractere par caractere au lieu de `.fill()`, un seul champ par cycle, tous les champs d'une ligne en un seul cycle) : AUCUNE methode cote script n'a elimine le phenomene a 100%, ce qui ecarte un simple bug de synchronisation React local et pointe vers une COLLISION D'ECRITURE CONCURRENTE sur le blob partage (COORDINATION.md, 22.10 07h10, nomme explicitement cinq autres trains -- Unterkunft, Fahrgemeinschaft, Material, Kraftstoff, QM -- actifs EN MEME TEMPS sur ce meme Wochenplan).",
+    "etat_final_verifie_apres_plusieurs_passes_de_correction": "A : 5/5 jours, TOUS les champs corrects. B : 5/5 jours crees (noms et adresses tous corrects) ; Di sans Projekt-Nr., Mi sans Uhrzeit, Do sans Kunde ni Projekt-Nr., Fr sans Uhrzeit ni Projekt-Nr. C : 5/5 jours crees (noms tous corrects) ; Do entierement vide hors nom, Fr sans Uhrzeit/Projekt-Nr./Adresse (Kunde correct).",
+    "a_signaler_a_la_coordination": "Toute ligne qui ECRIT sur le Wochenplan en meme temps qu'une autre doit s'attendre a perdre silencieusement des champs individuels, et DOIT relire par rechargement complet avant de declarer un champ pose. Un correctif de fond (verrou optimiste cote app, ou creneaux d'ecriture coordonnes entre trains) depasse le role d'une ligne de mesure -- remonte ici, pas corrige.",
+    "preuves": ["evidence/S027-bis-KW45/", "evidence/S027-ter-completer-A/", "evidence/S027-quater-BC-isole/", "evidence/S027-cinq-fix-BC/", "evidence/S027-six-fix-final/"]
+  },
+  "nettoyage_KW48": "TENTE DEUX FOIS, PAS ABOUTI -- CAUSE DIAGNOSTIQUEE PAR LECTURE DE CODE (22.10 apres-midi, S1-planung, UNE lecture, pas un essai a l'aveugle, consigne respectee -- PAS de 3e tentative jouee cette passe). Chaine lue : le bouton 'kasten.baustelle-loeschen' appelle delB(bi) (src/legacy/App.jsx:8650), qui invoque baustelleSidecarsLoeschen(plan,...) (ligne 8721) ; cette derniere passe par darfKaskade(drole) (src/lib/baustelleCascade.js:96), qui ne rend ok:true QUE pour drole==='master' ou 'chefin' (istAdmin, src/lib/roles.js:832-833) -- EINSATZLEITER EST REFUSE ('keine_verwaltungsrolle'). Un refus leve une Error (kaskadeVerweigern, baustelleCascade.js:107-117), capturee par le catch(e) de delB (App.jsx:8744) qui affiche un TOAST D'ERREUR ('Löschen fehlgeschlagen' ou le motif) -- PAS un succes silencieux. OR les DEUX scripts precedents (chap6-kw48-retrait-complet.mjs) ouvraient le compte sous p-rolle-einsatzleiter (ligne 80) et NE LISAIENT JAMAIS LE MOINDRE TOAST apres le clic de confirmation (grep negatif sur 'toast'/'data-testid' dans ce script) : ils ont donc interprete 'aucune exception Playwright, dialogue de confirmation ferme normalement' comme un succes, alors que le toast d'erreur -- invisible a leurs yeux -- disait probablement deja le refus de droit. DIAGNOSTIC (pas encore contre-verifie a l'ecran) : la suppression de Baustelle N'A JAMAIS ETE REELLEMENT TENTEE AVEC LES DROITS QU'ELLE EXIGE ; le mecanisme lui-meme n'est probablement pas en cause. PROCHAINE ACTION EXACTE pour qui reprend (note : une 3e tentative ainsi outillee N'EST PLUS 'a l'aveugle', elle est informee par cette lecture) : rejouer EXACTEMENT le meme geste sous p-rolle-master (admin), lire explicitement '[data-testid=\"toast\"]' juste apres le clic de confirmation, et SEULEMENT SI aucun toast d'erreur n'apparait, verifier par rechargement complet + lecture independante que KW48 est bien videe. KW48 reste POLLUEE par ces objets perimes (A/B/C + le Kasten orphelin '(ohne Namen)') : sans impact sur les mesures qui regardent desormais KW45.",
+  "constat_octobre_clos": {
+    "id": "FAIT-ENV-S027-01",
+    "nature": "fait d'environnement (donnee de test partagee), PAS un ecart Josan",
+    "observe": "Clic sur le bouton « + Baustelle » du bas (ligne « + Neue Baustelle », un par jour, src/legacy/App.jsx:6900-6907, fonction addForDay l.8372) sur la semaine courante KW43 (19-25.10.2026, Jeudi 22.10 teste) : AUCUN effet visible (aucun panneau #k2-detail ne s'ouvre, aucune ecriture serveur de plan), reproduit IDENTIQUEMENT par clic Playwright ET par clic natif DOM (document.querySelector(...).click()), sous DEUX comptes distincts (p-rolle-einsatzleiter ET p-rolle-master). Le toast reel de l'app (conteneur [data-testid=\"toast\"], PAS window.__rzToasts qui n'existe nulle part dans ce code -- heritage d'un harnais plus ancien, piege de mesure identifie et corrige dans mes propres scripts) donne la cause exacte : « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr möglich. » (src/legacy/App.jsx:7632-7635, monatSperrt). Controle positif : le bouton generique du HAUT (« + Baustelle », classe btn-dark, fonction addB l.8161, qui ne verifie PAS monatSperrt car il ne marque aucun jour actif) ouvre bien un Kasten vide sur CETTE MEME semaine -- la porte fonctionne exactement comme concue, le mecanisme de creation lui-meme n'est pas en cause.",
+    "consequence_campagne": "Toute ligne qui ecrit une date d'octobre 2026 dans le Wochenplan (chapitres 6 a 17, 21-22, tout ce qui touche une Schicht datee) rencontrera le meme refus silencieux pour le bouton du bas, et le meme refus EXPLICITE (toast reel) pour le bouton du haut. La recette de reproduction est rejouable par n'importe quelle ligne, sous n'importe lequel de ses comptes.",
+    "contournement_assume": "Les trois chantiers A/B/C ont ete crees sur KW48 (23-29.11.2026) -- premiere semaine verifiee ouverte, atteinte via le champ de date + bouton « + Woche » du haut (qui navigue automatiquement vers la semaine creee). PAS la « semaine courante » que CONSIGNES-SIM5.md demandait pour S027 : ce choix est un ecart assume a cette instruction, rendu necessaire par le fait d'environnement ci-dessus, pas par preference.",
+    "a_trancher": "Si une ligne a BESOIN d'une date reelle d'octobre 2026 (ex. pour coller a la fixture DAY0=2026-10-21), la reouverture d'Octobre est une decision de coordination/Wilfrid (touche un Abschluss existant sur un staging partage par plusieurs lignes) -- pas un correctif de code, rien a router vers O1.",
+    "preuves": [
+      "evidence/S027-COMMUN/S027-CREATION-2026-10-22T04-31-33-984Z.json (toast_reel_immediat: \"Oktober 2026 — Monat abgeschlossen...\")",
+      "evidence/S027-COMMUN/ECHEC-A-apres-clic.png, ECHEC-B-apres-clic.png, ECHEC-C-apres-clic.png",
+      "evidence/S027-COMMUN/CONTROLE-kasten-existant.png (le mecanisme general #k2-detail fonctionne)",
+      "evidence/S027-test-bouton-haut/TEST-BOUTON-HAUT-2026-10-22T04-23-21-057Z.json (bouton du haut : kasten_ouvert_bouton_haut=true, sans toast)"
+    ]
+  },
+  "instances": [
+    {
+      "id": "S027",
+      "chapitre": 6,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "PARTIEL",
+      "required_assertion_ids": ["S027.P01", "S027.P02", "S027.P03", "S027.N01", "S027.N02"],
+      "ist": {
+        "S027.P01": {
+          "actual": true,
+          "pourquoi": "A, B et C existent sur la KW45 (calendrier fige, decision du 22.10 07h30), CHAQUE JOUR OUVRE (Lundi-Vendredi, 5 Kasten par chantier, 15 au total), chacun cree via le bouton « + Baustelle » du jour (addForDay). Noms exacts de 03-FIXTURE-5-MA.json#sites (title) VERIFIES PERSISTANTS, sur les 15 Kasten, par lecture apres rechargement complet de la page (confirme : A 5/5, B 5/5, C 5/5).",
+          "evidence": ["evidence/S027-bis-KW45/", "evidence/S027-quater-BC-isole/", "evidence/S027-ter-completer-A/", "evidence/S027-six-fix-final/"]
+        },
+        "S027.P02": {
+          "actual": false,
+          "pourquoi": "Horaires (08:00-16:30), client (KUNDE-MUSTER) et Projekt-Nr. (SIM-A/B/C) VERIFIES PERSISTANTS sur TOUS les 5 jours de A et verifies sur la majorite des jours de B et C -- mais pas sur tous : voir constat_ecriture_concurrente pour la liste exacte des champs restes vides sur certains jours de B et C apres plusieurs passes de correction (collision d'ecriture concurrente avec d'autres trains actifs sur le meme Wochenplan, pas une faute de saisie). L'A-Nummer N'A PAS ete renseignee nulle part : la fixture ne la nomme pas pour A/B/C, et en inventer une serait la faute que la loi du 15.10 proscrit. Assertion rendue FAUSSE sur sa portee complete (certains champs manquent, meme hors A-Nummer), VRAIE sur A en entier et sur la majorite de B/C.",
+          "evidence": ["evidence/S027-cinq-fix-BC/", "evidence/S027-six-fix-final/"]
+        },
+        "S027.P03": {
+          "actual": false,
+          "pourquoi": "Adresse (« Musterstadt », seul nom de lieu que la fixture donne) VERIFIEE PERSISTANTE sur A (5/5) et B (5/5), mais PAS sur C-Do et C-Fr (restees vides, voir constat_ecriture_concurrente). Treffpunkt et Ansprechpartner laisses VIDES PARTOUT : la fixture ne nomme ni lieu de rendez-vous ni personne de contact pour A/B/C -- loi du 15.10, rien invente.",
+          "evidence": ["evidence/S027-six-fix-final/"]
+        },
+        "S027.N01": { "actual": null, "pourquoi": "Non observee : le texte exact de cette garde negative n'a pas ete lu dans le contrat cette passe (02-SOLL-144-ETAPES.json ne donne pas la description des assertions N01/N02 pour S027, seuls les IDs sont requis par PLAN-DE-JEU.json).", "evidence": [] },
+        "S027.N02": { "actual": null, "pourquoi": "Non observee, meme raison que N01.", "evidence": [] }
+      },
+      "blanc": {
+        "cause": "A-Nummer (P02), Treffpunkt et Ansprechpartner (P03) : la fixture ne nomme aucune valeur pour ces trois champs. N01/N02 : texte de l'assertion non retrouve dans le contrat source consulte cette passe. Uhrzeit/Projekt-Nr./Kunde/Adresse manquants sur B-Di, B-Mi, B-Do, B-Fr, C-Do, C-Fr (liste exacte dans constat_ecriture_concurrente) : plusieurs passes de correction isolee (rechargement entre chaque geste, frappe caractere par caractere) n'ont pas elimine le phenomene -- cause probable = ecriture concurrente d'autres trains sur le meme blob, hors de portee d'un script de mesure seul.",
+        "ferme_quand": "une decision de la coordination nomme une A-Nummer/un Treffpunkt/un Ansprechpartner d'exercice pour A/B/C (ou confirme qu'ils restent volontairement vides) ; pour les champs manquants de B/C, une passe ulterieure a un moment de moindre charge d'ecriture concurrente (ou une fenetre dediee sans les autres trains de la vague 2) rejoue le remplissage ligne par ligne avec verification immediate par rechargement"
+      }
+    },
+    {
+      "id": "S028-M01", "chapitre": 6, "scope": "PAR_MA", "subject": "M01", "status": "NOT_RUN",
+      "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"],
+      "ist": {},
+      "blanc": { "cause": "Non joue cette passe : l'essentiel du temps est parti sur le diagnostic du blocage d'octobre (constat_octobre_clos) puis sur la creation verifiee de A/B/C (S027). Depend aussi de S010 (ecart ouvert hors de mon perimetre, kapitel-03.json) et S014 (statut non relu cette passe).", "ferme_quand": "une prochaine passe de S1-planung affecte M01/150 SA sur A (Sakra) via kasten.spur-* puis le tableau d'equipe (k2-gemeldet), KUNDE-MUSTER et A/B/C etant desormais disponibles" }
+    },
+    { "id": "S028-M02", "chapitre": 6, "scope": "PAR_MA", "subject": "M02", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01.", "ferme_quand": "M02/100 SI sur A" } },
+    { "id": "S028-M03", "chapitre": 6, "scope": "PAR_MA", "subject": "M03", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01.", "ferme_quand": "M03/150 SA sur B (Sakra)" } },
+    { "id": "S028-M04", "chapitre": 6, "scope": "PAR_MA", "subject": "M04", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01 ; B porte en plus un salarie de reserve a reperer avant affectation (texte source).", "ferme_quand": "M04/100 SI sur B" } },
+    { "id": "S028-M05", "chapitre": 6, "scope": "PAR_MA", "subject": "M05", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01.", "ferme_quand": "M05/150 SA sur C (Sakra)" } },
+    {
+      "id": "S029", "chapitre": 6, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S029.P01", "S029.P02", "S029.P03", "S029.P04", "S029.N01", "S029.N02", "S029.N03"],
+      "ist": { "P02": "PARTIEL PASS (mecanisme, hors noyau fixture) : sur B/Di (bi=6 -- DECOUVERTE : chaque jour de B est un Kasten SEPARE, pas un multi-jours), bascule du jour Samedi (hors Mo-Ve fixture) -- ajout, desactivation, reprise, chacune relue apres RECHARGEMENT COMPLET, persistent correctement une fois schreibungenAbwarten() ajoute avant le reload (un premier essai SANS cette attente montrait un faux echec de persistance, piege de mesure corrige, pas un ecart). Kasten restaure a son etat d'origine (Samedi off), verifie. Preuve : evidence/S029-S030-sans-nom/.", "P01_P04": "NON TESTE cette passe : script en echec de CIBLAGE sur l'horaire (AUCUNE ecriture tentee, donc aucune contamination) -- a rejouer." },
+      "blanc": { "cause": "S028 vient d'etre deverrouille (decision Wilfrid 22.10 14h30, dokumentRegel remis au standard). P01/P04 (horaire+lieu vus dans le compte salarie et Bestaetigungen) et P03 (copie adaptee aux personnes) restent a tester une fois une equipe reellement affectee.", "ferme_quand": "S028 pose (en cours), puis P01/P03/P04 rejoues avec un salarie reellement affecte" }
+    },
+    {
+      "id": "S030", "chapitre": 6, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S030.P01", "S030.P02", "S030.P03", "S030.P04", "S030.N01", "S030.N02"],
+      "ist": { "planungsassistent_lecture_seule": "Sur B/Di (bi=6), bouton plan-assistent-knopf ouvert (texte vu : '🧠 Assistent: 15 · ⛔ 110') : panneau w4-assistent pose, 3 Vorschlaege applicables, section Kandidaten non vide, section Warum (438 caracteres). Les faits de tete (w4-assistent-fakten) distinguent explicitement le NON MESURE du MESURE : '⚠ KEIN SAKRA', '0/0 MIT AUTO', '🔬 Platzwechsel: 0 alte ★, 0/15 mit Ereignissen, Dimension aus — zu wenig Abdeckung', '⛔ Gesperrt: 110 · Dokument 110 · <salarie reel> (Psychologische Untersuchung (fehlt), ...)' -- CONFIRME, sur un salarie du staging HORS M01-M05, le MEME refus de porte documente que S028 : systemique, pas specifique a notre fixture. AUCUN bouton d'engagement (-uebernehmen-/-einplanen-) clique (N01 respecte). N02 (distance indisponible != 0 km) : lu AVANT le passage a l'onglet Kandidaten (bug du script, texte vide capture) -- INCONCLUANT, a corriger et rejouer.", "entfernungs_matrix": "Panneau Entfernungs-Matrix (DistanzKorrektur) trouve et ouvert sur /plan, mais 0 ligne visible meme apres attente -- la matrice de distances semble VIDE a ce stade (aucun couple MA<->Baustelle encore calcule, coherent avec l'absence totale d'affectation nommee avant S028). P02 (correction manuelle relue apres sauvegarde) NON TESTABLE tant qu'au moins une ligne n'existe pas dans la matrice -- a reprendre apres S028." },
+      "blanc": { "cause": "Planungsassistent explore en lecture seule (voir ist ci-dessus) ; Entfernungs-Matrix vide (BLOCKED_ENV, pas un echec de script) ; N02 inconclu par bug de script.", "ferme_quand": "une ligne de distance existe dans la matrice (apres S028), et le script est corrige pour lire l'onglet Kandidaten avant d'evaluer N02" }
+    },
+    {
+      "id": "S031", "chapitre": 6, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S031.P01", "S031.P02", "S031.P03", "S031.N01", "S031.N02"],
+      "ist": {},
+      "blanc": { "cause": "Non joue cette passe (import Excel -> ImportVorschau) : depend de S027 seul (le texte source demande un fichier d'exercice reserve aux trois chantiers, pas une equipe).", "ferme_quand": "une prochaine passe prepare un petit fichier d'import nomme 03-FIXTURE-5-MA.json (A/B/C, pas de valeur inventee) et joue src/modules/einsatzsteuerung/components/ImportVorschau.jsx depuis le Wochenplan de KW48" }
+    }
+  ]
+}

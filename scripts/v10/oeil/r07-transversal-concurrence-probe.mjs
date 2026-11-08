@@ -245,7 +245,7 @@ try {
   rapport.etapes.push({ pas: "deux_sessions_ouvertes", ok: true });
 
   // -------- Navigation des DEUX sessions vers le meme Mitarbeiter --------
-  const navA = await klick("PERSONAL & KOSTEN", { p: pageA }) && await klick("Dokumente & Scheine", { p: pageA });
+  const navA = await klick("PERSONAL & KOSTEN", { p: pageA }) && await klick("Dokumente & Befähigungen", { p: pageA });
   if (!navA) throw new Error("navigation session A a echoue");
   if (!await ouvrirLigne(pageA, CANDIDAT)) throw new Error("ligne " + CANDIDAT + " introuvable (session A)");
   await stabil(pageA, { minMs: 400 });
@@ -267,7 +267,7 @@ try {
   const DOC_ID = apresDepot.doc.id;
 
   // -------- Session B ouvre le MEME Mitarbeiter, doit voir le document --------
-  const navB2 = await klick("PERSONAL & KOSTEN", { p: pageB }) && await klick("Dokumente & Scheine", { p: pageB });
+  const navB2 = await klick("PERSONAL & KOSTEN", { p: pageB }) && await klick("Dokumente & Befähigungen", { p: pageB });
   if (!navB2) throw new Error("navigation session B a echoue");
   if (!await ouvrirLigne(pageB, CANDIDAT)) throw new Error("ligne " + CANDIDAT + " introuvable (session B)");
   await stabil(pageB, { minMs: 400 });

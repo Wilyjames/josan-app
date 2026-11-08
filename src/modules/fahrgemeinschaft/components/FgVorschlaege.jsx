@@ -6,14 +6,14 @@
 //  À l'ouverture, les FG confirmées du jour sont confrontées au plan
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
 import { euro, gleicherName } from "../../../lib/format.js";
-import { geocode, hav } from "../../../lib/geo.js";
+import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf, fgNichtDabei } from "../logic.js";
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -25,7 +25,7 @@ import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 // 04.09.2026, constructeur R6 — les retours d'une décision sont des
 // ÉCRITURES : la matrice du domaine décide qui les tient, une seule fois.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG_PLAN_NICHT_GELADEN, tagImPlanGeladen } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-11
 // 04.09.2026, ronde « formatage » — LA VIRGULE ALLEMANDE DES DÉCIMALES.
 // `euro()` la pose depuis toujours sur les montants ; les kilomètres et les
 // litres sortaient bruts de JavaScript (« −12.35 km · 4.7 L · 7,89 € » : deux
@@ -44,11 +44,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   schreibRechte = null }) {
   const [zielBs, setZielBs] = useState("");
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const durchVerrou = useRef(new Set()); // 27.10.2026 · audit FG n°14 : un clic à la fois par FG
   // Adresse → {lat,lon}|null : rempli en tâche de fond, jamais bloquant.
   const [koords, setKoords] = useState({});
 
-  const bedarf = useMemo(() => baustellenMitBedarf({ weeks, datumIso: datum }), [weeks, datum]);
+  const bedarf = useMemo(() => baustellenMitBedarf({ weeks, datumIso: datum }), [weeks, datum]); const planGeladen = useMemo(() => tagImPlanGeladen(weeks, datum), [weeks, datum]);   // 07-B-11
   const gewaehlt = zielBs || (bedarf[0] && bedarf[0].baustelle) || "";
 
   // §14 — à l'ouverture (et au changement de jour) : les FG confirmées du
@@ -59,6 +59,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]);
   useEffect(() => {
     if (!datum || !weeks.length || !fahrzeuge.length) return;
+    // R3.4 (28.10.2026) — benannte Ausnahme `fg_aktualitaet` (Koordinator) : nur mit Schreibrecht ;
+    // die Porte schreibt nur bei erkannter Änderung (`geaendert`) und ist idempotent.
+    if (!darfSchreiben("fahrgemeinschaft", drole, schreibRechte)) return;
     fahrgemeinschaftenRepository.aktualitaetPruefen({ datum,
       eintraege: tagEintraege, fahrzeuge, sperreFn: fahrzeugNutzungssperre,
       fuehrerscheine }, "System")
@@ -88,6 +91,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         if (m && m.start) adressen.add(m.start);
       }
       for (const u of unterkuenfte) if (u.adresse) adressen.add(u.adresse);
+      // 04.11.2026 · AUD-D12-007 : le cache de TOUTES les adresses en un aller-retour.
+      await geoCacheVorladen([...adressen].filter((a) => a && koords[a] === undefined)).catch(() => 0);
+      if (!aktiv) return;
       for (const a of adressen) {
         if (!a || koords[a] !== undefined) continue;
         const g = await geocode(a).catch(() => null);
@@ -227,7 +233,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   return (
     <>
       <section className="sec" data-anker="fg.vorschlaege">
-        <div className="sec-h"><span className="sec-n">🎯</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE (loi 5) : sous 760 px l'en-tete de
@@ -235,19 +241,19 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               etiquette, rien ne disait ce qu'il choisit. */}
           <label className="lbl">{tt("Baustelle")}
           <JosanWahl className="inp no-print" data-anker="fg.baustelle-wahl" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
-            {!bedarf.length && <option value="">{tt("— an diesem Tag niemand zu zweit —")}</option>}
+            {!bedarf.length && <option value="">{planGeladen ? tt("— an diesem Tag niemand zu zweit —") : "— " + tt(FG_PLAN_NICHT_GELADEN) + " —"}</option>}
             {bedarf.map((b) => (
               <option key={b.baustelle} value={b.baustelle}>{b.baustelle} ({b.anzahl} 👷)</option>))}
           </JosanWahl></label>
           {/* S38 (11.09.2026) — sans Baustelle choisie il n'y a rien à
               analyser ; le sélecteur le dit à sa façon (« niemand zu
               zweit »), le bouton le dit à la sienne. */}
-          <button className="btn-ghost sm no-print" data-anker="fg.analyse" disabled={!gewaehlt || laeuft}
+          {darfIchSchreiben && <button className="btn-ghost sm no-print" data-anker="fg.analyse" disabled={!gewaehlt || laeuft}
             title={!gewaehlt ? tt("Zuerst eine Baustelle wählen") : ""} onClick={analysieren}>
-            {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>
+            {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
+          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}<div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
 
           {/* BUGS-947 S132-1 : FgSzenarien garde son resultat dans un
               useState et etait monte SANS clef. Les scenarios du chantier A
@@ -341,7 +347,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 </div>}
               {v.hinweis && <div className="warnrow">⚠️ {tt(v.hinweis)}</div>}
               <div className="uk-akt kf-lt-akt no-print">
-                {bestForm && bestForm.vorschlagId === v.id
+                {!darfIchSchreiben ? <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span> : bestForm && bestForm.vorschlagId === v.id
                   ? <>
                     {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
                         territoire 3 : deux largeurs en px réinventées et un
@@ -409,7 +415,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       {/* ---------- Les FG TRAITÉES du jour : le cycle §11 visible ---------- */}
       {tagesFgs.length > 0 &&
         <section className="sec" data-anker="fg.entschieden">
-          <div className="sec-h"><span className="sec-n">✓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
             <span className="sec-t">{tt("ENTSCHIEDEN AN DIESEM TAG")} ({tagesFgs.length})</span></div>
           <div className="sec-b">
             {tagesFgs.map((f) => {
@@ -420,7 +426,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               // n'est pas un motif de `fgAktualitaet`).
               const nichtDabei = ["Bestätigt", "Problem"].includes(f.status)
                 ? fgNichtDabei(f, { eintraege: tagEintraege, fahrgemeinschaften }) : [];
-              const anBord = 1 + (f.mitfahrer || []).length;
+              const anBord = 1 + (f.mitfahrer || []).length; const planNeu = weeks.length ? fgPlanGeaendert(f, { eintraege: tagEintraege }) : []; // EXT-02 (PR #11) : lecture seule, plan chargé seulement
               return (
               <div key={f.id} className="uk-karte">
                 <div className="uk-kopf">
@@ -435,7 +441,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       ⚠ {tt("nicht dabei")}: {nichtDabei.join(", ")}</span>}
                   {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
                 </div>
-                {/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
+                {!!planNeu.length && <div className="warnrow">⚠ {tt("Plan geändert, Fahrt wird geprüft")}: {planNeu.map((p) => p.text).join(" · ")}</div>}{/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
                 {f.status === "Abgelehnt" && f.ablehnGrund &&
                   <div className="warnrow">✗ {tt("Grund der Ablehnung")}: {f.ablehnGrund}</div>}
                 {f.status === "Änderung erforderlich" && f.bestaetigungAufgehobenGrund &&
@@ -497,7 +503,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           await fahrgemeinschaftenRepository.ablehnungAufheben(f.id, grund, akteur);
                           toast && toast(tt("Ablehnung aufgehoben — die Fahrgemeinschaft gilt wieder"));
                         })}>↩ {tt("Ablehnung aufheben (mit Grund)")}</button>}
-                  {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich") &&
+                  {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich" || f.status === "Problem" /* 27.10.2026 · audit FG n°12 : la cloche « Fahrer fehlt » demande ce geste */) &&
                     <button className="btn-ghost sm" data-geste="wieder-aktivieren"
                       title={tt("Wieder aktivieren — die Regeln 9/10 werden neu geprüft")}
                       onClick={() => mitGrund("Wieder aktivieren — warum? (Pflicht)", "Wieder aktivieren",
@@ -506,7 +512,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Wieder aktiv — bestätigt"));
                         })}>↺ {tt("wieder aktivieren")}</button>}
                   {/* Le CONDUCTEUR d'un équipage confirmé — sans dissoudre. */}
-                  {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich") &&
+                  {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich" || f.status === "Problem" /* 27.10.2026 · audit FG n°12 */) &&
                     <button className="btn-ghost sm" data-geste="fahrer-wechseln"
                       title={tt("Fahrer wechseln — der Führerschein wird geprüft, alle werden informiert")}
                       onClick={async () => {
@@ -550,7 +556,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       même carte obéirait à deux règles de droit.
                      ============================================================ */}
                   {darfIchSchreiben && f.status === "Bestätigt" && !f.durchgefuehrt &&
-                    <button className="btn-ghost sm" data-geste="durchgefuehrt" onClick={async () => {
+                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()))} title={fgDurchfuehrungFehler(f, berlinTag(new Date())) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()))) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
                         // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du
@@ -567,7 +573,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         await fahrgemeinschaftenRepository.durchgefuehrtSetzen(f.id, true, akteur,
                           { schichtStatus: e ? e.status : null });
                         toast && toast(tt("Als durchgeführt markiert — Ersparnis zählt real"));
-                      } catch (e) { toast && toast(e.message, "err"); }
+                      } catch (e) { toast && toast(e.message, "err"); } finally { durchVerrou.current.delete(f.id); }
                     }}>✓ {tt("durchgeführt")}</button>}
                   {darfIchSchreiben && f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" data-geste="treffpunkt-aendern" data-anker="fg.treffpunkt-aendern" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}

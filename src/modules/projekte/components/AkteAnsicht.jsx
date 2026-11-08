@@ -29,7 +29,7 @@
 //  Dokumente » affiché sur une lecture refusée serait le même mensonge.
 // ============================================================
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // `dateLabel` vit dans dates.js (voir LnwTab.jsx) : le build le refuse depuis format.js.
@@ -49,7 +49,7 @@ import {
 } from "../../../lib/akte.js";
 import { postfachDerGruppe, checklisteAbgleich, ABGLEICH, CHECKLISTE_VORLAGE } from "../../../lib/checkliste.js";
 import { KONTROLLE_VORLAGE_ID } from "../../../lib/kontrolle.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // K3-SCHALTER-D2 : la liste des documents (têtes sous tables)
 import { offenePflicht, Z_UNTERSCHRIEBEN } from "../../../lib/dokument/objekt.js";
 import { sGet, frischGelesen } from "../../../lib/storage.js";
 import { qualisAusLesung } from "../../../lib/qualisStand.js";
@@ -66,7 +66,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 //  objet ne peuvent pas avoir deux règles.
 // ------------------------------------------------------------
 import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
-import { nichtkonformitaetenRepository, NK_QK, nkFuerProbe } from "../../../lib/audit/nichtkonformitaeten.js";
+import { nichtkonformitaetenRepository, NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à cette
@@ -74,6 +74,8 @@ import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbere
 // écran qui lui donne le monde qu'il a MESURÉ, et une source qu'il n'a pas lue
 // reste absente plutôt que de devenir un vide.
 import { verbundenFuer } from "../../../lib/smart/verbunden.js";
+// AUD-D18-003 (04.11.2026) : les LN de la Baustelle (« Leistungsnachweise je KW ») — même clé que useSakraLn, cache partagé.
+import { lnRepository } from "../../ln/repository.js";
 import VerbundenPanel from "../../smart/components/VerbundenPanel.jsx";
 // 02.10.2026 · SMART v1 §6 — la fin de chantier, par la même porte que l absence.
 import ErsatzKetteHost from "../../ketten/components/ErsatzKetteHost.jsx";
@@ -81,7 +83,9 @@ import { KETTE_BAUSTELLENENDE } from "../../../lib/ketten/baustellenende.js";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_NEUER_AUFTRAG, neuerAuftragAusVarianten } from "../../../lib/ketten/neuerAuftrag.js";
 import { KETTE_AUDIT_PROBE, auditProbeLage } from "../../../lib/ketten/auditProbe.js";
-import { unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
+import { unterkunftEntscheidungRegelnRepository, unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+import { lehrenRepository } from "../../../lib/erfahrung/repository.js";
+import { akteVerbundenWelt } from "../akteVerbundenWelt.js";   // AUD-D18-003 (04.11.2026) : le monde du volet, en fonction pure
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../../../lib/dokument/geraet.js";
 // S1 — le registre des obligations et la couverture, purs, écrits pour être
@@ -89,13 +93,13 @@ import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../..
 import {
   qualifikationenFuerProbe, feststellungenFuerProbe, einweisungenFuerProbe, verlaufFuerProbe,
 } from "../../../lib/audit/quellen.js";
-import { verlaufListe } from "../../../lib/verlauf.js";
+import { akteVerlaufAbfrage } from "../akteVerlaufAbfrage.js";   // AUD-X-002 (05.11.2026) : remplace la lecture du journal entier
 import { DURCH_KEY } from "../../durchfuehrung/logic.js";
 import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
  *  jamais une couleur seule : « non évalué » n'est pas « ouvert », et c'est
@@ -148,11 +152,11 @@ function Liste({ anker, titel, eintraege, leerText, children }) {
 }
 
 export default function AkteAnsicht({
-  data, baustelleKey = "", onSchliessen,
+  data, baustelleKey = "", onSchliessen, drole = "",   // AUD-D18-003 (05.11.2026) : le profil, pour « Offene Aufgaben »
 }) {
   const [fehler, setFehler] = useState("");
   // 02.10.2026 · SMART v1 §6 : la chaîne de fin de chantier, ouverte ou non.
-  const [endeOffen, setEndeOffen] = useState(false);
+  const [endeOffen, setEndeOffen] = useState(false); const [dokOrdnung, setDokOrdnung] = useState("kw");   // K1-AUSGABE-RUECKGABE : « tout soit classé, bien trié » — nach KW (Standard), nach Typ, oder die bisherige Liste
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
 
   // Le Kasten cliqué, puis LA GRAPPE à laquelle il appartient : un dossier
@@ -182,7 +186,7 @@ export default function AkteAnsicht({
   // Le registre des dossiers. `state:akten` ne porte que les ENTRÉES ; le
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.
   const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js)
   const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
 
   const register = useMemo(
@@ -221,17 +225,35 @@ export default function AkteAnsicht({
   //  deux (`qualisAusLesung`) : avec un repli `[]` sec, une lecture hors ligne
   //  se lisait « lu et vide » et la probe jugeait un registre qu'elle n'avait
   //  pas ; avec `null` sec, la clé absente se lisait « pas lu » pour toujours.
-  const qualisQ = useQuery({ queryKey: ["qualis"], queryFn: async () =>
-    qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY)) });
+  // AUD-D18-004 (04.11.2026) — L'AKTE S'OUVRAIT EN 6,9 s : les trois sources
+  // de l'examen (qualis, durchfuehrung, et `verlaufListe()` — le journal entier,
+  // jusqu'à 5 000 lignes) se lisaient AU MONTAGE, alors que seule la Audit-Probe
+  // et le Nachweis-Paket les lisent, au clic. Elles se lisent désormais à la
+  // demande (`probeDaten`) ; un clic les attend, rien n'est jugé sur un « pas lu ».
+  const qc = useQueryClient();
+  const [probeBedarf, setProbeBedarf] = useState(false);
+  const QUALIS_ABFRAGE = { queryKey: ["qualis"], queryFn: async () =>
+    qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY)) };
+  const DURCH_ABFRAGE = { queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) };
+  const VERLAUF_ABFRAGE = akteVerlaufAbfrage(bund);   // AUD-X-002 (05.11.2026) : la période de l'Akte, pas le journal entier (akteVerlaufAbfrage.js)
+  const qualisQ = useQuery({ ...QUALIS_ABFRAGE, enabled: probeBedarf });
   // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
   // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
-  const durchQ = useQuery({ queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) });
+  const durchQ = useQuery({ ...DURCH_ABFRAGE, enabled: probeBedarf });
   // 12.10.2026 · n°484 — LA FENÊTRE VIVE SE DEMANDE AU LECTEUR. Elle s'écrit
   // par tranches de jour depuis ce soir (`state:eventlog` est la tranche du
   // JOUR EN COURS) : lire la clef ne rendrait plus que la journée, et l'examen
   // d'un dossier regarde une PÉRIODE. `verlaufListe()` rassemble la fenêtre,
   // et `undefined` continue de vouloir dire « pas encore lu » (n°450).
-  const verlaufQ = useQuery({ queryKey: ["eventlog"], queryFn: () => verlaufListe() });
+  const verlaufQ = useQuery({ ...VERLAUF_ABFRAGE, enabled: probeBedarf });
+  /** AUD-D18-004 : les trois sources de l'examen, lues au clic (le cache sert si elles sont là).
+   *  Une source tombée reste `undefined` : la probe écrit « nicht bewertet », jamais un vert. */
+  const probeDaten = async () => {
+    setProbeBedarf(true);
+    const hol = (a) => qc.ensureQueryData(a).catch(() => undefined);
+    const [qualis, durch, verlauf] = await Promise.all([hol(QUALIS_ABFRAGE), hol(DURCH_ABFRAGE), hol(VERLAUF_ABFRAGE)]);
+    return { qualis, durch, verlauf };
+  };
   const [probe, setProbe] = useState(null);
   const [paket, setPaket] = useState(null);
   const [paketDeckung, setPaketDeckung] = useState(null);
@@ -275,9 +297,7 @@ export default function AkteAnsicht({
     if (abgleich && abgleich.stand === ABGLEICH.OHNE_AKTE) {
       out.push({ art: "abgleich", text: tt("Diese Baustelle hat noch keine Akte."), detail: "" });
     }
-    if (abgleich && abgleich.stand === ABGLEICH.OHNE_PROJEKT) {
-      out.push({ art: "abgleich", text: tt("Kein bekanntes Projekt zu dieser Baustelle — die Zuordnung ist zu bestätigen."), detail: "" });
-    }
+    // R35 · 27.10.2026 (Inhaber) : la Baustelle n'a pas à avoir de projet — plus d'entrée « kein Projekt ».
     for (const d of dokumente || []) {
       for (const p of offenePflicht(d)) {
         out.push({ art: "dokument", text: `${d.vorlage} · ${p.label || p.feld}`, detail: p.grund || "" });
@@ -331,18 +351,29 @@ export default function AkteAnsicht({
   //  `q.data === undefined` veut dire « pas encore là » : on n'écrit alors
   //  rien, surtout pas `[]`.
   // ------------------------------------------------------------
-  const verbundenWelt = useMemo(() => {
-    const w = { jetzt: isoDay(new Date()) };
-    if (Array.isArray(weeks) && weeks.length) w.weeks = weeks;
-    if (nkQ.data !== undefined) w.nichtkonformitaeten = nkQ.data || [];
-    if (data && data.stammdaten) w.stammdaten = data.stammdaten;
-    if (probe) w.auditProbe = probe;
-    return w;
-  }, [weeks, nkQ.data, data, probe]);
+  // AUD-D18-003 (04.11.2026) — « Leistungsnachweise je KW · nicht gelesen —
+  // Diese Quelle wurde dem Schirm nicht mitgegeben » : l'écran ne passait pas
+  // `lnState`, sans lequel `lnDossiers` rend null. Il le lit (une clé, partagée
+  // avec useSakraLn) ; tant qu'il n'a pas répondu, la clé reste ABSENTE.
+  const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
+  // AUD-D18-003 (suite, 04.11.2026) — Material et Auftrag se lisent sur ce que l'écran a DÉJÀ
+  // (plan, projets) ; Unterkünfte et Lektionen coûtent une lecture chacune et ne partent
+  // qu'au clic « Weitere Quellen lesen ». Voir akteVerbundenWelt.js.
+  const [mehrQuellen, setMehrQuellen] = useState(false);
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: mehrQuellen });
+  const lehrenQ = useQuery({ queryKey: ["lehren"], queryFn: () => lehrenRepository.liste(), enabled: mehrQuellen });
+  const verbundenWelt = useMemo(() => akteVerbundenWelt({
+    jetzt: isoDay(new Date()), weeks,
+    lnState: lnQ.data, nichtkonformitaeten: nkQ.data,
+    stammdaten: data && data.stammdaten, auditProbe: probe || null,
+    projekte: projekteQ.data,
+    unterkuenfte: mehrQuellen ? ukQ.data : undefined,
+    lehren: mehrQuellen ? lehrenQ.data : undefined,
+  }), [weeks, nkQ.data, lnQ.data, data, probe, projekteQ.data, mehrQuellen, ukQ.data, lehrenQ.data]);
 
   const verbunden = useMemo(
-    () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt),
-    [kasten, verbundenWelt]);
+    () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt, { profil: clean(drole) }),   // AUD-D18-003 : « Offene Aufgaben » se lit pour CE profil (sans lui : « ohne Profil »)
+    [kasten, verbundenWelt, drole]);
 
   // LE NOUVEAU CHANTIER (clause 385, chaîne « neuer Auftrag ») : ce que la
   // chaîne sait avant le oui vient de la variante RANGÉE au projet, jamais
@@ -369,7 +400,7 @@ export default function AkteAnsicht({
     const tag = (v) => (v instanceof Date ? isoDay(v) : clean(v)) || null;
     return { von: tag(z.von), bis: tag(z.bis) };
   })();
-  const probeQuellen = () => {
+  const probeQuellen = (pd = { qualis: qualisQ.data, durch: durchQ.data, verlauf: verlaufQ.data }) => {
     const q = {};
     const tage = bund && bund.ln && Array.isArray(bund.ln.tage) ? bund.ln.tage.filter((t) => !t.storniert) : null;
     if (tage) {
@@ -382,11 +413,11 @@ export default function AkteAnsicht({
         sid: `${t.weekTag}|${t.bi}|${t.d}`, weekTag: t.weekTag, bi: t.bi, d: t.d,
         tag: t.dd ? isoDay(t.dd) : null,
       }));
-      q.schichten = durchQ.data === undefined
+      q.schichten = pd.durch === undefined
         ? rang.map((t) => ({ sid: t.sid, tag: t.tag }))
         : feststellungenFuerProbe({
           einsaetze: (bund && Array.isArray(bund.einsaetze)) ? bund.einsaetze : null,
-          durchfuehrung: durchQ.data, tage: rang,
+          durchfuehrung: pd.durch, tage: rang,
         });
       // ② LES EINWEISUNGEN, lues sur le Zusatz de chaque jour. Un jour sans
       // Zusatz rend un INCONNU, jamais une Einweisung manquante.
@@ -412,7 +443,7 @@ export default function AkteAnsicht({
     // La ligne des qualifications passe par le registre des obligations (S1) :
     // `lib/audit/quellen.js` appelle `pflichtenFuer` et `deckungVon`, et dit
     // pourquoi le jugement n'est pas écrit ici.
-    if (qualisQ.data !== undefined) {
+    if (pd.qualis !== undefined) {
       // `qualifikationenFuerProbe` rend `null` quand rien ne peut être évalué
       // (pas d'équipe, pas de période). On ne pose alors PAS la clé : la probe
       // dirait « la source n'a pas été lue », ce qui serait faux — elle l'a
@@ -420,31 +451,35 @@ export default function AkteAnsicht({
       // ne racontent pas la même chose.
       const quali = qualifikationenFuerProbe({
         team: (bund && Array.isArray(bund.team)) ? bund.team : null,
-        qualis: qualisQ.data, zeitraum: probeZeitraum,
+        qualis: pd.qualis, zeitraum: probeZeitraum,
       });
       if (quali) q.qualifikationen = quali;
     }
     if (nkQ.data !== undefined) {
-      q.nichtkonformitaeten = nkFuerProbe(nkQ.data || [], { ziel: probeZiel, zeitraum: probeZeitraum });
+      q.nichtkonformitaeten = nkFuerBaustellen(nkQ.data || [], { namen: [...((bund && bund.namen) || []), clean(kasten && kasten.title)], akte: nummer, zeitraum: probeZeitraum });   // R3.3 27.10.2026 Inhaber (Etappe 2, 7) : les ecarts sont ranges par chantier (art baustelle)
     }
     // ③ L'HISTORIQUE. Les objets lus sont l'AKTE par son numéro, ses Kästen par
     // leur clé, et les Schichten par leur sid : une entrée qui touche l'un
     // d'eux se relit. Sans aucun identifiant, il n'y a rien à relier et la
     // ligne le dira — ce n'est pas la même chose qu'un journal non lu.
-    if (verlaufQ.data !== undefined) {
+    if (pd.verlauf !== undefined) {
       const refs = [
         nummer,
         ...((bund && bund.kaesten) || []).map((k) => k.key),
         ...((q.schichten || []).map((x) => x.sid)),
       ].filter(Boolean);
-      q.verlauf = verlaufFuerProbe({ eintraege: verlaufQ.data || [], refs, zeitraum: probeZeitraum });
+      q.verlauf = verlaufFuerProbe({ eintraege: pd.verlauf || [], refs, zeitraum: probeZeitraum });
     }
     return q;
   };
 
-  const probeLaufen = () => {
+  const probeLaufen = async () => {
     setFehler("");
-    setProbe(auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen() }));
+    setLaeuft("probe");
+    try {
+      const pd = await probeDaten();
+      setProbe(auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(pd) }));
+    } finally { setLaeuft(""); }
   };
 
   // LE NACHWEIS-PAKET. L'AKTE **et ses Kästen** entrent dans le périmètre :
@@ -460,7 +495,7 @@ export default function AkteAnsicht({
       // la sonde d'AVANT — et déclarait couvert ce qui ne l'était plus (ou
       // l'inverse). La sonde se refait à chaque paquet, sur les sources du
       // moment, et l'écran montre celle qui a vraiment servi.
-      const probeJetzt = auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen() });
+      const probeJetzt = auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(await probeDaten()) });   // AUD-D18-004
       setProbe(probeJetzt);
       // K2 : la couverture MESURÉE fait tomber la lacune « deckung_nicht_bewertet »
       // que l'ancien appel déclarait toujours. Le paquet porte les règles lues.
@@ -596,9 +631,9 @@ export default function AkteAnsicht({
         titel={tt("Dokumente und Versionen")}
         eintraege={dokumente}
         leerText={tt("Noch kein Dokument in dieser Akte.")}
-      >
+      > <div className="aufg-filter" role="group" aria-label={tt("Dokumente ordnen")} data-ordnung="akte-dokumente" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", margin: "0 0 var(--sp-2)" }}> {AKTE_ORDNUNG.map((o) => <button key={o.id} type="button" data-anker="akte.dokumente-ordnen" data-wert={o.id} className={"chip-pick" + (dokOrdnung === o.id ? " on" : "")} aria-pressed={dokOrdnung === o.id} onClick={() => setDokOrdnung(o.id)}>{tt(o.label)}</button>)} </div> {(akteDokumenteOrdnen(dokumente, dokOrdnung) || []).map((g) => (<div key={g.schluessel} data-ordnung="akte-gruppe" data-gruppe={g.schluessel}> {g.label ? <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-2) 0 var(--sp-1)" }}><h5>{tt(g.label)}</h5><span className="lnp-zahl"><b>{g.anzahl}</b>{g.anzahl === 1 ? tt("Dokument") : tt("Dokumente")}</span></div> : null}
         <ul className="akt-dok">
-          {(dokumente || []).map((d) => (
+          {g.eintraege.map((d) => (
             <li key={d.id}>
               <button
                 type="button" className="akt-d-btn" data-anker="akte.dokument-oeffnen"
@@ -613,7 +648,7 @@ export default function AkteAnsicht({
               </button>
             </li>
           ))}
-        </ul>
+        </ul></div>))}
       </Liste>
 
       {/* ④ CONTRÔLES */}
@@ -703,7 +738,7 @@ export default function AkteAnsicht({
         <div className="akt-akt" data-anker="akte.audit-aktionen">
           <button
             type="button" className="akt-mehr" data-anker="akte.audit-probe-starten"
-            onClick={probeLaufen}
+            onClick={probeLaufen} disabled={laeuft === "probe"}
             title={tt("Die Unterlagen dieser Akte für den gewählten Zeitraum prüfen")}
           >{tt("Audit-Probe")}</button>
           <button
@@ -837,6 +872,8 @@ export default function AkteAnsicht({
       <section className="akt-sek" data-anker="akte.verbunden-schirm">
         <h4 className="akt-h4">{tt("Verbunden")}</h4>
         <VerbundenPanel ergebnis={verbunden} />
+        {!mehrQuellen && <button type="button" className="btn-ghost sm" data-anker="akte.verbunden-mehr"
+          onClick={() => setMehrQuellen(true)}>{tt("Weitere Quellen lesen (Unterkünfte, Lektionen)")}</button>}
       </section>
 
       <section className="akt-sek" data-anker="akte.abschluss-schirm">

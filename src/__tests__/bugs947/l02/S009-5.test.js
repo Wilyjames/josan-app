@@ -160,7 +160,8 @@ describe("⑤ CHAÎNE — le composant appelle la règle aux trois moments", () 
 
   it("au montage, au premier doigt, et au redimensionnement", () => {
     expect(src).toContain('from "./signaturPadMessen.js"');
-    expect((src.match(/padMessen\(canvasRef\.current, height, leerRef\.current, dpr\(\)\)/g) || []).length)
+    // B-04 v3 : un 5e argument facultatif, la copie du trait (quelleRef), aux trois moments.
+    expect((src.match(/padMessen\(canvasRef\.current, height, leerRef\.current, dpr\(\)(, quelleRef\.current)?\)/g) || []).length)
       .toBe(3);
     expect(src).toContain('window.addEventListener("resize", neu)');
     expect(src).toContain('window.addEventListener("orientationchange", neu)');

@@ -26,9 +26,10 @@
 //  d'impression écrivent leurs tailles en dur) : la lisibilité à l'écran d'un
 //  lecteur ne doit pas déplacer le texte d'une pièce qui part chez un client.
 // ============================================================
-import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles.js";
+import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles/tokens.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 import { anzeigeStand, anzeigeSchreiben } from "./geraete-konto.js";
+import { kontoAktuell } from "./storage.js";
 /** Les crans, en pour cent. Du plus petit lisible au très grand. */
 export const SCHRIFT_STUFEN = [80, 90, 100, 110, 125, 140, 160, 180, 200];
 export const SCHRIFT_STANDARD = 100;
@@ -92,10 +93,10 @@ export function stufeVerschieben(prozent, richtung) {
 
 /** Les variables à poser sur la racine pour ce pourcentage. Les tailles
  *  restent des px entiers : un demi-pixel rend les petites lettres floues. */
-export function fsVariablen(prozent) {
+export function fsVariablen(prozent, telefon = telefonSchirm()) {   // K4-FIX-MOBILE-SCHRIFT (G37) : la marche Telefon entre ICI (voir fin de fichier)
   const p = naechsteStufe(prozent) / 100;
   const out = {};
-  for (const [nom, px] of Object.entries(FS_SKALA)) out[nom] = `${Math.max(7, Math.round(px * p))}px`;
+  for (const [nom, px] of Object.entries(FS_SKALA)) out[nom] = `${Math.max(7, Math.round((telefon ? Math.max(px, TELEFON_FS[nom] || 0) : px) * p))}px`;
   // Clause 441 (et non 437, le Planungsassistent) : la largeur du MENU suit le même cran que la police. Sans
   // elle, le texte grandissait dans un contenant écrit en pixels, et cinq
   // libellés se coupaient au cran 140 %. Le plancher n'est pas 7 px comme
@@ -124,9 +125,18 @@ export function normUi(u) {
 /** Pose tout sur le document. Pure sauf le dernier geste, volontairement
  *  isolée pour que le banc puisse la jouer sur un faux élément. */
 export function schriftAnwenden(wurzel, u) {
+  const r = schriftSetzen(wurzel, u);
+  if (r) angezeigtVermerken();
+  return r;
+}
+
+/** Le geste de pose lui-même, sans noter à qui il appartient : l'écoute du
+ *  seuil téléphone (`schriftHoerer`) repose le MÊME réglage, elle ne change
+ *  pas de propriétaire (défaut (c), plus bas). */
+function schriftSetzen(wurzel, u) {
   if (!wurzel || !wurzel.style) return null;
   const n = normUi(u);
-  const vars = fsVariablen(n.fsProzent);
+  const vars = fsVariablen(n.fsProzent, telefonBeobachten(wurzel, u));
   for (const [nom, wert] of Object.entries(vars)) wurzel.style.setProperty(nom, wert);
   wurzel.style.setProperty("--jf", schriftVon(n.schrift).stack);
   if (wurzel.dataset) {
@@ -134,6 +144,67 @@ export function schriftAnwenden(wurzel, u) {
     wurzel.dataset.schrift = n.schrift;
   }
   return { ...n, vars };
+}
+
+// ============================================================
+//  05.11.2026 · PERF S2, DÉFAUT (c) — LE COMPTE SUIVANT VOYAIT L'ÉCRAN DU
+//  PRÉCÉDENT.
+//
+//  Déconnexion puis reconnexion DANS LE MÊME ONGLET : `data-theme`, `data-fs`,
+//  les `--fs-*` / `--s-*`, `--jf` et `data-schrift` que le compte A avait
+//  posés sur <html> restaient en place jusqu'à la première pose du compte B
+//  (App.jsx, `vorab.ui()`), donc après un aller-retour réseau. B voyait le
+//  chargement dans le thème et la taille de A.
+//
+//  CE QUI SUIT LA LOGIQUE EXISTANTE. `geraete-konto.js` le dit à la porte :
+//  « on n'éteint pas la lumière : l'écran garde ce qu'il montrait ». La
+//  déconnexion ne touche donc à rien. C'est l'ARRIVÉE d'un AUTRE compte qui
+//  change la donne — le moment même où `angleichen` gare le réglage de A et
+//  rend à B le sien. On pose alors, sans attendre le réseau, ce que B a
+//  choisi sur CE poste (rien : le défaut de la maison). Le même compte qui
+//  revient, un jeton rafraîchi, un départ : rien ne bouge. `vorab.ui()`
+//  repasse ensuite comme avant.
+//
+//  TROIS GARDES :
+//   ① le propriétaire noté n'est JAMAIS effacé par une pose faite sans
+//     compte, et l'écoute du seuil téléphone (`schriftHoerer`) ne le note pas
+//     du tout : une fenêtre qui franchit 640 px sur l'écran de connexion ne
+//     fait plus oublier que <html> montre encore A ;
+//   ② on ne repeint QUE si <html> porte l'affichage d'un compte connu ET
+//     autre que celui qui arrive : là où aucun compte n'a rien posé (la
+//     MA-App, qui ne pose jamais `data-theme`, même App.jsx préchargé), rien
+//     ne change ;
+//   ③ aucun standard de la maison n'est repris de A : le dernier posé
+//     pouvait être un standard que l'administrateur n'avait pas enregistré
+//     (`setUiStandard` peint avant d'écrire). B part de l'appareil seul ;
+//     `vorab.ui()` apporte ensuite le standard ENREGISTRÉ, comme avant.
+//
+//  Le geste de pose reste celui de l'app (`applyUi`, App.jsx), qui se
+//  déclare ici à son chargement : une seule façon de peindre l'affichage.
+// ============================================================
+let angezeigtKonto = null;   // à qui appartient ce que <html> montre (null : à aucun compte connu)
+let anzeigeAnwender = null;  // `applyUi` de l'app, déclaré à son chargement
+
+function angezeigtVermerken() {
+  let konto = null;
+  try { konto = kontoAktuell(); } catch { konto = null; }
+  if (typeof konto === "string" && konto) angezeigtKonto = konto;   // ① « personne » n'efface pas
+}
+
+/** L'app déclare son geste de pose (`applyUi`) — une seule façon de peindre. */
+export function anzeigeAnwenderMelden(f) { anzeigeAnwender = typeof f === "function" ? f : null; }
+
+/** À l'arrivée d'une session : si <html> montre encore l'affichage d'un AUTRE
+ *  compte, pose tout de suite celui du compte qui arrive, lu sur CE poste.
+ *  Rend vrai quand l'écran a été repeint ici — la preuve que le banc mesure. */
+export function anzeigeBeiKontowechsel(kontoId) {
+  const id = typeof kontoId === "string" && kontoId ? kontoId : null;
+  if (!id || !anzeigeAnwender || !angezeigtKonto || angezeigtKonto === id) return false;   // ②
+  try {
+    if (kontoAktuell() !== id) return false;   // la case lue doit être celle de CE compte
+    anzeigeAnwender(mitLokalerAnzeige({}));     // ③ l'appareil seul : aucun standard repris de A
+    return true;
+  } catch { return false; /* l'affichage ne coûte jamais l'arrivée */ }
 }
 
 // ============================================================
@@ -350,4 +421,50 @@ export function lokaleAnzeigeLoeschen(feld) {
     // ont deja repare le 30.09 (D5) ; cette troisieme ecriture etait restee nue.
     return anzeigeSchreiben(GERAET(), (l) => { delete l[feld]; return l; });
   } catch { return false; }
+}
+
+// ============================================================
+//  K4-FIX-MOBILE-SCHRIFT · 30.10.2026 — AUDIT G37 (LUECKEN-STAND 36-1).
+//
+//  La marche « Telefon » de la feuille (`@media(max-width:640px)`, styles.js,
+//  « ① L'ÉCHELLE ») ne s'appliquait JAMAIS : `schriftAnwenden` pose les
+//  `--fs-*` EN LIGNE sur la racine, et un style en ligne bat toute règle de
+//  la feuille. Mesuré à 390 px : onglets du Mitarbeiter à 9 px, 49–65 % des
+//  nœuds de texte sous 12 px — et une tablette (sans marche) lisait plus
+//  grand qu'un téléphone.
+//
+//  La marche entre donc dans le calcul : sous 640 px, le BAS de l'échelle
+//  part des planchers du téléphone (les mêmes chiffres que la feuille), et
+//  le cran CHOISI par le lecteur s'applique par-dessus — il n'est ni écrasé
+//  ni remis à 100 %. Les titres (lg … 5xl) ne bougent pas. Un changement de
+//  largeur (rotation, fenêtre) recalcule, une seule écoute pour la page.
+// ============================================================
+export const TELEFON_MEDIA = "(max-width:640px)";
+export const TELEFON_FS = { "--fs-3xs": 11, "--fs-xxs": 11.5, "--fs-xs": 12, "--fs-sm": 13, "--fs-md": 14 };
+
+/** `true` quand l'écran est un téléphone (même seuil que la feuille). */
+export function telefonSchirm() {
+  try {
+    const mm = globalThis.matchMedia;
+    return typeof mm === "function" ? !!mm.call(globalThis, TELEFON_MEDIA).matches : false;
+  } catch { return false; }
+}
+
+let schriftZuletzt = null;
+let schriftHoerer = null;
+/** Retient la dernière racine et le dernier réglage, et pose UNE écoute sur
+ *  le seuil : au passage téléphone ↔ large, les variables sont recalculées
+ *  avec le même réglage du lecteur. Rend l'état actuel du seuil. */
+function telefonBeobachten(wurzel, u) {
+  schriftZuletzt = { wurzel, u };
+  try {
+    const mm = globalThis.matchMedia;
+    if (!schriftHoerer && typeof mm === "function") {
+      const mq = mm.call(globalThis, TELEFON_MEDIA);
+      schriftHoerer = () => { if (schriftZuletzt) schriftSetzen(schriftZuletzt.wurzel, schriftZuletzt.u); };   // même réglage, même propriétaire (défaut (c) ①)
+      if (typeof mq.addEventListener === "function") mq.addEventListener("change", schriftHoerer);
+      else if (typeof mq.addListener === "function") mq.addListener(schriftHoerer);
+    }
+  } catch { /* sans matchMedia : la largeur reste celle du bureau */ }
+  return telefonSchirm();
 }

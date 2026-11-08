@@ -15,7 +15,7 @@
 //  Une ligne par catégorie, triée par ce qu'elle coûte : on règle d'abord là où
 //  il y a de l'argent.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -162,7 +162,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
           ouvrir une seconde). Un `<select>` ne porte pas de `::before` : il vit
           donc dans une cellule qui, elle, peut en porter un. */}
       <div className="ki-wahl-z" data-lbl={tt("Wirkung")}>
-        <JosanWahl className="inp ki-wahl" value={gestellt} disabled={busy || !darf}
+        <JosanWahl className="inp ki-wahl" value={gestellt} data-anker="statistiker-kostenmodell-aendern" data-id={z.kategorie} disabled={busy || !darf}
           aria-label={tt("Wirkung")}
           onChange={(e) => aendern(e.target.value, e.target)}>
           {KOSTEN_WIRKUNG.map((w) => (
@@ -178,7 +178,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
           BOUTON — le geste ne change pas, seul son habit s'aligne. */}
       <div className="ki-status" data-lbl={tt("Status")}>
         {!z.istStandard && darf && (
-          <button className="wchip ki-reset" disabled={busy}
+          <button data-anker="statistiker-kostenmodell-standard" className="wchip ki-reset" disabled={busy}
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
             onClick={aufStandard}>↺ {tt("Standard")}</button>
         )}
@@ -240,7 +240,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🧮</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🧮")}</span>
         {/* 06.09.2026 — QUARANTE-DEUX CAPITALES POUR NOMMER UN PANNEAU. Le
             titre portait la question en plus du nom : « KOSTEN-INVENTAR — WIE
             WIRKEN DIESE KOSTEN? ». Le nom reste au titre ; la question descend

@@ -437,8 +437,10 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(corps).toContain("w.blocks[bi].mat[mi]=matNormalisieren(m);");
     // Le champ n'EXISTE que pour un ATWS — pas un « 0 » grisé ailleurs.
     const tabelle = APP.slice(i, APP.indexOf("</table>", i) + 9);
-    expect(tabelle).toContain('onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}');
-    expect(tabelle).toContain("{istAtws(m)?<StabilesFeld");
+    // PERF 03.11 : le champ attend la fin de la saisie (GeduldigesFeld, envoi au blur/Entrée) ;
+    // la porte reste `setPlanMaterial`, une fois par saisie au lieu d'une fois par touche.
+    expect(tabelle).toContain('onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}');
+    expect(tabelle).toContain("{istAtws(m)?<GeduldigesFeld");
     expect(tabelle).toContain('<th>{tt("Box")}</th><th>{tt("Status")}</th>');
   });
 

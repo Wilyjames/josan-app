@@ -134,7 +134,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "wert": "0 offen",
      "zustand": "aucune escalade"
     },
@@ -233,7 +233,7 @@
     {
      "profil": "statistiker",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "wert": "estimation 180,00 €, sans Baustelle"
     },
     {
@@ -246,7 +246,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "zustand": "KA-VT 2603 wieder einsatzbereit",
      "konto": "p-vt2609-m11"
     }
@@ -844,7 +844,13 @@
     "verwaltung › dokument"
    ],
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "GESTE RETIRÉE (décision R3 du Leitstand-3, 31.10.2026 : même cause, même personne que 2026-12-15|lohn|urlaubskonto-refus|M16#woche3, nommée séparément comme le Leitstand l'a demandé). Le monde du recette VT2609 NE PORTE PAS M16 : 2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3 (stammdaten.neuerMitarbeiterMitSpur) est déclarée banc.spielbar: false, et rien d'autre ne bâtit sa fiche. Cette geste rendait donc MONDE : « Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde » (BEWEIS-BANC-2026-12-14.jsonl:13) : et elle le rendait DEPUIS TOUJOURS, pas depuis un correctif : le rejeu du 14.12 n'a bougé aucun verdict. CE QUI PORTE SES QUATRE CONTRÔLES À SA PLACE, mesuré sur src/diagnose/gate-sweep.json : verwaltungRepository.schulungSpeichern | GOOD ACTOR, DOUBLE CLICK, IDEMPOTENCE et AUDIT sont TOUS LES QUATRE verts et PASS sur d'autres gestes : 2026-12-04|verwaltung|schulung-erfassen|M10#v3 (BEWEIS-BANC-2026-12-04.jsonl:57) pour GOOD ACTOR, DOUBLE CLICK et IDEMPOTENCE, et la même pour AUDIT. Une ligne MONDE ne prouvait de toute façon rien : le retrait ne retire aucune couverture, il retire une orpheline. La déclaration `ecran` n'est PAS touchée (lot de F2/CET).",
+    "zurueckgezogen": {
+     "am": "2026-10-31",
+     "durch": "R3 Leitstand-3",
+     "quelle": "#36 6537387851 §7 (Urteil K3-PRÜFER-XY zu FEHLER 53)"
+    }
    },
    "ecran": {
     "spielbar": true
@@ -881,7 +887,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "aufgabe": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz",
     "status": "erledigt",
     "nachweis": "Schulung Sicherheitsunterweisung 14.12.2026"
    },
@@ -974,6 +980,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "grund": "der Titel, den 2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung schreibt (dieselbe Aufgabe)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -1367,7 +1378,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "zustand": "MA-VT 2602 übernommen",
      "konto": "p-vt2609-m09"
     },
@@ -1603,7 +1614,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "aufgabe": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz",
     "status": "geprueft"
    },
    "erwartet": {
@@ -1677,6 +1688,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "grund": "der Titel, den 2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung schreibt (dieselbe Aufgabe)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -3874,7 +3890,7 @@
     {
      "profil": "gf",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "zustand": "même répartition"
     }
    ],
@@ -4384,7 +4400,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "msgs",
-     "anker": "einsatzleiter-brett-publier",
+     "anker": "pm-aushang-veroeffentlichen",
      "zustand": "lisible"
     }
    ],
@@ -5050,7 +5066,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "aucun cran"
     },
     {
@@ -5132,7 +5148,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board"
+     "anker": "einsatzleiter-unbest-board-lecture"
     },
     {
      "profil": "gf",
@@ -5331,7 +5347,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "konto": "p-vt2609-m13"
     },
     {

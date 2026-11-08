@@ -51,11 +51,14 @@
 //  c'est un Mitarbeiter.
 // ============================================================
 import { readFileSync } from "node:fs";
+import { gabaritImMonde, gabaritLesen } from "../gabarit-aufloesen.mjs";
 import { schreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
 import { dokumentAblage } from "../../../../src/lib/dokument/ablage.js";
+import { gabaritFuerDokument } from "../../../../src/lib/dokument/gabarite.js";
+import { einsaetzeDesDokuments } from "../../../../src/lib/sakra-mappe.js";
 import { stammdatenLesen } from "../../../../src/lib/lohnsaetze.js";
 import { bestaetigungRepository } from "../../../../src/modules/bestaetigung/repository.js";
 import { wochenStatus, faelligeVon, alleSchichtenVon } from "../../../../src/modules/bestaetigung/logic.js";
@@ -70,11 +73,12 @@ import { schichtKonvId, direktKonvId, abteilungKonvId, CHAT_ABTEILUNGEN } from "
 import { ABWESENHEIT_KEY, abwesenheitTor } from "../../../../src/modules/abwesenheit/repository.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
-import { unterkunftRepository, unterkunftZahlungRepository } from "../../../../src/modules/unterkunft/repository.js";
+import { unterkunftRepository, unterkunftZahlungRepository, unterkunftVertragRepository, unterkunftEntscheidungRepository } from "../../../../src/modules/unterkunft/repository.js";
 import { maUnterkunftAm } from "../../../../src/modules/unterkunft/logic.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { lohnExportEintrag } from "../../../../src/modules/dateien/lohnexport.js";
 import { sSet, MEM } from "../../../../src/lib/storage.js";
+import { logEreignis } from "../../../../src/lib/verlauf.js";
 import { baustelleName, maVon, DATENSATZ } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { wochenBauen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
@@ -129,7 +133,11 @@ function maDes(eingabe, ctx) {
   const sitz = (ctx.akteur && ctx.akteur.maId) || null;
   return sitz ? maVon(sitz) : null;
 }
-const datumDes = (eingabe, ctx) => (eingabe && eingabe.datum) || ctx.tag;
+// 05.11.2026 : un geste de Durchführung/Kontrolle nomme le jour de SA Schicht
+// sous `schichtDatum` (le geste se joue le 03.12 sur une Schicht du 26.11).
+// Sans lui, le jour joué désignait une autre Schicht, dans un mois ouvert, et
+// « CLOSED MONTH » rendait « ok » sur une écriture qui n'était pas la sienne.
+const datumDes = (eingabe, ctx) => (eingabe && (eingabe.datum || eingabe.schichtDatum)) || ctx.tag;
 
 // ------------------------------------------------------------
 //  DEUX CAUSES QUE JE CONFONDAIS SOUS « MONDE » (14.10.2026, classes I et M)
@@ -176,6 +184,10 @@ async function anfrageVonNummer(eingabe, ctx) {
   if (!a) return { monde: `aucune Anfrage « nr ${nr} »${ma ? ` de ${ma.name}` : ""} au monde (${anfragen.length} au Leitstand)` };
   return { a, nr, ma };
 }
+
+/** L'entrée sans son essai de base (`basis`, la cible REST du cahier) : la
+ *  porte ne la lit pas. */
+const ohneBasis = (e) => { const { basis, ...rest } = e || {}; void basis; return rest; };
 
 /** L'article que le geste nomme par son nom, ou { monde }. */
 async function artikelVonNamen(eingabe) {
@@ -269,12 +281,14 @@ async function gruppenFaden({ maId, baustelle = null, datum, schicht = null }) {
 /** RÈGLE A · « LES DONNÉES EN UN OBJET, L'ACTEUR EN SECOND ». La forme la plus
  *  répandue de la maison. `champs` dit ce que l'objet de données porte ;
  *  `enveloppe` nomme le champ sous lequel le geste emballe parfois cet objet
- *  déjà tout fait (`daten`). L'acteur suit le partage de la maison : celui que
- *  le geste nomme, sinon celui de la SESSION. */
+ *  déjà tout fait (`daten`). L'acteur est celui de la SESSION, comme à
+ *  l'écran (05.11.2026 : le geste nommait un service, « stammdaten », et le
+ *  journal signait d'un rôle au lieu de la personne connectée) ; le nom du
+ *  geste ne sert qu'à défaut de session. */
 function datenTor(champs, { enveloppe = null, sache = "Le geste", pflicht = [] } = {}) {
   return (eingabe, ctx) => {
     const e = eingabe || {};
-    const akteur = e.akteur || (ctx.akteur && ctx.akteur.name) || null;
+    const akteur = (ctx.akteur && ctx.akteur.name) || e.akteur || null;
     if (enveloppe && e[enveloppe] && typeof e[enveloppe] === "object")
       return { args: [e[enveloppe], akteur], objekt: { quelle: enveloppe } };
     const daten = {};
@@ -665,6 +679,57 @@ function ablageTor(champs, { fiche = false } = {}) {
   };
 }
 
+/** 05.11.2026 — LES CINQ PORTES DE L'ABLAGE QUI PRENNENT LE GABARIT EN
+ *  DEUXIÈME POSITION : `korrigieren`, `anManagerZurueck`, `exportieren`,
+ *  `versenden`, `unterschreiben` sont `(id, gabarit, { … } = {})`. Sans
+ *  adaptateur, la lecture de signature fusionnait l'eingabe en UN objet posé
+ *  en première position (mesuré, course 8 : `unterschreiben` cherchait la
+ *  fiche « [object Object] » → unbekanntes_dokument), ou passait la phrase
+ *  « <gabarit du modèle …> » comme gabarit (`exportieren` : « Kein gültiges
+ *  Gabarit »). L'écran, lui, tend TOUJOURS le gabarit que le document dicte :
+ *  `gabaritVon(dok)` (src/modules/phasec/PhaseCSchirme.jsx:665, 687, 709, 735,
+ *  781) et `gabaritFuerDokument(dokument)` (src/components/MaDokument.jsx:136).
+ *  Le banc fait de même : un gabarit objet que le geste porte est gardé ; la
+ *  phrase est résolue par la MÊME fonction de la maison sur la fiche relue.
+ *  Les Einsätze d'une signature : ceux que l'écran lit du plan pour CE
+ *  document (`einsaetzeDesDokuments`, MaDokument.jsx:141-142), jamais
+ *  inventés ; un tableau que le geste porte est gardé. */
+function ablageGabaritTor(champs, { einsaetze = false } = {}) {
+  return async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const d = await dokumentAufloesen(e, ctx);
+    if (d.monde || d.unspielbar) return d;
+    let fiche = d.fiche || null;
+    if (!fiche) { try { fiche = (await dokumentAblage.liste() || []).find((x) => x && x.id === d.id) || null; } catch { fiche = null; } }
+    let gabarit = e.gabarit && typeof e.gabarit === "object" ? e.gabarit : null;
+    let gQuelle = "le gabarit que le geste porte";
+    if (!gabarit) {
+      // fiche absente : la porte dira elle-même « unbekanntes_dokument »
+      gabarit = fiche ? gabaritFuerDokument(fiche) : null;
+      gQuelle = "le gabarit que le document dicte (gabaritFuerDokument, comme l'écran)";
+    }
+    const opt = {};
+    for (const k of champs) {
+      if (k === "von") { opt.von = e.von || (ctx.akteur && ctx.akteur.name) || null; continue; }
+      if (Object.prototype.hasOwnProperty.call(e, k)) opt[k] = e[k];
+    }
+    if (einsaetze && !Array.isArray(e.einsaetze)) {
+      let liste = [];
+      if (fiche) {
+        try {
+          const tags = (await planungRepository.listWeeks()) || [];
+          const weeks = [];
+          for (const t of tags) { const w = await planungRepository.readWeek(t); if (w) weeks.push(w.tag ? w : { ...w, tag: t }); }
+          liste = einsaetzeDesDokuments({ weeks }, fiche) || [];
+        } catch { liste = []; }
+      }
+      opt.einsaetze = liste;
+    }
+    return { args: [d.id, gabarit, opt], objekt: { id: d.id },
+      aufgeloest: `${d.quelle} ; ${gQuelle}${einsaetze && !Array.isArray(e.einsaetze) ? " ; Einsätze lus du plan comme l'écran" : ""}` };
+  };
+}
+
 /** LE FIL QUE LE GESTE VISE, pour la famille des portes de fil. Le Drehbuch
  *  l'écrit presque toujours en clair (`konvId: "a_lohn_jonas-weber"`) ; quand
  *  il le DÉCRIT en prose, on le résout comme les autres adaptateurs le font,
@@ -897,6 +962,14 @@ const SITZUNGSFELD = {
   schreibRechte: () => schreibRechteAktuell(),
 };
 
+/** LES NOMS des champs de session, pour qui MESURE (banc du Wächter des
+ *  paramètres de porte). La table elle-même reste privée : ses valeurs sont
+ *  des fonctions qui lisent le contexte, et un banc n'a rien à en appeler.
+ *  Les NOMS, eux, sont la moitié de la règle « un paramètre se remplit par la
+ *  session ou par le geste », et un banc qui les recopierait mentirait le jour
+ *  où un champ s'ajoute ici. */
+export const SITZUNGSFELDER = Object.freeze(Object.keys(SITZUNGSFELD));
+
 /** Les noms des paramètres d'une fonction, ou null si l'un n'est pas un nom
  *  simple (un paramètre déstructuré, un reste `...`, une valeur par défaut
  *  qui contient une virgule). */
@@ -976,7 +1049,8 @@ const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRec
 const IDENTITAET = Object.freeze([
   // L'homme : « mitarbeiter », « empfaengerId » → son id, son nom.
   { quellen: ["maId", "mitarbeiter", "empfaengerId", "maName"], ziele: ["maId", "name", "maName", "mitarbeiterId"],
-    wert: (v) => { const m = maVon(v); return m ? { maId: m.id, mitarbeiterId: m.id, name: m.name, maName: m.name } : null; } },
+    // 05.11.2026 : aussi la forme « Stefan Huber (M14) » des gestes de semaine.
+    wert: (v) => { const m = maVon(v) || personVon(v); return m ? { maId: m.id, mitarbeiterId: m.id, name: m.name, maName: m.name } : null; } },
   // Le sujet d'une formation ou d'une pièce : « titel » ↔ « thema ».
   { quellen: ["thema", "titel", "betreff"], ziele: ["thema", "titel"],
     wert: (v) => (v ? { thema: v, titel: v } : null) },
@@ -985,8 +1059,24 @@ const IDENTITAET = Object.freeze([
 function mitSitzung(x, ctx) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return x;
   const out = { ...x };
+  // 05.11.2026 — UN COMPTE N'EST PAS UN HOMME, AUSSI DANS L'OBJET. La règle
+  //  « la session l'emporte » (SITZUNGSFELD, plus haut) ne valait que pour
+  //  les signatures positionnelles ; une porte à objet recevait tel quel
+  //  `akteur: "p-rolle-lohn"`, et c'est ce compte qui signait le journal
+  //  (lohnRepository.freigeben, AUDIT : « aucune entrée au nom de VT2609 Lohn ·
+  //  Sabine Krug »). L'écran passe toujours le NOM de la personne connectée.
+  for (const k of ["akteur", "wer", "bearbeiter"]) {
+    if (typeof out[k] === "string" && /^p-[a-z0-9-]+$/.test(out[k])) out[k] = ctx.akteur.name;
+  }
   for (const k of SITZUNG_IM_OBJEKT) {
-    if (Object.prototype.hasOwnProperty.call(out, k)) continue;
+    // 05.11.2026 — UNE CLEF NULLE N'EST PAS UNE CLEF ÉCRITE. Les gestes de
+    //  `unterkunftVertragRepository.anlegen` portent `clientRequestId: null`
+    //  (le cahier recopie la forme du formulaire vide) ; l'écran, lui, frappe
+    //  toujours la sienne (UnterkunftVertraege.jsx:68, `neuRuf()`). Garder ce
+    //  null faisait jouer DOUBLE CLICK et IDEMPOTENCE sans la clef que tout
+    //  appelant réel porte. Même règle que l'adaptateur Kraftstoff (`||`).
+    if (k === "clientRequestId" && out[k] == null) { /* frappée ci-dessous */ }
+    else if (Object.prototype.hasOwnProperty.call(out, k)) continue;
     // 18.10.2026 — les droits VIVANTS (pas null : l'écran passe sa prop, qui
     // porte la surcharge des Stammdaten), et la clef du formulaire par geste
     // (même raison qu'au SITZUNGSFELD des signatures, voir là-bas).
@@ -1072,7 +1162,21 @@ export function namenAusDeklaration(datei, methode) {
     if (namen) gefunden.push(namen.join(","));
   }
   const einzig = [...new Set(gefunden)];
-  return einzig.length === 1 ? einzig[0].split(",").filter(Boolean) : null;
+  if (einzig.length === 1) return einzig[0].split(",").filter(Boolean);
+  // 05.11.2026 — DEUX DÉCLARATIONS DU MÊME NOM, L'UNE PRÉFIXE DE L'AUTRE.
+  //  unterkunft/repository.js déclare `beenden(id, bis, akteur, grund)` (un
+  //  dépôt voisin, l.1272) et `beenden(id, bis, akteur, grund,
+  //  clientRequestId = null)` (les Verträge, l.1515). Refuser de choisir
+  //  envoyait les gestes en `objet` : la porte recevait un objet pour `id` et
+  //  répondait « Vertrag nicht gefunden. ». Quand chaque déclaration est un
+  //  PRÉFIXE de la plus longue, la plus longue sert les deux : un argument de
+  //  plus est ignoré par la plus courte, aucun n'y change de place.
+  if (einzig.length > 1) {
+    const listen = einzig.map((x) => x.split(",").filter(Boolean)).sort((a, b) => b.length - a.length);
+    const lang = listen[0];
+    if (listen.every((l) => l.every((n, i) => lang[i] === n))) return lang;
+  }
+  return null;
 }
 
 /** Les FORMES des paramètres telles que le FICHIER les déclare, ou null.
@@ -1427,9 +1531,23 @@ async function durchfuehrung(eingabe, ctx) {
 }
 
 async function bueroEintrag(eingabe, ctx) {
-  const ma = maDes(eingabe, ctx);
+  // 05.11.2026 — LA PHRASE « <id de la ligne Büro de m01 du 26.11, rendue par
+  //  eintragen> » NOMME l'homme et le jour : on les y lit (les Rückweg de
+  //  monatPruefen et pruefen la portent sans maId ni datum). Une phrase qui
+  //  ne les nomme pas laisse la voie d'avant.
+  // L'id déjà résolu (beschreibungenAufloesen a choisi la ligne dans la liste
+  //  de la porte) désigne la ligne elle-même : on la prend telle quelle.
+  if (eingabe && eingabe.id && !/^</.test(String(eingabe.id).trim())) {
+    const direkt = (await bueroRepository.liste()).find((x) => x.id === eingabe.id);
+    if (direkt) return { e: direkt, ma: maVon(direkt.maId) || { id: direkt.maId }, datum: direkt.datum };
+  }
+  const satz = typeof (eingabe && eingabe.id) === "string" && /^</.test(eingabe.id.trim()) ? eingabe.id : "";
+  const ausSatz = satz.match(/\b(m\d{2})\b/i);
+  const tagSatz = satz.match(/\bdu (\d{1,2})\.(\d{1,2})\b/);
+  const ma = maDes(eingabe, ctx) || (ausSatz ? personVon(ausSatz[1].toLowerCase()) : null);
   if (!ma) return maFehltMotif(eingabe, ctx, "Büro");
-  const datum = datumDes(eingabe, ctx);
+  const datum = (eingabe && (eingabe.datum || eingabe.schichtDatum)) || (tagSatz
+    ? `${String(ctx.tag).slice(0, 4)}-${tagSatz[2].padStart(2, "0")}-${tagSatz[1].padStart(2, "0")}` : datumDes(eingabe, ctx));
   const e = (await bueroRepository.liste()).find((x) => x.maId === ma.id && x.datum === datum
     && (!eingabe.von || x.von === eingabe.von));
   return e ? { e, ma, datum } : { monde: `aucune entrée Büro de ${ma.name} le ${datum}` };
@@ -1445,7 +1563,77 @@ function avisTor(eingabe, feld, estAvis) {
   return { unspielbar: `le geste nomme une porte d'avis mais ne porte pas d'avis sous « ${feld} » : il porte ${champs.length ? champs.map((c) => `« ${c} »`).join(", ") : "aucun champ"}. Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte.` };
 }
 
+/** 05.11.2026 — la décision (ou le candidat) qu'une phrase d'id désigne. */
+async function entscheidungTor(eingabe, ctx, art) {
+  const e = eingabe || {};
+  const roh = (ctx.geste && ctx.geste.eingabe) || {};
+  const liste = (art === "kandidat"
+    ? await unterkunftEntscheidungRepository.kandidatenListe()
+    : await unterkunftEntscheidungRepository.liste()) || [];
+  let id = typeof e.id === "string" && !beschreibungVon(roh.id) && liste.some((x) => x && x.id === e.id) ? e.id : null;
+  let aufgeloest = null;
+  if (!id) {
+    const satz = beschreibungVon(roh.id) || "";
+    let k = liste.filter(Boolean);
+    const wahl = satz.match(/wahl\s+(\w+)/i); if (wahl) k = k.filter((x) => String(x.wahl || "") === wahl[1]);
+    const schritt = satz.match(/au schritt\s+(\w+)/i); const tot = (x) => (art === "kandidat" ? x.entfernt : x.zurueckgenommen);
+    const lebend = k.filter((x) => !tot(x));
+    const mitSchritt = schritt ? lebend.filter((x) => String(x.schritt || "") === schritt[1]) : lebend;
+    // L'onglet resté ouvert (`_zweitesOnglet`) clique la carte qu'il a lue : la
+    // dernière, telle que le passage l'a laissée, vivante ou non.
+    // Pour un candidat, c'est celui que le passage vient de retirer (le
+    // dernier `entferntAm`) ; une décision change de pas sans mourir.
+    const zweites = !!(roh && roh._zweitesOnglet) && art === "kandidat";
+    const zuletztEntfernt = k.filter((x) => x.entfernt).sort((a, b) => String(a.entferntAm || "").localeCompare(String(b.entferntAm || "")));
+    const wahlListe = zweites && zuletztEntfernt.length ? zuletztEntfernt
+      : (mitSchritt.length ? mitSchritt : (lebend.length ? lebend : k));
+    const x = wahlListe[wahlListe.length - 1];
+    if (!x) return { monde: `Unterkunft : aucune ${art === "kandidat" ? "candidature" : "décision"} ne répond à « ${satz.slice(0, 80)} » (${liste.length} en tout)` };
+    id = x.id;
+    aufgeloest = `${art === "kandidat" ? "le candidat" : "la décision"} ${tot(x) ? "(déjà retiré·e) " : ""}que la phrase désigne parmi ${liste.length}`;
+  }
+  const arg = {};
+  for (const [kk, v] of Object.entries(e)) if (kk !== "basis" && !kk.startsWith("_")) arg[kk] = v;
+  return { args: [{ ...arg, id, akteur: e.akteur || (ctx.akteur && ctx.akteur.name) || null }], objekt: { id }, ...(aufgeloest ? { aufgeloest } : {}) };
+}
+
+/** 05.11.2026 — le bail qu'une phrase nomme (« <id du contrat de vt2609-uk-03,
+ *  posé par …anlegen> »), lu au registre des baux avec la carte des maisons ;
+ *  un id déjà porté et connu passe tel quel. Rend le bail ou { monde }. */
+async function vertragDerPhrase(phrase, schonId) {
+  const vertraege = (await unterkunftVertragRepository.liste()) || [];
+  const p = beschreibungVon(phrase);
+  if (!p) {
+    const v = vertraege.find((x) => x.id === (schonId || phrase));
+    return v ? { id: v.id } : { monde: `Unterkunft : aucun bail « ${schonId || phrase} » au registre (${vertraege.length} en tout)` };
+  }
+  const karte = /vt2609-uk-\d/i.test(p) ? await hausKarte() : null;
+  const satz = vertraege.length ? satzWaehlen(vertraege, p, "vertragId", karte) : null;
+  return satz && satz.id ? { id: satz.id, aufgeloest: `le bail que la phrase désigne parmi les ${vertraege.length} du registre` }
+    : { monde: `Unterkunft : aucun bail ne répond à « ${p.slice(0, 80)} » (${vertraege.length} au registre)` };
+}
+
+/** 05.11.2026 — les constructeurs qui résolvent eux-mêmes les phrases d'id
+ *  de leur geste (voir `argumenteBauen`, la garde des phrases ouvertes). */
+const SELBST_AUFLOESEND = new Set(["fuhrparkRepository.panneStatusSetzen", "unterkunftRepository.belegungWiederOeffnen",
+  "kraftstoffRepository.ablehnen", "kraftstoffRepository.erinnern",
+  "unterkunftZahlungRepository.planErzeugen", "unterkunftZahlungRepository.klaerung",
+  "unterkunftEntscheidungRepository.schrittSetzen", "unterkunftEntscheidungRepository.rueckblickSetzen", "unterkunftEntscheidungRepository.kandidatEntfernen"]);
 export const AUFRUFER = {
+  // 07.11.2026 · dispoteam-modern (reprise 3, verdict A.rel-dispo) : deux portes du Dispo-Team dont la
+  // dernière position est FACULTATIVE et ne vient d'aucun geste. Dites ici, jamais devinées.
+  //  · gelesen(ich, ids, kollege) : `kollege` absent = le visa seul, sans marquer les réponses du fil vues.
+  //  · uebernehmen(alt, neu, ich) : `ich` absent = le compte de la session (sitzungsIch, nachrichtenRepository.js).
+  "dispoNachrichtenRepository.gelesen": async (e) => ({
+    args: [e && e.ich, (e && e.ids) || [], (e && e.kollege) || null],
+    objekt: { ids: (e && e.ids) || [] }, aufgeloest: "visa de lecture : ich et ids du geste, kollege facultatif (null)" }),
+  "dispoNachrichtenRepository.uebernehmen": async (e) => ({
+    args: [(e && e.alt) || [], (e && e.neu) || [], (e && e.ich) || null],
+    objekt: { neu: ((e && e.neu) || []).map((m) => m && m.id) }, aufgeloest: "la liste du Showroom : alt et neu du geste, ich = la session (null)" }),
+  // 05.11.2026 · la case de la Rechte-Matrix (banc/rechte.mjs) : l'eingabe porte tout.
+  "rechte.schreibrechtSetzen": async (eingabe) => ({
+    args: [{ bereich: eingabe && eingabe.bereich, rolle: eingabe && eingabe.rolle, an: !!(eingabe && eingabe.an) }],
+    objekt: { bereich: eingabe && eingabe.bereich, rolle: eingabe && eingabe.rolle }, aufgeloest: "la case de la matrice" }),
   "planungRepository.writeWeekZusammengefuehrt": schichtSetzen,
   "planungRepository.writeWeek": schichtSetzen,
   // ------------------------------------------------------------
@@ -1529,6 +1717,12 @@ export const AUFRUFER = {
   // `speichern(dokument, { von })` : la MÊME place, une autre nature — le
   // premier argument est la FICHE entière, pas un identifiant.
   "dokumentAblage.speichern": ablageTor(["von"], { fiche: true }),
+  // 05.11.2026 — le gabarit en deuxième position, comme l'écran le tend (voir ablageGabaritTor).
+  "dokumentAblage.korrigieren": ablageGabaritTor(["aenderungen", "von", "grund"]),
+  "dokumentAblage.anManagerZurueck": ablageGabaritTor(["von"]),
+  "dokumentAblage.exportieren": ablageGabaritTor(["von"]),
+  "dokumentAblage.versenden": ablageGabaritTor(["empfaenger", "von", "sammelverantwortlicher", "einsaetze", "profile"]),
+  "dokumentAblage.unterschreiben": ablageGabaritTor(["zone", "bild", "person", "kundenName", "ereignisId", "zeit", "angaben", "revision", "kundenModus"], { einsaetze: true }),
   // ------------------------------------------------------------
   //  LA FAMILLE DU REGISTRE DE DOCUMENTS : NEUF PORTES (14.10.2026)
   // ------------------------------------------------------------
@@ -1722,7 +1916,9 @@ export const AUFRUFER = {
     const daten = { gruppe: e.gruppe };
     for (const k of ["kunde", "jahr", "jetzt"]) if (e[k] !== undefined) daten[k] = e[k];
     return { args: [daten, { drole: o.drole || (ctx.akteur && ctx.akteur.drole) || null,
-      schreibRechte: o.schreibRechte ?? null,
+      // 05.11.2026 : absent = les droits VIVANTS (la porte lit la surcharge quand
+      // `schreibRechte === undefined`, projekte/repository.js:255) ; `null` la masquait.
+      ...(o.schreibRechte !== undefined ? { schreibRechte: o.schreibRechte } : {}),
       akteur: o.akteur || e.akteur || (ctx.akteur && ctx.akteur.name) || null,
       grund: o.grund ?? e.grund ?? "" }],
     objekt: { kunde: e.kunde || null } };
@@ -1749,8 +1945,10 @@ export const AUFRUFER = {
     { sache: "Klärung", pflicht: ["frage"] }),
 
   //  13/14 · LA DATENSICHERUNG (5) et LE CATALOGUE (5) — règle du registre.
-  "backup.backupWiederherstellen": registerTor("obj", ["schnappschuss", "wer"],
-    { sache: "Datensicherung", sitzung: { wer: "name" }, huelle: "optionen" }),
+  // 05.11.2026 : la porte exige le RÔLE de la session (`nurMaster(rolle)`, lib/backup.js:1654) ;
+  // le banc ne le passait pas et refusait le Master lui-même.
+  "backup.backupWiederherstellen": registerTor("obj", ["schnappschuss", "wer", "rolle"],
+    { sache: "Datensicherung", sitzung: { wer: "name", rolle: "drole" }, huelle: "optionen" }),
   "dokumentkatalogRepository.katalogBeobachten": registerTor("katalog", ["von", "jetzt"],
     { sache: "Katalog", sitzung: { von: "name" } }),
 
@@ -1843,20 +2041,28 @@ export const AUFRUFER = {
   },
   "bueroRepository.pruefen": async (eingabe, ctx) => {
     const r = await bueroEintrag(eingabe, ctx);
-    return r.monde ? r : { args: [r.e.id, ctx.akteur.name], objekt: { id: r.e.id } };
+    return !r.e ? r : { args: [r.e.id, ctx.akteur.name], objekt: { id: r.e.id } };
   },
   "bueroRepository.pruefungAufheben": async (eingabe, ctx) => {
     const r = await bueroEintrag(eingabe, ctx);
-    return r.monde ? r : { args: [r.e.id, eingabe.grund, ctx.akteur.name, ctx.akteur.drole], objekt: { id: r.e.id } };
+    return !r.e ? r : { args: [r.e.id, eingabe.grund, ctx.akteur.name, ctx.akteur.drole], objekt: { id: r.e.id } };
   },
   "bueroRepository.loeschen": async (eingabe, ctx) => {
     const r = await bueroEintrag(eingabe, ctx);
-    return r.monde ? r : { args: [r.e.id, ctx.akteur.name, eingabe.grund, ctx.akteur.drole], objekt: { id: r.e.id } };
+    return !r.e ? r : { args: [r.e.id, ctx.akteur.name, eingabe.grund, ctx.akteur.drole], objekt: { id: r.e.id } };
   },
   "sonstigeAntraegeRepository.antragLoeschen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
     if (!ma) return maFehltMotif(eingabe, ctx, "Antrag");
     const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
+    // 05.11.2026 — L'ÉCRAN PASSE L'ANTRAG CLIQUÉ, PAR SON ID (hook
+    //  sa.antragLoeschen, antraege/hooks.js:45). Le geste qui nomme son `id`
+    //  vise CET Antrag ; la recherche par type ne reste que pour qui n'en
+    //  nomme pas (course 8 : « aucune demande « undefined » », le geste n'a
+    //  pas de `typ`, il a un `id`).
+    //  Un `id` absent du relevé (déjà à la corbeille) part tel quel : c'est à
+    //  la porte de dire « nicht gefunden », pas au banc d'en choisir un autre.
+    if (typeof eingabe.id === "string" && eingabe.id) return { args: [eingabe.id, eingabe.grund], objekt: { id: eingabe.id } };
     const seine = antraege.filter((a) => a.mitarbeiterId === ma.id && a.typ === eingabe.typ);
     if (!seine.length) return { monde: `aucune demande « ${eingabe.typ} » de ${ma.name}` };
     return { args: [seine[seine.length - 1].id, eingabe.grund], objekt: { id: seine[seine.length - 1].id } };
@@ -1906,11 +2112,17 @@ export const AUFRUFER = {
   //    comptoir fait la même lecture : `uebersicht().inventar`, par le nom.
   "materialRepository.bewegungBuchen": async (eingabe, ctx) => {
     const name = String(eingabe.artikel || eingabe.name || "").trim();
-    if (!name) return { unspielbar: "Material : le geste ne nomme pas l'article" };
+    // 05.11.2026 — l'article nommé par son ID (les gestes de contrôle le
+    //  portent ainsi, comme `artikelVonNamen` plus haut le lit déjà) : la
+    //  recherche par nom ne vaut que pour l'étiquette. Course 8 : les quatre
+    //  gestes du 26.11 « ne nomment pas l'article », et l'Ausgabe que
+    //  ausgabeStornieren défait n'était jamais posée.
+    if (!name && !eingabe.artikelId) return { unspielbar: "Material : le geste ne nomme pas l'article" };
     const { inventar = [] } = await materialRepository.uebersicht();
-    const a = inventar.find((x) => x.name === name)
+    const a = (eingabe.artikelId && inventar.find((x) => x.id === eingabe.artikelId))
+      || inventar.find((x) => x.name === name)
       || inventar.find((x) => String(x.name || "").toLowerCase() === name.toLowerCase());
-    if (!a) return { monde: `aucun article « ${name} » à l'inventaire` };
+    if (!a) return { monde: `aucun article « ${name || eingabe.artikelId} » à l'inventaire` };
     const ma = eingabe.empfaengerId ? maVon(eingabe.empfaengerId) : null;
     const daten = { artikelId: a.id, typ: eingabe.typ, baustelle: baustelleName(eingabe.baustelle),
       menge: eingabe.menge, wer: ctx.akteur.name,
@@ -1934,13 +2146,114 @@ export const AUFRUFER = {
   //    (kraftstoff/repository.js:1044). Le numéro se relit dans la
   //    désignation que la demande porte (« … · Anfrage 1 · … »), et la
   //    session fournit `bearbeiter` et `rolle` (hooks.js:183-184).
+  // 05.11.2026 — LE REFUS ET LA RELANCE DU LEITSTAND, SUR LA CARTE QU'ON
+  // CLIQUE. Les fiches écrivent « {anfrageId} » et « {Tankbeleg fehlt de
+  // l'Anfrage nr 1 de … (m03) …} », les gestes v3 « nr 28 » ou `nr: 31` : le
+  // résolveur général ne trouvait rien (« le magasin de la porte ne la rend
+  // pas ») ou une autre liste (« Anfrage nicht gefunden »). Le Leitstand
+  // (`leitstand()`, kraftstoff/repository.js:1174) tient TOUTES les demandes ;
+  // le banc y prend celle que le geste nomme (numéro, homme), sinon la
+  // dernière que la porte peut juger — `eingereicht` pour un refus (l.1532),
+  // un Tankbeleg `fehlt` pour une relance (l.2298). L'écran passe bearbeiter,
+  // rolle et schreibRechte (kraftstoff/hooks.js:184) ; le motif de refus des
+  // gestes v3 s'écrit `motif`.
+  "kraftstoffRepository.ablehnen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const { anfragen = [] } = await kraftstoffRepository.leitstand();
+    const nrM = String(e.anfrage ?? e.nr ?? "").match(/(\d+)/);
+    const ma = personVon(e.mitarbeiter ?? e.maId);
+    let kandidaten = ma ? anfragen.filter((x) => x.maId === ma.id || x.name === ma.name) : anfragen;
+    let wahl;
+    if (typeof e.anfrageId === "string" && !beschreibungVon(roh.anfrageId) && anfragen.some((x) => x.id === e.anfrageId)) {
+      kandidaten = anfragen.filter((x) => x.id === e.anfrageId); wahl = `id ${e.anfrageId}`;
+    } else if (nrM) {
+      kandidaten = kandidaten.filter((x) => String(x.nr ?? "") === nrM[1]
+        || new RegExp(`Anfrage\\s+${nrM[1]}(?!\\d)`).test(String(x.grund || x.bezeichnung || "")));
+      wahl = `Anfrage nr ${nrM[1]}${ma ? ` de ${ma.name}` : ""}`;
+    } else {
+      // Plus aucune en attente (le passage vient de la refuser) : l'onglet resté
+      // ouvert, le mauvais acteur, cliquent la MÊME carte, qui a changé
+      // d'état entre-temps — la dernière demande, et la porte juge.
+      const offen = kandidaten.filter((x) => x.status === "eingereicht");
+      kandidaten = offen.length ? offen : kandidaten;
+      wahl = `la dernière Anfrage${offen.length ? " « eingereicht »" : " (aucune en attente)"}${ma ? ` de ${ma.name}` : ""}`;
+    }
+    const a = [...kandidaten].sort((x, y) => String(x.createdAt || "").localeCompare(String(y.createdAt || ""))).pop();
+    if (!a) return { monde: `aucune ${wahl} au Leitstand` };
+    return { args: [{ anfrageId: a.id, grund: e.grund ?? e.motif ?? "", bearbeiter: ctx.akteur.name,
+      rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+      objekt: { anfrageId: a.id, nr: a.nr ?? null }, aufgeloest: wahl };
+  },
+  "kraftstoffRepository.erinnern": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const { anfragen = [] } = await kraftstoffRepository.leitstand();
+    // 05.11.2026 — LA CARTE QUE LE GESTE NOMME, MÊME DÉPOSÉE. Les gestes de
+    //  la Störung S09 (04.12) nomment la demande par `anfrage: "nr 22"` et
+    //  `mitarbeiter: "M07 Kamil Nowak"`, sans `belegId` : le banc ne lisait que
+    //  la description et `wer`, et visait « le dernier Tankbeleg fehlt »
+    //  quel qu'il soit. Et la relance REFUSÉE (nr 7 de M06, Beleg déposé le
+    //  02.12, « Beleg liegt bereits vor », repository.js:2298) ne pouvait
+    //  jamais se jouer : le banc ne retenait que les Belege « fehlt », la porte
+    //  n'avait rien à refuser. La description dit « fehlt » : le banc la
+    //  croit. Une demande nommée sans ce mot : sa carte, quel que soit son
+    //  état, et la porte juge.
+    const satz = beschreibungVon(roh.belegId) || [e.wer, e.anfrage, e.mitarbeiter].filter((x) => typeof x === "string" || typeof x === "number").join(" ");
+    const nrM = satz.match(/(?:Anfrage\s+)?nr\.?\s*(\d+)/i);
+    const mM = satz.match(/\b(m\d{2})\b/i);
+    const ma = mM ? personVon(mM[1].toUpperCase()) : null;
+    const nurFehlt = !nrM || /fehlt/i.test(satz);
+    let mitBeleg = anfragen.filter((a) => a.beleg && a.beleg.id && (!nurFehlt || a.beleg.status === "fehlt"));
+    let wahl = nurFehlt ? "le dernier Tankbeleg « fehlt »" : "le Tankbeleg";
+    if (typeof e.belegId === "string" && !beschreibungVon(roh.belegId) && mitBeleg.some((a) => a.beleg.id === e.belegId)) {
+      mitBeleg = mitBeleg.filter((a) => a.beleg.id === e.belegId); wahl = `id ${e.belegId}`;
+    } else {
+      if (ma) { mitBeleg = mitBeleg.filter((a) => a.maId === ma.id || a.name === ma.name); wahl += ` de ${ma.name}`; }
+      if (nrM) {
+        const marke = new RegExp(`Anfrage\\s+${nrM[1]}(?!\\d)`);
+        mitBeleg = mitBeleg.filter((a) => String(a.nr ?? "") === nrM[1] || marke.test(String(a.grund || a.bezeichnung || "")));
+        wahl += ` (Anfrage nr ${nrM[1]})`;
+      }
+      if (/trois jours|3 jours|3 Tage/i.test(satz)) {
+        const grenze = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+        mitBeleg = mitBeleg.filter((a) => String(a.beleg.createdAt || "") <= grenze); wahl += " en souffrance depuis plus de trois jours";
+      }
+    }
+    const a = [...mitBeleg].sort((x, y) => String(x.beleg.createdAt || "").localeCompare(String(y.beleg.createdAt || ""))).pop();
+    if (!a) return { monde: `aucun ${wahl} au Leitstand` };
+    // 05.11.2026 — LA CLEF D'ENVOI QUE L'ÉCRAN FRAPPE. LeitstandBelege.jsx
+    //  passe désormais un clientRequestId par relance (rejeu = même clef), et
+    //  la porte n'avale plus que la même clef. Le banc fait comme l'écran :
+    //  une clef par geste (le double clic du même geste la rejoue, un autre
+    //  geste — un autre onglet, une autre personne — en porte une neuve ; la seconde écriture de STALE VERSION/CAS vient de kontrollParameter, avec sa clef propre).
+    const ruf = e.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null);
+    return { args: [{ belegId: a.beleg.id, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell(), clientRequestId: ruf }],
+      objekt: { belegId: a.beleg.id, anfrageId: a.id }, aufgeloest: wahl };
+  },
+  // 05.11.2026 — LES FREIGABEN DE DÉCEMBRE NE PASSAIENT PAS. Les gestes v3 du
+  //  03.12 au 06.12 (« anfrage-freigeben », nr 19, 22, 23, 15, 16, 24, 12)
+  //  écrivent `nr: 22, maId: "m07"` et non `anfrage: "nr 22", mitarbeiter`
+  //  comme ceux de novembre ; et leur demande, déposée par le banc sans
+  //  désignation, porte son numéro dans `nr` et non dans `grund`. Le banc ne
+  //  lisait que `anfrage` et `grund` : « le geste ne nomme pas la demande »,
+  //  aucune Freigabe, donc aucun Tankbeleg « fehlt » au monde du 04.12 — et les
+  //  relances du Leitstand (S09, nr 22 de Kamil Nowak) tombaient en MONDE.
   "kraftstoffRepository.annehmen": async (eingabe, ctx) => {
-    const nr = String(eingabe.anfrage || "").match(/(\d+)/);
+    // 05.11.2026 (lot S2) — l'id que le résolveur des gabarits a lue au
+    //  Leitstand (« {anfrageId} » → la demande « eingereicht ») est la carte
+    //  cliquée : elle passe telle quelle.
+    if (typeof eingabe.anfrageId === "string" && eingabe.anfrageId && !beschreibungVon(eingabe.anfrageId) && !eingabe.anfrage)
+      return { args: [{ anfrageId: eingabe.anfrageId, betragFreigegeben: eingabe.betragFreigegeben, notiz: eingabe.notiz,
+        freigegebenFuer: eingabe.freigegebenFuer ?? null, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+        objekt: { anfrageId: eingabe.anfrageId } };
+    const nr = String(eingabe.anfrage ?? eingabe.nr ?? "").match(/(\d+)/);
     if (!nr) return { unspielbar: "Kraftstoff : le geste ne nomme pas la demande par son numéro" };
-    const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : null;
+    const maRoh = eingabe.mitarbeiter ?? eingabe.maId;
+    const ma = maRoh ? (maVon(maRoh) || personVon(maRoh)) : null;
     const { anfragen = [] } = await kraftstoffRepository.uebersicht(ma ? ma.id : null);
     const marke = new RegExp(`Anfrage\\s+${nr[1]}(?!\\d)`);
-    const a = anfragen.find((x) => marke.test(String(x.grund || x.bezeichnung || ""))
+    const a = anfragen.find((x) => (String(x.nr ?? "") === nr[1] || marke.test(String(x.grund || x.bezeichnung || "")))
       && (!ma || x.maId === ma.id || x.name === ma.name));
     if (!a) return { monde: `aucune Anfrage « nr ${nr[1]} »${ma ? ` de ${ma.name}` : ""} au monde` };
     return { args: [{ anfrageId: a.id, betragFreigegeben: eingabe.betragFreigegeben,
@@ -1960,12 +2273,60 @@ export const AUFRUFER = {
     const ma = maDes(eingabe, ctx);
     if (!ma) return maFehltMotif(eingabe, ctx, "Kraftstoff");
     const b = (eingabe.schicht && eingabe.schicht.baustelle) || eingabe.baustelle || null;
-    return { args: [{
+    // 05.11.2026 — le véhicule : l'écran passe son `fahrzeugId` (choisi au
+    // parc) ; le geste le nomme par son Kennzeichen. Sans cette lecture, le
+    // verrou TÜV (`tuevTor`, kraftstoff/repository.js:503) ne voyait aucun
+    // véhicule et la demande nr 29 (TÜV expiré) passait.
+    return { args: [await mitFahrzeug({
       ...eingabe, maId: ma.id, maName: ma.name, name: ma.name,
       besonderheit: eingabe.besonderheit === undefined ? true : eingabe.besonderheit,
       schichtInfo: eingabe.schichtInfo || (b ? { baustelle: baustelleName(b) } : undefined),
       clientRequestId: eingabe.clientRequestId || `banc:${ctx.geste.id}`,
-    }], objekt: { maId: ma.id, grund: eingabe.grund || null } };
+    })], objekt: { maId: ma.id, grund: eingabe.grund || null } };
+  },
+
+  // ③ter LA CHAÎNE D'UN DOCUMENT NACHGEFÜHRT (05.11.2026). La porte retrouve
+  //    sa chaîne par l'AKTE ou les Kästen (lib/dokument/ablage.js:641) ; l'écran
+  //    passe l'Akte qu'il tient (phasec/PhaseCSchirme.jsx:341). Les gestes de
+  //    semaine la nomment en prose (« Akte B03 › Kontrolle vorbereiten ») :
+  //    sans Akte, chaque appel fondait un document neuf, et le rejeu doublait.
+  //    Le banc lit l'Akte de la Baustelle nommée (le numéro du monde
+  //    « AKTE-2026-VT2609-Bnn ») et le code du modèle (son premier mot), et
+  //    laisse tomber les clefs d'affichage.
+  "dokumentAblage.nachfuehren": async (eingabe, ctx) => {
+    const e = { ...(eingabe || {}) };
+    const prosa = ["ansicht", "umfang", "tag", "kontrolleDatum", "geste"];
+    const text = [e.akte, e.baustelle, e.ansicht].filter((x) => typeof x === "string").join(" ");
+    let akte = typeof e.akte === "string" && /^AKTE-/.test(e.akte) ? e.akte : null;
+    if (!akte && !(Array.isArray(e.baustellen) && e.baustellen.length)) {
+      const code = (text.match(/\bB(\d{2})\b/) || [])[1];
+      if (!code) return { unspielbar: "Dokumentablage : le geste ne nomme ni l'Akte ni la Baustelle dont la chaîne se nachführt" };
+      akte = `AKTE-2026-VT2609-B${code}`;
+    }
+    const daten = {};
+    for (const [k, v] of Object.entries(e)) if (!prosa.includes(k)) daten[k] = v;
+    // « akte: A9001003 » est une A-Nummer, pas une Akte : elle va sous `anr`.
+    if (typeof e.akte === "string" && /^A\d{5,}$/.test(e.akte) && !daten.anr) daten.anr = e.akte;
+    if (akte) daten.akte = akte;
+    if (!daten.vorlage && /Leistungsnachweis/i.test(String(e.grund || "") + String(e.geste || ""))) daten.vorlage = "LNW-INFRAGO";
+    if (typeof daten.baustelle === "string" && !/^\d{2}\.\d{2}-/.test(daten.baustelle)) delete daten.baustelle;
+    if (typeof daten.vorlage === "string") daten.vorlage = daten.vorlage.trim().split(/\s+/)[0];
+    if (!daten.vorlage) return { unspielbar: "Dokumentablage : le geste ne nomme pas le modèle (vorlage) que la porte exige" };
+    if (!daten.von) daten.von = (ctx.akteur && ctx.akteur.name) || null;
+    return { args: [daten], objekt: { akte: daten.akte || null, vorlage: daten.vorlage } };
+  },
+
+  // ③bis LE MESSAGE DU SAKRA-KANAL (05.11.2026). L'écran ne demande jamais qui
+  //    écrit : le crochet pose `vonName`, `vonRolle`, `vonId` depuis la SESSION
+  //    (ln/hooks.js:1360-1365) avant ce que le formulaire saisit. Le geste en
+  //    portait d'autres (« Marco Lenz » sous la session LN-Management) : le
+  //    journal signait au nom d'un tiers. Le banc joue l'écran.
+  "kanalRepository.senden": async (eingabe, ctx) => {
+    const e = { ...(eingabe || {}) };
+    const a = ctx.akteur || {};
+    return { args: [{ ...e, vonName: a.name || e.vonName, vonRolle: a.drole || e.vonRolle,
+      vonId: a.konto || e.vonId,
+      clientRequestId: e.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : undefined) }], objekt: { vonName: a.name || e.vonName } };
   },
 
   // ④ L'ABSENCE DÉPOSÉE. La porte exige une KENNUNG (abwesenheit/repository.js:98,
@@ -1982,7 +2343,42 @@ export const AUFRUFER = {
       grund: eingabe.grund || eingabe.titel || eingabe.thema || null,
       createdAt: new Date(ctx.geste.uhr).toISOString() };
     if (eingabe.ohneAu) neu.ohneAu = true;
-    const schreibe = async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; };
+    // 31.10.2026 · GS-0 — L'ÉCRIVAIN DE L'ÉCRAN LAISSE AUSSI LA TRACE DE
+    // L'APPELANT, parce que la VRAIE geste la laisse. La porte ne tient la
+    // plume que sur son chemin `direkt` (`repository.js:81-88`,
+    // `antrag_aus_durchfuehrung`) ; sur le chemin de l'ÉCRAN la trace est
+    // posée par l'appelant, juste après la porte — `App.jsx:13321`
+    // « antrag_telefonisch » pour la saisie bureau, `App.jsx:19731`
+    // « antrag_eingereicht » pour le dépôt du Mitarbeiter. L'adaptateur
+    // appelait la porte NUE : la cellule AUDIT rendait « aucune entrée au
+    // journal » et accusait la porte de ce que l'instrument ne jouait pas,
+    // alors que le Drehbuch l'attend lui-même (geste
+    // `2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3`, `werte` :
+    // « Verlauf → antrag_eingereicht »).
+    //
+    // ELLE EST DANS L'ÉCRIVAIN, ET C'EST CE QUI LA REND JUSTE : l'écrivain ne
+    // part que quand la porte écrit VRAIMENT — jamais sur `doppelt`, jamais
+    // sur un conflit, jamais sur une date fautive. C'est mot pour mot la garde
+    // de l'appelant (`App.jsx:13320` et `:19727`, « if(!tor.ok||tor.doppelt)
+    // return; »), et c'est la forme que `direktSchreiber` a déjà. Un
+    // `nachlauf` l'aurait posée APRÈS la porte, donc AUSSI au rejeu
+    // d'IDEMPOTENCE, où la porte retombe sur `doppelt` : le monde aurait
+    // changé et la cellule serait redevenue rouge par l'autre bout.
+    //
+    // QUI DÉPOSE, ET DONC QUEL MOT. L'acteur de la session est-il le
+    // Mitarbeiter de la ligne ? Alors c'est SON dépôt. Sinon c'est le bureau
+    // qui saisit pour lui. Le rôle vient de l'acteur, il n'est pas écrit ici.
+    const selbst = !!(ctx.akteur && ctx.akteur.maId && ctx.akteur.maId === ma.id);
+    const spur = { domaene: "antraege", aktion: selbst ? "antrag_eingereicht" : "antrag_telefonisch",
+      akteur: (ctx.akteur && ctx.akteur.name) || null, rolle: (ctx.akteur && ctx.akteur.drole) || null,
+      nachher: neu.status,
+      ref: { antragId: neu.id, typ: neu.typ, name: neu.name, von: neu.von, bis: neu.bis },
+      ...(neu.grund ? { grund: neu.grund } : {}) };
+    const schreibe = async (liste) => {
+      await sSet(ABWESENHEIT_KEY, liste);
+      await logEreignis(spur).catch((e) => console.warn("[banc] Verlauf", e));
+      return true;
+    };
     return { args: [{ neu, schreibe }], objekt: { id: neu.id, typ: neu.typ } };
   },
 
@@ -1990,17 +2386,234 @@ export const AUFRUFER = {
   //    la carte du parc l'affiche ; la porte veut son id
   //    (fuhrpark/repository.js:296, « Fahrzeug nicht gefunden »).
   "fuhrparkRepository.zuordnen": async (eingabe, ctx) => {
-    const f = await fahrzeugFinden(eingabe.fahrzeug);
-    if (f.monde) return f;
-    const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : null;
-    if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.mitarbeiter} » dans le monde` };
+    // 24.10.2026 · LOT GS③ — ET IL LIT AUSSI `fahrzeugId` / `mitarbeiterId`.
+    // Ce constructeur ne regardait que `eingabe.fahrzeug` et
+    // `eingabe.mitarbeiter` (les mots de l'écran). Joué comme INVERSE d'un
+    // Rückweg, il recevait l'eingabe du geste aller — qui nomme les mêmes
+    // choses par leur identifiant — et rendait « aucun Mitarbeiter
+    // « undefined » dans le monde » (`fuhrparkRepository.mitarbeiterEntfernt`,
+    // 26.11) : le banc accusait la porte de ce que son propre constructeur
+    // n'avait pas lu. Les deux écritures nomment le même objet.
+    const f = await fahrzeugFinden(eingabe.fahrzeug ?? eingabe.fahrzeugId ?? eingabe.kennzeichen);
+    // 24.10.2026 · LOT GS③ — ET `unspielbar` SE REND AUSSI. `fahrzeugFinden`
+    // a DEUX sorties sans véhicule : `monde` (le parc ne le porte pas) et
+    // `unspielbar` (le geste ne le nomme pas, l.229). Cette ligne ne testait
+    // que la première, et `f.f.id` levait trois lignes plus bas — un
+    // « Cannot read properties of undefined » que le banc comptait comme
+    // « l'essai a levé ». Le trou était latent : il ne s'ouvrait que si un
+    // Mitarbeiter était trouvé ALORS QU'aucun véhicule ne l'était, et c'est
+    // exactement ce que le Rückweg de `fuhrparkRepository.mitarbeiterEntfernt`
+    // produit (son entrée nomme m15 et aucun véhicule, m15 n'en tenant aucun).
+    if (f.monde || f.unspielbar) return f;
+    const quiMA = eingabe.mitarbeiter ?? eingabe.mitarbeiterId ?? eingabe.mitarbeiterName ?? eingabe.maId;
+    const ma = quiMA ? maVon(quiMA) : null;
+    if (!ma) return { monde: `aucun Mitarbeiter « ${quiMA === undefined ? "undefined" : quiMA} » dans le monde` };
+    // 05.11.2026 — CE QUE L'ÉCRAN A VU, ET LE MOTIF QU'IL REDEMANDE. L'écran
+    // passe toujours `erwartetMaId` (le conducteur qu'il affichait) et, quand
+    // la porte le réclame, `grund` (FuhrparkBereich.jsx:786). Ce constructeur
+    // les laissait tomber : la garde n°405 (repository.js:309) restait inerte
+    // et STALE VERSION/CAS ne pouvait pas entendre son refus. Le geste qui
+    // nomme ce qu'il a vu le garde ; sinon, ce que l'écran voit : le
+    // conducteur courant du véhicule.
+    const erwartetMaId = eingabe.erwartetMaId !== undefined ? eingabe.erwartetMaId : (f.f.mitarbeiterId || null);
     return { args: [{ fahrzeugId: f.f.id, mitarbeiterId: ma.id, mitarbeiterName: ma.name,
-      akteur: ctx.akteur.name, rolle: ctx.akteur.drole }],
+      akteur: ctx.akteur.name, rolle: ctx.akteur.drole, erwartetMaId,
+      ...(eingabe.grund ? { grund: eingabe.grund } : {}) }],
       objekt: { fahrzeugId: f.f.id, maId: ma.id } };
+  },
+  // 05.11.2026 — `fuehrerscheinSetzen(maId, daten)` PREND DEUX POSITIONS
+  // (fuhrpark/repository.js:1034) ; l'écran les sépare dans son crochet
+  // (`({ maId, ...d }) => fuehrerscheinSetzen(maId, d)`, fuhrpark/hooks.js:90)
+  // après y avoir mis ses droits (FuhrparkBereich.jsx:2226). Sans
+  // constructeur, le repli passait L'OBJET en premier : la porte rangeait un
+  // permis vide sous la clef « [object Object] », rendait « ok », et toute
+  // Zuordnung de m10 tombait ensuite sur « Kein Führerschein erfasst ».
+  "fuhrparkRepository.fuehrerscheinSetzen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const quiMA = e.maId ?? e.mitarbeiterId ?? e.mitarbeiter;
+    const ma = quiMA ? maVon(quiMA) : null;
+    if (!ma) return { monde: `aucun Mitarbeiter « ${quiMA === undefined ? "undefined" : quiMA} » dans le monde` };
+    const daten = {};
+    for (const [k, v] of Object.entries(e)) {
+      if (["maId", "mitarbeiterId", "mitarbeiter", "basis"].includes(k) || k.startsWith("_")) continue;
+      daten[k] = v;
+    }
+    return { args: [ma.id, { ...daten, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+      objekt: { maId: ma.id } };
+  },
+  // 05.11.2026 — `panneStatusSetzen(id, patch)` PREND DEUX POSITIONS
+  // (fuhrpark/repository.js:1460) ; l'écran passe `{ id, ...patch }` avec ses
+  // droits (FuhrparkBereich.jsx:1764 et :2275) et le crochet les sépare
+  // (fuhrpark/hooks.js:111). Le repli passait l'objet entier en `id` : « Ereignis
+  // nicht gefunden » pour 20 cases. Et personne ne tape l'id : on clique la
+  // carte de la panne. Le banc la retrouve donc par ce que le geste nomme —
+  // l'id quand il le PORTE, sinon le véhicule (« N-VT 2606 »), sinon le mois
+  // que la phrase date (« datée de novembre 2026 ») — et prend la plus
+  // récente. Le statut d'écran « geschätzt » est la valeur `geschaetzt` que
+  // pose le bouton « 💶 Kosten schätzen » (PANNE_STATUS, fuhrpark/logic.js:1182).
+  "fuhrparkRepository.panneStatusSetzen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const { ereignisse = [] } = await fuhrparkRepository.uebersicht();
+    let pannen = ereignisse.filter((x) => x && x.typ === "panne" && !x.geloescht && !x.deletedAt);
+    let wahl = "";
+    if (e.id && !beschreibungVon(roh.id) && typeof e.id === "string") {
+      pannen = pannen.filter((x) => x.id === e.id); wahl = `id ${e.id}`;
+    } else {
+      const fzNenner = e.fahrzeug || e.kennzeichen || e.fahrzeugId;
+      if (fzNenner) {
+        const f = await fahrzeugFinden(fzNenner);
+        if (f.monde || f.unspielbar) return f;
+        pannen = pannen.filter((x) => x.fahrzeugId === f.f.id); wahl = `panne de ${f.f.kennzeichen}`;
+      }
+      const satz = beschreibungVon(roh.id) || "";
+      const monat = /novembre 2026/i.test(satz) ? "2026-11" : /décembre 2026/i.test(satz) ? "2026-12" : null;
+      if (monat) { pannen = pannen.filter((x) => String(x.datum || "").startsWith(monat)); wahl += ` datée de ${monat}`; }
+      if (!wahl) wahl = "la panne la plus récente";
+    }
+    const p = pannen.sort((a, b) => String(b.datum || b.ts || "").localeCompare(String(a.datum || a.ts || "")))[0];
+    if (!p) return { monde: `aucune panne au parc pour ${wahl}` };
+    const patch = {};
+    for (const [k, v] of Object.entries(e)) {
+      if (["id", "fahrzeug", "kennzeichen", "fahrzeugId", "status", "basis"].includes(k) || k.startsWith("_")) continue;
+      patch[k] = v;
+    }
+    const st = e.panneStatus ?? e.status;
+    if (st != null) patch.panneStatus = String(st).replace(/ä/g, "ae").replace(/\s+/g, "_");
+    return { args: [p.id, { ...patch, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+      objekt: { id: p.id, fahrzeugId: p.fahrzeugId }, aufgeloest: wahl };
+  },
+  // 24.10.2026 · LOT GS③ — L'INVERSE DE `zuordnungPeriodeSpeichern` N'AVAIT
+  // AUCUN CONSTRUCTEUR, et le repli ne pouvait pas en tenir lieu : `listeDerTor`
+  // rend le plus long tableau de `uebersicht()`, donc un VÉHICULE ou une
+  // période selon lequel est le plus long ce jour-là. La fiche du lot K4 écrit
+  // la recette qu'elle attendait mot pour mot : « l'id de la période ouverte de
+  // m08 sur vt2609-fz-03 ». L'identifiant de la période ne naît qu'à
+  // l'exécution (`rid()`, fuhrpark/repository.js) : il se retrouve par ce qui
+  // le désigne — l'homme, le véhicule, et le fait qu'elle soit OUVERTE (`bis`
+  // vide). La porte DÉTRUIT la preuve de qui a conduit (repository.js:502) et
+  // exige donc un motif : sans motif nommé, on ne lui en invente pas un.
+  // 24.10.2026 · LOT GS③ — `freigeben(id, belegungId, bis, akteur)` PREND
+  // QUATRE ARGUMENTS POSITIONNELS (unterkunft/repository.js:661) et n'avait
+  // aucun constructeur : le repli lui passait un objet, `belegungId` arrivait
+  // undefined et la porte répondait « Belegung nicht gefunden » — un refus
+  // fabriqué par le banc, compté contre `unterkunftRepository.belegen` au
+  // Rückweg. La Belegung se retrouve par ce que la phrase nomme (l'homme), dans
+  // les Belegungen de la maison que le geste désigne.
+  // 05.11.2026 — `belegungWiederOeffnen(id, belegungId, grund, akteur)`
+  // (unterkunft/repository.js:729), cliqué sur la ligne du séjour CLOS de la
+  // maison (UnterkunftHaeuser.jsx:601). La phrase « <id de la Belegung de m11
+  // close par freigeben> » se résolvait sur la plus longue liste du module,
+  // hors de la maison : « Belegung nicht gefunden » pour 18 cases. Le banc la
+  // choisit donc DANS la maison, parmi les séjours de l'homme nommé, le
+  // dernier clos d'abord (c'est le seul que la porte peut rouvrir).
+  "unterkunftRepository.belegungWiederOeffnen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const h = await hausDes(e, "Unterkunft");
+    if (h.monde || h.unspielbar) return h;
+    const belegungen = Array.isArray(h.u.belegungen) ? h.u.belegungen : [];
+    const phrase = beschreibungVon(roh.belegungId);
+    let id = !phrase && typeof e.belegungId === "string" && belegungen.some((b) => b.id === e.belegungId) ? e.belegungId : null;
+    let aufgeloest = h.aufgeloest || null;
+    if (!id) {
+      const mNom = (phrase || "").match(/\bm(\d{2})\b/i);
+      const ma = personVon(e.mitarbeiter ?? e.maId ?? (mNom ? `M${mNom[1]}` : null));
+      const kandidaten = ma ? belegungen.filter((b) => b.maId === ma.id) : belegungen;
+      const satz = [...kandidaten.filter((b) => b.bis)].pop() || [...kandidaten].pop();
+      if (!satz || !satz.id) return { monde: `Unterkunft : « ${h.u.name} » ne porte aucun séjour${ma ? ` de ${ma.name}` : ""} à rouvrir (${belegungen.length} en tout)` };
+      id = satz.id;
+      aufgeloest = [aufgeloest, `le séjour ${satz.bis ? "clos" : "ouvert"}${ma ? ` de ${ma.name}` : ""} de « ${h.u.name} »`].filter(Boolean).join(" ; ");
+    }
+    return { args: [h.u.id, id, e.grund ?? null, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { id: h.u.id, belegungId: id }, ...(aufgeloest ? { aufgeloest } : {}) };
+  },
+  "unterkunftRepository.freigeben": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const h = await hausDes(e, "Unterkunft");
+    if (h.monde || h.unspielbar) return h;
+    const belegungen = Array.isArray(h.u.belegungen) ? h.u.belegungen : [];
+    const brut = e.belegungId;
+    const phrase = beschreibungVon(brut);
+    let id = !phrase && typeof brut === "string" && brut.trim() ? brut.trim() : null;
+    let aufgeloest = h.aufgeloest || null;
+    // 05.11.2026 : un id résolu dans une AUTRE maison se re-choisit ici, et le
+    // geste qui nomme l'homme libère SA Belegung, pas la dernière de la maison.
+    if (id && !belegungen.some((b) => b.id === id)) id = null;
+    const ma = personVon(e.mitarbeiter ?? e.person ?? e.maId ?? e.wer);
+    const desMa = ma ? belegungen.filter((b) => b.maId === ma.id) : [];
+    if (!id) {
+      if (!belegungen.length) return { monde: `Unterkunft : « ${h.u.name} » ne porte aucune Belegung à libérer` };
+      if (ma && !phrase && !desMa.length) return { monde: `Unterkunft : « ${h.u.name} » ne loge pas ${ma.name}` };
+      const satz = phrase ? satzWaehlen(belegungen, phrase, "belegungId") : (desMa.length ? desMa[desMa.length - 1] : belegungen[belegungen.length - 1]);
+      if (!satz || !satz.id) return { monde: `Unterkunft : aucune Belegung de « ${h.u.name} » ne répond à « ${String(phrase || brut).slice(0, 70)} » (${belegungen.length} en tout)` };
+      id = satz.id;
+      aufgeloest = [aufgeloest, `la phrase désigne une Belegung parmi les ${belegungen.length} de « ${h.u.name} »`].filter(Boolean).join(" ; ");
+    }
+    return { args: [h.u.id, id, e.bis || null, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { id: h.u.id, belegungId: id }, ...(aufgeloest ? { aufgeloest } : {}) };
+  },
+  // 24.10.2026 · LOT GS③ — LA REPRISE D'UN REFUS SE DÉSIGNE PAR SON `lfd`, et
+  // le `lfd` porte l'HEURE que seul le refus connaît (koordination/repository
+  // .js:1840, « Vertagung nicht gefunden »). La fiche l'écrit donc avec un trou
+  // (« material_nicht_bereit:VT2609-B04|abgelehnt|<zeit rendue par le refus> »)
+  // que rien ne remplissait : `lfd` n'est pas un champ d'identifiant, donc
+  // `beschreibungenAufloesen` ne le regardait même pas. On apparie sur la part
+  // CERTAINE du `lfd` — tout ce qui précède le trou — et on préfère une reprise
+  // encore ouverte, puisque c'est elle que le geste veut reprendre.
+  "koordinationRepository.entscheidungAufschubZuruecknehmen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const grund = String(e.grund ?? "").trim();
+    const wer = e.wer || (ctx.akteur && ctx.akteur.name) || null;
+    const brut = String(e.lfd ?? "").trim();
+    if (!brut) return { unspielbar: "Koordination : le geste ne nomme pas le `lfd` de la Vertagung à reprendre" };
+    if (!/[<{]/.test(brut)) return { args: [{ lfd: brut, grund, wer }], objekt: { lfd: brut } };
+    const prefixe = brut.slice(0, brut.search(/[<{]/));
+    let liste = [];
+    try {
+      const u = await koordinationRepository.uebersicht({ drole: (ctx.akteur && ctx.akteur.drole) || "master" });
+      liste = Array.isArray(u.entscheidungAufschuebe) ? u.entscheidungAufschuebe : [];
+    } catch (err) { return { monde: `Koordination : les Vertagungen ne se lisent pas (${err.message})` }; }
+    const cand = liste.filter((x) => x && String(x.lfd || "").startsWith(prefixe));
+    const vivant = cand.filter((x) => x.zurueckgezogen !== true);
+    const choisi = (vivant.length ? vivant : cand)[(vivant.length ? vivant : cand).length - 1];
+    if (!choisi) return { monde: `Koordination : aucune Vertagung dont le lfd commence par « ${prefixe} » (${liste.length} au registre)` };
+    return { args: [{ lfd: choisi.lfd, grund, wer }], objekt: { lfd: choisi.lfd },
+      aufgeloest: `le lfd est complété par le registre : ${cand.length} candidate(s) sur ${prefixe}, ${vivant.length} encore ouverte(s)` };
+  },
+  "fuhrparkRepository.zuordnungPeriodeLoeschen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const grund = String(e.grund ?? "").trim();
+    if (!grund) return { unspielbar: "Fuhrpark : la porte détruit la preuve de qui a conduit et exige un motif (repository.js:516) ; le geste n'en nomme aucun, et le banc n'en invente pas un" };
+    const rolle = e.rolle || (ctx.akteur && ctx.akteur.drole) || null;
+    const phrase = beschreibungVon(e.id);
+    let id = !phrase && typeof e.id === "string" && e.id.trim() ? e.id.trim() : null;
+    let aufgeloest = null;
+    if (!id) {
+      if (!phrase) return { unspielbar: "Fuhrpark : le geste ne nomme pas la période à retirer (ni identifiant, ni phrase qui la désigne)" };
+      let zuordnungen = [];
+      try { ({ zuordnungen = [] } = await fuhrparkRepository.uebersicht()); }
+      catch (err) { return { monde: `Fuhrpark : l'historique des périodes ne se lit pas (${err.message})` }; }
+      const h = hinweise(phrase);
+      const fz = (phrase.match(/vt2609-fz-\d+/i) || [])[0];
+      const offen = /\bouvert|\boffen|\blaufend/i.test(phrase);
+      const cand = zuordnungen.filter((z) => z && typeof z === "object"
+        && (!h.maId || String(z.mitarbeiterId || "").toLowerCase() === h.maId)
+        && (!fz || String(z.fahrzeugId || "").toLowerCase() === fz.toLowerCase())
+        && (!offen || !String(z.bis || "").trim()));
+      if (!cand.length) {
+        return { monde: `Fuhrpark : aucune période${h.maId ? ` de ${h.maId}` : ""}${fz ? ` sur ${fz}` : ""}${offen ? " et ouverte" : ""} dans l'historique (${zuordnungen.length} en tout)` };
+      }
+      const choisi = cand[cand.length - 1];
+      id = choisi.id;
+      aufgeloest = `la phrase désigne la période ${h.maId ? `de ${h.maId} ` : ""}${fz ? `sur ${fz} ` : ""}${offen ? "ouverte " : ""}: ${cand.length} candidate(s) sur ${zuordnungen.length}, la dernière retenue`;
+    }
+    return { args: [{ id, rolle, grund }], objekt: { id }, ...(aufgeloest ? { aufgeloest } : {}) };
   },
   "fuhrparkRepository.protokollAnlegen": async (eingabe, ctx) => {
     const f = await fahrzeugFinden(eingabe.fahrzeug);
-    if (f.monde) return f;
+    // Même trou latent qu'à `zuordnen` ci-dessus, même remède.
+    if (f.monde || f.unspielbar) return f;
     const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : null;
     if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.mitarbeiter} » dans le monde` };
     // Le relevé du compteur est un CHIFFRE, lu sur le tableau de bord
@@ -2158,6 +2771,36 @@ export const AUFRUFER = {
   //    écrit `akteur: "p-rolle-lohn"` nomme un COMPTE là où l'écran passe un
   //    homme, et c'est ce compte qui atterrissait dans la colonne « qui » du
   //    journal.
+  // 05.11.2026 — LES QUATRE AUTRES PORTES POSITIONNELLES DU BUREAU. Sans
+  //    adaptateur, elles partaient en un seul OBJET (modus « objet », preuve du
+  //    26.11) : `konditionSetzen(maId, patch, akteur, monat)` recevait l'objet
+  //    entier comme maId, akteur et monat vides — la porte jugeait le mois
+  //    COURANT et le journal disait « Lohnbüro ». Les formes sont celles de
+  //    l'écran : BueroTab.jsx:453-467 (konditionSetzen(kForm.maId, {…}, wer,
+  //    monat)), :493 (konditionEntfernen(maId, wer, text, monat)), :916
+  //    (monatPruefen(monat, wer)), :898 (monatOeffnen(monat, grund, wer,
+  //    drole, schreibRechte)). `wer` vient de la SESSION, comme pour
+  //    monatSchliessen.
+  "bueroRepository.konditionSetzen": async (eingabe, ctx) => {
+    const ma = maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Büro-Kondition");
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [ma.id, { ...(eingabe.patch || {}) }, ctx.akteur.name, monat], objekt: { maId: ma.id, monat } };
+  },
+  "bueroRepository.konditionEntfernen": async (eingabe, ctx) => {
+    const ma = maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Büro-Kondition");
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [ma.id, ctx.akteur.name, eingabe.grund, monat], objekt: { maId: ma.id, monat } };
+  },
+  "bueroRepository.monatPruefen": async (eingabe, ctx) => {
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [monat, ctx.akteur.name], objekt: { monat } };
+  },
+  "bueroRepository.monatOeffnen": async (eingabe, ctx) => {
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [monat, eingabe.grund, ctx.akteur.name, ctx.akteur.drole], objekt: { monat } };
+  },
   "bueroRepository.monatSchliessen": async (eingabe, ctx) => ({
     args: [eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7),
       ctx.akteur.name, ctx.akteur.drole],
@@ -2222,6 +2865,18 @@ export const AUFRUFER = {
   // ⑭ LE STATUT D'UNE AUFGABE. Le geste la nomme tantôt par son id, tantôt
   //    par son TITRE, comme la carte de l'écran l'affiche. La porte veut l'id
   //    (koordination/repository.js:391, « Aufgabe nicht gefunden »).
+  // 31.10.2026 · K1-M16-BAU — L'EMBAUCHE A UNE PORTE. `stammdaten.neuerMitarbeiterMitSpur`
+  //    est exportée par src/modules/verwaltung/mitarbeiterAnlegen.js (la même fiche que « + Mitarbeiter »,
+  //    sous une clef FIXE si le geste la nomme). Le geste nomme l'homme par `maId` (ou `id`) ; ses
+  //    autres champs sont ceux que l'écran pose un à un. La session n'entre PAS dans la fiche : elle
+  //    ne sert qu'à la garde (`stammGruppeDarf("mitarbeiter")`, celle du bouton).
+  "stammdaten.neuerMitarbeiterMitSpur": async (eingabe) => {
+    const { maId, id, ...felder } = eingabe || {};
+    const kennung = id || maId || null;
+    if (!felder.name) return { unspielbar: "Einstellung : le geste ne nomme pas la personne" };
+    return { args: [{ ...(kennung ? { id: kennung } : {}), ...felder }], objekt: { id: kennung, name: felder.name } };
+  },
+
   "koordinationRepository.todoStatus": async (eingabe, ctx) => {
     const { todos = [] } = await koordinationRepository.uebersicht({ drole: ctx.akteur.drole });
     const titre = eingabe.aufgabe || eingabe.titel || null;
@@ -2234,8 +2889,30 @@ export const AUFRUFER = {
     if (!t) return { monde: eingabe.id ? `aucune Aufgabe « ${eingabe.id} » au monde (${todos.length} au registre)`
       : `aucune Aufgabe « ${String(titre).slice(0, 50)} » au monde (${todos.length} au registre)` };
     return { args: [{ id: t.id, status: eingabe.status, wer: ctx.akteur.name, rolle: ctx.akteur.drole,
-      nachbesserung: eingabe.nachbesserung, blockGrund: eingabe.blockGrund, nachweis: eingabe.nachweis }],
+      nachbesserung: eingabe.nachbesserung, blockGrund: eingabe.blockGrund, nachweis: eingabe.nachweis,
+      // 05.11.2026 — le motif du Wiederöffnen (aufgabe.js:483, « braucht:
+      // grund ») passe ; l'adaptateur le jetait, la garde ne le voyait jamais.
+      ...(eingabe.grund !== undefined ? { grund: eingabe.grund } : {}) }],
       objekt: { id: t.id, status: eingabe.status } };
+  },
+  // 05.11.2026 — LE RETRAIT D'UNE ORGANISATION ET LA LEVÉE D'UNE PRÜFUNG
+  // SIGNENT PAR LA ROLLE DE SESSION, PAS PAR CE QUE LE CAHIER RECOPIE. Les
+  // deux portes jugent `wer` (darfOrganisationZuruecknehmen,
+  // darfPruefungAufheben, koordination/logic.js) ; l'écran passe toujours
+  // `wer: akteur` (TeamleiterBereich.jsx:1561 et :689), et `akteur` est la
+  // `drole` de la session (App.jsx:6076, `akteur={drole}`). Le cahier écrivait
+  // `wer: "chefin"` en dur : le mauvais acteur (einsatzleiter) signait donc
+  // « chefin » et passait — le banc accusait la porte d'un trou de droit
+  // qu'elle n'a pas. Même règle pour les deux : la session l'emporte.
+  "koordinationRepository.todoOrganisationZurueckziehen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    return { args: [{ id: e.id, wer: (ctx.akteur && ctx.akteur.drole) || e.wer || null, grund: e.grund }],
+      objekt: { id: e.id } };
+  },
+  "koordinationRepository.todoPruefungAufheben": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    return { args: [{ id: e.id, wer: (ctx.akteur && ctx.akteur.drole) || e.wer || null, grund: e.grund,
+      ...(e.status ? { status: e.status } : {}) }], objekt: { id: e.id } };
   },
 
   // ============================================================
@@ -2269,10 +2946,32 @@ export const AUFRUFER = {
       objekt: { id: a.id, status: eingabe.entscheidung || eingabe.status } };
   },
 
+  // ①b 31.10.2026 · FEHLER 71 (b) — LA REPRISE PAR SON AUTEUR. Le geste dit
+  //    l'homme et le TYPE ; la porte veut l'id de SA demande ouverte, son nom
+  //    (`wer`), l'unique écrivain de la clef, et le schalter tel que le geste
+  //    le porte (Standard AUS : sans `schalter: true`, la porte rend `aus`).
+  "abwesenheitTor.zurueckziehen": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter) || maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Abwesenheit");
+    const typ = eingabe.art || eingabe.typ || null;
+    const liste = await abwesenheitTor.liste();
+    const seine = liste.filter((a) => a && a.mitarbeiterId === ma.id && (!typ || a.typ === typ));
+    if (!seine.length) return { monde: `aucune demande${typ ? ` « ${typ} »` : ""} de ${ma.name} au registre des absences (${liste.length} en tout)` };
+    const a = seine[seine.length - 1];
+    const schreibe = async (l) => { await sSet(ABWESENHEIT_KEY, l); return true; };
+    return { args: [{ id: a.id, wer: a.name || ma.name, grund: eingabe.grund || null,
+      jetzt: new Date(ctx.geste.uhr).toISOString(), schreibe, schalter: eingabe.schalter === true }],
+      objekt: { id: a.id, status: a.status } };
+  },
+
   // ② ET ③ LE TANKBELEG. Le geste nomme l'Anfrage par son NUMÉRO ; la porte
   //    veut l'id de la transaction (repository.js:639) pour le dépôt, et l'id
   //    du Beleg (repository.js:1538) pour la vérification.
   "kraftstoffRepository.belegEinreichen": async (eingabe, ctx) => {
+    // 05.11.2026 (lot S2) — la transaction déjà lue au Leitstand par le
+    //  résolveur des gabarits : l'écran du Mitarbeiter envoie sur ELLE.
+    if (typeof eingabe.transaktionId === "string" && eingabe.transaktionId && !beschreibungVon(eingabe.transaktionId) && !(eingabe.nr ?? eingabe.anfrage ?? eingabe.beleg))
+      return { args: [{ ...ohneBasis(eingabe), maId: (maDes(eingabe, ctx) || {}).id || eingabe.maId || null }], objekt: { transaktionId: eingabe.transaktionId } };
     const r = await anfrageVonNummer(eingabe, ctx);
     if (r.monde || r.unspielbar) return r;
     const tx = r.a.transaktion || null;
@@ -2283,6 +2982,8 @@ export const AUFRUFER = {
       objekt: { transaktionId: tx.id, nr: r.nr } };
   },
   "kraftstoffRepository.belegPruefen": async (eingabe, ctx) => {
+    if (typeof eingabe.belegId === "string" && eingabe.belegId && !beschreibungVon(eingabe.belegId) && !(eingabe.nr ?? eingabe.anfrage ?? eingabe.beleg))
+      return { args: [{ ...ohneBasis(eingabe), bearbeiter: ctx.akteur.name }], objekt: { belegId: eingabe.belegId } };
     const r = await anfrageVonNummer(eingabe, ctx);
     if (r.monde || r.unspielbar) return r;
     const b = r.a.beleg || null;
@@ -2292,8 +2993,64 @@ export const AUFRUFER = {
       objekt: { belegId: b.id, nr: r.nr } };
   },
 
+  // ③bis LE BAIL D'UN LOGEMENT (05.11.2026). La porte prend `(daten, akteur)`
+  //    (unterkunft/repository.js:1407) et garde sa clef dans `daten`
+  //    (`daten.clientRequestId`, repository.js:1428). L'écran la frappe
+  //    toujours (UnterkunftVertraege.jsx:68 : `{ ...form, clientRequestId:
+  //    neuRuf() }`) ; le chemin positionnel du banc passait `daten` SANS elle,
+  //    et DOUBLE CLICK comme IDEMPOTENCE comptaient deux baux — un doublon
+  //    qu'aucun doigt ne produit. Même geste, même clef : `lauf4:<geste.id>`.
+  "unterkunftVertragRepository.anlegen": async (eingabe, ctx) => {
+    const d = gabaritAufloesen(eingabe.daten || {}, ctx);
+    const ruf = d.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null);
+    return { args: [{ ...d, clientRequestId: ruf }, eingabe.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { unterkunftId: d.unterkunftId } };
+  },
   // ④ L'ACOMPTE D'UN LOGEMENT. La porte prend TROIS arguments positionnels
   //    (unterkunft/repository.js:1398) et le geste nomme la maison par son nom.
+  // 05.11.2026 — LE PLAN ET LA CLARIFICATION D'UN BAIL. `planErzeugen(vertragId,
+  // bisMonat, akteur)` (unterkunft/repository.js:1641) et `klaerung(id, an,
+  // akteur, grund)` (l.1721) prennent des positions, et leur geste nomme le
+  // BAIL (« <id du contrat de vt2609-uk-03, posé par …anlegen> »), que la
+  // liste de la porte des paiements ne tient pas : « Vertrag nicht gefunden »,
+  // « Zahlung nicht gefunden ». Le bail se lit au registre des baux, avec la
+  // carte des maisons (même choix que les portes des baux) ; l'échéance a un
+  // id DÉTERMINISTE `uz:<vertragId>:<monat>` (l.1607), que le geste écrit
+  // autour de sa phrase.
+  // 05.11.2026 — LES DÉCISIONS D'UNTERKUNFT ET LEURS CANDIDATS. Les portes
+  // prennent `{ id, … }` (unterkunft/repository.js:1964, :1988, :2015) ; la
+  // phrase (« <id de la Entscheidung wahl unterkunft au schritt gewaehlt,
+  // posée par entscheidungFesthalten> », « <id du candidat posé par
+  // kandidatHinzufuegen> ») se résolvait sur la liste la plus longue — une
+  // décision RETIRÉE (« Diese Entscheidung wurde zurückgenommen ») ou aucune
+  // (« Kandidat nicht gefunden »). Le banc lit la liste que la phrase nomme
+  // (décisions ou candidats), garde ce qu'elle dit (wahl, schritt) et prend la
+  // dernière vivante ; si aucune ne l'est plus, la dernière (l'onglet resté
+  // ouvert clique la carte que le passage vient de changer).
+  "unterkunftEntscheidungRepository.schrittSetzen": async (eingabe, ctx) => entscheidungTor(eingabe, ctx, "entscheidung"),
+  "unterkunftEntscheidungRepository.rueckblickSetzen": async (eingabe, ctx) => entscheidungTor(eingabe, ctx, "entscheidung"),
+  "unterkunftEntscheidungRepository.kandidatEntfernen": async (eingabe, ctx) => entscheidungTor(eingabe, ctx, "kandidat"),
+  "unterkunftZahlungRepository.planErzeugen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const v = await vertragDerPhrase(roh.vertragId, e.vertragId);
+    if (v.monde) return v;
+    return { args: [v.id, e.bisMonat || null, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { vertragId: v.id }, aufgeloest: v.aufgeloest };
+  },
+  "unterkunftZahlungRepository.klaerung": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = String(((ctx.geste && ctx.geste.eingabe) || {}).id || e.id || "");
+    const m = roh.match(/^uz:(.+):(\d{4}-\d{2})$/);
+    let id = e.id; let aufgeloest = null;
+    if (m && beschreibungVon(m[1])) {
+      const v = await vertragDerPhrase(m[1], null);
+      if (v.monde) return v;
+      id = `uz:${v.id}:${m[2]}`; aufgeloest = v.aufgeloest;
+    }
+    return { args: [id, e.an ?? true, e.akteur || (ctx.akteur && ctx.akteur.name) || null, e.grund ?? null],
+      objekt: { id }, ...(aufgeloest ? { aufgeloest } : {}) };
+  },
   "unterkunftZahlungRepository.erfassen": async (eingabe, ctx) => {
     const nom = String(eingabe.unterkunft || eingabe.name || "").trim();
     const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
@@ -2327,6 +3084,82 @@ export const AUFRUFER = {
       objekt: { maId: ma.id, thema } };
   },
 
+  // ⑤ bis · LE COMPTE DE CONGÉS (31.10.2026 · FEHLER 53). La porte veut trois
+  //    POSITIONS — `urlaubSpeichern(maId, konto, akteur)`,
+  //    verwaltung/repository.js:2000, exposée l.3529 — et sept des huit gestes
+  //    du Drehbuch nomment bien `maId`. Le huitième nomme son homme
+  //    « mitarbeiter », comme l'écran le montre ; il n'avait aucun adaptateur
+  //    ici, et le défaut qui suit n'est pas le sien seul.
+  //
+  //    CE QUE LE BANC EN FAISAIT : `argumenteNachSignatur` exige que CHAQUE
+  //    nom de paramètre se remplisse ; `maId` manquait, le repli « objet »
+  //    prenait la main, et la porte recevait UN objet en PREMIER argument.
+  //    `konto` valait donc `undefined`, et elle levait sur `konto.jahr`
+  //    (l.2033). Le synonyme existait pourtant déjà, mais trop tard : la table
+  //    `IDENTITAET` (l.976, « l'homme : mitarbeiter → son id ») n'est appliquée
+  //    que par `mitSitzung`, c'est-à-dire sur les chemins « objet » et
+  //    « sondage » — JAMAIS avant la lecture de la signature. Un geste qui
+  //    nomme l'homme sous l'autre nom de la maison se dégradait ainsi en appel
+  //    mal formé, en silence.
+  //
+  //    POURQUOI PERSONNE NE L'AVAIT VU : la garde refusait d'abord. Le QCM B7 b
+  //    (Inhaber 30.10.2026) a donné à la Lohn le domaine `urlaubkonto`
+  //    (roles.js:1746 ; carte `je`, repository.js:3608), la garde laisse
+  //    passer, et l'appel mal formé est arrivé au corps pour la première fois.
+  //    Le droit est juste et n'est pas touché : c'est l'appel qui était faux.
+  //
+  //    L'adaptateur rend donc à cette porte ce que ses pareilles ont déjà
+  //    (règle D, « la maison, la chose, l'acteur ») : l'homme résolu sur le
+  //    monde, et un `monde` NOMMÉ quand le monde ne le porte pas — le même
+  //    verdict que les dix autres gestes de M16, dont le monde VT2609 ne
+  //    construit pas la fiche.
+  "verwaltungRepository.urlaubSpeichern": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter || eingabe.maName) || maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Urlaubskonto");
+    const konto = eingabe.konto && typeof eingabe.konto === "object" ? eingabe.konto : null;
+    if (!konto) return { unspielbar: "Urlaubskonto : le geste ne porte pas le compte (jahr, anspruch, uebertrag)" };
+    return { args: [ma.id, konto, ctx.akteur.name], objekt: { maId: ma.id, jahr: konto.jahr ?? null } };
+  },
+
+  // ⑤ ter · LE PASSAGE D'ANNÉE DU MÊME COMPTE (31.10.2026 · nachlauf FEHLER
+  //    53). La SŒUR de la porte ci-dessus, sur le MÊME domaine `urlaubkonto`
+  //    (carte `je`, verwaltung/repository.js:3608, qui les nomme toutes les
+  //    deux) et avec la même forme : trois POSITIONS —
+  //    `urlaubJahrUebernehmen(maId, jahr, akteur)`, repository.js:2144,
+  //    exposée l.3532. Elle n'avait pas d'adaptateur non plus.
+  //
+  //    LE CORPUS : sept gestes appellent cette porte. SIX nomment `maId`
+  //    (« m03 ») et passaient donc par la lecture de signature — mesuré,
+  //    `modus: "signature"`, sur 2026-11-26 z570/z572/z573/z894/z928,
+  //    2026-11-27 z509 et 2026-12-04 z446. Le SEPTIÈME,
+  //    2027-01-04|verwaltung|urlaub-jahreswechsel|M01#regression, nomme son
+  //    homme « mitarbeiter » et ne nomme aucun acteur : `maId` ne se
+  //    remplissait pas, le repli « objet » prenait la main.
+  //
+  //    ET CELLE-CI EST PIRE QUE SA SŒUR, parce qu'elle NE LÈVE PAS.
+  //    `urlaubSpeichern` jetait sur `konto.jahr`, et un jet se voit. Ici la
+  //    garde `if (!maId) throw` (l.2145) ne mord pas — un OBJET est vrai ;
+  //    l'objet sert ensuite de clef dans `(S.urlaubKonto || {})[maId]`
+  //    (l.2148), ne trouve rien, et l.2149 rend posément
+  //    `{ uebernommen: 0, konto: null }`. Mesuré sur la ligne de preuve du
+  //    04.01.2027 : `aufruf.modus: "objet"`, cette rückgabe exacte, et
+  //    `ergebnis: ok`. LE REGISTRE A DONC INSCRIT « ok » POUR UNE PORTE QUI
+  //    N'A RIEN FAIT, et aucune colonne ne pouvait le dire : un silence qui
+  //    passe pour un succès ne se distingue pas d'un vrai passage d'année.
+  //
+  //    LES SIX AUTRES NE PERDENT RIEN, et ce n'est pas une espérance : par la
+  //    signature, `akteur` est un champ de SESSION (SITZUNGSFELD, l.871), donc
+  //    le nom que le geste écrit lui-même n'a jamais été celui qui part à la
+  //    porte. Les trois positions sont les mêmes des deux côtés. La
+  //    contre-épreuve est JOUÉE sur le 26.11, qui en porte cinq.
+  "verwaltungRepository.urlaubJahrUebernehmen": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter || eingabe.maName) || maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Urlaubskonto");
+    const jahr = +eingabe.jahr || null;
+    if (!jahr) return { unspielbar: "Urlaubskonto : le geste ne nomme pas l'année que l'on ouvre" };
+    return { args: [ma.id, jahr, ctx.akteur.name], objekt: { maId: ma.id, jahr } };
+  },
+
   // ⑥ ET ⑦ LE RETOUR DE MATÉRIEL. Le geste nomme l'article par son nom (la
   //    porte veut son id, material/repository.js:1458) ; la décision se prend
   //    sur l'id de la Rückgabe (l.1510), et le geste la nomme par son objet.
@@ -2358,8 +3191,17 @@ export const AUFRUFER = {
       ablehnen: "abgelehnt", abgelehnt: "abgelehnt" };
     const status = MOT[String(eingabe.entscheidung || eingabe.status || "").toLowerCase()] || null;
     if (!status) return { unspielbar: `Rückgabe : « ${eingabe.entscheidung || eingabe.status} » n'est ni une acceptation ni un refus (material/repository.js:1508)` };
-    return { args: [{ id: r.id, status, wer: ctx.akteur.name, notiz: eingabe.notiz || eingabe.grund || null }],
-      objekt: { id: r.id, status } };
+    // 05.11.2026 — LE RÔLE QUE L'ÉCRAN PASSE. MaterialVerfolgung.jsx:653 appelle
+    //  la porte avec `rolle: drole` ; la garde (materialRechtFehler,
+    //  repository.js:161) lit ce rôle. L'adaptateur le laissait tomber : la
+    //  porte refusait « Nur die Materialverwaltung … » au Material lui-même
+    //  (dix gestes de la course 8), et WRONG ACTOR / LIVE RIGHT REMOVED
+    //  passaient sur un refus que n'importe quel rôle aurait reçu. La session
+    //  (rôle, droits vivants) entre comme pour toute porte à objet ; un rôle
+    //  ou des droits que le geste nomme lui-même l'emportent.
+    const roh = { id: r.id, status, wer: ctx.akteur.name, notiz: eingabe.notiz || eingabe.grund || null };
+    for (const k of ["rolle", "schreibRechte"]) if (Object.prototype.hasOwnProperty.call(eingabe, k)) roh[k] = eingabe[k];
+    return { args: [mitSitzung(roh, ctx)], objekt: { id: r.id, status } };
   },
 
   // ⑧ L'AFFECTATION D'UN COÛT. Le geste nomme la position par sa désignation ;
@@ -2486,8 +3328,11 @@ export const AUFRUFER = {
     const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
     const seine = antraege.filter((a) => a.mitarbeiterId === ma.id && a.typ === eingabe.typ);
     const offen = seine.filter((a) => ["beantragt", "pruefung", "rueckfrage"].includes(a.status));
+    // 05.11.2026 — l'id nommé d'abord : la carte de l'écran porte son Antrag
+    //  (même raison que antragLoeschen, plus haut).
+    const direkt = typeof eingabe.id === "string" && eingabe.id ? (antraege.find((x) => x && x.id === eingabe.id) || { id: eingabe.id }) : null;
     // La demande ouverte d'abord ; sinon la dernière (le même clic rejoué sur une demande déjà tranchée).
-    const a = offen[offen.length - 1] || seine[seine.length - 1];
+    const a = direkt || offen[offen.length - 1] || seine[seine.length - 1];
     if (!a) return { monde: `aucune demande « ${eingabe.typ} » de ${ma.name}` };
     return {
       args: [{ id: a.id, status: eingabe.status, notiz: eingabe.notiz, bearbeitetVon: ctx.akteur.name, darfEntscheiden: true }],
@@ -2622,10 +3467,59 @@ export const AUFRUFER = {
     const champs = Object.keys(eingabe || {}).filter((k) => k !== "basis" && k !== "_zweitesOnglet");
     return { unspielbar: `le geste décrit une saisie à l'écran (${champs.map((c) => `« ${c} »`).join(", ") || "aucun champ"}) au lieu de porter le bloc « sd » que la porte écrit : bâtir ce bloc reviendrait à refaire l'écran dans le banc. Ce geste demande une recette d'écran, pas un appel de porte.` };
   },
+  // 05.11.2026 · train 18 — LA BASCULE PFLICHT PREND UNE CIBLE OPTIONNELLE.
+  //  `dokumentTypPflichtUmschalten(id, akteur, pflicht)` (repository.js:663) :
+  //  `pflicht` booléen est la cible que l'écran pose ; absente, la porte
+  //  bascule sur l'état écrit (n°402, appelants historiques). Le remplissage
+  //  par signature exigeait le champ sur le geste et retombait sinon sur
+  //  modus:objet — la porte recevait un objet en guise d'id. L'adaptateur
+  //  remplit `id` et `akteur` par les mêmes règles que la signature, et passe
+  //  la cible SEULEMENT si le geste la porte en booléen : sans elle, la porte
+  //  bascule, et la preuve le dit.
+  "verwaltungRepository.dokumentTypPflichtUmschalten": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const ziel = typeof e.pflicht === "boolean" ? e.pflicht : undefined;
+    const args = argumenteNachSignatur(null, { ...e, pflicht: ziel }, ctx);
+    if (!args) return { unspielbar: "la signature (id, akteur, pflicht) ne se remplit pas : le geste ne nomme pas le Dokumenttyp (« id »)" };
+    return { args, objekt: { id: args[0] },
+      aufgeloest: ziel === undefined
+        ? "le geste ne porte pas de cible « pflicht » : la porte bascule sur l'état écrit (n°402)"
+        : `cible « pflicht » du geste : ${ziel}` };
+  },
 
   "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),
   "notificationsRepository.sendeAlle": async (eingabe) => avisTor(eingabe, "liste", Array.isArray),
 
+  // 05.11.2026 · LA LIVRAISON PSA ET SA REPRISE, DÉSIGNÉES COMME À L'ÉCRAN.
+  //  L'écran passe l'id de la ligne cliquée : `vw.psaBestellungLiefern(b.id)`
+  //  (VerwaltungBereich.jsx:2743) et `vw.psaLieferungStornieren({ id: b.id,
+  //  grund, akteur, drole: rolle })` (:2933). Les gestes de fiche portent
+  //  l'id, ils passent tels quels. Les gestes du Drehbuch v3 du 08.12
+  //  (« psa-liefern », « psa-lieferung-zuruecknehmen ») ne nomment que l'écran,
+  //  le montant et le mois : la ligne est celle que ces faits désignent dans
+  //  le magasin de la porte — une Bestellung « bestellt » de ce montant et de
+  //  ce mois pour livrer ; la dernière livrée pour reprendre. Aucune ligne
+  //  ne répond : `monde`, nommé, jamais une ligne au hasard.
+  "verwaltungRepository.psaBestellungLiefern": async (eingabe, ctx) => {
+    if (eingabe.id) return { args: [eingabe.id], objekt: { id: eingabe.id } };
+    const S = await ctx.tor.objekt.uebersicht();
+    const monat = eingabe.monat || String(ctx.tag || "").slice(0, 7);
+    const b = [...(S.psaBestellungen || [])].reverse().find((x) => x && x.status !== "geliefert"
+      && (eingabe.betrag == null || Math.round(+x.betrag * 100) === Math.round(+eingabe.betrag * 100))
+      && String(x.datum || "").slice(0, 7) === monat);
+    if (!b) return { monde: `aucune PSA-Bestellung non livrée de ${eingabe.betrag ?? "?"} € datée de ${monat} au magasin` };
+    return { args: [b.id], objekt: { id: b.id }, aufgeloest: `Bestellung non livrée de ${b.betrag} € du ${b.datum}` };
+  },
+  "verwaltungRepository.psaLieferungStornieren": async (eingabe, ctx) => {
+    const akteur = eingabe.akteur || (ctx.akteur && ctx.akteur.name) || null;
+    const drole = eingabe.drole || (ctx.akteur && ctx.akteur.drole) || null;
+    if (eingabe.id) return { args: [{ id: eingabe.id, grund: eingabe.grund, akteur, drole }], objekt: { id: eingabe.id } };
+    const S = await ctx.tor.objekt.uebersicht();
+    const b = (S.psaBestellungen || []).filter((x) => x && x.status === "geliefert")
+      .sort((x, y) => String(x.geliefertAm || "").localeCompare(String(y.geliefertAm || ""))).pop();
+    if (!b) return { monde: "aucune PSA-Bestellung livrée au magasin : rien à reprendre" };
+    return { args: [{ id: b.id, grund: eingabe.grund, akteur, drole }], objekt: { id: b.id }, aufgeloest: `dernière Bestellung livrée (${b.geliefertAm})` };
+  },
   "verwaltungRepository.dokumentAblaufMelden": async (eingabe, ctx) => {
     const jetzt = eingabe.now || eingabe.jetzt || (ctx.geste && ctx.geste.uhr) || null;
     const now = jetzt ? new Date(jetzt) : new Date();
@@ -2684,6 +3578,13 @@ export const AUFRUFER = {
 // ------------------------------------------------------------
 const BESCHREIBUNG = /^\s*[<{][^>}]{3,}[>}]\s*$/;
 const LESE_METHODEN = ["uebersicht", "liste", "list", "alle", "laden", "lesen"];
+/** 05.11.2026 — les Ausgaben que chaque bouton du Journal Material vise (voir `listeDerTor`). */
+const JOURNAL_AUSGABE = Object.freeze({
+  ausgabeStornieren: (b) => !b.storniert,
+  stornoAufheben: (b) => !!b.storniert,
+  fehlschlagVerbuchen: (b) => !b.fehlgeschlagen && !b.storniert,
+  fehlschlagAufheben: (b) => !!b.fehlgeschlagen,
+});
 
 /** Le champ porte-t-il un identifiant ? (`id`, `transaktionId`, `projektId`) */
 const istIdFeld = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
@@ -2694,7 +3595,7 @@ export function beschreibungVon(v) {
 }
 
 /** La liste que la porte tient : son tableau le plus fourni, ou null. */
-async function listeDerTor(tor) {
+async function listeDerTor(tor, feld = null, phrase = "") {
   const o = tor && tor.objekt;
   if (!o) return null;
   for (const m of LESE_METHODEN) {
@@ -2702,7 +3603,68 @@ async function listeDerTor(tor) {
     let r = null;
     try { r = await o[m](); } catch { continue; }
     if (Array.isArray(r)) return r;
+    // 05.11.2026 — LES QUATRE PORTES DU JOURNAL MATERIAL VISENT UNE LIGNE
+    //  D'AUSGABE (`S.bewegungen.find(…)` puis `typ !== "ausgabe"` → « Ausgabe
+    //  nicht gefunden », material/repository.js:1373, :1698, :2385). Leur
+    //  méthode ne nomme aucune liste : la phrase se cherchait dans le tableau
+    //  le plus long, le journal d'audit, et le banc passait l'id d'une ligne
+    //  d'audit (course 8 : 35 cellules). Le Journal (MaterialVerfolgung.jsx:
+    //  497, :757) n'offre chaque bouton que sur les Ausgaben dans l'état qui le
+    //  permet : on cherche là, et seulement là.
+    const zeile = r && Array.isArray(r.bewegungen) && tor && JOURNAL_AUSGABE[tor.methode];
+    if (zeile) return r.bewegungen.filter((b) => b && b.typ === "ausgabe" && zeile(b));
     if (r && typeof r === "object") {
+      // 05.11.2026 — LA LISTE QUE LE CHAMP NOMME, PAS LA PLUS LONGUE. Une
+      //  porte qui rend plusieurs listes (Kraftstoff : anfragen, transaktionen,
+      //  belege, bewegungen, rueckzahlungen, lohnabzuege, belegverluste) se
+      //  lisait par sa liste la plus longue : `belegId` se cherchait parmi les
+      //  demandes. Le champ (`anfrageId` → `anfragen`, `verlustId` →
+      //  `belegverluste`) choisit sa liste quand elle existe.
+      // Le champ `id` ne nomme rien : c'est la MÉTHODE qui nomme sa liste
+      // (`todoNachricht` → todos, `berichtGelesen` → berichte, `zielStatus` →
+      // ziele), quand la porte en tient plusieurs.
+      const methStamm = tor && typeof tor.methode === "string" ? (tor.methode.match(/^[a-z]+/) || [])[0] : null;
+      // 05.11.2026 — LE NOM COMPOSÉ DE LA MÉTHODE AVANT SON PREMIER MOT.
+      //  `dokumentTypPflichtUmschalten` se lisait par « dokument » : la liste
+      //  `maDokumente` (240 pièces) répondait, et la phrase « {typ:…} »
+      //  choisissait UNE PIÈCE pour un Dokumenttyp — « Dokumenttyp nicht
+      //  gefunden », fabriqué par le banc. Le nom composé (`dokumentTyp` →
+      //  `dokumentTypen`) est pris quand il nomme EXACTEMENT une liste.
+      //  Une porte qui n'agit QUE sur le Papierkorb (`…Wiederherstellen`,
+      //  `…EndgueltigLoeschen` : « nicht im Papierkorb ») se lit sur l'étagère
+      //  du Papierkorb de cette liste (`dokumentTypenPapierkorb`,
+      //  `kostenPapierkorb`), là où elle cherche elle-même. C'est la PORTE qui
+      //  décide, pas la phrase : la même entrée sert à l'aller et à son inverse
+      //  (le Rückweg de `dokumentTypLoeschen` est `dokumentTypWiederherstellen`).
+      const methStamm2 = feld === "id" && tor && typeof tor.methode === "string" ? ((tor.methode.match(/^[a-z]+[A-Z][a-z]+/) || [])[0] || "").toLowerCase() : "";
+      const korb = feld === "id" && tor && /Wiederherstellen|Endgueltig/.test(String(tor.methode || ""));
+      if (methStamm2 || korb) {
+        const arr2 = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
+        const formenVon = (st) => (st ? [st, st + "e", st + "en", st + "n", st + "s"] : []);
+        for (const st of korb ? [methStamm2, methStamm] : [methStamm2]) {
+          const genau2 = arr2.filter(([n]) => formenVon(st).some((f) => n === (korb ? f + "papierkorb" : f)));
+          if (genau2.length === 1) return genau2[0][1];
+        }
+        // Hors Papierkorb, une liste et son Papierkorb (`kostenPositionen`,
+        // `kostenPapierkorb`) répondaient TOUTES DEUX au premier mot : la
+        // lecture retombait sur la liste la plus longue de la porte (240
+        // pièces de la Personalakte pour une Kostenposition). L'étagère du
+        // Papierkorb n'est pas la liste vivante.
+        if (!korb && methStamm) {
+          const lebend = arr2.filter(([n]) => n.startsWith(methStamm) && !n.endsWith("papierkorb"));
+          const mitKorb = arr2.filter(([n]) => n.startsWith(methStamm) && n.endsWith("papierkorb"));
+          if (lebend.length === 1 && mitKorb.length) return lebend[0][1];
+        }
+      }
+      const stamm = feld && feld !== "id" ? String(feld).replace(/Id$/, "").toLowerCase() : (methStamm && methStamm.length >= 3 ? methStamm : null);
+      if (stamm) {
+        const arr = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
+        const formen = [stamm, stamm + "e", stamm + "en", stamm + "n", stamm + "s"];
+        const genau = arr.filter(([n]) => formen.includes(n));
+        if (genau.length === 1) return genau[0][1];
+        const teil = arr.filter(([n]) => formen.some((f) => n.endsWith(f)) || n.startsWith(stamm));
+        if (teil.length === 1) return teil[0][1];
+      }
       const tableaux = Object.values(r).filter(Array.isArray);
       if (tableaux.length) return tableaux.sort((a, b) => b.length - a.length)[0];
     }
@@ -2744,6 +3706,15 @@ function hinweise(phrase) {
   const un = phrase.match(/VT2609-U\d+(?:\s+[A-ZÄÖÜ][\wäöüß.-]*)*/); if (un) h.hausName = un[0].trim();
   const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
   const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
+  // 05.11.2026 : « {typ:NOM} » et « {typ:NOM, au Papierkorb} » nomment un
+  // Dokumenttyp par son NOM (le registre des types n'a pas d'autre clef
+  // lisible) ; sans cet indice, la phrase prenait le dernier type de la liste.
+  // Même forme pour une Kostenposition, nommée par sa `bezeichnung` :
+  // « {kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb} ».
+  const ty = phrase.match(/^\s*\{(?:typ|kosten):\s*([^,}]{3,80})/i); if (ty && !h.name) h.name = ty[1].trim();
+  // 05.11.2026 : le DÉBUT nommé (« von 2026-12-15 », « commençant le
+  // 2026-11-01 ») départage deux contrats d'une même maison.
+  const v = phrase.match(/\b(?:von|commençant le|ab|débutant le)\s+(\d{4}-\d{2}-\d{2})\b/i); if (v) h.von = v[1];
   return h;
 }
 
@@ -2806,7 +3777,22 @@ function sammlungAus(liste, feld) {
 //  AUTRE Belegung » (deux gestes voisins du 27.11) restent indiscernables —
 //  les distinguer demanderait de se souvenir du choix précédent. Ces deux-là
 //  sont NON MESURÉS, ni verts ni rouges.
-function satzWaehlen(liste, phrase, feld = "id") {
+// 24.10.2026 · LOT GS③ (fichier de K2 — écrit avec l'ordre « corrige tous les
+// rouges », et signalé à la coordination) : UNE MAISON SE DÉSIGNE AUSSI PAR
+// L'IDENTIFIANT QU'ELLE PORTE, PAS SEULEMENT PAR SON NOM.
+// `hausKarte` existe trente lignes plus haut et traduit déjà la clef du cahier
+// (« vt2609-uk-03 ») vers l'identifiant réel du monde ; `passt` ne s'en servait
+// pas. Il comparait un NOM de maison à `wirt.name`, `x.unterkunft`, `x.haus` —
+// trois champs qu'un CONTRAT ne porte pas : un Vertrag porte `unterkunftId` et
+// `partner` (unterkunft/repository.js:1356-1357). La seule chose que `passt`
+// savait lire sur lui était son `betrag`, qui CHANGE entre les deux jambes d'un
+// Rückweg par construction — d'où le relevé du 24.10 :
+// « vertraege[1].betrag : 1000 → 700 » là où le contrat posé par `anlegen`
+// porte 700. Le banc jugeait la porte sur le mauvais contrat.
+// La carte est passée en argument parce que `satzWaehlen` est synchrone et que
+// `hausKarte` lit le monde : c'est l'appelant (`beschreibungenAufloesen`, déjà
+// asynchrone) qui l'éveille, et seulement quand la phrase porte une clef.
+function satzWaehlen(liste, phrase, feld = "id", karte = null) {
   const h = hinweise(phrase);
   const sous = sammlungAus(liste, feld);
   const paires = sous ? sous.paires : (liste || []).map((satz) => ({ satz, wirt: null }));
@@ -2815,6 +3801,25 @@ function satzWaehlen(liste, phrase, feld = "id") {
   const passt = ({ satz: x, wirt }) => {
     if (!x || typeof x !== "object") return false;
     if (h.maId) {
+      // 24.10.2026 · LOT GS③ — ESSAI RETIRÉ APRÈS MESURE, relevé gardé.
+      // Une Fahrgemeinschaft ne porte ni `maId` ni `mitarbeiterId` : elle porte
+      // `fahrerId` et `mitfahrer: [{ maId, name }]`
+      // (fahrgemeinschaft/repository.js:141 et :298). L'indice d'homme est donc
+      // INERTE sur elle, et les phrases écrites exprès pour la désigner
+      // (« … du 2026-11-30 (m13 + m12) ») tombent sur « le dernier des
+      // candidats ». J'ai ajouté ces champs ; rejoué sur les 16 jours, cela a
+      // rendu INJOUABLES vingt-cinq gestes de la famille `fahrgemeinschaft`
+      // (empfangBestaetigen, empfangZurueckziehen, mitfahrtAbsagen,
+      // ablehnungAufheben, statusSetzen, bestaetigungAufheben, einsteigen) pour
+      // ZÉRO cellule gagnée : quand l'homme nommé n'est passager d'AUCUN
+      // candidat, tous sont écartés, `satzWaehlen` rend `null`, et le geste
+      // meurt AVANT l'adaptateur de la porte — or `empfangBestaetigen` a un
+      // adaptateur écrit exprès pour cette phrase, qui la résout par la DATE et
+      // le CHANTIER. Le filtre juste tuait donc le résolveur juste.
+      // CE QU'IL FAUDRAIT, et ce n'est pas un champ de plus : que `satzWaehlen`
+      // puisse rendre « je ne sais pas choisir » SANS tuer le geste, pour que
+      // l'adaptateur de la porte ait sa chance. C'est une couture de
+      // `argumenteBauen`, à mesurer par K2 — pas un ajout de dix caractères.
       const champs = [x.mitarbeiterId, x.maId, x.person, x.personId];
       if (repond(champs) && !champs.some((v) => String(v || "").toLowerCase() === h.maId)) return false;
     }
@@ -2831,6 +3836,10 @@ function satzWaehlen(liste, phrase, feld = "id") {
       const champs = [x.baustelle, x.baustelleName, x.chantier, wirt && wirt.baustelle];
       if (repond(champs) && !champs.some((v) => !vide(v) && memeBaustelle(v, h.baustelle))) return false;
     }
+    if (h.von) {
+      const champs = [x.von, x.beginn, x.ab];
+      if (repond(champs) && !champs.some((v) => !vide(v) && String(v).slice(0, 10) === h.von)) return false;
+    }
     // Le nom entre guillemets : égal, ou l'un contient l'autre.
     if (h.name) {
       const champs = [x.name, x.bezeichnung, x.titel];
@@ -2841,7 +3850,28 @@ function satzWaehlen(liste, phrase, feld = "id") {
     // La maison : sur l'enregistrement, ou sur son hôte. La clef du cahier
     // passe par la DÉCLARATION du monde, jamais par un identifiant.
     if (h.hausClef || h.hausName) {
+      // D'abord par l'identifiant, quand l'enregistrement le porte : c'est
+      // exact, là où la comparaison de noms est une ressemblance.
+      const vraie = h.hausClef && karte && karte.get(h.hausClef);
+      if (vraie) {
+        const ids = [x.unterkunftId, x.hausId, wirt && wirt.id];
+        if (repond(ids) && !ids.some((v) => !vide(v) && String(v) === String(vraie.id))) return false;
+      }
       const attendu = (h.hausClef && SCHLUESSEL_HAUS.get(h.hausClef)) || h.hausName || null;
+      // 24.10.2026 · LOT GS③ — ESSAI RETIRÉ APRÈS MESURE, et le relevé reste
+      // écrit ici pour que personne ne le retente en croyant l'inventer.
+      // J'ai ajouté `x.name` à cette liste quand il nomme lui-même une maison,
+      // en croyant que c'était la cause d'une suppression de maison du 26.11.
+      // DEUX CHOSES L'ONT DÉMENTI. ① Le geste qui supprime VT2609-U01 Mannheim
+      // à 13:07 ce jour-là est un geste de COUVERTURE D'ÉCRAN qui porte la clef
+      // EN CLAIR (`id: "vt2609-uk-01"`) : aucune phrase à résoudre, donc aucun
+      // rapport avec `passt` — j'avais lu la FICHE de la porte au lieu de la
+      // PREUVE du geste, et la fiche nomme une autre maison que le geste.
+      // ② Rejoué sur les 16 jours, l'ajout n'a rien gagné et a fait monter les
+      // gestes qui « décrivent leur donnée sans que le magasin la rende »
+      // (315 au socle → 349), parce qu'un enregistrement écarté fait rendre
+      // `null` à `satzWaehlen` et tue le geste AVANT l'adaptateur qui, lui,
+      // savait le résoudre. Un correctif sans gain mesuré ne se garde pas.
       const champs = [wirt && wirt.name, x.unterkunft, x.haus];
       if (attendu && repond(champs)) {
         const a = attendu.toLowerCase();
@@ -2876,21 +3906,111 @@ function satzWaehlen(liste, phrase, feld = "id") {
   return { ...choisi.satz, _sammlung: sous.nom, _hote: (choisi.wirt && choisi.wirt.name) || null };
 }
 
+/** 05.11.2026 — « {dokument:mNN/Typ[, archivé…|, créé par l'essai]} » : la
+ *  pièce de l'homme mNN dont le type porte ce nom, dans le magasin de la
+ *  porte (`uebersicht`, verwaltung/repository.js). Une phrase qui dit la
+ *  pièce archivée (« archivé », « entfernt », « Papierkorb ») la cherche parmi
+ *  les pièces retirées (`deletedAt`), sinon parmi les vivantes ; la dernière
+ *  posée gagne. Rend `undefined` quand la phrase n'a pas cette forme ou que la
+ *  porte ne tient pas ce magasin (le résolveur ordinaire reprend), `null`
+ *  quand aucune pièce ne répond (la phrase reste ouverte, nommée). */
+async function dokumentAusPhrase(ctx, phrase) {
+  const m = String(phrase || "").match(/^\s*\{dokument:\s*(m\d\d)\s*\/\s*([^,}]+?)\s*(?:,([^}]*))?\}\s*$/i);
+  if (!m) return undefined;
+  const o = ctx && ctx.tor && ctx.tor.objekt;
+  if (!o || typeof o.uebersicht !== "function") return undefined;
+  let S = null;
+  try { S = await o.uebersicht(); } catch { return undefined; }
+  if (!S || !Array.isArray(S.maDokumente) || !Array.isArray(S.dokumentTypen)) return undefined;
+  const typName = m[2].trim().toLowerCase();
+  const typen = [...S.dokumentTypen, ...(S.dokumentTypenPapierkorb || [])].filter((t) => t && String(t.name || "").trim().toLowerCase() === typName);
+  const ids = new Set(typen.map((t) => t.id));
+  const archiviert = /archiv|entfernt|papierkorb|retir/i.test(m[3] || "");
+  const kandidaten = S.maDokumente.filter((d) => d && String(d.mitarbeiterId || "").toLowerCase() === m[1].toLowerCase()
+    && ids.has(d.typId) && (archiviert ? !!d.deletedAt : !d.deletedAt));
+  // « remise au dossier » : la pièce que le retour vient de rendre (la plus
+  // récente `wiederhergestelltAm`), pas la dernière du tableau.
+  if (!archiviert && /remis|rendu|wiederhergestellt/i.test(m[3] || "")) {
+    const rendus = kandidaten.filter((d) => d.wiederhergestelltAm).sort((x, y) => String(x.wiederhergestelltAm).localeCompare(String(y.wiederhergestelltAm)));
+    return rendus.length ? rendus[rendus.length - 1] : null;
+  }
+  return kandidaten.length ? kandidaten[kandidaten.length - 1] : null;
+}
+
 /** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
  *  Rend { eingabe, aufgeloest[], offen[] } : `offen` nomme ce qui n'a pas pu
  *  se résoudre, et c'est au geste qu'il manque, pas au monde. */
-export async function beschreibungenAufloesen(eingabe, ctx) {
+export async function beschreibungenAufloesen(eingabe, ctx, torName = null) {
   const e = eingabe || {};
-  const aufgeloest = []; const offen = [];
-  let liste = null; let gelesen = false;
+  const aufgeloest = []; const offen = []; const welt = []; const abgelehnt = [];
+  let liste = null; let gelesen = false; let listeFeld = null;
+  let karte = null; let karteGelesen = false;
   const sortie = { ...e };
   for (const [k, v] of Object.entries(e)) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
-    if (!gelesen) { liste = await listeDerTor(ctx && ctx.tor); gelesen = true; }
-    const satz = liste && liste.length ? satzWaehlen(liste, phrase, k) : null;
+    // 05.11.2026 (lot S2) — LE RÉSOLVEUR DES GABARITS, D'ABORD. Il lit le
+    //  monde par les portes de lecture du module, dans la SESSION du geste,
+    //  et ne choisit que ce que le gabarit nomme (gabarit-aufloesen.mjs).
+    //  `undefined` : pas de son ressort, le résolveur d'ici reprend.
+    // « <même id> », « <le MEME fil> » (l'entrée d'un second onglet ou d'un
+    //  rejeu) : le gabarit que l'entrée PRINCIPALE du geste porte au même
+    //  champ, résolu de la même façon.
+    // 07.11.2026 (M4, INS-RESOLVEUR-DATEIID) — « {dateiId} » : la clef du
+    //  FICHIER, que l'écran frappe lui-même au dépôt (MeineAnfragen.jsx
+    //  `dateiIds()`, BaustellenPostfach.jsx `fileId = uid()`). Elle ne se lit
+    //  nulle part au monde (gabarit-aufloesen.mjs la laisse, par dessein) : le
+    //  banc la frappe comme l'écran, par geste et par rang — la même au double
+    //  clic et au rejeu, une autre pour un autre geste.
+    const form0 = k === "dateiId" ? gabaritLesen(phrase) : null;
+    if (form0 && form0.art === "platzhalter" && form0.feld === "dateiId" && ctx && ctx.geste && ctx.geste.id) {
+      const id = form0.rang > 1 ? `lauf4-datei:${ctx.geste.id}#${form0.rang}` : `lauf4-datei:${ctx.geste.id}`;
+      sortie[k] = id; aufgeloest.push({ feld: k, phrase, gewaehlt: id, gabarit: "la clef du fichier que l'écran frappe au dépôt" });
+      continue;
+    }
+    const roh0 = ctx && ctx.geste && ctx.geste.eingabe ? beschreibungVon(ctx.geste.eingabe[k]) : null;
+    const ziel = /^<\s*(?:le\s+)?m[êe]me\b/i.test(phrase) && roh0 && roh0 !== phrase ? roh0 : phrase;
+    const g = torName ? await gabaritImMonde({ torName, feld: k, phrase: ziel, eingabe: e,
+      sitzung: ctx && ctx.akteur ? { name: ctx.akteur.name, drole: ctx.akteur.drole } : null,
+      gesteId: ctx && ctx.geste ? ctx.geste.id : null, hilfen: { einsatzFinden, personVon } }) : undefined;
+    if (g && g.id != null) { sortie[k] = g.id; aufgeloest.push({ feld: k, phrase, gewaehlt: g.id, gabarit: g.wahl }); continue; }
+    // Une porte qui a son ADAPTATEUR garde sa chance : il relit la phrase
+    // brute (`ctx.geste.eingabe`) par ses propres indices (la date et le
+    // chantier d'une Fahrgemeinschaft, le numéro d'une Anfrage). Le relevé du
+    // lot GS③ l'a mesuré : un filtre juste qui tue le geste AVANT l'adaptateur
+    // tue aussi le résolveur juste. Le refus du gabarit n'arrête donc que les
+    // portes sans adaptateur ; les autres suivent la voie d'avant.
+    const mitAdapter = !!(AUFRUFER[torName] || SELBST_AUFLOESEND.has(torName));
+    if (g && g.monde && !mitAdapter) { welt.push({ feld: k, phrase, motif: g.monde }); continue; }
+    if (g && g.refus && !mitAdapter) { abgelehnt.push({ feld: k, phrase, motif: g.refus }); continue; }
+    // Si la voie d'avant échoue AUSSI, c'est le constat du gabarit qui est
+    // rendu (ce que la lecture a vu), plus la phrase nue.
+    const befund = g && (g.monde || g.refus) ? g : null;
+    const offenOderBefund = () => {
+      if (befund && befund.monde) welt.push({ feld: k, phrase, motif: befund.monde });
+      else if (befund && befund.refus) abgelehnt.push({ feld: k, phrase, motif: befund.refus });
+      else offen.push({ feld: k, phrase });
+    };
+    if (!gelesen || (k !== "id" && listeFeld !== k)) { liste = await listeDerTor(ctx && ctx.tor, k, phrase); gelesen = true; listeFeld = k; }
+    // La carte des maisons ne se lit que si la phrase nomme une clef : une
+    // lecture du parc par geste serait payée par tous pour servir 138 d'entre eux.
+    if (!karteGelesen && /vt2609-uk-\d/i.test(phrase)) { karte = await hausKarte(); karteGelesen = true; }
+    // 05.11.2026 : une pièce de la Personalakte se nomme par son homme et
+    // son TYPE (« {dokument:m15/Aufenthaltstitel und Arbeitserlaubnis,
+    // archivé le 2026-11-26} ») ; la pièce porte `typId`, pas le nom du type.
+    const dok = await dokumentAusPhrase(ctx, phrase);
+    if (dok !== undefined) {
+      // 05.11.2026 (lot S2) — la Personalakte a été LUE, et elle ne porte pas
+      //  la pièce que la phrase nomme : c'est le monde qui manque de cette
+      //  pièce, pas le geste qui manque de mots.
+      if (!dok) { welt.push({ feld: k, phrase, motif: "verwaltungRepository.uebersicht() › maDokumente : aucune pièce de cet homme et de ce type, dans l'état que la phrase nomme (archivée ou vivante)" }); continue; }
+      sortie[k] = dok.id;
+      aufgeloest.push({ feld: k, phrase, gewaehlt: dok.id, ausSammlung: "maDokumente" });
+      continue;
+    }
+    const satz = liste && liste.length ? satzWaehlen(liste, phrase, k, karte) : null;
     const id = satz && (satz.id ?? satz.key ?? satz.sid);
-    if (id == null) { offen.push({ feld: k, phrase }); continue; }
+    if (id == null) { offenOderBefund(); continue; }
     sortie[k] = id;
     // La trace dit DANS QUOI le banc a choisi : la liste de la porte, ou la
     // collection que le champ nomme, et chez quel hôte. Sans elle, un
@@ -2899,7 +4019,20 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
       ...(satz._sammlung ? { ausSammlung: satz._sammlung } : {}),
       ...(satz._hote ? { beiHote: satz._hote } : {}) });
   }
-  return { eingabe: sortie, aufgeloest, offen };
+  // 05.11.2026 (lot S2) — LE MÊME GABARIT, LA MÊME DONNÉE. Une fiche répète
+  //  le gabarit qu'elle a déjà nommé plus haut DANS une structure
+  //  (`baustellen: [{ schichtId: "{schichtId}" }]` à côté de `schichtId`) : la
+  //  valeur résolue au premier niveau vaut pour chaque répétition à
+  //  l'identique, et pour aucune autre.
+  const gleich = new Map(aufgeloest.filter((a) => a.gabarit && typeof a.phrase === "string").map((a) => [a.phrase, a.gewaehlt]));
+  const tief = (x, oben) => {
+    if (typeof x === "string") return !oben && gleich.has(x.trim()) ? gleich.get(x.trim()) : x;
+    if (Array.isArray(x)) return x.map((v) => tief(v, false));
+    if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([kk, v]) => [kk, tief(v, false)]));
+    return x;
+  };
+  if (gleich.size) for (const [kk, v] of Object.entries(sortie)) if (v && typeof v === "object") sortie[kk] = tief(v, false);
+  return { eingabe: sortie, aufgeloest, offen, welt, abgelehnt };
 }
 
 export async function argumenteBauen(torName, eingabe, ctx) {
@@ -2939,9 +4072,23 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   // décrivent une donnée, les adaptateurs et le repli doivent tous voir un
   // identifiant que le monde porte.
   const hk = await hausSchluesselAufloesen(brut);
-  const aufl = await beschreibungenAufloesen(hk.eingabe, ctx);
+  const aufl = await beschreibungenAufloesen(hk.eingabe, ctx, torName);
   if (hk.aufgeloest.length) aufl.aufgeloest = [...hk.aufgeloest, ...aufl.aufgeloest];
-  if (aufl.offen.length)
+  // Le résolveur des gabarits a lu le monde et l'a trouvé sans l'objet décrit
+  // (MONDE), ou le gabarit ne désigne rien d'unique (refus nommé). Un
+  // constructeur qui résout lui-même ses phrases garde sa chance.
+  if (!SELBST_AUFLOESEND.has(torName)) {
+    if (aufl.abgelehnt.length)
+      return { unspielbar: `le gabarit de l'entrée ne désigne aucun objet unique : ${aufl.abgelehnt.map((o) => `${o.feld} = ${o.phrase} (${o.motif})`).join(" ; ")}`,
+        modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+    if (aufl.welt.length && !aufl.offen.length)
+      return { monde: aufl.welt.map((o) => `${o.feld} = ${o.phrase} : ${o.motif}`).join(" ; "), modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+  }
+  // 05.11.2026 — un constructeur qui résout LUI-MÊME la phrase (dans la maison,
+  //  au Leitstand, au parc) la reçoit telle quelle : la liste générale de la
+  //  porte n'est pas la sienne (`uebersicht()` du Kraftstoff, sans homme, est
+  //  vide). Il rend lui-même `monde` quand rien ne répond.
+  if (aufl.offen.length && !SELBST_AUFLOESEND.has(torName))
     return { unspielbar: `l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : ${aufl.offen.map((o) => `${o.feld} = ${o.phrase}`).join(" ; ")}`,
       modus: "adaptateur", aufgeloest: aufl.aufgeloest };
   const e = aufl.eingabe;
@@ -2973,4 +4120,102 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const einzig = einzelArgument(roh, sauber, ctx);
   if (einzig) return { args: [gabaritAufloesen(einzig.wert, ctx)], modus: "einzig", aufgeloest: aufl.aufgeloest };
   return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(sauber, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
+}
+
+// ------------------------------------------------------------
+//  LES PORTES DE LECTURE, APPELÉES POUR ÊTRE MESURÉES (05.11.2026, LAUF 4 S1)
+// ------------------------------------------------------------
+//  Le registre (gate-sweep.json) range ~170 portes en « L » : elles ne
+//  feraient que LIRE. Aucune fiche de faits, aucun geste : leurs 1 705
+//  cellules du banc restaient « nicht gespielt ». Un geste de la famille
+//  `lesung` (scripts/v10/lauf4/lesungen.mjs) les APPELLE maintenant sur le
+//  monde du jour, et le juge (pruefer.mjs, `lesungPruefen`) mesure qu'elles
+//  n'écrivent rien et rendent une valeur.
+//
+//  L'APPEL EST EXPLICITE, JAMAIS DEVINÉ. `eingabe.lesung` est la liste des
+//  arguments, position par position. Une valeur s'y écrit telle quelle, ou
+//  par un gabarit du jour :
+//    « {{tag}} » « {{monat}} » (le mois du jour, AAAA-MM) « {{uhr}} » (l'ISO
+//    de l'horloge) « {{woche}} » « {{kw}} » « {{akteur.name}} »
+//    « {{ma:m03.id}} » « {{ma:m03.name}} » « {{baustelle:B01}} »
+//  ou par un objet `{ $aus: "<porte de lecture>", args: […], feld: "id",
+//  wo: { champ: valeur }, ganz?: true }` : la valeur est LUE dans le monde par une autre
+//  porte de lecture (le premier élément de sa liste — ou des valeurs de son
+//  objet — qui répond à `wo`, puis son `feld`). Une lecture qui ne trouve
+//  rien rend `monde` avec sa phrase : on n'invente pas un identifiant.
+//  `ganz: true` prend la valeur rendue ENTIÈRE (une pièce composée qu'une
+//  porte pure reçoit telle quelle) ; dans `wo`, « * » veut dire « présent »,
+//  null « absent », « !x » « différent de x ». `{ $monde: "<phrase>" }` dit
+//  qu'aucune porte de lecture ne fournit l'objet : la lecture est MONDE.
+// ------------------------------------------------------------
+const kwVon = (iso) => {
+  const d = D(iso); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
+  const j1 = new Date(d.getFullYear(), 0, 4);
+  return 1 + Math.round(((d - j1) / 86400000 - 3 + ((j1.getDay() + 6) % 7)) / 7);
+};
+function lesungGabarit(x, ctx) {
+  if (typeof x !== "string" || !x.includes("{{")) return x;
+  const wert = (a) => {
+    const s = a.trim();
+    if (s === "monat") return String(ctx.tag).slice(0, 7);
+    if (s === "uhr") return new Date().toISOString();
+    if (s === "kw") return kwVon(ctx.tag);
+    const [kopf, feld] = s.split(".");
+    if (kopf.startsWith("baustelle:")) return feld === "key" ? kopf.slice(10) : baustelleName(kopf.slice(10));
+    return gabaritAufloesen(`{{${s}}}`, ctx);
+  };
+  const ganz = x.match(/^\{\{([^}]+)\}\}$/);
+  if (ganz) return wert(ganz[1]);
+  return x.replace(/\{\{([^}]+)\}\}/g, (_, a) => String(wert(a)));
+}
+const elementeVon = (v) => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.entries(v).map(([k, x]) => (x && typeof x === "object" && !Array.isArray(x) ? { _key: k, ...x } : { _key: k, wert: x })) : []);
+const pfadWert = (o, pfad) => String(pfad || "").split(".").filter(Boolean).reduce((a, k) => (a == null ? a : a[k]), o);
+
+/** Rend { args, aufgeloest } ou { monde } ; `torAufloesen` est passé pour lire les sources. */
+export async function lesungArgumente(eingabe, ctx, { torAufloesen: aufl }) {
+  const roh = (eingabe && eingabe.lesung) || [];
+  if (!Array.isArray(roh)) return { unspielbar: `eingabe.lesung est une liste d'arguments ; reçu : ${JSON.stringify(roh)}` };
+  const aufgeloest = [];
+  let fehlt = null;
+  const aufloesen = async (x) => {
+    if (Array.isArray(x)) { const out = []; for (const v of x) out.push(await aufloesen(v)); return out; }
+    // Un objet que le monde ne peut pas fournir par une porte de lecture : la
+    //  recette le DIT (`$monde`, sa phrase) au lieu d'inventer un identifiant.
+    if (x && typeof x === "object" && typeof x.$monde === "string") { fehlt = fehlt || x.$monde; return null; }
+    if (x && typeof x === "object" && typeof x.$aus === "string") {
+      // Une source du MÊME repository que la porte mesurée se cherche dans son
+      //  fichier : sans cette adresse, la recherche par convention prenait
+      //  « leseRepository » pour src/lib/dokument/leser.js et lisait une liste
+      //  vide (un MONDE emprunté).
+      const kopf = x.$aus.split(".")[0];
+      const t = await aufl(x.$aus, { torDatei: x.torDatei || (ctx.tor && ctx.tor.repository === kopf ? ctx.tor.datei : null) });
+      const args = await aufloesen(x.args || []);
+      const quelle = await t.fn(...args);
+      if (x.ganz) { aufgeloest.push({ feld: x.$aus, gewaehlt: "valeur entière" }); return x.pfad ? pfadWert(quelle, x.pfad) : quelle; }
+      const liste = elementeVon(x.pfad ? pfadWert(quelle, x.pfad) : quelle);
+      const wo = x.wo || {};
+      const passt = liste.find((e) => e && Object.entries(wo).every(([k, v]) => {
+        const w = pfadWert(e, k);
+        if (typeof v === "string" && v.startsWith("!")) return w !== lesungGabarit(v.slice(1), ctx);
+        return v === null ? w == null : v === true ? !!w : v === "*" ? w != null : w === lesungGabarit(v, ctx);
+      }));
+      if (!passt) { fehlt = fehlt || `${x.$aus} ne rend aucun élément${Object.keys(wo).length ? ` où ${JSON.stringify(wo)}` : ""} dans le monde du ${ctx.tag}`; return null; }
+      const v = x.feld ? pfadWert(passt, x.feld) : passt;
+      aufgeloest.push({ feld: x.$aus, gewaehlt: typeof v === "object" ? (v && (v.id || v._key)) || null : v });
+      return v;
+    }
+    // Le crayon de l'APPELANT : une porte « qui n'écrit jamais seule » reçoit
+    //  l'écrivain de l'écran (`schreibe`). Le banc lui passe un crayon qui
+    //  NOTE ce qu'on lui confie et n'écrit rien : ce qui se mesure ensuite est
+    //  l'effet de la porte elle-même.
+    if (x && typeof x === "object" && x.$schreiber === true) {
+      return async (liste) => { aufgeloest.push({ feld: "$schreiber", gewaehlt: Array.isArray(liste) ? `liste de ${liste.length}` : typeof liste }); return true; };
+    }
+    if (x && typeof x === "object") { const o = {}; for (const [k, v] of Object.entries(x)) o[k] = await aufloesen(v); return o; }
+    return lesungGabarit(x, ctx);
+  };
+  const args = [];
+  for (const a of roh) args.push(await aufloesen(a));
+  if (fehlt) return { monde: fehlt, aufgeloest };
+  return { args, modus: "lesung", aufgeloest };
 }

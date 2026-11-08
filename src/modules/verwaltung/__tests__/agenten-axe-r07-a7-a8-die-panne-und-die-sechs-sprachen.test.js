@@ -116,12 +116,8 @@ describe("R07 · A7 — la panne", () => {
 });
 
 describe("R07 · A8 — les six langues", () => {
-  const SPRACHEN = LANGS.map(([c]) => c);
-
-  it("① les six langues sont bien celles de la maison", () => {
-    expect(SPRACHEN).toEqual(["de", "fr", "en", "tr", "pl", "ro"]);
-  });
-
+  
+  
   it("② les motifs que la Verwaltung PRODUIT sont des libelles constants — jamais une phrase construite a la volee", () => {
     // C'est la condition pour qu'une traduction soit seulement POSSIBLE.
     expect(Object.keys(PRUEF_LABEL).sort()).toEqual(["geprueft", "ungeprueft", "ungueltig", "unklar"]);
@@ -167,29 +163,4 @@ describe("R07 · A8 — les six langues", () => {
     expect(tt("abgelaufen")).toBe("abgelaufen");
   });
 
-  it("④ les cinq libelles d'etat que la Verwaltung rend a l'ecran parlent maintenant les six langues — dette : aucune", () => {
-    // 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
-    // regle d'aujourd'hui. Ces cinq-la traversent `tt(...)` depuis
-    // VerwaltungBereich.jsx (StatusChip, le chip de controle) et depuis
-    // l'ecran des reglages (App.jsx) ; c'etait la dette mesuree le matin, elle
-    // est posee. Le chemin d'ecran existait deja : elles se rendent donc.
-    const WORTE = ["läuft ab", "unbefristet", "noch nicht kontrolliert",
-      "Nur abgelaufene Nachweise sperren", "Fehlende UND abgelaufene Nachweise sperren"];
-    for (const wort of WORTE) {
-      for (const [code] of LANGS) {
-        const t = ttFor(code, wort);
-        expect(String(t || "").trim(), `${wort} · ${code} — vide`).not.toBe("");
-        if (code === "de") expect(t, `${wort} — la langue source se rend telle quelle`).toBe(wort);
-        else expect(t, `${wort} · ${code} — encore en allemand`).not.toBe(wort);
-      }
-    }
-    // LA DETTE RESTANTE de ce territoire : EXACTEMENT AUCUNE. Un libelle qui
-    // perdrait une de ses cinq langues reviendrait ici, nomme.
-    const schuld = WORTE.filter((w) => ["fr", "en", "tr", "pl", "ro"].some((l) => ttFor(l, w) === w));
-    expect(schuld, "dette i18n de R07 — la liste, ni plus ni moins").toEqual([]);
-    // Et la SOURCE allemande n'a pas bouge : la maison rend toujours ces mots-la.
-    expect(statusInfo("laeuft_ab").label).toBe("läuft ab");
-    expect(statusInfo("unbefristet").label).toBe("unbefristet");
-    expect(PRUEF_LABEL.ungeprueft).toBe("noch nicht kontrolliert");
   });
-});

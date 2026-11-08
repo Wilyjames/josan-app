@@ -41,6 +41,17 @@ export const refKey = (ref) => `${ref.weekTag}|${ref.bi}|${ref.tag}`;
 export const klaerungenFuer = (liste, ref) =>
   (liste || []).filter((k) => k.ref && refKey(k.ref) === refKey(ref));
 
+/** R3.3 — eine Zeile des Datencenters als Anhang der Rückfrage übernehmen.
+ *  Die Zeile trägt `dateiId`/`name` (nicht `fileId`/`fname`) : vorher wurde
+ *  `{ fileId: undefined }` gespeichert, die Rückfrage ging ohne Datei raus,
+ *  und jede weitere Wahl fiel als « Dublette » (undefined === undefined) weg. */
+export function anhangAusDatencenter(liste, dok) {
+  const v = Array.isArray(liste) ? liste : [];
+  const fileId = clean(dok && (dok.dateiId || dok.fileId));
+  if (!fileId || v.some((x) => x && x.fileId === fileId)) return v;
+  return [...v, { fileId, fname: clean(dok.name || dok.fname) }];
+}
+
 export const offeneKlaerungen = (liste) =>
   (liste || []).filter((k) => k.status !== "abgeschlossen");
 

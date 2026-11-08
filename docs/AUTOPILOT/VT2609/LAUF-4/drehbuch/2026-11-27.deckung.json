@@ -73,7 +73,7 @@
    "text": "Verwaltung essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -240,7 +240,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma/heute",
-     "anker": "ma/heute"
+     "anker": "sakra-mappe"
     }
    ],
    "deckt": [
@@ -323,7 +323,7 @@
    "text": "Fahrgemeinschaft essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "U-ZE-06"
+     "ze-abschluss"
     ]
    }
   },
@@ -346,7 +346,7 @@
     {
      "profil": "lohn",
      "schirm": "unbest",
-     "anker": "unbest"
+     "anker": "einsatzleiter-unbest-board-lecture"
     }
    ],
    "deckt": [
@@ -550,7 +550,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
    },
    "lesen": [
     {
@@ -821,6 +821,62 @@
    }
   },
   {
+   "id": "2026-11-27|k10-einsatzleiter-todosall#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T12:42",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/todosall",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "todosall",
+     "anker": "todosall"
+    }
+   ],
+   "deckt": [
+    "ansicht:todosall"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie ; QCM C5 b (Inhaber 30.10.2026))."
+  },
+  {
+   "id": "2026-11-27|k10-lohn-urlaubverw#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T12:42",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lohn/menue/urlaubverw",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "urlaubverw",
+     "anker": "urlaubverw"
+    }
+   ],
+   "deckt": [
+    "ansicht:urlaubverw"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie ; QCM B7 b (Inhaber 30.10.2026))."
+  },
+  {
    "id": "2026-11-27|k10-statistiker-defizit#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T13:18",
@@ -839,7 +895,7 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "defizit"
+     "anker": "statistik.wirtschaft"
     }
    ],
    "deckt": [

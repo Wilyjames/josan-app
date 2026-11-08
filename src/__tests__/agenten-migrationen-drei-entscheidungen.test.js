@@ -224,7 +224,8 @@ describe("MIGRATIONEN · Q15 — les taux horaires ont leur propre serrure", () 
       expect(e, `un etage ajoute apres les quatre serrures ne retombe pas sur le repli : ${e.trim().slice(0, 80)}`)
         .toMatch(/is\s+not\s+null/);
     }
-    expect(korpus).toMatch(/else\s+true\s+end/);
+    // PERF 03.11 (20261103120000) : « else coalesce(ma_lese_urteil, lese_urteil, true) » — même verdict, toujours la DERNIÈRE branche
+    expect(korpus).toMatch(/else\s+(true|coalesce\([\s\S]*?,\s*true\))\s+end/);
   });
 
   it("12.09 — et cette dernière définition normalise le nom avant de le juger", () => {
@@ -248,7 +249,7 @@ describe("MIGRATIONEN · Q15 — les taux horaires ont leur propre serrure", () 
     // Les deux branches héritées du n°403 sortent d'ici inchangées.
     expect(korpus).toContain("public.authorize('lohn.select')");
     expect(korpus).toContain("public.authorize('personal.select')");
-    expect(korpus).toContain("else true end");
+    expect(korpus).toMatch(/else\s+(true|coalesce\([\s\S]*?,\s*true\))\s+end/);   // PERF 03.11 : « else coalesce(…, true) end » — même verdict
   });
 
   it("elle ne touche AUCUNE policy : les trois portes appellent déjà la fonction par son nom", () => {

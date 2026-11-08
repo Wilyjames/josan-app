@@ -1,0 +1,18 @@
+{
+  "konto": "p-rolle-einsatzleiter",
+  "quand": "2026-10-22T04:33:58.019Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 7
+  },
+  "semaine_affichee": "[TEST] JOSAN Cockpit — Einsatzplanung",
+  "pathname": "/plan/kw43-2026",
+  "erreur_en_cours_de_route": "page.evaluate: SecurityError: Failed to execute 'pushState' on 'History': A history state object with URL 'file:///C:/Program%20Files/Git/plan/kw48-2026' cannot be created in a document with origin 'https://josan-app-staging.josan-cockpit.workers.dev' and URL 'https://josan-app-staging.josan-cockpit.workers.dev/plan/kw43-2026'.\n    at geheInDerSeite (eval at evaluate (:370:30), <anonymous>:3:11)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+}

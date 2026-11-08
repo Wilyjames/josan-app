@@ -1,0 +1,92 @@
+{
+  "quand": "2026-10-22T13:27:41.977Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "S037": {
+    "nav": {
+      "ok": true,
+      "grund": "déjà sur /urlaubverw"
+    },
+    "premier_essai_table_ok": true,
+    "comptes_releves": {
+      "Alice Muster": "Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung\nAlice Muster\n▾\nAnspruch: —\nGenommen: 0\nÜbertrag: —\nRest: —\nNoch kein Urlaubsantrag dieses Mitarbeiters.",
+      "Benoit Muster": "Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung\nBenoit Muster\n▾\nAnspruch: —\nGenommen: 0\nÜbertrag: —\nRest: —\nNoch kein Urlaubsantrag dieses Mitarbeiters.",
+      "Cem Muster": "Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung\nCem Muster\n▾\nAnspruch: —\nGenommen: 0\nÜbertrag: —\nRest: —\nNoch kein Urlaubsantrag dieses Mitarbeiters.",
+      "Daria Muster": "Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung\nDaria Muster\n▾\nAnspruch: —\nGenommen: 0\nÜbertrag: —\nRest: —\nNoch kein Urlaubsantrag dieses Mitarbeiters.",
+      "Elena Beispiel": "Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung\nElena Beispiel\n▾\nAnspruch: —\nGenommen: 0\nÜbertrag: —\nRest: —\nNoch kein Urlaubsantrag dieses Mitarbeiters."
+    },
+    "alice_avant": {
+      "anspruch": "—",
+      "genommen": "0",
+      "uebertrag": "0"
+    },
+    "bearbeiten_visible": true,
+    "toast_speichern": null,
+    "alice_apres_reload": {
+      "anspruch": "—",
+      "genommen": "0",
+      "uebertrag": "0"
+    },
+    "p02_persistance_identique": true,
+    "vorlage_toast": null,
+    "vorlage_visible_apres": false,
+    "p04_changement_annee": "BLANC NOMME, PAS UN ECHEC : le changement d'annee ne peut pas se simuler en changeant l'horloge du poste (interdit par CONSIGNES-SIM5.md section 6 et par le texte meme de S037.N02). La periode jouee par SIM5 (KW45 2026) ne traverse aucun palier annuel reel. A reprendre si/quand la campagne atteint reellement un 31.12/01.01."
+  },
+  "S039_saisie": {
+    "refus_elena": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)"
+    },
+    "chevauchement_cem": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "10.11.26 — bereits erfasst — ein Tag zählt nie zweimal"
+    },
+    "pour_storno_benoit": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)"
+    }
+  },
+  "decisions_chefin": {
+    "elena_ligne_trouvee": true,
+    "elena_toast_in_pruefung": "Antrag in Prüfung",
+    "elena_statut_apres_in_pruefung": "🏖\nElena Beispiel · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S039) — cas destine a un refus motive sur periode distincte\n22.10.2026 · 2026-11-23 → 2026-11-24\nGenehmigen\nAblehnen",
+    "elena_toast_ablehnen": "Antrag abgelehnt",
+    "elena_statut_apres_decision": "🏖\nElena Beispiel · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S039) — cas destine a un refus motive sur periode distincte\n22.10.2026 · 2026-11-23 → 2026-11-24\nABGELEHNT\n→ genehmigen\n→ offen",
+    "nb_lignes_cem_urlaub_avant_decision": 1,
+    "cem_decision_tentee": false,
+    "cem_lignes_apres_decision": [
+      "🏖\nCem Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (semis Lohn) — Urlaub accordé selon fixture INC-B-LEAVE\n22.10.2026 · 2026-11-10 → 2026-11-10\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+    ],
+    "benoit_ligne_trouvee": true,
+    "benoit_toast_genehmigen": "Antrag genehmigt",
+    "benoit_statut_apres_genehmigen": "🏖\nBenoit Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S041) — destine a etre accorde puis annule pour prouver le storno\n22.10.2026 · 2026-11-25 → 2026-11-25\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen",
+    "benoit_storno_bouton_visible": true,
+    "benoit_toast_storno": null,
+    "elena_statut_final_apres_reload": "🏖\nElena Beispiel · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S039) — cas destine a un refus motive sur periode distincte\n22.10.2026 · 2026-11-23 → 2026-11-24\nABGELEHNT\n→ genehmigen\n→ offen",
+    "cem_lignes_finales_apres_reload": [
+      "🏖\nCem Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (semis Lohn) — Urlaub accordé selon fixture INC-B-LEAVE\n22.10.2026 · 2026-11-10 → 2026-11-10\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+    ],
+    "benoit_statut_final_apres_reload": "🏖\nBenoit Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S041) — destine a etre accorde puis annule pour prouver le storno\n22.10.2026 · 2026-11-25 → 2026-11-25\nSTORNIERT\n→ offen"
+  },
+  "S041_releve_compte": {
+    "premier_essai_table_ok": true,
+    "benoit_compte_apres_storno": {
+      "genommen": "0",
+      "rest": "—"
+    }
+  }
+}

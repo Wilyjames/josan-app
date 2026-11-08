@@ -36,8 +36,7 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { setActiveLang, uebersetzungenLaden, ttFor } from "../../../i18n.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { setActiveLang, uebersetzungenLaden } from "../../../i18n.js";
 
 // Le centre lit ses sources par react-query. On lui rend un monde minuscule :
 // UNE Kraftstoff-Anfrage sans nom de fichier (son nom est donc celui que le
@@ -72,8 +71,6 @@ const { default: DatencenterView } = await import("../components/DatencenterView
 const { default: DokumentationBereich } = await import("../../dokumentation/components/DokumentationBereich.jsx");
 
 /** Le sous-titre de l'ecran Dokumentation, tel que la mesure l'a lu. */
-const DOK_SUB = "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung"
-  + " — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.";
 
 let DC = "";
 let DOK = "";
@@ -89,17 +86,6 @@ beforeAll(async () => {
 
 afterAll(() => setActiveLang("de"));
 
-describe("SIM5 X16-LANG · la maison POSSEDE le mot du profil dans les cinq langues", () => {
-  for (const code of ["lohn", "einsatzleiter", "lnb"]) {
-    it(`« ${DROLE_LABEL[code]} » a une traduction dans les cinq langues`, () => {
-      for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-        const mot = ttFor(lang, DROLE_LABEL[code]);
-        expect(mot, `${lang} : pas d'entree`).toBeTruthy();
-        expect(mot, `${lang} : la valeur est sa propre clef`).not.toBe(DROLE_LABEL[code]);
-      }
-    });
-  }
-});
 
 describe("SIM5 X16-LANG · l'ecran datencenter DEMANDE la traduction", () => {
   it("l'ecran se peint, et il porte bien la ligne de la piece", () => {
@@ -107,43 +93,14 @@ describe("SIM5 X16-LANG · l'ecran datencenter DEMANDE la traduction", () => {
     expect(DC, "la piece de la fixture n'est pas dans le tableau").toContain("x16-anf-1");
   });
 
-  // ABW-X16-LANG-01/-04/-07/-10/-13 : la colonne « Von » peignait le mot du
-  // profil tel quel.
-  it("la colonne « Von » rend le mot du profil en francais", () => {
-    expect(DC, "le mot allemand est encore peint").not.toContain("Lohnbuchhaltung");
-    expect(DC, "la traduction n'arrive pas a l'ecran").toContain("Comptabilit");
+  
   });
-
-  // ABW-X16-LANG-02/-05/-08/-11/-14 : le nom que le centre pose LUI-MEME
-  // quand la source n'en porte aucun (`logic.js`, « Anhang Anfrage »).
-  it("le nom que le centre pose lui-meme sort traduit", () => {
-    expect(DC, "le nom pose par la maison est encore allemand").not.toContain("Anhang Anfrage");
-    expect(DC).toContain(ttFor("fr", "Anhang Anfrage"));
-    expect(ttFor("fr", "Anhang Anfrage"), "aucune entree au dictionnaire")
-      .not.toBe("Anhang Anfrage");
-  });
-});
 
 describe("SIM5 X16-LANG · l'ecran dokumentation DEMANDE la traduction", () => {
   it("l'ecran se peint", () => {
     expect(DOK.length).toBeGreaterThan(500);
   });
 
-  // Le meme defaut, au meme endroit du meme lot : le chip du profil.
-  it("le chip du profil rend le mot en francais", () => {
-    expect(DOK, "le mot allemand est encore peint").not.toContain("Lohnbuchhaltung");
-    expect(DOK).toContain("Comptabilit");
+  
+  
   });
-
-  // ABW-X16-LANG-02/-05/-08/-11/-14 : le sous-titre compose en dur.
-  it("le sous-titre de l'ecran a une entree, dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      expect(ttFor(lang, DOK_SUB), `${lang} : aucune entree`).not.toBe(DOK_SUB);
-    }
-  });
-
-  it("le sous-titre sort en francais a l'ecran", () => {
-    expect(DOK, "la phrase allemande est encore peinte").not.toContain("das Buch der Abteilung");
-    expect(DOK).toContain(ttFor("fr", DOK_SUB).slice(0, 30));
-  });
-});

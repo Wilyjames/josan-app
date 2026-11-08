@@ -72,6 +72,10 @@ const eins = async (sql, p) => (await q(sql, p))[0];
 const PLANER = "00000000-0000-4000-8000-0000000014a1";
 
 async function als(rolle, sub, fn) {
+  // A03 (26.10.2026) : le serveur lit les rôles dans profiles (aktuelle_rollen),
+  // plus dans le claim. Un jeton FRAIS dit ce que dit le profil : on aligne donc
+  // profiles.rolle sur le rôle joué (les salariés gardent leur rôle).
+  await db.query("update public.profiles set rolle = $1::public.rolle where id = $2 and role <> 'mitarbeiter'", [rolle, sub]);
   const claims = JSON.stringify({ sub, user_role: rolle, role: "authenticated" });
   await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
   await db.query("select set_config('request.jwt.claim.sub', $1, false)", [sub]);
@@ -111,7 +115,15 @@ const woche = (tag, monday) => ({
     d: [0, 1, 2, 3, 4, 5, 6].map((d) => tag7(`k14-${tag}-${d}`)),
     p: [[["150 SA", "Anna Muster", "", ""], null, null, null, null, null, null]], m: [] }],
 });
-const schreiben = (w) => als("einsatzplaner", PLANER, async () =>
+// 30.10.2026 (K05.4b) : l'acteur de ce banc était `einsatzplaner`, rôle
+// désactivé par défaut depuis le retrait (Inhaber, QCM) — il ne porte plus
+// plan.write et n'écrit donc plus une semaine. Le planificateur du standard
+// est `einsatzleiter` (seed.sql, même ligne plan.write que l'ancien rôle).
+// Les zusicherungen sont inchangées. Pour les refus de « ④ au service seul »
+// le changement d'acteur RENFORCE la mesure : le refus est désormais prouvé
+// contre un compte qui PORTE les droits de planification, au lieu d'un rôle
+// qui n'en a plus aucun.
+const schreiben = (w) => als("einsatzleiter", PLANER, async () =>
   (await eins("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [w.tag, JSON.stringify(w)])).r);
 const montagIn = async (tag) => (await eins("select monday::text as m from public.plan_wochen where tag = $1", [tag])).m;
 const datenIn = async (tag) => (await q(
@@ -273,10 +285,10 @@ describe("K14 ③ · la réparation des lignes déjà écrites", () => {
   });
 
   it("une semaine réécrite après la correction garde le jour juste (l'écrivain ne redécale plus)", async () => {
-    const l = (await als("einsatzplaner", PLANER, async () =>
+    const l = (await als("einsatzleiter", PLANER, async () =>
       (await eins("select public.plan_woche_lesen($1) as r", [A])).r));
     l.woche.blocks[0].d[0][0] = "06:00 - 14:00";
-    const r = await als("einsatzplaner", PLANER, async () =>
+    const r = await als("einsatzleiter", PLANER, async () =>
       (await eins("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r",
         [A, JSON.stringify(l.woche), JSON.stringify(l.gelesen)])).r);
     expect(r.ok, JSON.stringify(r)).toBe(true);
@@ -287,8 +299,8 @@ describe("K14 ③ · la réparation des lignes déjà écrites", () => {
 
 describe("K14 ④ · au service seul", () => {
   it("un compte connecté, même planificateur, ne lance ni la réparation ni son retour", async () => {
-    expect(await fehler(als("einsatzplaner", PLANER, () => reparieren(false)))).toMatch(/permission denied/i);
-    expect(await fehler(als("einsatzplaner", PLANER, () => zurueck(false)))).toMatch(/permission denied/i);
-    expect(await fehler(als("einsatzplaner", PLANER, () => q("select * from public.plan_datum_reparatur")))).toMatch(/permission denied/i);
+    expect(await fehler(als("einsatzleiter", PLANER, () => reparieren(false)))).toMatch(/permission denied/i);
+    expect(await fehler(als("einsatzleiter", PLANER, () => zurueck(false)))).toMatch(/permission denied/i);
+    expect(await fehler(als("einsatzleiter", PLANER, () => q("select * from public.plan_datum_reparatur")))).toMatch(/permission denied/i);
   });
 });

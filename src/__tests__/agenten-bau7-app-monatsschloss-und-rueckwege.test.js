@@ -254,14 +254,22 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
     })).rejects.toThrow(/Grund ist Pflicht/);
   });
 
-  it("la porte REFUSE le mois clôturé — et le refus nomme le mois", async () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung (Wortlaut PR #20,
+  // 6472256730, point 3 : « auch die Rücknahmen … sind im geschlossenen Monat
+  // erlaubt, ohne Lohnwirkung … sichtbarer Vermerk „nach Abschluss“ +
+  // Verlauf »). La porte ne refuse plus : elle passe et NOMME le mois clos.
+  // Avant : `.rejects.toThrow(new RegExp(MONAT_ZU))` et le LN restait « geprueft ».
+  it("la porte PASSE le mois clôturé — et nomme le mois (« nach Abschluss »)", async () => {
     await monatSchliessen(MONAT_ZU);
     await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
-    await expect(lnManagementRepository.akzeptanzZuruecknehmen({
+    const r = await lnManagementRepository.akzeptanzZuruecknehmen({
       key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle", akteur: "Wilfrid",
       rolle: "master", monat: MONAT_ZU,
-    })).rejects.toThrow(new RegExp(MONAT_ZU));
-    expect((await S.sGet(LN_KEY, {}))[LN_SCHLUESSEL].st).toBe("geprueft");
+    });
+    expect(r.lohnMonatZu).toBe(MONAT_ZU);
+    expect(r.nachAbschluss).toBe(true);
+    expect((await S.sGet(LN_KEY, {}))[LN_SCHLUESSEL].st).toBe("hochgeladen");
   });
 
   it("acceptée, la reprise repose le LN « à prüfen », écrit sa ligne AVANT/APRÈS et sonne chez le déposant", async () => {
@@ -308,7 +316,7 @@ describe("④ setDay — un jour passé « Storniert » éteint les demandes ouv
     // Le motif du storno voyage avec la cascade.
     expect(bloc).toMatch(/akteur:\(verlaufAkteur\(\)&&verlaufAkteur\(\)\.name\)\|\|drole\|\|null,grund\}/);
     // L'appel est bien un appel D'ÉCRAN : le nom du dépôt est importé ici.
-    expect(APP).toMatch(/import \{ seedeDemoSonstigeAntraege, sonstigeAntraegeRepository,/);
+    expect(APP).toMatch(/import \{ seedeDemoSonstigeAntraege, sonstigeAntraegeRepository \} from "\.\.\/modules\/antraege\/repository\.js"/);   // K3-MA-SCHRITT : direkter Pfad
   });
 
   it("la porte ferme la demande ENCORE OUVERTE, et elle seule", async () => {
@@ -355,7 +363,7 @@ describe("⑤ dupB — le geste qui renumérote les fils demande d'abord", () =>
     const bloc = APP.slice(i, APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"));
     const iFrage = bloc.indexOf("await frage({titel:tt(\"Baustellenkasten duplizieren?\")");
     expect(iFrage, "aucune confirmation").toBeGreaterThan(-1);
-    expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("mut(w=>{const cp="));
+    expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("await duplikatAnlegen("));   // K4-DUPLIKAT 29.10.2026 : la première écriture de dupB est maintenant duplikatAnlegen (avant : mut(w=>{const cp=…))
     // Les APPELS, pas leurs mentions en commentaire (le piège de la maison :
     // un banc qui lit la source lit aussi ce qu'on écrit à côté).
     expect(iFrage).toBeLessThan(bloc.indexOf("chatRepository.bloeckeVerschieben(week.tag"));
@@ -424,7 +432,7 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
     const bloc = APP.slice(i, fin + 3);
     expect(bloc).toMatch(/\["master","chefin"\]\.forEach\(ziel=>\{/);
     expect(bloc).toMatch(/an:"dispo:"\+ziel,typ:"recht_geaendert"/);
-    expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}`/);
+    expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}:\$\{ziel\}`/);   // 26.10 : un id PAR destinataire — l'id commun ne laissait la cloche qu'à la Chefin
     // La ligne du journal reste la même : aucun code d'action neuf.
     expect(bloc).toMatch(/text:`\$\{feld\} — \$\{vorher\|\|tt\("\(keine\)"\)\} → \$\{nachher\|\|tt\("\(keine\)"\)\}/);
   });

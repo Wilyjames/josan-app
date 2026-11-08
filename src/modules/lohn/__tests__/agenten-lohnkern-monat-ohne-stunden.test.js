@@ -1,3 +1,5 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  AGENT LOHNKERN · 03.09.2026 — LE MOIS SANS HEURES N'AVAIT PAS DE LIGNE
 //  OÙ POSER CE QU'ON LUI COUPAIT.
@@ -39,7 +41,7 @@ const MA = "Max Mustermann";
 
 const SD = normSd({
   mitarbeiter: [
-    { id: "ma-1", name: MA, personalnr: "P-4711", steuerklasse: "1", vertrag: "vollzeit_168" },
+    { id: "ma-1", name: MA, personalnr: "P-4711", datevPersonalnr: "4711", steuerklasse: "1", vertrag: "vollzeit_168" },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     { id: "ma-2", name: "Anna Berger", personalnr: "P-4712", steuerklasse: "3", vertrag: "vollzeit_168" },
   ],
   loehne: { "ma-1": { std: 20 }, "ma-2": { std: 20 } },
@@ -99,24 +101,24 @@ describe("LOHNKERN · le mois sans heures et la coupe qui le traverse", () => {
   });
 
   it("Q11 · le CSV du mois écrit la ligne — 0,00 € de brut, −300,00 € versés", () => {
-    const l = csvMonat(monat(), SD, null).split("\n").find((z) => z.includes(MA));
+    const l = csvMonat(monat(), SD, null).split(/\r?\n/).find((z) => z.includes(MA));
     expect(l, "aucune ligne pour Max au CSV du mois").toBeTruthy();
     const f = l.split(";");
     // Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;
     // AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;…
     expect(f[1], "la Steuerklasse se retrouve par le nom").toBe("1");
     expect(f[2]).toBe("0");
-    expect(f[3]).toBe("0.00");
-    expect(f[7]).toBe("0.00");
-    expect(f[8]).toBe("300.00");
-    expect(f[9]).toBe("-300.00");
+    expect(f[3]).toBe("0,00");
+    expect(f[7]).toBe("0,00");
+    expect(f[8]).toBe("300,00");
+    expect(f[9]).toBe("-300,00");
   });
 
   it("Q11 · le DATEV porte la Lohnart 2000 à −300,00 € et AUCUNE ligne 1000", () => {
     const z = datevZeilen(monat(), SD).filter((x) => x.name === MA);
     expect(z.map((x) => x.lohnart)).toEqual([2000]);
     expect(z[0].betrag).toBe(-300);
-    expect(z[0].personalnr, "la Personalnummer se retrouve par le nom").toBe("P-4711");
+    expect(z[0].personalnr, "la Personalnummer se retrouve par le nom").toBe("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     expect(z[0].monat).toBe(MONAT);
     // La règle « la ligne 1000 à zéro ne s'écrit pas » n'a pas bougé.
     expect(z.some((x) => x.lohnart === 1000)).toBe(false);
@@ -140,7 +142,7 @@ describe("LOHNKERN · le mois sans heures et la coupe qui le traverse", () => {
     const A = zeileVon(res, "max MUSTERMANN");
     expect(A).toBeTruthy();
     expect(A.abzuege).toBe(300);
-    expect(datevZeilen(res, SD).find((x) => x.lohnart === 2000).personalnr).toBe("P-4711");
+    expect(datevZeilen(res, SD).find((x) => x.lohnart === 2000).personalnr).toBe("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   });
 
   it("SAIN · un homme QUI A des heures ne reçoit pas de seconde ligne", () => {

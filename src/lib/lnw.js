@@ -102,16 +102,16 @@ import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
 // règle de `lib/lnwMaterial.js#pauseMinuten` et l'heure celle d'`istEinsatz`.
 // Les deux noms ne servaient plus qu'à se faire citer dans des commentaires,
 // qui restent — ils nomment où la règle vit, ils n'en importent rien.
-import { istEinsatz } from "./lohn.js";
+import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWirkung, ZUSCHLAG_DEF } from "./lohn.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
 // ce fichier reste sans I/O, comme son en-tête le promet.
-import { karteOder } from "../modules/zeitbefund/leser.js";
+import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Wilfrid : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
 import { funktionsCode } from "./funktionen.js";
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
 import {
   LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon,
   PERIODE_STANDARD, periodizitaetFuer, rollenCodeFuer, ausfallEntscheidung, refusKunde,
-  AUSFALL_REGULAER, AUSFALL_ART_LABEL, PERIODIZITAETEN,
+  AUSFALL_REGULAER, AUSFALL_ART_LABEL, PERIODIZITAETEN, lnwUezAbFuer,
 } from "./kunden.js";
 // La RÈGLE du matériel, une fois pour toute la maison — la même que celle que
 // le Schicht-Detail montre en aperçu (`lib/nachweis.js`).
@@ -327,6 +327,44 @@ export function endeDatum(datum, von, bis) {
   return isoDay(b <= a ? tagePlus(d, 1) : d);
 }
 
+// ============================================================
+//  LN-ZUSCHLAG (Inhaber-Entscheid 30.10.2026, ~20:25Z, über Deploy) — SVS, NZ,
+//  FZ UND ÜZ FÜLLEN SICH. Der Entscheid hebt Klausel 238 ② für diese vier
+//  Spalten auf; NK, SZ und PKW/km bleiben leer (« rester vides »).
+//
+//  Hier wird KEIN Zuschlag gerechnet. Die Stunden einer Nacht- oder
+//  Feiertagsregel kommen aus `lohn.js#zuschlaegeFuer`, mit den Regeln, die
+//  `zuschlagRegelnAm` an DIESEM Tag in Kraft sieht (Zeitfenster, gültig-ab,
+//  Feiertage der Büro-Liste, sonst national) — Präzisierung des Inhabers:
+//  NZ und FZ folgen genau der Einstellung der App, nichts ist hier verdrahtet.
+//  Die Zuordnung geht nach dem TYP der Regel (nacht → NZ, feiertag → FZ), nie
+//  nach ihrem Namen; die übrigen Typen (Sonntag, Samstag …) haben keine Spalte.
+//  Mehrere Regeln desselben Typs zählen dieselben Stunden: es gilt die größte
+//  Stundenzahl, nicht die Summe (eine Stunde wird nicht zweimal Nachtstunde).
+// ============================================================
+const LNW_ZUSCHLAG_SPALTE = Object.freeze({ nacht: "nz", feiertag: "fz" });
+
+function stundenDerRegeln(sd, typ, einsatz, datum) {
+  const regeln = zuschlagRegelnAm(sd, datum).filter((r) => r.typ === typ);
+  if (!regeln.length) return 0;
+  const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
+  const zu = zuschlaegeFuer({ zuschlaege: { ...Z, regeln } }, einsatz, datum, 1);
+  return (zu.list || []).reduce((m, x) => Math.max(m, Number(x.h) || 0), 0);
+}
+
+/** Die vier Stundenwerte einer Zeile, in Stunden (Zahl), oder `null` ohne
+ *  Zeiten. `netMin` ist netto von–bis minus LN-Pause. */
+export function lnwStunden({ sd = null, kunde = null, datum, von, bis, netMin, status = "" } = {}) {
+  if (!von || !bis || netMin == null || !(netMin > 0)) return { svs: null, nz: null, fz: null, uez: null };
+  const out = { svs: netMin / 60, nz: 0, fz: 0, uez: Math.max(0, netMin / 60 - lnwUezAbFuer(kunde)) };
+  if (zuschlagPflicht(statusWirkung(status), datum)) {
+    for (const [typ, spalte] of Object.entries(LNW_ZUSCHLAG_SPALTE)) {
+      out[spalte] = stundenDerRegeln(sd, typ, { von, bis, net: netMin }, datum);
+    }
+  }
+  return out;
+}
+
 /**
  *  UNE LIGNE DE PERSONNEL, avec tout ce que la maison sait et rien d'autre.
  *
@@ -339,7 +377,7 @@ export function endeDatum(datum, von, bis) {
 // `befund` (la carte du Zeitbefund), L1 a ajouté `sakraName` ; ni l'un ni
 // l'autre n'a de valeur par défaut inventée : absent veut dire absent.
 export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
-  befund = null, sakraName = "" } = {}) {
+  befund = null, sakraName = "", sd = null } = {}) {
   const e = einsatz || {};
   const datum = txt(e.datum);
   const offen = [];
@@ -348,7 +386,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // c'est `zeitbefund/adapter.js#eKey` qui en est l'autorité depuis l'update
   // 17, et elle seule (n°323 : deux fabricants d'une clé finissent toujours
   // par diverger).
-  const istRec = karteOder(befund, { ist }).istFuer(e);
+  const mitIst = lnwMitIstzeiten(kunde); const istRec = mitIst ? karteOder(befund, { ist }).istFuer(e) : null; // 26.10.2026 — Wilfrid : « le Ln-vorbereitung doit suivre les heures mit ds le wochenplan..mais le ln manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir avec..on doit peut etre ds la mesure du possible avoir un parametre qui verbunden ca avec les istzeit si on veut » — l'Ist n'entre que si le Kunde le demande (Kundenstammdaten)
   const { e: eff, ist: istTranche } = istEinsatz(e, istRec);
 
   // — les heures —
@@ -370,12 +408,15 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // au-delà (les trois manuels). `pauseMinFor` reste la règle de `lib/lohn.js`.
   const pauseMin = von && bis ? pauseMinuten(von, bis) : null;
   const pause = pauseMin == null ? null : String(pauseMin);
-  const geplant = !leereZeiten && hatZeiten && !istTranche;
+  // LN-ZUSCHLAG : netto = brutto von–bis minus LN-Pause (pas la pause de la paie).
+  const netMin = pauseMin == null ? null : Math.max(0, bruttoMinuten(von, bis) - pauseMin);
+  const stunden = lnwStunden({ sd, kunde, datum, von, bis, netMin, status: e.status });
+  const geplant = mitIst && !leereZeiten && hatZeiten && !istTranche; // sans le réglage, les heures du plan SONT celles du LN : aucune marque « geplant »
 
   if (!leereZeiten && !hatZeiten) {
     offen.push(zuErgaenzenEintrag({
       feld: `zeit_${e.id}`, label: `Arbeitszeit — ${txt(e.name)}, ${datumDeutsch(datum)}`,
-      pflicht: true, grund: "Weder eine freigegebene Ist-Zeit noch eine geplante Uhrzeit vorhanden.",
+      pflicht: true, grund: "Im Wochenplan ist für diese Schicht keine Uhrzeit eingetragen.",
     }));
   }
 
@@ -453,7 +494,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
       buchstabeQuelle: ueberschrieben ? "schicht" : (codeFehlt ? null : (r1.quelle || "muster")),
       funktionJosan: [txt(e.funktion), zweit].filter(Boolean).join(" / ") || null,
       kandidat: beide.map((r) => r.kandidat).filter(Boolean).join("/") || null,
-      von, bis, pause,
+      von, bis, pause, stunden,
       geplant, ausfall: aus.art !== AUSFALL_REGULAER ? aus.art : null,
       aufnehmen: aus.aufnehmen,
       sakra: istSakra,
@@ -657,7 +698,7 @@ function materialAnhang(material) {
 export function lnwEntwurf({
   kunde, periode, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
-  akte = null, baustelleKey = null, kopf = {}, befund = null,
+  akte = null, baustelleKey = null, kopf = {}, befund = null, sd = null,
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -665,7 +706,7 @@ export function lnwEntwurf({
 
   const materialVorhanden = Array.isArray(material) && material.length > 0;
   const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, {
-    kunde, ist, befund, personalnummern, sakraProTag, materialVorhanden,
+    kunde, ist, befund, personalnummern, sakraProTag, materialVorhanden, sd,
   });
   const blaetter = lnwBlaetter(typ, zeilen);
   const g = lnwGabarit(typ, {
@@ -841,6 +882,12 @@ function zeileFuerTabelle(typ, z, nr, materialProTag) {
     ? ["mfw", "einschaltstellen", "handeinschalter", "baustellenlaenge", "sh2", "warngeber"]
     : ["gsmr", "eg", "sh2"];
   const frei = z.sakra ? [] : [...materialSpalten, "bemerkungen"];
+  // LN-ZUSCHLAG : les quatre heures de l'InfraGO, écrites par `zahlSchreiben`.
+  // Zéro ou sans heures = case BLANCHE (nommée `frei`), jamais « zu ergänzen ».
+  const st = z.stunden || {};
+  // Arrondi au centième AVANT `zahlSchreiben` : celui-ci relit sa chaîne, et
+  // « 5.625 » (trois décimales) s'y lirait comme un point des milliers (5625).
+  const stunde = (id) => { const h = Math.round((Number(st[id]) || 0) * 100) / 100; return h > 0 ? zahlSchreiben(h) : null; };
   // Une Sakra dont le jour ne porte AUCUN matériel n'a rien à écrire non plus :
   // sa remarque reste blanche, et ce n'est pas un manque.
   if (z.sakra && !bemerkung) frei.push("bemerkungen");
@@ -866,14 +913,13 @@ function zeileFuerTabelle(typ, z, nr, materialProTag) {
     nr: String(nr), name: z.name, datumLang: z.tagInfrago, tag: z.tag,
     von: z.von, bis: z.bis, pause: z.pause, taetigkeit: z.taetigkeit,
     gsmr: spalte("gsmr"), eg: spalte("eg"), sh2: spalte("sh2"),
-    // La zone bureau et `PKW / km` portent `art: "frei"` sur le gabarit :
-    // « *** Im Büro auszufüllen!!! *** ». Clause 238 ② : les valeurs d'exemple
-    // (8,00 ; 1,00) disparaissent, ces colonnes restent VIDES partout. Et
-    // `null`, pas « — » : « — » dirait que la maison a regardé et qu'il n'y a
-    // rien, alors que la case ne lui appartient pas.
-    pkwKm: null, svs: null, nk: null, uez: null, nz: null, sz: null, fz: null,
+    // NK, SZ et `PKW / km` portent `art: "frei"` sur le gabarit : « im Büro
+    // auszufüllen », VIDES partout, et `null`, pas « — » : la case ne lui
+    // appartient pas. LN-ZUSCHLAG (30.10.2026) : SVS, ÜZ, NZ et FZ se
+    // remplissent (`lnwStunden`), et restent blanches à zéro.
+    pkwKm: null, svs: stunde("svs"), nk: null, uez: stunde("uez"), nz: stunde("nz"), sz: null, fz: stunde("fz"),
     bemerkungen: bemerkung,
-    frei,
+    frei: [...frei, ...["svs", "uez", "nz", "fz"].filter((id) => stunde(id) == null)],
   };
 }
 
@@ -896,6 +942,7 @@ export function lnwVorbereiten({
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
   akte = null, baustelleKey = null, kopf = {}, von = null, bis = null,
   befund = null, // 22.10, volet 1 : la carte des Befunds, jusqu'à la feuille
+  sd = null, // LN-ZUSCHLAG 30.10 : les Stammdaten (règles de Zuschlag, Feiertage) jusqu'à la ligne
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { vorbereitungen: [], perioden: [], refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -921,7 +968,7 @@ export function lnwVorbereiten({
     if (!drin.length) continue;
     const r = lnwEntwurf({
       kunde, periode: p, einsaetze: drin, ist, befund, personalnummern, material,
-      gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf,
+      gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf, sd,
     });
     if (r.refus) return { vorbereitungen: [], perioden, periodizitaet, refus: r.refus };
     vorbereitungen.push({ periode: p, ...r });

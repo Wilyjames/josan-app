@@ -122,6 +122,26 @@ function erstesArgument(roh, ab) {
   return s.trim();
 }
 
+/** `[a, "b", c]` → ["a", "\"b\"", "c"] : les éléments de premier niveau. */
+function listenElemente(roh) {
+  const t = String(roh || "").trim();
+  if (!t.startsWith("[") || !t.endsWith("]")) return [];
+  const innen = t.slice(1, -1);
+  const raus = [];
+  let tiefe = 0, q = null, s = "";
+  for (let i = 0; i < innen.length; i++) {
+    const c = innen[i];
+    if (q) { s += c; if (c === "\\") { s += innen[++i] || ""; continue; } if (c === q) q = null; continue; }
+    if (c === '"' || c === "'" || c === "`") { q = c; s += c; continue; }
+    if ("([{".includes(c)) tiefe++;
+    if (")]}".includes(c)) tiefe--;
+    if (c === "," && tiefe === 0) { if (s.trim()) raus.push(s.trim()); s = ""; continue; }
+    s += c;
+  }
+  if (s.trim()) raus.push(s.trim());
+  return raus;
+}
+
 // ------------------------------------------------------------
 //  2. LES CLEFS : une expression de clef du code devient une clef écrite
 //     en clair, ou un gabarit dont « * » marque la partie variable
@@ -588,6 +608,22 @@ export function sitesVon(q, sch) {
           raus.push({ art: mo.art, modus: mo.modus, werte, datei: rel, zeile: i + 1, ausdruck: ausdruck.slice(0, 80) });
         }
       }
+      // R3.3 perf P1 : `sGetViele([a, b, …])` sur une LISTE LITTÉRALE — une
+      // lecture groupée ; chaque élément reste un site de lecture (une liste
+      // calculée, `x.map(…)`, n'est pas résolue : elle n'est pas comptée ici).
+      {
+        const gv = /\bsGetViele\s*\(\s*(?=\[)/g;
+        let mv, kv = 0;
+        while ((mv = gv.exec(n))) {
+          const ab = nteStelle(d.zeilen[i], /\bsGetViele\s*\(\s*(?=\[)/, kv);
+          kv++;
+          if (ab < 0) continue;
+          const liste = erstesArgument(d.zeilen[i] + "\n" + (d.zeilen[i + 1] || ""), ab);
+          for (const el of listenElemente(liste)) {
+            raus.push({ art: "kv", modus: "liest", werte: sch.werte(rel, el, i + 1), datei: rel, zeile: i + 1, ausdruck: ("sGetViele · " + el).slice(0, 80) });
+          }
+        }
+      }
       // .from("table") … .select|insert|update|upsert|delete(
       const g = /\.\s*from\s*\(/g;
       let m, k = 0;
@@ -609,7 +645,32 @@ export function sitesVon(q, sch) {
       }
     }
   }
+  raus.push(...bootWelleSites(q));
   return raus;
+}
+
+// R3.3 perf P1 (27.10.2026) — LA VAGUE DU DÉMARRAGE EST GROUPÉE. App.jsx ne lit
+// plus ses vingt-cinq clefs par `sGet(clef, repli)` mais par
+// `const [vA, …]=await vorab.zust();` sur la liste BOOT_ZUSTAND de
+// src/lib/ladeplan.js (même liste, même ordre). Chaque clef de la liste reste
+// une lecture d'App, à la ligne qui LANCE la lecture groupée
+// (`zust:()=>bootZustandLesen(sGetViele)` dans bootVorab) : un site par clef.
+export const BOOT_LISTE_DATEI = "src/lib/ladeplan.js";
+export function bootWelleListe(q) {
+  const d = q.get(BOOT_LISTE_DATEI);
+  if (!d) return [];
+  const text = d.zeilen.join("\n");
+  const a = text.indexOf("export const BOOT_ZUSTAND");
+  if (a < 0) return [];
+  const block = text.slice(a, text.indexOf("]);", a));
+  return [...block.matchAll(/\[\s*"([^"]+)"\s*,/g)].map((m) => m[1]);
+}
+function bootWelleSites(q) {
+  const d = q.get("src/legacy/App.jsx");
+  if (!d) return [];
+  const i = d.zeilen.findIndex((z) => /zust:\s*\(\)\s*=>\s*bootZustandLesen\(\s*sGetViele\s*\)/.test(z));
+  if (i < 0) return [];
+  return bootWelleListe(q).map((k) => ({ art: "kv", modus: "liest", werte: [k], datei: "src/legacy/App.jsx", zeile: i + 1, ausdruck: "bootZustandLesen(sGetViele) · " + k, welle: true }));
 }
 
 /** `supabase.rpc(fn, args)` : le nom vient d'une variable. On prend les noms
@@ -782,7 +843,7 @@ export class Relevé {
     if (stapel.includes(key) || stapel.length > 6) return [];
     const e = (this.karte.einheiten.get(datei) || []).find((u) => u.name === name);
     if (!e) return [];
-    const d = this.q.get(datei);
+    const d = this.q.get(datei); if (!d) return [];   // train 24 : un fichier hors source (.test.js hors __tests__, ex. src/audit-kosten) ne porte aucun fait (règle l.68)
     const raus = [];
     const lauf = [...stapel, key];
     for (let z = e.von; z <= e.bis; z++) {
@@ -995,7 +1056,15 @@ Relevé.prototype.leserVon = function (fakt) {
         const vl = /verlaufListe\(\s*(?:(["'])(\w+)\1|(\)))/.exec(roh);
         if (vl) domaene = vl[2] || null;
         // le nom écrit sur la ligne, quand l'import le renomme (`useNotifications as useSmartMeldungen`)
-        const als = r.form && !String(r.form).includes(String(z.name).split(".").pop()) ? String(r.form) : null;
+        // 29.10.2026 · Koordinator #36 6495236937 : un import DYNAMIQUE (`import("…")`) n'est jamais un nom — le nom
+        // écrit sur la ligne est sa LIAISON (`const saatLaden = () => import("./registerSaat.js")`) ; sans liaison, pas d'`als`.
+        const dyn = r.form && /^import\s*\(/.test(String(r.form));
+        const bindung = dyn ? (/(?:^|[^\w$.])([A-Za-z_$][\w$]*)\s*[:=]\s*(?:async\s*)?(?:\(\s*\)|[\w$]+)\s*=>\s*import\s*\(/.exec(roh) || [])[1] || null : null;
+        const form = dyn ? bindung : r.form;
+        // 02.11.2026 · HOTFIX (volle Bank) : der Name wird als BEZEICHNER verglichen, nicht als Teilwort —
+        // `verlaufListe as verlaufListeVoll` (lib/verlaufMarke.js, r363.8) « enthielt » den Namen und verlor sein `als`.
+        const formLetzt = form ? String(form).split(/[.(\s]/).filter(Boolean).pop() : "";
+        const als = form && formLetzt !== String(z.name).split(".").pop() ? String(form) : null;
         stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene, ...(als ? { als } : {}) });
         if (nurEcran) continue;   // la dernière marche ne suit pas les props : elle ne sert qu'à nommer l'écran
         // …et l'écran à qui ce référent PASSE l'objet du hook par une prop
@@ -1753,21 +1822,51 @@ export function dokumenteKonfrontieren(erg, deps) {
   // compare par son chemin (`repository.js` existe dans trente modules), une
   // méthode seule n'est prise que dans son fichier.
   const dateiPasst = (t, datei) => t.art === "datei" && (t.pfad === datei || datei.endsWith("/" + String(t.wert).replace(/^src\//, "")));
+  // 02.11.2026 · HOTFIX (volle Bank) — DIESELBE REGEL, EINMAL VORBEREITET.
+  // `passt` läuft für jeden Eintrag der Karten gegen JEDEN Lien (K × L) ; jede
+  // Runde zerlegte `l.fait` und `l.ecrivain.porte` neu und baute `alle` und
+  // `namen` neu — mit dem Wachstum der Karten und Liens (r363.7/8) über 25 min
+  // je Erhebung, der Hook von liens.test.js (2 Erhebungen, 600 s) fiel. Hier
+  // werden die Teile je Lien und je Eintrag EINMAL gerechnet ; die Bedingungen
+  // sind wörtlich dieselben, das Ergebnis ist dasselbe.
+  const lienTeile = new Map();
+  const teileVon = (l) => {
+    let x = lienTeile.get(l);
+    if (!x) {
+      const [art, ...r] = l.fait.split(":");
+      x = { art, wert: r.join(":"), methode: l.ecrivain.porte.split(".")[1],
+        via: (l.ecrivain.via || []).map((v) => String(v).split("@")[0]) };
+      lienTeile.set(l, x);
+    }
+    return x;
+  };
+  const eintragTeile = new Map();
+  const eintragVon = (e) => {
+    let x = eintragTeile.get(e);
+    if (!x) {
+      const alle = [...e.schreiber, ...e.leser, ...e.sonst];
+      x = { alle, seite: e.schreiber.length ? e.schreiber : alle,
+        portenNamen: new Set(alle.filter((t) => t.art === "porte").map((t) => t.wert)),
+        namen: new Set(alle.filter((t) => ["funktion", "ecran"].includes(t.art)).map((t) => t.wert)),
+        schluessel: alle.filter((t) => t.art === "schluessel"),
+        tabellen: new Set(alle.filter((t) => t.art === "tabelle").map((t) => t.wert)),
+        dateien: alle.filter((t) => t.art === "datei") };
+      eintragTeile.set(e, x);
+    }
+    return x;
+  };
   const passt = (e, l) => {
-    const alle = [...e.schreiber, ...e.leser, ...e.sonst];
-    const [art, ...r] = l.fait.split(":"); const wert = r.join(":");
-    const fakt = alle.some((t) => (t.art === "schluessel" && art === "kv" && schluesselTreffen(t.basis || t.wert, wert))
-      || (t.art === "tabelle" && art === "tabelle" && t.wert === wert));
-    const methode = l.ecrivain.porte.split(".")[1];
-    const seite = e.schreiber.length ? e.schreiber : alle;
-    const schreibDirekt = alle.some((t) => t.art === "porte" && t.wert === l.ecrivain.porte)
-      || seite.some((t) => dateiPasst(t, l.ecrivain.datei) && t.fn === methode);
+    const E = eintragVon(e); const L = teileVon(l);
+    const { art, wert, methode } = L;
+    const fakt = (art === "kv" && E.schluessel.some((t) => schluesselTreffen(t.basis || t.wert, wert)))
+      || (art === "tabelle" && E.tabellen.has(wert));
+    const schreibDirekt = E.portenNamen.has(l.ecrivain.porte)
+      || E.seite.some((t) => dateiPasst(t, l.ecrivain.datei) && t.fn === methode);
     // par délégation (métier seulement) : la porte appelée est nommée
-    const schreibVia = (l.ecrivain.via || []).some((v) => { const name = String(v).split("@")[0]; return alle.some((t) => t.art === "porte" && t.wert === name); });
-    const namen = new Set(alle.filter((t) => ["funktion", "ecran"].includes(t.art)).map((t) => t.wert));
-    const les = l.lecteurs.some((x) => alle.some((t) => dateiPasst(t, x.datei) && (!t.fn || t.fn === (x.ecran || x.fonction)))
-      || namen.has(x.ecran || x.fonction)
-      || (x.via || []).some((v) => alle.some((t) => t.art === "porte" && t.wert === v)));
+    const schreibVia = L.via.some((name) => E.portenNamen.has(name));
+    const les = l.lecteurs.some((x) => E.dateien.some((t) => dateiPasst(t, x.datei) && (!t.fn || t.fn === (x.ecran || x.fonction)))
+      || E.namen.has(x.ecran || x.fonction)
+      || (x.via || []).some((v) => E.portenNamen.has(v)));
     // le journal et la cloche traversent toutes les portes : sans la porte nommée, rien n'est confirmé
     if (l.art !== "metier") return schreibDirekt && (fakt || les);
     const schreib = schreibDirekt || schreibVia;
@@ -2138,7 +2237,7 @@ const ECRANS = (() => {
   const FORTSETZUNG_ENDE = /(=|,|\(|\[|\?|:|\+|-|\*|\/|&&|\|\||=>|\.|\?\?)\s*$/;
 
   /** Les instructions de premier niveau d'un fichier et ses unités. */
-  function analysieren(rel, raw) {
+  function analysieren(rel, raw, opts = {}) {
     const { nackt: n, top, ok } = scanne(raw);
     const starts = zeilenAnfaenge(raw);
     const nZeilen = starts.length;
@@ -2173,13 +2272,20 @@ const ECRANS = (() => {
       if ((m = /^import\s*(?=[\w${*"'])/.exec(kopf))) {
         ausgeschlossen.push([st.a, st.e]);
         const seg = n.slice(st.a, st.e);
-        const fm = /\bfrom\s*["']/.exec(seg) || /^import\s*["']/.exec(seg);
-        if (!fm) continue;
-        const qOff = st.a + fm.index + fm[0].length - 1;
-        const q = stringAb(raw, qOff);
-        if (!q) continue;
-        const klausel = /\bfrom\s*["']/.test(seg) ? seg.slice(6, fm.index).trim() : "";
-        statisch.push({ art: "import", spez: q.wert, klausel, zeile: st.von });
+        // r363.6 (31.10.2026, K1-BAU-3636-B) : PLUSIEURS imports sur UNE ligne (`import A from "a"; import B from "b"`,
+        // App.jsx:225 et :409, zeilenneutral). L'instruction se lit par ligne : sans l'option, seul le PREMIER est lié
+        // (LageSchirm, UnbestaetigtBoard… sans vue). `importsJeZeile` les lie tous ; sans elle, rien ne change.
+        const teile = [0];
+        if (opts.importsJeZeile) { const re = /;\s*(?=import\s*[\w${*"'])/g; let t; while ((t = re.exec(seg))) teile.push(t.index + t[0].length); }
+        for (let k = 0; k < teile.length; k++) {
+          const off = teile[k], sub = seg.slice(off, k + 1 < teile.length ? teile[k + 1] : seg.length);
+          const fm = /\bfrom\s*["']/.exec(sub) || /^import\s*["']/.exec(sub);
+          if (!fm) continue;
+          const q = stringAb(raw, st.a + off + fm.index + fm[0].length - 1);
+          if (!q) continue;
+          const klausel = /\bfrom\s*["']/.test(sub) ? sub.slice(6, fm.index).trim() : "";
+          statisch.push({ art: "import", spez: q.wert, klausel, zeile: st.von });
+        }
         continue;
       }
       if ((m = /^export\s*(\*|\{)/.exec(kopf))) {
@@ -2295,11 +2401,11 @@ const ECRANS = (() => {
   // ------------------------------------------------------------
   //  3-4-5. LA CARTE.
   // ------------------------------------------------------------
-  async function ecranKarte(racine) {
+  async function ecranKarte(racine, opts = {}) {
     const dateiListe = dateienSammeln(racine);
     const dateiSet = new Set(dateiListe);
     const D = new Map();
-    for (const rel of dateiListe) D.set(rel, analysieren(rel, readFileSync(join(racine, rel), "utf8")));
+    for (const rel of dateiListe) D.set(rel, analysieren(rel, readFileSync(join(racine, rel), "utf8"), opts));
 
     // Liaisons d'import statiques (nom local → {datei, name} | {datei, ns}).
     for (const f of D.values()) {
@@ -2626,12 +2732,20 @@ const ECRANS = (() => {
         const bl = bloeckeLesen(app, u, "view");
         if (bl.length > bestN) { bestN = bl.length; dispoWurzel = { u, bloecke: bl }; }
       }
-      // le Mitarbeiter : le composant qu'App rend sous `screen==="ma"`
+      // le Mitarbeiter : le composant qu'App rend sous `screen==="ma"`.
+      // FEHLER 143 : App rend plusieurs composants sous `screen==="ma"` (p. ex.
+      // UnterschriftNachgesendetHinweis, App.jsx:3150, avant <MA>). La racine
+      // est le candidat qui porte le plus de blocs `tab===` (les onglets MA),
+      // pas le premier trouvé ; à égalité, le premier (comportement d'avant).
       const appU = app.einheitNach.get("App") || app.einheiten.find((x) => app.exporte.direkt.get("default")?.lokal === x.name);
       if (appU) {
-        const sm = /\{\s*screen\s*===\s*"ma"\s*&&[^<]*<([A-Z][\w$]*)/.exec(app.raw.slice(appU.a, appU.e));
-        const mu = sm && app.einheitNach.get(sm[1]);
-        if (mu) maWurzel = { u: mu, bloecke: bloeckeLesen(app, mu, "tab").map((b) => ({ ...b, ansichten: b.ansichten.map((t) => "ma:" + t) })) };
+        let bestMa = -1;
+        for (const sm of app.raw.slice(appU.a, appU.e).matchAll(/\{\s*screen\s*===\s*"ma"\s*&&[^<]*<([A-Z][\w$]*)/g)) {
+          const mu = app.einheitNach.get(sm[1]);
+          if (!mu) continue;
+          const bl = bloeckeLesen(app, mu, "tab");
+          if (bl.length > bestMa) { bestMa = bl.length; maWurzel = { u: mu, bloecke: bl.map((b) => ({ ...b, ansichten: b.ansichten.map((t) => "ma:" + t) })) }; }
+        }
       }
     }
     if (dispoWurzel) fest.set(APP_DATEI + "#" + dispoWurzel.u.name, { f: app, u: dispoWurzel.u, basis: ["*dispo"], bloecke: dispoWurzel.bloecke });
@@ -3565,8 +3679,8 @@ const SERVER = (() => {
         if (sql != null) emit("sql", { sql, line });
         continue;
       }
-      // DDL statique : alter publication ... add table ...
-      if (isW(t, "alter") && isW(T[i + 1], "publication") && !isP(T[i - 1], ".")) {
+      // DDL statique : alter publication ... add table ... ; alter function ... rename to ...
+      if (isW(t, "alter") && (isW(T[i + 1], "publication") || isW(T[i + 1], "function")) && !isP(T[i - 1], ".")) {
         let e = i;
         while (e < b && !isP(T[e], ";")) e++;
         emit("stmt", { tokens: T.slice(i, e) });
@@ -3621,6 +3735,17 @@ const SERVER = (() => {
           } else if (isW(S[1], "trigger")) {
             const d = parseDropTrigger(S);
             if (d) ereignisse.push({ typ: "droptrg", datei: pfad, name: d.name, table: d.table, zeile: S[0].l });
+          }
+        } else if (S[0].v === "alter" && isW(S[1], "function")) {
+          // 28.10.2026 (EXT-21, 3.5.5) : « alter function f(sig) rename to g » —
+          // le corps de f vit désormais sous g (20261030340000 : plan_woche_schreiben
+          // → plan_woche_schreiben_kern, dans un bloc do). Sans cela, g n'avait pas
+          // de corps et tabellenVonRpc suivait l'enveloppe dans le vide.
+          const [d] = parseDropFunction(S);
+          const ri = S.findIndex((t, k) => k > 1 && isW(t, "rename") && isW(S[k + 1], "to"));
+          const neu = ri > 0 && S[ri + 2] && (S[ri + 2].k === "w" || S[ri + 2].k === "q") ? S[ri + 2].v : null;
+          if (d && neu && (d.schema == null || d.schema === "public")) {
+            ereignisse.push({ typ: "renamefn", datei: pfad, name: d.name, sigText: d.sigText, neu, zeile: zeileOverride ?? S[0].l });
           }
         } else if (S[0].v === "alter" && isW(S[1], "publication")) {
           // alter publication <nom> add|drop table a, b
@@ -3682,6 +3807,14 @@ const SERVER = (() => {
         }
         if (ziel) ziel[1].entfernt = true;
         else grenzen.unbekannteDrops.push({ datei: e.datei, zeile: e.zeile, name: e.name, signatur: e.sigText });
+      } else if (e.typ === "renamefn") {
+        const lebend = [...fns.entries()].filter(([, v]) => v.def.name === e.name && !v.entfernt);
+        const ziel = (e.sigText != null && lebend.find(([k]) => k === e.name + "(" + e.sigText + ")")) || (lebend.length === 1 ? lebend[0] : null);
+        if (!ziel) { grenzen.unbekannteDrops.push({ datei: e.datei, zeile: e.zeile, name: e.name, signatur: e.sigText, umbenennung: e.neu }); continue; }
+        const [k, v] = ziel;
+        fns.delete(k);
+        namenBekannt.add(e.neu);
+        fns.set(e.neu + "(" + v.def.sig.text + ")", { def: { ...v.def, name: e.neu }, entfernt: false });
       }
     }
     // --- analyse des corps des definitions gagnantes
@@ -6350,7 +6483,14 @@ export async function liensBerechnen(racine = RACINE) {
   // composants ; le quatorzième, src/data/repositories/planung.js:180
   // (leseSyncFehler), n'a qu'UNE occurrence dans tout le dépôt, sa propre
   // définition, donc aucun appelant même par un nom calculé.
+  // 02.11.2026 · HOTFIX (volle Bank) : dieselbe Datei wird für viele Liens gefragt ;
+  // die Antwort hängt nur von `rel` ab (erg.q ist hier fest) — einmal rechnen.
+  const importeureCache = new Map();
   const importeursJsx = (rel) => {
+    if (!importeureCache.has(rel)) importeureCache.set(rel, importeursJsxRoh(rel));
+    return importeureCache.get(rel);
+  };
+  const importeursJsxRoh = (rel) => {
     const nom = rel.replace(/^src\//, "").replace(/\.jsx?$/, "");
     const queue = [nom], vus = new Set([nom]), ecrans = new Set();
     for (let tour = 0; tour < 2 && queue.length; tour++) {
@@ -6550,7 +6690,8 @@ async function main(argv) {
   }
   // --ancres : les ancres que chaque vue porte vraiment, et les candidates des introuvables
   if (argv.includes("--ancres")) {
-    const karte = await ECRANS.ecranKarte(RACINE);
+    // r363.6 : la table des ancres lie TOUS les imports d'une ligne (ANCRES_OPTS) ; les autres relevés gardent leur carte.
+    const karte = await ECRANS.ecranKarte(RACINE, ANCRES_OPTS);
     const plan = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
     const a = ancresKarte(RACINE, karte, plan);
     writeFileSync(join(RACINE, ANCRES_REL), JSON.stringify(a, null, 1) + "\n");
@@ -6677,6 +6818,20 @@ Relevé.prototype.ladeKarte = function () {
       const k = s.werte[0];
       if (nach.includes(k) || vor.lastIndexOf(k) > vor.lastIndexOf(")")) fuege(k, m[1]);
     }
+  }
+  // (b') R3.3 : la vague groupée `const [vA, …]=await vorab.zust();` — l'ordre des noms = BOOT_ZUSTAND
+  for (let i = von - 1; i < bis; i++) {
+    const m = /const\s*\[([^\]]+)\]\s*=\s*await\s+vorab\.zust\(\)/.exec(d.zeilen[i] || "");
+    if (!m) continue;
+    const namen = m[1].split(",").map((x) => x.trim());
+    bootWelleListe(this.q).forEach((k, idx) => {
+      const v = namen[idx];
+      if (!v) return;
+      for (let j = i; j < Math.min(bis, i + 120); j++) {
+        const mm = new RegExp("\\b(set[A-Za-z_$][\\w$]*)\\s*\\([^;]*\\b" + v.replace(/\$/g, "\\$") + "\\b").exec(d.nz[j] || "");
+        if (mm && zustand.has(mm[1])) fuege(k, mm[1]);
+      }
+    });
   }
   // (b) la vague : `const [vA, vB, …] = await Promise.all([sGet(a), sGet(b), …])`, puis `setXS(vB)`
   for (let i = von - 1; i < bis; i++) {
@@ -7650,6 +7805,12 @@ export function tablesKarte(erg, server) {
 // ------------------------------------------------------------
 
 export const ANCRES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-PAR-VUE-LAUF-4.json";
+/** r363.6 (31.10.2026) : la carte de la table des ancres lit chaque `import` d'une ligne, pas seulement le premier. */
+export const ANCRES_OPTS = Object.freeze({ importsJeZeile: true });
+/** Les ancres par vue d'une racine, calculées comme `--ancres` les écrit, sans rien écrire (pour les bancs). */
+export async function ancresBerechnen(racine = RACINE, opts = ANCRES_OPTS) {
+  return ancresParVue(racine, await ECRANS.ecranKarte(racine, opts));
+}
 
 const mots = (a) => String(a).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
 
@@ -7738,3 +7899,10 @@ export function ancresKarte(racine, karte, plan) {
 
 // La ligne de commande, en tout dernier : tout le module (prototypes compris) est chargé.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2));
+
+/** La carte du serveur (fonctions, triggers) d'une racine, avec tabellenVonRpc
+ *  liée — pour les bancs (EXT-21, 3.5.5 : le renommage d'une fonction). */
+export function serverKarteVon(racine = RACINE) {
+  const sk = SERVER.serverKarte(racine);
+  return { ...sk, tabellenVonRpc: (n, o) => SERVER.tabellenVonRpc(sk, n, o) };
+}

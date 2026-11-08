@@ -119,21 +119,23 @@ describe("la porte — entkoppeln", () => {
       key: KEY, rec, grund: "Skript", akteur: "Skript" })).rejects.toThrow(/Rolle/);
   });
 
-  it("MOIS CLOS : la porte refuse et NOMME la sortie", async () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung (Wortlaut PR #20,
+  // 6472256730, point 3). La reprise passe dans le mois clos, NOTE le mois
+  // (« nach Abschluss ») et la clôture reste intacte. Avant : `.rejects.
+  // toThrow(/geschlossen/)` puis la même reprise après réouverture.
+  it("MOIS CLOS : la porte passe et NOMME le mois — le schnappschuss du Lohn ne bouge pas", async () => {
     const rec = await akzeptiert();
     await abschlussRepository.schliessen({
       monat: MONAT, akteur: "Wilfrid", rolle: "master", erzwungen: true,
       schnappschuss: { lohn: { mitarbeiter: 1, netMin: 0, brutto: null, auszahlung: null } },
     });
-    await expect(lnManagementRepository.entkoppeln({
-      key: KEY, rec, grund: "Baustelle entfallen", akteur: "Tobias", rolle: "lnb", monat: MONAT }))
-      .rejects.toThrow(/geschlossen/);
-
-    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Baustelle nachträglich entfallen",
-      akteur: "Wilfrid", rolle: "master" });
+    const foto = JSON.stringify(await abschlussRepository.fuerMonat(MONAT));
     const r = await lnManagementRepository.entkoppeln({
       key: KEY, rec, grund: "Baustelle entfallen", akteur: "Tobias", rolle: "lnb", monat: MONAT });
     expect(r.rec.st).toBe("hochgeladen");
+    expect(r.lohnMonatZu).toBe(MONAT);
+    expect(JSON.stringify(await abschlussRepository.fuerMonat(MONAT))).toBe(foto);
   });
 
   it("un LN NON accepté ne se découple pas — il n'y a rien à décrocher", async () => {

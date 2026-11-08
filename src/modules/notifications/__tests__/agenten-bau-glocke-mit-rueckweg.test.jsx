@@ -122,7 +122,8 @@ describe("NOTIFICATIONS · R6 ③ — le no-op muet de `tables.erinnern` parle",
     // banc wortlaut-532-glocke-tabellen. Ici : il ne rend plus de refus muet.
     const src = _tablesBackend.erinnern.toString();
     expect(src).toContain("deadline: bis");
-    expect(src).toContain("gelesen_am: null");
+    // r33 (Inhaber-Entscheid) : « wieder ungelesen » gilt für das AKTIVE Profil.
+    expect(src).toMatch(/_lesestand\(who, \{\s*ids: \[String\(id\)\],\s*gelesen: false\s*\}\)/);
     expect(src).not.toContain("nichtVerfuegbar");
   });
 

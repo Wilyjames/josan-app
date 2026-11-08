@@ -34,7 +34,7 @@ import { lohnMonatSperrtKosten } from "../../lib/lohn.js";
 // précédent, ni la suite des mouvements. Le voisin `entscheidungen.js` trace
 // chacune de ses écritures avec vorher/nachher — cette porte le fait désormais
 // aussi (doctrine n°158 : une écriture sans logEreignis est une faute).
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026, agents (audit ENTSCHEIDUNGEN, §6.6 + point 8 de la liste des
 // verrous ; audit SZENARIEN S59/S60) — LES DEUX GARDES QUI MANQUAIENT ICI.
 //  ① Le rôle : `grep darfSchreiben modules/statistik/` rendait ZÉRO. Le
@@ -501,12 +501,43 @@ const kv = {
 
   /** Le retour : la période revient au VORSCHLAG automatique. Motif
    *  obligatoire — c'est une décision qu'on défait, et l'Erlös rebouge. */
-  async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null }) {
+  async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null,
+    clientRequestId = null }) {
     await rollenWacheGeregelt(drole);
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     if (!clean(grund))
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
     if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — CE QUE LE REJEU CHANGEAIT ICI : LA TRACE.
+    //
+    //  Cette porte ne DÉTIENT pas la donnée (`state:finanzen`, écrit par
+    //  l'écran) : elle est la garde et le JOURNAL. Son seul effet de monde est
+    //  donc sa ligne de Verlauf — et elle en posait une PAR APPEL. Deux
+    //  départs du même clic écrivaient deux fois « la période a été remise au
+    //  Vorschlag », sur un geste qui n'a rebougé l'Erlös qu'une seule fois :
+    //  le lendemain, personne ne peut plus dire si la facture a été remise une
+    //  fois ou deux. La cloche était déjà gardée (id déterministe, train 4) ;
+    //  la trace ne l'était pas.
+    //
+    //  LE MAGASIN DE CETTE PORTE EST LE JOURNAL : c'est donc LUI qu'on relit
+    //  pour reconnaître l'envoi, par la clef de l'émetteur rangée dans
+    //  `details` (`clientRequestId`, l'idiome de la maison —
+    //  `zeitbefundRepository.abrechnungNachtragen`, zeitbefund/repository.js
+    //  l.992-999). On ne lit que la FENÊTRE DU JOUR : un envoi rejoué le
+    //  lendemain est un acte neuf, et il doit s'écrire. La clef se lit APRÈS
+    //  le droit, le motif et les deux mois clos : elle ne transforme jamais un
+    //  geste refusé en geste accepté.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf) {
+      const heute = isoDay(new Date()).slice(0, 10);
+      const schon = (await verlaufListe("statistik", { von: heute, bis: heute }))
+        .find((e) => e && e.aktion === "rechnung_zeitraum_zurueckgesetzt"
+          && e.details && e.details.clientRequestId === ruf);
+      if (schon) return schon.details.unveraendert
+        ? { nr: clean(nr), unveraendert: true } : { nr: clean(nr) };
+    }
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
     // 23.09.2026 (Gate Sweep ⑦) — K1690, comme `rechnungZeitraumSetzen` : une
     // Rechnung sans période posée (l'écran l'a déjà remise au Vorschlag, et
@@ -516,7 +547,7 @@ const kv = {
     await logEreignis({ domaene: "statistik", aktion: "rechnung_zeitraum_zurueckgesetzt", akteur,
       ref: clean(nr), grund: clean(grund),
       vorher: zeit(vorher), nachher: "Vorschlag (auto)",
-      details: { nr: clean(nr), unveraendert } });
+      details: { nr: clean(nr), unveraendert, ...(ruf ? { clientRequestId: ruf } : {}) } });
     if (unveraendert) return { nr: clean(nr), unveraendert };
     try {
       const { notificationsRepository } = await import("../notifications/repository.js");
@@ -930,7 +961,7 @@ const _statistikRepositoryRoh = {
   async eigeneKostenWiederherstellen(args) { return kv.eigeneKostenWiederherstellen(args); },
   // Le modèle de coûts — réglable, jamais écrit en dur (Wortlaut 25.07, 26-27).
   async kostenmodellSetzen(args) { return kv.kostenmodellSetzen(args); },
-  async kostenmodellZuruecksetzen(args) { return kv.kostenmodellZuruecksetzen(args); },
+  async kostenmodellZuruecksetzen(args) { return kv.kostenmodellZuruecksetzen(args); }, async datevEinstellungenSetzen(args) { return kv.datevEinstellungenSetzen(args); },   // EXT-06b · X1 : les réglages DATEV (Buchungsstapel), corps en fin de fichier
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
@@ -940,4 +971,30 @@ export const statistikRepository = seriellesRepository(STATISTIK_KEY, _statistik
   // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui que l'ecran de la
   // statistique demande deja sept fois.
   wache: torWache("kosten"),
+});
+
+// 28.10.2026 · EXT-06b · X1 — LES RÉGLAGES DATEV DE LA MAISON (Berater,
+// Mandant, WJ-Beginn, Sachkontenlänge, Kontenrahmen, comptes par catégorie).
+// Le Buchungsstapel les LIT (`lib/export/datevBuchungsstapel.js`) et refuse
+// de sortir sans eux. Un réglage, pas une donnée métier : aucun montant ne
+// bouge, et le journal dit qui l'a posé et ce qu'il y avait avant.
+Object.assign(kv, {
+  async datevEinstellungenSetzen({ datev, akteur, drole }) {
+    await rollenWacheGeregelt(drole);
+    if (!datev || typeof datev !== "object") throw new Error("DATEV-Einstellungen fehlen");
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const vorher = S.einstellungen.datev || null;
+    const sauber = {
+      berater: clean(datev.berater), mandant: clean(datev.mandant),
+      wjBeginn: clean(datev.wjBeginn), sachkontenlaenge: +datev.sachkontenlaenge || null,
+      skr: clean(datev.skr), konten: Object.fromEntries(Object.entries(datev.konten || {})
+        .map(([k, v]) => [k, { konto: clean(v && v.konto), gegenkonto: clean(v && v.gegenkonto) }])),
+    };
+    const einstellungen = { ...S.einstellungen, datev: sauber, ...herkunftFelder(akteur) };
+    await sSet(STATISTIK_KEY, { ...S, einstellungen });
+    await logEreignis({ domaene: "statistik", aktion: "datev_einstellungen_gesetzt", akteur,
+      ref: "DATEV", vorher, nachher: sauber });
+    try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+    return einstellungen;
+  },
 });

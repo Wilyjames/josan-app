@@ -24,7 +24,7 @@
 //   · `state:warueck` — les retours WhatsApp/téléphone transcrits, avant même
 //     leur validation : `erfasst_von`, `quelle`, `antwort`, `grund`.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
@@ -82,12 +82,12 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✍</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt("BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT")}</span>
         <span className="grow" />
         {/* ronde RESPONSIVE : largeur nommee (`.inp.w-text` : 100 %, min 24ch,
             ramenee a 100 % sous 390 px) au lieu d'un maxWidth de 260 px. */}
-        <JosanWahl className="inp w-text no-print"
+        <JosanWahl className="inp w-text no-print rf-personal-best-ma"
           data-testid="bestaetigungen-ma" value={maId || ""}
           onChange={(e) => setMaId && setMaId(e.target.value)}>
           <option value="">{tt("— Mitarbeiter wählen —")}</option>
@@ -153,7 +153,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
               </tbody></table>
             </div>
 
-            <div className="sec-h vw-abstand"><span className="sec-n">💬</span>
+            <div className="sec-h vw-abstand"><span className="sec-n">{secIkone("💬")}</span>
               <span className="sec-t">{tt("ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON)")} ({rueckZeilen.length})</span></div>
             <div className="hint">{tt("Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen.")}</div>
             <div className="kf-liste" style={{ marginTop: 6 }}>

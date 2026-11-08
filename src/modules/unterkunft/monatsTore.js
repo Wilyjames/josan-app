@@ -199,7 +199,7 @@ export function vertragPatchMonate({ alt = null, neu = null, patch = null, jetzt
   // Un status qui ne la traverse pas ne demande rien (pas de sur-appel,
   // leçon de la porte ⑤). Les jumelles `beenden`/`wiederOeffnen` demandent
   // déjà leurs mois ; le crayon demande désormais les siens.
-  const beendet = (p) => clean(p && p.status) === "Beendet";
+  const beendet = (p) => ["Beendet", "Storniert"].includes(clean(p && p.status)); // AUDIT-KOSTEN K17 : « Storniert » éteint aussi le loyer (vertragAktivAm)
   const statusGeaendert = patch.status !== undefined && beendet(neu) !== beendet(alt);
   if (geldGeaendert || statusGeaendert) {
     for (const p of [alt, neu])

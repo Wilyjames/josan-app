@@ -97,7 +97,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -142,22 +144,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -189,7 +176,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -234,22 +223,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -281,7 +255,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Oliver Grant"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -326,22 +302,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -373,7 +334,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -418,22 +381,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -453,19 +401,21 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/einsatzleiter/5",
-   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
-   "text": "L'Einsatzleitung planifie M06 (Andrei Popescu) sur VT2609-B02 Mannheim, fonction 200 ARB, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
+   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 HELFER · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+   "text": "L'Einsatzleitung planifie M06 (Andrei Popescu) sur VT2609-B02 Mannheim, fonction 200 HELFER, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
    "eingabe": {
     "maId": "m06",
     "baustelle": "B02",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -510,22 +460,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -557,7 +492,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -602,22 +539,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -637,19 +559,21 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/einsatzleiter/7",
-   "prosa": "Schicht M08 · VT2609-B03 Karlsruhe · 200 ARB · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
-   "text": "L'Einsatzleitung planifie M08 (Léa Martin) sur VT2609-B03 Karlsruhe, fonction 200 ARB, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
+   "prosa": "Schicht M08 · VT2609-B03 Karlsruhe · 200 HELFER · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+   "text": "L'Einsatzleitung planifie M08 (Léa Martin) sur VT2609-B03 Karlsruhe, fonction 200 HELFER, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
    "eingabe": {
     "maId": "m08",
     "baustelle": "B03",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -694,22 +618,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -741,7 +650,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Tobias Reim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -786,22 +697,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -865,7 +761,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:material",
-     "anker": "mitarbeiter-material-qr",
+     "anker": "ma-material-scan",
      "ankerArt": "be",
      "konto": "p-vt2609-m02"
     },
@@ -937,7 +833,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -982,22 +880,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1029,7 +912,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1074,22 +959,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1121,7 +991,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1166,22 +1038,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1245,7 +1102,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:material",
-     "anker": "mitarbeiter-material-qr",
+     "anker": "ma-material-scan",
      "ankerArt": "be",
      "konto": "p-vt2609-m14"
     },
@@ -1317,7 +1174,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-03",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Burak Şahin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1362,22 +1221,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1705,7 +1549,11 @@
     "baustelle": "B05",
     "betrag": 200,
     "fall": "illisible puis Beleg nachreichen",
-    "schicht": "13:00-19:00"
+    "schicht": "13:00-19:00",
+    "ecranBaustelle": "VT2609-B05 Darmstadt",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 64293 Darmstadt",
+    "zielAdresse": "Bahnhofstraße 1, 64293 Darmstadt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1747,42 +1595,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M01#v3"
@@ -2102,7 +1915,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/0",
    "prosa": "TÜV du Kombi Saarbrücken (SB-VT 2604) expiré le 03.12. : Kraftstoff refuse (nr 29) ; Fahrzeug-Anfrage",
-   "text": "Le Fuhrpark voit au radar le TÜV du Kombi Saarbrücken (SB-VT 2604) expiré ce jour",
+   "text": "Le Fuhrpark voit au radar le TÜV du Kombi Saarbrücken (SB-VT 2604) qui tombe ce soir (bis 03.12, valable le 03.12 inclus)",
    "tor": null,
    "eingabe": {
     "kennzeichen": "SB-VT 2604",
@@ -2114,7 +1927,7 @@
     "werte": [
      {
       "was": "SB-VT 2604",
-      "wert": "TÜV abgelaufen"
+      "wert": "TÜV dringend (bis 03.12)"
      }
     ]
    },
@@ -2128,7 +1941,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-tuev-radar",
+     "anker": "fp.tuev-faellig",
      "ankerArt": "be"
     }
    ],
@@ -2362,7 +2175,11 @@
     "baustelle": "B06",
     "betrag": 250,
     "fall": "exact",
-    "schicht": "13:00-19:00"
+    "schicht": "13:00-19:00",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 90443 Nürnberg",
+    "zielAdresse": "Bahnhofstraße 1, 90443 Nürnberg"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2404,42 +2221,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M07#v3"
@@ -2670,7 +2452,11 @@
     "baustelle": "B06",
     "betrag": 250,
     "fall": "Beleg multiple",
-    "schicht": "13:00-19:00"
+    "schicht": "13:00-19:00",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 90443 Nürnberg",
+    "zielAdresse": "Bahnhofstraße 1, 90443 Nürnberg"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2712,42 +2498,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M07#v3"
@@ -3024,7 +2775,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/einsatzleiter/17",
    "prosa": "Kraftstoff-Anfrage nr 29 pour M13, VT2609-B04 Saarbrücken · véhicule TÜV expiré → refus",
-   "text": "M13 tente la Kraftstoff-Anfrage nr 29 pour VT2609-B04 Saarbrücken : le véhicule a son TÜV expiré, la porte refuse",
+   "text": "M13 dépose la Kraftstoff-Anfrage nr 29 pour VT2609-B04 Saarbrücken : le TÜV du Kombi SB-VT 2604 court « bis 03.12 », il vaut encore ce jour-là (inclus), la porte accepte",
    "tor": "kraftstoffRepository.einreichen",
    "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
@@ -3033,12 +2784,20 @@
     "maId": "m13",
     "baustelle": "B04",
     "kennzeichen": "SB-VT 2604",
-    "fall": "véhicule TÜV expiré → refus"
+    "fall": "véhicule TÜV « bis 03.12 » : encore valable le 03.12 (inclus) → acceptée",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 66111 Saarbrücken",
+    "zielAdresse": "Bahnhofstraße 1, 66111 Saarbrücken"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "SB-VT 2604 · TÜV abgelaufen seit 03.12.2026 — Kraftstoff-Anfrage nicht möglich",
-    "motifOrt": "src/modules/fuhrpark/logic.js:161 (porte kraftstoffRepository.tuevAbweisen appelée par einreichen)"
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Anfrage nr 29",
+      "wert": "eingereicht (TÜV bis 03.12 : valable le 03.12 inclus, « dringend » au radar)"
+     }
+    ]
    },
    "lesen": [
     {
@@ -3046,13 +2805,6 @@
      "schirm": "ma-tab:antr › Kraftstoff",
      "anker": "kraftstoff.meine-anfragen",
      "ankerArt": "data-anker"
-    },
-    {
-     "profil": "fuhrpark",
-     "schirm": "fzliste",
-     "anker": "schale-glocke",
-     "ankerArt": "data-anker",
-     "was": "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen"
     },
     {
      "profil": "fuhrpark",
@@ -3075,47 +2827,11 @@
     "tor:kraftstoffRepository.einreichen",
     "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage",
     "funktion:BE|fuhrpark|fuhrpark-tuev-radar",
-    "funktion:BE|fuhrpark|fuhrpark-tuev-waechter",
-    "tor:kraftstoffRepository.tuevAbweisen"
+    "funktion:BE|fuhrpark|fuhrpark-tuev-waechter"
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     ".kfs .btn-prim:not(.kfs-weiter)",
-     "kraftstoff.meine-anfragen"
-    ],
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M13#v3"
@@ -3126,7 +2842,7 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "Le refus est rendu À LA CRÉATION par tuevAbweisen (relevé S2) : la décision « REFUSÉE » du Kraftstoff est une relecture de ce refus."
+   "notiz": "Décision SYNC GO du 05.11.2026 : un TÜV « bis 03.12 » est valable le 03.12 inclus (tuevInfo, tage 0 = « dringend »). La demande passe le 03.12 ; le refus TÜV (tuevAbweisen) se mesure le 04.12 par la fiche de contrôle (tagCode 2026-12-04). Le Kraftstoff refuse ensuite nr 29 lui-même, motif TÜV nommé (geste anfrage-ablehnen nr29)."
   },
   {
    "id": "2026-12-03|mitarbeiter|fahrzeug-anfrage|M13#v3",
@@ -3278,18 +2994,19 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/1",
    "prosa": "T10 ⑤ Le TÜV du Kombi SB-VT 2604 expire le 03.12. : le radar l'annonce, le Wächter le voit sans qu'on ouvre l'écran, et le Kraftstoff REFUSE la demande nr 29 en nommant le TÜV",
-   "text": "Le Wächter a annoncé le TÜV expiré sans qu'on ouvre l'écran, et le refus de l'Anfrage nr 29 nomme le TÜV",
+   "text": "Le Wächter annonce sans qu'on ouvre l'écran le TÜV du Kombi SB-VT 2604 qui tombe ce soir (bis 03.12, valable le 03.12 inclus) ; l'Anfrage nr 29 attend la décision du Kraftstoff",
    "tor": null,
    "eingabe": {
     "kennzeichen": "SB-VT 2604",
-    "nr": 29
+    "nr": 29,
+    "maId": "m13"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "cloche du Fuhrpark",
-      "wert": "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen"
+      "was": "SB-VT 2604",
+      "wert": "TÜV dringend (bis 03.12)"
      }
     ]
    },
@@ -3311,7 +3028,7 @@
      "schirm": "fuel › Anfragen",
      "anker": "kraftstoff.reiter-anfragen",
      "ankerArt": "data-anker",
-     "zustand": "aucune Anfrage nr 29"
+     "zustand": "eingereicht"
     }
    ],
    "kontrollen": [],
@@ -4066,7 +3783,10 @@
     "nr": 19,
     "maId": "m01",
     "betrag": 200,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B05 Darmstadt",
+    "ecranDatum": "2026-12-03",
+    "betragFreigegeben": 200
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4115,25 +3835,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr19#v3"
@@ -4164,7 +3866,10 @@
     "nr": 22,
     "maId": "m07",
     "betrag": 250,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "betragFreigegeben": 250
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4213,25 +3918,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr22#v3"
@@ -4262,7 +3949,10 @@
     "nr": 23,
     "maId": "m07",
     "betrag": 250,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "betragFreigegeben": 250
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4311,25 +4001,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr23#v3"
@@ -4552,19 +4224,21 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/7",
    "prosa": "Anfrage nr 29 REFUSÉE : véhicule TÜV expiré → refus",
-   "text": "Le Kraftstoff relit le refus de l'Anfrage nr 29 de M13 (véhicule TÜV expiré → refus) : aucune Anfrage n'est née, la trace et la cloche le disent",
-   "tor": null,
+   "text": "Le Kraftstoff refuse l'Anfrage nr 29 de M13 avec son motif : le TÜV du Kombi SB-VT 2604 tombe ce soir, pas de plein sur ce véhicule",
+   "tor": "kraftstoffRepository.ablehnen",
+   "torOrt": "src/modules/kraftstoff/repository.js:1524",
+   "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:536 « ✕ Ablehnen » (Ablehnungsgrund Pflicht)",
    "eingabe": {
     "nr": 29,
     "maId": "m13",
-    "motif": "véhicule TÜV expiré → refus"
+    "motif": "SB-VT 2604 · TÜV nur bis 03.12. — bitte Ersatzfahrzeug anfragen"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Anfrage nr 29",
-      "wert": "absente du Leitstand, refus tracé"
+      "wert": "abgelehnt"
      }
     ]
    },
@@ -4574,13 +4248,7 @@
      "schirm": "fuel › Anfragen",
      "anker": "kraftstoff.reiter-anfragen",
      "ankerArt": "data-anker",
-     "zustand": "aucune Anfrage nr 29"
-    },
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf.liste",
-     "ankerArt": "data-anker"
+     "zustand": "abgelehnt"
     },
     {
      "profil": "mitarbeiter",
@@ -4588,12 +4256,57 @@
      "anker": "kraftstoff.meine-anfragen",
      "ankerArt": "data-anker",
      "konto": "p-vt2609-m13"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:heute",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker",
+     "konto": "p-vt2609-m13"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "ankerArt": "data-anker"
     }
    ],
-   "kontrollen": [],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
    "deckt": [
+    "tor:kraftstoffRepository.ablehnen",
+    "funktion:BE|kraftstoff|kraftstoff-ablehnen",
     "ansicht:fuel"
    ],
+   "rezept": {
+    "familie": "rz-ks-ablehnen",
+    "anker": [
+     "kraftstoff.reiter-anfragen"
+    ],
+    "schirm": "fuel › Anfragen",
+    "schritte": [
+     {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+     },
+     {
+      "klick": "kraftstoff.anfrage.ablehnen",
+      "nav": true
+     },
+     {
+      "fuelle": ".kf-lt-form textarea.inp.ta",
+      "wert": "$eingabe.motif"
+     },
+     {
+      "klick": ".kf-lt-form .bst-nein.solid"
+     }
+    ]
+   },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr29#v3"
    ],
@@ -4603,7 +4316,7 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "La porte a refusé à la création (relevé S2) : il n'y a rien à refuser au Leitstand, le geste du Kraftstoff est une lecture."
+   "notiz": "Décision SYNC GO du 05.11.2026 : le TÜV « bis 03.12 » vaut encore le 03.12, la porte a donc accepté nr 29 ; le refus est celui du Kraftstoff, au Leitstand, motif TÜV nommé (même recette que nr 31)."
   },
   {
    "id": "2026-12-03|material|verlust|M13-funkgeraet#v3",
@@ -6742,7 +6455,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6788,27 +6502,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -6818,17 +6513,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M01#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M01#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:40",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/0",
    "prosa": "Bürotag M01 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M01 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M01 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -6874,23 +6569,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M01#v3"
@@ -6922,7 +6602,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6968,27 +6649,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -6998,17 +6660,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M02#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M02#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:44",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/1",
    "prosa": "Bürotag M02 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M02 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M02 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -7054,23 +6716,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M02#v3"
@@ -7102,7 +6749,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7148,27 +6796,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -7178,17 +6807,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M04#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M04#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:48",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/2",
    "prosa": "Bürotag M04 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M04 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M04 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -7234,23 +6863,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M04#v3"
@@ -7282,7 +6896,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7328,27 +6943,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -7358,17 +6954,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M05#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M05#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:52",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/3",
    "prosa": "Bürotag M05 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M05 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M05 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -7414,23 +7010,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M05#v3"
@@ -7462,7 +7043,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7508,27 +7090,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -7538,17 +7101,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M06#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M06#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:56",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/4",
    "prosa": "Bürotag M06 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M06 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M06 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -7594,23 +7157,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M06#v3"
@@ -7642,7 +7190,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7688,27 +7237,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -8714,17 +8244,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M07#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M07#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:00",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/5",
    "prosa": "Bürotag M07 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M07 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M07 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -8770,23 +8300,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M07#v3"
@@ -8872,7 +8387,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8918,27 +8434,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -8948,17 +8445,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M08#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M08#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:04",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/6",
    "prosa": "Bürotag M08 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M08 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M08 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9004,23 +8501,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M08#v3"
@@ -9052,7 +8534,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9098,27 +8581,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9128,17 +8592,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M10#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M10#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:08",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/7",
    "prosa": "Bürotag M10 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M10 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M10 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9184,23 +8648,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M10#v3"
@@ -9232,7 +8681,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9278,27 +8728,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9308,17 +8739,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M11#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M11#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:12",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/8",
    "prosa": "Bürotag M11 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M11 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M11 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9364,23 +8795,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M11#v3"
@@ -9412,7 +8828,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9458,27 +8875,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9558,17 +8956,17 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M12#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M12#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:16",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/9",
    "prosa": "Bürotag M12 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M12 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M12 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9614,23 +9012,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M12#v3"
@@ -9662,7 +9045,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9708,27 +9092,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9796,17 +9161,17 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M13#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M13#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:20",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/10",
    "prosa": "Bürotag M13 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M13 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M13 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9852,23 +9217,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M13#v3"
@@ -9900,7 +9250,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9946,27 +9297,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -10041,17 +9373,17 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M15#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M15#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:24",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/11",
    "prosa": "Bürotag M15 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M15 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M15 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -10097,23 +9429,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M15#v3"
@@ -10622,7 +9939,9 @@
     "von": "22:00",
     "bis": "06:00",
     "datum": "2026-12-03",
-    "fall": "NACHT → NZ"
+    "fall": "NACHT → NZ",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -10674,22 +9993,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -10820,7 +10124,9 @@
     "von": "22:00",
     "bis": "06:00",
     "datum": "2026-12-03",
-    "fall": "NACHT → NZ"
+    "fall": "NACHT → NZ",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -10872,22 +10178,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -11983,7 +11274,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12065,7 +11356,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12147,7 +11438,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12229,7 +11520,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12311,7 +11602,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12393,7 +11684,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12475,7 +11766,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12557,7 +11848,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12639,7 +11930,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12721,7 +12012,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12803,7 +12094,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -12885,7 +12176,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],

@@ -13,10 +13,10 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
+import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
-import { backendFuer } from "../../data/backendFlag.js";
+import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
   darfSenden, konvArchiviert, nachrichtLeer,
   // 04.09.2026 — ronde ABC : l'écran Dispo du fil de Schicht (S61).
@@ -28,11 +28,15 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   dispoChatRollen, istBaustellenFaden,
   // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
   // chantier, là où dorment les messages écrits avant la fusion.
-  baustelleFragmentIds , abteilungChatRolleFehler } from "./logic.js";
+  baustelleFragmentIds , abteilungChatRolleFehler, vonNameAnzeige } from "./logic.js";
 import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js";
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
 import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFaden.js";
+// 24.10.2026 · LOT T10 — « qui est en face » sur un fil privé. Lecture PURE
+// (l'id du fil + le registre des Mitarbeiter), testable sans magasin : la
+// porte l'appelle, elle ne la recopie pas (doctrine S-072).
+import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js";
 // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
@@ -281,13 +285,18 @@ async function fragmenteVon(konvId) {
   if (!m) return [];
   try {
     const { slug } = await import("../../lib/format.js");
-    const idx = (await sGet("plan:index", [])) || [];
+    const idx = (await imFlugLesen("plan:index", () => sGet("plan:index", []))) || []; // W2 P11 (26.10.2026) : les badges de N fils du chantier partagent CETTE lecture en vol
     const tag = idx.find((t) => slug(t) === m[1]);
     if (!tag) return [];
-    const roh = await sGet("plan:week:" + tag, null);
-    if (!roh) return [];
+    // 04.11.2026 · AUD-D20-G5-002 — la semaine que l'écran du plan a DÉJÀ lue au serveur (planBasis : la base de fusion,
+    // tenue fraîche par la lecture et le temps réel) ne repart pas : au premier ouvert du Chat, chaque `plan:week:*` partait
+    // deux fois (le plan, puis ce fil). Base inconnue (écran du plan jamais monté, démo) : la lecture d'avant.
+    let basis = null;
+    try { basis = (await import("../../data/repositories/planung.js")).planBasis(tag); } catch { basis = null; }
+    const roh = basis ? null : await imFlugLesen("plan:week:" + tag, () => sGet("plan:week:" + tag, null)); // … et celle de la semaine (un blob entier par badge, avant)
+    if (!basis && !roh) return [];
     const { unpackWeek } = await import("../../lib/woche.js");
-    const w = { ...unpackWeek(roh), tag };
+    const w = { ...(basis || unpackWeek(roh)), tag };
     return baustelleFragmentIds(w, konvId);
   } catch (e) {
     console.warn("[chat] fils du même chantier non cherchés", e);
@@ -323,8 +332,56 @@ function zusammenLegen(speicher) {
   return { messages };
 }
 
+// ============================================================
+//  04.11.2026 · AUD-D20-G5-002 (Business-Audit) — LE PREMIER OUVERT DU CHAT LIT
+//  LES FILS PAR LOT, PLUS UN PAR UN.
+//
+//  Relevé staging (m09) : 9,3–9,7 s et 66 requêtes au premier ouvert de
+//  l'onglet — le badge relisait CHAQUE fil de Schicht par son `sGet`
+//  (deux RPC par fil : porte des lignes, puis blob). `chatNachrichtenVorlesen`
+//  lit les magasins de N fils (fragments de chantier compris) en UN
+//  `sGetViele` — mêmes versions (CAS), même miroir, même saisie en file que
+//  `sGet` — et les pose sur une étagère que `kv.nachrichten` prend UNE fois.
+//  L'étagère n'est pas un cache : elle se vide à toute écriture locale
+//  (`aufSchreiben`), au bout de VORRAT_MS, et chaque fil n'y est pris qu'une
+//  fois ; tout le reste (écran du fil, rafraîchissements) relit comme avant.
+//  La lecture groupée tombe : rien n'est posé, chaque fil relit par `sGet`.
+// ============================================================
+const VORRAT_MS = 5000;
+const konvVorrat = new Map();   // konvId → { p: Promise<[{id, store}]|null>, ab }
+let vorratHorcht = false;
+function vorratHorchen() {
+  if (vorratHorcht) return;
+  try { aufSchreiben(() => konvVorrat.clear()); vorratHorcht = true; } catch { /* banc sans bus : l'étagère vit VORRAT_MS au plus */ }
+}
+function vorratNehmen(konvId) {
+  const v = konvVorrat.get(konvId);
+  if (!v) return null;
+  konvVorrat.delete(konvId);
+  return Date.now() - v.ab <= VORRAT_MS ? v.p : null;
+}
+/** Lit d'un coup les magasins des fils `konvIds` (KV seulement) pour leur premier `nachrichten`. */
+export async function chatNachrichtenVorlesen(konvIds) {
+  if (chatBackend() !== "kv") return;
+  vorratHorchen();
+  const ids = [...new Set((konvIds || []).filter(Boolean))].filter((id) => !konvVorrat.has(id));
+  if (!ids.length) return;
+  const ab = Date.now();
+  const alle = (async () => {
+    const gruppen = await Promise.all(ids.map((id) => fadenIds(id)));
+    const schluessel = [...new Set(gruppen.flat().map(CHAT_KONV_KEY))];
+    const werte = await sGetViele(schluessel, null);
+    return gruppen.map((g) => g.map((id) => ({ id, store: werte[CHAT_KONV_KEY(id)] || { messages: [] } })));
+  })().catch(() => null);
+  ids.forEach((id, i) => konvVorrat.set(id, { p: alle.then((g) => (g ? g[i] : null)), ab }));
+  await alle;
+}
+
 const kv = {
   async nachrichten(konvId) {
+    const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
+    const schonGelesen = vorrat ? await vorrat : null;
+    if (schonGelesen) return sortNachrichten(zusammenLegen(schonGelesen));
     const speicher = [];
     for (const id of await fadenIds(konvId)) {
       speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
@@ -437,7 +494,7 @@ const kv = {
     await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_bearbeitet",
-      akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
+      akteur: (alt.vonName && alt.vonName !== "—") ? (vonNameAnzeige(alt.vonName) || null) : null,   // 06.11 (M2) : nie die Adresse
       ref: konvId, vorher: String(String(alt.text || "").length),
       nachher: String(neuText.length),
       details: { konvId, nachrichtId, fensterMin: BEARBEITEN_FENSTER_MIN,
@@ -475,7 +532,7 @@ const kv = {
     await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_zurueckgenommen",
-      akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
+      akteur: (alt.vonName && alt.vonName !== "—") ? (vonNameAnzeige(alt.vonName) || null) : null,   // 06.11 (M2) : nie die Adresse
       ref: konvId, grund: clean(grund) || null,
       vorher: String(String(alt.text || "").length), nachher: "0",
       details: { konvId, nachrichtId, fensterMin: BEARBEITEN_FENSTER_MIN,
@@ -781,8 +838,10 @@ const tables = {
     const kid = await konvUuid(konvId);
     if (!kid) return kv.alsGelesen(konvId, michId);
     const supabase = await sb();
-    const { data: auth } = await supabase.auth.getUser();
-    const uid = auth && auth.user && auth.user.id;
+    // 26.10.2026 (perf WP1) : la session LOCALE suffit — l'id n'est qu'un filtre,
+    // la RLS juge ; `getUser()` coûtait un /auth/v1/user par appel.
+    const { data: auth } = await supabase.auth.getSession();
+    const uid = auth && auth.session && auth.session.user && auth.session.user.id;
     if (!uid) return;
     // « La quittance de lecture valide seule hors-ligne / en 401 » (02.09.2026,
     // agents) : la réponse { error } n'était jamais lue — hors ligne ou session
@@ -801,8 +860,8 @@ const tables = {
     if (!kid) return kv.bilanz(konvId, michId);
     // Approximation : messages postérieurs à letzte_lesung_am du lecteur.
     const supabase = await sb();
-    const { data: auth } = await supabase.auth.getUser();
-    const uid = auth && auth.user && auth.user.id;
+    const { data: auth } = await supabase.auth.getSession();   // 26.10.2026 : locale, voir alsGelesen
+    const uid = auth && auth.session && auth.session.user && auth.session.user.id;
     // BUGS-947 S099-8 — SANS SESSION, IL N'Y A PAS DE LECTEUR A COMPTER. Les
     // deux requetes filtraient sur `profil_id = undefined` et `autor_id !=
     // undefined` : le serveur les refuse, et `bilanz` jetait au lieu de rendre
@@ -884,6 +943,15 @@ async function schreibRechteAusStammdaten() {
   } catch { return null; }
 }
 
+/** Les Stammdaten brutes, best-effort : le fil privé y lit le registre des
+ *  Mitarbeiter pour traduire un nom du fil en ADRESSE de boîte (`ma:<id>`) —
+ *  la clause 436 interdit de viser par le nom. Magasin illisible → `null`, et
+ *  la porte se tait plutôt que de viser à faux. */
+async function stammdatenRoh() {
+  try { return await sGet(STAMMDATEN_KEY, null); }
+  catch { return null; }
+}
+
 /** L'id qui rend la cloche déterministe : celui du message posé ; à défaut la
  *  clé d'envoi (Q31 — un rejeu retombe dessus) ; à défaut rien, et l'appelant
  *  passe l'horodatage. */
@@ -961,7 +1029,38 @@ const _chatRepositoryRoh = {
       }));
       return r;
     }
-    if (!istBaustellenFaden(konvId)) return r; // un fil privé ne sonne pas au bureau
+    // 24.10.2026 · LOT T10 (gate sweep ⑩) — LE FIL PRIVÉ A UN DESTINATAIRE,
+    // ET CE N'EST PAS LE BUREAU. La règle ③ du 04.09 (« un fil privé ne sonne
+    // pas au bureau ») reste entière : rien ne part vers `dispo:*` ici. Ce
+    // qu'elle ne disait pas, et que le banc a mesuré
+    // (BEWEIS-BANC-2026-12-02.jsonl:40, `avis: []`), c'est que l'AUTRE
+    // COLLÈGUE n'était prévenu par personne — il découvrait le message en
+    // ouvrant l'onglet. La lecture de « qui est en face » est pure et vit à
+    // part (`privatEmpfaenger.js`) ; le payload reste la fabrique unique.
+    if (istPrivatFaden(konvId)) {
+      const m = msg || {};
+      const sd = await stammdatenRoh();
+      const { maIds, unbekannt } = privatEmpfaenger(konvId,
+        { maId: m.vonId, name: m.vonName }, (sd && sd.mitarbeiter) || []);
+      // n°102 : le silence ne passe pas pour un envoi — un nom du fil qu'aucun
+      // compte ne porte se DIT, il ne se perd pas.
+      if (unbekannt.length) console.warn("[chat] fil privé sans compte", konvId, unbekannt);
+      await laeuteAlle(chatNachrichtNotifs({
+        konvId,
+        // Un mot privé ne nomme pas de chantier : son titre porte l'auteur.
+        baustelle: m.vonName || "",
+        vonRolle: m.vonRolle || null,
+        vonMaId: m.vonId || null,
+        vonName: m.vonName || "",
+        text: m.text || "",
+        datei: !!(m.dateiId || m.dateiName),
+        msgId: nachrichtSchluessel(r, m),
+        ts: (r && r.msg && r.msg.ts) || new Date().toISOString(),
+        empfaengerMaIds: maIds,
+      }));
+      return r;
+    }
+    if (!istBaustellenFaden(konvId)) return r; // ni fil de fait ni id serveur : rien à sonner ici
     const o = optionen || {};
     const m = msg || {};
     // Un message de la Disposition passe par `dispoSenden` : ce chemin-ci est
@@ -1247,12 +1346,12 @@ const _chatRepositoryRoh = {
     // courrier ne disparaît pas de la boîte parce qu'il est parti.
     for (const k of index) { if (!gesehen.has(k)) { gesehen.add(k); kandidaten.push(k); } }
     const imIndex = new Set(index);
-    const out = [];
-    for (const konvId of kandidaten) {
+    const out = []; const zuLesen = kandidaten.filter((k) => { const t = abteilungAusKonvId(k); return !!t && ids.has(t.abteilungId); });
+    // 26.10.2026 · W2 P10 — UNE lecture groupée (`sGetViele` : 60 clefs par aller, seules les clefs qui EXISTENT reviennent) au lieu d'un `sGet` en série par candidat (870 pour la direction, 7 fils réels) ; versions, miroir et file d'attente restent ceux de `sGet`, et le repli clef par clef garde l'ancien isolement.
+    if (chatBilanzServer()) { const fertig = await posteingangAusBilanz({ zuLesen, imIndex, konflikte, michId, drole }); if (fertig) return fertig; } let gelesen; try { gelesen = await sGetViele(zuLesen.map(CHAT_KONV_KEY), null); } catch { gelesen = {}; for (const k of zuLesen) { try { gelesen[CHAT_KONV_KEY(k)] = await sGet(CHAT_KONV_KEY(k), null); } catch { gelesen[CHAT_KONV_KEY(k)] = null; } } }   // EXT-32 P10 (interrupteur, éteint par défaut) : le bilan au serveur, voir la fin du fichier
+    for (const konvId of zuLesen) {
       const t = abteilungAusKonvId(konvId);
-      if (!t || !ids.has(t.abteilungId)) continue;
-      let store;
-      try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
+      const store = gelesen[CHAT_KONV_KEY(konvId)] ?? null;
       const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
       if (!messages.length) continue;
       // n°442 — LA RÉPARATION AU PASSAGE. Ce fil porte des messages et n'était
@@ -1323,18 +1422,24 @@ const _chatRepositoryRoh = {
     // autre. Une lecture de plus, la ou le tour en fait deja une par
     // Abteilung ; si le registre ne se lit pas, on ne pretend rien.
     let meinKonflikt = null;
+    // 04.11.2026 · AUD-D20-G5-002 — les dix fils d'Abteilung se lisaient par `sGet` EN SÉRIE (dix allers, deux RPC chacun)
+    // derrière le registre : ils partent en UN `sGetViele`, en même temps que le registre. Lecture groupée tombée : `sGetViele`
+    // relit chaque clef par `sGet` (même repli qu'avant).
+    const ids = CHAT_ABTEILUNGEN.map((a) => abteilungKonvId(a.id, wer));
+    const [sd, magazine] = await Promise.all([
+      sGet(STAMMDATEN_KEY, null).catch(() => null),
+      sGetViele(ids.filter(Boolean).map(CHAT_KONV_KEY), null).catch(() => ({})),
+    ]);
     try {
-      const sd = await sGet(STAMMDATEN_KEY, null);
       meinKonflikt = abteilungNamensKonflikte((sd && sd.mitarbeiter) || []).get(slug(wer)) || null;
     } catch { /* registre illisible : on ne pretend rien */ }
     const out = [];
-    for (const a of CHAT_ABTEILUNGEN) {
-      const konvId = abteilungKonvId(a.id, wer);
+    for (const [i, a] of CHAT_ABTEILUNGEN.entries()) {
+      const konvId = ids[i];
       // BUGS-947 S099-5 — idem : sans slug de personne, l'id serait la boite
       // commune de tous les noms illisibles. On n'en ouvre aucune.
       if (!konvId) continue;
-      let store;
-      try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
+      const store = (magazine && magazine[CHAT_KONV_KEY(konvId)]) || null;
       const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
       const letzte = messages.length ? messages[messages.length - 1] : null;
       const bilanz = messages.length ? chatBilanz({ messages }, michId) : null;
@@ -1361,7 +1466,7 @@ const _chatRepositoryRoh = {
    *  collision. Best-effort (les fils antérieurs à state:chatindex restent). */
   async bloeckeVerschieben(weekTag, abBi) {
     const slugTag = slug(weekTag);
-    const idx = await sGet("state:chatindex", []);
+    const idx = await sGet("state:chatindex", []); if (!frischGelesen("state:chatindex") || leseFehlerFuer("state:chatindex")) throw h3VerschiebenAbgebrochen(["state:chatindex"], weekTag, abBi);   // H3 · tour 3 : l'index lu en échec n'est JAMAIS réécrit (il effacerait les fils des autres)
     if (!Array.isArray(idx) || !idx.length) return 0;
     const parse = (id) => {
       const d = String(id || "").match(/^d_([bs]_.+?_b\d+(?:_t\d+)?)_(.+)$/);
@@ -1379,10 +1484,10 @@ const _chatRepositoryRoh = {
     });
     if (!moves.length) return 0;
     moves.sort((a, b) => b.bi - a.bi); // du plus grand index vers le plus petit
-    for (const m of moves) {
-      const store = await sGet(CHAT_KONV_KEY(m.von), null);
-      if (store != null) await sSet(CHAT_KONV_KEY(m.nach), store);
-      await sSet(CHAT_KONV_KEY(m.von), null);
+    const gelesen = await h3FaedenSicherLesen(moves).catch((e) => { throw h3VerschiebenAbgebrochen(e.chatUnsicher || [], weekTag, abBi, e); });   // H3 · audit prod 06.11.2026 (fin du fichier) : TOUT est lu d'abord ; un fil lu en échec arrête tout AVANT la première écriture
+    for (const g of gelesen) {
+      if (g.store == null) continue;   // H3 : une source que le serveur dit ABSENTE n'écrit rien (ni cible ni null)
+      await sSet(CHAT_KONV_KEY(g.nach), g.store); await sSet(CHAT_KONV_KEY(g.von), null);   // H3 : la cible d'abord, la source ensuite seulement
     }
     await sSet("state:chatindex", indexNeu);
     // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
@@ -1505,3 +1610,157 @@ function maByNameSafe(data, name) {
   const list = (data && data.stammdaten && data.stammdaten.mitarbeiter) || [];
   return list.find((m) => m && gleicherName(m.name, name)) || null;
 }
+
+// ============================================================
+//  EXT-32 · 28.10.2026 — Audit 26.10 P10/P11 : LE BILAN AU SERVEUR.
+//  Derrière `chatBilanzServer()` (read_from["chat:bilanz"] = "server",
+//  ÉTEINT par défaut) : le compte, le non-lu, la dernière ligne et l'archive
+//  d'un fil viennent de `chat_faden_bilanz` (SECURITY INVOKER, même RLS qu'un
+//  GET) au lieu du fil entier. Un groupe que le serveur ne peut pas juger
+//  (`null` de sChatBilanz) se lit comme avant ; un appel tombé = tout comme
+//  avant. Écart nommé : un `messages` corrompu (non-tableau) compte 0 au badge
+//  (il comptait les caractères d'une chaîne).
+// ============================================================
+/** P11 — `{ konvId: ungelesen }` des fils dont le serveur a rendu le bilan
+ *  (fil + fragments de chantier, fusionnés comme `zusammenLegen`), ou `null`. */
+export async function chatUngelesenServer(konvIds, michId = null) {
+  const ids = [...new Set((konvIds || []).filter(Boolean))];
+  if (!ids.length) return {};
+  const gruppen = await Promise.all(ids.map((id) => fadenIds(id)));
+  const b = await sChatBilanz(gruppen.map((g) => g.map(CHAT_KONV_KEY)), michId || null, true);
+  if (!b) return null;
+  const aus = {};
+  ids.forEach((id, i) => { if (b[i]) aus[id] = b[i].ungelesen; });
+  return aus;
+}
+/** P10 — la boîte des Abteilungen à partir des bilans : mêmes champs, même
+ *  ordre, même réparation de l'index que la lecture des fils entiers
+ *  (`abteilungPosteingang`). `null` = le serveur ne sait pas : lecture d'avant. */
+async function posteingangAusBilanz({ zuLesen, imIndex, konflikte, michId, drole }) {
+  const b = await sChatBilanz(zuLesen.map((k) => [CHAT_KONV_KEY(k)]), michId ?? null, false);
+  if (!b) return null;
+  const offen = zuLesen.filter((_, i) => !b[i]);
+  let gelesen = {};
+  if (offen.length) { try { gelesen = await sGetViele(offen.map(CHAT_KONV_KEY), null); } catch { gelesen = {}; for (const k of offen) { try { gelesen[CHAT_KONV_KEY(k)] = await sGet(CHAT_KONV_KEY(k), null); } catch { gelesen[CHAT_KONV_KEY(k)] = null; } } } }
+  const out = [];
+  for (const [i, konvId] of zuLesen.entries()) {
+    const t = abteilungAusKonvId(konvId);
+    let z;
+    if (b[i]) {
+      if (!b[i].anzahl) continue;
+      z = { anzahl: b[i].anzahl, ungelesen: b[i].ungelesen, letzte: b[i].letzte || {}, archiviertAm: b[i].archiviertAm, archiviertVon: b[i].archiviertVon,
+        vonMa: b[i].vonMa.find((m) => m && clean(m.vonName) && m.vonName !== "—") || null };
+    } else {
+      const store = gelesen[CHAT_KONV_KEY(konvId)] ?? null;
+      const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
+      if (!messages.length) continue;
+      const bilanz = chatBilanz({ messages }, michId);
+      z = { anzahl: messages.length, ungelesen: (bilanz && bilanz.ungelesen) || 0, letzte: messages[messages.length - 1], archiviertAm: store.archiviertAm, archiviertVon: store.archiviertVon,
+        vonMa: [...messages].reverse().find((m) => m && !m.vonRolle && clean(m.vonName) && m.vonName !== "—") || null };
+    }
+    // n°442 / Gate Sweep ⑨ — la réparation de l'index au passage, et elle se dit (voir `abteilungPosteingang`).
+    if (!imIndex.has(konvId) && !abteilungChatRolleFehler(drole, t.abteilungId)) {
+      imIndex.add(konvId);
+      const repariert = await chatIndexEintragen(konvId);
+      if (repariert && repariert.neu) {
+        try {
+          await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId, vorher: "fehlt", nachher: "im Index",
+            details: { konvId, abteilung: t.abteilung || null } });
+        } catch (e) { console.warn("[chat] Verlauf", e); }
+      }
+    }
+    const letzte = z.letzte;
+    out.push({
+      konvId, abteilungId: t.abteilungId, abteilung: t.abteilung,
+      wer: clean(z.vonMa && z.vonMa.vonName) || t.werSlug, maId: (z.vonMa && z.vonMa.vonId) || null,
+      anzahl: z.anzahl, ungelesen: z.ungelesen || 0,
+      letzteTs: letzte.ts || null, letzterText: clean(letzte.text).slice(0, 160),
+      letzterVon: clean(letzte.vonName) || clean(letzte.vonRolle) || "", vomBuero: !!letzte.vonRolle,
+      archiviert: !!z.archiviertAm, archiviertAm: z.archiviertAm || null, archiviertVon: z.archiviertVon || null,
+      namensKonflikt: konflikte.get(t.werSlug) || null,
+    });
+  }
+  out.sort((a, b2) => String(b2.letzteTs || "").localeCompare(String(a.letzteTs || "")));
+  return out;
+}
+
+// ============================================================
+//  EXT-38 · 28.10.2026 — Audit 26.10 P11, CÔTÉ `tables` : le badge de N fils
+//  en UNE requête (`chat_ungelesen_tabellen`, 20261030391000, SECURITY INVOKER,
+//  même RLS que les deux requêtes de `tables.bilanz`). Derrière le même
+//  interrupteur que le volet KV (`chatBilanzServer()`, ÉTEINT par défaut).
+//  Un fil sans uuid tables n'est pas rendu (l'appelant lit comme avant, par
+//  `bilanz`, qui retombe au KV) ; un appel tombé jette (l'appelant lit comme avant).
+// ============================================================
+/** P11 tables — `{ konvId: ungelesen }` des fils résolus en uuid. */
+export async function chatUngelesenTables(konvIds) {
+  const ids = [...new Set((konvIds || []).filter(Boolean))];
+  if (!ids.length) return {};
+  const kids = await Promise.all(ids.map((id) => konvUuid(id)));
+  const supabase = await sb();
+  const { data: auth } = await supabase.auth.getSession();
+  const uid = auth && auth.session && auth.session.user && auth.session.user.id;
+  const aus = {}, jeUuid = new Map();
+  ids.forEach((id, i) => { if (kids[i]) { if (!uid) aus[id] = 0; else jeUuid.set(kids[i], [...(jeUuid.get(kids[i]) || []), id]); } });   // sans session : 0, comme `bilanz`
+  const uuids = [...jeUuid.keys()];
+  for (let i = 0; i < uuids.length; i += 200) {
+    const { data, error } = await supabase.rpc("chat_ungelesen_tabellen", { p_konv: uuids.slice(i, i + 200) });
+    if (error) throw new Error("chat_ungelesen_tabellen: " + error.message);
+    for (const z of data || []) for (const id of jeUuid.get(z.konversation_id) || []) aus[id] = z.ungelesen || 0;
+  }
+  return aus;
+}
+
+// ============================================================
+//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
+//  — `bloeckeVerschieben` : « ABSENT » N'EST PAS « LECTURE TOMBÉE ».
+//  En fin de fichier : les lignes au-dessus sont citées par numéro.
+//  Dupliquer un Kasten qui n'est pas le dernier décale les fils de chat
+//  (App.jsx, sans confirmation). `sGet` ne jette jamais : une lecture tombée
+//  rendait le repli `null`, rien n'était copié, puis la source était VIDÉE et
+//  l'index réécrit comme si le fil avait suivi (le même défaut que les ~60
+//  chat:konv vidés au staging). Même motif que H1.3 du hotfix des cascades :
+//  la certitude se lit à la porte du magasin — `frischGelesen` (le serveur a
+//  répondu, présent ou absent) et `leseFehlerFuer` (la lecture est tombée).
+//  UN fil incertain arrête tout le déplacement avant sa première écriture :
+//  aucun fil touché, index intact, et le refus est nommé (l'appelant le
+//  rapporte). Puis, fil par fil, dans l'ordre descendant : la cible d'abord ;
+//  une cible qui ne prend pas jette avant que sa source soit vidée.
+// ============================================================
+export const CHAT_VERSCHIEBEN_UNSICHER = "Verschieben abgebrochen: Chat-Verläufe konnten nicht sicher gelesen werden";
+async function h3FaedenSicherLesen(moves) {
+  const gelesen = [];
+  for (const m of moves) {
+    const k = CHAT_KONV_KEY(m.von);
+    const store = await sGet(k, null);
+    gelesen.push({ ...m, store, sicher: frischGelesen(k) && !leseFehlerFuer(k) });
+  }
+  const unsicher = gelesen.filter((g) => !g.sicher).map((g) => g.von);
+  if (unsicher.length) {
+    const e = new Error(`${CHAT_VERSCHIEBEN_UNSICHER} (${unsicher.length}). Es wurde nichts verschoben.`);
+    e.verweigert = true; e.chatUnsicher = unsicher;
+    throw e;
+  }
+  return gelesen;
+}
+
+// ============================================================
+//  H3 · tour 3 de la relecture (06.11.2026) — L'INDEX AUSSI, ET LE REFUS SE DIT.
+//  ① `state:chatindex` était lu par un `sGet` nu puis RÉÉCRIT : une lecture
+//  tombée (repli, copie ancienne de l'onglet) effaçait de l'index les fils
+//  ouverts depuis par un collègue — et `sammleBackup` ne ramasse que les fils
+//  de l'index : ils sortaient des sauvegardes. L'index pas sûr arrête tout,
+//  avant la première écriture, comme un fil pas sûr.
+//  ② Le refus était avalé par l'appelant (App.jsx:8556, `.catch(console.warn)`,
+//  intouchable ici). Le dépôt l'ANNONCE lui-même (verschiebenAnkuendigen.js), par la boîte que l'app monte
+//  déjà à sa racine (FrageHost, lib/frage.js) : ce qui n'est pas parti, et
+//  « Erneut versuchen », qui relance le même déplacement. L'erreur porte la
+//  marque `angekuendigt` : un appelant qui l'afficherait un jour (train 22,
+//  App.jsx:8556) ne doit pas la dire une seconde fois.
+// ============================================================
+export { CHAT_VERSCHIEBEN_TITEL, CHAT_VERSCHIEBEN_TEXT } from "./verschiebenAnkuendigen.js";
+function h3VerschiebenAbgebrochen(unsicher, weekTag, abBi, ursache = null) {
+  const e = ursache || Object.assign(new Error(`${CHAT_VERSCHIEBEN_UNSICHER} (Index). Es wurde nichts verschoben.`), { verweigert: true, chatUnsicher: unsicher });
+  return verschiebenAnkuendigen(e, () => chatRepository.bloeckeVerschieben(weekTag, abBi));
+}
+

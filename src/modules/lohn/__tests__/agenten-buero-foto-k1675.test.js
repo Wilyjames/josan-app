@@ -27,6 +27,7 @@ import process from "node:process";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { darfLohnsaetze, STAMMDATEN_KEY, LOHNSAETZE_KEY, verschmelzen } from "../../../lib/lohnsaetze.js";
+import { siehtLohnJePerson } from "../../../lib/roles.js";
 import {
   bueroRepository, bueroLohnMonat, bueroSchnappschuss, BUERO_ABSCHLUSS_KEY,
 } from "../buero.js";
@@ -62,7 +63,11 @@ async function monatErfassen({ pruefen = true } = {}) {
 //  `betragZeigen` (n°392) : sans droit sur les taux, un montant nul sur des
 //  heures réelles n'est pas un montant, c'est un refus de lecture.
 // ------------------------------------------------------------
-async function bueroSpalte(drole) {
+// 27.10.2026 — INHABER-QCM ERSETZT Q16 : la cascade a désormais une marche
+// ZÉRO, la garde de RÔLE (`euroJePerson` de BueroTab.jsx) — hors master /
+// chefin / lohn, « — » même sur un mois clos. `ohneRollengarde` ne sert qu'à
+// mesurer la MÉCANIQUE de la photo (marches ① à ③), qui reste dans l'écran.
+async function bueroSpalte(drole, { ohneRollengarde = false } = {}) {
   // Q15 : la RLS ne rend PAS `state:lohnsaetze` à ce profil — on le rejoue en
   // lisant le magasin comme lui, c'est-à-dire sans la clé des barèmes.
   const sd = darfLohnsaetze(drole)
@@ -81,8 +86,10 @@ async function bueroSpalte(drole) {
   const saetzeLesbar = !drole || darfLohnsaetze(drole);
   const betragZeigen = (betrag, stunden) => saetzeLesbar || +betrag > 0 || !(+stunden > 0);
   const out = {};
+  const euroJePerson = ohneRollengarde || siehtLohnJePerson(drole);   // K4-QCM-LUECKEN 30.10 : wie das Écran, ohne Profil kein €
   for (const [maId, k] of Object.entries(heute)) {
     const name = (STAMM.mitarbeiter.find((m) => m.id === maId) || {}).name || maId;
+    if (!euroJePerson) { out[maId] = { wert: "—", foto: false }; continue; }
     if (betragZeigen(k.betrag, k.stunden)) { out[maId] = { wert: k.betrag, foto: false }; continue; }
     const t = je.get("id:" + maId) || je.get("na:" + name.trim().toLowerCase());
     out[maId] = t && t.betrag != null
@@ -190,7 +197,27 @@ describe("K-1675 ② un montant illisible se fige INCONNU, jamais à zéro", () 
   });
 });
 
-describe("K-1675 ③ l'Einsatzleitung voit les montants du mois CLOS, « — » avant", () => {
+describe("27.10.2026 · Inhaber-QCM ersetzt Q16 — € je Person nur master / chefin / lohn", () => {
+  it("Einsatzleitung et QM : « — » même sur le mois CLOS, photo comprise", async () => {
+    await monatErfassen();
+    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "lohn");
+    for (const r of ["einsatzleiter", "qm"]) {
+      const vu = await bueroSpalte(r);
+      expect(vu[ANNA], r).toEqual({ wert: "—", foto: false });
+      expect(vu[BERND], r).toEqual({ wert: "—", foto: false });
+    }
+    for (const r of ["master", "chefin", "lohn"])
+      expect((await bueroSpalte(r))[ANNA], r).toEqual({ wert: 270, foto: false });
+  });
+  it("la garde de rôle est la marche ZÉRO de l'écran, avant la photo", () => {
+    const vue = VUE();
+    expect(vue).toContain("const euroJePerson = siehtLohnJePerson(drole);");
+    expect(vue).toContain('{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)');
+    expect(vue).toContain('{!euroJePerson ? STRICH : bueroOk');
+  });
+});
+
+describe("K-1675 ③ la MÉCANIQUE de la photo du mois clos (sous la garde de rôle du 27.10)", () => {
   it("le socle du scénario : ce profil n'a pas les barèmes (Q15)", () => {
     expect(darfLohnsaetze("einsatzleiter")).toBe(false);
     for (const r of ["master", "chefin", "lohn"]) expect(darfLohnsaetze(r)).toBe(true);
@@ -206,7 +233,7 @@ describe("K-1675 ③ l'Einsatzleitung voit les montants du mois CLOS, « — » 
   it("LA RÉPARATION — mois CLOS : les mêmes euros, lus sur la photo et marqués", async () => {
     await monatErfassen();
     await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "lohn");
-    const vu = await bueroSpalte("einsatzleiter");
+    const vu = await bueroSpalte("einsatzleiter", { ohneRollengarde: true });   // mécanique de la photo
     expect(vu[ANNA]).toEqual({ wert: 270, foto: true });
     expect(vu[BERND]).toEqual({ wert: 72, foto: true });
     // Et ce sont bien les euros du Lohnbüro, pas un second calcul : le profil
@@ -237,7 +264,7 @@ describe("K-1675 ③ l'Einsatzleitung voit les montants du mois CLOS, « — » 
     // figée » serait celle du mois qu'on venait justement de rouvrir.
     expect(rec.schnappschuss.lohn.jeMitarbeiter.find((z) => z.maId === BERND).betrag).toBe(90);
     expect(rec.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
-    expect((await bueroSpalte("einsatzleiter"))[BERND]).toEqual({ wert: 90, foto: true });
+    expect((await bueroSpalte("einsatzleiter", { ohneRollengarde: true }))[BERND]).toEqual({ wert: 90, foto: true });
   });
 
   // LA MESURE DU DÉFAUT LUI-MÊME, et le sort des mois DÉJÀ clos. Ce record

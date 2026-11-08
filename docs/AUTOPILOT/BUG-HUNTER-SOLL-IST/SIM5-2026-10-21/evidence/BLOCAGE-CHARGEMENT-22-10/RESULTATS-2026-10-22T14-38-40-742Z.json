@@ -1,0 +1,35 @@
+{
+  "quand": "2026-10-22T14:38:19.249Z",
+  "texte_ecran": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+  "requetes_encore_en_vol": [
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "depart": 1792679917781,
+      "en_vol_depuis_ms": 2961
+    }
+  ],
+  "requetes_terminees_ou_echouees": [
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792679900542,
+      "duree_ms": 14648,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "depart": 1792679909259,
+      "duree_ms": 7515,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792679916196,
+      "duree_ms": 3384,
+      "statut": "fini"
+    }
+  ]
+}

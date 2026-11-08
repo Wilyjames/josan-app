@@ -35,7 +35,7 @@
 //  et n'a aucune garde à poser. Un écran qui ne peut pas écrire est un écran
 //  qu'on n'a pas à surveiller.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { standProPerson, STAND_WORT, farbeFuer } from "../logic.js";
 
@@ -75,9 +75,9 @@ export default function BestaetigungsStand({ week, statusMap = null, anfangsFilt
   };
 
   return (
-    <section className="sec" data-anker={anker}>
+    <section className="sec rf-komm rf-komm-best" data-anker={anker}>
       <div className="sec-h">
-        <span className="sec-n">✓</span>
+        <span className="sec-n">{secIkone("✓")}</span>
         <span className="sec-t">{tt("Stand der ganzen Woche")}</span>
         {/* Le compte des hommes, pas leurs noms : la ligne de titre dit
             l'ampleur, les lignes disent qui. */}

@@ -7,14 +7,14 @@
 //  Le score par LN vit sur la carte du LN concerné (là où on le regarde) ;
 //  ce panneau répond à la question d'avant : par lequel commencer ?
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 // n°251 — `e.dd` est une Date LOCALE à minuit (elle vient de `dayDate`).
 // `toISOString()` la bascule en UTC et retombe sur la VEILLE : le score et le
 // Mehrerlöspotenzial comparaient donc des jours décalés d'un cran.
 import { isoDay } from "../../../lib/dates.js";
-import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT } from "../pruefscore.js";
+import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT, potenzialEingaben } from "../pruefscore.js";
 // 04.09.2026 — RÈGLE (2) DE WILFRID : la forme UNIQUE d'une tuile ouvrable de
 // la maison (role="button" + tabIndex + Enter/Espace). Une seule définition,
 // pour que le clavier ne soit jamais oublié dans un coin de l'app.
@@ -52,15 +52,9 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
 
   // ---- le Mehrerlöspotenzial : fait, non couvert ----
   const potenzial = useMemo(() => {
-    const schichten = (alleWochen || [])
-      .filter((e) => e.statusLabel === "Erfolgreich" || e.zaehlt)
-      .map((e) => ({ baustelle: e.title, status: "Erfolgreich",
-        datum: e.dd ? isoDay(new Date(e.dd)) : "",
-        stunden: e.stunden || 0 }));
-    const lns = (alleWochen || []).filter((e) => e.lnStatus === "akzeptiert")
-      .map((e) => ({ baustelle: e.title,
-        zeitraumVon: e.dd ? isoDay(new Date(e.dd)) : "",
-        zeitraumBis: e.dd ? isoDay(new Date(e.dd)) : "" }));
+    // R3.3 — Stunden aus der Planzeit, nur « Erfolgreich », und ein LN in
+    // Prüfung deckt mit seinem Zeitraum (pruefscore.js, potenzialEingaben).
+    const { schichten, lns } = potenzialEingaben(alleWochen, isoDay);
     return mehrerloesPotenzial(schichten, lns, { stundensatz }).slice(0, 6);
   }, [alleWochen, stundensatz]);
 
@@ -119,9 +113,9 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
   if (!prioritaet.length && !potenzial.length && !scores.length) return null;
 
   return (
-    <section className="sec">
-      <div className="sec-h"><span className="sec-n">🎯</span>
-        <span className="sec-t">{tt("WOMIT ANFANGEN")}</span></div>
+    <details className="sec ln-zuerst" data-anker="ln.womit-anfangen">{/* 03.11.2026 : repliable — le contenu reste rendu, la page s'ouvre sur la navigation */}
+      <summary className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
+        <span className="sec-t">{tt("WOMIT ANFANGEN")}</span><span className="wchip amber ln-zuerst-zahl">{prioritaet.length + scores.length + potenzial.length}</span></summary>
       <div className="sec-b">
         <div className="hint">{tt("Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe.")}</div>
 
@@ -172,7 +166,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
                   <b className="kf-item-t">{clean(e.title)}</b>
                   <span className="grow" />
                   <span className={"kf-chip " + (STUFE_FARBE[s.stufe] || "grau")}>
-                    {tt(LN_STUFE_WORT[s.stufe])}{s.vergleichbar ? ` · ${s.score}` : ""}</span>
+                    {tt(LN_STUFE_WORT[s.stufe])}{s.vergleichbar ? ` · ${tt("Prüfscore")} ${s.score} %` : ""}</span>
                 </div>
                 {s.unterschiede.map((u, k) => (
                   <div key={k} className="kf-item-z"><span>• {tt(u.text)}</span></div>))}
@@ -207,6 +201,6 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
           </div>
         </>}
       </div>
-    </section>
+    </details>
   );
 }

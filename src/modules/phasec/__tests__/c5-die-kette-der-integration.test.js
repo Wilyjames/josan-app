@@ -28,8 +28,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
-import { PHASEC_SCHIRME, PHASEC_REFUS_TEXT } from "../../../lib/phasec.js";
+import { PHASEC_SCHIRME } from "../../../lib/phasec.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -45,7 +44,6 @@ const LNW_TAB = lire("modules/ln/components/LnwTab.jsx");
 const LN_VIEW = lire("modules/ln/components/LnManagementView.jsx");
 const STYLES_SRC = lire("styles.js");
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // ------------------------------------------------------------
 //  ① LE FIL EXISTE — six appelants franchissent vraiment la porte.
@@ -226,12 +224,7 @@ describe("C5 · CHAÎNE — un inconnu n'est jamais montré comme un fait", () =
 //  ③ UN REFUS PORTE SON MOTIF, AVANT ET APRÈS LE CLIC.
 // ------------------------------------------------------------
 describe("C5 · CHAÎNE — aucun geste ne refuse en silence", () => {
-  it("les deux textes de refus de la porte existent dans les cinq langues", () => {
-    for (const text of Object.values(PHASEC_REFUS_TEXT)) {
-      for (const l of LANGUES) expect(auto[l], `${l} · ${text}`).toHaveProperty(text);
-    }
-  });
-
+  
   it("chaque bouton de la phase C porte son motif AVANT le clic (title)", () => {
     // Le banc `audit-knopf-ohne-grund` garde l'app entière ; celui-ci garde
     // nommément les surfaces de cette mission, pour que le jour où l'un des

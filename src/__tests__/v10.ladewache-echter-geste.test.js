@@ -543,6 +543,12 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     expect(gefunden).toEqual({
       // Celui qu on veut declencher (la fenetre de chargement).
       "lib/sentinelle.js": ["pointerdown"],
+      // 05.11.2026 · hotfix démarrage : le clic du bouton « Abmelden » du bandeau StartWache, posé sur CE bouton
+      // seulement (pas sur window/document) ; il n arrête rien. Fond neutre relu.
+      "lib/startWache.js": ["click"],
+      // 05.11.2026 · AUD-E5 : tirer pour actualiser, seulement dans l app installée ; écouteurs { passive: true },
+      // aucun preventDefault, aucun stopPropagation : il LIT le toucher et n en arrête aucun. Fond neutre relu.
+      "modules/pwa/ziehenZumAktualisieren.js": ["touchend", "touchstart"],
       // Pose seulement cloche ouverte ; le geste refuse quand `.nbell-panel` est la.
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.
@@ -555,6 +561,47 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // quand sa feuille est ouverte ; il LIT la cible du clic pour refermer la
       // feuille, aucun preventDefault, aucun stopPropagation. Fond neutre relu.
       "modules/gemeinsam/JosanWahl.jsx": ["mousedown"],
+      // 28.10.2026 · R3.5.1 : la barre hors ligne posait ici un `pointerdown` (la reprise
+      // des cascades attendait le premier geste). HOTFIX 06.11.2026 (incident staging) :
+      // RETIRÉ — un geste ne lance plus aucune reprise (lib/kaskadeNachholen.js inerte ;
+      // banc src/lib/__tests__/r351-kaskade-nachholen-geste.test.js ⑤ ⑥).
+      // 28.10.2026 · train-r355 (EXT-14) — R3.5.5 EXT-25 f4cbd1a9b : le cache geo
+      // n ecrit plus a l ouverture, il attend le premier vrai geste DANS le contenu
+      // (lib/geo.js `gesteHorchen`). Capture sur `document`, pose a la premiere mise
+      // en attente ; `geoCacheGeste` LIT `isTrusted` et `closest("main.main")` (le
+      // menu ne compte pas), vide la file d attente et n en arrete aucun : aucun
+      // preventDefault, aucun stopPropagation — relu ci-dessous. Fond neutre relu :
+      // src/__tests__/r355-geo-cache-erst-mit-geste.test.js.
+      "lib/geo.js": ["pointerdown"],
+      // 31.10.2026 · Hotfix 4 (#43), fix/signatur-pad-layout 2552117ad : la garde du pad
+      // de signature (`padImBlick`). Posee seulement pendant que le pad est ouvert
+      // (DokumentAnsicht.jsx:353), retiree par `stopp` ; `pointerdown` sur le PAD (pas
+      // global), `touchstart` en capture passive, `pointerup` n agit qu apres un trait
+      // commence dans `.signatur-wrap`. Elle ne fait que se taire ou reposer le champ
+      // dans la bande : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
+      "components/padInSicht.js": ["pointerdown", "pointerup", "touchstart"],
+      // 07.11.2026 · Team-Chat, Reaktionen (useReaktionen) : la barre d emojis est une coque fixe ;
+      // un toucher ailleurs la ferme. Posé SEULEMENT pendant que la barre est ouverte (effet gardé par
+      // `offen`), retiré à la fermeture ; `weg` LIT `e.target` (`closest(".rk-leiste")`) et ne fait que
+      // fermer la barre : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
+      "modules/chat/useReaktionen.js": ["pointerdown"],
     });
+    const rk = readFileSync(join(SRC, "modules", "chat", "useReaktionen.js"), "utf8");
+    const weg = rk.slice(rk.indexOf("const weg = "), rk.indexOf("document.addEventListener(\"pointerdown\", weg"));
+    expect(weg).toContain('closest(".rk-leiste")');
+    expect(weg).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    expect(rk.slice(rk.indexOf("if (!offen) return undefined;"))).toMatch(/removeEventListener\("pointerdown", weg, true\)/);
+    const pad = readFileSync(join(SRC, "components", "padInSicht.js"), "utf8");
+    const garde = pad.slice(pad.indexOf("export function padImBlick("));
+    expect(garde).toMatch(/addEventListener\("touchstart", beruehrt, \{ capture: true, passive: true \}\)/);
+    expect(garde).toMatch(/pad\.addEventListener\("pointerdown"/);
+    //  Ce qui rend le `pointerup` GLOBAL inoffensif : rien sans trait commence dans le champ.
+    expect(garde).toMatch(/if \(!zeichnet\) return;/);
+    expect(garde).toMatch(/closest\("\.signatur-wrap"\)/);
+    expect(pad, "tout le fichier, pas seulement la garde").not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    const geo = readFileSync(join(SRC, "lib", "geo.js"), "utf8");
+    const geste = geo.slice(geo.indexOf("export function geoCacheGeste("), geo.indexOf("return l.length; }", geo.indexOf("export function geoCacheGeste(")));
+    expect(geste).toMatch(/ev\.isTrusted === false/);
+    expect(geste).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
   });
 });

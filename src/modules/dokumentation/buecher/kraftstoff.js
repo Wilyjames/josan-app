@@ -12,7 +12,7 @@
 //  belegverluste, rueckzahlungen), recollés par `anfrageId` et
 //  `transaktionId` ; la différence est `belegDifferenz` de kraftstoff/logic.js.
 // ============================================================
-import { belegDifferenz, istGenehmigt } from "../../kraftstoff/logic.js";
+import { belegDifferenz, istGenehmigt, belegBasis } from "../../kraftstoff/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
@@ -101,7 +101,7 @@ export function vorgaengeAus(fuelreq = {}, { tbZuordnung = {}, fahrzeuge = [] } 
     const zu = beleg ? (tbZuordnung || {})[beleg.id] : null;
     const betragGesendet = tx ? rund2(tx.betrag) : null;
     const belegBetrag = beleg && beleg.belegBetrag != null ? rund2(beleg.belegBetrag) : null;
-    const differenz = beleg && belegBetrag != null && betragGesendet != null ? rund2(belegDifferenz(belegBetrag, betragGesendet)) : null;
+    const differenz = beleg && belegBetrag != null && betragGesendet != null ? rund2(belegDifferenz(belegBetrag, beleg.betragAusgezahlt != null ? belegBasis(beleg) : betragGesendet)) : null;
     // S112-5 : les versements que ce Vorgang ne porte PAS, nommés.
     const txWeitere = (txAlle.get(a.id) || []).filter((t) => !tx || t !== tx);
     out.push({

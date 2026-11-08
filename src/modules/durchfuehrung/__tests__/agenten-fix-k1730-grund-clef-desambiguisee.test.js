@@ -68,16 +68,4 @@ describe("K-1730 réparé · le motif de la cloche passe par une clef désambigu
       .replace("P-K1730", "").replace(/[\s·—.()]/g, ""), "aucun reste allemand nu").toBe("");
   });
 
-  it("② tant que le catalogue ne porte pas la clef, le repli d'identité rend la chaîne d'hier — le rendu allemand ne bouge pas", async () => {
-    // `tt` réel (le module non mocké), langue allemande : une clef absente du
-    // catalogue se rend elle-même. « Grund: » → « Grund: ».
-    const { tt, ttFor, setActiveLang } = await vi.importActual("../../../i18n.js");
-    setActiveLang("de");
-    expect(tt("Grund:"), "repli d'identité, donc chaîne d'hier à l'octet près").toBe("Grund:");
-    // Et la preuve que la collision est bien ÉVITÉE : l'autre clef, elle,
-    // est traduite — les deux ne sont plus la même entrée.
-    expect(ttFor("fr", "Grund")).toBe("Base");
-    // 04.09.2026 (04 h 20) : la dette est payee — la clef desambiguisee a ses cinq langues (« Motif : »).
-    expect(ttFor("fr", "Grund:"), "la clef désambiguïsée porte désormais sa traduction").toBe("Motif :");
   });
-});

@@ -27,6 +27,7 @@ import {
   // ré-exportés ici comme tout le reste : une seule source de vérité.
   bereichZaehler, meinArbeitstag, offeneFristen, BEREICHE,
 } from "../koordination/logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
@@ -81,6 +82,15 @@ export function deadlineTag(t) {
   if (!frist) return null;
   const d = new Date(frist);
   return Number.isNaN(d.getTime()) ? null : isoDay(d);
+}
+
+/** R3.3 — Les tâches d'UNE case du calendrier, rangées comme la grille les
+ *  range (`deadlineTag`, la Frist opposable). La liste du jour cliqué lisait
+ *  ailleurs `t.deadline` : une tâche engagée au 21 (organisation acceptée)
+ *  comptait « 1 » dans la case du 21, et la liste du 21 restait vide. */
+export function todosAmTag(todos, iso) {
+  if (!iso) return [];
+  return todosSortiert((todos || []).filter((t) => t && deadlineTag(t) === iso));
 }
 
 /** Tâches sans deadline (affichées hors grille). */
@@ -464,7 +474,7 @@ export function neueVorschlaege(drafts, todos) {
 /** Vorschläge d'une Abteilung (le coin d'un profil ne voit que les siens ;
  *  master/chefin/teamleiter voient tout). */
 export function vorschlaegeFuer(drafts, rolle) {
-  if (!rolle || rolle === "master" || rolle === "chefin" || rolle === "teamleiter")
+  if (!rolle || rechtOderStandard("sonder.vorschlaege_alle", rolle, ["master", "chefin", "teamleiter"]))   // W4 · 27.10.2026 : `sonder.vorschlaege_alle`
     return drafts || [];
   return (drafts || []).filter((d) => d.besitzerRolle === rolle);
 }

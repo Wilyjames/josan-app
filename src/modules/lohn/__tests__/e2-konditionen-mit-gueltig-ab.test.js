@@ -40,11 +40,15 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 const MEM = new Map();
 vi.mock("../../../lib/storage.js", () => ({
   DEMO: false,
+  istTeamModus: () => false,   // 26.10.2026 W2 P15 : le Verlauf (verlaufTabelle) demande au magasin s'il est en équipe
   sGet: async (k, d) => (MEM.has(k) ? MEM.get(k) : d),
   sSet: async (k, v) => { MEM.set(k, v); return v; },
   seriellesRepository: (_key, roh) => roh,
   sSeriell: async (_k, fn) => fn(),
   dualSchreiben: () => false,
+  // 31.10.2026 (FEHLER 130) : lib/verlauf.js meldet beim Import die eventlog-Tür am KERN an
+  // (U1 c52, zeilenTuerSetzen). Ohne sie im Mock fällt die Datei beim Import (« no tests »).
+  zeilenTuerSetzen: () => {},
 }));
 
 // « Un timeout du premier essai, c'est l'atelier » : la clôture charge le

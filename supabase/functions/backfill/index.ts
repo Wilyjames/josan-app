@@ -6,7 +6,11 @@
 //   EXACTEMENT les mêmes lignes (idempotence croisée, lecture readWeekTables).
 // Phase 2 (bascule 24.07) : Fuhrpark (fahrzeuge, zuordnungen, ereignisse,
 //   kfz-kosten) + Kraftstoff (anfragen, transaktionen, tankbelege, konto-
-//   bewegungen). body {phase:1|2|"alle"} — défaut "alle".
+//   bewegungen). body {phase:1|2|3|4|5|6|"alle"} — PAS de défaut (400).
+// Phase 1 (K4-BACKFILL-SICHER, 29.10.2026) : refusée sauf sous
+//   read_from.planung = "kv" ; {trocken:true} compte sans écrire ;
+//   {loeschen:true} seul supprime les Schichten absentes du KV, après photo
+//   (backfill_sicherungen, migration 20261031099400).
 //
 // Sécurité : service_role côté serveur uniquement ; l'appelant doit être
 // Disposition master/chefin (même patron que admin-accounts). IDEMPOTENT :
@@ -14,13 +18,51 @@
 // sans doublons (les tables sans clé naturelle sont dédupliquées à la main).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
+//  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
+//  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
+//  (josan-cockpit.de, www), Staging (workers.dev), die iOS-Schale
+//  (capacitor://localhost, https://localhost) und die Entwicklung
+//  (http://localhost / 127.0.0.1, jeder Port). Ein anderer Ursprung erhält
+//  keinen Allow-Origin-Kopf (der Browser gibt die Antwort nicht heraus), seine
+//  Vorab-Anfrage (OPTIONS) ein 403. Aufrufe ohne Origin (Server, Skripte)
+//  bleiben, wie sie waren : der JWT entscheidet.
+//  Dieser Block steht wortgleich in jeder Funktion, die der Browser ruft
+//  (der Deploy lädt nur index.ts hoch) ; die Bank src/__tests__/s2/s2-edge-funktionen vergleicht sie.
+const CORS_URSPRUENGE = [
+  "https://josan-cockpit.de",
+  "https://www.josan-cockpit.de",
+  "https://josan-app-staging.josan-cockpit.workers.dev",
+  "capacitor://localhost",
+  "https://localhost",
+];
+function ursprungErlaubt(origin: string | null): boolean {
+  const o = String(origin || "");
+  return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
+}
+function corsKoepfe(origin: string | null): Record<string, string> {
+  const k: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
+  return k;
+}
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
+      { status: ursprungErlaubt(origin) ? 200 : 403, headers: corsKoepfe(origin) });
+  }
+  const antwort = await behandeln(req);
+  const h = new Headers(antwort.headers);
+  for (const [k, v] of Object.entries(corsKoepfe(origin))) h.set(k, v);
+  return new Response(antwort.body, { status: antwort.status, statusText: antwort.statusText, headers: h });
+}
+// ---- /s2:cors
 const json = (obj: unknown, status = 200) =>
-  new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+  new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
 const clean = (s: unknown) => String(s ?? "").trim();
 // Réplique fidèle de slug() (src/lib/format.js) — les clés bst: doivent
@@ -82,9 +124,15 @@ const schichtStatusEnum = (s: string) => ({
   "Storniert": "storniert",
 } as Record<string, string>)[clean(s)] || "geplant";
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+// ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
+function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
+  return !antwort?.error && antwort?.data === true;
+}
+// ---- /s2:rechtUrteil
+
+const behandeln = async (req: Request): Promise<Response> => {
+  // AUD-BACK-G6-027 (04.11.2026) : die Antworten der Funktionen sind deutsch.
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -95,14 +143,64 @@ Deno.serve(async (req) => {
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
-    const { data: prof } = await admin.from("profiles").select("role,drole,droles").eq("id", u.user.id).maybeSingle();
-    const rollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
-    if (!(prof?.role === "disposition" && rollen.some((r) => r === "master" || r === "chefin")))
+    // A02 (26.10.2026) : meme garde qu'admin-accounts — un compte EXPLICITEMENT
+    // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
+    const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
+    // W4 · 27.10.2026 : droit nommé `sonder.vollzugriff` (role_permissions).
+    // AUD-BACK-G6-025 (04.11.2026) : UN ÉCHEC DE LA VÉRIFICATION EST UN NON. Le
+    // repli sur la liste écrite (master/chefin) ouvrait le backfill quand la RPC
+    // échouait — même règle qu'admin-accounts (LOT S2, rechtUrteil).
+    const vollzugriff = rechtUrteil(await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" }));
+    if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
       return json({ error: "Keine Berechtigung" }, 403);
 
-    let phase: string | number = "alle";
-    try { phase = (await req.json())?.phase ?? "alle"; } catch { /* corps vide = alle */ }
+    // 29.10.2026 · K4-BACKFILL-SICHER (Koordinator #43 6509565934 Punkt 1,
+    // Entscheid 6509611437) — PLUS DE PHASE PAR DÉFAUT. Le défaut « alle »
+    // faisait d'un appel sans corps un backfill complet : c'est ainsi que
+    // Staging a perdu 1624 Schichten. Une phase ne tourne que nommée ; un
+    // corps vide ou sans `phase` est refusé AVANT toute écriture.
+    let koerper: any = null;
+    try { koerper = await req.json(); } catch { koerper = null; }
+    const phaseRoh: unknown = koerper && typeof koerper === "object" ? koerper.phase : undefined;
+    // Nombre ou texte, rien d'autre : String(["1"]) vaut "1", et un tableau
+    // passait le contrôle sans faire tourner aucune phase — mais après
+    // l'upsert des mitarbeiter (PRÜFER-24, Hinweis 3).
+    const phase: string | number | undefined =
+      typeof phaseRoh === "number" || typeof phaseRoh === "string" ? phaseRoh : undefined;
+    if (phase == null || !["1", "2", "3", "4", "5", "6", "alle"].includes(String(phase))) {
+      return json({ error: "phase fehlt oder ist unbekannt — der Backfill hat keinen Standard mehr. "
+        + "Erlaubt: {\"phase\": 1|2|3|4|5|6|\"alle\"}; Phase 1 zusätzlich {\"trocken\": true} (nur zählen) "
+        + "und {\"loeschen\": true} (im KV fehlende Schichten nach Sicherung löschen). Nichts wurde geschrieben." }, 400);
+    }
+    const trocken = koerper.trocken === true;
+    const loeschen = koerper.loeschen === true && !trocken;
     const p1 = phase === 1 || phase === "1" || phase === "alle";
+    if (trocken && !(phase === 1 || phase === "1")) {
+      return json({ error: "trocken gilt nur für {\"phase\": 1}. Nichts wurde geschrieben." }, 400);
+    }
+    // PHASE 1 NE TOURNE QUE SOUS read_from.planung = "kv". Sous « tables »
+    // (le défaut d'équipe, src/data/repositories/planung.js TEAM_STANDARD) ou
+    // « dual », les tables portent des Schichten que le KV n'a pas : rejouer
+    // le KV par-dessus les écraserait ou les supprimerait. Le Schalter se LIT
+    // (même lecture que la phase 3) ; illisible, absent ou autre que « kv » =
+    // refus, AVANT toute écriture (ni mitarbeiter, ni profils, ni chantiers).
+    if (p1) {
+      const { data: rf1, error: rf1Fehler } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      if (rf1Fehler) {
+        console.error("backfill read_from:", rf1Fehler.message);   // AUD-BACK-G6-026 : der rohe Text nicht an den Browser
+        return json({ error: "Phase 1 verweigert: app_config.read_from ist nicht lesbar"
+          + ". Der Schalter wird gelesen, nie angenommen. Nichts wurde geschrieben." }, 409);
+      }
+      const karte1 = rf1 && rf1.value;
+      const planungQuelle = karte1 == null ? "tables"
+        : (typeof karte1 === "object" && !Array.isArray(karte1)) ? (karte1 as Record<string, unknown>).planung ?? "tables"
+        : "unlesbar";
+      if (planungQuelle !== "kv") {
+        return json({ error: `Phase 1 verweigert: read_from.planung = ${JSON.stringify(planungQuelle)} — die Tabellen sind die Quelle, `
+          + "der KV-Stand darf sie nicht überschreiben oder löschen. Phase 1 läuft nur unter read_from.planung = \"kv\". Nichts wurde geschrieben.",
+          planung: planungQuelle }, 409);
+      }
+    }
     const p2 = phase === 2 || phase === "2" || phase === "alle";
     const p3 = phase === 3 || phase === "3" || phase === "alle";
     const p4 = phase === 4 || phase === "4" || phase === "alle";
@@ -116,7 +214,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 11, phase };
+    const stats: Record<string, unknown> = { version: 13, phase, trocken, loeschen };   // 13 : kein Standard, Phase 1 nur unter planung = kv, trocken, Sicherung (K4-BACKFILL-SICHER)
     // Une phase qui casse ne doit pas anéantir les autres ni les compteurs
     // déjà atteints : on isole, on note le motif, on continue.
     const fehler: Record<string, string> = {};
@@ -127,16 +225,39 @@ Deno.serve(async (req) => {
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
+    // AUD-BACK-G6-001 (04.11.2026) — LE BACKFILL VIDAIT LES FONCTIONS DE CHAQUE
+    // FICHE. La fiche porte `funktionen: string[]` (src/data/repositories/
+    // stammdatenTabellen.js MA_SPALTEN, miroir serveur kvs_stammdaten :
+    // sd_liste(f, 'funktionen')) ; la ligne lisait `m.funktion` (champ absent)
+    // → `funktionen = []`. Et l'upsert `onConflict: source_key` RÉÉCRIVAIT
+    // toutes les colonnes d'une fiche existante (Staging, 29.10 22:00 : 544
+    // mises à jour sans acteur, 117 fiches vidées), alors que la table est
+    // tenue par le miroir kvs_stammdaten (KV) ou est elle-même la source
+    // (read_from.verwaltung = "tables"). Désormais : ① les fonctions viennent
+    // de `funktionen` (repli : l'ancien champ unique `funktion`) ; ② une fiche
+    // déjà dans la table N'EST PLUS RÉÉCRITE (ignoreDuplicates) — le backfill
+    // n'a besoin que du mapping id KV → uuid ; il crée seulement ce qui manque.
+    const funktionenDer = (m: any): string[] => {
+      const liste: unknown[] = Array.isArray(m.funktionen) ? m.funktionen : [m.funktion];
+      return [...new Set(liste.map(clean).filter(Boolean))];
+    };
     const maRows = maListe.filter((m: any) => m && m.id && clean(m.name)).map((m: any) => ({
       source_key: m.id, name: clean(m.name), tel: oderNull(m.tel), email: oderNull(m.email),
       start_adresse: oderNull(m.start || m.adresse),
-      funktionen: [clean(m.funktion)].filter(Boolean),
+      funktionen: funktionenDer(m),
       aktiv: m.aktiv !== false, quelle: "migration",
     }));
     stats.mitarbeiter = 0;
-    for (let i = 0; i < maRows.length; i += 100) {
-      const { error } = await admin.from("mitarbeiter").upsert(maRows.slice(i, i + 100), { onConflict: "source_key" });
-      if (error) return json({ error: "mitarbeiter: " + error.message, stats }, 500);
+    // Trockenlauf : rien n'est écrit, pas même les mitarbeiter (le mapping se
+    // lit dans la table telle qu'elle est).
+    if (trocken) stats.mitarbeiterNichtGeschrieben = maRows.length;
+    for (let i = 0; !trocken && i < maRows.length; i += 100) {
+      const { error } = await admin.from("mitarbeiter")
+        .upsert(maRows.slice(i, i + 100), { onConflict: "source_key", ignoreDuplicates: true });
+      if (error) {
+        console.error("backfill mitarbeiter:", error.message);
+        return json({ error: "Mitarbeiter konnten nicht angelegt werden (Details im Server-Protokoll).", stats }, 500);
+      }
       stats.mitarbeiter = (stats.mitarbeiter as number) + Math.min(100, maRows.length - i);
     }
     const { data: maDb } = await admin.from("mitarbeiter").select("id,source_key,name");
@@ -152,12 +273,42 @@ Deno.serve(async (req) => {
       const planIndex: string[] = (await kv("plan:index")) || [];
       const conf2 = (await kv("state:conf2")) || {};
       Object.assign(stats, { profileLinks: 0, baustellen: 0, schichten: 0, zuweisungen: 0,
-        wochen: planIndex.length, wochenFehlt: 0, tageAktiv: 0, altFormatBereinigt: 0 });
+        wochen: planIndex.length, wochenFehlt: 0, tageAktiv: 0, altFormatBereinigt: 0,
+        // K4-BACKFILL-SICHER : ce qui serait / a été fait, semaine par semaine.
+        neu: 0, geaendert: 0, unveraendert: 0, fehlend: 0, geloescht: 0, gesichert: 0, wocheDetail: {} });
+      const wocheDetail = stats.wocheDetail as Record<string, unknown>;
+      // Un appel = un lauf : toutes les photos de cet appel portent le même id.
+      const lauf = trocken ? null : crypto.randomUUID();
+      if (lauf) stats.sicherungLauf = lauf;
+      const likeRoh = (x: string) => x.replace(/[\\%_]/g, (c) => "\\" + c);
+      const hhmm = (t: unknown) => (t == null ? null : String(t).slice(0, 5));
+      const gleicheSchicht = (ist: any, soll: any) => ist.baustelle_id === soll.baustelle_id
+        && String(ist.datum).slice(0, 10) === soll.datum && hhmm(ist.von) === soll.von && hhmm(ist.bis) === soll.bis
+        && (ist.typ ?? null) === (soll.typ ?? null) && ist.status === soll.status
+        && !!ist.kritisch === !!soll.kritisch && (ist.notiz ?? null) === (soll.notiz ?? null);
+      /** Les Schichten de la table dont la clé commence par `praefix` (lecture
+       *  seule, par pages : PostgREST plafonne une réponse). */
+      const tabelleLesen = async (praefix: string) => {
+        const zeilen: any[] = [];
+        for (let ab = 0; ; ab += 1000) {
+          const { data, error } = await admin.from("schichten")
+            .select("id,source_key,baustelle_id,datum,von,bis,typ,status,kritisch,notiz")
+            .like("source_key", likeRoh(praefix) + "%").order("source_key").range(ab, ab + 999);
+          if (error) throw new Error("schichten lesen: " + error.message);
+          for (const r of data || []) if (String(r.source_key).startsWith(praefix)) zeilen.push(r);
+          if (!data || data.length < 1000) break;
+        }
+        return zeilen;
+      };
 
       const { data: profs, error: profsFehler } = await admin.from("profiles").select("id,mitarbeiter_id,mitarbeiter_uuid");
       if (profsFehler) throw new Error("profiles: " + profsFehler.message);
       for (const p of profs || []) {
         const ziel = p.mitarbeiter_id ? maUuid.get(p.mitarbeiter_id) : null;
+        if (ziel && p.mitarbeiter_uuid !== ziel && trocken) {
+          stats.profileLinksWuerden = (stats.profileLinksWuerden as number || 0) + 1;
+          continue;
+        }
         if (ziel && p.mitarbeiter_uuid !== ziel) {
           // BUGS-947 · S207-5 — LE COMPTE SE FAISAIT AVANT DE SAVOIR. Le
           // resultat de l'`update` n'etait pas lu : `profileLinks` montait
@@ -173,9 +324,17 @@ Deno.serve(async (req) => {
         }
       }
 
-      const bstUuid = new Map<string, string>();
+      const bstUuid = new Map<string, string | null>();
       const holeBaustelle = async (key: string, name: string, addr: string | null, rechnr: string | null) => {
         if (bstUuid.has(key)) return bstUuid.get(key)!;
+        if (trocken) {
+          // Trockenlauf : on lit le chantier, on ne le crée pas.
+          const { data, error } = await admin.from("baustellen").select("id").eq("source_key", key).maybeSingle();
+          if (error) throw new Error("baustellen lesen: " + error.message);
+          if (!data) stats.baustellenNeu = (stats.baustellenNeu as number || 0) + 1;
+          bstUuid.set(key, data?.id || null);
+          return data?.id || null;
+        }
         const { data, error } = await admin.from("baustellen")
           .upsert({ source_key: key, name, adresse: addr, auftrag_nr: rechnr }, { onConflict: "source_key" })
           .select("id").single();
@@ -196,16 +355,16 @@ Deno.serve(async (req) => {
         const montag = new Date(w.monday);
         if (isNaN(montag.getTime())) { stats.wochenFehlt = (stats.wochenFehlt as number) + 1; continue; }
 
-        // Restes de l'ANCIEN format de backfill (`<tag>_<bi>_<d>`) : purge —
-        // le format canonique est `plan:<tag>:b<bi>:t<d>` (best-effort, une
-        // FK NO ACTION résiduelle ne bloque pas la suite).
-        try {
-          const { count } = await admin.from("schichten")
-            .delete({ count: "exact" }).like("source_key", tag + "\\_%");
-          if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
-        } catch { /* FK résiduelle : on continue */ }
+        // Restes de l'ANCIEN format de backfill (`<tag>_<bi>_<d>`) : la purge
+        // passe désormais par backfill_woche_ersetzen (p_loeschen, après
+        // photo) — plus aucune suppression REST ici (K4-BACKFILL-SICHER).
 
-        const wocheKeys: string[] = [];
+        // EXT-33 · E01 (28.10.2026) — LA SEMAINE EST UNE TRANSACTION. Les
+        // Schichten, leurs Zuweisungen et la sortie des Schichten disparues
+        // partent ENSEMBLE à `backfill_woche_ersetzen` (20261030400000) : une
+        // coupure ne laisse plus une semaine à moitié réécrite. On rejoue la
+        // semaine entière, et elle converge (upsert par source_key).
+        const wocheSchichten: any[] = [];
         for (let bi = 0; bi < w.blocks.length; bi++) {
           const b = w.blocks[bi];
           const titel1 = (b.titles || []).find(Boolean) || "";
@@ -247,7 +406,6 @@ Deno.serve(async (req) => {
             const bId = await holeBaustelle(bstKey, bstName, oderNull(b.addr), oderNull(b.rechnr));
             const { von, bis } = zeit(D.uhrzeit);
             const sKey = `plan:${tag}:b${bi}:t${d}`;
-            wocheKeys.push(sKey);
             // Sidecar v2kv identique à weekToRows : round-trip readWeekTables
             // sans perte, réconciliation KV ↔ tables possible.
             const notiz = JSON.stringify({ v2kv: {
@@ -263,14 +421,10 @@ Deno.serve(async (req) => {
               }),
               m: matTag.map((m: any) => [m.name, m.menge, m.status, m.standort]),
             } });
-            const { data: sRow, error: sErr } = await admin.from("schichten")
-              .upsert({ source_key: sKey, baustelle_id: bId, datum: iso, von, bis,
-                typ: titel || null, status: schichtStatusEnum(D.status),
-                kritisch: isX(D.kritisch) || clean(D.kritisch).toUpperCase() === "JA",
-                notiz }, { onConflict: "source_key" })
-              .select("id").single();
-            if (sErr || !sRow) throw new Error("schichten: " + (sErr?.message || "?"));
-            stats.schichten = (stats.schichten as number) + 1;
+            const schicht: any = { source_key: sKey, baustelle_id: bId, datum: iso, von, bis,
+              typ: titel || null, status: schichtStatusEnum(D.status),
+              kritisch: isX(D.kritisch) || clean(D.kritisch).toUpperCase() === "JA",
+              notiz };
             // Zuweisungen : remplacement complet (KV = vérité), statut réel
             // depuis conf2 (`${tag}_${Name}` → schichten[b<bi>:t<d>:p<pi>]).
             // BUGS-947 · S207-6 — LE REMPLACEMENT COMPLET N'EST PAS UN
@@ -282,8 +436,12 @@ Deno.serve(async (req) => {
             // disparaissaient — supprimees, jamais reecrites — et le
             // backfill rendait « ok ». La meme forme que `schichten` juste
             // au-dessus : on jette, le backfill s'arrete et se rejoue.
-            const { error: zDelFehler } = await admin.from("zuweisungen").delete().eq("schicht_id", sRow.id);
-            if (zDelFehler) throw new Error("zuweisungen (delete): " + zDelFehler.message);
+            // E01 (26.10.2026) — ET LA SUPPRESSION SANS L'INSERTION NE DOIT
+            // PLUS POUVOIR ARRIVER. Deux requêtes REST = deux transactions :
+            // une coupure entre elles (timeout, réseau) laissait la Schicht
+            // vide. Le remplacement passe désormais par UNE RPC
+            // (backfill_zuweisungen_ersetzen, 20261026200200) : verrou de la
+            // Schicht, version attendue, delete + insert, bilan — tout ou rien.
             const zRows: any[] = [];
             const gesehen = new Set<string>();
             for (let pi = 0; pi < persTag.length; pi++) {
@@ -296,25 +454,61 @@ Deno.serve(async (req) => {
               const ma = maListe.find((m: any) => clean(m.name).toLowerCase() === name.toLowerCase());
               const eintrag = ma ? (conf2[`${tag}_${ma.name}`] || {}).schichten?.[`b${bi}:t${d}:p${pi}`] : null;
               const zStatus = imEnum(eintrag?.st, ["offen", "bestaetigt", "pendeln", "abgelehnt"], "offen");
-              zRows.push({ schicht_id: sRow.id, mitarbeiter_id: maId, funktion: oderNull(pd.funktion),
+              zRows.push({ mitarbeiter_id: maId, funktion: oderNull(pd.funktion),
                 status: zStatus, bestaetigte_version: zStatus === "bestaetigt" ? 1 : null,
                 antwort_am: eintrag?.ts || null, mit_auto: isX(pd.auto) });
             }
-            if (zRows.length) {
-              const { error: zErr } = await admin.from("zuweisungen").insert(zRows);
-              if (zErr) throw new Error("zuweisungen: " + zErr.message);
-              stats.zuweisungen = (stats.zuweisungen as number) + zRows.length;
-            }
+            schicht.zuweisungen = zRows;
+            wocheSchichten.push(schicht);
           }
         }
-        // Réconciliation : les Schichten de la semaine qui n'existent plus
-        // dans le KV (jour vidé, bloc supprimé) sortent des tables.
-        try {
-          let q = admin.from("schichten").delete({ count: "exact" }).like("source_key", `plan:${tag}:%`);
-          if (wocheKeys.length) q = q.not("source_key", "in", `(${wocheKeys.map((k) => `"${k}"`).join(",")})`);
-          const { count } = await q;
-          if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
-        } catch { /* FK résiduelle : on continue */ }
+        // Une requête, une transaction : upsert des Schichten, remplacement de
+        // leurs Zuweisungen (backfill_zuweisungen_ersetzen, version attendue),
+        // puis sortie des Schichten de la semaine absentes du KV (jour vidé,
+        // bloc supprimé — une FK résiduelle y est comptée, pas bloquante).
+        const soll = wocheSchichten.reduce((n, s) => n + s.zuweisungen.length, 0);
+        // K4-BACKFILL-SICHER — LE COMPTE AVANT L'ÉCRITURE : ce que la semaine
+        // ajouterait, changerait, et ce que la table porte sans le KV.
+        const ist = await tabelleLesen(`plan:${tag}:`);
+        const altFormat = (await tabelleLesen(`${tag}_`)).length;
+        const istJeKey = new Map(ist.map((r: any) => [r.source_key, r]));
+        const sollKeys = new Set(wocheSchichten.map((x) => x.source_key));
+        let neu = 0, geaendert = 0, unveraendert = 0;
+        for (const x of wocheSchichten) {
+          const r = istJeKey.get(x.source_key);
+          if (!r) neu++; else if (gleicheSchicht(r, x)) unveraendert++; else geaendert++;
+        }
+        const fehlend = ist.filter((r: any) => !sollKeys.has(r.source_key)).length;
+        const detail: Record<string, unknown> = { neu, geaendert, unveraendert, fehlend, altFormat, zuweisungen: soll };
+        wocheDetail[tag] = detail;
+        Object.assign(stats, { neu: (stats.neu as number) + neu, geaendert: (stats.geaendert as number) + geaendert,
+          unveraendert: (stats.unveraendert as number) + unveraendert, fehlend: (stats.fehlend as number) + fehlend + altFormat });
+        if (trocken) {
+          // Trockenlauf : `geloescht` dit ce qu'un appel avec loeschen:true
+          // supprimerait ; rien n'est écrit.
+          detail.wuerdeLoeschen = fehlend + altFormat;
+          stats.geloescht = (stats.geloescht as number) + fehlend + altFormat;
+          continue;
+        }
+        const { data: wBilanz, error: wErr } = await admin.rpc("backfill_woche_ersetzen", {
+          p_tag: tag, p_schichten: wocheSchichten, p_loeschen: loeschen, p_lauf: lauf,
+        });
+        if (wErr) throw new Error(`woche ${tag}: ` + wErr.message);
+        if (Number(wBilanz?.schichten) !== wocheSchichten.length || Number(wBilanz?.zuweisungen) !== soll) {
+          throw new Error(`woche ${tag}: bilan ${wBilanz?.schichten}/${wBilanz?.zuweisungen} ≠ ${wocheSchichten.length}/${soll}`);
+        }
+        stats.schichten = (stats.schichten as number) + wocheSchichten.length;
+        stats.zuweisungen = (stats.zuweisungen as number) + soll;
+        detail.geloescht = Number(wBilanz?.entfernt) || 0;
+        detail.gesichert = Number(wBilanz?.gesichert) || 0;
+        if (wBilanz?.bereinigung_fk) detail.loeschungDurchFkBlockiert = true;
+        stats.geloescht = (stats.geloescht as number) + (Number(wBilanz?.entfernt) || 0);
+        stats.gesichert = (stats.gesichert as number) + (Number(wBilanz?.gesichert) || 0);
+        if (Number(wBilanz?.entfernt)) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + Number(wBilanz.entfernt);
+      }
+      if (trocken) stats.hinweis = "Trockenlauf: nichts geschrieben. neu/geaendert/unveraendert/fehlend je Woche in wocheDetail; geloescht = was {loeschen: true} löschen würde.";
+      else if (!loeschen && (stats.fehlend as number) > 0) {
+        stats.hinweis = "Schichten, die im KV-Stand fehlen, wurden NICHT gelöscht (nur gezählt: fehlend). Löschen nur mit {loeschen: true}, nach Sicherung in backfill_sicherungen.";
       }
     });
 
@@ -535,6 +729,26 @@ Deno.serve(async (req) => {
     // =========================================================================
     if (p3) await phaseLauf("p3", async () => {
       Object.assign(stats, { nfNotifs: 0, nfEmpfaenger: 0, nfStatus: 0, nfOhneEmpfaenger: 0 });
+      // 29.10.2026 · K4-NOTIF-WERKZEUGE — SOUS read_from["notifications:kv"] =
+      // "aus" (même règle que backendFlag.kvAus : seulement sous « tables »),
+      // la copie state:notifv2 est GELÉE et la table est la source. La rejouer
+      // poserait l'état du jour de l'arrêt sur la table (notification_upsert
+      // ramène une ligne retirée et la remet non lue). On lit donc la table
+      // (compte des avis vivants) et on ne rejoue rien. Le Schalter se LIT :
+      // app_config illisible = la phase s'arrête, elle ne suppose pas « an ».
+      const { data: rf, error: rfFehler } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      if (rfFehler) throw new Error("app_config: " + rfFehler.message);
+      const karte = ((rf && rf.value) || {}) as Record<string, unknown>;
+      if (karte.notifications === "tables" && karte["notifications:kv"] === "aus") {
+        const { count, error: zFehler } = await admin.from("notifications")
+          .select("id", { count: "exact", head: true }).not("quelle_id", "is", null).is("zurueckgezogen_am", null);
+        if (zFehler) throw new Error("notifications: " + zFehler.message);
+        stats.nfQuelle = "tabelle";
+        stats.nfTabelle = count ?? 0;
+        stats.nfHinweis = "notifications:kv = aus — die Tabelle notifications ist die Quelle; die eingefrorene Kopie state:notifv2 wird nicht zurückgespielt.";
+        return;
+      }
+      stats.nfQuelle = "kv";
       const v2: any[] = (await kv("state:notifv2")) || [];
       const statusRaw = (await kv("state:notifstatus")) || {};
       const { data: profsAlle } = await admin.from("profiles")
@@ -823,7 +1037,7 @@ Deno.serve(async (req) => {
         const fzId = d.fahrzeugId && fzUuid5.get(d.fahrzeugId);
         if (!fzId) { stats.p5OhneFahrzeug = (stats.p5OhneFahrzeug as number) + 1; continue; }
         const { error } = await admin.from("fahrzeug_dokumente").upsert({
-          source_key: d.id, fahrzeug_id: fzId, art: clean(d.art) || "sonstiges",
+          source_key: d.id, fahrzeug_id: fzId, art: imEnum(d.art, ["uebergabeprotokoll", "fahrzeugschein", "versicherung", "tuev", "adac", "rechnung", "sonstiges"], "sonstiges"), // E8 : DOK_ARTEN (FuhrparkBereich.jsx) = CHECK fahrzeug_dokumente_art_liste
           titel: clean(d.titel) || clean(d.dateiName) || "Dokument",
           datei_id: String(d.dateiId), datei_name: oderNull(d.dateiName),
           wer: oderNull(d.wer), created_at: d.ts || new Date().toISOString(),
@@ -920,6 +1134,10 @@ Deno.serve(async (req) => {
     if (Object.keys(fehler).length) stats.fehler = fehler;
     return json({ ok: true, stats });
   } catch (e) {
-    return json({ error: String((e as Error)?.message || e) }, 500);
+    // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
+    console.error("backfill error:", e);
+    return json({ error: "Interner Fehler — Details im Server-Protokoll." }, 500);
   }
-});
+};
+
+Deno.serve((req) => mitCors(req, behandeln));

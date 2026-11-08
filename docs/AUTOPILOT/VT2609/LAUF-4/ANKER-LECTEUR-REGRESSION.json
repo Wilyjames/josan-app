@@ -17,7 +17,7 @@
  "decisions": {
   "statistiker-periode": {
    "proposition": "ancre-a-poser",
-   "motif": "ECRAN propre (rentab), mais PeriodSwitch (src/modules/statistik/components/StatistikBereich.jsx:203, le commutateur Tag/Woche/Monat/Jahr + navigation) est un composant PARTAGE : rendu depuis TROIS endroits (StatistikBereich.jsx:1108 et :1738, LohnBereich.jsx:1541), donc meme famille que RueckwegKnopf/RevisionKnopf du § des composants partages. ATTENTION A LA COLLISION DE NOM : son prop `anker` existant designe la DATE PIVOT (le jour de reference de la periode), rien a voir avec data-anker -- ne pas le reutiliser pour l'identite. Pas de data-anker aujourd'hui sur son conteneur.",
+   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : la re-signature automatique « resolu » du lot ANC (leser-anker.mjs --resigner, 2026-11-05) est RETIRÉE : l'ancre « statistiker-periode » a été retirée par train 20 à src/modules/statistik/components/StatistikBereich.jsx:232 (l'élément y est, nu ; ni déplacée ni renommée) ; la décision d'origine est rendue telle quelle.] ECRAN propre (rentab), mais PeriodSwitch (src/modules/statistik/components/StatistikBereich.jsx:203, le commutateur Tag/Woche/Monat/Jahr + navigation) est un composant PARTAGE : rendu depuis TROIS endroits (StatistikBereich.jsx:1108 et :1738, LohnBereich.jsx:1541), donc meme famille que RueckwegKnopf/RevisionKnopf du § des composants partages. ATTENTION A LA COLLISION DE NOM : son prop `anker` existant designe la DATE PIVOT (le jour de reference de la periode), rien a voir avec data-anker -- ne pas le reutiliser pour l'identite. Pas de data-anker aujourd'hui sur son conteneur.",
    "poser": {
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
     "komponente": "PeriodSwitch",

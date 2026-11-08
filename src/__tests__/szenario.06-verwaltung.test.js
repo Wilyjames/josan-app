@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  SCÉNARIO 6 — VERWALTUNG (docs/SZENARIEN.md)
 //
@@ -110,10 +111,10 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     });
     vw = await verwaltungRepository.uebersicht();
     expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "⑧ 30 + 5 − 12 = 23").toBe(23);
-    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-03-29T12:00:00")),
+    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-03-31T12:00:00")),
       "⑨ le report vaut jusqu'au 29.03 inclus").toBe(true);
-    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-03-30T06:00:00")),
-      "…remis à zéro LE 30 mars (Wortlaut)").toBe(false);
+    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-04-01T06:00:00")),
+      "…remis à zéro LE 01.04 (décision du 27.10 : valable jusqu'au 31.03)").toBe(false);
     // une valeur négative est refusée à la saisie
     await expect(verwaltungRepository.urlaubSpeichern(ANNA.id, { anspruch: -1 }))
       .rejects.toThrow(/negativ/);

@@ -1,0 +1,415 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T13:17:43.177Z",
+  "mission": "Balayage de tous les ecrans accessibles au profil lohn (mission 4)",
+  "ecrans": [
+    {
+      "route": "/lage",
+      "nom": "Lage (Smart)",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /lage"
+      },
+      "attente": {
+        "ok": false,
+        "longueur": 43,
+        "chargement": true,
+        "versuche": 61
+      },
+      "longueur_texte": 43,
+      "entete": {
+        "titre": null,
+        "fil": null
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/plan",
+      "nom": "Wochenplan",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /plan"
+      },
+      "attente": {
+        "ok": false,
+        "longueur": 43,
+        "chargement": true,
+        "versuche": 61
+      },
+      "longueur_texte": 43,
+      "entete": {
+        "titre": null,
+        "fil": null
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/quartal",
+      "nom": "Quartal",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /quartal"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 3214,
+        "chargement": false,
+        "versuche": 39
+      },
+      "longueur_texte": 3214,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDa"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/bilanz",
+      "nom": "Wochenbilanz",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /bilanz"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 3881,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 3881,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDa"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/monat",
+      "nom": "Monat & Statistik",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /monat"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1609,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1609,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n11\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/postfach",
+      "nom": "Baustellen-Postfach",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /postfach"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 3909,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 3909,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n11\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/datencenter",
+      "nom": "Datencenter",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /datencenter"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1485,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1485,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n11\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/dokumentation",
+      "nom": "Dokumentation (Protokoll)",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /dokumentation"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1973,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1973,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n11\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/abweichungen",
+      "nom": "Abweichungen & Maßnahmen",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /abweichungen"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1340,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1340,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n11\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/assistent",
+      "nom": "Josan-Assistent",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /assistent"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 24686,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 24686,
+      "entete": {
+        "titre": "Guten Tag, p-rolle-lohn@josan-test.invalid",
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n11\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach"
+      },
+      "sujets_du_jeu_mentionnes": [
+        "Alice Muster"
+      ],
+      "refus_lu": null
+    },
+    {
+      "route": "/lohn",
+      "nom": "Lohnabrechnungen",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /lohn"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1471,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1471,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/lohnmonat",
+      "nom": "Lohn-Monat (ecran dedie, distinct de l'onglet de /lohnauto)",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /lohnmonat"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 13493,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 13493,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/unbest",
+      "nom": "Unbestätigt",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /unbest"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 4347,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 4347,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/durchfuehrung",
+      "nom": "Durchführung",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /durchfuehrung"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 13084,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 13084,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/fuel",
+      "nom": "Kraftstoff",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /fuel"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1990,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1990,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/msgs",
+      "nom": "Mitteilungen",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /msgs"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 10516,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 10516,
+      "entete": {
+        "titre": "📌 VT2609-BE-EL4 Anschlag",
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [
+        "Alice Muster",
+        "Benoit Muster",
+        "Cem Muster",
+        "Daria Muster",
+        "Elena Beispiel"
+      ],
+      "refus_lu": null
+    },
+    {
+      "route": "/todos",
+      "nom": "Meine Aufgaben",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /todos"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 2461,
+        "chargement": false,
+        "versuche": 2
+      },
+      "longueur_texte": 2461,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/konto",
+      "nom": "Mein Konto",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /konto"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1669,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1669,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    },
+    {
+      "route": "/showroom",
+      "nom": "Showroom",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /showroom"
+      },
+      "attente": {
+        "ok": true,
+        "longueur": 1487,
+        "chargement": false,
+        "versuche": 1
+      },
+      "longueur_texte": 1487,
+      "entete": {
+        "titre": null,
+        "fil": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n156\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfac"
+      },
+      "sujets_du_jeu_mentionnes": [],
+      "refus_lu": null
+    }
+  ],
+  "build_servi": "index-DDW1eYaE.js"
+}

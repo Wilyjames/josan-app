@@ -126,7 +126,7 @@ function boutonsSansGeste() {
       const fin = finDeBalise(s, i + 7);
       if (fin < 0) break;
       const balise = s.slice(i, fin + 1);
-      if (!/onClick|onPointer|onMouseDown|type\s*=\s*["']submit|form\s*=/.test(balise))
+      if (!/onClick|onPointer|onMouseDown|type\s*=\s*["']submit|form\s*=|\sdisabled(?=[\s>/])/.test(balise))   // 27.10.2026 : un bouton grisé À DEMEURE (`disabled` sans expression : « Einladen » sans courriel, « Diese Woche keine Einsätze ») dit un état, il ne promet pas de geste — le balayage, aveugle après App.jsx:17484 (balise jamais fermée, lexème désaligné), ne les voyait pas
         out.push(court(f) + ":" + s.slice(0, i).split("\n").length + " " + balise.replace(/\s+/g, " ").slice(0, 90));
       i = fin + 1;
     }
@@ -165,6 +165,26 @@ const ETRANGERS = new Set([
   "user_metadata",  // session Supabase
 ]);
 
+/** Champs écrits par le SERVEUR en SQL (RPC dans supabase/migrations/) : le
+ *  banc ne lit pas le SQL, donc chacun est nommé avec sa preuve — la
+ *  migration et la ligne qui le posent — et la preuve est RELUE ci-dessous :
+ *  une preuve qui ne dit plus le champ fait tomber le banc, au lieu de
+ *  laisser une garde sur un champ devenu fantôme.
+ *  06.11.2026 · K3 (décision de la coordination) : `glocke_senden` rend
+ *  `umgeleitet` et `ohne_empfaenger` (lus par notifications/maMeldung.js). */
+const SERVEUR_SQL = new Map([
+  ["umgeleitet",      ["supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql", 320]],
+  ["ohne_empfaenger", ["supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql", 319]],
+]);
+function preuveServeur(champ) {
+  const p = SERVEUR_SQL.get(champ);
+  if (!p) return false;
+  const chemin = join(RACINE, p[0]);
+  if (!existsSync(chemin)) return false;
+  const ligne = readFileSync(chemin, "utf8").split("\n")[p[1] - 1] || "";
+  return new RegExp("'" + champ + "'\\s*,").test(ligne);
+}
+
 function gardesSurChampFantome(ecrits) {
   const out = [];
   for (const f of FICHIERS) {
@@ -173,13 +193,20 @@ function gardesSurChampFantome(ecrits) {
       const t = l.trim();
       if (t.startsWith("//") || t.startsWith("*")) return;
       for (const m of l.matchAll(/\.\s*([a-zA-Z_$][\w$]*)\s*(?:\|\||\?\?)\s*(?:\{\s*\}|\[\s*\])/g)) {
-        if (ecrits.has(m[1]) || ETRANGERS.has(m[1])) continue;
+        if (ecrits.has(m[1]) || ETRANGERS.has(m[1]) || preuveServeur(m[1])) continue;
         out.push(court(f) + ":" + (i + 1) + " champ « " + m[1] + " » — " + t.slice(0, 90));
       }
     });
   }
   return out;
 }
+
+describe("AUDIT · les champs écrits par le serveur ont une preuve relue", () => {
+  it("chaque champ de SERVEUR_SQL est posé à la ligne nommée de sa migration", () => {
+    const sans = [...SERVEUR_SQL.keys()].filter((c) => !preuveServeur(c));
+    expect(sans, "preuve absente ou périmée : " + sans.join(", ")).toEqual([]);
+  });
+});
 
 describe("AUDIT · aucun geste mort à l'écran", () => {
   it("le balayage voit bien l'arbre — sinon il rendrait vert sur rien", () => {

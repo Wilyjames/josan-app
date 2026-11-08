@@ -221,7 +221,7 @@ export const probe = {
       const rVw = await profilWechseln(page, o, "Verwaltung");
       o.mesure("s15k2_role_verwaltung", rVw);
       if (rVw.ok) {
-        const navDoc = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+        const navDoc = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
         o.ok(navDoc.ok, `Dokumente & Scheine atteint (Verwaltung)${navDoc.ok ? "" : ` — ${navDoc.grund}`}`);
         if (navDoc.ok) {
           await o.attendre(1500);

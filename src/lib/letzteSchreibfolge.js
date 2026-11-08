@@ -19,7 +19,7 @@ export function letzteSchreibfolge({ schreiben, aufFehler = null, aufAbbruch = n
     try { await fn(...args); } catch { /* la voix ou la relecture ne casse pas la file */ }
   };
 
-  const abarbeiten = async () => {
+  const abarbeiten = async () => { let gut = true;   // W1-f (30.10.2026) : la promesse dit le verdict — false = refus ou erreur
     while (wartend !== LEER) {
       const wert = wartend;
       wartend = LEER;
@@ -27,17 +27,17 @@ export function letzteSchreibfolge({ schreiben, aufFehler = null, aufAbbruch = n
         const ok = await schreiben(wert);
         if (ok === false) {
           // Tout ce qui suit a été calculé depuis la même vue périmée.
-          wartend = LEER;
+          wartend = LEER; gut = false;
           await melden(aufAbbruch, null, wert);
           break;
         }
       } catch (e) {
-        wartend = LEER;
+        wartend = LEER; gut = false;
         await melden(aufFehler, e, wert);
         await melden(aufAbbruch, e, wert);
         break;
       }
-    }
+    } return gut;
   };
 
   const starten = () => {

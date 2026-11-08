@@ -222,10 +222,21 @@ describe("② LE LOT — plus un seul refus peint en neutre, et la liste est VID
 });
 
 describe("③ LES SIX, NOMMEMENT — et ce que le type change VRAIMENT", () => {
-  it("StatistikBereich.jsx : les quatre exports disent leur echec en rouge", () => {
+  // 28.10.2026 · EXT-06b · E06-3 (b) (Inhaber-Entscheid, Koordinator #23) — la Statistik ne
+  // fabrique plus que TROIS fichiers (PDF, Excel, DATEV Buchungsstapel ; le CSV a sa porte à lui).
+  // Le quatrième bouton, « DATEV Lohn → Lohn-Monat », ne produit plus de fichier : il ouvre
+  // Lohn › Monat, où l'unique DATEV-Lohn naît — et c'est LÀ que son échec se dit en rouge
+  // (`exportFehler`, LohnBereich). La règle reste entière : aucun échec d'export n'est gris.
+  it("StatistikBereich.jsx : les trois exports qui fabriquent un fichier disent leur echec en rouge ; le DATEV-Lohn le dit au Lohn-Monat", () => {
     const t = readFileSync(join(RACINE, "statistik", "components", "StatistikBereich.jsx"), "utf8");
-    expect((t.match(/toast\(tt\("Export fehlgeschlagen"\), "err"\)/g) || []).length).toBe(4);
+    expect((t.match(/toast\(tt\("Export fehlgeschlagen"\), "err"\)/g) || []).length).toBe(3);
     expect((t.match(/toast\(tt\("Export fehlgeschlagen"\)\)/g) || []).length).toBe(0);
+    const datevLohn = t.slice(t.indexOf("const datevLohn = () => {"), t.indexOf("const datevBuchungen = () => {"));
+    expect(datevLohn).toMatch(/goto\(ziel\.view, \{ tab: ziel\.tab, monat: ziel\.monat \}\)/);
+    expect(datevLohn).not.toMatch(/csvDownload|catch/);
+    const lb = readFileSync(join(RACINE, "lohn", "components", "LohnBereich.jsx"), "utf8");
+    expect(lb).toMatch(/const exportFehler = \(e\) => \{[\s\S]{0,120}toast\(tt\("Export fehlgeschlagen"\), "err"\)/);
+    expect(lb.slice(lb.indexOf("const datev = async () => {"), lb.indexOf("const gesamt = async () => {"))).toMatch(/catch \(e\) \{ exportFehler\(e\); \}/);
   });
 
   it("UnterkunftEntscheidung.jsx : LES DEUX chemins d'echec du meme bouton", () => {
@@ -245,7 +256,7 @@ describe("③ LES SIX, NOMMEMENT — et ce que le type change VRAIMENT", () => {
     // montre qu'il aurait trouve quelque chose s'il y en avait.
     const STYLES = readFileSync(join(RACINE, "..", "styles.js"), "utf8");
     expect(STYLES, "la regle du refus rouge existe").toMatch(/\.toast\.err\{background:\$\{C\.red\}\}/);
-    expect(STYLES, "et le rouge est une vraie couleur").toMatch(/red:\s*"#A2332F"/);
+    expect(readFileSync(join(RACINE, "..", "styles", "tokens.js"), "utf8"), "et le rouge est une vraie couleur").toMatch(/red:\s*"#8E2A2A"/); // palette canvas v32 validée par Wilfrid le 05.11.2026 // 26.10.2026 · P18 : la palette vit dans styles/tokens.js
     const APP = readFileSync(join(RACINE, "..", "legacy", "App.jsx"), "utf8");
     const m = APP.match(/export const TOAST_MS=\{ok:(\d+),warn:(\d+),err:(\d+)\}/);
     expect(m, "les trois durees sont nommees").toBeTruthy();

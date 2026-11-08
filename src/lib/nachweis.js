@@ -141,7 +141,7 @@ import {
   artikelVon, spaltenFuer, materialStatusAmTag, mengeAmTag,
   postenText, bemerkungBefund, spaltenAmTag, pauseMinuten, zahlSchreiben,
   statusProTagLesen, statusVon, MATERIAL_STATI, OHNE_STATUS, istAmTag, tagEchtesDatum,
-  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER, HAUS_STATI,
+  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER, HAUS_STATI, planEinheit,
 } from "./lnwMaterial.js";
 import { LNW_SPALTEN } from "./lnwVordruck.js";
 
@@ -199,6 +199,7 @@ const setzen = (o, feld, wert) => { if (wert !== "" && wert != null) o[feld] = w
  */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
+  if (typeof v === "number") return Number.isFinite(v) && v >= 0 ? v : null;   // K1-KLEIN 30.10 : un VRAI nombre n'est jamais relu comme texte allemand (5.625 → 5625)
   let s = txt(v);
   if (!s) return null;
   // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
@@ -959,8 +960,8 @@ export function materialAusPlan(tage) {
       if (!name) continue;
       const art = artikelAusName(name, m.artikelId);
       const schluessel = art || name.toLowerCase();
-      const e = proArtikel.get(schluessel) || { artikel: art || name, name, tage: new Map() };
-      const menge = zahlVon(m.menge);
+      const e = proArtikel.get(schluessel) || { artikel: art || name, name, einheit: "", tage: new Map() };
+      const menge = zahlVon(m.menge); if (!e.einheit) e.einheit = planEinheit(e.artikel, m.einheit); // K4-FA-METER : l'unité du plan (« Meter ») suit la commande, « h » du catalogue tient
       const vorher = e.tage.has(datum) ? e.tage.get(datum) : null;
       e.tage.set(datum, vorher == null ? menge : (menge == null ? vorher : Math.max(vorher, menge)));
       proArtikel.set(schluessel, e);
@@ -972,7 +973,7 @@ export function materialAusPlan(tage) {
     const schliessen = () => {
       if (!lauf) return;
       const z = materialZeileNormalisieren({
-        artikel: e.artikel, menge: lauf.menge, von: lauf.von, bis: lauf.bis,
+        artikel: e.artikel, menge: lauf.menge, einheit: e.einheit, von: lauf.von, bis: lauf.bis,
         modus: MATERIAL_MODUS.AUFENTHALT,
       });
       if (z) out.push({ ...z, quelle: "plan", name: e.name });

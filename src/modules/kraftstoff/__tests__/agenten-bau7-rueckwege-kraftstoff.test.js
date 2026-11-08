@@ -174,7 +174,7 @@ describe("PORTE — « fehlendes Geld » se défait par une contre-écriture", (
       bewegungId: bw.id, grund: "Rückzahlung ist doch eingegangen", ...KF });
     expect(r.gegenbewegung.grund).toBe("storno_vorschuss_storno");
     expect(await saldo(), "la dette du Vorschuss est effacée du compte")
-      .toBe(Math.round((mitSchuld + 50) * 100) / 100);
+      .toBe(Math.round((mitSchuld - bw.betrag) * 100) / 100); // 27.10.2026 (audit défaut 1) : la dette posée ne vaut plus 50 € en dur — Beleg 40 € déjà porté, seul le reste (40 €) s'écrit, et c'est lui que le storno rend
 
     const lt = await kraftstoffRepository.leitstand();
     expect(lt.bewegungen.filter((b) => b.id === bw.id),

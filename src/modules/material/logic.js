@@ -125,8 +125,17 @@ export function mengeZahl(menge) {
 /** Clé de rapprochement d'un nom d'article (Verlauf ↔ inventaire) :
  *  minuscules, trim, espaces compactés. */
 export function normName(s) {
-  return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
+  const roh = String(s == null ? "" : s);
+  if (roh.length > 256) return normNameRoh(roh);
+  let r = NORM_NAME_PUFFER.get(roh);
+  if (r === undefined) { r = normNameRoh(roh); if (NORM_NAME_PUFFER.size >= 20000) NORM_NAME_PUFFER.clear(); NORM_NAME_PUFFER.set(roh, r); }
+  return r;
 }
+// r3638 TEMPO-MAT (Deploy-Profil 01:29Z, material/logic.js:127) : normName läuft in den
+// Schleifen der Kette je Bewegung × Paar. Eine reine Funktion der Zeichenkette — dasselbe
+// Ergebnis, aus dem Puffer (Muster funktionen.js:27 GROSS_PUFFER).
+const NORM_NAME_PUFFER = new Map();
+function normNameRoh(roh) { return roh.trim().toLowerCase().replace(/\s+/g, " "); }
 /** 16.10.2026 (ordre de Wilfrid) — l'unité se compare par sa famille, pas
  *  par sa lettre : « m », « Meter », « meter » sont UNE unité ; « Stk »,
  *  « Stück » aussi. Tout le reste se compare tel quel, en minuscules. */
@@ -301,7 +310,10 @@ export function matKategorieIcon(k) {
 /** Aplati le matériel programmé dans la mosaïque en lignes de mouvement,
  *  enrichies (Baustelle, date du jour, statut du jour). Plus récentes d'abord. */
 export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckgaben = [] } = {}) {
-  const out = [];
+  const teilVon = bewegungenJeArtikel(bewegungen), zuName = new Map(), staende = new Map();   // r3638 TEMPO-MAT : je Artikel EINMAL die Teilliste (bewegungenJeArtikel) und der Stand ; je (Name, Id) einmal die Zuordnung
+  const bewVon = (m) => { const n = m && m.name, i = m && m.artikelId, k = `${typeof n}:${n}\u0001${typeof i}:${i}`; if (!zuName.has(k)) zuName.set(k, artikelFuerName(n, inventar, i)); const a = zuName.get(k); if (!a || a.id == null) return bewegungen; return teilVon(a.id); };
+  const standVon = (a, bew) => { const s0 = staende.get(a); if (s0 && s0.bew === bew) return s0.st; const st = artikelStand(a, bew); staende.set(a, { bew, st }); return st; };
+  const out = []; const statusJe = new Map(); // K4-PERF-MATERIAL 30.10 : materialPlanStatus ne lit de `m` que `name` et `artikelId` — un calcul par (artikelId, nom, Baustelle), pas par ligne (la chaîne était quadratique)
   (weeks || []).forEach((w, wi) => {
     // AUDIT G16 — UN BLOC NULL NE DOIT PAS ÉTEINDRE TOUT LE MATÉRIEL.
     // Le reste de la chaîne (weekEinsaetze, packWeek, les boucles LN, le
@@ -319,7 +331,7 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
         if (!clean(m && m.name)) return; // keine leeren Platzhalter im Verlauf
         const dtag = m.tag ?? 0;
         const date = dayDate(w.monday, dtag);
-        const ableitung = materialPlanStatus(m, titel(dtag), inventar, bewegungen, rueckgaben);
+        const sk = `${typeof (m && m.artikelId)}:${m && m.artikelId}\u0001${typeof (m && m.name)}:${m && m.name}\u0001${titel(dtag)}`; if (!statusJe.has(sk)) statusJe.set(sk, materialPlanStatus(m, titel(dtag), inventar, bewVon(m), rueckgaben, standVon)); const ableitung = statusJe.get(sk);
         out.push({
           wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: titel(dtag),
           dtag, date, dateIso: date ? isoDay(date) : null,
@@ -355,10 +367,10 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
  * nach Abschluss der Prüfung nachvollziehbar bleiben.
  */
 export function materialDokumentVerlauf(weeks, {
-  inventar = [], bewegungen = [], rueckgaben = [], audit = [],
+  inventar = [], bewegungen = [], rueckgaben = [], audit = [], plan: planGerechnet = null,   // K4-PERF-MATERIAL : `plan` = le `materialVerlauf` des MÊMES entrées, déjà calculé par l'appelant
 } = {}) {
   const artikel = new Map((inventar || []).map((a) => [a.id, a]));
-  const plan = materialVerlauf(weeks, { inventar, bewegungen, rueckgaben }).map((v) => ({
+  const plan = (Array.isArray(planGerechnet) ? planGerechnet : materialVerlauf(weeks, { inventar, bewegungen, rueckgaben })).map((v) => ({
     ...v, id: `plan:${v.wi}:${v.bi}:${v.mi}`, quelle: "planung", aktion: "Planung",
     ts: v.date ? v.date.toISOString() : v.monday ? v.monday.toISOString() : null,
     dokumentation: null, fotoId: null, fotoName: null,
@@ -593,8 +605,9 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
   // homonymes — le cas courant d'un doublon de catalogue — s'ecrasaient l'un
   // l'autre, et les DEUX lignes affichaient le stand du DERNIER. L'id est
   // unique par construction ; le nom ne l'est pas, et ne l'a jamais ete.
+  const teilVon = bewegungenJeArtikel(bewegungen);   // r3638 TEMPO-MAT : die Bewegungen einmal gelesen, nicht je Artikel
   const stand = Array.isArray(bewegungen)
-    ? Object.fromEntries((inventar || []).map((a) => [String(a.id), artikelStand(a, bewegungen, { verbrauch })]))
+    ? Object.fromEntries((inventar || []).map((a) => [String(a.id), artikelStand(a, teilVon(a.id), { verbrauch })]))
     : null;
   const draussen = stand ? null : mengeDraussen(verlauf);
   return (inventar || [])
@@ -709,6 +722,8 @@ export const MAT_BEWEGUNG_TYP = ["ausgabe", "rueckgabe"];
 
 /** Code court lisible (étiquette + saisie manuelle si pas de scan). */
 export function matArtikelCode(artikel) {
+  const k = matQrKennung(artikel);   // K4-QR-NEU : un QR renouvelé porte son propre code
+  if (k) return "M-" + k;
   const id = String((artikel && artikel.id) || "").replace(/[^a-zA-Z0-9]/g, "");
   return "M-" + (id.slice(-6).toUpperCase() || "000000");
 }
@@ -774,6 +789,16 @@ export function matCodeMehrdeutig(artikel, inventar = []) {
     .map((a) => clean(a.name) || a.id);
 }
 
+/** r35 M1 (27.10.2026, Écran-Tester) — le motif d'un article dont le code
+ *  court est DÉJÀ porté par un autre, "" sinon. La porte d'écriture le pose à
+ *  la création ; le serveur tient la même règle (trg_18, 20261029180200). */
+export function matCodeVergebenFehler(artikel, inventar = []) {
+  // Les Stammdaten livrées portent elles-mêmes une collision connue (M-MAGNET) :
+  // la règle juge l'article qu'on CRÉE, jamais le réensemencement.
+  const zw = matCodeMehrdeutig(artikel, inventar);
+  return zw.length ? `Artikel-Code ${matArtikelCode(artikel)} ist schon vergeben (${zw.join(" / ")}) — ein Artikel-Code muss eindeutig sein.` : "";
+}
+
 /** Toutes les collisions de l'inventaire : code court → articles. */
 export function matCodeKollisionen(inventar = []) {
   const je = new Map();
@@ -798,7 +823,8 @@ function matTrefferListe(t, list) {
   if (kurz.length) return kurz;
   const suf = String(t).replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
   if (suf.length >= 4) {
-    const endet = (list || []).filter((a) => a && String(a.id).toLowerCase().endsWith(suf));
+    // K4-QR-NEU : un article au QR renouvelé ne se lit plus par la fin de son id.
+    const endet = (list || []).filter((a) => a && !matQrKennung(a) && String(a.id).toLowerCase().endsWith(suf));
     if (endet.length) return endet;
   }
   return [];
@@ -829,15 +855,23 @@ function matTrefferListe(t, list) {
  *  Rien n'est tranché ici : `{ artikel: [], ids: Set(), einheitNr: null }`
  *  quand le texte ne résout rien. */
 export function scanTreffer(text, inventar = []) {
-  const leer = { artikel: [], ids: new Set(), einheitNr: null };
+  const leer = { artikel: [], ids: new Set(), einheitNr: null, ersetzt: [] };
   let t = String(text == null ? "" : text).trim();
   const unitMatch = t.match(/[?&]unit=(\d+)/i);
   let einheitNr = unitMatch ? Math.max(1, parseInt(unitMatch[1], 10)) : null;
   const m = t.match(/[?&]mat=([^&\s]+)/i);
-  if (m) t = decodeURIComponent(m[1]);
+  let linkKennung = null;
+  if (m) { let roh; try { roh = decodeURIComponent(m[1]); } catch { roh = m[1]; } const lt = matLinkTeile(roh); t = lt.id; linkKennung = lt.kennung; }
   if (!t) return leer;
   const list = inventar || [];
   let treffer = matTrefferListe(t, list);
+  // K4-QR-NEU : un QR qui n'est plus celui de l'article est NOMMÉ « ersetzt »,
+  // jamais ouvert — un seul QR valable par article.
+  if (linkKennung !== null && treffer.length) {
+    const ersetzt = treffer.filter((a) => !matLinkGilt(a, linkKennung));
+    treffer = treffer.filter((a) => matLinkGilt(a, linkKennung));
+    if (!treffer.length) return { ...leer, ersetzt: ersetzt.map((a) => clean(a.name) || a.id) };
+  }
   if (!treffer.length) {
     // Le suffixe d'unité n'est essayé qu'EN DERNIER : un id qui finirait
     // vraiment par « -007 » garde la priorité sur cette lecture.
@@ -848,7 +882,7 @@ export function scanTreffer(text, inventar = []) {
     }
   }
   if (!treffer.length) return leer;
-  return { artikel: treffer, ids: new Set(treffer.map((a) => a.id)), einheitNr };
+  return { artikel: treffer, ids: new Set(treffer.map((a) => a.id)), einheitNr, ersetzt: [] };
 }
 
 /** Résout un texte scanné/saisi vers l'id d'un SEUL article — le verdict du
@@ -858,8 +892,8 @@ export function scanTreffer(text, inventar = []) {
  *  · { artikelId: null, mehrdeutig:[noms] }  → PLUSIEURS : à refuser en les
  *    nommant. L'appelant ne doit JAMAIS en choisir un. */
 export function scanArtikel(text, inventar = []) {
-  const { artikel, einheitNr } = scanTreffer(text, inventar);
-  if (!artikel.length) return null;
+  const { artikel, einheitNr, ersetzt } = scanTreffer(text, inventar);
+  if (!artikel.length) return ersetzt && ersetzt.length ? { artikelId: null, einheitNr, mehrdeutig: [], ersetzt } : null;
   if (artikel.length > 1)
     return { artikelId: null, einheitNr, mehrdeutig: artikel.map((a) => clean(a.name) || a.id) };
   return { artikelId: artikel[0].id, einheitNr, mehrdeutig: [] };
@@ -940,6 +974,28 @@ export const MAT_ABGANG = new Set(["rueckgabe", "verlust", "schaden"]);
 /** Les deux types NOMMÉS de la perte — libellés à l'écran, pas des chaînes
  *  libres : `verlust` (disparu) et `schaden` (détruit sur place). */
 export const MAT_VERLUST_ARTEN = ["verlust", "schaden"];
+/** r35 M2 (27.10.2026, Écran-Tester) — LE LAGER SE DIT DÈS LE PLAN.
+ *  Le Kasten proposait « FA Normal × 2 » sur un Lager à 0 et ne disait que
+ *  « FEHLT 2 » : seul le gestionnaire du matériel le voyait. Un avertissement,
+ *  jamais un blocage : `null` quand le Lager suffit (ou qu'on ne sait rien),
+ *  sinon { text, n } — `text` en morceaux de `tt()` déjà assemblés par l'appelant. */
+export function lagerHinweis(imLager, menge) {
+  const lager = Number(imLager);
+  const bedarf = Number(menge);
+  if (!Number.isFinite(lager) || !Number.isFinite(bedarf) || bedarf <= 0 || lager >= bedarf) return null;
+  const rund = (x) => Math.round(x * 100) / 100;
+  return lager <= 0
+    ? { lager: rund(Math.max(0, lager)), fehlt: rund(bedarf), art: "leer" }
+    : { lager: rund(lager), fehlt: rund(bedarf - lager), art: "knapp" };
+}
+/** Le texte allemand (clé de `tt()` par morceaux) du même fait. */
+export function lagerHinweisText(h, tt = (x) => x) {
+  if (!h) return "";
+  return h.art === "leer"
+    ? `${tt("Lager")}: 0 — ${tt("nicht verfügbar")}`
+    : `${tt("Lager")}: ${h.lager} — ${tt("fehlt")} ${h.fehlt}`;
+}
+
 export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}) {
   const id = artikel && artikel.id;
   const bestandRoh = mengeZahl(artikel && artikel.bestand) || 0;
@@ -949,7 +1005,7 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
     // 01.10.2026 · DÉCISION 38 — un `verbrauch` égaré dans `bewegungen` n'est
     // JAMAIS une sortie de plus. Il passe par la règle de l'article, plus bas,
     // comme ceux du tiroir `verbrauch`.
-    if (b.typ === "verbrauch") continue;
+    if (b.typ === "verbrauch" || b.typ === "defekt_erledigt") continue; // 27.10.2026 · audit n°12 — réparer ou jeter une pièce defekt n'est ni une sortie ni un retour
     const k = clean(b.baustelle) || "—";
     // 04.09.2026, constructeur B — VERLUST et SCHADEN sont deux types de
     // mouvement NOMMÉS. Comme une Rückgabe ils SOLDENT ce qui est dehors
@@ -1009,9 +1065,17 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
   ausgebucht = Math.round(ausgebucht * 100) / 100;
   const bestand = Math.round(Math.max(0, bestandRoh - ausgebucht) * 100) / 100;
   const jeBaustelle = {}; let draussen = 0;
+  // AUD-D09-302 (04.11.2026) — UN SOLDE NÉGATIF EST UNE ANOMALIE, PAS UN ZÉRO.
+  // Plus de retours que de sorties sur un couple article/Baustelle (une
+  // Rückgabe sans Ausgabe, un transfert mal saisi) était ramené à 0 en silence
+  // par le `Math.max` ci-dessous. Le compteur « draußen » reste juste (une
+  // pièce n'est pas « dehors » en négatif), mais l'excédent est désormais
+  // RENDU, nommé, par Baustelle : `ruecklaufOhneAusgabe`.
+  const ruecklaufOhneAusgabe = {};
   for (const [k, v] of Object.entries(je)) {
     const out = Math.round(Math.max(0, v) * 100) / 100;
     if (out > 0) { jeBaustelle[k] = out; draussen += out; }
+    else if (v < -0.004) ruecklaufOhneAusgabe[k] = Math.round(-v * 100) / 100;
   }
   draussen = Math.round(draussen * 100) / 100;
   // ------------------------------------------------------------------
@@ -1047,10 +1111,10 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
   for (const b of bewegungen || []) {
     if (!b || b.artikelId !== id) continue;
     if ((b.typ === "rueckgabe" || b.typ === "schaden") && b.zustand === "defekt")
-      defekt += mengeZahl(b.menge) || 0;
+      defekt += mengeZahl(b.menge) || 0; else if (b.typ === "defekt_erledigt") defekt -= mengeZahl(b.menge) || 0; // 27.10.2026 · audit n°12 — réparée ou mise au rebut (`defektErledigen`), elle quitte defekt
   }
   defekt = Math.round(Math.min(Math.max(0, defekt), bestand) * 100) / 100;
-  return { bestand, draussen, defekt,
+  return { bestand, draussen, defekt, ruecklaufOhneAusgabe,
     imLager: Math.round(Math.max(0, bestand - draussen - defekt) * 100) / 100, jeBaustelle,
     // DÉCISION 38 — ce que la règle a fait, lisible par l'écran : la valeur
     // renseignée (`null` = nicht angegeben), ce qui a été ausgebucht, et ce
@@ -1137,7 +1201,7 @@ export function einheitSaldo(artikelId, einheitNr, bewegungen = []) {
   // Et un mouvement STORNIERT ou FEHLGESCHLAGEN ne compte pas du tout : le
   // reste du module l'ecarte partout, ce juge etait le seul a le compter.
   return (bewegungen || []).reduce((s, b) => (b && b.artikelId === artikelId
-    && Number(b.einheitNr) === unit && !b.storniert && !b.fehlgeschlagen)
+    && Number(b.einheitNr) === unit && !b.storniert && !b.fehlgeschlagen && !gegenbuchungRaus(b, bewegungen)) // 27.10.2026 · audit n°5 — et la contre-écriture d'une sortie écartée s'écarte avec elle
     ? s + (MAT_ABGANG.has(b.typ) ? -1 : 1) : s, 0);
 }
 export const einheitDraussen = (artikelId, einheitNr, bewegungen = []) =>
@@ -1209,7 +1273,7 @@ export function einheitHalter(artikelId, einheitNr, bewegungen = []) {
 // la forme fermée par le n°288, puis par le n°394 pour le plafond de la
 // Rückgabe. Le juge reçoit désormais l'ARTICLE et porte les DEUX règles ;
 // sans `artikel` il juge comme avant — le solde de l'unité, rien d'autre.
-export function einheitFehler({ artikel, artikelId, einheitNr, typ }, bewegungen = []) {
+export function einheitFehler({ artikel, artikelId, einheitNr, typ, baustelle = null }, bewegungen = []) {
   if (einheitNr == null) return null;
   const id = artikelId != null ? artikelId : (artikel && artikel.id);
   const nr = Math.floor(Number(einheitNr));
@@ -1218,11 +1282,11 @@ export function einheitFehler({ artikel, artikelId, einheitNr, typ }, bewegungen
   // virgule faisait tomber le plafond a ZERO et l'ecran refusait TOUTES les
   // unites de l'article (« liegt außerhalb des Bestands » pour la n° 1 d'un
   // article a cinq pieces). `mengeZahl` est le lecteur de nombres du module.
-  if (artikel && nr > 0 && nr > Math.floor(mengeZahl(artikel.bestand) || 0))
+  if (artikel && nr > 0 && nr > Math.floor(mengeZahl(artikel.bestand) || 0) && !(typ === "rueckgabe" && einheitDraussen(id, einheitNr, bewegungen))) // 27.10.2026 · audit n°8 ② — le plafond vaut pour SORTIR ; une unité dehors rentre toujours
     return "QR-Einheit liegt außerhalb des Bestands";
   const draussen = einheitDraussen(id, einheitNr, bewegungen);
   if (typ === "ausgabe" && draussen) return "Diese QR-Einheit ist bereits ausgegeben";
-  if (typ === "rueckgabe" && !draussen) return "Diese QR-Einheit ist bereits im Lager";
+  if (typ === "rueckgabe" && !draussen) return "Diese QR-Einheit ist bereits im Lager"; if (typ === "rueckgabe" && clean(baustelle) && einheitAnderswo(id, einheitNr, bewegungen, baustelle)) return "Auf dieser Baustelle liegt nicht so viel"; // 27.10.2026 · audit n°8 ① (fin de fichier)
   return null;
 }
 
@@ -1331,22 +1395,23 @@ export function unterwegsAnteile(bewegungen = [], { artikelId, baustelle, drauss
   // `draussen` est un RACCOURCI de calcul, jamais une deuxième vérité :
   // l'appelant qui tient déjà `artikelStand` évite de le refaire par
   // Baustelle. Absent, on lit l'autorité ici même.
+  const offene = (bewegungen || [])
+    .filter((b) => uebergabeUnbeantwortet(b) && b.artikelId === artikelId
+      && normName(clean(b.baustelle) || "—") === normName(baustelle))
+    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  if (!offene.length) return [];   // r3638 TEMPO-MAT : keine offene Übergabe → kein Anteil ; Bestand und Träger (reine Lesungen) werden dann nicht gerechnet
   let rest = draussen;
   if (rest == null) {
     const st = artikelStand({ id: artikelId }, bewegungen);
     const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(baustelle));
     rest = key ? st.jeBaustelle[key] : 0;
   }
-  const anteile = [];
-  const offene = (bewegungen || [])
-    .filter((b) => uebergabeUnbeantwortet(b) && b.artikelId === artikelId
-      && normName(clean(b.baustelle) || "—") === normName(baustelle))
-    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  const anteile = []; const traegerRest = unterwegsTraegerRest(bewegungen, { artikelId, baustelle, draussen: rest }); // 27.10.2026 · audit n°2 — et ce que SON destinataire porte encore (fin de fichier)
   for (const b of offene) {
     if (rest <= 0) break;
-    const teil = Math.round(Math.min(mengeZahl(b.menge) || 0, rest) * 100) / 100;
+    const teil = Math.round(Math.min(mengeZahl(b.menge) || 0, rest, traegerRest(b)) * 100) / 100;
     if (teil <= 0) continue;
-    rest = Math.round((rest - teil) * 100) / 100;
+    rest = Math.round((rest - teil) * 100) / 100; traegerRest.nimm(b, teil);
     anteile.push({ bewegung: b, menge: teil });
   }
   return anteile;
@@ -1574,15 +1639,24 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
       // La notification « Rückgabe fällig » lit désormais la MÊME règle.
       const { anteile, rest } = traegerAnteile(bewegungen, { artikelId: a.id, baustelle: bs,
         menge: angekommen }, (b) => unterwegs.has(b));
+      // AUD-D09-305 (04.11.2026) — la pièce dont la Rückgabe attend la Prüfung
+      // n'est plus « ZUGEWIESEN » : le même écran comptait « 5 Rückgaben prüfen ».
+      // La part en Prüfung (par porteur, plafonnée à sa part) devient sa ligne.
+      const pruefRest = new Map();
       for (const t of anteile) {
         const b = t.bewegung;
         const bei = t.name;
-        rows.push({ material: a.name, menge: t.menge, standort: bei || bs,
-          baustelle: bs, empfaenger: bei || "—",
-          letzteBewegung: bewegungLabel(b), datum: b.ts || null,
-          // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
-          // sur le chantier = AUF BAUSTELLE ANGEKOMMEN.
-          status: "zugewiesen" });
+        const pk = clean(bei).toLowerCase();
+        if (!pruefRest.has(pk)) pruefRest.set(pk, bei ? offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle: bs, maName: bei }) : 0);
+        const inPruef = Math.min(t.menge, pruefRest.get(pk));
+        pruefRest.set(pk, Math.round((pruefRest.get(pk) - inPruef) * 100) / 100);
+        const basis = { material: a.name, standort: bei || bs, baustelle: bs, empfaenger: bei || "—",
+          letzteBewegung: bewegungLabel(b), datum: b.ts || null };
+        if (inPruef > 0) rows.push({ ...basis, menge: inPruef, status: "Rückgabe in Prüfung" });
+        const zu = Math.round((t.menge - inPruef) * 100) / 100;
+        // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
+        // sur le chantier = AUF BAUSTELLE ANGEKOMMEN.
+        if (zu > 0) rows.push({ ...basis, menge: zu, status: "zugewiesen" });
       }
       // Ce qu'aucun porteur ne réclame : arrivé sur le chantier, sans nom.
       if (rest > 0) {
@@ -1638,13 +1712,79 @@ export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, ma
     .reduce((s, r) => s + (mengeZahl(r.menge) || 0), 0) * 100) / 100;
 }
 
+// ============================================================
+//  r3638 · 01.11.2026 — K1-BAU-TEMPO-MAT : DIE BEWEGUNGEN EINES ARTIKELS.
+//
+//  Prod (master/Material) : längste JS-Task 8,6 s bei 2–4 Requests. Gemessen
+//  (Node, 6000 Planzeilen, 4000 Bewegungen) : `materialVerlauf` 12,8 s, fast
+//  alles in `materialPlanStatus` → `unterwegsAnteile`/`traegerAnteile`/
+//  `artikelStand`, die je (Artikel, Baustelle) die GANZE Liste lesen.
+//
+//  Die Kette eines Artikels liest von fremden Artikeln nur drei Dinge, und
+//  genau diese bleiben in der Teilliste, in der Originalreihenfolge :
+//   · seine eigenen Bewegungen (`b.artikelId === id`) ;
+//   · ALLE `verbrauch`-Zeilen (`artikelStand` fragt « gibt es irgendwo
+//     einen verirrten Verbrauch ? » über die ganze Liste) ;
+//   · jede Bewegung, deren Id eine eigene über `stornoVon`/`fehlschlagVon`/
+//     `annahmeVon` nennt (`verteilungRejeu` schlägt sie über `jeId` nach).
+//  Alles andere filtert jede Funktion der Kette selbst nach `artikelId`.
+//  Die Teilliste einer Teilliste ist dieselbe Liste (idempotent) : wer schon
+//  geteilt hat (`materialVerlauf`), zahlt hier nur noch die kurze Liste.
+// ============================================================
+export function artikelBewegungen(bewegungen, id) {
+  if (!Array.isArray(bewegungen) || id == null) return bewegungen;
+  const bezug = new Set();
+  for (const b of bewegungen) {
+    if (!b || b.artikelId !== id) continue;
+    if (b.stornoVon) bezug.add(b.stornoVon);
+    if (b.fehlschlagVon) bezug.add(b.fehlschlagVon);
+    if (b.annahmeVon) bezug.add(b.annahmeVon);
+  }
+  return bewegungen.filter((b) => b && (b.artikelId === id || b.typ === "verbrauch" || bezug.has(b.id)));
+}
+
+/** r3638 TEMPO-MAT — dieselben Teillisten wie `artikelBewegungen(bewegungen, id)`,
+ *  aber die Liste wird EINMAL gelesen (ein Index je Artikel, je Id, und die
+ *  `verbrauch`-Zeilen), nicht einmal je Artikel. Rückgabe : (id) => Teilliste,
+ *  je Id gemerkt (dieselbe Liste bei derselben Id ; niemand in der Kette
+ *  schreibt in sie). Für einen Aufruf gebaut, nicht über ihn hinaus gehalten. */
+export function bewegungenJeArtikel(bewegungen) {
+  if (!Array.isArray(bewegungen)) return () => bewegungen;
+  let eigen = null, verbrauchIdx = null, jeId = null;
+  const indexieren = () => {
+    eigen = new Map(); verbrauchIdx = []; jeId = new Map();
+    bewegungen.forEach((b, i) => {
+      if (!b) return;
+      if (b.typ === "verbrauch") verbrauchIdx.push(i);
+      let l = eigen.get(b.artikelId); if (!l) { l = []; eigen.set(b.artikelId, l); } l.push(i);
+      let k = jeId.get(b.id); if (!k) { k = []; jeId.set(b.id, k); } k.push(i);
+    });
+  };
+  const fertig = new Map();
+  return (id) => {
+    if (id == null || Number.isNaN(id)) return artikelBewegungen(bewegungen, id);
+    if (fertig.has(id)) return fertig.get(id);
+    if (!eigen) indexieren();
+    const nimm = new Set(eigen.get(id) || []);
+    for (const i of eigen.get(id) || []) {
+      const b = bewegungen[i];
+      for (const ref of [b.stornoVon, b.fehlschlagVon, b.annahmeVon]) if (ref) for (const j of jeId.get(ref) || []) nimm.add(j);
+    }
+    for (const i of verbrauchIdx) nimm.add(i);
+    const teil = [...nimm].sort((x, y) => x - y).map((i) => bewegungen[i]);
+    fertig.set(id, teil);
+    return teil;
+  };
+}
+
 /** Automatischer Status einer Einsatzplan-Position. QR-Bewegungen sind die
  * Quelle; `m.status` bleibt nur ein expliziter manueller Override in der UI. */
-export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = []) {
+export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = [], standVon = null) {   // r3638 TEMPO-MAT : `standVon(artikel, bewegungen)` = derselbe artikelStand, vom Aufrufer gemerkt (materialVerlauf)
   // 21.10.2026 · Wortlaut 555 : l'identifiant d'abord, puis le nom par sa clé (« Sh2 Scheiben » = « SH2 Scheibe »), un seul article.
   const artikel = artikelFuerName(m && m.name, inventar, m && m.artikelId);
   if (!artikel) return { artikelId: null, status: "nicht im Bestand", standort: "—", mengeDraussen: 0 };
   const bs = clean(baustelle) || "—";
+  bewegungen = artikelBewegungen(bewegungen, artikel.id);   // r3638 TEMPO-MAT : die Bewegungen DIESES Artikels (samt allem, was die Kette sonst noch liest), einmal statt sechsmal die ganze Liste
   const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle: bs });
   if (pending > 0) return { artikelId: artikel.id, status: "Rückgabe in Prüfung", standort: bs, mengeDraussen: pending };
   // ------------------------------------------------------------------
@@ -1682,7 +1822,7 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   if (pendingUebergabe) return { artikelId: artikel.id, status: "Ausgabe in Prüfung",
     standort: clean(pendingUebergabe.bewegung.empfaenger) || bs,
     mengeDraussen: pendingUebergabe.menge };
-  const st = artikelStand(artikel, bewegungen);
+  const st = standVon ? standVon(artikel, bewegungen) : artikelStand(artikel, bewegungen);
   const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(bs));
   const draussen = key ? st.jeBaustelle[key] : 0;
   if (draussen > 0) {
@@ -1747,6 +1887,38 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   return { artikelId: artikel.id, status: "Ausgabe geplant", standort: bs, mengeDraussen: 0 };
 }
 
+/** r3638 TEMPO-MAT (Deploy-Profil 01:29Z, material/logic.js:1795) — DIESELBE
+ *  Antwort wie `baustelleEnde(weeks, name)`, aber der Plan wird EINMAL gelesen :
+ *  `baustelleEnde` lief je (Artikel × Baustelle) über alle Wochen und Kästen.
+ *  Rückgabe : (name) => Date|null, jedes Mal ein neues Date (wie das Original). */
+export function baustelleEnden(weeks) {
+  let je = null;
+  const aufbauen = () => {
+    je = new Map();
+    for (const w of weeks || []) {
+      const monday = w && w.monday ? revDate(w.monday) : null;
+      if (!monday || isNaN(monday)) continue;
+      for (const b of w.blocks || []) { if (!b) continue;
+        const k = normName((b.titles || []).find(Boolean) || "");
+        for (let d = 0; d < 7; d++) {
+          const D = (b.days || [])[d];
+          if (!D || !(tagGeplant(D))) continue;
+          const dd = dayDate(monday, d);
+          const alt = je.get(k);
+          if (dd && (!alt || dd > alt)) je.set(k, dd);
+        }
+      }
+    }
+  };
+  return (baustelleName) => {
+    const ziel = normName(baustelleName);
+    if (!ziel || ziel === "—") return null;
+    if (!je) aufbauen();
+    const ende = je.get(ziel);
+    return ende ? berlinTagEnde(ende) : null;
+  };
+}
+
 /** Dernier jour planifié d'une Baustelle dans le plan (pour repérer un matériel
  *  non rendu alors que le chantier est terminé). Date ou null. */
 export function baustelleEnde(weeks, baustelleName) {
@@ -1756,7 +1928,7 @@ export function baustelleEnde(weeks, baustelleName) {
   for (const w of weeks || []) {
     const monday = w && w.monday ? revDate(w.monday) : null;
     if (!monday || isNaN(monday)) continue;
-    for (const b of w.blocks || []) {
+    for (const b of w.blocks || []) { if (!b) continue;   // K4-FIX-ENGPASS-NULL (AUDIT G16) : un bloc null se saute, comme dans materialVerlauf
       const titel = (b.titles || []).find(Boolean) || "";
       if (normName(titel) !== ziel) continue;
       for (let d = 0; d < 7; d++) {
@@ -1895,21 +2067,25 @@ export function ueberfaelligGrundLabel(grund) {
  *  `ueberfaellig` = l'union. `einsatzVorbei` reste nommé à part : les DEUX
  *  producteurs de relance (Vorschlag `rueckgabe_faellig`, notification
  *  « bitte zurückbringen ») continuent de le lire seul — voir leur commentaire. */
+// r3638 TEMPO-MAT : `offeneRueckgaben` liest den Plan einmal (baustelleEnden) und die Bewegungen
+// einmal (bewegungenJeArtikel), nicht je (Artikel × Baustelle) ; die Ausgaben eines Artikels
+// einmal, je Baustelle nur noch diese. Eine Lücke (null) in der Liste wirft wie bisher.
 export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
-  const out = [];
+  const out = []; const endeVon = baustelleEnden(weeks), teilVon = bewegungenJeArtikel(bewegungen); let luecke;   // r3638 TEMPO-MAT
   for (const a of inventar || []) {
-    const st = artikelStand(a, bewegungen);
+    const st = artikelStand(a, teilVon(a && a.id)); let eigene = null;
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
+      if (luecke === undefined) luecke = (bewegungen || []).some((b) => !b);
+      if (!eigene) eigene = (luecke ? (bewegungen || []) : teilVon(a.id)).filter((b) => b.artikelId === a.id && b.typ === "ausgabe");
       // BUGS-947 · S175-4 — SEULE UNE AUSGABE DATE UNE SORTIE.
       // Le filtre n'ecartait que `rueckgabe` : un `verlust` et un `schaden`
       // entraient dans `seitFuerMenge` comme des sorties et consommaient le
       // `rest`. La date « dehors depuis » pouvait donc etre celle d'une PERTE
       // — et le radar des sept jours partait de la mauvaise date, voire se
       // taisait. `verbrauch` non plus n'est pas une sortie de Lager.
-      const ausg = (bewegungen || [])
-        .filter((b) => b.artikelId === a.id && b.typ === "ausgabe"
-          && (clean(b.baustelle) || "—") === baustelle && b.ts);
-      const ende = baustelleEnde(weeks, baustelle);
+      const ausg = eigene
+        .filter((b) => (clean(b.baustelle) || "—") === baustelle && b.ts);
+      const ende = endeVon(baustelle);
       // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
       // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
       const inPruefung = Math.min(menge, offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle }));
@@ -2000,6 +2176,20 @@ export function empfaengerEntferntAuf(bewegungen, { artikelId = "", baustelle = 
     && !b.storniert && !b.fehlgeschlagen);
 }
 
+/** AUD-D09-302 (04.11.2026) — les couples article/Baustelle où il est revenu
+ *  PLUS qu'il n'est sorti : [{ artikelId, name, baustelle, menge }]. Vide quand
+ *  tout se rapproche. C'est l'anomalie que `artikelStand` masquait à 0. */
+export function rueckgabenOhneAusgabe(inventar = [], bewegungen = []) {
+  const out = [];
+  for (const a of inventar || []) {
+    if (!a) continue;
+    const s = artikelStand(a, bewegungen);
+    for (const [baustelle, menge] of Object.entries(s.ruecklaufOhneAusgabe || {}))
+      out.push({ artikelId: a.id, name: a.name || "", baustelle, menge });
+  }
+  return out;
+}
+
 /** Bilan global du suivi (KPIs). */
 export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
   const offen = offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben);
@@ -2009,6 +2199,8 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
     ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
     inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
+    // AUD-D09-302 (04.11.2026) : l'excédent de retours, compté à part (jamais soustrait de « draußen »).
+    ohneAusgabe: rueckgabenOhneAusgabe(inventar, bewegungen),
   };
 }
 
@@ -2335,6 +2527,49 @@ export function positionsTraeger(bewegungen, { artikelId, baustelle, menge } = {
 export const MAT_VORSCHLAG_TYP = ["rueckgabe_faellig", "nachbestellen", "ausgeben_geplant"];
 const VOR_RANG = { hoch: 0, mittel: 1, niedrig: 2 };
 
+/** r3638 · K1-BAU-MATUX — DIE FALTUNG DES PLANS, EINMAL GESCHRIEBEN.
+ *  Was der Plan je (Artikel × Baustelle) vorsieht : Vorhaltung = der größte
+ *  Tag (dieselben Stücke bleiben), « taeglich » = die Summe der Tage ; die
+ *  Einheiten des Plans reisen mit. Ein storniertes/gelöschtes/Ausfall-Datum
+ *  und eine Zeile « im Lager » zählen nicht (Bloc 23). Gelesen vom Radar
+ *  (`ausgeben_geplant`, unten) und von der Plan-Liste seiner Karte
+ *  (radarPlan.js) — eine Regel, zwei Leser.
+ *  @returns {{ [k: string]: { name, artikelId, baustelle, menge, jeTag, einheiten: Set, taeglich } }} */
+export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
+  const geplant = {};
+  for (const v of materialVerlauf(weeks)) {
+    if (!v.name || !v.baustelle || v.status === "im Lager") continue;
+    // Bloc 23 : une Schicht storniert/gelöscht/Ausfall n'a AUCUN besoin
+    // actif — le radar ne propose jamais de sortir du matériel pour une
+    // prestation qui ne s'exécute pas réellement.
+    const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
+    if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
+    const k = `${(artikelFuerName(v.name, inventar, v.artikelId) || { id: "n:" + normName(v.name) }).id}|${normName(v.baustelle)}`;
+    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
+    const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
+    geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
+    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
+    //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
+    //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
+    //  jour). Meme hierarchie que planBedarf : la ligne parle, le concept
+    //  n'est que le silence.
+    if (v.regel === "taeglich") geplant[k].taeglich = true;
+    geplant[k].menge = geplant[k].taeglich
+      ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
+      : Math.max(...Object.values(geplant[k].jeTag));
+    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
+    //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
+    //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
+    //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
+    //  qui ne parlent pas de la même chose (doctrine de planBedarf : les
+    //  unités ne se mélangent pas).
+    const e1 = clean(v.einheit);
+    if (e1) geplant[k].einheiten.add(normEinheit(e1));
+  }
+  return geplant;
+}
+
 export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], { now = new Date(), entscheidungen = {}, rueckgaben = [] } = {}) {
   const vor = [];
   const push = (v) => { if (!entscheidungen[v.key]) vor.push(v); };
@@ -2441,37 +2676,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   //  on plie désormais PAR JOUR (deux Kästen du même chantier le même jour
   //  s'additionnent — deux équipes, deux lots), puis le besoin de la
   //  Baustelle est le plus gros jour.
-  const geplant = {};
-  for (const v of materialVerlauf(weeks)) {
-    if (!v.name || !v.baustelle || v.status === "im Lager") continue;
-    // Bloc 23 : une Schicht storniert/gelöscht/Ausfall n'a AUCUN besoin
-    // actif — le radar ne propose jamais de sortir du matériel pour une
-    // prestation qui ne s'exécute pas réellement.
-    const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
-    if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
-    const k = `${(artikelFuerName(v.name, inventar, v.artikelId) || { id: "n:" + normName(v.name) }).id}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
-    const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
-    geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
-    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
-    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
-    //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
-    //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
-    //  jour). Meme hierarchie que planBedarf : la ligne parle, le concept
-    //  n'est que le silence.
-    if (v.regel === "taeglich") geplant[k].taeglich = true;
-    geplant[k].menge = geplant[k].taeglich
-      ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
-      : Math.max(...Object.values(geplant[k].jeTag));
-    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
-    //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
-    //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
-    //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
-    //  qui ne parlent pas de la même chose (doctrine de planBedarf : les
-    //  unités ne se mélangent pas).
-    const e1 = clean(v.einheit);
-    if (e1) geplant[k].einheiten.add(normEinheit(e1));
-  }
+  const geplant = planBedarfJeArtikelBaustelle(weeks, inventar);   // r3638 K1-BAU-MATUX : dieselbe Faltung liest die Plan-Liste der Karte (radarPlan.js)
   for (const g of Object.values(geplant)) {
     if (!(g.menge > 0)) continue;
     const art = artikelFuerName(g.name, inventar, g.artikelId);
@@ -2737,9 +2942,10 @@ export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(),
   // ============================================================
   const positionen = lagerPositionen(materialVerlauf(weeks), inventar, {
     weeks, now, ohneAusgang: keinMaterialAusgang, mengeZahl,
-    ende: (bs) => baustelleEnde(weeks, bs),
+    ende: baustelleEnden(weeks),   // r3638 TEMPO-MAT : dieselbe Antwort, der Plan einmal gelesen
   });
-  const verteilt = lagerVerteilen(positionen, { stand: (art) => artikelStand(art, bewegungen) });
+  const teilVon = bewegungenJeArtikel(bewegungen);   // r3638 TEMPO-MAT : die Bewegungen einmal gelesen, nicht je Artikel
+  const verteilt = lagerVerteilen(positionen, { stand: (art) => artikelStand(art, teilVon(art && art.id)) });
   // `alle` rend chaque position, servie ou non : c'est la matière de l'onglet « Lager-Abgleich ».
   return alle ? verteilt : engpassZeilen(verteilt);
 }
@@ -2840,7 +3046,7 @@ export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen
   // reellement dehors (draussen/nachbestellen faux).
   const inv = hatInventar ? lagerInventar(inventar, verlauf, { now, bewegungen, verbrauch }) : [];
   return {
-    positionen: (weeks || []).reduce((s, w) => s + (w.blocks || []).reduce((x, b) => x + (b.mat || []).length, 0), 0),
+    positionen: (weeks || []).reduce((s, w) => s + ((w && w.blocks) || []).reduce((x, b) => x + ((b && b.mat) || []).length, 0), 0),   // K4-FIX-ENGPASS-NULL (AUDIT G16) : semaine ou bloc null = 0
     materialien: hatInventar ? inv.length : bestand.length,
     radar: planDraussenVorwochen(bestand, now).length,
     nachbestellen: hatInventar ? inventarRadar(inv).length : nachbestellRadar(bestand, matmin).length,
@@ -2891,4 +3097,287 @@ export async function materialPlanMonatStopp(weeks, ref, istGeschlossen) {
   if (!mk) return "";
   const zu = await ersterGesperrterMonat([mk], istGeschlossen);
   return zu === mk ? `${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}` : "";
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°2 — LA PART EN ROUTE D'UNE REMISE EST AUSSI
+//  BORNÉE PAR CE QUE SON DESTINATAIRE PORTE ENCORE.
+//
+//  `unterwegsAnteile` ne plafonnait que par le total dehors du chantier. Une
+//  remise `depot` de 3 à Chris, 2 en main propre à Bertil, Chris rapporte ses
+//  3 au comptoir : 2 dehors — ceux de Bertil — et la remise de Chris s'en
+//  voyait attribuer 2. La veille des 14 jours (`fehlschlagVerbuchen`) et le
+//  refus (`uebergabeBestaetigen`) rendaient alors au Lager les pièces de
+//  Bertil : du stock créé de rien (banc `audit-mat-02-…`).
+//
+//  Le solde d'un homme a UNE autorité, le rejeu des porteurs (`traegerAnteile`,
+//  n°295). On le lit une fois par chantier, et chaque remise servie y
+//  prélève sa part — deux remises au même homme ne comptent pas deux fois son
+//  solde. Une remise sans destinataire nommé (sidecars anciens) garde
+//  l'ancienne règle : seul le chantier la borne.
+// ============================================================
+function unterwegsTraegerRest(bewegungen, { artikelId, baustelle, draussen } = {}) {
+  const { anteile } = traegerAnteile(bewegungen, { artikelId, baustelle, menge: draussen });
+  const rest = new Map();
+  for (const t of anteile) {
+    const k = clean(t.name).toLowerCase();
+    rest.set(k, Math.round(((rest.get(k) || 0) + t.menge) * 100) / 100);
+  }
+  const schluessel = (b) => clean(b && b.empfaenger).toLowerCase();
+  const f = (b) => { const k = schluessel(b); return k ? (rest.get(k) || 0) : Infinity; };
+  f.nimm = (b, teil) => {
+    const k = schluessel(b);
+    if (k && rest.has(k)) rest.set(k, Math.round((rest.get(k) - teil) * 100) / 100);
+  };
+  return f;
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°1 — CE QU'UN STORNO PEUT RENDRE : LA PART DE
+//  CETTE SORTIE, PAS LE CHANTIER.
+//
+//  `ausgabeStornieren` plafonnait à `min(menge, draußen du chantier)`. Bertil
+//  reçoit 3 pièces et les rend LUI-MÊME (Rückgabe à son nom) ; Chris en reçoit
+//  ensuite 2 sur le même chantier. Storner l'ancienne ligne de Bertil rendait
+//  au Lager les 2 pièces que Chris porte (banc `audit-mat-01-…`).
+//
+//  POURQUOI CE N'EST PAS LE REJEU LIFO TEL QUEL. Le n°317 épingle exprès
+//  (décor T-PAAR) qu'un retour ANONYME — booké par l'opérateur du comptoir,
+//  qui n'a rien porté — ne dit pas QUELLE ligne il solde : `verteilungRejeu`
+//  l'attribue au dernier servi par CONVENTION, et un storno ne peut pas se
+//  fonder sur une convention pour refuser. Ce qui est un FAIT, c'est ce qui
+//  NOMME le porteur de cette sortie : une Rückgabe à son nom (`wer`, ou le
+//  détenteur de l'unité au moment du retour, n°293), une perte qui le nomme
+//  (`empfaenger`, S43). La part de la sortie est donc ce que son porteur a
+//  reçu sur la position moins ce qui l'a NOMMÉMENT déchargé — les paires
+//  storno/Fehlschlag écartées des deux côtés, comme au rejeu (n°295 ①).
+//  Les retours anonymes restent bornés par le chantier, comme avant.
+//
+//  · une UNITÉ numérotée est un objet : cette ligne n'a quelque chose dehors
+//    que si elle est sa dernière sortie et que l'unité n'est pas rentrée ;
+//  · une sortie SANS porteur nommé (sidecars anciens) garde l'ancien plafond.
+//
+//  `stornoStand` rend le stand du chantier VU PAR CETTE sortie : la porte ET
+//  l'écran (`MaterialVerfolgung`, boîte du Storno de ligne) le lisent — une
+//  seule règle, deux lecteurs.
+// ============================================================
+export function stornoTeil(bewegung, bewegungen = []) {
+  const alt = bewegung;
+  if (!alt) return 0;
+  if (alt.einheitNr != null)
+    return einheitHalter(alt.artikelId, alt.einheitNr, bewegungen) === alt ? 1 : 0;
+  const name = clean(alt.empfaenger).toLowerCase();
+  if (!name) return Infinity;
+  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const raus = (b) => !!b && !!(b.storniert || b.fehlgeschlagen);
+  let saldo = 0;
+  for (const b of bewegungen || []) {
+    if (!b || b.artikelId !== alt.artikelId || normName(b.baustelle) !== normName(alt.baustelle) || raus(b)) continue;
+    const m = mengeZahl(b.menge) || 0;
+    if (b.typ === "ausgabe") {
+      if (clean(b.empfaenger).toLowerCase() === name) saldo += m;
+      continue;
+    }
+    if (!MAT_ABGANG.has(b.typ)) continue;
+    const ref = b.stornoVon || b.fehlschlagVon || b.annahmeVon;
+    if (ref && raus(jeId.get(ref))) continue;
+    const halter = b.typ === "rueckgabe" && b.einheitNr != null
+      ? einheitTraeger(b.artikelId, b.einheitNr, bewegungen, b.ts) : null;
+    const genannt = b.typ === "rueckgabe" ? (halter ? halter.empfaenger : b.wer) : b.empfaenger;
+    if (clean(genannt).toLowerCase() === name) saldo -= m;
+  }
+  return Math.max(0, Math.round(saldo * 100) / 100);
+}
+export function stornoStand(stand, bewegung, bewegungen = []) {
+  if (!stand || !bewegung) return stand;
+  const je = stand.jeBaustelle || {};
+  const k = Object.keys(je).find((x) => normName(x) === normName(bewegung.baustelle));
+  if (!k) return stand;
+  return { ...stand, jeBaustelle: { ...je, [k]: Math.min(je[k], stornoTeil(bewegung, bewegungen)) } };
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°5 (QR) — LA CONTRE-ÉCRITURE D'UNE SORTIE
+//  ÉCARTÉE S'ÉCARTE AVEC ELLE, AUSSI POUR L'UNITÉ.
+//
+//  `einheitSaldo` écartait la sortie stornée ou en Fehlschlag (S175-1), mais
+//  comptait sa contre-écriture, qui GARDE l'`einheitNr` (`ausgabeStornieren`,
+//  `fehlschlagVerbuchen`) : solde −1, et l'unité ressortie une fois passait
+//  pour rentrée — elle pouvait sortir une seconde fois (banc
+//  `audit-mat-05-…`). C'est mot pour mot la règle ① du rejeu des porteurs
+//  (n°295) : le lien est dans la donnée (`stornoVon` / `fehlschlagVon`), et
+//  une contre-écriture dont la sortie est écartée — ou n'existe plus — ne
+//  défait rien.
+// ============================================================
+function gegenbuchungRaus(b, bewegungen = []) {
+  if (!b || b.typ !== "rueckgabe") return false;
+  const ref = b.stornoVon || b.fehlschlagVon;
+  if (!ref) return false;
+  const quelle = (bewegungen || []).find((x) => x && x.id === ref);
+  return !quelle || !!(quelle.storniert || quelle.fehlgeschlagen);
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°14 — QUI CE RETOUR-CI A-T-IL DÉCHARGÉ ?
+//
+//  La cloche « Material-Rückgabe akzeptiert » du retour au comptoir
+//  (`bewegungBuchen`) partait chez le destinataire de la DERNIÈRE sortie du
+//  couple article × chantier. Le rejeu de la maison (`verteilungRejeu`,
+//  n°295/296) sait mieux : il dit, retour par retour, QUI il a déchargé et de
+//  combien — le porteur nommé d'abord, sinon du dernier servi au premier. On
+//  lit cette moitié-là pour UN mouvement (`bewegung`, qui doit être l'objet
+//  même présent dans `bewegungen`), avec l'id de chaque porteur tel que sa
+//  dernière sortie le porte.
+// ============================================================
+export function entlasteteTraeger(bewegungen, bewegung) {
+  if (!bewegung) return [];
+  const aufBs = [...(bewegungen || [])]
+    .filter((x) => x && x.artikelId === bewegung.artikelId && normName(x.baustelle) === normName(bewegung.baustelle))
+    .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const { letzteJe, entlastetJe } = verteilungRejeu(aufBs, { bewegungen, jeId });
+  const je = entlastetJe.get(bewegung);
+  if (!je) return [];
+  return [...je.entries()].filter(([, m]) => m > 0).map(([k, m]) => {
+    const b = letzteJe.get(k);
+    return { name: clean(b && b.empfaenger) || k, menge: m, empfaengerId: clean(b && b.empfaengerId) || null };
+  });
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°8 (QR) ① — UNE UNITÉ RENTRE DEPUIS LE
+//  CHANTIER OÙ ELLE EST.
+//
+//  Le juge d'unité savait si le n° 3 était dehors ; il ne demandait pas OÙ.
+//  Le GMSR n° 3 chez Chris sur « Süd », 2 GMSR sans numéro chez Bertil sur
+//  « Nord » : la feuille du comptoir présélectionnait « Nord » (la première
+//  Baustelle du stand), la porte bookait le retour du n° 3 sur « Nord » —
+//  le registre de l'unité la disait rentrée, « Nord » perdait une pièce que
+//  Bertil tient, « Süd » gardait pour toujours une pièce que personne ne porte
+//  (banc `audit-mat-08-…`). Une unité est un OBJET (n°293) : elle est sur le
+//  chantier de sa dernière sortie, et c'est de là qu'elle rentre — ou qu'elle
+//  se perd. Sans Baustelle transmise, le juge ne devine rien.
+// ============================================================
+function einheitAnderswo(artikelId, einheitNr, bewegungen, baustelle) {
+  const halter = einheitHalter(artikelId, einheitNr, bewegungen);
+  return !!halter && normName(clean(halter.baustelle) || "—") !== normName(clean(baustelle) || "—");
+}
+
+// ============================================================
+//  K4-QR-NEU · 30.10.2026 (Koordinator #43, Meldung 5) — « Die App muss bei
+//  Kollisionen einen neuen QR-Code erzeugen können. »
+//
+//  Le code d'étiquette dérivait de l'id SEULE (`matArtikelCode`) : deux
+//  articles dont l'id finit pareil (M-MAGNET, M-SIGNAL) portaient le même
+//  code POUR TOUJOURS — l'id ne change jamais, rien ne pouvait le changer.
+//  Le lecteur refusait en nommant (n°287), et l'homme restait planté là.
+//
+//  `qrKennung` (6 signes) : le code d'un article, tiré à la demande
+//  (« Neuen QR-Code erzeugen »). Il REMPLACE le code dérivé de l'id — un seul
+//  code valable à la fois. Le QR porte `?mat=<id>~<Kennung>` : l'ancien QR
+//  (sans Kennung ou avec une autre) est REFUSÉ et nommé « ersetzt », jamais
+//  ouvert en silence. Le tirage est borné (pas de boucle sans fin) et évite
+//  tous les codes portés, l'ancien et les anciens de l'article compris.
+//  Le serveur tient la même règle (migration 20261031110300, trg_18).
+// ============================================================
+const MAT_QR_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // ni I/O/0/1 : on les confond à la main
+export const MAT_QR_ERSETZT = "Dieser QR-Code wurde ersetzt — bitte das neue Etikett verwenden.";
+export const MAT_QR_KEIN_FREIER = "Kein freier QR-Code gefunden — bitte noch einmal versuchen.";
+
+/** La Kennung en vigueur d'un article, "" s'il porte encore le code dérivé de l'id. */
+export function matQrKennung(artikel) {
+  const k = String((artikel && artikel.qrKennung) || "").toUpperCase();
+  return /^[A-Z0-9]{6}$/.test(k) ? k : "";   // regex en ligne : appelée par matArtikelCode, peut-être avant la fin du module
+}
+
+/** Tire une Kennung libre pour `artikel` : ni un code porté par un autre
+ *  article, ni l'actuel, ni un ancien de l'article. "" après `versuche`
+ *  tirages ratés — l'appelant refuse en le disant, il ne boucle pas. */
+export function matQrKennungNeu(artikel, inventar = [], zufall = Math.random, versuche = 24) {
+  const belegt = new Set((inventar || []).filter((a) => a && (!artikel || a.id !== artikel.id)).map(matArtikelCode));
+  for (const a of inventar || []) for (const alt of (a && a.qrKennungAlt) || []) belegt.add("M-" + String(alt).toUpperCase());   // K1-MATERIAL-FIX-2 : ni l'ancien code d'un AUTRE article (son étiquette pend encore)
+  if (artikel) {
+    belegt.add(matArtikelCode(artikel));
+    belegt.add(matArtikelCode({ id: artikel.id }));
+    for (const alt of artikel.qrKennungAlt || []) belegt.add("M-" + String(alt).toUpperCase());
+  }
+  const n = MAT_QR_ALPHABET.length;
+  for (let i = 0; i < versuche; i++) {
+    let k = "";
+    for (let j = 0; j < 6; j++) k += MAT_QR_ALPHABET[Math.min(n - 1, Math.max(0, Math.floor(Number(zufall()) * n) || 0))];
+    if (!belegt.has("M-" + k)) return k;
+  }
+  return "";
+}
+
+/** L'article après un nouveau QR : la Kennung neuve, l'ancienne rangée dans
+ *  `qrKennungAlt` (elle ne revient jamais). null si aucun code libre. */
+export function matQrNeu(artikel, inventar = [], { zufall = Math.random, jetzt = new Date(), wunsch = "" } = {}) {
+  const k = wunsch ? (matQrWunschFehler(wunsch, artikel, inventar) ? "" : matQrWunschNorm(wunsch)) : matQrKennungNeu(artikel, inventar, zufall);   // K1-MATERIAL-FIX-2 : ou le code choisi à la main (fin du fichier)
+  if (!k) return null;
+  const vorher = matQrKennung(artikel) || matArtikelCode({ id: artikel.id }).slice(2);
+  const alt = [...(artikel.qrKennungAlt || []), vorher].filter(Boolean).slice(-20);
+  return { ...artikel, qrKennung: k, qrKennungAlt: alt, qrNeuAm: new Date(jetzt).toISOString() };
+}
+
+/** Sépare la valeur `mat=` d'un lien en { id, kennung } (kennung "" si absente). */
+function matLinkTeile(wert) {
+  const s = String(wert == null ? "" : wert);
+  const m = s.match(/^(.*)~([A-Za-z0-9]{6})$/);
+  return m ? { id: m[1], kennung: m[2].toUpperCase() } : { id: s, kennung: "" };
+}
+
+/** Le lien est-il le QR EN VIGUEUR de cet article ? */
+function matLinkGilt(artikel, kennung) {
+  return (kennung || "") === matQrKennung(artikel);
+}
+
+/** La cible d'un deep-link `?mat=` déjà extrait de l'URL (App → `openId`) :
+ *  { artikel, ersetzt } — `ersetzt` quand l'article existe mais que ce QR
+ *  n'est plus le sien. */
+export function matDeepZiel(wert, inventar = []) {
+  const { id, kennung } = matLinkTeile(wert);
+  const a = (inventar || []).find((x) => x && x.id === id) || null;
+  if (!a) return { artikel: null, ersetzt: false };
+  return matLinkGilt(a, kennung) ? { artikel: a, ersetzt: false } : { artikel: null, ersetzt: true };
+}
+
+// ============================================================
+//  K1-MATERIAL-FIX-2 · 31.10.2026 (Teil B) — DER QR-CODE GEHÖRT ZUM MATERIAL.
+//  Inhaber, 31.10. ~08:45Z : « Le QR code, c'est par matériel. Mais s'il
+//  advienne que deux matériels ont le même QR code, il fallait que nous soyons
+//  capables de erzeugen nous-mêmes le QR code pour un matériel et le changer
+//  nous-mêmes. »
+//  Zum Ziehen (matQrNeu, K4-QR-NEU) kommt das SELBST GEWÄHLTE Code-Wort :
+//  `matQrWunschFehler` urteilt, `matQrNeu(…, { wunsch })` setzt es. Ein Code ist
+//  frei, wenn KEIN Artikel ihn trägt — weder als gültigen Code, noch als den aus
+//  der id abgeleiteten, noch als einen früheren (alte Etiketten hängen noch).
+//  `matQrVerlauf` liest die früheren Codes eines Artikels, ältester zuerst.
+// ============================================================
+export const MAT_QR_WUNSCH_FORM = "Der QR-Code hat genau 6 Zeichen: Buchstaben A–Z und Ziffern 0–9.";
+
+/** Le mot-code saisi, normalisé (« m-ab12cd » → « AB12CD »). */
+export function matQrWunschNorm(text) {
+  return String(text == null ? "" : text).trim().toUpperCase().replace(/^M-/, "").replace(/[\s-]/g, "");
+}
+
+/** Le motif d'un code choisi à la main qui ne va pas, "" s'il est libre. */
+export function matQrWunschFehler(wunsch, artikel, inventar = []) {
+  const k = matQrWunschNorm(wunsch);
+  if (!/^[A-Z0-9]{6}$/.test(k)) return MAT_QR_WUNSCH_FORM;
+  const code = "M-" + k;
+  if (artikel && matArtikelCode(artikel) === code) return "Das ist schon der gültige QR-Code dieses Artikels.";
+  if (artikel && (artikel.qrKennungAlt || []).some((x) => String(x).toUpperCase() === k))
+    return `M-${k} war früher der QR-Code dieses Artikels — alte Etiketten gelten nicht mehr, bitte einen neuen Code wählen.`;
+  for (const a of inventar || []) {
+    if (!a || (artikel && a.id === artikel.id)) continue;
+    if (matArtikelCode(a) === code || matArtikelCode({ id: a.id }) === code || (a.qrKennungAlt || []).some((x) => String(x).toUpperCase() === k))
+      return `QR-Code ${code} ist schon vergeben (${clean(a.name) || a.id}) — ein QR-Code muss eindeutig sein.`;
+  }
+  return "";
+}
+
+/** Les codes antérieurs d'un article (« M-XXXXXX »), le plus ancien d'abord. */
+export function matQrVerlauf(artikel) {
+  return ((artikel && artikel.qrKennungAlt) || []).map((x) => "M-" + String(x).toUpperCase());
 }

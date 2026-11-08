@@ -209,9 +209,10 @@ describe("B · l'effacement de toute la planification", () => {
   });
 
   it("la matrice REFUSE la Verwaltung et accepte l'Einsatzleitung", () => {
-    for (const r of ["verwaltung", "lohn", "statistiker", "kraftstoff", "material", "fuhrpark", ""])
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    for (const r of ["verwaltung", "lohn", "statistiker", "kraftstoff", "material", "fuhrpark", "teamleiter", ""])
       expect(darfSchreiben("plan", r, null), `${r} ne vide pas la planification`).toBe(false);
-    for (const r of ["master", "chefin", "teamleiter", "einsatzleiter"])
+    for (const r of ["master", "chefin", "einsatzleiter"])
       expect(darfSchreiben("plan", r, null), `${r} édite le plan`).toBe(true);
   });
 });

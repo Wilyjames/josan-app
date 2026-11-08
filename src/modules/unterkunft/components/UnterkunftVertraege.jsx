@@ -7,15 +7,15 @@
 //    règle 19), six statuts, acomptes cumulés, In Klärung décidé (§5D).
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
-import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, kuendigungsDeadline,
-  vertragBezeichnung, VERTRAG_ZYKLEN } from "../logic.js";
+import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, zahlungBetragZahl, vertragStorniert, kuendigungsDeadline,
+  vertragBezeichnung, VERTRAG_ZYKLEN, vertragStatusAm, datumDe } from "../logic.js";   // 04.11.2026 · AUD-D12-005/010
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -25,7 +25,8 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // gestes NEUFS de cet écran touchent des euros : ils s'effacent quand
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
-
+import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
 const Z_FARBE = { Bezahlt: "green", Teilbezahlt: "amber", Überfällig: "red",
@@ -39,15 +40,40 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   schreibRechte = null }) {
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
   const [regelForm, setRegelForm] = useState(null);
+
+/** 25.10.2026 · GATE SWEEP ⓿ — LA CLEF DE L'ACTE, FRAPPÉE PAR L'ÉCRAN.
+ *  La garde du groupe ① vit dans la porte (`repository.js:1428` pour le bail,
+ *  `:1216` pour l'affectation) et ne s'exécute QUE si l'appelant lui donne sa
+ *  clef : sans elle, deux appels en vol écrivent deux enregistrements, et la
+ *  règle 13 (« un contrat ne se supprime pas ») interdit d'effacer le double.
+ *  Elle n'était frappée nulle part ici — mesuré par le rejeu du banc, cellules
+ *  DOUBLE CLICK et IDEMPOTENCE, avec `"clientRequestId":null` dans la pièce
+ *  écrite. Même idiome que `FuhrparkBereich.jsx:1073` : une clef par acte EN
+ *  ATTENTE, reposée à null quand l'acte a réussi — deux actes délibérés
+ *  gardent donc deux clefs (clause ⑬ de `gs1-rejeu-garde`). */
+  const neuRufRef = useRef(null);
+  const neuRuf = () => (neuRufRef.current = neuRufRef.current
+    || ("ukv-neu-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // Le retour (`beenden`) se frappe PAR CONTRAT : deux contrats clos sont deux
+  // actes, le même contrat cliqué deux fois est un seul.
+  const endeRufRef = useRef({});
+  const endeRuf = (id) => (endeRufRef.current[id] = endeRufRef.current[id]
+    || ("ukv-ende-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
 
   const hausVon = (id) => unterkuenfte.find((u) => u.id === id);
 
   const anlegen = async () => {
     try {
-      await unterkunftVertragRepository.anlegen(form, akteur);
+      const v = await unterkunftVertragRepository.anlegen({ ...form, clientRequestId: neuRuf() }, akteur);
+      neuRufRef.current = null;
       setForm({ ...FORM_LEER, von: heute() });
       toast && toast(tt("Vertrag angelegt ✓"));
+      // 04.11.2026 · AUD-D12-001 : un second bail sur les mêmes mois se DIT —
+      // décision Q2 (04.11) : deux échéances au plan, deux loyers comptés.
+      const ueber = (v && v.ueberschneidung) || [];
+      if (ueber.length && toast)
+        toast(`${tt("Achtung: diese Unterkunft hat im selben Zeitraum schon einen Vertrag")} (${ueber.map((x) => `${datumDe(x.von)} → ${x.bis ? datumDe(x.bis) : tt("offen")}`).join(" · ")}). ${tt("Der Zahlungsplan legt je Vertrag eine Fälligkeit an; beide Mieten zählen als Monatskosten.")}`, "err");
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const beenden = async (v) => {
@@ -61,8 +87,34 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     if (!a || !a.ok) return;
     const grund = a.text;
     try {
-      await unterkunftVertragRepository.beenden(v.id, heute(), akteur, grund);
+      await unterkunftVertragRepository.beenden(v.id, heute(), akteur, grund, endeRuf(v.id));
+      delete endeRufRef.current[v.id];
       toast && toast(tt("Vertrag beendet — bleibt dokumentiert."));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  // R33 · décision du 27.10 — l'annulation d'un contrat PAS ENCORE COMMENCÉ.
+  const stornoRufRef = useRef({});
+  const stornieren = async (v) => {
+    const a = await frage({ titel: tt("Vertrag stornieren?"),
+      text: vertragBezeichnung(v, hausVon(v.unterkunftId)),
+      details: tt("Der Vertrag hat noch nicht begonnen. Er bleibt dokumentiert, erzeugt aber nie ein Soll."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Stornieren"), gefahr: true });
+    if (!a || !a.ok) return;
+    const ruf = stornoRufRef.current[v.id] = stornoRufRef.current[v.id]
+      || ("ukv-storno-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36));
+    try {
+      await unterkunftVertragRepository.stornieren(v.id, a.text, akteur, ruf);
+      delete stornoRufRef.current[v.id];
+      toast && toast(tt("Vertrag storniert — bleibt dokumentiert."));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  // R35 · U4-Altbestand — le bail de la fiche devient une ligne par CE geste
+  // seulement (clef `uk-anlage:<id>` : un second clic rend la même ligne).
+  const ausHausdaten = vertraegeAusHausdaten(unterkuenfte, vertraege);
+  const uebernehmen = async (u) => {
+    try {
+      await vertragZurFiche(u, u, akteur, vertraege);
+      toast && toast(tt("Vertrag angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const planErzeugen = async (v) => {
@@ -101,7 +153,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
         okLabel: tt("Erfassen") });
       if (!a || !a.ok) return;
       const grund = zahlungBetragFehler(a.text);
-      if (!grund) { betrag = String(a.text).trim().replace(",", "."); break; }
+      if (!grund) { betrag = zahlungBetragZahl(a.text); break; }
       fehler = tt(grund);
       letzte = String(a.text);
       toast && toast(fehler, "err");
@@ -149,12 +201,13 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       eingabe: { label: tt("Gezahlt € (Ist)"), pflicht: true, vorgabe: String(+z.betragIst || 0) },
       okLabel: tt("Weiter") });
     if (!a || !a.ok) return;
-    const betrag = String(a.text).replace(",", ".");
+    const betrag = zahlungBetragZahl(a.text);
+    if (betrag == null || betrag < 0) { toast && toast(tt("Bitte einen gültigen Betrag eintragen."), "err"); return; }
     // Le MOTIF est une question à part entière — la boîte de la maison n'a
     // qu'un champ (frage.js l.44), et un motif glissé dans le même champ que
     // le montant serait perdu ou pris pour un chiffre.
     const g = await frage({ titel: tt("Warum wird der Betrag korrigiert? (Pflicht)"),
-      text: `${euro(+z.betragIst || 0)} → ${euro(+String(betrag).replace(",", ".") || 0)}`,
+      text: `${euro(+z.betragIst || 0)} → ${euro(betrag)}`,
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren") });
     if (!g || !g.ok) return;
     const grund = String(g.text || "").trim();
@@ -200,14 +253,27 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     <>
       {/* ---------- §5C : les Verträge ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📄</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📄")}</span>
           <span className="sec-t">{tt("VERTRÄGE")} ({vertraege.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll des Monats; die Kündigungsfrist rechnet die Deadline aus, bevor sie verstreicht.")}</div>
+          {ausHausdaten.map(({ unterkunft: u, vorschlag: x }) => (
+            <div key={"hausdaten-" + u.id} className="uk-karte uk-karte-dim" data-anker="verwaltung-unterkunft-vertrag-aus-hausdaten" data-id={u.id}>
+              <div className="uk-kopf">
+                <b className="uk-name">🏠 {u.name || u.id}</b>
+                <span className="wchip amber">{tt("aus Hausdaten (kein Vertrag angelegt)")}</span>
+              </div>
+              <div className="uk-fakten">{euro(x.betrag)} / {tt("Monat")} · {x.von}{x.bis ? " – " + x.bis : ""}{x.partner ? " · " + x.partner : ""}</div>
+              {darfIchSchreiben && <div className="fakt">
+                <button className="btn" data-anker="verwaltung-unterkunft-vertrag-uebernehmen" onClick={() => uebernehmen(u)}>{tt("Als Vertrag übernehmen")}</button>
+              </div>}
+            </div>))}
           {vertraege.map((v) => {
             const haus = hausVon(v.unterkunftId);
             const deadline = kuendigungsDeadline(v);
-            const beendet = (v.status || "Aktiv") === "Beendet";
+            const storniert = vertragStorniert(v);
+            const beendet = (v.status || "Aktiv") === "Beendet" || storniert;
+            const vorBeginn = !beendet && !!v.von && v.von > heute();
             const eigene = zahlungen.filter((z) => z.vertragId === v.id);
             // 05.09.2026 : l'opacité était posée à la main. La maison a sa
             // graphie nommée pour « rangé, encore lisible » — la même que
@@ -219,14 +285,14 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                       deux façons de nommer la même chose finissent par
                       diverger, et c'est alors la porte qui ment. */}
                   <b className="uk-name">📄 {vertragBezeichnung(v, haus)}</b>
-                  <span className={"wchip " + (beendet ? "slate" : "green")}>{tt(v.status || "Aktiv")}</span>
+                  <span className={"wchip " + (beendet ? "slate" : vertragStatusAm(v, heute()) === "Abgelaufen" ? "amber" : "green")}>{tt(vertragStatusAm(v, heute()))}</span>
                   <span className="wchip blue">{euro((+v.betrag || 0) + (+v.nebenkosten || 0))}/{tt("Monat")}</span>
                   {deadline && !beendet && <span className={"wchip " + (deadline <= heute() ? "red" : "amber")}
                     title={tt("Kündigungsfrist") + `: ${v.kuendigungsfristTage} ${tt("Tage")}`}>
-                    ✂ {tt("kündbar bis")} {deadline}</span>}
+                    ✂ {tt("kündbar bis")} {datumDe(deadline)}</span>}
                 </div>
                 <div className="uk-fakten">
-                  <span>📆 {v.von} → {v.bis || tt("offen")}</span>
+                  <span>📆 {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt("offen")}</span>
                   {+v.nebenkosten > 0 && <span>💡 {tt("Nebenkosten")}: {euro(+v.nebenkosten)}</span>}
                   {+v.kaution > 0 && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
                   {v.zyklus && v.zyklus !== "monatlich" && <span>🔁 {tt(ZYKLUS_WORT[v.zyklus] || v.zyklus)}</span>}
@@ -249,7 +315,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                         const status = zahlungStatus(z, heute());
                         return (
                           <tr key={z.id}>
-                            <td className="tnum" data-label={tt("Monat")}>{z.monat || z.faelligAm}</td>
+                            <td className="tnum" data-label={tt("Monat")}>{datumDe(z.monat || z.faelligAm)}</td>
                             <td className="r tnum" data-label={tt("Soll")}>{euro(+z.betragSoll || 0)}</td>
                             <td className="r tnum" data-label={tt("Ist")}>{+z.betragIst ? euro(+z.betragIst) : "—"}</td>
                             <td className="r tnum" data-label={tt("Differenz")}>{zahlungDifferenz(z) !== 0 ? euro(zahlungDifferenz(z)) : "—"}</td>
@@ -280,12 +346,12 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                               {/* R7 ① — le montant VERSÉ se corrige : `erfassen` ajoute,
                                   il ne reprend pas. Visible dès qu'un euro est entré. */}
                               {darfIchSchreiben && +z.betragIst > 0 &&
-                                <button className="linkbtn" title={tt("Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben")}
+                                <button className="linkbtn" data-anker="unterkunft-zahlung-korrigieren" data-id={z.id} title={tt("Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben")}
                                   onClick={() => korrigieren(z)}>✎ {tt("Betrag korrigieren")}</button>}
                               {/* R7 ② — G8 porte ⑨ : l'échéance saisie en trop part enfin,
                                   motivée, tracée, et jamais sur un mois clos. */}
                               {darfIchSchreiben &&
-                                <button className="linkbtn edp-del" title={tt("Diese Fälligkeit wurde versehentlich angelegt")}
+                                <button className="linkbtn edp-del" data-anker="unterkunft-faelligkeit-loeschen" data-id={z.id} title={tt("Diese Fälligkeit wurde versehentlich angelegt")}
                                   onClick={() => zahlungLoeschen(z)}>🗑 {tt("löschen")}</button>}
                             </td>
                           </tr>);
@@ -297,13 +363,16 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                   {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
                     📅 {tt("Zahlungsplan bis heute")}</button>}
-                  {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft-vertrag-beenden" data-id={v.id} onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {darfIchSchreiben && vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft.vertrag.stornieren"
+                    title={tt("Der Vertrag hat noch nicht begonnen — stornieren statt beenden")}
+                    onClick={() => stornieren(v)}>✖ {tt("Vertrag stornieren")}</button>}
                   {!darfIchSchreiben && !beendet && <span className="hint">
                     {tt("Nur lesen — Verträge und Zahlungen ändert die Unterkunftsverwaltung.")}</span>}
                   {/* R7 ③ — le retour du contrat terminé par erreur. Le loyer
                       dû reprend là où la clôture l'avait mis à zéro. */}
-                  {beendet && darfIchSchreiben &&
-                    <button className="btn-ghost sm" title={tt("Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter")}
+                  {beendet && !storniert && darfIchSchreiben &&
+                    <button className="btn-ghost sm" data-anker="unterkunft-vertrag-wieder-oeffnen" data-id={v.id} title={tt("Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter")}
                       onClick={() => wiederOeffnen(v)}>↺ {tt("Vertrag wieder öffnen")}</button>}
                 </div>
               </div>);
@@ -330,11 +399,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               <label>{tt("bis (leer = offen)")}
                 <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label>{tt("Miete €/Monat")}
-                <input className="inp" type="number" step="0.01" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label>{tt("Nebenkosten €")}
-                <input className="inp" type="number" step="0.01" value={form.nebenkosten} onChange={(e) => setForm({ ...form, nebenkosten: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.nebenkosten} onChange={(e) => setForm({ ...form, nebenkosten: e.target.value })} /></label>
               <label>{tt("Kaution €")}
-                <input className="inp" type="number" step="0.01" value={form.kaution} onChange={(e) => setForm({ ...form, kaution: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.kaution} onChange={(e) => setForm({ ...form, kaution: e.target.value })} /></label>
               <label>{tt("Zyklus")}
                 <JosanWahl className="inp" value={form.zyklus} onChange={(e) => setForm({ ...form, zyklus: e.target.value })}>
                   {VERTRAG_ZYKLEN.map((z) => <option key={z} value={z}>{tt(ZYKLUS_WORT[z] || z)}</option>)}
@@ -343,7 +412,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <input className="inp" type="number" min="0" value={form.kuendigungsfristTage}
                   onChange={(e) => setForm({ ...form, kuendigungsfristTage: e.target.value })} /></label>
               <div className="fakt">
-                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" data-anker="unterkunft-vertrag-anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
           </div>}
@@ -352,7 +421,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
 
       {/* ---------- §17 : les Regeln ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("REGELN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Die Schwellen des Moduls — einstellbar hier, nirgends im Code fest verdrahtet.")}</div>
@@ -364,7 +433,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 {/* Les seuils du module décident quand la maison est dite
                     sous-occupée et quand le contrat alerte : les changer
                     change ce que toute la maison lit. Même matrice. */}
-                {darfIchSchreiben && <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
+                {darfIchSchreiben && <button className="btn-ghost sm no-print" data-anker="unterkunft-regeln" data-wert="aendern" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
               </div>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
                 <label>{tt("Bedarf ab Entfernung")}
@@ -374,14 +443,14 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                     <option value="mittel">{tt("mittel (schon Nachbarort)")}</option>
                   </JosanWahl></label>
                 <label>{tt("Warnung unterbelegt unter (0–1)")}
-                  <input className="inp" type="number" step="0.05" min="0.05" max="1" value={regelForm.warnAuslastung}
+                  <ZahlFeld className="inp" min="0.05" max="1" value={regelForm.warnAuslastung}
                     onChange={(e) => setRegelForm({ ...regelForm, warnAuslastung: +e.target.value })} /></label>
                 <label>{tt("Vertragswarnung Tage vorher")}
                   <input className="inp" type="number" min="1" value={regelForm.vertragWarnTage}
                     onChange={(e) => setRegelForm({ ...regelForm, vertragWarnTage: +e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
-                  <button className="btn-prim fp-einst-btn" onClick={regelnSpeichern}>{tt("Speichern")}</button>
+                  <button className="btn-prim fp-einst-btn" data-anker="unterkunft-regeln" data-wert="speichern" onClick={regelnSpeichern}>{tt("Speichern")}</button>
                 </div>
               </div>}
         </div>

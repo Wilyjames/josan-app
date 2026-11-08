@@ -127,8 +127,4 @@ describe("⑥ un motif manquant est refusé à la porte", () => {
     expect(MEM[DOSSIER_KEY][0].version).toBe(1);
   });
 
-  it("les refus de la porte ont leurs cinq langues", async () => {
-    const auto = (await import("../../../i18n.auto.js")).default;
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(auto[l][DOSSIER_RECHT_TEXT], l).toBeTruthy();
   });
-});

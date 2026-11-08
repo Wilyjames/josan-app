@@ -99,6 +99,21 @@ export function planFuerAuffaelligkeit(a, { vorschlaege = [] } = {}) {
   return plan(id, { art: "auffaelligkeit", auffaelligkeitId: a.id, art2: a.art }, schritte);
 }
 
+/** Le plan pour RATTACHER une pièce à une cible CHOISIE PAR L'HUMAIN. La cible
+ *  et le sens arrivent de l'appelant (un sélecteur où rien n'est pré-choisi) ;
+ *  sans l'un des deux, il n'y a pas de plan : le code ne devine jamais une
+ *  cible. `zielText` n'est que le nom lisible pour la question posée. */
+export function planFuerZuordnung({ wurzel, name = "", ziel, rolle, zielText = "" } = {}) {
+  if (!txt(wurzel) || !ziel || !txt(ziel.art) || !txt(ziel.id) || !txt(rolle)) return null;
+  const id = `zuordnung:${txt(wurzel)}>${txt(ziel.art)}:${txt(ziel.id)}>${txt(rolle)}`;
+  const bis = `${txt(name) || txt(wurzel)} → ${txt(zielText) || txt(ziel.id)} (${txt(ziel.art)} · ${txt(rolle)})`;
+  return plan(id, { art: "zuordnung", wurzel: txt(wurzel), ziel: { art: txt(ziel.art), id: txt(ziel.id) }, rolle: txt(rolle) }, [
+    schritt(id, 1, TOR.ZEIGER_SETZEN, { wurzel: txt(wurzel), ziel: { art: txt(ziel.art), id: txt(ziel.id) }, rolle: txt(rolle) },
+      `Zuordnung setzen: ${bis}`, "Das Dokument steht im Register und ist nicht gelöscht"),
+    schritt(id, 2, TOR.NEU_BERECHNEN, {}, "Deckung neu berechnen", null),
+  ]);
+}
+
 /** UN REPORT REVIENT À SA DATE, OU SUR UN FAIT NOUVEAU. `fakt` est
  *  l'empreinte du fait au moment du report ; `faktJetzt` celle d'aujourd'hui. */
 export function wiedervorlage({ bis = null, fakt = null } = {}, { heute = null, faktJetzt = null } = {}) {

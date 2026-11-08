@@ -83,8 +83,8 @@
               "2026-10": { "soll": 168, "ist": 202.05, "vormonat": 19, "aufbau": 34.05, "abbau": 0, "neu": 53.05 } },
     "NW02": { "2026-09": { "soll": 168, "ist": 200, "vormonat": -2, "aufbau": 32, "abbau": 0, "neu": 30 },
               "2026-10": { "soll": 168, "ist": 195.93, "vormonat": 30, "aufbau": 27.93, "abbau": 0, "neu": 57.93 } },
-    "NW03": { "2026-09": { "soll": 100, "ist": 190.5, "vormonat": 6, "aufbau": 90.5, "abbau": 0, "neu": 96.5 },
-              "2026-10": { "soll": 100, "ist": 190.69, "vormonat": 96.5, "aufbau": 90.69, "abbau": 0, "neu": 187.19 } }
+    "NW03": { "2026-09": { "soll": 100, "ist": 182.5, "vormonat": 6, "aufbau": 82.5, "abbau": 0, "neu": 88.5 },
+              "2026-10": { "soll": 100, "ist": 190.69, "vormonat": 88.5, "aufbau": 90.69, "abbau": 0, "neu": 179.19 } }
   },
 
   "vma": {

@@ -1,3 +1,4 @@
+/* global process */   // 28.10.2026 EXT-31 : le banc lit process.cwd() (no-undef, préexistant)
 // ============================================================
 //  BANC · ABW-CPU-SIGNAL-FANOUT (22.10.2026) — UNE ÉCRITURE NE DEVIENT PAS
 //  N × K LECTURES.
@@ -131,21 +132,23 @@ describe("⑦ une relecture TOTALE au plus une fois par intervalle, la suivante 
     let totales = 0; let reportees = 0;
     for (let i = 0; i < 10; i++) {
       const r = E.invalidierungFuer({ tout: false, keys: ["state:inconnue", "state:eventlog"] }, drossel);
+      // 28.10.2026 · EXT-31 P04 (Entscheid Koordinator #38) : une clé inconnue ne relit plus tout — sa famille ou rien ; `tout` relit tout.
       if (r.alle) totales += 1;
       else {
-        expect(r.aufgeschoben).toBe(true);
+        expect(r.aufgeschoben).toBeUndefined();
         expect(r.queryKeys).toEqual([["eventlog"]]);   // les lecteurs connus, eux, tout de suite
-        drossel.nachholen(() => { reportees += 1; });
+        if (r.aufgeschoben) drossel.nachholen(() => { reportees += 1; });
       }
       u.bis(1000);
     }
-    expect(totales).toBe(1);
+    expect(totales).toBe(0);
     u.bis(60_000);
-    expect(reportees).toBe(1);
+    expect(reportees).toBe(0);
   });
 
   it("sans frein, la règle d'avant tient mot pour mot (une clé inconnue relit tout)", () => {
-    expect(E.invalidierungFuer({ tout: false, keys: ["state:inconnue"] }).alle).toBe(true);
+    // 28.10.2026 · EXT-31 P04 (Entscheid Koordinator #38) : une clé inconnue ne relit plus tout — sa famille ou rien ; `tout` relit tout.
+    expect(E.invalidierungFuer({ tout: false, keys: ["state:inconnue"] }).alle).toBe(false);
   });
 });
 

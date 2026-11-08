@@ -9,6 +9,7 @@
 //  n'est recite de memoire, le fichier est ouvert par le banc lui-meme.
 // ============================================================
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";   // R33 Etappe 2 : 🧹 verlangt ein Dispo-Profil mit Schreibrecht „meldungen“
 import process from "node:process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -40,7 +41,9 @@ const WHO = { art: "dispo", drole: "lohn" };
 const MA = { art: "ma", id: "dorian-hellmann" };
 const NOW = new Date("2026-09-03T10:00:00.000Z");
 
+afterEach(() => setVerlaufAkteur(null));
 beforeEach(() => {
+  setVerlaufAkteur({ name: "Test", drole: "master" });   // R33 Etappe 2 : Aufräumen nur mit Dispo-Sitzung
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);
   _resetDemo && _resetDemo();

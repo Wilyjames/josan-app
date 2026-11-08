@@ -1,0 +1,135 @@
+// ============================================================
+//  EXT-21 · 28.10.2026 — HOTFIX 3.5.2 · LA VUE « Papierkorb » (schlicht).
+//
+//  Inhaber 12:16Z : « c'est un hotfix » — une liste : was, wer, wann, Grund ;
+//  un bouton « Wiederherstellen » pour Admin/GF. Rien d'autre (pas de filtre,
+//  pas de vidage : endgültig leeren reste au serveur, master ou 30 jours).
+//  Sans droit de lecture : rien n'est rendu. Le refus de la porte revient
+//  tel quel dans le toast.
+// ============================================================
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { berlinZeit } from "../../../lib/dates.js";
+import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
+import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigVerlaufNachziehen, PAPIERKORB_QK } from "../repository.js";
+
+// 3.5.5 (EXT-21) : les phrases des refus du serveur (GRUND) vivent dans
+// logic.js (PAPIERKORB_GRUND) — un composant n'exporte que des composants
+// (react-refresh), et le banc ext21/papierkorb-ansicht-plan les lit là.
+// Domaine « plan » (Wochenplan) : kasten / tag / person, avec les refus
+// woche_fehlt, monat_geschlossen, sid_vorhanden, schicht_fehlt, tag_belegt,
+// kasten_zuerst. La signature du composant garde sa ligne : le registre
+// LAUF 4 (LIENS-LAUF-4.json) ancre la lecture du Papierkorb à cette ligne.
+
+const wannText = (iso) => (iso ? berlinZeit(iso) : "—");
+
+export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen = papierkorbLesen, wiederherstellen = papierkorbWiederherstellen, endgueltig = papierkorbEndgueltigLoeschen, fragen = frage }) {
+  const darfLesen = darfPapierkorbLesen(drole);
+  const darfZurueck = darfPapierkorbWiederherstellen(drole); const darfEndgueltig = darfPapierkorbEndgueltigLoeschen(drole);   // QCM K12.8b (Inhaber 30.10.2026) : « bouton « Supprimer définitivement » réservé à l'administrateur », Spiegel der Porte papierkorb_leeren. Auf der bestehenden Zeile, weil LIENS-LAUF-4 vier liens an Zeile 46 dieser Datei ankert (die Verlaufszeile in `zurueck`) — diese Datei bleibt oberhalb davon zeilenneutral
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: PAPIERKORB_QK, queryFn: lesen, enabled: darfLesen });
+  const [laeuft, setLaeuft] = useState(null);
+  const zeilen = q.data ? q.data.map(papierkorbZeile) : (q.isError ? [] : null);
+  const fehler = q.isError ? String((q.error && q.error.message) || q.error) : "";
+
+  if (!darfLesen) return null;
+
+  async function zurueck(z) {
+    setLaeuft(z.id);
+    try {
+      const r = await wiederherstellen(z.id);
+      if (r && r.ok) {
+        toast(tt("Wiederhergestellt") + `: ${z.was}`);
+        // RETEST-355 R5 : la ligne « wiederhergestellt » doit se lire dans le Verlauf de ce poste.
+        try { await papierkorbVerlaufNachziehen((q.data || []).find((x) => x.id === z.id), z.was); } catch { /* journal */ }
+      }
+      else toast(tt(GRUND[r && r.grund] || "Wiederherstellen nicht möglich."), "err");
+      await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
+      if (r && r.ok) qc.invalidateQueries({ queryKey: DOKUMENTE_QK });   // la fiche revenue dans la liste des Ausgangsdokumente
+    } catch (e) {
+      toast(String((e && e.message) || e), "err");
+    } finally { setLaeuft(null); }
+  }
+
+  // ============================================================
+  //  QCM K12.8b — DIE ENDGÜLTIGE LÖSCHUNG, EINE ZEILE, MIT DEM WORT.
+  //
+  //  Sie ist nicht rückgängig zu machen: die Zeile verlässt den Papierkorb
+  //  und wandert NICHT in die Sicherung der täglichen Purge (die gilt der
+  //  Frist, nicht dem Griff — `papierkorb_leeren` löscht, Migration
+  //  20261030270000). Darum verlangt die Box das getippte Wort LÖSCHEN und
+  //  nicht nur einen Druck: `frage({ wort })` ist für genau diesen Fall
+  //  gebaut (lib/frage.js: « taper « LÖSCHEN » est un acte volontaire,
+  //  toucher un bouton ne l'est pas toujours »).
+  //
+  //  Das Urteil fällt am Server. Der Knopf ist der Spiegel — er erspart dem
+  //  Administrator den Weg zu einem Refus, er ERSETZT ihn nicht.
+  // ============================================================
+  async function endgueltigLoeschen(z) {
+    const ja = await fragen({
+      titel: tt("Endgültig löschen?"),
+      gefahr: true,
+      text: z.was,
+      details: tt("Dieser Eintrag verlässt den Papierkorb sofort und für immer. Er kommt nicht in die Sicherung der täglichen Purge — die gilt nur für Einträge, die 30 Tage alt geworden sind. Es gibt keinen Weg zurück."),
+      wort: "LÖSCHEN",
+      okLabel: tt("Endgültig löschen"),
+    });
+    if (!ja) return;
+    setLaeuft(z.id);
+    try {
+      const roh = (q.data || []).find((x) => x.id === z.id);
+      const r = await endgueltig(z.id);
+      if (r && r.ok) {
+        toast(tt("Endgültig gelöscht") + `: ${z.was}`);
+        try { await papierkorbEndgueltigVerlaufNachziehen(roh, z.was); } catch { /* journal */ }
+      } else {
+        // `papierkorb_leeren` gibt `found` zurück: false heißt, die Zeile war
+        // schon fort (ein zweiter Klick, ein anderer Posten, die Purge).
+        toast(tt("Der Eintrag war schon fort — nichts gelöscht."), "err");
+      }
+      await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
+    } catch (e) {
+      toast(String((e && e.message) || e), "err");
+    } finally { setLaeuft(null); }
+  }
+
+  return (
+    <section className="card" data-testid="papierkorb">
+      <h3 className="pk-titel"><LinienIcon name="box" size={20} />{tt("Papierkorb")}</h3>
+      {/* QCM K12.8b : der Satz sagt jetzt auch, dass die Frist-Purge täglich
+          läuft und eine Sicherung schreibt — und dass der ausdrückliche Griff
+          des Administrators das NICHT tut. Beides gehört zur Zusage. */}
+      <p className="muted">{tt("Gelöschte Einträge liegen hier zuerst. Nach 30 Tagen holt sie ein täglicher Lauf heraus und legt sie vorher in eine Sicherung. Der Administrator kann einen Eintrag ausdrücklich endgültig löschen — dieser Griff schreibt keine Sicherung.")}</p>
+      {fehler && <div className="hint orange" role="status" data-testid="papierkorb-fehler">{fehler}</div>}
+      {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
+        : zeilen.length === 0 ? <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>
+        : (
+          <div className="pk-rahmen"><table className="tbl pk-tbl"><thead><tr>
+            <th>{tt("Domäne")}</th><th>{tt("Was")}</th><th>{tt("Wer")}</th><th>{tt("Wann")}</th><th>{tt("Grund")}</th><th></th>
+          </tr></thead><tbody>
+            {zeilen.map((z) => (
+              <tr key={z.id} data-testid="papierkorb-zeile" data-id={z.eintragId}>
+                <td data-testid="papierkorb-domaene">{tt(z.domaene)}{z.teil && <div className="muted">{z.teil}</div>}</td>
+                <td>{z.was}{z.art && <div className="muted">{tt(z.art)}</div>}</td>
+                <td>{z.wer === "System" ? tt("System") : z.wer}</td>
+                <td>{wannText(z.wann)}</td>
+                <td>{z.grund || <span className="muted">—</span>}</td>
+                <td className="pk-akt-zelle"><div className="pk-akt">
+                  {z.zurueck ? <span className="muted" data-testid="papierkorb-zurueck">{tt("wiederhergestellt")} {wannText(z.zurueck)}</span>
+                    : darfZurueck && (
+                      <button type="button" className="btn-ghost sm" data-testid="papierkorb-wiederherstellen"
+                        disabled={laeuft === z.id} onClick={() => zurueck(z)}><LinienIcon name="zurueck" size={15} />{tt("Wiederherstellen")}</button>)}
+                  {/* QCM K12.8b : auch neben einer schon wiederhergestellten
+                      Zeile — sie liegt weiter im Papierkorb und zählt für die
+                      Frist. Nur der Administrator sieht den Knopf. */}
+                  {darfEndgueltig && (
+                    <button type="button" className="btn-danger sm" data-testid="papierkorb-endgueltig"
+                      disabled={laeuft === z.id} onClick={() => endgueltigLoeschen(z)}><LinienIcon name="kreuz" size={15} />{tt("Endgültig löschen")}</button>)}
+                </div></td>
+              </tr>))}
+          </tbody></table></div>)}
+    </section>
+  );
+}

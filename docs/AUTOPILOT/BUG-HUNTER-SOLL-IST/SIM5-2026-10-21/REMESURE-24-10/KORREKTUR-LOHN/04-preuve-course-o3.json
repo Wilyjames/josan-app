@@ -1,0 +1,662 @@
+{
+ "schema": "sim5-korrektur-lohn-preuve-course-o3-v2",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-24T21:46:25.267Z",
+ "ordre": "Wilfrid, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
+ "build_servi_pendant_cette_preuve": "index-Biw7pYda.js",
+ "avertissement_bascule": "le staging a basculé pendant ma passe : contre-épreuve / geste / re-mesure du matin sur « index-Cj1OXjO1.js », cette preuve sur « index-Biw7pYda.js ». Le verdict ci-dessous ne vaut que pour ce dernier code.",
+ "etat_de_la_donnee_a_la_fin": "RENDUE AU SOLL — catalogue 100 SI = 1, 150 SA = 2, les 5 sujets PASS",
+ "mecanisme_mis_en_accusation": {
+  "src/legacy/App.jsx:14047": "setZusatz construit Z depuis le `sd` du dernier rendu",
+  "src/legacy/App.jsx:2445-2448": "setStammdaten dépose un instantané ENTIER via stammdatenFolge.plane",
+  "src/lib/letzteSchreibfolge.js:55-57": "plane fait `wartend = wert` — ce qui attendait est REMPLACÉ, pas fusionné"
+ },
+ "echelle": [
+  {
+   "id": "R0-MEME-TACHE",
+   "ecart_ms": 0,
+   "tache": "meme"
+  },
+  {
+   "id": "R1-0MS",
+   "ecart_ms": 0,
+   "tache": "deux"
+  },
+  {
+   "id": "R2-60MS",
+   "ecart_ms": 60,
+   "tache": "deux"
+  },
+  {
+   "id": "R3-250MS",
+   "ecart_ms": 250,
+   "tache": "deux"
+  },
+  {
+   "id": "R4-1000MS",
+   "ecart_ms": 1000,
+   "tache": "deux"
+  }
+ ],
+ "essais": [
+  {
+   "id": "R0-MEME-TACHE",
+   "tache": "meme",
+   "ecart_ms": 0,
+   "a": 4,
+   "b": 11,
+   "intitule": "les deux `input` dans la MÊME tâche JS — le rendu partagé est garanti, le mécanisme est isolé",
+   "ok": true,
+   "valide": true,
+   "build_servi": "index-Biw7pYda.js",
+   "ecart_reel_ms": 719.7000000000698,
+   "dispatch": {
+    "mode": "même tâche JS",
+    "a": true,
+    "b": true,
+    "ecart_reel_ms": 719.7000000000698
+   },
+   "avant": {
+    "colonne_A": "100 SI",
+    "valeur_A": "1",
+    "colonne_B": "150 SA",
+    "valeur_B": "2"
+   },
+   "saisi": {
+    "A": "4",
+    "B": "11"
+   },
+   "ecritures_observees": [
+    {
+     "n": 1,
+     "a_ms": 3043,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1566,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 4,
+      "150": 2,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    },
+    {
+     "n": 2,
+     "a_ms": 3805,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 4,
+      "150": 11,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    }
+   ],
+   "observatoire": {
+    "corps_de_requete_vus": 36,
+    "corps_non_exposes": 0,
+    "ecritures_de_paie_vues": 2
+   },
+   "toasts": [],
+   "relu_apres_rechargement": {
+    "A": "4",
+    "B": "11"
+   },
+   "saisie_perdue": null,
+   "verdict": "AUCUNE PERTE — les deux saisies ont tenu"
+  },
+  {
+   "id": "R1-0MS",
+   "tache": "deux",
+   "ecart_ms": 0,
+   "a": 5,
+   "b": 12,
+   "intitule": "deux tâches JS enchaînées sans attente (setTimeout 0) — un collage, ou une tabulation très rapide",
+   "ok": true,
+   "valide": true,
+   "build_servi": "index-Biw7pYda.js",
+   "ecart_reel_ms": 291.80000000004657,
+   "dispatch": {
+    "mode": "deux tâches, écart demandé 0 ms",
+    "a": true,
+    "b": true,
+    "ecart_reel_ms": 291.80000000004657
+   },
+   "avant": {
+    "colonne_A": "100 SI",
+    "valeur_A": "4",
+    "colonne_B": "150 SA",
+    "valeur_B": "11"
+   },
+   "saisi": {
+    "A": "5",
+    "B": "12"
+   },
+   "ecritures_observees": [
+    {
+     "n": 1,
+     "a_ms": 1445,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 5,
+      "150": 11,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    },
+    {
+     "n": 2,
+     "a_ms": 2319,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 5,
+      "150": 12,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    }
+   ],
+   "observatoire": {
+    "corps_de_requete_vus": 59,
+    "corps_non_exposes": 0,
+    "ecritures_de_paie_vues": 2
+   },
+   "toasts": [],
+   "relu_apres_rechargement": {
+    "A": "5",
+    "B": "12"
+   },
+   "saisie_perdue": null,
+   "verdict": "AUCUNE PERTE — les deux saisies ont tenu"
+  },
+  {
+   "id": "R2-60MS",
+   "tache": "deux",
+   "ecart_ms": 60,
+   "a": 6,
+   "b": 13,
+   "intitule": "60 ms entre les deux saisies — une dactylographie rapide",
+   "ok": true,
+   "valide": true,
+   "build_servi": "index-Biw7pYda.js",
+   "ecart_reel_ms": 332.5999999999767,
+   "dispatch": {
+    "mode": "deux tâches, écart demandé 60 ms",
+    "a": true,
+    "b": true,
+    "ecart_reel_ms": 332.5999999999767
+   },
+   "avant": {
+    "colonne_A": "100 SI",
+    "valeur_A": "5",
+    "colonne_B": "150 SA",
+    "valeur_B": "12"
+   },
+   "saisi": {
+    "A": "6",
+    "B": "13"
+   },
+   "ecritures_observees": [
+    {
+     "n": 1,
+     "a_ms": 1233,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 6,
+      "150": 12,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    },
+    {
+     "n": 2,
+     "a_ms": 2063,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 6,
+      "150": 13,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    }
+   ],
+   "observatoire": {
+    "corps_de_requete_vus": 44,
+    "corps_non_exposes": 0,
+    "ecritures_de_paie_vues": 2
+   },
+   "toasts": [],
+   "relu_apres_rechargement": {
+    "A": "6",
+    "B": "13"
+   },
+   "saisie_perdue": null,
+   "verdict": "AUCUNE PERTE — les deux saisies ont tenu"
+  },
+  {
+   "id": "R3-250MS",
+   "tache": "deux",
+   "ecart_ms": 250,
+   "a": 7,
+   "b": 14,
+   "intitule": "250 ms — un geste humain ordinaire d'une cellule à l'autre",
+   "ok": true,
+   "valide": true,
+   "build_servi": "index-Biw7pYda.js",
+   "ecart_reel_ms": 438.69999999995343,
+   "dispatch": {
+    "mode": "deux tâches, écart demandé 250 ms",
+    "a": true,
+    "b": true,
+    "ecart_reel_ms": 438.69999999995343
+   },
+   "avant": {
+    "colonne_A": "100 SI",
+    "valeur_A": "6",
+    "colonne_B": "150 SA",
+    "valeur_B": "13"
+   },
+   "saisi": {
+    "A": "7",
+    "B": "14"
+   },
+   "ecritures_observees": [
+    {
+     "n": 1,
+     "a_ms": 1151,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 7,
+      "150": 13,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    },
+    {
+     "n": 2,
+     "a_ms": 1597,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 7,
+      "150": 14,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    }
+   ],
+   "observatoire": {
+    "corps_de_requete_vus": 54,
+    "corps_non_exposes": 0,
+    "ecritures_de_paie_vues": 2
+   },
+   "toasts": [],
+   "relu_apres_rechargement": {
+    "A": "7",
+    "B": "14"
+   },
+   "saisie_perdue": null,
+   "verdict": "AUCUNE PERTE — les deux saisies ont tenu"
+  },
+  {
+   "id": "R4-1000MS",
+   "tache": "deux",
+   "ecart_ms": 1000,
+   "a": 8,
+   "b": 16,
+   "intitule": "1000 ms — le témoin haut : React a tout le temps de recommitter",
+   "ok": true,
+   "valide": true,
+   "build_servi": "index-Biw7pYda.js",
+   "ecart_reel_ms": 1194.7999999999302,
+   "dispatch": {
+    "mode": "deux tâches, écart demandé 1000 ms",
+    "a": true,
+    "b": true,
+    "ecart_reel_ms": 1194.7999999999302
+   },
+   "avant": {
+    "colonne_A": "100 SI",
+    "valeur_A": "7",
+    "colonne_B": "150 SA",
+    "valeur_B": "14"
+   },
+   "saisi": {
+    "A": "8",
+    "B": "16"
+   },
+   "ecritures_observees": [
+    {
+     "n": 1,
+     "a_ms": 645,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 8,
+      "150": 14,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    },
+    {
+     "n": 2,
+     "a_ms": 1575,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 8,
+      "150": 16,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    },
+    {
+     "n": 3,
+     "a_ms": 27450,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1567,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 1,
+      "150": 16,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    },
+    {
+     "n": 4,
+     "a_ms": 49404,
+     "methode": "PATCH",
+     "chemin": "/rest/v1/app_state",
+     "taille_corps": 1566,
+     "funktionsZusaetze_dans_le_corps": {
+      "100": 1,
+      "150": 2,
+      "175": 1.2,
+      "200": 0,
+      "225": 0.8,
+      "250": 1.2,
+      "275": 2.4,
+      "300": 2.4,
+      "325": 1.2,
+      "350": 2.4,
+      "375": 1.2,
+      "400": 2.4,
+      "425": 1.2
+     }
+    }
+   ],
+   "observatoire": {
+    "corps_de_requete_vus": 49,
+    "corps_non_exposes": 0,
+    "ecritures_de_paie_vues": 2
+   },
+   "toasts": [],
+   "relu_apres_rechargement": {
+    "A": "8",
+    "B": "16"
+   },
+   "saisie_perdue": null,
+   "verdict": "AUCUNE PERTE — les deux saisies ont tenu"
+  }
+ ],
+ "seuil_observe": "aucune perte à aucun rung de l'échelle",
+ "rungs_valides": 5,
+ "rungs_refuses_comme_vides": 0,
+ "remise_en_etat": [
+  {
+   "colonne": "100 SI",
+   "essai": 1,
+   "remis_a": "1",
+   "relu_apres_rechargement": "1",
+   "ok": true
+  },
+  {
+   "colonne": "150 SA",
+   "essai": 1,
+   "remis_a": "2",
+   "relu_apres_rechargement": "2",
+   "ok": true
+  }
+ ],
+ "remise_ok": true,
+ "verdict_final": {
+  "catalogue": {
+   "100 SI": {
+    "attendu": 1,
+    "lu": 1,
+    "verdict": "PASS"
+   },
+   "150 SA": {
+    "attendu": 2,
+    "lu": 2,
+    "verdict": "PASS"
+   }
+  },
+  "sujets": {
+   "Alice Muster": {
+    "attendu": {
+     "grundlohn": 20,
+     "fonction": "150 SA",
+     "zusatz": 2,
+     "zusatz_source": "global",
+     "total": 22,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 20,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "2",
+    "taux_total_lu": 22,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Benoit Muster": {
+    "attendu": {
+     "grundlohn": 18,
+     "fonction": "100 SI",
+     "zusatz": 1,
+     "zusatz_source": "global",
+     "total": 19,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 18,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "19 €/h · 18 € geerbt + 1 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "1",
+    "taux_total_lu": 19,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Cem Muster": {
+    "attendu": {
+     "grundlohn": 19,
+     "fonction": "150 SA",
+     "zusatz": 2,
+     "zusatz_source": "global",
+     "total": 21,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 19,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "2",
+    "taux_total_lu": 21,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Daria Muster": {
+    "attendu": {
+     "grundlohn": 17,
+     "fonction": "100 SI",
+     "zusatz": 1,
+     "zusatz_source": "global",
+     "total": 18,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 17,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "18 €/h · 17 € geerbt + 1 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "1",
+    "taux_total_lu": 18,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Elena Beispiel": {
+    "attendu": {
+     "grundlohn": 20,
+     "fonction": "150 SA",
+     "zusatz": 3,
+     "zusatz_source": "eigen",
+     "total": 23,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 20,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "23 €/h · 20 € geerbt + 3 € eigen",
+    "zusatz_individuel_lu": "3",
+    "zusatz_individuel_placeholder": "2",
+    "taux_total_lu": 23,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "eigen",
+    "verdict": "PASS",
+    "ecarts": []
+   }
+  }
+ },
+ "verdict_final_global": "PASS",
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

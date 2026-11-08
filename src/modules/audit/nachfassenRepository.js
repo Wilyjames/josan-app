@@ -50,7 +50,7 @@ export const NACHFASSEN_KEY = "state:nachfassen";
 // pour ça. Une relance ne s'empile plus : elle remplace son propre regard.
 const leer = () => ({ eintraege: {} });
 const laden = async () => (await sGet(NACHFASSEN_KEY, leer())) || leer();
-const clean = (x) => String(x == null ? "" : x).trim();
+const clean = (x) => String(x == null ? "" : x).trim(), NACHFASS_DOPPELKLICK_MS = 60 * 1000;   // 04.11.2026 · AUD-GATE-SWEEP : fenêtre du second clic
 
 /** Trace best-effort : un journal muet ne fait jamais échouer le geste —
  *  c'est le mot pour mot de `notation/repository.js:160`. */
@@ -98,26 +98,29 @@ const _roh = {
   async nachfassen({ art, refId, werkstunden = null, jetzt = null } = {}) {
     const a = clean(art), r = clean(refId);
     if (!a || !r) throw new Error("Nachfassen ohne Anfrage");
-    const meldung = nachfassMeldung({ art: a, refId: r, werkstunden,
-      autor: (verlaufAkteur() || {}).name || "", ts: jetzt || new Date().toISOString() });
-    if (!meldung) throw new Error("Nachfassen: unbekannte Warteschlange „" + a + "“");
     const schluessel = nachfassId(a, r);
     const s = await laden();
     const eintraege = { ...((s && s.eintraege) || {}) };
-    // LE SECOND CLIC EST RECONNU ET RENDU, SANS RIEN ÉCRIRE. La garde teste
-    // un CHAMP du regard relu, et non son absence : une absence ne stoppe
-    // jamais un rejeu (c'est la polarité que la maison nomme).
-    const schon = eintraege[schluessel];
-    if (schon && clean(schon.ts) === clean(meldung.ts))
-      return { meldung, nachgefasstAm: clean(schon.ts), wiederholung: true };
-    const eintrag = { id: schluessel, art: a, refId: r, ts: meldung.ts,
+    // R3.3 (Inhaber, Etappe 2 point 4) : le rang de la relance, lu au magasin.
+    const vor = eintraege[schluessel];
+    const vorNummer = vor ? (Number.isInteger(vor.nummer) && vor.nummer > 0 ? vor.nummer : 1) : 0;
+    const meldung = nachfassMeldung({ art: a, refId: r, werkstunden, nummer: vorNummer + 1,
+      autor: (verlaufAkteur() || {}).name || "", ts: jetzt || new Date().toISOString() });
+    if (!meldung) throw new Error("Nachfassen: unbekannte Warteschlange „" + a + "“");
+    // LE SECOND CLIC EST RECONNU ET RENDU, SANS RIEN ÉCRIRE. La garde teste un CHAMP du regard relu (son ts), et non son absence.
+    // 04.11.2026 · AUD-GATE-SWEEP — le ts égal ne tenait qu'avec une heure INJECTÉE ; à l'écran `jetzt` manque : un clic dans la minute est la même relance.
+    const schon = eintraege[schluessel], abstand = schon ? Date.parse(meldung.ts) - Date.parse(clean(schon.ts)) : NaN;
+    const zweiterKlick = schon && (clean(schon.ts) === clean(meldung.ts) || (abstand >= 0 && abstand < NACHFASS_DOPPELKLICK_MS));
+    if (zweiterKlick)
+      return { meldung: { ...meldung, nummer: vorNummer || 1 }, nachgefasstAm: clean(schon.ts), wiederholung: true };
+    const eintrag = { id: schluessel, art: a, refId: r, ts: meldung.ts, nummer: meldung.nummer,
       autor: meldung.autor, akteurRolle: (verlaufAkteur() || {}).drole || "", rollen: meldung.rollen };
     eintraege[schluessel] = eintrag;
     await sSet(NACHFASSEN_KEY, { ...s, eintraege });
     // L'auteur et l'heure au Verlauf — l'ordre le demande nommément.
     await spure({ aktion: "qm_nachgefasst", ziel: eintrag.id,
       nachher: { art: a, refId: r, rollen: meldung.rollen, ts: eintrag.ts } });
-    return { meldung, nachgefasstAm: eintrag.ts };
+    return { meldung, nachgefasstAm: eintrag.ts, vorherNummer: vorNummer || null };
   },
 };
 
@@ -153,6 +156,15 @@ export async function nachfassGlockeLaeuten(ergebnis) {
   if (!ergebnis || ergebnis.wiederholung) return false;
   const lot = nachfassGlocken(ergebnis.meldung);
   if (!lot.length) return false;
-  try { await notificationsRepository.sendeAlle(lot); return true; }
+  try { await notificationsRepository.sendeAlle(lot); }
   catch (err) { console.warn("[nachfassen] Glocke", err); return false; }
+  // R3.3 (Inhaber, Etappe 2 point 4) : la cloche de la relance PRECEDENTE part
+  // — la nouvelle la remplace, sans empiler. Un retrait rate ne defait pas
+  // l'envoi qui vient de reussir.
+  if (ergebnis.vorherNummer) {
+    const alt = nachfassGlocken({ ...ergebnis.meldung, nummer: ergebnis.vorherNummer }).map((n) => n.id);
+    try { await notificationsRepository.zurueckziehenAlle(alt); }
+    catch (err) { console.warn("[nachfassen] alte Glocke", err); }
+  }
+  return true;
 }

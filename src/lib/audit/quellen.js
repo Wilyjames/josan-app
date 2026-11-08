@@ -29,7 +29,8 @@
 //  jusqu'au jour où la maison enregistrera ce jour-là.
 // ============================================================
 import { clean, slug } from "../format.js";
-import { pflichtenFuer, deckungVon, DECKUNG, PFLICHT_ART } from "../pflichten/index.js";
+import { berlinTag } from "../dates.js";
+import { pflichtenFuer, PFLICHT_ART } from "../pflichten/registre.js"; import { deckungVon, DECKUNG } from "../pflichten/deckung.js";
 // Les clés du constat sont POSÉES par `durchfuehrung/logic.js` et DEMANDÉES
 // ici : deux fabricants d'une même clé finissent toujours par diverger (n°323,
 // et la maison l'a déjà payé au n°319). Une seule autorité des deux côtés.
@@ -250,7 +251,9 @@ export function verlaufFuerProbe({ eintraege = null, refs = null, zeitraum = nul
     const kopf = ref.includes(":") ? ref.slice(0, ref.indexOf(":")) : "";
     const touche = cles.has(ref) || (!!kopf && cles.has(kopf));
     if (!touche) continue;
-    const jour = clean(e.ts || e.am || e.zeit).slice(0, 10);
+    // R3.3 : le jour de BERLIN, pas la tranche UTC (meme regle que S039-7).
+    const roh = clean(e.ts || e.am || e.zeit);
+    const jour = (/^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : berlinTag(roh)) || roh.slice(0, 10);
     // S040-5 ⒝ : une entree SANS date traversait la periode sans etre jugee.
     //  Elle ne peut pas prouver qu un geste a eu lieu dans la periode demandee :
     //  on ne la compte pas quand une periode est demandee. Sans periode, tout

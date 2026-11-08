@@ -422,7 +422,7 @@ describe("§E1 ⑨ — le simulateur montre un scénario sans rien écrire (rece
     expect(r.vorher.ergebnis).toBe(-2000);
     expect(r.nachher.ergebnis).toBe(892);          // −2000 + 2500 + 392
     expect(r.abgelehnt).toHaveLength(1);
-    expect(r.schritte[0].formel).toContain("2500");
+    expect(r.schritte[0].formel).toContain("2.500");   // AUD-D17-301 (04.11.2026) : euro() de-DE « 2.500,00 € »
   });
 });
 

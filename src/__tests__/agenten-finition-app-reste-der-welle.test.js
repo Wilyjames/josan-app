@@ -66,10 +66,14 @@ describe("(C) le repli d'un profil absent est KEIN_PROFIL, plus jamais « master
 //  froid, session morte, refus d'écriture : le congé n'était décompté nulle
 //  part et l'Einsatzleitung recevait quand même l'ordre de libérer.
 // ------------------------------------------------------------
+// 27.10.2026 · R3.2 — la suite a quitté App.jsx pour modules/abwesenheit/wirkung.js
+// (une suite, toutes les portes) : le banc lit désormais LÀ où elle vit, et
+// mesure la même chose — la libération n'arrive qu'après une réservation réussie.
+const WIRKUNG_SRC = readFileSync(path.join(SRC, "modules", "abwesenheit", "wirkung.js"), "utf8");
 const WIRKUNG = (() => {
-  const i = APP.indexOf("const urlaubGenehmigtWirkung=(a)=>{");
-  const j = APP.indexOf("12.08 · DÉFAUT n°111, SECONDE MOITIÉ", i);
-  return APP.slice(i, j);
+  const i = WIRKUNG_SRC.indexOf("export async function urlaubGenehmigtWirkung(");
+  const j = WIRKUNG_SRC.indexOf("export function krankImUrlaubWirkung(", i);
+  return WIRKUNG_SRC.slice(i, j);
 })();
 
 describe("(D) la demande de libération attend la réservation du congé", () => {
@@ -77,29 +81,24 @@ describe("(D) la demande de libération attend la réservation du congé", () =>
     expect(WIRKUNG.length).toBeGreaterThan(500);
     expect(WIRKUNG).toContain("verwaltungRepository.urlaubVerbuchen(");
     expect(WIRKUNG).toContain("verwaltungRepository.einsatzFreigabeAnfordern(");
+    expect(APP, "App.jsx ne garde plus sa copie").not.toContain("verwaltungRepository.urlaubVerbuchen(");
   });
 
   it("② LE DÉFAUT : la libération ne s'exécute plus à côté de la réservation", () => {
-    // Elle vit maintenant dans une fonction NOMMÉE, appelée du `.then`.
-    expect(WIRKUNG).toContain("const freigabeAnfordern=()=>{");
-    expect(WIRKUNG).toContain("freigabeAnfordern();");
-    // …et son seul appel est DANS le `.then` de la réservation.
-    const appels = WIRKUNG.split("freigabeAnfordern();").length - 1;
-    expect(appels, "la libération est appelée ailleurs qu'après la réservation").toBe(1);
-    const then = WIRKUNG.indexOf(".then(r=>{");
-    const catchIdx = WIRKUNG.indexOf(".catch(e=>{console.warn(\"[urlaub] Verbuchung\"");
-    const appel = WIRKUNG.indexOf("freigabeAnfordern();");
-    expect(then).toBeGreaterThan(0);
-    expect(appel, "l'appel n'est pas dans le .then de la réservation").toBeGreaterThan(then);
-    expect(appel, "l'appel est passé après le .catch — donc hors du chemin de succès")
-      .toBeLessThan(catchIdx);
+    // La réservation est ATTENDUE ; la libération ne vient qu'après le try/catch.
+    const resa = WIRKUNG.indexOf("r = await verwaltungRepository.urlaubVerbuchen(");
+    const catchIdx = WIRKUNG.indexOf('console.warn("[urlaub] Verbuchung"');
+    const appel = WIRKUNG.indexOf("verwaltungRepository.einsatzFreigabeAnfordern(");
+    expect(resa).toBeGreaterThan(0);
+    expect(appel, "la libération part avant la fin de la réservation").toBeGreaterThan(catchIdx);
+    expect(WIRKUNG.split("einsatzFreigabeAnfordern(").length - 1).toBe(1);
   });
 
   it("③ sur échec, RIEN n'est réclamé à personne — seul le message d'erreur parle", () => {
-    const cat = WIRKUNG.slice(WIRKUNG.indexOf(".catch(e=>{console.warn(\"[urlaub] Verbuchung\""));
+    const c0 = WIRKUNG.indexOf("} catch (e) {");
+    const cat = WIRKUNG.slice(c0, WIRKUNG.indexOf("\n  }\n", c0));
     expect(cat).toContain("Urlaubstage konnten NICHT vom Konto abgezogen werden");
-    expect(cat, "la libération repart quand même depuis le chemin d'échec")
-      .not.toContain("freigabeAnfordern();");
+    expect(cat, "le chemin d'échec sort avant la libération").toContain("return { ok: false");
     expect(cat).not.toContain("einsatzFreigabeAnfordern(");
     expect(cat).not.toContain("notificationsRepository.sende(");
   });
@@ -162,7 +161,7 @@ describe("(F) le tableau INVENTAR n'a plus de branche morte", () => {
     expect(APP, "la RAISON du retrait n'est plus écrite")
       .toContain("a.verfuegbar<0` ne peut plus etre vrai");
     // Ce qui reste dit le vrai cas : sous le minimum, en rouge.
-    expect(APP).toContain('<td className="r mono b" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>');
+    expect(APP).toContain('<td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>');
   });
 
   it("② LA RAISON, jouée : `lagerInventar` ne rend jamais un disponible négatif", () => {

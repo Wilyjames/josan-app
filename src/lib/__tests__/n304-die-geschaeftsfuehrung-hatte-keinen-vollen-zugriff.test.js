@@ -75,6 +75,40 @@ const POUVOIRS = [
   ["interrupteurs Einzel-QR", "mat-qr-settings"],
 ];
 
+/** LES SEPT SITES du Wortlaut 161 qui posent la question « niveau
+ *  Administrator ? » par l'autorité `istAdmin(drole)` (K1E-06, Bauliste B-09,
+ *  `K1-ENTSCHEIDE-2026-10-31.md` sur `docs/inhaber-entscheide`). Un site est
+ *  repéré par son fichier, le composant qui l'entoure et une ANCRE : un
+ *  littéral de la même ligne qui ne dépend pas de la vérification elle-même,
+ *  pour que le site reste trouvable quand la vérification disparaît. Pas de
+ *  numéro de ligne : App.jsx bouge, l'ancre non. */
+const SIEBEN_ORTE = [
+  { datei: "src/legacy/App.jsx", komponente: "Dispo", anker: "{onViewAsMa&&" },
+  { datei: "src/legacy/App.jsx", komponente: "Dispo", anker: 'data-anker="woerterbuch.tor"' },
+  { datei: "src/legacy/App.jsx", komponente: "MatVerfolgungStandalone", anker: "onOpenConsumed={onMatDeepConsumed} admin=" },
+  { datei: "src/legacy/App.jsx", komponente: "MaterialView", anker: "onOpenConsumed={onMatDeepConsumed} admin=" },
+  { datei: "src/legacy/App.jsx", komponente: "KontoView", anker: "const isAdmin=" },
+  { datei: "src/legacy/App.jsx", komponente: "ShowroomView", anker: "const isAdmin=" },
+  { datei: "src/legacy/App.jsx", komponente: "Stammdaten", anker: "const isAdmin=" },
+];
+const QUELLEN = { "src/legacy/App.jsx": APP };
+const ortName = (o) => `${o.datei} · ${o.komponente} · ${o.anker}`;
+
+/** Ce que le site dit aujourd'hui : « istAdmin(drole) ✓ » s'il porte la
+ *  vérification, sinon la raison, en clair. Le composant va de sa ligne
+ *  `function X(` jusqu'à la prochaine fonction de premier niveau. */
+function ortBefund({ datei, komponente, anker }) {
+  const zeilen = QUELLEN[datei].split(/\r?\n/);
+  const start = zeilen.findIndex((l) => l.startsWith(`function ${komponente}(`));
+  if (start < 0) return `composant ${komponente} introuvable`;
+  let ende = zeilen.findIndex((l, i) => i > start && /^(export )?(async )?function /.test(l));
+  if (ende < 0) ende = zeilen.length;
+  const treffer = zeilen.slice(start, ende).filter((l) => l.includes(anker));
+  if (treffer.length === 0) return "ancre introuvable — le site a disparu";
+  if (treffer.length > 1) return `ancre ambiguë (${treffer.length} lignes)`;
+  return treffer[0].includes("istAdmin(drole)") ? "istAdmin(drole) ✓" : "a perdu sa vérification istAdmin(drole)";
+}
+
 // ==================================================
 //  UNIT — la règle, par la surface exportée
 // ==================================================
@@ -109,7 +143,7 @@ describe("n304 · UNIT — istAdmin dit le niveau Administrator, et rien d'autre
 // ==================================================
 //  SOURCE — là où le défaut vivait, et là où la divergence renaîtrait
 // ==================================================
-describe("n304 · SOURCE — une seule autorité, huit sites, une exception nommée", () => {
+describe("n304 · SOURCE — une seule autorité, sept sites, une exception nommée", () => {
   it("⑥ les DEUX montages de MaterialVerfolgung passent la décision de l'autorité", () => {
     expect(zaehl(APP, "admin={istAdmin(drole)}")).toBe(2);
     expect(zaehl(APP, "<MaterialVerfolgung ")).toBe(2);
@@ -121,8 +155,26 @@ describe("n304 · SOURCE — une seule autorité, huit sites, une exception nomm
 
   it("⑧ plus AUCUN site ne recopie le littéral — c'était la cause de la dérive", () => {
     expect(zaehl(APP, 'drole==="master"||drole==="chefin"')).toBe(0);
-    // Les huit sites que le Wortlaut 161 nomme lisent tous la même autorité.
-    expect(zaehl(APP, "istAdmin(drole)")).toBeGreaterThanOrEqual(8);
+    // Train r363.3 : le compte des sites passe de 8 à 7, et c'est DÉCIDÉ — deux
+    // branches tranchées retirent chacune un site, les deux merges restent :
+    //  · merge 22050c0f1 (fix/w1a-datenschutz) : le site de l'export disparaît.
+    //  · merge 252909b8c (fix/k3-plan-woche) : App.jsx l.5715 lit désormais
+    //    `darfSchreiben("plan",…)` — une porte PLUS fine, pas une porte en moins.
+    // La garantie du Wortlaut 161 ne tient pas au NOMBRE de sites : elle tient au
+    // littéral à 0 (ligne au-dessus, INCHANGÉE), à l'autorité importée de
+    // lib/roles.js (⑨) et à la limite `diagnose` (⑩) — aucun des trois ne bouge.
+    // K1E-06 (B-09) : le banc tient la LISTE des sept sites, pas seulement leur
+    // nombre — si un site perd sa vérification, le rouge NOMME le site.
+    expect(SIEBEN_ORTE.length).toBe(7);
+    expect(new Set(SIEBEN_ORTE.map(ortName)).size).toBe(7);
+    for (const ort of SIEBEN_ORTE) {
+      const befund = ortBefund(ort);
+      expect([ortName(ort), befund], `n304 ⑧ : ${ortName(ort)} — ${befund}`)
+        .toEqual([ortName(ort), "istAdmin(drole) ✓"]);
+    }
+    // Le compte d'avant, INCHANGÉ, après la liste : la liste nomme le site, le
+    // compte reste la borne basse.
+    expect(zaehl(APP, "istAdmin(drole)")).toBeGreaterThanOrEqual(7);
   });
 
   it("⑨ l'autorité est importée de lib/roles.js, pas redéfinie sur place", () => {
@@ -132,6 +184,10 @@ describe("n304 · SOURCE — une seule autorité, huit sites, une exception nomm
     expect(APP).not.toContain("function istAdmin");
   });
 
+  // 27.10.2026 · Inhaber (via coordination) : « QM: auch System-Health/Diagnose
+  // lesend geben (alle Menüs) ». La porte du master reste mot pour mot ; une
+  // SECONDE branche, à côté, ouvre la vue EN LECTURE (nurLesen, gestes grisés)
+  // au profil qui porte `ansicht.diagnose` — jamais par istAdmin.
   it("⑩ LIMITE INCHANGÉE — diagnose garde sa propre porte et n'appelle jamais istAdmin", () => {
     expect(zaehl(APP, 'view==="diagnose"&&drole==="master"')).toBe(1);
     expect(zaehl(APP, 'view==="diagnose"&&istAdmin')).toBe(0);

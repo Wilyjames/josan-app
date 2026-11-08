@@ -6,9 +6,9 @@
 //  « couleur_en_dur_en_ligne », classe INFO) relève deux `style={{color:
 //  "#..."}}` posés en dur dans ce module, sous la famille `.fns` du
 //  bandeau `.geld-banner` :
-//    · GeoLauf.jsx:89   — "#A2332F", EXACTEMENT `C.red` (src/styles.js:23)
+//    · GeoLauf.jsx:89   — "#A2332F", EXACTEMENT `C.red` (src/styles/tokens.js:23)
 //    · AdressenErfassen.jsx:93 et :189 — "#3C6598", EXACTEMENT `C.blue`
-//      (src/styles.js:24)
+//      (src/styles/tokens.js:24)
 //  Doctrine (concept M6, §12.10) : une couleur en dur qui EST la valeur
 //  d'un jeton se retire au profit du jeton — ce n'est pas une couleur de
 //  DONNÉE à motiver, c'est une duplication à corriger. Les deux voisines
@@ -33,12 +33,12 @@ const ADRESSEN = lies("AdressenErfassen.jsx");
 
 describe("M3-HARMONIE chantier D · GeoLauf — le rouge du bandeau sort du jeton, pas d'un hex", () => {
   it("la couleur du jeton est bien celle que le hex portait (rien ne change à l'écran)", () => {
-    expect(C.red).toBe("#A2332F");
+    expect(C.red).toBe("#8E2A2A"); // palette canvas v32 validée par Wilfrid le 05.11.2026
   });
 
   it("le hex a disparu de la source, remplacé par C.red", () => {
     expect(GEOLAUF).not.toMatch(/#A2332F/i);
-    expect(GEOLAUF).toMatch(/style=\{\{\s*color:\s*C\.red\s*\}\}/);
+    expect(GEOLAUF).toMatch(/style=\{\{\s*color:\s*lesbar\(C\.red\)\s*\}\}/);
   });
 
   it("l'import de C depuis styles.js existe", () => {
@@ -77,7 +77,8 @@ describe("M3-HARMONIE chantier D · AdressenErfassen — les deux en-têtes « o
     expect(html).toContain("Mitarbeiter ohne Startadresse");
     // ...et portent la couleur RÉSOLUE du jeton (identique au hex d'avant :
     // C.blue vaut toujours "#3C6598", seule la source a changé).
-    const occ = (html.match(/color:#3c6598/gi) || []).length;
+    // palette canvas v32 validée par Wilfrid le 05.11.2026 : C.blue vaut #2E5C8A ; le rendu suit le jeton.
+    const occ = (html.match(/color:#2e5c8a/gi) || []).length;
     expect(occ).toBe(2);
   });
 });

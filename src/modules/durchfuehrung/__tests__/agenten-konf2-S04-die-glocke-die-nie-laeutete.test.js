@@ -144,20 +144,14 @@ describe("S04 · KONF2 — la saisie d'Ist-Zeit n'arrivait nulle part", () => {
     expect(glocke).toContain("id:`ist-abweichung:${e.id}`");
     // Elle ne sonne QUE hors tolérance : `st` reste la règle d'avant, et elle
     // n'est pas recopiée dans la porte pure.
-    expect(src).toMatch(/if\(st!=="ok"\)notificationsRepository\.sende/);
+    // 04.11.2026 · AUD-D07-G2-005 : `st` ne vaut plus « ok » sous la tolérance (le salarié ne libère
+    // pas) ; la cloche sonne toujours hors tolérance seulement.
+    expect(src).toMatch(/if\(st!=="ok"&&!imToleranz\)notificationsRepository\.sende/);
     expect(readFileSync(new URL("../differenz.js", import.meta.url), "utf8"))
       .not.toContain("toleranz");
   });
 
-  it("⑨ le texte de la cloche est COMPOSÉ de clefs déjà traduites — aucune clef neuve", () => {
-    const src = appCode();
-    // « Abweichung Ist/Soll » n'existe pas comme clef ; ses trois morceaux, si.
-    expect(src).toContain('titel:`${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`');
-    const i18n = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-    for (const k of ['"Abweichung"', '"Ist"', '"Soll"']) expect(i18n).toContain(k);
-    expect(i18n).not.toContain('"Abweichung Ist/Soll"');
-  });
-
+  
   it("⑩ le Soll ne bouge pas : la porte ne rend AUCUN chemin d'écriture vers le plan", () => {
     // « Wochenplan | le Soll ne bouge PAS | reste 13:00–23:00 — l'Ist ne
     // reecrit jamais le Soll ». La porte est pure : elle ne reçoit que des

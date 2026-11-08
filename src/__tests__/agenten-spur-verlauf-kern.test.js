@@ -176,19 +176,24 @@ describe("SPUR · A13 — la rectification et l'age du journal", () => {
   it("REPARE (KETTE) — la marque de rectification ouvre AUSSI les archives", () => {
     const SRC = NETT("../components/RichtigstellungMarke.jsx");
     // On lit le CODE, pas les commentaires : l'import nomme les deux sources…
+    // 26.10.2026 · W2 P16 : l'archive se lit CIBLÉE (`richtigstellungsArchivGezielt`,
+    // la même réduction que `richtigstellungsArchiv(verlaufArchiv())`, banc w2-p16).
     expect(SRC, "RichtigstellungMarke n'importe pas les deux sources")
-      .toMatch(/import\s*\{[^}]*\bverlaufListe\b[^}]*\bverlaufArchiv\b[^}]*\}\s*from\s*"\.\.\/lib\/verlauf\.js"/);
+      .toMatch(/import\s*\{[^}]*\bverlaufListe\b[^}]*\b(?:verlaufArchiv|richtigstellungsArchivGezielt)\b[^}]*\}\s*from\s*"\.\.\/lib\/verlauf\.js"/);
     // …l'archive est bien lue…
-    expect(SRC, "verlaufArchiv() n'est jamais appele").toMatch(/verlaufArchiv\(\)/);
+    expect(SRC, "verlaufArchiv() n'est jamais appele").toMatch(/verlaufArchiv\(\)|richtigstellungsArchivGezielt\(logHolen\(\)\)/);
     // …et elle arrive jusqu'a la jointure, en 3e argument.
     expect(SRC, "l'archive n'atteint pas richtigstellungenZu")
       .toMatch(/richtigstellungenZu\(log,[^;]*archiv\)/);
     // La marque ne devient pas une requete par panneau pour autant : une
     // lecture partagee, jetee a la premiere ecriture (bus aufSchreiben).
-    expect(SRC).toMatch(/ARCHIV_CACHE\s*=\s*Promise\.all\(/);
-    expect(SRC).toMatch(/aufSchreiben\(\(\)\s*=>\s*\{\s*ARCHIV_CACHE\s*=\s*null;?\s*\}\)/);
+    expect(SRC).toMatch(/ARCHIV_CACHE\s*=\s*(?:Promise\.all\(|richtigstellungsArchivGezielt\()/);
+    // 26.10.2026 · PERF WP3 : jetée à la première écriture DU JOURNAL (et non plus de n'importe
+    // quelle clé — présence, sentinelles et cloche écrivent sans cesse au repos).
+    expect(SRC).toMatch(/aufSchreiben\(\(key\)\s*=>\s*\{\s*if\s*\(journalSchluessel\(key\)\)\s*ARCHIV_CACHE\s*=\s*null;?\s*\}\)/);
     // …et la regle de reduction reste PURE, au module, eprouvee ci-dessous.
-    expect(SRC).toMatch(/richtigstellungsArchiv\(arch, log\)/);
+    // (W2 P16 : la réduction ciblée l'applique au module, `richtigstellungsArchivGezielt`.)
+    expect(SRC).toMatch(/richtigstellungsArchiv\(arch, log\)|richtigstellungsArchivGezielt\(logHolen\(\)\)/);
   });
 
   // 03.09.2026 — la reduction que l'ecran applique a l'archive avant la

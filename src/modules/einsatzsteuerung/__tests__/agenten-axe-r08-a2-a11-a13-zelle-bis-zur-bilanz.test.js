@@ -196,7 +196,9 @@ describe("A11 · R08 — l'argent : la cellule posee est la MERE de la paie, une
     const w = semaine();                       // le jour est ouvert, la ligne vide
     expect(weekEinsaetze(w), "pas de nom, pas d'Einsatz").toHaveLength(0);
     expect(computeWeek(w).net).toBe(0);
-    expect(computeWeek(w).bstTage, "le jour de chantier, lui, existe bien").toBe(1);
+    // R35 W1-Rest (règle Écran acceptée par la coordination, 28.10) : la Bilanz ne compte un
+    // Baustellen-Tag que si une PERSONNE y est posée (ou un LN/RE existe) — le poste ouvert n'en est pas un.
+    expect(computeWeek(w).bstTage, "un poste ouvert n'est pas un Baustellen-Tag de la Bilanz").toBe(0);
   });
 });
 

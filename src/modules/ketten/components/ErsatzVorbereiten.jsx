@@ -108,7 +108,7 @@ export default function ErsatzVorbereiten({
         </div>
         {!!ktx && (
           <div className="kf-item-g">
-            {[ktx.abwesender, ktx.baustelle, ktx.datum, ktx.funktion]
+            {[ktx.abwesender, ktx.baustelle, datumAnzeige(ktx.datum), ktx.funktion]
               .filter(Boolean).join(" · ")}
           </div>)}
         {/* ④ LE REMPLAÇANT NON CONFIRMÉ RESTE VISIBLE COMME TEL, et l'écran dit
@@ -246,7 +246,8 @@ export default function ErsatzVorbereiten({
                     <button className="btn-ghost sm" onClick={() => onJa(s.code)}>
                       {tt(SCHIRM_WORT.jaGeben)}
                     </button>)}
-                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && (
+                  {/* K3/fn-kette : l'étape EN ÉCHEC se reprend par « Schritt wiederholen » (KetteSteuerung, porte schrittWiederholen), pas ici. */}
+                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && stand !== "fehlgeschlagen" && (
                     <button className="btn-ghost sm" onClick={() => onSchrittAusfuehren(s.code)}>
                       {tt(stand === "fehlgeschlagen" || stand === "blockiert"
                         ? SCHIRM_WORT.wiederholen : SCHIRM_WORT.ausfuehren)}
@@ -342,3 +343,5 @@ export default function ErsatzVorbereiten({
         </div>)}
     </div>);
 }
+// AUD-D06-G2-006 (04.11.2026) : la date du dossier est ISO (clef de la chaîne) ; l'écran la dit en allemand. EN FIN DE FICHIER : les lignes du haut sont citées par numéro (ANKER-LECTEUR-KONTROLLE, :193).
+function datumAnzeige(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; }

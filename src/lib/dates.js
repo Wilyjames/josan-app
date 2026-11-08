@@ -82,7 +82,9 @@ export function isoJahr(d){
   return x.getUTCFullYear();}
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
 const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
-export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
+const DTF_PUFFER=new Map(),REV_PUFFER=new Map();export function datumsFormat(loc,schluessel,opt){const k=String(loc)+"\u0001"+schluessel;let f=DTF_PUFFER.get(k);if(!f){f=new Intl.DateTimeFormat(loc,opt);DTF_PUFFER.set(k,f);}return f;};export function dateLabel(d){return d instanceof Date&&!isNaN(d)?datumsFormat(activeLocale(),"dateLabel",{day:"2-digit",month:"2-digit",year:"2-digit"}).format(d):"";}   // R3.3 P5b : profil Staging (CPU×4) — `toLocaleDateString(loc, opts)` reconstruit un formateur Intl À CHAQUE appel (≈ 90 µs) ; le même formateur, gardé par (langue, site), rend la même chaîne (≈ 2 µs). Les sites passent des champs explicites : aucun défaut implicite ne change.
+// PERF 03.11.2026 (audit client : monthLabel 45 ms Lohn / 137 ms au démarrage MA, startDatum 73 ms) — le même cache que `datumsFormat`, la clé étant (langue, options) : `d.toLocaleDateString(loc, opt)` ≡ `formatFuer(loc, opt).format(d)` (banc src/__tests__/perf-0311/datums-format.test.js).
+const OPT_PUFFER=new Map();export function formatFuer(loc,opt){const k=String(loc)+"\u0002"+JSON.stringify(opt||{});let f=OPT_PUFFER.get(k);if(!f){f=new Intl.DateTimeFormat(loc,opt);if(OPT_PUFFER.size>=200)OPT_PUFFER.clear();OPT_PUFFER.set(k,f);}return f;}
 // 03.09 (banc zeit-datumsautoritaet ②) — `instanceof Date` est vrai pour une Date
 // INVALIDE : `NaN` traversait les gabarits et `padStart`, et `isoDay` rendait la
 // CLÉ « NaN-NaN-NaN ». Ce n'est pas un formateur d'écran, c'est ce qui DATE ce que
@@ -121,7 +123,7 @@ export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateS
 //  que le lot L06 a mesure rouge est donc a corriger CHEZ LUI, avec
 //  `berlinTag` ; il est signale a la coordination.
 // ============================================================
-export function isoDay(d){return d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
+export function isoDay(d){return d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${ZWEI[d.getMonth()+1]}-${ZWEI[d.getDate()]}`:"";}const ZWEI=Array.from({length:32},(_,i)=>String(i).padStart(2,"0"));   // r3638 TEMPO (Profil Deploy dates.js:124) : même texte, sans padStart à chaque appel
 // 03.09 (banc zeit-datumsautoritaet ⑥) — `mon.getTime()` sans garde levait un
 // TypeError sur le `monday` que la maison stocke elle-même en CHAÎNE ISO
 // (`monday: …toISOString()`, cf. woche.test.js). `weekLabel`, sa voisine immédiate,
@@ -149,7 +151,7 @@ export function montagVonWeekTag(tag){
   const d=new Date(jahrMo,monMo-1,tagMo);
   return isNaN(d)||d.getMonth()!==monMo-1?null:d;}
 export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+6*86400000):null;
-  const range=m&&e?`${m.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,"")}-${e.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"})}`:w.tag;
+  const range=m&&e?`${datumsFormat(activeLocale(),"weekLabelA",{day:"2-digit",month:"2-digit"}).format(m).replace(/\.$/,"")}-${datumsFormat(activeLocale(),"dateLabel",{day:"2-digit",month:"2-digit",year:"2-digit"}).format(e)}`:w.tag;
   return `${tt("KW")} ${m?String(isoWeek(m)).padStart(2,"0"):"?"} · ${range}`;}
 // 03.09 (banc zeit-datumsautoritaet ③) — `tag` n'était ni validé ni converti :
 // `d.getDate()+"3"` ne s'additionne pas, il CONCATÈNE (10+"3" → "103"), et
@@ -219,7 +221,7 @@ export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=
 //  ECRIT a l'INSTANT PRESENT se fait par `berlinTag` / `berlinTageDiff`, et
 //  `isoDay` juste au-dessus le nomme desormais aussi (defaut route par L06).
 // ============================================================
-export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
+export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){let ms=REV_PUFFER.get(x);if(ms===undefined){ms=new Date(x).getTime();if(REV_PUFFER.size>=20000)REV_PUFFER.clear();REV_PUFFER.set(x,ms);}return Number.isNaN(ms)?null:new Date(ms);}return null;}   // R3.3 P5b : la chaîne déjà lue n'est plus re-analysée (profil Staging : dates.js:222 0,4–0,7 s au boot) ; une Date NEUVE à chaque appel, comme avant (l'appelant peut la modifier)
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 
 // ------------------------------------------------------------
@@ -378,8 +380,10 @@ export const BERLIN_TZ="Europe/Berlin";
 const BERLIN_TAG_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:BERLIN_TZ,year:"numeric",month:"2-digit",day:"2-digit"});
 /** Le jour CALENDAIRE de Berlin auquel un instant appartient, « AAAA-MM-JJ ». */
 export function berlinTag(x){const d=revDate(x);if(!d||isNaN(d))return "";
+  const ms=d.getTime();const stunde=ms>=BERLIN_MERK_AB&&ms<BERLIN_MERK_BIS?Math.floor(ms/3600000):null;if(stunde!==null){const m=BERLIN_TAG_MERK.get(stunde);if(m!==undefined)return m;}   // r3638 TEMPO (Profil Deploy dates.js:380) : Berlin wechselt Tag und Offset nur zur vollen UTC-Stunde (1980–2100) — eine Stunde, ein Tag
   const p={};for(const t of BERLIN_TAG_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
-  return `${p.year}-${p.month}-${p.day}`;}
+  const r=`${p.year}-${p.month}-${p.day}`;if(stunde!==null){if(BERLIN_TAG_MERK.size>=50000)BERLIN_TAG_MERK.clear();BERLIN_TAG_MERK.set(stunde,r);}return r;}
+const BERLIN_TAG_MERK=new Map(),BERLIN_MERK_AB=Date.UTC(1980,0,1),BERLIN_MERK_BIS=Date.UTC(2100,0,1);
 /** Un jour de Berlin avancé de `n` jours calendaires. L'arithmétique se fait en
  *  UTC, où aucun jour ne dure 23 ni 25 heures : seule la DATE est en jeu. */
 export function berlinTagPlus(tag,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag||""));
@@ -465,9 +469,9 @@ export function berlinTageDiff(von,bis){const a=berlinTag(von),b=berlinTag(bis);
   if(!a||!b)return null;
   return Math.round((Date.parse(`${b}T00:00:00Z`)-Date.parse(`${a}T00:00:00Z`))/86400000);}
 export function berlinDatum(iso){const d=revDate(iso);
-  return d?d.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
+  return d?datumsFormat("de-DE","berlinDatum",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(d):"—";}
 export function berlinZeit(iso){const d=revDate(iso);
-  return d?d.toLocaleString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";}
+  return d?datumsFormat("de-DE","berlinZeit",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d):"—";}
 // 03.09 (banc zeit-datumsautoritaet ④) — la clé du mois n'avait aucune serrure. Une
 // Date invalide rendait « NaN-NaN » : App.jsx l.4906 en fait une ENTRÉE DE MENU,
 // l.7663 et l.9683 un seau d'agrégation d'heures et d'euros — de l'argent rangé
@@ -490,7 +494,7 @@ export const monthKey=(d)=>{const x=monatDatum(d);
 export const monthLabel=(mk)=>{const m=/^(\d{4})-(\d{1,2})$/.exec(String(mk==null?"":mk).trim());
   if(!m)return"";
   const mo=Number(m[2]);if(mo<1||mo>12)return"";
-  return new Date(Number(m[1]),mo-1,1).toLocaleDateString(activeLocale(),{month:"long",year:"numeric"});};
+  return formatFuer(activeLocale(),{month:"long",year:"numeric"}).format(new Date(Number(m[1]),mo-1,1));};
 export function quartalLabel(data){if(!data?.weeks?.length)return"";
   const set=new Set();
   data.weeks.forEach(w=>{const m=revDate(w.monday);if(!m)return;
@@ -498,7 +502,7 @@ export function quartalLabel(data){if(!data?.weeks?.length)return"";
     const e=new Date(m);e.setDate(e.getDate()+6);set.add(e.getMonth()+"|"+e.getFullYear());});
   const arr=[...set].map(s=>s.split("|").map(Number)).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
   if(!arr.length)return"";const f=arr[0],l=arr[arr.length-1];
-  const ml=(m,y)=>new Date(y,m,1).toLocaleDateString(activeLocale(),{month:"short"}).replace(/\.$/,"");
+  const ml=(m,y)=>formatFuer(activeLocale(),{month:"short"}).format(new Date(y,m,1)).replace(/\.$/,"");
   // S047-3 (= defaut 42 route par L16) — A CHEVAL SUR DEUX ANNEES, SEULE LA
   // DERNIERE S'ECRIVAIT : « Dez–Jan 2027 » donnait un decembre 2027 qui n'est
   // pas dans le plan. Quand les deux annees diffErent, chacune porte la sienne.
@@ -644,6 +648,17 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
 //  changement d'heure bouge, et c'est précisément là qu'elle doit bouger.
 // ============================================================
 export function minutenSeitBasis(basis, tage, minuten) {
+  // r3638 TEMPO (Profil Deploy dates.js:646) : même basis (texte), mêmes jours, mêmes minutes → même nombre.
+  if (typeof basis === "string" && typeof tage === "number" && typeof minuten === "number") {
+    const k = basis + "\u0001" + tage + "\u0001" + minuten;
+    let r = MINUTEN_MERK.get(k);
+    if (r === undefined) { r = minutenSeitBasisRoh(basis, tage, minuten); if (MINUTEN_MERK.size >= 50000) MINUTEN_MERK.clear(); MINUTEN_MERK.set(k, r); }
+    return r;
+  }
+  return minutenSeitBasisRoh(basis, tage, minuten);
+}
+const MINUTEN_MERK = new Map();
+function minutenSeitBasisRoh(basis, tage, minuten) {
   const b = revDate(basis);
   const t = Number(tage), m = Number(minuten);
   if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
@@ -651,3 +666,18 @@ export function minutenSeitBasis(basis, tage, minuten) {
   const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
   return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
 }
+// ============================================================
+//  AUD-D19-G1-007/008/009/015 · AUD-D02-G1-002 (04.11.2026) — LE JOUR TEL QU'ON LE LIT.
+//  Les cartes du Kompass, la Lage, l'assistant, le Verlauf et la liste des
+//  Konditionen montraient le jour machine (« 2026-11-06 ») et, pour une
+//  Aufgabe, l'instant UTC brut (« 2026-09-25T00:00:00.000Z »). `anzeigeTag`
+//  rend « TT.MM.JJJJ » (jour de BERLIN pour un instant) ; ce qui n'est pas une
+//  date passe tel quel (un nom de chantier n'est pas reformaté).
+//  `isoTageLesbar` fait de même pour les jours ISO pris DANS un texte.
+// ============================================================
+const ISO_TAG_RE=/^\d{4}-\d{2}-\d{2}$/,ISO_ZEIT_RE=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+export function anzeigeTag(x){if(x instanceof Date)return isNaN(x)?"":berlinDatum(x);const s=x==null?"":String(x).trim();
+  if(ISO_TAG_RE.test(s)){const[j,m,t]=s.split("-");return `${t}.${m}.${j}`;}
+  if(ISO_ZEIT_RE.test(s)){const d=revDate(s);return d?berlinDatum(d):s;}
+  return s;}
+export function isoTageLesbar(text){return String(text==null?"":text).replace(/\b(\d{4})-(\d{2})-(\d{2})(T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?\b/g,(m,j,mo,t,zeit)=>zeit?anzeigeTag(m):`${t}.${mo}.${j}`);}

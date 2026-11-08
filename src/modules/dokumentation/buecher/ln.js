@@ -14,7 +14,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, jaNein,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, schwelle,
-} from "./_gemeinsam.js";
+} from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js";
 
 export const LN_DOMAENEN = ["ln", "lnanfrage", "lnklaerung", "sakra", "rechnung"];
 
@@ -108,7 +108,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
       if (t.ln) { if (t.lnDatei) anlagen.push(anlage({ name: t.lnName || `LN ${B.titel} ${tagLabel(t.datum)}`, art: "Leistungsnachweis", datum: t.datum, wer: t.lnHerkunft, dateiId: t.lnDatei, objekt: B.titel })); continue; }
       if (t.datum > stichtag) continue;
       const alter = tageZwischen(t.datum, stichtag);
-      if (alter != null && alter > lnTage) auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: `${B.titel} · ${tagLabel(t.datum)}`, tag: t.datum, seit: t.datum, text: `${alter} Tage nach dem Einsatz kein Nachweis (Schwelle ${lnTage}).` }));
+      if (alter != null && alter > lnTage) auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: `${B.titel} · ${tagLabel(t.datum)}`, tag: t.datum, seit: t.datum, text: `${anzahlText(alter, "Tag", "Tage")} nach dem Einsatz kein Nachweis (Schwelle ${lnTage}).` }));
       if (t.re) auff.push(auffaelligkeit({ regel: "Abgerechnet ohne Nachweis", objekt: `${B.titel} · ${tagLabel(t.datum)}`, tag: t.datum, seit: t.datum, text: "Rechnung erwartet oder gestellt, aber kein Leistungsnachweis." }));
       offen.push({ was: "Leistungsnachweis fehlt", objekt: `${B.titel} · ${tagLabel(t.datum)}`, seit: t.datum, wer: "LN-Management" });
     }

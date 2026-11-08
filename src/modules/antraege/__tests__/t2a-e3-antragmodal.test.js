@@ -1,0 +1,98 @@
+// ============================================================
+//  07.11.2026 · TEAM-CHAT T2-a ÉTAPE 3 — le formulaire Antrag (v31), les 11
+//  lignes du JETON A (base fa50f0de3) + l'import de la ligne 593 + la ligne 22041
+//  (Krank → Verwaltung, jeton A relayé par B le 07.11 15:56Z).
+//  La LOGIQUE ne change pas : mêmes champs, mêmes contrôles, même envoi.
+//  ① « Kommt an » se lit dans einreichenAbteilung (table unique MJ-D1),
+//     « Entscheidet » dans ENTSCHEID_RECHT (profils par défaut)
+//  ② jours / jours ouvrés, jour de semaine
+//  ③ un mot d'envoi précis par type, « Senden » pour l'inconnu
+//  ④ App.jsx : 22520 lignes, chaque ligne accordée à sa place, rien d'autre
+//  ⑤ la fonction ok() (contrôles + envoi) est octet pour octet celle d'avant
+//  ⑥ testids, JosanWahl de la ligne 22020 et liste des Arten gardés
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join } from "node:path";
+import { antragZiel, antragSpanne, antragWochentag, ANTRAG_SENDEN } from "../logic.js";
+import { einreichenAbteilungLabel } from "../../chat/einreichenZiel.js";
+
+const RACINE = join(import.meta.dirname, "..", "..", "..", "..");
+const APP = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
+const ligne = (n) => APP[n - 1];
+const hash = (a, b) => createHash("sha256").update(APP.slice(a - 1, b).join("\n")).digest("hex").slice(0, 16);
+
+describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien décider", () => {
+  it("① le destinataire vient de la table de routage, le décideur de ENTSCHEID_RECHT", () => {
+    expect(antragZiel("urlaub").kommtAn).toBe("Verwaltung");
+    expect(antragZiel("krank").kommtAn).toBe("Verwaltung");
+    expect(antragZiel("gespraech").kommtAn).toBe("Verwaltung");
+    expect(antragZiel("sonstige").kommtAn).toBe(einreichenAbteilungLabel("sonstiges"));
+    expect(antragZiel("vorschuss").kommtAn).toBe(einreichenAbteilungLabel("vorschuss"));
+    expect(antragZiel("tausch").kommtAn).toBe("Disposition");
+    expect(antragZiel("krank").entscheiden).toEqual(["einsatzleiter", "chefin", "teamleiter", "master"]);
+    expect(antragZiel("vorschuss").entscheiden).toEqual(["master", "chefin", "lohn"]);
+    expect(antragZiel("x")).toEqual({ kommtAn: "", entscheiden: [] });
+    // une copie : l'écran ne peut pas écrire dans la table des droits
+    antragZiel("urlaub").entscheiden.push("niemand");
+    expect(antragZiel("urlaub").entscheiden).not.toContain("niemand");
+  });
+
+  it("② jours civils, jours ouvrés (lun–ven), jour de semaine lundi = 0", () => {
+    expect(antragSpanne("2026-11-02", "2026-11-08")).toEqual({ tage: 7, arbeitstage: 5 });
+    expect(antragSpanne("2026-11-07", "")).toEqual({ tage: 1, arbeitstage: 0 });
+    expect(antragSpanne("2026-10-30", "2026-11-02")).toEqual({ tage: 4, arbeitstage: 2 });
+    expect(antragSpanne("2026-11-08", "2026-11-02")).toBe(null);
+    expect(antragSpanne("", "")).toBe(null);
+    expect(antragSpanne("20266-11-02", "")).toBe(null);
+    expect(antragWochentag("2026-11-02")).toBe(0);
+    expect(antragWochentag("2026-11-08")).toBe(6);
+    expect(antragWochentag("")).toBe(-1);
+  });
+
+  it("③ le bouton dit ce qu'il envoie", () => {
+    expect(ANTRAG_SENDEN).toEqual({ urlaub: "Urlaub beantragen", krank: "Krankmeldung senden", gespraech: "Gespräch anfragen",
+      sonstige: "Antrag senden", vorschuss: "Vorschuss beantragen", tausch: "Tausch anfragen" });
+    expect(ligne(22082)).toContain('{busy?tt("Wird gesendet …"):tt(ANTRAG_SENDEN[typ]||"Senden")}');
+  });
+
+  it("④ App.jsx garde ses 22520 lignes ; chaque ligne accordée porte son changement", () => {
+    expect(APP.length).toBe(22521);   // 22520 lignes + la fin de fichier
+    expect(ligne(21911)).toMatch(/^function AntragModal\(/);
+    expect(ligne(593)).toContain("siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile }");
+    expect(ligne(21987)).toContain('data-anker="antrag.ziel"');
+    expect(ligne(21987)).toContain('{tt("Kommt an")}');
+    expect(ligne(21987)).toContain('{tt("Entscheidet")}');
+    expect(ligne(21987)).toContain("DROLE_LABEL[r]");
+    expect(ligne(22021)).toContain('className="antrag-art"');
+    expect(ligne(22021)).toContain("onClick={()=>setArt(a)}");
+    for (const n of [22022, 22032]) expect(ligne(n), n).toContain('className="row2 antrag-spanne"');
+    for (const n of [22022, 22023, 22032, 22033]) expect(ligne(n), n).toContain("antragWochentag(");
+    for (const n of [22023, 22033]) expect(ligne(n), n).toContain('data-anker="antrag.tage"');
+    for (const n of [22027, 22035, 22055]) {
+      expect(ligne(n), n).toContain('className="btn-ghost filebtn full antrag-datei"');
+      expect(ligne(n), n).toContain('{tt("PDF oder Foto")}');
+    }
+    expect(ligne(22035)).toContain("Pflicht");
+    expect(ligne(22027)).toContain('"Optional"');
+    expect(ligne(22062)).toContain('<span className="antrag-eur" aria-hidden="true">€</span>');
+    // JETON A (B 15:56Z, décision B 3t74) : l'aide Krank dit le destinataire de la table de routage.
+    expect(ligne(22041)).toContain('{tt("Geht direkt an die Verwaltung. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
+    expect(antragZiel("krank").kommtAn).toBe("Verwaltung");
+    expect(ligne(22062)).toContain("value={betrag} onChange={e=>setBetrag(e.target.value)}");
+  });
+
+  it("⑤ ok() — contrôles et envoi — est octet pour octet celui de fa50f0de3", () => {
+    expect(ligne(21936)).toBe("  const ok=async()=>{");
+    expect(hash(21936, 21983)).toBe("4538fbff0a1a61f2");
+    expect(hash(21911, 21935)).toBe("08e71e982ce63e0b");
+  });
+
+  it("⑥ testids, JosanWahl et liste des Arten : gardés", () => {
+    expect(ligne(22020)).toBe('        <JosanWahl className="inp" value={art} onChange={e=>setArt(e.target.value)}>');
+    expect(ligne(22052).trim()).toBe('data-testid="sonstige-text"');
+    expect(ligne(22021).match(/\{\["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"\]\.map/g)).toHaveLength(2);
+    for (const n of [22028, 22036, 22056]) expect(ligne(n), n).toContain('<input ref={fRef} type="file" accept="image/*,application/pdf"');
+  });
+});

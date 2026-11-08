@@ -10,7 +10,7 @@
 //  groupé, le Belegverlust (jamais une dette automatique) et la
 //  prévision du mois.
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 // Q26 (02.09.2026, agents) — l'autorité du montant engagé vit dans `logic.js`
 // et elle tient le ZÉRO accordé ; ce fichier la LIT, il n'en écrit pas une
 // deuxième (doctrine : jamais deux autorités pour un même centime).
@@ -73,10 +73,10 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
 
   // ③ la date du ticket contre celle de la Schicht
   if (u.belegDatum && u.schichtDatum) {
-    const d1 = tag(u.belegDatum), d2 = tag(u.schichtDatum);
+    const d1 = tagIso(u.belegDatum), d2 = tagIso(u.schichtDatum); // 27.10.2026 (audit, défaut 6) : « 07.10.26 » (le libellé du Leitstand) se lit, il ne rend plus Invalid Date
     const tage = Math.abs(Math.round((new Date(d1 + "T12:00:00") - new Date(d2 + "T12:00:00")) / 86400000));
     if (isFinite(tage) && tage > R.belegTageMax)
-      add("mittel", `Beleg vom ${d1}, Schicht am ${d2} — ${tage} Tage auseinander`);
+      add("mittel", `Beleg vom ${d1}, Schicht am ${d2} — ${anzahlText(tage, "Tag", "Tage")} auseinander`);
   }
 
   // ④ le carburant du ticket contre celui du véhicule
@@ -244,11 +244,23 @@ export function belegverlustPruefung({ maId, monat, verlauf = [], istTankManager
  *  anfragen : [{ datum, betragFreigegeben|betragVorschlag, fahrzeugId?, schichtInfo? }]
  */
 export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
-  tageImMonat = 30 } = {}) {
+  tageImMonat = 30, heute = "", fahrzeugName = null } = {}) {
   // Q26 : « bisher diesen Monat » ne dit que l'argent réellement accordé —
   // un zéro accordé vaut zéro, exactement comme pour `betragDerAnfrage`.
   const wert = (a) => betragDerAnfrage(a);
-  const liste = (anfragen || []).filter(Boolean);
+  // AUD-D11-301 (04.11.2026) — « BISHER » NE COMPTE PAS DEMAIN. Mesuré :
+  // 108,58 € « bisher diesen Monat » dont 1,48×3 (Schicht du 26.11) et 23,05
+  // (Schicht du 06.11) pour un audit du 04.11 — puis 108,58 / (4/30) = 814,35 €
+  // « hochgerechnet » : l'argent des Schichten À VENIR était multiplié par 7,5.
+  // Avec `heute` (jour de Berlin, ISO), une Anfrage dont la Schicht est après
+  // aujourd'hui sort de « bisher » et de la projection ; elle est rendue à
+  // part (`vorab`, « bereits freigegeben für kommende Schichten »). Sans
+  // `heute`, rien ne change (bancs historiques).
+  const tagDer = (a) => tagIso((a && a.schichtInfo && a.schichtInfo.datum) || (a && a.datum) || "");
+  const alle = (anfragen || []).filter(Boolean);
+  const kommend = heute ? alle.filter((a) => { const t = tagDer(a); return !!t && t > heute; }) : [];
+  const liste = heute ? alle.filter((a) => !kommend.includes(a)) : alle;
+  const vorab = R2(kommend.reduce((s, a) => s + wert(a), 0));
   const bisher = R2(liste.reduce((s, a) => s + wert(a), 0));
   const anteil = tagImMonat > 0 && tageImMonat > 0 ? Math.min(1, tagImMonat / tageImMonat) : 0;
   const hochrechnung = anteil > 0 ? R2(bisher / anteil) : null;
@@ -277,9 +289,33 @@ export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
     bisher, hochrechnung, budget: R2(budget),
     ueberschreitung: budget > 0 && hochrechnung != null ? R2(hochrechnung - budget) : null,
     ueberBudget: budget > 0 && hochrechnung != null && hochrechnung > budget,
-    teuersteFahrzeuge: summeJe((a) => a.fahrzeugId || (a.schichtInfo || {}).fahrzeugId),
+    // AUD-D11-302 (04.11.2026) : la clé reste l'id (deux véhicules homonymes ne
+    // se fondent pas), le NOM affiché vient de `fahrzeugName` — l'écran
+    // montrait « vt2609-fz-08 », un identifiant technique.
+    teuersteFahrzeuge: summeJe((a) => a.fahrzeugId || (a.schichtInfo || {}).fahrzeugId)
+      .map((x) => (fahrzeugName ? { ...x, id: x.name, name: fahrzeugName(x.name) || x.name } : x)),
+    vorab, vorabAnzahl: kommend.length,
     teuersteBaustellen: summeJe((a) => (a.schichtInfo || {}).baustelle || a.baustelle),
     fgPotenzial, fgGruppen: gruppen.length,
     art: "geschaetzt",
   };
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 6) — LE JOUR, QUELLE QUE SOIT SA
+//  FORME. `schichtInfo.datum` est écrit au dépôt par `dateLabel`
+//  (« 07.10.26 ») ; la règle ③ le collait à « T12:00:00 » et obtenait une
+//  date invalide, donc jamais de point. Même lecture que `monatAus`
+//  (repository.js) : ISO d'abord, sinon jour-mois-année (les six locales de
+//  la maison écrivent le jour en premier), année sur 2 ou 4 chiffres. Ce qui
+//  ne se lit pas rend "" — le doute ne fabrique pas de soupçon.
+//  Déclaration de fonction (hissée) : aucune ligne plus haut ne bouge.
+// ------------------------------------------------------------
+function tagIso(d) {
+  const s = String(d || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+  if (!m || !(+m[2] >= 1 && +m[2] <= 12) || !(+m[1] >= 1 && +m[1] <= 31)) return "";
+  const jahr = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+  return `${jahr}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }

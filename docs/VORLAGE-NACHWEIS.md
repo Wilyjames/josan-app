@@ -19,7 +19,7 @@
 
 À droite, le résumé en trois lignes, en **heures** :
 `Grundlohn — Stunden` (heures payées au taux de base), `Zus. Lohnk. — Stunden`
-(heures porteuses de Zulagen), `Ges. Lohn — Stunden` (total).
+(heures porteuses de Zulagen), `Ges. Lohn — Stunden` (total des heures payées — sans les Zus.-Stunden, Inhaber 28.10.2026, voir §5).
 
 ## 2. Le damier des compteurs (haut de page)
 
@@ -83,7 +83,8 @@ Lignes, dans l'ordre du template :
 ## 5. Contrôles de cohérence que le générateur doit s'imposer
 
 - Somme des lignes journalières = damier des compteurs = colonne Total du panneau.
-- `Ges. Lohn (Stunden)` = Grundlohn-Stunden + Zus.-Stunden.
+- `Ges. Lohn (Stunden)` = Grundlohn-Stunden (heures payées : travaillées + absences payées). Les Zus.-Stunden restent dans leur case, HORS total.
+  *Inhaber 28.10.2026 : Zulage-Stunden zählen nicht in Ges. Lohn Stunden* (remplace la règle « Grundlohn-Stunden + Zus.-Stunden » de LNS-N01, 05.09.2026).
 - `AZK NEU` du mois M = `AZK Vormonat` du mois M+1 (chaîne ininterrompue).
 - Heures d'une catégorie (UP, Krank…) : JAMAIS de ligne de Zuschlag ni de Zusatz.
 - Un mois clôturé (Monatsabschluss) se régénère à l'identique depuis son snapshot.

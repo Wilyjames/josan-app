@@ -1,0 +1,201 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T12:38:32.369Z",
+  "instance": "S008.P01",
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "écran /loehne"
+  },
+  "recherche_presente": true,
+  "headers": [
+    "MITARBEITER",
+    "VERTRAG",
+    "STKL.",
+    "STD.",
+    "100 SI",
+    "150 SA",
+    "175 SA W",
+    "200 HELFER",
+    "225 ARB W",
+    "250 BAE",
+    "275 MO LF",
+    "300 SAS",
+    "325 BÜP",
+    "350 HBÜP",
+    "375 HIB",
+    "400 ATWS BED",
+    "425 WS HFE"
+  ],
+  "idx_100_SI": 4,
+  "idx_150_SA": 5,
+  "catalogue": {
+    "150_SA_affiche_sur_M01": null,
+    "100_SI_affiche_sur_M02": null
+  },
+  "verdicts_par_sujet": [
+    {
+      "sujet": "M01",
+      "nom": "Alice Muster",
+      "fonction_active": "150 SA",
+      "titre_100_SI": "20 €/h · 20 € geerbt",
+      "titre_150_SA": "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+      "taux_effectif_affiche": 22
+    },
+    {
+      "sujet": "M02",
+      "nom": "Benoit Muster",
+      "fonction_active": "100 SI",
+      "titre_100_SI": "18 €/h · 18 € geerbt",
+      "titre_150_SA": "20 €/h · 18 € geerbt + 2 € Ausgangswert",
+      "taux_effectif_affiche": 18
+    },
+    {
+      "sujet": "M03",
+      "nom": "Cem Muster",
+      "fonction_active": "150 SA",
+      "titre_100_SI": "19 €/h · 19 € geerbt",
+      "titre_150_SA": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+      "taux_effectif_affiche": 21
+    },
+    {
+      "sujet": "M04",
+      "nom": "Daria Muster",
+      "fonction_active": "100 SI",
+      "titre_100_SI": "17 €/h · 17 € geerbt",
+      "titre_150_SA": "19 €/h · 17 € geerbt + 2 € Ausgangswert",
+      "taux_effectif_affiche": 17
+    },
+    {
+      "sujet": "M05",
+      "nom": "Elena Beispiel",
+      "fonction_active": "150 SA",
+      "titre_100_SI": "20 €/h · 20 € geerbt",
+      "titre_150_SA": "3 €/h · fest",
+      "taux_effectif_affiche": 3
+    }
+  ],
+  "refus_lu": null,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:38:47.126Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.258Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.270Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.273Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.274Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.290Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.290Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.291Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.300Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.321Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:47.621Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:51.179Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:51.689Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:51.691Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:51.691Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:51.691Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:51.887Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:51.904Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:52.414Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:38:53.868Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

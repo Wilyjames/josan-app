@@ -1,0 +1,144 @@
+{
+  "quand": "2026-10-22T04:00:11.805Z",
+  "S012": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 10115
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nNoch keine Nachweise hinterlegt.\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "nav_apres_reload": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 7672
+      },
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T04:00:26.433Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:00:26.501Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:00:27.649Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:00:37.162Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:00:37.163Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": false,
+        "grund": "clic refuse : locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"ma-tab-profil\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" data-anker=\"ma-tab-profil\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    36 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+        "attente_ms": 38893
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 44
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": false,
+        "grund": "clic refuse : locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"ma-tab-profil\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" data-anker=\"ma-tab-profil\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    51 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n",
+        "attente_ms": 64686
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 45
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": false,
+        "grund": "clic refuse : locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"ma-tab-profil\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" data-anker=\"ma-tab-profil\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    46 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+        "attente_ms": 34992
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 44
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": false,
+        "grund": "clic refuse : locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"ma-tab-profil\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" data-anker=\"ma-tab-profil\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    46 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg fl-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+        "attente_ms": 42582
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": false,
+        "n": 0,
+        "versuche": 44
+      },
+      "avant": null,
+      "erreur": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.sec:has(span.sec-n:text(\"🎓\"))').first().locator('input.inp[placeholder^=\"Bezeichnung\"]')\u001b[22m\n"
+    }
+  }
+}

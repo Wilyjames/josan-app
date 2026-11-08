@@ -152,7 +152,8 @@ function fuellen() {
   let k = rendern();
   const felder = k.filter((x) => (x.tag === "input" || x.tag === "textarea") && x.el.props && x.el.props.onChange);
   const ma = felder.find((x) => x.el.props.list === "fz-prot-ma");
-  const km = felder.find((x) => x.el.props.type === "number");
+  // AUD-D10-301 (04.11.2026) : le km est un ZahlFeld — un champ texte à clavier décimal, plus `type="number"`.
+  const km = felder.find((x) => x.el.props.inputMode === "decimal");
   const zustand = felder.find((x) => x.tag === "textarea");
   expect(ma && km && zustand, "les trois champs de la mesure").toBeTruthy();
   ma.el.props.onChange({ target: { value: "Alice Muster" } });
@@ -209,7 +210,7 @@ describe("SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature"
   it("④ TÉMOIN — un clic franc DANS le volet n'a jamais fermé et ne ferme pas", () => {
     const k = rendern();
     const volet = finden(k, "ma-mat-sheet");
-    const champ = k.find((x) => x.tag === "input" && x.el.props && x.el.props.type === "number");
+    const champ = k.find((x) => x.tag === "input" && x.el.props && x.el.props.inputMode === "decimal" /* AUD-D10-301 : le km est un ZahlFeld */);
     expect(champ).toBeTruthy();
     geste(champ, champ);
     expect(geschlossen).toBe(0);
@@ -241,7 +242,7 @@ describe("SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature"
     let k = fuellen();
     geste(finden(k, "modal-bg"), finden(k, "modal-bg"));
     k = rendern();
-    const km = k.find((x) => x.tag === "input" && x.el.props && x.el.props.type === "number");
+    const km = k.find((x) => x.tag === "input" && x.el.props && x.el.props.inputMode === "decimal" /* AUD-D10-301 */);
     const zustand = k.find((x) => x.tag === "textarea");
     expect(km.el.props.value).toBe("121500");
     expect(zustand.el.props.value).toBe("sauber, keine neuen Kratzer");

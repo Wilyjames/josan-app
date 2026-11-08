@@ -161,6 +161,12 @@ const poseurVon = (z, von) => (z.gesetztVon && z.gesetztVon !== von ? String(z.g
 async function zeigerGlocke(z, { art, grund, von }) {
   if (!z.bestaetigt) return null;
   const poseur = poseurVon(z, von);
+  // 05.11.2026 — CHAQUE FAIT RETIRE SON CONTRAIRE (§11.1). La clôture retire la
+  // cloche « wieder geöffnet », la réouverture celle de la clôture : sinon une
+  // seconde réouverture retrouvait sa cloche identique d'avant, `sende` la
+  // reconnaissait, et personne n'apprenait que le lien était revenu.
+  const gegen = art === "geschlossen" ? "geoeffnet" : "geschlossen";
+  try { await notificationsRepository.zurueckziehen(`${ZEIGER_GLOCKE}:${gegen}:${z.id}`); } catch { /* best-effort */ }
   try {
     return await notificationsRepository.sende({
       an: DATEIEN_GLOCKE_AN, typ: ZEIGER_GLOCKE, prioritaet: "wichtig",
@@ -274,7 +280,7 @@ const _registerRoh = {
     if (!alt) return { refus: refus("ohne_wurzel", { wurzel: w }) };
     const zeiger = await _registerZeigerRoh.zeiger(w);
     if (zeiger.length) return { refus: refus("fiche_in_gebrauch", { wurzel: w, zeiger: zeiger.length }) };
-    await sSet(REGISTER_KEY, alle.filter((f) => f.wurzel !== w));
+    await sSet(REGISTER_KEY, alle.filter((f) => f.wurzel !== w), { entfernen: [w], grund });   // 3.5.4 (Listen-Wache) : le retrait est annoncé
     invalidateRegister();
     try {
       await logEreignis({
@@ -440,7 +446,26 @@ const _registerZeigerRoh = {
       });
     } catch { /* la trace réessaiera */ }
     const meldung = await zeigerGlocke(z, { art: "geoeffnet", grund: String(grund).trim(), von });
-    return { id: z.id, geaendert: true, zeiger: z, jetzt: jetzt || null, meldung };
+    // 24.10.2026 · LOT T10 (gate sweep ⑩) — LA QUESTION RETIRÉE DOIT REVENIR.
+    //
+    // Mesuré : BEWEIS-BANC-2026-12-04.jsonl:540, `avis: []`. Le Zeiger joué
+    // naît d'une PROPOSITION (`herkunft: "vorschlag"` → `bestaetigt: false`,
+    // l.356), et `zeigerGlocke` ne sonne — à juste titre — que pour un lien
+    // CONFIRMÉ : « un lien jamais confirmé ne sonne pas : personne ne
+    // s'appuyait dessus » (l.155-158).
+    //
+    // CE QUE PERSONNE N'AVAIT VU. La clôture, elle, retire la question de la
+    // proposition (`vorschlagGlockeZurueck`, l.408) — et sans condition. Une
+    // proposition close puis ROUVERTE redevenait donc « en attente de
+    // confirmation » pendant que sa question avait disparu de la boîte de la
+    // Verwaltung : plus personne ne pouvait la confirmer, parce que plus
+    // personne ne la voyait. Le retrait avait son pendant, la pose non.
+    //
+    // La question se repose donc par la MÊME fabrique et sous le MÊME
+    // identifiant (`dokumentregister_vorschlag:<id>`, l.117) : reposer deux
+    // fois ne sonne qu'une fois (règle 19).
+    const frage = z.bestaetigt ? null : await vorschlagGlocke(z);
+    return { id: z.id, geaendert: true, zeiger: z, jetzt: jetzt || null, meldung, frage };
   },
 
   /**

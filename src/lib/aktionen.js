@@ -11,7 +11,7 @@
 //  Et la règle qui donne son sens au reste : la notification disparaît
 //  quand le problème est RÉSOLU — pas quand elle a été lue.
 // ============================================================
-import { clean, euro } from "../lib/format.js";
+import { clean, euro, anzahlText } from "../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -181,7 +181,7 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
     : heute);
   if (tag(m.faelligAm)) {
     const tage = Math.round((new Date(tag(m.faelligAm) + "T12:00:00") - new Date(h + "T12:00:00")) / 86400000);
-    if (tage < 0) { punkte += R.ueberfaelligPunkte; gruende.push(`${-tage} Tage überfällig`); }
+    if (tage < 0) { punkte += R.ueberfaelligPunkte; gruende.push(`${anzahlText(-tage, "Tag", "Tage")} überfällig`); }
     else if (tage <= 2) { punkte += R.faelligBaldPunkte; gruende.push(`fällig in ${tage} Tag(en)`); }
   }
   if (tag(m.createdAt)) {

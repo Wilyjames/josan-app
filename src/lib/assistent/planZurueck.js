@@ -47,6 +47,25 @@ export function planRueckgabeVorbereiten({ weeks, ergebnis } = {}) {
     zurueck: { ...e.vorherFelder }, person: clean(e.person), maId: clean(e.maId), baustelle: clean(e.baustelle) };
 }
 
+/** AUDIT-2 S4 : la personne avait-elle confirmé CETTE Schicht ? L'hôte peut
+ *  le dire (`h.bestaetigt`) ; sinon on relit la confirmation de la semaine
+ *  par son dépôt, comme le Wochenplan (`wochenStatus`). Une lecture ratée
+ *  rend `false` : on ne crie pas « kritisch » sur une supposition. */
+async function hatteBestaetigt(h, r) {
+  try {
+    if (typeof h.bestaetigt === "function") {
+      return (await h.bestaetigt({ weekTag: r.weekTag, block: r.block, tag: r.tag, zeile: r.zeile, maId: r.maId })) === true;
+    }
+    const week = (h.weeks ? h.weeks() : [])[r.wi];
+    if (!week) return false;
+    const [{ bestaetigungRepository }, { wochenStatus }] = await Promise.all([
+      import("../../modules/bestaetigung/repository.js"), import("../../modules/bestaetigung/logic.js")]);
+    const d = (await bestaetigungRepository.list(week.tag)) || {};
+    const st = wochenStatus(week, d.conf, d.conf2).get(`${week.tag}_${r.block}_${r.tag}_${r.zeile}`);
+    return !!st && (st.st === "bestaetigt" || st.st === "geaendert");
+  } catch { return false; }
+}
+
 /** L'adaptateur de l'hôte, donné sous `tueren.planZuruecknehmen`. Mêmes
  *  pièces que `planSchreibenTuer` : `weeks`, `updateWeek`, `logEreignis`,
  *  `sende`. Un refus est un THROW, comme à l'aller. */
@@ -71,6 +90,13 @@ export function planZuruecknehmenTuer(h = {}) {
     //  `schicht_entfernt`, cloche « Aus Schicht entfernt », extinction de la
     //  cloche de l'aller, `ok:true`. La personne apprenait qu'elle n'était
     //  plus planifiée alors qu'elle l'était toujours.
+    //  AUDIT-2 S4 (07.11) : le second message partait « kritisch », sans id, à
+    //  quiconque était écrit dans la cellule — même à qui n'avait jamais
+    //  répondu (et, depuis S1, n'avait même rien reçu). Le geste manuel
+    //  (App.jsx « Aus Schicht entfernt ») le réserve à qui avait CONFIRMÉ et le
+    //  dédoublonne : même règle ici. Le statut se lit AVANT de vider la
+    //  cellule (après, la Schicht n'a plus de nom). Inconnu = pas confirmé.
+    const bestaetigt = r.maId ? await hatteBestaetigt(h, r) : false;
     let angewandt = false;
     h.updateWeek(r.wi, (w) => {
       const z = (((w.blocks || [])[r.block] || {}).pers || [])[r.zeile];
@@ -97,8 +123,9 @@ export function planZuruecknehmenTuer(h = {}) {
     //  la porte le dit (`glocke: false`).
     let glocke = false;
     if (typeof h.sende === "function" && r.maId) {
-      try {
-        await h.sende({ an: "ma:" + r.maId, typ: "schicht_entfernt", prioritaet: "kritisch",
+      if (bestaetigt) try {
+        await h.sende({ id: `schicht-entfernt:${r.weekTag}:${r.block}:${r.tag}:${r.zeile}:${r.maId}`,
+          an: "ma:" + r.maId, typ: "schicht_entfernt", prioritaet: "kritisch",
           titel: "Aus Schicht entfernt",
           text: `${r.baustelle || "—"} — du bist für diesen Einsatz NICHT mehr eingeplant.`,
           ziel: { tab: "plan", wi: r.wi, weekTag: r.weekTag, block: r.block, tag: r.tag } });

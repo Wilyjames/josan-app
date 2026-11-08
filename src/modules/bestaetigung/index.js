@@ -19,5 +19,5 @@ export { farbeFuer, wochenStatus, wochenBilanz, sKey, wKey, schnappschuss, alleS
   // A16 (22.10.2026) : le juge unique du compte des confirmations. Trois
   // ecrans le demandaient ; aucun ne pouvait le lire. Il vit a cote de
   // `zaehlende`, et STAND_WORT porte les mots de ses cinq etats.
-  zaehlungVon, unbestaetigteVon, bestaetigteVon, standProPerson, STAND_WORT, FARBE } from "./logic.js";
+  zaehlungVon, unbestaetigteVon, bestaetigteVon, standProPerson, STAND_WORT, FARBE, uhrzeitMarke, uhrzeitMarkeGesehen, uhrzeitMarkeQuittieren } from "./logic.js";
 export { ablehnungGrundFehler, bestaetigungErneutNoetig, relanceStufe } from "./versionierung.js";

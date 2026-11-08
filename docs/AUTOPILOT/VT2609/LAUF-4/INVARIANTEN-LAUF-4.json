@@ -523,10 +523,10 @@
         },
         {
           "modul": "planung",
-          "was": "kaskadenWiederaufnahme — die Wiederaufnahme der Baustellen-Kaskade",
+          "was": "offeneKaskaden / offeneZweige — die offene Baustellen-Kaskade. Seit dem Hotfix vom 06.11.2026 (Vorfall Staging) wird sie nie mehr von selbst wieder aufgenommen: sie wird angezeigt („Löschung unterbrochen – prüfen“, `offeneKaskadenHinweise`) und erst nach Vorschau und Geste nachgeholt (`baustelleKaskadeWiederaufnehmen`).",
           "datei": "src/lib/baustelleCascade.js",
-          "zeile": 29,
-          "anker": "kaskadenWiederaufnahme } from"
+          "zeile": 32,
+          "anker": "offeneKaskaden, kaskadeLesen, offeneZweige } from"
         }
       ],
       "pruefung": "Jede Absicht mit `offen: true` pruefen: Zweige ohne Eintrag in `erledigt` UND ohne Eintrag in `fehler` sind unerledigt (dieselbe Rechnung wie `offeneZweige`, kaskade-journal.js Z. 249). Gibt es unerledigte Zweige und liegt `letzterVersuchAm` mehr als KASKADE_ABKLINGZEIT_MS (6 h, Z. 102) vor `welt.uhr`, dann rot mit dem Paar (angemeldete Zweige gegen erledigte Zweige). Juenger als die Abklingzeit => gruen (die Wiederaufnahme ist noch nicht faellig). Kein Journal in der Welt => `ohne_gegenstand`.",
@@ -996,8 +996,8 @@
           "modul": "components",
           "was": "RichtigstellungMarke — logHolen",
           "datei": "src/components/RichtigstellungMarke.jsx",
-          "zeile": 48,
-          "anker": "LOG_CACHE = verlaufListe"
+          "zeile": 50,
+          "anker": "LOG_CACHE = verlaufFuerMarke(verlaufListe)"
         },
         {
           "modul": "diagnose",

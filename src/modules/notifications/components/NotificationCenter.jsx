@@ -7,11 +7,13 @@
 //  sans quitter la cloche (bestaetigen/ablehnen/snooze) ou ouvre l'écran
 //  pré-positionné (nav). L'accusé kritisch reste garanti (§5).
 // ============================================================
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { tt } from "../../../i18n.js";
+import { istMaMeldung } from "../maMeldung.js";
+import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
-import { gruppiere, filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
-  schichtVergangen } from "../logic.js";
+import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
+  schichtVergangen } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
 import { meldungenGruppieren, naechsteAktion, prioKlasse } from "../../../lib/aktionen.js";
 // §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
@@ -141,6 +143,46 @@ function Ruecknahme({ n, onKorrigieren }) {
 //  en petit. Une pièce dont le binaire a disparu le DIT : elle ne devient pas
 //  un bouton qui ne fait rien.
 // ============================================================
+// ============================================================
+//  06.11.2026 · LOT « anrufen » (tour 2, décision (A) de la coordination) —
+//  JOINDRE LE MELDER DEPUIS LA CLOCHE, SANS NUMÉRO DANS LA CLOCHE.
+//  La glocke d'une Meldung (Notfall, Problem, Absage : id `ma-meldung:…`)
+//  ne porte AUCUN numéro ni champ `anrufen` : sa copie `state:notifv2` est
+//  lue par toute session MA, et un payload se forge. Elle montre « Kontakt
+//  öffnen », qui ouvre le fil Dispo↔MA (son `ziel`, `view: "msgs"`) ; l'appel
+//  est dans l'en-tête du fil, numéro des Stammdaten (App.jsx, lien de kontakt.js).
+//  Aucun champ du payload n'est lu : un `anrufen` forgé n'a aucun effet. Le
+//  clic ne se propage pas (la ligne entière est un bouton).
+// ============================================================
+export function KontaktOeffnen({ n, onOeffnen }) {
+  if (!istMaMeldung(n) || typeof onOeffnen !== "function") return null;
+  return (
+    <div className="nc-x nc-kontakt" data-testid="glocke.kontakt">
+      <button type="button" className="linkbtn"
+        onClick={(e) => { e.stopPropagation(); onOeffnen(n); }}
+        onKeyDown={(e) => e.stopPropagation()}>
+        💬 {tt("Kontakt öffnen")}
+      </button>
+    </div>
+  );
+}
+// 06.11.2026 · LOT « anrufen-glocke » (partie B) — « 📞 <Name> anrufen ».
+// Le Melder vient du SERVEUR (anrufMa.js : clé sous Symbol, posée à la lecture
+// de la table), le numéro des Stammdaten de la Dispo (contexte). Rien n'est lu
+// dans le payload. Sans Stammdaten, fiche, nom ou numéro : rien.
+export function AnrufMelder({ n }) {
+  const ziel = anrufZiel(n, useContext(AnrufStammdaten));
+  if (!ziel) return null;
+  return (
+    <div className="nc-x nc-anrufen" data-testid="glocke.anrufen">
+      <a className="linkbtn" href={ziel.href}
+        onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+        📞 {ziel.melder ? `${tt("Melder")} ` : ""}{ziel.name} {tt("anrufen")}
+      </a>
+    </div>
+  );
+}
+
 function Anhaenge({ n }) {
   const [datei, setDatei] = useState(null);
   const [laedt, setLaedt] = useState("");
@@ -198,7 +240,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
       className={"nc-item p-" + prioKlasse(n.prioritaet) + (offen ? "" : " erledigt")}
       role="button" tabIndex={0}
       onClick={() => onOeffnen(n)}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
+      onKeyDown={(e) => { if (e.target !== e.currentTarget) return; /* EXT-04 : une touche d'un champ (motif) ou d'un bouton de la ligne n'ouvre pas l'avis */ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
       <span className="nc-dot" aria-hidden="true" />
       <div className="nc-main">
         <div className="nc-t">
@@ -210,7 +252,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
             qu'il avait, `tt(n.text)`, et le banc n°355 ③ la surveille. */}
         {n.textTeile && <div className="nc-x">{textAusTeilen(n.textTeile, tt)}</div>}
         {!n.textTeile && n.text && <div className="nc-x">{tt(n.text)}</div>}
-        {vergangen && <div className="nc-x nc-vergangen">⌛ {tt("Schicht liegt in der Vergangenheit — nur der Einsatzleiter kann noch nachtragen")}</div>}
+        {vergangen && <div className="nc-x nc-vergangen">⌛ {tt("Schicht liegt in der Vergangenheit — nur der Einsatzleiter kann noch nachtragen")}</div>}{istHochzuholen(n, now) && <div className="nc-x nc-vergangen" data-testid="glocke.hochgeholt">⚠ {tt(hochHinweis(n, now))}</div>}{/* E3 ② : eine kritische Glocke sagt selbst, wie lange sie schon auf ihre Quittung wartet */}
         <div className="nc-meta">
           <span className="nc-zeit">{relZeit(n.created_at, now)}</span>
           {frist && <span className={"nc-frist" + (frist.ueber ? " ueber" : "")}>⏱ {frist.text}</span>}
@@ -231,6 +273,8 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
             est celui de la maison (`DateiVorschau`, le même que le Postfach
             et le Datencenter). Sans `dateien`, rien ne se monte.
             ============================================================ */}
+        <AnrufMelder n={n} />
+        <KontaktOeffnen n={n} onOeffnen={onOeffnen} />
         <Anhaenge n={n} />
         {/* 04.09.2026 — R7 · LE MOTIF D'UN REFUS SE RELIT LÀ OÙ LE REFUS SE
             VOIT. (audit l.300 / SZENARIEN S63.) Il partait au Verlauf et
@@ -315,7 +359,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
   onAufgeraeumt, onKorrigieren, onLesemarkierungZurueck, toast }) {
   const [periode, setPeriode] = useState("woche");
   const [raeumt, setRaeumt] = useState(false);
-  const [infosZahl, setInfosZahl] = useState(INFOS_SEITE);
+  const [infosZahl, setInfosZahl] = useState(INFOS_SEITE); const [archivOffen, setArchivOffen] = useState(false);   /* E3 ① : das Archiv ist zugeklappt, bis es jemand aufmacht */
   const now = new Date();
   // Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
   // agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
@@ -324,7 +368,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
   // accusé) que les sept jours glissants avaient laissées dehors. Le badge
   // et le panneau ne peuvent plus se contredire en silence.
   const gefiltert = ergaenzeOffene(filterePeriode(list || [], periode, now), list);
-  const { zuErledigen, infos } = gruppiere(gefiltert);
+  const { zuErledigen, infos, archiv } = gruppiereMitArchiv(gefiltert, now);   /* E3 : derselbe Schnitt wie `gruppiere`, plus das Archiv — und die hochgeholten stehen oben (alter.js) */
   const ungelesen = (list || []).some((n) => !n.gelesen_am);
 
   // §11.1 — au-delà de six lignes, la liste ne se lit plus : on regroupe
@@ -497,7 +541,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
             onClick={() => setInfosZahl((z) => z + INFOS_SEITE)}>
             {tt("Weitere Infos zeigen")} ({infos.length - infosZahl})
           </button>
-        )}
+        )}{archiv.length > 0 && (<div className="nc-sec">{tt("Archiv")}<i>{archiv.length}</i><button className="nc-modus" data-testid="glocke.archiv" onClick={() => setArchivOffen((o) => !o)}>{archivOffen ? tt("ausblenden") : tt("zeigen")}</button></div>)}{archivOffen && archiv.map((n) => (<Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} />))}{/* E3 ① : archiviert heißt beiseite, nicht fort — der Eintrag steht hier, mit Datum, Lesemarke und Rückweg (QCM 30.10.2026) */}
       </div>
     </div>
   );

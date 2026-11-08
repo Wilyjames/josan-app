@@ -8,7 +8,8 @@
 //  ne sait pas juger. Un nettoyage qui supprime « au cas où » est pire que
 //  pas de nettoyage — il efface un rappel qui comptait, sans témoin.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";   // R33 Etappe 2 : 🧹 verlangt ein Dispo-Profil mit Schreibrecht „meldungen“
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { notificationsRepository, _resetDemo } from "../repository.js";
@@ -16,7 +17,9 @@ import { zerlege, offeneFakten, aufraeumenAusfuehren } from "../aufraeumen.js";
 
 const WHO = { art: "dispo", drole: "verwaltung" };
 
+afterEach(() => setVerlaufAkteur(null));
 beforeEach(() => {
+  setVerlaufAkteur({ name: "Test", drole: "master" });   // R33 Etappe 2 : Aufräumen nur mit Dispo-Sitzung
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo && _resetDemo();

@@ -27,10 +27,21 @@ import { vorschlaegeFiltern, istVollstaendigeWahl } from "./feldVorschlaege.js";
 
 export { vorschlaegeFiltern, istVollstaendigeWahl };
 
+/** r35 B3 — ce que le champ dit quand Escape a jeté une saisie (clé de `tt()`). */
+export const ESCAPE_HINWEIS = "Eingabe verworfen — der vorige Wert gilt wieder";
+
+/** Une valeur entière posée d'un coup ? (InputEvent.inputType ; un événement
+ *  sans type — posé par programme — ou un champ sans focus : oui). */
+export function istEinsetzen(inputType, hatFokus) {
+  if (!hatFokus) return true;
+  const t = inputType == null ? "" : String(inputType);
+  return t === "" || t === "insertFromPaste" || t === "insertFromDrop" || t === "insertReplacementText" || t === "insertFromYank";
+}
+
 /** L'état de départ : le champ montre ce que le magasin porte. */
 export function feldStart(extern) {
   const e = extern == null ? "" : String(extern);
-  return { text: e, extern: e, refus: "", schreibungen: [], meldungen: [], urteile: 0 };
+  return { text: e, extern: e, refus: "", hinweis: "", schreibungen: [], meldungen: [], urteile: 0 };
 }
 
 /** Le jugement — le SEUL endroit qui appelle la porte.
@@ -59,7 +70,7 @@ function urteilen(z, text, pruefen) {
 /** Un pas de la mécanique.
  *
  *  @param {object} z          l'état
- *  @param {object} ereignis   {art:"tippen"|"verlassen"|"enter"|"escape"|"aussen", text?, wert?}
+ *  @param {object} ereignis   {art:"tippen"|"einsetzen"|"verlassen"|"enter"|"escape"|"aussen", text?, wert?}
  *  @param {object} opt        {pruefen, vorschlaege}
  */
 export function feldSchritt(z, ereignis, opt = {}) {
@@ -70,7 +81,7 @@ export function feldSchritt(z, ereignis, opt = {}) {
     const text = ereignis.text == null ? "" : String(ereignis.text);
     // La frappe efface le refus précédent : il a été dit une fois, il ne reste
     // pas accroché à un texte qui a changé depuis.
-    const nach = { ...z, text, refus: "" };
+    const nach = { ...z, text, refus: "", hinweis: "" };
     // Choix DANS la liste : la valeur tapée est une proposition entière, la
     // frappe est finie, la porte juge tout de suite. C'est la seconde moitié
     // de la phrase de Wilfrid — proposer, puis accepter le choix.
@@ -84,7 +95,26 @@ export function feldSchritt(z, ereignis, opt = {}) {
     return urteilen(z, z.text, pruefen);
   }
 
-  if (art === "escape") return { ...z, text: z.extern, refus: "" };
+  // r35 B3 (27.10.2026, Écran-Tester) — ESCAPE NE JETTE PLUS EN SILENCE.
+  // La valeur du magasin revient (inchangé), et le champ le DIT, une fois :
+  // celui qui a tapé « Fatim » puis Échap doit voir que sa saisie est partie.
+  // Rien à jeter (texte = magasin) : rien à dire.
+  if (art === "escape") {
+    const verworfen = z.text !== z.extern;
+    return { ...z, text: z.extern, refus: "", hinweis: verworfen ? ESCAPE_HINWEIS : "",
+      meldungen: verworfen ? [...z.meldungen, { art: "verworfen", text: z.text }] : z.meldungen };
+  }
+
+  // r35 B3 — UNE VALEUR POSÉE D'UN COUP (coller, remplissage automatique du
+  // navigateur, valeur posée par programme) n'est pas un mot en train de
+  // naître : elle est entière. Elle est jugée tout de suite, comme le choix
+  // dans la liste — sinon elle restait affichée sans jamais partir quand le
+  // champ n'avait pas le focus (autofill) ou qu'on ne le quittait pas.
+  if (art === "einsetzen") {
+    const nach = feldSchritt(z, { art: "tippen", text: ereignis.text }, opt);
+    if (nach.urteile > z.urteile || nach.text === nach.extern) return nach;
+    return urteilen(nach, nach.text, pruefen);
+  }
 
   if (art === "aussen") {
     // La valeur venue du magasin (ou d'un collègue) n'est adoptée que hors

@@ -33,7 +33,7 @@ const FWD = normKunde({
   vorlageVersion: "FB B1-02-01 (erfunden)", ausfallRegel: AUSFALL_NACH_STATUS,
 });
 const INFRA = normKunde({
-  name: "Alpha Schiene AG", lnwTyp: LNW_INFRAGO,
+  name: "Alpha Schiene AG", lnwTyp: LNW_INFRAGO, lnwMitIstzeiten: true, /* 26.10.2026 — le LN suit le Wochenplan ; ce banc mesure la liaison à l'Ist, qui ne vit plus que sous le réglage du Kunde `lnwMitIstzeiten`. */
   vorlageVersion: "SiLei (erfunden)", ausfallRegel: AUSFALL_IMMER,
 });
 
@@ -417,14 +417,18 @@ describe("Le brouillon d'une période", () => {
     expect(r.entwurf.tabellen.blatt1[0].datumLang).toBe("28.");
   });
 
-  it("la zone bureau de l'InfraGO reste VIDE partout, et jamais « zu ergänzen »", () => {
+  it("NK, SZ et PKW/km restent VIDES, SVS se remplit, et rien n'est jamais « zu ergänzen »", () => {
     // Clause 238 ② : « là où la colonne SVS, et NK ça doit rester vide …
     // partout où tu vois 8,00 là-bas, 1,00 là-bas, tu retires ça ». `null` ET
     // la colonne nommée `frei` sur la ligne : le moteur PDF n'y écrit rien.
     const r = lnwEntwurf({ kunde: INFRA, periode: lnwPerioden({ von: "2026-09-28", bis: "2026-09-28" })[0],
       einsaetze: [e({ datum: "2026-09-28", name: "Karl Muster", funktion: "150 SAKRA" })], kopf });
     const z = r.entwurf.tabellen.blatt1[0];
-    for (const c of ["svs", "nk", "uez", "nz", "sz", "fz", "pkwKm"]) expect(z[c]).toBeNull();
+    for (const c of ["nk", "sz", "pkwKm"]) expect(z[c]).toBeNull();
+    // LN-ZUSCHLAG (Inhaber 30.10.2026, lève 238 ② pour ces colonnes) : SVS = 8 h
+    // nettes ; une journée de 8 h sans nuit ni férié laisse ÜZ, NZ et FZ BLANCHES.
+    expect(z.svs).toBe("8");
+    for (const c of ["uez", "nz", "fz"]) { expect(z[c]).toBeNull(); expect(z.frei).toContain(c); }
     // Clause 238 ③ : les colonnes WGH et EB n'existent plus du tout.
     expect(Object.keys(z)).not.toContain("wgh");
     expect(Object.keys(z)).not.toContain("eb");

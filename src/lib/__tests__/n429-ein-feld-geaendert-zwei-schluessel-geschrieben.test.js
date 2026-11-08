@@ -186,7 +186,9 @@ describe("n°429 UNIT — une édition de paie seule n'écrit qu'une clé", () =
     const j = journal();
     await L.stammdatenSchreiben({ ...sd, mitarbeiter: [...sd.mitarbeiter, { id: "m3", name: "Neu" }] },
       { schreiben: j.schreiben, drole: "lohn" });
-    expect(j.clefs).toEqual([LOHN_KEY, STAMM]);
+    // K3-KOLL-LOHN (30.10.2026) : la paie n'a pas bougé, elle ne repart plus avec
+    // le blob (c'était le pendant de n°429 : 135 collisions `state:lohnsaetze` par jour).
+    expect(j.clefs).toEqual([STAMM]);
     // …et le geste SUIVANT, qui ne touche que la paie, s'élide de nouveau :
     // la mémoire de page a suivi l'écriture, elle n'est pas restée périmée.
     const j2 = journal();

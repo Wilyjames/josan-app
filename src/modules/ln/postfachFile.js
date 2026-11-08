@@ -423,6 +423,7 @@ const ARCHIV_TEXT = Object.freeze({
  *  à `null` : la proposition est `null` (« nicht gemessen »), parce qu'on ne
  *  peut pas dire qu'aucune tâche n'est ouverte sans avoir lu la file.
  */
+export const ARCHIV_OHNE_ZUORDNUNG_TEXT = "Ohne Leistungszeitraum gehört dieser Nachweis zu keiner Woche: mit Grund archivieren — nichts wird gelöscht.";
 export function archivVorschlag(dossier, { aufgaben = null, kwAbschluesse = null } = {}) {
   if (!dossier) return { vorgeschlagen: false, gruende: [] };
   const g = [];
@@ -435,7 +436,13 @@ export function archivVorschlag(dossier, { aufgaben = null, kwAbschluesse = null
     return { vorgeschlagen: null, grund: NICHT_GEMESSEN, gruende: g };
   }
   if (aufgaben.some((a) => a && a.ref && a.ref.art === "dossier" && a.ref.id === dossier.id)) nenne("aufgabe_offen");
-  if (!Array.isArray(dossier.tage) || !dossier.tage.length) nenne("ohne_zeitraum");
+  if (!Array.isArray(dossier.tage) || !dossier.tage.length) {
+    // 04.11.2026 · AUD-D08-403 — L'IMPASSE DU SCAN SANS ZEITRAUM. Il n'appartient à aucune semaine : aucune
+    // clôture ne peut le libérer. Il ne se PROPOSE pas à l'archivage, mais il s'archive par la porte étroite
+    // (`archivieren`, motif obligatoire, Geschäftsführung/Administrator) : `ohneZuordnung`.
+    nenne("ohne_zeitraum");
+    return { vorgeschlagen: false, gruende: g, ohneZuordnung: true };
+  }
   else {
     const zu = new Set(kwAbschluesse.filter((a) => a && !a.wiedereroeffnetAm).map((a) => a.kw));
     const wochen = [...new Set(dossier.tage.map((t) => { const k = kwVonIso(t); return k ? k.schluessel : null; }).filter(Boolean))];

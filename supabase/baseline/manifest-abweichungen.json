@@ -1,0 +1,30 @@
+{
+  "_zweck": "Écarts ACCEPTÉS entre la base reconstruite (PGlite, supabase/migrations) et supabase/baseline/manifest-produktion.json. Chaque clé est 'section:objet' ; chaque valeur DIT pourquoi. Un écart absent d'ici rend scripts/db-manifest.mjs vergleich rouge. Ajouter une ligne exige une raison mesurée, jamais « pour que ça passe ».",
+  "akzeptiert": {
+    "spalte:app_state.updated_at": "La baseline dev (20260717000000) pose NOT NULL sur une table que la plateforme avait créée nullable. Plus strict en reconstruction, sans effet sur les écritures de l'app (défaut now()).",
+    "spalte:profiles.created_at": "Idem : baseline dev plus stricte (NOT NULL default now()).",
+    "spalte:profiles.email": "NOT NULL de la plateforme non rattrapé (20261026200100) : des bancs PGlite posent des profils sans email. À rattraper quand les jeux d'essai suivront le contrat.",
+    "spalte:profiles.role": "Idem : NOT NULL non rattrapé, bancs PGlite.",
+    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper.",
+    "trigger:app_state.trg_95_kv_spiegel": "Mesuré 03.11.2026 (manifeste Production remesuré après 20261102180200) : MÊMES 122 clés des deux côtés, seul l'ORDRE du tableau WHEN diffère — la liste est triée à la création, PGlite trie en collation C, la Production en en_US (« state:unterkunft:elmarke » avant/après « state:unterkunft_… »). « key = ANY (…) » ne dépend pas de l'ordre : aucun effet.",
+    "trigger:app_state.trg_95_kv_spiegel_weg": "Mesuré 03.11.2026 (manifeste Production remesuré après 20261102180200) : MÊMES 122 clés des deux côtés, seul l'ORDRE du tableau WHEN diffère — la liste est triée à la création, PGlite trie en collation C, la Production en en_US (« state:unterkunft:elmarke » avant/après « state:unterkunft_… »). « key = ANY (…) » ne dépend pas de l'ordre : aucun effet.",
+    "trigger:app_state.trg_96_kv_lese_form": "Mesuré 03.11.2026 (manifeste Production remesuré après 20261102180200) : MÊMES 122 clés des deux côtés, seul l'ORDRE du tableau WHEN diffère — la liste est triée à la création, PGlite trie en collation C, la Production en en_US (« state:unterkunft:elmarke » avant/après « state:unterkunft_… »). « key = ANY (…) » ne dépend pas de l'ordre : aucun effet.",
+    "trigger:app_state.trg_96_kv_lese_form_weg": "Mesuré 03.11.2026 (manifeste Production remesuré après 20261102180200) : MÊMES 122 clés des deux côtés, seul l'ORDRE du tableau WHEN diffère — la liste est triée à la création, PGlite trie en collation C, la Production en en_US (« state:unterkunft:elmarke » avant/après « state:unterkunft_… »). « key = ANY (…) » ne dépend pas de l'ordre : aucun effet.",
+    "recht:audit_g6_nz_sicherung_20261104 anon": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
+    "recht:audit_g6_nz_sicherung_20261104 authenticated": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
+    "recht:audit_g6_nz_sicherung_20261104 service_role": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
+    "spalte:audit_g6_nz_sicherung_20261104.abgerechnet_mitarbeiter_id": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
+    "spalte:audit_g6_nz_sicherung_20261104.gemeldet_mitarbeiter_id": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
+    "spalte:audit_g6_nz_sicherung_20261104.gesichert_am": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
+    "spalte:audit_g6_nz_sicherung_20261104.id": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
+    "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé."
+  },
+  "ausstehend": {
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
+    "20261105030100": [
+      "koerper:eventlog_kv_eintrag(l event_log)",
+      "koerper:verlauf_anhaengen(p_eintraege jsonb)",
+      "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ]
+  }
+}

@@ -22,7 +22,7 @@ import { readdirSync, readFileSync, existsSync, mkdtempSync, copyFileSync, rmSyn
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { liesDrehbuch, DREHBUCH_DIR, PROFILE, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { torOrtPruefen, signierteNamen } from "../../../scripts/v10/lauf4/torort.mjs";
+import { torOrtPruefen, signierteNamen, definitionsZeile } from "../../../scripts/v10/lauf4/torort.mjs";
 import { codeAnker, ankerHerkunft, ankerPruefen } from "../../../scripts/v10/lauf4/code-anker.mjs";
 
 const WOCHE3_TAGE = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"];
@@ -230,6 +230,82 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     expect(regressions, "portes qui ne sont plus dans le fichier cité").toEqual([]);
     // La dérive se voit dans le compte rendu du test, elle ne le fait pas échouer.
     if (derive.length) console.warn(`⑨ ${derive.length} citation(s) de torOrt ont glissé :\n  ${derive.join("\n  ")}`);
+  });
+
+  it("⑨ bis une citation doit tomber sur la DÉFINITION de l'écrivain : une mention, un commentaire ou un bout de nom ne suffisent pas (FEHLER 91)", () => {
+    // 31.10.2026 · FEHLER 91 (#43 6543267558, auflage N1 de K1-PRÜFER-R21
+    // 6543053954 ; sa mutation MA3 : torOrt = mitarbeiterAnlegen.js:23, une
+    // ligne de COMMENTAIRE, rendait ⑨ vert). `torOrtPruefen` jugeait par
+    // `includes` : dans la fenêtre de la ligne citée, puis « n'importe où dans
+    // le fichier ». Une porte renommée, déplacée ou supprimée restait verte
+    // tant qu'un commentaire portait son ancien nom, ou qu'un autre nom le
+    // contenait. Ce qui compte maintenant, c'est la définition (const, let,
+    // function, class, méthode, `nom: (…) =>`, `as nom`, branche d'action).
+    const signiert = signierteNamen();
+    const TUER = "src/modules/verwaltung/mitarbeiterAnlegen.js";
+    const tuerZeilen = readFileSync(join(RACINE, TUER), "utf8").split("\n");
+    const kommentar = tuerZeilen.findIndex((l) => l.includes("mutiereStammdaten") && /^\s*\/\//.test(l)) + 1;
+    expect(kommentar, "le module NOMME l'écrivain signé dans un commentaire").toBeGreaterThan(0);
+    const wurzel = GESTEN.find((g) => g.id === "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3");
+    expect(wurzel.tor).toBe("stammdaten.neuerMitarbeiterMitSpur");
+    const app = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
+    const defZeile = app.findIndex((l) => /const mutiereStammdaten=/.test(l)) + 1;
+    expect(defZeile).toBeGreaterThan(0);
+    const probe = (torOrt, tor = wurzel.tor) => torOrtPruefen({ id: "probe", tor, torOrt }, signiert);
+    // MA3 : la ligne citée est un commentaire, et le fichier ne DÉFINIT pas l'écrivain → rouge
+    expect(probe(`${TUER}:${kommentar}`).art, "MA3 : une mention en commentaire n'est pas une porte").toBe("regression");
+    // la citation juste (FEHLER 82, voie (a)) tient
+    expect(probe(wurzel.torOrt).art, `${wurzel.torOrt} : la définition de mutiereStammdaten`).toBe("ok");
+    expect(probe(`src/legacy/App.jsx:${defZeile}`).art).toBe("ok");
+    // une ligne qui a glissé reste une DÉRIVE, et elle pointe la définition, pas la première mention
+    const glisse = probe("src/legacy/App.jsx:1");
+    expect([glisse.art, glisse.zeile]).toEqual(["derive", defZeile]);
+    // un bout de nom n'est pas le nom : « Stammdaten » est dans « mutiereStammdaten »,
+    // mais sa définition (function Stammdaten) est ailleurs → dérive, pas « ok »
+    expect(probe(`src/legacy/App.jsx:${defZeile}`, "probe.Stammdaten").art).toBe("derive");
+  });
+
+  it("⑨ ter le motif de définition, sur des lignes synthétiques : ce qui définit compte, un commentaire, un appel, une chaîne ou un import ne comptent pas (FEHLER 91, auflagen N1/N2 de K1-PRÜFER-R32)", () => {
+    // 31.10.2026 · K1-BAU-R3637B (r363.7) — K1-PRÜFER-R32 (#43 6543463427) a
+    // mesuré que ⑨ bis restait vert sous M1 (`codeTeil` garde les
+    // commentaires) et M2 (`case "x":` retiré du motif) : rien ne gardait ces
+    // deux branches (N1). Il a aussi relevé 11 négatifs sur 22 que le motif
+    // prenait pour une définition (N2). Ces lignes ne dépendent d'aucun
+    // Drehbuch : la clause se mesure aussi dans un arbre où docs/AUTOPILOT est
+    // un autre état (N4).
+    const def = (zeile) => definitionsZeile([zeile], "foo");
+    // N1 — commentaires et branches d'action
+    expect(def("  // const foo = () => {}"), "N1 : une ligne de commentaire").toBe(-1);
+    expect(def("  x(); // function foo(){}"), "N1 : un commentaire de fin de ligne").toBe(-1);
+    expect(def("  x(/* const foo = 1 */);"), "N1 : un commentaire en ligne").toBe(-1);
+    expect(def('    case "foo": {'), "N1 : la branche d'action case").toBe(1);
+    expect(def("    case 'foo':"), "N1 : case entre apostrophes").toBe(1);
+    expect(def('  if (action === "foo") {'), "N1 : la branche d'action action ===").toBe(1);
+    expect(def('  if (aktion === "foo") {'), "N1 : la branche d'action aktion ===").toBe(1);
+    // ce qui DÉFINIT reste une définition
+    const vrais = [
+      "export async function foo(a) {", "function foo() {", "const foo = (a, b) => {", "let foo = async (x) => x;",
+      "const foo = x => x;", "const foo = async x => x;", "const foo = useCallback(() => {", "const foo = function () {",
+      "class foo {", "  foo(a, b) {", "  async foo(x) {", "  static foo() {", "  get foo() {",
+      "  foo: async (x) => {", "  foo: function (x) {", "  foo: (x) => x,", '  "foo": (x) => x,', "  foo: x => x,",
+      "  const foo = (", "  foo({ a, b } = {}) {", "export { bar as foo };", "export { bar as foo } from \"./x.js\";",
+    ];
+    for (const z of vrais) expect(def(z), `définition : ${z}`).toBe(1);
+    // N2 — ce que le motif prenait à tort pour une définition
+    const faux = [
+      "  if (a && foo(b)) {", "  if ( foo(b)) {", "  foo(items, function (x) {", "  } else if (foo(b)) {", "  <code>foo(a) {x}</code>",
+      "  x.foo = (a || b);", "  foo = (a + b);", "  const o = { foo: (a + b) };", "  x.foo = (a) => a;",
+      "import { bar as foo } from \"./x.js\";", "import * as foo from \"./x.js\";", "  import { bar as foo } from \"./x.js\";",
+      '  if (r.type === "foo") return;', '  if (g.art === "foo") return;', "  if (t.typ == 'foo') return;",
+      '  log("const foo = weg");', "  log('function foo() {}');", "  log(`foo: (a) => b`);",
+      // et ce qui était déjà juste le reste
+      "  foo(x);", "  await foo(a, b);", "  x.foo = 1;", "import { foo } from \"./x.js\";", "import foo from \"./x.js\";",
+      "  festfoo(a) {", "  const fooAlle = () => {};", "  barfoo: (x) => x,",
+    ];
+    for (const z of faux) expect(def(z), `pas une définition : ${z}`).toBe(-1);
+    // la fenêtre et la ligne rendue (1-based) ne changent pas
+    expect(definitionsZeile(["// foo", "foo(1);", "const foo = () => 1;"], "foo")).toBe(3);
+    expect(definitionsZeile(["const foo = () => 1;", "x"], "foo", 1)).toBe(-1);
   });
 
   it("⑩ ce que chaque geste couvre et lit existe : registres, écrans, ancres du code", () => {

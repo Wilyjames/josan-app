@@ -61,7 +61,7 @@ describe("S-137 / S-138 · ce qui n'appartient qu'à un seul", () => {
   it("① `diagnose` n'est QU'À l'Administrator — vérifié sur les quatorze", () => {
     const porteurs = ALLE_DROLES.filter((d) => (DISPO_ALLOW[d] || []).includes("diagnose"));
     expect(porteurs, "un outil de diagnostic ouvert à tous n'est plus un garde-fou")
-      .toEqual(["master"]);
+      .toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
 
   // ============================================================
@@ -83,7 +83,7 @@ describe("S-137 / S-138 · ce qui n'appartient qu'à un seul", () => {
   // ============================================================
   it("② `gfcockpit` reste à la direction, et `berichte` à qui doit en remettre un", () => {
     const porteursDe = (vue) => ALLE_DROLES.filter((d) => (DISPO_ALLOW[d] || []).includes(vue));
-    expect(porteursDe("gfcockpit").every((d) => ["master", "chefin"].includes(d)),
+    expect(porteursDe("gfcockpit").every((d) => ["master", "chefin", "qm"].includes(d)),   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
       `gfcockpit fuit vers ${porteursDe("gfcockpit").join(", ")}`).toBe(true);
     expect(porteursDe("berichte").every((d) => ["master", "chefin", "qm"].includes(d)),
       `berichte fuit vers ${porteursDe("berichte").join(", ")}`).toBe(true);
@@ -91,8 +91,10 @@ describe("S-137 / S-138 · ce qui n'appartient qu'à un seul", () => {
     expect(SCHREIB_BEREICHE.berichte_lesen.standard).toContain("qm");
   });
 
-  it("③ le plan ne s'ÉCRIT que par quatre profils", () => {
-    expect(DISPO_PLAN_SCHREIBT).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+  it("③ le plan ne s'ÉCRIT que par trois profils", () => {
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    expect(DISPO_PLAN_SCHREIBT).toEqual(["master", "chefin", "einsatzleiter"]);
+    expect(DISPO_PLAN_SCHREIBT).not.toContain("teamleiter");
     expect(DISPO_PLAN_SCHREIBT).not.toContain("material");
     expect(DISPO_PLAN_SCHREIBT).not.toContain("lohn");
   });

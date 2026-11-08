@@ -1,0 +1,39 @@
+// ============================================================
+//  28.10.2026 · EXT-08b — L'IMPRESSION POSE TOUT, ET AVANT LA PHOTO.
+//
+//  Partagé par SichtbarZeilen (une ligne) et SichtbarBlock (un bloc). Les deux
+//  écoutaient chacun `beforeprint` et y appelaient `setState` : React posait
+//  les lignes APRÈS que le navigateur eut pris la page à imprimer.
+//  MESURÉ (scripts/ext08-tarif/deeplink-druck-bank.mjs, Stundenlöhne, 120 MA,
+//  Chromium page.pdf) : avant EXT-08b le PDF ne portait que les lignes déjà
+//  vues (« U310 Person B », dernière ligne de la table €/h, absente) ; avec le
+//  bloc d'EXT-08b, la section €/h et les Konditionen manquaient entières
+//  (9 pages au lieu de 17) — alors que le DOM, APRÈS l'impression, les avait.
+//
+//  ICI : un seul écouteur. Il lève le drapeau, puis appelle tous les
+//  gabarits DANS `flushSync` : React pose le DOM pendant l'événement, avant la
+//  mise en page d'impression. Un bloc posé ainsi monte ses lignes avec le
+//  drapeau déjà levé (`druckLaeuft()`), donc entières, dans le même passage.
+// ============================================================
+import { flushSync } from "react-dom";
+
+let druckt = false;
+const aufrufe = new Set();
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("beforeprint", () => {
+    druckt = true;
+    const alle = [...aufrufe];
+    try { flushSync(() => { for (const f of alle) f(); }); }
+    catch { for (const f of alle) f(); }   // sans react-dom utilisable (banc) : comme avant
+  });
+}
+
+/** L'impression a-t-elle commencé ? Un gabarit monté ensuite se pose entier. */
+export const druckLaeuft = () => druckt;
+
+/** Inscrit un gabarit à poser à l'impression ; rend la désinscription. */
+export function beimDruck(f) {
+  aufrufe.add(f);
+  return () => { aufrufe.delete(f); };
+}

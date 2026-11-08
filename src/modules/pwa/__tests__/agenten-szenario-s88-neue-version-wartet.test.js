@@ -141,8 +141,11 @@ describe("S88 · le rechargement automatique n'efface plus la saisie", () => {
     installiereChunkNeuladung({ fenster: f, speicher: lager(), laeuftEingabe: () => true });
     f.feuere({ preventDefault: stop });
     expect(f.reloads).toHaveLength(0);
-    // L'erreur est tout de même empêchée de casser le rendu en cours.
-    expect(stop).toHaveBeenCalled();
+    // R3.4 · 27.10.2026 (U6) : l'erreur N'EST PLUS empêchée pendant la saisie.
+    // L'empêcher ne protégeait rien : Vite résout alors l'import à `undefined`
+    // et l'écran tombait sans être reconnu (r34-u6-chunk-nach-deploy). L'erreur
+    // vraie passe à la barrière, qui attend la fin de la saisie pour recharger.
+    expect(stop).not.toHaveBeenCalled();
   });
 
   it("la saisie refusée ne consomme pas la fenêtre : le rechargement reste possible ensuite", () => {

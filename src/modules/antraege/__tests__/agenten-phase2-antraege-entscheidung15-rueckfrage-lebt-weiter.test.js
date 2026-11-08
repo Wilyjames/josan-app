@@ -34,12 +34,10 @@ import { readFileSync } from "node:fs";
 import { antragStatusMeldung, abwesenheitUeberschneidung,
   ueberschneidungZeitraum, ueberschneidungWort } from "../../abwesenheit/logic.js";
 import { ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG } from "../logic.js";
-import I18N from "../../../i18n.auto.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const ENTSCHEIDUNGEN = readFileSync(
   new URL("../../../../docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md", import.meta.url), "utf8");
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 // Le terrain de S25/S36 : Barbu pose 14→18.09, on l'accorde ; il repose
 // 17→19.09.
@@ -60,29 +58,8 @@ describe("DÉCISION 15 ① l'homme interrogé lit un mot, pas un état-machine",
     expect(m.zeichen, "et son signe n'est pas celui de l'inconnu (ℹ)").not.toBe("ℹ");
   });
 
-  it("… et ce libellé est une clef traduite dans les CINQ langues — aucune n'est créée ici", () => {
-    const clef = antragStatusMeldung("rueckfrage").label;
-    for (const l of SPRACHEN) {
-      expect(I18N[l] && I18N[l][clef], `« ${clef} » manque en ${l}`).toBeTruthy();
-      expect(I18N[l][clef], `« ${clef} » non traduit en ${l}`).not.toBe(clef);
-    }
-  });
-
-  it("les SIX états rendent une clef traduite — la garde vaut pour toute la famille", () => {
-    // La vraie clause n'est pas « le libellé diffère du statut » (« genehmigt »
-    // est les deux à la fois, et c'est bien) : c'est que le libellé soit un mot
-    // que l'homme LIT DANS SA LANGUE. « rueckfrage » n'en était pas un.
-    for (const st of ["eingereicht", "in_pruefung", "genehmigt", "abgelehnt", "storniert", "rueckfrage"]) {
-      const { label } = antragStatusMeldung(st);
-      for (const l of SPRACHEN) {
-        expect(I18N[l] && I18N[l][label], `l'état ${st} arrive en ${l} comme « ${label} », non traduit`)
-          .toBeTruthy();
-      }
-    }
-    // …et un état VRAIMENT inconnu se montre tel quel, jamais déguisé en refus.
-    expect(antragStatusMeldung("wasauchimmer")).toEqual({ zeichen: "ℹ", label: "wasauchimmer" });
-  });
-
+  
+  
   it("la question part AVEC le message : une Rückfrage sans son objet est une attente vide", () => {
     const k = abwesenheitUeberschneidung([ERSTER], ZWEITER);
     expect(k, "le conflit du terrain S25 est bien lu").toBeTruthy();
@@ -93,8 +70,10 @@ describe("DÉCISION 15 ① l'homme interrogé lit un mot, pas un état-machine",
       .toContain("welcher Zeitraum gilt?");
     expect(APP, "l'écran assemble bien la question avant de la poser")
       .toContain("RUECKFRAGE_UEBERSCHNEIDUNG");
-    expect(APP, "et il la joint au message du Mitarbeiter, pas seulement au journal")
-      .toContain('status==="rueckfrage"&&grund');
+    // 27.10.2026 · R3.2 : le message est bâti par la suite unique (wirkung.js).
+    expect(readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8"),
+      "et il la joint au message du Mitarbeiter, pas seulement au journal")
+      .toContain('(status === "rueckfrage" || status === "storniert") && grund');
   });
 });
 

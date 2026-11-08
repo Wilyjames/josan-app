@@ -81,7 +81,7 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 · la sortie qui n ecrit rien", () => {
     const corps = corpsDe(PLAN, "  async writeWeekZusammengefuehrt(tag, week) {");
     expect(corps, "la porte a bien ete lue").toBeTruthy();
     const iUnver = corps.indexOf("unveraendert");
-    const iEcrit = corps.indexOf("wocheSchreiben(tag, f.ergebnis)");
+    const iEcrit = corps.indexOf("wocheSchreiben(tag, f.ergebnis");   // R34 · R1′ : + la base serveur du droit
     expect(iUnver, "la garde `unveraendert` existe").toBeGreaterThan(-1);
     expect(iEcrit, "l ecriture du chemin normal existe").toBeGreaterThan(-1);
     expect(iUnver, "la sortie sans ecriture est AVANT l ecriture")

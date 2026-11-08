@@ -420,7 +420,20 @@ const WOCHE3 = {
     schichten: B08_SCHICHTEN,
   },
   einstellung: { spielt: false, datum: "2026-12-10", porte: "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
-    regel: "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre" },
+    regel: "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre",
+    // 31.10.2026 · K1-M16-BAU — LE SEIZIÈME HOMME DU DREHBUCH EST UN HOMME DU MONDE.
+    // Le Drehbuch l'embauche le 10.12 (`2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3`) sous le
+    // nom de test « Nadia Schäfer » et le fait jouer sous le compte `p-vt2609-m16` ; le monde ne le
+    // portait pas (seulement `woche3.k7.neuerMann`, `m16-anon`, l'homme anonyme de la variante K7),
+    // et 107 gestes cherchaient un homme que personne ne connaissait. Il est ici avec une clef STABLE
+    // (`m16`) et les champs que le geste d'embauche pose. Il n'est PAS dans `mitarbeiter` : les quinze
+    // du J0 restent quinze (le sol, la paie, l'oracle n'en voient pas un de plus) ; `welt.js` `maVon`
+    // le résout en second, et c'est le geste d'embauche, joué par la porte
+    // `modules/verwaltung/mitarbeiterAnlegen.js`, qui pose sa fiche dans le monde joué.
+    tuer: "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
+    mitarbeiter: { id: "m16", testRolle: "M16", code: "M16", name: "Nadia Schäfer", personalnr: "P-VT2609-M16",
+      startpunkt: "Pirmasenser Str. 12, 67655 Kaiserslautern", sprache: "de", vertrag: "vollzeit_168", steuerklasse: "1",
+      funktionen: ["150 SA", "200 ARB"], eintritt: "2026-12-14", email: "p-vt2609-m16@josan-test.invalid", austritt: null } },
   austritt: { spielt: false, person: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", datum: "2026-12-15", grund: "Austritt",
     porte: "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
     regel: "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché" },
@@ -479,8 +492,11 @@ const WOCHE3 = {
       { was: "la MÊME période par le chemin des tables : la fonction serveur appelée avec la session du profil lnb, et non la porte du client",
         porte: "rechnung_zeitraum_zuordnen", von: "2026-11-26", bis: "2026-12-09", erwartet: "accepté (aucun verrou de mois dans la fonction)" },
     ],
+    // 28.10.2026 · EXT-05b — Inhaber-Entscheid « erlauben, aber verfolgen » (Koordinator PR #6) :
+    // le témoin et le Rückweg (geste 4) PASSENT dans novembre clos et sont NOTÉS. Avant : « refusé ».
     temoin: { was: "la même porte que le geste 3, avec un DÉBUT dans novembre clos",
-      porte: "rechnungRepository.bestaetigen", zrVon: "2026-11-02", zrBis: "2026-11-20", erwartet: "refusé" },
+      porte: "rechnungRepository.bestaetigen", zrVon: "2026-11-02", zrBis: "2026-11-20",
+      erwartet: "accepté et noté (nach_abschluss 2026-11) — Inhaber-Entscheid 28.10.2026" },
     erwartet: "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
     klasseA: { datei: "src/modules/ln/rechnungRepository.js", zeilen: "104, 140" },
     klasseC: { datei: "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql", zeile: "411",

@@ -21,18 +21,39 @@
 // ============================================================
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { backendFuer, edgeFehler } from "../../data/backendFlag.js";
+import { backendFuer, edgeFehler, kvAus, konfigWarten } from "../../data/backendFlag.js"; const konfigBereit = () => { try { return konfigWarten(); } catch { return null; /* banc sans konfigWarten : comme avant */ } };   // PERF-0311 (ligne neutre)
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
-import { DISPO_ALLOW } from "../../lib/roles.js";
-import { queryClient } from "../../data/queryClient.js";
+import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
+import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { zielFehler } from "./absender.js";   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
 import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
-import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, SIEHT_ALLE_DISPO } from "./logic.js";
+import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
+import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
+import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+
+/** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
+ *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
+let nachholenLaeuft = null;
+export function glockenNachholen() {
+  if (DEMO) return Promise.resolve(null);
+  if (nachholenLaeuft) return nachholenLaeuft;
+  nachholenLaeuft = (async () => {
+    if (!warteschlangeAnzahl()) return null;
+    const uid = await eigeneId();
+    if (!uid) return null;
+    const supabase = await sb();
+    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) });
+    if (r.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
+    return r;
+  })().finally(() => { nachholenLaeuft = null; });
+  return nachholenLaeuft;
+}
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -195,16 +216,58 @@ const demo = {
   // A5 : livraison stricte (wirdGeliefert) — le tronc commun an:'dispo' n'atteint
   // que les profils qui peuvent ouvrir sa cible ; les notifs de domaine restent
   // ciblées. Aucune notif ne mène donc à un clic mort.
-  async list(who) { return demoListe().filter((n) => wirdGeliefert(n, who)); },
+  async list(who) { return demoListe().filter((n) => wirdGeliefert(n, who) && !nochGeplant(n)); },
   async markGelesen(who, id) {
     const jetzt = new Date().toISOString();
     demoStore = demoListe().map((n) =>
       n.id === id && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
   },
+  // 05.11.2026 (W6) — LE LOT « ALLES GELESEN » SE DÉFAIT AUSSI EN DÉMO. La
+  // démo marquait sans tracer, et les deux retours de la façade partaient au
+  // KV (`notificationsBackend() === "tables" ? … : kv`) : en démo, « ↩ » et
+  // « Grund korrigieren » répondaient « Keine Lesemarkierung zum
+  // Zurücknehmen » / « Diese Meldung wurde nicht abgelehnt » sur une cloche
+  // qu'on venait de vider ou de refuser. Même trace que le magasin (le retour
+  // relit le lot au journal), même règle : un lot vide n'est pas un acte.
   async markAlleGelesen(who) {
     const jetzt = new Date().toISOString();
+    const offen = demoListe().filter((n) => wirdGeliefert(n, who) && !n.gelesen_am).map((n) => n.id);
     demoStore = demoListe().map((n) =>
       wirdGeliefert(n, who) && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
+    if (offen.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
+      vorher: String(offen.length), nachher: "0",
+      details: { anzahl: offen.length, empfaenger: nsVon(who), ids: offen } });
+    return { ids: offen };
+  },
+  async letzteLesemarkierungZuruecknehmen(who, { grund } = {}) {
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const ns = nsVon(who);
+    const { verlaufListe } = await import("../../lib/verlauf.js");
+    const log = await verlaufListe("notifications");
+    const lot = log.find((e) => e && e.aktion === "notifications_alle_gelesen" && e.ref === ns);
+    if (!lot) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    if (log.some((e) => e && e.aktion === "notifications_lesemarkierung_zurueckgenommen"
+      && e.ref === ns && e.details && e.details.lot === lot.ts))
+      throw new Error("Diese Lesemarkierung wurde bereits zurückgenommen");
+    const ids = new Set(((lot.details && lot.details.ids) || []).filter(Boolean));
+    if (!ids.size) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    demoStore = demoListe().map((n) => (ids.has(n.id) ? { ...n, gelesen_am: null } : n));
+    await spure({ aktion: "notifications_lesemarkierung_zurueckgenommen", ref: ns,
+      vorher: "0", nachher: String(ids.size), grund: clean(grund),
+      details: { anzahl: ids.size, empfaenger: ns, ids: [...ids], lot: lot.ts } });
+    return { ok: true, anzahl: ids.size };
+  },
+  async ablehnungGrundKorrigieren(who, id, { neuerGrund, grund } = {}) {
+    if (!id) throw new Error("Meldung fehlt");
+    if (!clean(neuerGrund)) throw new Error("Der neue Grund darf nicht leer sein");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const alt = demoListe().find((n) => n && n.id === id);
+    if (!alt || !alt.abgelehnt_am) throw new Error("Diese Meldung wurde nicht abgelehnt");
+    demoStore = demoListe().map((n) => (n.id === id ? { ...n, ablehnung_grund: clean(neuerGrund) } : n));
+    await spure({ aktion: "notification_ablehnung_grund_korrigiert", ref: id,
+      vorher: alt.ablehnung_grund || null, nachher: clean(neuerGrund), grund: clean(grund),
+      details: { empfaenger: nsVon(who) } });
+    return { ok: true };
   },
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
@@ -403,18 +466,18 @@ async function statusVergessenAlle(ids) {
 const kv = {
   async list(who) {
     const [v2, statusRaw] = await Promise.all([
-      sGet(KV_NOTIF_V2_KEY, []),
+      kvAus("notifications") ? [] : sGet(KV_NOTIF_V2_KEY, []),   // K4-NOTIF-KV-AUS : unter kvAus (nur aus tables.markAlleGelesen/Hinweise erreicht) keine Kopie — die Glocken stehen in der Tabelle
       sGet(KV_STATUS_KEY, {}),
     ]);
     const status = statusFuer(statusRaw, nsVon(who));
     // Routage strict (Wortlaut 17.07) + A5 : chaque notification v2 porte son
     // destinataire ('ma:<id>' ou 'dispo:<drole>') ; wirdGeliefert écarte en plus
     // le tronc commun dont la cible n'est pas ouvrable par ce profil (pas de clic mort).
-    const eigene = wendeStatusAn((v2 || []).filter((n) => wirdGeliefert(n, who)), status);
+    const eigene = wendeStatusAn((v2 || []).filter((n) => wirdGeliefert(n, who) && !nochGeplant(n)), status);
     if (!who || who.art !== "dispo") return eigene; // MA : seulement le sidecar v2
     // Baustellen-Hinweise v1 = domaine Planung — seuls les profils qui voient
     // le Plan les reçoivent, pas tous.
-    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
+    if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`
     const hinweise = await sGet("state:hinweise", {});
     return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), status)];
   },
@@ -635,7 +698,7 @@ const kv = {
    *  deux ne la porte déjà : `wendeStatusAn` fait gagner `s.g` sur
    *  `n.gelesen_am`, un `g` posé ici reculerait donc la vraie heure. */
   async _schonGelesen(id) {
-    const posee = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
+    const posee = kvAus("notifications") ? [] : ((await sGet(KV_NOTIF_V2_KEY, [])) || []);   // K4-NOTIF-KV-AUS : eine Hinweis-Id steht nie in der Kopie
     const eigen = posee.find((n) => n && n.id === id);
     return !!(eigen && eigen.gelesen_am);
   },
@@ -742,7 +805,7 @@ const kv = {
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       const vorhanden = (alt || []).find((n) => n && n.id === id) || null;
       if (vorhanden) { alteFrist = vorhanden.deadline || null; titel = vorhanden.titel || null; }
-      await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
+      if (vorhanden && !kvAus("notifications")) await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));   // PERF-0311 : sans l'entrée (une Hinweis-Id n'est jamais dans la copie) ou sous kvAus, rien à réécrire
     };
     kvSendeKette = kvSendeKette.then(frist, frist); // survit à un échec
     await kvSendeKette;
@@ -833,9 +896,9 @@ const kv = {
         id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
         created_at: new Date().toISOString(),
         prioritaet: "info",
-        ...n,
+        ...ohneAnrufFelder(n),   // 06.11.2026 · anrufen-glocke (B) : jamais dans state:notifv2
       };
-      const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      if (/^dokument_(ablauf|geloescht|unklar|ungueltig|wiederhergestellt)$/.test(String(neu.typ || "")) || /^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):|^dokument-zurueck-/.test(String(neu.id || ""))) return neu; const alt = await sGet(KV_NOTIF_V2_KEY, []);   // DROITS-FUITES tour 3 (M-2) : la cloche d'une pièce ne part jamais dans la copie KV (lue en entier) — table seule ; le serveur la retire aussi (trg_13_notifv2_ohne_stueck)
       let vorhandenGeaendert = false;
       let vorhanden = null;
       if (n && n.id) {
@@ -917,7 +980,7 @@ const kv = {
           id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
           created_at: new Date().toISOString(),
           prioritaet: "info",
-          ...n,
+          ...ohneAnrufFelder(n),   // anrufen-glocke (B)
         };
         if (n && n.id) {
           const vorhanden = aktuell.find((x) => x && x.id === n.id);
@@ -1024,7 +1087,7 @@ async function kuerzen(liste) {
   }
   const zuViel = liste.length - NOTIF_WEICH;
   const weg = new Set();
-  for (const x of liste) {                    // du plus ancien au plus récent
+  for (const x of nachAlter(liste)) {         // du plus ancien au plus récent — K1-UMZUG-U3 Delta 2 : mit EIN nach created_at (Dateiende)
     if (weg.size >= zuViel) break;
     if (behandelt.has(x.id)) weg.add(x.id);
   }
@@ -1049,16 +1112,82 @@ const FRISCH = new WeakSet();
 // ============================================================
 //  Backend TABLES — table P2 `notifications` (RLS : l'empfänger seul).
 // ============================================================
+// 26.10.2026 (perf WP1) : UN import partagé — les lectures simultanées ne
+// relancent pas chacune le chargement du client (un échec se retente).
+let sbLaden = null;
 async function sb() {
-  const m = await import("../../supabase.js");
-  return m.supabase;
+  if (!sbLaden) sbLaden = import("../../supabase.js").then((m) => m.supabase, (e) => { sbLaden = null; throw e; });
+  return sbLaden;
 }
 
-/** L'identifiant du compte connecté, ou null. */
+/** L'identifiant du compte connecté, ou null.
+ *  26.10.2026 (perf WP1) — la SESSION LOCALE, plus `auth.getUser()` : celui-ci
+ *  est une requête /auth/v1/user à CHAQUE lecture de la cloche (mesure staging :
+ *  139 en 4 min de repos chez l'Admin, 90 en 2 min chez un Mitarbeiter). L'id
+ *  ne sert ici que de FILTRE ; la RLS juge côté serveur avec le jeton. */
 async function eigeneId() {
   const supabase = await sb();
-  const { data } = await supabase.auth.getUser();
-  return (data && data.user && data.user.id) || null;
+  const { data } = await supabase.auth.getSession();
+  return (data && data.session && data.session.user && data.session.user.id) || null;
+}
+// 26.10.2026 (perf WP1) — LECTURE PARTAGÉE, LE TEMPS D'UNE REQUÊTE. Des
+// appels simultanés pour le même compte (react-query + sentinelles) lançaient
+// chacun leurs 2-3 pages de ~1 700 lignes (418 GET en 4 min). Ils partagent
+// désormais la lecture EN COURS, jamais un résultat terminé ; et toute
+// écriture de ce backend change `tabellenStand`, si bien qu'une lecture
+// partie AVANT une écriture n'est jamais rendue à un appelant venu APRÈS.
+let tabellenStand = 0;
+const laufendeLesungen = new Map();
+const tabelleGeaendert = () => { tabellenStand += 1; };
+// AUD-D19-G1-012 (04.11.2026) — le lot de lecture de la cloche (tabelleMeldungen)
+// et les questions « unverändert » en vol (tabelleUnveraendert).
+let MELDUNGEN_LOT = null;
+const UNVERAENDERT_IM_FLUG = new Map();
+async function meldungenLotLesen(lot) {
+  if (MELDUNGEN_LOT === lot) MELDUNGEN_LOT = null;
+  try {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("glocke_meldungen", { p_typen: lot.alle ? null : [...lot.typen] });
+    if (error) throw new Error("glocke_meldungen: " + error.message);
+    const alle = (Array.isArray(data) ? data : []).map(zeileAlsMeldung);
+    for (const w of lot.warten) w.resolve((w.t ? alle.filter((m) => m && w.t.includes(m.typ)) : alle).map((m) => (m ? { ...m } : m)));   // chaque appelant SA copie
+  } catch (e) {
+    for (const w of lot.warten) w.reject(e);
+  }
+}
+// r33 · Inhaber-Entscheid — DER LESESTAND GILT JE PROFIL (Migration
+// 20261029130200). Fehlt sie auf dem Server (RPC/Beziehung unbekannt), fällt
+// der Client EINMAL auf das alte gelesen_am der Zeile zurück — nie stumm auf
+// « nichts geschrieben ».
+let lesestandJeProfil = true;
+// Nur « gibt es nicht » (Funktion/Beziehung/Tabelle unbekannt) — ein
+// verweigertes Recht (42501) ist KEIN Rückfall-Grund und JETTET.
+const fehltLesestand = (error) => !!error && String(error.code || "") !== "42501"
+  && (/^(PGRST200|PGRST202|42883|42P01)$/.test(String(error.code || ""))
+    || /could not find (the function|a relationship)|schema cache/i.test(String(error.message || "")));
+/** Nur für Tests : den Rückfall wieder zurücksetzen. */
+export function _lesestandZuruecksetzen() { lesestandJeProfil = true; mitSichtbarAb = true; }
+// 06.11 (relecture finale m1) : la lecture COMPLÈTE demande aussi sichtbar_ab (20261106140000) ; un serveur sans la colonne (42703) → une fois sans elle, comme le Lesestand.
+let mitSichtbarAb = true;
+function zeilenGeteilt(uid, lesen) {
+  const k = uid + "|" + tabellenStand;
+  const laufend = laufendeLesungen.get(k);
+  if (laufend) return laufend;
+  const p = lesen().finally(() => { if (laufendeLesungen.get(k) === p) laufendeLesungen.delete(k); });
+  laufendeLesungen.set(k, p);
+  return p;
+}
+/** Die Adressen (`an`), die `passtZuWho` diesem Leser zustellt — dieselbe
+ *  Regel als Liste, für Schreibfilter auf der Tabelle (R33 · Etappe 3). */
+function adressenVon(who) {
+  if (!who) return [];
+  const konto = who.kontoId ? [kontoAdresse(who.kontoId)] : [];
+  if (who.art === "dispo") {
+    if (who.drole === SIEHT_ALLE_DISPO)
+      return ["dispo", ...Object.keys(DISPO_ALLOW).map((d) => "dispo:" + d), ...konto];
+    return ["dispo", "dispo:" + (who.drole || ""), ...konto];
+  }
+  return ["ma:*", "ma:" + who.id, ...konto];
 }
 /** Une cloche dérivée du Planning (state:hinweise) : pas de ligne en table. */
 const istHinweis = (id) => String(id || "").startsWith("hinweis:");
@@ -1068,16 +1197,32 @@ const istHinweis = (id) => String(id || "").startsWith("hinweis:");
  *  reviennent à plat depuis `daten`, et les colonnes nommées gagnent. */
 // Une page de lecture de la table : sous le plafond de PostgREST (1 000).
 const LISTE_SEITE = 1000;
-export function zeileAlsMeldung(z) {
+/** Der Lesestand der Zeile für EIN Profil (ns), wenn der Server ihn je Profil
+ *  liefert ; sonst das gelesen_am der Zeile (alter Server, Teilnachlesung). */
+function gelesenFuer(z, profil) {
+  if (typeof profil === "string" && Array.isArray(z.notification_gelesen)) {
+    const g = z.notification_gelesen.find((x) => x && x.profil === profil);
+    return (g && g.gelesen_am) || null;
+  }
+  return z.gelesen_am || null;
+}
+export function zeileAlsMeldung(z, profil = null) {
   if (!z) return null;
   const daten = z.daten && typeof z.daten === "object" ? z.daten : {};
+  // 06.11.2026 · anrufen-glocke (B) : le Melder posé par le serveur ne revient
+  // pas à plat ; il passe sous un Symbol, que nul JSON (copie KV, payload) ne
+  // peut produire. `anrufen` (ancien champ à numéro) ne revient jamais.
+  const melder = melderAusDaten(daten);
   return {
-    ...daten,
+    ...ohneAnrufFelder(daten),
+    ...(melder ? { [ANRUFEN_MA]: melder } : {}),
     id: z.quelle_id || z.id, an: z.an || null, typ: z.typ, prioritaet: z.prioritaet,
     titel: z.titel, text: z.text || "", ziel: z.ziel || null, deadline: z.deadline || null,
-    created_at: z.created_at, gelesen_am: z.gelesen_am || null, bestaetigt_am: z.bestaetigt_am || null,
+    created_at: z.created_at, gelesen_am: gelesenFuer(z, profil), bestaetigt_am: z.bestaetigt_am || null,
     ...(z.abgelehnt_am ? { abgelehnt_am: z.abgelehnt_am } : {}),
     ...(z.ablehnung_grund ? { ablehnung_grund: z.ablehnung_grund } : {}),
+    // 06.11 (relecture P2C, mn4) : die Spalte zählt, auch wenn `daten` leer ist (Weg notify).
+    ...(z.sichtbar_ab ? { sichtbarAb: z.sichtbar_ab } : {}),
   };
 }
 
@@ -1100,34 +1245,45 @@ const tables = {
     const uid = await eigeneId();
     // Sans compte, il n'y a pas de cloche à lire : une liste LUE et vide.
     if (!uid) return [];
+    const zeilen = await zeilenGeteilt(uid, () => glockeZeilen.lesen(uid, { voll: () => tables._zeilenLesen(uid), seit: async (ab, mitUpd) => zeilenSeit(await sb(), uid, ab, mitUpd, lesestandJeProfil), stand: tabellenStand }));   // W2 P14 : complète la 1re fois / toutes les 10 min / à l'ouverture, sinon seulement le neuf
+    const profil = who ? nsVon(who) : null;
+    const eigene = zeilen.map((z) => zeileAlsMeldung(z, profil)).filter((n) => wirdGeliefert(n, who) && !nochGeplant(n));
+    if (!who || who.art !== "dispo") return eigene;
+    // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
+    if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`
+    const [hinweise, statusRaw] = await Promise.all([sGet("state:hinweise", {}), sGet(KV_STATUS_KEY, {})]);
+    return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), statusFuer(statusRaw, nsVon(who)))];
+  },
+  /** Les lignes ouvertes du compte (pages), lues telles quelles — partagées
+   *  par `zeilenGeteilt` entre appels simultanés. */
+  async _zeilenLesen(uid) {
     const supabase = await sb();
     // TOUT ce qui est ouvert, par pages : le magasin rendait toute la liste, et
     // le staging repris porte 3 162 avis ouverts pour l'Administrator. Une
     // borne fixe (300 le premier jour) cachait les plus anciens, non lus et
     // échéances compris, sans le dire. Une page d'erreur arrête tout et JETTE.
-    const zeilen = [];
-    // On avance de ce qui est revenu et on s'arrête sur une page VIDE : un
-    // plafond serveur plus bas que la page ne tronque pas la liste en silence.
-    for (let von = 0; ;) {
-      const { data, error } = await supabase.from("notifications")
-        .select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund")
-        .eq("empfaenger_id", uid).is("zurueckgezogen_am", null)
-        .neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
-        .order("created_at", { ascending: false }).order("id", { ascending: true })
-        .range(von, von + LISTE_SEITE - 1);
-      // 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire »,
-      // et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
-      if (error) throw new Error("notifications: " + error.message);
-      if (!data || !data.length) break;
-      zeilen.push(...data);
-      von += data.length;
+    // EXT-32 P14 (28.10.2026) : la 1re page demande aussi le COMPTE exact ; les pages restantes partent ENSEMBLE, à la taille effective de la 1re (plafond serveur tenu), et la lecture s'arrête au compte — plus de page vide au bout ni de file d'allers-retours. Sans compte, ou pages en deçà du compte : comme avant, jusqu'à une page VIDE.
+    const seite = (von, bis, mitStand, zaehlen) => supabase.from("notifications").select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitSichtbarAb ? ",sichtbar_ab" : "") + (mitStand ? LESESTAND_EINBETTUNG : ""), zaehlen ? { count: "exact" } : undefined)
+      .eq("empfaenger_id", uid).is("zurueckgezogen_am", null).neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
+      .order("created_at", { ascending: false }).order("id", { ascending: true }).range(von, bis);
+    const OHNE_STAND = Symbol("ohneStand");
+    // r33 : ohne Migration 130200 kennt der Server die Einbettung nicht — einmal ohne sie von vorn, mit dem gelesen_am der Zeile. 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire », et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
+    const pruefen = (a, mitStand) => { if (a.error && mitSichtbarAb && String(a.error.code || "") === "42703" && /sichtbar_ab/.test(String(a.error.message || ""))) { mitSichtbarAb = false; return OHNE_STAND; } if (a.error && mitStand && fehltLesestand(a.error)) { lesestandJeProfil = false; return OHNE_STAND; } if (a.error) throw new Error("notifications: " + a.error.message); return a.data || []; };
+    for (;;) {
+      const mitStand = lesestandJeProfil, erste = await seite(0, LISTE_SEITE - 1, mitStand, true), data = pruefen(erste, mitStand);
+      if (data === OHNE_STAND) continue;
+      if (!data.length) return [];
+      const zeilen = [...data], gesamt = Number.isFinite(erste.count) ? erste.count : null, ab = [];
+      for (let von = data.length; gesamt != null && von < gesamt; von += data.length) ab.push(von);
+      const seiten = (await Promise.all(ab.map((von) => seite(von, von + data.length - 1, mitStand, false)))).map((x) => pruefen(x, mitStand));
+      if (seiten.includes(OHNE_STAND)) continue;
+      for (const s of seiten) zeilen.push(...s);
+      if (gesamt != null && zeilen.length >= gesamt) return zeilen;
+      // On avance de ce qui est revenu et on s'arrête sur une page VIDE : un plafond serveur plus bas que la page ne tronque pas la liste en silence.
+      let d;
+      for (let von = zeilen.length; (d = pruefen(await seite(von, von + LISTE_SEITE - 1, mitStand, false), mitStand)) !== OHNE_STAND && d.length; von += d.length) zeilen.push(...d);
+      if (d !== OHNE_STAND) return zeilen;
     }
-    const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
-    if (!who || who.art !== "dispo") return eigene;
-    // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
-    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
-    const [hinweise, statusRaw] = await Promise.all([sGet("state:hinweise", {}), sGet(KV_STATUS_KEY, {})]);
-    return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), statusFuer(statusRaw, nsVon(who)))];
   },
   /** Le statut d'UNE cloche de CE compte (RLS : le destinataire seul). Rend
    *  les lignes touchées ; `nurWenn` ne pose que là où rien n'est écrit (« une
@@ -1141,6 +1297,7 @@ const tables = {
     if (nurWenn) anfrage = anfrage.is(nurWenn, null);
     if (wennGleich) anfrage = wennGleich[1] == null ? anfrage.is(wennGleich[0], null) : anfrage.eq(wennGleich[0], wennGleich[1]);
     const { data, error } = await anfrage.select("quelle_id,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund");
+    tabelleGeaendert();
     if (error) throw new Error("notifications (Status): " + error.message);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return data || [];
@@ -1153,19 +1310,58 @@ const tables = {
     if (error) throw new Error("notifications (Status): " + error.message);
     return (data && data[0]) || null;
   },
+  /** r33 — der Lesestand für das AKTIVE Profil (nsVon(who)), nur auf eigenen
+   *  Zeilen (glocke_lesestand). `ids` (quelle_ids) oder `an` (Adressen).
+   *  Rückgabe : die getroffenen Zeilen [{ quelle_id, geaendert }]. Ohne die
+   *  Migration auf dem Server : das alte gelesen_am der Zeile (ganzes Konto). */
+  async _lesestand(who, { ids = null, an = null, gelesen }) {
+    const supabase = await sb();
+    if (lesestandJeProfil && typeof supabase.rpc === "function") {
+      const { data, error } = await supabase.rpc("glocke_lesestand",
+        { p_profil: nsVon(who), p_quelle_ids: ids, p_gelesen: !!gelesen, p_an: an });
+      if (!error) {
+        tabelleGeaendert();
+        queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return Array.isArray(data) ? data : [];
+      }
+      if (!fehltLesestand(error)) { tabelleGeaendert(); throw new Error("notifications (Lesestand): " + error.message); }
+      lesestandJeProfil = false;
+    }
+    const wert = gelesen ? new Date().toISOString() : null;
+    if (ids) {
+      const aus = [];
+      for (const id of ids) {
+        const z = await tables._setzen(id, { gelesen_am: wert }, gelesen ? { nurWenn: "gelesen_am" } : {});
+        aus.push(...z.map((x) => ({ quelle_id: x.quelle_id, geaendert: true })));
+      }
+      return aus;
+    }
+    const uid = await eigeneId();
+    let anfrage = supabase.from("notifications").update({ gelesen_am: wert }).eq("empfaenger_id", uid)
+      .in("an", an).is("zurueckgezogen_am", null);
+    if (gelesen) anfrage = anfrage.is("gelesen_am", null);
+    const { error, data } = await anfrage.select("quelle_id");
+    tabelleGeaendert();
+    if (error) throw new Error("notifications (alle gelesen): " + error.message);
+    return (data || []).map((z) => ({ quelle_id: z.quelle_id, geaendert: true }));
+  },
   async markGelesen(who, id) {
     if (istHinweis(id)) return kv.markGelesen(who, id);
-    await tables._setzen(id, { gelesen_am: new Date().toISOString() }, { nurWenn: "gelesen_am" });
+    await tables._lesestand(who, { ids: [String(id)], gelesen: true });
   },
   async markAlleGelesen(who) {
     const uid = await eigeneId();
     if (!uid) return;
-    const supabase = await sb();
-    const { error, data } = await supabase.from("notifications")
-      .update({ gelesen_am: new Date().toISOString() }).eq("empfaenger_id", uid)
-      .is("gelesen_am", null).is("zurueckgezogen_am", null).select("quelle_id");
-    if (error) throw new Error("notifications (alle gelesen): " + error.message);
-    const ids = (data || []).map((z) => z.quelle_id).filter(Boolean);
+    // R33 · Etappe 3 — NUR DIE ADRESSEN DES AKTIVEN PROFILS. Ein Konto mit
+    // mehreren Profilen (profiles.droles) bekommt eine Zeile je Profil-Adresse
+    // (glocke_empfaenger: `dispo:<d>` für jedes d aus drole+droles);
+    // `list(who)` zeigt nur die des aktiven Profils. Ohne diesen Filter
+    // markierte „Alle als gelesen“ im Profil Lohn auch die Glocke des Profils
+    // Verwaltung — dort nie gezeigt, und ihr Zähler stand danach auf 0.
+    // Inhaber-Entscheid (r33) : und der Stand gilt nur für DIESES Profil
+    // (glocke_lesestand) — die Zeile an « dispo » bleibt im anderen Profil offen.
+    const ids = (await tables._lesestand(who, { an: adressenVon(who), gelesen: true }))
+      .filter((z) => z && z.geaendert).map((z) => z.quelle_id).filter(Boolean);
     // ------------------------------------------------------------
     //  BUGS-947 S181-5 — DEUX LOTS POUR UN GESTE, ET UN RETOUR QUI N'EN
     //  RENDAIT QU'UN.
@@ -1191,7 +1387,11 @@ const tables = {
     if (who && who.art === "dispo") {
       try {
         const r = await kv.markAlleGelesen(who, { spur: false });
-        hinweisIds = ((r && r.ids) || []).filter(Boolean);
+        // R33 : `kv.list` liest die GANZE KV-Kopie (state:notifv2), deren
+        // Lesestatus im Tabellenmodus nicht gepflegt wird — nur die echten
+        // Planungs-Hinweise gehören in den Lot, sonst macht das Zurücknehmen
+        // vorher einzeln Gelesenes in der Tabelle wieder ungelesen.
+        hinweisIds = ((r && r.ids) || []).filter((x) => x && istHinweis(x));
       } catch (e) { console.warn("[notifications] Hinweise gelesen", e); }
     }
     const alleIds = [...ids, ...hinweisIds];
@@ -1205,7 +1405,7 @@ const tables = {
     if (istHinweis(id)) return kv.bestaetigen(who, id);
     const jetzt = new Date().toISOString();
     const neu = await tables._setzen(id, { bestaetigt_am: jetzt }, { nurWenn: "bestaetigt_am" });
-    await tables._setzen(id, { gelesen_am: jetzt }, { nurWenn: "gelesen_am" });
+    await tables._lesestand(who, { ids: [String(id)], gelesen: true });
     if (neu.length) await spure({ aktion: "notification_bestaetigt", ref: id,
       vorher: null, nachher: jetzt, details: { empfaenger: nsVon(who) } });
   },
@@ -1224,7 +1424,7 @@ const tables = {
     // reprend. La regle de la maison tient dans les deux sens — un geste qui
     // ne s'ecrit pas le DIT.
     if (!neu.length) throw new Error("Bereits bestätigt");
-    await tables._setzen(id, { gelesen_am: jetzt }, { nurWenn: "gelesen_am" });
+    await tables._lesestand(who, { ids: [String(id)], gelesen: true });
     if (neu.length) await spure({ aktion: "notification_abgelehnt", ref: id,
       vorher: null, nachher: jetzt, grund: grund || null, details: { empfaenger: nsVon(who) } });
   },
@@ -1243,8 +1443,9 @@ const tables = {
     // « notification_erinnerung » avec la nouvelle echeance, puis rendait
     // `{ ok: true }`. L'ecran annonce un report, le journal l'inscrit, et la
     // Frist n'a pas bouge.
-    const geschrieben = await tables._setzen(id, { deadline: bis, gelesen_am: null });
+    const geschrieben = await tables._setzen(id, { deadline: bis });
     if (!geschrieben.length) throw new Error("Meldung nicht gefunden");
+    await tables._lesestand(who, { ids: [String(id)], gelesen: false });
     await spure({ aktion: "notification_erinnerung", ref: id,
       vorher: (vorher && vorher.deadline) || null, nachher: bis,
       details: { stunden, empfaenger: nsVon(who), titel: (vorher && vorher.titel) || null } });
@@ -1260,7 +1461,10 @@ const tables = {
     // Ce sont les deux retours de la cloche (markUngelesen, quittungZurueck) :
     // annoncer un retour qui n'a pas eu lieu est precisement ce que la regle
     // du 04.09 interdit.
-    const geschrieben = await tables._setzen(id, patch);
+    // r33 : « wieder ungelesen » ist ein Lesestand — der des aktiven Profils.
+    const nurLesestand = Object.keys(patch).length === 1 && patch.gelesen_am === null;
+    const geschrieben = nurLesestand ? await tables._lesestand(who, { ids: [String(id)], gelesen: false })
+      : await tables._setzen(id, patch);
     if (!geschrieben.length) throw new Error("Meldung nicht gefunden");
     await spure({ aktion, ref: id,
       vorher: JSON.stringify({ g: (vorher && vorher.gelesen_am) || null, b: (vorher && vorher.bestaetigt_am) || null }),
@@ -1298,11 +1502,8 @@ const tables = {
     const tabellenIds = ids.filter((x) => !istHinweis(x));
     const hinweisIds = ids.filter((x) => istHinweis(x));
     if (tabellenIds.length) {
-      const uid = await eigeneId();
-      const supabase = await sb();
-      const { error } = await supabase.from("notifications").update({ gelesen_am: null })
-        .eq("empfaenger_id", uid).in("quelle_id", tabellenIds);
-      if (error) throw new Error("notifications (Lesestand zurück): " + error.message);
+      try { await tables._lesestand(who, { ids: tabellenIds, gelesen: false }); }
+      catch (e) { throw new Error("notifications (Lesestand zurück): " + String((e && e.message) || e).replace(/^notifications \(Lesestand\): /, ""), { cause: e }); }
     }
     if (hinweisIds.length) {
       const nsk = nsVon(who);
@@ -1345,14 +1546,73 @@ const tables = {
     if (!lot.length) return { geschrieben: 0, empfaenger: 0 };
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
-    if (error) throw new Error("glocke_senden: " + error.message);
+    tabelleGeaendert();
+    if (error) {
+      // notif-bout-en-bout A5 : ohne Netz bleibt das Lot auf dem Gerät und wird
+      // nachgespielt (glockenNachholen) ; eine Abweisung des Servers nie.
+      if (istVorlaeufig(error)) { try { warteschlangeMerken(await eigeneId(), lot); } catch { /* ohne Sitzung : nichts zu merken */ } }
+      throw new Error("glocke_senden: " + error.message);
+    }
+    if (warteschlangeAnzahl()) {
+      warteschlangeVergessen(lot.map((n) => n && n.id));   // m-A5 : la version envoyée est la plus récente
+      glockenNachholen().catch(() => {});
+    }
     return data || { geschrieben: 0, empfaenger: 0 };
+  },
+  /** R3.4 P2 — glocke_senden À BLANC (20261029160400, une lecture) : les clefs
+   *  qu'un envoi n'écrirait chez AUCUN destinataire. `null` = la porte manque
+   *  (base d'avant). Un autre échec JETTE ; l'appelant envoie alors comme avant. */
+  async tabelleUnveraendert(liste) {
+    // AUD-D19-G1-012 (04.11.2026) : la MÊME question (même lot, même état
+    // local de la table) posée deux fois en rafale partait deux fois
+    // (mesuré : glocke_unveraendert_lesen ×2 à 1,3 s). Une question en vol
+    // se partage ; rien n'est gardé après la réponse.
+    const schluessel = tabellenStand + "|" + JSON.stringify(liste || null);
+    const imFlug = UNVERAENDERT_IM_FLUG.get(schluessel);
+    if (imFlug) return imFlug;
+    const lauf = (async () => {
+      const supabase = await sb();
+      const { data, error } = await supabase.rpc("glocke_unveraendert_lesen", { p_liste: liste });
+      if (error) {
+        if (error.code === "PGRST202" || error.code === "42883" || error.status === 404) return null;
+        throw new Error("glocke_unveraendert_lesen: " + error.message);
+      }
+      return data && typeof data === "object" ? data : {};
+    })();
+    UNVERAENDERT_IM_FLUG.set(schluessel, lauf);
+    lauf.then(() => UNVERAENDERT_IM_FLUG.delete(schluessel), () => UNVERAENDERT_IM_FLUG.delete(schluessel));
+    return lauf;
+  },
+  /** Plan KV, étape 3 — la relecture de l'ÉMETTEUR sans `state:notifv2` :
+   *  un avis par quelle_id, non retiré, sous la règle de lecture de la clé
+   *  (migration 20261026230400). Un échec JETTE. */
+  async tabelleMeldungen(typen) {
+    // AUD-D19-G1-012 / AUD-D02-G1-001 (04.11.2026) : à l'ouverture d'une vue,
+    // quatre sentinelles relisaient la table CHACUNE pour son type
+    // (glocke_meldungen ×4, 5,3–5,4 s chacune sur Stammdaten). Les questions
+    // posées dans le même tour se regroupent : UNE lecture pour l'union des
+    // types (ou tous, si l'une demande tout), puis chaque appelant reçoit SES
+    // types — exactement ce que `p_typen` lui aurait rendu (filtre `typ = any`).
+    // Une écriture locale (tabelleGeaendert) ouvre un nouveau lot.
+    const t = Array.isArray(typen) && typen.length ? typen.map(String) : null;
+    return new Promise((resolve, reject) => {
+      let lot = MELDUNGEN_LOT;
+      if (!lot || lot.stand !== tabellenStand) {
+        lot = { stand: tabellenStand, alle: false, typen: new Set(), warten: [] };
+        MELDUNGEN_LOT = lot;
+        setTimeout(() => meldungenLotLesen(lot), 0);
+      }
+      if (!t) lot.alle = true; else for (const x of t) lot.typen.add(x);
+      lot.warten.push({ t, resolve, reject });
+    });
   },
   async tabelleZurueckziehen(ids) {
     const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String);
     if (!liste.length) return 0;
     const supabase = await sb();
+    warteschlangeVergessen(liste);   // m-A5 : une cloche retirée ne renaît pas au rejeu
     const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
+    tabelleGeaendert();
     if (error) throw new Error("glocke_zurueckziehen: " + error.message);
     return data || 0;
   },
@@ -1463,6 +1723,189 @@ function pruefeEmpfaenger(n) {
   console.warn(`[notif] unbekanntes Adressformat „${an}"`, n && n.typ);
 }
 
+// ============================================================
+//  26.10.2026 (perf WP1b) — LA RÉÉMISSION IDENTIQUE NE PART PAS DEUX FOIS.
+//  Mesuré (staging, repos) : en mode tables, chaque tour de sentinelle
+//  rappelait `glocke_senden` et invalidait toute la cloche pour des avis
+//  inchangés — que le serveur absorbait (« réémettre à l'identique n'est pas
+//  émettre », 20261023002000). Le client retient ce qu'il a RÉUSSI à envoyer
+//  (id déterministe + contenu) et ne renvoie que le neuf ou le changé. Le
+//  serveur reste le garant ; la mémoire s'efface au retrait local et après
+//  `GESENDET_NACHLAUF_MS` (un retrait fait ailleurs se rattrape), comme la
+//  porte des sentinelles (waechterTor.js).
+// ============================================================
+export const GESENDET_NACHLAUF_MS = 15 * 60_000;
+const zuletztGesendet = new Map();   // id -> { sig, am, r }
+const sendeSignatur = (n) => {
+  const o = { prioritaet: "info", ...n };   // le défaut que `kv.sende` pose
+  return JSON.stringify(Object.keys(o).filter((k) => !NICHT_VERGLEICHEN.has(k)).sort().map((k) => [k, o[k]]));
+};
+function schonGesendet(n) {
+  if (!n || !n.id) return null;
+  const e = zuletztGesendet.get(String(n.id));
+  if (!e || Date.now() - e.am >= GESENDET_NACHLAUF_MS || e.sig !== sendeSignatur(n)) return null;
+  return e.r;
+}
+function merkeGesendet(n, r) {
+  if (n && n.id && r) zuletztGesendet.set(String(n.id), { sig: sendeSignatur(n), am: Date.now(), r });
+}
+function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
+/** Pour les bancs. */
+export function _gesendetVergessen() { zuletztGesendet.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; ZUSTELLUNG.clear(); }
+// ============================================================
+//  R3.4 · 28.10.2026 (Écran-Test Staging) — UN ENVOI REFUSÉ NE SE REJOUE PAS À
+//  CHAQUE OUVERTURE. Mesuré : unterkunft, 1 à 8 `glocke_senden` à CHAQUE
+//  ouverture de la vue, 1 à 2 à chaque changement d'onglet — l'envoi échouait,
+//  rien n'était retenu, chaque effet le relançait. La règle de la porte des
+//  sentinelles (waechterTor.js), ici pour TOUS les émetteurs : le premier
+//  rejeu reste immédiat (BUGS-947 S137-3 : un échec n'endort rien) ; à partir
+//  du deuxième échec du même avis (même id, même contenu), il attend 30 s,
+//  puis le double, au plus GESENDET_NACHLAUF_MS. Un lot dont TOUS les avis
+//  attendent ne part pas : il est refusé sans appel (`pausiert`).
+// ============================================================
+export const SENDE_PAUSE_MS = 30_000;
+const fehlversuche = new Map();   // id -> { sig, n, bis }
+function pausiert(n) {
+  const e = n && n.id ? fehlversuche.get(String(n.id)) : null;
+  return !!e && e.sig === sendeSignatur(n) && Date.now() < e.bis;
+}
+function merkeFehlversuch(liste) {
+  for (const n of liste) {
+    if (!n || !n.id) continue;
+    const id = String(n.id), sig = sendeSignatur(n), alt = fehlversuche.get(id);
+    const zahl = alt && alt.sig === sig ? alt.n + 1 : 1;
+    fehlversuche.set(id, { sig, n: zahl, bis: zahl >= 2 ? Date.now() + Math.min(GESENDET_NACHLAUF_MS, SENDE_PAUSE_MS * 2 ** (zahl - 2)) : 0 });
+  }
+}
+// 06.11.2026 · lot notfall-sakra — LE COMPTE RENDU DU SERVEUR, RENDU À
+// L'APPELANT. `glocke_senden` dit quels avis il a déviés (`umgeleitet` : un
+// `ma:<id>` sans compte part à la Verwaltung) ou n'a remis à personne
+// (`ohne_empfaenger`). `sendeAlle` le jetait ; le Notfall en a besoin pour dire
+// à l'Einsatzleitung « Sakra ohne App-Konto ». Propriété NON énumérable : le
+// tableau rendu reste, pour tout autre lecteur, exactement le même.
+//
+// Tour 4 (m3) — LE MÉMO NE TAIT PLUS UNE DÉVIATION. Un avis réémis à
+// l'identique dans la fenêtre du mémo (`schonGesendet`) ne repart pas, donc le
+// serveur ne dit rien de lui. On garde, par id, la dernière déviation qu'il a
+// nommée (`umgeleitet` / `ohne_empfaenger`) et on la rend aussi pour un avis
+// court-circuité. `gefragt` : les ids que le serveur a vus dans CETTE réponse ;
+// ceux qu'il n'a pas nommés sont remis, leur ancienne déviation s'efface.
+//
+// Tour 5 (m-c1) : une entrée vit comme le mémo d'envoi (GESENDET_NACHLAUF_MS),
+// depuis la dernière fois qu'elle a servi ; `vergiss` l'efface aussi. La
+// table ne grossit donc plus sans fin.
+// Tour 5 (m-c2) : `nennt` = les sortes que CETTE réponse sait nommer. La porte
+// à blanc ne sait jamais nommer `umgeleitet` : son silence n'efface donc pas
+// une déviation connue (seulement `ohne_empfaenger`). L'envoi réel nomme les deux.
+const ZUSTELL_ARTEN = ["umgeleitet", "ohne_empfaenger"];
+const ZUSTELLUNG = new Map();   // id → { k: "umgeleitet" | "ohne_empfaenger", am }
+function zustellungAufraeumen(jetzt = Date.now()) {
+  for (const [id, e] of ZUSTELLUNG) if (jetzt - e.am >= GESENDET_NACHLAUF_MS) ZUSTELLUNG.delete(id);
+}
+/** Pour les bancs. */
+export function _zustellungAnzahl() { return ZUSTELLUNG.size; }
+function mitServerBericht(arr, srv, lot = [], gefragt = [], nennt = ZUSTELL_ARTEN) {
+  if (!Array.isArray(arr)) return arr;
+  const jetzt = Date.now();
+  zustellungAufraeumen(jetzt);
+  const hat = srv && typeof srv === "object";
+  const b = hat ? { ...srv } : {};
+  if (hat) {
+    const genannt = new Set();
+    for (const k of ZUSTELL_ARTEN) for (const id of Array.isArray(b[k]) ? b[k] : []) { ZUSTELLUNG.set(String(id), { k, am: jetzt }); genannt.add(String(id)); }
+    for (const n of gefragt) {
+      const id = n && n.id ? String(n.id) : "";
+      const e = id && ZUSTELLUNG.get(id);
+      if (e && !genannt.has(id) && nennt.includes(e.k)) ZUSTELLUNG.delete(id);
+    }
+  }
+  let ergaenzt = false;
+  for (const n of lot) {
+    const id = n && n.id ? String(n.id) : "";
+    const e = id && ZUSTELLUNG.get(id);
+    if (!e) continue;
+    e.am = jetzt;   // elle a servi : elle vit encore une fenêtre
+    const liste = Array.isArray(b[e.k]) ? b[e.k].map(String) : [];
+    if (!liste.includes(id)) { b[e.k] = [...liste, id]; ergaenzt = true; }
+  }
+  if (hat || ergaenzt) Object.defineProperty(arr, "serverBericht", { value: b, enumerable: false });
+  return arr;
+}
+async function senden(offen, fn) {
+  if (offen.length && offen.every(pausiert)) {
+    const e = new Error("glocke_senden pausiert (wiederholter Fehlversuch)"); e.pausiert = true; throw e;
+  }
+  try { const r = await fn(); for (const n of offen) if (n && n.id) fehlversuche.delete(String(n.id)); return r; }
+  catch (e) { merkeFehlversuch(offen); throw e; }
+}
+// ============================================================
+//  R3.4 · PERF P2 (27.10.2026) — L'OUVERTURE NE SONNE PAS.
+//  MESURÉ (Production 3.3, Rundgang 16 rôles, lecture seule) : 422
+//  `glocke_senden` au seul ouverture des vues. La mémoire ci-dessus naît vide
+//  à chaque démarrage : chaque sentinelle réémettait donc une fois par
+//  session ce que le serveur avait déjà, à l'identique — un appel d'écriture
+//  (et, refusé, un rejeu). Avant d'envoyer, on DEMANDE au serveur
+//  (`glocke_unveraendert_lesen`, glocke_senden à blanc, même règle par
+//  destinataire) : ce qu'il absorberait est retenu comme envoyé et ne part
+//  pas. Un avis sans destinataire ne part pas non plus quand la table est
+//  seule (kvAus) — glocke_senden n'écrirait rien ; avec la copie au magasin,
+//  il part comme avant. Lecture refusée ou porte absente : on envoie comme
+//  avant — le serveur reste le garant.
+// ============================================================
+let unveraendertTuerFehlt = false;
+const quelleVon = (n) => String((n && n.id) || "").trim().slice(0, 160);
+async function serverHatSchon(offen, ablage = null) {   // tour 3 notfall-sakra : `ablage.bericht` = la réponse à blanc
+  if (unveraendertTuerFehlt) return 0;
+  const mitId = offen.filter((n) => quelleVon(n));
+  if (!mitId.length) return 0;
+  let r;
+  try { r = await tables.tabelleUnveraendert(mitId); }
+  catch (e) { console.warn("[notifications] glocke_unveraendert_lesen", e); return 0; }
+  if (!r) { unveraendertTuerFehlt = true; return 0; }
+  if (ablage) ablage.bericht = r;
+  const da = new Set((Array.isArray(r.unveraendert) ? r.unveraendert : []).map(String));
+  // R3.4 · 28.10.2026 : sans destinataire, dans TOUS les modes. glocke_senden
+  // n'écrirait rien, et la copie au magasin ne serait lue par personne non
+  // plus (les mêmes profils la filtrent par `an`) ; l'envoyer quand même
+  // faisait un glocke_senden et une écriture de `state:notifv2` par session.
+  for (const id of Array.isArray(r.ohne_empfaenger) ? r.ohne_empfaenger : []) da.add(String(id));
+  let n = 0;
+  for (const m of mitId) if (da.has(quelleVon(m))) { merkeGesendet(m, m); n++; }
+  return n;
+}
+/** 26.10.2026 (perf WP1c) — LE SERVEUR A-T-IL TOUT ABSORBÉ ? `glocke_senden`
+ *  ne répond pas avis par avis, seulement pour le LOT :
+ *   · version 20261022223000+ : `geschrieben` (avis écrits ou changés),
+ *     `unveraendert` (réémis à l'identique), `ohne_empfaenger` (personne) —
+ *     tout absorbé ⇔ geschrieben 0, unveraendert > 0, personne d'oublié ;
+ *   · version 20261010110000 : `geschrieben` compte les avis VUS et
+ *     `empfaenger` les LIGNES réellement écrites — tout vu, rien écrit ⇔
+ *     absorbé (ou sans destinataire : là non plus la cloche de personne ne
+ *     bouge).
+ *  Une réponse absente (`data` null) n'est jamais lue comme « absorbé ». */
+function serverUnveraendert(srv) {
+  if (!srv || typeof srv !== "object") return false;
+  if (typeof srv.unveraendert === "number")
+    return srv.geschrieben === 0 && srv.unveraendert > 0
+      && !(Array.isArray(srv.ohne_empfaenger) && srv.ohne_empfaenger.length);
+  return srv.geschrieben > 0 && srv.empfaenger === 0;
+}
+/** Plan KV, étape 3 — l'avis tel que la copie du magasin l'aurait rangé
+ *  (même forme d'id, même défauts), sans la copie. */
+function ohneKvMeldung(n) {
+  return {
+    id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    created_at: new Date().toISOString(),
+    prioritaet: "info",
+    ...n,
+  };
+}
+/** Quelque chose a-t-il bougé ? Le serveur dit `geschrieben` ; la copie KV
+ *  marque ce qu'elle a réellement écrit (FRISCH). */
+// (`empfaenger` = lignes réellement écrites, dans les deux versions du RPC.)
+const etwasGeschrieben = (srv, kvErgebnis) =>
+  !!(srv && (srv.empfaenger > 0 || (typeof srv.unveraendert === "number" && srv.geschrieben > 0))) || (kvErgebnis || []).some((x) => x && FRISCH.has(x));
+
 const _notificationsRepositoryRoh = {
   async list(who) {
     const l = await backends[notificationsBackend()].list(who);
@@ -1491,7 +1934,7 @@ const _notificationsRepositoryRoh = {
   async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
   async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
   async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
-  async erinnern(who, id, stunden) { return backends[notificationsBackend()].erinnern(who, id, stunden); },
+  async erinnern(who, id, stunden) { { const w = konfigBereit(); if (w) await w; } return backends[notificationsBackend()].erinnern(who, id, stunden); },
   /** 04.09.2026 — R6. Les trois portes de correction du sidecar de statut.
    *  Elles travaillent TOUJOURS sur le KV — qui reste écrit même en mode
    *  tables (Doppelschreiben 24.07), exactement comme `zurueckziehen` juste
@@ -1517,13 +1960,13 @@ const _notificationsRepositoryRoh = {
   async quittungZuruecknehmen(who, id, opt) { return notificationsBackend() === "tables" ? tables.quittungZuruecknehmen(who, id, opt) : kv.quittungZuruecknehmen(who, id, opt); },
   /** 04.09.2026 — R7. Même famille, même routage : le retour du lot
    *  « alles gelesen », et la correction du motif d'un refus. */
-  async letzteLesemarkierungZuruecknehmen(who, opt) { return notificationsBackend() === "tables" ? tables.letzteLesemarkierungZuruecknehmen(who, opt) : kv.letzteLesemarkierungZuruecknehmen(who, opt); },
+  async letzteLesemarkierungZuruecknehmen(who, opt) { const b = notificationsBackend(); return b === "tables" ? tables.letzteLesemarkierungZuruecknehmen(who, opt) : b === "demo" ? demo.letzteLesemarkierungZuruecknehmen(who, opt) : kv.letzteLesemarkierungZuruecknehmen(who, opt); },
   // Corriger la PHRASE d'un refus ne décide rien de neuf : le refus reste un
   // fait daté. Le lecteur de la phrase est la cloche de celui qui a refusé
   // (R7 : « le motif se relit sur la cloche ») : `wendeStatusAn` la recolle
   // en mode kv, `zeileAlsMeldung` la rend en mode tables.
   //  @leser wendeStatusAn src/modules/notifications/repository.js
-  async ablehnungGrundKorrigieren(who, id, opt) { return notificationsBackend() === "tables" ? tables.ablehnungGrundKorrigieren(who, id, opt) : kv.ablehnungGrundKorrigieren(who, id, opt); },
+  async ablehnungGrundKorrigieren(who, id, opt) { const b = notificationsBackend(); return b === "tables" ? tables.ablehnungGrundKorrigieren(who, id, opt) : b === "demo" ? demo.ablehnungGrundKorrigieren(who, id, opt) : kv.ablehnungGrundKorrigieren(who, id, opt); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
   // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode
@@ -1537,9 +1980,12 @@ const _notificationsRepositoryRoh = {
   // table (chez tous les destinataires, une transaction), puis à la copie du
   // magasin. Le push n'a plus de miroir à retirer : la ligne retirée ne part pas.
   async zurueckziehen(id) {
-    const be = notificationsBackend();
+    vergiss([id]);
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
-      await tables.tabelleZurueckziehen([id]);
+      const n = await tables.tabelleZurueckziehen([id]);
+      // Plan KV, étape 3 : la copie du magasin n'est plus tenue.
+      if (kvAus("notifications")) { queryClient.invalidateQueries({ queryKey: ["notifications"] }); return { entfernt: Number(n) || 0 }; }
       const r = await kv.zurueckziehen(id);
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
@@ -1551,13 +1997,16 @@ const _notificationsRepositoryRoh = {
   // qui reste écrit même en mode tables (Doppelschreiben 24.07) : lire ailleurs
   // laisserait la sentinelle aveugle sur ce qu'elle a elle-même posé.
   async meldungenVomTyp(typen) {
-    const be = notificationsBackend();
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
+    if (be === "tables" && kvAus("notifications")) return tables.tabelleMeldungen(typen);
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
   },
   async zurueckziehenAlle(ids) {
-    const be = notificationsBackend();
+    vergiss(ids);
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
-      await tables.tabelleZurueckziehen(ids);
+      const n = await tables.tabelleZurueckziehen(ids);
+      if (kvAus("notifications")) { queryClient.invalidateQueries({ queryKey: ["notifications"] }); return { entfernt: Number(n) || 0 }; }
       const r = await kv.zurueckziehenAlle(ids);
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
@@ -1581,6 +2030,36 @@ const _notificationsRepositoryRoh = {
     const r = await this.zurueckziehenAlle(ids);
     return { entfernt: (r && r.entfernt) || 0, ids };
   },
+  // ------------------------------------------------------------
+  //  T11 · 24.10.2026 — LA PORTE DU DÉPART. Un homme retiré laissait TOUTES
+  //  ses cloches personnelles derrière lui, pour toujours.
+  //
+  //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md) : deux des cinq cloches
+  //  orphelines de production — `funktionen-bestaetigt:<maId>` et
+  //  `schicht-zuweisung:<maId>:…` — portent le même `maId`, celui d'un
+  //  salarié parti. La cascade de l'Austritt
+  //  (`verwaltungRepository.mitarbeiterEntfernt`) couvrait huit domaines et
+  //  pas un n'appelait ce repository. Et les deux retraits unitaires qui
+  //  existent ne passent jamais au départ : `funktionenZuruecknehmen` n'ôte
+  //  la sienne que lorsque TOUTES les fonctions sont reprises, et
+  //  `beantworteteSchichtNotifs` attend une réponse à UNE Schicht précise.
+  //
+  //  C'EST LA LECTURE DE L'ÉMETTEUR, pas celle d'un écran (n°266) :
+  //  `list(who)` filtre par destinataire et applique les statuts lus ; ici on
+  //  relit le sidecar pour retirer ce qui est adressé à un homme qui n'est
+  //  plus là. ÉGALITÉ EXACTE sur l'adresse, jamais un préfixe : `ma:*` est
+  //  l'adresse de TOUT LE MONDE, et un `startsWith` l'emporterait avec le
+  //  reste — toutes les cloches de la maison pour le départ d'un seul.
+  // ------------------------------------------------------------
+  async mitarbeiterEntfernt(maId) {
+    const id = clean(maId);
+    if (!id) return { glocken: 0, ids: [] };
+    const posee = await this.meldungenVomTyp();
+    const ids = (posee || []).filter((n) => n && n.an === "ma:" + id).map((n) => n.id);
+    if (!ids.length) return { glocken: 0, ids: [] };
+    const r = await this.zurueckziehenAlle(ids);
+    return { glocken: (r && r.entfernt) || 0, ids };
+  },
   // 24.09.2026 (chaine push) : l appareil ne suit plus le backend de LECTURE
   // de la cloche (`read_from.notifications` vaut « kv » dans les deux mondes,
   // et le backend kv ne savait rien enregistrer). Il suit `pushBackend` :
@@ -1594,26 +2073,43 @@ const _notificationsRepositoryRoh = {
   /** @rueckweg zurueckziehen — §11.1 : l'émetteur retire sa cloche quand le
    *  fait est réglé ; c'est le retour exact de l'émission. */
   async sende(n) {
-    pruefeEmpfaenger(n); // adresse inconnue = notification perdue en silence
+    pruefeEmpfaenger(n); /* E1 : und WER schickt, wird gefragt — der Entscheid des Inhabers vom 30.10.2026 (absender.js) */ { const e1 = zielFehler(n); if (e1) throw new Error(e1); } // adresse inconnue = notification perdue en silence
     // Bascule 24.07 — Doppelschreiben : le KV reste TOUJOURS écrit (rollback
     // d'équipe possible à tout instant), et en mode équipe chaque émission
     // part AUSSI dans la table `notifications` via l'Edge Function `notify`
     // (service_role : routage an:→profils + remplacement par quelle_id) —
     // quel que soit le backend de LECTURE (tables.sende est un no-op voulu).
-    const be = notificationsBackend();
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     // 10.10.2026 · Wortlaut 532 : en mode `tables`, la TABLE D'ABORD (elle fait
     // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
     // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
     if (be === "tables") {
-      await tables.tabelleSenden([n]);
+      // 26.10.2026 (perf WP1b) : la réémission IDENTIQUE déjà réussie dans
+      // cette session ne repart pas (ni RPC, ni copie, ni invalidation).
+      const schon = schonGesendet(n);
+      if (schon) return schon;
+      if (await serverHatSchon([n])) return n;   // R3.4 P2 : le serveur l'a déjà, à l'identique
+      // Plan KV, étape 3 : sans copie au magasin, l'id (que la copie inventait)
+      // naît ici, pour que l'avis reste retirable par son émetteur.
+      if (kvAus("notifications")) {
+        const m = ohneKvMeldung(n);
+        const srvOhne = await senden([n], () => tables.tabelleSenden([m]));
+        merkeGesendet(n, m);
+        if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return m;
+      }
+      const srv = await senden([n], () => tables.tabelleSenden([n]));
+      if (serverUnveraendert(srv)) { merkeGesendet(n, n); return n; }   // WP1c : ni copie, ni Verlauf, ni invalidation
       const r = await kv.sende(n);
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      merkeGesendet(n, r);
+      if (etwasGeschrieben(srv, [r])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
     }
     const r = await backends[be].sende(n);
+    const neu = be !== "kv" || FRISCH.has(r);    // kv : une réémission identique n'a rien écrit
     if (be !== "demo" && dualSchreiben()) spiegleNotifTabelle(n);
     else if (be !== "demo") pushSpiegeln(r);
-    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
 
@@ -1627,18 +2123,45 @@ const _notificationsRepositoryRoh = {
   async sendeAlle(liste) {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return [];
-    for (const n of lot) pruefeEmpfaenger(n);
-    const be = notificationsBackend();
+    for (const n of lot) { pruefeEmpfaenger(n); const e1 = zielFehler(n); if (e1) throw new Error(e1); }   /* E1 : ein Refus im Lot refuse das Lot — eine verschwiegene Glocke wäre schlimmer (QCM 30.10.2026) */
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
-      await tables.tabelleSenden(lot);
-      const r = await kv.sendeAlle(lot);
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      return r;
+      // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
+      // au dernier envoi réussi de cette session) partent ; l'ordre du retour
+      // reste celui du lot.
+      let schon = lot.map(schonGesendet);
+      let offen = lot.filter((_, i) => !schon[i]);
+      // 06.11.2026 · tour 3 notfall-sakra : la réponse À BLANC compte aussi.
+      // Un `ma:<id>` sans compte et sans Verwaltung y est classé
+      // `ohne_empfaenger` et ne repart pas — le compte rendu doit donc
+      // suivre ce retour-là, sinon l'appelant croit l'avis remis.
+      const vorab = {};
+      const gefragt = offen;
+      if (offen.length && await serverHatSchon(offen, vorab)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
+      if (!offen.length) return mitServerBericht(schon, vorab.bericht, lot, vorab.bericht ? gefragt : [], ["ohne_empfaenger"]);
+      if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
+        const ms = offen.map(ohneKvMeldung);
+        const srvOhne = await senden(offen, () => tables.tabelleSenden(ms));
+        offen.forEach((n, i) => merkeGesendet(n, ms[i]));
+        if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        let k = 0;
+        return mitServerBericht(lot.map((_, i) => schon[i] || ms[k++]), srvOhne, lot, offen);
+      }
+      const srv = await senden(offen, () => tables.tabelleSenden(offen));
+      // WP1c : le serveur dit « rien n'a changé » pour TOUT le paquet → ni
+      // copie KV, ni Verlauf, ni invalidation (il ne le dit pas par avis).
+      const unveraendert = serverUnveraendert(srv);
+      const rOffen = unveraendert ? offen : ((await kv.sendeAlle(offen)) || []);
+      offen.forEach((n, i) => merkeGesendet(n, rOffen[i]));
+      if (!unveraendert && etwasGeschrieben(srv, rOffen)) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      let j = 0;
+      return mitServerBericht(lot.map((_, i) => schon[i] || rOffen[j++]), srv, lot, offen);
     }
     const r = await backends[be].sendeAlle(lot);
+    const neu = be !== "kv" || (r || []).some((x) => FRISCH.has(x));
     if (be !== "demo" && dualSchreiben()) for (const n of lot) spiegleNotifTabelle(n);
     else if (be !== "demo") for (const x of r || []) pushSpiegeln(x);
-    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
 };
@@ -1690,6 +2213,44 @@ export const notificationsRepository = mitWache(_notificationsRepositoryRoh, tor
 //  les retire en lot. Best-effort : un retrait raté ne défait jamais la
 //  réponse qui vient d'être écrite (doctrine B).
 // ============================================================
+// ------------------------------------------------------------
+//  06.11.2026 · notif-bout-en-bout A12 (audit C.aud-notif, PAIE, Wortlaut
+//  167). « Plan senden » plie les Schichten d'un homme en UNE cloche, dont le
+//  ziel est la première ; répondre à cette première la soldait, et les
+//  autres restaient offen — nom rouge, heures non comptées — sans plus rien
+//  pour les rappeler. Désormais la cloche groupée porte ses Schichten
+//  (`ziel.schichten`, planStille.js) : on ne la retire que lorsque CHACUNE a
+//  une réponse — dans ce geste, ou déjà dans `state:conf2`. Lecture refusée :
+//  la cloche RESTE (un rappel de trop vaut mieux qu'une Schicht oubliée).
+// ------------------------------------------------------------
+const gleicheSchicht = (z, s) => z && s && Number(z.block) === Number(s.block) && Number(z.tag) === Number(s.tag);
+async function sammelGlockenPruefen(posee, gueltig, direkt) {
+  const raus = new Set();
+  let conf2 = null; let conf2Fehlt = false;
+  const conf2Lesen = async () => {
+    if (conf2 || conf2Fehlt) return conf2;
+    try { conf2 = (await sGet("state:conf2", {})) || {}; } catch { conf2Fehlt = true; }
+    return conf2;
+  };
+  for (const n of posee) {
+    if (!n || n.zurueckgezogen_am) continue;
+    const z = n.ziel || {};
+    const liste = Array.isArray(z.schichten) && z.schichten.length > 1 ? z.schichten : null;
+    if (!liste) { if (direkt.has(n.id)) raus.add(n.id); continue; }
+    const jetzt = gueltig.filter(({ id, z: g }) => n.an === "ma:" + id && String(g.weekTag) === String(z.weekTag));
+    if (!jetzt.some(({ z: g }) => liste.some((s) => gleicheSchicht(g, s)))) continue;
+    const c = await conf2Lesen();
+    if (!c) continue;
+    const woche = z.name ? (c[wKey(z.weekTag, z.name)] || {}) : {};
+    const proSchicht = (woche && woche.schichten) || {};
+    const beantwortet = (s) => jetzt.some(({ z: g }) => gleicheSchicht(g, s))
+      || [proSchicht[`b${s.block}:t${s.tag}:p${s.pi == null ? 0 : s.pi}`], proSchicht[`b${s.block}:t${s.tag}`]]
+        .some((e) => e && e.st && e.st !== "offen");
+    if (liste.every(beantwortet)) raus.add(n.id);
+  }
+  return [...raus];
+}
+
 /** Retire les cloches de réponse d'une Schicht pour une personne. Rend le
  *  nombre retiré (0 quand rien ne correspondait ou que le ciblage manque). */
 export async function schichtGlockenErledigen(maId, ziel) {
@@ -1701,11 +2262,14 @@ export async function schichtenGlockenErledigen(paare) {
   const gueltig = (Array.isArray(paare) ? paare : [])
     .map((p) => ({ id: clean(p && p.maId), z: (p && p.ziel) || {} }))
     .filter((p) => p.id && p.z.weekTag != null && p.z.block != null && p.z.tag != null);
-  if (!gueltig.length) return 0;
+  if (!gueltig.length) return 0; { const gemerkt = [...zuletztGesendet.values()].map((e) => e && e.r).filter(Boolean); vergiss([...new Set(gueltig.flatMap(({ id, z }) => beantworteteSchichtNotifs(gemerkt.filter((n) => n.an === "ma:" + id), z)))]); }   // AUDIT-2 S6 (07.11) : retirée AILLEURS, la cloche restait dans le mémo d'envoi de CE client et la replanification identique était avalée (schonGesendet) ; la Schicht soldée, ce que le mémo retient pour elle s'oublie
   try {
     const posee = await notificationsRepository.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
-    const ids = [...new Set(gueltig.flatMap(({ id, z }) =>
-      beantworteteSchichtNotifs((posee || []).filter((n) => n && n.an === "ma:" + id), z)))];
+    const direkt = new Set(gueltig.flatMap(({ id, z }) =>
+      beantworteteSchichtNotifs((posee || []).filter((n) => n && n.an === "ma:" + id), z)));
+    // A12 (PAIE) : une cloche GROUPÉE (ziel.schichten) est touchée par chacune
+    // de ses Schichten, et ne tombe qu'à la dernière encore offen.
+    const ids = await sammelGlockenPruefen(posee || [], gueltig, direkt);
     if (!ids.length) return 0;
     const r = await notificationsRepository.zurueckziehenAlle(ids);
     return (r && r.entfernt) || 0;
@@ -1955,3 +2519,30 @@ export function zuweisungIstNeuAufDerZelle({ stammdaten = null, zelle = null, zu
   }
   return !schonDa.has(ziel);
 }
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE notifv2
+//  AM KERN (K1-UMZUG-U1, lib/schreibZeile.js). Gilt NUR für die KV-Kopie
+//  (notifications:kv nicht aus) : bei read_from["schreib_zeile.notifv2"] = "ein"
+//  (Standard AUS) schreiben sende / sendeAlle / erinnern / zurueckziehen und
+//  die Kaskade nur die geänderten Glocken an kv_zeilen_setzen (eine Zeile je
+//  id), nicht mehr die ganze Liste. In Prod (tables + notifications:kv = aus)
+//  laufen die Glocken schon je Zeile über glocke_senden ; das bleibt.
+//  Migration 20261031163340. Ajouté EN FIN DE FICHIER.
+// ============================================================
+import { u3ZeilenAnmelden } from "../../lib/umzugU3Zeilen.js";
+try { u3ZeilenAnmelden({ domaene: "notifv2", re: /^state:notifv2$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
+catch (e) { console.warn("[umzug-u3] notifv2 nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
+
+// K1-UMZUG-U3 Delta 2 (Deploy-Urteil U3 @ 7a9136ea3, niedrig) — mit EIN ist
+// die Reihenfolge von state:notifv2 die der Zeilen (KERN), nicht die Ankunft :
+// `kuerzen` wählt das Älteste dann nach created_at (stabil, Position als
+// Gleichstand). Die Liste selbst bleibt in ihrer Reihenfolge. AUS : wie heute.
+import { zeileSchreibenAn as notifZeileAn } from "../../lib/schreibZeile.js";
+function nachAlter(liste) {
+  const an = (() => { try { return notifZeileAn("notifv2"); } catch { return false; } })();
+  if (!an) return liste;
+  const t = (x) => { const v = Date.parse((x && x.created_at) || ""); return Number.isFinite(v) ? v : -Infinity; };
+  return liste.map((x, i) => [x, i]).sort((a, b) => (t(a[0]) - t(b[0])) || (a[1] - b[1])).map(([x]) => x);
+}
+export const _kuerzenFuerBank = (liste) => kuerzen(liste);

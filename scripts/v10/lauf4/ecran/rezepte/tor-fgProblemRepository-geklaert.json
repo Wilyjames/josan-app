@@ -1,0 +1,28 @@
+{
+  "familie": "tor-fgProblemRepository-geklaert",
+  "schirm": "fahrgemeinschaft",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "fgProblemRepository.geklaert"
+  ],
+  "schritte": [
+    {
+      "klick": "fg.reiter-probleme",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"fg-problem-klaeren\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Lösung\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « fahrgemeinschaft » = FahrgemeinschaftBereich ; onglet Probleme data-anker=\"fg.reiter-probleme\" src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:291 (nav) → FgProbleme src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:329. Boîte de question src/components/Bestaetigen.jsx:111-118 (input ou textarea .frage-voll si mehrzeilig, aria-label=tt(eingabe.label)), validée par le pas bestaetige. Bouton « ✓ klären » data-anker=\"fg-problem-klaeren\" data-id={p.id} src/modules/fahrgemeinschaft/components/FgProbleme.jsx:81 (cas ouverts, rendu si darfIchSchreiben) → klaeren src/modules/fahrgemeinschaft/components/FgProbleme.jsx:30-36 : frage(titel « Wie wurde es gelöst? », eingabe label tt(\"Lösung\") pflicht :32) → fgProblemRepository.geklaert(p.id, akteur, grund) src/modules/fahrgemeinschaft/components/FgProbleme.jsx:36. eingabe.grund est saisi comme « Lösung » (c'est le troisième argument de la porte). Limite : eingabe.id est aujourd'hui un libellé (« <id de la Zuordnung …> » / « {id du cas …} ») dans le Drehbuch : tant qu'il n'est pas résolu, le bouton n'est pas trouvé et rien n'est écrit."
+}

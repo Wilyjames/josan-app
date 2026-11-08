@@ -275,7 +275,7 @@ export default function FunktionsListe({
       <div className="fnl-filter" data-testid="fnl-filter" data-anker="funktionsliste.filter">
         <label className="field fnl-feld">
           <span>{tt("Suche")}</span>
-          <GeduldigesFeld value={suche} placeholder={tt("Name")}
+          <GeduldigesFeld className="inp" value={suche} placeholder={tt("Name")}
             data-testid="fnl-suche" data-anker="funktionsliste.suche" ankerName="funktionsliste.suche"
             onCommit={(v) => setSuche(v)} />
         </label>

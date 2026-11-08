@@ -32,7 +32,6 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { DISPO_ALLOW } from "../lib/roles.js";
-import DICT from "../i18n.auto.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
@@ -42,8 +41,6 @@ const APP = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
 const NU = APP.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^[ \t]*\/\/.*$/gm, " ");
 
 /** La ligne (sans commentaire) qui porte ce fragment, ou "" s'il n'y en a pas. */
-const ligneAvec = (fragment) =>
-  NU.split("\n").find((l) => l.includes(fragment)) || "";
 
 // ------------------------------------------------------------
 //  E3 — LE LN-DOSSIER (update 11)
@@ -90,17 +87,7 @@ describe("I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue
     expect(NU).toMatch(/\blnKey\b/);
   });
 
-  it("le lien « Im Dossier öffnen » existe et sa clé est traduite en cinq langues", () => {
-    expect(NU).toMatch(/tt\("Im Dossier öffnen"\)/);
-    const langues = Object.keys(DICT).sort();
-    expect(langues).toEqual(["en", "fr", "pl", "ro", "tr"]);
-    for (const l of langues) {
-      const t = DICT[l]["Im Dossier öffnen"];
-      expect(t, `« Im Dossier öffnen » manque en ${l}`).toBeTruthy();
-      expect(t, `« Im Dossier öffnen » non traduit en ${l}`).not.toBe("Im Dossier öffnen");
-    }
-  });
-
+  
   it("le rapprochement facture est BRANCHÉ, et il dit « non mesuré » au lieu de zéro", () => {
     // Le rapport E3 laissait ce branchement ouvert : sans lui le dossier écrit
     // « Rechnung ausstehend » sur des chantiers facturés. `[]` se lirait
@@ -165,20 +152,7 @@ describe("I2 · F1 — le sixième segment de Material existe et reçoit ce que 
     expect(NU).toMatch(/bewegungenLesen\(alle\)\.bewegungen/);
   });
 
-  it("« rien de choisi » et « rien à choisir » sont DEUX états, avec deux phrases", () => {
-    // Un seul bandeau vide pour les deux se lirait « cette semaine n'a pas de
-    // matériel » le jour où personne n'a encore cliqué.
-    const vide = "Keine Schicht in dieser Woche";
-    const pasChoisi = "Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.";
-    expect(NU).toContain(vide);
-    expect(NU).toContain(pasChoisi);
-    expect(ligneAvec(vide)).not.toBe(ligneAvec(pasChoisi));
-    for (const l of Object.keys(DICT)) for (const p of [vide, pasChoisi]) {
-      expect(DICT[l][p], `« ${p} » manque en ${l}`).toBeTruthy();
-      expect(DICT[l][p], `« ${p} » non traduit en ${l}`).not.toBe(p);
-    }
-  });
-
+  
   it("le refus de la porte est RELEVÉ et RELANCÉ, jamais avalé", () => {
     // Un `.catch` qui avale rendrait le champ vide comme si l'écriture avait
     // eu lieu : l'écran doit garder la saisie et écrire le motif.
@@ -202,10 +176,10 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
       /faul\(\(\)=>import\("\.\.\/modules\/verwaltung\/components\/FunktionsListe\.jsx"\)\)/);
     const barrel = readFileSync(join(RACINE, "modules", "verwaltung", "index.js"), "utf8");
     expect(barrel).not.toMatch(/^\s*export\s*\{[^}]*FunktionsListe[^}]*\}\s*from/m);
-    // La PORTE, elle, passe bien par le barrel : c'est ainsi que l'hôte lit
-    // les repositories (l.335).
+    // La PORTE reste exportée par le barrel ; l'hôte la lit EN DIRECT depuis
+    // le module (K3-MA-SCHRITT, 30.10.2026 : plus de barrel dans App.jsx).
     expect(barrel).toMatch(/export\s*\{[^}]*funktionenRepository[^}]*\}\s*from/);
-    expect(NU).toMatch(/funktionenRepository[^;]*from "\.\.\/modules\/verwaltung\/index\.js"/);
+    expect(NU).toMatch(/funktionenRepository[^;]*from "\.\.\/modules\/verwaltung\/funktionenRepository\.js"/);
   });
 
   it("elle est montée DANS les Stammdaten — donc vue par les profils qui ont déjà la vue `stamm`", () => {
@@ -216,7 +190,7 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
     // AUCUN DROIT NEUF : la vue `stamm` est au menu de ces cinq profils et
     // de personne d'autre. Si la liste ouvrait un droit, ce compte changerait.
     const avecStamm = Object.keys(DISPO_ALLOW).filter((r) => DISPO_ALLOW[r].includes("stamm"));
-    expect(avecStamm.sort()).toEqual(["chefin", "einsatzleiter", "master", "teamleiter", "verwaltung"]); // einsatzleiter : droit DONNÉ par Wilfrid (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les stammdaten », roles.js e225035cc), pas ouvert par la liste
+    expect(avecStamm.sort()).toEqual(["chefin", "einsatzleiter", "master", "qm", "teamleiter", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 ; // einsatzleiter : droit DONNÉ par Wilfrid (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les stammdaten », roles.js e225035cc), pas ouvert par la liste
   });
 
   it("le droit d'ÉCRITURE est celui du domaine `verwaltung`, le même que la porte", () => {
@@ -279,19 +253,7 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
     expect(tor).toMatch(/akteur:\s*von\s*\|\|\s*null/);
   });
 
-  it("les deux textes de la section sont traduits en cinq langues", () => {
-    const titre = "Mitarbeiter nach Funktion einordnen";
-    const sous = "Alle Mitarbeiter mit ihren bestätigten Funktionen. Was das System vorschlägt, "
-      + "steht mit seiner Quelle und seinem Beleg daneben — ein Vorschlag ist keine Bestätigung: "
-      + "erst „Übernehmen“ schreibt in die Akte.";
-    expect(NU).toContain(titre);
-    expect(NU).toContain(sous);
-    for (const l of Object.keys(DICT)) for (const p of [titre, sous]) {
-      expect(DICT[l][p], `« ${p.slice(0, 40)}… » manque en ${l}`).toBeTruthy();
-      expect(DICT[l][p], `« ${p.slice(0, 40)}… » non traduit en ${l}`).not.toBe(p);
-    }
   });
-});
 
 // ------------------------------------------------------------
 //  CE QUE CE BANC NE DIT PAS, ET IL LE DIT

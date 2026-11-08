@@ -382,3 +382,21 @@ export function materialAnalyse(positionen = [], bestand = [], { immobilAbTagen 
     ].filter(Boolean).join(" · ") || "nichts Auffälliges",
   };
 }
+
+// ============================================================
+//  EXT-02b · M2 · 28.10.2026 — LA PROPOSITION DIT LE STOCK.
+//  `bedarfPrognose` part de l'historique seul ; le volet du plan proposait
+//  donc « FA Normal » avec un disponible de 0. Chaque ligne reçoit le
+//  disponible du Lager (`verfuegbar`, sinon `bestand`), trouvé par id puis
+//  par nom. Inconnu du Lager : `bestand: null`, aucune conclusion.
+// ============================================================
+export function mitBestand(vorschlaege = [], inventar = []) {
+  const inv = Array.isArray(inventar) ? inventar : [];
+  return (Array.isArray(vorschlaege) ? vorschlaege : []).map((v) => {
+    const a = (v && v.artikelId && inv.find((x) => x && x.id === v.artikelId))
+      || inv.find((x) => x && norm(x.name) && norm(x.name) === norm(v && v.name)) || null;
+    const roh = a ? (a.verfuegbar ?? a.bestand) : null;
+    const bestand = roh == null || roh === "" || !Number.isFinite(+roh) ? null : +roh;
+    return { ...v, bestand, keinBestand: bestand != null && bestand <= 0 };
+  });
+}

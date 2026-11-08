@@ -47,7 +47,7 @@
 //  LES ANCRES, dans la forme de P1 (`<zone>[.<geste>]`) :
 //    unterkunft-entscheidung, .parameter, .parameter.<feld>,
 //    .parameter.bestaetigen, .parameter.bestaetigen.grund, .parameter.fehler,
-//    .liste, .leer,
+//    .liste, .leer, .mehr,
 //    .fall, .fall.stand, .fall.entfernung, .fall.naechte, .fall.fahrt,
 //    .fall.unterkunft, .fall.ersparnis, .fall.dringlichkeit, .fall.suche,
 //    .fall.angebot.<preis|fix|lokal|storno>, .fall.wahl.<unterkunft|fahrt|offen>,
@@ -60,9 +60,11 @@
 //    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
-import { useMemo, useState } from "react";
+import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
+import { darfSchreiben } from "../../../lib/roles.js";
 import { tt, ttSatz } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
@@ -73,6 +75,8 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // tapé « 1.200,50 » doit valoir 1200,50 €, ici comme partout ailleurs — et
 // « partout » est devenu un seul endroit, `lib/format.js`.
 import { euro, clean, zahlAusDe } from "../../../lib/format.js";
+// R33 (Etappe 3, Browser) : « FAHRBELASTUNG 469.2 km » — km und Stunden mit deutschem Komma.
+const deZahl = (n) => String(n).replace(".", ",");
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,
@@ -202,519 +206,40 @@ function budgetVon(d) {
   return null;
 }
 
-export default function UnterkunftEntscheidung({
-  faelle = [], unterkuenfte = [], messen = null, toast,
-  akteur = "Verwaltung", geladen = true,
-  mitarbeiterNamen = [], baustellenNamen = [],
-  baustellenAdr = {}, tankAnfragen = null, weeks = [],
-  // CONCEPT §8 : juger si la maison choisie est encore disponible demande ses
-  // affectations. `null` ne vaut pas `[]` : sans elles, la réévaluation dit
-  // « non comparable » au lieu de « la maison a disparu ».
-  zuordnungen = null,
-  kraftstoffWerte = null,
-}) {
-  const [rueckblicke, setRueckblicke] = useState({});
-  const [filter, setFilter] = useState("alle");
-  const [neu, setNeu] = useState({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
-  const [neuFehler, setNeuFehler] = useState("");
-  const [beduerfnisse, setBeduerfnisse] = useState({});
-  const [schrittGruende, setSchrittGruende] = useState({});
-  const [angebote, setAngebote] = useState({});
-  const [wahlen, setWahlen] = useState({});
-  const [gruende, setGruende] = useState({});
-  const [fehler, setFehler] = useState({});
-  const [paramOffen, setParamOffen] = useState(false);
-  const [paramBearbeiten, setParamBearbeiten] = useState(false);
-  // DÉCISION 37 : le motif d'un refus de la porte, et le geste en cours.
-  const [paramFehler, setParamFehler] = useState("");
-  const [bestaetigtLaeuft, setBestaetigtLaeuft] = useState(false);
-
-  const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
-    queryFn: () => unterkunftEntscheidungRepository.liste() });
-  const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
-    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
-  // `null` N'EST PAS `[]`. Tant que la lecture n'a pas abouti, on ne dit pas
-  // « aucune décision enregistrée » : on ne dit rien.
-  const entscheidungen = qE.isSuccess && Array.isArray(qE.data) ? qE.data : null;
-  // WORTLAUT 273 ② : sans règle dite dans les paramètres, le Tankgeld avec
-  // les valeurs de Kraftstoff. Une seule source, aucun second calcul.
-  const regeln = qP.isSuccess ? regelMitKraftstoff(qP.data, kraftstoffWerte) : null;
-
-  // WORTLAUT 322 — LE DERNIER TOUR DE LA PRUFUNG AUTOMATIQUE, LU ET MONTRE.
-  // Sans cette ligne, un ecran vide ne dit pas s il n y a rien a examiner ou
-  // si la machine n a rien pu lire.
-  // LE DERNIER TOUR DU VEILLEUR, lu dans le cache de session où il le pose.
-  // `queryFn` ne rend rien : il n'y a RIEN à aller chercher, et c'est juste —
-  // tant qu'aucun tour n'a eu lieu dans cette session, la bannière se tait au
-  // lieu d'affirmer un passage qui n'a pas eu lieu.
-  const qLauf = useQuery({ queryKey: UNTERKUNFT_LAUF_QK,
-    queryFn: () => null, staleTime: Infinity, gcTime: Infinity });
-  const letzterLauf = qLauf.isSuccess && qLauf.data && qLauf.data.am ? qLauf.data : null;
-  const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
-  const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
-  // DÉCISION 37 — l'état de la confirmation et la qualité de l'acteur se
-  // LISENT de la couche pure : l'écran ne décide pas lui-même ce qu'est un
-  // nom, sinon la règle vivrait à deux endroits.
-  const stand = useMemo(() => bestaetigungStand(regeln), [regeln]);
-  const bestaetiger = useMemo(() => bestaetigerPruefen(akteur), [akteur]);
-
-  /** Confirmer les sept paramètres au nom de JOSAN. Le patch ne porte QUE le
-   *  jour et le nom : aucun seuil ne bouge. Un acteur qui n'est qu'une
-   *  fonction n'écrit rien, et le motif s'affiche au lieu du geste. */
-  async function bestaetigen() {
-    setParamFehler("");
-    const patch = bestaetigungPatch(akteur, heuteIso());
-    if (!patch) { setParamFehler(tt(bestaetiger.grund)); return; }
-    setBestaetigtLaeuft(true);
-    try {
-      await unterkunftEntscheidungRegelnRepository.parameterSetzen(patch, akteur);
-      await qP.refetch();
-      if (toast) toast(tt("Von JOSAN bestätigt."));
-    } catch (e) {
-      setParamFehler((e && e.message) || tt("Die Bestätigung wurde nicht gespeichert."));
-    } finally { setBestaetigtLaeuft(false); }
-  }
-
-  /** La clé d'un cas : la personne, le chantier et le début. C'est la même
-   *  que celle du refus de doublon à la porte. */
-  const schluessel = (f) => `${f.mitarbeiterId || f.mitarbeiterName}|${f.baustelle}|${f.von}`;
-
-  const dossiers = useMemo(() => {
-    if (!regeln) return null;
-    const gerechnet = (faelle || []).map((f) => {
-      const ang = angebote[schluessel(f)] || {};
-      // Concept §2 : « Un signal important dans l'une des deux familles peut
-      // suffire. » Coût (le Tank d'un jour appris du passé × les jours
-      // planifiés) et Repos (les jours d'affilée), avec les seuils marqués.
-      // REVUE DU 30.09 : le coût d'un jour de route vient du Tank passé, sinon
-      // de la distance × la règle de trajet ; « telle ou telle somme » AVANT
-      // la première demande, et non après.
-      // ============================================================
-      //  WORTLAUT 322 — UN SEUL CALCUL DU SIGNAL, DEUX LECTEURS.
-      //
-      //  Ces vingt lignes (le carburant d'un passager, le lit d'un autre
-      //  chantier, le séjour sur plusieurs Baustellen proches, et depuis
-      //  aujourd'hui le repos trop court entre deux Schichten) vivaient ICI
-      //  seulement. En sortant la Prüfung du rendu, j'en avais écrit une
-      //  seconde copie dans `pruefung.js` pour le veilleur : deux calculs du
-      //  même fait, c'est à dire deux vérités qui divergent au premier
-      //  correctif. C'est exactement ce que je reproche au reste du dépôt,
-      //  et je l'avais fait en une heure.
-      //
-      //  L'écran appelle donc la MÊME fonction que le veilleur. Ce qui reste
-      //  à l'écran, c'est l'OFFRE : elle se saisit, donc elle n'existe pas
-      //  pour un veilleur, et elle entre plus bas dans `angebot`.
-      // ============================================================
-      const { kosten, signal: signalMitVerbund } = signalFuerFall({ fall: f, regeln });
-      const dossier = entscheidungFuerMitarbeiter({
-        signal: signalMitVerbund,
-        mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
-        baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true,
-        routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
-        fahrtenProWoche: f.fahrtenProWoche,
-        angebot: {
-          // ============================================================
-          //  BUGS-947 · S196-4 — LA CARTE ET LE DOSSIER NE DIVISAIENT PAS
-          //  PAR LES MÊMES NUITS.
-          //
-          //  Un prix saisi en TOTAL se ramène à la nuit en divisant par les
-          //  nuits. La carte divise par `naechte.naechte`, qui compte les
-          //  nuits supplémentaires de l'arrivée la veille et du départ le
-          //  lendemain ; ici, sans quatrième argument, `preisJeNacht`
-          //  retombait sur `tage − 1`. Deux diviseurs, deux prix par nuit —
-          //  et c'est le `d.unterkunft.betrag` du DOSSIER qui part en
-          //  `kostenEuro` quand on tranche. Le coût enregistré n'était donc
-          //  pas celui que l'homme avait lu avant de décider.
-          //
-          //  Les nuits se comptent une seule fois, par la porte qui en est
-          //  l'autorité (`naechteRechnen`), et les deux côtés la lisent.
-          // ============================================================
-          preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true,
-            naechteRechnen({ tage: tageInFolge(f.tage).laenge,
-              nachtSchicht: f.nachtSchicht === true,
-              anreiseVorabend: !!f.anreiseVorabend,
-              abreiseFolgetag: !!f.abreiseFolgetag }).naechte),
-          fixkostenEuro: zahlOderNull(ang.fix) || 0,
-          lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
-          stornoEuro: zahlOderNull(ang.storno) || 0,
-        },
-        vorhandeneUnterkunft: f.vorhandeneUnterkunft || null,
-        andereUnterkunft: f.andereUnterkunft || null,
-        verbund: f.verbund || null,
-        freiePlaetze: f.freiePlaetze == null ? null : f.freiePlaetze,
-        heute: f.heute || "", regeln,
-      });
-      // WORTLAUT 269 — le coût d'UN jour de route sur cette ligne, appris
-      // des demandes de Tank passées (jamais deviné), comparé aux jours
-      // planifiés : « Avant de faire le Plan, on doit regarder ».
-      const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
-      return { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
-        ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
-        schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
-    });
-    // L'ordre du concept : ce qui est à examiner d'abord, puis ce qui manque,
-    // puis ce qui est couvert ; à rang égal, l'urgence puis l'économie.
-    return entscheidungenSortieren(gerechnet).sort((a, b) =>
-      (ORIENT_RANG[a.orientierung] ?? 9) - (ORIENT_RANG[b.orientierung] ?? 9));
-  }, [faelle, angebote, regeln]);
-
-  const setzeAngebot = (k, feld, wert) =>
-    setAngebote((a) => ({ ...a, [k]: { ...(a[k] || {}), [feld]: wert } }));
-
-  const festgehaltenFuer = (d) => {
-    if (!entscheidungen) return null;
-    return entscheidungen.find((e) => e && !e.zurueckgenommen
-      && clean(e.baustelle).toLowerCase() === clean(d.baustelle).toLowerCase()
-      && clean(e.mitarbeiterName).toLowerCase() === clean(d.mitarbeiterName).toLowerCase()
-      && clean(e.von).slice(0, 10) === clean(d.tageInFolge.von)) || null;
-  };
-
-  const sage = (k, text) => setFehler((f) => ({ ...f, [k]: text }));
-
-  async function festhalten(d) {
-    const k = d.schluessel;
-    sage(k, "");
-    const ang = angebote[k] || {};
-    const wahl = wahlen[k] || "";
-    // Le Tank qui reste permis avec un lit (concept §7) : un aller, les
-    // trajets locaux, un retour. Un aller = la moitié d'un aller-retour.
-    const hinUndZurueck = d.tank && d.tank.bekannt ? d.tank.anAbreiseEuro
-      : (d.anAbreise && d.anAbreise.betrag != null ? d.anAbreise.betrag : null);
-    const einfach = hinUndZurueck == null ? null : Math.round(hinUndZurueck * 50) / 100;
-    const grenze = wirtschaftlichkeitsGrenze({ budgetEuro: budgetVon(d), naechte: d.naechte.naechte,
-      preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte) });
-    try {
-      await unterkunftEntscheidungRepository.entscheidungFesthalten({
-        signalStark: d.signalStark === true, notiz: clean(gruende[k + "|wahl"]),
-        ueberGrenze: wahl === "unterkunft" && grenze.ueber, grenzeProNacht: grenze.grenzeProNacht,
-        prognose: prognoseAusDossier(d, wahl === "unterkunft" && d.unterkunft ? d.unterkunft.betrag : null),
-        lien: clean(ang.lien), kapazitaet: zahlOderNull(ang.kapazitaet),
-        stornoBedingungen: clean(ang.stornoBedingungen), geprueftAm: clean(ang.geprueftAm),
-        budgetEuro: budgetVon(d),
-        tankBudget: wahl === "unterkunft" ? { anreiseEuro: einfach,
-          lokaleFahrtenEuro: zahlOderNull(ang.lokal), abreiseEuro: einfach } : null,
-        mitarbeiterId: d.mitarbeiterId, mitarbeiterName: d.mitarbeiterName,
-        baustelle: d.baustelle, von: d.tageInFolge.von, bis: d.tageInFolge.bis,
-        wahl, angebotName: clean(ang.name), quelle: clean(ang.quelle),
-        unterkunftId: clean(ang.unterkunftId),
-        kostenEuro: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.betrag) : (d.fahrt && d.fahrt.betrag),
-        naechte: d.naechte.naechte,
-        formel: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.formel) : (d.fahrt && d.fahrt.formel),
-        annahmen: (d.fahrt && d.fahrt.annahmen) || [],
-        entschiedenVon: akteur,
-      }, akteur);
-      await qE.refetch();
-      if (toast) toast(tt("Entscheidung festgehalten."));
-    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
-  }
-
-  /** SANS DOUBLE SAISIE. La Zuordnung se remplit avec ce que la décision
-   *  porte déjà ; personne ne retape la maison, la Baustelle ni la période.
-   *  C'est la porte EXISTANTE du module qui écrit : celle-ci a ses gardes,
-   *  sa trace et sa cloche, et rien de tout cela ne se recopie. */
-  async function zuordnungAnlegen(d, eintrag) {
-    const k = d.schluessel;
-    sage(k, "");
-    const daten = zuordnungAusEntscheidung(eintrag);
-    if (!daten) { sage(k, tt("Diese Entscheidung nennt keine eigene Unterkunft.")); return; }
-    try {
-      await unterkunftZuordnungRepository.anlegen(daten, akteur);
-      if (toast) toast(tt("Zuordnung aus der Entscheidung angelegt."));
-    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
-  }
-
-  async function kandidatAnlegen() {
-    setNeuFehler("");
-    const f = kandidatFehler(neu);
-    if (f) { setNeuFehler(tt(f)); return; }
-    try {
-      await unterkunftEntscheidungRepository.kandidatHinzufuegen(neu, akteur);
-      setNeu({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
-      if (toast) toast(tt("Kandidat eingetragen."));
-    } catch (e) { setNeuFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
-  }
-
-  async function kandidatEntfernen(d) {
-    const k = d.schluessel;
-    sage(k, "");
-    try {
-      await unterkunftEntscheidungRepository.kandidatEntfernen({ id: d.manuell.id,
-        grund: gruende[k + "|kand"] || "", akteur });
-      if (toast) toast(tt("Kandidat entfernt."));
-    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
-  }
-
-  async function schritt(d, eintrag, ziel) {
-    const k = d.schluessel;
-    sage(k, "");
-    try {
-      await unterkunftEntscheidungRepository.schrittSetzen({ id: eintrag.id, schritt: ziel,
-        grund: schrittGruende[k] || "", akteur });
-      await qE.refetch();
-      if (toast) toast(tt(SCHRITT_TEXT[ziel] || ziel));
-    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
-  }
-
-  async function rueckblickSpeichern(d, eintrag) {
-    const k = d.schluessel;
-    sage(k, "");
-    const r = rueckblicke[k] || {};
-    try {
-      await unterkunftEntscheidungRepository.rueckblickSetzen({ id: eintrag.id,
-        wieder: r.wieder === true ? true : (r.wieder === false ? false : null),
-        notiz: clean(r.notiz), istUnterkunftEuro: zahlOderNull(r.ist), akteur });
-      await qE.refetch();
-      if (toast) toast(tt("Rückblick gespeichert."));
-    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
-  }
-
-  async function zuruecknehmen(d, eintrag) {
-    const k = d.schluessel;
-    sage(k, "");
-    try {
-      await unterkunftEntscheidungRepository.entscheidungZuruecknehmen({
-        id: eintrag.id, grund: gruende[k] || "", akteur,
-      });
-      // Lot H3 (ue-r2, rejoué à 11 h 21) : le motif d'une reprise servait encore à la décision
-      // SUIVANTE du même cas, qui se reprenait alors sans qu'on écrive un mot. Un motif vaut pour
-      // une reprise : il s'efface avec elle.
-      setGruende((g) => { const n = { ...g }; delete n[k]; return n; });
-      await qE.refetch();
-      if (toast) toast(tt("Entscheidung zurückgenommen."));
-    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
-  }
-
-  if (!geladen || !regeln || dossiers == null)
-    return (
-      <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
-        <div className="skel skel-z lang" />
-        <div className="skel skel-z mittel" />
-      </div>
-    );
-
-  return (
-    <div className="uke" data-anker="unterkunft-entscheidung">
-      <div className="uke-kopf">
-        <h3 className="uke-titel">{tt("Unterkunft-Entscheidung")}</h3>
-        <span className="hint">
-          {tt("Je Mitarbeiter und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht.")}
-        </span>
-      </div>
-
-      {/* ============================================================
-          WORTLAUT 322 — CE QUE LA PRÜFUNG AUTOMATIQUE A FAIT, ET CE QU'ELLE A
-          ÉCARTÉ.
-
-          TROUVÉ À L'ÉCRAN le 01.10 à 23 h 30, en cherchant la preuve que le
-          veilleur travaille : rien ne se voyait. Un écran sans candidat ne
-          distinguait pas deux situations opposées, « la machine a tourné et
-          s'est abstenue à juste titre » et « la machine n'a pas tourné ». Et
-          le compte rendu que j'avais bâti mourait dans la fonction du
-          veilleur : ma règle favorite retournée contre moi, juste et appelée
-          par personne.
-
-          Le bandeau porte donc l'heure du dernier tour, ce qu'il a lu, ce
-          qu'il a inscrit et retiré, et ce qu'il a écarté AVEC les causes et
-          les noms. Un manque devient visible au lieu de passer pour un calme.
-          ============================================================ */}
-      {letzterLauf && (
-        <div className="uke-lauf hint" data-anker="unterkunft-entscheidung.pruefung-lauf">
-          <span>{`${tt("Automatische Prüfung")}: ${berlinZeit(letzterLauf.am)}`}</span>
-          <span>{letzterLauf.gelesen
-            ? `${letzterLauf.faelle} ${tt("Fälle geprüft")} · ${letzterLauf.angelegt} ${tt("neu")}`
-              + ` · ${letzterLauf.entfernt} ${tt("entfernt")}`
-            : `${tt("nicht gelesen")}: ${(letzterLauf.fehlt || []).join(", ")}`}</span>
-          {(letzterLauf.bericht || []).length > 0 && (
-            <span data-anker="unterkunft-entscheidung.pruefung-lauf.uebergangen">
-              {`${tt("Übergangen")}: `}
-              {letzterLauf.bericht
-                .map((b) => `${tt(b.text)} (${b.anzahl}: ${b.namen.join(", ")})`)
-                .join(" · ")}
-            </span>
-          )}
-          {/* SMART lot I — « Warum ? » SUR SON SEUL HÔTE HONNÊTE.
-              La provenance de ce chiffre LIT ce compte rendu, le même objet
-              que les lignes au-dessus affichent : la cause montrée ici est
-              celle que l'écran montre là, au caractère près. La fenêtre du
-              Wochenplan a refusé de l'accrocher à son bandeau
-              « Unterkunft-Fälle », qui compte autre chose (des personnes sans
-              lit) : une explication posée là aurait démenti son chiffre. */}
-          <Herkunft herkunft={herkunftVon(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, { lauf: letzterLauf })} />
-        </div>
-      )}
-      {/* LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE. Tant que JOSAN n'a
-          rien confirmé, chaque chiffre porte « Vorschlag ». */}
-      <section className="uke-param" data-anker="unterkunft-entscheidung.parameter">
-        <button type="button" className="chip-pick uke-param-auf"
-          aria-expanded={paramOffen ? "true" : "false"}
-          onClick={() => setParamOffen((o) => !o)}>
-          {tt("Parameter")} {alleBestaetigt ? "" : `· ${tt(PARAMETER_MARKE)}`}
-        </button>
-        {paramOffen && (
-          <ul className="uke-param-liste">
-            {marken.map((m) => (
-              <li key={m.feld} data-anker={"unterkunft-entscheidung.parameter." + m.feld}>
-                <span className="uke-param-name">{tt(PARAM_TEXT[m.feld] || TANK_PARAM_TEXT[m.feld] || m.feld)}</span>
-                <span className="uke-param-wert">
-                  {m.wert == null ? tt("kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)")
-                    : (typeof m.wert === "boolean" ? tt(m.wert ? "ja" : "nein") : String(m.wert))}
-                </span>
-                <span className={"wchip " + (m.marke === "bestaetigt" ? "green" : "amber")}>{tt(m.text)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {/* 07.10.2026 — LES VALEURS SE CHANGENT ICI (Wilfrid : « paramétrer en
-            profondeur les paramètres qui sélectionnent les candidats »). Le
-            formulaire part des règles ENREGISTRÉES (`qP.data`), jamais de
-            celles que Kraftstoff complète : sinon le premier enregistrement
-            figerait les valeurs de Kraftstoff. */}
-        {paramOffen && qP.isSuccess && (
-          <div className="uke-param-bearbeiten">
-            <button type="button" className="chip-pick"
-              aria-expanded={paramBearbeiten ? "true" : "false"}
-              data-anker="unterkunft-entscheidung.parameter.bearbeiten"
-              onClick={() => setParamBearbeiten((o) => !o)}>
-              {tt(paramBearbeiten ? "Bearbeitung schließen" : "Parameter bearbeiten")}
-            </button>
-            {paramBearbeiten && (
-              <UnterkunftParameterEditor key={JSON.stringify(qP.data || {})}
-                regeln={qP.data || {}} akteur={akteur} paramText={PARAM_TEXT}
-                mitarbeiterNamen={mitarbeiterNamen} toast={toast}
-                onGespeichert={async () => { await qP.refetch(); setParamBearbeiten(false); }} />
-            )}
-          </div>
-        )}
-        {/* DÉCISION 37 — LE GESTE QUI MANQUAIT. Tant qu'il n'est pas posé, les
-            sept valeurs s'affichent comme PROPOSÉES. Le bouton ne change aucun
-            seuil : il inscrit le jour et le NOM de qui tranche pour la maison.
-            Et quand la session ne porte qu'une fonction, il ne se joue pas et
-            dit pourquoi : un refus muet laisserait croire à une panne. */}
-        {paramOffen && !stand.bestaetigt && (
-          <div className="uke-param-bestaetigen">
-            <button type="button" className="btn primary"
-              data-anker="unterkunft-entscheidung.parameter.bestaetigen"
-              disabled={!bestaetiger.ok || bestaetigtLaeuft}
-              title={bestaetiger.ok ? "" : tt(bestaetiger.grund)}
-              onClick={bestaetigen}>
-              {tt("Von JOSAN bestätigen")}
-            </button>
-            <span className="hint">
-              {tt("Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.")}
-            </span>
-            {!bestaetiger.ok && (
-              <div className="uke-fehler" role="note"
-                data-anker="unterkunft-entscheidung.parameter.bestaetigen.grund">
-                {tt(bestaetiger.grund)}
-              </div>
-            )}
-            {paramFehler && (
-              <div className="uke-fehler" role="alert"
-                data-anker="unterkunft-entscheidung.parameter.fehler">{paramFehler}</div>
-            )}
-          </div>
-        )}
-      </section>
-
-      {/* WORTLAUT 271 ⑤ — LE BILAN des séjours terminés : l'économie prévue
-          contre l'économie réelle. L'app montre l'écart, elle ne touche
-          à aucun seuil. */}
-      {(() => {
-        if (!entscheidungen) return null;
-        const g = bilanzGesamt(entscheidungen.map((e) =>
-          istBilanz({ entscheidung: e, anfragen: tankAnfragen || [], weeks, heute: heuteIso() })));
-        if (!g.unterkunft.anzahl && !g.fahrt.anzahl) return null;
-        return (
-          <div className="uke-bilanz hint" data-anker="unterkunft-entscheidung.bilanz">
-            {g.unterkunft.anzahl > 0 &&
-              <span>{`${tt("Beendete Aufenthalte")}: ${g.unterkunft.anzahl} · ${tt("Ersparnis geplant")} ${euro(g.unterkunft.geplantEuro)} · ${tt("tatsächlich")} ${euro(g.unterkunft.istEuro)}`}</span>}
-            {g.fahrt.anzahl > 0 &&
-              <span>{`${tt("Tägliche Fahrten beendet")}: ${g.fahrt.anzahl} · ${tt("Tank über Plan")} ${euro(g.fahrt.mehrAlsGeplantEuro)}`}</span>}
-            <span>{tt("Die Schwellen ändern sich nicht von selbst: sie werden mit diesen Zahlen von JOSAN angepasst.")}</span>
-          </div>
-        );
-      })()}
-
-      {/* La règle de trajet est UN réglage de la maison : dite une fois ici,
-          et non dans chaque dossier (mesure du 30.09). */}
-      {regeln && regeln.regelQuelle === "kraftstoff" && (
-        <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-kraftstoff">
-          {`${tt("Fahrtregel: Tankgeld mit den Werten aus Kraftstoff")} (${regeln.verbrauchL100 != null ? `${regeln.verbrauchL100} l/100 km` : tt("Verbrauch fehlt")} × ${regeln.preisEurL != null ? `${euro(regeln.preisEurL)}/l` : tt("Literpreis fehlt")}) · Wortlaut 273`}
-        </div>
-      )}
-      {dossiers.some((d) => d.stand === "regel_fehlt") && (
-        <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-fehlt">
-          {tt("Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.")}
-        </div>
-      )}
-
-      {/* CONCEPT §3 — LA LISTE « Unterkunft-Bedarf prüfen », filtrable par
-          orientation. Le compte de chaque pastille est l'indicateur simple. */}
-      <div className="uke-filter" role="group" aria-label={tt("Unterkunft-Bedarf prüfen")}>
-        {["alle", ...ORIENTIERUNGEN].map((o) => {
-          const n = o === "alle" ? dossiers.length : dossiers.filter((d) => d.orientierung === o).length;
-          return (
-            <button key={o} type="button" className={"chip-pick" + (filter === o ? " on" : "")}
-              aria-pressed={filter === o ? "true" : "false"}
-              data-anker={"unterkunft-entscheidung.filter." + o.replace(/_/g, "-")}
-              onClick={() => setFilter(o)}>
-              {tt(o === "alle" ? "Alle" : ORIENTIERUNG_TEXT[o])} · {n}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* CONCEPT §3 — « Ajouter manuellement un candidat ». */}
-      <details className="uke-neu" data-anker="unterkunft-entscheidung.kandidat-neu">
-        <summary className="chip-pick">{tt("Kandidat von Hand eintragen")}</summary>
-        <div className="uke-angebot">
-          <label className="uke-feld">
-            <span>{tt("Mitarbeiter")}</span>
-            <GeduldigesFeld className="inp" value={neu.mitarbeiterName} list="uke-ma-namen"
-              placeholder={tt("Pflicht")} onCommit={(v) => setNeu((n) => ({ ...n, mitarbeiterName: v }))} />
-            <datalist id="uke-ma-namen">{(mitarbeiterNamen || []).map((m) => <option key={m} value={m} />)}</datalist>
-          </label>
-          <label className="uke-feld">
-            <span>{tt("Baustelle")}</span>
-            <GeduldigesFeld className="inp" value={neu.baustelle} list="uke-bs-namen"
-              placeholder={tt("Pflicht")} onCommit={(v) => setNeu((n) => ({ ...n, baustelle: v }))} />
-            <datalist id="uke-bs-namen">{(baustellenNamen || []).map((b) => <option key={b} value={b} />)}</datalist>
-          </label>
-          <label className="uke-feld">
-            <span>{tt("von")}</span>
-            <DatumFeld className="inp" value={neu.von}
-              onChange={(ev) => setNeu((n) => ({ ...n, von: ev.target.value }))} />
-          </label>
-          <label className="uke-feld">
-            <span>{tt("bis")}</span>
-            <DatumFeld className="inp" value={neu.bis}
-              onChange={(ev) => setNeu((n) => ({ ...n, bis: ev.target.value }))} />
-          </label>
-          <label className="uke-feld">
-            <span>{tt("Grund")}</span>
-            <GeduldigesFeld className="inp" value={neu.grund} placeholder={tt("optional")}
-              onCommit={(v) => setNeu((n) => ({ ...n, grund: v }))} />
-          </label>
-        </div>
-        <div className="uke-akt">
-          <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.kandidat-neu.anlegen"
-            onClick={kandidatAnlegen}>{tt("Kandidat eintragen")}</button>
-        </div>
-        {neuFehler && <div className="uke-fehler" role="alert">{neuFehler}</div>}
-      </details>
-
-      {!dossiers.length && (
-        <div className="empty" data-anker="unterkunft-entscheidung.leer">
-          {tt("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.")}
-        </div>
-      )}
-
-      <div className="uke-liste" data-anker="unterkunft-entscheidung.liste">
-        {dossiers.filter((d) => filter === "alle" || d.orientierung === filter).map((d) => {
+// ============================================================
+//  PERF 03.11.2026 (audit client : Unterkunft 1,0 s en prod, 494 ms de
+//  rendu en dev, 3 800–4 400 nœuds DOM). La liste rendait TOUS les dossiers
+//  à chaque rendu de l'écran — une lettre tapée dans une offre recalculait
+//  et redessinait toutes les cartes, chacune avec son unterkunftKosten, ses
+//  deux preisJeNacht, sa suchFiche et ses ttSatz. Trois remèdes, aucun
+//  texte ne change :
+//   · la carte est un composant mémoïsé (`UkeFall`) : elle ne se redessine
+//     que si SON dossier, SON offre, SES motifs ou SA décision changent ;
+//   · les calculs de la carte sont en useMemo par dossier ;
+//   · la liste montre les FALL_SEITE premiers cas, « Mehr anzeigen » ajoute
+//     la page suivante — même contenu, même ordre.
+//  Les gestes passent par `api.current` (le dernier rendu de l'écran) : une
+//  carte qui ne s'est pas redessinée n'appelle jamais une fonction périmée.
+//  Banc : src/__tests__/perf-0311/unterkunft-liste.test.jsx (règles : ../fallListe.js)
+// ============================================================
+// Le dossier calculé d'un cas, gardé tant que le cas, son offre et la règle sont les mêmes objets.
+const DOSSIER_CACHE = new WeakMap();
+const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfIchSchreiben, faelle, unterkuenfte,
+  zuordnungen, entscheidungen, tankAnfragen, weeks, baustellenAdr, angebote, wahlen, fehler, beduerfnisse,
+  schrittGruende, rueckblicke, gruende, messen: messenP, toast: toastP }) {
+  const g = (n) => (...a) => api.current[n](...a);
+  const [festhalten, zuordnungAnlegen, kandidatEntfernen, schritt, rueckblickSpeichern, zuruecknehmen,
+    setzeAngebot, setAngebote, setWahlen, setGruende, setBeduerfnisse, setSchrittGruende, setRueckblicke] = FALL_GESTEN.map(g);
+  const messen = typeof messenP === "function" ? g("messen") : messenP;
+  const toast = toastP ? g("toast") : toastP;
+  const festgehaltenFuer = () => eintragP;
           const k = d.schluessel;
+          const angK = angebote[k], bedK = beduerfnisse[k];
           const ang = angebote[k] || {};
           const eintrag = festgehaltenFuer(d);
           const wahl = wahlen[k] || "";
+          // perf 03.11 : les trois calculs de l'offre, une fois par dossier et par offre.
+          const { ukNeu, grenze, ers } = useMemo(() => {
           const ukNeu = unterkunftKosten({
             naechte: d.naechte.naechte,
             preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte),
@@ -728,6 +253,8 @@ export default function UnterkunftEntscheidung({
           const ers = ersparnisRechnen({ fahrtEuro: d.fahrt && d.fahrt.betrag,
             unterkunftEuro: ukNeu.betrag,
             anAbreiseEuro: d.anAbreise ? d.anAbreise.betrag : null, regeln });
+          return { ukNeu, grenze, ers };
+          }, [d, angK, regeln]);   // eslint-disable-line react-hooks/exhaustive-deps
           // Le refus dit pourquoi, et le `title` le porte (règle de la maison).
           const warumNicht = !wahl ? tt("Zuerst die Entscheidung wählen")
             : (wahl === "unterkunft" && !clean(ang.name) ? tt("Das gewählte Angebot ist Pflicht.")
@@ -738,6 +265,8 @@ export default function UnterkunftEntscheidung({
                     : (wahl === "unterkunft" && grenze.ueber && !clean(gruende[k + "|wahl"])
                       ? tt("Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).")
                       : "")))));
+          // perf 03.11 : séjour, liens, fiche et charge — une fois par dossier et par besoins cochés.
+          const { links, bed, fiche, last } = useMemo(() => {
           const aufenthalt = aufenthaltDaten({ von: d.tageInFolge.von, naechte: d.naechte.naechte });
           const links = suchLinks({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise });
           const bed = beduerfnisse[k] || {};
@@ -747,6 +276,8 @@ export default function UnterkunftEntscheidung({
           const last = fahrLast({ kmEinfach: d.entfernung.km.bekannt ? d.entfernung.km.wert : null,
             minutenEinfach: d.entfernung.minuten.bekannt ? d.entfernung.minuten.wert : null,
             planTage: d.tageInFolge.laenge });
+          return { links, bed, fiche, last };
+          }, [d, bedK]);   // eslint-disable-line react-hooks/exhaustive-deps
           const schrittIndex = eintrag ? UNTERKUNFT_SCHRITTE.indexOf(clean(eintrag.schritt)) : -1;
           const naechsterSchritt = eintrag && clean(eintrag.wahl) === "unterkunft"
             ? UNTERKUNFT_SCHRITTE[schrittIndex + 1] || null : null;
@@ -785,6 +316,43 @@ export default function UnterkunftEntscheidung({
                   {`${tt("Nächste Aktion")}: ${tt(d.naechsteAktion)}`}
                 </div>
               )}
+
+              {/* ============================================================
+                  25.10.2026, D2 — « LA TAILLE DES INFO DOIT AVOIR UN TAILLE
+                  STANDART » (Wilfrid, le même ordre que celui du défilement).
+
+                  MESURE AU NAVIGATEUR (staging train 12, compte master,
+                  1440 x 900) : la liste des cas rendait 91 033 px pour 90
+                  cas — la PAGE faisait 92 013 px, soit cent deux écrans. La
+                  liste est bornée depuis ce jour (== ANKER-D2-LANGE-LISTEN ==,
+                  styles.js) et la page revient à 1 521 px ; mais un cas
+                  mesure 972 px de MÉDIANE (939 au plus court, 1 112 au plus
+                  long), presque DEUX fenêtres de la taille standard. Borner
+                  la liste ne suffisait donc pas : on y lisait la moitié d'un
+                  cas. C'est le CAS qui est hors standard, et cela ne se
+                  répare pas dans la feuille de style.
+
+                  CE QUI RESTE DEHORS est ce qui sert à CHOISIR quel cas
+                  ouvrir : le nom, le chantier, la pastille d'état, les
+                  motifs, la prochaine action — et, s'il y en a une,
+                  l'ERREUR : une alerte cachée dans un dépliant fermé n'est
+                  pas une alerte, elle est donc restée hors du dépliant, en
+                  bas du cas.
+
+                  L'IDIOME EST CELUI DE CET ÉCRAN, pas un idiome neuf :
+                  `.uke-fiche-auf` (la Suchfiche, plus bas) et le dépliant
+                  « Kandidat eintragen » de ce même fichier (l.639) sont déjà
+                  des `summary` fermés par défaut. C'est aussi la lettre de
+                  la clause 502 : « les dépliants restent repliés pour que la
+                  grille reste dans le premier écran et demi ».
+
+                  AUCUNE PORTE, AUCUN DROIT, AUCUN TEXTE NE BOUGE : le corps
+                  du cas est le même, à la ligne près — son indentation est
+                  laissée telle quelle pour que le diff reste lisible et que
+                  rien d'autre que l'enveloppe ne change.
+                  ============================================================ */}
+              <details className="uke-fall-mehr" data-anker="unterkunft-entscheidung.fall.mehr">
+                <summary className="uke-fall-mehr-auf">{tt("Fakten und Entscheidung")}</summary>
 
               <dl className="uke-fakten">
                 <div data-anker="unterkunft-entscheidung.fall.entfernung">
@@ -844,13 +412,13 @@ export default function UnterkunftEntscheidung({
                   <dd>
                     {last.taeglichKm != null
                       ? <>
-                        <span className="num">{`${last.taeglichKm} km`}</span>
+                        <span className="num">{`${deZahl(last.taeglichKm)} km`}</span>
                         <span className="uke-formel">
-                          {`${tt("täglich hin und zurück")} · ${tt("mit Unterkunft")}: ${last.mitUnterkunftKm} km`
+                          {`${tt("täglich hin und zurück")} · ${tt("mit Unterkunft")}: ${deZahl(last.mitUnterkunftKm)} km`
                             + (last.lokaleBekannt ? "" : ` ${tt("(ohne lokale Fahrten)")}`)}
                         </span>
                         {last.taeglichStunden != null && (
-                          <span className="hint">{`${last.taeglichStunden} h ${tt("am Steuer")} · ${tt("mit Unterkunft")}: ${last.mitUnterkunftStunden} h`}</span>
+                          <span className="hint">{`${deZahl(last.taeglichStunden)} h ${tt("am Steuer")} · ${tt("mit Unterkunft")}: ${deZahl(last.mitUnterkunftStunden)} h`}</span>
                         )}
                       </>
                       : <span className="hint">{tt("unbekannt")}</span>}
@@ -1095,7 +663,7 @@ export default function UnterkunftEntscheidung({
                   est une adresse web. */}
               {!eintrag && (
                 <div data-anker="erfahrung.wirt">
-                  <ErfahrungAbschnitt bereich="unterkunft" toast={toast}
+                  <ErfahrungAbschnitt bereich="unterkunft" toast={toast} archiv="auf-klick"
                     kontext={{ baustelle: clean(d.baustelle) || null, unterkunft: clean(ang.name) || null,
                       kunde: kundeFuerBaustelle(weeks, d.baustelle) }}
                     aktionen={/^https?:\/\//i.test(clean(ang.lien))
@@ -1323,11 +891,11 @@ export default function UnterkunftEntscheidung({
                           <GeduldigesFeld className="inp" value={r.notiz || ""}
                             placeholder={tt(r.wieder === false ? "Pflicht" : "optional")} onCommit={(v) => setze("notiz", v)} />
                         </label>
-                        <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.fall.rueckblick.speichern"
+                        {darfIchSchreiben && <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.fall.rueckblick.speichern"
                           disabled={r.wieder == null || (r.wieder === false && !clean(r.notiz))}
                           title={r.wieder == null ? tt("Bitte sagen: wieder buchen, ja oder nein.")
                             : (r.wieder === false && !clean(r.notiz) ? tt("„Nicht wieder“ braucht einen Grund.") : "")}
-                          onClick={() => rueckblickSpeichern(d, eintrag)}>{tt("Rückblick speichern")}</button>
+                          onClick={() => rueckblickSpeichern(d, eintrag)}>{tt("Rückblick speichern")}</button>}
                       </div>
                     );
                   })()}
@@ -1340,7 +908,11 @@ export default function UnterkunftEntscheidung({
                 </div>
               )}
 
-              <footer className="uke-akt">
+              {!darfIchSchreiben && (
+                <footer className="uke-akt"><span className="hint" data-anker="unterkunft-entscheidung.fall.nur-lesen">
+                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")}</span></footer>
+              )}
+              {darfIchSchreiben && <footer className="uke-akt">
                 {!eintrag && d.manuell && (
                   <button type="button" className="btn-ghost" disabled={!clean(gruende[k + "|kand"])}
                     title={clean(gruende[k + "|kand"]) ? "" : tt("Ein Entfernen braucht einen Grund.")}
@@ -1395,7 +967,8 @@ export default function UnterkunftEntscheidung({
                       title={!clean(gruende[k]) ? tt("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.") : ""}
                       onClick={() => zuruecknehmen(d, eintrag)}>{tt("Zurücknehmen")}</button>
                   </>}
-              </footer>
+              </footer>}
+              </details>
 
               {fehler[k] && (
                 <div className="uke-fehler" role="alert" data-anker="unterkunft-entscheidung.fall.fehler">
@@ -1404,7 +977,571 @@ export default function UnterkunftEntscheidung({
               )}
             </article>
           );
+}, fallGleich);
+
+export default function UnterkunftEntscheidung({
+  faelle = [], unterkuenfte = [], messen = null, toast,
+  akteur = "Verwaltung", geladen = true,
+  mitarbeiterNamen = [], baustellenNamen = [],
+  baustellenAdr = {}, tankAnfragen = null, weeks = [],
+  // CONCEPT §8 : juger si la maison choisie est encore disponible demande ses
+  // affectations. `null` ne vaut pas `[]` : sans elles, la réévaluation dit
+  // « non comparable » au lieu de « la maison a disparu ».
+  zuordnungen = null,
+  kraftstoffWerte = null,
+  // R33 — le profil qui regarde. Fahrgemeinschaft et QM lisent cet onglet
+  // sans droit d'écrire (`schreiben.unterkunft`) : ils voyaient « Entscheidung
+  // festhalten », « Kandidat eintragen », « Parameter bearbeiten »… et la
+  // porte (torWache) refusait au clic. Le geste s'efface pour qui n'a pas le
+  // droit, comme dans les trois onglets voisins. Sans profil (banc, appel
+  // hors session) rien n'est jugé — même règle que la porte.
+  drole = null,
+}) {
+  const darfIchSchreiben = drole == null || darfSchreiben("unterkunft", drole);
+  const [rueckblicke, setRueckblicke] = useState({});
+  const [filter, setFilter] = useState("alle");
+  const [seite, setSeite] = useState({ filter: "alle", n: FALL_SEITE });
+  const [neu, setNeu] = useState({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
+  const [neuFehler, setNeuFehler] = useState("");
+  const [beduerfnisse, setBeduerfnisse] = useState({});
+  const [schrittGruende, setSchrittGruende] = useState({});
+  const [angebote, setAngebote] = useState({});
+  const [wahlen, setWahlen] = useState({});
+  const [gruende, setGruende] = useState({});
+  const [fehler, setFehler] = useState({});
+  const [paramOffen, setParamOffen] = useState(false);
+  const [paramBearbeiten, setParamBearbeiten] = useState(false);
+  // DÉCISION 37 : le motif d'un refus de la porte, et le geste en cours.
+  const [paramFehler, setParamFehler] = useState("");
+  const [bestaetigtLaeuft, setBestaetigtLaeuft] = useState(false);
+
+  const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
+    queryFn: () => unterkunftEntscheidungRepository.liste() });
+  const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
+    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
+  // `null` N'EST PAS `[]`. Tant que la lecture n'a pas abouti, on ne dit pas
+  // « aucune décision enregistrée » : on ne dit rien.
+  const entscheidungen = qE.isSuccess && Array.isArray(qE.data) ? qE.data : null;
+  // WORTLAUT 273 ② : sans règle dite dans les paramètres, le Tankgeld avec
+  // les valeurs de Kraftstoff. Une seule source, aucun second calcul.
+  // perf 03.11 : la même règle d'un rendu à l'autre — sans cela `dossiers` se recalculait à CHAQUE rendu.
+  const regeln = useMemo(() => (qP.isSuccess ? regelMitKraftstoff(qP.data, kraftstoffWerte) : null),
+    [qP.isSuccess, qP.data, kraftstoffWerte]);
+
+  // WORTLAUT 322 — LE DERNIER TOUR DE LA PRUFUNG AUTOMATIQUE, LU ET MONTRE.
+  // Sans cette ligne, un ecran vide ne dit pas s il n y a rien a examiner ou
+  // si la machine n a rien pu lire.
+  // LE DERNIER TOUR DU VEILLEUR, lu dans le cache de session où il le pose.
+  // `queryFn` ne rend rien : il n'y a RIEN à aller chercher, et c'est juste —
+  // tant qu'aucun tour n'a eu lieu dans cette session, la bannière se tait au
+  // lieu d'affirmer un passage qui n'a pas eu lieu.
+  const qLauf = useQuery({ queryKey: UNTERKUNFT_LAUF_QK,
+    queryFn: () => null, staleTime: Infinity, gcTime: Infinity });
+  const letzterLauf = qLauf.isSuccess && qLauf.data && qLauf.data.am ? qLauf.data : null;
+  const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
+  const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
+  // DÉCISION 37 — l'état de la confirmation et la qualité de l'acteur se
+  // LISENT de la couche pure : l'écran ne décide pas lui-même ce qu'est un
+  // nom, sinon la règle vivrait à deux endroits.
+  const stand = useMemo(() => bestaetigungStand(regeln), [regeln]);
+  const bestaetiger = useMemo(() => bestaetigerPruefen(akteur), [akteur]);
+
+  /** Confirmer les sept paramètres au nom de JOSAN. Le patch ne porte QUE le
+   *  jour et le nom : aucun seuil ne bouge. Un acteur qui n'est qu'une
+   *  fonction n'écrit rien, et le motif s'affiche au lieu du geste. */
+  async function bestaetigen() {
+    setParamFehler("");
+    const patch = bestaetigungPatch(akteur, heuteIso());
+    if (!patch) { setParamFehler(tt(bestaetiger.grund)); return; }
+    setBestaetigtLaeuft(true);
+    try {
+      await unterkunftEntscheidungRegelnRepository.parameterSetzen(patch, akteur);
+      await qP.refetch();
+      if (toast) toast(tt("Von JOSAN bestätigt."));
+    } catch (e) {
+      setParamFehler((e && e.message) || tt("Die Bestätigung wurde nicht gespeichert."));
+    } finally { setBestaetigtLaeuft(false); }
+  }
+
+  /** La clé d'un cas : la personne, le chantier et le début. C'est la même
+   *  que celle du refus de doublon à la porte. */
+  const schluessel = (f) => `${f.mitarbeiterId || f.mitarbeiterName}|${f.baustelle}|${f.von}`;
+
+  const dossiers = useMemo(() => {
+    if (!regeln) return null;
+    // perf 03.11 : un dossier dont ni le cas, ni l'offre, ni la règle n'ont
+    // bougé garde son objet — sa carte mémoïsée ne se redessine pas.
+    const gerechnet = (faelle || []).map((f) => {
+      const alt = f && typeof f === "object" ? DOSSIER_CACHE.get(f) : null;
+      if (alt && alt.ang === angebote[schluessel(f)] && alt.regeln === regeln) return alt.d;
+      const ang = angebote[schluessel(f)] || {};
+      // Concept §2 : « Un signal important dans l'une des deux familles peut
+      // suffire. » Coût (le Tank d'un jour appris du passé × les jours
+      // planifiés) et Repos (les jours d'affilée), avec les seuils marqués.
+      // REVUE DU 30.09 : le coût d'un jour de route vient du Tank passé, sinon
+      // de la distance × la règle de trajet ; « telle ou telle somme » AVANT
+      // la première demande, et non après.
+      // ============================================================
+      //  WORTLAUT 322 — UN SEUL CALCUL DU SIGNAL, DEUX LECTEURS.
+      //
+      //  Ces vingt lignes (le carburant d'un passager, le lit d'un autre
+      //  chantier, le séjour sur plusieurs Baustellen proches, et depuis
+      //  aujourd'hui le repos trop court entre deux Schichten) vivaient ICI
+      //  seulement. En sortant la Prüfung du rendu, j'en avais écrit une
+      //  seconde copie dans `pruefung.js` pour le veilleur : deux calculs du
+      //  même fait, c'est à dire deux vérités qui divergent au premier
+      //  correctif. C'est exactement ce que je reproche au reste du dépôt,
+      //  et je l'avais fait en une heure.
+      //
+      //  L'écran appelle donc la MÊME fonction que le veilleur. Ce qui reste
+      //  à l'écran, c'est l'OFFRE : elle se saisit, donc elle n'existe pas
+      //  pour un veilleur, et elle entre plus bas dans `angebot`.
+      // ============================================================
+      const { kosten, signal: signalMitVerbund } = signalFuerFall({ fall: f, regeln });
+      const dossier = entscheidungFuerMitarbeiter({
+        signal: signalMitVerbund, elBerechtigt: f.elBerechtigt === true,   // R34 · U1
+        mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
+        baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true,
+        routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
+        fahrtenProWoche: f.fahrtenProWoche,
+        angebot: {
+          // ============================================================
+          //  BUGS-947 · S196-4 — LA CARTE ET LE DOSSIER NE DIVISAIENT PAS
+          //  PAR LES MÊMES NUITS.
+          //
+          //  Un prix saisi en TOTAL se ramène à la nuit en divisant par les
+          //  nuits. La carte divise par `naechte.naechte`, qui compte les
+          //  nuits supplémentaires de l'arrivée la veille et du départ le
+          //  lendemain ; ici, sans quatrième argument, `preisJeNacht`
+          //  retombait sur `tage − 1`. Deux diviseurs, deux prix par nuit —
+          //  et c'est le `d.unterkunft.betrag` du DOSSIER qui part en
+          //  `kostenEuro` quand on tranche. Le coût enregistré n'était donc
+          //  pas celui que l'homme avait lu avant de décider.
+          //
+          //  Les nuits se comptent une seule fois, par la porte qui en est
+          //  l'autorité (`naechteRechnen`), et les deux côtés la lisent.
+          // ============================================================
+          preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true,
+            naechteRechnen({ tage: tageInFolge(f.tage).laenge,
+              nachtSchicht: f.nachtSchicht === true,
+              anreiseVorabend: !!f.anreiseVorabend,
+              abreiseFolgetag: !!f.abreiseFolgetag }).naechte),
+          fixkostenEuro: zahlOderNull(ang.fix) || 0,
+          lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
+          stornoEuro: zahlOderNull(ang.storno) || 0,
+        },
+        vorhandeneUnterkunft: f.vorhandeneUnterkunft || null,
+        andereUnterkunft: f.andereUnterkunft || null,
+        verbund: f.verbund || null,
+        freiePlaetze: f.freiePlaetze == null ? null : f.freiePlaetze,
+        heute: f.heute || "", regeln,
+      });
+      // WORTLAUT 269 — le coût d'UN jour de route sur cette ligne, appris
+      // des demandes de Tank passées (jamais deviné), comparé aux jours
+      // planifiés : « Avant de faire le Plan, on doit regarder ».
+      const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
+      const fertig = { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
+        ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
+        schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
+      if (f && typeof f === "object") DOSSIER_CACHE.set(f, { ang: angebote[schluessel(f)], regeln, d: fertig });
+      return fertig;
+    });
+    // L'ordre du concept : ce qui est à examiner d'abord, puis ce qui manque,
+    // puis ce qui est couvert ; à rang égal, l'urgence puis l'économie.
+    return entscheidungenSortieren(gerechnet).sort((a, b) =>
+      (ORIENT_RANG[a.orientierung] ?? 9) - (ORIENT_RANG[b.orientierung] ?? 9));
+  }, [faelle, angebote, regeln]);
+
+  const setzeAngebot = (k, feld, wert) =>
+    setAngebote((a) => ({ ...a, [k]: { ...(a[k] || {}), [feld]: wert } }));
+
+  const festgehaltenFuer = (d) => {
+    if (!entscheidungen) return null;
+    return entscheidungen.find((e) => e && !e.zurueckgenommen
+      && clean(e.baustelle).toLowerCase() === clean(d.baustelle).toLowerCase()
+      && clean(e.mitarbeiterName).toLowerCase() === clean(d.mitarbeiterName).toLowerCase()
+      && clean(e.von).slice(0, 10) === clean(d.tageInFolge.von)) || null;
+  };
+
+  const sage = (k, text) => setFehler((f) => ({ ...f, [k]: text }));
+
+  async function festhalten(d) {
+    const k = d.schluessel;
+    sage(k, "");
+    const ang = angebote[k] || {};
+    const wahl = wahlen[k] || "";
+    // Le Tank qui reste permis avec un lit (concept §7) : un aller, les
+    // trajets locaux, un retour. Un aller = la moitié d'un aller-retour.
+    const hinUndZurueck = d.tank && d.tank.bekannt ? d.tank.anAbreiseEuro
+      : (d.anAbreise && d.anAbreise.betrag != null ? d.anAbreise.betrag : null);
+    const einfach = hinUndZurueck == null ? null : Math.round(hinUndZurueck * 50) / 100;
+    const grenze = wirtschaftlichkeitsGrenze({ budgetEuro: budgetVon(d), naechte: d.naechte.naechte,
+      preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte) });
+    try {
+      await unterkunftEntscheidungRepository.entscheidungFesthalten({
+        signalStark: d.signalStark === true, notiz: clean(gruende[k + "|wahl"]),
+        ueberGrenze: wahl === "unterkunft" && grenze.ueber, grenzeProNacht: grenze.grenzeProNacht,
+        prognose: prognoseAusDossier(d, wahl === "unterkunft" && d.unterkunft ? d.unterkunft.betrag : null),
+        lien: clean(ang.lien), kapazitaet: zahlOderNull(ang.kapazitaet),
+        stornoBedingungen: clean(ang.stornoBedingungen), geprueftAm: clean(ang.geprueftAm),
+        budgetEuro: budgetVon(d),
+        tankBudget: wahl === "unterkunft" ? { anreiseEuro: einfach,
+          lokaleFahrtenEuro: zahlOderNull(ang.lokal), abreiseEuro: einfach } : null,
+        mitarbeiterId: d.mitarbeiterId, mitarbeiterName: d.mitarbeiterName,
+        baustelle: d.baustelle, von: d.tageInFolge.von, bis: d.tageInFolge.bis,
+        wahl, angebotName: clean(ang.name), quelle: clean(ang.quelle),
+        unterkunftId: clean(ang.unterkunftId),
+        kostenEuro: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.betrag) : (d.fahrt && d.fahrt.betrag),
+        naechte: d.naechte.naechte,
+        formel: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.formel) : (d.fahrt && d.fahrt.formel),
+        annahmen: (d.fahrt && d.fahrt.annahmen) || [],
+        entschiedenVon: akteur,
+      }, akteur);
+      await qE.refetch();
+      if (toast) toast(tt("Entscheidung festgehalten."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  /** SANS DOUBLE SAISIE. La Zuordnung se remplit avec ce que la décision
+   *  porte déjà ; personne ne retape la maison, la Baustelle ni la période.
+   *  C'est la porte EXISTANTE du module qui écrit : celle-ci a ses gardes,
+   *  sa trace et sa cloche, et rien de tout cela ne se recopie. */
+  // 25.10.2026 · GATE SWEEP ⓿ — une clef par DÉCISION en attente (idiome de
+  // FuhrparkBereich.jsx:1073), reposée quand l'affectation est posée.
+  const entRufRef = useRef({});
+  const fallApi = useRef({});   // perf 03.11 : les gestes du dernier rendu, lus par UkeFall
+  const entRuf = (k) => (entRufRef.current[k] = entRufRef.current[k]
+    || ("ukz-ent-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+
+  async function zuordnungAnlegen(d, eintrag) {
+    const k = d.schluessel;
+    sage(k, "");
+    const daten = zuordnungAusEntscheidung(eintrag);
+    if (!daten) { sage(k, tt("Diese Entscheidung nennt keine eigene Unterkunft.")); return; }
+    try {
+      // 25.10.2026 · GATE SWEEP ⓿ — la clef de l'acte (voir UnterkunftZuordnungen.jsx) :
+      // une décision cliquée deux fois ne pose pas deux affectations. La clef est
+      // celle de CETTE décision, donc deux décisions restent deux actes.
+      await unterkunftZuordnungRepository.anlegen({ ...daten, clientRequestId: entRuf(k) }, akteur);
+      delete entRufRef.current[k];
+      if (toast) toast(tt("Zuordnung aus der Entscheidung angelegt."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function kandidatAnlegen() {
+    setNeuFehler("");
+    const f = kandidatFehler(neu);
+    if (f) { setNeuFehler(tt(f)); return; }
+    try {
+      await unterkunftEntscheidungRepository.kandidatHinzufuegen(neu, akteur);
+      setNeu({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
+      if (toast) toast(tt("Kandidat eingetragen."));
+    } catch (e) { setNeuFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function kandidatEntfernen(d) {
+    const k = d.schluessel;
+    sage(k, "");
+    try {
+      await unterkunftEntscheidungRepository.kandidatEntfernen({ id: d.manuell.id,
+        grund: gruende[k + "|kand"] || "", akteur });
+      if (toast) toast(tt("Kandidat entfernt."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function schritt(d, eintrag, ziel) {
+    const k = d.schluessel;
+    sage(k, "");
+    try {
+      await unterkunftEntscheidungRepository.schrittSetzen({ id: eintrag.id, schritt: ziel,
+        grund: schrittGruende[k] || "", akteur });
+      await qE.refetch();
+      if (toast) toast(tt(SCHRITT_TEXT[ziel] || ziel));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function rueckblickSpeichern(d, eintrag) {
+    const k = d.schluessel;
+    sage(k, "");
+    const r = rueckblicke[k] || {};
+    try {
+      await unterkunftEntscheidungRepository.rueckblickSetzen({ id: eintrag.id,
+        wieder: r.wieder === true ? true : (r.wieder === false ? false : null),
+        notiz: clean(r.notiz), istUnterkunftEuro: zahlOderNull(r.ist), akteur });
+      await qE.refetch();
+      if (toast) toast(tt("Rückblick gespeichert."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function zuruecknehmen(d, eintrag) {
+    const k = d.schluessel;
+    sage(k, "");
+    try {
+      await unterkunftEntscheidungRepository.entscheidungZuruecknehmen({
+        id: eintrag.id, grund: gruende[k] || "", akteur,
+      });
+      // Lot H3 (ue-r2, rejoué à 11 h 21) : le motif d'une reprise servait encore à la décision
+      // SUIVANTE du même cas, qui se reprenait alors sans qu'on écrive un mot. Un motif vaut pour
+      // une reprise : il s'efface avec elle.
+      setGruende((g) => { const n = { ...g }; delete n[k]; return n; });
+      await qE.refetch();
+      if (toast) toast(tt("Entscheidung zurückgenommen."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  // perf 03.11 : UkeFall appelle ses gestes par `fallApi.current`, posé après chaque rendu.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => {
+    fallApi.current = { festhalten, zuordnungAnlegen, kandidatEntfernen, schritt, rueckblickSpeichern,
+      zuruecknehmen, setzeAngebot, setAngebote, setWahlen, setGruende, setBeduerfnisse, setSchrittGruende,
+      setRueckblicke, messen, toast };
+  });
+
+  if (!geladen || !regeln || dossiers == null)
+    return (
+      <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z mittel" />
+      </div>
+    );
+
+  return (
+    <div className="uke" data-anker="unterkunft-entscheidung">
+      <div className="uke-kopf">
+        <h3 className="uke-titel">{tt("Unterkunft-Entscheidung")}</h3>
+        <span className="hint">
+          {tt("Je Mitarbeiter und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht.")}
+        </span>
+      </div>
+
+      {/* ============================================================
+          WORTLAUT 322 — CE QUE LA PRÜFUNG AUTOMATIQUE A FAIT, ET CE QU'ELLE A
+          ÉCARTÉ.
+
+          TROUVÉ À L'ÉCRAN le 01.10 à 23 h 30, en cherchant la preuve que le
+          veilleur travaille : rien ne se voyait. Un écran sans candidat ne
+          distinguait pas deux situations opposées, « la machine a tourné et
+          s'est abstenue à juste titre » et « la machine n'a pas tourné ». Et
+          le compte rendu que j'avais bâti mourait dans la fonction du
+          veilleur : ma règle favorite retournée contre moi, juste et appelée
+          par personne.
+
+          Le bandeau porte donc l'heure du dernier tour, ce qu'il a lu, ce
+          qu'il a inscrit et retiré, et ce qu'il a écarté AVEC les causes et
+          les noms. Un manque devient visible au lieu de passer pour un calme.
+          ============================================================ */}
+      {letzterLauf && (
+        <div className="uke-lauf hint" data-anker="unterkunft-entscheidung.pruefung-lauf">
+          <span>{`${tt("Automatische Prüfung")}: ${berlinZeit(letzterLauf.am)}`}</span>
+          <span>{letzterLauf.gelesen
+            ? `${letzterLauf.faelle} ${tt("Fälle geprüft")} · ${letzterLauf.angelegt} ${tt("neu")}`
+              + ` · ${letzterLauf.entfernt} ${tt("entfernt")}`
+            : `${tt("nicht gelesen")}: ${(letzterLauf.fehlt || []).join(", ")}`}</span>
+          {(letzterLauf.bericht || []).length > 0 && (
+            <span data-anker="unterkunft-entscheidung.pruefung-lauf.uebergangen">
+              {`${tt("Übergangen")}: `}
+              {letzterLauf.bericht
+                .map((b) => `${tt(b.text)} (${b.anzahl}: ${b.namen.join(", ")})`)
+                .join(" · ")}
+            </span>
+          )}
+          {/* SMART lot I — « Warum ? » SUR SON SEUL HÔTE HONNÊTE.
+              La provenance de ce chiffre LIT ce compte rendu, le même objet
+              que les lignes au-dessus affichent : la cause montrée ici est
+              celle que l'écran montre là, au caractère près. La fenêtre du
+              Wochenplan a refusé de l'accrocher à son bandeau
+              « Unterkunft-Fälle », qui compte autre chose (des personnes sans
+              lit) : une explication posée là aurait démenti son chiffre. */}
+          <Herkunft herkunft={herkunftVon(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, { lauf: letzterLauf })} />
+        </div>
+      )}
+      {/* LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE. Tant que JOSAN n'a
+          rien confirmé, chaque chiffre porte « Vorschlag ». */}
+      <section className="uke-param" data-anker="unterkunft-entscheidung.parameter">
+        <button type="button" className="chip-pick uke-param-auf"
+          aria-expanded={paramOffen ? "true" : "false"}
+          onClick={() => setParamOffen((o) => !o)}>
+          {tt("Parameter")} {alleBestaetigt ? "" : `· ${tt(PARAMETER_MARKE)}`}
+        </button>
+        {paramOffen && (
+          <ul className="uke-param-liste">
+            {marken.map((m) => (
+              <li key={m.feld} data-anker={"unterkunft-entscheidung.parameter." + m.feld}>
+                <span className="uke-param-name">{tt(PARAM_TEXT[m.feld] || TANK_PARAM_TEXT[m.feld] || m.feld)}</span>
+                <span className="uke-param-wert">
+                  {m.wert == null ? tt("kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)")
+                    : (typeof m.wert === "boolean" ? tt(m.wert ? "ja" : "nein") : String(m.wert))}
+                </span>
+                <span className={"wchip " + (m.marke === "bestaetigt" ? "green" : "amber")}>{tt(m.text)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {/* 07.10.2026 — LES VALEURS SE CHANGENT ICI (Wilfrid : « paramétrer en
+            profondeur les paramètres qui sélectionnent les candidats »). Le
+            formulaire part des règles ENREGISTRÉES (`qP.data`), jamais de
+            celles que Kraftstoff complète : sinon le premier enregistrement
+            figerait les valeurs de Kraftstoff. */}
+        {darfIchSchreiben && paramOffen && qP.isSuccess && (
+          <div className="uke-param-bearbeiten">
+            <button type="button" className="chip-pick"
+              aria-expanded={paramBearbeiten ? "true" : "false"}
+              data-anker="unterkunft-entscheidung.parameter.bearbeiten"
+              onClick={() => setParamBearbeiten((o) => !o)}>
+              {tt(paramBearbeiten ? "Bearbeitung schließen" : "Parameter bearbeiten")}
+            </button>
+            {paramBearbeiten && (
+              <UnterkunftParameterEditor key={JSON.stringify(qP.data || {})}
+                regeln={qP.data || {}} akteur={akteur} paramText={PARAM_TEXT}
+                mitarbeiterNamen={mitarbeiterNamen} toast={toast}
+                onGespeichert={async () => { await qP.refetch(); setParamBearbeiten(false); }} />
+            )}
+          </div>
+        )}
+        {/* DÉCISION 37 — LE GESTE QUI MANQUAIT. Tant qu'il n'est pas posé, les
+            sept valeurs s'affichent comme PROPOSÉES. Le bouton ne change aucun
+            seuil : il inscrit le jour et le NOM de qui tranche pour la maison.
+            Et quand la session ne porte qu'une fonction, il ne se joue pas et
+            dit pourquoi : un refus muet laisserait croire à une panne. */}
+        {darfIchSchreiben && paramOffen && !stand.bestaetigt && (
+          <div className="uke-param-bestaetigen">
+            <button type="button" className="btn primary"
+              data-anker="unterkunft-entscheidung.parameter.bestaetigen"
+              disabled={!bestaetiger.ok || bestaetigtLaeuft}
+              title={bestaetiger.ok ? "" : tt(bestaetiger.grund)}
+              onClick={bestaetigen}>
+              {tt("Von JOSAN bestätigen")}
+            </button>
+            <span className="hint">
+              {tt("Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.")}
+            </span>
+            {!bestaetiger.ok && (
+              <div className="uke-fehler" role="note"
+                data-anker="unterkunft-entscheidung.parameter.bestaetigen.grund">
+                {tt(bestaetiger.grund)}
+              </div>
+            )}
+            {paramFehler && (
+              <div className="uke-fehler" role="alert"
+                data-anker="unterkunft-entscheidung.parameter.fehler">{paramFehler}</div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* WORTLAUT 271 ⑤ — LE BILAN des séjours terminés : l'économie prévue
+          contre l'économie réelle. L'app montre l'écart, elle ne touche
+          à aucun seuil. */}
+      {(() => {
+        if (!entscheidungen) return null;
+        const g = bilanzGesamt(entscheidungen.map((e) =>
+          istBilanz({ entscheidung: e, anfragen: tankAnfragen || [], weeks, heute: heuteIso() })));
+        if (!g.unterkunft.anzahl && !g.fahrt.anzahl) return null;
+        return (
+          <div className="uke-bilanz hint" data-anker="unterkunft-entscheidung.bilanz">
+            {g.unterkunft.anzahl > 0 &&
+              <span>{`${tt("Beendete Aufenthalte")}: ${g.unterkunft.anzahl} · ${tt("Ersparnis geplant")} ${euro(g.unterkunft.geplantEuro)} · ${tt("tatsächlich")} ${euro(g.unterkunft.istEuro)}`}</span>}
+            {g.fahrt.anzahl > 0 &&
+              <span>{`${tt("Tägliche Fahrten beendet")}: ${g.fahrt.anzahl} · ${tt("Tank über Plan")} ${euro(g.fahrt.mehrAlsGeplantEuro)}`}</span>}
+            <span>{tt("Die Schwellen ändern sich nicht von selbst: sie werden mit diesen Zahlen von JOSAN angepasst.")}</span>
+          </div>
+        );
+      })()}
+
+      {/* La règle de trajet est UN réglage de la maison : dite une fois ici,
+          et non dans chaque dossier (mesure du 30.09). */}
+      {regeln && regeln.regelQuelle === "kraftstoff" && (
+        <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-kraftstoff">
+          {`${tt("Fahrtregel: Tankgeld mit den Werten aus Kraftstoff")} (${regeln.verbrauchL100 != null ? `${regeln.verbrauchL100} l/100 km` : tt("Verbrauch fehlt")} × ${regeln.preisEurL != null ? `${euro(regeln.preisEurL)}/l` : tt("Literpreis fehlt")}) · Wortlaut 273`}
+        </div>
+      )}
+      {dossiers.some((d) => d.stand === "regel_fehlt") && (
+        <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-fehlt">
+          {tt("Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.")}
+        </div>
+      )}
+
+      {/* CONCEPT §3 — LA LISTE « Unterkunft-Bedarf prüfen », filtrable par
+          orientation. Le compte de chaque pastille est l'indicateur simple. */}
+      <div className="uke-filter" role="group" aria-label={tt("Unterkunft-Bedarf prüfen")}>
+        {["alle", ...ORIENTIERUNGEN].map((o) => {
+          const n = o === "alle" ? dossiers.length : dossiers.filter((d) => d.orientierung === o).length;
+          return (
+            <button key={o} type="button" className={"chip-pick" + (filter === o ? " on" : "")}
+              aria-pressed={filter === o ? "true" : "false"}
+              data-anker={"unterkunft-entscheidung.filter." + o.replace(/_/g, "-")}
+              onClick={() => setFilter(o)}>
+              {tt(o === "alle" ? "Alle" : ORIENTIERUNG_TEXT[o])} · {n}
+            </button>
+          );
         })}
+      </div>
+
+      {/* CONCEPT §3 — « Ajouter manuellement un candidat ». */}
+      {darfIchSchreiben && <details className="uke-neu" data-anker="unterkunft-entscheidung.kandidat-neu">
+        <summary className="chip-pick">{tt("Kandidat von Hand eintragen")}</summary>
+        <div className="uke-angebot">
+          <label className="uke-feld">
+            <span>{tt("Mitarbeiter")}</span>
+            <GeduldigesFeld className="inp" value={neu.mitarbeiterName} list="uke-ma-namen"
+              placeholder={tt("Pflicht")} onCommit={(v) => setNeu((n) => ({ ...n, mitarbeiterName: v }))} />
+            <datalist id="uke-ma-namen">{(mitarbeiterNamen || []).map((m) => <option key={m} value={m} />)}</datalist>
+          </label>
+          <label className="uke-feld">
+            <span>{tt("Baustelle")}</span>
+            <GeduldigesFeld className="inp" value={neu.baustelle} list="uke-bs-namen"
+              placeholder={tt("Pflicht")} onCommit={(v) => setNeu((n) => ({ ...n, baustelle: v }))} />
+            <datalist id="uke-bs-namen">{(baustellenNamen || []).map((b) => <option key={b} value={b} />)}</datalist>
+          </label>
+          <label className="uke-feld">
+            <span>{tt("von")}</span>
+            <DatumFeld className="inp" value={neu.von}
+              onChange={(ev) => setNeu((n) => ({ ...n, von: ev.target.value }))} />
+          </label>
+          <label className="uke-feld">
+            <span>{tt("bis")}</span>
+            <DatumFeld className="inp" value={neu.bis}
+              onChange={(ev) => setNeu((n) => ({ ...n, bis: ev.target.value }))} />
+          </label>
+          <label className="uke-feld">
+            <span>{tt("Grund")}</span>
+            <GeduldigesFeld className="inp" value={neu.grund} placeholder={tt("optional")}
+              onCommit={(v) => setNeu((n) => ({ ...n, grund: v }))} />
+          </label>
+        </div>
+        <div className="uke-akt">
+          <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.kandidat-neu.anlegen"
+            onClick={kandidatAnlegen}>{tt("Kandidat eintragen")}</button>
+        </div>
+        {neuFehler && <div className="uke-fehler" role="alert">{neuFehler}</div>}
+      </details>}
+
+      {!dossiers.length && (
+        <div className="empty" data-anker="unterkunft-entscheidung.leer">
+          {tt("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.")}
+        </div>
+      )}
+
+      <div className="uke-liste" data-anker="unterkunft-entscheidung.liste">
+        {(() => {
+          const sichtbar = dossiers.filter((d) => filter === "alle" || d.orientierung === filter);
+          const n = seite.filter === filter ? seite.n : FALL_SEITE;
+          return (<>
+            {sichtbar.slice(0, n).map((d) => (
+              <UkeFall key={d.schluessel} d={d} eintrag={festgehaltenFuer(d)} api={fallApi} regeln={regeln}
+                darfIchSchreiben={darfIchSchreiben} faelle={faelle} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
+                entscheidungen={entscheidungen} tankAnfragen={tankAnfragen} weeks={weeks} baustellenAdr={baustellenAdr}
+                angebote={angebote} wahlen={wahlen} fehler={fehler} beduerfnisse={beduerfnisse}
+                schrittGruende={schrittGruende} rueckblicke={rueckblicke} gruende={gruende} messen={messen} toast={toast} />
+            ))}
+            {sichtbar.length > n && (
+              <button type="button" className="btn-ghost uke-mehr" data-anker="unterkunft-entscheidung.mehr"
+                onClick={() => setSeite({ filter, n: n + FALL_SEITE })}>
+                {`${tt("Mehr anzeigen")} (${sichtbar.length - n})`}
+              </button>
+            )}
+          </>);
+        })()}
       </div>
     </div>
   );

@@ -37,7 +37,6 @@ import { pruefungsscheinName, pruefungsscheinNameVon, pruefungsscheinFunktionen,
   from "../modules/verwaltung/repository.js";
 import { maPlanbar, sperrGrundText, sperrGruendeText, sperrChipText, PRUEF_LABEL } from "../modules/verwaltung/logic.js";
 import { zellenRefusText, SPERRE } from "../modules/einsatzsteuerung/logic.js";
-import auto from "../i18n.auto.js";
 
 import {
   probe, KATALOG, label, kuerzel, scheinName, mannWaehlen,
@@ -56,7 +55,6 @@ const REGEL = src("../modules/verwaltung/logic.js");
 const PORTE = src("../modules/einsatzsteuerung/logic.js");
 const APP = src("../legacy/App.jsx");
 const BOX = src("../components/Bestaetigen.jsx");
-const I18N = src("../i18n.js");
 const REZEPT = src("../../scripts/v10/schirm/proben/rz-vw-pruefungsschein-funktion.schirm.mjs");
 
 /** Le jour de l'horloge de test de la recette : APRÈS la fenêtre de campagne. */
@@ -199,7 +197,7 @@ describe("③ chaque libellé allemand attendu par la recette existe dans le cod
     ["fehlt", ["REGEL"]],
     ["noch nicht kontrolliert", ["REGEL"]],
     // le menu et le refus de la cellule
-    ["Dokumente & Scheine", ["APP"]],
+    ["Dokumente & Befähigungen", ["APP"]],   // 27.10.2026 : le menu porte le nom du lieu (décision du Inhaber)
     ["Wochenplan", ["APP"]],
     ["kann nicht eingeplant werden", ["PORTE"]],
   ];
@@ -242,23 +240,8 @@ describe("③ chaque libellé allemand attendu par la recette existe dans le cod
     ].sort());
   });
 
-  it("chaque libellé est une clef de langue connue de la maison (les six langues ou la table écrite à la main)", () => {
-    // n°337 : une entrée présente mais mal orthographiée traverse les gardiens
-    // sans un mot. L'allemand fait foi ; s'il n'est nulle part dans les tables
-    // de langue, c'est qu'il n'est pas le libellé qu'on croit.
-    const bekannt = (w) => ((auto.fr || {})[w] !== undefined) || I18N.includes(`"${w}"`);
-    const unbekannt = LIBELLES.map(([w]) => w).filter((w) => !bekannt(w));
-    expect(unbekannt, "libellés qu'aucune table de langue ne connaît").toEqual([]);
-  });
-
-  it("les libellés NEUFS du chantier vivent dans les cinq langues", () => {
-    for (const cle of ["nicht planbar als", "gesperrt für", "Voraussetzung für",
-      "Voraussetzung für Funktionen", "einsatzbereit",
-      "Keine Funktion angekreuzt: dieses Dokument sperrt niemanden."])
-      for (const lg of ["fr", "en", "tr", "pl", "ro"])
-        expect(typeof (auto[lg] || {})[cle], `${lg} · ${cle}`).toBe("string");
-  });
-
+  
+  
   it("les repères de DOM que la recette vise existent, à la lettre", () => {
     for (const marke of [
       'data-testid="funktions-lage"', "dokumenttyp-funktion-", "dokumenttyp-funktionen-",

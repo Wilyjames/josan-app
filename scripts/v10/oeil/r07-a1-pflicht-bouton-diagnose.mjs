@@ -121,7 +121,7 @@ try {
   });
   await pause(300);
   await page.evaluate(() => {
-    const b = [...document.querySelectorAll(".side-nav button")].find((e) => (e.innerText || "").trim() === "Dokumente & Scheine");
+    const b = [...document.querySelectorAll(".side-nav button")].find((e) => (e.innerText || "").trim() === "Dokumente & Befähigungen");
     if (b) b.click();
   });
   await pause(800);

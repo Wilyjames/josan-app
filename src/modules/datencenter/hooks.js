@@ -6,7 +6,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { datencenterRepository, DATENCENTER_QK } from "./repository.js";
+import { ALLE_QUELLEN, quellenVereinen, quellenImFlugVergessen, quellenFuerKategorie } from "./quellenTeil.js";
 import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn,
   nurMeineKategorien, nurSichtbareKategorien, bearbBilanz, datencenterBadge } from "./logic.js";
 
@@ -50,23 +52,71 @@ const QUELL_KEYS = ["state:ln", "state:fuelreq", "state:fuhrpark", "state:verwal
  *  avec toute l'application ». Deux canaux, car une modification peut venir
  *  de CE navigateur (invalidation TanStack du domaine) ou d'un AUTRE
  *  utilisateur (temps réel sur app_state). */
+// ------------------------------------------------------------
+//  26.10.2026 · W2 P13 — UNE CLÉ ÉCRITE NE RELIT QU'ELLE-MÊME.
+//  Une écriture sur UNE source invalidait `QUELLEN_QK`, donc relisait les
+//  seize magasins (dont `state:dokumente`, plusieurs Mo) pour un seul
+//  changement. Désormais une clé SOURCE connue est relue SEULE et reportée
+//  sur la lecture en cache (`quellenVereinen`), requête par requête active ;
+//  le suivi (`state:dateien_status`) rafraîchit sa propre requête. Tout ce
+//  qui n'est pas sûr retombe sur l'invalidation complète d'avant : pas de
+//  données en cache, une lecture déjà en cours, un signal sans clé, un échec.
+// ------------------------------------------------------------
+const STATUS_QK = ["dateien", "status"];
+const allesNeu = () => {
+  try { queryClient.invalidateQueries({ queryKey: QUELLEN_QK }); } catch { /* hors React */ }
+};
+const wartend = new Set();
+let kette = Promise.resolve();
+let geplant = false;
+async function gezieltLesen() {
+  geplant = false;
+  const keys = [...wartend];
+  wartend.clear();
+  if (!keys.length) return;
+  const cache = queryClient.getQueryCache();
+  const aktiv = cache.findAll({ queryKey: QUELLEN_QK, type: "active" });
+  // Une requête inactive n'a personne à servir : on la marque périmée, elle se
+  // relira entière le jour où un écran la redemande.
+  if (cache.findAll({ queryKey: QUELLEN_QK, type: "inactive" }).length) {
+    queryClient.invalidateQueries({ queryKey: QUELLEN_QK, type: "inactive", refetchType: "none" });
+  }
+  if (aktiv.some((q) => q.state.fetchStatus === "fetching" || !q.state.data || !q.state.data._stand)) { allesNeu(); return; }
+  await Promise.all(aktiv.map(async (q) => {
+    const nur = Array.isArray(q.state.data._stand.nur) ? q.state.data._stand.nur : null;
+    const ziel = nur ? keys.filter((k) => nur.includes(k)) : keys;
+    if (!ziel.length) return;
+    const teil = await datencenterRepository.quellen({ nur: ziel });
+    queryClient.setQueryData(q.queryKey, (alt) => quellenVereinen(alt, teil));
+  }));
+}
+/** Une source a changé (`key`), ici ou ailleurs. */
+export function quelleGeaendert(key) {
+  try {
+    if (key === "state:dateien_status") { queryClient.invalidateQueries({ queryKey: STATUS_QK }); return; }
+    if (!key || !ALLE_QUELLEN.includes(key)) { allesNeu(); return; }
+    wartend.add(key);
+    if (geplant) return;
+    geplant = true;
+    kette = kette.then(gezieltLesen).catch(() => { geplant = false; allesNeu(); });
+  } catch { allesNeu(); }
+}
+
 function useQuellenSynchron() {
   useEffect(() => {
-    const neuLaden = () => {
-      try { queryClient.invalidateQueries({ queryKey: QUELLEN_QK }); } catch { /* hors React */ }
-    };
     // (a) Écritures LOCALES : on écoute sSet lui-même — le point de passage
     //     unique de toute écriture. Se fier à l'invalidation de chaque module
     //     ne marchait pas : plusieurs méthodes écrivent sans invalider
     //     (p. ex. fahrzeugDokumentAnlegen) et le centre restait figé.
-    const abCache = aufSchreiben((key) => { if (QUELL_KEYS.includes(key)) neuLaden(); });
+    const abCache = aufSchreiben((key) => { if (QUELL_KEYS.includes(key)) quelleGeaendert(key); });
     // (b) Écritures d'un AUTRE navigateur : temps réel sur les clés sources.
+    //     Une lecture partie AVANT ce signal ne doit servir personne après lui.
     let abRt = null;
     try {
       if (typeof window !== "undefined" && window.storage && window.storage.subscribe) {
         abRt = window.storage.subscribe((ch) => {
           const key = ch && ch.key;
-          if (!key || QUELL_KEYS.includes(key)) neuLaden(); // pas de clé = rechargement global
+          if (!key || QUELL_KEYS.includes(key)) { quellenImFlugVergessen(); quelleGeaendert(key || null); } // pas de clé = rechargement global
         });
       }
     } catch { /* pas de temps réel (mode local/démo) */ }
@@ -77,10 +127,22 @@ function useQuellenSynchron() {
   }, []);
 }
 
-export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {}) {
+export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKategorie = null } = {}) {
   useQuellenSynchron();
   const einstQ = useQuery({ queryKey: DATENCENTER_QK, queryFn: () => datencenterRepository.einstellungen() });
-  const quellenQ = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
+  // 26.10.2026 · W2 P13 — une vue d'UNE catégorie (le sélecteur ouvert sur
+  // les LN) ne lit que les sources de cette catégorie, reclassements de la
+  // couche d'affichage compris (`quellenFuerKategorie`, qui attend donc les
+  // réglages). Sans catégorie, ou origine inconnue : les seize, clé partagée.
+  const nurQuellen = useMemo(
+    () => (nurKategorie && einstQ.data ? quellenFuerKategorie(nurKategorie, einstQ.data.dokumente || {}) : null),
+    [nurKategorie, einstQ.data]);
+  const teilweise = !!nurKategorie;
+  const quellenQ = useQuery({
+    queryKey: nurQuellen ? [...QUELLEN_QK, "nur", nurQuellen.join(",")] : QUELLEN_QK,
+    queryFn: () => datencenterRepository.quellen(nurQuellen ? { nur: nurQuellen } : undefined),
+    enabled: !teilweise || !!einstQ.data,
+  });
   // Cycle de vie repris de l'Eingang — même sidecar, donc même historique.
   const statusQ = useQuery({ queryKey: ["dateien", "status"], queryFn: () => datencenterRepository.bearbStatusList() });
   const [suche, setSuche] = useState("");
@@ -100,9 +162,15 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
 
   // Objet stable : recréé à chaque rendu, il ferait retourner tous les useMemo
   // qui en dépendent (tri, filtre) — donc une liste « qui bouge » à l'écran.
+  // R3.3 — DIE ANZEIGE-WAHL WIRKT SOFORT, AUCH OHNE SCHREIBRECHT. Sortieren
+  // und « Kategorien ordnen » gingen nur über die Porte des Magasins (Wache
+  // `dateien`) : QM, Statistik, Material … klickten, und nichts geschah (die
+  // Ablehnung lief ungefangen ins Leere). Die Wahl gilt jetzt zuerst in dieser
+  // Sitzung ; gespeichert wird sie nur, wo die Rolle `dateien` schreiben darf.
+  const [anzeigeLokal, setAnzeigeLokal] = useState(null);
   const einst = useMemo(
-    () => einstQ.data || { sortFeld: "datum", sortRichtung: "desc", kategorien: null },
-    [einstQ.data]
+    () => ({ ...(einstQ.data || { sortFeld: "datum", sortRichtung: "desc", kategorien: null }), ...(anzeigeLokal || {}) }),
+    [einstQ.data, anzeigeLokal]
   );
   const [papierkorb, setPapierkorb] = useState(false);
   const roh = useMemo(
@@ -181,11 +249,16 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
       { feld: einst.sortFeld, richtung: einst.sortRichtung, kategorien: einst.kategorien });
   }, [meine, kategorie, einst, nurOffen]);
 
+  const anzeigeSetzen = (patch) => {
+    setAnzeigeLokal((v) => ({ ...(v || {}), ...patch }));
+    if (!darfSchreiben("dateien", drole, schreibRechteAktuell())) return Promise.resolve(null);
+    return datencenterRepository.einstellungenSpeichern(patch).catch(() => null);
+  };
   return {
     // S104-3 : la couche de suivi (`statusQ`) est l'une des trois lectures
     // dont cet ecran depend — son chargement comptait pour rien, et l'ecran
     // se declarait pret en affichant des Stand vides.
-    laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading,
+    laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading || (teilweise && !quellenQ.data),
     alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,
@@ -205,8 +278,8 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
     dokumentSetzen: (id, patch, akteur) => datencenterRepository.dokumentSetzen(id, patch, akteur, drole),
     suche, setSuche, kategorie, setKategorie,
     einst,
-    sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),
-    kategorienSetzen: (ids) => datencenterRepository.einstellungenSpeichern({ kategorien: ids }),
+    sortSetzen: (feld, richtung) => anzeigeSetzen({ sortFeld: feld, sortRichtung: richtung }),
+    kategorienSetzen: (ids) => anzeigeSetzen({ kategorien: ids }),
     // S104-3 : « rafraichir » relisait deux magasins sur trois. Le Stand et
     // la note d'une piece (`state:dateien_status`) restaient a leur ancienne
     // valeur jusqu'au prochain rafraichissement que react-query decidait
@@ -218,5 +291,12 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
     // les trois regards lisent par le lecteur commun SANS relire les sources.
     quellen: quellenQ.data || null,
     statusOverlay: statusQ.data || null,
+    // 30.10.2026 · G6 (22 #2, #3) — CE QUI N'A PAS ÉTÉ LU SE DIT AU-DESSUS DE LA
+    // LISTE. Une source tombée (`_stand.fehlendeQuellen`) ou une lecture en échec
+    // (sources, couche de suivi) ne se déguise plus en « Noch keine Dokumente ».
+    fehlendeQuellen: (quellenQ.data && quellenQ.data._stand && Array.isArray(quellenQ.data._stand.fehlendeQuellen))
+      ? quellenQ.data._stand.fehlendeQuellen : [],
+    quellenFehler: !!quellenQ.isError,
+    statusFehler: !!statusQ.isError,
   };
 }

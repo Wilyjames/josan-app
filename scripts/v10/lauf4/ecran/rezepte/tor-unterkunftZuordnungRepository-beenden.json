@@ -1,0 +1,28 @@
+{
+  "familie": "tor-unterkunftZuordnungRepository-beenden",
+  "schirm": "unterkunft",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "unterkunftZuordnungRepository.beenden"
+  ],
+  "schritte": [
+    {
+      "klick": "unterkunft.seg-zuordnungen",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"unterkunft-zuordnung-beenden\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « unterkunft » = UnterkunftBereich ; onglet « 🏗 Baustellen » data-anker=\"unterkunft.seg-zuordnungen\" src/modules/unterkunft/components/UnterkunftBereich.jsx:300 (nav) → UnterkunftZuordnungen src/modules/unterkunft/components/UnterkunftBereich.jsx:347-348. Boîte de question src/components/Bestaetigen.jsx:111-118 (input ou textarea .frage-voll si mehrzeilig, aria-label=tt(eingabe.label)), validée par le pas bestaetige. Bouton « ⏹ beenden » data-anker=\"unterkunft-zuordnung-beenden\" data-id={z.id} src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:278 (rendu si darfIchSchreiben) → beenden src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:~114-124 : frage(titel « Zuordnung beenden? » :116, eingabe label tt(\"Grund (Pflicht)\") pflicht :120, pas de mot) → unterkunftZuordnungRepository.beenden(z.id, heute(), akteur, grund) src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:124. eingabe.bis n'est pas saisi : l'écran pose heute() (la date de l'horloge du jeu). Un geste dont grund vaut null est refusé (clef sans valeur), ce que l'écran ferait aussi (motif Pflicht). Limite : eingabe.id est aujourd'hui un libellé (« <id de la Zuordnung …> » / « {id du cas …} ») dans le Drehbuch : tant qu'il n'est pas résolu, le bouton n'est pas trouvé et rien n'est écrit."
+}

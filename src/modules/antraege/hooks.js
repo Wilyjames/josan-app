@@ -6,7 +6,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { sonstigeAntraegeRepository } from "./repository.js";
+import { sonstigeAntraegeRepository } from "./repository.js"; import { sonstigeAktionen } from "./aktionen.js";   // EXT-09
 
 const LEER = { antraege: [], checkins: [] };
 
@@ -40,8 +40,8 @@ export function useSonstigeAntraege() {
       papierkorb: qp.data || [],
       checkins: daten.checkins || [],
       refresh,
-      antragStellen: aktion((a) => sonstigeAntraegeRepository.antragStellen(a)),
-      antragBearbeiten: aktion((a) => sonstigeAntraegeRepository.antragBearbeiten(a)),
+      // EXT-09 : antragStellen / antragBearbeiten — optimistisch mit Rücknahme (aktionen.js)
+      ...sonstigeAktionen({ refresh }),
       antragLoeschen: aktion((a, grund) => sonstigeAntraegeRepository.antragLoeschen(a, grund)),
       checkinBuchen: aktion((a) => sonstigeAntraegeRepository.checkinBuchen(a)),
       // 04.09.2026 — LA CORRECTION D'UN POINTAGE. L'heure du clic n'est pas

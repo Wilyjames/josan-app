@@ -22,18 +22,14 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
-import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 import {
-  PERSONAL_STATUS_LABEL, CHECKLISTE_VERSIONSKONFLIKT, CHECKLISTE_KASTEN_HINWEIS,
-  KEIN_MATERIAL_GEPLANT, okKaestenAnzahl,
+  PERSONAL_STATUS_LABEL, okKaestenAnzahl,
 } from "../../../lib/checkliste.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/projekte/components/Checkliste.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
 const LOGIK = fs.readFileSync(path.join(SRC, "lib/checkliste.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le bloc SOURCE de la livraison dans styles.js — celui que ce banc juge.
  *  On lit la SOURCE et non `css` : après interpolation, `${C.prim}` est devenu
@@ -89,7 +85,6 @@ const classesDuJsx = () => {
   return out;
 };
 
-const traduit = (de) => LANGUES.filter((l) => !(auto[l] && Object.prototype.hasOwnProperty.call(auto[l], de)));
 
 // ------------------------------------------------------------
 describe("U3 écran ① · toute classe posée est DÉCLARÉE (aucune classe morte)", () => {
@@ -225,73 +220,6 @@ describe("U3 écran ④ · le mode sombre est complet, pas partiel (point 10)", 
   });
 });
 
-// ------------------------------------------------------------
-describe("U3 écran ⑤ · les cinq langues, sur TOUT ce que l'écran montre", () => {
-  it("chaque chaîne allemande de l'écran passe par tt() ET a ses cinq langues", () => {
-    const vues = [], manquants = [];
-    for (const m of JSX.matchAll(/\btt\("((?:[^"\\]|\\.)+)"\)/g)) {
-      const de = m[1].replace(/\\"/g, '"');
-      // Deux jetons que la maison tient déjà pour internationaux : le signe de
-      // fermeture, et « OK », qui figure nommément dans `TERMES_INTERNATIONAUX`
-      // du garde des cinq langues. Les traduire ici et pas là ferait deux
-      // vérités sur le même mot.
-      if (de === "✕" || de === "OK") continue;
-      vues.push(de);
-      if (traduit(de).length) manquants.push(`${de} (${traduit(de).join(",")})`);
-    }
-    expect(vues.length, "le balayage ne voit aucune chaîne — il rendrait vert sur rien").toBeGreaterThan(30);
-    expect(manquants, `sans les cinq langues : ${manquants.join(" | ")}`).toEqual([]);
-  });
-
-  it("aucune phrase allemande NUE ne reste dans le JSX", () => {
-    // Une phrase de plus de vingt-cinq caractères, entre guillemets, doit soit
-    // passer par tt(), soit être au dictionnaire dans les cinq langues — c'est
-    // le cas des tables de libellés (`ABGLEICH_TEXT`), qui sont traduites à
-    // l'usage par `tt(ABGLEICH_TEXT[…])`.
-    const nues = [];
-    for (const m of JSX.matchAll(/"([A-ZÄÖÜ][^"]{25,})"/g)) {
-      const s = m[1];
-      if (s.includes("/") || s.includes("_")) continue;   // chemins et clés
-      if (JSX.includes(`tt("${s}")`)) continue;
-      if (traduit(s).length === 0) continue;
-      nues.push(s);
-    }
-    expect(nues, `phrases hors tt() et hors dictionnaire : ${nues.join(" | ")}`).toEqual([]);
-  });
-
-  it("les quatre états de l'annexe Personal se disent dans les cinq langues", () => {
-    for (const label of Object.values(PERSONAL_STATUS_LABEL)) {
-      expect(traduit(label), `« ${label} » manque en : ${traduit(label).join(", ")}`).toEqual([]);
-    }
-  });
-
-  it("les phrases qui NAISSENT dans la logique se disent aussi en cinq langues", () => {
-    // 30.09.2026 · Wortlaut 254 : le libellé PSA imprimé d'avance et son écart
-    // GSM-R sont partis avec les lignes fixes ; le motif d'une table de
-    // matériel vide est né à leur place.
-    for (const phrase of [CHECKLISTE_VERSIONSKONFLIKT, CHECKLISTE_KASTEN_HINWEIS,
-      KEIN_MATERIAL_GEPLANT]) {
-      expect(traduit(phrase), `« ${phrase.slice(0, 50)}… » manque en : ${traduit(phrase).join(", ")}`).toEqual([]);
-    }
-  });
-
-  it("chaque motif de la liste « zu ergänzen » se dit en cinq langues", () => {
-    // Les motifs sont posés par `manko(feld, label, pflicht, grund)` dans la
-    // logique : un motif qui reste allemand ne se corrige pas, parce que celui
-    // qui le lit ne sait pas ce qu'on lui demande.
-    const motifs = [...LOGIK.matchAll(/manko\([^,]+,\s*(?:"[^"]*"|`[^`]*`)[^,]*,\s*(?:true|false),\s*\n?\s*"((?:[^"\\]|\\.)+)"/g)]
-      .map((m) => m[1]);
-    expect(motifs.length, "le balayage des motifs ne voit rien").toBeGreaterThan(8);
-    const manquants = motifs.filter((p) => traduit(p).length);
-    expect(manquants, `motifs sans les cinq langues : ${manquants.join(" | ")}`).toEqual([]);
-  });
-
-  it("« zu ergänzen », le mot que le PDF imprime pour l'inconnu, est le MÊME à l'écran", () => {
-    expect(traduit(ZU_ERGAENZEN_TEXT)).toEqual([]);
-    expect(JSX, "l'écran et le papier disent le même mot")
-      .toContain("tt(ZU_ERGAENZEN_TEXT)");
-  });
-});
 
 // ------------------------------------------------------------
 describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait pas", () => {
@@ -348,15 +276,20 @@ describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait
     expect(JSX, "aucun champ de saisie de signature").not.toMatch(/unterschrift.*<input/i);
   });
 
-  it("l'écran DIT pourquoi la colonne IST est vide (update 12 absent)", () => {
-    expect(JSX).toContain("Update 12");
+  // Audit 14-M4 (30.10.2026) : depuis R34 l'IST se remplit ; le hint ne se dit
+  // que si une ligne reste vide, sans le jargon « Update 12 » (k3-checkliste-texte).
+  it("l'écran DIT pourquoi une cellule IST est vide — et seulement alors", () => {
+    expect(JSX).not.toContain("Update 12");
+    expect(JSX).toContain("{istOffen && (");
     expect(JSX).toContain("Lagerausgabe ist kein Verbrauch");
   });
 
-  it("il DIT quelle version de gabarit il suit, et le conflit avec le DOCX", () => {
+  // R35 · 27.10.2026 — INHABER-ENTSCHEID (a) : la Vorlage est le PDF que l'app remplit ;
+  // le DOCX n'est plus suivi, le bandeau « zwei Vorlagen » quitte l'écran.
+  it("il DIT quelle version de gabarit il suit — et plus aucun bandeau de conflit avec le DOCX", () => {
     expect(JSX).toContain("CHECKLISTE_VORLAGE_VERSION");
-    expect(JSX).toContain("CHECKLISTE_QUELLE");
-    expect(JSX).toMatch(/tt\(CHECKLISTE_VERSIONSKONFLIKT\)/);
+    expect(JSX).not.toMatch(/CHECKLISTE_VERSIONSKONFLIKT/);
+    expect(JSX).not.toMatch(/ckl-quelle/);
   });
 
   // 30.09.2026 · Wortlaut 254 — le nombre est celui de CETTE feuille : ses

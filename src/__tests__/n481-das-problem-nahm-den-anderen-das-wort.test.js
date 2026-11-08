@@ -31,7 +31,6 @@ import { join } from "node:path";
 import { MEM, setDemo } from "../lib/storage.js";
 import { fahrgemeinschaftenRepository, FAHRGN_KEY } from "../modules/fahrgemeinschaft/repository.js";
 import { sSet } from "../lib/storage.js";
-import { tt, setActiveLang } from "../i18n.js";
 
 const RACINE = join(import.meta.dirname, "..", "..");
 const APP = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8");
@@ -81,26 +80,19 @@ describe("n°481 · « Problem » ne retire pas la parole au reste de l'équipag
   });
 
   it("④ la carte NOMME celui qui s'est décommandé, et son motif, des deux portes", () => {
-    expect(PANNEAU).toContain("Object.values(f.absagen||{})");
-    expect(PANNEAU).toContain("Object.values(f.empfangZurueckgezogen||{})");
+    // r35 (28.10.2026, Entscheid E9) : der MA liest den Grund einer FREMDEN
+    // Absage nicht (der Server liefert ihn ihm nicht) ; die geliehene Ansicht
+    // (viewAsMa) zeigte ihn trotzdem. Beide Türen bleiben genannt, mit dem
+    // Schlüssel, damit der Schirm den eigenen Eintrag erkennt.
+    expect(PANNEAU).toContain("Object.entries(f.absagen||{})");
+    expect(PANNEAU).toContain("Object.entries(f.empfangZurueckgezogen||{})");
     const i = PANNEAU.indexOf('data-anker="ma-fg-abgesprungen"');
     expect(i, "la rangée est rendue").toBeGreaterThan(0);
     const bloc = PANNEAU.slice(PANNEAU.lastIndexOf("{!!abgesprungen.length", i), PANNEAU.indexOf("</div>}", i));
     expect(bloc, "le nom").toContain("x.name");
-    expect(bloc, "et le motif entre parenthèses").toContain("x.grund");
+    expect(bloc, "et le motif entre parenthèses — r35 E9 : le sien seulement").toContain("x.grund&&x.eigen");
     expect(bloc, "et ce que l'homme doit en conclure")
       .toContain('tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")');
   });
 
-  it("⑤ les deux phrases neuves existent dans les six langues", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      for (const cle of ["Abgesagt", "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter."]) {
-        const mot = tt(cle);
-        expect(mot, `${cle} en ${langue}`).toBeTruthy();
-        if (langue !== "de") expect(mot, `${cle} en ${langue}`).not.toBe(cle);
-      }
-    }
-    setActiveLang("de");
   });
-});

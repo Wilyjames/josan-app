@@ -58,7 +58,7 @@ import { tt, ttFor } from "../../../i18n.js";
 // possible : la loi pure du geste (zone, état, nom proposé) et le pad du
 // Übergabeprotokoll, posé par-dessus la feuille dans le lecteur 475.
 import { bauueberwacherStand, BAUUEBERWACHER_TEXT } from "../../../lib/dokument/bauueberwacher.js";
-import SignaturPad from "../../../components/SignaturPad.jsx";
+import SignaturPad from "../../../components/SignaturPad.jsx"; import { padImBlick } from "../../../components/padInSicht.js"; // HOTFIX 4 : le champ et son bouton à l'œil, pas la feuille
 import { ereignisKennungNeu } from "../../../lib/dokument/kundenmodus.js";
 /** Clause 393 : ce que le Bauüberwacher lit sur l'appareil de la Sakra est en
  *  allemand d'office, quelle que soit la langue du téléphone (la même règle
@@ -114,9 +114,9 @@ import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
-import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
-import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { werWort } from "../../datencenter/hausWorte.js";
+import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js"; import { usePadEscape } from "../../../components/padEscape.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -233,7 +233,7 @@ const geraetText = (g) => (String(g || "").startsWith(GERAET_DES_SAKRA)
   ? tt(GERAET_DES_SAKRA) + String(g).slice(GERAET_DES_SAKRA.length) : String(g || ""));
 
 export default function DokumentAnsicht({
-  dokument, kette = [], gabarit, darfSchreiben = false, akteur = "",
+  dokument: dokumentVomHost, kette: ketteVomHost = [], gabarit, darfSchreiben = false, akteur = "",
   onVersion, onExport, onDrucken, onRueckgabe, onZustand, onNeueVersion,
   // 01.10.2026 . décision 21-57 n°26 — l archivage, qui RETIRE de la
   // circulation sans rien effacer :
@@ -260,7 +260,7 @@ export default function DokumentAnsicht({
   //   unterschriftPruefen(zone, { kundenName }) → refus | null — l'hôte y pose
   //   `darfZoneUnterschreiben` avec la personne connectée et les Einsätze du
   //   document. Sans eux, les zones se lisent, et ne se signent pas ici.
-  onUnterschreiben, unterschriftPruefen,
+  onUnterschreiben, unterschriftPruefen, onGesteVerweigert, // R35 · 28.10.2026 : `onGesteVerweigert()` — la zone a refusé AU GESTE ; l'hôte y attache sa suite (MaDokument : la cloche au LN-Management)
   // Wortlaut 263 ② — le Leistungsnachweis-Manager corrige à la main, AVANT
   // l'envoi :
   //   onKorrigieren(id, aenderungen, { von }) → { refus } | { geaendert: n }
@@ -324,7 +324,7 @@ export default function DokumentAnsicht({
   kundenDirekt = null,
   onSchliessen, toast,
 }) {
-  const [laeuft, setLaeuft] = useState(false);
+  const ein = useEinDokument(dokumentVomHost && dokumentVomHost.id, dokumentVomHost); const dokument = vomServer(ein) ? ein.dokument : dokumentVomHost; const kette = useVolleVersionsKette(vomServer(ein) ? ein.kette : ketteVomHost, dokument && (dokument.wurzel || dokument.id)); const [laeuft, setLaeuft] = useState(false);   // EXT-28 D2 : en tables, la fiche et sa chaîne du serveur ; sinon (kv, dual) ce que l'hôte passe. K3-DOK-KETTE : et le crochet la complète de l'archive, comme MaDokument.jsx:133 — sans lui, `tables` + passage d'auslagerung montrait 1 version pour une chaîne de 5 (bévue D, #43 6534642391)
   const [refusText, setRefusText] = useState("");
   // Wortlaut 510 — le motif du geste « In der App unterschreiben » quand une
   // porte refuse : sous le bouton, en une phrase. `""` = rien à dire.
@@ -345,12 +345,12 @@ export default function DokumentAnsicht({
   const [kundePad, setKundePad] = useState(null);
   const [bauueRefus, setBauueRefus] = useState("");
   const zumPad = useRef(false);
-  const padRef = useRef(null);
+  const padRef = useRef(null); usePadEscape(!!zeichnen && !leser && !laeuft, () => setZeichnen(null)); // B-04 v3 : Escape schliesst die Ansicht quer wie « Abbrechen » (padEscape.js)
   useEffect(() => {
     if (!zumPad.current || leser) return;
     zumPad.current = false;
     const el = padRef.current;
-    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "center" });
+    if (el) return padImBlick(el); // HOTFIX 4 : le champ et son bouton restent dans la bande pendant que la page finit de se poser et apres chaque trait (padInSicht.js)
   }, [leser, zeichnen]);
   // Wortlaut 263 ② — le mode « Bearbeiten » est FERMÉ par défaut : on ouvre un
   // document pour le lire, et on demande à le corriger.
@@ -532,13 +532,13 @@ export default function DokumentAnsicht({
   };
   const inDerAppUnterschreiben = () => {
     const m = meineZone();
-    if (!m.zone) { setMeinRefus(m.text); if (toast) toast(m.text, "warn"); return; }
+    if (!m.zone) { setMeinRefus(m.text); if (toast) toast(m.text, "warn"); if (typeof onGesteVerweigert === "function") onGesteVerweigert(); return; }
     setMeinRefus("");
     setRefusText("");
-    // Wortlaut 475 : lire en pleine taille, puis le pad depuis le lecteur ;
-    // sans feuille peinte, le pad directement.
-    if (seitenDa) setLeser({ zone: m.zone.id });
-    else { setZeichnen({ zone: m.zone.id, bild: null, kundenName: "" }); zumPad.current = true; }
+    // r3638 (UX, Deploy 01.11.) : le pad DIRECTEMENT, comme la touche de la zone — le lecteur ouvert ici se posait
+    // sur le pad et le trait tombait sur un DIV. Lire en pleine taille (475) reste à un geste : « Vor dem Unterschreiben ganz lesen ».
+    setLeser(null);
+    setZeichnen({ zone: m.zone.id, bild: null, kundenName: "" }); zumPad.current = true;
   };
   const leserZone = leser && leser.zone ? stand.zonen.find((z) => z.id === leser.zone) || null : null;
   // ------------------------------------------------------------
@@ -560,7 +560,7 @@ export default function DokumentAnsicht({
   //  01.10.2026 · palier 2 — TOUT CE QUI SUIT EST LU, PAS CALCULÉ ICI.
   // ------------------------------------------------------------
   const dimensionen = dokumentDimensionen(d, G, einsaetze, { kette });
-  const freigabe = freigabeStand(d);
+  const freigabe = freigabeStand(d); const signSperre = pflicht.length !== 0 && !freigabe ? `${tt(DOKUMENT_REFUS.pflicht_vor_unterschrift)} — ${pflicht.map((o) => tt(o.label)).join(", ")}` : "";   // AUD-D08-412 (04.11.2026) : le refus « pflicht_vor_unterschrift » se dit AVANT le clic (S38)
   const umlauf = umlaufStand(d);
   const anfragen = korrekturAnfragen(d);
   // Les écarts que le TERRAIN a signalés : ils entrent dans la synthèse à
@@ -704,11 +704,24 @@ export default function DokumentAnsicht({
 
   // Wortlaut 260 — une zone signée par sa personne. Le trait vient du pad ;
   // le nom, l'heure et le droit, c'est la porte qui les pose et les juge.
+  //  R35 · 27.10.2026 (Staging, Écran-Tester, L1) — « Unterschrift speichern » :
+  //  RIEN NE SE PASSAIT. Le refus de la porte s'écrivait en tête du panneau
+  //  (dokument.refus), à des écrans au-dessus du pad : au téléphone, le
+  //  Mitarbeiter ne voyait ni refus ni toast, et le compteur restait 0/2.
+  //  Une signature non enregistrée ne se tait plus jamais : le motif se dit
+  //  SOUS le pad (le trait reste), et par un toast ; sans réponse de la
+  //  porte, l'écran le dit aussi.
+  const padNein = (text) => {
+    setZeichnen((alt) => (alt ? { ...alt, fehler: text } : alt));
+    if (toast) toast(text, "warn");
+  };
   const unterschriftSpeichern = () => mitLauf(async () => {
-    if (!zeichnen || !zeichnen.bild) { setRefusText(DOKUMENT_REFUS.ohne_strich); return; }
-    const r = onUnterschreiben && await onUnterschreiben(d.id,
-      { zone: zeichnen.zone, bild: zeichnen.bild, kundenName: zeichnen.kundenName });
-    if (melde(r)) return;
+    if (!zeichnen || !zeichnen.bild) { padNein(tt(DOKUMENT_REFUS.ohne_strich)); return; }   // K1-BAU-SIGNATUR : « ohne Strich » UNTER den Pad (R35-Muster), nicht in den Kopf
+    setZeichnen((alt) => (alt ? { ...alt, fehler: "" } : alt));
+    const { r, nein } = await unterschriftSpeichernAusfuehren(onUnterschreiben, d.id,
+      { zone: zeichnen.zone, bild: zeichnen.bild, kundenName: zeichnen.kundenName }, tt);
+    if (nein) { melde(r); padNein(nein); return; }
+    melde(r);
     setZeichnen(null);
     // L6 — « gespeichert » seulement sur ce que le serveur a pris : un geste en
     // file (appareil sans réseau, ou clé encore dans la file P8) se dit tel.
@@ -1042,8 +1055,8 @@ export default function DokumentAnsicht({
       {(typeof onUnterschreiben === "function" || kundenDirekt) &&
         <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
           {typeof onUnterschreiben === "function" &&
-            <button className="btn-prim" disabled={laeuft} onClick={inDerAppUnterschreiben}
-              title={tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
+            <button className="btn-prim" disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
+              title={signSperre || tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
               data-anker="dokument.pdf-ansicht.unterschreiben">✍ {tt("In der App unterschreiben")}</button>}
           {kundenDirekt &&
             <button className="btn-prim dka-bauue" disabled={laeuft} onClick={bauueberwacherLassen}
@@ -1136,8 +1149,8 @@ export default function DokumentAnsicht({
               : tt("Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.")}>
             ↩ {tt("An den LN-Manager zurück")}</button>}
         {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
-          <button className="btn-ghost" disabled={laeuft} data-anker="dokument.versenden" data-testid="dka-senden"
-            title={tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
+          <button className="btn-ghost" disabled={laeuft || !!sperre} data-anker="dokument.versenden" data-testid="dka-senden"
+            title={sperre ? sperreText : tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
             ✉ {tt("Als gesendet markieren")}</button>}
         {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&
@@ -1334,7 +1347,7 @@ export default function DokumentAnsicht({
             <button className="btn-ghost" disabled={laeuft} onClick={() => setAnsicht(null)}
               data-anker="dokument.pdf-ansicht.schliessen">{tt("Ansicht schließen")}</button>
           </div>
-          <p className="dka-hinweis">{tt("So sieht die Datei aus, die heruntergeladen oder gesendet wird.")}</p>
+          <p className="dka-hinweis">{tt("So sieht die Datei aus, die heruntergeladen oder gesendet wird.")}</p>{Array.isArray(ansicht.gekuerzt) && ansicht.gekuerzt.length > 0 && <div className="dka-hinweis" data-anker="dokument.pdf-ansicht.gekuerzt"><b>{tt("Im Formular gekürzt")}</b><ul>{ansicht.gekuerzt.map((g, i) => <li key={i}>{g.marke ? <b>{g.marke} </b> : null}{tt("Seite")} {g.seite}: {g.text}</li>)}</ul></div>}
           <div className="dka-pdf-seiten">
             {ansicht.seiten.map((s) => (
               <img key={s.nr} className="dka-pdf-seite" src={s.bild} width={s.breite} height={s.hoehe}
@@ -1570,14 +1583,14 @@ export default function DokumentAnsicht({
               pourquoi (règle du 09.08), elle ne se grise pas en silence. ---- */}
       {stand.gesamt > 0 &&
         <section className="dka-block" data-anker="dokument.unterschriften">
-          <h4>{tt("Unterschriften")}{` · ${stand.unterschrieben} / ${stand.imApp}`}</h4>
+          <h4>{tt("Unterschriften")}{` · ${tt("digital")} ${stand.unterschrieben} / ${stand.imApp}`}{stand.zonen.some((z) => z.papier) ? ` · ${tt("Papier")}: ${stand.zonen.filter((z) => z.papier).length}` : ""}{stand.zonen.some((z) => z.zeile) ? ` · ${tt("Zeilen")}: ${stand.zonen.filter((z) => z.zeile).length}` : ""}</h4>{/* AUD-D08-413 (04.11.2026) : le compteur dit ce qu'il compte (KONZEPT §4 : total digital ≠ papier) */}
           <ul className="dka-liste">
             {stand.zonen.map((z) => {
               const { kunde, nein, kann, kannModus } = zoneLage(z);
               const hier = zeichnen && zeichnen.zone === z.id;
               return (
                 <li key={z.id} className="dka-zone" data-anker="dokument.unterschrift-zone" data-zone={z.id}>
-                  <span className="dka-e-label">{tt(z.label)}</span>
+                  <span className="dka-e-label">{tt(z.label)}</span><span className="wchip slate">{tt(z.papier ? "Papier" : z.zeile ? "Zeile" : "digital")}</span>
                   {z.unterschrift
                     ? <span className="wchip green">{tt("unterschrieben")}</span>
                     : <span className="wchip amber">{tt("offen")}</span>}
@@ -1608,7 +1621,7 @@ export default function DokumentAnsicht({
                       onClick={() => { setRefusText(""); setZeichnen({ zone: z.id, bild: null, kundenName: "" }); }}>
                       ✍ {kunde ? tt("Kunde unterschreibt auf diesem Gerät") : tt("In der App unterschreiben")}</button>}
                   {kann && hier &&
-                    <div className="dka-pad" data-anker="dokument.unterschrift-pad" ref={padRef}>
+                    <div className="dka-pad" data-anker="dokument.unterschrift-pad" ref={padRef}><p className="dka-pad-dok" data-anker="dokument.unterschrift-titel"><b>{tt("Unterschrift")}</b><span>{tt(G.titel)} · {tt(z.label)}</span></p>{/* B-04 v2 : quer ist das Pad eine Vollbild-Ansicht, das ist ihr Kopf (styles/signatur-quer.js) ; hochkant unsichtbar */}
                       {seitenDa &&
                         <button type="button" className="btn-ghost dka-lesen" disabled={laeuft}
                           data-anker="dokument.unterschrift-lesen-im-pad"
@@ -1643,7 +1656,7 @@ export default function DokumentAnsicht({
                         // La page qui PORTE la case : la Baustellenkontrolle signe sur sa page 2.
                         seite={ansicht && Array.isArray(ansicht.seiten) && ansicht.seiten.length
                           ? (ansicht.seiten[feldSeitenIndex(unterschriftFeld(d.vorlage, z.id))] || null) : null}
-                        feld={unterschriftFeld(d.vorlage, z.id)} label={z.label} bild={zeichnen.bild}
+                        feld={unterschriftFeld(d.vorlage, z.id)} label={z.label} bild={zeichnen.bild} blattFaltbar /* FEHLER 21 : la feuille repliée au départ, seul endroit qui le demande — il manque 95 px (360 × 740) pour le pad et « Unterschrift speichern » */
                         onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
                       <div className="dka-pad-akt">
                         {/* S38 : un bouton qui refuse dit POURQUOI, une phrase par cause. */}
@@ -1657,6 +1670,8 @@ export default function DokumentAnsicht({
                         <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-abbrechen"
                           onClick={() => setZeichnen(null)}>{tt("Abbrechen")}</button>
                       </div>
+                      {zeichnen.fehler &&
+                        <div className="dka-refus" role="alert" data-anker="dokument.unterschrift-fehler">{zeichnen.fehler}</div>}
                     </div>}
                 </li>
               );

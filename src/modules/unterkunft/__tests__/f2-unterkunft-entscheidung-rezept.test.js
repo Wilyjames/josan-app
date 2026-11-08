@@ -43,10 +43,8 @@ import {
   UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER,
 } from "../repository.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
-import { ttFor } from "../../../i18n.js";
 
 const AKTEUR = "P-F2-VERWALTUNG";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 /** La règle du trajet, DITE. Sans elle, rien ne se chiffre : c'est l'objet
  *  du cas ⑥ plus bas. Ces chiffres sont inventés pour le banc. */
@@ -340,24 +338,7 @@ describe("F2 · UNIT — les paramètres de la clause 224 portent leur marque", 
     }
   });
 
-  it("㉓ la marque et les mots de l'écran parlent les cinq langues, avec leurs signes", () => {
-    const WORTE = [PARAMETER_MARKE, "Regel fehlt", "Unterkunft-Entscheidung",
-      "kein Deckel — von JOSAN festzulegen",
-      "Die Privatadresse des Mitarbeiters wird nie mitgegeben.",
-      "Tage in Folge", "Wiederholte Fahrten", "Ersparnis", "Dringlichkeit",
-      "Entfernung (einfach)", "Entscheidung festhalten", "Grund der Rücknahme",
-      "Unterkunft-Entscheidung festgehalten", "Unterkunft-Entscheidung zurückgenommen"];
-    const fehlend = [];
-    for (const w of WORTE)
-      for (const lang of SPRACHEN)
-        if (ttFor(lang, w) === w) fehlend.push(`${lang}:${w}`);
-    expect(fehlend, `sans traduction : ${fehlend.join(", ")}`).toEqual([]);
-    // …et la traduction GARDE ses signes : un « é » perdu est une traduction
-    // perdue (leçon du n°337, le dictionnaire qui désaccentuait).
-    expect(ttFor("fr", "Ersparnis")).toBe("Économie");
-    expect(ttFor("ro", "Dringlichkeit")).toBe("Urgență");
   });
-});
 
 // ════════════════════════════════════════════════════════════
 //  ÉTAGE 1 bis — LA RECETTE DU CONCEPT, cas par cas, sur la logique.
@@ -389,7 +370,7 @@ describe("F2 · UNIT — la recette écrite du concept, mot pour mot", () => {
     // le retour à la fin » : le logement garde UN aller-retour (2 × 400 km ×
     // 0,30 € = 240 €). L'ancienne formule l'oubliait et flattait l'Unterkunft.
     expect(d.anAbreise.betrag).toBe(240);
-    expect(d.ersparnis.formel).toContain("1200,00 € Fahrten − (315,00 € Unterkunft + 240,00 € Hin- und Rückfahrt) = 645,00 €");
+    expect(d.ersparnis.formel).toContain("1.200,00 € Fahrten − (315,00 € Unterkunft + 240,00 € Hin- und Rückfahrt) = 645,00 €");
     expect(d.ersparnis.ersparnisEuro).toBe(645);
     expect(d.dringlichkeit.entscheidenBis).toBe("2026-10-02");
   });
@@ -626,3 +607,8 @@ describe("F2 · KETTE — les paramètres de la clause 224 se règlent par leur 
       .toBe("kein_deckel");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

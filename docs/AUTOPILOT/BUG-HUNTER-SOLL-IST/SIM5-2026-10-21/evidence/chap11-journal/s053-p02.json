@@ -1,0 +1,74 @@
+[
+  {
+    "etape": "S053.P02-creation-essai",
+    "ok": true,
+    "detail": "choix du fahrer ok",
+    "t": "2026-10-21T21:57:46.287Z"
+  },
+  {
+    "etape": "S053.P02-periode-test-presente",
+    "ok": false,
+    "detail": "introuvable",
+    "t": "2026-10-21T21:57:47.996Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "Error: pas de période de test à corriger/retirer\n    at main (file:///C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k11/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap11-s053-p02.mjs:53:26)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:472:9)",
+    "t": "2026-10-21T21:57:47.996Z"
+  },
+  {
+    "etape": "S053.P02-creation-essai",
+    "ok": true,
+    "detail": "choix du fahrer ok",
+    "t": "2026-10-21T21:58:09.972Z"
+  },
+  {
+    "etape": "S053.P02-periode-test-presente",
+    "ok": false,
+    "detail": "introuvable",
+    "t": "2026-10-21T21:58:11.776Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "Error: pas de période de test à corriger/retirer\n    at main (file:///C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k11/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap11-s053-p02.mjs:53:26)",
+    "t": "2026-10-21T21:58:11.776Z"
+  },
+  {
+    "etape": "S053.P02-creation-essai",
+    "ok": true,
+    "detail": "choix du fahrer ok",
+    "t": "2026-10-21T21:58:52.221Z"
+  },
+  {
+    "etape": "S053.P02-periode-test-presente",
+    "ok": false,
+    "detail": "introuvable",
+    "t": "2026-10-21T21:58:54.737Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "Error: pas de période de test à corriger/retirer\n    at main (file:///C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k11/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap11-s053-p02.mjs:53:26)",
+    "t": "2026-10-21T21:58:54.737Z"
+  },
+  {
+    "etape": "S053.P02-periode-test-presente",
+    "ok": true,
+    "detail": "période de test (Cem Muster) présente au dossier",
+    "t": "2026-10-21T21:59:27.904Z"
+  },
+  {
+    "etape": "S053.P02-correction",
+    "ok": true,
+    "detail": "période après correction (01.10->02.10) : Cem Muster VON Do., 01.10.2026 📅 BIS Fr., 02.10.2026 📅 ✓ Speichern Abbrechen",
+    "t": "2026-10-21T21:59:29.419Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"dialog\"]').first().locator('input[aria-label=\"Grund\"]')\u001b[22m\n\n    at main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-s053-p02.mjs:73:52)",
+    "t": "2026-10-21T22:00:02.367Z"
+  }
+]

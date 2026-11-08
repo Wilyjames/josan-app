@@ -63,9 +63,13 @@ describe("n°468 · « Ganzes Haus » élargit la vue, il ne donne pas un droit"
     expect(sichtbareKategorien("verwaltung")).not.toContain("lohn");
     expect(sichtbareKategorien("lohn")).toContain("lohn");
     expect(sichtbareKategorien("lohn")).not.toContain("au");
-    for (const r of ["master", "chefin", "teamleiter"]) {
+    for (const r of ["master", "chefin"]) {
       expect(sichtbareKategorien(r).length, `${r} voit tout`).toBe(KATEGORIEN.length);
     }
+    // 27.10.2026 · Inhaber-QCM ersetzt Q16 : les « Lohnabrechnungen » (Verdienst
+    // € je Person) seulement master / chefin / lohn — le Teamleiter tout le reste.
+    expect(sichtbareKategorien("teamleiter").length, "teamleiter voit tout sauf la paie").toBe(KATEGORIEN.length - 1);
+    expect(sichtbareKategorien("teamleiter")).not.toContain("lohn");
   });
 
   it("③ la vue entière montre PLUS que le domaine, sans jamais montrer le confidentiel d'autrui", () => {

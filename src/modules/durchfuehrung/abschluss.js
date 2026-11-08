@@ -13,6 +13,7 @@ import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund, pure.
 import { karteOder } from "../zeitbefund/leser.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -131,7 +132,7 @@ export function korrekturPruefen({ rolle = "", grund = "", schichtDatum = "",
   // ============================================================
   erlaubteRollen = ["einsatzleiter", "master", "chefin", "teamleiter"] } = {}) {
   const fehler = [];
-  if (!erlaubteRollen.includes(clean(rolle).toLowerCase()))
+  if (!rechtOderStandard("sonder.schicht_nachbearbeiten", clean(rolle).toLowerCase(), erlaubteRollen))   // W4 · 27.10.2026 : `sonder.schicht_nachbearbeiten`
     fehler.push("dieses Profil darf eine abgeschlossene Schicht nicht ändern");
   if (!clean(grund))
     fehler.push("Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar");

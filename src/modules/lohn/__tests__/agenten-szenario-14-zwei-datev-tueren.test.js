@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  SZENARIO S14 · « Zwei DATEV-Dateien: das Buero und die Baustelle »
 //  (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md, l.602) — banc du correcteur,
@@ -61,7 +62,7 @@ const EINTRAEGE = [
 ];
 
 const lohn = () => bueroLohnMonat(EINTRAEGE, SD, MONAT, KONFIG);
-const zeilen = (csv) => csv.trim().split("\n");
+const zeilen = (csv) => csv.trim().split(/\r?\n/);
 
 describe("S14 ① — le Fixgehalt ne se proratise pas sur un Soll non atteint", () => {
   it("2 400,00 € restent 2 400,00 € pour 158,50 h sur 160,00 h — jamais 2 377,50 €", () => {
@@ -83,8 +84,8 @@ describe("S14 ① — le Fixgehalt ne se proratise pas sur un Soll non atteint",
     expect(z[0].stunden).toBe(0);
     const corps = zeilen(bueroCsvDatev(lohn(), SD, MONAT)).slice(1);
     expect(corps).toHaveLength(1);
-    expect(corps[0]).toContain(";2400.00;");
-    expect(corps[0]).not.toContain(";2377.50;");
+    expect(corps[0]).toContain(";2400,00;");
+    expect(corps[0]).not.toContain(";2377,50;");
   });
 });
 

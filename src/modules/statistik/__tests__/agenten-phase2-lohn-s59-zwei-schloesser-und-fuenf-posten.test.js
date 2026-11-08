@@ -115,7 +115,7 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     // que le sac de Kfz avalait (fremdleistung, verwaltung, ausbildung…).
     // La promesse de S59 — « leur somme EST le coût » — vaut sur les six.
     expect(POSTEN.map((p) => p.key))
-      .toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz", "sonstige"]);
+      .toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz", "pauschal", "sonstige"]);   // 27.10.2026 · Wilfrid « sépare le Kfz » : la Pauschal-Umlage, poste à son nom
     expect(row.lohn).toBe(3640);
     expect(row.unterkunft, "les 800,00 € du logement tombaient dans « Sonstige »").toBe(800);
     expect(row.kraftstoff).toBe(214.2);
@@ -137,9 +137,9 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     expect(a.fehlbetrag).toBe(1280.2);
     const je = Object.fromEntries(a.posten.map((p) => [p.key, p.wert]));
     expect(je).toEqual({ lohn: 3640, unterkunft: 800, kraftstoff: 214.2, material: 62,
-      kfz: 664, sonstige: 0 });
+      kfz: 664, pauschal: 0, sonstige: 0 });   // 27.10.2026 : « sépare le Kfz »
     expect(a.posten.map((p) => p.label))
-      .toEqual(["Lohn", "Unterkunft", "Kfz", "Kraftstoff", "Material", "Sonstige"]); // triés par montant
+      .toEqual(["Lohn", "Unterkunft", "Kfz", "Kraftstoff", "Material", "Pauschal-Umlage", "Sonstige"]); // triés par montant (27.10 : Pauschal-Umlage séparée de Kfz)
     // LNS-007 : chaque poste NOMME ce qui le remplit — le chemin de retour du
     // poste vers la position. Le Lohn, lui, ne vient d'aucune catégorie.
     const quellen = (k) => a.posten.find((p) => p.key === k).quellen.map((q) => q.label);
@@ -148,12 +148,13 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     expect(quellen("lohn")).toEqual([]);
   });
 
-  it("⑥ la Rentabilität, elle, garde Sonstige et Pauschal-Umlage au centime", () => {
-    // Un seul écran change de vocabulaire ; les colonnes, le CSV et la ligne
-    // Summe ne bougent pas. Unterkunft + Kfz sont un sous-total de Sonstige.
+  it("⑥ la Rentabilität garde Sonstige et Pauschal-Umlage au centime — Unterkunft a sa colonne (R3.4 S2)", () => {
+    // R3.4 S2 (28.10.2026) : l'Unterkunft sort de « Sonstige » pour SA colonne ;
+    // Kfz reste un sous-total de Sonstige.
     const res = RES();
     const row = res.zeilen.find((z) => z.baustelle === BAU);
-    expect(row.sonstige, "800,00 € + 664,00 € restent « Sonstige » côté rentabilité").toBe(1464);
+    expect(row.sonstige, "664,00 € de parc restent « Sonstige »").toBe(664);
+    expect(row.unterkunft, "800,00 € de logement dans leur colonne").toBe(800);
     expect(row.pauschalUmlage).toBe(0);
     expect(res.summe.unterkunft).toBe(800);
     expect(res.summe.kfz).toBe(664);

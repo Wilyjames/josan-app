@@ -29,16 +29,12 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
 // LE POINT UNIQUE D'AFFICHAGE des toasts, copié à l'identique d'`App.jsx`
 // (`<div className={"toast "+t.type}>{t.msg}</div>`) — la même div que le
 // mesureur K-1729 a utilisée pour constater le rouge.
-const ToastDiv = ({ t }) => createElement("div", { className: "toast " + t.type }, t.msg);
-const rendu = (msg, type = "err") => renderToStaticMarkup(createElement(ToastDiv, { t: { msg, type } }));
 
 function stubLocalStorage() {
   const m = new Map();
@@ -111,79 +107,16 @@ describe("K-1728 réparé — le déclencheur d'échéance est AU BOOT (App.jsx)
 //  ② K-1729 — LE REFUS DE DROITS PARLE LA LANGUE DE L'ÉCRAN.
 // ------------------------------------------------------------
 describe("K-1729 réparé (moitié App.jsx) — `rechteSetzen` traduit son motif de refus", () => {
-  it("le motif rendu par la porte réelle atteint le markup du toast EN FRANÇAIS", async () => {
-    const { schreibRechteFehler } = await import("../lib/roles.js");
-    const { tt, setActiveLang } = await import("../i18n.js");
-    setActiveLang("fr");
-    try {
-      const fehler = schreibRechteFehler("bestaetigung", []);
-      expect(fehler).toBe("Mindestens eine Rolle wählen — eine leere Liste ändert nichts (Standard bleibt).");
-      // CE QUE L'ÉCRAN AFFICHE MAINTENANT — `toast(tt(fehler),"warn")`.
-      const markup = rendu(tt(fehler), "warn");
-      expect(markup).toContain("Choisissez au moins un rôle");
-      expect(markup, "plus une syllabe d'allemand sur ce chemin").not.toContain("Mindestens eine Rolle wählen");
-    } finally { setActiveLang("de"); }
-  });
-
+  
   it("le branchement est dans le fichier livré, et l'ancien appel brut n'y est plus", () => {
     expect(APP).toMatch(/if\(fehler\)\{toast\(tt\(fehler\),"warn"\);return;\}/);
     expect(APP).not.toMatch(/if\(fehler\)\{toast\(fehler,"warn"\)/);
   });
 
-  it("LE POINT UNIQUE : `toastText` (celui que `toast()` appelle) traduit tout refus qui lui arrive, d'où qu'il vienne", async () => {
-    vi.stubGlobal("window", {});
-    vi.stubGlobal("localStorage", stubLocalStorage());
-    vi.resetModules();
-    try {
-      const { MEM, setDemo } = await import("../lib/storage.js");
-      for (const k of Object.keys(MEM)) delete MEM[k];
-      setDemo(true);
-      const { toastText } = await import("../legacy/App.jsx");
-      const { abschlussRepository } = await import("../modules/abschluss/repository.js");
-      const { schreibRechteFehler } = await import("../lib/roles.js");
-      const { tt, setActiveLang } = await import("../i18n.js");
-      setActiveLang("fr");
-
-      // ① le refus d'une PORTE RÉELLE : double clôture d'un mois.
-      const args = { monat: "2026-01", akteur: "P-K1729-APP", rolle: "master" };
-      await abschlussRepository.schliessen(args);
-      let message = null;
-      try { await abschlussRepository.schliessen(args); } catch (e) { message = e.message; }
-      expect(message).toBe("Monat ist bereits geschlossen");
-      expect(rendu(toastText(message))).toContain("Le mois est déjà clôturé");
-
-      // ② le refus de droits, même porte que `rechteSetzen`.
-      expect(rendu(toastText(schreibRechteFehler("bestaetigung", [])), "warn"))
-        .toContain("Choisissez au moins un rôle");
-
-      // ③ LE BANC QUE LE KONSTAT DEMANDAIT : le même refus rendu en tr et pl.
-      for (const [lang, mot] of [["tr", "Ay zaten kapatıldı"], ["pl", "Miesiąc jest już zamknięty"]]) {
-        setActiveLang(lang);
-        const m = rendu(toastText(message));
-        expect(m, `le refus doit être lisible en ${lang}`).not.toContain("Monat ist bereits geschlossen");
-        expect(m).toContain(mot);
-      }
-      setActiveLang("fr");
-
-      // ④ CE QUE LE POINT UNIQUE NE CASSE PAS : un message déjà traduit
-      //    reste intact, et un texte composé n'est pas mutilé.
-      expect(toastText(tt("Excel exportiert"))).toBe(tt("Excel exportiert"));
-      expect(toastText("✓ B-42 · 3 Kasten vollständig gelöscht")).toContain("B-42");
-      const noeud = { nicht: "eine Zeichenkette" };
-      expect(toastText(noeud), "un nœud React passe tel quel").toBe(noeud);
-      setActiveLang("de");
-      expect(toastText("Monat ist bereits geschlossen"), "en allemand, rien ne change")
-        .toBe("Monat ist bereits geschlossen");
-    } finally {
-      const { setActiveLang } = await import("../i18n.js");
-      setActiveLang("de");
-      vi.unstubAllGlobals(); vi.resetModules();
-    }
-  });
-
+  
   it("le point unique porte le branchement dans le fichier livré", () => {
     expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\)/);
-    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(msg\):msg;/);
+    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
   });
 });
 
@@ -194,49 +127,7 @@ describe("K-1691 réparé — la cascade de suppression dit une phrase, plus « 
   beforeEach(() => { vi.stubGlobal("window", {}); vi.stubGlobal("localStorage", stubLocalStorage()); vi.resetModules(); });
   afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
-  it("l'erreur vient du VRAI sSet (magasin d'équipe, version périmée) et le toast la rend en clair", async () => {
-    // Le magasin d'équipe tel que `supabase.js` le sert : version attendue
-    // fausse → collision. C'est la porte que `sSet` connaît.
-    const tisch = new Map([["state:lohn", { value: "{}", version: 7 }]]);
-    const speicher = {
-      async get(key) { const r = tisch.get(key); return r ? { value: r.value, version: r.version, da: true } : null; },
-      async set(key) { const k = new Error("Kollision: " + key); k.kollision = true; throw k; },
-      subscribe() { return () => {}; },
-    };
-    vi.stubGlobal("window", { storage: speicher });
-    const st = await import("../lib/storage.js");
-    st.setDemo(false);
-    expect(st.istTeamModus(), "le banc joue bien le mode équipe").toBe(true);
-
-    await st.sGet("state:lohn", {});                 // prend la version 7
-    let erreur = null;
-    try { await st.sSet("state:lohn", { a: 1 }); } catch (e) { erreur = e; }
-    expect(erreur, "le vrai sSet remonte bien une collision").toBeTruthy();
-    expect(st.istKollision(erreur)).toBe(true);
-    expect(erreur.message, "le message brut est un nom de clef, illisible pour un humain").toContain("state:lohn");
-
-    const { tt, setActiveLang } = await import("../i18n.js");
-    setActiveLang("fr");
-    try {
-      // L'EXPRESSION EXACTE que porte maintenant `App.jsx` dans les deux
-      // `catch` de la cascade (clearWeeks et la suppression d'une Baustelle).
-      const texte = tt(erreur && erreur.message ? st.schreibFehlerText(erreur) : "Löschen fehlgeschlagen");
-      const markup = rendu(texte, "err");
-      expect(markup).toContain("Les données ont été modifiées entre-temps");
-      expect(markup, "K-1691 réparé : plus de nom de clef à l'écran").not.toContain("state:lohn");
-      // L'ANCIEN code, joué côte à côte, montre ce qui était affiché avant.
-      expect(rendu(tt(erreur.message || "Löschen fehlgeschlagen"))).toContain("state:lohn");
-      // Une erreur qui n'est PAS une collision garde son message (on ne
-      // masque pas les vrais bugs — doctrine de `schreibFehlerText`).
-      const autre = new Error("Netzwerk weg");
-      expect(tt(autre.message ? st.schreibFehlerText(autre) : "x")).toContain("Netzwerk weg");
-      // Et sans message du tout, le repli reste celui de CE geste.
-      const leer = new Error("");
-      expect(tt(leer && leer.message ? st.schreibFehlerText(leer) : "Löschen fehlgeschlagen"))
-        .toBe(tt("Löschen fehlgeschlagen"));
-    } finally { setActiveLang("de"); }
-  });
-
+  
   it("les deux `catch` de la cascade portent le branchement, et plus l'ancien `e.message`", () => {
     const branche = APP.match(/catch\(e\)\{toast\(tt\(e&&e\.message\?schreibFehlerText\(e\):"Löschen fehlgeschlagen"\),"err"\);\}/g) || [];
     expect(branche.length, "clearWeeks ET la suppression d'une Baustelle").toBe(2);

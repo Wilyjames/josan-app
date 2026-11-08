@@ -1,0 +1,202 @@
+{
+ "schema": "sim5-s5-unterkunft-manager-v1",
+ "ligne": "S5",
+ "mesure_le": "2026-10-24T18:12:03.093Z",
+ "compte": "p-rolle-unterkunft",
+ "niveau_preuve": "BROWSER_STAGING",
+ "onglets": {
+  "entscheidung": {
+   "bouton_trouve": true,
+   "nb_lignes": 481,
+   "lignes_de_la_maison": [
+    "Unterkunft",
+    "Unterkunft prüfen",
+    "UNTERKUNFT & FAHRTEN",
+    "Link kopieren",
+    "Unterkunft-Entscheidung",
+    "Je Mitarbeiter und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht.",
+    "Warum?",
+    "Kandidat von Hand eintragen",
+    "# Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren"
+   ],
+   "boutons_data_anker": [
+    "menue-oeffnen",
+    "schale-glocke-knopf",
+    "schale-suche-oeffnen",
+    "nav.faden-zurueck",
+    "nav.faden-gruppe",
+    "nav.favorit",
+    "nav.link-kopieren",
+    "unterkunft.seg-entscheidung",
+    "unterkunft.seg-uebersicht",
+    "unterkunft.seg-haeuser",
+    "unterkunft.seg-zuordnungen",
+    "unterkunft.seg-vertraege",
+    "herkunft.knopf",
+    "unterkunft-entscheidung.filter.alle",
+    "unterkunft-entscheidung.filter.kein-pruefbedarf",
+    "unterkunft-entscheidung.filter.unterkunft-pruefen",
+    "unterkunft-entscheidung.filter.unterkunft-vorhanden",
+    "unterkunft-entscheidung.filter.angaben-fehlen",
+    "unterkunft-entscheidung.kandidat-neu.anlegen",
+    "unterkunft-entscheidung.fall.messen",
+    "unterkunft-entscheidung.fall.wahl.unterkunft",
+    "unterkunft-entscheidung.fall.wahl.fahrt",
+    "unterkunft-entscheidung.fall.wahl.offen",
+    "unterkunft-entscheidung.fall.festhalten",
+    "unterkunft-entscheidung.fall.bekannt.uebernehmen",
+    "unterkunft-entscheidung.fall.schritt.weiter",
+    "unterkunft-entscheidung.fall.schritt.zurueck",
+    "unterkunft-entscheidung.fall.zuordnen",
+    "unterkunft-entscheidung.fall.zuruecknehmen"
+   ]
+  },
+  "uebersicht": {
+   "bouton_trouve": true,
+   "nb_lignes": 127,
+   "lignes_de_la_maison": [
+    "Unterkunft",
+    "Unterkunft prüfen",
+    "UNTERKUNFT & FAHRTEN",
+    "Link kopieren",
+    "Vorschläge, keine Entscheidungen: zusammenlegen, kündigen oder so lassen — die Verwaltung entscheidet."
+   ],
+   "boutons_data_anker": [
+    "menue-oeffnen",
+    "schale-glocke-knopf",
+    "schale-suche-oeffnen",
+    "nav.faden-zurueck",
+    "nav.faden-gruppe",
+    "nav.favorit",
+    "nav.link-kopieren",
+    "unterkunft.seg-entscheidung",
+    "unterkunft.seg-uebersicht",
+    "unterkunft.seg-haeuser",
+    "unterkunft.seg-zuordnungen",
+    "unterkunft.seg-vertraege",
+    "unterkunft.uebersicht.nachfassen.geste"
+   ]
+  },
+  "haeuser": {
+   "bouton_trouve": true,
+   "nb_lignes": 178,
+   "lignes_de_la_maison": [
+    "Unterkunft",
+    "Unterkunft prüfen",
+    "UNTERKUNFT & FAHRTEN",
+    "Link kopieren",
+    "Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf."
+   ],
+   "boutons_data_anker": [
+    "menue-oeffnen",
+    "schale-glocke-knopf",
+    "schale-suche-oeffnen",
+    "nav.faden-zurueck",
+    "nav.faden-gruppe",
+    "nav.favorit",
+    "nav.link-kopieren",
+    "unterkunft.seg-entscheidung",
+    "unterkunft.seg-uebersicht",
+    "unterkunft.seg-haeuser",
+    "unterkunft.seg-zuordnungen",
+    "unterkunft.seg-vertraege",
+    "unterkunft.haeuser.karte.aendern",
+    "unterkunft.haeuser.karte.einquartieren",
+    "unterkunft.haeuser.karte.zahlung",
+    "unterkunft.haeuser.karte.km",
+    "unterkunft.haeuser.karte.status",
+    "unterkunft.haeuser.karte.loeschen",
+    "unterkunft.haeuser.neu.anlegen"
+   ]
+  },
+  "zuordnungen": {
+   "bouton_trouve": true,
+   "nb_lignes": 90,
+   "lignes_de_la_maison": [
+    "Unterkunft",
+    "Unterkunft prüfen",
+    "UNTERKUNFT & FAHRTEN",
+    "Link kopieren",
+    "Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da."
+   ],
+   "boutons_data_anker": [
+    "menue-oeffnen",
+    "schale-glocke-knopf",
+    "schale-suche-oeffnen",
+    "nav.faden-zurueck",
+    "nav.faden-gruppe",
+    "nav.favorit",
+    "nav.link-kopieren",
+    "unterkunft.seg-entscheidung",
+    "unterkunft.seg-uebersicht",
+    "unterkunft.seg-haeuser",
+    "unterkunft.seg-zuordnungen",
+    "unterkunft.seg-vertraege",
+    "unterkunft-zuordnung-beenden",
+    "unterkunft-zuordnung-wieder-oeffnen",
+    "unterkunft-zuordnung-anlegen"
+   ]
+  },
+  "vertraege": {
+   "bouton_trouve": true,
+   "nb_lignes": 80,
+   "lignes_de_la_maison": [
+    "Unterkunft",
+    "Unterkunft prüfen",
+    "UNTERKUNFT & FAHRTEN",
+    "Link kopieren",
+    "Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll des Monats; die Kündigungsfrist rechnet die Deadline aus, bevor sie verstreicht.",
+    "AKTIV"
+   ],
+   "boutons_data_anker": [
+    "menue-oeffnen",
+    "schale-glocke-knopf",
+    "schale-suche-oeffnen",
+    "nav.faden-zurueck",
+    "nav.faden-gruppe",
+    "nav.favorit",
+    "nav.link-kopieren",
+    "unterkunft.seg-entscheidung",
+    "unterkunft.seg-uebersicht",
+    "unterkunft.seg-haeuser",
+    "unterkunft.seg-zuordnungen",
+    "unterkunft.seg-vertraege"
+   ]
+  }
+ },
+ "volet_einquartieren": {
+  "bouton_einquartieren_trouve": true,
+  "nb_lignes": 185,
+  "lignes_de_la_maison": [
+   "Unterkunft",
+   "Unterkunft prüfen",
+   "UNTERKUNFT & FAHRTEN",
+   "Link kopieren",
+   "Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf."
+  ],
+  "champs_du_formulaire": [
+   "BUTTON[menue-oeffnen]",
+   "BUTTON[schale-glocke-knopf]",
+   "BUTTON[schale-suche-oeffnen]",
+   "BUTTON[nav.faden-zurueck]",
+   "BUTTON[nav.faden-gruppe]",
+   "BUTTON[nav.favorit]",
+   "BUTTON[nav.link-kopieren]",
+   "BUTTON[unterkunft.seg-entscheidung]",
+   "BUTTON[unterkunft.seg-uebersicht]",
+   "BUTTON[unterkunft.seg-haeuser]",
+   "BUTTON[unterkunft.seg-zuordnungen]",
+   "BUTTON[unterkunft.seg-vertraege]",
+   "INPUT",
+   "BUTTON[unterkunft.haeuser.karte.aendern]",
+   "BUTTON[unterkunft.haeuser.karte.einquartieren]",
+   "BUTTON[unterkunft.haeuser.karte.zahlung]",
+   "BUTTON[unterkunft.haeuser.karte.km]",
+   "BUTTON[unterkunft.haeuser.karte.status]",
+   "BUTTON[unterkunft.haeuser.karte.loeschen]",
+   "BUTTON[unterkunft.haeuser.belegen.speichern]",
+   "BUTTON[unterkunft.haeuser.neu.anlegen]"
+  ],
+  "capture_evitee": "aucune soumission jouee (pas de nouvelle occupation creee) : lecture du formulaire seulement, le staging est deja seme."
+ }
+}

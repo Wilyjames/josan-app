@@ -1,0 +1,38 @@
+{
+  "id": "ABW-LOHNSAETZE-PT409-01",
+  "instance": "100 SI, Stammdaten -> Kombinationen (Stundenlöhne), FUNKTIONSZUSATZ global, sous p-rolle-master",
+  "assertion": "Le catalogue global des fonctions (Stundenlöhne / FUNKTIONSZUSATZ) accepte une écriture de la valeur '100 SI' par son seul écrivain déclaré sur ce staging (S1-planung, compte p-rolle-master), sur une page fraîchement chargée, sans qu'aucune autre ligne n'écrive state:lohnsaetze en même temps.",
+  "soll": "POST /rest/v1/rpc/lohnsatz_schreiben pour 100 SI -> 1 répond 200, et une relecture par rechargement complet confirme 100 SI = 1 (comme 150 SA = 2, écrit et vérifié persistant dans la même passe avec le même mécanisme).",
+  "ist": "POST /rest/v1/rpc/lohnsatz_schreiben répond 409 { \"code\": \"PT409\", \"details\": \"state:lohnsaetze|funktionsZusaetze|100\", \"hint\": null, \"message\": \"satz_geaendert\" } (horodatage 2026-10-22T12:07:09.402Z). Fait nouveau capturé cette tentative : un second appel à lohnsatz_schreiben 1,7s plus tard (2026-10-22T12:07:11.078Z) répond 200 { \"ok\": true, \"geschrieben\": 1 }, mais une relecture par rechargement complet sous une session fraîche montre 100 SI toujours à 0 -- le 200 ne porte donc pas sur le champ visé (hypothèse : l'écran Stundenlöhne tient tout son état dans un seul blob optimiste partagé entre toutes les cellules FUNKTIONSZUSATZ, si bien qu'un conflit touche aussi des écritures qui ne portent pas sur la même cellule).",
+  "impact": "Le catalogue global reste à 100 SI = 0 EUR au lieu de 1 EUR demandé par la fixture (CONSIGNES-SIM5.md §0bis, décision du 22.10 07h30). 150 SA = 2 EUR est, lui, posé et vérifié persistant.",
+  "bloquant": false,
+  "repro": "1) Sous p-rolle-master, ouvrir une page fraîche sur /loehne (Stammdaten -> Kombinationen, section Stundenlöhne). 2) Confirmer via rechargement que 150 SA affiche 2 et que 100 SI affiche 0 (valeurs de départ connues). 3) Dans la ligne FUNKTIONSZUSATZ, cellule globale 100 SI, saisir 1 et déclencher l'enregistrement (blur / Enter selon le composant). 4) Capturer le réseau (méthode, chemin, statut, corps) de toute requête d'écriture déclenchée par ce geste. 5) Attendre, puis recharger la page en entier sous une session fraîche et relire la valeur affichée pour 100 SI.",
+  "mesure": {
+    "quand": "2026-10-22T12:07:09Z",
+    "konto": "p-rolle-master",
+    "build_servi": "index-DDW1eYaE.js",
+    "pathname": "/loehne",
+    "tentative_numero": 8,
+    "valeur_avant": "0",
+    "valeur_voulue": "1",
+    "valeur_juste_apres_saisie": "1",
+    "valeur_apres_rechargement_complet": "0",
+    "requete_echouee": {
+      "horodatage": "2026-10-22T12:07:09.402Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/lohnsatz_schreiben",
+      "statut": 409,
+      "corps": "{\"code\":\"PT409\",\"details\":\"state:lohnsaetze|funktionsZusaetze|100\",\"hint\":null,\"message\":\"satz_geaendert\"}"
+    },
+    "requete_suivante_200_mais_sans_effet_sur_le_champ": {
+      "horodatage": "2026-10-22T12:07:11.078Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/lohnsatz_schreiben",
+      "statut": 200,
+      "corps": "{\"ok\": true, \"geschrieben\": 1}"
+    },
+    "source_du_releve_complet": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/CATALOGUE-100SI-RELEVE/CATALOGUE-100SI-RELEVE-2026-10-22T12-07-39-044Z.json",
+    "tentatives_precedentes": "7 tentatives avant celle-ci (3 scripts distincts, rechargement complet entre chaque), même conflit PT409 à chaque fois -- voir etat/S1-planung.json#passe_22-10-etape2_catalogue_fonctions et le commit 706688756"
+  },
+  "note_methode": "Rejoué UNE fois sur page fraîche, sur consigne explicite de la coordination (S1-planung est le seul écrivain déclaré du catalogue global ; le train Lohn ne touche pas Stammdaten -> Kombinationen / FUNKTIONSZUSATZ, il lit et mesure la paie). Le conflit persiste alors qu'aucune autre ligne connue n'écrit state:lohnsaetze au moment de la tentative -- d'où l'écart, non une simple collision passagère. Pas re-tenté une 9e fois : routé à O2 (src/lib/storage.js) comme CONSIGNES-SIM5.md §0bis point 4 le demande."
+}

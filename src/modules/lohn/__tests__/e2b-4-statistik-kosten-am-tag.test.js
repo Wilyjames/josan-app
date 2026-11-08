@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  01.10.2026 · MISSION E2b, APPELANT 4 : `lib/geld.js#buildGeld` (coût par
 //  Einsatz, `lohnBy` / `lohnTeileBy`) et la Statistik qui le lit

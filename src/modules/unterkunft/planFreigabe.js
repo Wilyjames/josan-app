@@ -20,7 +20,9 @@
 //  desastre (KraftstoffWaechter.jsx l.30-33).
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen } from "./entscheidung.js";
+import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen, suchLinks, suchFiche, aufenthaltDaten } from "./entscheidung.js";
+import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** LE PAS QUE LE PLAN POSE : le PREMIER de la liste de la maison. Le plan
  *  accorde le logement et ne choisit aucune offre — le manager cherchera.
@@ -69,7 +71,20 @@ export function naechteDesDossiers(e) {
   const bis = clean(d.bis).slice(0, 10);
   if (!von || !bis) return null;
   return naechteRechnen({ tage: tageZwischen(von, bis).length,
-    nachtSchicht: d.nachtSchicht === true }).naechte;
+    nachtSchicht: d.nachtSchicht === true, anreiseVorabend: anreiseVorabendNoetig(d) }).naechte;
+}
+
+/** R34 · U1 — UN JOUR DE JOUR, UNE NUIT : LA VEILLE. Un logement demandé pour
+ *  une Schicht de jour isolée ne se compte pas « 0 Nächte » : il sert à dormir
+ *  sur place la veille. C'est le terme « Anreise am Vorabend » que
+ *  `naechteRechnen` connaît déjà — appliqué quand, sans lui, il n'y aurait
+ *  aucune nuit à chercher. */
+export function anreiseVorabendNoetig(e) {
+  const d = e || {};
+  if (d.nachtSchicht === true) return false;
+  const von = clean(d.von).slice(0, 10), bis = clean(d.bis).slice(0, 10);
+  if (!von || !bis) return false;
+  return naechteRechnen({ tage: tageZwischen(von, bis).length, nachtSchicht: false }).naechte === 0;
 }
 
 const zeitraum = (e) => {
@@ -173,10 +188,13 @@ export function freigabeHinweis(eintrag, { tt = (x) => x } = {}) {
 
 /** LES DEUX LECTURES D'UN SEUL JEU DE DOSSIERS. L'ordre des dossiers est
  *  celui qu'on recoit : aucun tri cache, pour que l'appelant garde le sien. */
-export function planFreigaben({ entscheidungen = [], tt = (x) => x } = {}) {
+export function planFreigaben({ entscheidungen = [], tt = (x) => x, ortVon = null } = {}) {
   const aufgaben = [], hinweise = [], sollIds = [];
   for (const e of entscheidungen || []) {
     const a = sucheAufgabe(e, { tt });
+    // R34 · Unterkunft — la tâche porte sa recherche quand l'écran sait lire
+    // le lieu (`ortVon`) ; le veilleur, qui ne poste que l'avis, s'en passe.
+    if (a && typeof ortVon === "function") a.suche = sucheStart(e, { ort: ortVon(e) });
     if (a) { aufgaben.push(a); sollIds.push(a.id); }
     const h = freigabeHinweis(e, { tt });
     if (h) { hinweise.push(h); sollIds.push(h.id); }
@@ -243,5 +261,54 @@ export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x
 // ============================================================
 export function sucheSichtbarFuer(drole) {
   const p = clean(drole);
-  return !!p && UK_SUCHE_LESER.includes(p);
+  return !!p && rechtOderStandard("sonder.uk_suche_sehen", p, UK_SUCHE_LESER);   // W4 · 27.10.2026 : `sonder.uk_suche_sehen`
+}
+
+// ============================================================
+//  R34 · UNTERKUNFT — « ON REMPLISSAIT LES INFOS ET ON ÉTAIT REDIRIGÉ VERS
+//  AIRBNB OU BOOKING… POURQUOI CE N'EST PLUS POSSIBLE ? » (propriétaire)
+//
+//  La recherche existait toujours — dans l'onglet Entscheidung. Le panneau
+//  « UNTERKUNFT SUCHEN » de l'Übersicht, lui, montrait la tâche sans le geste.
+//  Ici la tâche reçoit SA recherche, par les MÊMES fonctions que l'onglet
+//  (`aufenthaltDaten`, `suchLinks`, `suchFiche`) : aucun second vocabulaire,
+//  Booking et Airbnb seuls, aucun nom de personne dans le lien (30.09).
+//  Un lieu inconnu se DIT — jamais un bouton qui manque en silence.
+// ============================================================
+export const ORT_FEHLT_TEXT = "Ort der Baustelle fehlt — im Baustellenkasten eintragen";
+export const NACHT_FEHLT_TEXT = "Suche braucht Ziel und mindestens eine Nacht.";
+
+/** Le lieu d'un dossier : celui que la Prüfung a déjà lu pour le même homme
+ *  et le même chantier (`_ziel` : adresse du Kasten, sinon carnet des
+ *  Baustellen), sinon le carnet lui-même. Jamais le domicile, jamais le nom
+ *  du chantier pris pour un lieu. */
+export function ortDesDossiers(e, { faelle = [], baustellenAdr = null } = {}) {
+  const bs = clean(e && e.baustelle);
+  if (!bs) return "";
+  const f = (faelle || []).find((x) => x && clean(x._ziel) && gleicherName(x.baustelle, bs)
+    && gleicherName(x.mitarbeiterName, e.mitarbeiterName))
+    || (faelle || []).find((x) => x && clean(x._ziel) && gleicherName(x.baustelle, bs));
+  if (f) return clean(f._ziel);
+  return clean(baustellenAdresse(baustellenAdr && typeof baustellenAdr === "object" ? baustellenAdr : {}, bs));
+}
+
+/** LA RECHERCHE D'UNE TÂCHE : lieu, arrivée, départ, liens, fiche — ou ce qui
+ *  manque, nommé. Une personne par dossier : le dossier est par Mitarbeiter. */
+export function sucheStart(eintrag, { ort = "", personen = 1 } = {}) {
+  const e = eintrag || {};
+  const ziel = clean(ort);
+  const naechte = naechteDesDossiers(e);
+  const { anreise, abreise } = aufenthaltDaten({ von: e.von, naechte: naechte || 0,
+    anreiseVorabend: e.naechte == null && anreiseVorabendNoetig(e) });
+  const links = suchLinks({ ort: ziel, anreise, abreise, personen });
+  const fehlt = !ziel ? "ort" : (links.length ? null : "naechte");
+  return {
+    ziel, anreise, abreise, naechte, personen, links,
+    fiche: suchFiche({ ort: ziel, anreise, abreise, naechte: naechte || 0, personen }),
+    fehlt, fehltText: fehlt === "ort" ? ORT_FEHLT_TEXT : (fehlt ? NACHT_FEHLT_TEXT : ""),
+    // R34 · U2 — le séjour que « Haus zuordnen » pose : l'homme du dossier, de
+    // l'arrivée au départ (la couverture d'une Belegung est inclusive).
+    belegung: anreise ? { maId: clean(e.mitarbeiterId) || null, name: clean(e.mitarbeiterName),
+      von: anreise, bis: abreise } : null,
+  };
 }

@@ -1,0 +1,29 @@
+{
+  "familie": "tor-materialRepository-annahmeKorrigieren",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "bewegungId",
+    "annahme",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.annahmeKorrigieren"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-journal",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material.journal.liste\"] tr[data-material-key=\"${eingabe.bewegungId}\"] [data-anker=\"material.material.annahme-korrigieren\"][data-wert=\"${eingabe.annahme}\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund der Korrektur (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410, admin=istAdmin(drole), darfStorno=darfSchreiben(\"material\",…)). Onglet Journal : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav), section src/modules/material/components/MaterialVerfolgung.jsx:1264 ; table data-anker=\"material.journal.liste\" src/modules/material/components/MaterialVerfolgung.jsx:1281 ; chaque ligne <tr data-material-key={b.id}> src/modules/material/components/MaterialVerfolgung.jsx:1285 (id de la Bewegung). Boîte de question : src/components/Bestaetigen.jsx:115-118 (input.inp.frage-voll aria-label=tt(eingabe.label)) ; le mot éventuel (:121-130, placeholder=wort) est tapé par le pas bestaetige (spielen.mjs bestaetigen). Boutons data-anker=\"material.material.annahme-korrigieren\" data-wert=voll|abgelehnt|teilweise src/modules/material/components/MaterialVerfolgung.jsx:1565-1573 (rendus si darfIchSchreiben && typ ausgabe && annahme && !storniert) → annahmeKorrigieren src/modules/material/components/MaterialVerfolgung.jsx:722-747 : pour voll/abgelehnt UNE boîte, eingabe label \"Grund der Korrektur (Pflicht)\" :744 → mat.annahmeKorrigieren(b.id, {annahme, grund}, wer, {rolle}) src/modules/material/components/MaterialVerfolgung.jsx:747 → hooks.js:101-102. Non couvert : annahme=teilweise (boîte Menge d'abord, :724-733, la clef mengeErhalten manque aux gestes) — le pas fuelle ne trouve pas son champ et le geste s'arrête sans écrire. Le seul geste connu (rueckweg du 28.11) est joué sous le profil mitarbeiter sur ma:material : l'onglet Journal n'y est pas, refus par l'interface. bewegungId est aujourd'hui un libellé « {id de …} »."
+}

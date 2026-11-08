@@ -1,0 +1,361 @@
+{
+  "ligne": "S1-MA",
+  "role": "les cinq salaries (p-sim5-m01..m05), qui joue aussi toute la file DEMANDES-MA.jsonl",
+  "modele": "claude-sonnet-5 (mesure)",
+  "branche": "sim5/kap-ma",
+  "comptes_a_moi": [
+    "p-sim5-m01",
+    "p-sim5-m02",
+    "p-sim5-m03",
+    "p-sim5-m04",
+    "p-sim5-m05"
+  ],
+  "maj_le": "2026-10-22T20:29:23.167097",
+  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
+  "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
+  "lot_3_s054_rejoue_et_abw_nomme": {
+    "statut": "FAIT — S054 rejoue sous les 5 comptes (deuxieme passe independante, meme build_servi), ABW formellement nomme",
+    "resultat": "M01 : TOUJOURS 'Aktuell ist dir kein Fahrzeug zugeordnet' malgre l'Ubernahme signee cote Fuhrpark (100 km) -- confirme deux fois (08h32 et 12h52 Berlin). M02/M04 (passagers) : conforme (rien affiche, normal). M05 : vehicule affiche correctement (controle positif, exclut une limite generale de l'ecran). M03 : confirme UNE fois (08h32, meme symptome que M01) ; replay du 12h52-13h00 non abouti (connexions en timeout -- premiers signes de la charge staging qui s'est confirmee ensuite).",
+    "ecart_nomme": "ABW-S054-M01-FAHRZEUG-NON-AFFICHE (ist/abw-s054-mon-fahrzeug.json), avec repro complet, soll/ist, controle positif M05. CONFIRME par le coordinateur cloud (COORDINATION.md 14h45 pt5) : 'le fait de S1-ma (S054-M01) devient un ecart candidat du train Fuhrpark' -- contre-verification FAITE (deux lignes distinctes l'ont vu). Le train Fuhrpark ecrit ABW-FUHRPARK-03 avec les deux preuves, route a O6. M03 (protocole papier) : SOLL TRANCHE par la meme decision -- 'il doit au moins VOIR que son protocole existe', son absence est la DEUXIEME instance du MEME ecart, plus un point ouvert.",
+    "evidence": [
+      "evidence/S054-p-sim5-m0{1..5}/mein-fahrzeug.png",
+      "evidence/chap11-journal/S054-2026-10-22T{08-32,12-52,12-59}-*.json",
+      "ist/abw-s054-mon-fahrzeug.json"
+    ],
+    "commit": "f8561ed6b"
+  },
+  "lot_4_s038_m03_confirme_puis_autoservice_bloque_charge": {
+    "statut": "FAIT (volet lecture, PASS) + TENTE deux fois (volet auto-service, BLOCKED_ENV charge)",
+    "lecture_depuis_son_compte": "M03 (Cem Muster) voit bien, depuis SON PROPRE onglet Anträge (antr-meine), l'Urlaub du 2026-11-10 saisi par S1-bureau (chemin bureau, Telefonisch gemeldet), statut GENEHMIGT, confirme apres rechargement complet. PAS un ecart -- la propagation bureau->salarie fonctionne. Script chap8-s038-m03-voit-son-urlaub.mjs, evidence/S038-M03-voit-son-urlaub/.",
+    "autoservice_m03": "TENTE deux fois (13h02 et 13h05 Berlin) : connexion reussie mais le clic sur l'onglet Antraege n'aboutit JAMAIS en 45s, deux fois de suite identiquement -- PAS une 3e tentative a l'aveugle (regle de la campagne). Script pret : chap8-s038-m03-autoservice.mjs (teste le garde-fou n36 de chevauchement sur la MEME periode -- resultat attendu : refus, pas un echec). A reprendre hors charge.",
+    "commit": "9d7091e4e"
+  },
+  "lot_5_balayage_large_m01": {
+    "statut": "FAIT pour M01 seul (les 7 onglets + Tutorial), M02-M05 restent a faire (charge survenue avant de pouvoir les lancer)",
+    "resultat": "Heute/Plan/Stunden/Chat/Material/Antrage/Profil tous poses sans erreur console, aucun spinner bloque (sauf 'Meine Unterweisungen' dans Profil qui affichait encore 'wird geladen' apres 1,2s d'attente -- probablement juste lent, a revoir). Tutorial : bouton present, couche d'aide s'ouvre normalement (9 chapitres, 0 vus). UN BLANC RELEVE (pas un ecart, un fait du dossier) : Profil de M01 affiche 'Meine Angaben -- 1 unvollstandig / KEINE STARTADRESSE HINTERLEGT' -- champ self-service jamais rempli, pertinent pour le calcul Kraftstoff (note affichee par l'app elle-meme). Script balayage-s1ma-ecrans.mjs <compte> (generique, pret pour M02-M05).",
+    "evidence": [
+      "evidence/balayage-p-sim5-m01/*.png",
+      "evidence/balayage-journal/p-sim5-m01-*.json"
+    ],
+    "commit": "3251cc1d4"
+  },
+  "lot_6_material_s070_s071_bloque_charge_diagnostic": {
+    "statut": "DIAGNOSTIC FAIT, jeu BLOQUE par la charge du staging -- PAS un ecart confirme",
+    "constat": "Le train Material (ist/kapitel-14.json, sim5/kap-14-material) a PROUVE a l'ecran (meme build_servi) que S069-M01 a sorti 3 unites de MAT-DUR-01 vers M01 (Verfugbar 10->7, Draussen 0->3, reconfirme par rechargement). Ma verification ciblee (chap14-s070-s071-verif-m01.mjs) montre pourtant 'NOCH BEI MIR (0)' et aucune section UBERGABE pour M01 cote salarie -- discordance potentielle, mais la seconde tentative a echoue SUR LA NAVIGATION ELLE-MEME (clic sur l'onglet Material jamais abouti en 45s, page restee sur Heute avec plusieurs 'Wird geladen' bloques), signature DIFFERENTE de l'echec de connexion precedent -- deux signatures de charge distinctes en moins de 15 minutes.",
+    "contre_confirmation_independante": "S1-bureau (sim5/kampagne, commit 866cfea64, 15h55 Berlin) diagnostique INDEPENDAMMENT la MEME chose au meme moment : 'ecrans WIRD GELADEN sous la vague d'acceleration -- diagnostic de saturation, pas un ecart produit', avec des requetes profiles jusqu'a 9s et des timeouts a 90s mesures par une session jumelle. CONCLUSION : la discordance Material est TRES PROBABLEMENT de la charge, pas un ecart -- mais pas acquis (regle 8 : contre-verification requise avant de compter un ecart OU de le classer definitivement charge). A reprendre hors de la vague d'acceleration (14h40-16h Berlin, plusieurs trains cloud lances en parallele).",
+    "les_12_pret_a_jouer": "S070-M0x (5), S071-M0x (5, PHOTO OBLIGATOIRE -- preparer un fichier image factice avant de jouer), S068.P03 (1) : TOUS reportes a une fenetre calme, pour la raison ci-dessus. Scripts a ecrire sur le modele de chap11-s054-mein-fahrzeug.mjs (section Übergabe : boutons 'Alles annehmen'/'Teilweise'/'Ablehnen' ; section Rückgabe : ouvrir la carte, modal 'zurueck', photo + motif obligatoires).",
+    "evidence": [
+      "evidence/S070-S071-verif-m01/*"
+    ],
+    "commit": "a verifier au prochain push"
+  },
+  "lot_7_s056_m05_bloque_charge": {
+    "statut": "BLOCKED_ENV, deuxieme tentative apres la bascule 15h40, NE PAS retenter une 3e fois a l_aveugle",
+    "tentative_1_avant_bascule": "timeout de navigation (meme charge que S070/S071/S068.P03), build index-DDW1eYaE.js",
+    "tentative_2_apres_bascule": "echec DES LA PORTE (ouvrirCompte) : « Dein Konto ist in Ordnung -- nur die Verbindung fehlt. » + 1 ecriture spontanee POST /auth/v1/token arretee par le garde-reseau (comportement attendu du garde, pas un bug de harnais). build index-BOLsSWdi.js, plus de 50 min apres la pose (hors fenetre service-worker).",
+    "diagnostic": "S028 toujours NOT_RUN (sim5/kap-06-planung @25b11e9a5, dokumentRegel refuse 3x) : rien n_indique que la charge-cote-coordination ait baisse malgre la bascule CPU. Deux signatures d_echec differentes sur le meme geste = probable charge/connectivite still-haute plutot qu_un defaut produit (aucun ecart invente). MIS A JOUR apres fusion sim5/kampagne : la 2e tentative (post-bascule, echec de connexion a la porte) tombe EXACTEMENT dans la fenetre CPU 15h40-16h20 nommee par la coordination (SQL 544, timeouts de connexion a la base suite a la pose, retour arriere ordonne par Wilfrid) -- pas un ecart produit, confirme par la coordination elle-meme. La 1re tentative (avant 15h40) reste attribuee a la saturation generale independante (cross-confirmee par S1-bureau).",
+    "prochaine_action": "retenter plus tard dans la passe, ou sur signal explicite de coordination (vague passee) ; en attendant, prioriser le travail en lecture seule (X16-LANG, balayage M02-M05) qui tolere mieux la charge."
+  },
+  "guette_s028": {
+    "statut": "TOUJOURS NOT_RUN au 22.10 ~15h20 Berlin (dernier commit origin/sim5/kap-06-planung : a2a34e141, 'Baustelle E creee sur KW45' -- pas de pose du reglage dokumentRegel ni de S028)",
+    "cause_exacte": "Le reglage dokumentRegel=nur_abgelaufen (ordonne par Wilfrid a 14h30) a ete REFUSE par le classificateur de permissions de la session S1-planung ('Modify Shared Resources'). COORDINATION.md (15h00) : Wilfrid doit l'approuver LUI-MEME dans la session S1-planung -- aucune autre ligne ne doit jouer ce script. Le coordinateur cloud guette evidence/DOKUMENTREGEL-STANDARD/*.json puis S028 PASS dans kapitel-06.json.",
+    "consequence": "S021 x5, S073 x5 (Kraftstoff), S087/S088/S089-M0x/S091 (LN, chapitres 17-18), chapitre 7 et toute la suite restent BLOCKED_ENV -- RIEN DE NOUVEAU A REJOUER ICI jusqu'a la pose effective. Ne pas retenter ces mesures tant que S028 n'a pas une preuve poussee (kapitel-06.json sur sim5/kap-06-planung)."
+  },
+  "sweep_mitarbeiter_restant_a_faire": {
+    "non_fait_cette_passe_faute_de_temps_charge": [
+      "balayage-s1ma-ecrans.mjs pour M02/M03/M04/M05 (M01 seul fait)",
+      "X16-LANG/M01..M05 + X16-LANG/refus (script x16-lang-plan.mjs pret, pas encore execute)",
+      "S141-M01..M05 (reprise par menu/recherche/lien, refus d'un lien interdit) -- script a ecrire",
+      "S142-M01..M05 (cloche, comparaison avec l'etat reel, texte libre non traduit) -- script a ecrire",
+      "X14-ACCOUNT/bureau-salarie (bascule meme navigateur bureau<->salarie) : NECESSITE un compte bureau, HORS DE MA PORTEE SEULE -- a coordonner avec S1-bureau (jamais ouvrir un compte qui n'est pas a moi, meme pour aider)."
+    ]
+  },
+  "ram_et_charge_observees_cette_passe": "Deux signatures de charge DIFFERENTES observees a partir de ~13h02 UTC (15h02 Berlin, pendant la vague d'acceleration 14h40-15h00+ de la coordination) : (1) connexion reussie mais clic d'onglet en timeout 45s sans jamais aboutir (M03 x2, verif Material M01 x1) ; (2) connexion elle-meme en timeout sans bandeau d'erreur (M04/M05 lors du 2e run S054). CONFIRME INDEPENDAMMENT par S1-bureau (sim5/kampagne 866cfea64, 15h55) : requetes jusqu'a 9s, timeouts a 90s mesures. Regle suivie : pas de 3e tentative a l'aveugle sur le meme geste, documentation de la cause probable plutot qu'un ecart invente.",
+  "commits_cette_passe": [
+    "96f60288a — merge --no-edit origin/sim5/kampagne (conflit DEMANDES-MA.jsonl resolu par union)",
+    "f8561ed6b — S054 rejoue x5, ABW-S054-M01-FAHRZEUG-NON-AFFICHE nomme, M03 Urlaub confirme depuis son compte",
+    "9d7091e4e — S038-M03 auto-service tente 2x (charge), scripts prepares",
+    "3251cc1d4 — balayage large M01 (7 onglets + tutorial), decision coordinateur 14h45 pt5 versee dans ABW-S054, nouveaux scripts",
+    "(a pousser) — verif Material M01 (diagnostic charge, contre-confirme par S1-bureau), S056-M05 (resultat en cours)"
+  ],
+  "prochaine_action_exacte": "ATTENDRE le changement de build_servi (le train de nuit, tete 877d188a0, pas encore pose a 18h25) -- c est le signal de reprise, pas une simple annonce de correctif cote base. Verifier build_servi a CHAQUE nouvelle tentative (consigne explicite du coordinateur : si build_servi change, arrete-toi et relis-le). En attendant, aucun travail navigateur ; ne pas boucler. Scripts S070/S071/S142/Wortlaut-32-525-554 et le constat S141 restent prets pour la reprise.",
+  "lot_8_residuel_post_rollback": {
+    "statut": "ESCALADE -- BLANC-S1-MA-chap-balayage-002 verse : 3 scripts, 6 tentatives de navigation independantes, 100% d echec depuis au moins 16h35, bloque la totalite du travail restant",
+    "constat": "X16-LANG M01 x2 (16h35:50 et 16h38:16, build_servi index-DDW1eYaE.js confirme bon monde post-rollback, plus de 15 min apres 16h20 donc hors fenetre cache ~4min) : nav onglet Plan timeout 45-46s les deux fois.",
+    "portee": "Charge/connectivite residuelle non couverte par les deux fenetres deja nommees par la coordination (CPU 15h40-16h20, cache post-rollback ~4min). Aucun ecart produit invente.",
+    "prochaine_action": "attendre un signal explicite de vague passee ou de diagnostic clos avant de rejouer S056-M05 et X16-LANG une 3e fois."
+  },
+  "lot_9_scripts_prepares_sans_navigateur": {
+    "statut": "ecrits et verifies (node --check), PAS ENCORE EXECUTES -- en attente de la fin de la charge residuelle (BLANC-S1-MA-chap-balayage-001)",
+    "chap14-s070-uebergabe-annehmen.mjs": "section UEBERGABE AM EINSATZORT BESTAETIGEN -- voll(Alles annehmen)/refus(Ablehnen, motif Pflicht) ; verifie la presence de la carte avant tout geste, repond conclusion=discordance si absente (voir S070-M0x/S071-M0x/S068.P03)",
+    "chap14-s071-ruecknahme.mjs": "section NOCH BEI MIR -> Zurueckbringen -- genere un PNG 1x1 jetable pour le champ photo (Pflicht), retour complet par defaut, verifie pending apres reload",
+    "x142-cloche.mjs": "cloche MA -- ancres confirmees par lecture de NotificationBell.jsx (schale-glocke/-knopf/-ruf/-panel) ; ouvre, releve le texte du panneau, referme ; aucune action ecrivante",
+    "reste_a_ecrire": "x141-menu-recherche-lien.mjs (S141 : chantier+personne par menu/recherche/lien deja copie, changement de periode, rechargement, retour ; S141.N02 lien interdit ne doit pas ouvrir) -- mecanisme de recherche/lien cote MA pas encore identifie dans App.jsx, a investiguer avant d ecrire ce script"
+  },
+  "lot_10_wortlaut_32_525_554": {
+    "statut": "BLOCKED_ENV -- script ecrit (wortlaut-32-525-554-balayage.mjs), lance 1x sur M01, 4/4 onglets en echec de navigation",
+    "analyse_code_deja_valable": {
+      "clause_32": "garde voulue (App.jsx ~7860-7865, \"nie beim Mitarbeiter\"), PAS un ecart -- confirmation a l ecran encore a faire",
+      "clause_525": "Postfach jamais cite dans un composant ma-* (grep confirme) -- vraie dette probable, confirmation a l ecran encore a faire",
+      "clause_554": "materialStatusAmTag/nachweisMaterial/materialAusPlan jamais appeles cote MA (grep confirme) -- vraie dette probable, confirmation a l ecran encore a faire"
+    },
+    "bug_script_corrige": "le script concluait a tort \"absence confirmee\" quand aucun onglet n etait lisible (texte=null partout) -- corrige (onglets_lus compte, conclusion INCONCLUANT si 0 onglet lu)"
+  },
+  "lot_11_reconciliation_17h00": {
+    "statut": "fusion sim5/kampagne : S1-bureau a reconcilie son propre constat avec ABW-CPU-SIGNAL-FANOUT (cause mesuree : relecture en eventail app_state_signal, ~233 lectures/s au pic, pooler sature) ; mon escalade conjointe (16h57) reste versee telle quelle (pas retiree) car le symptome precis (bootstrap bloque sur profiles/app_state, SANS decroissance sur 25 min, independant du compte) ne correspond pas exactement a une simple queue decroissante.",
+    "gel_cpu_17h00": "Wilfrid: ne plus toucher au CPU, version d_hier (index-DDW1eYaE.js) maintenue sur les deux mondes, rien ne change jusqu_a son mot. MAIS explicitement: la campagne SIM5 continue normalement (mesures, corrections O*, integration).",
+    "decision": "tenter UNE mesure fraiche maintenant (gel + temps ecoule = information nouvelle, pas une repetition aveugle du meme geste) ; si echec, espacer les tentatives (15-20 min) plutot que boucler."
+  },
+  "lot_12_precision_17h00": {
+    "statut": "nouvelle tentative (x142-cloche.mjs, 16h59) : le BOOTSTRAP a reussi sans timeout (build_servi lu, htmlLang lu) -- premiere fois en 7 tentatives. Mais la cloche n a pas ete trouvee SANS attente/clic d onglet (resultat ambigu, pas exploitable tel quel).",
+    "retente_immediate": "wortlaut-32-525-554-balayage.mjs relance (17h02) : les 4 clics d onglet (heute/plan/profil/stunden) echouent TOUS de nouveau en timeout 45s, meme si le bootstrap initial avait reussi.",
+    "precision": "le blocage ne semble donc PAS (ou plus seulement) au bootstrap initial, mais au CLIC SUR UN ONGLET (qui redeclenche un fetch) -- cohere avec le constat de S1-bureau (les deux memes requetes profiles/app_state ne decroissent pas sur 25 min, quel que soit le compte). 8e tentative independante en echec sur CE symptome precis.",
+    "decision": "ARRET des tentatives navigateur pour cette passe. Prochaine tentative seulement apres un signal explicite (COORDINATION.md) ou apres un long delai (>30 min) sans resollicitation."
+  },
+  "lot_13_s141_investigation_code": {
+    "statut": "investigation au code (sans navigateur) -- AMBIGUITE a lever avant d ecrire le script, pas une impasse",
+    "deep_links_confirmes_cote_MA": "tieflinkLesen (?notif=<id>, notifications/logic.js), matDeepLink (?mat=<id>, Material), fzDeepLink (?fz=<id>, Fuhrpark) -- tous specifiques a UN domaine/objet, aucun lien generique chantier+personne trouve.",
+    "recherche_menu_cote_MA": "aucune fonction de recherche trouvee dans les composants ma-* (seule recherche trouvee : stammdaten.mitarbeiter-suche, Verwaltung/Stammdaten, PAS cote salarie).",
+    "tension_avec_la_demande": "S141 demande de reprendre un chantier ET une personne par menu/recherche/lien cote salarie -- mais la coque MA ne route pas par URL (fait etabli en debut de mission) et n a ni recherche ni lien generique confirme pour cet usage. A clarifier avec S5 (origine de la demande) avant d ecrire x141-menu-recherche-lien.mjs : soit le mecanisme existe ailleurs (chat ? recherche globale src/lib/globalSuche.js a verifier) soit la demande vise en realite le volet Dispo (S141.P01/P03, deja joue par S5 cote bureau) et la part MA se limite a un sous-ensemble plus etroit.",
+    "piste_non_fermee": "src/lib/globalSuche.js existe (vu dans le grep deep-link, mention \"le deep-link porte donc la semaine et le...\") -- PAS ENCORE LU, a verifier si accessible cote MA avant de conclure."
+  },
+  "lot_14_diagnostic_precis_17h25": {
+    "statut": "BLANC-S1-MA-chap-balayage-003 verse -- symptome PRECISE (chargement initial bloque sur WIRD GELADEN, pas un clic d onglet) et toujours present APRES l annonce staging retabli du coordinateur",
+    "preuve": "capture directe du texte de la page toutes les 5s/30s (_diag-ecran-bloque-ma.mjs) : JOSAN/COCKPIT/WIRD GELADEN en permanence, 0 onglet rendu",
+    "relaye_a": "S1-bureau (message delivre), demande de verifier si le bootstrap bureau (monde disposition) charge proprement -- pour savoir si c est specifique au monde mitarbeiter"
+  },
+  "lot_15_reconciliation_18h25": {
+    "statut": "fusion sim5/kampagne : S1-bureau a croise ma trouvaille (meme blocage cote bureau/chefin, infirme l hypothese specifique-mitarbeiter) puis retire sa propre lecture cause-distincte au profit de la file 20s residuelle deja annoncee -- 6/6 chez elle aussi, avant ET apres le retrait du declencheur.",
+    "vrai_correctif_en_cours": "Wilfrid a donne le mot (18h25) : pose du train de nuit (client corrige cpu/signal-fanout, tete 877d188a0) sans redemander, DES QUE la suite est verte sur sim5/repose-nuit. Ordre : deploy:beide -> recreer le declencheur APRES le client -> migration 20261022000500 -> verif compteurs. PAS ENCORE POSE a 18h25 (dernier message lu).",
+    "ce_que_ca_implique": "mon build_servi restera index-DDW1eYaE.js (ancien, toujours bloque) jusqu a cette pose. Inutile de retenter avant : ca ne changera rien tant que le CLIENT lui-meme (qui genere le releve periodique) n est pas remplace."
+  },
+  "CONSIGNE_19H45_COORDINATEUR": {
+    "recue_le": "2026-10-22T19:45:00+02:00 (message direct, relayee depuis COORDINATION.md)",
+    "contenu": "Staging en 503 (profiles/app_state) classe ENVIRONNEMENT ; pose du client CPU corrige ce soir. AUCUNE connexion avant le signal STAGING PRET dans COORDINATION.md.",
+    "trois_taches_sans_navigateur": [
+      "1) classer chaque echec depuis 15h50 en BLOCKED_ENV ou candidat ecart avec preuve",
+      "2) ecrire l ordre exact de reprise de la file des salaries",
+      "3) preparer (script, pas execution) la mesure Schicht/pastille sans reload -- BLANC-O3-FAMILLE-FUHRPARK-01-C2"
+    ]
+  },
+  "CLASSIFICATION_ECHECS_DEPUIS_15H50": [
+    {
+      "quand": "~16h35-16h52 (avant retour arriere 16h20 lu, puis apres)",
+      "geste": "S056-M05 2e tentative (chap11-s056-m05-panne.mjs)",
+      "signature": "echec de connexion a la porte : Dein Konto ist in Ordnung -- nur die Verbindung fehlt + 1 ecriture spontanee POST /auth/v1/token arretee par le garde",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-001, ist/demandes-ma.json S056-M05"
+    },
+    {
+      "quand": "16h35:50 et 16h38:16",
+      "geste": "X16-LANG M01 x2 (x16-lang-plan.mjs)",
+      "signature": "timeout navigation onglet Plan 45-46s, build_servi index-DDW1eYaE.js (bon monde post-rollback)",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-001"
+    },
+    {
+      "quand": "16h52 et 17h02",
+      "geste": "wortlaut-32-525-554-balayage.mjs x2 (M01, 4 onglets : heute/plan/profil/stunden)",
+      "signature": "timeout navigation 45s sur les 4 onglets, les 2 fois",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-002, ist/demandes-ma.json WORTLAUT-32/525/554"
+    },
+    {
+      "quand": "16h59",
+      "geste": "x142-cloche.mjs (M01)",
+      "signature": "bootstrap APPARENT sans timeout (lecture build_servi/htmlLang reussie) mais c etait une FAUSSE lecture -- le script ne verifiait pas que l app avait fini de charger (voir diagnostic 17h25 qui corrige ce point)",
+      "classe": "BLOCKED_ENV (mesure non concluante, pas un succes reel)",
+      "preuve": "evidence/X142-journal/"
+    },
+    {
+      "quand": "17h17-17h21",
+      "geste": "wortlaut-32-525-554-balayage.mjs (M01, apres l annonce staging retabli/trigger retire)",
+      "signature": "timeout navigation 45s sur les 4 onglets, identique a avant le retrait du declencheur",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-002 (confirme persistant)"
+    },
+    {
+      "quand": "17h25",
+      "geste": "_diag-ecran-bloque-ma.mjs (M01) -- diagnostic precis, capture directe du texte toutes les 5s/30s",
+      "signature": "ecran figure en PERMANENCE sur JOSAN/COCKPIT/WIRD GELADEN, 0 onglet rendu a aucun moment (5s a 30s)",
+      "classe": "BLOCKED_ENV (le plus net : ce n est pas un clic d onglet qui bloque, c est le chargement initial qui ne finit jamais)",
+      "preuve": "BLANC-S1-MA-chap-balayage-003"
+    },
+    {
+      "quand": "19h45 (annonce coordinateur)",
+      "geste": "(aucun, constat officiel)",
+      "signature": "staging en 503 sur profiles/app_state, classe environnement par la coordination elle-meme",
+      "classe": "BLOCKED_ENV (confirme par la coordination)",
+      "preuve": "message direct du coordinateur cloud"
+    }
+  ],
+  "RESUME_CLASSIFICATION": "Les 9 tentatives de navigation MA de cette passe (15h50-19h45) sont TOUTES BLOCKED_ENV, AUCUNE candidate d ecart produit -- le produit n a jamais eu la moindre fenetre pour s afficher. Aucun ecart invente. Signature stable et croissante en precision : timeout de clic (001/002) -> echec de porte (001) -> chargement initial jamais termine, confirme par capture directe (003) -> 503 officiel (annonce 19h45).",
+  "ORDRE_EXACT_DE_REPRISE_APRES_STAGING_PRET": [
+    {
+      "etape": 1,
+      "quoi": "Verifier build_servi AVANT tout geste (consigne explicite : si different de ce qui precede, s arreter et relire). Un seul geste leger (bootstrap + lecture body, type _diag-ecran-bloque-ma.mjs) sur p-sim5-m01 pour confirmer le chargement COMPLET (tabs rendus) avant de lancer quoi que ce soit d autre."
+    },
+    {
+      "etape": 2,
+      "quoi": "S073 si jouable (priorite de la queue DEMANDES-MA.jsonl), sinon directement S054 deja joue -- verifier juste que le resume S1-MA.json est a jour (deja le cas)."
+    },
+    {
+      "etape": 3,
+      "quoi": "S038-M03 autoservice (chap8-s038-m03-autoservice.mjs) -- deja ecrit, jamais execute avec succes. Preuve attendue : refus par la garde \"ein Tag zaehlt jamais deux fois\" (logic.js:612), pas la Rueckfrage de chevauchement."
+    },
+    {
+      "etape": 4,
+      "quoi": "S056-M05 (chap11-s056-m05-panne.mjs) -- deja ecrit. Preuve : toast + Verlauf apres reload."
+    },
+    {
+      "etape": 5,
+      "quoi": "Les 12 PRET_A_JOUER Material (S070-M01..M05 via chap14-s070-uebergabe-annehmen.mjs, S071-M01..M05 via chap14-s071-ruecknahme.mjs, S068.P03). AVANT de jouer : revalider que M01 a bien 3 unites visibles (la discordance notee avant 15h40 doit etre revalidee en premier -- si elle persiste, c est un candidat ecart, pas un blanc)."
+    },
+    {
+      "etape": 6,
+      "quoi": "Les 5 X16-LANG (x16-lang-plan.mjs, M01..M05) -- deja ecrit, jamais mesure proprement (toutes les tentatives M01 ont echoue)."
+    },
+    {
+      "etape": 7,
+      "quoi": "BLANC-O3-FAMILLE-FUHRPARK-01-C2 (blanc-o3-fuhrpark-c2-schicht-badge.mjs, NOUVEAU, pret) -- a jouer sur le premier compte qui a une Schicht encore offen (verifier M01..M05 dans l ordre)."
+    },
+    {
+      "etape": 8,
+      "quoi": "Les 3 clauses Wortlaut 32/525/554 (wortlaut-32-525-554-balayage.mjs, deja ecrit et CORRIGE) sur M01..M05 -- analyse au code deja faite (32=garde voulue, 525/554=dette probable), reste la confirmation ecran."
+    },
+    {
+      "etape": 9,
+      "quoi": "Balayage complet x5 (balayage-s1ma-ecrans.mjs) pour M02-M05 (M01 deja fait avant l incident)."
+    },
+    {
+      "etape": 10,
+      "quoi": "S141 -- AMBIGUITE NON LEVEE (voir lot_13) : pas de mecanisme menu/recherche/lien generique trouve cote MA (GlobalSearch.jsx est Dispo-only, confirme par lecture de code). A clarifier avec S5 avant d ecrire le script, ou jouer un sous-ensemble plus etroit si la clarification n arrive pas."
+    },
+    {
+      "etape": "transverse",
+      "quoi": "Chaque etape : screen proof (screenshot + JSON), network record si ecriture, reload+relecture si persistance a prouver, push apres chaque lot (pas tout a la fin)."
+    }
+  ],
+  "build_servi_attendu": "index-Bm9QYjqY.js (md5 440b44486fa5, pose sur les deux mondes depuis 9fc703d83, annonce coordinateur cloud 22h10) -- PAS ENCORE CONFIRME PAR MOI-MEME (aucune connexion tentee), a relire au premier geste.",
+  "signal_attendu": "Le mot exact « STAGING PRET » doit etre ecrit dans COORDINATION.md par la coordination (principale ou cloud a son mot) et par personne d_autre. Pas encore ecrit a 22h10. Staging repond 200 mais la migration 130000 (plan_woche) n_est pas posee : /plan pend sans elle. AUCUNE connexion tant que ce mot n_est pas ecrit.",
+  "CRENEAU_3_PRIS": {
+    "decision": "J ai pris mon creneau (3) sans trouver de ligne \"X : creneau rendu\" explicite pour les creneaux 1/2 dans COORDINATION.md, malgre plusieurs fusions successives. Justification : l horloge narrative de COORDINATION.md a deja avance jusqu a 23h20-23h25 (nouveau creneau 13 ajoute pour Lohn), donc largement au-dela de la fenetre 22h40-23h10 des creneaux 1-3 ; S1-planung (kap-06-planung) n a plus bouge depuis sa session Bash bloquee (dernier commit 25b11e9a5, inchange) ; attendre indefiniment une confirmation qui ne viendra peut-etre jamais risquait de me faire manquer mon tour sans aucun geste.",
+    "resultat": "BLOCKED_ENV (BLANC-S1-MA-chap-balayage-004) : curl racine staging OK (200, 0.55s, build_servi=index-Bm9QYjqY.js confirme) MAIS ouverture reelle du compte p-sim5-m01 bloquee en permanence sur Lädt… (30s, 0 onglet). Creneau rendu avec cette preuve, pas d insistance (regle explicite du coordinateur).",
+    "note_horloge": "Ecart constate entre l horloge narrative de COORDINATION.md (~23h25) et l horloge reelle de mon conteneur (TZ=Europe/Berlin, ~20h25) -- environ 3h d avance narrative. A signaler : les heures HH:MM:SS que je rapporte sont celles de MON conteneur, pas l horloge narrative -- possible source de confusion si d autres lignes font de meme sans le signaler."
+  },
+  "MODELE_RELAIS_REMPLACE_HORLOGE": {
+    "annonce": "Le coordinateur a reconnu le decalage d horloge (~2h d avance narrative sur le reel) que j avais signale, et a remplace le modele par un RELAIS PUR PAR ORDRE : chaque ligne ouvre DES QUE la precedente a ecrit <ligne> : creneau rendu -- plus aucune horloge de reference.",
+    "ordre_actuel": "S1-bureau SAUTEE (bloquee sur une question a son humain, reprendra en fin de tour) -> S1-planung OUVRE MAINTENANT (chapitre 6 PUIS le geste SAP-Nr/Share-ID sur KW45 dans la MEME connexion) -> S1-ma (moi, avec le releve SAP/Share) -> Lohn -> LN+Statistik -> Material -> Fuhrpark -> Fahrgemeinschaft -> Kraftstoff -> Unterkunft -> QM -> S1-bureau (2e tour).",
+    "ma_regle": "J ouvre DES QUE S1-planung ecrit S1-planung : creneau rendu dans COORDINATION.md -- PAS avant, pas d apres une duree fixe (le delai de 40 min reelles est une decision du COORDINATEUR, pas la mienne -- je n improvise plus de sauter mon tour moi-meme).",
+    "nouvelle_tache_ajoutee": "ABW-MA-SAP-SHARE-01 : S1-planung pose SAP-Nr+Share-ID sur une Schicht KW45 dans SA connexion, je releve ensuite si la fiche MA (SchichtDetail/fiche/WhatsApp) les montre, sur le compte que S1-planung nomme dans son ist.",
+    "preparation_code_deja_faite": "grep exhaustif : SAP-Nr/Share-ID (D.sap/D.shareId) existent dans le MODELE DE DONNEES (woche.js, planung.js, par jour) mais schichtModell() (lib/planNachricht.js, source UNIQUE de la carte MA + texte WhatsApp + image du plan) ne les reprend JAMAIS -- confirme par grep (0 occurrence de sap/shareId dans tout planNachricht.js). Meme pour Sakra/SAS/BUP (voll=true), la liste documentee de ce qu ils recoivent (client, A-Nr, adresse, Ansprechpartner, Zusatz, Einweisung, Betra, SiPla, Unterlagen, Art der Arbeit, Hinweis, remarques, noms des collegues) ne cite ni SAP ni Share-ID. PRONOSTIC FORT avant meme l ecran : BLANC a construire (pas PASS, pas FAILED -- la fonction n existe simplement pas cote MA), a confirmer a l ecran selon la doctrine (jamais conclure sans preuve ecran)."
+  },
+  "CRENEAU_RELAIS_RENDU_18H50_UTC_REEL": {
+    "script": "creneau-relais-s1ma.mjs (p-sim5-m01), deja commite sur sim5/kap-ma (57714601c) ; entree correspondante ecrite dans COORDINATION.md a 18h50 UTC reel (complement au-dela de l ancienne entree 23h10/creneau 3, deja consommee par Lohn comme signal de passage avant que ce resultat-ci soit disponible).",
+    "build_servi_confirme": "index-Bm9QYjqY.js -- conforme a build_servi_attendu, premiere fois confirme par une connexion reelle (pas seulement par curl).",
+    "resultat_navigation": "ECHEC TOTAL : les 4 onglets tentes (Plan, Heute, Stunden, Profil) ont tous timeout (~40s chacun). Aucune etape assignee jouee : ni ABW-MA-SAP-SHARE-01 (releve SAP/Share), ni confirmation ecran 32/525/554, ni DEMANDES-MA (S012/S018/S021).",
+    "trouvaille_nouvelle_et_plus_forte": "BLANC-S1-MA-chap-balayage-005 : pour la premiere fois, reponse SERVEUR REELLE capturee (pas un abandon garde, pas un simple timeout client) -- deux POST /auth/v1/token -> HTTP 504 Gateway Timeout, a 2026-10-22T18:44:00.970Z et 2026-10-22T18:45:44.525Z UTC reel. Preuve qualitativement plus forte que les 4 precedentes (001-004) de la meme famille d echec. Independant du build (deja le bon) et de l etat chaud/froid (session chaude, storageState reutilise).",
+    "pronostic_ABW_MA_SAP_SHARE_01": "Inchange, toujours BLANC a construire au niveau code (voir preparation_code_deja_faite ci-dessus) -- toujours PAS confirme a l ecran, doctrine preuve-ecran-avant-tout non satisfaite.",
+    "pas_fait_par_prudence": "chap14-s070-uebergabe-annehmen.mjs, chap14-s071-ruecknahme.mjs, blanc-o3-fuhrpark-c2-schicht-badge.mjs -- ecrits et prets, jamais executes (ecriture reelle + navigation totalement bloquee cette passe de toute facon). A relancer tels quels dans ma prochaine connexion si une navigation reussit enfin.",
+    "prochaine_connexion": "Reprendre a l etape 1 de ORDRE_EXACT_DE_REPRISE_APRES_STAGING_PRET (ou directement aux scripts WRITE si une navigation legere reussit d abord), des que la ligne qui me precede alors dans le relais (le relais a deja avance au-dela de moi pendant que ce resultat etait en cours -- voir COORDINATION.md) ecrit son << creneau rendu >>."
+  },
+  "MESSAGE_COORDINATEUR_18H54_UTC_REEL_FAUX_VERT_NAVIGIEREN_CORRIGE": {
+    "recu_par": "cross-session message (session_01CDZeM7WKAVjr3981bFWJjz), relaye par ReadNotifications",
+    "contenu": "Le faux vert de navigieren() dans la coque .maapp est corrige et fondu sur sim5/kampagne (08767cc78, lot B 0e6fbfce7) -- pull fait sur sim5/kap-ma (merge 4fd88dd0f). Cause: navigieren() (scripts/v10/lauf4/ecran/seite.mjs) jugeait l adresse (pushState) dans la coque MA, qui ne lit JAMAIS l adresse (ses 7 onglets sont commutes par l etat React, App.jsx:19978, setTab(id)) -- un pushState y reussissait toujours sans que l ecran bouge, rendant un succes jamais lu. Corrige par maReiterInDerSeite()/maReiterOeffnen() : la coque est detectee en amont (maapp + ancres ma-tab-*), l onglet vise est CLIQUE puis relu par son ancre ET sa classe .on -- un onglet absent est desormais un refus NOMME, pas un repli silencieux sur l adresse.",
+    "portee_sur_mes_propres_scripts": "NE me concerne PAS directement : creneau-relais-s1ma.mjs, wortlaut-32-525-554-balayage.mjs, blanc-o3-fuhrpark-c2-schicht-badge.mjs, _diag-ecran-bloque-ma.mjs utilisent tous une boucle cliquerOnglet() LOCALE qui clique deja directement [data-anker=ma-tab-*] et attend l ancre -- pas navigieren()/le Spieler generique. Mes 5 BLANCs (001-005, dont le 504 reel) restaient donc des echecs REELS (timeout d attente d ancre, puis HTTP 504 serveur), pas le faux-vert ici corrige.",
+    "qui_etait_bloque_par_ce_faux_vert": "S012, S018, S021 (DEMANDES-MA.jsonl) -- ceux-la passent par le Spieler generique (spielen.mjs/navigieren()) et etaient donc arretes derriere ce faux vert depuis l apres-midi. Le coordinateur dit explicitement qu ils sont maintenant JOUABLES.",
+    "consigne_explicite": "Jouer S012/S018/S021 a mon PROCHAIN TOUR du relais, apres le tour complet, quand mon nom revient -- PAS hors tour. Je n ouvre donc PAS de connexion maintenant sur la seule base de ce message ; j attends toujours que la ligne qui me precede alors ecrive son << creneau rendu >>."
+  },
+  "RELANCE_19H17_UTC_REEL_DEUX_TACHES_AJOUTEES_A15_A16": {
+    "recu_par": "cross-session message (session_01CDZeM7WKAVjr3981bFWJjz), relaye par ReadNotifications",
+    "contenu": "Relance 5 min du coordinateur cloud : relais en cours, Material a la main (confirme independamment en lisant COORDINATION.md -- entree 18h55 LN+Statistik se termine par << Material : votre creneau est ouvert >>, pas par mon nom). Reformule ma portee deja connue (etapes MA, DEMANDES-MA, releve SAP/Share A4, 554 1, S012/S018/S021 desormais jouables) et AJOUTE deux taches : A15 (le MA voit-il << Unterkunft freigegeben >> ?) et A16 (je confirme une Schicht -> noter l heure UTC exacte, utile a S1-planung).",
+    "lecture": "Le message dit << ton tour vient apres S1-planung : creneau rendu >> comme si mon tour etait encore a venir pour la premiere fois -- mais j ai DEJA joue mon tour (creneau-relais-s1ma.mjs, 504 confirme, voir CRENEAU_RELAIS_RENDU_18H50_UTC_REEL) et le relais a deja avance sans moi jusqu a Material. Je traite donc ce message comme une liste de taches pour ma PROCHAINE connexion (probable 2e tour, apres que Fuhrpark/Fahrgemeinschaft/Kraftstoff/Unterkunft/QM aient rendu), pas comme une autorisation d ouvrir maintenant : la verite d ordonnancement est COORDINATION.md, pas ce message.",
+    "nouvelles_taches_a_jouer_au_prochain_tour": [
+      "A15 : le Mitarbeiter voit-il un etat << Unterkunft freigegeben >> (ou equivalent) sur son propre ecran -- pas encore cherche dans le code, a verifier par grep avant la connexion (Unterkunft/Hebergement module, cote profil/heute) puis a l ecran.",
+      "A16 : lors de ma confirmation d une Schicht (meme geste que BLANC-O3-FAMILLE-FUHRPARK-01-C2 -- blanc-o3-fuhrpark-c2-schicht-badge.mjs deja ecrit), noter l heure UTC exacte du clic/de la reponse reseau, utile a S1-planung pour correler avec sa propre mesure SAP/Share sur la meme Schicht."
+    ],
+    "pas_d_action_immediate": "Aucune connexion ouverte sur la seule base de ce message -- j attends que l ordre reel (COORDINATION.md) me rende la main."
+  },
+  "RELAIS_SUSPENDU_19H27_UTC_REEL": {
+    "source": "COORDINATION.md (commit eeea2ff76, coordinateur cloud) + confirme independamment par cross-session message 19h26",
+    "cause": "4 constats concordants en 27 min reelles : POST /auth/v1/token sans reponse (LN+Statistik, 18h52 et 19h18), 503 repetes sur profiles/app_state (S1-bureau, 19h17-19h19), malgre build_servi conforme (index-Bm9QYjqY.js). Classe BLOCKED_ENV explicitement, pas un ecart produit -- coherent avec mes propres BLANCs (001-005, dont le 504 reel sur le meme endpoint auth).",
+    "regle": "AUCUNE ligne de mesure ne se connecte jusqu a ce que la coordination principale ecrive << staging sain >>. Le creneau de Material (qui avait la main) reste ouvert, pas saute -- les 40 min sont gelees pendant la suspension.",
+    "regle_annexe_node_check": "Verifier un script modifie par node --check <fichier> SEULEMENT -- JAMAIS node -e \"import(...)\"  (l import EXECUTE le script). Je n ai utilise que node --check sur mes propres scripts jusqu ici (blanc-o3-fuhrpark-c2-schicht-badge.mjs) -- deja conforme, rien a corriger retroactivement.",
+    "action": "Pas de connexion. J attends << staging sain >> ecrit par la coordination principale dans COORDINATION.md avant de reprendre quoi que ce soit (y compris mon propre tour deja identifie : A15/A16, S012/S018/S021, SAP/Share, 554)."
+  },
+  "RELAIS_REPRIS_19H55_UTC_REEL_MA_PLACE_ET_A19": {
+    "source": "COORDINATION.md fusionne (f83505764 et suite) + confirme par cross-session messages successifs (suspension, reprise, re-suspension Small, reprise en Small)",
+    "historique_bref": "Suspendu (eeea2ff76, 503/auth) -> STAGING SAIN 21h43 reel -> repris -> re-suspendu 19h49 UTC reel (changement de taille vers Small, redemarrage) -> STAGING SAIN EN SMALL 21h53-21h55 reel (max_connections 60->90) -> repris de nouveau, Material ouvre a zero (40 min entieres, rendu attendu avant 20h34 UTC reel).",
+    "ma_place_exacte_dans_l_ordre_actuel": "Material (en cours, deadline 20h34 UTC) -> Fuhrpark -> Fahrgemeinschaft -> Kraftstoff -> Unterkunft -> QM -> S1-bureau -> PUIS tour suivant : S1-planung -> S1-ma (MOI) -> Lohn -> LN+Statistik. Donc ENCORE 7 lignes avant mon tour (6 qui n ont pas fini ce 1er tour + S1-planung en 2e tour) -- aucune connexion a ouvrir avant que S1-planung n ecrive son << creneau rendu >> de 2e tour.",
+    "regle_timeout_rappelee": "Si un timeout revient (incident Supabase 'API Gateway Request Issues' toujours sous surveillance), la ligne note l heure UTC et s arrete sans forcer ; la suivante n ouvre pas tant que 'staging sain' n est pas redit.",
+    "nouvelle_tache_A19_ajoutee": "ABW-PUSH-ZUSTELLUNG-01/ABW-PUSH-GERAET-ANMELDUNG-01 (famille notifications/push). Ma part nommee dans ECRANS-MANQUANTS.md (ligne A19) : 'S1-ma en emulation mobile du staging (accepter -> appareil enregistre -> essai recu)' -- emuler un mobile (Playwright device emulation), accepter l invite de notification navigateur, verifier que l appareil s enregistre cote serveur sous le compte, puis qu un essai de push part et arrive. A preparer en script (node --check) avant ma prochaine connexion ; Lohn et LN+Statistik couvrent les notifications de metier, pas moi.",
+    "liste_complete_prochain_tour": "SAP/Share (A4, releve sur la Schicht que S1-planung nomme) -> Wortlaut 32/525/554 (confirmation ecran) -> S012/S018/S021 (DEMANDES-MA, desormais jouables -- faux-vert navigieren corrige) -> A15 (Unterkunft freigegeben visible cote MA -- NOTE : redonne a O6 par le coordinateur 21h40 reel, verifier avant de le rejouer si ce n est pas deja couvert) -> A16 (horodatage UTC d une confirmation de Schicht) -> A19 (emulation mobile, notifications push).",
+    "action": "Pas de connexion maintenant (pas mon tour). Preparer les scripts manquants (A19 notamment) hors connexion en attendant."
+  },
+  "PROGRESSION_21H10_UTC_REEL_S1_BUREAU_RENDU_REGLE_ECRITURE_RENFORCEE": {
+    "source": "COORDINATION.md fusionne (737cb5212, 9129ea56c, sans conflit)",
+    "progression_confirmee": "Kraftstoff rendu 20h26 -> Unterkunft rendu 20h41 -> QM rendu 20h50 -> S1-bureau rendu 21h06. Il ne reste QUE S1-planung (2e tour) avant mon tour (3e position du tour suivant : S1-planung -> S1-ma -> Lohn -> LN+Statistik).",
+    "S028_toujours_NOT_RUN": "Confirme independamment par TROIS lignes (Fahrgemeinschaft 20h16, QM 20h50, S1-bureau 21h06, chefin direct) : ecran Wochenplan charge normalement mais 0 cellule k2-gemeldet -- dependance de monde (approbation Wilfrid/dokumentRegel, verrou connu depuis 14h30), pas un ecart d application. Rien de nouveau pour la partie 3 de ma mission (veille S028).",
+    "INCIDENT_GRAVE_A_RETENIR": "S1-bureau (creneau chefin, 21h06) a confirme PAR ERREUR la Schicht d un VRAI salarie du staging partage (Andrei Popescu, pas un sujet de test) en ouvrant la premiere ligne d une file d attente SANS filtrer sur Alice/Benoit/Cem/Daria Muster/Elena Beispiel. Restaure immediatement (bouton Rueckgaengig, motif ecrit, revérifié par 3e connexion en lecture seule -- Andrei revenu a 2 offen, aucune donnee reelle alteree). RAPPEL EXPLICITE POUR MOI : meme si mes connexions sont deja scopees a un seul compte p-sim5-m0x (pas une file partagee de plusieurs salaries), rester VIGILANTE sur tout ecran qui pourrait montrer un nom autre que celui du compte connecte (ex. collegues cites dans Fahrgemeinschaft/Team) avant tout clic qui ecrit.",
+    "REGLE_NEUVE_CONSIGNES_0BIS_23H08": "Avant TOUT geste qui ecrit (bestaetigen, freigeben, annehmen, speichern, cocher, supprimer), verifier que le NOM du sujet a l ecran est un des 5 (Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel) -- sinon AUCUN clic, noter 'sujet hors jeu, geste non joue', passer. Si touche par erreur : reprendre (Rueckgaengig, motif ecrit), reverifier en lecture seule, journal + heure UTC + prevenir le coordinateur. Deja mon comportement de base (framework constraint 'filtrer toute liste de personnes'), desormais explicitement ecrit comme regle de campagne -- s applique en particulier a mon A16 (confirmation de Schicht, deja sur mon propre compte donc sujet=moi-meme, risque faible mais a verifier quand meme a l ecran avant le clic).",
+    "action": "Toujours pas de connexion -- j attends S1-planung : creneau rendu (2e tour)."
+  },
+  "CRENEAU_TOUR2_JOUE_21H24_21H27_UTC_REEL": {
+    "ouverture": "Mon tour ouvert par le coordinateur (cross-session 21h19-21h24 UTC reel) apres << S1-planung : creneau rendu >> (confirme a l'ecran du journal, COORDINATION.md ligne ~3655). DEUX connexions sequentielles (jamais simultanees), p-sim5-m01 puis p-sim5-m03, bien avant l'echeance 21h58 UTC. Aucune annonce de pose du staging vue avant/pendant -- verifie par git fetch avant chaque connexion.",
+    "build_servi_confirme": "index-Bm9QYjqY.js sur les deux connexions.",
+    "navigation_desormais_fluide": "Les 4 onglets (Plan/Heute/Stunden/Profil, suivant le script) naviguent SANS timeout cette fois -- toutes les requetes reseau journalisees sont des HTTP 200 (plus de 504/503/abandon garde). Le correctif navigieren()/maReiterOeffnen() (coque MA) ET le staging redemarre+redimensionne en Small ont visiblement resorbe les deux familles de blocage qui m'avaient arretee depuis le debut de la session.",
+    "A4_SAP_SHARE": "INCONCLUANT sur M01 ET M03 : 'Diese Woche hast du keine Einsätze' (KW43, semaine reelle). Corrobore independamment le constat de S1-planung (aucun MA nomme sur KW45 A-G) -- les deux sujets de jeu testes n'ont simplement AUCUNE Schicht cette semaine. Pronostic code (BLANC a construire, schichtModell ne reprend jamais sap/shareId) inchange, toujours pas confirme/infirme a l'ecran. Detail : BLANCS.jsonl#BLANC-S1-MA-A4-554-1-KW43-SANS-EINSATZ.",
+    "WORTLAUT_554_1_MATERIEL": "Code confirme EXISTANT avant la connexion (grep : MaSchichtInfo.jsx data-anker=ma-schicht-material, planNachricht.js materialText avec einheit+tagesStatus) -- POSSIBLE CORRECTION d'un diagnostic anterieur (COUVERTURE-WORTLAUT disait 554 AUCUNE_PREUVE_DU_TOUT, a signaler a la coordination comme peut-etre obsolete). Non confirme a l'ecran cette passe, meme cause (0 Einsatz).",
+    "S018": "RECONFIRME PASS (lecture) sur M01 et M03 : section visible, etat 'keine'.",
+    "S012": "RECONFIRME PASS sur M03 apres correction d'un bug de MON PROPRE script (voir ist/demandes-ma.json#S012-MM01..05.reconfirmation) -- premier essai sur M01 avait par erreur sauvegarde le Profilfoto au lieu du Nachweis (locator non scope). Nachweis reel depose, toast correct, bouton ansehen present, persiste au reload. Effet de bord note (Profilfoto de M01 modifie) -- compte de jeu, pas une personne reelle, pas de revert tente.",
+    "S021": "RECONFIRME BLOCKED_ENV sur M01 et M03, meme cause que A4 (0 Einsatz cette semaine -- pas d'accordeon PSA sans mission). Confirme desormais aussi pour la semaine REELLE (KW43), pas seulement KW48 comme precedemment note.",
+    "script_ecrit": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs -- corrige en cours de passe (scope .fin-form), pret a rejouer tel quel sur M02/M04/M05 ou une semaine future (KW45) si une connexion suivante le permet.",
+    "pas_fait_cette_passe": "A19 (emulation mobile) -- explicitement reporte par le coordinateur a apres la pose du train 3. M02/M04/M05 non rejoues (meme resultat KW43 tres probable, root cause deja confirme 2/5, pas juge utile de consommer plus de temps de connexion dessus avant l'echeance).",
+    "prochaine_etape": "Ecrire << S1-ma : creneau rendu >> dans COORDINATION.md, commit/push, puis attendre le relais suivant (Lohn, puis LN+Statistik, selon l'ordre connu)."
+  },
+  "PREP_TRAIN3_02H25_UTC_REEL_SCRIPTS_NOTIFY_A19_PRETS": {
+    "quand_reel_utc": "2026-10-23T02:34:42.897Z",
+    "action": "Sans connexion (train 3 pas encore pose). Deux scripts ecrits + un module d aides partage, verifies node --check seulement.",
+    "fichiers": [
+      "scripts/sim5/push-essai-aides.mjs",
+      "scripts/sim5/train3-notify-push-essai.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]",
+      "scripts/sim5/train3-A19-mobile-push.mjs <BUILD_ATTENDU> [compte=p-sim5-m02]"
+    ],
+    "mecanique": "pushProbeSenden/push_probe_anfordern (PAS l edge function notify) -> push-dispatch -> sw.js showNotification -> reg.getNotifications() cote page = preuve de reception reelle, texte tronque a 160 caracteres comme demande.",
+    "A4_554_S021_analyse": "Meme cause racine : aucun MA nomme sur KW43 (semaine reelle courante). KW43 est en octobre (mois clos, regle de la maison) -- une Schicht nommee devrait donc se creer sur KW45, pas KW43. Geste de nomination hors de mon perimetre d ecriture (S1-planung).",
+    "prochain_pas": "A la pose du train 3 : lire le nom du bundle (BUILD_ATTENDU reel), passer les deux scripts avec ce parametre. Rejouer creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs dès qu un des 5 sujets est nomme sur une Schicht KW45 avec sap_nr/share_id/materiel/PSA."
+  },
+  "CRENEAU_DURCHFUEHRUNG_02H55_UTC_REEL_SCRIPT_PRET_SANS_CONNEXION": {
+    "quand_reel_utc": "2026-10-23T02:53:43.897Z",
+    "mandat": "p-sim5-m01 : saisir debut/fin/pause d une Schicht au plan, dans la Durchfuehrung.",
+    "action": "Aucune connexion (attente explicite du tour, consigne de la principale). Script ecrit et verifie node --check seulement.",
+    "fichier": "scripts/sim5/creneau-s1ma-durchfuehrung-zeiterfassung.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]",
+    "obstacles_identifies_au_code_a_confirmer_ecran": [
+      "Aucun ecran self-saisie generique (MaStunden = rapport lecture seule).",
+      "Seul chemin : carte ma-sakra-zeit, conditionnee par sakraHeute (role Sakra + jour EXACTEMENT aujourd hui).",
+      "Aujourd hui = 23.10.2026 = octobre = mois clos -- le script se refuse lui-meme l ecriture ce mois-ci, meme si sakraHeute etait vrai.",
+      "Zeiterfassung.jsx : aucun champ pause (ze-ist-von/ze-ist-bis seulement, istSetzen reporte toujours l ancienne valeur) -- BLANC candidat independant, a confirmer a l ecran."
+    ],
+    "prochain_pas": "Attendre l ouverture explicite du tour par la coordination, puis lancer le script avec le BUILD_ATTENDU reel."
+  },
+  "CRENEAU_DURCHFUEHRUNG_02H58_UTC_REEL_JOUE_AUCUNE_SCHICHT": {
+    "quand_reel_utc": "2026-10-23T02:59:15.859Z",
+    "compte": "p-sim5-m01",
+    "build_servi": "index-6_SYAMZ3.js",
+    "resultat": "Aucune Schicht trouvee (ni ma-plan-naechste ni ma-sakra-zeit) -- dit tel quel, aucune ecriture tentee.",
+    "preuve": "evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/mesure-2026-10-23T02-58-39-991Z.json",
+    "prochain_pas": "Attendre que S1-planung nomme M01 (ou un autre des 5) sur une Schicht. Rejouer alors ce meme script -- deux obstacles additionnels resteront probablement : sicht=sakra exige le jour exact + aucun champ pause n existe (a reconfirmer ce jour-la)."
+  },
+  "PREP_TRAIN4_03H40_UTC_REEL_SCRIPT_AVIS_SCHULUNG_PRET": {
+    "quand_reel_utc": "2026-10-23T03:36:31.735Z",
+    "mandat": "Lire, a la pose du train 4, l avis de Schulung recu par p-sim5-m04 (Daria Muster) : dans l app + push, date/lieu/intitule, langue du lecteur, pour inscription/modification/annulation.",
+    "action": "Aucune connexion (preparation seule). Script ecrit, verifie node --check seulement.",
+    "fichier": "scripts/sim5/creneau-s1ma-train4-avis-schulung.mjs <BUILD_ATTENDU> [compte=p-sim5-m04]",
+    "obstacles_identifies_au_code_a_confirmer_ecran": [
+      "Aucun champ lieu/ort dans le formulaire Schulung (VerwaltungBereich.jsx) ni dans la notif (ereignisse.js) -- absent de toute la chaine, pas un oubli du seul avis.",
+      "Aucun geste inscription/modification/annulation cote Mitarbeiter -- seul ecran = registre legal lecture seule (MEINE UNTERWEISUNGEN & SCHULUNGEN, ArbSchG Par.12)."
+    ],
+    "lecture_seule": true,
+    "prochain_pas": "A la pose du train 4, lancer le script avec le BUILD_ATTENDU reel. Si aucune Schulung n existe pour M04, le dire tel quel (pas mon geste de la creer)."
+  }
+}

@@ -1,0 +1,45 @@
+// ============================================================
+//  07.11.2026 · Lot ma-checkin-ns (c) — la carte du jour : ponctualité et
+//  statut (maquette MA-App v21 : d<=0 pünktlich, d<=5 knapp, sinon
+//  « verspätet +d′ » ; 5 = puenktlichkeit.toleranzMinuten, LU, pas copié).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import { checkinStatusStufe, aktuellerStatus, CHECKIN_STATUS } from "../checkinStatus.js";
+import { NOTATION_REGELN_STANDARD } from "../../notation/logic.js";
+
+describe("checkinStatusStufe", () => {
+  it("pünktlich ≤ 0, knapp ≤ toleranzMinuten, verspätet +n′", () => {
+    expect(checkinStatusStufe(-12).label).toBe("pünktlich");
+    expect(checkinStatusStufe(0).label).toBe("pünktlich");
+    expect(checkinStatusStufe(1).label).toBe("knapp");
+    expect(checkinStatusStufe(5).label).toBe("knapp");
+    expect(checkinStatusStufe(6)).toEqual({ stufe: "verspaetet", label: "verspätet +6′" });
+    expect(checkinStatusStufe(null).label).toBe("pünktlich");
+  });
+  it("le seuil est celui de la notation (un seul chiffre) et suit une règle changée", () => {
+    expect(NOTATION_REGELN_STANDARD.puenktlichkeit.toleranzMinuten).toBe(5);
+    expect(checkinStatusStufe(8, 10).label).toBe("knapp");
+    expect(fs.readFileSync("src/modules/antraege/checkinStatus.js", "utf8")).toMatch(/puenktlichkeit\.toleranzMinuten/);
+  });
+});
+
+describe("aktuellerStatus · les trois statuts de la maquette", () => {
+  it("le dernier geste fait", () => {
+    expect(CHECKIN_STATUS.map((s) => s.label)).toEqual(["🚗 unterwegs", "🟢 vor Ort", "🏁 feierabend"]);
+    expect(CHECKIN_STATUS.map((s) => s.toast)).toEqual(["🚗 unterwegs gemeldet", "🟢 vor Ort gemeldet", "🏁 Feierabend gemeldet"]);
+    expect(aktuellerStatus(null)).toBeNull();
+    expect(aktuellerStatus({ unterwegsAm: "x" })).toBe("unterwegs");
+    expect(aktuellerStatus({ unterwegsAm: "x", vorOrtAm: "y" })).toBe("vorort");
+    expect(aktuellerStatus({ vorOrtAm: "y", feierabendAm: "z" })).toBe("feierabend");
+  });
+  it("l'écran : « vor Ort » passe par checkinBuchen (ses gardes) AVANT le statut ; aucune clef state:anwesen", () => {
+    const src = fs.readFileSync("src/modules/antraege/components/MaSonstigeAntraege.jsx", "utf8");
+    const i = src.indexOf("await sa.checkinBuchen(");
+    const j = src.indexOf('await melden(s, "vorort")');
+    expect(i).toBeGreaterThan(0);
+    expect(j).toBeGreaterThan(i);
+    const mod = fs.readFileSync("src/modules/antraege/checkinStatus.js", "utf8");
+    expect(mod).not.toMatch(/["'`]state:anwesen|sSet\(|sGet\(/);
+  });
+});

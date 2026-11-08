@@ -32,6 +32,9 @@ const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const AKTE = lis("../../../modules/projekte/components/AkteAnsicht.jsx");
 const WIRT = lis("../../../modules/statistik/components/Wirtschaft.jsx");
 const COCK = lis("../../../modules/statistik/components/WirtschaftCockpit.jsx");
+// AUD-D17-005 (04.11.2026) : la série des recettes a quitté l écran pour
+// `erloesBewegungen` (modules/statistik/wirtschaft.js), lue sur le registre entier.
+const WLOG = lis("../../../modules/statistik/wirtschaft.js");
 
 // ------------------------------------------------------------
 //  S184-1 (M) — « Nichts offen » sans avoir lu un seul document
@@ -74,14 +77,20 @@ describe("S188-7 / S188-8 — le chantier lu est celui de la LIGNE, partout", ()
     // chantier avec les recettes d un autre.
     for (const motif of [
       /clean\(k\.baustelle\) === clean\(selEff\)/,
-      /clean\(f\.baustelle\) !== clean\(selEff\)/,
+      // AUD-D17-005 : le filtre des factures vit dans `erloesBewegungen`, qui
+      // reçoit `selEff` — et la part de la Baustelle (`rechnungsAnteil`).
+      /erloesBewegungen\(geld, forderungen, selEff\)/,
       /clean\(b\.baustelle\) === clean\(selEff\)/,
       /\{ \.\.\.form, baustelle: selEff, ursacheArt:/,
       /befundAnlegen\(\{ \.\.\.form, baustelle: selEff,/,
     ]) expect(WIRT, String(motif)).toMatch(motif);
+    expect(WLOG).toMatch(/const q = rechnungsAnteil\(r, baustelle\);/);
+    expect(WLOG).toMatch(/if \(!\(q > 0\) \|\| !datum\) continue;/);
     // Et les listes de dependances suivent, sinon le memo garderait l ancien.
     expect(WIRT).toMatch(/\[kostenPositionen, selEff\]/);
-    expect(WIRT).toMatch(/\[forderungen, kostenPositionen, selEff, achse\]/);
+    // R3.4 S1 : la série lit `zeile` (kostenJeTag), plus les seules positions.
+    // AUD-D17-005 : + `geld` (le registre entier des factures).
+    expect(WIRT).toMatch(/\[geld, forderungen, zeile, selEff, achse\]/);
     expect(WIRT).toMatch(/\[qB\.data, selEff\]/);
     // L ancienne forme a disparu de ces cinq endroits.
     expect(WIRT).not.toMatch(/clean\(k\.baustelle\) === clean\(sel\)\)/);
@@ -104,15 +113,20 @@ describe("S188-7 / S188-8 — le chantier lu est celui de la LIGNE, partout", ()
 describe("S189-2 — une facture dit son net, son brut et son restant", () => {
   it("le fakture se lit du net, puis du brut, puis du restant", () => {
     expect(COCK || WIRT).toBeTruthy();
-    expect(WIRT).toMatch(/const fakturiert = f\.netto != null \? \+f\.netto/);
-    expect(WIRT).toMatch(/: \(f\.betrag != null \? \+f\.betrag : \+f\.offen \|\| 0\);/);
+    // AUD-D17-005 : même ordre (net, puis brut), dans `serienRechnungen` ;
+    // le dernier repli est désormais encaissé + restant (= le facturé), plus
+    // le seul restant. La série lit ensuite `r.netto` × la part de la Baustelle.
+    expect(WLOG).toMatch(/netto: f\.netto != null \? \+f\.netto : \(f\.betrag != null \? \+f\.betrag : R2\(\(\+f\.eingNetto \|\| 0\) \+ \(\+f\.offen \|\| 0\)\)\)/);
+    expect(WLOG).toMatch(/const fakturiert = R2\(\(\+r\.netto \|\| 0\) \* q\);/);
+    expect(WLOG).not.toMatch(/art: "erloes_fakturiert",\s*betrag: \+?[a-z]\.offen/);
     // L ancienne lecture — le seul `offen` — ne revient pas.
     expect(WIRT).not.toMatch(/art: "erloes_fakturiert",\s*\n\s*betrag: f\.offen,/);
   });
 
   it("et l encaisse devient sa propre serie, au lieu de manquer", () => {
-    expect(WIRT).toMatch(/const eingegangen = \+f\.eingNetto \|\| 0;/);
-    expect(WIRT).toMatch(/art: "erloes_eingegangen"/);
+    // AUD-D17-005 : l encaissé reste sa propre série, dans `erloesBewegungen`.
+    expect(WLOG).toMatch(/const eingegangen = R2\(\(\+r\.eingNetto \|\| 0\) \* q\);/);
+    expect(WLOG).toMatch(/art: "erloes_eingegangen"/);
   });
 
   it("et la regle : une facture payee ne vaut plus ZERO de chiffre d affaires", () => {

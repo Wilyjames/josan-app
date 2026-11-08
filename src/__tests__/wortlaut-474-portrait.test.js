@@ -61,8 +61,11 @@ describe("Wortlaut 474 ① — l'ordre des blocs, une seule source", () => {
     expect(TELEFON_HOCH).toBe("(max-width:620px)");
     expect(CSS).toContain(".pa2-koerper.pa2-auf");
   });
-  it("la bande Josan descend au téléphone, sur le Wochenplan seulement", () => {
-    expect(bandInDerReihe(true, "plan")).toBe(true);
+  // r363.8 · Wortlaut 556 (Inhaber 01.11., über Deploy) : « Ça ne doit jamais être en début de page. Jamais. »
+  // La rangée des dépliants est EN HAUT du Wochenplan au téléphone (502) : la bande n'y descend plus,
+  // la coque la pose repliée en FIN de page (banc wortlaut-556-josan-nie-oben). Avant : (true,"plan") → true.
+  it("la bande Josan ne descend plus dans la rangée du haut (556) : ni au téléphone, ni au bureau", () => {
+    expect(bandInDerReihe(true, "plan")).toBe(false);
     expect(bandInDerReihe(true, "lage")).toBe(false);
     expect(bandInDerReihe(false, "plan")).toBe(false);
   });
@@ -169,7 +172,11 @@ describe("Wortlaut 474 ⑥ — la feuille", () => {
     // que des blocs WORTLAUT de numero superieur, et la feuille se ferme.
     expect(debut).toBeGreaterThan(0);
     expect(fin).toBeGreaterThan(debut);
-    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim();
+    // R35 3.5 : la feuille se ferme sur le seul appendice Tablette (src/styles/tablet.js,
+    // garde par r35-tablet-touch-und-satzmatrix.test.js) ; il ne compte pas comme bloc.
+    // r363.6 (Auflage K1-PRÜFER-R7 6540393702 B1) : danach der Qualitäts-Anhang
+    // (src/styles/qualitaet.js, bewacht in r35-tablet-touch-und-satzmatrix ⑥), ebenfalls kein Block.
+    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim().replace(/`\+TABLET_CSS\+QUALITAET_CSS;$/, "`;");
     expect(reste.endsWith("`;")).toBe(true);
     const nummern = [...reste.matchAll(/^\s*WORTLAUT (\d+)\b/gm)].map((m) => Number(m[1]));
     if (reste !== "`;") expect(reste.startsWith("/*")).toBe(true);

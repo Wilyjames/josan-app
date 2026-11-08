@@ -106,8 +106,21 @@ describe("BUGS-947 L04 · S128-6 · la cause de l inconnu se distingue", () => {
     // Les deux partent AVANT que l un ait rempli le cache : le second a donc
     // deja franchi le retour anticipe quand le premier y ecrit.
     const [a, b] = await Promise.all([geocodeMitGrund(adresse), geocodeMitGrund(adresse)]);
-    expect(a.punkt, "le premier trouve").toEqual({ lat: 49.3167, lon: 8.4333 });
-    expect(b.grund, "le second prend un 429").toBe("zu_viele_anfragen");
+    //  25.10.2026 — CES DEUX LIGNES EPINGLAIENT LE VAINQUEUR DE LA COURSE, et
+    //  `Promise.all` ne le designe pas : le simulacre donne le 200 au premier
+    //  appel qui atteint `fetch`, pas au premier de la liste. Sous la charge de
+    //  la suite complete l ordonnancement s inverse, `a` prend le 429 et la
+    //  clause rougit sur un produit INTACT — mesure : verte seule (8/8) et avec
+    //  son voisin (14/14), rouge dans la suite entiere seulement.
+    //
+    //  CE QUE LA CLAUSE DIT DANS SON TITRE NE BOUGE PAS D UN MOT : un refus
+    //  concurrent n efface pas le point qu un AUTRE appel a trouve. On mesure
+    //  donc la PAIRE — l un trouve, l autre est refuse — et non lequel des deux.
+    const trouve = [a, b].filter((r) => r.punkt);
+    const refuse = [a, b].filter((r) => r.grund === "zu_viele_anfragen");
+    expect(trouve.length, "un seul des deux trouve").toBe(1);
+    expect(trouve[0].punkt, "et il trouve le bon point").toEqual({ lat: 49.3167, lon: 8.4333 });
+    expect(refuse.length, "l autre prend un 429").toBe(1);
     expect(GEO[Object.keys(GEO)[0]], "LE POINT TROUVE SURVIT AU REFUS CONCURRENT")
       .toEqual({ lat: 49.3167, lon: 8.4333 });
   }, 20000);

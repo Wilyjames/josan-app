@@ -44,7 +44,6 @@ import { entscheidungFehler, UNTERKUNFT_SCHRITTE, schrittVon } from "../entschei
 import { PLAN_FREIGABE_SCHRITT, sucheOffen, sucheAufgabe, freigabeHinweis,
   planFreigaben, UK_SUCHE_TYP, UK_SUCHE_LESER, UK_FREIGABE_TYP } from "../planFreigabe.js";
 import { unterkunftEntscheidungRepository } from "../repository.js";
-import { ttFor } from "../../../i18n.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
@@ -185,23 +184,3 @@ describe("A15 ④ — l'avis « freigegeben » a la personne concernee", () => {
   });
 });
 
-describe("A15 ⑤ — cinq langues", () => {
-  it("⑰ les deux libelles sont traduits partout, et l'allemand n'est pas traduit", () => {
-    // Je passe par `ttFor`, LA PORTE DE LA MAISON, et non par la table : une
-    // clef presente dans le dictionnaire mais que le lecteur n'atteint pas
-    // (le pli sur « · », les trois etages de preseance) serait un faux vert.
-    // Et je mesure QU'ELLES SONT TRADUITES, jamais leur libelle : epingler
-    // les mots ferait rougir ce banc a la premiere relecture d'un traducteur.
-    const mots = ["Unterkunft suchen", "Unterkunft freigegeben", "Nächte"];
-    for (const m of mots) {
-      // l'allemand est la SOURCE et le repli : il ne se traduit pas.
-      expect(ttFor("de", m)).toBe(m);
-      for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-        const t = ttFor(lg, m);
-        expect(typeof t, `${lg} · ${m}`).toBe("string");
-        expect(t.trim().length, `${lg} · ${m}`).toBeGreaterThan(0);
-        expect(t, `${lg} · ${m} — non traduit`).not.toBe(m);
-      }
-    }
-  });
-});

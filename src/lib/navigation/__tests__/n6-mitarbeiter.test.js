@@ -48,6 +48,9 @@ describe("N6 · étage 2 : la coque du Mitarbeiter", () => {
   });
 
   it("les onglets de l'adresse sont exactement ceux de la barre", () => {
-    for (const t of MA_ADRESS_TABS) expect(MA, t).toContain(`["${t}",tt(`);
+    // 07.11 T2-a v20 (recalage nommé) : antr et profil sortent de la barre mais gardent leur écran
+    // (tab==="antr" / tab==="profil") ; toute adresse a un écran, et la barre n'a que des adresses.
+    for (const t of MA_ADRESS_TABS) expect(MA.includes(`["${t}",tt(`) || MA.includes(`tab==="${t}"`), t).toBe(true);
+    for (const t of ["antr", "profil"]) expect(MA, t).not.toContain(`["${t}",tt(`);
   });
 });

@@ -9,21 +9,70 @@
 // body : { action:"lesen" } | { action:"setzen", domain:"planung", wert:"tables"|"kv" }
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
+//  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
+//  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
+//  (josan-cockpit.de, www), Staging (workers.dev), die iOS-Schale
+//  (capacitor://localhost, https://localhost) und die Entwicklung
+//  (http://localhost / 127.0.0.1, jeder Port). Ein anderer Ursprung erhält
+//  keinen Allow-Origin-Kopf (der Browser gibt die Antwort nicht heraus), seine
+//  Vorab-Anfrage (OPTIONS) ein 403. Aufrufe ohne Origin (Server, Skripte)
+//  bleiben, wie sie waren : der JWT entscheidet.
+//  Dieser Block steht wortgleich in jeder Funktion, die der Browser ruft
+//  (der Deploy lädt nur index.ts hoch) ; die Bank src/__tests__/s2/s2-edge-funktionen vergleicht sie.
+const CORS_URSPRUENGE = [
+  "https://josan-cockpit.de",
+  "https://www.josan-cockpit.de",
+  "https://josan-app-staging.josan-cockpit.workers.dev",
+  "capacitor://localhost",
+  "https://localhost",
+];
+function ursprungErlaubt(origin: string | null): boolean {
+  const o = String(origin || "");
+  return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
+}
+function corsKoepfe(origin: string | null): Record<string, string> {
+  const k: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
+  return k;
+}
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
+      { status: ursprungErlaubt(origin) ? 200 : 403, headers: corsKoepfe(origin) });
+  }
+  const antwort = await behandeln(req);
+  const h = new Headers(antwort.headers);
+  for (const [k, v] of Object.entries(corsKoepfe(origin))) h.set(k, v);
+  return new Response(antwort.body, { status: antwort.status, statusText: antwort.statusText, headers: h });
+}
+// ---- /s2:cors
 const json = (obj: unknown, status = 200) =>
-  new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+  new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
 // Domaines basculables — liste blanche : une clé inconnue ne doit pas polluer
 // la config runtime (elle serait invisible et impossible à annuler depuis l'UI).
-const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn", "material", "verwaltung"];
+const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn", "material", "verwaltung",
+  // W2 Stufe D (27.10.2026) : où vivent les binaires file:/foto: (lib/dateienSpeicher.js).
+  "dateien"];
+// EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
+// pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
+const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+// ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
+function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
+  return !antwort?.error && antwort?.data === true;
+}
+// ---- /s2:rechtUrteil
+
+const behandeln = async (req: Request): Promise<Response> => {
+  // AUD-BACK-G6-027 (04.11.2026) : die Antworten der Funktionen sind deutsch.
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
   try {
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } });
@@ -32,9 +81,14 @@ Deno.serve(async (req) => {
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
-    const { data: prof } = await admin.from("profiles").select("role,drole,droles").eq("id", u.user.id).maybeSingle();
-    const rollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
-    if (!(prof?.role === "disposition" && rollen.some((r) => r === "master" || r === "chefin")))
+    // A02 (26.10.2026) : meme garde qu'admin-accounts — un compte EXPLICITEMENT
+    // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
+    const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
+    // W4 · 27.10.2026 : droit nommé `sonder.vollzugriff` (role_permissions) ; la liste = repli sans migration W4.
+    // AUD-BACK-G6-025 (04.11.2026) : UN ÉCHEC DE LA VÉRIFICATION EST UN NON —
+    // plus de repli sur la liste master/chefin (même règle qu'admin-accounts).
+    const vollzugriff = rechtUrteil(await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" }));
+    if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
       return json({ error: "Keine Berechtigung" }, 403);
 
     const body = await req.json().catch(() => ({}));
@@ -63,12 +117,17 @@ Deno.serve(async (req) => {
         einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
         fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
         material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
       };
       const alleRollen = (p: any): string[] => {
         if (p.role === "mitarbeiter") return ["mitarbeiter"];
         const v1 = [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])].filter(Boolean);
         const v2 = v1.map((d: string) => V1_V2[d]).filter(Boolean);
-        return v2.length ? [...new Set(v2)] : (p.rolle ? [p.rolle] : []);
+        // A03 : comme aktuelle_rollen() — principal (rolle) ET profils v1, unis.
+        return [...new Set([...(p.rolle ? [p.rolle] : []), ...v2])];
       };
       const dispoOhnePlanSelect = aktiv.filter((p: any) =>
         p.role === "disposition" && p.rolle
@@ -109,6 +168,10 @@ Deno.serve(async (req) => {
         einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
         fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
         material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
       };
       const { data: alle } = await admin.from("profiles")
         .select("id,email,role,drole,droles,rolle,aktiv");
@@ -123,7 +186,10 @@ Deno.serve(async (req) => {
       if (!body?.trocken) {
         for (const z of plan) {
           const { error } = await admin.from("profiles").update({ rolle: z.nach }).eq("id", z.id);
-          if (error) return json({ error: "profiles.rolle: " + error.message, plan }, 500);
+          if (error) {   // AUD-BACK-G6-026 : der rohe Text bleibt im Server-Protokoll
+            console.error("konfig profiles.rolle:", error.message);
+            return json({ error: "Rolle konnte nicht gesetzt werden (Details im Server-Protokoll).", plan }, 500);
+          }
         }
       }
       return json({ ok: true, simulation: !!body?.trocken, geaendert: plan.length, plan });
@@ -132,17 +198,30 @@ Deno.serve(async (req) => {
     if (body?.action === "setzen") {
       const domain = String(body.domain || "");
       const wert = String(body.wert || "");
-      if (!DOMAENEN.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
-      if (wert !== "kv" && wert !== "tables") return json({ error: "wert muss kv|tables sein" }, 400);
+      if (!DOMAENEN.includes(domain) && !DATEI_SCHALTER.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
+      // P15 (26.10.2026) : le journal passe par un état intermédiaire « dual »
+      // (KV + table, lecture unie) avant « tables ». Les autres domaines n'en
+      // ont pas de branche : pour eux, « dual » reste refusé.
+      const erlaubt = domain === "verlauf" ? ["kv", "dual", "tables"]
+        : domain === "dateien" ? ["kv", "dual", "storage"]
+        : DATEI_SCHALTER.includes(domain) ? ["kv", "dual", "storage"] : ["kv", "tables"];
+      if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
       const neu = { ...karte, [domain]: wert };
       const { error } = await admin.from("app_config")
         .upsert({ key: "read_from", value: neu, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
           { onConflict: "key" });
-      if (error) return json({ error: "app_config: " + error.message }, 500);
+      if (error) {   // AUD-BACK-G6-026
+        console.error("konfig app_config:", error.message);
+        return json({ error: "Schalter konnte nicht gespeichert werden (Details im Server-Protokoll)." }, 500);
+      }
       return json({ ok: true, read_from: neu });
     }
     return json({ ok: true, read_from: karte });
   } catch (e) {
-    return json({ error: String((e as Error)?.message || e) }, 500);
+    // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
+    console.error("konfig error:", e);
+    return json({ error: "Interner Fehler — Details im Server-Protokoll." }, 500);
   }
-});
+};
+
+Deno.serve((req) => mitCors(req, behandeln));

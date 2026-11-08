@@ -1667,7 +1667,7 @@ async function medDokumentAnlegen(page, { ablauf = null, datum, datei = null }) 
  *  pictogramme (VerwaltungBereich.jsx l.241). ② Le `<summary>` de l archive
  *  s ecrit « 🗃 {tt("Archivierte Dokumente")} » : meme regle, on vise 🗃. */
 async function archivOeffnen(page, o) {
-  const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine", Z_KASTEN);
+  const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen", Z_KASTEN);
   if (!nav.ok) return { ok: false, grund: nav.grund };
   let wahl = await op(page, { op: "feldSel", spec: Z_KASTEN, sel: "select.w-text", wert: maName(MED_MA) });
   // 09.10.2026 : sous la JosanWahl (`verwaltung.ma-wahl`), l homme se

@@ -1,3 +1,5 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  01.10.2026 · MISSION E2b, APPELANT 2 : `modules/lohn/logic.js` —
 //  `lohnEinsatz` (donc `berechneLohnMonat`, `maVerlauf`, `maMonatDetail`) et
@@ -28,8 +30,8 @@ import { welt, einsaetzeVon, SD, MA_A, MA_B, KATEGORIEN_A } from "./e2b-welt.js"
 const VERSION = [{ id: "g1", mitarbeiterId: MA_A.id, art: "grundlohn", wert: 16.5, gueltigAb: "2026-10-01" }];
 const EINS = einsaetzeVon(welt());
 const kats = (monat) => new Map([[MA_A.name, KATEGORIEN_A.filter((k) => k.datum.slice(0, 7) === monat)]]);
-const zeile = (csv, name) => csv.trim().split("\n").find((l) => l.includes(name)).split(";");
-const kopf = (csv) => csv.split("\n")[0].split(";");
+const zeile = (csv, name) => csv.trim().split(/\r?\n/).find((l) => l.includes(name)).split(";");
+const kopf = (csv) => csv.split(/\r?\n/)[0].split(";");
 const spalte = (csv, name, col) => zeile(csv, name)[kopf(csv).indexOf(col)];
 
 afterEach(() => { konditionenAnwenden(null); });
@@ -62,8 +64,8 @@ describe("E2b ② KETTE : la semaine à cheval sur le 1er octobre, sur sept surf
 
   it("sans version : septembre 136 € de Grundlohn, octobre 353 €", () => {
     konditionenAnwenden([]);
-    expect(spalte(messen("2026-09").csv, MA_A.name, "Grundlohn")).toBe("136.00");
-    expect(spalte(messen("2026-10").csv, MA_A.name, "Grundlohn")).toBe("353.00");
+    expect(spalte(messen("2026-09").csv, MA_A.name, "Grundlohn")).toBe("136,00");
+    expect(spalte(messen("2026-10").csv, MA_A.name, "Grundlohn")).toBe("353,00");
   });
 
   it("avec la version : septembre ne bouge pas d'un centime, sur chaque surface", () => {
@@ -83,21 +85,21 @@ describe("E2b ② KETTE : la semaine à cheval sur le 1er octobre, sur sept surf
     konditionenAnwenden(VERSION);
     const m = messen("2026-10");
     // 01.10 100 SI 8 h × 18,50 + 02.10 250 BE 8 h × 18,00 + 04.10 5 h × 18,50
-    expect(spalte(m.csv, MA_A.name, "Grundlohn")).toBe("384.50");
+    expect(spalte(m.csv, MA_A.name, "Grundlohn")).toBe("384,50");
     // Zuschläge du dimanche soir : 2,840909… h·taux, au taux du jour
-    expect(spalte(m.csv, MA_A.name, "Zuschlaege")).toBe("52.56");
-    expect(spalte(m.csv, MA_A.name, "AbwesenheitBezahlt"), "Urlaub du 05.10 × 16,50").toBe("132.00");
-    expect(spalte(m.csv, MA_B.name, "Grundlohn"), "l'autre homme n'a pas de version").toBe("288.00");
+    expect(spalte(m.csv, MA_A.name, "Zuschlaege")).toBe("52,56");
+    expect(spalte(m.csv, MA_A.name, "AbwesenheitBezahlt"), "Urlaub du 05.10 × 16,50").toBe("132,00");
+    expect(spalte(m.csv, MA_B.name, "Grundlohn"), "l'autre homme n'a pas de version").toBe("288,00");
   });
 
   it("les sept surfaces disent le même euro d'octobre", () => {
     konditionenAnwenden(VERSION);
     const m = messen("2026-10");
-    const brutto = +spalte(m.csv, MA_A.name, "Brutto");
+    const brutto = +spalte(m.csv, MA_A.name, "Brutto").replace(",", ".");
     expect(brutto).toBe(569.06);
     expect(m.res.rows.find((r) => r.name === MA_A.name).brutto).toBeCloseTo(brutto, 2);
     expect(m.einheit.karte[namensSchluessel(MA_A.name)].brutto).toBe(brutto);
-    expect(+spalte(m.gesamt, MA_A.name, "Brutto")).toBe(brutto);
+    expect(+spalte(m.gesamt, MA_A.name, "Brutto").replace(",", ".")).toBe(brutto);
     expect(m.verlauf.rows.find((r) => r.key === "2026-10").brutto, "Verlauf du mois (sans absence)").toBe(geldLinie(384.5 + 52.56));
     const detailGrund = geldLinie(m.detail.reduce((s, r) => s + r.L.grund, 0));
     expect(detailGrund, "détail du PDF").toBe(384.5);

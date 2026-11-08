@@ -35,6 +35,19 @@
 //  son témoin contraire — une période qui COMMENCE dans le mois clos est
 //  refusée avec son motif, sinon ce banc ne prouverait que l'absence de
 //  garde, pas sa moitié manquante.
+//
+//  28.10.2026 · EXT-05b — LE CONSTAT EST TRANCHÉ PAR L'INHABER, ET CE BANC EST
+//  ADAPTÉ (daté, clause par clause). Inhaber-Entscheid du 28.10.2026
+//  (Koordinator PR #6) : « Eine Rechnung darf auch einem abgeschlossenen
+//  Lohnmonat zugeordnet (bestätigt) werden, denn die Rechnung ändert keinen
+//  Lohn. Der Vorgang wird im Verlauf vermerkt („nach Abschluss zugeordnet“).
+//  `ablehnen` und `aufheben` folgen derselben Regel. » Il n'y a donc plus de
+//  verrou à resserrer : les quatre portes ÉCRIVENT dans le mois clos, et elles
+//  NOTENT chaque mois de paie clos qu'elles touchent — le DÉBUT, la FIN et le
+//  mois du Kasten (`geschlosseneMonate(zrVon, zrBis, tagVonKey(key))`). La
+//  moitié manquante du n°466 (la FIN) est désormais lue, pour le Vermerk.
+//  Les témoins contraires « refusé avec son motif » deviennent « passe, et
+//  noté » ; ce qu'ils prouvaient avant est rappelé à chaque clause.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -87,15 +100,21 @@ beforeEach(() => {
 //  ① LES LIGNES D'AUJOURD'HUI (clause 546)
 // ------------------------------------------------------------
 describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'hui", () => {
-  it("le garde juge `zrVon` et `von`, et réduit au mois par slice(0, 7) — les trois lignes se dérivent du contenu", () => {
+  it("le lecteur juge `zrVon`/`zrBis` et `von`/`bis`, et réduit au mois par slice(0, 7) — les trois lignes se dérivent du contenu", () => {
     const l = SRC.split("\n");
     // BEFUNDE cite l.104 et l.140 ; les correctifs des 16 et 18.10 les ont
     // déplacées DEUX fois. 18.10 : un numéro de ligne cité appartient à une
     // branche — le banc dérive désormais les positions du contenu, et
     // n'affirme que l'EXISTENCE et l'ORDRE, qui sont le constat.
-    const zBest = l.findIndex((z) => z.includes("const zuBest = await rechnungMonatVerriegelt(zrVon);"));
-    const zZeit = l.findIndex((z) => z.includes("const zuZeitraum = await rechnungMonatVerriegelt(von);"));
-    const zMon = l.findIndex((z) => z.includes('const m = String(datum || "").slice(0, 7);'));
+    // 28.10.2026 · EXT-05b — les trois lignes d'aujourd'hui : le garde est
+    // devenu le lecteur du Vermerk (`geschlosseneMonate`), et il reçoit la FIN.
+    // 28.10.2026 (2) · EXT-05b, Abgleich — les arguments se lisent par
+    // `monateZwischen` (tous les mois de la période) et `tageDesKastens` (les
+    // jours du Kasten) : mesuré sur VT2609, le lundi de la semaine 30.11–06.12
+    // notait novembre pour un Kasten qui ne travaille qu'en décembre.
+    const zBest = l.findIndex((z) => z.includes("const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));"));
+    const zZeit = l.findIndex((z) => z.includes("const zuZeitraum = await geschlosseneMonate(...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k))));"));
+    const zMon = l.findIndex((z) => z.includes('tage.map((t) => String(t || "").slice(0, 7))'));
     expect(zMon, "la réduction au mois a disparu").toBeGreaterThanOrEqual(0);
     expect(zBest, "le garde de bestaetigen a disparu").toBeGreaterThan(zMon);
     expect(zZeit, "le garde de zeitraumZuordnen a disparu").toBeGreaterThan(zBest);
@@ -103,28 +122,41 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
 
   it("le correctif n°465 est bien là : la RÉPÉTITION passe devant le verrou", () => {
     const i1 = SRC.indexOf("if (altBest && altBest.bestaetigt");
-    const i2 = SRC.indexOf("const zuBest = await rechnungMonatVerriegelt(zrVon);");
+    const i2 = SRC.indexOf("const zuBest = await geschlosseneMonate(");
     expect(i1).toBeGreaterThan(0);
     expect(i2).toBeGreaterThan(i1);          // l'inverse de l'ordre d'avant
     expect(SRC).toMatch(/n°465/);
-    // Et il ne donne toujours pas la FIN au garde : le constat n°466 tient.
-    expect(SRC).not.toMatch(/rechnungMonatVerriegelt\(zrBis\)/);
-    expect(SRC).not.toMatch(/rechnungMonatVerriegelt\(bis\)/);
+    // 28.10.2026 · EXT-05b — avant : « il ne donne toujours pas la FIN au
+    // garde » (not.toMatch zrBis / bis). Depuis l'Inhaber-Entscheid, la FIN
+    // est lue — pour le Vermerk, plus pour un refus.
+    // 28.10.2026 (2) · Abgleich : la FIN passe par `monateZwischen` (le mois du
+    // milieu d'une période sur trois mois compte aussi).
+    expect(SRC).toMatch(/geschlosseneMonate\(\.\.\.monateZwischen\(zrVon, zrBis\)/);
+    expect(SRC).toMatch(/monateZwischen\(von, bis\)/);
+    expect(SRC).not.toMatch(/rechnungMonatVerriegelt/);
   });
 
-  it("le garde n'est JAMAIS appelé avec la fin de la période", () => {
-    // Tous les appels du fichier, et leur argument.
-    const appels = [...SRC.matchAll(/rechnungMonatVerriegelt\(([^)]*)\)/g)]
-      .map((m) => m[1].trim())
-      .filter((a) => a !== "datum");           // la définition elle-même
-    // TROIS appels, et pas un ne porte une FIN de période : les deux de
-    // l'aller jugent le DÉBUT du Leistungszeitraum, et le troisième — celui
-    // de `ablehnen` (l.210 aujourd'hui, l.186 avant le correctif n°465) — juge le mois du KASTEN, dérivé de sa clé.
-    expect(appels).toEqual(["tag", "zrVon", "von"]); // 16.10 BUGS-947 (L09, tranche 2) : le mois du Kasten se derive de lnMonatAusKey — l appel au gabarit est remplace par l aide qui juge `tag` ; toujours AUCUNE fin de periode
-    expect(appels.join(" ")).not.toMatch(/bis/i);
-    // Et le garde ne prend qu'UN argument de date : il ne pourrait pas juger
-    // deux mois même si on le voulait.
-    expect(SRC).toMatch(/async function rechnungMonatVerriegelt\(datum\) \{/);
+  // 28.10.2026 · EXT-05b — CLAUSE INVERSÉE, datée (Inhaber-Entscheid). Avant :
+  // « le garde n'est JAMAIS appelé avec la fin de la période » — trois appels
+  // ["tag", "zrVon", "von"], aucun `bis`, un seul argument de date. Aujourd'hui
+  // le lecteur prend PLUSIEURS jours, et les deux portes de l'aller lui
+  // donnent la FIN.
+  //
+  // 28.10.2026 (2) · EXT-05b, Abgleich — CLAUSE ADAPTÉE, datée. Le Kasten se dit
+  // par SES JOURS (`tageDesKastens`, le lundi seulement à défaut) aux quatre
+  // portes d'un Kasten ; le lot par sa période (ses Kästen sont, par
+  // construction, ceux dont un jour y tombe : hooks.js#baustellenImZeitraum),
+  // par ses Kästen sans période. `aufheben` lit aussi la période de la
+  // Zuordnung qui se détache. L'extraction lit l'appel jusqu'à la fin de sa
+  // ligne (les arguments portent eux-mêmes des parenthèses).
+  it("le lecteur reçoit la fin de la période aux deux portes de l'aller, et le Kasten partout", () => {
+    const appels = [...SRC.matchAll(/await geschlosseneMonate\((.*)\);$/gm)].map((m) => m[1].trim());
+    expect(appels).toEqual([
+      "...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage)",
+      "...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k)))",
+      "...tageDesKastens(key, tage)", "...tageDesKastens(key, tage)",
+      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)"]);
+    expect(SRC).toMatch(/async function geschlosseneMonate\(\.\.\.tage\) \{/);
   });
 });
 
@@ -143,9 +175,12 @@ describe("② bestaetigen : un Leistungszeitraum 28.10 → 30.11 avec novembre C
     expect(r.rec.bestaetigt).toBe(true);
     expect(r.rec.zr_von).toBe(ZR_VON);
     expect(r.rec.zr_bis).toBe(ZR_BIS);
-    // La fin tombe dans le mois clos, et personne ne l'a demandé au garde.
+    // La fin tombe dans le mois clos. 28.10.2026 · EXT-05b — avant : « et
+    // personne ne l'a demandé au garde ». Depuis l'Inhaber-Entscheid, la
+    // Zuordnung NOTE ce mois.
     expect(r.rec.zr_bis.slice(0, 7)).toBe(MONAT_ZU);
     expect((await sidecar())[KASTEN_OKT].zr_bis).toBe(ZR_BIS);
+    expect(r.rec.nach_abschluss).toEqual([MONAT_ZU]);
   });
 
   it("et l'acte part comme un geste ordinaire : trace et deux cloches", async () => {
@@ -159,18 +194,22 @@ describe("② bestaetigen : un Leistungszeitraum 28.10 → 30.11 avec novembre C
     expect(spur[0].details).toMatchObject({ von: ZR_VON, bis: ZR_BIS });
     expect(GESENDET.filter((n) => n.typ === "rechnung_zugeordnet").map((n) => n.an).sort())
       .toEqual(["dispo:chefin", "dispo:projektmanager"]);
-    // Aucun refus n'a été écrit : rien ne dit qu'un mois était arrêté.
+    // Aucun refus n'a été écrit. 28.10.2026 · EXT-05b — avant : « rien ne dit
+    // qu'un mois était arrêté ». Depuis l'Inhaber-Entscheid, le Verlauf le dit.
     expect((await verlaufListe()).some((e) =>
       /geschlossen/i.test(String(e.grund || "") + String(e.nachher || "")))).toBe(false);
+    expect(spur[0].details).toMatchObject({ nachAbschluss: [MONAT_ZU], vermerk: "nach Abschluss zugeordnet" });
   });
 
-  it("TÉMOIN CONTRAIRE : la MÊME période commençant dans le mois clos est refusée, avec son motif", async () => {
+  // 28.10.2026 · EXT-05b (Inhaber-Entscheid) — avant : refusée, rien au sidecar.
+  it("TÉMOIN : la MÊME période commençant dans le mois clos passe aussi, et elle est notée", async () => {
     await monatSchliessen(MONAT_ZU);
-    await expect(rechnungRepository.bestaetigen({
+    const r = await rechnungRepository.bestaetigen({
       key: KASTEN_NOV, nr: NR, betrag: 4800, akteur: AKTEUR,
       baustelle: "B01 Mainz", manuell: true, zrVon: ZR_VON_ZU, zrBis: ZR_BIS,
-    })).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
-    expect((await sidecar())[KASTEN_NOV]).toBeUndefined();
+    });
+    expect((await sidecar())[KASTEN_NOV]).toMatchObject({ nr: NR, bestaetigt: true });
+    expect(r.rec.nach_abschluss).toEqual([MONAT_ZU]);
   });
 
   it("TÉMOIN CONTRAIRE : sans Leistungszeitraum, il n'y a pas de mois à juger (et c'est voulu)", async () => {
@@ -181,9 +220,11 @@ describe("② bestaetigen : un Leistungszeitraum 28.10 → 30.11 avec novembre C
     });
     expect(r.rec.bestaetigt).toBe(true);
     expect(r.rec.zeitraum).toBeUndefined();
-    // L'en-tête du garde le dit (l.73-78) : « sans zeitraum, il n'y a pas de
-    // mois à juger, et une absence de donnée n'est jamais une preuve de
-    // faute ». Ce n'est donc pas la même question que celle du constat.
+    // L'en-tête du garde le disait : « sans zeitraum, il n'y a pas de mois à
+    // juger ». 28.10.2026 · EXT-05b — c'était la porte du Vorschlag 1:1, qui
+    // entrait STILL dans un mois clos. Depuis l'Inhaber-Entscheid, le mois
+    // vient du KASTEN (le lundi de sa semaine, S161-1), et il est noté.
+    expect(r.rec.nach_abschluss).toEqual([MONAT_ZU]);
   });
 });
 
@@ -210,28 +251,36 @@ describe("③ zeitraumZuordnen : le lot de Kästen qui enjambe la clôture", () 
     expect(spur).toHaveLength(1);
     expect(spur[0].details).toMatchObject({ nr: NR, von: ZR_VON, bis: ZR_BIS,
       anzahlBaustellen: 2 });
+    // 28.10.2026 · EXT-05b (Inhaber-Entscheid) : le lot NOTE novembre clos.
+    expect(spur[0].details).toMatchObject({ nachAbschluss: [MONAT_ZU], vermerk: "nach Abschluss zugeordnet" });
+    expect(zuordnung[KASTEN_NOV].nach_abschluss).toEqual([MONAT_ZU]);
   });
 
-  it("TÉMOIN CONTRAIRE : le même lot dont la période COMMENCE en novembre est refusé", async () => {
+  // 28.10.2026 · EXT-05b (Inhaber-Entscheid) — avant : refusé, sidecar vide.
+  it("TÉMOIN : le même lot dont la période COMMENCE en novembre passe aussi, noté", async () => {
     await monatSchliessen(MONAT_ZU);
-    await expect(rechnungRepository.zeitraumZuordnen({
+    const { zuordnung } = await rechnungRepository.zeitraumZuordnen({
       keys: [KASTEN_NOV], nr: NR, betrag: 4800,
       von: ZR_VON_ZU, bis: ZR_BIS, akteur: AKTEUR, baustellen: ["B01 Mainz"],
-    })).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
-    expect(Object.keys(await sidecar())).toHaveLength(0);
+    });
+    expect(zuordnung[KASTEN_NOV]).toMatchObject({ nr: NR, bestaetigt: true, nach_abschluss: [MONAT_ZU] });
   });
 });
 
 // ------------------------------------------------------------
 //  ④ LE TROISIÈME APPEL — L'ALLER ET LE RETOUR NE JUGENT PAS LE MÊME MOIS
 // ------------------------------------------------------------
-describe("④ n°466 · sur le MÊME Kasten de novembre clos : poser passe, refuser est interdit", () => {
-  it("`ablehnen` juge le mois du KASTEN (l.210) et refuse", async () => {
+// 28.10.2026 · EXT-05b — avant : « poser passe, refuser est interdit » (le
+// motif ⑫, le retour mieux gardé que l'aller). L'Inhaber-Entscheid fait suivre
+// la MÊME règle aux deux sens : les deux passent, les deux notent le mois.
+describe("④ n°466 · sur le MÊME Kasten de novembre clos : poser et refuser passent, tous deux notés", () => {
+  it("`ablehnen` juge le mois du KASTEN, passe et le note", async () => {
     await monatSchliessen(MONAT_ZU);
-    await expect(rechnungRepository.ablehnen({
+    const r = await rechnungRepository.ablehnen({
       key: KASTEN_NOV, nr: NR, betrag: 4800, akteur: AKTEUR,
       baustelle: "B01 Mainz", grund: "doppelt",
-    })).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
+    });
+    expect(r.rec).toMatchObject({ abgelehnt: true, nach_abschluss: [MONAT_ZU] });
   });
 
   it("tandis que `bestaetigen` sur ce même Kasten, sans période, ÉCRIT", async () => {
@@ -242,7 +291,8 @@ describe("④ n°466 · sur le MÊME Kasten de novembre clos : poser passe, refu
     });
     expect(r.rec.bestaetigt).toBe(true);
     expect((await sidecar())[KASTEN_NOV].nr).toBe(NR);
-    // C'est le motif ⑫ que la maison connaît (S30, 06.09 : « le retour est
+    expect(r.rec.nach_abschluss, "28.10.2026 : l'aller lit maintenant le Kasten, comme le retour").toEqual([MONAT_ZU]);
+    // C'était le motif ⑫ que la maison connaît (S30, 06.09 : « le retour est
     // mieux gardé que l'aller »), ici sur la même clé et le même argent :
     // l'aller ne demande le mois qu'à la période, le retour le demande au
     // Kasten. Les deux questions sont justes ; c'est de n'en poser qu'une à

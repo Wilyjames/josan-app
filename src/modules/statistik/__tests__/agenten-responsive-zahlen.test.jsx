@@ -168,9 +168,13 @@ describe("(c) les rangees d'actions passent par .kf-lt-akt / .sec-act", () => {
     const st = lire("modules/statistik/components/StatistikBereich.jsx");
     const lo = lire("modules/lohn/components/LohnBereich.jsx");
     // la barre porte les cinq exports : elle DOIT etre dans .sec-act kf-lt-akt
-    const barre = st.slice(st.indexOf('className="sec-act kf-lt-akt"'), st.indexOf("DATEV Lohn") + 40);
-    expect(barre, "les exports vivent dans la barre repliable").toContain("DATEV Buchungen");
-    expect(barre).toContain("DATEV Lohn");
+    // 28.10.2026 · EXT-06b (Koordinator #23, point 1) — les deux boutons portent désormais des
+    // libellés séparés, « DATEV Buchungsstapel (FiBu) » et « DATEV Lohn → Lohn-Monat » ; le toast
+    // du second nomme aussi « DATEV Lohn » plus haut dans le fichier. La barre se borne donc au
+    // libellé du BOUTON. Même zusicherung : les deux exports vivent dans la barre repliable.
+    const barre = st.slice(st.indexOf('className="sec-act kf-lt-akt"'), st.indexOf('{tt("DATEV Lohn → Lohn-Monat")}') + 40);
+    expect(barre, "les exports vivent dans la barre repliable").toContain("DATEV Buchungsstapel (FiBu)");
+    expect(barre).toContain("DATEV Lohn → Lohn-Monat");
     expect(lo).toContain('<div className="sec-act kf-lt-akt">');
   });
 
@@ -284,13 +288,29 @@ describe("(e) les tableaux que les sondes mesurent gardent leur cadre", () => {
   });
 
   it("a9-r01 — la paie du mois garde son cadre .tbl-wrap et ses colonnes", () => {
-    const src = lire("modules/lohn/components/LohnBereich.jsx");
+    const src = lire("modules/lohn/components/StundensatzMatrix.jsx");
     // 05.09.2026 (verificateur) — BANC ADAPTE SUR SON MOTIF. La regle est « la
     // table de la paie existe et vit dans son cadre .tbl-wrap » ; le motif
     // epinglait le litteral `<table className="tbl loehne">`, guillemet
     // fermant compris. Le territoire lohn pose desormais la forme carte a cote
     // (`tbl loehne tbl-karten lohn-tbl`) : la table et son cadre sont intacts,
     // seul le litteral avait vieilli. On lit le JETON de classe.
+    // 31.10.2026 (FEHLER 56) — SEULE L'ADRESSE CHANGE. `bc2594ed9` a sorti la
+    // table `tbl loehne` de `LohnBereich.jsx` vers son propre composant
+    // `StundensatzMatrix.jsx`, cadre `.tbl-wrap` compris. C'est la MEME table
+    // et le MEME cadre : mesure faite, `LohnBereich.jsx` ne porte plus aucun
+    // `<table className="tbl loehne`, et celui que cette sonde mesure est en
+    // `StundensatzMatrix.jsx:44`, dans son `.tbl-wrap`.
+    // 31.10.2026 (auflage A2 du verificateur) — LA PHRASE EST CORRIGEE, PAS
+    // L'ADRESSE. La ligne ci-dessus disait « le seul de tout le code vivant » :
+    // c'est faux. `src/legacy/App.jsx` en porte QUATRE (14074 / 14092 / 14110 /
+    // 14208), dans l'AUTRE cadre `table-scroll tarif-matrix`, et le banc
+    // `src/__tests__/ext08-tarif-matrix.test.js` les y epingle a EXACTEMENT
+    // quatre. Ce sont les matrices de tarifs du legacy, pas la paie du mois.
+    // La phrase juste est donc : `StundensatzMatrix.jsx:44` porte le seul
+    // `<table className="tbl loehne` EN DEHORS de ces quatre. La sonde a9-r01
+    // garde son objet et son adresse; elle cesse de le chercher a une adresse
+    // vide.
     const i = (src.match(/<table className="tbl loehne(?=[\s"])/) || { index: -1 }).index;
     expect(i, "la table de la paie existe").toBeGreaterThan(0);
     expect(src.slice(i - 200, i)).toContain("tbl-wrap");

@@ -1,0 +1,296 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc1c-152-contre-304-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:14:59.814Z",
+ "build_servi": "index-C6paDQ0l.js",
+ "question": "Deux surfaces de paie, le même mois, le même homme, les mêmes deux congés approuvés : Mitarbeiter-Verlauf dit ABW. BEZ. 304,00 € ; Lohn-Monat dit Brutto 152,00 €. Laquelle a raison, et la différence est-elle un écart ou mon mauvais relevé ?",
+ "acquis_a_l_ecran": {
+  "urlaub_approuves_de_cem": [
+   "10.11.26 – 10.11.26 (telefonisch erfasst)",
+   "16.11.26 – 16.11.26 (vom Mitarbeiter beantragt)"
+  ],
+  "jours_ouvres": "10.11.2026 mardi, 16.11.2026 lundi — aucun n'est écarté par le filtre Werktage (nachweis.js:1170)",
+  "grundlohn_lu_a_l_ecran": "Cem 19 €/h ; Daria 17 €/h et « — kein Vertrag — »",
+  "arithmetique": "8 h × 19 € = 152,00 € (un jour) · 16 h × 19 € = 304,00 € (deux jours)"
+ },
+ "sources_de_code": [
+  "src/modules/lohn/components/LohnBereich.jsx:420-435 — kategorienJeMaFuer(monat), la carte que Lohn-Monat reçoit",
+  "src/modules/lohn/nachweis.js:1152-1180 kategorienAusDaten — une journée par jour ouvré, par Antrag genehmigt",
+  "src/modules/lohn/nachweis.js:1251 kategorienVerlauf — l'autre implémentation, celle des surfaces Verlauf",
+  "src/lib/vertrag.js:39 krankBezahlt = istVollzeit — pourquoi Daria ne touche rien"
+ ],
+ "essais": [
+  {
+   "essai": "1 · Lohn-Monat novembre, première arrivée",
+   "mois": "PRÜFASSISTENT · 2026-11",
+   "ligne": {
+    "ok": true,
+    "entete": [
+     "Mitarbeiter",
+     "Einsätze",
+     "Netto h",
+     "Grundlohn",
+     "Zuschläge",
+     "Brutto €",
+     "Abzüge",
+     "Auszahlung €",
+     ""
+    ],
+    "nb_colonnes_entete": 9,
+    "nb_cellules_ligne": 9,
+    "cellules": [
+     {
+      "i": 0,
+      "lbl": null,
+      "texte": "Cem Muster🏖 2 UrlaubAbw. bez. 304,00 €"
+     },
+     {
+      "i": 1,
+      "lbl": "Einsätze",
+      "texte": "0"
+     },
+     {
+      "i": 2,
+      "lbl": "Netto h",
+      "texte": "0:00"
+     },
+     {
+      "i": 3,
+      "lbl": "Grundlohn",
+      "texte": "0,00 €"
+     },
+     {
+      "i": 4,
+      "lbl": "Zuschläge",
+      "texte": "–"
+     },
+     {
+      "i": 5,
+      "lbl": "Brutto €",
+      "texte": "304,00 €"
+     },
+     {
+      "i": 6,
+      "lbl": "Abzüge",
+      "texte": "–"
+     },
+     {
+      "i": 7,
+      "lbl": "Auszahlung €",
+      "texte": "304,00 €"
+     },
+     {
+      "i": 8,
+      "lbl": null,
+      "texte": "🔒 Psychologische Untersuchung +14💶 Lohn freigeben ▾"
+     }
+    ],
+    "chevron": "ferme"
+   },
+   "detail": {
+    "ok": true,
+    "chevron": "ouvert",
+    "nb_detail": 0,
+    "detail": [],
+    "texte_de_la_ligne": "Cem Muster🏖 2 UrlaubAbw. bez. 304,00 €00:000,00 €–304,00 €–304,00 €🔒 Psychologische Untersuchung +14💶 Lohn freigeben ▴"
+   },
+   "bandeau_pruefassistent": "🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG 188 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 KOMMUNIKATION 14 › ▾ Bestätigungen 14 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben VERWALTUNG › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ Abmelden Lohn (automatisch) 66 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohn ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 3 Lage öffnen Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-11 ✓ abschlussbereit Assistent Keine Auffälligkeiten — der Monat kann abgeschlossen werden. Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 966,40 € Brutto gesamt 0 h Stunden 0 Null-Euro-Schicht -8931,20 € gegenüber Vormonat (-90.24 %) ✓ Keine Auffälligkeiten — der Monat kann abgeschlossen werden. KOMMT WIEDE"
+  },
+  {
+   "essai": "2 · Lohn-Monat novembre, après rechargement complet",
+   "mois": "PRÜFASSISTENT · 2026-11",
+   "ligne": {
+    "ok": true,
+    "entete": [
+     "Mitarbeiter",
+     "Einsätze",
+     "Netto h",
+     "Grundlohn",
+     "Zuschläge",
+     "Brutto €",
+     "Abzüge",
+     "Auszahlung €",
+     ""
+    ],
+    "nb_colonnes_entete": 9,
+    "nb_cellules_ligne": 9,
+    "cellules": [
+     {
+      "i": 0,
+      "lbl": null,
+      "texte": "Cem Muster🏖 2 UrlaubAbw. bez. 304,00 €"
+     },
+     {
+      "i": 1,
+      "lbl": "Einsätze",
+      "texte": "0"
+     },
+     {
+      "i": 2,
+      "lbl": "Netto h",
+      "texte": "0:00"
+     },
+     {
+      "i": 3,
+      "lbl": "Grundlohn",
+      "texte": "0,00 €"
+     },
+     {
+      "i": 4,
+      "lbl": "Zuschläge",
+      "texte": "–"
+     },
+     {
+      "i": 5,
+      "lbl": "Brutto €",
+      "texte": "304,00 €"
+     },
+     {
+      "i": 6,
+      "lbl": "Abzüge",
+      "texte": "–"
+     },
+     {
+      "i": 7,
+      "lbl": "Auszahlung €",
+      "texte": "304,00 €"
+     },
+     {
+      "i": 8,
+      "lbl": null,
+      "texte": "🔒 Psychologische Untersuchung +14💶 Lohn freigeben ▾"
+     }
+    ],
+    "chevron": "ferme"
+   },
+   "detail": {
+    "ok": true,
+    "chevron": "ouvert",
+    "nb_detail": 0,
+    "detail": [],
+    "texte_de_la_ligne": "Cem Muster🏖 2 UrlaubAbw. bez. 304,00 €00:000,00 €–304,00 €–304,00 €🔒 Psychologische Untersuchung +14💶 Lohn freigeben ▴"
+   },
+   "ligne_temoin": {
+    "ok": true,
+    "entete": [
+     "Mitarbeiter",
+     "Einsätze",
+     "Netto h",
+     "Grundlohn",
+     "Zuschläge",
+     "Brutto €",
+     "Abzüge",
+     "Auszahlung €",
+     ""
+    ],
+    "nb_colonnes_entete": 9,
+    "nb_cellules_ligne": 9,
+    "cellules": [
+     {
+      "i": 0,
+      "lbl": null,
+      "texte": "Daria Muster🤒 1 Krank"
+     },
+     {
+      "i": 1,
+      "lbl": "Einsätze",
+      "texte": "0"
+     },
+     {
+      "i": 2,
+      "lbl": "Netto h",
+      "texte": "0:00"
+     },
+     {
+      "i": 3,
+      "lbl": "Grundlohn",
+      "texte": "0,00 €"
+     },
+     {
+      "i": 4,
+      "lbl": "Zuschläge",
+      "texte": "–"
+     },
+     {
+      "i": 5,
+      "lbl": "Brutto €",
+      "texte": "0,00 €"
+     },
+     {
+      "i": 6,
+      "lbl": "Abzüge",
+      "texte": "–"
+     },
+     {
+      "i": 7,
+      "lbl": "Auszahlung €",
+      "texte": "0,00 €"
+     },
+     {
+      "i": 8,
+      "lbl": null,
+      "texte": "🔒 Psychologische Untersuchung +14💶 Lohn freigeben ▾"
+     }
+    ],
+    "chevron": "ferme"
+   }
+  },
+  {
+   "essai": "3 · Mitarbeiter-Verlauf, son propre sélecteur sur novembre",
+   "onglet_ouvert": true,
+   "selecteur_avant": "Oktober 2026",
+   "selecteur_apres": "November 2026",
+   "table_zeitraum": {
+    "entete": [
+     "Zeitraum",
+     "Einsätze",
+     "Netto h",
+     "Grundlohn",
+     "Zuschläge",
+     "Abw. bez.",
+     "Brutto €",
+     "Abzüge",
+     "Auszahlung €"
+    ],
+    "lignes": [
+     [
+      "November 2026",
+      "0",
+      "0:00",
+      "0,00 €",
+      "–",
+      "304,00 €",
+      "304,00 €",
+      "–",
+      "304,00 €"
+     ],
+     [
+      "Summe",
+      "0",
+      "0:00",
+      "0,00 €",
+      "–",
+      "304,00 €",
+      "304,00 €",
+      "–",
+      "304,00 €"
+     ]
+    ]
+   },
+   "monats_detail": {
+    "titre": "MONATS-DETAIL · November 2026 — Cem Muster",
+    "jours_cites": [],
+    "urlaub_cite": true
+   }
+  }
+ ],
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

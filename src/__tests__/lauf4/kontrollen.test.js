@@ -267,12 +267,17 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // ses contrôles au passage du jour naturel ; ce doublon ne prouve rien de nouveau),
     // et les gestes d'AMONT — un producteur posé pour qu'un objet existe avant ses
     // consommateurs (14.10 : le projet des Nachträge, parce que les six portes `projekte`
-    // visaient un projet que rien ne semait). Un amont ne porte aucun contrôle PROPRE : il
+    // visaient un projet que rien ne semait ; 05.11 : les commandes PSA et les Schulungen
+    // de novembre, « vorab-november », que les portes de l'Arbeitsschutz lisaient vides). Un amont ne porte aucun contrôle PROPRE : il
     // ne prouve rien, il rend jouable ce qui le suit. S'il en portait un, il doublerait la
     // couverture du passage de sa propre porte — c'est pourquoi la liste reste NOMMÉE ici
     // plutôt qu'ouverte à tout geste sans contrôle.
+    // 05.11.2026 (S1) — LES LECTURES (`|lesung|`, scripts/v10/lauf4/lesungen.mjs) ne
+    // nomment non plus aucun contrôle : une porte « L » n'a pas de contrôle À PROUVER,
+    // et c'est le juge (lesungPruefen) qui nomme les onze s'il la trouve en faute.
+    // Leur banc propre est lesung-portes.test.js.
     for (const g of GESTEN.filter((x) => !x.pruefungen.length))
-      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\||\|projekt-nachtraege-anlegen\|/);
+      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\||\|(projekt-nachtraege-anlegen|vorab-november|lesung)\|/);
   });
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
@@ -286,7 +291,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     expect(wa.length).toBeGreaterThanOrEqual(492);
     for (const p of wa) {
       const g = p.geste;
-      expect(g.erwartet.ergebnis, g.id).toBe("refus");
+      expect(g.erwartet.ergebnis, g.id).toBe(g.erwartet.still && /R3\.3 P2/.test(g.erwartet.still.grund) ? "still" : "refus");   // r35 (28.10.2026, Inhaber) : la porte SILENCIEUSE attend « still », rien écrit (kontrollen.mjs, fin) ; le motif de la garde reste exigé ci-dessous
       if (p.bereich && g.akteur.profil !== "mitarbeiter") {
         expect(darfSchreiben(p.bereich, drole(g.akteur.profil)), `${g.id} : ${g.akteur.profil} a le droit ${p.bereich}`).toBe(false);
         expect(g.erwartet.motif).toBe(wacheMotif(drole(g.akteur.profil), bereichVon(p.bereich).label));
@@ -340,7 +345,21 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (!pass) continue; // hin introuvable dans le code (noté « aucune » par le lot) : pas de comparatif possible
       const t = p.geste.tag;
       const morgen = new Date(pass + "T12:00:00Z"); morgen.setUTCDate(morgen.getUTCDate() + 1);
+      // 05.11.2026 · GS Q2 — la porte JOUÉE peut avoir un `tagCode` (le jour où son
+      // code agit) : le retour ne se joue pas avant lui, il se joue CE jour-là.
+      const code = FAKTEN[p.geste.tor] && FAKTEN[p.geste.tor].tagCode;
+      if (code && code > pass) { expect(t, `${p.geste.id} : tagCode de ${p.geste.tor}`).toBe(code); continue; }
       expect(t === pass || t === morgen.toISOString().slice(0, 10), `${p.geste.id} : passage de ${ref} le ${pass}`).toBe(true);
+    }
+    // 05.11.2026 · GS Q2 — `tagCode` est un PLANCHER : aucun geste d'une porte qui le
+    // porte ne se joue avant (tuevAbweisen : TÜV « bis 03.12 » valable le 03.12, le
+    // refus ne naît que le 04.12 ; placé le 26.11 et le 03.12, le geste ne mesurait rien).
+    const mitCode = Object.entries(FAKTEN).filter(([, f]) => f && f.tagCode);
+    expect(mitCode.length).toBeGreaterThan(0);
+    for (const [porte, f] of mitCode) {
+      const seine = GESTEN.filter((g) => g.tor === porte || g.pruefungen.some((x) => x.porte === porte && x.kontrolle !== "RÜCKWEG"));
+      expect(seine.length, `${porte} : aucun geste`).toBeGreaterThan(0);
+      for (const g of seine) expect(g.tag >= f.tagCode, `${g.id} : avant le tagCode ${f.tagCode} de ${porte}`).toBe(true);
     }
     // chaque essai se joue au jour où l'objet de la porte existe, ou après
     for (const p of PRUEF) expect(p.geste.tag >= FAKTEN[p.porte].tag || p.kontrolle === "RÜCKWEG" || p.grund === "R0" || p.kontrolle === "GOOD ACTOR" || p.geste.kontrollen.includes("GOOD ACTOR"), p.geste.id).toBe(true);
@@ -360,7 +379,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       // un motif de la garde se lit sur son gabarit (src/lib/torwache.js:80-81) ;
       // la phrase de collision aussi (K7, RAPPORTS/K7-SPEC-KONTROLLEN-MOTIF.md) —
       // la clef mesurée (« Kollision: state:material ») est une valeur d'essai,
-      // jamais littérale à src/supabase.js:314, qui n'écrit que « Kollision: " + k ».
+      // jamais littérale à src/supabase.js:360, qui n'écrit que « Kollision: " + k ».
       const teile = quelle === "src/lib/torwache.js:80" ? ["Keine Berechtigung: Rolle „", "darf im Bereich „", "nicht schreiben"]
         : quelle === KOLLISION_QUELLE ? KOLLISION_GABARIT.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3)
         : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);
@@ -399,5 +418,16 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(`${rangs[0][1]}/${rangs[0][2]}`, `${g.tor} : rang annoncé`).toBe(`${i + 1}/${DESTRUKTIV_ECRAN_FINAL_REIHE.length}`);
       expect(uhrs[0][1], `${g.tor} : heure annoncée`).toBe(g.uhr.slice(11));
     });
+  });
+
+  it("⑨ la cloche d'un Mitarbeiter au konto connu porte son maId en clair ; le storno PSA suit la remise en état (M3, M2)", () => {
+    const cloches = GESTEN.flatMap((g) => (g.lesen || []).filter((l) => l.schirm === "glocke" && l.profil === "mitarbeiter" && l.konto && l.wert));
+    expect(cloches.length).toBeGreaterThan(0);
+    for (const l of cloches) expect(l.ref, JSON.stringify(l)).toEqual({ maId: l.konto.replace(/^p-vt2609-/, "") });
+    const passage = (tor) => GESTEN.find((g) => g.tag === "2026-11-26" && g.tor === tor && g.id.split("|")[2] === "passage");
+    const storno = passage("verwaltungRepository.psaLieferungStornieren");
+    const wieder = passage("verwaltungRepository.psaBestellungWiederherstellen");
+    expect(storno && wieder).toBeTruthy();
+    expect(storno.uhr >= wieder.uhr, `${storno.uhr} doit suivre ${wieder.uhr}`).toBe(true);
   });
 });

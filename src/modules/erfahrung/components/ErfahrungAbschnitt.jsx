@@ -57,9 +57,9 @@ import {
 import {
   GRENZE_TEXT, KEINE_AUSSAGE_TEXT, VERGLEICH,
 } from "../../../lib/erfahrung/statistik.js";
-import { quelleAufloesen, erfahrungFuer } from "../../../lib/erfahrung/lesen.js";
+import { quelleAufloesen, erfahrungFuer, archivNichtGeladen } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
-import { useErfahrungsQuellen } from "../hooks.js";
+import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
 const datum = (iso) => {
   const s = String(iso || "").slice(0, 10);
@@ -130,15 +130,17 @@ function Statistik({ s }) {
   );
 }
 
-function QuellenListe({ lehre, verlauf }) {
-  const liste = quelleAufloesen(lehre, verlauf);
+function QuellenListe({ lehre, verlauf, archiv = null }) {
+  const liste = quelleAufloesen(lehre, verlauf, { archiv });
   return (
     <ul className="sm-liste" data-anker="erfahrung.lehre-quelle-liste">
       {liste.map((q, i) => (
         <li key={(q.verlaufId || q.dokumentId || "q") + i} className="sm-sub">
           {q.dokumentId
             ? <span>{tt("Dokument")} {q.dokumentId}{q.version ? ` · v${q.version}` : ""}</span>
-            : q.fehlt === null
+            : q.archiv === "nicht_geladen"
+              ? <span className="kp-fehlt">{tt("Älterer Eintrag — Archiv nicht geladen")}</span>
+              : q.fehlt === null
               ? <span className="kp-fehlt">{tt("Verlauf nicht gelesen")}</span>
               : q.fehlt
                 ? <span className="kp-fehlt">{tt("Nicht mehr im Verlauf")}</span>
@@ -164,7 +166,7 @@ function Kontakte({ kontakte }) {
   );
 }
 
-function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
+function Lehre({ l, verlauf, archiv = null, kontakte, aktionen, onSchliessen }) {
   const [quelleAuf, setQuelleAuf] = useState(false);
   const [kontaktAuf, setKontaktAuf] = useState(false);
   const def = l.aktion ? LEHRE_AKTIONEN[l.aktion] : null;
@@ -191,7 +193,7 @@ function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
         <dd><span className="sm-chip">{quellen}</span></dd>
       </dl>
       {kontaktAuf ? <Kontakte kontakte={kontakte} /> : null}
-      {quelleAuf ? <QuellenListe lehre={l} verlauf={verlauf} /> : null}
+      {quelleAuf ? <QuellenListe lehre={l} verlauf={verlauf} archiv={archiv} /> : null}
       <div className="aktionen-unten kp-akt">
         {aktionMoeglich
           ? <button type="button" className="btn-prim" data-anker="erfahrung.lehre-aktion" data-lehre={l.id}
@@ -210,7 +212,7 @@ function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
   );
 }
 
-function Festhalten({ erfahrung, onSchreiben }) {
+function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   const kontext = erfahrung.kontext || {};
   const dims = GELTUNG_FELDER.filter((f) => String(kontext[f] || "").trim());
   const kandidaten = Array.isArray(erfahrung.quellenKandidaten) ? erfahrung.quellenKandidaten : [];
@@ -239,9 +241,12 @@ function Festhalten({ erfahrung, onSchreiben }) {
     } catch (e) { setRefus((e && e.message) || "Aktion fehlgeschlagen"); }
     finally { setLaeuft(false); }
   };
+  // r3638 · K1-BAU-MATUX : `eingebettet` — dasselbe Formular, ohne eigenes Aufklappen
+  // (die kompakte Zeile der Karte klappt es schon auf).
+  const Huelle = eingebettet ? "div" : "details";
   return (
-    <details className="kp-vertagt-box" data-anker="erfahrung.festhalten">
-      <summary>{tt("Lehre festhalten")}</summary>
+    <Huelle className={eingebettet ? "kp-vertagt-box erf-k-form" : "kp-vertagt-box"} data-anker="erfahrung.festhalten">
+      {eingebettet ? null : <summary>{tt("Lehre festhalten")}</summary>}
       <label className="lbl" htmlFor={"erf-text-" + erfahrung.bereich}>{tt("Was soll beim nächsten Mal anders laufen?")}</label>
       <textarea id={"erf-text-" + erfahrung.bereich} className="inp" rows={3} value={text}
         data-anker="erfahrung.festhalten-text" onChange={(e) => setText(e.target.value)} />
@@ -271,42 +276,35 @@ function Festhalten({ erfahrung, onSchreiben }) {
               {q.baustelle ? ` · ${q.baustelle}` : ""}{q.text ? ` — ${q.text}` : ""}
             </span>
           </label>))
-        : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}</p>}
+        : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}{archivNichtGeladen(erfahrung) ? ` (${tt("nur die letzten Wochen — Archiv nicht geladen")})` : ""}</p>}
       {refus ? <p className="sm-warn" role="alert" data-anker="erfahrung.refus">{tt(refus)}</p> : null}
       <div className="aktionen-unten kp-akt">
         <button type="button" className="btn-prim" disabled={laeuft} data-anker="erfahrung.festhalten-speichern"
           onClick={speichern}>{tt("Lehre festhalten")}</button>
       </div>
-    </details>
+    </Huelle>
   );
 }
 
-export function ErfahrungKarte({
-  erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
-  darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
-}) {
-  if (!erfahrung || erfahrung.gelesen !== true) {
-    return (
-      <section className="kp" data-anker="erfahrung.karte">
-        <h3 className="kp-h"><span>{tt(titel)}</span></h3>
-        <div className="sm-stumm" data-anker="erfahrung.ungelesen">
-          <span className="sm-stumm-t">{tt("Erfahrungsgedächtnis")}</span>
-          <em className="sm-stumm-w">{tt("Nicht gelesen — das ist nicht „keine Lehre“.")}</em>
-        </div>
-      </section>
-    );
-  }
-  const lehren = erfahrung.lehren;
-  const treffen = lehren ? lehren.treffen : [];
-  const schliessen = darfSchreiben && typeof onSchliessen === "function" ? onSchliessen : null;
-  return (
-    <section className="kp" data-anker="erfahrung.karte">
-      <h3 className="kp-h">
-        <span>{tt(titel)}</span>
-        {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
-      </h3>
+/** Der Körper der Karte (Statistik, Archiv, Lehren, unklar, geschlossen,
+ *  Festhalten) — einmal geschrieben, von der vollen und der kompakten Karte
+ *  gelesen (r3638 K1-BAU-MATUX). */
+function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden }) {
+  return (<>
 
       {erfahrung.bereich === "ln" ? <Statistik s={erfahrung.statistik} /> : null}
+
+      {/* r363.8 TEMPO-ARCH : ohne Archiv gelesen — gesagt, und der Klick holt es (nichts still weggelassen). */}
+      {archivNichtGeladen(erfahrung)
+        ? <div className="sm-stumm" data-archiv="nicht-geladen">
+          <span className="sm-stumm-t">{tt("Ältere Einträge (Archiv)")}</span>
+          <em className="sm-stumm-w">{tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
+          {typeof onArchivLaden === "function"
+            ? <button type="button" className="btn-ghost" data-archiv-laden="1" onClick={onArchivLaden}>
+              {tt("Archiv laden")}</button>
+            : null}
+        </div>
+        : null}
 
       {lehren == null
         ? <div className="sm-stumm" data-anker="erfahrung.lehren">
@@ -316,7 +314,7 @@ export function ErfahrungKarte({
         : treffen.length
           ? <ul className="kp-liste" data-anker="erfahrung.lehren">
             {treffen.map(({ lehre }) => (
-              <Lehre key={lehre.id} l={lehre} verlauf={erfahrung.verlauf} kontakte={kontakte}
+              <Lehre key={lehre.id} l={lehre} verlauf={erfahrung.verlauf} archiv={erfahrung.archiv || null} kontakte={kontakte}
                 aktionen={aktionen} onSchliessen={schliessen} />))}
           </ul>
           : <p className="sm-leer" data-anker="erfahrung.leer">{tt("Für diese Vorbereitung gibt es keine Lehre.")}</p>}
@@ -361,6 +359,84 @@ export function ErfahrungKarte({
         ? <Festhalten key={erfahrung.bereich + JSON.stringify(erfahrung.kontext || null)}
           erfahrung={erfahrung} onSchreiben={onSchreiben} />
         : null}
+  </>);
+}
+
+export function ErfahrungKarte({
+  erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
+  darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
+  onArchivLaden = null, kompakt = false,
+}) {
+  // r3638 · K1-BAU-MATUX (Inhaber 01.11.) — `kompakt` (Karte des Radars) :
+  // leer = EINE dezente Zeile, eingeklappt (« + Lehre festhalten ») ; mit
+  // Inhalt = aufklappbar. Gleiche Funktion, gleiche Türen ; ohne `kompakt`
+  // (LN, Unterkunft) bleibt die Karte, wie sie ist.
+  if (kompakt && (!erfahrung || erfahrung.gelesen !== true)) {
+    return (
+      <section className="kp erf-kompakt" data-anker="erfahrung.karte">
+        <div className="erf-k-zeile" data-anker="erfahrung.ungelesen">
+          <span className="erf-k-titel">{tt(titel)}</span>
+          <span className="erf-k-leise">{tt("Nicht gelesen — das ist nicht „keine Lehre“.")}</span>
+        </div>
+      </section>
+    );
+  }
+  if (!erfahrung || erfahrung.gelesen !== true) {
+    return (
+      <section className="kp" data-anker="erfahrung.karte">
+        <h3 className="kp-h"><span>{tt(titel)}</span></h3>
+        <div className="sm-stumm" data-anker="erfahrung.ungelesen">
+          <span className="sm-stumm-t">{tt("Erfahrungsgedächtnis")}</span>
+          <em className="sm-stumm-w">{tt("Nicht gelesen — das ist nicht „keine Lehre“.")}</em>
+        </div>
+      </section>
+    );
+  }
+  const lehren = erfahrung.lehren;
+  const treffen = lehren ? lehren.treffen : [];
+  const schliessen = darfSchreiben && typeof onSchliessen === "function" ? onSchliessen : null;
+  const darfFesthalten = darfSchreiben && typeof onSchreiben === "function";
+  if (kompakt && lehren && !treffen.length && !lehren.unklar.length && !lehren.geschlossen.length && !archivNichtGeladen(erfahrung) && erfahrung.bereich !== "ln") {
+    const zeile = (<>
+      <span className="erf-k-titel">{tt(titel)}</span>
+      <span className="erf-k-leise" title={tt("Für diese Vorbereitung gibt es keine Lehre.")}>{tt("keine Lehre")}</span>
+      {darfFesthalten ? <span className="erf-k-plus">{tt("+ Lehre festhalten")}</span> : null}
+    </>);
+    return (
+      <section className="kp erf-kompakt" data-anker="erfahrung.karte">
+        {darfFesthalten
+          ? <details className="erf-k-auf" data-anker="erfahrung.kompakt">
+            <summary className="erf-k-zeile">{zeile}</summary>
+            <Festhalten key={erfahrung.bereich + JSON.stringify(erfahrung.kontext || null)} eingebettet
+              erfahrung={erfahrung} onSchreiben={onSchreiben} />
+          </details>
+          : <div className="erf-k-zeile">{zeile}</div>}
+      </section>
+    );
+  }
+  if (kompakt) {
+    return (
+      <section className="kp erf-kompakt" data-anker="erfahrung.karte">
+        <details className="erf-k-auf" data-anker="erfahrung.kompakt">
+          <summary className="erf-k-zeile">
+            <span className="erf-k-titel">{tt(titel)}</span>
+            {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
+            <span className="erf-k-leise">{tt("Lehren ansehen")}</span>
+          </summary>
+          <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
+            schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} />
+        </details>
+      </section>
+    );
+  }
+  return (
+    <section className="kp" data-anker="erfahrung.karte">
+      <h3 className="kp-h">
+        <span>{tt(titel)}</span>
+        {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
+      </h3>
+      <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
+        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} />
     </section>
   );
 }
@@ -383,9 +459,10 @@ export function ErfahrungKarte({
 // ============================================================
 export default function ErfahrungAbschnitt({
   bereich, kontext = null, weeks = null, stammdaten = null,
-  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null,
+  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort", kompakt = false,
 }) {
-  const quellen = useErfahrungsQuellen({ mitLn: bereich === "ln" });
+  const [archivGeklickt, setArchivGeklickt] = useState(false);
+  const quellen = useErfahrungsQuellenAufKlick({ mitLn: bereich === "ln", archivAn: archiv !== "auf-klick" || archivGeklickt });
   const erfahrung = useMemo(
     () => erfahrungFuer({ quellen, bereich, kontext, weeks, stammdaten }),
     [quellen, bereich, kontext, weeks, stammdaten]);
@@ -427,6 +504,6 @@ export default function ErfahrungAbschnitt({
   return (
     <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
       darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
-      onWiederoeffnen={onWiederoeffnen} />
+      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => setArchivGeklickt(true)} kompakt={kompakt} />
   );
 }

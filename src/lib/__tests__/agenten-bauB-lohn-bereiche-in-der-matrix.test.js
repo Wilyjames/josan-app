@@ -161,12 +161,13 @@ describe("③ les garde-fous de la table valent aussi pour les deux nouveaux", (
 describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
   it("les dix-sept d'hier, liste exacte", () => {
     const AVANT = {
-      plan: ["master", "chefin", "teamleiter", "einsatzleiter"],
-      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
+      // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1.
+      plan: ["master", "chefin", "einsatzleiter"],
+      material: ["master", "chefin", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
       bestaetigung: ["master", "chefin", "einsatzleiter"],
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
-      nachtrag: ["master", "chefin", "teamleiter", "projektmanager"],
+      nachtrag: ["master", "chefin", "projektmanager"],
       nachtrag_entscheiden: ["master", "chefin"],
       abschluss: ["master", "chefin", "lohn"],
       ln: ["master", "chefin", "lnb"],
@@ -251,7 +252,9 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
       // 08.10.2026 (clause 396, lot Q6) : + `audit_mappe`, un domaine NEUF
       // (l Audit-Mappe : master, chefin, qm) ; aucun domaine preexistant n a
       // change de profil.
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1);  // 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
+      // 27.10.2026 (W4, A14, coordination) : + `checkliste_abzeichnen`, un domaine NEUF (projekte + qm, Note 29).
+      // 27.10.2026 R3.3 Inhaber-Entscheid : + `lohnkosten_ablage`, un domaine NEUF (master, chefin, lohn) ; aucun domaine preexistant n a change de profil.
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1);  // + 1 (Vereinigung K3-TRAIN-2: beide Seiten haben je einen Bereich ergaenzt, roles.js zaehlt 57) ; 30.10.2026 QCM B7 b (Inhaber) : + « urlaubkonto », un domaine NEUF (master, chefin, verwaltung, lohn) ; aucun domaine preexistant n a change de profil. 28.10.2026 (Koordinator 13:3x, PR #18) : + « dossier », un domaine NEUF (les quatorze sans qm ; Lücke state:dossiers ohne Matrixzeile geschlossen) ; aucun domaine preexistant ne change. 28.10.2026 (r35, Inhaber) : + « stammdaten_import », un domaine NEUF (le Teamleiter garde l import) ; aucun domaine preexistant ne change. 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.  +  30.10.2026 QCM A1 (K1-ERLOES) : + « erloes_zuordnung », un domaine NEUF (statistiker, lnb + master, chefin) ; aucun domaine preexistant n a change de profil. 28.10.2026 (Koordinator 13:3x, PR #18) : + « dossier », un domaine NEUF (les quatorze sans qm ; Lücke state:dossiers ohne Matrixzeile geschlossen) ; aucun domaine preexistant ne change. 28.10.2026 (r35, Inhaber) : + « stammdaten_import », un domaine NEUF (le Teamleiter garde l import) ; aucun domaine preexistant ne change. 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

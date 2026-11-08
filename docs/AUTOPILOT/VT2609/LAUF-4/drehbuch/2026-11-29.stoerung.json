@@ -180,7 +180,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "notation",
-     "anker": "hoch474-notation",
+     "anker": "notation",
      "wert": "Tobias Reim · Vorschlag"
     }
    ],
@@ -522,13 +522,13 @@
     {
      "profil": "einsatzleiter",
      "schirm": "notation",
-     "anker": "hoch474-notation",
+     "anker": "notation",
      "wert": "Tobias Reim · pünktlich"
     },
     {
      "profil": "gf",
      "schirm": "notation",
-     "anker": "hoch474-notation",
+     "anker": "notation",
      "wert": "Tobias Reim"
     }
    ],

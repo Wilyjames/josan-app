@@ -1,0 +1,372 @@
+{
+  "Alice Muster": {
+    "cells": [
+      {
+        "value": "20",
+        "title": null,
+        "placeholder": "—"
+      },
+      {
+        "value": "",
+        "title": "20 €/h · 20 € geerbt",
+        "placeholder": "20"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "20 €/h · 20 € geerbt",
+        "placeholder": "20"
+      },
+      {
+        "value": "",
+        "title": "20,8 €/h · 20 € geerbt + 0,8 € Ausgangswert",
+        "placeholder": "20,8"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      }
+    ]
+  },
+  "Benoit Muster": {
+    "cells": [
+      {
+        "value": "18",
+        "title": null,
+        "placeholder": "—"
+      },
+      {
+        "value": "",
+        "title": "18 €/h · 18 € geerbt",
+        "placeholder": "18"
+      },
+      {
+        "value": "",
+        "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "19,2"
+      },
+      {
+        "value": "",
+        "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "19,2"
+      },
+      {
+        "value": "",
+        "title": "18 €/h · 18 € geerbt",
+        "placeholder": "18"
+      },
+      {
+        "value": "",
+        "title": "18,8 €/h · 18 € geerbt + 0,8 € Ausgangswert",
+        "placeholder": "18,8"
+      },
+      {
+        "value": "",
+        "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "19,2"
+      },
+      {
+        "value": "",
+        "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "20,4"
+      },
+      {
+        "value": "",
+        "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "20,4"
+      },
+      {
+        "value": "",
+        "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "19,2"
+      },
+      {
+        "value": "",
+        "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "20,4"
+      },
+      {
+        "value": "",
+        "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "19,2"
+      },
+      {
+        "value": "",
+        "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "20,4"
+      },
+      {
+        "value": "",
+        "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "19,2"
+      }
+    ]
+  },
+  "Cem Muster": {
+    "cells": [
+      {
+        "value": "19",
+        "title": null,
+        "placeholder": "—"
+      },
+      {
+        "value": "",
+        "title": "19 €/h · 19 € geerbt",
+        "placeholder": "19"
+      },
+      {
+        "value": "",
+        "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "20,2"
+      },
+      {
+        "value": "",
+        "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "20,2"
+      },
+      {
+        "value": "",
+        "title": "19 €/h · 19 € geerbt",
+        "placeholder": "19"
+      },
+      {
+        "value": "",
+        "title": "19,8 €/h · 19 € geerbt + 0,8 € Ausgangswert",
+        "placeholder": "19,8"
+      },
+      {
+        "value": "",
+        "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "20,2"
+      },
+      {
+        "value": "",
+        "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "21,4"
+      },
+      {
+        "value": "",
+        "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "21,4"
+      },
+      {
+        "value": "",
+        "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "20,2"
+      },
+      {
+        "value": "",
+        "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "21,4"
+      },
+      {
+        "value": "",
+        "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "20,2"
+      },
+      {
+        "value": "",
+        "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "21,4"
+      },
+      {
+        "value": "",
+        "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "20,2"
+      }
+    ]
+  },
+  "Daria Muster": {
+    "cells": [
+      {
+        "value": "17",
+        "title": null,
+        "placeholder": "—"
+      },
+      {
+        "value": "",
+        "title": "17 €/h · 17 € geerbt",
+        "placeholder": "17"
+      },
+      {
+        "value": "",
+        "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "18,2"
+      },
+      {
+        "value": "",
+        "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "18,2"
+      },
+      {
+        "value": "",
+        "title": "17 €/h · 17 € geerbt",
+        "placeholder": "17"
+      },
+      {
+        "value": "",
+        "title": "17,8 €/h · 17 € geerbt + 0,8 € Ausgangswert",
+        "placeholder": "17,8"
+      },
+      {
+        "value": "",
+        "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "18,2"
+      },
+      {
+        "value": "",
+        "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "19,4"
+      },
+      {
+        "value": "",
+        "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "19,4"
+      },
+      {
+        "value": "",
+        "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "18,2"
+      },
+      {
+        "value": "",
+        "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "19,4"
+      },
+      {
+        "value": "",
+        "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "18,2"
+      },
+      {
+        "value": "",
+        "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "19,4"
+      },
+      {
+        "value": "",
+        "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "18,2"
+      }
+    ]
+  },
+  "Elena Beispiel": {
+    "cells": [
+      {
+        "value": "20",
+        "title": null,
+        "placeholder": "—"
+      },
+      {
+        "value": "",
+        "title": "20 €/h · 20 € geerbt",
+        "placeholder": "20"
+      },
+      {
+        "value": "3",
+        "title": "3 €/h · fest",
+        "placeholder": "·"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "20 €/h · 20 € geerbt",
+        "placeholder": "20"
+      },
+      {
+        "value": "",
+        "title": "20,8 €/h · 20 € geerbt + 0,8 € Ausgangswert",
+        "placeholder": "20,8"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      },
+      {
+        "value": "",
+        "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+        "placeholder": "22,4"
+      },
+      {
+        "value": "",
+        "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+        "placeholder": "21,2"
+      }
+    ]
+  }
+}

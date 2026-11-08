@@ -34,7 +34,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { DISPO_ALLOW, ansichtenVon } from "../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon, darfSchreiben, ALLE_PROFILE } from "../lib/roles.js";
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");
 const PROFILS = Object.keys(DISPO_ALLOW);
@@ -46,8 +46,11 @@ describe("Tankanfragen · la Bilanz charge la file sur la matrice", () => {
     expect(m, "la ligne de bilanzLt est lisible").toBeTruthy();
     expect(m[1], "une liste de profils recopiée décide encore du chargement")
       .not.toMatch(/\["master"/);
-    expect(m[1], "elle doit LIRE la matrice").toMatch(/ansichtenVon\(/);
-    expect(m[1], "et la vue qu'elle lit est celle de la file de carburant")
+    // QCM LOS-R1 C6 (Inhaber a, 30.10.2026) : la règle vit dans src/lib/bilanzKraftstoff.js
+    // — elle LIT toujours la matrice (« fuel »), et en plus le bloc 04 de la Bilanz.
+    const regel = m[1].includes("bilanzBrauchtKraftstoff(") ? readFileSync("src/lib/bilanzKraftstoff.js", "utf8") : m[1];
+    expect(regel, "elle doit LIRE la matrice").toMatch(/ansichtenVon\(/);
+    expect(regel, "et la vue qu'elle lit est celle de la file de carburant")
       .toMatch(/"fuel"/);
   });
 
@@ -85,10 +88,11 @@ describe("Tankanfragen · ce qui NE bouge pas, et sa raison", () => {
 
   it("⑤ aucun droit d'écriture neuf — la réserve de Wilfrid", () => {
     const vue = APP.slice(APP.indexOf("function KraftstoffFuelView(props){"));
-    const m = /const kann=\[([^\]]*)\]\.includes\(drole\|\|""\);/.exec(vue.slice(0, 400));
-    expect(m, "la liste `kann` de la vue est lisible").toBeTruthy();
-    const kann = m[1].split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
-    expect(kann.sort()).toEqual(["chefin", "kraftstoff", "master"]);
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
+    //  « aucun droit neuf » vaut désormais pour le STANDARD : le Inhaber règle le reste dans l'app.
+    expect(vue.slice(0, 600), "`kann` de la vue est lisible").toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
+    const kann = ALLE_PROFILE.filter((p) => darfSchreiben("tankbeleg_zuordnung", p, null) && darfSchreiben("dateien", p, null));
+    expect(kann.sort()).toEqual(["chefin", "kraftstoff", "lnb", "master"]);
     expect(kann, "le QM ne gagne aucun droit de geste").not.toContain("qm");
   });
 

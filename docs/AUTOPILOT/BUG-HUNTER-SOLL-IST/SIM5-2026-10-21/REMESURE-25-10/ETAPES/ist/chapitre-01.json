@@ -1,0 +1,20 @@
+{
+  "chapitre": 1,
+  "source": "T15, 25.10.2026, après correctif de la porte (fonte-train16@d632ecee8)",
+  "build_servi": "non relevé par cette mesure — à lire sur l'écran avant la prochaine instance (devoir CONSIGNES-SIM5.md §0 ter)",
+  "instances": [
+    {
+      "id": "S004-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "S004.P02 et S004.N02 observés vrais (sept espaces /ma/heute,plan,stunden,chat,material,antr,profil non vides, identité « Daria Muster » propre et cohérente). S004.P01 observé seulement en lecture (photo/téléphone/adresse affichés) : l'écriture puis la persistance après rechargement du téléphone/adresse — le sous-cas que S1B avait fermé pour M01-M03 (BLANC-S1B-S004-S012-PROFIL-ADRESSE) — n'a pas été rejouée ici, actual=null, à faire avant de nommer un PASS plein. S004.N01 non observable depuis cette seule session (demande une vue bureau en parallèle) : actual=null.",
+      "preuve": "evidence/S004-M04/ (heute.png, onglet-*.png), evidence/S004-journal/M04-*.json"
+    },
+    {
+      "id": "S004-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Même constat que M04 : S004.P02 et S004.N02 vrais (identité « Elena Beispiel » propre, sept espaces non vides). S004.P01 (écriture+persistance téléphone/adresse) et S004.N01 non rejoués, actual=null.",
+      "preuve": "evidence/S004-M05/ (heute.png, onglet-*.png), evidence/S004-journal/M05-*.json"
+    }
+  ],
+  "a_faire_avant_pass_plein": "Rejouer sur M04/M05 exactement le geste qui a fermé BLANC-S1B-S004-S012-PROFIL-ADRESSE pour M01-M03 : éditer le téléphone (ou l'adresse) du profil MA, sortir du champ, recharger, relire la valeur persistée."
+}

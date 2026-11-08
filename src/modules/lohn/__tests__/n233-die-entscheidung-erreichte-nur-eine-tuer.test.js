@@ -103,9 +103,9 @@ describe("n233 UNIT — une seule question, posée au bon endroit", () => {
     ];
     for (const [st, sansCase, avecCase] of cas) {
       setAusfallBezahltZuschlaege(false);
-      expect(zuschlagPflicht(statusWirkung(st)), `${st || "normal"} · case décochée`).toBe(sansCase);
+      expect(zuschlagPflicht(statusWirkung(st), SONNTAG), `${st || "normal"} · case décochée`).toBe(sansCase);
       setAusfallBezahltZuschlaege(true);
-      expect(zuschlagPflicht(statusWirkung(st)), `${st || "normal"} · case cochée`).toBe(avecCase);
+      expect(zuschlagPflicht(statusWirkung(st), SONNTAG), `${st || "normal"} · case cochée`).toBe(avecCase);   // D1 : jugé au jour de la Schicht (août, mois payé)
     }
   });
 
@@ -118,9 +118,9 @@ describe("n233 UNIT — une seule question, posée au bon endroit", () => {
 
   it("le drapeau se pose et se retire, et n'accepte que la vérité d'une case", () => {
     setAusfallBezahltZuschlaege(1);
-    expect(zuschlagPflicht(statusWirkung("Ausfallschicht bezahlt"))).toBe(true);
+    expect(zuschlagPflicht(statusWirkung("Ausfallschicht bezahlt"), SONNTAG)).toBe(true);
     setAusfallBezahltZuschlaege(undefined);
-    expect(zuschlagPflicht(statusWirkung("Ausfallschicht bezahlt"))).toBe(false);
+    expect(zuschlagPflicht(statusWirkung("Ausfallschicht bezahlt"), SONNTAG)).toBe(false);
   });
 
   it("lohnVoll — LE défaut : la même Schicht payait 135,00 € quelle que soit la case", () => {

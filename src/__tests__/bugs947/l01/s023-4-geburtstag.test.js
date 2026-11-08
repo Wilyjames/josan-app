@@ -119,15 +119,17 @@ describe("S023-6 / S023-7 — le voeu au site de l'ecran emprunte", () => {
 
   it("S023-6 : la garde d'idempotence est DANS l'ecriture, pas avant", () => {
     // `msgs.some(...)` lu au rendu est perime au moment de l'effet.
-    expect(bloc).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];if\(a\.some\(m=>m\.id===idb\)\)return a;/);
+    expect(bloc).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];const b=\(!bdMsg\|\|a\.some\(m=>m\.id===idb\)\)\?a:\[\.\.\.a,bdMsg\];/);
   });
 
-  it("S023-7 : les deps couvrent l'arrivee tardive de la boite", () => {
-    const deps = /\},\s*\[([^\]]*)\]\s*\)\s*;/.exec(bloc);
-    expect(deps).not.toBe(null);
-    expect(deps[1]).not.toBe("!!bd");
-    expect(deps[1]).toContain("bdNeu");
-    expect(deps[1]).toContain("nurLesen");
+  it("S023-7 → R3.4 : plus d'effet du tout — le vœu s'affiche, et naît au premier geste", () => {
+    // R3.4 (27.10.2026, coordination) : « nie im Mount-useEffect ». Les deps
+    // de l'effet (S023-7) n'ont plus d'objet : la boîte arrivée en retard
+    // recalcule `bdNeu` au rendu, et le vœu affiché suit.
+    expect(bloc).not.toMatch(/useEffect\(/);
+    expect(bloc).toMatch(/const msgsSicht=bdMsg\?\[\.\.\.\(msgs\|\|\[\]\),bdMsg\]:msgs;/);
+    expect(bloc).toContain("bdNeu");
+    expect(bloc).toContain("nurLesen");
   });
 
   it("la regle est appelee, elle n'est pas recopiee sur place", () => {

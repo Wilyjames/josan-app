@@ -1,0 +1,47 @@
+{
+  "quand": "2026-10-22T12:56:01.358Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-kraftstoff",
+      "ok": false,
+      "verdict_porte": {
+        "lebt": false,
+        "zustand": "anmeldeformular",
+        "geste": "nichts",
+        "sekunden": 42.4,
+        "bandeaux": [],
+        "grund": "le formulaire a repondu : « Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen. » (identifiants refuses, mauvais monde, compte non active, ou trop d'essais)"
+      },
+      "bandeaux": [],
+      "onglets_monde": [],
+      "reponses_auth": [
+        {
+          "chemin": "/auth/v1/token",
+          "methode": "POST",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        }
+      ],
+      "reponses_non_2xx": [],
+      "requetes_sans_reponse": [
+        {
+          "chemin": "/rail-bg.mp4",
+          "methode": "GET",
+          "echec": "net::ERR_ABORTED"
+        }
+      ],
+      "abandons_garde": [],
+      "capture": null
+    }
+  ]
+}

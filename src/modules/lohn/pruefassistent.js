@@ -7,7 +7,7 @@
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, berlinTag } from "../../lib/dates.js";
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
 import { zeitKategorie } from "../../lib/funktionen.js";
@@ -106,7 +106,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // journées décalées. Trouvé parce que la règle ⓪ ne signalait que la
       // Schicht du mardi et pas celles du lundi.
       datum: e.date ? isoDay(new Date(e.date)) : "",
-      baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
+      baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin), von: (e.L && e.L.von) || e.von || "", bis: (e.L && e.L.bis) || e.bis || "",   // R3.3 : la plage, pour distinguer une Schicht coupée d une double saisie (③)
       // ce qui n'est pas SU reste undefined : une absence de constat ne
       // vaut pas un constat négatif (sinon tout le monde serait suspect).
       bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
@@ -155,7 +155,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       .map((t) => String(t.datum)))].sort();
     return {
       maId: r.maId, name: r.name,
-      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum,
+      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum, katStunden: Math.round((+r.katStunden || 0) * 100) / 100,   // 27.10.2026 : les heures d'absence PAYÉES voyagent avec le brut qu'elles font
       vertragStunden: ma.vertragStunden || 0,
       // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
       // (02.09.2026, agents). Le reduce lisait `v.betrag` — le montant ACCORDÉ,
@@ -173,6 +173,14 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       abwesend: abwesendTage.length > 0,
       abwesendTage,
       schichten,
+      // 04.11.2026 · AUD-D16-G5-015 : une absence du mois que la grille ne paie
+      // PAS (katJe.bezahlt === false) chez un homme SANS Vertragsart. Mesuré au
+      // staging : « 🤒 1 KRANK · 0,00 € », sans un mot. Le montant ne change pas
+      // (vertrag.js#absenzBezahlt : sans contrat, Krank n'est pas payé — Wortlaut
+      // 64) ; ce qui manque, c'est de DIRE que la fiche n'a pas de contrat.
+      vertragFehlt: !String(ma.vertrag || "").trim(),
+      unbezahlteAbwesenheit: Object.values(r.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0)
+        .map((k) => k.kuerzel || ""),
     };
   });
 }
@@ -248,6 +256,14 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     //    empêche seulement de CLORE un mois dont des heures n'ont été
     //    constatées par personne. Fail-safe : au pire elle retient une
     //    clôture d'un jour, jamais elle ne paie de travers.
+    // 06.11.2026 · AUDIT m5 (C6) — « 07:00–07:00 » VAUT ZÉRO (lib/lohn.js#netMinutes, ArbZG, audit 25.07), ET
+    //    LE ZÉRO DOIT SE VOIR. La Schicht n'est pas payée (aucune garde de 24 h n'est légale) ; elle retient la
+    //    clôture tant que quelqu'un n'a pas corrigé l'heure ou constaté l'erreur — jamais un euro deviné.
+    const nullSchicht = schichten.filter((s) => s && s.von && s.bis && String(s.von).trim() === String(s.bis).trim());
+    if (nullSchicht.length)
+      add(z, "schicht_beginn_gleich_ende", "hoch",
+        `${nullSchicht.length} Schicht(en) mit Beginn = Ende (z. B. 07:00–07:00) zählen 0 h — Uhrzeit prüfen`,
+        planZiel(nullSchicht[0]));
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);
     if (ohneDurch.length)
       add(z, "stunden_ohne_durchfuehrung", "hoch",
@@ -279,7 +295,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       if (!t) continue;
       if (!tagSchicht.has(t)) tagSchicht.set(t, s);
       jeTag.set(t, R2((jeTag.get(t) || 0) + (+s.stunden || 0)));
-      const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}`;
+      const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}|${(s && s.von) || ""}|${(s && s.bis) || ""}`;   // R3.3 : une Schicht COUPÉE (06-10, 14-18, même chantier) a deux plages — seule la même plage répétée est une double saisie
       gesehen.set(sig, (gesehen.get(sig) || 0) + 1);
       if (gesehen.get(sig) === 2) {
         doppelteSaetze.push(`${t} (${R2(s.stunden)} h)`);
@@ -341,6 +357,14 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
         // La retenue se décide dans Kraftstoff, pas dans le Lohn : celui-ci ne
         // fait que constater qu'elle n'est pas arrivée.
         { view: "fuel" });
+
+    // AUD-D16-G5-015 (04.11.2026) — Vertragsart fehlt : Krank/UP restent
+    // impayés par la grille, et l'écran ne le disait pas. « mittel » : se lit,
+    // ne bloque pas la clôture (aucun euro n'est faux selon la règle en vigueur).
+    if (z.vertragFehlt && (z.unbezahlteAbwesenheit || []).length)
+      add(z, "vertrag_fehlt", "mittel",
+        `Vertragsart fehlt — ${[...new Set(z.unbezahlteAbwesenheit)].join(", ")} unbezahlt (kein Vertrag hinterlegt)`,
+        { view: "loehne", name: clean(z.name), grund: "vertrag" });   // la Vertragsart se règle aux Stundenlöhne (Bloc 12), comme ⑨
 
     // ⑨ dépassement du contrat
     if (+z.vertragStunden > 0 && +z.stunden > +z.vertragStunden)
@@ -422,7 +446,7 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
     + ((z && z.schichten) || []).filter((x) => x && x.ausfall).reduce((t, x) => t + (+x.stunden || 0), 0), 0));
   const offen = (anomalien || []).filter((a) => a.schwere === "hoch").length;
   return { brutto, stunden, vorschuesse, kraftstoff, abzuege,
-    ausfallStunden: ausfall,
+    ausfallStunden: ausfall, abwesenheitStunden: summe("katStunden"),   // 27.10.2026 : « 0 h » à côté d'un brut d'absences disait faux
     auszahlung: R2(brutto - abzuege),
     offeneKorrekturen: offen,
     vormonatBrutto: vormonatBrutto != null ? R2(vormonatBrutto) : null,
@@ -476,11 +500,13 @@ export const PRUEF_URSACHE = Object.freeze({
   abwesend_mit_stunden: { satz: "Abwesend und trotzdem Stunden", verantwortlich: ["einsatzleiter", "verwaltung"] },
   doppelte_stunden: { satz: "Doppelte Stunden am selben Tag", verantwortlich: ["einsatzleiter"] },
   stunden_tag_hoch: { satz: "Zu viele Stunden an einem Tag", verantwortlich: ["einsatzleiter"] },
+  schicht_beginn_gleich_ende: { satz: "Schicht mit Beginn = Ende (0 h)", verantwortlich: ["einsatzleiter"] },   // AUDIT m5
   zukunft_gezaehlt: { satz: "Schicht nach heute schon gezählt", verantwortlich: ["lohn"] },
   zulage_falsch: { satz: "Zulage passt nicht zur Funktion", verantwortlich: ["lohn", "verwaltung"] },
   zuschlag_ungewoehnlich: { satz: "Zuschläge ungewöhnlich hoch", verantwortlich: ["lohn"] },
   azk_abweichung: { satz: "AZK weicht deutlich ab", verantwortlich: ["lohn", "verwaltung"] },
   vertrag_ueberschritten: { satz: "Über dem Vertrag", verantwortlich: ["lohn", "chefin"] },
+  vertrag_fehlt: { satz: "Vertragsart fehlt — Abwesenheit unbezahlt", verantwortlich: ["verwaltung", "lohn"] },   // AUD-D16-G5-015
   vorschuss_offen: { satz: "Vorschuss noch offen", verantwortlich: ["lohn"] },
   kraftstoff_abzug_offen: { satz: "Kraftstoff-Abzug wartet auf Entscheidung", verantwortlich: ["kraftstoff", "lohn"] },
   // Clause 419 ④ (07.10.2026) : la semaine payee au-dela du seuil sur son
@@ -544,11 +570,27 @@ export function pruefGruppen(punkte = [], nach = "ursache") {
  *  tombent ; vide, « Keine Auffälligkeiten ». Les causes qui ne bloquent pas
  *  restent dans la liste, pas dans la phrase de tête.
  */
-export function beifahrerKopf(punkte = []) {
+export function beifahrerKopf(punkte = [], abschluss = null) {
   const blockierend = pruefGruppen((punkte || []).filter((p) => blockiert(p.typ, p.schwere)), "ursache");
+  const geschlossen = abschlussAngabe(abschluss);   // R35 W2′ : un mois DÉJÀ clos (même erzwungen) dit sa clôture ; ses points ne sont plus qu'une info
+  if (geschlossen) return { abschliessbar: false, geschlossen, punkte: blockierend.map((g) => ({ typ: g.key, satz: g.satz, anzahl: g.anzahl, ziel: g.ziel })) };
   if (!blockierend.length) return { abschliessbar: true, punkte: [] };
   return { abschliessbar: false,
     punkte: blockierend.map((g) => ({ typ: g.key, satz: g.satz, anzahl: g.anzahl, ziel: g.ziel })) };
+}
+
+/**
+ *  28.10.2026 · R35 W2′ — LA CLÔTURE SE DIT. Écran-Retest : octobre, clos
+ *  (erzwungen, 08.10), s'affichait « nicht abschließbar (15) » sans nommer la
+ *  clôture. `{ am, von, erzwungen, satz }` d'un mois clos, sinon `null`.
+ */
+export function abschlussAngabe(ab) {
+  if (!ab || ab.status !== "geschlossen") return null;
+  const t = berlinTag(ab.geschlossenAm);
+  const am = t ? t.split("-").reverse().join(".") : "";
+  const von = clean(ab.geschlossenVon);
+  return { am, von, erzwungen: !!ab.erzwungen,
+    satz: `Monat geschlossen${am ? ` am ${am}` : ""}${von ? ` von ${von}` : ""}${ab.erzwungen ? " (erzwungen)" : ""}` };
 }
 
 /**

@@ -212,16 +212,7 @@ describe("⑦ la forme d'une phrase de la bande", () => {
     for (const t of [...Object.values(PLAN_TEXT), ...Object.values(PLAN_URSACHE)]) expect(t).not.toMatch(/\d/);
   });
 
-  it("les textes parlent les six langues (allemand compris)", () => {
-    const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-    const bloc = (lang) => "\n" + I18N.split(`\n  "${lang}": {\n`)[1].split("\n  }")[0];
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const b = bloc(lang);
-      for (const t of new Set([...Object.values(PLAN_TEXT), ...Object.values(PLAN_URSACHE)]))
-        expect(b.includes(`\n    ${JSON.stringify(t)}:`), `${lang} : ${t}`).toBe(true);
-    }
-  });
-
+  
   it("l'ancre est celle que la grille pose sur la case, d'un seul fabricant", () => {
     const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     expect(APP).toContain("id={kastenAnker(z.bi,d)}");

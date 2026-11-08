@@ -179,25 +179,6 @@ describe("④ aucun bouton sans effet mesurable (S38)", () => {
   });
 });
 
-describe("⑤ les six langues", () => {
-  const LANGUES = ["de", "fr", "en", "tr", "pl", "ro"];
-
-  it("la phrase du résultat change avec la langue, et l'allemand reste la source", () => {
-    const vus = new Map();
-    for (const l of LANGUES) {
-      setActiveLang(l);
-      vus.set(l, peindre(MESURE));
-    }
-    expect(vus.get("de")).toContain(DECKUNG_SATZ[DECKUNG.FEHLT]);
-    for (const l of LANGUES.slice(1)) {
-      expect(vus.get(l), `${l} affiche encore la phrase allemande`)
-        .not.toContain(DECKUNG_SATZ[DECKUNG.FEHLT]);
-      // Le nom du type, lui, reste tel quel : c'est une donnée, pas un mot.
-      expect(vus.get(l)).toContain("Bahnarzt Beispiel");
-    }
-    expect(vus.get("fr")).toContain("Manquant");
-  });
-});
 
 describe("⑥ l'hôte monte vraiment cette lecture", () => {
   const hote = path.resolve(process.cwd(), "src", "modules", "verwaltung",

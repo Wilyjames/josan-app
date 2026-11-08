@@ -1,0 +1,76 @@
+{
+  "quand": "2026-10-25T07:55:49.548Z",
+  "chapitre": 7,
+  "build_servi": "index-C6paDQ0l.js",
+  "S034": {
+    "M01": {
+      "id": "M01",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M02": {
+      "id": "M02",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M03": {
+      "id": "M03",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M04": {
+      "id": "M04",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M05": {
+      "id": "M05",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    }
+  },
+  "S034_reprise_M01": {
+    "bouton_rueckgaengig_dispo": false
+  },
+  "S034_ecritures": 19,
+  "S035": {
+    "M01": {
+      "id": "M01",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT — Mitarbeiter wählen — ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. 👤 Erst einen Mitarbeiter wählen.",
+      "en_vertretung_present": false,
+      "telefon_present": true
+    },
+    "M02": {
+      "id": "M02",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT — Mitarbeiter wählen — ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. 👤 Erst einen Mitarbeiter wählen.",
+      "en_vertretung_present": false,
+      "telefon_present": true
+    },
+    "M03": {
+      "id": "M03",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT — Mitarbeiter wählen — ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. 👤 Erst einen Mitarbeiter wählen.",
+      "en_vertretung_present": false,
+      "telefon_present": true
+    },
+    "M04": {
+      "id": "M04",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT — Mitarbeiter wählen — ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. 👤 Erst einen Mitarbeiter wählen.",
+      "en_vertretung_present": false,
+      "telefon_present": true
+    },
+    "M05": {
+      "id": "M05",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT — Mitarbeiter wählen — ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. 👤 Erst einen Mitarbeiter wählen.",
+      "en_vertretung_present": false,
+      "telefon_present": true
+    }
+  },
+  "S036": {
+    "fichier": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/S036/josan-plan.ics",
+    "commence_par_vcalendar": true,
+    "nb_vevent": 0,
+    "contient_valarm": false,
+    "toast": [],
+    "push_texte": "🔕 Push aufs Handy\nantippen"
+  }
+}
