@@ -2,7 +2,9 @@
 // MA-13 se lit, par les fonctions de la prod, comme sur ecrans/plan.png.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { planPalette, PALETTE_ICH } from "../seedPalette.plan.js";
+import { planPalette, waPalette, PALETTE_ICH } from "../seedPalette.plan.js";
+import { fgDerSchicht } from "../../maHeute/logic.js";
+import { wKey } from "../../bestaetigung/logic.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { wochenStatus } from "../../bestaetigung/logic.js";
 
@@ -29,5 +31,18 @@ describe("MA-DESIGN-2b · seedPalette.plan", () => {
   it("nur Daten, kein Netz, kein Konto", () => {
     const s = readFileSync(new URL("../seedPalette.plan.js", import.meta.url), "utf8");
     expect(s).not.toMatch(/supabase|fetch\(|auth\.|localStorage|sSet\(/);
+  });
+  it("Fahrgemeinschaft Mi. 11.11. : MA-13 fährt, 06:15, Depot ; gefunden wie im Blatt (fgDerSchicht)", () => {
+    const { week, fahrgemeinschaften } = planPalette();
+    const mi = weekEinsaetze(week).find((e) => e.name === PALETTE_ICH && e.tag === 2);
+    const f = fgDerSchicht(fahrgemeinschaften.fahrgemeinschaften, { maId: "ma-13", name: PALETTE_ICH, datum: "2026-11-11", baustelle: mi.baustelle });
+    expect(f && f.binFahrer).toBe(true);
+    expect(f.fg.abfahrtEmpfohlen).toBe("06:15");
+  });
+  it("Plan senden (state:wa) für KW 40–47, KW 46 dabei", () => {
+    const { week } = planPalette();
+    const { wa } = waPalette();
+    expect(Object.keys(wa)).toHaveLength(8);
+    expect(wa[wKey(week.tag, PALETTE_ICH)]).toBeTruthy();
   });
 });

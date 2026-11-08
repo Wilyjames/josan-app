@@ -9,6 +9,7 @@
 //  Was die Palette zeigt und nirgends herkommt : leer + MQ2_MANQUE_PLAN.
 // ============================================================
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useBreit } from "../breit.js";
 import { Blatt } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
@@ -24,7 +25,10 @@ import { normTel } from "../../../lib/format.js";
 import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../bestaetigung/logic.js";
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
-import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen } from "./planGesten.js";
+import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem } from "./planGesten.js";
+import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
+import { fgDerSchicht } from "../../maHeute/logic.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 
 /** Was die Palette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -366,6 +370,46 @@ function Karte({ e, d, heute, vorbei, k, bst, m, abw, neu, gesperrt, onOpen, ant
   );
 }
 
+/** « Meine Fahrgemeinschaft » der Palette (.mx-fg) : dieselben Daten (fgDerSchicht) und Portes wie
+ *  maHeute/SchichtFahrgemeinschaft ; wer fährt, bestätigt seine eigene Fahrt nicht. */
+const FG_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" /><path d="M3.5 12h17" /></svg>;
+function useFg({ me, name, datum, baustelle }) {
+  const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
+  return fgDerSchicht(fgQ.data, { maId: (me && me.id) || "", name, datum, baustelle });
+}
+function FgSektion({ f, me, name, toast, nurLesen }) {
+  if (!f) return null;
+  const sperre = () => toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+  const los = (g) => () => (nurLesen ? sperre() : g({ f, me, name, toast }));
+  const fg = f.fg;
+  const mit = (fg.mitfahrer || []).map((x) => x && x.name).filter(Boolean);
+  const zeit = fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || "";
+  const ort = fg.treffpunkt || fg.abfahrtOrt || (fg.fahrer && fg.fahrer.start) || "";
+  return (
+    <div className="mx-sd-sec mx-fg" data-anker="ma-plan-fahrgemeinschaft" data-id={fg.id}>
+      <h4>{FG_I}{tt("Meine Fahrgemeinschaft")}</h4>
+      <p className="mx-hint2">{tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}</p>
+      <div className="mx-kv2">
+        <span>{tt("Rolle")}</span><b>{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</b>
+        {zeit ? <><span>🕓 {tt("Abfahrt")}</span><b>{zeit}</b></> : null}
+        {ort ? <><span>📍 {tt("Treffpunkt")}</span><b>{ort}</b></> : null}
+        {f.binFahrer
+          ? <><span>{tt("Mitfahrer")}</span><b>{mit.length ? mit.join(", ") : tt("niemand eingetragen")}</b></>
+          : <><span>{tt("Fahrer")}</span><b>{(fg.fahrer && fg.fahrer.name) || "—"}</b></>}
+      </div>
+      {f.abgesagt ? <div className="mx-fg-s r">↩ {tt("Du hast abgesagt")} — {tt("Die Einsatzleitung organisiert neu.")}</div>
+        : !f.binFahrer && f.zugesagt ? <div className="mx-fg-s g">✓ {tt("Bestätigt — gute Fahrt!")}</div> : null}
+      {!f.binFahrer && !f.abgesagt && (
+        <div className="mx-fg-a">
+          {!f.zugesagt && <button className="mx-btn gold" data-anker="ma-plan-fg-komme" disabled={nurLesen} onClick={los(fgKommen)}>✓ {tt("Ich komme")}</button>}
+          <button className="mx-btn line" data-anker="ma-plan-fg-absage" disabled={nurLesen} onClick={los(fgAbsagen)}>↩ {tt("Kann nicht mitfahren")}</button>
+        </div>
+      )}
+      <button className="mx-lnk" data-anker="ma-plan-fg-problem" disabled={nurLesen} onClick={los(fgProblem)}>{tt("Problem melden")}</button>
+    </div>
+  );
+}
+
 function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const { week, data, all, name, me, toast, nurLesen, ist, saveIst, anwesen, mutiereAnwesen, psaq, setPsaq,
     lnState, setLnState, setLnForm, lnMonatZu, setMsgs, setProb, setPtxt, antworte, slots = {} } = k;
@@ -373,6 +417,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const dd = dayDate(week.monday, d);
   const iso = dd ? isoDay(dd) : "";
   const heuteIso = isoDay(new Date());
+  const fg = useFg({ me, name, datum: iso, baustelle: e.baustelle });   // Fahrgemeinschaft : la section remplace la pastille « Du fährst / Fahrzeug »
   const heute = iso === heuteIso;
   const vorbei = !!(iso && iso < heuteIso);
   const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute });
@@ -423,8 +468,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         {m.ausfall ? (
           <div className="mx-sd-note"><span>{tt(m.ausfall)}{e.status === "Ausfallschicht bezahlt" ? ` — ${tt("Ausfallschicht bezahlt, LN Pflicht")}` : ""}</span></div>
         ) : null}
-        {slots.fahrgemeinschaft && slots.fahrgemeinschaft(e, iso)}
-        {(fz.du || (fz.mit && fz.mit.length > 0)) && (
+        <FgSektion f={fg} me={me} name={name} toast={toast} nurLesen={nurLesen} />
+        {!fg && (fz.du || (fz.mit && fz.mit.length > 0)) && (
           <div className="mx-car big">{AUTO}<span>{fz.du ? <b>{tt("Du fährst")}</b> : <>{tt("Fahrzeug:")}{" "}<b>{fz.mit.map((x) => x.name).join(", ")}</b></>}</span></div>
         )}
         {!m.ausfall && (

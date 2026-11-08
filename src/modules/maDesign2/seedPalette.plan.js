@@ -42,11 +42,11 @@ function kasten(titel, addr, tage, mat = []) {
 }
 
 /** La semaine KW 46 et le tri-état de MA-13, comme sur les images.
- *  `montag` : Date du lundi (défaut 09.11.2026). Retour : { week, conf2 }. */
+ *  `montag` : Date du lundi (défaut 09.11.2026). Retour : { week, conf2, fahrgemeinschaften }. */
 export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   const monday = new Date(montag);
   const mo = monday.toISOString();
-  const jour = (d) => { const x = new Date(monday); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+  const jour = (d) => { const x = new Date(monday); x.setDate(x.getDate() + d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };   // jour local (Berlin), pas UTC
   const bs014 = { u: "07:00-16:00", a: "A-2291", tp: "Parkplatz an der Ladestraße, Bf Nordring",
     p: [["150 SA", PALETTE_ICH], ["100 SI", "MA-14", 1], ["200 HELFER", "MA-17"]] };
   const blocks = [
@@ -82,7 +82,12 @@ export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   // « Ganze Woche bestätigen » a couvert Mo–Fr (gedeckt) ; Sa est arrivée après.
   const gedeckt = { am: `${jour(0)}T06:10:00.000Z`, schluessel: meine().filter((e) => e.tag <= 4).map(sKey) };
   const conf2 = { [wKey(week.tag, PALETTE_ICH)]: { ts: `${jour(0)}T06:10:00.000Z`, schichten, gedeckt } };
-  return { week, conf2 };
+  // « Meine Fahrgemeinschaft » (dk-plan.png, Mi.) : MA-13 fährt, Abfahrt 06:15 am Depot, niemand eingetragen.
+  // Forme de state:fahrgemeinschaften (fahrgemeinschaftenRepository) : { fahrgemeinschaften: [...] }.
+  const fahrgemeinschaften = { fahrgemeinschaften: [{ id: "palette-fg-mi", status: "Bestätigt", datum: jour(2),
+    baustelle: blocks[1].titles[2], uhrzeit: "07:00", abfahrtEmpfohlen: "06:15", treffpunkt: "Depot Nord, Halle 2",
+    fahrer: { maId: "ma-13", name: PALETTE_ICH, start: "Depot Nord, Halle 2" }, mitfahrer: [], empfangen: {} }] };
+  return { week, conf2, fahrgemeinschaften };
 }
 
 /** « Plan senden » pour MA-13 (state:wa), KW 40–47 : depuis le hotfix du 06.11, une semaine

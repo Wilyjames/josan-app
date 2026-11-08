@@ -2,13 +2,16 @@
 // seedPalette.plan.js — banc de la porte, jamais en prod. Le « best » est calculé par les
 // fonctions pures du tri-état (les mêmes que useBestaetigung), sans dépôt ni réseau.
 import { useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Plan } from "../../../src/modules/maDesign2/plan/Plan.jsx";
 import { planPalette, PALETTE_ICH } from "../../../src/modules/maDesign2/seedPalette.plan.js";
 import { weekEinsaetze } from "../../../src/lib/woche.js";
 import { wochenStatus, neueSeitBestaetigung, nichtBestaetigbareTage, legacyProjektion } from "../../../src/modules/bestaetigung/logic.js";
 import { wochenplanListe } from "../../../src/modules/bestaetigung/wochenplanBestaetigen.js";
 
-const { week, conf2 } = planPalette();
+const { week, conf2, fahrgemeinschaften } = planPalette();
+const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
+qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], fahrgemeinschaften.fahrgemeinschaften);
 const name = PALETTE_ICH;
 const all = weekEinsaetze(week);
 const eins = all.filter((e) => e.name === name);
@@ -31,5 +34,5 @@ export default function PlanVorschau() {
     notif: "inaktiv", askNotif: nichts, zuWoche: nichts, ist: {}, saveIst: nichts, anwesen: {}, mutiereAnwesen: async () => {}, psaq: {}, setPsaq: nichts,
     lnState: {}, setLnState: nichts, lnForm: null, setLnForm: nichts, lnFileRef: { current: null }, upLn: nichts, lnMonatZu: {},
     prob: null, setProb: nichts, ptxt: "", setPtxt: nichts, sendProblem: nichts, setMsgs: nichts, slots: {} };
-  return <Plan k={k} />;
+  return <QueryClientProvider client={qc}><Plan k={k} /></QueryClientProvider>;
 }

@@ -26,6 +26,7 @@ import { dateiEntfernen } from "../../../lib/files.js";
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js";
 
 const jetzt = () => new Date().toISOString();
 
@@ -120,4 +121,26 @@ export async function lnEntfernen({ e, d, dd, key, rec, lnState, setLnState, nam
   if (zu) logEreignis({ domaene: "ln", aktion: "ln_entfernt", akteur: name, ref: key, vorher: rec.st || null, nachher: null,
     details: { key, nachAbschluss: mk, vermerk: lnNachAbschlussText(mk) } });
   toast(zu ? `${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mk))}` : tt("LN entfernt"));
+}
+
+// ---- Fahrgemeinschaft der Schicht : die Gesten von maHeute/components/SchichtFahrgemeinschaft.jsx,
+// gleiche Portes (empfangBestaetigen, mitfahrtAbsagen, fgProblemRepository.melden), Grund Pflicht.
+export async function fgKommen({ f, me, name, toast }) {
+  try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.fg.id, { maId: me && me.id, name }, name); toast && toast("✓ " + tt("Bestätigt — gute Fahrt!")); }
+  catch (e) { toast && toast(tt(e.message), "err"); }
+}
+export async function fgAbsagen({ f, me, name, toast }) {
+  const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+    details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
+    eingabe: { label: tt("Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
+  if (!a || !a.ok || !String(a.text || "").trim()) return;
+  try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.fg.id, { maId: me && me.id, name }, a.text, name); toast && toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
+  catch (e) { toast && toast(tt(e.message), "err"); }
+}
+export async function fgProblem({ f, name, toast }) {
+  const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+    eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
+  if (!a || !a.ok || !String(a.text || "").trim()) return;
+  try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${f.fg.baustelle} ${f.fg.datum}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
+  catch (e) { toast && toast(tt(e.message), "err"); }
 }

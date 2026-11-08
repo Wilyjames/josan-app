@@ -114,3 +114,32 @@ Plan et Stunden — rendu correct ; au bureau ≥ 1024 deux colonnes.
   le chiffre hors du cercle. **Collision générale à corriger par 1b** : `.sm` touche aussi
   `.mx-sd-warn.sm`, `.mx-seg.sm`, `.mx-btn.sm`…
 - DÉCIDÉ : barre Resturlaub bicolore non tenue — « verplant » reste dans MQ2_MANQUE_STUNDEN.
+
+## Mise à jour 08.11 (A, 04:19Z : la mesure qui fait foi = bandes 120 px recalées + --tolerance 3, < 5 %)
+
+Harnais isolé (`vorschau-uhr.cjs`, `BANDES=120 RAYON=40`, `ecart.cjs --tolerance 3`), après fusion de
+claude/ma-design (`.mx-sdt` 50 px) et ajout de « Meine Fahrgemeinschaft » :
+
+| Écran | bandes 120 + tol3 | avant |
+|---|---|---|
+| Plan 390 | 6,58 % | 6,58 % |
+| Plan 1440 (contenu) | 9,72 % | 10,00 % |
+| Stunden 390 | 5,61 % | 5,38 % (colonne Verlauf 44 → 50 px, palette de 1b) |
+| Stunden 1440 (contenu) | 7,02 % | 7,16 % |
+
+Images `porte-*.jpg` : app (gauche) · palette (droite), sans diff.
+
+Coque entière (`captures/app-uhr.cjs`, ?dev=ma&welt=palette&mid=ma-13) : non mesurable tant que le
+chargeur démo d'App.jsx ne verse pas conf2 / zeitbefunde / urlaubKonto / vertragsWochenstunden /
+fahrgemeinschaften du monde palette (et `seedeDemoBestaetigung` écrase state:conf2) — BLOQUÉ envoyé à A.
+
+- DÉCIDÉ : « Meine Fahrgemeinschaft » rendue par Plan.jsx en classes de la palette (`.mx-fg`, `.mx-kv2`),
+  pas par le slot hérité (`maHeute/SchichtFahrgemeinschaft`, classes `mc-`), parce que la palette ne
+  doit pas montrer de CSS de l'ancien écran ; mêmes données (`fgDerSchicht`) et mêmes portes (gestes
+  copiés dans `planGesten.js`). Le slot reste passé par App.jsx, inutilisé.
+- DÉCIDÉ : celui qui conduit ne voit ni « Ich komme » ni « Kann nicht mitfahren », parce que
+  dk-plan.png n'en montre aucun pour « du fährst » ; « Problem melden » reste.
+- DÉCIDÉ : la pastille « Du fährst / Fahrzeug » du panneau disparaît quand la section existe, comme sur
+  dk-plan.png.
+- DÉCIDÉ : Abfahrt = `abfahrtZeit`, sinon `abfahrtEmpfohlen`, sinon `uhrzeit`, parce que `uhrzeit`
+  d'une proposition est le début de Schicht, pas le départ.
