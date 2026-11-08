@@ -98,3 +98,16 @@ describe("TK-06 · Konto : Beleg sous le montant → différence négative au ko
     expect(tankUebersicht({ anfragen: u.anfragen, saldo: u.saldo }).saldo).toBeCloseTo(-5, 2);
   });
 });
+
+describe("TK-07 · message sur une KA : le MA écrit dans le fil de la transaction, fuel le relit", () => {
+  it("chatSenden (TransaktionsChat) → le fil est dans uebersicht (MA) et dans leitstand (fuel)", async () => {
+    const id = await einreichen();
+    await freigeben(id);
+    const tx = (await mien(id)).transaktion;
+    await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "ma", name: "Dorian Hellmann", text: "Beleg kommt heute Abend" });
+    const u = await kraftstoffRepository.uebersicht("m1");
+    expect(u.chats.map((c) => c.text)).toContain("Beleg kommt heute Abend");
+    const l = await kraftstoffRepository.leitstand();
+    expect((l.chats || []).map((c) => c.text)).toContain("Beleg kommt heute Abend");
+  });
+});

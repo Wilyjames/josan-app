@@ -38,8 +38,12 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const mein = useMemo(() => meinRoh.map((m) => {
     const offen = bewegungen.filter((b) => b.artikelId === m.artikelId && b.baustelle === m.baustelle && uebergabeNochUnterwegs(b, bewegungen)
       && mirZugeordnet(b.empfaengerId, b.empfaenger)).reduce((sum, b) => sum + uebergabeUnterwegsMenge(b, bewegungen), 0);
-    return offen > 0 ? { ...m, menge: Math.max(0, m.menge - offen) } : m;
-  }).filter((m) => m.menge > 0), [meinRoh, bewegungen, mirZugeordnet]);
+    // MT-04 (côté MA) : la date de retour et la demande d'enlèvement, posées sur la sortie par la Materialwirtschaft, se LISENT ici.
+    const frist = [...bewegungen].reverse().find((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && b.baustelle === m.baustelle
+      && (b.rueckgabeBis || b.abholungAngefragt) && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase());
+    const plus = frist ? { rueckgabeBis: frist.rueckgabeBis, abholungAngefragt: frist.abholungAngefragt === true } : {};
+    return { ...m, ...plus, ...(offen > 0 ? { menge: Math.max(0, m.menge - offen) } : {}) };
+  }).filter((m) => m.menge > 0), [meinRoh, bewegungen, mirZugeordnet, maName]);
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);

@@ -21,7 +21,7 @@ const tagKurz = (a) => {
 };
 const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
 
-export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false }) {
+export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
   const kf = useKraftstoff(me);
@@ -247,7 +247,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <p className="mx-lead" style={{ paddingBottom: "12px" }}>
             {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
-            <b>
+            <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")}>
               {"Kraftstoff"}
             </b>
             {" in Team."}

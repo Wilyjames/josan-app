@@ -42,4 +42,12 @@ describe("MaterialMa", () => {
     expect(h).toContain("Handlampe · 4 Stück");
     expect(h).not.toContain("Liegen auf LKW 7");
   });
+  it("MT-04 côté MA : date de retour et enlèvement demandé posés sur la sortie → puces « zurück bis » et « Abholung angefragt »", () => {
+    MAT = { laedt: false, inventar: [lampe], rueckgaben: [],
+      bewegungen: [{ id: "b3", artikelId: "a1", typ: "ausgabe", menge: 2, baustelle: "BS-014", empfaenger: MANN, empfaengerId: "ma1", wer: MANN, ts,
+        rueckgabeBis: "2026-11-13T12:00:00Z", abholungAngefragt: true }] };
+    const h = html();
+    expect(h).toContain("zurück bis Fr., 13.11.");
+    expect(h).toContain("Abholung angefragt");
+  });
 });
