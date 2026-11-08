@@ -11,8 +11,8 @@
 
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
-@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp:has(.mx-team-dk){height:100vh;overflow:hidden}.maapp .macontent.macontent.macontent:has(.mx-team-dk){flex:1;min-height:0;overflow:hidden;padding-bottom:0}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-team .mx-tseg button{font-size:var(--mx-fs-md);padding-inline:var(--sp-3);flex:none}.maapp .mx-top[data-tab="chat"]{padding-top:calc(var(--sp-3) + calc(var(--sp-1)/2));padding-bottom:calc(var(--sp-1)/2)}}
-.maapp .mx-team{position:relative;padding-bottom:var(--sp-2);background:var(--grund)}
+@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp:has(.mx-team-dk){height:100vh;overflow:hidden}.maapp .macontent.macontent.macontent:has(.mx-team-dk){flex:1;min-height:0;overflow:hidden;padding-bottom:0}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-top[data-tab="chat"]{padding-top:calc(var(--sp-3) + calc(var(--sp-1)/2));padding-bottom:calc(var(--sp-1)/2)}}
+.maapp .mx-team{position:relative;padding-bottom:calc(var(--sp-7)*2);background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
 .maapp .mx-team-push{display:flex;align-items:center;gap:var(--sp-2);margin:0 var(--sp-4) calc(var(--sp-2) + calc(var(--sp-1)/2));padding:var(--sp-2) calc(var(--sp-2) + calc(var(--sp-1)/2)) var(--sp-2) var(--sp-2);border-radius:calc(var(--sp-3) + calc(var(--sp-1)/2));background:var(--mx-info-fl);color:var(--tinte);
@@ -123,7 +123,7 @@
 .maapp .mx-tc .mx-tempty svg{box-sizing:content-box;width:calc(var(--sp-4) + var(--sp-1));height:calc(var(--sp-4) + var(--sp-1));padding:calc(var(--sp-4) + calc(var(--sp-1)/2));border-radius:var(--sp-4);color:var(--mx-team-held-b);background:color-mix(in srgb,var(--mx-team-held-b) 13%,var(--flaeche))}
 .maapp .mx-tc .mx-tempty small{font-size:var(--mx-fs-xs);line-height:1.5;padding-bottom:calc(var(--sp-7)*2 + var(--sp-3))}
 
-/* B1-r6 (B 09:10Z, A xdjr) : réserve propre sous la liste ≈ 0 (sp-2) : la coque pose le padding de fin de page (barre + FAB) ; blanc total ≈ 128 px comme team.png ;
+/* B1-r6 (B 09:10Z, A xdjr) : réserve sous la liste = 96 px (la coque ne pose plus que 32 px de fin de page) : blanc total ≈ 128 px comme team.png (FAB compris) ;
    cloche du bandeau : absente au téléphone, présente au bureau ; onglets avec icônes au bureau ; colonne liste plus étroite ; « Archiviert » et titre du héros à l'échelle de l'image. */
 .maapp .mx-team .mx-team-tabik svg{width:var(--sp-4);height:var(--sp-4)}
 .maapp .mx-team .mx-team-held h2{font-size:calc(var(--mx-fs-4xl) - var(--sp-1)*.3125)}
@@ -132,3 +132,5 @@
    « Einschalten » : --st-info est CLAIR en sombre, le texte y est sombre (--auf-akzent). Banc : werkzeug/kontrast-dunkel.cjs. */
 [data-theme="dark"] .maapp .mx-team-push .mx-btn,[data-theme="dark"] .maapp .mx-team .mx-ub.mx-team-dringend{color:var(--auf-akzent)}
 .maapp .mx-team .mx-trow .mx-l1 b{font-weight:var(--fw-text)}
+/* pilules Team (390 : « Mitteilungen 20 » dépassait le bord, sans bout arrondi ; C.rel-css : écrasées de 320 à 430) : elles se partagent la rangée, ne rétrécissent jamais sous leur texte, jamais coupées */
+.maapp .mx-team .mx-tseg button{font-size:var(--mx-fs-md);padding-inline:var(--sp-3);flex:0 1 auto;min-width:0;justify-content:center}

@@ -70,8 +70,8 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   });
   it("⑦ B1-r6 (A xdjr) : réserve propre ≈ 0 sous la liste, tête du bureau (titre et onglets plus hauts), libellés d'onglets à 14 px et pilules larges", () => {
     const c = ohneKommentar(lies("team-b1.css"));
-    expect(c).toMatch(/\.mx-team\{position:relative;padding-bottom:var\(--sp-2\);/);
-    expect(c).toMatch(/\.mx-tseg button\{font-size:var\(--mx-fs-md\);padding-inline:var\(--sp-3\);flex:none\}/);
+    expect(c).toMatch(/\.mx-team\{position:relative;padding-bottom:calc\(var\(--sp-7\)\*2\);/);
+    expect(c).toMatch(/\.mx-tseg button\{font-size:var\(--mx-fs-md\);padding-inline:var\(--sp-3\);flex:0 1 auto;min-width:0;justify-content:center\}/);   // 320 à 430 : jamais coupées
     expect(c).toMatch(/\.mx-top\[data-tab="chat"\]\{padding-top:calc\(var\(--sp-3\) \+ calc\(var\(--sp-1\)\/2\)\);padding-bottom:calc\(var\(--sp-1\)\/2\)\}/);
   });
   it("⑧ bureau (A sn0b) : la coque est bornée à la fenêtre, la zone de contenu ne défile pas, la liste de la palette (.mx-tl) défile ; plus de pile sticky ni de hauteur auto — preuve au vrai défilement : werkzeug/scroll-bureau.cjs", () => {

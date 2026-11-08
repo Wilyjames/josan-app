@@ -13,7 +13,7 @@ import { P, IKONE, HAKEN } from "./teamIkonen.js";
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
-const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: "var(--tx-muted)", unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: "var(--lila)" };
+const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: "var(--tx-muted)", unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: "var(--mx-avatar-neu)" };
 
 const WAEHLE = (
   <div className="mx-tempty">
