@@ -1346,3 +1346,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:39Z
 - A v8pj : paletteVersen OUI ; 260970 définitif ; check-in Team = état vor 06:30 ; thème + t2a → 1b. ✅ 260700 → B.perf (après sa condition z5vj). B1-r5 : Chat dans rangée héros, Montag, FAB (C.rel-k4 zdou).
+
+## 08:41Z
+- B1-r5 delta 3 d3fc85c811 : héros 1 rangée, Montag (zeitWort <=7, règle prod → OUI A demandé), porte vor 20,08/14,67 %. FAB → aligné image après tabbar 1b.
