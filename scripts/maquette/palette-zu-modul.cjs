@@ -25,7 +25,16 @@
 const fs = require("fs"), path = require("path");
 const [, , dir, out] = process.argv;
 let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
-const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "utf8");
+// Charte (design.schrift-einheitlich, rejet C.rel-cets mf7s) : AUCUNE taille en px brut. Le papier (druck) écrit ses
+// tailles en px ; chacune passe au jeton FS_SKALA le plus proche, l'égalité tranchée vers le bas comme la maison
+// (12.5 → --fs-sm, 10.5 → --fs-xxs : banc « le texte courant n'a pas bougé de plus d'un demi-pixel »).
+// FS_SKALA lu dans src/styles/tokens.js (ESM) : la source unique de l'échelle, jamais recopiée ici.
+const FS_SKALA = Object.fromEntries([...(/export const FS_SKALA = \{([\s\S]*?)\};/.exec(fs.readFileSync(path.join(__dirname, "../../src/styles/tokens.js"), "utf8")) || [, ""])[1]
+  .matchAll(/"(--fs-[a-z0-9]+)":\s*(\d+(?:\.\d+)?)/g)].map((m) => [m[1], +m[2]]));
+if (Object.keys(FS_SKALA).length < 8) throw new Error("FS_SKALA illisible dans src/styles/tokens.js");
+const naechstesFs = (px) => Object.entries(FS_SKALA).sort((a, b) => (Math.abs(a[1] - px) - Math.abs(b[1] - px)) || (a[1] - b[1]))[0][0];
+const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "utf8")
+  .replace(/font-size:(\d+(?:\.\d+)?)px/g, (m, px) => `font-size:var(${naechstesFs(+px)})`);
 const ersetze = (alt, neu) => { if (!css.includes(alt)) throw new Error("introuvable : " + alt); css = css.split(alt).join(neu); };
 css = css.split("\n").filter((l) => !/\.mx-status\b|\.mx-device\b/.test(l)).join("\n");
 ersetze(".maapp .mx-app{height:100%;", ".maapp .mx-app{height:100dvh;");
@@ -105,6 +114,11 @@ ${smFix.join("\n")}
    (Stunden, Tank, Material, Team gardaient 14 px — 2b, A 05:05Z). Classe répétée, pas de !important. */
 .maapp .macontent.macontent:has(.mx-page){padding-left:0;padding-right:0}
 @media (min-width:1024px){.maapp .macontent.macontent:has(.mx-page){max-width:none}}
+/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà calc(84px + safe-area) (maquette-tabbar.css) ;
+   le contenu ne garde donc qu'un jeton d'espacement et finit juste au-dessus de la barre, comme la palette — au lieu des
+   120 px de maPremium. La safe-area, déjà comptée par .maapp, n'est pas ajoutée une seconde fois. Sans mx-tabbar
+   (repli), rien ne change. */
+.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-4)}
 /* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
@@ -121,6 +135,15 @@ ${smFix.join("\n")}
 .maapp .mx-quiet button{flex:1 1 auto;white-space:nowrap;padding:0 14px}
 .maapp .mx-sec-h h3,.maapp .mx-sec-h .mx-r{white-space:nowrap;flex:none}
 .maapp .mx-sec-h small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Héros : au téléphone, le bouton Chat passe sur sa propre ligne (heute-vor.png) ; au bureau, une rangée (dk-heute.png). */
+.maapp .mx-hero .mx-acts{flex-wrap:wrap}
+.maapp .mx-hero .mx-brk{flex-basis:100%;height:0}
+@media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
+/* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
+   encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
+.maapp .mx-top .nbell,.maapp .mx-top .nbell.has{width:44px;height:44px;border-radius:50%;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte)}
+.maapp .mx-top .nbell:hover{transform:none;box-shadow:inset 0 0 0 1px var(--linie-stark)}
+.maapp .mx-top .nbell-badge{box-shadow:0 0 0 2px var(--grund)}
 /* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
 [data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
 /* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :
@@ -128,8 +151,10 @@ ${smFix.join("\n")}
       autres se rognent (icône d'abord) au lieu de déborder ou de se chevaucher. */
 .maapp .mx-sc-a{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(min-content,1.35fr)}
 .maapp .mx-sc-a .mx-sa{min-width:0;overflow:hidden;text-overflow:ellipsis}
-/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub : la ligne passe à la ligne, la puce se rogne. */
-.maapp .mx-ur{flex-wrap:wrap}
+/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub, sur la même ligne (nowrap, la puce se rogne) ;
+      sous 360 px seulement, la ligne passe à la ligne. */
+.maapp .mx-ur{flex-wrap:nowrap}
+@media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}
 .maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
 .maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* TEAM — la mise en page de team.png / dk-team.png fait foi, les couleurs restent celles de la maison ; seules les

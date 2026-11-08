@@ -1104,6 +1104,11 @@ export const MA_APP_CSS = `
    (Stunden, Tank, Material, Team gardaient 14 px — 2b, A 05:05Z). Classe répétée, pas de !important. */
 .maapp .macontent.macontent:has(.mx-page){padding-left:0;padding-right:0}
 @media (min-width:1024px){.maapp .macontent.macontent:has(.mx-page){max-width:none}}
+/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà calc(84px + safe-area) (maquette-tabbar.css) ;
+   le contenu ne garde donc qu'un jeton d'espacement et finit juste au-dessus de la barre, comme la palette — au lieu des
+   120 px de maPremium. La safe-area, déjà comptée par .maapp, n'est pas ajoutée une seconde fois. Sans mx-tabbar
+   (repli), rien ne change. */
+.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-4)}
 /* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
@@ -1120,6 +1125,15 @@ export const MA_APP_CSS = `
 .maapp .mx-quiet button{flex:1 1 auto;white-space:nowrap;padding:0 14px}
 .maapp .mx-sec-h h3,.maapp .mx-sec-h .mx-r{white-space:nowrap;flex:none}
 .maapp .mx-sec-h small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Héros : au téléphone, le bouton Chat passe sur sa propre ligne (heute-vor.png) ; au bureau, une rangée (dk-heute.png). */
+.maapp .mx-hero .mx-acts{flex-wrap:wrap}
+.maapp .mx-hero .mx-brk{flex-basis:100%;height:0}
+@media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
+/* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
+   encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
+.maapp .mx-top .nbell,.maapp .mx-top .nbell.has{width:44px;height:44px;border-radius:50%;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte)}
+.maapp .mx-top .nbell:hover{transform:none;box-shadow:inset 0 0 0 1px var(--linie-stark)}
+.maapp .mx-top .nbell-badge{box-shadow:0 0 0 2px var(--grund)}
 /* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
 [data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
 /* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :
@@ -1127,8 +1141,10 @@ export const MA_APP_CSS = `
       autres se rognent (icône d'abord) au lieu de déborder ou de se chevaucher. */
 .maapp .mx-sc-a{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(min-content,1.35fr)}
 .maapp .mx-sc-a .mx-sa{min-width:0;overflow:hidden;text-overflow:ellipsis}
-/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub : la ligne passe à la ligne, la puce se rogne. */
-.maapp .mx-ur{flex-wrap:wrap}
+/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub, sur la même ligne (nowrap, la puce se rogne) ;
+      sous 360 px seulement, la ligne passe à la ligne. */
+.maapp .mx-ur{flex-wrap:nowrap}
+@media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}
 .maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
 .maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* TEAM — la mise en page de team.png / dk-team.png fait foi, les couleurs restent celles de la maison ; seules les
@@ -1183,47 +1199,47 @@ export const MA_APP_DRUCK_CSS = `
 .maapp .mx-dk-paper:not(.mx-full)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--voile-fin)}
 .maapp .mx-dk-paper.full{max-height:none}
 .maapp .mx-dk-ph{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:2px solid var(--tinte);padding-bottom:6px;margin-bottom:8px}
-.maapp .mx-dk-ph b{font-size:12.5px;letter-spacing:.06em}
-.maapp .mx-dk-ph span{font-size:10.5px;color:var(--tx-muted)}
-.maapp .mx-dk-paper dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0 0 8px;font-size:12px}
+.maapp .mx-dk-ph b{font-size:var(--fs-sm);letter-spacing:.06em}
+.maapp .mx-dk-ph span{font-size:var(--fs-xxs);color:var(--tx-muted)}
+.maapp .mx-dk-paper dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0 0 8px;font-size:var(--fs-sm)}
 .maapp .mx-dk-paper dt{color:var(--tx-muted)}
 .maapp .mx-dk-paper dd{margin:0;font-weight:var(--fw-text)}
-.maapp .mx-dk-paper table{border-collapse:collapse;width:100%;font-size:11px;font-variant-numeric:tabular-nums}
+.maapp .mx-dk-paper table{border-collapse:collapse;width:100%;font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
 .maapp .mx-dk-paper th{border:1px solid var(--mx-linie-stark);padding:4px 5px;text-align:left;white-space:nowrap}
 .maapp .mx-dk-paper td{border:1px solid var(--mx-linie-stark);padding:4px 5px;text-align:left;white-space:nowrap}
 .maapp .mx-dk-paper th{background:var(--linie-weich);font-weight:var(--fw-text)}
-.maapp .mx-dk-n{font-size:11.5px;color:var(--tx-muted);margin:6px 0}
-.maapp .mx-dk-paper h5{margin:10px 0 4px;font-size:12px}
-.maapp .mx-dk-pk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.maapp .mx-dk-n{font-size:var(--fs-xs);color:var(--tx-muted);margin:6px 0}
+.maapp .mx-dk-paper h5{margin:10px 0 4px;font-size:var(--fs-sm)}
+.maapp .mx-dk-pk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:var(--fs-sm)}
 .maapp .mx-dk-pk li{display:flex;gap:8px}
 .maapp .mx-dk-pk i{font-style:normal;color:var(--tx-muted)}
 .maapp .mx-dk-pk li.on i{color:var(--st-ok)}
-.maapp .mx-dk-pk small{display:block;font-size:10.5px;color:var(--tx-muted)}
+.maapp .mx-dk-pk small{display:block;font-size:var(--fs-xxs);color:var(--tx-muted)}
 .maapp .mx-dk-z{border:1px dashed var(--mx-linie-stark);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:3px;min-height:86px}
-.maapp .mx-dk-z small{font-size:10px;color:var(--tx-muted);line-height:1.3}
+.maapp .mx-dk-z small{font-size:var(--fs-xxs);color:var(--tx-muted);line-height:1.3}
 .maapp .mx-dk-z img{height:34px;width:auto;max-width:100%;object-fit:contain;object-position:left}
-.maapp .mx-dk-z span{font-size:10.5px;color:var(--tinte);margin-top:auto}
+.maapp .mx-dk-z span{font-size:var(--fs-xxs);color:var(--tinte);margin-top:auto}
 .maapp .mx-dk-z.ok{border-style:solid;border-color:var(--st-ok-fl);background:var(--st-ok-fl)}
 .maapp .mx-dk-z.me{border-color:var(--akzent);background:var(--akzent-weich)}
-.maapp .mx-dk-paper th{padding:3px 4px;font-size:10.5px}
-.maapp .mx-dk-paper td{padding:3px 4px;font-size:10.5px}
+.maapp .mx-dk-paper th{padding:3px 4px;font-size:var(--fs-xxs)}
+.maapp .mx-dk-paper td{padding:3px 4px;font-size:var(--fs-xxs)}
 .maapp .mx-pf{padding:0;font-family:"Helvetica Neue",Arial,system-ui,sans-serif}
 .maapp .mx-pf>*{margin-left:12px;margin-right:12px}
 .maapp .mx-pf-h{display:flex;justify-content:space-between;gap:10px;margin:0;padding:10px 12px;background:var(--mx-nacht);color:var(--mx-auf-nacht);border-radius:14px 14px 0 0}
-.maapp .mx-pf-h b{display:block;font-size:11.5px;letter-spacing:.08em}
-.maapp .mx-pf-h small{display:block;font-size:9.5px;color:var(--nacht-dunst);margin-top:1px}
+.maapp .mx-pf-h b{display:block;font-size:var(--fs-xs);letter-spacing:.08em}
+.maapp .mx-pf-h small{display:block;font-size:var(--fs-3xs);color:var(--nacht-dunst);margin-top:1px}
 .maapp .mx-pf-h .mx-r{text-align:right}
-.maapp .mx-pf-h .mx-r b{letter-spacing:.02em;font-size:11px}
-.maapp .mx-pf-f{display:flex;justify-content:space-between;gap:10px;font-size:8.5px;color:var(--tx-muted);border-top:1px solid var(--mx-linie-stark);padding:6px 0 10px;margin-top:10px}
-.maapp .mx-pf-kv{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:1px 10px;margin:8px 12px;font-size:11px}
+.maapp .mx-pf-h .mx-r b{letter-spacing:.02em;font-size:var(--fs-xs)}
+.maapp .mx-pf-f{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-3xs);color:var(--tx-muted);border-top:1px solid var(--mx-linie-stark);padding:6px 0 10px;margin-top:10px}
+.maapp .mx-pf-kv{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:1px 10px;margin:8px 12px;font-size:var(--fs-xs)}
 .maapp .mx-pf-kv dt{color:var(--tx-muted)}
 .maapp .mx-pf-kv dd{margin:0;font-weight:var(--fw-text);min-height:14px;border-bottom:1px dotted var(--mx-linie-stark)}
-.maapp .mx-pf h6{margin:12px 12px 4px;font-size:10.5px;letter-spacing:.04em;font-weight:var(--fw-stark)}
+.maapp .mx-pf h6{margin:12px 12px 4px;font-size:var(--fs-xxs);letter-spacing:.04em;font-weight:var(--fw-stark)}
 .maapp .mx-pf h6 small{font-weight:500;color:var(--tx-muted);letter-spacing:0;margin-left:4px}
 .maapp .mx-pf h6.sub{margin-top:2px;color:var(--tx-muted);font-weight:var(--fw-text)}
 .maapp .mx-pf-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.maapp .mx-pf-t{border-collapse:collapse;width:100%;font-size:9.5px;font-variant-numeric:tabular-nums;margin:6px 0}
-.maapp .mx-pf-t caption{text-align:left;font-weight:var(--fw-stark);font-size:10px;padding:2px 0 4px;letter-spacing:.03em}
+.maapp .mx-pf-t{border-collapse:collapse;width:100%;font-size:var(--fs-3xs);font-variant-numeric:tabular-nums;margin:6px 0}
+.maapp .mx-pf-t caption{text-align:left;font-weight:var(--fw-stark);font-size:var(--fs-xxs);padding:2px 0 4px;letter-spacing:.03em}
 .maapp .mx-pf-t th{border:1px solid var(--mx-linie-stark);padding:3px 4px;text-align:left;vertical-align:top}
 .maapp .mx-pf-t td{border:1px solid var(--mx-linie-stark);padding:3px 4px;text-align:left;vertical-align:top}
 .maapp .mx-pf-t th{background:var(--linie-weich);font-weight:var(--fw-text);line-height:1.2}
@@ -1234,26 +1250,26 @@ export const MA_APP_DRUCK_CSS = `
 .maapp .mx-pf-t.cl td:first-child{width:44px;color:var(--tx-muted)}
 .maapp .mx-pf-t.cl td:last-child{width:28px;text-align:center}
 .maapp .mx-pf-t.ent td{color:var(--tx-muted);font-style:italic}
-.maapp .mx-pf-n{font-size:9.5px;color:var(--tx-muted);margin:5px 12px;line-height:1.45}
+.maapp .mx-pf-n{font-size:var(--fs-3xs);color:var(--tx-muted);margin:5px 12px;line-height:1.45}
 .maapp .mx-pf-sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 12px 4px}
 .maapp .mx-pf-sig>div{display:flex;flex-direction:column;gap:3px}
-.maapp .mx-pf-sig small{font-size:9px;color:var(--tx-muted);line-height:1.3;min-height:24px}
+.maapp .mx-pf-sig small{font-size:var(--fs-3xs);color:var(--tx-muted);line-height:1.3;min-height:24px}
 .maapp .mx-pf-sl{min-height:42px;border-bottom:1.2px solid var(--tinte);display:flex;flex-direction:column;justify-content:flex-end}
 .maapp .mx-pf-sl img{height:30px;width:auto;max-width:100%;object-fit:contain;object-position:left}
-.maapp .mx-pf-sl span{font-size:8.5px;color:var(--tx-muted)}
-.maapp .mx-pf-sl .mx-pz{font-size:9px;color:var(--mx-blass);font-style:italic}
-.maapp .mx-pf-sl .mx-bl{font-size:10.5px;letter-spacing:.04em}
+.maapp .mx-pf-sl span{font-size:var(--fs-3xs);color:var(--tx-muted)}
+.maapp .mx-pf-sl .mx-pz{font-size:var(--fs-3xs);color:var(--mx-blass);font-style:italic}
+.maapp .mx-pf-sl .mx-bl{font-size:var(--fs-xxs);letter-spacing:.04em}
 .maapp .mx-pf-sig .mx-me .mx-pf-sl{background:var(--akzent-weich);border-color:var(--akzent)}
-.maapp .mx-pf-io{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin:2px 12px}
+.maapp .mx-pf-io{display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-xs);margin:2px 12px}
 .maapp .mx-pf-io span{color:var(--tx-muted)}
 .maapp .mx-pf-io span.g{color:var(--st-ok);font-weight:var(--fw-text)}
-.maapp .mx-pf-bm{font-size:11px;margin:2px 12px;min-height:16px;border-bottom:1px dotted var(--mx-linie-stark);padding-bottom:2px}
+.maapp .mx-pf-bm{font-size:var(--fs-xs);margin:2px 12px;min-height:16px;border-bottom:1px dotted var(--mx-linie-stark);padding-bottom:2px}
 .maapp .mx-pf-bm small{color:var(--tx-muted)}
 .maapp .mx-dk-paper.pf{max-height:300px}
 .maapp .mx-dk-paper.pf.full{max-height:none}
 .maapp .mx-pf .mx-pf-kv{margin:8px 12px}
-.maapp .mx-pf .mx-pf-t th{white-space:normal;font-size:9.5px}
-.maapp .mx-pf .mx-pf-t td{white-space:normal;font-size:9.5px}
+.maapp .mx-pf .mx-pf-t th{white-space:normal;font-size:var(--fs-3xs)}
+.maapp .mx-pf .mx-pf-t td{white-space:normal;font-size:var(--fs-3xs)}
 .maapp .mx-pf .mx-pf-t.v1 td{white-space:nowrap}
 .maapp .mx-pf .mx-pf-t.v3 td{white-space:nowrap}
 .maapp .mx-pf .mx-pf-t.v1 th{white-space:nowrap}
@@ -1261,20 +1277,20 @@ export const MA_APP_DRUCK_CSS = `
 .maapp .mx-pf>table.pf-t{width:calc(100% - 24px);margin:6px 12px}
 .maapp .mx-pf-hero{display:flex;align-items:center;gap:14px;padding:16px}
 .maapp .mx-pf-hi{display:flex;flex-direction:column;gap:3px;min-width:0}
-.maapp .mx-pf-hi b{font-size:18px}
-.maapp .mx-pf-hi small{color:var(--tx-muted);font-size:12.5px}
+.maapp .mx-pf-hi b{font-size:var(--fs-xl)}
+.maapp .mx-pf-hi small{color:var(--tx-muted);font-size:var(--fs-sm)}
 .maapp .mx-pf-ac{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
 .maapp .mx-pf-ac label{cursor:pointer}
-.maapp .mx-pf-foot{display:flex;flex-direction:column;gap:10px;align-items:center;padding:12px 16px 16px;font-size:13px;color:var(--tx-muted)}
+.maapp .mx-pf-foot{display:flex;flex-direction:column;gap:10px;align-items:center;padding:12px 16px 16px;font-size:var(--fs-md);color:var(--tx-muted)}
 .maapp .mx-pf-foto{display:flex;align-items:center;gap:14px}
 .maapp .mx-pf-soc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .maapp .mx-pf-fr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 .maapp .mx-pf-fr>*{min-width:0}
-.maapp .mx-pf-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.maapp .mx-pf-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:var(--fs-md)}
 .maapp .mx-pf-add{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--linie-weich)}
 .maapp .mx-pf-u .mx-tx small+small{margin-top:2px}
 .maapp .mx-pf-fg{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--linie)}
 .maapp .mx-pf-fgh{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.maapp .mx-pf-fg small{color:var(--tx-muted);font-size:12.5px}
-.maapp .mx-pf-soc .mx-btn{min-width:0;padding:0 6px;font-size:13px}
+.maapp .mx-pf-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-pf-soc .mx-btn{min-width:0;padding:0 6px;font-size:var(--fs-md)}
 `;

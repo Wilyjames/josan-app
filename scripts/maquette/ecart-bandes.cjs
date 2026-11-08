@@ -15,6 +15,9 @@ const args = process.argv.slice(2);
 let rayon = 0;
 const ti = args.indexOf("--tolerance");
 if (ti >= 0) { rayon = Math.max(0, parseInt(args[ti + 1], 10) || 0); args.splice(ti, 2); }
+// --detail : une ligne par bande (y de l'app, décalage, % de la bande, part du total) — pour trouver ce qui pèse (A, 08.11).
+const di = args.indexOf("--detail"); const detail = di >= 0; if (detail) args.splice(di, 1);
+const zeilen = [];
 const [fa, fb, out, seuil = "5", bandeS = "120", fenS = "60", tolS = "24"] = args;
 if (!out) { console.error("usage: <maquette.png> <app.png> <diff.png> [seuil%] [bande] [fenetre] [tolérance]"); process.exit(2); }
 const A0 = PNG.sync.read(fs.readFileSync(fa)), B = PNG.sync.read(fs.readFileSync(fb));
@@ -49,6 +52,7 @@ for (let y0 = 0; y0 < B.height; y0 += H) {
     if (!best || c < best.c) best = { dy, c };
   }
   versatz = best.dy;
+  const nVor = n;
   for (let y = y0; y < y0 + h; y++) for (let x = 0; x < W; x++) {
     const ya = y + versatz, j = px(B, x, y), bad = verschieden(ya, y, x);
     const g = Math.round((B.data[j] + B.data[j + 1] + B.data[j + 2]) / 3 * 0.25 + 190);
@@ -56,8 +60,10 @@ for (let y0 = 0; y0 < B.height; y0 += H) {
     D.data[j + 3] = 255;
   }
   gesamt += h * W;
+  zeilen.push({ y0, h, dy: versatz, n: n - nVor, aus: y0 + h + versatz > A.height });
 }
 fs.writeFileSync(out, PNG.sync.write(D));
 const pct = n / gesamt * 100;
+if (detail) for (const z of zeilen) console.log(`BANDE y=${String(z.y0).padStart(5)} dy=${String(z.dy).padStart(4)} ${(z.n / (z.h * W) * 100).toFixed(1).padStart(5)} % de la bande · ${(z.n / gesamt * 100).toFixed(2).padStart(5)} % du total${z.aus ? " · (au-delà de la maquette)" : ""}`);
 console.log(`ECART_BANDES ${pct.toFixed(2)} % (${n}/${gesamt} px, bandes ${H} px recalées ±${F}${rayon ? `, --tolerance ${rayon}` : ""}, décalage final ${versatz} px) → ${out}`);
 process.exit(pct < +seuil ? 0 : 1);

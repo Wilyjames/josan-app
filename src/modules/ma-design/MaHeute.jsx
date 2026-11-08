@@ -130,6 +130,9 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
         {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
+        {/* Téléphone : le Chat sur sa propre ligne quand la rangée a déjà check-in + Route (heute-vor/waehrend.png) ;
+            sans Route (nach : Zur Unterschrift + Chat, heute-nach.png) et au bureau (dk-heute.png) : une seule rangée. */}
+        {onChat && route && ph.phase !== "nach" ? <span className="mx-brk" aria-hidden="true" /> : null}
         {onChat ? <button type="button" className="mx-btn glass" data-anker="heute.schicht-chat" aria-label={tt("Schicht-Chat")} onClick={() => onChat(schicht)}><Ic n="team" /></button> : null}
       </div>
     </section>);
@@ -394,7 +397,11 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const quellen = { basis, me: q && q.me, name, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
     jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, basisGelesen };
   const A = useHeuteAufgaben(quellen);
-  const { liste, erledigt, gelesen } = V.aufgaben || A;
+  const { liste: alle, erledigt, gelesen } = V.aufgaben || A;
+  // Jour libre (heute-frei.png, « Für dich » : 3 lignes) : ce qui a déjà SA carte sur l'écran n'est pas répété dans la
+  // liste — les documents à signer (Zur Unterschrift) et les Aushänge à confirmer (Aushänge zu bestätigen). Un jour de
+  // Schicht, la palette les garde dans « Dringend » (heute-vor.png) : ils pressent avant le début.
+  const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && (z.id === "unterschreiben" || z.id === "unterweisung")));
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(zeit), baustelle: s0.baustelle }) : null;
   const fgText = V.fgText || (fgS ? (fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
