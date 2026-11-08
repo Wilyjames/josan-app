@@ -25,7 +25,16 @@
 const fs = require("fs"), path = require("path");
 const [, , dir, out] = process.argv;
 let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
-const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "utf8");
+// Charte (design.schrift-einheitlich, rejet C.rel-cets mf7s) : AUCUNE taille en px brut. Le papier (druck) écrit ses
+// tailles en px ; chacune passe au jeton FS_SKALA le plus proche, l'égalité tranchée vers le bas comme la maison
+// (12.5 → --fs-sm, 10.5 → --fs-xxs : banc « le texte courant n'a pas bougé de plus d'un demi-pixel »).
+// FS_SKALA lu dans src/styles/tokens.js (ESM) : la source unique de l'échelle, jamais recopiée ici.
+const FS_SKALA = Object.fromEntries([...(/export const FS_SKALA = \{([\s\S]*?)\};/.exec(fs.readFileSync(path.join(__dirname, "../../src/styles/tokens.js"), "utf8")) || [, ""])[1]
+  .matchAll(/"(--fs-[a-z0-9]+)":\s*(\d+(?:\.\d+)?)/g)].map((m) => [m[1], +m[2]]));
+if (Object.keys(FS_SKALA).length < 8) throw new Error("FS_SKALA illisible dans src/styles/tokens.js");
+const naechstesFs = (px) => Object.entries(FS_SKALA).sort((a, b) => (Math.abs(a[1] - px) - Math.abs(b[1] - px)) || (a[1] - b[1]))[0][0];
+const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "utf8")
+  .replace(/font-size:(\d+(?:\.\d+)?)px/g, (m, px) => `font-size:var(${naechstesFs(+px)})`);
 const ersetze = (alt, neu) => { if (!css.includes(alt)) throw new Error("introuvable : " + alt); css = css.split(alt).join(neu); };
 css = css.split("\n").filter((l) => !/\.mx-status\b|\.mx-device\b/.test(l)).join("\n");
 ersetze(".maapp .mx-app{height:100%;", ".maapp .mx-app{height:100dvh;");
