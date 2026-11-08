@@ -1291,3 +1291,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - termin-garde ACCEPTÉ (9154) ; delta clone superficiel (cat-file, rouge clair) demandé à B.tg, puis archivage.
 - 250500 ACCEPTÉ complet (jyjr). 250800 À CORRIGER (jzqg) → B.k5 (hy1y).
 - pyrv → B1-r5 (champs seed Unterweisung).
+
+## 07:52Z
+- B.tg delta 3830480c17 (clone superficiel → rouge clair) porté à C.rel-cets (prre) et A (tspq) ; B.tg archivée.
