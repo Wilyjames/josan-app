@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T05:30:43.721Z",
+ "erzeugtAm": "2026-11-08T05:58:41.279Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3251,
+  "ancresDansLeCode": 3253,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -23736,32 +23736,42 @@
    {
     "anker": "ma-material-scan",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 202
+    "zeile": 203
+   },
+   {
+    "anker": "material-ma-foto-anhang",
+    "datei": "src/modules/material/components/MaterialFotoAnhang.jsx",
+    "zeile": 17
+   },
+   {
+    "anker": "material-ma-foto-entfernen",
+    "datei": "src/modules/material/components/MaterialFotoAnhang.jsx",
+    "zeile": 32
    },
    {
     "anker": "material-ma-mein-verlauf",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 450
+    "zeile": 451
    },
    {
     "anker": "material-ma-mitnehmen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 597
+    "zeile": 598
    },
    {
     "anker": "material-ma-puce-",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 426
+    "zeile": 427
    },
    {
     "anker": "material-ma-rueckgabe-einreichen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 434
+    "zeile": 435
    },
    {
     "anker": "material-ma-uebergabe-bestaetigen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 309
+    "zeile": 310
    },
    {
     "anker": "material.baustellen-ausgabe",
@@ -23786,12 +23796,12 @@
    {
     "anker": "mitarbeiter-material-uebergabe",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 215
+    "zeile": 216
    },
    {
     "anker": "mitarbeiter-material-zurueck",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 664
+    "zeile": 665
    },
    {
     "anker": "pdf-seiten",
