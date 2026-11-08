@@ -27,3 +27,5 @@ Forme servie à B3 : `rpc("kraftstoff_anfrage_nummern_lesen", { p_ids })` →
   banc ma-design/__tests__/ma-v22-k5-icone-18px.test.js 3/3, mutant (--fs-xl) rouge 2/3 ; ESLint 0 ; invariants 22520/1901/21440.
 - REPRENDRE ICI : k5-r2 livré (36 px → calc(--sp-6 + --sp-1), banc + mutant) ; porte bandes 120 px + tol3 de uk-leerstand/uk-freigabe : attendre la décision de B.
   attendre la décision de B. Verdict de 250700 D/P (34qt) toujours attendu.
+- k5-z : .brk-zeile / .mtk-zeile sans px brut : gap 12 → var(--sp-3), padding 10 16 → calc(var(--sp-2) + var(--sp-1) / 2) var(--sp-4), rayon 16 → var(--sp-4) ; valeurs identiques (12 / 10 / 16 / 16), 0 px de changement.
+  banc ma-v22-k5-icone-18px.test.js 7/7 ; mutant (ancienne source de .brk-zeile) rouge ; ESLint 0 ; invariants 22520/1901/21440.
