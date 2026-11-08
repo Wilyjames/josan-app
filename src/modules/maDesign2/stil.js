@@ -15,8 +15,8 @@ import { C } from "../../styles/tokens.js";
 const ZIEL = "calc(var(--sp-7) - var(--sp-1))";
 
 export const MQ2_CSS = `
-.maapp{--mx-team-ma14:${C.teamMa14};--mx-team-ma16:${C.teamMa16};--mx-team-ma18:${C.teamMa18}}
-html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:${C.teamMa16Nacht};--mx-team-ma18:${C.teamMa18Nacht}}
+.maapp{--mx-team-ma14:${C.teamMa14};--mx-team-ma16:${C.teamMa16};--mx-team-ma18:${C.teamMa18};--mx-av-ma15:var(--mx-team-held-b);--mx-av-ma17:var(--mx-team-unterweisung)}
+html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:${C.teamMa16Nacht};--mx-team-ma18:${C.teamMa18Nacht};--mx-av-ma15:${C.teamMa15Nacht};--mx-av-ma17:${C.teamMa17Nacht}}
 .maapp .mq2-schirm{min-width:0}
 .maapp .mx-q-luft{height:var(--sp-1)}
 .maapp .mx-q-luft2{height:var(--sp-2)}
@@ -26,9 +26,9 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-tic.mx-q-blau{--c:var(--st-info);--c-s:var(--mx-info-fl)}
 .maapp .mx-tic.mx-q-amber{--c:var(--st-warn);--c-s:var(--st-warn-fl)}
 .maapp .mx-av.mx-q-av{color:var(--flaeche);padding:0}
-.maapp .mx-av.mx-q-av0{background:var(--mx-team-held-b)}
+.maapp .mx-av.mx-q-av0{background:var(--mx-av-ma15)}
 .maapp .mx-av.mx-q-av1{background:var(--mx-team-ma16)}
-.maapp .mx-av.mx-q-av2{background:var(--mx-team-unterweisung)}
+.maapp .mx-av.mx-q-av2{background:var(--mx-av-ma17)}
 .maapp .mx-av.mx-q-av3{background:var(--mx-team-ma18)}
 .maapp .mx-av.mx-q-av4{background:var(--mx-team-ma14)}
 .maapp .mx-av.mx-q-ich{background:var(--mx-nacht3);padding:0}
