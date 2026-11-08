@@ -50,7 +50,8 @@ export function kmFehlend(css, quellen) {
   return [...fehlt];
 }
 describe("KOMM · chaque classe km-* écrite existe dans kommRahmen.css (classes multiples comprises)", () => {
-  const css = fs.readFileSync(path.join(KOMM, "kommRahmen.css"), "utf8");
+  // KOMM-DESIGN-9 : les feuilles du dossier komm (kommRahmen.css + kommRubriken.css, importée par KommRubriken.jsx).
+  const css = fs.readdirSync(KOMM).filter((f) => f.endsWith(".css")).map((f) => fs.readFileSync(path.join(KOMM, f), "utf8")).join("\n");
   const quellen = fs.readdirSync(KOMM).filter((f) => f.endsWith(".jsx")).map((f) => fs.readFileSync(path.join(KOMM, f), "utf8"));
   it("aucune classe km-* sans règle", () => { expect(kmFehlend(css, quellen)).toEqual([]); });
   it("mutant : la règle .km-umfrage retirée → rouge", () => {

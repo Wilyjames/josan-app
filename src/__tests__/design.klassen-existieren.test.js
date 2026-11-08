@@ -28,7 +28,9 @@ import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A
 // KOMM (C.rel-cets rro8, B15) : la feuille de l'écran Team, importée par son module (KommTeam.jsx:21 `import "./kommRahmen.css"`) —
 // Vite la pose dans <head> au chargement du module, donc absente de `css`. Lue ici comme les deux ci-dessus.
 const KOMM_RAHMEN_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/kommRahmen.css"), "utf8");
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// KOMM-DESIGN-9 (D1) : la feuille des rubriques de Team, importée par KommRubriken.jsx.
+const KOMM_RUBRIKEN_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/kommRubriken.css"), "utf8");
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).

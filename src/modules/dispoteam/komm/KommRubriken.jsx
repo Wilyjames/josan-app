@@ -14,9 +14,11 @@ import { statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf } from ".
 import { dispoRpc } from "../nachrichtenRepository.js";
 import { kommServer } from "../kommServer.js";
 import { Ic, Av } from "./kommTeile.jsx";
+import { funktionAnzeige } from "../../../lib/funktionen.js";
+import "./kommRubriken.css";
 import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz } from "./kommRubriken.js";
+import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
@@ -24,15 +26,20 @@ import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
 const Chips = ({ liste, wert, setWert, zahl = () => 0 }) => (
   <div className="chips">{liste.map(([k, l]) => <button key={k} className="chip" aria-pressed={wert === k} onClick={() => setWert(k)}>{tt(l)}{zahl(k) ? " · " + zahl(k) : ""}</button>)}</div>);
 
-/** Le bas de bellPanel : l'interrupteur des notifications de CET appareil (même chemin que le bandeau). */
-export function PushSchalter({ pushStatus, onAktivieren, onDeaktivieren = null }) {
+/** Le bas de bellPanel : l'interrupteur des notifications de CET appareil (même chemin que le bandeau).
+ *  E11 (KOMM-DESIGN-9) · « Vorschau: Neue Nachricht empfangen » : montre ICI, sans serveur ni envoi, la forme qu'aurait la notification
+ *  de la dernière Mitteilung (titre · texte) ; un second clic la referme. Sans Mitteilung, la ligne n'apparaît pas. */
+export function PushSchalter({ pushStatus, onAktivieren, onDeaktivieren = null, vorschau = null }) {
   const an = pushStatus === "aktiv";
+  const [zeigen, setZeigen] = useState(false);
   return (
     <div className="km-fuss">
       <button type="button" className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} data-anker="team.push.schalter">
-        <span className="grow">{tt("Benachrichtigungen auf diesem Gerät")}<br /><small style={{ color: "var(--muted)" }}>{an ? tt("Ein") : tt("Aus. Alles sammelt sich hier.")}</small></span>
+        <span className="grow">{tt("Benachrichtigungen auf diesem Gerät")}<br /><small className="km-leise">{an ? tt("Ein") : tt("Aus. Alles sammelt sich hier.")}</small></span>
         <span className="switch" role="switch" aria-checked={an} />
       </button>
+      {vorschau && <div className="km-vorschau">{tt("Vorschau")}: <button type="button" className="km-vorschau-btn" aria-expanded={zeigen} onClick={() => setZeigen((x) => !x)} data-anker="team.push.vorschau">{tt("Neue Nachricht empfangen")}</button></div>}
+      {vorschau && zeigen && <div className="km-vorschau-karte" role="status" data-anker="team.push.vorschau.karte"><b>{vorschau.titel}</b><span>{vorschau.pv}</span></div>}
     </div>);
 }
 
@@ -45,18 +52,21 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
       <button className="ib" aria-label={tt("Alle als gelesen markieren")} title={tt("Alle als gelesen markieren")} disabled={!glocke || !zeilen.some((z) => z.ungelesen)}
         onClick={() => glocke && glocke.markAlleGelesen()} data-anker="team.bell.alle"><Ic n="checks" /></button></div>
     <Chips liste={MITTEILUNG_FILTER} wert={f} setWert={setF} />
-    <div className="list">{liste.map((z) => (
+    <div className="list km-rubrik">{liste.map((z) => (
       <button key={z.id} className={"row " + (z.ungelesen ? "unread" : "")} onClick={() => onOeffnen(z)} data-anker={"team.bell." + z.id}>
         <span className="av" style={{ "--ab": avatarFarbe(z.wer) }}>{z.ini}</span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
-          <span className="l"><span className="pv">{z.tags && <span style={{ color: "var(--green-d)" }}>{tt(z.tags)}: </span>}{z.pvIc && <Ic n={z.pvIc} />}{z.pv}</span>{z.ungelesen && <span className="badge dot" />}</span></span>
+          <span className="l"><span className="pv">{z.tags && <span className="km-tag">{tt(z.tags)}: </span>}{z.pvIc && <Ic n={z.pvIc} />}{z.pv}</span>{z.ungelesen && <span className="badge dot" />}</span></span>
       </button>))}
       {!liste.length && <div className="empty-l">{tt(glocke && glocke.fehler ? "Mitteilungen gerade nicht lesbar" : "Keine Mitteilungen")}</div>}</div>
-    <PushSchalter pushStatus={pushStatus} onAktivieren={onPush} onDeaktivieren={onPushAus} />
+    <PushSchalter pushStatus={pushStatus} onAktivieren={onPush} onDeaktivieren={onPushAus} vorschau={zeilen[0] || null} />
   </>;
 }
 
-export function PostfachPanel({ faeden, drole, jetzt, onOeffnen }) {
+export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [] }) {
+  // E3 (KOMM-DESIGN-9) : sous le nom, la fonction de l'homme (Stammdaten : funktion / zweitfunktion), puis ses non-lus (postPanel).
+  const funktionVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer)));
+    return m ? funktionAnzeige(m.funktion, m.zweitfunktion) : ""; };
   const meine = chatAbteilungenFuer(drole).map((a) => a.label);
   const gruppen = useMemo(() => posteingangNachMitarbeiter(faeden || []), [faeden]);
   const rolle = DROLE_LABEL[drole] || drole || "";
@@ -67,12 +77,12 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen }) {
     <div className="lh"><h1>{tt("Postfach")}</h1></div>
     <div className="pf-role"><span className="sel rolesel"><Ic n="person" /><span>{tt(rolle)}</span></span><small>{tt("Angemeldet als")}</small></div>
     <p className="rq-lead">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</p>
-    <div className="list">{gruppen.map((g) => <div key={g.id}>
+    <div className="list km-rubrik">{gruppen.map((g) => <div key={g.id}>
       <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : "?"}</span>
-        <span className="grow"><b>{g.wer}</b><small>{g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""}</small></span></div>
+        <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span></div>
       {g.faeden.map((f) => { const z = postZeile(f, jetzt); return (
         <button key={z.id} className={"row pf-t " + (z.u ? "unread" : "")} onClick={() => onOeffnen(f)} data-anker={"team.post." + z.id}>
-          <span className="av soft sm" style={{ "--h": avatarFarbe(z.titel) }}>{z.kuerzel}</span>
+          <span className="av soft sm" style={{ "--h": z.farbe }}>{z.ikone ? <Ic n={z.ikone} /> : z.kuerzel}</span>
           <span className="body"><span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
             <span className="l"><span className="pv">{z.pv}</span>{z.u > 0 && <span className="badge">{z.u}</span>}</span></span></button>); })}
     </div>)}
@@ -96,7 +106,7 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
       {regeln.regeln.length > 0 && <span className="rq-hint km-block km-regeln" data-auf={regelnAuf ? "ja" : undefined}>{regeln.regeln.join(" · ")}</span>}
       {regeln.regeln.length > 0 && <button type="button" className="km-regeln-btn" aria-expanded={regelnAuf} onClick={() => setRegelnAuf((x) => !x)} data-anker="team.antr.regeln">{tt(regelnAuf ? "Weniger" : "Wer entscheidet was?")}</button>}</p>
     <Chips liste={ANTRAG_FILTER} wert={f} setWert={setF} zahl={(k) => alle.filter((a) => antragPasst(a, k)).length} />
-    <div className="list">{liste.map((z) => (
+    <div className="list km-rubrik">{liste.map((z) => (
       <button key={z.id} className="row an-row" onClick={() => onOeffnen(z)} data-anker={"team.antr." + z.id}>
         <span className="an-av"><span className="av" style={{ "--ab": avatarFarbe(z.name) }}>{z.ini}</span><span className="an-t" style={{ "--c": z.typ.c }}><Ic n={z.typ.i} /></span></span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
@@ -128,7 +138,7 @@ export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null,
     <div className="lh"><h1>{tt("Aufgaben")}</h1></div>
     <p className="rq-lead">{tt("Dieselbe Liste wie im Modul Aufgaben. Was hier oder im Chat zugewiesen wird, steht in beiden. Aufgaben an eine Abteilung sieht jeder in dieser Abteilung, bis einer sie übernimmt.")}</p>
     <Chips liste={TEAM_AUFGABEN_FILTER.map((x) => [x.k, x.label])} wert={f} setWert={setF} zahl={(k) => ansicht.zaehler[k] || 0} />
-    <div className="list" data-anker="team.aufgaben">{zeilen.map((z) => (<div key={z.id} data-anker={"team.aufgabe." + z.id}>
+    <div className="list km-rubrik" data-anker="team.aufgaben">{zeilen.map((z) => (<div key={z.id} data-anker={"team.aufgabe." + z.id}>
       <button className="row au-prow" onClick={oeffnen || undefined} disabled={!oeffnen}>
         <span className="an-av"><span className="av sm" style={{ "--ab": z.mein ? AVC[0] : avatarFarbe(z.name) }}>{z.ini}</span></span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
@@ -143,7 +153,7 @@ export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null,
 export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand }) {
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>
-    <div className="list" style={{ background: "var(--panel)" }}>
+    <div className="list km-rubrik km-flaeche">
       <button className="row" onClick={onProfil}><span className="av lg" style={{ "--ab": AVC[0] }}>DU</span><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
       <div className="km-einst">
         <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
@@ -194,16 +204,16 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
   ], (d) => tt(DROLE_LABEL[d] || d));
   return <>
     <div className="lh"><h1>{tt("Profil")}</h1></div>
-    <div className="list" style={{ background: "var(--rail)" }}>
+    <div className="list km-rubrik km-rail">
       <div className="pf-foto"><div className="av xl" style={{ "--ab": AVC[0] }}>DU</div>{/* div : la règle globale .pf-foto>span:first-child (styles.js, 0,2,1) aplatissait l'avatar */}
         <div className="pf-fa"><button type="button" className="btn pri" onClick={onKonto}><Ic n="cam" />{tt("Foto hochladen")}</button></div>
         <small>{tt("Dein Foto erscheint in Chats, Listen und Kopfzeilen, überall wo du auftauchst.")}</small></div>
-      <div className="rs"><h4>{tt("Dein Name")}</h4><div>{(name || tt("Du")) + " · " + tt(DROLE_LABEL[drole] || drole || "")}</div></div>
+      <div className="rs"><h4>{tt("Dein Name")}</h4><div className="km-profilname">{(name || tt("Du")) + " · " + tt(DROLE_LABEL[drole] || drole || "")}</div></div>
       <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
         <div className="rq-hint km-oben">{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
       <div className="rs"><h4>{tt("Info")}</h4>
         {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri km-ri" disabled={!darf} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
-          <span className="t"><b>{tt(a)}</b></span>{aktuell === a && <span style={{ color: "var(--green)" }}><Ic n="check" /></span>}</button>)}
+          <span className="t"><b>{tt(a)}</b></span>{aktuell === a && <span className="km-haken"><Ic n="check" /></span>}</button>)}
         {darf && <form className="km-eigen" onSubmit={(e) => { e.preventDefault(); if (eigen.trim()) { setzen(eigen.trim()); setEigen(""); } }}>
           <input className="inp thin" value={eigen} onChange={(e) => setEigen(e.target.value)} maxLength={80} placeholder={tt("Eigener Text, z. B. Auf BS-021")} aria-label={tt("Eigener Info-Text")} />
           <button type="submit" className="btn pri">{tt("OK")}</button></form>}</div>
@@ -230,18 +240,19 @@ export function AnforderungenPanel({ lesung, ansicht, onErinnern, onVerwalten, b
   const z = a.zaehler || {};
   const n = (a.ueberfaelligIds || []).length;
   const typVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, x.typ]));
+  const quelleVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, x.quelle || null]));
   const gruppeVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, (x.faelligkeit && x.faelligkeit.gruppe) || ""]));
   const zeile = (r, erledigt) => (
     <button key={r.id} className="row rq-row" onClick={onVerwalten} data-anker={"team.anf." + r.id}>
       <span className="sh-ic" style={{ "--c": ANF_FARBE[typVon[r.id]] || "var(--tm-gold-mitte)" }}><Ic n={ANF_IKONE[typVon[r.id]] || "task"} /></span>
       <span className="body"><span className="l"><span className="nm">{r.text || tt(r.titel)}</span><span className={"dp " + (erledigt ? "warm" : r.status === "ueberfaellig" ? "crit" : ANF_DP[gruppeVon[r.id]] || "")}>{tt(r.etikett)}</span></span>
-        <span className="l"><span className="pv">{(r.empfaenger.length === 1 && r.empfaenger[0].name ? r.empfaenger[0].name : tt(r.titel)) + " · " + r.stand + " " + tt("erledigt")}</span></span></span></button>);
+        <span className="l"><span className="pv">{anforderungUnterzeile(r, quelleVon[r.id], tt)}</span></span></span></button>);
   return <>
     <div className="lh"><h1>{tt("Anforderungen")}</h1></div>{/* KOMM-DESIGN-4 : la palette n'a pas de « + » ici — « Neu anlegen » passe par le chat (texte ci-dessous) ; une ligne ouvre le panneau de prod */}
     <p className="rq-lead">{tt("Was du von Mitarbeitern brauchst, sortiert nach Frist. Neu anlegen: im Chat über ＋ → „Anforderung an Mitarbeiter“.")}</p>
     <Chips liste={[["alle", "Alle"], ["ueberfaellig", "Überfällig"], ["bald", "Heute & morgen"]]} wert={f} setWert={setF} zahl={(k) => (k === "ueberfaellig" ? z.ueberfaellig || 0 : 0)} />
     {n > 0 && <button type="button" className="rq-all" disabled={busy} onClick={() => onErinnern(a.ueberfaelligIds)} data-anker="team.anf.erinnern"><Ic n="bell" />{tt("Alle Überfälligen erinnern")} ({n})</button>}
-    <div className="list">{a.offen.length ? <><div className="secl km-secl">{tt("Offen")} · {a.offen.length}</div>{a.offen.map((r) => zeile(r, false))}</>
+    <div className="list km-rubrik">{a.offen.length ? <><div className="secl km-secl">{tt("Offen")} · {a.offen.length}</div>{a.offen.map((r) => zeile(r, false))}</>
       : <div className="empty-l">{tt(lesung ? "Nichts offen in diesem Filter" : "Anforderungen gerade nicht lesbar")}</div>}
       {a.erledigt.length > 0 && <><div className="secl km-secl">{tt("Erledigt")}</div>{a.erledigt.map((r) => zeile(r, true))}</>}</div>
   </>;
