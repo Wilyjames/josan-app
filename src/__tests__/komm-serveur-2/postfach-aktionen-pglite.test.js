@@ -26,6 +26,9 @@ const EXTRA = Object.freeze({
   vera: { sub: "00000000-0000-4000-8000-000027010001", email: "vera.verwaltung@ks2.test", drole: "verwaltung", name: "Vera Verwaltung" },
   gina: { sub: "00000000-0000-4000-8000-000027010002", email: "gina.gf@ks2.test", drole: "chefin", name: "Gina Gf" },
   mats: { sub: "00000000-0000-4000-8000-000027010003", email: "mats.material@ks2.test", drole: "material", name: "Mats Material" },
+  // A 1g2b : un compte Verwaltung HORS profil disposition (droit schulungen.write), et un Testkonto Verwaltung.
+  wera: { sub: "00000000-0000-4000-8000-000027010004", email: "wera.verwaltung@ks2.test", drole: "verwaltung", name: "Wera Verwaltung", role: "verwaltung" },
+  pv:   { sub: "00000000-0000-4000-8000-000027010005", email: "p-verw@josan-test.invalid", drole: "verwaltung", name: "Probe Verwaltung" },
 });
 const id = (n) => (EXTRA[n] || KONTEN[n]).sub;
 let db;
@@ -60,7 +63,7 @@ beforeAll(async () => {
   db = await weltAufbauen({ ohne: ROT ? [AKTIONEN] : [] });
   for (const k of Object.values(EXTRA)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
-    await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, 'disposition', $3, $4, true)", [k.sub, k.email, k.drole, k.name]);
+    await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, $3, $4, $5, true)", [k.sub, k.email, k.role || "disposition", k.drole, k.name]);
   }
   const zeile = "insert into public.ma_checkin_status (profile_id, zuweisung_ref, mitarbeiter_id, baustelle, start_am, unterwegs_am, vor_ort_am, feierabend_am, minuten) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)";
   await db.query(zeile, [id("anna"), REF, "anna-a", "Baustelle Nord", plus(0), plus(-30), plus(10), null, 10]);
@@ -274,7 +277,7 @@ describe("③ tables fermées", () => {
     });
   }
   it("les aides internes ne s'appellent pas ; les RPC : authenticated oui, anon non", async () => {
-    for (const f of ["team_postfach_ma(uuid)", "team_checkin_zeile(uuid, text)", "team_postfach_buero(uuid)", "team_checkin_pruefer(uuid)"]) {
+    for (const f of ["team_postfach_ma(uuid)", "team_checkin_zeile(uuid, text)", "team_postfach_buero(uuid)", "team_checkin_pruefer(uuid)", "team_schulung_buero(uuid)"]) {
       expect((await eins(db, `select has_function_privilege('authenticated', 'public.${f}', 'execute') a`)).a, f).toBe(false);
     }
     for (const f of POSTFACH.RPC) {
@@ -389,6 +392,16 @@ describe("⑥ Schulung", () => {
     expect(await r1("vera", "select public.team_schulungen_verwaltung_lesen() r")).toEqual([]);
     expect((await r1("vera", "select public.team_schulungen_verwaltung_lesen(null, true) r")).length).toBe(1);
     expect((await eins(db, "select count(*)::int n from public.team_schulungen")).n).toBe(1);
+  });
+  it("A 1g2b : Wera (Verwaltung, schulungen.write, pas un compte Dispo) affecte et archive ; Testkonto et MA → 42501", async () => {
+    expect(await r1("wera", "select public.team_schulung_zuweisen($1, $2, $3, $4, $5) r", ["sch_w0001", id("ben"), "Erste Hilfe", tag(30), null]))
+      .toEqual({ id: "sch_w0001", neu: true });
+    expect((await r1("tom", "select public.team_schulungen_lesen($1) r", [id("ben")])).map((x) => x.id)).toEqual(["sch_w0001"]);
+    expect((await r1("wera", "select public.team_schulung_archivieren('sch_w0001') r")).archiviert_am).toBeTruthy();
+    for (const n of ["pv", "anna"]) {
+      expect(await r1(n, "select public.team_schulung_zuweisen($1, $2, $3, $4, $5) r", ["sch_x" + n + "01", id("ben"), "X", null, null]), n).toBe("42501");
+      expect(await r1(n, "select public.team_schulung_archivieren('sch_w0001') r"), n).toBe("42501");
+    }
   });
 });
 
@@ -556,7 +569,17 @@ describe("mutants (chacun tué)", () => {
   it("M16 sans la porte schulungen.select : Mats lit toutes les affectations", async () => {
     const r = await mutant("public.team_schulungen_verwaltung_lesen(date, boolean)", "and public.hat_recht_fuer(ich, 'schulungen.select')", "",
       "mats", "select public.team_schulungen_verwaltung_lesen(null, true) r");
-    expect(r.length).toBe(1);
+    expect(r.length).toBeGreaterThan(0);
+  });
+  it("S1 sans le OU schulungen.write : Wera (Verwaltung hors Dispo) est refusée", async () => {
+    const r = await mutant("public.team_schulung_buero(uuid)", "or (p_profil is not null and", "or (false and",
+      "wera", "select public.team_schulung_zuweisen('sch_mu_s1', $1, 'Thema', null, null) r", [id("ben")]);
+    expect(r).toBe("42501");
+  });
+  it("S2 sans « pas un Testkonto » sur la voie schulungen.write : le Testkonto Verwaltung affecte", async () => {
+    const r = await mutant("public.team_schulung_buero(uuid)", "and not public.ist_testkonto(p.email)", "",
+      "pv", "select public.team_schulung_zuweisen('sch_mu_s2', $1, 'Thema', null, null) r", [id("ben")]);
+    expect(r.neu).toBe(true);
   });
   it("M11 un « grant select … to authenticated » dans la migration : le droit de table revient", async () => {
     const sql = fs.readFileSync(path.join(MIG, AKTIONEN), "utf8");

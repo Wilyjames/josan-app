@@ -72,7 +72,8 @@
 --  plus un droit existant (durchfuehrung.write | zeitbefund.write), la file
 --  « zu prüfen » schreiben.verwaltung | lohn.write. L'absence ne crée AUCUN droit : elle demande celui de r32 (un drole
 --  sans domaine abwesenheit / zeitbefund est refusé, 42501). DROIT NEUF pour
---  la Dispo : l'inscription de Schulung (4) — signalé à C.aud-droits.
+--  la Dispo : l'inscription de Schulung (4) — signalé à C.aud-droits ; A (1g2b) :
+--  aussi tout compte au droit existant schulungen.write (pas un Testkonto).
 --  Pas de DELETE (archivage pour ③), pas de trigger, aucune policy existante
 --  changée, ma_checkin_status / state:anwesen / state:ist non touchés.
 -- Banc : src/__tests__/komm-serveur-2/postfach-aktionen-pglite.test.js (KS2_ROT=1 : rouge).
@@ -83,6 +84,7 @@
 --   drop function if exists public.team_checkin_pruefer(uuid);
 --   drop function if exists public.team_postfach_buero(uuid);
 --   drop function if exists public.team_schulungen_lesen(uuid);
+--   drop function if exists public.team_schulung_buero(uuid);
 --   drop function if exists public.team_schulung_archivieren(text);
 --   drop function if exists public.team_schulung_zuweisen(text, uuid, text, date, text);
 --   drop function if exists public.team_abwesenheit_erfassen(text, uuid, text, date, date, text);
@@ -640,7 +642,24 @@ revoke execute on function public.team_anforderung_details_rein(text, jsonb) fro
 
 -- ------------------------------------------------------------
 --  SCHULUNG
+--  Qui inscrit / archive (A 1g2b) : un compte Dispo (team_dispo_konto) OU un compte qui porte le
+--  droit EXISTANT schulungen.write (la Verwaltung, même hors profil disposition). Aucun droit retiré.
+--  Sur cette seconde voie, jamais un Testkonto (comme toutes les portes Team) ; un compte inactif
+--  n'y a déjà pas de droit (hat_recht_fuer).
 -- ------------------------------------------------------------
+create or replace function public.team_schulung_buero(p_profil uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select public.team_dispo_konto(p_profil)
+      or (p_profil is not null and public.hat_recht_fuer(p_profil, 'schulungen.write')
+          and exists (select 1 from public.profiles p where p.id = p_profil and not public.ist_testkonto(p.email)));
+$$;
+revoke execute on function public.team_schulung_buero(uuid) from public, anon, authenticated;
+grant execute on function public.team_schulung_buero(uuid) to service_role;
 create or replace function public.team_schulung_zuweisen(p_id text, p_profil uuid, p_thema text, p_datum date default null, p_notiz text default null)
 returns jsonb
 language plpgsql
@@ -654,7 +673,7 @@ declare
   th  text := btrim(coalesce(p_thema, ''));
   nz  text := nullif(btrim(coalesce(p_notiz, '')), '');
 begin
-  if not public.team_dispo_konto(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
+  if not public.team_schulung_buero(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
   if p_id is null or p_id !~ '^[A-Za-z0-9_.:-]{6,80}$' then raise exception 'Id ungültig' using errcode = '22023'; end if;
   select * into alt from public.team_schulungen s where s.id = p_id;
   if found then
@@ -684,7 +703,7 @@ declare
   ich uuid := auth.uid();
   v   timestamptz;
 begin
-  if not public.team_dispo_konto(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
+  if not public.team_schulung_buero(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
   update public.team_schulungen set archiviert_am = now(), archiviert_von = ich
    where id = p_id and archiviert_am is null
   returning archiviert_am into v;
