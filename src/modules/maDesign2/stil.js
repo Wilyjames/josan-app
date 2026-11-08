@@ -18,7 +18,6 @@ export const MQ2_CSS = `
 .maapp{--mx-team-ma14:${C.teamMa14};--mx-team-ma16:${C.teamMa16};--mx-team-ma18:${C.teamMa18};--mx-av-ma15:var(--mx-team-held-b);--mx-av-ma17:var(--mx-team-unterweisung)}
 html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:${C.teamMa16Nacht};--mx-team-ma18:${C.teamMa18Nacht};--mx-av-ma15:${C.teamMa15Nacht};--mx-av-ma17:${C.teamMa17Nacht}}
 .maapp .mq2-schirm{min-width:0}
-.maapp .mx-q-luft{height:var(--sp-1)}
 .maapp .mx-q-luft2{height:var(--sp-2)}
 .maapp .mx-tic.mx-q-gold{--c:var(--mx-gold-tief);--c-s:var(--akzent-weich)}
 .maapp .mx-tic.mx-q-rot{--c:var(--st-gefahr);--c-s:var(--st-gefahr-fl)}
