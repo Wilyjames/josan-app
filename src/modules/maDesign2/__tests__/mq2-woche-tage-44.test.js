@@ -23,7 +23,8 @@ const WEEK = ".maapp .mx-week{display:grid;grid-template-columns:repeat(7,minmax
 const regel = (z141, z142) => z141.startsWith(WEEK) && /--mxw-e:max\(var\(--mxw-h\), calc\(\(7 \* var\(--mx-ziel\) \+ 2 \* var\(--mxw-r\) - 100%\) \/ 2\)\)/.test(z141)
   && /margin-inline:min\(/.test(z141)
   && z142.startsWith(".maapp .mx-day{--mxd-b:max(var(--mxw-h), calc((var(--mx-ziel) - min((100vw - 2 * var(--sp-7)) / 7, 100vw - 2 * var(--sp-4) - 6 * var(--mx-ziel))) / 2));min-width:var(--mx-ziel);min-height:var(--mx-ziel);border:solid transparent;border-width:0 var(--mxd-b);")
-  && z142.includes("border-radius:calc(13px + var(--mxd-b)) / 13px;background-color:var(--grund);background-clip:padding-box;")
+  && z142.includes("border-radius:calc(var(--r-knopf) + var(--mxd-b)) / var(--r-knopf);background-color:var(--grund);background-clip:padding-box;")   // 2c (C, rejet de f513) : le rayon 13 = le jeton --r-knopf
+  && !/border-radius:[^;]*\d+px/.test(z142)
   && !/background:/.test(z142);
 /** .today : la couleur seule, jamais le raccourci qui remet le clip. */
 const heute = (z) => z === ".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}";
@@ -31,6 +32,8 @@ const heute = (z) => z === ".maapp .mx-day.today{background-color:var(--mx-nacht
 describe("MA-DESIGN-2b · Heute, jours de la semaine : cellule entière ≥ 44 (9nzm ①)", () => {
   it("les 4 lignes du jeton, sur place, en jetons", () => {
     expect(regel(L[140], L[141])).toBe(true);
+    // mutant (2c) : le 13px brut remis à la place du jeton → rouge
+    expect(regel(L[140], L[141].replace("calc(var(--r-knopf) + var(--mxd-b)) / var(--r-knopf)", "calc(13px + var(--mxd-b)) / 13px"))).toBe(false);
     expect(heute(L[145])).toBe(true);
     expect(L[142]).toMatch(/^\.maapp \.mx-day b\{/); expect(L[143]).toMatch(/^\.maapp \.mx-day i\{/);
     // ce qui a été ajouté ne porte aucune taille brute (le reste de la ligne est celui de la coque)
