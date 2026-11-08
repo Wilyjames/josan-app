@@ -119,7 +119,7 @@ describe("MA-DESIGN · les portes (Heute, en-tête)", () => {
       <button data-anker="ma-avatar" title="Profil" aria-label="Profil" onClick={() => {}}>MN</button>
       <button data-anker="ma-tutorial">t</button><Bell who={{ art: "ma", id: "x" }} /><button className="ma-aus">aus</button></div></header>);
     const neu = renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" alt={false} />);
-    expect(neu).toContain('<header class="mx-top" data-anker="ma-kopf">');
+    expect(neu).toContain('<header class="mx-top" data-anker="ma-kopf"');
     expect(neu).toContain('data-anker="ma-gruss"');
     expect(neu).toMatch(/data-anker="glocke".*class="mx-avb no-print" data-anker="ma-kopf-menu".*<span class="mx-av">13<\/span>/);
     // les autres gestes ne sont plus dans l'en-tête : ils vivent dans le menu (feuille fermée au rendu)
@@ -134,5 +134,11 @@ describe("MA-DESIGN · les portes (Heute, en-tête)", () => {
     expect(plan).not.toContain('data-anker="ma-gruss"');
     expect(plan).toContain('data-anker="ma-kopf-datum"');
     expect(renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" tab="heute" alt={false} />)).toContain('data-anker="ma-gruss"');
+    expect(plan).not.toMatch(/ma-kopf-datum"[^<]*KW/);
+    // Team (onglet « chat ») : le titre seul, la place du geste, ni date, ni cloche, ni avatar (team.png)
+    const team = renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" tab="chat" alt={false} />);
+    expect(team).toContain('<b data-anker="ma-kopf-titel">Team</b>');
+    expect(team).toContain('data-anker="ma-kopf-slot"');
+    for (const a of ["ma-kopf-datum", "ma-kopf-menu", "ma-gruss"]) expect(team).not.toContain(`data-anker="${a}"`);
   });
 });
