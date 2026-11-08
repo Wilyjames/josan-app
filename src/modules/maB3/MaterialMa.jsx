@@ -13,6 +13,7 @@ import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { berlinZeit } from "../../lib/dates.js";
 import { qrSvg, matDeepLink } from "../../lib/qr.js";
+import { verlaufImFenster } from "./verlaufFenster.js";
 import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
@@ -64,7 +65,10 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
     // une Rückgabe acceptée apparaît déjà comme ligne « Rückgabe akzeptiert » : sa ligne « zurückgebracht » (même article, même chantier) double l'événement
     .filter((x, _i, liste) => !(x.typ === "rueckgabe" && x.quelle !== "storno" && x.quelle !== "fehlschlag" && liste.some((y) => y.typ === "pruefung" && y.status === "akzeptiert" && y.artikelId === x.artikelId && y.baustelle === x.baustelle)))
     // Prüfergebnisse (Rückgabe akzeptiert / abgelehnt) zuerst, dann die Bewegungen — jeweils neueste zuerst (material.png)
-    .map((x, i) => [x, i]).sort(([a, i], [b, j]) => (b.typ === "pruefung") - (a.typ === "pruefung") || i - j).map(([x]) => x), [bewegungen, rueckgaben, maId, maName, uebergaben]);
+    .map((x, i) => [x, i]).sort(([a, i], [b, j]) => (b.typ === "pruefung") - (a.typ === "pruefung") || i - j).map(([x]) => x)
+    // Fenster der Anzeige (material.png) : nur die Bewegungen der letzten 7 Tage (Berliner Kalendertag ≥ heute − 7). Reine ANSICHT : meinMaterial / die Daten bleiben ganz,
+    // « Noch bei mir » behält sein « seit 28.10. ».
+    .filter((x) => verlaufImFenster(x.ts)), [bewegungen, rueckgaben, maId, maName, uebergaben]);
   // Einzel-QR : hält die Person genau EINE nummerierte Einheit dieser Position, trägt die Karte « M-XXXXXX-007 » (matEinheitCode, Autorität des Etiketts).
   const einheitVon = (m) => { const nrn = new Set(bewegungen.filter((b) => b.typ === "ausgabe" && b.einheitNr != null && b.artikelId === m.artikelId && b.baustelle === m.baustelle
     && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase()).map((b) => Number(b.einheitNr))); return nrn.size === 1 ? [...nrn][0] : null; };

@@ -92,7 +92,7 @@ export async function seedMaterial() {
     const M = await lies(MATERIAL_KEY, null);
     if (M && Array.isArray(M.bewegungen)) await schreibe(MATERIAL_KEY, { ...M, bewegungen: M.bewegungen.map((b) => (b.artikelId === gitter.id && b.typ === "ausgabe" ? { ...b, rueckgabeBis: "2026-11-13T12:00:00Z" } : b)) });
   }
-  await materialRepository.bewegungBuchen({ artikelId: bake.id, typ: "ausgabe", menge: 6, baustelle: "BS-014", wer: "Lager Süd", empfaenger: NAME, empfaengerId: MA,
+  await materialRepository.bewegungBuchen({ artikelId: bake.id, typ: "ausgabe", menge: 6, baustelle: "BS-014", wer: "Lager Süd · MA-5", empfaenger: NAME, empfaengerId: MA,
     uebergabeArt: "depot", zustand: "einsatzbereit", fotoId: "foto-ablage-lkw7", notiz: "Liegen auf LKW 7, Ladefläche hinten." });
   return MA;
 }
