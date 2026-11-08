@@ -73,6 +73,8 @@
 /* FIX-TANK 08.11 (n°42) : « ✗ Ablehnen » de l'Übergabe en rouge pâle (material.png), au repos comme inerte — la classe était « no »,
    que la palette ne connaît pas (.mx-mtu-a .mx-no) : le bouton restait gris neutre */
 .maapp .mx-mtu-a .mx-btn.mx-no{color:var(--st-gefahr);background:var(--st-gefahr-fl);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--st-gefahr) 35%,transparent)}
+/* FIX-TANK 08.11 : le même rouge pâle pour « Ja, komplett ablehnen » au pied de la feuille Übergabe (MaterialBlattUebergabe) */
+.maapp .mx-sh-f .mx-btn.mx-no{color:var(--st-gefahr);background:var(--st-gefahr-fl);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--st-gefahr) 35%,transparent)}
 /* FIX-TANK 08.11 (n°17) : MaterialMaBereich — l'icône au trait (secIkone) remplace 📦 / 📷 ; dans le sur-titre « Mein Material » elle reste en ligne */
 .maapp .ma-mat-eyebrow{display:inline-flex;align-items:center;gap:var(--sp-1)}
 .maapp .ma-mat-eyebrow .sec-ic{display:inline-flex;width:auto;height:auto;background:none;box-shadow:none;margin:0}

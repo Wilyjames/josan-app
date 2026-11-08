@@ -14,8 +14,9 @@ const MAT = lies("MaterialMa.jsx"), TANK = lies("TankMa.jsx");
 const GESTEN = {
   chatOpen: [MAT, /onClick=\{\(\) => onTeam && onTeam\("mat"\)\}/],
   mtScan: [MAT, /onClick=\{\(\) => setAlt\(\{ id: null \}\)\}/],
-  // FIX-TANK 08.11 : « ◐ Nur teilweise … » (data-v …|teil) ouvre la feuille palette Teil en un clic ; « Alles annehmen » et « Ablehnen » gardent l'ancien écran.
-  mtUeb: [MAT, (z) => (/data-v=\{b\.id \+ "\|teil"\}/.test(z) ? /onClick=\{\(\) => setBlatt\(\{ art: "teil", id: b\.id \}\)\}/ : /onClick=\{\(\) => setAlt\(\{ id: null \}\)\}/)],
+  // FIX-TANK 08.11 : les trois issues d'une Übergabe (data-v …|all, …|teil, …|ab) ouvrent chacune SA feuille palette en un clic.
+  mtUeb: [MAT, (z) => { const v = (/data-v=\{b\.id \+ "\|(all|teil|ab)"\}/.exec(z) || [])[1]; const art = { all: "voll", teil: "teil", ab: "ab" }[v] || "∅";
+    return new RegExp('onClick=\\{\\(\\) => setBlatt\\(\\{ art: "' + art + '", id: b\\.id \\}\\)\\}'); }],
   mtFoto: [MAT, /onClick=\{\(\) => \{.*setFotoGesehen.*setAlt\(\{ id: null \}\); \}\}>/],
   tkNew: [TANK, /onClick=\{\(\) => setAnsicht\("neu"\)\}/],
   tkKonto: [TANK, /onClick=\{\(\) => setBlatt\(\{ art: "konto" \}\)\}/],
