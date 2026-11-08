@@ -55,3 +55,30 @@ export async function seedMaterial() {
     uebergabeArt: "depot", zustand: "einsatzbereit", notiz: "Liegen auf LKW 7, Ladefläche hinten." });
   return MA;
 }
+
+export const DEMO_START = "Lindenallee 8, 67346 Speyer";
+export const DEMO_PREIS = 1.85;
+
+/** Meine Woche (Tank) : une Schicht « Du fährst » cette semaine, 76 km aller, 9,5 l/100 km, 1,85 €/l, tolérance 5 % → 152 km · 28,05 €. */
+export async function seedWoche() {
+  const { planungRepository } = await import("../../data/repositories/planung.js");
+  const { matrixSchreiben, MATRIX_ART } = await import("../einsatzsteuerung/logic.js");
+  const { DISTANZ_KEY } = await import("../einsatzsteuerung/repository.js");
+  const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
+  const { kraftstoffRepository } = await import("../kraftstoff/repository.js");
+  const { weekTagFor } = await import("../../lib/dates.js");
+  const montag = new Date(); montag.setDate(montag.getDate() - ((montag.getDay() + 6) % 7)); montag.setHours(12, 0, 0, 0);
+  const tag = weekTagFor(montag);
+  const iso = montag.toISOString().slice(0, 10);
+  const BAU = "Hafenblock 3, 67059 Ludwigshafen";
+  const leer = {};
+  const tagX = { gemeldet: "Dorian Hellmann", maId: MA, auto: "X", funktion: "SAKRA" };
+  const week = { tag, monday: iso, blocks: [{ titles: ["BS-021 · Hafenblock", "", "", "", "", "", ""], addr: BAU,
+    days: [{ uhrzeit: "07:00-15:30", status: "Erfolgreich" }, leer, leer, leer, leer, leer, leer], pers: [{ perDay: [tagX, {}, {}, {}, {}, {}, {}] }] }] };
+  await planungRepository.writeWeek(tag, week);
+  await planungRepository.writeIndex([tag]);
+  await sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: DEMO_START, nach: BAU }, { km: 76, lage: "berechnet", quelle: "demo", am: iso }) });
+  await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" });
+  await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: 5, akteur: "demo", rolle: "master" });
+  return tag;
+}

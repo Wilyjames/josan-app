@@ -150,7 +150,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {"Meine Woche · Kraftstoff"}
             </h3>
             <small>
-              {kwLabel(mw.w && mw.w.tag)}
+              {kwLabel(mw.w && mw.w.weekTag)}
             </small>
           </div>
           <div className="mx-tkwk">

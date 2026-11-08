@@ -10,7 +10,7 @@ import { MA_APP_CSS } from "../../src/styles/ma-app.js";
 import { setDemo } from "../../src/lib/storage.js";
 import TankMa from "../../src/modules/maB3/TankMa.jsx";
 import MaterialMa from "../../src/modules/maB3/MaterialMa.jsx";
-import { seedTank, seedMaterial } from "../../src/modules/maB3/demoDaten.js";
+import { seedTank, seedMaterial, seedWoche, DEMO_START, DEMO_PREIS } from "../../src/modules/maB3/demoDaten.js";
 
 const st = document.createElement("style");
 // BASE que la palette ne livre pas (reprise de la tête du prototype : reset des boutons, icônes svg.i, police) — à confirmer par A1.
@@ -24,11 +24,12 @@ setDemo(true);
 const ecran = new URLSearchParams(location.search).get("ecran") || "tank";
 (async () => {
   const ma = await seedTank();
+  await seedWoche().catch((e) => console.error("seedWoche", e.message));
   if (ecran === "material") await seedMaterial();
-  const me = { id: ma, name: "Dorian Hellmann" };
+  const me = { id: ma, name: "Dorian Hellmann", start: DEMO_START };
   const E = ecran === "material"
     ? <MaterialMa maName={me.name} maId={ma} weeks={[]} toast={() => {}} mitKopf />
-    : <TankMa me={me} name={me.name} sd={{}} toast={() => {}} mitKopf />;
+    : <TankMa me={me} name={me.name} sd={{ preis: DEMO_PREIS }} toast={() => {}} mitKopf />;
   createRoot(document.getElementById("root")).render(
     <QueryClientProvider client={queryClient}><div className="maapp">{E}</div></QueryClientProvider>);
   window.__ok = 1;
