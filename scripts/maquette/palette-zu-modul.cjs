@@ -226,17 +226,17 @@ ${smFix.join("\n")}
    de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
 .maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
 .maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
-.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:calc(-1 * var(--sp-1));right:calc(-1 * var(--sp-1));top:50%;height:var(--mx-ziel);transform:translateY(-50%)}
 .maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
-.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
 /* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
-.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
 /* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
    téléphone ; au bureau (dk-plan.png), dans le flux (2b, A 07:59Z). */
-@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}}
+@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}}
 /* Plan (plan.png, barre du bas à 36 %) : une feuille FERMÉE (sous l'écran, translateY) n'a pas d'ombre — la sienne
    (0 -10px 40px) remontait sur la barre du bas et la grisait. */
 .maapp .mx-sheet:not(.on){box-shadow:none}
@@ -430,6 +430,10 @@ const FIX_TEAM = [[".maapp .mx-comp input{flex:1;min-width:0;height:42px;border-
   [".maapp .mx-sendb{width:42px;height:42px;", ".maapp .mx-sendb{width:var(--mx-ziel);height:var(--mx-ziel);"],
   [".maapp .mx-sendb svg{width:18px;height:18px}", ".maapp .mx-sendb svg{width:18px;height:18px}\n/* FIX-TEAM (refus de C) : en sombre, le Nachtblau du bouton se fondait dans le fond (1,02:1) ; il s'inverse. */\n[data-theme=\"dark\"] .maapp .mx-sendb{background:var(--mx-auf-nacht);color:var(--mx-nacht)}"]];
 for (const [alt, neu] of FIX_TEAM) { if (css.split(alt).length !== 2) throw new Error("FIX-TEAM · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
+// FIX-HEUTE ③ (inventaire n°41, A 16:11Z) : le chevron des tuiles « Meine Woche » (Tank) en jetons — taille --mx-ic-xs
+// (13 px, ma-app-tokens.js), position sur la marge intérieure de la tuile (--sp-3) au lieu de 11 / 10 px bruts.
+const FIX_HEUTE = [[".maapp .mx-tkwk .mx-i{position:absolute;top:11px;right:10px;width:13px;height:13px;", ".maapp .mx-tkwk .mx-i{position:absolute;top:var(--sp-3);right:var(--sp-3);width:var(--mx-ic-xs);height:var(--mx-ic-xs);"]];
+for (const [alt, neu] of FIX_HEUTE) { if (css.split(alt).length !== 2) throw new Error("FIX-HEUTE · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
 css = `/* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
 .maapp{${Object.entries(MX_FS).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")};--mx-fw-stark:${MX_FW_STARK}}
 @media (min-width:1024px){.maapp{${Object.entries(MX_FS_BUREAU).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")}}}

@@ -829,7 +829,7 @@ export const MA_APP_CSS = `
 .maapp .mx-tkwk button b{display:block;font-size:var(--mx-fs-xl);font-weight:var(--mx-fw-stark);margin-top:2px;font-variant-numeric:tabular-nums}
 .maapp .mx-tkwk button span{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted)}
 .maapp .mx-tkwk button:last-child{grid-column:1/-1}
-.maapp .mx-tkwk .mx-i{position:absolute;top:11px;right:10px;width:13px;height:13px;color:var(--tx-muted);opacity:.6}
+.maapp .mx-tkwk .mx-i{position:absolute;top:var(--sp-3);right:var(--sp-3);width:var(--mx-ic-xs);height:var(--mx-ic-xs);color:var(--tx-muted);opacity:.6}
 .maapp button.mx-tkk{width:100%;text-align:left;cursor:pointer;background:none;color:inherit;border-radius:12px}
 .maapp button.mx-tkk:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .maapp .mx-tkk.big{padding:4px 0 10px}
@@ -1201,17 +1201,17 @@ export const MA_APP_CSS = `
    de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
 .maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
 .maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
-.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:calc(-1 * var(--sp-1));right:calc(-1 * var(--sp-1));top:50%;height:var(--mx-ziel);transform:translateY(-50%)}
 .maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
-.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
 /* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
-.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
 /* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
    téléphone ; au bureau (dk-plan.png), dans le flux (2b, A 07:59Z). */
-@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}}
+@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}}
 /* Plan (plan.png, barre du bas à 36 %) : une feuille FERMÉE (sous l'écran, translateY) n'a pas d'ombre — la sienne
    (0 -10px 40px) remontait sur la barre du bas et la grisait. */
 .maapp .mx-sheet:not(.on){box-shadow:none}
