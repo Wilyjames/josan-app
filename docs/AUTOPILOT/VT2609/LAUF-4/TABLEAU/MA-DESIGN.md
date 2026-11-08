@@ -61,3 +61,7 @@ Reste, avec son propriétaire :
  · B1-r4 : 3 messages non lus de MA-13 dans le fil BS-014 KW 46 (le câblage les lit) ;
  · Josan-Hinweis Führerschein : il faut une Schicht de MA-13 après le 30.11 et un type de document obligatoire (Plan) ;
  · LN BS-021 « Version 2 · 2/5 », Checkliste « 2/3 », Kontrolle « 1/2 » : signatures d'autres personnes (à poser par la porte).
+
+État 08.11 · tête 7587b5ce0a : brut vor 5,16 · läuft 6,84 · nach 13,44 (7,97 si une Schicht finie garde PSA/Präsenz ouvertes, question posée à A) · frei 8,75 %.
+ · fait : liste Heute (aufgabenQuellen, ordre et libellés de la palette, bancs + mutants), LN abgelehnt d'abord, « 1 heute erledigt » = Einweisung Pflicht soldée, Josan Führerschein (KW 49 DEV + type obligatoire 150 SA) ;
+ · reste à moi : coque Plan (cloche/semaine, boutons 1128–1129, .acc, bureau), « Vor Ort seit » vert, frei KW 45 + NS, stil.js 10px, .mc-frist, --mx-team-*, signatures des autres.
