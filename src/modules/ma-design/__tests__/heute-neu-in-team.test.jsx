@@ -31,6 +31,12 @@ const rend = (q) => {
 
 describe("Heute · « Neu in Team » passe par MaHeuteTor", () => {
   it("① MaHeute reçoit neuInTeam, lu des sources de l'hôte", () => {
+    // A 08.11 : depuis FIX-HEUTE ee8e23c454, un message daté après maintenant ne monte plus ; l'horloge est donc
+    // fixée après le fil d'Abteilung (09.11 06:31), sinon le banc dépend du jour où il tourne.
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-09T08:00:00"));
+    try { einsPruefen(); } finally { vi.useRealTimers(); }
+  });
+  const einsPruefen = () => {
     const tab = vi.fn();
     const q = { data: { weeks: [] }, me: { id: "ma-13", name: "MA-13" }, teamUngelesen: 2, onTab: tab,
       msgs: [{ id: "m1", maId: "ma-13", from: "dispo", text: "Bitte bis morgen 12:00 deine Verfügbarkeit für KW 48 angeben.", ts: "2026-11-08T15:00:00" },
@@ -41,7 +47,7 @@ describe("Heute · « Neu in Team » passe par MaHeuteTor", () => {
     expect(p.neuInTeam.eintraege[0].wo).toBe("Einsatzleitung");
     expect(p.neuInTeam.ungelesen).toBeGreaterThanOrEqual(2);
     p.neuInTeam.onTeam(); expect(tab).toHaveBeenCalledWith("chat");
-  });
+  };
   it("② sans sources : null", () => {
     expect(rend(null).neuInTeam).toBeNull();
   });
