@@ -980,3 +980,10 @@
 - Envoyés : B.k5/B.k7 merge d74040e7a0 ; 2olr → B.design ; l7h8 → A (périmètre + 2 points JSX).
 - En attente Wilfrid : Bearbeiten ; types #14 ; 2 points JSX (Saldo #A5DBAA, grille Wochenplan 300 px).
 - Prochain battement : 01:44Z.
+
+## 01:46Z
+- A m0yh (ORDRE WILFRID) : 2 fenêtres B ouvertes, B.MA-SRV-1 / B.MA-SRV-2. Ids envoyés à A (662q). Elles lisent sans committer jusqu'à INTERACTIONS.md.
+- 240400 ACCEPTÉ en droits (6d05) → B.k7 : fusion d74040e7a0 + 2 cas de banc (hgdg).
+- KOMM-2 ACCEPTÉ en droits (99sv) → info A (toast r===false).
+- mtfoto 62c1178498 REJETÉ MJ-F1 (uhly) → B.ma3 (5zfw).
+- B.dispo : W3b corrigé en local d50b656b2 ; fusion à refaire sur d74040e7a0 (corrigé par B).
