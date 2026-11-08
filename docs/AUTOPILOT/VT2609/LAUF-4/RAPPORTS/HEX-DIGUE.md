@@ -164,3 +164,8 @@ Témoin positif (premier passage) : --hd-nacht-1 décalé à #1c222d → 33 pixe
 - p0.design-premium, p2.phasec-premium, wortlaut-556, wortlaut-444 : base 8b4b EXIT=1 (3 rouges) ; ma tête EXIT=0 (146/146).
 - design.*, design-*, wortlaut-*, audit-*, et tout banc qui compte les dégradés ou les hex ou lit DESIGN-PREMIUM (262 fichiers) : EXIT=1, 4 rouges. Ce sont les mêmes 4 que sur la base 8b4b, hors de mon objet : audit-knopf-ohne-grund (S38) ; audit-schirm-rendu chat/ChatTermin et chat/MaTeamHeld ; wortlaut-532-k14 (migrations).
 - ESLint (styles.js, p2.phasec-premium.test.js) : EXIT=0.
+
+## 08.11.2026 · 15:25Z — wortlaut-556 descend à 175 (décision de A, bn0k)
+- Borne de wortlaut-556 : 180 → 175 (resserrement). La feuille porte 175.
+- Mutant : L3342 remise en littéral → 176 → wortlaut-556 EXIT=1 « expected 176 to be less than or equal to 175 ». Remis ensuite.
+- p0, p2, wortlaut-556, wortlaut-444 : EXIT=0 (146/146). ESLint sur le banc : EXIT=0.
