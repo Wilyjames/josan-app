@@ -225,9 +225,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const held = (
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
-            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat" className="mx-q-ziel">{CHEV}</button>
+            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat">{CHEV}</button>
             <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
-            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat" className="mx-q-ziel">{CHEV}</button>
+            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
@@ -262,7 +262,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
           <div className="mx-ul">
             <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? "—" : `${total} ${tt("Tage")}`}</b></div>
             <div className="mx-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
-            <div className="mx-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
+            <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>

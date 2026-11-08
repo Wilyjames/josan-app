@@ -9,8 +9,6 @@
 //  maHeute/stil.js : la feuille de la coque (ma-app.js, 1b) n'est pas touchée.
 // ============================================================
 
-/** La cible tactile de 44 px (règle de la maison), en jetons : 48 − 4. */
-const ZIEL = "calc(var(--sp-7) - var(--sp-1))";
 
 export const MQ2_CSS = `
 .maapp .mq2-schirm{min-width:0}
@@ -39,7 +37,7 @@ export const MQ2_CSS = `
 .maapp .mx-kpi.mx-kpi b.mx-q-neg,.maapp .mx-ur b.mx-q-neg{color:var(--st-gefahr)}
 .maapp .mx-seg.mx-q-rechts{margin-left:auto}
 .maapp .mx-info.mx-q-klein{font-size:var(--mx-fs-sm)}
-.maapp .mx-mnav button.mx-q-ziel{width:${ZIEL};height:${ZIEL};padding:calc((${ZIEL} - var(--sp-6)) / 2);margin:calc((var(--sp-6) - ${ZIEL}) / 2);background-clip:content-box}
+.maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
