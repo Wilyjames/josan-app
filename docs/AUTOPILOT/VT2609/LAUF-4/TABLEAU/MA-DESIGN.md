@@ -41,3 +41,7 @@ FG « MA-14 fährt », check-in 06:52, Zur Unterschrift 3, cloche 5, pastilles).
 vor 12.35 %, läuft 10.68 %, nach 12.45 %, frei 26.11 % — reste : liste « Für dich/Vor deiner Schicht » (magasins
 Plan/Tank/Team), Kontrolle BS-014 (aucun semis de Kontrolle hors Kaiserslautern), Josan-Hinweis (Nachweise du profil).
 
+Écarts acceptés (A) : Kontrolle 1/2 signable en läuft/nach (rien d'inventé) ; Josan-Hinweis Führerschein (le dossier
+ne naît que d'une pièce obligatoire expirée au jour d'une Schicht du plan — pas de type obligatoire ni de Schicht
+KW 49 fabriqués) ; poids 800, pouce 44 px, halo → ombre intérieure, FS_SKALA.
+

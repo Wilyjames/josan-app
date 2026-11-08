@@ -1147,6 +1147,11 @@ export const MA_APP_CSS = `
   .maapp .mx-tdk{grid-template-columns:450px minmax(0,1fr)}
   .maapp .mx-top[data-tab="chat"]{max-width:450px;box-sizing:border-box;border-right:1px solid var(--linie)}
 }
+/* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
+   « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
+   Plus petit palier (--fs-3xs, 11 px), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */
+.maapp .mx-kpi.mx-kpi.mx-kpi small{font-size:var(--fs-3xs);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-kpi.mx-kpi{padding-left:10px;padding-right:10px}
 /* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */
 .maapp .mx-num:has(.mx-cpy){padding-right:38px}
 .maapp .mx-num b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* le numéro SAP sur UNE ligne, l'icône à côté (2b, A 05:36Z) */
