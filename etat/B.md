@@ -1570,3 +1570,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 15:30Z : B.droits ACCEPTÉ aud (cets2 attendu) ; hex 8944 0 px k4 ; B3 + semis Heute 5→3 ; c1-h + ti4p ; 1b bannière Heute → A.
 - 15:32Z SYNC : coque 872865e52e relayée (B1-r8, B3-r2) ; B3 05fb, c1 2075 vus ; B.rouges relancée ; tableau complet → A, C.
 - 15:33Z : c1 2075 + c2 c72e (viewAs a+b) → k4/css2/cets2/A ; B.r33 BLOQUÉ → jeton App.jsx demandé à A (ch5p).
+- 15:35Z : B3 tête 31e1/ee18 ; « 5 davon » → 1b (MaHeute:268) ; coque cee9c5ef55.
