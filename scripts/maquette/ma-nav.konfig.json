@@ -1,0 +1,18 @@
+{
+  "quelle": { "ref": "origin/coord/uebergabe", "pfad": "maquettes/ma-mitarbeiter-app.html" },
+  "hash": "",
+  "viewport": [390, 844],
+  "wurzel": ".tabbar",
+  "huelle": ["device ph", "screen", "app"],
+  "praefix": ".mtb2",
+  "ziel": "src/modules/maTabbarB2",
+  "css": "ma-nav.css",
+  "vues": [
+    { "name": "heute", "komponente": "MaNavHeuteRoh", "klicks": [] },
+    { "name": "plan", "komponente": "MaNavPlanRoh", "klicks": [".tabbar [data-a=\"tab\"][data-v=\"plan\"]"] },
+    { "name": "stunden", "komponente": "MaNavStundenRoh", "klicks": [".tabbar [data-a=\"tab\"][data-v=\"stunden\"]"] },
+    { "name": "team", "komponente": "MaNavTeamRoh", "klicks": [".tabbar [data-a=\"tab\"][data-v=\"team\"]"] },
+    { "name": "tank", "komponente": "MaNavTankRoh", "klicks": [".tabbar [data-a=\"tab\"][data-v=\"tank\"]"] },
+    { "name": "material", "komponente": "MaNavMaterialRoh", "klicks": [".tabbar [data-a=\"tab\"][data-v=\"material\"]"] }
+  ]
+}
