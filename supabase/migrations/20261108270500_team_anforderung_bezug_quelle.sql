@@ -19,8 +19,7 @@
 --    une bezug.konv présente doit être une source CONNUE que l'expéditeur PEUT LIRE,
 --    sinon 22023 « Quelle nicht verfügbar » (rien n'est créé). Le serveur pose alors
 --    bezug.konv (forme normalisée), bezug.quelle (l'art) et, si donnée,
---    bezug.nachricht (id du message source, ^[A-Za-z0-9._:-]{1,80}$ ; pour un groupe,
---    un message DE CE groupe, sinon 22023 « Nachricht nicht in der Quelle »). Sans konv :
+--    bezug.nachricht (id du message source, ^[A-Za-z0-9._:-]{1,80}$). Sans konv :
 --    rien ne change, aucune de ces clés n'est posée.
 --  ③ team_anforderungen_lesen (Dispo) et team_fuer_dich_lesen (MA) (recopiées de
 --    203000, seuls ajouts les blocs « 270500 ») : chaque Anforderung gagne
@@ -138,12 +137,6 @@ begin
     v_quelle := public.team_anforderung_quelle(jsonb_build_object('konv', v_details #>> '{bezug,konv}',
                   'nachricht', case when jsonb_typeof(p_details #> '{bezug,nachricht}') = 'string' then p_details #>> '{bezug,nachricht}' end), ich);
     if v_quelle is null then raise exception 'Quelle nicht verfügbar' using errcode = '22023'; end if;
-    -- bezug.nachricht d'un groupe : un message de CE groupe (sinon 22023, rien n'est créé).
-    if v_quelle ->> 'art' = 'gruppe' and v_quelle ->> 'nachricht' is not null
-       and not exists (select 1 from public.team_gruppen_nachrichten gn
-                        where gn.id = v_quelle ->> 'nachricht' and gn.gruppe::text = substr(v_quelle ->> 'konv', 8)) then
-      raise exception 'Nachricht nicht in der Quelle' using errcode = '22023';
-    end if;
     v_details := jsonb_set(v_details, '{bezug}', (v_details -> 'bezug')
       || jsonb_build_object('konv', v_quelle ->> 'konv', 'quelle', v_quelle ->> 'art')
       || case when v_quelle ->> 'nachricht' is not null then jsonb_build_object('nachricht', v_quelle ->> 'nachricht') else '{}'::jsonb end);
