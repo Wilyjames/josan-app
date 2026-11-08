@@ -1107,3 +1107,11 @@
 - KA = date (A) : 250600 KA annulé. 250600 donné à B.k7-r pour D5 B (team_einreichen_ziel).
 - Porte qui fait foi : bandes 120 px + tol3 (3 chiffres). Jeton B3 étendu. tank-held ④ rejeté.
 - B1-r2 ouverte. B.design : feu vert pour le RENDU à C.rel-css.
+
+## 04:32Z — ORDRE DE WILFRID
+« Tu dois travailler de façon responsable. Je ne suis pas là. Décide et tranche tout selon ta volonté. » B tranche donc tout lui-même, pour toutes ses fenêtres, sans attendre Wilfrid.
+Les règles fixes restent en vigueur :
+- prod, staging, pose et jetons : A seul ;
+- pas de DELETE, aucune borne relevée, aucun secret ;
+- pas de PR, main, v2-socle ni force-push.
+Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tranchées par B, puis signalées à A.
