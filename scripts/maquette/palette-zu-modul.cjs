@@ -103,7 +103,10 @@ ${smFix.join("\n")}
 /* la feuille et son voile passent au-dessus de la barre d'onglets de la coque (z 30) et du voile écran (z 40) */
 .maapp .mx-scrim{z-index:45}
 .maapp .mx-sheet{z-index:46}
-.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="josan-knopf"],[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
+/* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
+   il revient). « Frag Josan » vit dans le menu avatar (A 05:02Z). */
+.maapp:has([data-anker="ma-kopf"]) [data-anker="josan-knopf"]{display:none}
+.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 `;

@@ -23,6 +23,7 @@ import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART, zusatzDerSchicht } from "../../lib/sakra-mappe.js";
+import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
@@ -413,7 +414,11 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
   const alles = ms ? <AllesZurSchichtKarte ms={ms} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={q.teamUngelesen || 0} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
-  const woche = q ? <WocheKarte tage={V.woche || wocheMoSo(q.data, name, zeit)} kw={kw} frei={!s0} onPlan={onPlan}
+  // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
+  const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
+  const naechsteWoche = !s0 && zeit.getDay() === 0;
+  const woche = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
+    kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
   const abwBlatt = abwOffen && q && q.me ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
     <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} /></div>
