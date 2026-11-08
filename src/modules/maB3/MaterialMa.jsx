@@ -51,7 +51,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
       && (b.rueckgabeBis || b.abholungAngefragt) && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase());
     const plus = frist ? { rueckgabeBis: frist.rueckgabeBis, abholungAngefragt: frist.abholungAngefragt === true } : {};
     return { ...m, ...plus, ...(offen > 0 ? { menge: Math.max(0, m.menge - offen) } : {}) };
-  }).filter((m) => m.menge > 0), [meinRoh, bewegungen, mirZugeordnet, maName]);
+  }).filter((m) => m.menge > 0).map((m) => ({ ...m, _ord: bewegungen.findIndex((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && b.baustelle === m.baustelle) }))
+    // Reihenfolge der Zuordnung (material.png : Handlampe, Signalhorn, Funkgerät, Absperrgitter), nicht nach dem Artikelcode
+    .sort((x, y) => x._ord - y._ord), [meinRoh, bewegungen, mirZugeordnet, maName]);
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
@@ -255,7 +257,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {m.name}
                     </b>
                     <small>
-                      {matKategorieLabel(m.kategorie) + " · " + m.menge + " " + ((a && a.einheit) || "Stück")}
+                      {((a && a.gruppe) || matKategorieLabel(m.kategorie)) + " · " + m.menge + " " + ((a && a.einheit) || "Stück")}
                     </small>
                     <span className="mx-mtc-m">
                       <i>

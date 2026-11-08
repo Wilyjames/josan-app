@@ -54,10 +54,10 @@ async function mitUhr(iso, fn) {
 export async function seedMaterial() {
   const { materialRepository } = await import("../material/repository.js");
   const NAME = "MA-13";
-  const art = (name, kategorie, einheit = "Stück") => materialRepository.inventarSpeichern({ rolle: "material", name, kategorie, einheit, bestand: 30, preis: 10 });
+  const art = (name, kategorie, gruppe, einheit = "Stück") => materialRepository.inventarSpeichern({ rolle: "material", name, kategorie, gruppe, einheit, bestand: 30, preis: 10 });   // « gruppe » = die Zeile unter dem Namen (material.png : Beleuchtung / Warnmittel / Kommunikation / Absperrung)
   const raus = (a, menge, baustelle, extra = {}) => materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", menge, baustelle, wer: NAME, empfaenger: NAME, empfaengerId: MA, ...extra });
-  const lampe = await art("Handlampe", "werkzeug"), horn = await art("Signalhorn", "signalmittel"), funk = await art("Funkgerät", "sonstiges");
-  const gitter = await art("Absperrgitter", "absperrung"), kabel = await art("Kabeltrommel 25 m", "werkzeug"), bake = await art("Absperrbake", "absperrung");
+  const lampe = await art("Handlampe", "werkzeug", "Beleuchtung"), horn = await art("Signalhorn", "signalmittel", "Warnmittel"), funk = await art("Funkgerät", "sonstiges", "Kommunikation");
+  const gitter = await art("Absperrgitter", "absperrung", "Absperrung"), kabel = await art("Kabeltrommel 25 m", "werkzeug", "Werkzeug & Geräte"), bake = await art("Absperrbake", "absperrung", "Absperrung");
   // Daten wie auf material.png : Handlampe / Signalhorn Mo. 02.11. 06:20, Funkgerät Fr. 06.11. 06:40, Absperrgitter seit 28.10. mit Rückgabe bis Fr. 13.11.
   await mitUhr("2026-11-02T05:20:00Z", async () => { await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); });
   await mitUhr("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014"));
@@ -74,6 +74,11 @@ export async function seedMaterial() {
     const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");
     const M = await lies(MATERIAL_KEY, null);
     if (M && Array.isArray(M.bewegungen)) await schreibe(MATERIAL_KEY, { ...M, bewegungen: M.bewegungen.filter((b) => !(b.artikelId === kabel.id && b.typ === "ausgabe")) });
+  }
+  { // « zurück bis Fr., 13.11. » : die Rückgabefrist legt die Materialwirtschaft auf die Ausgabe (MT-04) — im Demo-Magazin direkt gesetzt
+    const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");
+    const M = await lies(MATERIAL_KEY, null);
+    if (M && Array.isArray(M.bewegungen)) await schreibe(MATERIAL_KEY, { ...M, bewegungen: M.bewegungen.map((b) => (b.artikelId === gitter.id && b.typ === "ausgabe" ? { ...b, rueckgabeBis: "2026-11-13T12:00:00Z" } : b)) });
   }
   await materialRepository.bewegungBuchen({ artikelId: bake.id, typ: "ausgabe", menge: 6, baustelle: "BS-014", wer: "Lager Süd", empfaenger: NAME, empfaengerId: MA,
     uebergabeArt: "depot", zustand: "einsatzbereit", fotoId: "foto-ablage-lkw7", notiz: "Liegen auf LKW 7, Ladefläche hinten." });
