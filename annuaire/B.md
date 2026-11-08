@@ -117,3 +117,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 13:31Z : B3 → B3-r session_013TyqLHvnsqMysAoUDTbfXs ; 270800 ✓ aud+trig.
 - 13:32Z : B3-r2 session_013TyqLFQG2Hw89rVQJ9yLfy ; prod 305b0e8c27, staging 98f6e38b86.
 - 13:41Z : gate-sweep 8918 ✓ cets ; m2 en cours.
+- 13:50Z : C1 91ec ✓ ; C2 766f à refaire (1 ligne) ; B1 --mx-ziel dû.
