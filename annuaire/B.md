@@ -115,3 +115,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 13:14Z : 270800 définitif (A tlxr) et ✓ trig (sp9y). B1 tête 7ccd6008a1 (B1-r8 en cours).
 - 13:16Z : B.gs-m → B.gs-m2 session_013TyqLJNaf9yPAg6atwaqRE.
 - 13:31Z : B3 → B3-r session_013TyqLHvnsqMysAoUDTbfXs ; 270800 ✓ aud+trig.
+- 13:32Z : B3-r2 session_013TyqLFQG2Hw89rVQJ9yLfy ; prod 305b0e8c27, staging 98f6e38b86.
