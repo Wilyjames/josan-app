@@ -33,6 +33,16 @@ describe("Team · les jetons --mx-team-* lus par la coque", () => {
     expect(css).toContain(`${L} .mx-team .mx-tseg button:not([aria-pressed="true"]){background:var(--mx-team-pille)}`);
     expect(css).toContain(`${L} .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--mx-team-zeit)}`);
     expect(css).toContain(".maapp .mx-team .mx-cav svg{fill:currentColor;stroke:none}");
-    for (const [j, hex] of [["seite", "#FFFFFF"], ["pille", "#F1F2F6"], ["push", "#1F7AEC"], ["rot", "#EB003A"], ["zeit", "#2DB257"]]) expect(MA_APP_TOKENS_CSS).toContain(`--mx-team-${j}:${hex};`);
+    for (const [j, hex] of [["seite", "#FFFFFF"], ["pille", "#F1F2F6"], ["push", "#1472E9"], ["rot", "#EB003A"], ["zeit", "#228742"]]) expect(MA_APP_TOKENS_CSS).toContain(`--mx-team-${j}:${hex};`);
+  });
+  it("④ Team en clair : l'heure non lue et « Einschalten » ≥ 4,5:1 sur blanc (A 10:12Z, couleur de l'image assombrie)", () => {
+    const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    const k = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+    const w = (n) => (new RegExp(`--mx-team-${n}:(#[0-9A-F]{6});`, "i").exec(MA_APP_TOKENS_CSS) || [])[1];
+    expect(k(w("zeit"), w("seite"))).toBeGreaterThanOrEqual(4.5);    // l'heure, texte sur la page blanche
+    expect(k(w("push"), "#FFFFFF")).toBeGreaterThanOrEqual(4.5);    // « Einschalten », texte blanc sur le bouton
+    // les couleurs de l'image n'y tenaient pas
+    expect(k("#2DB257", "#FFFFFF")).toBeLessThan(4.5);
+    expect(k("#1F7AEC", "#FFFFFF")).toBeLessThan(4.5);
   });
 });

@@ -35,7 +35,6 @@ import { avKlasse, mq2StilEinsetzen } from "../stil.js";
 // eslint-disable-next-line react-refresh/only-export-components
 export const MQ2_MANQUE_PLAN = Object.freeze([
   "Knopf « 📍 Ich bin vor Ort » (Check-in mit Zeitstempel, sonstige_antraege.checkins) : die Präsenz « vor Ort » schreibt state:anwesen + ma_checkin_status (D2) ; der Check-in-Zeitstempel bleibt bei Heute (checkinAusfuehren braucht den Antrags-Hook, A1)",
-  "Leere Woche, Knopf « Meine Verfügbarkeit » : führt in den Profil-Reiter (C1) — hier ohne Ziel, inert",
   "Avatare der Kollegen : Initialen, Farbe nach Reihenfolge (kein Profilbild am Plan)",
 ]);
 
@@ -159,20 +158,20 @@ export function Plan({ k }) {
 
   const kopf = week && (
     <div className="mx-wk">
-      <button className="mx-ib" aria-label={tt("Vorherige Woche")} disabled={wi === 0} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
         <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
       </span>
       {" "}
-      <button className="mx-ib" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
     </div>
   );
 
-  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer /></div></div>;
+  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.onProfil || null} /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer /><div className="mx-q-luft" /></div></div>;
+    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer onProfil={k.onProfil || null} /><div className="mx-q-luft" /></div></div>;
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
@@ -277,12 +276,15 @@ export function Plan({ k }) {
   );
 }
 
-function Leer() {
+/** Semaine vide : « Meine Verfügbarkeit » ouvre la Verfügbarkeit du Profil, par le chemin de Heute (« Verfügbarkeit
+ *  pflegen » → onProfil("ma-verfuegbarkeit"), App.jsx) ; sans chemin (onProfil absent), le bouton n'est pas montré. */
+function Leer({ onProfil = null }) {
   return (
     <div className="mx-card mx-pl-empty">
       <span className="mx-tic mx-q-gold">{KAL}</span>
       <b>{tt("Diese Woche hast du keine Einsätze.")}</b>
       <small>{tt("Sobald die Einsatzplanung dir den Plan schickt, steht die Woche hier. Bis dahin: trag im Profil ein, wann du kannst.")}</small>
+      {onProfil && <button className="mx-btn line mx-q-verf" data-anker="ma-plan-verfuegbarkeit" onClick={() => onProfil("ma-verfuegbarkeit")}>{KAL}{tt("Meine Verfügbarkeit")}</button>}
     </div>
   );
 }
@@ -337,9 +339,9 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
           <span className="mx-sc-ch mx-q-leise">{tt("Kein Einsatz an diesem Tag.")} · {tt("kein Leistungsnachweis nötig")}</span>
         ) : (
           <>
-            <span className="mx-sc-k">
+            <span className="mx-sc-k mx-q-kunde">
               <span className={"mx-fnc" + (m.voll ? " v" : "")}>{e.funktion}</span>
-              <span>{m.voll && m.kunde ? `${m.kunde}${m.anr ? " · " + m.anr : ""}` : sak && !gleicherName(sak.name, name) ? `${tt("Sakra:")} ${sak.name} ⭐` : sak ? tt("du bist Sakra") + " ⭐" : ""}</span>
+              <span>{m.voll && m.kunde ? <>{m.kunde}{m.anr ? <>{" · "}<span className="mx-q-anr">{m.anr}</span></> : null}</> : sak && !gleicherName(sak.name, name) ? `${tt("Sakra:")} ${sak.name} ⭐` : sak ? tt("du bist Sakra") + " ⭐" : ""}</span>
             </span>
             {marke && !uhrzeitMarkeGesehen(marke) && (
               <span className="mx-sc-ch uhr">🕒 {tt("Uhrzeit geändert:")}{" "}<s>{zeit(marke.alt)}</s>{" "}→ {zeit(marke.neu) || "—"} · {tt("Bestätigung bleibt gültig")}</span>
