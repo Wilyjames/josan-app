@@ -267,3 +267,11 @@ Lu sur les images : (a) la grille du bureau n'a pas les mêmes bords que la pale
 gauche ; Plan et Stunden diffèrent entre eux de 14 px à cause de maPremium.js:22) — coque/grille de 1b ;
 (b) barres « geleistet » et puce de légende plus claires que la palette : `.mx-wchart .mx-b{fill:var(--akzent)}`
 — valeur du jeton (1b) ; (c) prod : Stundenkonto/période, KW 46 « geplant » 17 au lieu de 40 (confirmées seules).
+
+### Stunden après la coque 0908ee339e (marges 16 px) — A 05:05Z
+
+- 7 fait : nom de Baustelle sur une ligne, « … » si besoin, nom complet en `title` (style en ligne).
+- 1, 4 faits (45c1c62925). 2, 3 : règle de prod (confirmées seules, A) et zeitbefunde au démarrage (accepté).
+- Téléphone : 12,11 % ; bandes de 240 px : en-tête/héros 19 %, barres 22 %, Verlauf bas 14–17 % (la palette
+  liste 5 Schichten « geplant » de KW 46 avant les « geleistet », l'app 2 + 2 de KW 47 → tout le Verlauf décale).
+- Bureau par colonne : Stunden liste 7,66 %, panneau 9,39 %.

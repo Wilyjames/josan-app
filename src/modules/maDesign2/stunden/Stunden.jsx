@@ -85,7 +85,7 @@ function StdRow({ r, onOpen }) {
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="mx-tx"><b>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
+      <span className="mx-tx"><b title={r.site} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
       <b className="mx-hh">{fmtH(r.net)}</b>
     </button>
