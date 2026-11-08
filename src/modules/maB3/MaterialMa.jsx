@@ -145,7 +145,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   );
   const ueb = uebergaben.length > 0 && (
         <section className="mx-card mx-mtu" id="mt-ueb">
-          <div className="mx-sec-h">
+          <div className="mx-sec-h mx-wrap">
             <h3>
               {"Übergabe am Einsatzort bestätigen (" + uebergaben.length + ")"}
             </h3>
