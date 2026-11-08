@@ -129,7 +129,13 @@ const DRUCK = ["legacy/App.jsx", "components/QrCode.jsx", "lib/files.js",
   "lib/export/pdf.js", "modules/lohn/nachweisPdf.js"];
 // Les seules tailles brutes tolérées à l'écran : le hors-échelle
 // délibéré (logo de démarrage, chiffres héros, icônes d'état vide).
-const EINZELSTUECKE = new Set([38, 42, 44, 56, 72]);
+// 08.11.2026 · décision de A (yazf, eyqb), relayée par B : DEUX valeurs de plus, chacune citée.
+//  · 94 : le titre de l'écran d'accueil au-dessus de 1440 px (AuthGate.jsx, `.jg-held h1`), posé par
+//    e485f97c96 « accueil : textes un peu plus petits sur ordinateur (titre 94 px …) » — aucun palier de
+//    l'échelle (max 30) ne le porte, et A garde ce réglage. Un 95 px non listé reste ROUGE (témoin plus bas).
+//  · 10 : le badge de la cloche sur téléphone (styles/mobilFein.js, `.nbell-badge`) : 10 px EXACTS, pas
+//    var(--fs-xxs) (qui y rendait 12 px, soit plus de 1 px d'écart — C.rel-cets).
+const EINZELSTUECKE = new Set([10, 38, 42, 44, 56, 72, 94]);
 // 05.11.2026 · Wilfrid, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
 // refonte/canvas-v32 @ c32f2cf6). Les feuilles de src/styles/refonte/ posent les tailles EXACTES
 // des planches — et SEULEMENT celles-là (relevé de toutes les font-size des .dc.html du canvas).
@@ -186,5 +192,13 @@ describe("les tailles de texte suivent une échelle", () => {
     for (const [alt, neu] of [[12, "--fs-sm"], [12.5, "--fs-sm"], [13, "--fs-md"],
       [13.5, "--fs-md"], [11, "--fs-xs"], [11.5, "--fs-xs"], [10, "--fs-xxs"], [10.5, "--fs-xxs"]])
       expect(Math.abs(FS_SKALA[neu] - alt), `${alt}px → ${neu}`).toBeLessThanOrEqual(0.5);
+  });
+});
+
+describe("les deux Einzelstücke de 08.11.2026 sont les seuls ajouts (témoin négatif)", () => {
+  it("94 et 10 sont listés ; 95, 93 et 11 ne le sont pas — une valeur voisine reste rouge", () => {
+    expect([...EINZELSTUECKE].sort((x, y) => x - y)).toEqual([10, 38, 42, 44, 56, 72, 94]);
+    for (const px of [95, 93, 11, 9]) expect(erlaubt("AuthGate.jsx", px), px + " px").toBe(false);
+    expect(erlaubt("AuthGate.jsx", 94)).toBe(true);
   });
 });
