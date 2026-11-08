@@ -22,6 +22,9 @@ describe("CSS-MOBILE-A · ce qui colle dans la page, au téléphone", () => {
   it("① de 621 à 1020 px, la page garde la place de l'en-tête (scroll-padding-top en jetons)", () => {
     expect(REFONTE_TELEFON_KLEBEND_CSS).toMatch(/min-width:621px\) and \(max-width:1020px\)\{\s*html:has\(\.shell \.main>\.mainbar\)\{scroll-padding-top:calc\(var\(--tap\) \+ var\(--sp-4\) \+ var\(--sp-3\)\)\}/);
   });
+  it("① au Wochenplan en lignes, la ligne des jours collée sous l'en-tête compte aussi (--sp-7)", () => {
+    expect(REFONTE_TELEFON_KLEBEND_CSS).toContain('html:has(.shell .main>.mainbar>.wp):has(.wm-scroll:not([style*="max-height"]) .wm-linien .wm-kopfzeile){scroll-padding-top:calc(var(--tap) * 2 + var(--sp-6) + var(--sp-7) + var(--sp-3))}');
+  });
   it("② debout, un en-tête d'écran colle SOUS l'en-tête de l'app, pas à 0", () => {
     const tel = R.rechnen(KETTE(["schirm-kopf"]), { breite: 375 });
     expect(R.wert(tel, "position")).toBe("sticky");

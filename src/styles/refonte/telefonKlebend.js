@@ -14,7 +14,8 @@
 //
 // LA CURE, seulement au téléphone (debout ≤ 820 px, couché : pointeur grossier et hauteur ≤ 500 px) :
 //  ① le scroll-padding de la page entre 621 et 1020 px, compté comme mobilFein.js le compte
-//    (l'en-tête et sa marge, deux lignes quand la semaine y est), en jetons ;
+//    (l'en-tête et sa marge, deux lignes quand la semaine y est), en jetons ; au Wochenplan en lignes,
+//    la ligne des jours colle sous l'en-tête (121 à 169 px à 844×390) : sa hauteur (--sp-7) s'y ajoute ;
 //  ② un en-tête d'écran colle SOUS l'en-tête de l'app (--tel-kopf-unten : var(--tap) et ses deux
 //    marges --sp-2, la hauteur de .mainbar au téléphone) ; ceux qui font plus d'un quart d'écran
 //    (Wirtschaft, Entscheidungen, Meine Aufgaben, Unterkunft, Stundenlöhne : 122 à 349 px) ne collent
@@ -28,6 +29,7 @@ export const REFONTE_TELEFON_KLEBEND_CSS = `
 @media screen and (min-width:621px) and (max-width:1020px){
  html:has(.shell .main>.mainbar){scroll-padding-top:calc(var(--tap) + var(--sp-4) + var(--sp-3))}
  html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(var(--tap) * 2 + var(--sp-6) + var(--sp-3))}
+ html:has(.shell .main>.mainbar>.wp):has(.wm-scroll:not([style*="max-height"]) .wm-linien .wm-kopfzeile){scroll-padding-top:calc(var(--tap) * 2 + var(--sp-6) + var(--sp-7) + var(--sp-3))}
 }
 ${TELEFON}{
  .shell .main{--tel-kopf-unten:calc(var(--tap) + var(--sp-2) * 2)}
