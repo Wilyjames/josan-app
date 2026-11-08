@@ -12,7 +12,7 @@ import TeamGesendet from "../TeamGesendet.jsx";
 const ICH = "MA-13";
 const urlaub = (status) => ({ id: "a-urlaub-1", typ: "urlaub", name: ICH, von: "2026-11-19", bis: "2026-11-20", status, erstellt: "2026-11-05T09:00:00Z" });
 const zeigen = (gruppen) => renderToStaticMarkup(<TeamGesendet gruppen={gruppen} />);
-const an = (html) => (html.match(/<span class="mx-team-on">/g) || []).length;
+const an = (html) => (html.match(/<span class="mx-on">/g) || []).length;
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
 

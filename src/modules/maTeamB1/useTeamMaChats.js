@@ -7,18 +7,16 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useMaBaustellen, useMaSchichten, useSchichtUnread, useMeineAbteilungsFaeden } from "../chat/hooks.js";
 import { chatRepository, chatQK } from "../chat/repository.js";
-import { teamServer } from "../chat/teamRechte.js";
-import { gruppenServer } from "../chat/gruppen.js";
 import { heutigeSchicht } from "../chat/teamHeld.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from "../antraege/logic.js";
 import { checkinAusfuehren } from "../maHeute/checkin.js";
-import { anforderungenRepository } from "../anforderungen/index.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js";
 import { istSakra } from "../ln/logic.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
+import { teamLeser } from "./teamLeser.js";
 
 const letzteVon = (list) => {
   const l = (list || []).filter(Boolean); const m = l[l.length - 1];
@@ -26,15 +24,16 @@ const letzteVon = (list) => {
 };
 
 /** La liste des Chats et ses compteurs. `marke` relit les fils (après fermeture d'un fil). */
-export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = null }) {
+export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = null, nurLesen = false }) {
+  const les = useMemo(() => teamLeser(nurLesen), [nurLesen]);   // M3 : rien sous auth.uid en Nur-Ansicht
   const michId = (me && me.id) || null;
   const baustellen = useMaBaustellen(data, name);
   const konvIds = useMemo(() => baustellen.map((b) => b.id), [baustellen]);
   const unread = useSchichtUnread(konvIds, michId);
   const faeden = useQueries({ queries: konvIds.map((id) => ({ queryKey: chatQK(id), queryFn: () => chatRepository.nachrichten(id) })) });
   const abtFaeden = useMeineAbteilungsFaeden(name, michId, marke);
-  const alle = useQuery({ queryKey: ["team-alle", "b1", marke], queryFn: () => teamServer.alleLesen(null).catch(() => null) });
-  const gruppen = useQuery({ queryKey: ["team-gruppen-meine", "b1", marke], queryFn: () => gruppenServer.meine().catch(() => null) });
+  const alle = useQuery({ queryKey: ["team-alle", "b1", marke, !!nurLesen], queryFn: les.alleLesen });
+  const gruppen = useQuery({ queryKey: ["team-gruppen-meine", "b1", marke, !!nurLesen], queryFn: les.gruppenMeine });
   // B1-r2 : Sakra-Kanal (membre Sakra seulement, comme MaChatSchichten/SakraKanal) et Schwarzes Brett (MaAnschlaege)
   const sakraJa = useMemo(() => istSakra(data, name), [data, name]);
   const kanal = useSakraKanal(data, me || {});
@@ -62,11 +61,11 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }
   const s = useMemo(() => heutigeSchicht(alleSchichten), [alleSchichten]);
   useEffect(() => {
     let tot = false;
-    anforderungenRepository.fuerDich()
-      .then((l) => { if (!tot) { const a = fuerDichAnsicht(l); setOffen({ n: a.offen || 0, ue: a.ueberfaellig || 0 }); } })
+    teamLeser(nurLesen).fuerDich()   // M3 : null en Nur-Ansicht → pas de chiffre
+      .then((l) => { if (!tot) { if (!l) { setOffen({ n: 0, ue: 0 }); return; } const a = fuerDichAnsicht(l); setOffen({ n: a.offen || 0, ue: a.ueberfaellig || 0 }); } })
       .catch(() => { if (!tot) setOffen({ n: 0, ue: 0 }); });
     return () => { tot = true; };
-  }, []);
+  }, [nurLesen]);
   // le fil Bau du jour : celui qui réunit ce Kasten (maBaustellen groupe par Baustelle, n°485)
   const bau = s ? baustellen.find((b) => b.weekTag === s.weekTag && Array.isArray(b.blocks) && b.blocks.includes(s.block)) : null;
   const ref = s && me ? checkinRef({ tag: s.weekTag }, { block: s.block, tag: s.tag }, me.id) : null;

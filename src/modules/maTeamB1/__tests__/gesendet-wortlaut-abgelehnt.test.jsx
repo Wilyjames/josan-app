@@ -25,13 +25,13 @@ describe("Gesendet · libellés et refus", () => {
   it("② abgelehnt : carte grisée, motif visible, sans bouton, statut sur --st-gefahr", () => {
     const h = html(a("abgelehnt", { bearbeitungNotiz: "Kein Resturlaub" }));
     expect(h).not.toMatch(/<button[^>]*data-a="w-open"/);
-    expect(h).toMatch(/class="mx-team-t-row mx-team-aus"/);
+    expect(h).toMatch(/class="mx-sub mx-team-aus"/);
     expect(h).toContain("Kein Resturlaub");
-    expect(h).toMatch(/<span class="mx-team-gefahr"><i><\/i>Abgelehnt/);
+    expect(h).toMatch(/<span class="mx-no"><i><\/i>Abgelehnt/);
   });
   it("contre-preuve : un envoi en cours reste un bouton, sans gris", () => {
     const h = html(a("eingereicht"));
-    expect(h).toMatch(/<button class="mx-team-t-row" data-a="w-open"/);
+    expect(h).toMatch(/<button type="button" class="mx-sub" data-a="w-open"/);
     expect(h).not.toContain("mx-team-aus");
   });
 });

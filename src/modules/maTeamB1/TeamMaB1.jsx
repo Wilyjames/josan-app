@@ -43,7 +43,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
   const michId = (me && me.id) || null;
-  const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke });
+  const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen });
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
   const gesendet = useTeamMaGesendet(name);
   const breit = useBreit();

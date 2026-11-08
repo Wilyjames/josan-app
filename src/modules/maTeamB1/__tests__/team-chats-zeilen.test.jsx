@@ -31,7 +31,7 @@ describe("Team MA · Chats branché", () => {
     expect(by["bau:k-bs014"]).toMatchObject({ vorschau: "MA-17: Signalhorn für Posten 2 fehlt noch.", zeit: "06:58", ungelesen: 1 });
     expect(by.alle).toMatchObject({ ungelesen: 1, dringend: true, zeit: "06:24" });
     expect(by["gruppe:g1"]).toMatchObject({ art: "unterweisung", ungelesen: 2, zeit: "Gestern" });   // G7 : les confirmations dues
-    expect(by["abt:ln"]).toMatchObject({ kurz: "LN", vorschau: "Leistungsnachweis abgelehnt", farbe: "var(--mx-team-abt-ln)" });
+    expect(by["abt:ln"]).toMatchObject({ kurz: "LN", vorschau: "Leistungsnachweis abgelehnt", farbe: "var(--mx-gold-tief)" });
     expect(by.dispo).toMatchObject({ ungelesen: 1, vorschau: "Verfügbarkeit für KW 47 melden" });   // msgs d'un autre MA : ignoré
     expect(chatsZahlen(z)).toEqual({ chats: 5, archiviert: 1 });
   });
@@ -45,16 +45,16 @@ describe("Team MA · Chats branché", () => {
   it("la vue convertie rend les lignes, le héros et les compteurs ; rien de la démo", () => {
     const held = { konvId: "k-bs014", zeit: "07:00–16:00", titel: "BS-014 Nordring", ort: "Sakra · Gleis 3", offen: 13, ueberfaellig: 4, da: false, busy: false };
     const h = renderToStaticMarkup(<TeamChats zeilen={z} zahlen={{ ...chatsZahlen(z), fuerDich: 14, mitteilungen: 20 }} held={held} />);
-    expect((h.match(/class="mx-team-row/g) || []).length).toBe(7);   // l'archivée n'est pas dans la liste
+    expect((h.match(/class="mx-trow( mx-team-unread)?"/g) || []).length).toBe(7);   // l'archivée n'est pas dans la liste
     expect(h).toContain("Heute · 07:00–16:00");
     expect(h).toContain("4 überfällig");
-    expect(h).toMatch(/<span class="mx-team-c">5<\/span>/);
+    expect(h).toMatch(/Chats<i>5<\/i>/);
     expect(h).not.toContain("Demo:");
     expect(h).not.toContain("Qualitätsstelle");   // pas de ligne inventée
   });
   it("contre-preuve : sans données, aucune ligne et pas de héros", () => {
     const h = renderToStaticMarkup(<TeamChats />);
-    expect(h).not.toContain("mx-team-row");
-    expect(h).not.toContain("mx-team-ph-hero");
+    expect(h).not.toMatch(/class="mx-trow[ "]/);
+    expect(h).not.toContain("mx-hero");
   });
 });
