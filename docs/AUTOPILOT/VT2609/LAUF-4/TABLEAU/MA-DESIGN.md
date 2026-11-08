@@ -99,3 +99,10 @@ Banc ⑤ heute-aufgaben-palette ; mutant (lecture en viewAs) : rouge. Le seed (f
 État 08.11 · tête après fusion 2b 8384f4e767 (Tankbeleg) : brut vor 3,88 · läuft 4,56 · nach 11,02 (masqué T1 4,52) · frei 6,49
 (masqué T4 6,45 ; masqué T3 + T4 3,60) %. --mx-tabbar-h = 60 px (barre réelle 10 + 49 + 1), banc ma-tabbar-hoehe ; réserve de
 fin de page lue du jeton ; chat-fab à 72 px au-dessus de la barre (12 + J 48 + 12).
+
+État 08.11 · A 08:33Z : ① seedPalette en glob non eager, branche DEV seule — seed-prod-banc (citations du minifieur
+normalisées, + SEED_PALETTE_NAV / rolle:"Sakra") : 41b64f68ed exit 1, b2a76a1ed5 exit 0 ; ② thème Team (héros, Anträge &
+Belege, pastilles, pilule) sur --mx-team-*, crochet .mx-team pour B1, banc team-thema ; ③ bureau : plus de réserve de 120 px
+sous le contenu (Stunden 152 → 32 px sous la dernière carte, Team 27), banc bureau-fin ; ④ bande « Unterlagen abgelaufen ·
+Führerschein » = JosanBand (jd-band-ende, App.jsx L19573, Vorschau du Di. 01.12), masquée au monde palette depuis 2cc5c306a8 ;
+⑤ team-ma-t2a ① lit MaNav (MA_NAV_TABS, MA_NAV_NEU) et son repli, mêmes six onglets. Brut 390 inchangé : 3,88 · 4,56 · 11,02 · 6,49 %.
