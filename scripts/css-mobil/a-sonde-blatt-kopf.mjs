@@ -117,14 +117,18 @@ try {
     if (NUR !== "kopf") {
       const p = await oeffnen(b, 360, 640, "hell", rolle);
       for (const v of await vuesDe(p)) {
-        await zu(p, v); const t0 = await titel(p); const ks = await knoepfe(p); const gesehen = new Set();
-        for (const k of ks.slice(0, 60)) {
+        await zu(p, v); const t0 = await titel(p); const ks = await knoepfe(p); const gesehen = new Set(); const vor = openers.length;
+        // les boutons qui ouvrent une feuille d abord (verbes d ouverture, « + », « … »), puis les autres, 40 au plus par vue
+        const OEFFNET = /neu|anlegen|hinzuf|erfass|bearbeit|ändern|öffnen|details?|melden|eintrag|planen|zuordn|zuweis|auswahl|wählen|filter|mehr|^\+|\+$|…|antrag|beleg|vorschlag|prüf|frage|notiz|kommentar|hochladen|import/i;
+        const reihe = [...ks.filter((k) => OEFFNET.test(k.t)), ...ks.filter((k) => !OEFFNET.test(k.t))].slice(0, +arg("je-vue", "40"));
+        for (const k of reihe) {
           if (!(await druecke(p, k))) continue; await p.waitForTimeout(ZEIT);
           const d = await offenerDialog(p);
           if (d && !gesehen.has(d.cls + d.titel)) { gesehen.add(d.cls + d.titel); openers.push({ v, k, d }); }
           if (d) { if (!(await schliessen(p, v))) { await p.reload({ waitUntil: "networkidle" }); await p.waitForTimeout(500); await p.getByText(rolle, { exact: true }).first().click().catch(() => {}); await p.waitForTimeout(1500); await zu(p, v); } }
           if ((await titel(p)) !== t0) await zu(p, v);
         }
+        console.log(`  ${v} : ${reihe.length} bouton(s), ${openers.length - vor} dialogue(s)`);
       }
       await p.context().close();
       out.gefunden.push(...openers.map((o) => ({ rolle, v: o.v, knopf: o.k.t, dialog: o.d.cls, titel: o.d.titel })));
