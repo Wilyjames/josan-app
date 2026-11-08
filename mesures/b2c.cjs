@@ -1,0 +1,7 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); 
+ for (const [vw,vh] of [[390,844],[768,1024],[844,390]]) { const p=await (await b.newContext({viewport:{width:vw,height:vh},hasTouch:true})).newPage(); await p.goto('http://localhost:5351/?demo=ma&mid=dorian-hellmann',{waitUntil:'networkidle',timeout:120000}); await p.waitForTimeout(2500);
+  const r=await p.evaluate(()=>{ const bar=document.querySelector('.mx-tabbar')||document.querySelector('nav.tabbar'); const t=bar.getBoundingClientRect(); const jd=document.querySelector('.jd-knopf'); const j=jd&&jd.getBoundingClientRect(); const m=bar.querySelector('[data-anker="ma-tab-material"]').getBoundingClientRect(); const h=document.elementFromPoint(m.left+m.width/2,m.top+m.height/2); return {bar:bar.className, barTop:Math.round(t.top), jd:j&&[Math.round(j.left),Math.round(j.top),Math.round(j.right),Math.round(j.bottom)], materialTreffer:bar.querySelector('[data-anker="ma-tab-material"]').contains(h)}; });
+  await p.locator('[data-anker="ma-tab-chat"]').first().tap(); await p.waitForTimeout(1500); const fab=await p.evaluate(()=>{ const f=document.querySelector('.chat-fab'); const bar=document.querySelector('.mx-tabbar')||document.querySelector('nav.tabbar'); if(!f) return 'pas de FAB'; const a=f.getBoundingClientRect(); return 'FAB bas '+Math.round(a.bottom)+' barre '+Math.round(bar.getBoundingClientRect().top); });
+  console.log(vw+'x'+vh, JSON.stringify(r), fab); await p.close(); }
+ await b.close(); })();
