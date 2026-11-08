@@ -169,14 +169,14 @@ export function Plan({ k }) {
 
   const kopf = week && (
     <div className="mx-wk">
-      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} title={wi === 0 ? tt("Keine frühere Woche im Plan") : tt("Vorherige Woche")} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} title={wi === 0 ? tt("Keine frühere Woche im Plan") : tt("Vorherige Woche")} onClick={() => zuWoche(-1)}><I d={CHEV} /><span className="mx-q-sr">{tt("Vorherige Woche")}</span></button>
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
         <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
       </span>
       {" "}
-      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /><span className="mx-q-sr">{tt("Nächste Woche")}</span></button>
     </div>
   );
 
