@@ -98,7 +98,7 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B2-r (ARCHIVÉE 11:28Z, RENDU 2b78a0868a) | session_013TyqLFJktetjcMTc4NDGF3 | sous-écrans B2 → palette + garde nurLesen (claude/ma-design-b1-sous) | depuis aedec79603 | ouverte 11:13Z |
 | B.ks3 (RE-ARCHIVÉE 12:16Z, setup KO ; DÉSARCHIVÉE 11:47Z : n/m A 8g45 ; avant ARCHIVÉE 11:35Z, E8 e6a6778f52 ✓ rel-trig) | session_013TyqLGRsHgyykCXAobjz6H | KOMM E8 bezug.konv (coord/komm-e8-bezug, 270500 DÉFINITIF) | depuis 789859abbb | ouverte 11:19Z |
 | B.k5-r (RE-ARCHIVÉE 12:16Z, setup KO ; DÉSARCHIVÉE 11:47Z : 36px → jetons ; avant ARCHIVÉE 11:36Z, 90bf09cc52 ✓ k4) | session_013TyqLHtkbUCdfjW4USSY2t | ma-v22-k5 icônes 18 px --mx-ic-m + mesures | coque e3280666c5 | ouverte 11:23Z |
-| B1-r7 | session_013TyqLF93yex7H1defK77X1 | ma-design-b1 tête finale : b1-sous, MaTeamHeld+schrift 34, avatars, pilules, porte 390 | claude/ma-design-b1 depuis 1b596b978f | ouverte 11:27Z |
+| B1-r7 (ARCHIVÉE 12:33Z, tête finale 09b6881b88) | session_013TyqLF93yex7H1defK77X1 | ma-design-b1 tête finale : b1-sous, MaTeamHeld+schrift 34, avatars, pilules, porte 390 | claude/ma-design-b1 depuis 1b596b978f | ouverte 11:27Z |
 | B.ks2-r (ARCHIVÉE 12:14Z, a9d592ece7) | session_013TyqLJHjTj1jvqNiFrF9Rm | komm-serveur-2 verrou for update ma_checkin_status (delta 270600 DÉFINITIF + 270700 surcharges p_ma) | coord/komm-serveur-2 depuis 5e47f00c73 | ouverte 11:37Z |
 | B.ks3-r | session_013TyqLFLqeFUJsmDk6NzSRf | E8 n/m selon A 8g45 (270500) | coord/komm-e8-bezug depuis e6a6778f52 | ouverte 12:15Z |
 | B.k5-r2 (ARCHIVÉE 12:25Z, f8d5fc1c12) | session_013TyqLJgmnRRQHCW1dM7XDc | .brk-ic/.mtk-ic 36px → jetons | coord/ma-heute-srv-k5 depuis 90bf09cc52 | ouverte 12:15Z |
