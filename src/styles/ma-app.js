@@ -1142,7 +1142,14 @@ export const MA_APP_CSS = `
 .maapp .mx-hero h2{margin-bottom:6px}
 .maapp .mx-hero .mx-acts .mx-btn{height:48px}
 .maapp .mx-hero .mx-acts{row-gap:0}
-.maapp .mx-hero .mx-hp{margin-top:3px}
+.maapp .mx-hero .mx-hp{margin-top:7px}
+/* La ligne « BEGINN IN … / HEUTE · SO., 08.11. » 2 px plus haut (heute-vor/frei.png, mesuré ligne à ligne), sans bouger le reste. */
+.maapp .mx-hero .mx-k{position:relative;top:-2px}
+/* « Josan denkt mit » (heute-*.png) : « Im Profil ansehen » est un lien DANS la phrase, à sa taille et en gras or ; sa cible
+   de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
+.maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
+.maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
+.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 .maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
