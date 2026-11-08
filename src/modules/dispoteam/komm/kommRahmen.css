@@ -377,5 +377,10 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 }
 /* … et la réponse rapide d'une bulle (« Gelesen und verstanden — bestätigen ») : sur deux lignes, l'icône restait seule à gauche.
    Icône et texte forment une seule ligne centrée qui passe à la ligne ensemble. */
-#komm-maquette.teamapp .qr button{display:block;height:auto;min-height:42px;padding:var(--sp-2) var(--sp-3);text-align:center;line-height:1.35}
+#komm-maquette.teamapp .qr button{display:block;height:auto;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);text-align:center;line-height:1.35}
 #komm-maquette.teamapp .qr button>svg{display:inline-block;vertical-align:-0.2em;margin-right:var(--sp-2)}
+/* KOMM-10 · C dt n°4 (A 15:37Z) : la marge haute du cadre (l.6, -22px) n'annulait le rembourrage de .content qu'au-dessus de 1020 px.
+   Mesuré : .content a 22 en haut au-dessus de 1020, 16 de 561 à 1020, 10 jusqu'à 560 — avec -22 partout, le cadre glissait de 6 px SOUS la
+   mainbar (761–1020 : en-tête du fil rogné) et chevauchait de 6 à 12 px la barre Kommunikation (≤ 760). La marge suit le rembourrage. */
+@media (max-width:1020px){#komm-maquette.teamapp{margin-top:-16px}}
+@media (max-width:560px){#komm-maquette.teamapp{margin-top:-10px}}
