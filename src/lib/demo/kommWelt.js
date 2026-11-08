@@ -123,11 +123,11 @@ function bauen(jetzt) {
     { id: "komm-a3", ts: um(0, "06:20", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Morgen ist Glatteis angekündigt: Arbeitsbeginn auf allen Baustellen erst um 8 Uhr.", drole: ICH_ROLLE, dringend: true, leser: 26 },
     { id: "komm-a4", ts: um(0, "06:24", jetzt), wer: "MA-13", seite: "baustelle", mein: false, gelesen: false, text: "Verstanden, gebe ich an meine Kolonne weiter.", funktion: "Sakra" },
   ] };
-  // KOMM-DESIGN-7 · API b : les réactions d'Alle (team_reaktionen_lesen('team:alle')) — les six emojis du serveur seulement
-  // (la palette montre ✅, que 260700 refuse : ❤️ à sa place, écart signalé à A).
+  // KOMM-DESIGN-7 · API b : les réactions d'Alle (team_reaktionen_lesen('team:alle')) — les sept emojis du serveur (✅ : 260700, décision A),
+  // comme l'image ph-chat-offen (👍 ✅ 5 · 👍 4).
   const alleReaktionen = [
     { nachricht_id: "komm-a1", emoji: "👍", anzahl: 3, meine: false, namen: ["MA-1", "MA-4", "MA-13"] },
-    { nachricht_id: "komm-a1", emoji: "❤️", anzahl: 2, meine: false, namen: ["MA-2", "MA-7"] },
+    { nachricht_id: "komm-a1", emoji: "✅", anzahl: 2, meine: false, namen: ["MA-2", "MA-7"] },
     { nachricht_id: "komm-a3", emoji: "👍", anzahl: 4, meine: false, namen: ["MA-1", "MA-2", "MA-11", "MA-13"] },
   ];
 

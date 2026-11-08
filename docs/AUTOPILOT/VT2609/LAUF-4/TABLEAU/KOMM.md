@@ -603,3 +603,16 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   MUTANT M-info-rpc (`rpc: DEMO ? null : dispoRpc` → `rpc: null`) : ROUGE ① ; MUTANT garde de l'effet retirée : ROUGE ②.
 - Bancs : vitest dispoteam+demo+todo+ma-chat-termin 538/538 (+1 skip) et modern-browser seul 8/8 ; eslint 0. Pas de changement visuel
   depuis 92e7ba8dc8 (team-taps VERT 0 et porte 16/16 sous le seuil, mesurés là). App.jsx 22520.
+
+## KOMM-DESIGN-7 · tête 5 — synchro A (Wilfrid) : MJ-K2b (C.rel-dt sbjt), ✅ côté client ; 861l déjà dans b74046c7f4
+- MJ-K2b : en paysage bas (≤ 520 de haut, ≤ 1000 de large), fil ouvert → la bande d'onglets Kommunikation se retire (comme sous 390 px) :
+  teamapp = 100dvh − mainbar, plus de défilement de page (568×320 : scrollHeight 400 → 320). Sous 430 px de haut, le josan-knopf se range
+  tant qu'un fil est ouvert (revient avec la liste). team-taps : page défilée jusqu'en bas AVANT d'ouvrir le fil, puis « la page ne défile
+  plus » et vrai tap sur ➤. ROUGE d'abord (4 tailles, 50–86 px), puis VERT ; MUTANT k2b → ROUGE.
+- ✅ : REAKTIONEN (chat/reaktionen.js, sur ordre de A) et REAKTIONEN_SCHNELL (dispoteam/modern.js) à 7, ✅ en dernier (ordre du serveur) ;
+  seed komm : ✅ remis à la place de ❤️ (komm-a1, comme l'image). team-reaktionen-ui (lot chat) : son attendu à 6 → 7 (conséquence directe).
+  komm-vertrag ⑥ : les deux listes = la CHECK team_reaktionen_emoji_check ET la garde de team_reaktion_setzen de 260700
+  (origin/coord/team-dispo-server-k7, ⊇ 05354761be) ; contre-preuves (liste à 6, ✅ retiré du SQL) ; MUTANT REAKTIONEN à 6 → ROUGE.
+  Ordre de pose : 260700 avant le client (A).
+- Bancs : team-taps VERT 0 (13 tailles) ; vitest dispoteam+demo+todo+chat 937/937 (+1 skip ; modern-browser ① confié à B.dispo, non
+  touché) ; eslint 0. Mesures inchangées (16 sous le seuil, ph-chat-offen 8,39). App.jsx 22520.

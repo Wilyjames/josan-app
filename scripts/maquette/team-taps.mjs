@@ -11,7 +11,8 @@
 //          jusqu'en bas, restent au-dessus du josan-knopf et de la barre fixe du bas ; K5 ☀ / DU du rail ≥ 44 × 44 au téléphone ;
 //          K3 (768×1024, 1024×768) « Nach unten » au-dessus de la saisie ; K4 (sombre, 390×844) lien de la carte Benachrichtigungen ≥ 4,5:1
 //          et carte pas crème.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k3 | k4 | k4b | css1 | css3 | css4 | css5.
+//   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5.
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -35,6 +36,8 @@ const MUT_CSS = {
   css3: "#komm-maquette.teamapp #down{bottom:76px!important}",
   css4: "[data-theme=dark] #komm-maquette.teamapp .banner{background:rgb(247,241,227)!important}",
   css5: "#komm-maquette.teamapp #rail .rb.sm{min-width:0!important;min-height:0!important;width:32px!important;height:34px!important}",
+  // k2b : la bande d'onglets revient au-dessus du fil en paysage bas, et Josan reste affiché.
+  k2b: "@media (max-height:520px){.content:has(#komm-maquette .app[data-view=\"thread\"])>.zentrale{display:flex!important}body [data-anker=\"josan-knopf\"]{display:flex!important}}",
 };
 const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
@@ -101,10 +104,17 @@ try {
       else if (k.k < 4.5 || k.hell) rot.push({ g: `${w}x${h}`, was: "banner-dunkel", art: k.hell ? "creme" : "kontrast", px: [Math.round(k.k * 100) / 100] });
       await pa.evaluate(() => document.documentElement.removeAttribute("data-theme")); await pa.waitForTimeout(200);
     }
-    // le fil s'ouvre par son tap (comme un doigt : la ligne est d'abord amenée à l'écran par le navigateur)
+    // MJ-K2b (C.rel-dt sbjt) : la page d'abord défilée jusqu'en bas (comme un doigt qui a parcouru la liste), puis le fil s'ouvre par
+    // son tap (la ligne amenée à l'écran par le navigateur).
+    await pa.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
     const z = await pa.$('[data-anker="team.zeile.team"]');
     if (z) { await z.scrollIntoViewIfNeeded(); await z.click(); }
     await pa.waitForTimeout(900);
+    // MJ-K2b : en paysage bas, le fil ouvert est calé sur la fenêtre — la page ne défile plus (sinon ➤ glisse sous le josan-knopf)
+    if (w > h && h < 430) {
+      const sh = await pa.evaluate(() => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); return [document.documentElement.scrollHeight, innerHeight, Math.round(scrollY)]; });
+      if (sh[0] > sh[1] + 1) rot.push({ g: `${w}x${h}`, was: "seite", art: "rollt", px: sh });
+    }
     if (!(await pa.$('[data-anker="josan-knopf"]'))) rot.push({ g: `${w}x${h}`, was: "josan-knopf", art: "fehlt" });
     if (process.env.GEO) console.log(JSON.stringify(await pa.evaluate(() => { const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), getComputedStyle(e).position]; };
       return { sy: Math.round(scrollY), sh: document.documentElement.scrollHeight, top: r('[data-anker="menue-oeffnen"]'), kopf: r('.topbar') || r('header'), zt: r('.zentrale'), frame: r('#komm-maquette'), chead: r('#komm-maquette .chead'), comp: r('#komm-maquette .comp'), jk: r('[data-anker="josan-knopf"]'), tor: r('[data-anker="josan-tiroir.tor"]'), crow: r('#komm-maquette .crow'), pr: getComputedStyle(document.querySelector('#komm-maquette .crow')).paddingRight, jkx: (() => { const b = document.querySelector('[data-anker="josan-knopf"]').getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right)]; })(), content: r('.content') }; })));

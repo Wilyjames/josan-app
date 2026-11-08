@@ -8,6 +8,7 @@ vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => rpcSpy(...a)
 
 const { kommServer, alleAnzeige, alleInhalt, alleTypisiert, _alleTypisiertVergessen, gruppeErledigbar } = await import("../kommServer.js");
 const { QUICK } = await import("../komm/kommAnsicht.js");
+const { REAKTIONEN } = await import("../../chat/reaktionen.js");
 const { _kommWeltBauen } = await import("../../../lib/demo/kommWelt.js");
 
 const fehlt = { data: null, error: { code: "PGRST202", message: "Could not find the function public.x" } };
@@ -119,14 +120,14 @@ describe("komm-design-7 · API c, a, d, b", () => {
     expect(gruppeErledigbar({ art: "nachricht", erledigt: false })).toBe(false);
     expect(n({ erledigt: "oui" }).erledigt).toBeUndefined();
   });
-  it("monde komm : le fil Alle de ph-chat-offen (rôles, Erinnerung, Dringend, lu par tous, réactions des six emojis)", () => {
+  it("monde komm : le fil Alle de ph-chat-offen (rôles, Erinnerung, Dringend, lu par tous, réactions des sept emojis du serveur, ✅ comme l'image)", () => {
     const w = _kommWeltBauen(new Date(2026, 10, 12, 9).getTime());   // jeudi
     const a = (id) => alleAnzeige(w.alle.nachrichten.find((n) => n.id === id), { zaehler: w.alle.zaehler, reaktionen: w.alleReaktionen, ordnung: QUICK });
     expect(a("komm-a1")).toMatchObject({ rolle: "Geschäftsführung", stand: "gelesen" });
-    expect(a("komm-a1").reacts.map((r) => r.emoji)).toEqual(["👍", "❤️"]);
+    expect(a("komm-a1").reacts.map((r) => r.emoji)).toEqual(["👍", "✅"]);
     expect(a("komm-a2")).toMatchObject({ rolle: "Geschäftsführung", art: "erinnerung", frist: "2026-11-18", erledigbar: true });
     expect(a("komm-a3")).toMatchObject({ dringend: true, stand: "gelesen" });
     expect(a("komm-a4").rolle).toBe("Sakra");
-    expect(w.alleReaktionen.every((r) => QUICK.includes(r.emoji))).toBe(true);
+    expect(w.alleReaktionen.every((r) => REAKTIONEN.includes(r.emoji))).toBe(true);
   });
 });

@@ -17,6 +17,8 @@ const { KOMM_LIEST, alleAnzeige, gruppeErledigbar, kommServer } = await import("
 const { statusAusServer } = await import("../komm/kommRubriken.js");
 const { chatZeilen } = await import("../komm/kommAnsicht.js");
 const { gruppeNormalisieren } = await import("../gruppe.js");
+const { REAKTIONEN } = await import("../../chat/reaktionen.js");
+const { REAKTIONEN_SCHNELL } = await import("../modern.js");
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const ZWEIG = "origin/coord/team-dispo-server-k7";
@@ -162,6 +164,19 @@ describe("komm-vertrag · contrat client KOMM ↔ SQL B.k7-s", () => {
     expect(alleAnzeige({ id: "a1", mein: true, seite: "dispo", art: "erinnerung", frist: "2026-11-18", erledigt: false, dringend: true, drole: "chefin", leser: 2 }, { zaehler: { dispo: 2, baustelle: 1 } }))
       .toMatchObject({ rolle: "Geschäftsführung", art: "erinnerung", frist: "2026-11-18", erledigbar: true, dringend: true, stand: "gelesen" });
     expect(alleAnzeige({ id: "a2", seite: "baustelle", funktion: "SAKRA" }).rolle).toBe("SAKRA");
+  });
+  it("⑥ les emojis des clients = la CHECK de 260700 et la garde de team_reaktion_setzen (7, ✅ compris) ; contre-preuve : une liste à 6 ou un ✅ retiré du SQL", () => {
+    const sql = SQL.filter(([f]) => f.includes("260700")).map(([, s]) => ohneKommentar(s)).join("\n");
+    const liste = (re) => { const m = re.exec(sql); return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : null; };
+    const check = liste(/check \(emoji in \(([^)]*)\)\)/), garde = liste(/if e not in \(([^)]*)\)/);
+    const gleich = (a, b) => !!a && !!b && a.length === b.length && a.every((x) => b.includes(x));
+    expect(check).toHaveLength(7);
+    expect(check).toContain("✅");
+    expect(gleich(check, garde)).toBe(true);
+    expect(gleich(REAKTIONEN, check)).toBe(true);
+    expect(gleich(REAKTIONEN_SCHNELL, check)).toBe(true);
+    expect(gleich(REAKTIONEN.filter((e) => e !== "✅"), check)).toBe(false);                 // contre-preuve côté client
+    expect(gleich(REAKTIONEN, check.filter((e) => e !== "✅"))).toBe(false);                  // contre-preuve côté serveur
   });
   it("⑤ mutants (tués) : un champ renommé côté serveur, un type changé, un argument renommé → écart", () => {
     const mut = (von, nach) => SQL.map(([f, s]) => [f, s.split(von).join(nach)]);

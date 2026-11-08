@@ -25,7 +25,7 @@ const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
 describe("réactions · écran", () => {
   it("① la liste est celle du serveur", () => {
-    expect(REAKTIONEN).toEqual(["👍", "❤️", "😂", "😮", "😢", "🙏"]);
+    expect(REAKTIONEN).toEqual(["👍", "❤️", "😂", "😮", "😢", "🙏", "✅"]);   // ✅ : 260700 (B.k7-s), décision A 08.11 — KOMM-DESIGN-7
     expect(SQL).toContain("check (emoji in ('👍', '❤️', '😂', '😮', '😢', '🙏'))");
     expect(SQL).toContain("if e not in ('👍', '❤️', '😂', '😮', '😢', '🙏') then");
   });

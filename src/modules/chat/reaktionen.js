@@ -9,8 +9,8 @@
 import { CHAT_KONV_KEY } from "./repository.js";
 import { istGlobalDemo } from "../../lib/storage.js";
 
-/** Les six réactions — la même liste que le CHECK du serveur. */
-export const REAKTIONEN = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏"]);
+/** Les sept réactions — la même liste que le CHECK du serveur (team_reaktionen_emoji_check ; ✅ ajouté par 260700, B.k7-s, décision A 08.11). */
+export const REAKTIONEN = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏", "✅"]);
 /** Appui long (téléphone) avant la barre, et relecture du fil. */
 export const REAKTION_LANG_MS = 420;
 export const REAKTION_TAKT_MS = 30000;

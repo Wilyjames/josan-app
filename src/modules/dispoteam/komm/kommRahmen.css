@@ -49,6 +49,14 @@
    et à la saisie (568×320 : sans cela, la rangée d'envoi sortait du cadre). Le retour passe par ← (ansicht « list »). */
 @media (max-height:520px) and (max-width:1000px){
   #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
+  /* KOMM-DESIGN-7 · MJ-K2b (C.rel-dt sbjt) : le fil ouvert calé EXACTEMENT sur la fenêtre (teamapp = 100dvh − mainbar) — la bande
+     d'onglets Kommunikation se retire tant que le fil est ouvert (comme sous 390 px de large) : plus de défilement de page, ➤ ne
+     glisse plus sous le bouton Josan. */
+  .content:has(#komm-maquette .app[data-view="thread"])>.zentrale{display:none}
+}
+/* MJ-K2b : sous 430 px de haut, le bouton Josan se range tant qu'un fil est ouvert (il couvrait l'envoi) ; il revient avec la liste. */
+@media (max-height:430px){
+  body:has(#komm-maquette .app[data-view="thread"]) [data-anker="josan-knopf"]{display:none}
 }
 
 /* 08.11 KOMM-DESIGN-6 · DÉCIDÉ de A : la Kopfleiste en UNE rangée, comme la palette (dk-cockpit), SUR L'ÉCRAN KOMMUNIKATION SEUL
