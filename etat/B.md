@@ -1440,3 +1440,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B1-r7 : + rejet beauté k4 rh9k sur b1-sous (Sakra en-tête 390 ; bureau sous-écran dans le panneau droit) + coque 82ae2c0030.
 - B3 relancée pour RENDU complet.
 - SYNC à A (+C).
+- 11:41Z : A jd6e (essai de train coord/essai-train-ma 140a246be8, 7 lots, 0). k4 usk7 : C1/C2 ACCEPTÉS + beauté → B.c1 DÉSARCHIVÉE (colonnes C1 1440, DatumFeld/flèche/voile C2).
