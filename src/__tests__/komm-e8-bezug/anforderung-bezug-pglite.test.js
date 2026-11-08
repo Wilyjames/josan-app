@@ -17,6 +17,7 @@ import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 import * as V from "../team-dispo-server-k7/_vertrag.js";
 
 export const BEZUG = "20261108270500_team_anforderung_bezug_quelle.sql";
+export const STELLEN_DELTA = "20261108270800_team_anforderung_stellen_quelle_nachricht.sql";   // numéro provisoire
 const ROT = process.env.KE8_ROT === "1";
 const id = (n) => KONTEN[n].sub;
 const inStunden = (h) => new Date(Date.now() + h * 3600e3).toISOString();
@@ -29,7 +30,7 @@ const dispo = async (wer, aid) => (await r1(wer, "select public.team_anforderung
 const fuerDich = async (wer, aid) => (await r1(wer, "select public.team_fuer_dich_lesen() r")).offen.find((a) => a.id === aid);
 
 beforeAll(async () => {
-  if (!ROT) expect(migrationsListe()).toContain(BEZUG);
+  if (!ROT) { expect(migrationsListe()).toContain(BEZUG); expect(migrationsListe()).toContain(STELLEN_DELTA); }
   db = await weltAufbauen({ ohne: ROT ? [BEZUG] : [] });
   // Unterweisung : Tom (Verwalter) + Anna. Eva (Dispo) et Ben (MA) n'en sont PAS membres.
   g = (await als(db, "tom", () => db.query("select public.team_gruppe_anlegen('Unterweisung Gleisbereich', 'unterweisung', $1) r", [[id("anna")]]))).rows[0].r;

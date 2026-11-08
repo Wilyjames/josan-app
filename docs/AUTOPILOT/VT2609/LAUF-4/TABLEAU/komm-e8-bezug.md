@@ -26,4 +26,9 @@ Branche `coord/komm-e8-bezug` : base 789859abbb, puis fusion avance-rapide de co
   manifest-abweichungen.json : 270500 ET 270600 gardées ; vergleich EXIT 0. SQL 270500 INCHANGÉ.
   Banc ⑦ « unterwiesen » : Z (message retiré), G (message d'un autre groupe), B (sans Bestätigung :
   l'écriture refuse, 22023 ; ligne posée en base ne compte pas) → 0 von 2 ; mutants MZ, MG, MB tués. 31/31.
-REPRENDRE ICI : 31/31 ; bancs-gardes EXIT 0, 76 fichiers, 883/883 ; ESLint 0 ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
+- 08.11.2026 — B.ks3-f (DÉCIDÉ B, « tout corriger ») : 270500 déjà au staging (A 12:54Z) → remis EXACTEMENT
+  à a86030933e. Correctif en delta 20261108270800_team_anforderung_stellen_quelle_nachricht.sql (numéro
+  PROVISOIRE) : stellen refuse (22023 « Nachricht nicht in der Quelle ») une bezug.nachricht hors du groupe
+  de konv. Manifeste : koerper:stellen sous 270800. Fusion coord/hotfix-accueil 1e6414f522 (270700).
+  Banc 33/33 : « G à la création » ; MS, MG, MZ, MB tués.
+REPRENDRE ICI : 33/33 ; vergleich EXIT 0 ; ESLint 0 ; reste : numéro définitif de 270800 (A), puis pose.

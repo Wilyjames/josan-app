@@ -161,12 +161,28 @@
       "funktion:team_anforderung_quelle(p_bezug jsonb, p_profil uuid)",
       "koerper:team_anforderung_details_lesbar(p_details jsonb, p_profil uuid)",
       "koerper:team_anforderung_quelle(p_bezug jsonb, p_profil uuid)",
-      "koerper:team_anforderung_stellen(p_id text, p_typ text, p_frist timestamp with time zone, p_an text[], p_details jsonb)",
       "koerper:team_anforderungen_lesen(p_mit_zurueckgezogenen boolean)",
       "koerper:team_fuer_dich_lesen()"
     ],
     "20261108270600": [
       "koerper:team_checkin_pruefung_entscheiden(p_korrektur text, p_ergebnis text, p_notiz text)"
+    ],
+    "20261108270700": [
+      "funktion:team_abwesenheit_erfassen(p_id text, p_ma text, p_typ text, p_von date, p_bis date, p_notiz text)",
+      "funktion:team_checkin_korrigieren(p_id text, p_ma text, p_ref text, p_feld text, p_neu timestamp with time zone, p_grund text)",
+      "funktion:team_checkin_protokoll(p_ma text, p_seit date)",
+      "funktion:team_postfach_ma_ref(p_ma text)",
+      "funktion:team_schulung_zuweisen(p_id text, p_ma text, p_thema text, p_datum date, p_notiz text)",
+      "funktion:team_schulungen_lesen(p_ma text)",
+      "koerper:team_abwesenheit_erfassen(p_id text, p_ma text, p_typ text, p_von date, p_bis date, p_notiz text)",
+      "koerper:team_checkin_korrigieren(p_id text, p_ma text, p_ref text, p_feld text, p_neu timestamp with time zone, p_grund text)",
+      "koerper:team_checkin_protokoll(p_ma text, p_seit date)",
+      "koerper:team_postfach_ma_ref(p_ma text)",
+      "koerper:team_schulung_zuweisen(p_id text, p_ma text, p_thema text, p_datum date, p_notiz text)",
+      "koerper:team_schulungen_lesen(p_ma text)"
+    ],
+    "20261108270800": [
+      "koerper:team_anforderung_stellen(p_id text, p_typ text, p_frist timestamp with time zone, p_an text[], p_details jsonb)"
     ]
   }
 }
