@@ -11,6 +11,11 @@
 .maapp .ma-c2-hote [hidden]{display:none}
 /* Champ fichier : titre puis précision, l'un sous l'autre. */
 .maapp .ma-c2-hote .mx-file .mx-tx b,.maapp .ma-c2-hote .mx-file .mx-tx small{display:block}
-/* 320 px : les quatre tuiles tiennent dans la largeur (minmax(0,1fr) au lieu de 1fr). */
-.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}
-.maapp .ma-c2-hote .mx-qt button{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+/* Tuiles « Häufig » : au téléphone, deux par ligne, pour que « Leistungsnachweis » ou
+   « Abwesenheit » ne soient jamais coupés (mineur m4, C.rel-k4) ; quatre dès 1024 px. */
+.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maapp .ma-c2-hote .mx-qt button{min-width:0}
+@media (min-width:1024px){.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Bandeau d'information : l'icône à distance du texte, comme sur les autres écrans (m2). */
+.maapp .ma-c2-hote .mx-info{display:flex;gap:8px;align-items:flex-start}
+.maapp .ma-c2-hote .mx-info svg{flex:none;width:18px;height:18px;margin-top:2px}

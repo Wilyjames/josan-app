@@ -321,7 +321,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", busy = false }) {
               </span>
               <span className="mx-tx">
                 <b className="mx-xs">Datei anhängen</b>
-                <small className="mx-xs">Foto oder PDF · optional · Foto oder PDF</small>
+                <small className="mx-xs">Anhang · optional · Foto oder PDF</small>
               </span>
               <span>
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">

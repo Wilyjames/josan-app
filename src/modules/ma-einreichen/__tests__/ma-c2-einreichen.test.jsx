@@ -37,6 +37,10 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     const blatt = renderToStaticMarkup(<MaC2EinreichenBlatt onWahl={() => {}} />);
     expect(blatt).toContain('class="mx-scrim on"');
     expect(blatt).toContain("mx-sheet on");
+    expect(blatt).not.toMatch(/class="(?:[^"]* )?(c2|md)-/);                      // m3 : la feuille aussi
+    const lecture = renderToStaticMarkup(<MaC2EinreichenBlatt nurLesen onWahl={() => {}} />);
+    expect((lecture.match(/data-a="w-form"[^>]*disabled=""/g) || []).length).toBe(10); // m3 : lecture seule, les 10 entrées
+    expect((blatt.match(/data-a="w-form"[^>]*disabled=""/g) || []).length).toBe(0);
     for (const t of C2_ANTRAG_TYPEN) {
       const h = renderToStaticMarkup(<MaC2Antrag typ={t} onClose={() => {}} onSubmit={() => {}} />);
       expect(h, t).toContain('data-anker="antrag.' + t + '"');
