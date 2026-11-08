@@ -48,3 +48,21 @@ Ordre de Wilfrid (03:42Z, par B). Base : prod d74040e7a0 + 48c4cdc3a7 (240400). 
 - DÉCIDÉ : AUCUNE migration, parce qu'il n'y a rien à réaligner (« réutiliser l'existant »). Le numéro 20261108250600 reste LIBRE pour A.
 - Banc-garde d5-urlaub-verwaltung-pglite 6/6, qui verrouille D5 B serveur et client. Mutants D1 (Urlaub → Lohn) et D2 (Verwaltung sans le droit) tués ; ce sont eux, la contre-preuve.
 - 08.11 : 260400 FUITE dispo_gruppe_lesen (retiré = inhalt null) + cas A-kopf et G-konto (C.aud-droits) ; RENDU br79. Bancs-gardes verts, sauf wache1 = rouge de la base et w4 r332 = banc de temps instable (vert rejoué 2/2).
+
+## RECYCLE B.k7-r (08.11, 337 k tokens) — passation
+- Tête coord/team-ma-dispo-k7 = c3900ce51f (staging a0914353a2 fusionné ; manifeste = union ; m02 vert), donnée à B pour A.
+- État des RENDUS :
+  - 260100 : ACCEPTÉ (hr7h), pose après 250300.
+  - 260400 : ACCEPTÉ (stsl).
+  - 240500, 260200 et 260300 : déjà dans le staging a0914353a2 (59ea970984) ; cas A-kopf et G-konto ajoutés et tués.
+  - D5 B : RENDU n4pl ; aucune migration, banc-garde seul, 250600 LIBRE.
+- Lot y6dp (A, 7 manques Team Dispo, plage 260500-260999, ordre e, c, b, a, d, f, g) : RIEN de commencé.
+  - Branche : coord/team-dispo-server-k7 existe (48c4cdc3a7) et c'est un ANCÊTRE de a0914353a2. On la met donc sur a0914353a2 par fast-forward (git push origin a0914353a2:refs/heads/coord/team-dispo-server-k7), sans force-push.
+  - Détail : docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/KOMM.md sur claude/komm-design 54b82c6cde, à LIRE seulement (git show), jamais à fusionner.
+  - Pistes (grep) : e = dispo_gruppe_senden, dernière version 240500, liste art l.~196 ; c, a et d = team_alle_* (20261108202200) ; b = team_reaktion_* (20261108203100, garde chat:konv:%) ; f = team_gruppen_meine, dernière version 260200 ; g = dispo_status_* (20261108240200).
+- Savoir-faire :
+  - Mondes de banc : team-t2k/_welt.js (tom et eva Dispo, anna et ben MA) et team-chat-t2/_welt.js (un compte par drole) ;
+  - mutants = pg_get_functiondef + replace, puis begin, savepoint et rollback (voir unterMutant) ;
+  - contre-preuve = déplacer la migration hors du dossier et rejouer une copie du banc sans le expect(migrationsListe) ;
+  - manifeste : lancer m02, lire les clés « koerper:/funktion:/spalte: » du journal, les déclarer sous la version dans « ausstehend » ;
+  - bancs-gardes : m02, anker (lauf4/*anker*), droits-fuites, rechte, rechte-niemand, w4, kv-droits, team-t2k, src/modules/anforderungen, wache1, team-gruppen, team-dispo-server, dispoteam-gruppe et team-chat-t2. wache1 est rouge sur la base (8 tables team_*) ; w4 r332 et dispoteam-modern-browser ① sont des bancs de TEMPS instables : les rejouer seuls.
