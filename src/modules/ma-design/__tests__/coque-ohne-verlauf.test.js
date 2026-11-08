@@ -9,7 +9,8 @@
 //  au moins 4 dégradés ailleurs (le train vérifie wortlaut-556 sur l'union).
 //  ① coque (ma-app.js) : zéro dégradé écrit ; ② jetons : exactement ces 2 ; ③ Team les lit, rien d'autre ;
 //  ④ halo et or toujours sans dégradé ; le halo centré par jetons, sans px brut.
-//  Mutants tués : un 3e dégradé dans la coque ou les jetons (① / ②) ; Team remise en aplat (③).
+//  Mutants tués : un 3e dégradé dans la coque ou les jetons (① / ②) ; Team remise en aplat, ou la lueur de Heute
+//  laissée sur le héros de Team (③).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { MA_APP_CSS } from "../../../styles/ma-app.js";
@@ -34,6 +35,8 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     expect(nu).toMatch(/\.maapp \.mx-team \.mx-einr\{background:var\(--mx-grad-team-aktion\);/);
     expect((nu.match(/var\(--mx-grad-team-held\)/g) || []).length).toBe(1);
     expect((nu.match(/var\(--mx-grad-team-aktion\)/g) || []).length).toBe(1);
+    // la lueur dorée de Heute ne passe pas sur le héros de Team (k4 ki34 : 5,23 → 6,50 % avec elle)
+    expect(nu).toMatch(/\.maapp \.mx-team \.mx-hero::before\{content:none\}/);
   });
   it("④ halo en lueur floue centrée par jetons (sans px brut), or en aplat avec reflet", () => {
     expect(nu).toMatch(/\.maapp \.mx-hero::before\{content:"";position:absolute;z-index:-1;[^}]*right:calc\(var\(--mx-halo-x\) [^}]*top:calc\(var\(--mx-halo-y\) [^}]*filter:blur\(/);
