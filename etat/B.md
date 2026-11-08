@@ -1286,3 +1286,8 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:42Z
 - 250900 BLOQUÉ (ld87) → tranché : table kraftstoff_anfrage_nummern + trigger AFTER + RPC kraftstoff_anfrage_nummern_lesen ; valeur intouchée. B.k5 : R8, RENDU 250700/250800, passation 250500 à A.
+
+## 07:50Z
+- termin-garde ACCEPTÉ (9154) ; delta clone superficiel (cat-file, rouge clair) demandé à B.tg, puis archivage.
+- 250500 ACCEPTÉ complet (jyjr). 250800 À CORRIGER (jzqg) → B.k5 (hy1y).
+- pyrv → B1-r5 (champs seed Unterweisung).
