@@ -58,7 +58,11 @@ export const POSTFACH = Object.freeze({
     "team_schulungen_lesen(uuid)",
     "team_schulungen_verwaltung_lesen(date, boolean)",
   ]),
-  PROTOKOLL_ZEILE: Object.freeze(["baustelle", "feierabendAm", "korrekturen", "korrigiert", "minuten", "original", "ref", "startAm", "unterwegsAm", "vorOrtAm"]),
+  // F1 (C.rel-trig kjyg) : unterwegsAm / vorOrtAm / feierabendAm / minuten / korrigiert = la dernière correction CONFIRMÉE
+  // (übernommen) ; une ouverte ne compte pas et vient dans vorschlag (par champ : null ou VORSCHLAG) ; une verworfen jamais.
+  PROTOKOLL_ZEILE: Object.freeze(["baustelle", "feierabendAm", "korrekturen", "korrigiert", "minuten", "original", "ref", "startAm", "unterwegsAm", "vorOrtAm", "vorschlag"]),
+  VORSCHLAG_FELDER: Object.freeze(["feierabend", "unterwegs", "vor_ort"]),
+  VORSCHLAG: Object.freeze(["am", "korrektur", "neu", "wer"]),
   PROTOKOLL_ORIGINAL: Object.freeze(["feierabendAm", "minuten", "unterwegsAm", "vorOrtAm"]),
   KORREKTUR: Object.freeze(["alt", "am", "feld", "grund", "id", "neu", "pruefung", "wer"]),   // pruefung : null | uebernommen | verworfen
   PRUEFUNG_ZEILE: Object.freeze(["alt", "am", "entschieden_am", "entschieden_von", "feld", "grund", "korrektur", "ma_name", "neu", "notiz", "profil", "ref", "status", "wer"]),
@@ -87,8 +91,10 @@ export const MARKIERT = Object.freeze({
   NACHRICHT: Object.freeze(["ort", "text", "ts", "wer"]),
 });
 
-/** B10 · dringend non lu des groupes Team — 20261108270300. AJOUT seul :
- *   team_gruppen_meine() → GRUPPE_ZEILE gagne dringend_ungelesen (nombre ⊂ ungelesen) ; rien n'est retiré ;
+/** B10 · dringend non lu des groupes Team — 20261108270300. AJOUT seul (contrat A 98kp) :
+ *   team_gruppen_meine() → GRUPPE_ZEILE gagne dringend_ungelesen : INTEGER ≥ 0 (jamais un bool) = le nombre de messages
+ *     Dringend non lus par le profil dans ce groupe (d'autrui, non retirés, après son repère et son entrée ; ⊂ ungelesen) ;
+ *     rien n'est retiré ;
  *   team_gruppe_lesen(p_gruppe) → chaque message gagne dringend (bool) ; rien n'est retiré ;
  *   team_gruppe_dringend_senden(p_gruppe uuid, p_id text, p_text text) → void : Verwalter du groupe seul (42501 sinon),
  *     mêmes règles que team_gruppe_senden (1-4000 caractères, idempotent par id). */

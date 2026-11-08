@@ -31,12 +31,16 @@
 --    (unterwegs | vor_ort | feierabend) d'UN check-in : alt, neu, grund, akteur
 --    (qui), am (quand, serveur). Ajout seul : aucune policy, aucun droit de
 --    table pour authenticated ; aucune RPC n'en efface ni n'en change une.
---    Une correction se corrige par une autre (la dernière fait foi).
+--    Une correction se corrige par une autre. RESTRICT (C.rel-trig kjyg) : un
+--    profil qui porte une correction ne s'efface pas (la trace de paie reste).
 --  ② RPC :
 --    · team_checkin_protokoll(p_profil, p_seit) — Dispo : le Protokoll d'un
 --      MA ; MA : le sien (p_profil null ou soi). Valeur effective = la
---      dernière correction, sinon l'original ; original et historique rendus ;
---      minuten recalculées depuis le début planifié quand vor_ort est corrigé.
+--      dernière correction CONFIRMÉE (übernommen) par le Prüfer, sinon
+--      l'original ; une correction ouverte ne la change pas (vorschlag, par
+--      champ : « wird geprüft ») ; une verworfen ne compte jamais (F1, kjyg).
+--      Original et historique rendus ; minuten recalculées depuis le début
+--      planifié quand vor_ort est corrigé et confirmé.
 --    · team_checkin_korrigieren(p_id, p_profil, p_ref, p_feld, p_neu, p_grund)
 --      — le bureau qui touche aux heures (team_postfach_buero). Idempotent par p_id. Refuse : pas de check-in, champ
 --      inconnu, heure absente / future / hors fenêtre du plan, ordre cassé
@@ -96,7 +100,7 @@
 -- ------------------------------------------------------------
 create table if not exists public.team_checkin_korrekturen (
   id            text primary key check (id ~ '^[A-Za-z0-9_.:-]{6,80}$'),
-  profile_id    uuid not null references public.profiles (id) on delete cascade,
+  profile_id    uuid not null references public.profiles (id) on delete restrict,   -- RESTRICT (rel-trig) : une trace de paie ne part pas avec le profil
   zuweisung_ref text not null check (length(zuweisung_ref) between 5 and 200),
   feld          text not null check (feld in ('unterwegs', 'vor_ort', 'feierabend')),
   alt           timestamptz,
@@ -123,7 +127,7 @@ on conflict (tabelle) do nothing;
 --  (quatre yeux). La paie ne bouge que quand la Verwaltung reporte l'heure
 --  dans l'app (Ist) : ce lot ne pose AUCUN pont vers state:anwesen / state:ist.
 create table if not exists public.team_checkin_pruefungen (
-  korrektur_id text primary key references public.team_checkin_korrekturen (id) on delete cascade,
+  korrektur_id text primary key references public.team_checkin_korrekturen (id) on delete restrict,
   ergebnis     text not null check (ergebnis in ('uebernommen', 'verworfen')),
   notiz        text check (notiz is null or char_length(notiz) <= 500),
   von          uuid references public.profiles (id) on delete set null,
@@ -234,11 +238,17 @@ declare
 begin
   select * into t from public.ma_checkin_status s where s.profile_id = p_profil and s.zuweisung_ref = p_ref;
   if not found then return null; end if;
+  -- F1 (C.rel-trig kjyg) : la valeur EFFECTIVE d'un champ = la dernière correction CONFIRMÉE par le
+  -- Prüfer (übernommen). Une correction « offen » ne la change pas (elle est rendue dans vorschlag) ;
+  -- une « verworfen » ne compte jamais. team_checkin_korrigieren lit la même valeur (alt, ordre).
   select k.neu, true into u, ku from public.team_checkin_korrekturen k
+    join public.team_checkin_pruefungen x on x.korrektur_id = k.id and x.ergebnis = 'uebernommen'
    where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'unterwegs' order by k.am desc, k.id desc limit 1;
   select k.neu, true into v, kv from public.team_checkin_korrekturen k
+    join public.team_checkin_pruefungen x on x.korrektur_id = k.id and x.ergebnis = 'uebernommen'
    where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'vor_ort' order by k.am desc, k.id desc limit 1;
   select k.neu, true into f, kf from public.team_checkin_korrekturen k
+    join public.team_checkin_pruefungen x on x.korrektur_id = k.id and x.ergebnis = 'uebernommen'
    where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'feierabend' order by k.am desc, k.id desc limit 1;
   return jsonb_build_object(
     'ref', t.zuweisung_ref, 'baustelle', t.baustelle, 'startAm', t.start_am,
@@ -248,6 +258,18 @@ begin
     'minuten', case when coalesce(kv, false) and t.start_am is not null
                     then round(extract(epoch from (v - t.start_am)) / 60)::int else t.minuten end,
     'korrigiert', coalesce(ku, false) or coalesce(kv, false) or coalesce(kf, false),
+    -- F1 : par champ, la dernière correction encore OUVERTE (pas de décision) — « wird geprüft » au client.
+    'vorschlag', (select jsonb_build_object(
+                    'unterwegs', (max(o.z) filter (where o.feld = 'unterwegs'))::jsonb,
+                    'vor_ort', (max(o.z) filter (where o.feld = 'vor_ort'))::jsonb,
+                    'feierabend', (max(o.z) filter (where o.feld = 'feierabend'))::jsonb)
+                    from (select distinct on (k.feld) k.feld,
+                                 jsonb_build_object('korrektur', k.id, 'neu', k.neu, 'am', k.am,
+                                   'wer', (select public.dispo_anzeige_vorname(p.name, p.email) from public.profiles p where p.id = k.akteur))::text z
+                            from public.team_checkin_korrekturen k
+                           where k.profile_id = p_profil and k.zuweisung_ref = p_ref
+                             and not exists (select 1 from public.team_checkin_pruefungen x where x.korrektur_id = k.id)
+                           order by k.feld, k.am desc, k.id desc) o),
     'original', jsonb_build_object('unterwegsAm', t.unterwegs_am, 'vorOrtAm', t.vor_ort_am,
                                    'feierabendAm', t.feierabend_am, 'minuten', t.minuten),
     'korrekturen', coalesce((

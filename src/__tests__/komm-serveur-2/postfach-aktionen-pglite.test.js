@@ -42,6 +42,8 @@ const START = new Date(Date.now() - 3 * 3600e3);
 const plus = (min) => new Date(START.getTime() + min * 60e3).toISOString();
 const REF = "2026-W45:0:2:anna-a";
 const REF2 = "2026-W45:1:3:anna-a";
+const REF3 = "2026-W44:0:1:anna-a";          // trois jours avant : X9 (fenêtre du plan)
+const REF_B2 = "2026-W45:2:4:ben-b";         // unterwegs sans vor_ort : X8
 const rpc = (wer, sql, p = []) => alsX(wer, () => db.query(sql, p));
 const r1 = (wer, sql, p) => rpc(wer, sql, p).then((x) => x.rows[0].r, (e) => e.code);
 const prot = (wer, profil = null) => r1(wer, "select public.team_checkin_protokoll($1) r", [profil]);
@@ -63,6 +65,8 @@ beforeAll(async () => {
   await db.query(zeile, [id("anna"), REF, "anna-a", "Baustelle Nord", plus(0), plus(-30), plus(10), null, 10]);
   await db.query(zeile, [id("anna"), REF2, "anna-a", "Baustelle Süd", plus(-1440), plus(-1470), plus(-1435), plus(-960), 5]);
   await db.query(zeile, [id("ben"), "2026-W45:0:2:ben-b", "ben-b", "Baustelle Nord", plus(0), null, plus(0), null, 0]);
+  await db.query(zeile, [id("anna"), REF3, "anna-a", "Baustelle West", plus(-4320), plus(-4340), plus(-4310), null, 10]);
+  await db.query(zeile, [id("ben"), REF_B2, "ben-b", "Baustelle Ost", plus(-120), plus(-140), null, null, null]);
   await db.query("insert into public.app_state (key, value, version) values ('state:antraege', $1, 7) on conflict (key) do update set value = excluded.value, version = 7",
     [JSON.stringify([{ id: "u-alt-1", typ: "urlaub", name: "Ben Bauer", maId: "ben-b", von: tag(3), bis: tag(5), status: "genehmigt" }])]);
 }, 600000);
@@ -71,12 +75,14 @@ afterAll(async () => { await db?.close(); });
 describe("① Check-in-Protokoll", () => {
   it("la Dispo lit celui d'Anna ; Anna lit le sien ; la forme suit le contrat", async () => {
     const p = await prot("tom", id("anna"));
-    expect(p.map((z) => z.ref)).toEqual([REF, REF2]);
+    expect(p.map((z) => z.ref)).toEqual([REF, REF2, REF3]);
     expect(Object.keys(p[0]).sort()).toEqual(POSTFACH.PROTOKOLL_ZEILE);
     expect(Object.keys(p[0].original).sort()).toEqual(POSTFACH.PROTOKOLL_ORIGINAL);
-    expect(p[0]).toMatchObject({ baustelle: "Baustelle Nord", minuten: 10, korrigiert: false, korrekturen: [] });
-    expect((await prot("anna")).map((z) => z.ref)).toEqual([REF, REF2]);
-    expect((await prot("anna", id("anna"))).length).toBe(2);
+    expect(Object.keys(p[0].vorschlag).sort()).toEqual(POSTFACH.VORSCHLAG_FELDER);
+    expect(p[0]).toMatchObject({ baustelle: "Baustelle Nord", minuten: 10, korrigiert: false, korrekturen: [],
+      vorschlag: { unterwegs: null, vor_ort: null, feierabend: null } });
+    expect((await prot("anna")).map((z) => z.ref)).toEqual([REF, REF2, REF3]);
+    expect((await prot("anna", id("anna"))).length).toBe(3);
   });
   it("personne d'autre : Ben (MA) pour Anna, Testkonto, Dispo inactive, anon ; la Dispo sur une cible non-MA", async () => {
     expect(await prot("ben", id("anna"))).toBe("42501");
@@ -87,12 +93,17 @@ describe("① Check-in-Protokoll", () => {
 });
 
 describe("② Check-in korrigieren", () => {
-  it("une correction : la trace (qui, quand, avant, après, motif), l'original intact, minuten recalculées", async () => {
+  it("une correction : la trace (qui, quand, avant, après, motif) ; OUVERTE, elle ne change pas la valeur (vorschlag)", async () => {
     const r = await korr("tom", "korr_0001", "vor_ort", plus(25), "Kam später, laut Polier");
     expect(r.neu).toBe(true);
-    expect(r.zeile).toMatchObject({ korrigiert: true, minuten: 25, original: { minuten: 10 } });
-    expect(new Date(r.zeile.vorOrtAm).toISOString()).toBe(plus(25));
+    expect(r.zeile).toMatchObject({ korrigiert: false, minuten: 10, original: { minuten: 10 } });          // F1 : offen ne compte pas
+    expect(new Date(r.zeile.vorOrtAm).toISOString()).toBe(plus(10));
     expect(new Date(r.zeile.original.vorOrtAm).toISOString()).toBe(plus(10));
+    const vs = r.zeile.vorschlag.vor_ort;
+    expect(Object.keys(vs).sort()).toEqual(POSTFACH.VORSCHLAG);
+    expect(vs).toMatchObject({ korrektur: "korr_0001", wer: "Tom" });
+    expect(new Date(vs.neu).toISOString()).toBe(plus(25));
+    expect(r.zeile.vorschlag).toMatchObject({ unterwegs: null, feierabend: null });
     const k = r.zeile.korrekturen[0];
     expect(Object.keys(k).sort()).toEqual(POSTFACH.KORREKTUR);
     expect(k).toMatchObject({ feld: "vor_ort", grund: "Kam später, laut Polier", wer: "Tom" });
@@ -103,12 +114,13 @@ describe("② Check-in korrigieren", () => {
     expect(t.akteur).toBe(id("tom"));
     expect(Math.abs(new Date(t.am) - Date.now())).toBeLessThan(120e3);
   });
-  it("une seconde correction : les deux restent, la dernière fait foi ; « alt » = la valeur effective d'avant", async () => {
+  it("une seconde correction ouverte : les deux restent ; « alt » = la valeur EFFECTIVE (l'original, rien n'est confirmé) ; vorschlag = la dernière", async () => {
     const r = await korr("eva", "korr_0002", "vor_ort", plus(20), "Korrektur der Korrektur");
     expect(r.zeile.korrekturen.length).toBe(2);
-    expect(r.zeile.minuten).toBe(20);
-    expect(new Date(r.zeile.korrekturen[1].alt).toISOString()).toBe(plus(25));
-    expect((await prot("anna"))[0].minuten).toBe(20);                         // Anna voit ce qu'on a changé de SON heure
+    expect(r.zeile.minuten).toBe(10);
+    expect(new Date(r.zeile.korrekturen[1].alt).toISOString()).toBe(plus(10));
+    expect(r.zeile.vorschlag.vor_ort.korrektur).toBe("korr_0002");
+    expect((await prot("anna"))[0]).toMatchObject({ minuten: 10, vorschlag: { vor_ort: { korrektur: "korr_0002" } } });   // Anna voit « wird geprüft »
   });
   it("rejeu de la même id : rien de neuf ; l'id d'un autre bureau : refus", async () => {
     expect((await korr("tom", "korr_0001", "vor_ort", plus(40))).neu).toBe(false);
@@ -124,7 +136,7 @@ describe("② Check-in korrigieren", () => {
     expect(await korr("tom", "korr_m006", "vor_ort", plus(-60 * 15))).toBe("22023");        // hors fenêtre du plan
     expect(await korr("tom", "korr_m007", "unterwegs", plus(30))).toBe("22023");            // unterwegs après vor_ort
     expect(await korr("tom", "korr_m008", "feierabend", plus(5))).toBe("22023");            // feierabend avant vor_ort
-    expect(await korr("tom", "korr_m009", "vor_ort", plus(20))).toBe("22023");              // aucune différence
+    expect(await korr("tom", "korr_m009", "vor_ort", plus(10))).toBe("22023");              // aucune différence (avec la valeur effective)
     expect(await korr("tom", "korr_m010", "vor_ort", plus(30), "x", "2026-W45:9:9:anna-a")).toBe("22023");   // pas de check-in
     expect(await korr("tom", "korr_m011", "vor_ort", plus(30), "Grund", REF, id("eva"))).toBe("22023");      // cible non-MA
     expect(await korr("tom", "x", "vor_ort", plus(30))).toBe("22023");                      // id
@@ -133,6 +145,16 @@ describe("② Check-in korrigieren", () => {
     expect(await prot("mats", id("anna"))).toBe("42501");
     const ben = await korr("tom", "korr_m012", "feierabend", plus(60), "Grund", "2026-W45:0:2:ben-b", id("ben"));
     expect(ben.neu).toBe(true);
+    expect((await eins(db, "select count(*)::int n from public.team_checkin_korrekturen")).n).toBe(3);
+  });
+  it("X8 : un check-in avec unterwegs mais sans vor_ort, corrigé en feierabend → « Feierabend ohne vor Ort »", async () => {
+    expect(await korr("tom", "korr_x008", "feierabend", plus(-30), "Grund", REF_B2, id("ben"))).toBe("22023");
+    expect(await rpc("tom", "select public.team_checkin_korrigieren('korr_x008', $1, $2, 'feierabend', $3, 'Grund')", [id("ben"), REF_B2, plus(-30)])
+      .then(() => "ok", (e) => e.message)).toBe("Feierabend ohne vor Ort");
+  });
+  it("X9 : feierabend à +30 h du plan, ordre respecté, dans le passé → refus de la fenêtre", async () => {
+    expect(await rpc("tom", "select public.team_checkin_korrigieren('korr_x009', $1, $2, 'feierabend', $3, 'Grund')", [id("anna"), REF3, plus(-4320 + 30 * 60)])
+      .then(() => "ok", (e) => e.message)).toBe("Uhrzeit passt nicht zur Schicht");
     expect((await eins(db, "select count(*)::int n from public.team_checkin_korrekturen")).n).toBe(3);
   });
 });
@@ -158,14 +180,51 @@ describe("②bis la file « zu prüfen » (Verwaltung / Lohn)", () => {
     expect(await entsch("gina", "korr_0001", "verworfen")).toBe("22023");                  // déjà tranchée
     expect((await offen("vera")).map((x) => x.korrektur).sort()).toEqual(["korr_0002", "korr_m012"]);
     expect((await offen("vera", true)).find((x) => x.korrektur === "korr_0001")).toMatchObject({ status: "uebernommen", entschieden_von: "Vera" });
-    expect((await prot("tom", id("anna")))[0].korrekturen.map((k) => k.pruefung)).toEqual(["uebernommen", null]);
+    const z = (await prot("tom", id("anna")))[0];
+    expect(z.korrekturen.map((k) => k.pruefung)).toEqual(["uebernommen", null]);
+    // F1 : CONFIRMÉE, elle compte ; korr_0002 (ouverte) reste dans vorschlag
+    expect(z).toMatchObject({ korrigiert: true, minuten: 25, vorschlag: { vor_ort: { korrektur: "korr_0002" } } });
+    expect(new Date(z.vorOrtAm).toISOString()).toBe(plus(25));
+  });
+  it("deux confirmées : la dernière fait foi ; une nouvelle ouverte ne change rien ; « alt » = la valeur confirmée", async () => {
+    await entsch("vera", "korr_0002", "uebernommen");
+    let z = (await prot("tom", id("anna")))[0];
+    expect(z).toMatchObject({ minuten: 20, vorschlag: { vor_ort: null } });
+    const r = await korr("tom", "korr_0003", "vor_ort", plus(15), "Nochmal nachgefragt");
+    expect(new Date(r.zeile.korrekturen[2].alt).toISOString()).toBe(plus(20));
+    z = (await prot("tom", id("anna")))[0];
+    expect(z).toMatchObject({ minuten: 20, vorschlag: { vor_ort: { korrektur: "korr_0003" } } });
+    expect(await korr("tom", "korr_0004", "vor_ort", plus(20))).toBe("22023");             // = la valeur effective : aucune différence
   });
   it("la GF (chefin) corrige — elle est du bureau — mais ne tranche pas sa propre correction (quatre yeux)", async () => {
     expect((await korr("gina", "korr_g001", "feierabend", plus(-900), "laut Bauleiter", REF2)).neu).toBe(true);
     expect((await korr("gina", "korr_g002", "unterwegs", plus(-1480), "laut Bauleiter", REF2)).neu).toBe(true);
     expect(await entsch("gina", "korr_g001", "uebernommen")).toBe("42501");
     expect(await entsch("gina", "korr_g002", "uebernommen")).toBe("42501");
+    let z = (await prot("tom", id("anna"))).find((x) => x.ref === REF2);
+    expect(z.vorschlag.feierabend.korrektur).toBe("korr_g001");
+    expect(new Date(z.feierabendAm).toISOString()).toBe(plus(-960));                      // ouverte : la valeur d'avant
     expect((await entsch("vera", "korr_g001", "verworfen")).ergebnis).toBe("verworfen");
+    z = (await prot("tom", id("anna"))).find((x) => x.ref === REF2);
+    expect(new Date(z.feierabendAm).toISOString()).toBe(plus(-960));                      // verworfen : la valeur d'avant, pour toujours
+    expect(z.vorschlag).toMatchObject({ feierabend: null, unterwegs: { korrektur: "korr_g002" } });
+    expect(z.korrigiert).toBe(false);
+  });
+  it("RESTRICT : un profil qui porte une correction ne s'efface pas ; une correction tranchée non plus", async () => {
+    for (const [tab, col] of [["team_checkin_korrekturen", "profile_id"], ["team_checkin_pruefungen", "korrektur_id"]]) {
+      const c = await eins(db, `select c.confdeltype t from pg_constraint c join pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1]
+        where c.conrelid = 'public.${tab}'::regclass and c.contype = 'f' and a.attname = '${col}'`);
+      expect(c.t, tab).toBe("r");
+    }
+    await db.exec("begin");
+    try {
+      await db.query("savepoint s");
+      const e = await db.query("delete from public.profiles where id = $1", [id("anna")]).then(() => "ok", (x) => x.code + " " + (x.constraint || ""));
+      expect(e).toBe("23001 team_checkin_korrekturen_profile_id_fkey");          // restrict_violation
+      await db.query("rollback to savepoint s");
+      const f = await db.query("delete from public.team_checkin_korrekturen where id = 'korr_0001'").then(() => "ok", (x) => x.code + " " + (x.constraint || ""));
+      expect(f).toBe("23001 team_checkin_pruefungen_korrektur_id_fkey");
+    } finally { await db.exec("rollback"); }
   });
   it("hors Prüfer : Tom (teamleiter), Mats, Anna (MA), Testkonto, anon → 42501 ; résultat inconnu → 22023", async () => {
     for (const n of ["tom", "mats", "anna", "probe", null]) {
@@ -340,10 +399,34 @@ describe("mutants (chacun tué)", () => {
       "then\n    wer := coalesce(p_profil, ich);", "ben", "select public.team_checkin_protokoll($1) r", [id("anna")]);
     expect(r.map((z) => z.ref)).toContain(REF);
   });
+  it("F1-a « ignorer ergebnis » : une verworfen compte (feierabend de REF2 = korr_g001)", async () => {
+    const r = await mutant("public.team_checkin_zeile(uuid, text)",
+      "and x.ergebnis = 'uebernommen'\n   where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'feierabend'",
+      "\n   where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'feierabend'",
+      "tom", "select public.team_checkin_protokoll($1) r", [id("anna")]);
+    expect(new Date(r.find((x) => x.ref === REF2).feierabendAm).toISOString()).toBe(plus(-900));
+  });
+  it("F1-b « offen compte » : la correction ouverte korr_0003 devient la valeur effective", async () => {
+    const r = await mutant("public.team_checkin_zeile(uuid, text)",
+      "join public.team_checkin_pruefungen x on x.korrektur_id = k.id and x.ergebnis = 'uebernommen'\n   where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'vor_ort'",
+      "where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'vor_ort'",
+      "tom", "select public.team_checkin_protokoll($1) r", [id("anna")]);
+    expect(r[0].minuten).toBe(15);
+  });
+  it("X8 sans « Feierabend ohne vor Ort » : la correction passe", async () => {
+    const r = await mutant(KORR, "if f is not null and v is null then raise", "if false then raise",
+      "tom", KSQL, ["korr_mu_x8", id("ben"), REF_B2, "feierabend", plus(-30), "Grund"]);
+    expect(r.neu).toBe(true);
+  });
+  it("X9 la fenêtre élargie à 48 h : feierabend à +30 h passe", async () => {
+    const r = await mutant(KORR, "p_neu > t.start_am + interval '24 hours'", "p_neu > t.start_am + interval '48 hours'",
+      "tom", KSQL, ["korr_mu_x9", id("anna"), REF3, "feierabend", plus(-4320 + 30 * 60), "Grund"]);
+    expect(r.neu).toBe(true);
+  });
   it("M3 la première correction fait foi au lieu de la dernière", async () => {
     const r = await mutant("public.team_checkin_zeile(uuid, text)", "k.feld = 'vor_ort' order by k.am desc, k.id desc", "k.feld = 'vor_ort' order by k.am, k.id",
       "tom", "select public.team_checkin_protokoll($1) r", [id("anna")]);
-    expect(r[0].minuten).toBe(25);
+    expect(r[0].minuten).toBe(25);                       // korr_0001 au lieu de korr_0002 (les deux confirmées)
   });
   it("M4 sans l'ordre : unterwegs après vor_ort passe", async () => {
     const r = await mutant(KORR, "(u is not null and v is not null and u > v) or ", "",

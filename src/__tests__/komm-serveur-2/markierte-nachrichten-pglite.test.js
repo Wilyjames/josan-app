@@ -26,7 +26,8 @@ const liste = (wer) => r1(wer, "select public.team_markierte_lesen() r");
 
 beforeAll(async () => {
   if (!ROT) expect(migrationsListe()).toContain(MARK);
-  db = await weltAufbauen({ ohne: ROT ? [MARK] : [] });
+  // en contre-preuve, le delta DM (270400) part avec 270200 : il en dépend (ALTER de team_markierungen)
+  db = await weltAufbauen({ ohne: ROT ? [MARK, "20261108270400_team_markierte_dm.sql"] : [] });
   g = (await als(db, "tom", () => db.query("select public.team_gruppe_anlegen('Kolonne Nord', 'allgemein', $1) r", [[id("anna")]]))).rows[0].r;
   await db.query("insert into public.team_gruppen_nachrichten (id, gruppe, von, text) values ('grp_000001', $1, $2, 'Morgen 6 Uhr Tor 2'), ('grp_000002', $1, $3, 'Material ist da')", [g, id("tom"), id("anna")]);
   await db.query("insert into public.team_alle_nachrichten (id, von, text) values ('alle_0001', $1, 'Betriebsversammlung Freitag')", [id("eva")]);

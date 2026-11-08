@@ -78,7 +78,9 @@ describe("③ contrat : un champ de plus, aucun de moins", () => {
     expect(keys(z)).toEqual([...V.GRUPPE_ZEILE]);
     for (const k of V.GRUPPE_ZEILE_VOR_270300) expect(z, k).toHaveProperty(k);
     expect(V.GRUPPE_ZEILE.filter((k) => !V.GRUPPE_ZEILE_VOR_270300.includes(k))).toEqual(["dringend_ungelesen"]);
-    expect(typeof z.dringend_ungelesen).toBe("number");
+    expect(Number.isInteger(z.dringend_ungelesen)).toBe(true);            // contrat A 98kp : integer ≥ 0, jamais un bool
+    expect(z.dringend_ungelesen).toBeGreaterThanOrEqual(0);
+    expect(typeof z.dringend_ungelesen).not.toBe("boolean");
   });
   it("team_gruppe_lesen : chaque message = GRUPPE_NACHRICHT ; dringend vrai/faux selon l'envoi", async () => {
     const l = await r1("anna", "select public.team_gruppe_lesen($1) r", [g]);
