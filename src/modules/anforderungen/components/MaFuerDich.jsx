@@ -83,6 +83,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
       toast && toast(ja ? tt("Tausch angenommen · wartet auf die Disposition") : tt("Tausch abgelehnt"));
       setNachlauf((n) => n + 1);
     } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+    finally { laufend.current.delete(t.id); setSendet((x) => { const n = { ...x }; delete n[t.id]; return n; }); }   // auch nach einem Fehler : erneut tippen geht
   };
 
   const tippen = (k) => {

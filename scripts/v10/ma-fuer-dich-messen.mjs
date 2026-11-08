@@ -68,7 +68,7 @@ for (const [w, h] of GROESSEN) {
   await p.route("**/modules/anforderungen/tauschRepository.js*", async (r) => {   // « Tausch an mich » : lecture fixe, rien n'est envoyé
     const resp = await r.fetch(); let t = await resp.text();
     t = t.replace('lesen: () => rpc("team_tausch_lesen", {})', 'lesen: async () => (window.__lesen = (window.__lesen || 0) + 1) &&  ({ eintraege: [{ id: "t1", status: "vorgeschlagen", fuer_dich: true, von: { name: "Maximilian Mustermann-Langername" }, schicht: { woche: "KW46", bi: 0, d: 2, pi: 0 }, grund: "Arzttermin am Vormittag, danke dir sehr für die Hilfe" }] })');
-    t = t.replace("antworten: (id, ja, grund = null) =>", 'antworten: (id) => { window.__tausch = (window.__tausch || 0) + 1; return new Promise((ok) => setTimeout(() => ok({ id }), 400)); }, _echt: (id, ja, grund = null) =>');   // compte les appels ; préfixe seul (vite remet en forme le reste)
+    t = t.replace("antworten: (id, ja, grund = null) =>", 'antworten: (id) => { window.__tausch = (window.__tausch || 0) + 1; return new Promise((ok, no) => setTimeout(() => { if (window.__fehler) { window.__fehler = false; no(Object.assign(new Error("Nicht erlaubt"), { code: "42501" })); } else ok({ id }); }, 400)); }, _echt: (id, ja, grund = null) =>');   // compte les appels ; préfixe seul (vite remet en forme le reste)
     await r.fulfill({ status: 200, headers: { "content-type": "text/javascript" }, body: t });
   });
   await p.route("**/modules/anforderungen/index.js*", async (r) => {
@@ -108,6 +108,18 @@ for (const [w, h] of GROESSEN) {
   const gesperrt = await p.evaluate(() => [...document.querySelector("[data-anker='fuer-dich-tausch']").querySelectorAll("button")].every((x) => x.disabled));
   await p.waitForTimeout(900);
   const aufrufe = await p.evaluate(() => window.__tausch || 0);
+  // M2 (C.rel-trig jd4l) : ein Fehler gibt die Sperre frei — Fehler, dann erneut tippen = 2 Aufrufe, Knöpfe wieder frei.
+  await p.waitForTimeout(700);
+  const vorher = await p.evaluate(() => window.__tausch || 0);
+  await p.evaluate(() => { window.__fehler = true; });
+  await p.locator("[data-anker='fuer-dich-tausch'] button").first().dispatchEvent("click");
+  await p.waitForTimeout(800);   // abgelehnt nach 400 ms, Toast
+  const frei = await p.evaluate(() => [...document.querySelector("[data-anker='fuer-dich-tausch']").querySelectorAll("button")].every((x) => !x.disabled));
+  await p.locator("[data-anker='fuer-dich-tausch'] button").first().dispatchEvent("click");
+  await p.waitForTimeout(700);
+  const nachher = await p.evaluate(() => window.__tausch || 0);
+  out.push({ w, h, ort: "fehler", da: true, ueber: 0, rechts: false, verdeckt: 0, abgeschnitten: 0, aufgabe: false, karten: 3, tausch: 1, aufrufe: nachher - vorher, frei, gesendet: '["a2",{"punkte":[0]}]' });
+  console.log(JSON.stringify(out[out.length - 1]));
   out.push({ w, h, ort: "doppeltipp", da: true, ueber: 0, rechts: false, verdeckt: 0, abgeschnitten: 0, aufgabe: false, karten: 3, tausch: 1, aufrufe, gesperrt, gesendet: '["a2",{"punkte":[0]}]' });
   console.log(JSON.stringify(out[out.length - 1]));
   // Team MA : das Segment « Für dich » (MaChat), vom Mitarbeiter angetippt.
@@ -118,6 +130,6 @@ for (const [w, h] of GROESSEN) {
   await p.close();
 }
 await b.close(); vite.kill();
-const schlecht = NUR ? out.filter((r) => r.block || r.lesungen !== 0) : out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || (r.ort === "heute" && r.tausch !== 1) || r.gesendet !== '["a2",{"punkte":[0]}]' || (r.ort === "doppeltipp" && (r.aufrufe !== 1 || !r.gesperrt)));
+const schlecht = NUR ? out.filter((r) => r.block || r.lesungen !== 0) : out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || (r.ort === "heute" && r.tausch !== 1) || r.gesendet !== '["a2",{"punkte":[0]}]' || (r.ort === "fehler" && (r.aufrufe !== 2 || !r.frei)) || (r.ort === "doppeltipp" && (r.aufrufe !== 1 || !r.gesperrt)));
 console.log(JSON.stringify({ groessen: GROESSEN.length, schlecht: schlecht.length }));
 process.exit(schlecht.length ? 1 : 0);
