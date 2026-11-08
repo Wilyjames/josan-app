@@ -212,3 +212,4 @@ TESTS
 - #14 A ; Bearbeiten : non.
 - Menu de gauche sur bureau : .mx-side repris (A).
 - Onglet d ouverture : EN ATTENTE.
+- Onglet d ouverture : PLAN, comme aujourd hui (Wilfrid, 02:51Z). MA_START_REITER="plan" reste inchangé.
