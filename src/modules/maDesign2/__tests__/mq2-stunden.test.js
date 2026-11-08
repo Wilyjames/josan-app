@@ -36,3 +36,13 @@ describe("MA-DESIGN-2 · Stunden", () => {
     for (const f of ["../stunden/Stunden.jsx", "../Blatt.jsx", "../index.js"]) expect(lies(f)).not.toMatch(/auth\.uid|supabase\.auth|getSession\(|getUser\(|useAuth\(|useAccount\(/);
   });
 });
+
+import { urlaubVerplant } from "../stunden/Stunden.jsx";
+describe("MA-DESIGN-2b · Resturlaub « davon N verplant »", () => {
+  it("compte les jours Urlaub après aujourd'hui, dans l'année du compte ; Krank et passé exclus", () => {
+    const b = { "2026-10-14": "Krank", "2026-10-15": "Urlaub", "2026-11-19": "Urlaub", "2026-11-20": "Urlaub", "2027-01-04": "Urlaub", "2026-11-25": "Büro" };
+    expect(urlaubVerplant(b, "2026-11-09", 2026)).toEqual({ tage: 2, text: "19.–20.11." });
+    expect(urlaubVerplant({ "2026-11-30": "Urlaub", "2026-12-01": "Urlaub" }, "2026-11-09", 2026).text).toBe("30.11.–01.12.");
+    expect(urlaubVerplant({}, "2026-11-09", 2026)).toEqual({ tage: 0, text: "" });
+  });
+});

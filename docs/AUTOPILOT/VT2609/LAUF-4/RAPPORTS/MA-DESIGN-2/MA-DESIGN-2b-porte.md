@@ -236,3 +236,18 @@ Verlauf 1200–1440 (12–14 %), le reste 2–11 %.
 - Prod (accepté) : « seit 17.08.26 », Stundenkonto −11:05, « Ist-Zeit fehlt 2 » ; KW 46/47 « geplant » 17 au lieu
   de 40 et « geplant +34:00 » au lieu de +56:30 — la porte de confirmation ne compte que les Schichten confirmées
   (Mi, Fr, Sa offen) ; Verlauf : nom complet de la Baustelle (retour à la ligne).
+
+### Stunden 390 — points de A (05:02Z)
+
+1. Stundenkonto : valeur sur une ligne (`white-space:nowrap` en ligne sur le `b`) ; le libellé coupé vient de la
+   largeur (14 px de marge en trop par côté, maPremium.js:22 — 1b).
+2. Verlauf · Geplant : la porte de confirmation de la prod ne compte que les Schichten confirmées ; Mi/Fr/Sa sont
+   « offen » sur plan.png → absentes de Stunden. Les deux images se contredisent ; la prod gagne (comme A l'a
+   accepté pour « geplant »). Mo 16 / Di 17 = KW 47 du seed (barre 47 de stunden.png).
+3. Fr 06.11. « Ist fehlt » au lieu de « abgerechnet » : c'est le zeitbefunde lu au démarrage — écart accepté.
+4. Fait : « davon 2 verplant (19.–20.11.) » et la part « verplant » de la barre Urlaub — `urlaubVerplant`
+   (jours « Urlaub » de belegteTageAusFakten après aujourd'hui, année du compte) ; retiré de MQ2_MANQUE_STUNDEN.
+5. Découle de 2.
+6. Pastilles de la barre et cloche : fragment `seedPalette.maTabbar.js` (1b), pas le mien.
+7. Verlauf : la puce est celle de la palette (`.mx-mst`, nowrap) ; le retour à la ligne vient de la largeur
+   (marges, 1b) et du nom complet de la Baustelle (DÉCIDÉ validé).

@@ -34,7 +34,6 @@ import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
 export const MQ2_MANQUE_STUNDEN = Object.freeze([
-  "Kachel Resturlaub « davon N verplant (TT.–TT.MM.) » und Balkenteil « verplant » : keine Zählung genehmigter künftiger Urlaubstage am Konto",
   "Pastille « wird geprüft » : der Stunden-Schirm bekommt den Ist-Stand (state:ist) nicht — ein neuer Anschluss, wartet auf die Interaktionskarte",
   "Knopf « Urlaub beantragen » : sichtbar, ohne Wirkung — der Anschluss an das Urlaubsformular ist neu und wartet auf die Interaktionskarte",
   "Blatt « Zeiten erfassen » : führt wie heute in den Plan (onZuSchicht), kein eigenes Formular",
@@ -50,6 +49,18 @@ const UHR = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><circle
 const KAL = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" /></svg>;
 const WARN = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 17h.01" /></svg>;
 const SONNE = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>;
+
+/** « davon N verplant (TT.–TT.MM.) » : les jours « Urlaub » du compte (belegteTageAusFakten : Antrag en vigueur,
+ *  jours ouvrés, Krank avec AU qui l'emporte) APRÈS aujourd'hui et dans l'année du compte. Pur. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function urlaubVerplant(belegt, heuteIso, jahr) {
+  const tage = Object.entries(belegt || {}).filter(([t, k]) => k === "Urlaub" && t > heuteIso && t.slice(0, 4) === String(jahr)).map(([t]) => t).sort();
+  if (!tage.length) return { tage: 0, text: "" };
+  const tm = (t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.`;
+  const a = tage[0], b = tage[tage.length - 1];
+  const text = a === b ? tm(a) : a.slice(5, 7) === b.slice(5, 7) ? `${a.slice(8, 10)}.–${tm(b)}` : `${tm(a)}–${tm(b)}`;
+  return { tage: tage.length, text };
+}
 
 /** Eine Zeile des Verlaufs : die Quelle, wie die Lohnabrechnung sie nimmt. */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -174,6 +185,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const genU = urlaubGenommenEffektiv(konto, belegtU); const usedThis = genU.effektiv;
   const uebertrag = uebertragGueltig(konto, now) ? (+konto.uebertrag || 0) : 0;
   const restA = urlaubRestAnzeige(konto, now, std, belegtU); const rest = restA.wert;
+  const verplant = urlaubVerplant(belegtU, isoDay(now), yr);
   const ziel = +sd.zielStunden || 40;
   const kontoNet = teil.konto.reduce((s, e) => s + e.sp.echt, 0);
   const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
@@ -215,8 +227,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   );
   const kpis = (
         <div className="mx-kpis">
-          <div className={"mx-kpi " + (saldo >= 0 ? "g" : "r")}><small>{tt("Stundenkonto")}</small><b>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
-          <div className="mx-kpi"><small>{tt("Resturlaub")}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{tt("davon verplant")}: —</span></div>
+          <div className={"mx-kpi " + (saldo >= 0 ? "g" : "r")}><small>{tt("Stundenkonto")}</small><b style={{ whiteSpace: "nowrap" }}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className="mx-kpi"><small>{tt("Resturlaub")}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
           <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small>{tt("Ist-Zeit fehlt")}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
         </div>
   );
@@ -243,7 +255,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
             <div className="mx-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
             <div className="mx-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
-            <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: "0%" }} /></div>
+            <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : ""} style={saldo < 0 ? { color: "var(--st-gefahr)" } : undefined}>{saldoTx}</b></div>
             <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
