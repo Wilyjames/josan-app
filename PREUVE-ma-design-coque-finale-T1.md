@@ -202,3 +202,27 @@ Dus (x5in), inchangés :
 - MJ1 ⑨ ×3 (FuerDichPlatz, SchichtFahrgemeinschaft, MaGesendet) ;
 - m1 (l.435) ;
 - m2 (M13).
+
+## 1b 289c891275 (= 578e + 50680e65f6 x5in + banc nourri de KOMM-10) — C.rel-cets 08.11 ~16:35Z — ACCEPTÉ
+
+Mutants rejoués sur SA tête :
+
+| Mutant | Résultat |
+|---|---|
+| P1 FuerDichPlatz `return null` | ROUGE (2) |
+| P2 HeuteHeld | ROUGE |
+| P3 SchichtFahrgemeinschaft | ROUGE (2) |
+| P4 MaFuerDich | ROUGE (3) |
+| P6 MaGesendet | ROUGE (3) |
+| S1 'faelligkeit' ôté de team_fuer_dich_lesen | audit ③ ROUGE (preuve l.435) |
+| LN-gelesen (lnQ.isSuccess ôté de `gelesen`) | ROUGE (2) |
+| M13 (gruppenQ.data et nurLesen ôtés des deps) | ROUGE |
+| W1 | ROUGE |
+| W3 | ROUGE |
+
+- MJ1 : LEVÉ. Bancs nourris komm-schirm-nourri (identique à 63c9, 0 ligne de diff), vide-par-dessein-nourris et vide-par-dessein-fg-nourrie ; ChatStatus via ma-chat-status-ui.
+- m1 : LEVÉ (l.435). m2 (M13) : LEVÉ, et un banc garde maintenant les deps.
+- S1 (css) : `lnQ` partage la clé ["ln","state"] avec l'hôte, donc aucun appel de plus. `gelesen` attend state:ln.
+- Bancs : 516 sur 518. Les 2 rouges sont hérités : ChatTermin (KOMM-10) et MaTeamHeld (B1, corrigé en fdd4). gate-sweep vert, ⑨ vert, klassen et schrift verts.
+- ESLint 0 (AM depuis fe35). Invariants 22520 / 1901 / 21440 ✓. seed-prod-banc exit 0.
+- Merge-tree : propre avec 2b 94fb, B1 fdd4 et C1 56c7. Conflits de liste avec KOMM-10 63c9 (audit-schirm-rendu, klassen, tokens.js, qualitaet.js) ; union adossée au train, et le banc nourri est identique des deux côtés.
