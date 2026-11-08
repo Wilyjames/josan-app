@@ -76,6 +76,11 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-push:${C.teamPush};
   --mx-team-rot:${C.teamRot};
   --mx-team-zeit:${C.teamZeit};
+  /* Bureau : largeur de la colonne liste de Team (dk-team.png : 450 px d'image à l'échelle 1285/1374 = 421 px CSS, A 10:25Z). */
+  --mx-team-liste-b:421px;
+  /* Taille d'icône moyenne (A 11:12Z, ma-v22-k5 : .brk-ic / .mtk-ic de B, 18 px sur l'image) ; la palette n'a pas de
+     taille d'icône 18 → jeton de rôle ; clair = sombre (défini ici seulement). */
+  --mx-ic-m:18px;
   /* Avatars de Heute (A 10:45Z) : Neu in Team et Kontakte. */
   --mx-avatar-neu:${C.avatarNeu};
   --mx-avatar-see:${C.avatarSee};

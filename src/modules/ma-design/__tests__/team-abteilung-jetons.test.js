@@ -2,7 +2,8 @@
 //  08.11.2026 · MA-DESIGN (A 10:25Z, TRANCHÉ, pour B1) — avatars d'Abteilung de Team et colonne du bureau.
 //  ① --mx-team-abt-{kr,qu,ei,ma,ve}-{bg,fg} en clair (les valeurs d'A) ET en sombre ; chaque paire ≥ 4,5:1
 //     (mutant tué : la lettre sombre laissée à la couleur du clair → 2,x:1) ;
-//  ② bureau : la colonne liste de Team fait 421 px CSS (450 de l'image à l'échelle 1285/1374), l'en-tête aussi.
+//  ② bureau : la colonne liste de Team fait 421 px CSS (450 de l'image à l'échelle 1285/1374), l'en-tête aussi —
+//     par le jeton --mx-team-liste-b (C 11:06Z : plus de 421 brut) ; ③ --mx-ic-m = 18 px, clair = sombre (A 11:12Z).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -33,8 +34,14 @@ describe("Team · avatars d'Abteilung et colonne du bureau (A 10:25Z)", () => {
     expect(kontrast(nacht["kr-bg"], HELL.kr[1])).toBeLessThan(4.5);
   });
   it("② bureau : colonne et en-tête Team à 421 px", () => {
-    expect(css).toContain(".maapp .mx-tdk{grid-template-columns:421px minmax(0,1fr)}");
-    expect(css).toContain('.maapp .mx-top[data-tab="chat"]{max-width:421px;');
+    expect(css).toContain(".maapp .mx-tdk{grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}");
+    expect(css).toContain('.maapp .mx-top[data-tab="chat"]{max-width:var(--mx-team-liste-b);');
+    expect(MA_APP_TOKENS_CSS).toMatch(/--mx-team-liste-b:421px;/);
+    expect(css).not.toMatch(/421px/);   // C 11:06Z : plus de 421 brut dans la coque
     expect(css).not.toMatch(/mx-tdk\{grid-template-columns:450px/);
+  });
+  it("③ --mx-ic-m : 18 px, une seule définition (clair = sombre)", () => {
+    expect(MA_APP_TOKENS_CSS.match(/--mx-ic-m:/g)).toHaveLength(1);
+    expect(MA_APP_TOKENS_CSS).toMatch(/--mx-ic-m:18px;/);
   });
 });
