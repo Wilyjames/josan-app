@@ -57,3 +57,26 @@ dans DISPO_ALLOW de chaque profil Dispo) mènent au chat Team, onglet « Chats �
 | Baustellen-Chats dans la liste, « Vor Ort n/m » (check-in) | MANQUE dans Team (les fils de chantier sont dans l'onglet Mitteilungen, DispoChatFaeden) |
 | Fiche MA « Aktionen » : corriger un check-in, Abwesenheit, Dokument/Schulung anfordern | MANQUE dans Team (les gestes existent dans leurs écrans) |
 | Schwarzes Brett comme chat | dans l'onglet Mitteilungen (MitteilungenZentrale) |
+
+## KOMM-2 — fonctions team-app côté client (ordre de A, 08.11) — REPRISE
+Branche `claude/komm-cablage-2`, partie de 4235f3dd25. Classement (a)/(b) envoyé à A ; (b) part chez B.
+Règles : un écran/une fonction par tête ; mêmes portes (vitest dossiers + large, eslint 0, liens --plan --controle 0,
+refus-motif-leer 0, artefacts régénérés, banc 320 px) ; App.jsx/roles.js sur jeton seulement ; pas de SQL.
+Aucune branche en cours ne touche `src/modules/dispoteam` (vérifié : team-chat-phase2 0 fichier src, ma-chat-termin
+= chat MA seul, ma-v22-dispo = MaStunden).
+
+Têtes prévues (a), dans l'ordre :
+1. **Anforderungen** dans Team : liste (X von Y, offen/überfällig, relances), « Erinnern », « Alle Überfälligen
+   erinnern », « Zurückziehen » (expéditeur), nouvelle Anforderung (7 types, frist obligatoire, destinataires MA).
+   Porte : `anforderungenRepository` (src/modules/anforderungen/index.js) → RPC team_anforderung_* (20261108203000, posée).
+   Accès sans App.jsx : onglets « Aufgaben » / « Anforderungen » de la bande = `go("showroom")` + petit magasin de module
+   (useSyncExternalStore) lu par TeamChat pour choisir le panneau.
+2. **Aufgaben** dans Team : Für mich / Von mir vergeben / An Abteilungen / Alle — porte todo (koordination
+   `todoFehler`, `koordinationRepository.todoSpeichern`, `todo/teamAufgabe.js`, `useMeineTodos`).
+3. Composer : **recherche dans un fil**, **sélecteur @** (insère @Nom, l'affichage existe), **caméra** (`capture` sur
+   l'envoi de pièce jointe existant), **transférer en copie** (nouveau message, sans marqueur).
+4. Réglages de l'appareil (préfixe `josan.dispoteam.`) : **étoile**, **archiver**, **fond**, **supprimer pour moi**.
+5. **Chantiers dans la liste** (DispoChatFaeden / chat:konv) + **« Vor Ort n/m »** (`ma_status_lesen`, profils
+   schreiben.plan) + **sondage dans les chats de chantier** (`umfragenRepository`, clé chat:konv).
+6. **Fiche MA « Aktionen »** : corriger un check-in (`sonstigeAntraegeRepository.checkinKorrigieren`, motif obligatoire),
+   Anforderung Dokument (tête 1).
