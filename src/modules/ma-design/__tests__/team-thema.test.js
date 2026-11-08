@@ -1,0 +1,38 @@
+// ============================================================
+//  08.11.2026 · MA-DESIGN (A, C.rel-k4 buob) — le thème Team (team.png, mvzg) : sur l'écran Team, le héros,
+//  « Anträge & Belege » (.mx-einr), les pastilles (.mx-ub, .mx-tseg i) et la pilule active lisent les jetons
+//  --mx-team-* ; ailleurs, rien ne change (le héros de Heute reste --mx-nacht).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { MA_APP_TOKENS_CSS } from "../../../styles/ma-app-tokens.js";
+
+const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
+const tok = readFileSync(new URL("../../../styles/ma-app-tokens.js", import.meta.url), "utf8");
+const TEAM = '.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"]))';
+const regel = (sel) => { const i = css.indexOf(`${TEAM} ${sel}`); return i < 0 ? "" : css.slice(i, css.indexOf("}", i) + 1); };
+
+describe("Team · les jetons --mx-team-* lus par la coque", () => {
+  it("① héros, Anträge & Belege, pastilles, pilule active", () => {
+    expect(regel(".mx-hero")).toMatch(/135deg,var\(--mx-team-held-a\),var\(--mx-team-held-b\)/);   // A 10:03Z : foncé en haut à gauche
+    expect(regel(".mx-einr")).toMatch(/var\(--mx-team-aktion-a\),var\(--mx-team-aktion-b\)/);
+    expect(regel(".mx-ub")).toMatch(/background:var\(--mx-team-zahl\)/);
+    expect(regel(".mx-ub.mx-neu")).toMatch(/var\(--mx-team-neu\)/);
+    expect(regel('.mx-tseg button[aria-pressed="true"]')).toMatch(/var\(--mx-team-pille-aktiv\)/);
+    for (const j of ["held-a", "held-b", "aktion-a", "aktion-b", "zahl", "neu", "pille-aktiv"]) expect(tok).toMatch(new RegExp(`--mx-team-${j}:#[0-9A-F]{6}`));
+    // .mx-team : le crochet de B1 sur sa page Team.
+    expect(css).toContain(".maapp .mx-team .mx-hero{");
+  });
+  it("② hors Team, le héros reste celui de la nuit", () => {
+    expect(css).toMatch(/\n\.maapp \.mx-hero\{[^}]*background:var\(--mx-nacht\)/);
+  });
+  it("③ Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page blanche, pilule grise, bleu et rouge vifs, heure, icônes pleines", () => {
+    const L = 'html:not([data-theme="dark"]) .maapp';
+    expect(css).toContain(`${L}:has(.mx-team){--grund:var(--mx-team-seite)}`);
+    expect(css).toContain(`${L} .mx-team{--st-info:var(--mx-team-push);--st-gefahr:var(--mx-team-rot)}`);
+    expect(css).toContain(`${L} .mx-team .mx-tseg button:not([aria-pressed="true"]){background:var(--mx-team-pille)}`);
+    expect(css).toContain(`${L} .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--mx-team-zeit)}`);
+    expect(css).toContain(".maapp .mx-team .mx-cav svg{fill:currentColor;stroke:none}");
+    for (const [j, hex] of [["seite", "#FFFFFF"], ["pille", "#F1F2F6"], ["push", "#1F7AEC"], ["rot", "#EB003A"], ["zeit", "#2DB257"]]) expect(MA_APP_TOKENS_CSS).toContain(`--mx-team-${j}:${hex};`);
+  });
+});

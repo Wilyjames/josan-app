@@ -9,7 +9,14 @@ const BS014 = "BS-014 · Nordring · Gleis 3";
 const z014 = { betra: "Betra 4711", sipla: "SiPla", artDerArbeit: "Schienenwechsel Gleis 3",
   hinweise: [{ text: "Gleis 4 bleibt befahren", kategorie: "sicherheit", kritisch: true }, { text: "Zufahrt Ladestraße über Tor 2", kategorie: "organisation" }],
   // L'appartenance de la mesure : sans elle, Checkliste et Leistungsnachweis attendent « Eigentum der Maßnahme ».
-  eigentum: { massnahme: "josan", personal: "josan", material: "josan", leistung: "josan" } };
+  eigentum: { massnahme: "josan", personal: "josan", material: "josan", leistung: "josan" },
+  // Einweisung SAS à 06:45, obligatoire pour cette Schicht, planifiée (heute-vor.png « Einweisung SAS · 06:45 /
+  // am Stellwerk · MA-3 · Pflicht für diese Schicht / geplant ») : l'Einweisung du Zusatz, et son contact (art
+  // einweisung_sas, comme la Dispo le saisit).
+  // Le monde dit ce qui s'est passé jusqu'à maintenant : à 06:45 lundi, l'Einweisung est faite et son Nachweis reçu
+  // (heute-waehrend/nach.png : la ligne quitte la liste, « ✓ 1 heute erledigt »).
+  einweisung: { pflicht: true, status: Date.now() >= new Date(2026, 10, 9, 6, 45).getTime() ? "nachweis_erhalten" : "geplant", zeit: "06:45" },
+  kontakte: [{ art: "einweisung_sas", name: "MA-3", ort: "Stellwerk", zeit: "06:45", quelle: "hand" }] };
 const z021 = { eigentum: z014.eigentum };
 
 // Material de BS-014 (heute-*.png « 6 Positionen · 3 davon bei dir », pastille 1) : six postes au plan (block.mat),
@@ -32,7 +39,7 @@ export default function heute(welt, h) {
   for (const [id, name] of [["ma-13", "MA-13"], ["ma-14", "MA-14"], ["ma-17", "MA-17"], ["ma-2", "MA-2"], ["ma-3", "MA-3"]]) h.person({ id, name });
   const kw45 = h.woche("2026-11-02");
   if (!kw45.blocks.length) {
-  h.block(kw45, "BS-021 · Südkreuz", { 0: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", z: z021, p: [["150 SA", "MA-13"]] }, 1: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
+  h.block(kw45, "BS-021 · Hafenblock · Weiche 12", { 0: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", z: z021, p: [["150 SA", "MA-13"]] }, 1: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
   h.block(kw45, BS014, { 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", z: z014, p: [["150 SA", "MA-13"]] } });
   }
   const kw46 = h.woche("2026-11-09");
@@ -42,16 +49,23 @@ export default function heute(welt, h) {
       0: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
       1: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
     });
-    h.block(kw46, "BS-021 · Südkreuz", { 2: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
-    h.block(kw46, "BS-040 · Hafen", { 5: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
+    h.block(kw46, "BS-021 · Hafenblock · Weiche 12", { 2: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
+    h.block(kw46, "BS-040 · BÜ Lindenweg", { 5: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
   }
+  // KW 49 : la Schicht du Di. 01.12 (BS-040, 150 SA), le jour où le Führerschein de MA-13 n'est plus valable
+  // (DÉCIDÉ A 06:48Z, Josan-Hinweis de l'image). KW 46/47 du Plan ne bougent pas.
+  const kw49 = h.woche("2026-11-30");
+  if (!kw49.blocks.length) h.block(kw49, "BS-040 · BÜ Lindenweg", { 1: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
   // Ce que Heute lit sur la cellule du lundi, posé AUSSI quand une autre fenêtre (Plan) a déjà dessiné KW 46 :
   // Zusatz (Hinweise, Eigentum, Arbeit) complété sans rien écraser, et le Material du Kasten.
   // Fahrgemeinschaft (heute-vor.png « MA-14 fährt ») : posée par le semis de la démo (demoWeltRest.js), qui fait
   // conduire la PREMIÈRE personne de la cellule — d'où MA-14 en tête de l'équipe quand la cellule est la nôtre.
   const b014 = kw46.blocks.find((b) => b && Array.isArray(b.titles) && String(b.titles[0] || "").startsWith("BS-014"));
   if (!b014) return;
-  for (const d of [0, 1]) if (b014.days[d]) b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
+  for (const d of [0, 1]) if (b014.days[d]) {
+    b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
+    if (!b014.days[d].ap) b014.days[d].ap = "Einsatzleitung MA-2";   // Kontakte « Einsatzleitung MA-2 » (heute-*.png)
+  }
   if (!Array.isArray(b014.mat) || !b014.mat.length) b014.mat = MAT.map(([artikelId, name, menge]) => ({ tag: 0, name, menge: String(menge), einheit: "Stk", artikelId }));
   if (!welt.demoStates.material) h.beitrag({ material: materialPalette(BS014) });
   // Check-in (heute-waehrend.png « Vor Ort seit 06:52 · pünktlich ») : le monde dit ce qui s'est passé JUSQU'À

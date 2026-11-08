@@ -14,6 +14,7 @@ import { tt } from "../../i18n.js";
 import { MaTabIcon } from "./MaTabIcon.jsx";
 import { MA_NAV_TABS, pastilleKlasse, profilKuerzel, useMaNavBreit } from "./maNavLogik.js";
 import { PastilleKlasseKontext } from "./pastilleKontext.js";
+import { kopfMenuOeffnen } from "../ma-design/kopfMenu.js";
 
 export default function MaNav({ tab, setTab, pastille = () => null, name = "", rolle = "", onProfil = null, breit: breitVorgabe = null }) {
   const breitMedia = useMaNavBreit();
@@ -30,7 +31,7 @@ export default function MaNav({ tab, setTab, pastille = () => null, name = "", r
         <div className="mx-brand"><i>J</i>JOSAN</div>
         <nav>{MA_NAV_TABS.map(([id, l]) => knopf(id, l, true))}</nav>
         <button type="button" className="mx-me" data-anker="ma-tab-profil" aria-current={tab === "profil" ? "page" : undefined}
-          onClick={() => (onProfil ? onProfil() : setTab && setTab("profil"))}>
+          onClick={() => (kopfMenuOeffnen() || (onProfil ? onProfil() : setTab && setTab("profil")))}>
           <span className="mx-av">{profilKuerzel(name)}</span>
           <span><b>{name}</b><small>{tt("Profil")}{rolle ? " · " + rolle : ""}</small></span>
         </button>
