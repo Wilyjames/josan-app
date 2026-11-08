@@ -59,7 +59,11 @@ describe("MA-C2 · Suche sur la palette", () => {
   it("⑤ repli : le Tor monte MaSearch quand MQ_SUCHE.blatt est faux ; MaSearch reste entier", () => {
     expect(MQ_SUCHE.blatt).toBe(true);
     const tor = lies(join(MODUL, "MaC2SucheTor.jsx"));
-    expect(tor).toContain("return MQ_SUCHE.blatt ? <MaC2Suche {...props} /> : <MaSearch {...props} />;");
+    expect(tor).toContain("return MQ_SUCHE.blatt ? <MaC2Suche {...props} /> : <Ersatz {...props} />;");
+    const app = lies(join(ICI, "../../../legacy/App.jsx"));
+    expect(app.split("\n").length - 1).toBe(22520);
+    expect(app).toMatch(/\{maSuche&&<MaC2SucheTor ersatz=\{MaSearch\} data=\{data\} name=\{name\} antraege=\{antraege\} onClose=/);
+    expect(app).toContain('import MaSearch from "../components/MaSearch.jsx";');
     expect(lies(join(ICI, "../../../components/MaSearch.jsx"))).toMatch(/export default function MaSearch\(\{ data, name, antraege = \[\], onNavigate, onClose \}\)/);
   });
 });
