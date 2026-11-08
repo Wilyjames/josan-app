@@ -8,7 +8,7 @@
 //  L'écran ne décide aucun droit : le serveur juge.
 // ============================================================
 import { useState } from "react";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { TERMIN_TITEL_MAX, TERMIN_ORT_MAX, terminFehler, beginnAus, morgenVorschlag, kalenderBlatt, wannText } from "../termine.js";
 
 /** Le Termin dans la bulle. `termin` = la carte du serveur (ou null : la bulle dit seulement son texte). */
@@ -75,7 +75,7 @@ export function TerminErstellen({ tt = (s) => s, onErstellen, onAbbrechen, start
         <label className="cst-label"><span>{tt("Tag")}</span>
           <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
         <label className="cst-label"><span>{tt("Uhrzeit")}</span>
-          <input className="inp" type="time" value={uhrzeit} onChange={(e) => setUhrzeit(e.target.value)} /></label>
+          <ZeitFeld className="inp" value={uhrzeit} onChange={(e) => setUhrzeit(e.target.value)} /></label>
       </div>
       <label className="cst-label">
         <span>{tt("Ort (optional)")}</span>
