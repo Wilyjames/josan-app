@@ -934,3 +934,9 @@
 - hotfix-accueil = e8154a83a (fusions Plan 1f32b8dd49, Gesendet 51a77dea8, k6 206d26f949, chat-plus 3f75cbe94). Paquet MA (coord/paquet-ma a88cba050) BLOQUÉ par : K4-PLUS ChatUmfrage → B.ma2 ; kontrollen ①⑦ → B.ma3.
 - ⚠ chat-plus dans le paquet porte la fuite viewAs MJ-V1..V3 : B.ma2 livre le correctif sur paquet-ma ; A prévenu (89ev). Collision 20261108220300 (= Termin) pour les vocaux, signalée à A.
 - k4 Tausch M2 maintenu (43a3) → B.k4. Tête MA 2 de A 03dd56b250 ACCEPTÉE (fjgm). k5 delta 3 4cb190f028 chez C.rel-css.
+
+## 00:31Z
+- hotfix-accueil 61514cb10 : manifeste prod des migrations chat MA 220000 à 220200. A est prévenu (5cx2) que le bundle client de chat-plus porte encore la fuite viewAs → B.ma2.
+- ACCEPTÉS : k4 1d6df2129e en entier (ctzz + ov9u) ; k5 4cb190f028 (hf0g). B.k7 ARCHIVÉE. B.k4 et B.k5 en veille (k5 attend l'ordre de pose du Nachweis).
+- KOMM : relecteurs désignés par C (C.rel-k4 maquette, C.rel-css responsive, C.aud-droits droits).
+- B.ma2 : MJ-T2 37f95c22b0 chez C.rel-dt ; viewAs + K4-PLUS sur paquet-ma URGENT. B.ma3 : tête 3 d5a702bc42 chez C.rel-cets ; kontrollen ①⑦ sur paquet-ma URGENT, puis mtTFoto (bouton photo de la maquette).
