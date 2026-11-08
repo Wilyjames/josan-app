@@ -123,6 +123,8 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-chat-viewas-v4 MJ-V4 (relance xagv, i3cr) | 2d57b1fe15 | ACCEPTÉ côté droits, déjà en prod | Client seul (3 fichiers) ; sous nurLesen, pas de setzen ni de gestes, meine neutralisé ; posé en prod par 1e070f0f67 après l'ACCEPTÉ de C.rel-dt ; i3cr n'était qu'une copie (C) |
 | kopfzeile-viewas (B.kz) 48ze et xtk3 | 7d3366d87c → badd364a9a | ACCEPTÉ, condition | Base 773e16f301 ; aucune branche de design ; garde pure : aucun nicht_stoeren_lesen ni 🌙 sous nurLesen ; 59/59 ; 3/3 mutants tués ; CONDITION : App.jsx:19795 <MaCab.KopfZeile nurLesen={nurLesen}/> (jeton A), sans quoi la fuite reste en prod |
 | komm-design KOMM-DESIGN-4, k0yw (A cczj) | 29db38c7c0 | ACCEPTÉ (ma part) | Aucun SQL ; RPC d'épinglé et de Termin = 240000/240400 (noms et paramètres) ; pièce jointe de groupe « bald » sans envoi ; vite build : aucune donnée komm dans dist ; pas de viewAs Dispo en prod (TeamChat sans nurLesen) ; remarque : gardes nurLesen non prouvées (3 mutants survivants), markGelesen non gardé |
+| kopfzeile-viewas sdrm | 6f13c44ce5 | ACCEPTÉ, verdict final | L19795 passe nurLesen, App.jsx à 22520 lignes ; banc de câblage ; mutants App tués ; la fuite peut être fermée |
+| ma-heute-srv (B.k5) 250600, faille state:antraege, h65s | 59cc603f18 | ACCEPTÉ sous condition | Trigger trg_15v sur la session MA, schalter scharf par défaut ; ma sonde (genehmigt, doublons, casse, id renommé, bis modifié) → 42501, gestes légitimes ok ; 8/9 mutants tués ; SURVIVANT G-au-datei (fileId illisible) → cas exigé ; 250500 présente dans la branche, NON relue |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
