@@ -29,7 +29,8 @@
 //   ⑧ U4 : le retrait ne touche que sa famille (typ ET préfixe) — UKB_MUTANT=U4 : ⑧ tombe
 //   ⑨ U5 : retrait par paire (empfaenger, quelle) — UKB_MUTANT=U5 (quelle seule) : ⑨ tombe
 //   ⑩ U7 : limite exacte lundi + 6 = aujourd'hui (Berlin) — UKB_MUTANT=U7 (+7) : ⑩ tombe
-//   ⑪ clé présente au JSON illisible → { fehler }, 0 retrait — UKB_MUTANT=J (plan:index illisible = absent) : ⑪ tombe
+//   ⑪ clé présente au JSON illisible → { fehler }, 0 retrait — UKB_MUTANT=J (plan:index illisible = absent) : ⑪ tombe ;
+//     J3 (C.rel-trig bjhl) : state:unterkunft_regeln illisible, aucune règle par défaut — UKB_MUTANT=J3 (traité comme {}) : ⑪ tombe
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -165,6 +166,7 @@ beforeAll(async () => {
   if (process.env.UKB_MUTANT === "U4") await mutant("public.uk_bedarf_fuehren()", "where n.typ = 'unterkunft_bedarf_offen'\n     and n.quelle_id like 'uk-bedarf:%'\n     and n.zurueckgezogen_am is null", "where n.zurueckgezogen_am is null");
   if (process.env.UKB_MUTANT === "U5") await mutant("public.uk_bedarf_fuehren()", "s.empfaenger = n.empfaenger_id and s.quelle = n.quelle_id", "s.quelle = n.quelle_id");
   if (process.env.UKB_MUTANT === "U7") await mutant("public.uk_bedarf_fuehren()", "v_mon + 6 < v_heute", "v_mon + 7 < v_heute");
+  if (process.env.UKB_MUTANT === "J3") await mutant("public.uk_bedarf_fuehren()", "exception when others then\n    return jsonb_build_object('fehler', 'state:unterkunft_regeln illisible', 'wochen', jsonb_array_length(v_wochen)); end;", "exception when others then v_reg := null; end;");
   if (process.env.UKB_MUTANT === "J") await mutant("public.uk_bedarf_fuehren()", "exception when others then\n    return jsonb_build_object('fehler', 'plan:index illisible', 'wochen', 0); end;", "exception when others then v_index := null; end;");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -348,7 +350,7 @@ describe("uk-bedarf · le serveur mène « Unterkunft-Bedarf offen »", () => {
     expect(avant.length).toBe(6);
     const roh = (k, v) => q("update public.app_state set value = $2 where key = $1", [k, v]);
     for (const [k, fehler] of [["plan:index", "plan:index illisible"], ["plan:week:w-jetzt", "plan:week:w-jetzt illisible"],
-      ["state:unterkunft_zuordnungen", "state:unterkunft_zuordnungen illisible"]]) {
+      ["state:unterkunft_zuordnungen", "state:unterkunft_zuordnungen illisible"], ["state:unterkunft_regeln", "state:unterkunft_regeln illisible"]]) {
       await welt();
       await roh(k, "{kaputt");
       const r = (await q("select public.uk_bedarf_fuehren() r"))[0].r;
