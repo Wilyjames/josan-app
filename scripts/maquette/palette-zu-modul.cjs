@@ -247,10 +247,10 @@ ${smFix.join("\n")}
 .maapp .mx-tseg button{flex:none;height:40px;padding:0 14px;border-radius:999px;background:var(--linie-weich);color:var(--tx-body)}
 .maapp .mx-tseg button[aria-pressed="true"]{background:var(--akzent-weich);color:var(--tinte);box-shadow:none}
 .maapp .mx-tseg i{background:var(--st-ok)}
-/* Bureau (dk-team.png) : la colonne liste fait 450 px, et l'en-tête « Team » vit au-dessus d'ELLE seule. */
+/* Bureau (dk-team.png) : la colonne liste fait 421 px CSS (450 px de l'image à l'échelle 1285/1374, A 10:25Z), et l'en-tête « Team » vit au-dessus d'ELLE seule. */
 @media (min-width:1024px){
-  .maapp .mx-tdk{grid-template-columns:450px minmax(0,1fr)}
-  .maapp .mx-top[data-tab="chat"]{max-width:450px;box-sizing:border-box;border-right:1px solid var(--linie)}
+  .maapp .mx-tdk{grid-template-columns:421px minmax(0,1fr)}
+  .maapp .mx-top[data-tab="chat"]{max-width:421px;box-sizing:border-box;border-right:1px solid var(--linie)}
 }
 /* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
    « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.

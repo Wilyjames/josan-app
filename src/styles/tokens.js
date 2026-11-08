@@ -34,7 +34,14 @@ export const C={
   // de chaque aplat ; l'heure : le cœur du trait) — pilule inactive, « Einschalten », pastille rouge, heure non lue.
   // A 10:12Z : l'heure (#2DB257, 2,76:1) et « Einschalten » (#1F7AEC, 4,16:1) ASSOMBRIS, même teinte (HSL), plus petite marche
   // qui donne ≥ 4,5:1 sur blanc : #228742 (4,55) et #1472E9 (4,55). Écart toléré au TABLEAU.
-  teamPilleInaktiv:"#F1F2F6", teamPush:"#1472E9", teamRot:"#EB003A", teamZeit:"#228742"
+  teamPilleInaktiv:"#F1F2F6", teamPush:"#1472E9", teamRot:"#EB003A", teamZeit:"#228742",
+  /* Avatars d'Abteilung de Team (A 10:25Z, TRANCHÉ) : fond / lettre en clair (KR, QU, EI, MA, VE) ; en sombre, fond de nuit
+     teinté (38 % de la lettre sur #13233A) et la lettre prend le fond clair — ≥ 9,5:1 (clair : ≥ 4,79:1). */
+  teamAbtKrBg:"#FAE7E0", teamAbtKrFg:"#B73C10", teamAbtKrNacht:"#512C2A",
+  teamAbtQuBg:"#EFE2F3", teamAbtQuFg:"#4D1E66", teamAbtQuNacht:"#29214B",
+  teamAbtEiBg:"#E2ECF8", teamAbtEiFg:"#205B9F", teamAbtEiNacht:"#183860",
+  teamAbtMaBg:"#ECEAEB", teamAbtMaFg:"#765D56", teamAbtMaNacht:"#393945",
+  teamAbtVeBg:"#F1E6EC", teamAbtVeFg:"#811B42", teamAbtVeNacht:"#3D203D"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
