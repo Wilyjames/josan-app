@@ -1319,7 +1319,14 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 .maapp .mx-side nav button{min-height:var(--mx-ziel)}
 .maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}
 .maapp .nbell-ruf-x{min-width:var(--mx-ziel)}
-.maapp .mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}
+/* FIX-TEAM (refus de C, pilules ≥ 44 ; option (b) de A 16:42Z, (a) écartée : défilée, la rangée en z 6 couvrait l'en-tête) :
+   margin-top -2px → 0, la rangée ne passe plus sous l'en-tête collant qui prenait le haut de la zone 44 des onglets à 390 ;
+   margin-bottom 8 → 6 : ce qui suit ne bouge pas, seules les pilules descendent de 2 px. Sonde maTeamB1/werkzeug/pillen-44.cjs. */
+.maapp .mx-tseg{padding-block:2px;margin-top:0;margin-bottom:6px}
+/* FIX-TEAM (pilules ≥ 44, bureau) : « Anträge & Belege » (.mx-einr, dans l'en-tête) a sa zone 44 centrée qui finit pile au
+   bord bas de l'en-tête ; au bureau, la colonne .mx-tl prend la dernière demi-ligne (cible réelle ≈ 43 px). La zone monte de
+   2 px (--sp-1/2), entière dans l'en-tête ; le bouton visible ne bouge pas. (0,3,1) > zone commune (0,2,3). */
+@media (min-width:1024px){.maapp .mx-top .mx-einr::after{transform:translate(-50%,calc(-50% - var(--sp-1)/2))}}   /* au téléphone le bouton fait déjà 44 */
 /* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
    ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
 .maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}
