@@ -1312,3 +1312,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:01Z
 - B.perf RENDU 247abb614f (p95 100→75, identité octet 3 rôles, borne intouchée) porté à C.aud-droits + A. merge-tree 362843df9b propre. Attente verdict.
+
+## 08:02Z
+- B.k5 : 18px sans jeton (17/19) → DEMANDE A1 via A ; .brk-* justifié (2 mutants) ; 250700 → C.rel-trig (kc62) ; 250800 delta d229a3acbd 11/11, RENDU après régression.
