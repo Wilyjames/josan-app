@@ -40,13 +40,14 @@ import MeinStatus, { StatusPuce } from "./ChatStatus.jsx"; import { useFadenStat
 // 07.11.2026 · B.ma2 t-2 : les Umfragen (ma_chat_umfragen) — la carte dans la bulle, le formulaire sous le fil.
 // 07.11.2026 · B.ma2 t-3 : les Sprachnachrichten (ma_chat_sprachnachrichten) — 🎤 dans la rangée d'envoi, le lecteur dans la bulle.
 import SpracheAufnahme, { SpracheBlase } from "./ChatSprache.jsx"; import { spracheRepository } from "../sprache/repository.js";
-import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS } from "../sprache/vertrag.js";
+import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS, spracheAbgelaufen } from "../sprache/vertrag.js";
 // 07.11.2026 · B.ma2 t-4 : le Termin (RSVP, ma_chat_termine) — 📎 › 📅 Termin, la carte dans la bulle.
 import { TerminKarte, TerminErstellen } from "./ChatTermin.jsx"; import { useTermine } from "../useTermine.js"; import { neueTerminId, terminText } from "../termine.js";
 import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
+import MaTodoKarten from "../maKanaele/MaTodoKarten.jsx";   // ma-v22-k5 k5-3 : cartes à faire en tête du fil (préavis B.k6)
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
@@ -683,7 +684,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
 
       {blatt && <EinreichenBlatt tt={tt} hierAbteilung={abteilung && abteilung.id}
         onWahl={(e) => { setBlatt(false); onEinreichen && onEinreichen(e); }} />}
-      <div className="bubbles">
+      <div className="bubbles"><MaTodoKarten konvId={aktiv.konvId} abteilung={abteilung && abteilung.id} name={name} onZiel={(t) => onEinreichen && onEinreichen({ formular: { tab: t } })} onVorlage={nurLesen || archiviert ? null : (v) => setTxt(v)} nurLesen={nurLesen} />
         {konv.list.length ? konv.list.map((m) => {
           // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
           // messages « miens » quand les deux côtés étaient nuls/vides — le
@@ -714,7 +715,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
                     retrouve, et le doute retomberait sur lui. */}
                 {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em>
                   : m.sprache && m.sprache.id
-                    ? <SpracheBlase sprache={m.sprache} tt={tt} />
+                    ? <SpracheBlase sprache={m.sprache} tt={tt} abgelaufen={spracheAbgelaufen(m.ts)} />
                   : m.terminId && ter.von(m.terminId)
                     ? <TerminKarte termin={ter.von(m.terminId)} tt={tt} gesperrt={nurLesen || archiviert}
                         onZusagen={ter.zusagen} onAbsagen={ter.absagen} />

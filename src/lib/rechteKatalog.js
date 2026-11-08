@@ -63,7 +63,7 @@ const BEREICH_GRUPPE = {
   zeitbefund: "Lohn", nachtrag: "Projekte", nachtrag_entscheiden: "Projekte", abschluss: "Lohn", ln: "Leistungsnachweise",
   ln_anforderung: "Leistungsnachweise", einsatz_freigabe: "Planung", buero: "Lohn", kraftstoff: "Kraftstoff",
   tankbeleg_zuordnung: "Kraftstoff", unterkunft: "Unterkunft & Fahrten", fahrgemeinschaft: "Unterkunft & Fahrten",
-  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", erloes_zuordnung: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
+  dateien: "Kommunikation", anschlaege: "Kommunikation", chat_gruppen: "Kommunikation", kosten: "Statistik", erloes_zuordnung: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
   entscheidung_vorschlag: "Smart", lohn: "Lohn", lohn_abzuege: "Lohn", lohn_export: "Lohn", berichte_lesen: "Geschäftsführung",
   dokumentation: "Protokoll", antraege: "Kommunikation", abwesenheit: "Kommunikation", nachrichten: "Kommunikation",
   sakra: "Kommunikation", koordination: "Koordination", ziele: "Koordination", notation: "Planung", projekte: "Projekte",

@@ -108,7 +108,8 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-leute-n{flex:1 1 140px;min-width:0;font-size:var(--fs-sm);overflow-wrap:anywhere}
 .tg-weg .tg-leute-n{text-decoration:line-through;color:var(--tx-muted)}
 .tg-seite{font-size:var(--fs-xs);color:var(--tx-muted)}
-.tg-nachweise{display:flex;flex-direction:column;gap:8px}
+.tg-nachweise{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--flaeche);border:1px solid var(--linie);color:var(--tinte);min-width:0}
+.tg-nachweise .tg-leute-n{flex:none;font-weight:650}
 .tg-nachweise ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tg-nachweise li{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:var(--flaeche-tief)}
 .tg-nw-t{font-size:var(--fs-sm);overflow-wrap:anywhere}
@@ -215,4 +216,7 @@ export const BAUSTELLEN_CHAT_CSS = `
    La saisie se montre au-dessus de la barre (fadenEndeZeigen, useTabbarHoehe.js) ; --ma-tabbar-h
    (0 si la barre n'est pas fixe) sert aussi de marge quand le navigateur l'amène à l'écran (focus). */
 .ma-chat-eingabe{scroll-margin-bottom:calc(var(--ma-tabbar-h,0px) + var(--sp-2))}
+/* MJ-T3 (C.rel-dt scsy) : si la saisie ne tient pas au-dessus du bouton flottant Josan, elle lui laisse sa
+   largeur à droite (--ma-josan-platz, posée par josanPlatzSetzen ; 0 sinon). */
+.ma-chat-eingabe{padding-right:var(--ma-josan-platz,0px)}
 `;
