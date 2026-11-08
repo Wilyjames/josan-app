@@ -92,7 +92,10 @@ export const UNTERWEISUNG_MA13 = Object.freeze({ id: "unt-gleisbereich-ma13", ma
   ort: "im Team", frist: "2026-11-10", status: "offen", bestaetigt_am: null });
 
 export default function team(welt) {
-  if (!welt.demoStates[TEAM_UNTERWEISUNGEN_KEY]) welt.demoStates[TEAM_UNTERWEISUNGEN_KEY] = { items: [{ ...UNTERWEISUNG_MA13 }] };
+  // `gruppen` = la forme d'une ligne de team_gruppen_meine (complément d'A via B) : typ « unterweisung », offen > 0, frist, thema.
+  if (!welt.demoStates[TEAM_UNTERWEISUNGEN_KEY]) welt.demoStates[TEAM_UNTERWEISUNGEN_KEY] = { items: [{ ...UNTERWEISUNG_MA13 }],
+    gruppen: [{ id: "g-unt-gleisbereich", name: "Unterweisung Gleisbereich", typ: "unterweisung", thema: "Arbeiten im Gleisbereich", frist: "2026-11-10", offen: 1, verwalter: false, mitglieder: 14,
+      letzte: { von: "Disposition", text: "Unterweisung: Arbeiten im Gleisbereich", am: "2026-11-08T16:00:00" } }] };
   const id = schichtChatBs014(welt);
   if (!id || welt.demoStates[KONV_KEY(id)]) return;
   welt.demoStates[KONV_KEY(id)] = { messages: SCHICHT_CHAT_BS014.map((m) => ({ ...m, konvId: id, typ: "nachricht", gelesenVon: [] })) };
