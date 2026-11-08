@@ -1,0 +1,32 @@
+/* 08.11 KOMM-DESIGN-9 · verdict 76dedf795d — le contraste et les cibles restants de Team (repris de KOMM-10 par A).
+   Règle KOMM-C1 : la MÊME teinte, assombrie vers la nuit (clair) ou éclaircie vers l'encre claire (sombre) juste assez ;
+   sur un fond clair coloré (or, rouge du sombre), l'encre de nuit. Jetons seulement. Banc : team-palette-1920-sombre.mjs
+   (--modes clair-390,clair-768,clair-1440,sombre-390,sombre-768,sombre-1440) et team-k9-ziele.mjs (cibles). */
+
+/* Fil, clair : noms d'expéditeurs, leur fonction, l'échéance (« Morgen »). */
+html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in srgb,var(--nc,var(--ink)) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .sender small{color:color-mix(in srgb,var(--faint) 62%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .subl .due{color:color-mix(in srgb,var(--warn) 62%,var(--tm-nacht))}
+
+/* Sombre (K9-C3) : texte sur or ou sur le rouge clair du sombre → encre de nuit ; compteurs dorés du rail éclaircis ;
+   noms et fonctions du fil éclaircis vers l'encre claire. */
+[data-theme=dark] #komm-maquette.teamapp .badge:not(.dot),
+[data-theme=dark] #komm-maquette.teamapp .km-kopfzahl.urg,
+[data-theme=dark] #komm-maquette.teamapp .rail .rb:not([aria-current="true"]) .c[data-r],
+[data-theme=dark] #komm-maquette.teamapp .event .cal b{color:var(--tm-nacht)}
+[data-theme=dark] #komm-maquette.teamapp .rail .rb:not([aria-current="true"]) .c:not(.k):not([data-r]){color:color-mix(in srgb,var(--akzent) 30%,var(--tm-auf-nacht))}
+[data-theme=dark] #komm-maquette.teamapp .sender{color:color-mix(in srgb,var(--nc,var(--ink)) 62%,var(--tm-auf-nacht))}
+[data-theme=dark] #komm-maquette.teamapp .sender small{color:color-mix(in srgb,var(--faint) 75%,var(--tm-auf-nacht))}
+
+/* Cibles 44 (--tap) sans pousser la mise en page : un ::after centré qui déborde.
+   Puces de filtre (30 de haut) : la rangée prend l'air qu'il faut pour que la cible ne soit pas rognée par son défilement. */
+#komm-maquette.teamapp .chips{padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+#komm-maquette.teamapp .chip{position:relative}
+#komm-maquette.teamapp .chip::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
+/* Einstellungen / Profil du rail (32 × 34, côte à côte à 2 d'écart dans un rail qui défile) : 44 × 44 pour de vrai, comme au téléphone. */
+#komm-maquette.teamapp .rail .rb.sm{min-width:var(--tap);min-height:var(--tap)}
+/* Réactions sous la bulle : 44 × 44 autour du centre. Elles se touchent (2 d'écart) :
+   elles prennent la largeur 44 pour de vrai, sinon leurs cibles se recouvriraient ; la hauteur passe par le ::after. */
+#komm-maquette.teamapp .reacts button{min-width:var(--tap);justify-content:center}
+#komm-maquette.teamapp .reacts button{position:relative}
+#komm-maquette.teamapp .reacts button::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}

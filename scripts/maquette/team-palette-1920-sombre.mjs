@@ -6,7 +6,7 @@
 // ② Sombre (interrupteur « Hell / Dunkel » de l'app, data-theme=dark), à 390, 1440 et 1920, plus 1920 clair : il n'existe pas
 //    d'image sombre de la palette, donc le juge est le CONTRASTE WCAG de chaque texte visible de Team contre son fond réel
 //    (couleurs calculées, fonds composés en remontant les ancêtres) : ≥ 4,5:1, ≥ 3:1 pour le grand texte (≥ 24 px, ou ≥ 18,66 px gras).
-//    Les textes désactivés (:disabled, aria-disabled) sont exclus, comme en WCAG ; un fond en image/dégradé est signalé, pas jugé.
+//    Les textes désactivés (:disabled, aria-disabled) sont exclus, comme en WCAG ; un fond en image/dégradé est signalé, pas jugé. Un emoji seul est une image : exclu.
 // Usage : node scripts/maquette/team-palette-1920-sombre.mjs <maquettes/palette-team> <sortie> [--nur dk-postfach,…]
 // Code 0 = tout vert. Sorties : <sortie>/t5.json (détail), <sortie>/1920-<vue>.png (image | app | différences).
 import { chromium } from "playwright";
@@ -106,7 +106,7 @@ const KONTRAST = () => {
   const W = innerWidth, H = innerHeight;
   for (const el of wurzel.querySelectorAll("*")) {
     const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
-    if (!text) continue;
+    if (!text || /^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(text)) continue;   // un emoji seul porte ses couleurs (image, pas texte)
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
     const s = getComputedStyle(el);
@@ -165,9 +165,10 @@ try {
     console.log(`1920 ${vue.padEnd(18)} gauche 1920↔1440 ${gleich.pct.toFixed(2).padStart(5)} % (< 0,5) · ↔ image ${bild.pct.toFixed(2)} %${lage.quer ? " DÉFILEMENT HORIZONTAL" : ""} chat→${lage.chatRechts} ${ok ? "ok" : "ROUGE"}`);
     if (!ok) schlecht++;
   }
-  // ② contraste : sombre 390 / 1440 / 1920, clair 1920.
-  for (const [w, h, dunkel] of [[390, 844, true], [1440, 900, true], [1920, 1080, true], [1920, 1080, false]]) {
-    if (MODES && !MODES.includes(`${dunkel ? "sombre" : "clair"}-${w}`)) continue;
+  // ② contraste : sombre 390 / 1440 / 1920, clair 1920 (défaut) ; clair-390, clair-1440, clair-768, sombre-768 sur --modes.
+  for (const [w, h, dunkel] of [[390, 844, true], [1440, 900, true], [1920, 1080, true], [1920, 1080, false], [390, 844, false], [1440, 900, false], [768, 1024, false], [768, 1024, true]]) {   // clair-390/1440 et 768 : seulement sur --modes
+    const mode = `${dunkel ? "sombre" : "clair"}-${w}`;
+    if (MODES ? !MODES.includes(mode) : !["sombre-390", "sombre-1440", "sombre-1920", "clair-1920"].includes(mode)) continue;
     for (const [vue, [rubrik, zeile]] of Object.entries(VUES)) {
       if (NUR && !NUR.includes(vue)) continue;
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin", locale: "de-DE" });

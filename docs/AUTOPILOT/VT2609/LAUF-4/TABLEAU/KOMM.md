@@ -826,3 +826,10 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
 - BANCS : team-taps 13 géométries VERT ; porte (bandes tol. 3) = tête 2 ; vitest KOMM + team-3css : rouges hors de cette tête — klassen
   .mc-frist (hérité), modern-browser (charge, 8/8 seul), team-3css ①②③ (attend l'ancien montage Alle de TeamChat, remplacé par KommTeam
   depuis KOMM-2 ; même rouge avec le dispoTeam.js d'avant) ; eslint 0.
+- Tête 10 (verdict 76dedf795d, une tête ; fusion claude/komm-design @ 37bddecc18 d'abord ; jetons A 12:28Z sur KommTeam.jsx, 875 lignes inchangé) :
+  1) MJ-B5a : appui long ≈ 450 ms sur la bulle (langDruck.js) + ⌄ visible sous (hover:none), cible 44 par ::after (blasenMenue.css, #id devant team.js:743) ;
+  2) MJ-B5b : BlasenMenue.jsx — à sa place s'il tient, sinon au-dessus de la bulle près du bas, toujours borné à .msgs (défilement intérieur ; replacé au redimensionnement du fil) ;
+  3) Einstellungen : « Markierte Nachrichten » absente sous nurLesen ; 4) MarkiertListe nurLesen = true par défaut ; 5) Entfernen → markiertEntfernen (même chemin que le menu, l'état connu suit) ;
+  6) Échap ferme le menu (sans masquer le bloc du haut) ; l'état connu est oublié à la déconnexion / au changement de compte (onAuthStateChange).
+  Contraste (repris de KOMM-10) : K9-C1/C2 — les avatars assombris de mes rubriques valent pour tout Team en clair (Chats M3, rail DU, fil M1/M9/11), heures et pastilles or ; noms et fonctions du fil, « Morgen » ; K9-C3 sombre — encre de nuit sur or et sur le rouge clair (pastilles, « 4 », 29, NOV), compteurs or du rail éclaircis (kommKontrast.css). Cibles 44 : puces de filtre (::after + air de la rangée), Einstellungen/Profil du rail 44 × 44, réactions 44 de large + ::after.
+  Bancs : komm-markiert 10/10, komm-markiert-gerendert 5/5, komm-blasen-menue 5/5 ; T5 (8 modes, clair/sombre 390/768/1440/1920) 0 texte sous le seuil ; team-k9-ziele.mjs (cibles 390/768/1440, menu toucher 390×844 et 568×320 + souris 1440) VERT ; mutants rouges : ziele, hoch, sans appui long, sans Échap, sans ⌄ (hover:none), entrée Einstellungen, défaut MarkiertListe, Entfernen par markiertServer, oubli à la déconnexion.

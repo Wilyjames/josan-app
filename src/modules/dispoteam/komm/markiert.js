@@ -11,8 +11,10 @@ import { GRUPPE_ID } from "../gruppe.js";
 
 export const MARKIERT_QUELLEN = Object.freeze(["gruppe", "alle", "dispo_gruppe", "dm"]);
 
+let klientP = null;   // un seul chargement du client, partagé par les RPC et la garde de session
+const klient = () => (klientP || (klientP = import("../../../supabase.js").then((m) => m.supabase, (e) => { klientP = null; throw e; })));
 const rpc = async (name, args) => {
-  const { supabase } = await import("../../../supabase.js");
+  const supabase = await klient();
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw new Error(error.message || "Nicht gespeichert");
   return data;
@@ -86,17 +88,41 @@ export function markiertNachricht(roh) {
 // Les marques connues de CET écran (lues une fois, tenues à jour par les gestes) — pour dire « Markieren » ou « Markierung entfernen ».
 let bekannt = null;
 const schluessel = (q, id) => q + ":" + id;
+// À la déconnexion (ou au changement de compte), l'état connu est oublié : le compte suivant relit le sien.
+let wacheAn = false;
+const wache = () => {
+  if (wacheAn) return; wacheAn = true;
+  klient().then((supabase) => {
+    if (!supabase || !supabase.auth || typeof supabase.auth.onAuthStateChange !== "function") { wacheAn = false; return; }
+    let konto;
+    supabase.auth.onAuthStateChange((ereignis, s) => {
+      const k = (s && s.user && s.user.id) || null;
+      if (ereignis === "SIGNED_OUT" || k !== konto) bekannt = null;
+      konto = k;
+    });
+  }, () => { wacheAn = false; });
+};
 export async function markiertBekannt(o) {
   if (nurAnsicht(o)) return new Set();
+  wache();
   if (!bekannt) bekannt = markiertServer.lesen(o).then((l) => new Set((l || []).map((z) => schluessel(z.quelle, z.id))), () => new Set());
   return bekannt;
+}
+/** Le geste (menu de la bulle ou liste) : écrit, puis tient l'état connu à jour — un seul chemin pour les deux. */
+async function setzen(q, id, an, nachricht, o) {
+  const r = an ? await markiertServer.markieren(q, id, nachricht, o) : await markiertServer.entmarkieren(q, id, o);
+  const s = await markiertBekannt(o);
+  if (an) s.add(schluessel(q, id)); else s.delete(schluessel(q, id));
+  return r;
 }
 export async function markiertUmschalten(roh, an, o) {
   const q = markiertQuelle(roh);
   if (!q || nurAnsicht(o)) return null;
-  const r = an ? await markiertServer.markieren(q, roh.id, markiertNachricht(roh), o) : await markiertServer.entmarkieren(q, roh.id, o);
-  const s = await markiertBekannt(o);
-  if (an) s.add(schluessel(q, roh.id)); else s.delete(schluessel(q, roh.id));
-  return r;
+  return setzen(q, roh.id, an, an ? markiertNachricht(roh) : null, o);
+}
+/** « Entfernen » depuis la liste : même chemin que le menu (l'état connu suit). */
+export async function markiertEntfernen(quelle, id, o) {
+  if (nurAnsicht(o)) return null;
+  return setzen(quelle, id, false, null, o);
 }
 export const _bekanntVergessen = () => { bekannt = null; };
