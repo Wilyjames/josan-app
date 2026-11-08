@@ -342,3 +342,5 @@ rail masqué ; épinglé sur une ligne coupée ; en-tête sur une ligne (nom seu
 de vue (la hauteur est posée en ligne). Retour par la flèche : bande, rail et hauteur reviennent (vérifié 320/360/390).
 Messages utiles : 320×640 et 360×640 : 172 → 326 px ; 390×844 : 376 → 530 px. Captures etroit-4-*.png.
 Effet sur la porte : ph-chat-offen (390, la palette garde le rail) bandes 23,53 → 22,04, strict 30,34 → 36,41 ; ph-chats inchangé.
+Seuil étroit passé à 389 px (demande de l'utilisateur, après le RENDU e44c5d1104) : 320/360 inchangés (326 px de messages) ; 390 garde
+le rail comme l'image ph-chat-offen (376 px de messages) ; ph-chat-offen revient à 23,53 | 30,33.

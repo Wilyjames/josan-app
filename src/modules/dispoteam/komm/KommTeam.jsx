@@ -208,7 +208,7 @@ function uhrFaellig(s) {
 /** La hauteur : de son bord haut au bas de la fenêtre (l'iframe de la maquette : 100dvh − l'en-tête).
  *  Rend aussi `mobil` : la requête `mq` de la maquette ((max-width:720px),(max-height:520px) and (max-width:1000px)),
  *  mesurée sur le conteneur comme elle l'était sur l'iframe. */
-function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` — sous 400 px, ouvrir un fil retire la bande d'onglets (kommRahmen.css) : on remesure
+function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` — sous 390 px, ouvrir un fil retire la bande d'onglets (kommRahmen.css) : on remesure
   const [mobil, setMobil] = useState(false);
   useLayoutEffect(() => {
     const el = ref.current;

@@ -18,9 +18,9 @@
    les jetons de la maison qui basculent (--tinte, --tx-muted, --flaeche) ; le clair est inchangé. */
 [data-theme=dark] .teamapp{--ink:var(--tinte);--icon:color-mix(in srgb,var(--tx-muted) 80%,var(--tinte));--faint:color-mix(in srgb,var(--tx-muted) 70%,var(--flaeche));--line:color-mix(in srgb,var(--tinte) 14%,var(--flaeche))}
 
-/* 08.11 KOMM-DESIGN-4 · DÉCIDÉ de A (06:03Z) : sous 400 px, un fil ouvert garde la place pour les messages (≥ 300 px à 320×640).
+/* 08.11 KOMM-DESIGN-4 · DÉCIDÉ de A (06:03Z) : sous 390 px (389 : la palette garde le rail à 390, ph-chat-offen ; seuil de A 400 abaissé sur sa demande), un fil ouvert garde la place pour les messages (≥ 300 px à 320×640).
    Le retour passe par la flèche de l'en-tête du fil (ansicht « list »), qui rend rubriques et onglets. */
-@media (max-width:399px){
+@media (max-width:389px){
   /* (0) la bande d'onglets Kommunikation (coque) se retire tant que le fil est ouvert — sans elle, 246 px au plus */
   .content:has(#komm-maquette .app[data-view="thread"])>.zentrale{display:none}
   /*    (la hauteur suit : useResthoehe remesure à chaque changement de vue, KommTeam.jsx) */
