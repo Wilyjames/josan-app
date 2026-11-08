@@ -32,4 +32,10 @@ describe("MA-Plan v22 · P1 (ordre)", () => {
   it("main.jsx l'importe (retirer cette ligne = l'ordre du 03.11)", () => {
     expect(readFileSync(new URL("../main.jsx", import.meta.url), "utf8")).toContain('import "./lib/maPlanV22.js"');
   });
+  it("mutant : la règle du bandeau SOMBRE porte vraiment le fond --navy (une règle vidée doit faire rougir)", () => {
+    const m = CSS.match(/\.mwk-aktion:has\(\.mwk-zeichen:is\(\.bestaetigen,\.geaendert\)\)\{([^}]*)\}/);
+    expect(m, "règle du bandeau sombre introuvable").not.toBeNull();
+    expect(m[1]).toContain("background:var(--navy)");
+    expect(m[1]).toContain("box-shadow:var(--sh-2)");
+  });
 });
