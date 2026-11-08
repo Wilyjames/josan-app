@@ -1,0 +1,1 @@
+dispo 2c6e70127c — C.rel-css. dk2.cjs : Wochenplan → tap sur une case → Kasten (#k2-detail) ; 8 tailles × clair/sombre réel. Chaque bouton est amené dans le champ puis testé par elementFromPoint au centre. 173 boutons : aucun couvert, ni par le J ni par autre chose. En mobile (fixe), le J passe SOUS la feuille.
