@@ -1,0 +1,42 @@
+L 320x568 {"lb":[286,568,0,320],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+L 390x844 {"lb":[562,844,0,390],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+L 568x320 {"lb":[4,155,58,187],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+L 667x375 {"lb":[15,210,109,238],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+L 844x390 {"lb":[22,225,197,326],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+L 1024x768 {"lb":[485,711,673,797],"hors":false,"ov":"auto","z":[36],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+L 1440x900 {"lb":[618,844,673,797],"hors":false,"ov":"auto","z":[36],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+D 320x568 {"lb":[286,568,0,320],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+D 390x844 {"lb":[562,844,0,390],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+D 568x320 {"lb":[4,155,58,187],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+D 667x375 {"lb":[15,210,109,238],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+D 844x390 {"lb":[22,225,197,326],"hors":false,"ov":"auto","z":[44],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+D 1024x768 {"lb":[485,711,673,797],"hors":false,"ov":"auto","z":[36],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
+D 1440x900 {"lb":[618,844,673,797],"hors":false,"ov":"auto","z":[36],"n":6,"cut":0} choix "Problem" → bouton "Problem
+▾" (avant "Allgemein
+▾")
