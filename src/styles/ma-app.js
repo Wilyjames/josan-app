@@ -1162,6 +1162,8 @@ export const MA_APP_CSS = `
    palette convertie (le prototype avait sa barre d'état au-dessus) ; le héros suit à 80 px du haut — la marge haute de
    .macontent (maison, 16 px) n'existe pas sous une page palette. La pastille de la cloche est DANS le rond (3 px). */
 .maapp .mx-top{padding-top:16px;padding-bottom:10px}
+/* La date et le salut / le titre 1,5 px plus haut que la cloche (heute-*.png, plan.png, mesuré ligne à ligne). */
+.maapp .mx-top .mx-hi{position:relative;top:-1.5px}
 /* Bureau (dk-*.png) : l'en-tête garde son pas d'avant (24 / 14), et pas d'avatar — « MA-13 · Profil » du panneau ouvre
    le même menu (kopfMenu.js), aucun geste perdu. */
 @media (min-width:1024px){.maapp .mx-top{padding-top:24px;padding-bottom:14px}.maapp .mx-top .mx-avb{display:none}}
