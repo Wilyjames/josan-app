@@ -1512,3 +1512,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:32Z : PROD = hotfix 305b0e8c27 (270100–270400, 270600, 270700 en prod) ; STAGING 98f6e38b86 (+270800). B3-r → B3-r2 session_013TyqLFQG2Hw89rVQJ9yLfy (semis k4 + charte cets 4fxz + m1).
 - 13:33Z : RENDU B.gs-m2 8918c15ecf relayé (cets, A) ; fenêtre gardée ouverte jusqu'au verdict cets.
 - 13:35Z : RENDU B1-r8 a73eec7395 relayé (k4/css/cets/A) ; dus heute-frei px + tap-team complet.
+- 13:37Z : Profil c1 74be / c2 766f relayé ; ESLint 0 vérifié ; Verfügbarkeit 320 → 4+3 demandé à c1-h.
