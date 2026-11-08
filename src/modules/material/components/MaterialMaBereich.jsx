@@ -25,6 +25,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
 import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
+import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
 // sans horodatage complet — date (avec année) + heure, fuseau Europe/Berlin.
@@ -242,8 +243,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             {["defekt","beschaedigt"].includes(uebergabeDetails[b.id]?.zustand)&&
               <label className="lbl">{tt("Mängel beschreiben (Pflicht)")}
                 <textarea className="inp ta" rows={3} value={uebergabeDetails[b.id]?.maengel||""} placeholder={tt("Mängel beschreiben (Pflicht)")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),maengel:e.target.value}}))}/></label>}
-            <input type="file" accept="image/*,application/pdf" className="no-print" onChange={async(e)=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
-              try{const pf=await prepFile(f,1600);setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),foto:pf}}));toast&&toast(tt("Foto/Dokument angehängt ✓"));}catch(err){toast&&toast(err.message,"err");}}}/>
+            <MaterialFotoAnhang foto={uebergabeDetails[b.id]?.foto||null} nurLesen={nurLesen} onFehler={(m)=>toast&&toast(m,"err")}
+              onFoto={(pf)=>{setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),foto:pf}}));if(pf)toast&&toast(tt("Foto/Dokument angehängt ✓"));}} />
             {/* Bloc 21 : les TROIS issues du destinataire — tout, partie, rien. */}
             {uebergabeDetails[b.id]?.teil&&<div className="ma-mat-handover-info">
               {/* n°312 : on ne peut recevoir que ce qui est là, et il ne
