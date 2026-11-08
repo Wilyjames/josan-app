@@ -12,9 +12,6 @@
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import "../maquette-ruecksetzung.css";
-import "./maquette-stunden.css";
-import "../maquette-anpassung.css";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze } from "../../../lib/woche.js";
@@ -47,11 +44,11 @@ const p2 = (n) => String(n).padStart(2, "0");
 const spanne = (a, b) => (a && b ? `${a} – ${b}` : "—");
 // SRC der Maquette : Pastille je Quelle
 const SRC = { ist: ["Ist", "g"], korr: ["abgerechnet", "o"], pruef: ["wird geprüft", "o"], plan: ["Ist fehlt", "r"], geplant: ["geplant", "p"] };
-const CHEV = <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>;
-const UHR = <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 6.5V12l3.5 2" /></svg>;
-const KAL = <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" /></svg>;
-const WARN = <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 17h.01" /></svg>;
-const SONNE = <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>;
+const CHEV = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>;
+const UHR = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 6.5V12l3.5 2" /></svg>;
+const KAL = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" /></svg>;
+const WARN = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 17h.01" /></svg>;
+const SONNE = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>;
 
 /** Eine Zeile des Verlaufs : die Quelle, wie die Lohnabrechnung sie nimmt. */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -74,11 +71,11 @@ export function zeile(e, heute) {
 function StdRow({ r, onOpen }) {
   const [l, c] = r.today ? ["läuft heute", "o"] : SRC[r.src];
   return (
-    <button className={"md-srow" + (r.geplant ? " md-dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
-      <span className="md-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="md-tx"><b>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
-      <span className={"md-mst md-" + c}>{tt(l)}</span>
-      <b className="md-hh">{fmtH(r.net)}</b>
+    <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
+      <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
+      <span className="mx-tx"><b>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
+      <span className={"mx-mst " + c}>{tt(l)}</span>
+      <b className="mx-hh">{fmtH(r.net)}</b>
     </button>
   );
 }
@@ -89,20 +86,20 @@ function WeekChart({ ws, sollMin }) {
   const max = Math.max(48 * 60, ...ws.map((w) => (w.v || w.plan) * 1.08)), bw = (W2 - pad) / ws.length, y = (v) => H - 18 - (v / max) * (H - 34);
   const soll = y(sollMin); const sH = Math.round(sollMin / 60);
   return (<>
-    <svg className="md-wchart" viewBox={`0 0 ${W2} ${H}`} role="img" aria-label={`Netto-Stunden je Woche, Soll ${sH} Stunden`}>
-      <line x1={pad} x2={W2} y1={soll} y2={soll} className="md-soll" />
-      <text x={pad - 4} y={soll + 3} className="md-ax" textAnchor="end">{sH}</text>
+    <svg className="mx-wchart" viewBox={`0 0 ${W2} ${H}`} role="img" aria-label={`Netto-Stunden je Woche, Soll ${sH} Stunden`}>
+      <line x1={pad} x2={W2} y1={soll} y2={soll} className="mx-soll" />
+      <text x={pad - 4} y={soll + 3} className="mx-ax" textAnchor="end">{sH}</text>
       {ws.map((w, i) => {
         const x = pad + i * bw + bw * 0.18, ww = bw * 0.64; const v = w.v || w.plan; const hy = y(v);
         return (<g key={w.key}>
           {/* Maquette : Klasse « cur » nur für eine geplante Woche ; geleistet = « b » (cur hat keine Regel) */}
-          <rect x={x} y={hy} width={ww} height={H - 18 - hy} rx="4" className={w.plan && !w.v ? "md-pl" : "md-b"} />
-          <text x={x + ww / 2} y={hy - 5} className="md-vl" textAnchor="middle">{Math.round(v / 60)}</text>
-          <text x={x + ww / 2} y={H - 4} className={"md-ax" + (w.cur ? " md-c" : "")} textAnchor="middle">{w.kw}</text>
+          <rect x={x} y={hy} width={ww} height={H - 18 - hy} rx="4" className={w.plan && !w.v ? "mx-pl" : "mx-b"} />
+          <text x={x + ww / 2} y={hy - 5} className="mx-vl" textAnchor="middle">{Math.round(v / 60)}</text>
+          <text x={x + ww / 2} y={H - 4} className={"mx-ax" + (w.cur ? " c" : "")} textAnchor="middle">{w.kw}</text>
         </g>);
       })}
     </svg>
-    <div className="md-wleg"><span><i className="md-b" />{tt("geleistet")}</span><span><i className="md-pl" />{tt("geplant")}</span><span><i className="md-sl" />Soll {sH} h</span></div>
+    <div className="mx-wleg"><span><i className="mx-b" />{tt("geleistet")}</span><span><i className="mx-pl" />{tt("geplant")}</span><span><i className="mx-sl" />Soll {sH} h</span></div>
   </>);
 }
 
@@ -185,64 +182,64 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
 
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
-  const leer = (t) => <div className="md-none" style={{ padding: "8px 16px" }}>{tt(t)}</div>;
+  const leer = (t) => <div className="mx-none" style={{ padding: "8px 16px" }}>{tt(t)}</div>;
   const liste = seg === "tag"
     ? (<>
-      {planned.length > 0 && <><div className="md-grp-l">{tt("Geplant")}</div>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
-      <div className="md-grp-l">{tt("Geleistet")}</div>
+      {planned.length > 0 && <><div className="mx-grp-l">{tt("Geplant")}</div>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
+      <div className="mx-grp-l">{tt("Geleistet")}</div>
       {done.length ? done.slice().reverse().map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />) : leer("Noch keine Einsätze.")}
     </>)
     : seg === "woche"
       ? (proWoche.length ? proWoche.slice().reverse().map((w) => (
-        <div key={w.key} className="md-srow md-st"><span className="md-tx"><b>KW {w.kw}{ws.some((x) => x.cur && x.kw === w.kw) ? " · " + tt("diese Woche") : ""}</b><small>{w.plan && !w.v ? tt("geplant") : `${tt("geleistet")} · ${w.n} ${tt("Einsätze")}`}</small></span><b className="md-hh">{fmtH(w.v || w.plan)}</b></div>
+        <div key={w.key} className="mx-srow st"><span className="mx-tx"><b>KW {w.kw}{ws.some((x) => x.cur && x.kw === w.kw) ? " · " + tt("diese Woche") : ""}</b><small>{w.plan && !w.v ? tt("geplant") : `${tt("geleistet")} · ${w.n} ${tt("Einsätze")}`}</small></span><b className="mx-hh">{fmtH(w.v || w.plan)}</b></div>
       )) : leer("Noch keine Wochen geplant."))
       : (proMonat.length ? proMonat.map((r) => (
-        <div key={r.mk} className="md-srow md-st"><span className="md-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{zu[r.mk] ? " · " + tt("abgeschlossen") : ""}</small></span><b className="md-hh">{fmtH(r.net)}</b></div>
+        <div key={r.mk} className="mx-srow st"><span className="mx-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{zu[r.mk] ? " · " + tt("abgeschlossen") : ""}</small></span><b className="mx-hh">{fmtH(r.net)}</b></div>
       )) : leer("Noch keine Einsätze."));
 
   return (
-    <div className="mad mq2-schirm" data-anker="mitarbeiter-stunden">
-      <div className="md-page">
-        <section className="md-hero md-sh2">
-          <div className="md-mnav">
+    <div className="maapp mq2-schirm" data-anker="mitarbeiter-stunden">
+      <div className="mx-page">
+        <section className="mx-hero mx-sh2">
+          <div className="mx-mnav">
             <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat">{CHEV}</button>
             <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
             <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat">{CHEV}</button>
           </div>
-          <div className="md-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
+          <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
-          <div className="md-meta"><span>{done.length} {tt("Einsätze")}</span>{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
+          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
         </section>
-        <div className="md-kpis">
-          <div className={"md-kpi " + (saldo >= 0 ? "md-g" : "md-r")}><small>{tt("Stundenkonto")}</small><b>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
-          <div className="md-kpi"><small>{tt("Resturlaub")}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{tt("davon verplant")}: —</span></div>
-          <button className={"md-kpi" + (miss.length ? " md-r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small>{tt("Ist-Zeit fehlt")}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
+        <div className="mx-kpis">
+          <div className={"mx-kpi " + (saldo >= 0 ? "mx-g" : "mx-r")}><small>{tt("Stundenkonto")}</small><b>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className="mx-kpi"><small>{tt("Resturlaub")}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{tt("davon verplant")}: —</span></div>
+          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small>{tt("Ist-Zeit fehlt")}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
         </div>
-        <section className="md-card">
-          <div className="md-sec-h"><h3>{tt("Netto je Woche")}</h3><small>KW {ws[0].kw} – {ws[ws.length - 1].kw}</small></div>
-          <div className="md-chartw"><WeekChart ws={ws} sollMin={sollWoche} /></div>
+        <section className="mx-card">
+          <div className="mx-sec-h"><h3>{tt("Netto je Woche")}</h3><small>KW {ws[0].kw} – {ws[ws.length - 1].kw}</small></div>
+          <div className="mx-chartw"><WeekChart ws={ws} sollMin={sollWoche} /></div>
         </section>
-        <section className="md-card">
-          <div className="md-sec-h"><h3>{tt("Verlauf")}</h3>
-            <span className="md-seg md-sm" style={{ marginLeft: "auto" }}>{[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]].map(([k, l]) => <button key={k} onClick={() => setSeg(k)} aria-pressed={seg === k ? "true" : "false"}>{tt(l)}</button>)}</span></div>
-          <p className="md-lead">{tt("So rechnet die Lohnabrechnung: vom Lohn-Manager abgerechnete Stunden zuerst, dann bestätigte Ist-Zeiten, sonst der Plan. Gezählt wird erst nach Schichtende. Storniert zählt nicht.")}</p>
+        <section className="mx-card">
+          <div className="mx-sec-h"><h3>{tt("Verlauf")}</h3>
+            <span className="mx-seg sm" style={{ marginLeft: "auto" }}>{[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]].map(([k, l]) => <button key={k} onClick={() => setSeg(k)} aria-pressed={seg === k ? "true" : "false"}>{tt(l)}</button>)}</span></div>
+          <p className="mx-lead">{tt("So rechnet die Lohnabrechnung: vom Lohn-Manager abgerechnete Stunden zuerst, dann bestätigte Ist-Zeiten, sonst der Plan. Gezählt wird erst nach Schichtende. Storniert zählt nicht.")}</p>
           {liste}
           <div style={{ height: "8px" }} />
         </section>
-        <section className="md-card">
-          <div className="md-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
-          <div className="md-ul">
-            <div className="md-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? "—" : `${total} ${tt("Tage")}`}</b></div>
-            <div className="md-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
-            <div className="md-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="md-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
-            <div className="md-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "md-gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
-            <div className="md-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="md-pl" style={{ width: "0%" }} /></div>
-            <div className="md-ur md-sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "md-gr" : ""} style={saldo < 0 ? { color: "var(--red)" } : undefined}>{saldoTx}</b></div>
-            <div className="md-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
-            <div className="md-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
-            {sk.fehlt && <p className="md-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
-            <p className="md-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>
-            <button className="md-btn md-line md-full" disabled title={tt("Kommt mit der Interaktionskarte")}>{SONNE}{tt("Urlaub beantragen")}</button>
+        <section className="mx-card">
+          <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
+          <div className="mx-ul">
+            <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? "—" : `${total} ${tt("Tage")}`}</b></div>
+            <div className="mx-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
+            <div className="mx-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
+            <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
+            <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: "0%" }} /></div>
+            <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : ""} style={saldo < 0 ? { color: "var(--st-gefahr)" } : undefined}>{saldoTx}</b></div>
+            <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
+            <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
+            {sk.fehlt && <p className="mx-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
+            <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>
+            <button className="mx-btn line full" disabled title={tt("Kommt mit der Interaktionskarte")}>{SONNE}{tt("Urlaub beantragen")}</button>
           </div>
         </section>
         <div style={{ height: "6px" }} />
@@ -260,19 +257,19 @@ function TagBlatt({ r, zu, onClose, onPlan }) {
   const rowsK = [["Plan", r.plan, r.planNet], ...(r.src === "ist" ? [["Ist (bestätigt)", r.ist, r.net]] : []),
     ...(r.korr ? [["Abgerechnet", r.korr.text || r.korr.label || "", r.net]] : [])];
   const pausen = (PAUSENREGEL || []).map((x) => `ab ${x.h} Std. → ${x.min} Min.`).join(", ");
-  const fuss = r.geplant ? <button className="md-btn md-line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen")}</button>
-    : r.src !== "plan" && !zu && !r.korr ? <button className="md-btn md-line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
-      : r.src === "plan" && !zu ? <button className="md-btn md-pri" onClick={onPlan || undefined} disabled={!onPlan}>{UHR}{tt("Zeiten erfassen")}</button> : null;
+  const fuss = r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen")}</button>
+    : r.src !== "plan" && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
+      : r.src === "plan" && !zu ? <button className="mx-btn pri" onClick={onPlan || undefined} disabled={!onPlan}>{UHR}{tt("Zeiten erfassen")}</button> : null;
   return (<>
     <BlattKopf icon={UHR} c="gold" t={`${r.d}., ${r.n}.${r.m}.${r.j}`} s={`${r.site}${r.fn ? " · " + r.fn : ""}`} onClose={onClose} />
-    <div className="md-sh-b">
-      <div className="md-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "md-on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
-      {r.korr && <div className="md-info" style={{ fontSize: "13px" }}><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}
-      {r.src === "plan" && <div className="md-sd-warn md-sm">{WARN}<span>{tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}
-      {r.geplant && <div className="md-info" style={{ fontSize: "13px" }}>{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
-      {zu && <div className="md-info" style={{ fontSize: "13px" }}>{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
-      <div className="md-info" style={{ fontSize: "12.5px", color: "var(--muted)" }}>{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>
+    <div className="mx-sh-b">
+      <div className="mx-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "mx-on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
+      {r.korr && <div className="mx-info" style={{ fontSize: "13px" }}><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}
+      {r.src === "plan" && <div className="mx-sd-warn sm">{WARN}<span>{tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}
+      {r.geplant && <div className="mx-info" style={{ fontSize: "13px" }}>{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
+      {zu && <div className="mx-info" style={{ fontSize: "13px" }}>{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
+      <div className="mx-info" style={{ fontSize: "12.5px", color: "var(--tx-muted)" }}>{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>
     </div>
-    {fuss && <div className="md-sh-f">{fuss}</div>}
+    {fuss && <div className="mx-sh-f">{fuss}</div>}
   </>);
 }

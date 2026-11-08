@@ -49,7 +49,7 @@ const P = {
   "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"4.5\" rx=\"1\"/><path d=\"M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4\"/>",
   "tool": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/>",
 };
-const COL = { red: ["var(--red)", "var(--red-s)"], gold: ["var(--gold-d)", "var(--gold-p)"], blue: ["var(--blue)", "var(--blue-s)"], amber: ["var(--amber)", "var(--amber-s)"], green: ["var(--green)", "var(--green-s)"] };
+const COL = { red: ["var(--st-gefahr)", "var(--st-gefahr-fl)"], gold: ["var(--mx-gold-tief)", "var(--akzent-weich)"], blue: ["var(--st-info)", "var(--mx-info-fl)"], amber: ["var(--st-warn)", "var(--st-warn-fl)"], green: ["var(--st-ok)", "var(--st-ok-fl)"] };
 
 /** ic(n, c) der Maquette : <svg class="i" viewBox="0 0 24 24">…</svg> */
 export function Ic({ n, c = "i" }) {
