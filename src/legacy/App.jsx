@@ -21429,7 +21429,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
         la bonne, et la redoubler ferait deux règles pour un seul fait. */}
     <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/>{seg==="team"&&<AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast}/>}
     {seg==="team"?(
-      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
+      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.seg==="fd"){setSeg("fd");return;}if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
     ):seg==="fd"?(<MaChatSchichten fuerDich data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):seg==="gs"?(<MaChatSchichten gesendet data={data} name={name} me={me} msgs={msgs} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):(<>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="ma";

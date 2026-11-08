@@ -1,0 +1,21 @@
+# ma-chat-plus — B.ma2 (voie hotfix, Mitarbeiter-App, côté MA seulement)
+
+Base : prod `coord/hotfix-accueil` @ 09734a96e (B, 07.11 : la prod a bougé depuis 6683a75aa).
+Plage de migrations (A) : 20261108220000-221999. Team DISPO : en pause, non touché.
+
+| tête | fonction | migration | banc pglite (mutant) | état |
+|---|---|---|---|---|
+| t-1 | statut personnel dans le chat (emoji fixe et/ou 60 signes, « nur heute ») | 20261108220000_ma_chat_status | src/__tests__/ma-chat-plus/status-pglite.test.js (STATUS_MUTANT=1 → ④ rouge) | RENDU |
+| t-2 | Umfragen dans les fils (groupe de Baustelle, privé, Abteilung) | 20261108220100_ma_chat_umfragen | src/__tests__/ma-chat-plus/umfragen-pglite.test.js (UMFRAGE_MUTANT=anlegen/abstimmen/lesen → ④ rouge) | RENDU |
+| t-1b | statut sans emoji de santé (🤒 retiré, remarque 1 C.aud-droits) ; m-ST1, m-ST2 (C.rel-dt) | 20261108220150_ma_chat_status_ohne_gesundheit | status-pglite ⑦ et ⑨ | RENDU (avec t-2) |
+| t-3 | Sprachnachrichten (enregistrement et lecture) | 20261108220200_ma_chat_sprachnachrichten | src/__tests__/ma-chat-plus/sprache-pglite.test.js (SPRACHE_MUTANT=ablegen/lesen → ④ rouge) | RENDU |
+
+## Lignes d'état
+- 07.11 t-1 : migration + RPC (setzen / meiner / lesen, porte du fil), écran « Mein Status » en tête du chat MA, puce à côté du nom ; banc 9/9, mutant rouge ; responsive 14 tailles 0 rouge (scripts/css-mobil/ma-chat-plus-responsive-t1.json).
+- 07.11 t-2 : migration + RPC (anlegen / abstimmen / schliessen / lesen, porte du fil, 20 par 24 h), carte dans la bulle, formulaire « Neue Umfrage » (📎 › 📊 Umfrage), message `umfrageId` ; banc 9/9, trois mutants rouges ; responsive 14 tailles 0 rouge (…-t2.json).
+- 07.11 t-1 ACCEPTÉ (C.rel-dt cxhl, C.aud-droits 8nvr). t-1b : 🤒 et « Krank » retirés (CHECK + setzen) ; m-ST1 puce qui passe à la ligne ; m-ST2 rangée des boutons hors de la colonne du FAB.
+- 07.11 t-3 : son en table bornée (1 Mo, 0,3–120 s, en-tête contrôlé, 30 et 15 Mo par 24 h), RPC ablegen / lesen / archivieren (porte du fil, aucun oracle), 🎤 dans la rangée d'envoi, lecteur dans la bulle, retrait = son vidé ; banc 9/9, deux mutants rouges ; responsive 14 tailles 0 rouge (…-t3.json).
+- 07.11 fusion de la prod a19e46998 (260f477f7), sans conflit ; bancs rejoués 2048/2048. Wilfrid (via B) : 🤒 « Krank » reste retiré, la migration 220150 est définitive.
+- 07.11 t-3 : C.aud-droits ACCEPTÉ (nvdc) ; C.rel-dt REJET MJ-S1 (chfb) → le libellé « Anhängen » est caché dans la rangée (aria-label gardé) ; vrai tap au 🎤 14 tailles × clair/sombre : 84 rouges avant, 0 après (scripts/css-mobil/ma-chat-plus-tap-t3*.json). SQL non touché.
+- 07.11 ANKER-APP-A-POSER régénéré sur la tête (règle A jtss) : data-anker littéraux 3 158 → 3 182, K16 185 → 187 (ancres des trois têtes) ; leser-anker-poser 21/21, ⑬ vert.
+- 07.11 fusion de la prod d853e899c1 : conflit MaChatSchichten.jsx (pastilles Material v22) → MitgliedPastille ET StatusPuce gardées ; ANKER régénéré (3 168 → 3 184) ; vitest 593/593, ESLint touchés 0, total 200 = base, liens, refus, responsive 0, vrai tap 0/28.
