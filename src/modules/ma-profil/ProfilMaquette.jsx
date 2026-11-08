@@ -98,7 +98,7 @@ const Kopf = ({ n, t, sub }) => (
     </span>
   </div>);
 
-export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} , aktionen = null}) {
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} , aktionen = null, unterschriften = null}) {
   const ui = uiRoh || {};
   // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
   // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
@@ -717,8 +717,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // Naht der Bänke (test seam) : die Gesten samt ihren nurLesen-Wachen, damit eine Bank sie DIREKT aufrufen kann, ohne den (unter nurLesen
   // abwesenden) Knopf. Callback-Ref der Wurzel : läuft beim Commit, nie im Render. Die App übergibt nichts → kein Effekt.
   const aktRef = aktionen ? (el) => { if (el) aktionen({ updMe, speichern, cycVerf, addQuali, upFoto, fotoWeg, savePassword, panneMelden, fahrzeugAnfragen, problemMelden, fgMelden, fgKomme, fgZurueck, fgAbsagen }); } : undefined;
-  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg];
-  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, fuss };
+  // FIX-TANK 08.11 (n°26) : « Meine Unterschriften » (montée par App.jsx, passée ici) est une carte du Profil, AVANT le pied (Abmelden) ;
+  // au bureau, en bas de la colonne de gauche (spalten.js). Elle venait après « Abmelden », seule et en pleine largeur.
+  const sUnters = unterschriften ? <div className="mx-prof-unters" id="pf-unters" key="unters">{unterschriften}</div> : null;
+  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg, sUnters];
+  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, "pf-unters": sUnters, fuss };
   return (
     <>
       <style>{PROFIL_STIL}</style>

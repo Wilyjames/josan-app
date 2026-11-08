@@ -86,6 +86,21 @@ export const PROFIL_STIL = `
    que les blocs mx- du Profil, sans toucher App.jsx. */
 .maapp .mx-prof-page ~ .sec{margin:var(--r-m) var(--sp-4) 0;border:0;border-radius:var(--mx-r);box-shadow:var(--sh-2);background:var(--flaeche)}
 @media (min-width:1024px){.maapp .mx-prof-page ~ .sec{margin:var(--r-l) var(--sp-6) var(--sp-6)}}
+/* FIX-TANK 08.11 (n°26) : « Meine Unterschriften » (modules/ma/MeineUnterschriften.jsx, montée par App.jsx) prend la carte de section
+   du Profil (.mx-card .mx-pfs, en-tête .mx-pfs-h, pastille au trait) au lieu de .sec / .sec-h ✍ / citations à filet gauche */
+.maapp .macontent.macontent .mx-prof-unters>.sec{margin:0;background:var(--flaeche);border-radius:var(--mx-r);box-shadow:var(--sh-2);padding:calc(var(--sp-3) + var(--sp-1) / 2) var(--sp-4);display:flex;flex-direction:column;gap:calc(var(--sp-2) + var(--sp-1) / 2);border:0}
+.maapp .macontent.macontent .mx-prof-unters>.sec>.sec-h{display:flex;gap:calc(var(--sp-2) + var(--sp-1) / 2);align-items:center;padding:0;margin:0;border:0;box-shadow:none;background:none}
+.maapp .macontent.macontent .mx-prof-unters .sec-h::after{display:none}
+.maapp .macontent.macontent .mx-prof-unters .sec-h .sec-n{line-height:0;overflow:hidden;flex:none;justify-content:center;align-items:center;width:calc(var(--sp-6) - var(--sp-1) / 2);height:calc(var(--sp-6) - var(--sp-1) / 2);border-radius:calc(var(--sp-2) + var(--sp-1) / 4);display:flex;background:var(--akzent-weich);font-size:0;color:transparent}
+.maapp .macontent.macontent .mx-prof-unters .sec-n::before{content:"";width:var(--mx-ic-m,1.125em);height:var(--mx-ic-m,1.125em);background:var(--mx-gold-tief);-webkit-mask:var(--pf-feder) center/contain no-repeat;mask:var(--pf-feder) center/contain no-repeat;--pf-feder:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4M14 20h6'/%3E%3C/svg%3E")}
+.maapp .macontent.macontent .mx-prof-unters .sec-t{font-size:var(--mx-fs-sm);letter-spacing:.06em;font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .macontent.macontent .mx-prof-unters .sec-b{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:0}
+.maapp .macontent.macontent .mx-prof-unters .hint{margin:0;padding:0;border:0;background:none;font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.4}
+.maapp .macontent.macontent .mx-prof-unters .drow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);padding:calc(var(--sp-2) + var(--sp-1) / 2) var(--sp-3);border-radius:var(--sp-3);background:var(--grund);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie-weich)}
+.maapp .macontent.macontent .mx-prof-unters .drow .b{flex:1 1 100%;min-width:0;width:auto;font-weight:600;color:var(--tinte)}
+.maapp .macontent.macontent .mx-prof-unters .drow .mono{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .macontent.macontent .mx-prof-unters .drow .fns{flex:1 1 100%;margin:0;padding:0;border:0;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .macontent.macontent .mx-prof-unters .drow .linkbtn{color:var(--mx-gold-tief);font-weight:var(--fw-text);margin-left:auto}
 /* FIX-TANK 08.11 (n°35) : « Datum wählen » (DatumFeld vide) droit comme les autres placeholders du Profil, plus en italique ; le natif reste */
 .maapp .mx-prof-page .datum-feld.leer .datum-anzeige{font-style:normal;color:var(--tx-muted)}
 
