@@ -8,7 +8,7 @@
 // ③ COMMANDES (dt svvg) : à 320×568 et 844×390 au toucher et à 1440, les onglets du rail et les boutons de l'en-tête du fil ≥ 44 × 44 ;
 //    la saisie vide, à 320 comme ailleurs : le texte indicatif sur UNE ligne (scrollHeight ≤ clientHeight).
 // ④ h5cg (KOMM-11) : cibles des rubriques au toucher, rond ⌃ entier.
-// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu|h5cg|chev] ; MUTANT=ziele | hoch | breit | h5cg | rond | chevsicht (CSS) → le banc doit être rouge ;
+// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu|h5cg|chev] ; MUTANT=ziele | hoch | breit | h5cg | rond | chevsicht | menuraus (CSS) | ohnewarten → le banc doit être rouge ;
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
 import { chromium } from "playwright";
@@ -21,6 +21,7 @@ const args = process.argv.slice(2);
 const NUR = args.includes("--nur") ? args[args.indexOf("--nur") + 1] : null;
 const MUTANT = process.env.MUTANT || "";
 const MUT_CSS = {
+  menuraus: '#komm-maquette [data-anker="team.blase.menu"] button:last-child{position:fixed!important;top:130vh!important;left:0!important}',
   breit: "#komm-maquette.teamapp .reacts button{min-width:var(--tap)!important}",
   ziele: "#komm-maquette.teamapp .chip::after,#komm-maquette.teamapp .rail .rb.sm::after,#komm-maquette.teamapp .reacts button::after{content:none!important}#komm-maquette.teamapp .reacts button,#komm-maquette.teamapp .rail .rb.sm{min-width:0!important;min-height:0!important}",
   h5cg: "#komm-maquette.teamapp :is(.km-vorschau-btn,.pf-akte,.rolesel,.ib)::after{content:none!important}#komm-maquette.teamapp :is(.tgl,.rq-all,.btn,#text,#lq,.pinbar,input.inp){min-height:0!important;height:32px!important}",
@@ -48,6 +49,7 @@ async function team(w, h, touch) {
   for (const a of ["zentrale.kommunikation.showroom", "zentrale.kommunikation.team.showroom"]) await klick(pa, a);
   await pa.waitForSelector("#komm-maquette.teamapp", { state: "attached", timeout: 30000 });
   if (MUT_CSS[MUTANT]) await pa.addStyleTag({ content: MUT_CSS[MUTANT] });
+  if (MUTANT === "ohnewarten") await pa.evaluate(() => { window.__k9OhneWarten = true; });
   await pa.waitForTimeout(1000);
   return { ctx, pa };
 }
@@ -56,8 +58,14 @@ async function team(w, h, touch) {
 // la droite, le haut et le bas (elementFromPoint : un ::after qui déborde compte, un voisin ou un séparateur qui le recouvre ne compte
 // pas) ; largeur et hauteur ≥ 44. Plus les 4 diagonales à ±15 (une cible ronde de 44 compte : le hit-test suit border-radius).
 const PUNKTE = [[-15, -15], [15, -15], [-15, 15], [15, 15]];
-const CIBLE = ([sel, PUNKTE]) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => {
+// KOMM-11 (décision A 22:09Z) : après le défilement, DEUX IMAGES avant le hit-test — la visibilité du ⌄ (view-timeline) et la place du
+// menu (recalé au scroll) ne sont à jour qu'à l'image suivante ; sans cette attente, le ⌄ sortait « 0×0 » au hasard (mutant ohnewarten).
+// vonWeg : l'élément part d'abord hors du fil (le ⌄ y est caché), pour que l'attente soit toujours éprouvée. drin : boîte dans la fenêtre.
+const CIBLE = async ([sel, PUNKTE, vonWeg = false]) => { const res = []; for (const e of [...document.querySelectorAll(sel)].filter((x) => x.getClientRects().length)) res.push(await (async () => {
+  const feld = vonWeg && e.closest(".msgs");
+  if (feld) { feld.scrollTop = e.getBoundingClientRect().top - feld.getBoundingClientRect().top > feld.clientHeight / 2 ? 0 : feld.scrollHeight; await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); }
   e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+  if (!window.__k9OhneWarten) await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
   const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   const auf = (x, y) => { const p = document.elementFromPoint(x, y); return !!p && (p === e || e.contains(p)); };
   const weit = (dx, dy) => { let n = 0; while (n < 40 && auf(cx + dx * (n + 1), cy + dy * (n + 1))) n++; return n; };
@@ -65,8 +73,9 @@ const CIBLE = ([sel, PUNKTE]) => [...document.querySelectorAll(sel)].filter((e) 
   const daneben = [];
   if (ausdehnung[0] < 44 || ausdehnung[1] < 44) { const p = document.elementFromPoint(cx, cy + 23) || document.elementFromPoint(cx, cy); daneben.push(["étendue", ausdehnung.join("×"), p ? (p.getAttribute("data-anker") || p.tagName + "." + String(p.className).slice(0, 24)) : "rien"]); }
   for (const [dx, dy] of PUNKTE) if (!auf(cx + dx, cy + dy)) { const p = document.elementFromPoint(cx + dx, cy + dy); daneben.push([dx, dy, p ? (p.getAttribute("data-anker") || p.tagName + "." + String(p.className).slice(0, 24)) : "rien"]); }
-  return { was: e.getAttribute("data-anker") || e.getAttribute("aria-label") || e.textContent.trim().slice(0, 12), box: [Math.round(r.width), Math.round(r.height)], ausdehnung, daneben };
-});
+  const drin = r.left >= -0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5;
+  return { was: e.getAttribute("data-anker") || e.getAttribute("aria-label") || e.textContent.trim().slice(0, 12), box: [Math.round(r.width), Math.round(r.height)], ausdehnung, daneben, drin };
+})()); return res; };
 
 // ② menu : appui long par de VRAIS événements tactiles (CDP), puis tap.
 const appuiLong = async (cdp, x, y, ms) => {
@@ -190,18 +199,25 @@ try {
       if (!b) { rot.push({ g, was: "bulle", art: "fehlt" }); await ctx.close(); continue; }
       const chev = await pa.evaluate((id) => { const c = document.querySelector(`#komm-maquette .m[data-m="${id}"] .chev`); return c ? getComputedStyle(c).display : "aucun"; }, b.id);
       if (chev === "none" || chev === "aucun") rot.push({ g, was: "⌄", art: "invisible", sur: chev });
-      else { const c = await pa.evaluate(CIBLE, [`#komm-maquette .m[data-m="${b.id}"] .chev`, PUNKTE]); if (!c[0] || c[0].daneben.length) rot.push({ g, was: "⌄", art: "cible<44", daneben: c[0] && c[0].daneben.slice(0, 3) }); }
+      else { const c = await pa.evaluate(CIBLE, [`#komm-maquette .m[data-m="${b.id}"] .chev`, PUNKTE, true]); if (!c[0] || c[0].daneben.length) rot.push({ g, was: "⌄", art: "cible<44", daneben: c[0] && c[0].daneben.slice(0, 3) }); }
+      // Réactions : des cibles quand le menu est FERMÉ (décision A 22:09Z : un menu ouvert recouvre ce qui est dessous, c'est son rôle).
+      { const rx = await pa.evaluate(CIBLE, ["#komm-maquette .msgs .reacts button", PUNKTE]); for (const z of rx) if (z.daneben.length) rot.push({ g, was: "réaction " + z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 2) }); }
+      const b2 = await blase(pa, false); if (b2) Object.assign(b, b2);   // la bulle a pu défiler : on la retrouve
       await appuiLong(cdp, b.x, b.y, 120); await pa.waitForTimeout(300);
       if (await menuDa(pa)) rot.push({ g, was: "appui-court", art: "ouvre-le-menu" });
       await appuiLong(cdp, b.x, b.y, 650); await pa.waitForTimeout(500);
       const m = await menuDa(pa);
-      if (m) { const mc = await pa.evaluate(CIBLE, ['#komm-maquette [data-anker="team.blase.menu"] button', PUNKTE]); for (const z of mc) if (z.daneben.length) rot.push({ g, was: "menu " + z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 2) }); }
-      { const rx = await pa.evaluate(CIBLE, ["#komm-maquette .msgs .reacts button", PUNKTE]); for (const z of rx) if (z.daneben.length) rot.push({ g, was: "réaction " + z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 2) }); }
+      if (m) { const mc = await pa.evaluate(CIBLE, ['#komm-maquette [data-anker="team.blase.menu"] button', PUNKTE]); for (const z of mc) { if (z.daneben.length) rot.push({ g, was: "menu " + z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 2) }); if (!z.drin) rot.push({ g, was: "menu " + z.was, art: "hors-écran", box: z.box }); } }
       if (!m) rot.push({ g, was: "appui-long", art: "pas-de-menu" });
       else if (m.t < m.ft - 1 || m.u > m.fu + 1) rot.push({ g, was: "menu", art: "hors-du-fil", box: [m.t, m.u, m.ft, m.fu].map(Math.round) });
       else if (!m.mark) rot.push({ g, was: "menu", art: "sans-Markieren" });
       else {
-        const mk = await pa.$eval('#komm-maquette [data-anker="team.markieren"]', (e) => { e.scrollIntoView({ block: "nearest", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: e.textContent.trim() }; });
+        // KOMM-11 : le défilement déclenche le recalage du menu (BlasenMenue : scroll + ResizeObserver, une image plus tard) ; on mesure
+        // après deux images, sinon le toucher vise l'ancienne place (cause de l'instabilité : le menu bougeait sous le doigt). `vorher` est journalisé.
+        const mk = await pa.$eval('#komm-maquette [data-anker="team.markieren"]', async (e) => { const v = e.getBoundingClientRect(); e.scrollIntoView({ block: "nearest", behavior: "instant" });
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const r = e.getBoundingClientRect();
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: e.textContent.trim(), vorher: Math.round(v.top) }; });
+        if (process.env.K9_SPUR) console.log("markieren", g, mk.vorher, "→", Math.round(mk.y));
         await pa.touchscreen.tap(mk.x, mk.y); await pa.waitForTimeout(900);
         const ok = await pa.evaluate((t) => document.body.innerText.includes(t === "Markieren" ? "Markiert" : "Markierung entfernt"), mk.t);
         if (!ok) rot.push({ g, was: "Markieren", art: "pas-de-toast" });
