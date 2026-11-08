@@ -1,7 +1,7 @@
 -- =============================================================================
 -- LAUF 4 · B.ks3 · KOMM E8 (demande A p9k5) — LE LIEN D'UNE ANFORDERUNG VERS SA
 -- SOURCE (« Schwarzes Brett · 4 von 8 », « Unterweisung Gleisbereich · 2 von 5 »).
--- 08.11.2026, numéro PROVISOIRE 20261108270500 (A donne le définitif).
+-- 08.11.2026, numéro DÉFINITIF 20261108270500 (A, vg6i).
 -- Base : coord/komm-serveur-2 5e47f00c73 (270100 redéfinit team_anforderung_titel,
 -- _fluss, _details_rein : AUCUNE des trois n'est recopiée ici, elles restent à 270100).
 -- =============================================================================

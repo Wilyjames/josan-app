@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · LAUF 4 · B.ks3 — KOMM E8 (A p9k5) — 20261108270500 (PROVISOIRE) :
+//  08.11.2026 · LAUF 4 · B.ks3 — KOMM E8 (A p9k5) — 20261108270500 (définitif) :
 //  le lien d'une Anforderung vers sa source (« Quelle · n von m »), sous un vrai
 //  Postgres (PGlite), monde team-t2k.
 //  ① création avec source → bezug { konv, quelle, nachricht } posé par le serveur

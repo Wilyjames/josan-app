@@ -3,7 +3,7 @@
 Branche `coord/komm-e8-bezug` : base 789859abbb, puis fusion avance-rapide de coord/komm-serveur-2 5e47f00c73
 (pour s'appuyer sur 270100 sans conflit : _vertrag.js et manifeste s'ajoutent APRÈS ks2).
 
-- Migration `20261108270500_team_anforderung_bezug_quelle.sql` (numéro PROVISOIRE, A donne le définitif).
+- Migration `20261108270500_team_anforderung_bezug_quelle.sql` (numéro DÉFINITIF, A vg6i).
   Nouvelles : team_anforderung_quelle(jsonb, uuid), team_anforderung_details_lesbar(jsonb, uuid) — service_role seul.
   Recopiées de 203000 (aucune redéfinie par ks2) : team_anforderung_stellen, team_anforderungen_lesen, team_fuer_dich_lesen.
   NON recopiées : team_anforderung_titel / _fluss / _details_rein (restent à 270100, ks2).
@@ -15,4 +15,4 @@ Branche `coord/komm-e8-bezug` : base 789859abbb, puis fusion avance-rapide de co
 - Hors champ : DM (KV chat:konv, sans table de droits) → refusés à la création (22023).
 
 ## État
-- 08.11.2026 — RENDU (tête : voir le dernier commit de la branche).
+- 08.11.2026 — RENDU adf873092b ; numéro 270500 confirmé définitif par A (vg6i).

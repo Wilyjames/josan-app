@@ -104,7 +104,7 @@ export const GRUPPE_NACHRICHT = Object.freeze(["am", "bestaetigt", "bestaetigt_v
 export const GRUPPEN_DRINGEND = Object.freeze({ RPC: Object.freeze(["team_gruppe_dringend_senden(uuid, text, text)"]) });
 
 // ============================================================
-//  08.11.2026 · B.ks3 — KOMM E8 (A p9k5), pour KOMM-9. Ajout seul. 20261108270500 (PROVISOIRE).
+//  08.11.2026 · B.ks3 — KOMM E8 (A p9k5), pour KOMM-9. Ajout seul. 20261108270500 (définitif, A vg6i).
 // ============================================================
 
 /** E8 · le lien d'une Anforderung vers sa source (« Quelle · n von m »).
