@@ -138,8 +138,8 @@ export const MA_APP_CSS = `
 .maapp .mx-avs .mx-av:first-child{margin-left:0}
 
 /* Woche */
-.maapp .mx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:4px 14px 16px}
-.maapp .mx-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;background:var(--grund);font-size:var(--mx-fs-xs);color:var(--tx-muted)}
+.maapp .mx-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;--mxw-r:calc((var(--sp-3) + var(--sp-4)) / 2);--mxw-h:calc((var(--sp-1) + var(--sp-2)) / 4);--mxw-e:max(var(--mxw-h), calc((7 * var(--mx-ziel) + 2 * var(--mxw-r) - 100%) / 2));padding:var(--sp-1) max(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e))) var(--sp-4);margin-inline:min(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e)))} /* 9nzm ① (jeton A 12:58Z, 2b) : la cellule entière est la cible, ≥ --mx-ziel ; gap 0, la pastille garde sa taille (bord transparent : un demi-écart, ou au téléphone ce qu'il faut pour garder la pastille d'avant, (100vw − 2·--sp-7)/7 ; là où 7 cellules tiennent, dessin et positions identiques à la maquette) ; ≤ 359 px la rangée prend 7 × --mx-ziel en débordant de la marge de la carte, sans défilement de la page. */
+.maapp .mx-day{min-width:var(--mx-ziel);min-height:var(--mx-ziel);border:solid transparent;border-width:0 max(var(--mxw-h), calc((var(--mx-ziel) - (100vw - 2 * var(--sp-7)) / 7) / 2));background-clip:padding-box;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;background:var(--grund);font-size:var(--mx-fs-xs);color:var(--tx-muted)}
 .maapp .mx-day b{font-size:var(--mx-fs-lg);color:var(--tinte);font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
 .maapp .mx-day i{font-style:normal;font-size:var(--mx-fs-xxs);font-weight:var(--fw-text);color:var(--mx-gold-tief);height:13px}
 .maapp .mx-day.off i{color:var(--mx-blass)}
