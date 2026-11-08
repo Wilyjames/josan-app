@@ -39,7 +39,7 @@ const BEWEGUNG_LABEL = {
   auszahlung: "Auszahlung",
 };
 
-function BelegUpload({ anfrage, onEinreichen, toast }) {
+export function BelegUpload({ anfrage, onEinreichen, toast }) {
   // Wortlaut 47.2 : PLUSIEURS tickets par demande (Multitank) — chaque
   // photo est lue par l'OCR, la somme fait le Vorschlag.
   const [fotos, setFotos] = useState([]);      // [{ name, type, data }]
@@ -253,7 +253,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
 //  le gestionnaire n'a pas tranché, le nachreichen est ouvert ; après, le
 //  magasin le refuse avec son motif et renvoie au fil de discussion.
 // ============================================================
-function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
+export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
   const [offen, setOffen] = useState(false);
   const [fotos, setFotos] = useState([]);
   const [betrag, setBetrag] = useState("");
