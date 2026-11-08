@@ -738,9 +738,9 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // `chat/ChatStatus` (`if (!geladen) return null` — pas un compte Mitarbeiter lu, l'écran ne devine pas), `chat/MaGesendet`
       // (`if (liste === null) return null` — la liste pas encore lue), `maHeute/FuerDichPlatz` (son seul enfant, MaFuerDich, se tait
       // comme lui), `maHeute/HeuteHeld` (`if (!schicht) return null` — pas de Schicht aujourd'hui) et `maHeute/SchichtFahrgemeinschaft`
-      // (`if (!f) return null` — pas de Fahrgemeinschaft). Tous PEIGNENT nourris : modules/anforderungen/__tests__/tausch-ansicht,
-      // modules/chat/__tests__/ma-chat-status-ui, modules/chat/__tests__/gesendet-ansicht, modules/maHeute/__tests__/ma2-heute-frei-frist,
-      // modules/maHeute/__tests__/ma-cablage-checkin et modules/maHeute/__tests__/ma-cablage-barre-schicht.
+      // (`if (!f) return null` — pas de Fahrgemeinschaft). Tous PEIGNENT nourris, mutant `return null` ROUGE : modules/chat/__tests__/ma-chat-status-ui (ChatStatus)
+      // et modules/dispoteam/__tests__/komm-schirm-nourri (MaFuerDich, FuerDichPlatz, MaGesendet, HeuteHeld,
+      // SchichtFahrgemeinschaft — rendus avec l'état que leur lecture poserait).
       "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet", "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
