@@ -21,7 +21,7 @@ export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
 
 export function NichtInAnsicht({ onZurueck }) {
   return (
-    <div className="mx-chat mx-b2-team" data-anker="team.ma.gruppe.ansicht">
+    <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe.ansicht">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><TeamB2Icon id="zurueck" /></button>
         <span className="mx-tx"><b>{"Gruppe"}</b><small>{NICHT_IN_ANSICHT}</small></span>

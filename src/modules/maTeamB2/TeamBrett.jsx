@@ -14,7 +14,7 @@ export default function TeamBrett({ ansicht: a, laeuft = null, hinweis = null, n
   onBestaetigen = () => {}, onZuruecknehmen = () => {}, onZurueck = undefined }) {
   if (!a) return null;
   return (
-    <div className="mx-chat mx-b2-team" data-anker="team.ma.brett">
+    <div className="mx-chat mx-team mx-team-brett" data-anker="team.ma.brett">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><I id="zurueck" /></button>
         <span className="mx-cav lg" style={{ "--c": "var(--lila)" }}><I id="brett" /></span>
@@ -24,8 +24,8 @@ export default function TeamBrett({ ansicht: a, laeuft = null, hinweis = null, n
         <div className="mx-sysm"><I id="schloss" />{a.hinweis}</div>
         {a.karten.map((k) => (
           <Fragment key={k.id}>
-            {k.tag && <div className="mx-b2-tag">{k.tag}</div>}
-            <div className="mx-b2-row" data-mid={k.id}>
+            {k.tag && <div className="mx-sysm">{k.tag}</div>}
+            <div className="mx-bm" data-mid={k.id}>
               <div className="mx-who">{k.wer}{k.rolle && <small>{" · " + k.rolle}</small>}</div>
               <div className="mx-bb">
                 <div className={"mx-acard" + (k.gelesen ? " ok" : "")}>
@@ -34,12 +34,12 @@ export default function TeamBrett({ ansicht: a, laeuft = null, hinweis = null, n
                   {k.fuer && <small>{k.fuer}</small>}
                   {k.erneut && <small><b>{"Geändert · bitte erneut lesen"}</b></small>}
                   {k.knopf && !nurLesen && (
-                    <button type="button" className="mx-btn pri" data-a="w-todo" data-v={k.id} disabled={laeuft === k.id}
+                    <button type="button" className="mx-btn sm pri" data-a="w-todo" data-v={k.id} disabled={laeuft === k.id}
                       onClick={() => onBestaetigen(k.id)}><I id="haken" />{a.knopf}</button>
                   )}
-                  {k.gelesen && <span className="mx-b2-ok"><I id="haken" />{"Gelesen & verstanden · bestätigt"}</span>}
+                  {k.gelesen && <span className="mx-okl"><I id="haken" />{"Gelesen & verstanden · bestätigt"}</span>}
                   {k.gelesen && !nurLesen && (
-                    <button type="button" className="mx-btn line" data-a="w-undo" data-v={k.id} disabled={laeuft === k.id}
+                    <button type="button" className="mx-btn sm line" data-a="w-undo" data-v={k.id} disabled={laeuft === k.id}
                       onClick={() => onZuruecknehmen(k.id, k.titel)}><I id="zurueckziehen" />{"Bestätigung zurücknehmen"}</button>
                   )}
                 </div>
@@ -50,8 +50,8 @@ export default function TeamBrett({ ansicht: a, laeuft = null, hinweis = null, n
         ))}
         {nurLesen && <div className="mx-b2-grund" role="note">{NUR_LESEN_BRETT}</div>}
         {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
-        <div className="mx-sysm"><I id="pin" />{a.fuss}</div>
       </div>
+      <div className="mx-ro"><I id="pin" />{a.fuss}</div>
     </div>
   );
 }

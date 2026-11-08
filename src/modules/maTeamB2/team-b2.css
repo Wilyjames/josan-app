@@ -1,30 +1,14 @@
 /* ============================================================
    08.11.2026 · LAUF 4 · B2 — sous-écrans Team MA (groupe, Sakra-Kanal, Schwarzes Brett).
-   Construits sur les composants de la palette MA (src/styles/ma-app.js : .mx-chat, .mx-ch-h,
-   .mx-msgs, .mx-sysm, .mx-bb, .mx-who, .mx-tm2, .mx-acard, .mx-btn, .mx-comp, .mx-sheet,
-   .mx-sh-*, .mx-mrow, .mx-av, .mx-cav, .mx-ib0, .mx-scrim). Écrit à la main : seulement ce
-   que la palette ne dit pas. Jetons MA seuls, aucune couleur en dur, aucun !important.
+   Tout le reste vient de la palette MA (src/styles/ma-app.js, sections Team / Chat / Sheet :
+   .mx-chat .mx-ch-h .mx-cbar .mx-msgs .mx-sysm .mx-bm(.me) .mx-who .mx-bb .mx-txt .mx-tm2
+   .mx-acard .mx-btn.sm .mx-okl .mx-comp .mx-sendb .mx-ro .mx-scrim .mx-sheet .mx-sh-* .mx-sub .mx-av
+   .mx-cav .mx-ib0) ; la coque (bord à bord dans .macontent) vient de team-b1.css de B1-r2, sous
+   la racine .mx-team, chargée par son conteneur. Ici, à la main, seulement ce que la palette
+   ne dit pas — jetons MA seuls, aucune couleur en dur, aucun !important. Liste pour A1.
    ============================================================ */
-/* (0,3,0) : la palette pose .mx-chat{height:100%;min-height:0} ; le sous-écran remplit la hauteur sous la barre. */
-.maapp .mx-chat.mx-b2-team{height:auto;min-height:calc(100dvh - var(--mx-tabbar-h, 0px))}
-.maapp .mx-b2-team .mx-av{font-style:normal}
-.maapp .mx-b2-team .mx-ch-h{position:sticky;top:0;z-index:2}
-.maapp .mx-b2-team .mx-comp{position:sticky;bottom:calc(var(--mx-tabbar-h, 0px) + env(safe-area-inset-bottom, 0px));z-index:2}
-.maapp .mx-b2-team .mx-msgs{overflow:visible}
-/* une bulle et son auteur ; les miennes à droite */
-.maapp .mx-b2-row{display:flex;flex-direction:column;align-items:flex-start;max-width:min(560px, 86%)}
-.maapp .mx-b2-row.mx-me{align-self:flex-end;align-items:flex-end}
-/* la pastille du jour, au centre du fil */
-.maapp .mx-b2-tag{align-self:center;margin:6px 0 2px;padding:4px 10px;border-radius:8px;background:var(--flaeche);box-shadow:0 1px 0 var(--linie);font-size:var(--fs-xs);font-weight:var(--fw-text);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.04em}
-/* la barre épinglée du Sakra-Kanal */
-.maapp .mx-b2-pin{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--flaeche);box-shadow:0 1px 0 var(--linie);font-size:var(--fs-sm);color:var(--tx-body);min-width:0}
-.maapp .mx-b2-pin span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.maapp .mx-b2-pin b{margin-right:6px;color:var(--tinte)}
-/* l'état « bestätigt » d'une carte, et le lieu d'un rapport */
-.maapp .mx-b2-ok{display:flex;align-items:center;gap:6px;color:var(--st-ok);font-weight:var(--fw-text);font-size:var(--fs-md)}
-.maapp .mx-b2-ort{display:flex;align-items:center;gap:5px;color:var(--tx-muted);font-size:var(--fs-sm)}
-.maapp .mx-b2-ort svg{width:15px;height:15px}
-/* la ligne d'un motif (viewAs, geste refusé) sous le fil ou dans la fiche */
-.maapp .mx-b2-grund{font-size:var(--fs-sm);color:var(--tx-muted);text-align:center}
-.maapp .mx-b2-team .mx-acard .mx-btn{align-self:stretch}
-.maapp .mx-b2-team .mx-acard .mx-btn[aria-disabled="true"]{opacity:.45}
+/* le lieu d'un rapport, sous son texte (Sakra-Kanal) */
+.maapp .mx-team .mx-b2-ort{display:flex;align-items:center;gap:5px;color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-team .mx-b2-ort svg{width:15px;height:15px}
+/* le motif d'un geste refusé (viewAs, « verlassen »), sous le fil ou dans la fiche */
+.maapp .mx-team .mx-b2-grund{font-size:var(--fs-sm);color:var(--tx-muted);text-align:center}

@@ -40,7 +40,7 @@ describe("modèle du Sakra-Kanal vu par le MA", () => {
     const n = a.nachrichten.find((x) => x.id === "eigen");
     expect(n).toMatchObject({ mein: true, wer: "Du" });
     const h = html({}, a);
-    expect(h).toContain("mx-b2-row mx-me");
+    expect(h).toContain("mx-bm me mx-me");
     expect(rolleLabel("unbekannt")).toBe("");
   });
 });
@@ -50,7 +50,7 @@ describe("écran TeamSakra", () => {
     const h = html();
     expect(h).toContain("Sakra-Kanal");
     expect(h).toContain("LN-Management und alle Sakras");
-    expect(h).toContain(">Angeheftet<");
+    expect(h).toContain(">Angeheftet <");
     expect(h).toContain("BS-033 ist hochgeladen.");
     expect(h).toContain("BS-021 Hafenblock");
   });
@@ -62,8 +62,9 @@ describe("écran TeamSakra", () => {
 
   it("viewAs : la saisie est fermée et dit pourquoi", () => {
     const h = html({ nurLesen: true, text: "Hallo" });
-    expect(h).toMatch(/<input[^>]*disabled/);
+    expect(h).toContain('class="mx-ro"');
     expect(h).toContain(`title="${NUR_LESEN_SENDEN}"`);
-    expect(h).toMatch(/aria-label="Senden" disabled/);
+    expect(h).not.toContain('type="submit"');
+    expect(h).not.toContain("<input");
   });
 });

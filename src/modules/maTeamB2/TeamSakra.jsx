@@ -14,19 +14,19 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
   if (!a) return null;
   const gesperrt = nurLesen || laeuft;
   return (
-    <div className="mx-chat mx-b2-team" data-anker="team.ma.sakra">
+    <div className="mx-chat mx-team mx-team-sakra" data-anker="team.ma.sakra">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><I id="zurueck" /></button>
         <span className="mx-cav lg" style={{ "--c": "var(--lila)" }}><I id="gruppe" /></span>
         <span className="mx-tx"><b>{a.name}</b><small>{a.untertitel}</small></span>
       </div>
-      {a.pin && <div className="mx-b2-pin"><I id="pin" /><span><b>{"Angeheftet"}</b>{a.pin}</span></div>}
+      {a.pin && <div className="mx-cbar"><I id="pin" /><span><b>{"Angeheftet "}</b>{a.pin}</span></div>}
       <div className="mx-msgs">
         <div className="mx-sysm"><I id="schloss" />{a.hinweis}</div>
         {a.nachrichten.map((n) => (
           <Fragment key={n.id}>
-            {n.tag && <div className="mx-b2-tag">{n.tag}</div>}
-            <div className={"mx-b2-row" + (n.mein ? " mx-me" : "")} data-mid={n.id}>
+            {n.tag && <div className="mx-sysm">{n.tag}</div>}
+            <div className={"mx-bm" + (n.mein ? " me mx-me" : "")} data-mid={n.id}>
               {!n.mein && n.erste && <div className="mx-who">{n.wer}{n.rolle && <small>{" · " + n.rolle}</small>}</div>}
               <div className="mx-bb">
                 <span className="mx-txt">{n.text}</span>
@@ -38,11 +38,15 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
         ))}
         {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
       </div>
+      {nurLesen ? (
+        <div className="mx-ro" role="note" title={NUR_LESEN_SENDEN}><I id="schloss" />{"Nur lesen · aus dieser Ansicht wird nichts gesendet"}</div>
+      ) : (
       <form className="mx-comp" onSubmit={(e) => { e.preventDefault(); if (text.trim() && !nurLesen) onSenden(text); }}>
         <input type="text" value={text} onChange={(e) => onText(e.target.value)} disabled={gesperrt} aria-label="Nachricht"
           title={nurLesen ? NUR_LESEN_SENDEN : undefined} placeholder={nurLesen ? "Nur lesen" : "Nachricht"} />
-        <button type="submit" className="mx-ib0" aria-label="Senden" disabled={gesperrt || !text.trim()}><I id="senden" /></button>
+        <button type="submit" className="mx-sendb" aria-label="Senden" disabled={gesperrt || !text.trim()}><I id="senden" /></button>
       </form>
+      )}
     </div>
   );
 }

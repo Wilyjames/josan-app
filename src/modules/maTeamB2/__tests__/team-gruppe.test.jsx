@@ -29,7 +29,8 @@ describe("TeamGruppe branché", () => {
 
   it("G7 : la saisie est inactive en Unterweisung et dit pourquoi", () => {
     const h = html(SEED_GRUPPE_LESEN);
-    expect(h).toMatch(/<input[^>]*disabled/);
+    expect(h).toContain('class="mx-ro"');
+    expect(h).not.toContain("<input"); // pas de champ de saisie du tout
     expect(h).toContain("Nur lesen · Unterweisung");
     expect(h).toContain(SCHREIBEN_GRUND);
   });

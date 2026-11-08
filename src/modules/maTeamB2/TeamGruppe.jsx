@@ -16,7 +16,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
   verlassenHinweis = null, onVerlassen = undefined, nurLesen = false }) {
   if (!a) return null;
   return (
-    <div className="mx-chat mx-b2-team" data-anker="team.ma.gruppe">
+    <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><I id="zurueck" /></button>
         <span className="mx-cav lg" style={{ "--c": "var(--tx-muted)" }}><I id="gruppe" /></span>
@@ -27,9 +27,9 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
         {a.typ === "unterweisung" && <div className="mx-sysm"><I id="schloss" />{"Gruppe der Disposition. Alle Mitglieder sehen diese Nachrichten."}</div>}
         {a.nachrichten.map((n, i) => (
           <Fragment key={n.id}>
-            {n.tag && <div className="mx-b2-tag">{n.tag}</div>}
+            {n.tag && <div className="mx-sysm">{n.tag}</div>}
             {i === 0 && a.beitritt && <div className="mx-sysm"><I id="info" />{a.beitritt}</div>}
-            <div className={"mx-b2-row" + (n.wer === "Du" ? " mx-me" : "")} data-mid={n.id}>
+            <div className={"mx-bm" + (n.wer === "Du" ? " me mx-me" : "")} data-mid={n.id}>
               {n.wer !== "Du" && <div className="mx-who">{n.wer}</div>}
               <div className="mx-bb">
                 {n.zurueckgezogen ? (
@@ -40,10 +40,10 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
                     {n.rest && <small>{n.rest}</small>}
                     <small>{a.name}</small>
                     {n.knopf && !nurLesen && (
-                      <button type="button" className="mx-btn pri" data-a="w-todo" data-v={n.id} disabled={laeuft === n.id}
+                      <button type="button" className="mx-btn sm pri" data-a="w-todo" data-v={n.id} disabled={laeuft === n.id}
                         onClick={() => onBestaetigen(n.id)}><I id="haken" />{"Gelesen & verstanden"}</button>
                     )}
-                    {n.bestaetigt && <span className="mx-b2-ok"><I id="haken" />{"Gelesen & verstanden · bestätigt"}</span>}
+                    {n.bestaetigt && <span className="mx-okl"><I id="haken" />{"Gelesen & verstanden · bestätigt"}</span>}
                   </div>
                 ) : (
                   <span className="mx-txt">{n.text}</span>
@@ -55,11 +55,14 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
         ))}
         {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
       </div>
-      <div className="mx-comp" aria-disabled={!a.schreiben}>
-        <input type="text" disabled aria-label="Nachricht" title={a.schreiben ? undefined : SCHREIBEN_GRUND}
-          placeholder={a.schreiben ? "Nachricht" : "Nur lesen · Unterweisung"} />
-        <button type="button" className="mx-ib0" aria-label="Senden" disabled><I id="senden" /></button>
-      </div>
+      {a.schreiben ? (
+        <div className="mx-comp">
+          <input type="text" disabled aria-label="Nachricht" placeholder="Nachricht" />
+          <button type="button" className="mx-sendb" aria-label="Senden" disabled><I id="senden" /></button>
+        </div>
+      ) : (
+        <div className="mx-ro" role="note" title={SCHREIBEN_GRUND}><I id="schloss" />{"Nur lesen · Unterweisung"}</div>
+      )}
       {infoOffen && <div className="mx-scrim on" onClick={onInfoZu} />}
       {infoOffen && (
         <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Info" data-a="sheet">
@@ -71,16 +74,16 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
           <div className="mx-sh-b">
             <div>
               {a.mitglieder.map((m, i) => (
-                <div className="mx-mrow" key={m.id || i}>
-                  <i className="mx-av sm">{m.kuerzel}</i>
-                  <span><b>{m.name}</b>{m.rolle && <small>{m.rolle}</small>}</span>
+                <div className="mx-sub" key={m.id || i}>
+                  <span className="mx-av sm">{m.kuerzel}</span>
+                  <span className="mx-tx"><b>{m.name}</b>{m.rolle && <small>{m.rolle}</small>}</span>
                 </div>
               ))}
             </div>
             {verlassenHinweis && <div className="mx-b2-grund" role="status">{verlassenHinweis}</div>}
           </div>
           <div className="mx-sh-f">
-            <button type="button" className="mx-btn line" data-a="w-gleave" data-v={a.id}
+            <button type="button" className="mx-btn line" style={{ color: "var(--st-gefahr)" }} data-a="w-gleave" data-v={a.id}
               aria-disabled={!a.verlassen.aktiv} title={a.verlassen.aktiv ? undefined : a.verlassen.grund} onClick={onVerlassen}>{"Gruppe verlassen"}</button>
           </div>
         </div>
