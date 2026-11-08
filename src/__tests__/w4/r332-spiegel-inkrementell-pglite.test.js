@@ -26,8 +26,9 @@
 //      nées, retirées) = les documents changés : 1 changé → 1 ligne,
 //      0 changé → 0 ligne ; un miroir qui reconstruit tout (sabotage
 //      « voller Neuaufbau ») touche les 550 lignes et rougit ;
-//    · RELATIF — le coût du déclencheur (médiane de 5 paires alternées) est
-//      sous 0,6 × celui de la comparaison d'avant, MÊME passage ;
+//    · RELATIF — le coût du miroir (corps de kvs_dokumente, temps CPU du fil,
+//      médiane des rapports de 7 tours alternés ; cf. B.sondes 08.11.2026 plus
+//      bas) est sous 0,6 × celui de la comparaison d'avant, MÊME passage ;
 //    · ancre absolue large (< 1 s) seulement contre une catastrophe.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -54,10 +55,57 @@ const dok = (i, groesse = 8000, extra = {}) => ({
   ...extra,
 });
 const katalog = (n, groesse) => Array.from({ length: n }, (_, i) => dok(i, groesse));
+/** B.sondes · 08.11.2026 (ordre de Wilfrid, « tous les rouges ») — ② NE LIT PLUS LE MUR.
+ *  ② tombait sous charge (suite parallèle), et parfois seul : le coût du miroir s'y lisait comme
+ *  UPDATE avec trg_95 − UPDATE sans, deux temps MURAUX (performance.now()) d'environ 300 et 230 ms dont
+ *  la différence (≈ 60 contre ≈ 135 ms) est noyée par la charge des autres processus, et neu puis vorher
+ *  étaient deux séries successives. Mesuré seul en temps CPU du fil, l'UPDATE sans miroir varie encore de
+ *  ± 30 ms : c'est la soustraction qui était bruyante. Aucun seuil touché (0,6 × la comparaison d'avant,
+ *  ancres 1 s) ; ce qui change :
+ *   · la PROPRIÉTÉ se mesure sur le corps du miroir lui-même : public.kvs_dokumente(alt, neu, version, clé)
+ *     contre kvs_dokumente_r332vorher (le même corps sur kv_aenderungen), avec les MÊMES arguments que
+ *     trg_95 lui passerait (kv_spiegel_trg : execute format('select public.%I($1, $2, $3, $4)')), dans une
+ *     transaction annulée — rien ne reste ; sans l'UPDATE de 4,4 Mo à soustraire ;
+ *   · l'horloge est le temps CPU de CE fil (process.threadCpuUsage, user + system) : PGlite y tourne
+ *     (WASM synchrone), on ne compte que le travail de la base, pas l'attente d'un cœur ;
+ *   · neu et vorher ALTERNÉS tour par tour, 7 tours, le minimum de chacun (le temps CPU n'a qu'un bruit
+ *     positif : GC, caches) ;
+ *   · le LIEN au déclencheur est prouvé sans horloge : kv_spiegel_quellen(dokumente) = kvs_dokumente, qui
+ *     appelle kvs_dokumente_aenderungen et jamais kv_aenderungen (définition lue en base) ;
+ *   · l'UPDATE entier (avec − sans) reste mesuré, écrit, et tenu par l'ancre de catastrophe.
+ *  Repli : performance.now() si le fil ne sait pas se compter. */
+const fil = typeof process.threadCpuUsage === "function"
+  ? () => { const u = process.threadCpuUsage(); return (u.user + u.system) / 1000; }
+  : () => performance.now();
 const schreiben = async (liste) => {
-  const t = performance.now();
-  await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(liste), KEY]);
-  return performance.now() - t;
+  const v = JSON.stringify(liste);
+  const t = fil();
+  await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [v, KEY]);
+  return fil() - t;
+};
+/** Le corps du miroir, neu et vorher ALTERNÉS, sur la paire (valeur en base → valeur suivante). */
+const spiegelKosten = async (naechste, laeufe = 7) => {
+  const s = { neu: [], vorher: [] };
+  // les deux valeurs (≈ 4,4 Mo chacune) sont posées en base AVANT la mesure : ni le passage JS → WASM
+  // des paramètres ni leur copie n'entrent dans le temps du miroir.
+  await db.exec("create temp table if not exists r332_paar (alt text, neu text, version bigint, key text)");
+  try {
+    for (let i = 0; i <= laeufe; i++) {
+      await db.exec("truncate r332_paar");
+      await admin("insert into r332_paar select value, $1, version + 1, key from public.app_state where key = $2", [JSON.stringify(naechste()), KEY]);
+      for (const [k, fn] of [["neu", "kvs_dokumente"], ["vorher", "kvs_dokumente_r332vorher"]]) {
+        await db.exec("begin");
+        try {
+          const t = fil();
+          await db.query(`select public.${fn}(alt, neu, version, key) from r332_paar`);
+          if (i > 0) s[k].push(fil() - t);   // le tour 0 chauffe, il n'est pas compté
+        } finally { await db.exec("rollback"); }
+      }
+    }
+  } finally { await db.exec("drop table if exists r332_paar"); }
+  // le rapport se prend TOUR PAR TOUR (même paire, même instant), sa médiane juge ; les minima sont écrits
+  // et tiennent les ancres
+  return { neu: Math.min(...s.neu), vorher: Math.min(...s.vorher), verhaeltnis: median(s.neu.map((n, i) => n / s.vorher[i])) };
 };
 /** Coût du déclencheur : min(UPDATE avec trg_95) − min(UPDATE sans), même valeur produite par `naechste`.
  *  28.10.2026 (suite complète sur integration/r34 : 22,4 ms sous charge, 0 seul) : un tour d'échauffement
@@ -102,10 +150,12 @@ beforeAll(async () => {
     [JSON.stringify({ mitarbeiter: [{ id: "ma-r332", name: "Anna Muster" }] })]);
   await admin("insert into public.app_config (key, value) values ('kv_spiegel', '{\"dokumente\":\"an\"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value");
   // la comparaison d'AVANT, pour mesurer : le même miroir sur kv_aenderungen
-  const neu = fs.readFileSync("supabase/migrations/20261029160500_r332_kvs_dokumente_inkrementell.sql", "utf8");
-  const a = neu.indexOf("create or replace function public.kvs_dokumente(");
-  const e = neu.indexOf("$$;", neu.indexOf("as $$", a) + 5) + 3;
-  await db.exec(neu.slice(a, e).replace("public.kvs_dokumente(", "public.kvs_dokumente_r332vorher(")
+  // B.sondes · 08.11.2026 : depuis la définition VIVANTE (pg_get_functiondef), plus depuis le fichier de
+  // 20261029160500 — kvs_dokumente a été réécrite depuis (20261103120900_perf_dokumente_schreiben), et le
+  // « vorher » d'avant comparait donc deux corps différents. Ici, la SEULE différence est la comparaison.
+  const def = (await admin("select pg_get_functiondef('public.kvs_dokumente(text,text,bigint,text)'::regprocedure) d"))[0].d;
+  expect(def.split("public.kvs_dokumente_aenderungen(p_alt, p_neu)").length, "un seul appel à remplacer").toBe(2);
+  await db.exec(def.replace("public.kvs_dokumente(", "public.kvs_dokumente_r332vorher(")
     .replace("public.kvs_dokumente_aenderungen(p_alt, p_neu)", "public.kv_aenderungen(p_alt, p_neu, 'liste')"));
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
@@ -161,21 +211,22 @@ describe("3.3.2 · miroir des documents incrémentiel", () => {
     await admin("select public.kv_spiegel_angleichen('dokumente', true)");
     expect(await beruehrt(() => schreiben(aktuell = einer())), "1 document changé → 1 ligne du miroir").toBe(1);
     expect(await beruehrt(() => schreiben(aktuell)), "0 changé → 0 ligne du miroir").toBe(0);
-    const ausloeser5 = async () => { const k = await triggerKosten(() => (aktuell = einer()), 5); return { ...k, t: Math.max(0, k.paar) }; };
-    const neu = await ausloeser5();
-    await admin("update public.kv_spiegel_quellen set funktion = 'kvs_dokumente_r332vorher' where domaene = 'dokumente'");
-    let vorher;
-    try { vorher = await ausloeser5(); }
-    finally { await admin("update public.kv_spiegel_quellen set funktion = 'kvs_dokumente' where domaene = 'dokumente'"); }
-    const tNeu = neu.t, tVorher = vorher.t;
+    // LE LIEN, sans horloge : le miroir du déclencheur passe par la comparaison étroite.
+    expect((await admin("select funktion from public.kv_spiegel_quellen where domaene = 'dokumente'"))[0].funktion).toBe("kvs_dokumente");
+    const def = (await admin("select pg_get_functiondef('public.kvs_dokumente(text,text,bigint,text)'::regprocedure) d"))[0].d;
+    expect(def, "kvs_dokumente appelle kvs_dokumente_aenderungen").toContain("kvs_dokumente_aenderungen(p_alt, p_neu)");
+    expect(def, "kvs_dokumente n'appelle plus kv_aenderungen").not.toMatch(/[^_]kv_aenderungen\(/);
+    const { neu: tNeu, vorher: tVorher, verhaeltnis } = await spiegelKosten(() => einer());
+    const neu = await triggerKosten(() => (aktuell = einer()), 3);   // l'UPDATE entier : écrit et ancré
     const gleich = await triggerKosten(() => aktuell, 7);   // mit ET ohne de la MÊME série (avant : deux séries distinctes)
     const tGleich = Math.max(0, gleich.paar);
-    process.stderr.write(`R332 Produktion ${mo.toFixed(1)} Mo : Auslöser 1 geändert ${Math.round(tNeu)} ms (vorher ${Math.round(tVorher)} ms, Verhältnis ${(tNeu / Math.max(1, tVorher)).toFixed(2)} ; UPDATE ganz ${Math.round(neu.mit)} ms, ohne Spiegel ${Math.round(neu.ohne)} ms), 0 geändert ${Math.round(tGleich)} ms\n`);
+    process.stderr.write(`R332 Produktion ${mo.toFixed(1)} Mo : Auslöser 1 geändert ${Math.round(tNeu)} ms (vorher ${Math.round(tVorher)} ms, Verhältnis ${verhaeltnis.toFixed(2)} ; UPDATE ganz ${Math.round(neu.mit)} ms, ohne Spiegel ${Math.round(neu.ohne)} ms), 0 geändert ${Math.round(tGleich)} ms\n`);
     expect(mo).toBeGreaterThan(4);
     if (ZEIT) {
-      expect(tNeu, `neu ${Math.round(tNeu)} ms, vorher ${Math.round(tVorher)} ms (même passage)`).toBeLessThan(0.6 * tVorher);
+      expect(verhaeltnis, `neu ${Math.round(tNeu)} ms, vorher ${Math.round(tVorher)} ms (même passage, tours alternés)`).toBeLessThan(0.6);
       expect(tNeu, "ancre : catastrophe").toBeLessThan(1000);
       expect(tGleich, "ancre : catastrophe").toBeLessThan(1000);
+      expect(Math.max(0, neu.paar), "ancre : catastrophe (UPDATE entier)").toBeLessThan(1000);
     }
     // les UPDATE « sans » ont laissé le miroir en arrière : on le réaligne
     await admin("select public.kv_spiegel_angleichen('dokumente', true)");
