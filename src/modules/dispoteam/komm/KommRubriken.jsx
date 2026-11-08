@@ -18,6 +18,7 @@ import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css";
 import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile } from "./markiert.js";
+import PostfachAktionen from "./PostfachAktionen.jsx";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
 import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
@@ -64,7 +65,9 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
   </>;
 }
 
-export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [] }) {
+export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [], nurLesen = true, toast = null }) {
+  // B4 (KOMM-DESIGN-9) : « ⋮ Aktionen » d'une personne (postfachAktionen.js, 270100 + 270700) ; absent sous Nur-Ansicht (défaut fermé).
+  const [akte, setAkte] = useState(null);
   // E3 (KOMM-DESIGN-9) : sous le nom, la fonction de l'homme (Stammdaten : funktion / zweitfunktion), puis ses non-lus (postPanel).
   const funktionVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer)));
     return m ? funktionAnzeige(m.funktion, m.zweitfunktion) : ""; };
@@ -74,13 +77,15 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   const lead = !meine.length ? "Dein Profil " + rolle + " hat kein Abteilungs-Postfach."
     : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (drole === "chefin" ? " (bei dir: Geschäftsführung)." : ".")   // E2 : le texte de postPanel
       : "Dein Profil " + rolle + " bekommt die Post an: " + meine.join(", ") + ".";
+  if (akte) return <PostfachAktionen maId={akte.id} wer={akte.wer || akte.id} funktion={funktionVon(akte)} nurLesen={nurLesen} toast={toast} onZurueck={() => setAkte(null)} />;
   return <>
     <div className="lh"><h1>{tt("Postfach")}</h1></div>
     <div className="pf-role"><span className="sel rolesel"><Ic n="person" /><span>{tt(rolle)}</span></span><small>{tt("Angemeldet als")}</small></div>
     <p className="rq-lead">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</p>
     <div className="list km-rubrik">{gruppen.map((g) => <div key={g.id}>
       <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : "?"}</span>
-        <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span></div>
+        <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span>
+        {!nurLesen && g.id && <button type="button" className="pf-akte" onClick={() => setAkte(g)} data-anker={"team.post.aktionen." + g.id}><Ic n="dots" />{tt("Aktionen")}</button>}</div>
       {g.faeden.map((f) => { const z = postZeile(f, jetzt); return (
         <button key={z.id} className={"row pf-t " + (z.u ? "unread" : "")} onClick={() => onOeffnen(f)} data-anker={"team.post." + z.id}>
           <span className="av soft sm" style={{ "--h": z.farbe }}>{z.ikone ? <Ic n={z.ikone} /> : z.kuerzel}</span>

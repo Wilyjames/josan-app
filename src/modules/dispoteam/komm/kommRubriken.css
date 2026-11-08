@@ -64,3 +64,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .dp.hot{color:colo
 /* B5 · une ligne de « Markierte Nachrichten » (sres de la palette) avec son « Entfernen » */
 #komm-maquette.teamapp .km-markiert{display:flex;align-items:center;gap:var(--sp-3)}
 #komm-maquette.teamapp .km-markiert .ib{flex:none;color:var(--green)}
+/* B4 · Postfach › Aktionen : la fenêtre de la personne (akteModal de la palette), dans la colonne */
+#komm-maquette.teamapp .km-akte{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4)}
+#komm-maquette.teamapp .km-akte-vorschlag{display:block;color:var(--green-d)}
+#komm-maquette.teamapp .km-akte-form{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r);box-shadow:inset 0 0 0 thin var(--line)}

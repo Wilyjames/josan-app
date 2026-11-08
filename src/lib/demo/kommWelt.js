@@ -256,7 +256,22 @@ function bauen(jetzt) {
     { quelle: "alle", id: "komm-a2", am: um(2, "07:05", jetzt), verfuegbar: true,
       nachricht: { wer: "MA-1", ts: um(2, "07:00", jetzt), text: "Sicherheitsschuhe und Helm sind auf allen Baustellen Pflicht. Kontrolle ab Mittwoch.", ort: null } },
   ];
-  return { aufgaben, antragRechte, markierte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
+  // B4 (KOMM-DESIGN-9) · Postfach › Aktionen de MA-13 (m13), aux formes de 270100 : deux check-in, une correction ouverte proposée par
+  // l'Einsatzleitung (MA-4) — à prüfen par un AUTRE (quatre yeux), une correction déjà übernommen, une Schulung.
+  const ck = (ref, bs, t, u, v, f, extra = {}) => ({ ref, baustelle: bs, startAm: um(t, "07:00", jetzt), unterwegsAm: um(t, u, jetzt), vorOrtAm: um(t, v, jetzt),
+    feierabendAm: um(t, f, jetzt), minuten: null, korrigiert: false, original: { unterwegsAm: um(t, u, jetzt), vorOrtAm: um(t, v, jetzt), feierabendAm: um(t, f, jetzt), minuten: null },
+    korrekturen: [], vorschlag: { unterwegs: null, vor_ort: null, feierabend: null }, ...extra });
+  const postfachAktionen = {
+    protokoll: { m13: [
+      ck("komm-ck1", "BS-014 Nordring", 6, "06:40", "07:24", "16:02", { vorschlag: { unterwegs: null, feierabend: null, vor_ort: { korrektur: "komm-k1", neu: um(6, "07:02", jetzt), wer: "MA-4", am: um(5, "09:00", jetzt) } } }),
+      ck("komm-ck2", "BS-021 Hafenblock", 2, "06:50", "07:05", "15:30", { korrigiert: true, original: { unterwegsAm: um(2, "06:50", jetzt), vorOrtAm: um(2, "07:05", jetzt), feierabendAm: um(2, "14:30", jetzt), minuten: null },
+        korrekturen: [{ id: "komm-k0", feld: "feierabend", alt: um(2, "14:30", jetzt), neu: um(2, "15:30", jetzt), grund: "Abmeldung vergessen, laut Sakra 15:30", wer: "MA-4", am: um(1, "08:10", jetzt), pruefung: "uebernommen" }] }),
+    ] },
+    pruefung: [{ korrektur: "komm-k1", ref: "komm-ck1", feld: "vor_ort", alt: um(6, "07:24", jetzt), neu: um(6, "07:02", jetzt), grund: "Handy ohne Netz, Ankunft laut Sakra 07:02",
+      wer: "MA-4", am: um(5, "09:00", jetzt), ma_name: "MA-13", maId: "m13", status: "offen", entschieden_am: null, entschieden_von: null, notiz: null }],
+    schulungen: [{ id: "komm-s1", mitarbeiter_id: "m13", ma_name: "MA-13", thema: "Unterweisung Arbeiten im Gleisbereich", datum: "2026-11-12", notiz: null, am: um(1, "16:00", jetzt), archiviert_am: null, von_name: "Du" }],
+  };
+  return { aufgaben, antragRechte, markierte, postfachAktionen, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
     // E3 (KOMM-DESIGN-9) : la fonction de MA-13 (« Sakra », comme dans son fil), lue par l'en-tête du Postfach.
     verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => (name === "MA-13" ? { name, funktion: "Sakra" } : { name })) };
