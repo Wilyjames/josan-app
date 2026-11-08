@@ -135,3 +135,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 15:08Z MIGRATION 20261108270900 → B.sondes (correctif wortlaut-532 : create or replace, timestamptz at time zone 'Europe/Berlin'). Staging d'abord, prod sur ordre de Wilfrid.
 - 15:12Z KOMM-9 jeton KommTeam L51/L200/L205 REFUSÉ : déjà fait par KOMM-10 38f6 (ratifié a posteriori sous jeton KOMM-10) ; KOMM-9 fusionne 38f6.
 - 15:42Z B.r33 App.jsx L691 (déclaration faul LohnkostenAblage sur la ligne GfCockpit) + L5878 (montage {!nurLesen&&<LohnkostenAblage …/>} dans lohnmonat), sur place, 0 ligne ajoutée.
+- 15:46Z 2c App.jsx L22018 (📄→icône palette), L22030 (✕→icône palette), L21984-21986 (classe de la modale Urlaub → feuille palette, CSS dans un fichier MA, pas styles.js) ; sur place, longueur de fichier égale.
