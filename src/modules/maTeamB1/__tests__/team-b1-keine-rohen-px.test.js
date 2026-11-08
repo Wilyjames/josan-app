@@ -46,9 +46,9 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   });
   it("④ héros : pilules compactes à gauche (flex:none, largeur du contenu), « Ich bin da » blanche, « Chat » en contour, une rangée", () => {
     const c = ohneKommentar(lies("team-b1.css"));
-    expect(c).toMatch(/\.mx-team \.mx-team-held \.mx-acts\{flex-wrap:nowrap;justify-content:flex-start\}/);
-    expect(c).toMatch(/\.mx-acts>\.mx-btn\{flex:none;width:auto;/);
-    expect(c).toMatch(/\.mx-acts>\.mx-btn:first-child\{background:var\(--flaeche\)/);
+    expect(c).toMatch(/\.mx-team \.mx-team-held \.mx-acts\{flex-wrap:nowrap;justify-content:flex-start[;}]/);
+    expect(c).toMatch(/\.mx-acts>\.mx-btn\{[^}]*flex:none;width:auto;/);
+    expect(c).toMatch(/\.mx-acts>\.mx-btn:first-child\{background:var\(--mx-auf-nacht\)/);
     expect(c).toMatch(/\.mx-acts>\.mx-btn:last-child\{background:transparent;/);
   });
   it("⑤ héros (B1-r6, team.png) : surtitre en casse normale, pilules de 37 px, dégradé foncé→clair, compteur du pied en disque blanc, pastille « Wähle einen Chat » de 56 px", () => {
@@ -56,7 +56,15 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     expect(c).toMatch(/\.mx-team-held \.mx-k\{[^}]*text-transform:none/);
     expect(c).toMatch(/\.mx-acts>\.mx-btn\{height:calc\(var\(--sp-6\) \+ var\(--sp-1\) \+ calc\(var\(--sp-1\)\/4\)\);/);
     expect(c).toMatch(/\.mx-team-held\.mx-hero\{background:linear-gradient\(110deg,var\(--mx-team-held-a\),var\(--mx-team-held-b\)\)\}/);
-    expect(c).toMatch(/\.mx-team-held-fuss \.mx-ub\{[^}]*background:var\(--flaeche\);color:var\(--mx-team-held-a\)/);
+    expect(c).toMatch(/\.mx-team-held-fuss \.mx-ub\{[^}]*background:var\(--mx-auf-nacht\);color:var\(--mx-team-held-a\)/);
     expect(c).toMatch(/\.mx-tc \.mx-tempty svg\{box-sizing:content-box;width:calc\(var\(--sp-4\) \+ var\(--sp-1\)\);[^}]*padding:calc\(var\(--sp-4\) \+ calc\(var\(--sp-1\)\/2\)\)/);
+  });
+  it("⑥ B1-r6 (B 09:10Z) : cloche du bandeau absente au téléphone, onglets à icônes au bureau, colonne liste étroite, texte de « Einschalten » sombre en thème sombre", () => {
+    const c = ohneKommentar(lies("team-b1.css"));
+    expect(c).toMatch(/@media \(max-width:63\.9375em\)\{[^@]*\.mx-team-push-ic,\.maapp \.mx-team \.mx-team-tabik\{display:none\}/);
+    expect(c).toMatch(/@media \(min-width:64em\)\{[^@]*\.mx-tseg \.mx-team-tabik\{display:inline-flex/);
+    expect(c).toMatch(/\.mx-tdk\.mx-team-dk\{[^}]*grid-template-columns:calc\(var\(--sp-7\)\*8 \+ var\(--sp-5\) \+ var\(--sp-1\)\*1\.5\) minmax\(0,1fr\)\}/);
+    expect(c).toMatch(/\[data-theme="dark"\] \.maapp \.mx-team-push \.mx-btn\{color:var\(--auf-akzent\)\}/);
+    for (const f of ["TeamChats.jsx", "TeamKopf.jsx"]) expect(lies(f)).toMatch(/className="mx-team-tabik"><I d=\{IK\[v\]\} \/>/);
   });
 });

@@ -45,6 +45,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
   breit = false, rechts = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
+  const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
   const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich], ["bell", "Mitteilungen", z.mitteilungen]];
   const liste = (
     <div className="mx-tph mx-team">
@@ -52,7 +53,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
       <div className="mx-tseg" role="group" aria-label="Team">
         {seg.map(([v, l, n]) => (
           <button type="button" key={v} data-a="w-tab" data-v={v} aria-pressed={tab === v ? "true" : "false"} onClick={() => onTab(v)}>
-            {l}{n > 0 && <i>{n}</i>}
+            <span className="mx-team-tabik"><I d={IK[v]} /></span>{l}{n > 0 && <i>{n}</i>}
           </button>
         ))}
       </div>

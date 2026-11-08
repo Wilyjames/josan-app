@@ -11,7 +11,7 @@
 
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
-@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}}
+@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-team .mx-tseg button{font-size:var(--mx-fs-xs);padding-inline:var(--sp-2)}}
 .maapp .mx-team{position:relative;padding-bottom:calc(var(--mx-tabbar-h) + var(--sp-3) + calc(var(--sp-6) + var(--sp-5)) + var(--sp-3));background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
@@ -29,25 +29,23 @@
 .maapp .mx-team-held{margin:0 var(--sp-4) calc(var(--sp-2) + calc(var(--sp-1)/2))}
 .maapp .mx-team-held-kopf{display:block;width:100%;text-align:left;color:inherit;background:none;padding:0}
 .maapp .mx-team-held-kopf>span{display:block}
-.maapp .mx-team-held-fuss{display:flex;align-items:center;gap:calc(var(--sp-2) + calc(var(--sp-1)/2));width:calc(100% + calc(var(--sp-6) + var(--sp-1)));margin:calc(var(--sp-3) + calc(var(--sp-1)/2)) calc(-1*calc(var(--sp-4) + calc(var(--sp-1)/2))) calc(-1*var(--sp-4));padding:var(--sp-3) calc(var(--sp-4) + calc(var(--sp-1)/2));color:var(--mx-auf-nacht);
+.maapp .mx-team-held-fuss{display:flex;align-items:center;gap:calc(var(--sp-2) + calc(var(--sp-1)/2));width:calc(100% + calc(var(--sp-6) + var(--sp-1)));margin:calc(var(--sp-3) + calc(var(--sp-1)/2)) calc(-1*calc(var(--sp-4) + calc(var(--sp-1)/2))) calc(-1*var(--sp-4));padding:calc(var(--sp-3) + calc(var(--sp-1)/2)) calc(var(--sp-4) + calc(var(--sp-1)/2));color:var(--mx-auf-nacht);
   background:color-mix(in srgb,var(--mx-auf-nacht) 6%,transparent);border-top:calc(var(--sp-1)/4) solid color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);font-weight:var(--fw-text);text-align:left}
 .maapp .mx-team-held-fuss>span:first-of-type{flex:none}
 .maapp .mx-team-held-fuss>span:last-child{margin-left:auto}
 .maapp .mx-team-ueber{font-style:normal;font-size:var(--mx-fs-sm);font-weight:var(--fw-stark);padding:calc(var(--sp-1)/2) var(--sp-2);border-radius:calc(var(--sp-2) + calc(var(--sp-1)/4));background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 
 /* lignes : heure et pastille d'un fil non lu, coche « lu par tous » */
-.maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--st-ok);font-weight:var(--fw-text)}
+.maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu,.maapp .mx-team .mx-trow.arch>small{color:var(--st-ok);font-weight:var(--fw-text)}
 .maapp .mx-team .mx-ub.mx-team-dringend{background:var(--st-gefahr)}
 .maapp .mx-team .mx-team-haken{width:calc(var(--sp-4) - calc(var(--sp-1)/4));height:calc(var(--sp-4) - calc(var(--sp-1)/4));margin-right:calc(var(--sp-1)*.75);vertical-align:calc(-1*calc(var(--sp-1)/2));color:var(--tx-muted)}
 /* coche bleue « lu par tous » (team_alle_lesen.leser, B1-r4) ; simple = gris */
 .maapp .mx-team .mx-team-haken.mx-team-allegelesen{color:var(--st-info)}
 /* « Archiviert » comme team.png : libellé en graisse normale, le compte juste après (pas au bord droit) */
-.maapp .mx-team .mx-trow.arch b{font-weight:var(--fw-text)}
 .maapp .mx-team .mx-trow.arch .mx-tx{flex:none}
-.maapp .mx-team .mx-trow.arch>small{color:var(--st-ok);font-weight:var(--fw-text)}
 /* B1-r4 : « Anträge & Belege » est dans l'en-tête de la coque (MaKopfSlot). Repli ma.kopf=alt seulement : le bouton d'avant,
    dans sa ligne, montrée aussi au téléphone (la palette y cache .mx-tl-head). */
-@media (max-width:63.9375em){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}}
+@media (max-width:63.9375em){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}.maapp .mx-team .mx-team-push-ic,.maapp .mx-team .mx-team-tabik{display:none}.maapp .mx-team .mx-trow{padding-block:calc(var(--sp-3) + var(--sp-1)/2)}}
 
 /* B1-r5 (B 08.11, thème 7h8l) : --mx-tabbar-h vaut 60 (corrigé par 1b) → le calc de rattrapage est retiré ; le FAB suit l'IMAGE (team.png, qui fait foi,
    pas la note ja61) : ≈17 px de la barre (--sp-4 + 1/4 de --sp-1), 59 px de côté (--sp-6 + --sp-5 + 3/4 de --sp-1).
@@ -62,7 +60,7 @@
 .maapp .mx-team-fab svg{width:var(--sp-5);height:var(--sp-5)}
 
 /* bureau : la palette (.mx-tdk) dans la page qui défile — le volet reste en vue */
-.maapp .mx-team-dk{height:auto;align-items:start}
+.maapp .mx-tdk.mx-team-dk{height:auto;align-items:start;grid-template-columns:calc(var(--sp-7)*8 + var(--sp-5) + var(--sp-1)*1.5) minmax(0,1fr)}
 .maapp .mx-team-dk>.mx-tl{overflow:visible;padding-top:var(--sp-3)}
 .maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(calc(var(--sp-7)*15 + var(--sp-5) + var(--sp-4)),calc(100vh - calc(var(--sp-7)*3 + var(--sp-4))))}
 .maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:var(--sp-4);margin:0 var(--sp-4) 0 auto;display:grid}
@@ -71,8 +69,7 @@
 .maapp .mx-team .mx-team-abt{align-items:center;gap:calc(var(--sp-2) + calc(var(--sp-1)/2))}
 .maapp .mx-team .mx-sub.mx-team-aus{cursor:default;color:var(--tx-muted)}
 .maapp .mx-team .mx-sub.mx-team-aus .mx-cav{filter:grayscale(1);opacity:.55}
-.maapp .mx-team .mx-sub.mx-team-aus b{color:var(--tx-muted)}
-.maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on{color:var(--tx-muted)}
+.maapp .mx-team .mx-sub.mx-team-aus b,.maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on{color:var(--tx-muted)}
 .maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on i{background:var(--mx-blass)}
 .maapp .mx-team .mx-sub .mx-team-grund{white-space:normal;color:var(--tx-body);margin-top:calc(var(--sp-1)/2)}
 
@@ -111,25 +108,29 @@
 
 /* B1-r5 (B 08.11, synchro) : les boutons du héros = pilules COMPACTES alignées à gauche, de la largeur de leur contenu, sur une rangée :
    « Ich bin da » blanche, « Chat » en contour (image team.png). Surcharge sous .mx-team : la coque les étire (.mx-btn en flex:1). */
-.maapp .mx-team .mx-team-held .mx-acts{flex-wrap:nowrap;justify-content:flex-start}
-.maapp .mx-team .mx-team-held .mx-acts>.mx-btn{flex:none;width:auto;white-space:nowrap;border-radius:var(--sp-7)}
-.maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child{background:var(--flaeche);color:var(--tinte)}
+.maapp .mx-team .mx-team-held .mx-acts{flex-wrap:nowrap;justify-content:flex-start;margin-top:var(--sp-3)}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn{height:calc(var(--sp-6) + var(--sp-1) + calc(var(--sp-1)/4));padding:0 var(--sp-3);font-size:var(--mx-fs-md);flex:none;width:auto;white-space:nowrap;border-radius:var(--sp-7)}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child{background:var(--mx-auf-nacht);color:var(--mx-team-held-a)}
 .maapp .mx-team .mx-team-held .mx-acts>.mx-btn:last-child{background:transparent;color:var(--mx-auf-nacht);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--mx-auf-nacht) 40%,transparent)}
 
 /* B1-r6 (porte brute, bandes 120 + tol3, team.png) : le héros se lit comme sur l'image — surtitre en casse normale, blanc atténué ;
    lieu en graisse normale ; pilules de 37 px ; pied plus bas. Surcharge sous .mx-team-held : la palette (.mx-hero) reste à A1. */
-.maapp .mx-team .mx-team-held .mx-k{font-size:var(--mx-fs-xs);font-weight:normal;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--mx-auf-nacht) 78%,transparent)}
+.maapp .mx-team .mx-team-held .mx-k{font-size:var(--mx-fs-xs);font-weight:normal;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--mx-auf-nacht) 92%,transparent)}
 .maapp .mx-team .mx-team-held .mx-site{font-size:var(--mx-fs-lg);font-weight:normal}
-.maapp .mx-team .mx-team-held .mx-acts{margin-top:var(--sp-3)}
-.maapp .mx-team .mx-team-held .mx-acts>.mx-btn{height:calc(var(--sp-6) + var(--sp-1) + calc(var(--sp-1)/4));padding:0 var(--sp-3);font-size:var(--mx-fs-md)}
 /* dégradé du héros : sur l'image le vert FONCÉ est en haut à gauche, le clair à droite (la règle d'A1 ma-app.js L1254 les inverse : b→a). Mêmes jetons, ordre et angle de l'image. */
 .maapp .mx-team .mx-team-held.mx-hero{background:linear-gradient(110deg,var(--mx-team-held-a),var(--mx-team-held-b))}
 /* pied du héros et pilule « Ich bin da » comme sur l'image : compteur en disque blanc à chiffre vert, pied de 53 px, maison pleine et verte */
-.maapp .mx-team .mx-team-held-fuss{padding-block:calc(var(--sp-3) + calc(var(--sp-1)/2))}
-.maapp .mx-team .mx-team-held-fuss .mx-ub{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--sp-5) + calc(var(--sp-1)/4));height:calc(var(--sp-5) + calc(var(--sp-1)/4));border-radius:var(--sp-7);background:var(--flaeche);color:var(--mx-team-held-a)}
-.maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child{color:var(--mx-team-held-a)}
+.maapp .mx-team .mx-team-held-fuss .mx-ub{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--sp-5) + calc(var(--sp-1)/4));height:calc(var(--sp-5) + calc(var(--sp-1)/4));border-radius:var(--sp-7);background:var(--mx-auf-nacht);color:var(--mx-team-held-a)}
 .maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child .mx-i{fill:currentColor}
 /* panneau « Wähle einen Chat » (bureau) : pastille verte de 56 px, bulle verte, texte plus petit — comme dk-team.png */
 .maapp .mx-tc .mx-tempty svg{box-sizing:content-box;width:calc(var(--sp-4) + var(--sp-1));height:calc(var(--sp-4) + var(--sp-1));padding:calc(var(--sp-4) + calc(var(--sp-1)/2));border-radius:var(--sp-4);color:var(--mx-team-held-b);background:color-mix(in srgb,var(--mx-team-held-b) 13%,var(--flaeche))}
-.maapp .mx-tc .mx-tempty small{font-size:var(--mx-fs-xs);line-height:1.5}
-.maapp .mx-tc .mx-tempty{padding-bottom:calc(var(--sp-7)*2 + var(--sp-3))}
+.maapp .mx-tc .mx-tempty small{font-size:var(--mx-fs-xs);line-height:1.5;padding-bottom:calc(var(--sp-7)*2 + var(--sp-3))}
+
+/* B1-r6 (B 09:10Z) : réserve sous la liste = 124 px comme sur team.png (la dernière ligne, ≈125 px de blanc où loge le FAB, puis la barre : le FAB ne recoupe PAS la liste sur l image) ;
+   cloche du bandeau : absente au téléphone, présente au bureau ; onglets avec icônes au bureau ; colonne liste plus étroite ; « Archiviert » et titre du héros à l'échelle de l'image. */
+.maapp .mx-team .mx-team-tabik svg{width:var(--sp-4);height:var(--sp-4)}
+.maapp .mx-team .mx-team-held h2{font-size:calc(var(--mx-fs-4xl) - var(--sp-1)*.3125)}
+.maapp .mx-team .mx-trow.arch b{font-size:var(--mx-fs-xl);font-weight:normal}
+/* sombre réel : le héros reste vert dans les deux thèmes, donc la pilule et le disque restent blancs (texte vert foncé, ≥ 4,5:1) ;
+   « Einschalten » : --st-info est CLAIR en sombre, le texte y est sombre (--auf-akzent). Banc : werkzeug/kontrast-dunkel.cjs. */
+[data-theme="dark"] .maapp .mx-team-push .mx-btn{color:var(--auf-akzent)}

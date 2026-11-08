@@ -3,7 +3,9 @@
 // B1-r4 : « Anträge & Belege » vit dans l'en-tête de la coque (MaKopfSlot), plus dans le corps (C.rel-css fm7e).
 import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
+import { P } from "./teamIkonen.js";
 
+const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 
 export default function TeamKopf({ titel = "Für dich", zahlen = {}, seg2 = "open", offen = null, gesendet = null, nurLesen = false,
@@ -19,7 +21,7 @@ export default function TeamKopf({ titel = "Für dich", zahlen = {}, seg2 = "ope
     <div className="mx-tseg" role="group" aria-label="Team">
       {seg.map(([v, l, n]) => (
         <button type="button" key={v} data-a="w-tab" data-v={v} aria-pressed={v === "todo" ? "true" : "false"} onClick={() => onTab(v)}>
-          {l}{n > 0 && <i>{n}</i>}
+          <span className="mx-team-tabik"><I d={IK[v]} /></span>{l}{n > 0 && <i>{n}</i>}
         </button>
       ))}
     </div>
