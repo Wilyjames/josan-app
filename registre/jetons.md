@@ -126,3 +126,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 12:58Z 2b (CSS seul, coque 1b) : src/styles/ma-app.js L141-144 .mx-week/.mx-day sur place, sans ligne ajoutée (cible 44 jours de la semaine). 1b prévenu de ne pas y toucher.
 - 13:15Z 2b : jeton ma-app.js L141-142 utilisé (94fb7b3106), L143-144 intactes.
 - 13:25Z KOMM-10 (KommTeam.jsx) : L194 bouton Anhang de la bande des types → setAttMenue si onAnforderung, sur place, sans ligne ajoutée (MJ-E8L).
+- 13:27Z 2b : scripts/maquette/palette-zu-modul.cjs, AJOUT après L362 (L363-368 et suivantes du même bloc : jours 44 + croix .mx-x 44), arrêt si la palette change ; sortie ma-app.js L184 sur place (croix). 1b prévenu.
