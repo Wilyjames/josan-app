@@ -149,4 +149,13 @@ ${R} .datum-feld .datum-anzeige{right:28px}
  .rf-personal-kosten .kos-bereich .tbl>tbody>tr>td.kos-zuord{min-width:200px}
 }
 /* ---- fin ANKER-css-seite-kosten ---- */
+/* == ANKER-css-seite-personal-zahlen == Personal (PSA & Kleidung, Kosten, Schulungen …) : les chiffres
+   (.kf-lt-betraege) en une bande à filets pleine largeur au lieu de tuiles posées à gauche. Le filet est le
+   fond du cadre vu à travers un interstice de 1 px : il reste juste quand la bande passe à la ligne. */
+.shell ${R} .kf-lt-betraege{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden}
+.shell ${R} .kf-lt-betraege>.kf-lt-b,.shell ${R} .kf-lt-betraege>.kf-lt-b.frei{flex:1 1 calc(25% - 1px);min-width:0;max-width:none;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+@media (max-width:640px){
+ .shell ${R} .kf-lt-betraege>.kf-lt-b,.shell ${R} .kf-lt-betraege>.kf-lt-b.frei{flex-basis:calc(50% - 1px)}
+}
+/* ---- fin ANKER-css-seite-personal-zahlen ---- */
 `;
