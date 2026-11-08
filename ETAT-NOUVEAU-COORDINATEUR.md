@@ -246,3 +246,9 @@ TESTS
   - B2 eb4c056640, MJ-V4 et B2 T5 : ACCEPTÉS.
 - Correctif prod KopfZeile viewAs confié à B (r37p), branche depuis ed3ae15da2.
 - Jeton B.dispo Saldo/Wochenplan accordé.
+
+## 05:56Z (08.11) — PROD = STAGING
+- Wilfrid a dit : « pose les 7 migrations en prod et déploie ». C'est fait : 240500, 250100, 250200, 260100, 260200, 260300 et 260400 sont posées.
+- Code : ed3ae15da2. Bundle servi sur les 3 URL : index-CRq2VG6e.js.
+- Manifeste à 679. 030100 est la seule migration encore en attente (hors prod, voulu).
+- La tête de hotfix-accueil est 773e16f301 : c'est la base serveur.
