@@ -1387,3 +1387,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - Ouvertes : B.ks2 (7bfa8d1542, bancs verts, RENDU attendu), B1-r6 (xdjr + défilement bureau + réconciliation B2), B3 (coque/base + union seed-prod-banc B1), B.dispo (M1 4d11602dc4 → cets ; E2/E3 6ics). Rappels : 1 « Bus B 8 min » + veille horaire, OK.
 - A sn0b : C1/C2 = fenêtres A (session_016o…) → B.c1 proposé sur OUI de A.
 - 10:14Z B.ks2 RENDU bdfb8ed71e relayé A + aud-droits + rel-trig ; delta DM pour B5 demandé.
+- 10:18Z B.ks2 delta DM df69fe9c00 (270400) relayé A + aud-droits + rel-trig. B.ks2 attend verdicts.
