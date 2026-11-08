@@ -8,7 +8,7 @@
 //  Render kann, steht in planGesten.js (gleiche Schreibwege).
 //  Was die Palette zeigt und nirgends herkommt : leer + MQ2_MANQUE_PLAN.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Blatt } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
@@ -69,6 +69,17 @@ export function kartenStatus(e, bst, { vorbei = false, heute = false } = {}) {
   return ["o", "o", "offen"];
 }
 
+// Bureau ≥ 1024 px (Palette : .mx-page in zwei Spalten .mx-col) : das Detail steht rechts, kein Blatt.
+const BREIT = "(min-width:1024px)";
+const breitAbo = (f) => {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const m = window.matchMedia(BREIT);
+  m.addEventListener("change", f);
+  return () => m.removeEventListener("change", f);
+};
+const breitJetzt = () => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BREIT).matches : false);
+const useBreit = () => useSyncExternalStore(breitAbo, breitJetzt, () => false);
+
 const nacht = (e) => !!(e.von && e.bis && e.bis < e.von);
 const kopieren = (v, toast) => {
   try { navigator.clipboard.writeText(String(v)); toast(tt("Kopiert")); } catch { /* ohne Zwischenablage */ }
@@ -79,6 +90,7 @@ export function Plan({ k }) {
     nurUnbest, setNurUnbest, antworte, wocheOk, total, notif, askNotif, zuWoche, hinweise, schichtZiel } = k;
   const [offen, setOffen] = useState(null);       // id der Schicht im Blatt
   const [notfall, setNotfall] = useState(false);
+  const breit = useBreit();
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
   const [zielT, setZielT] = useState(null);
   if (schichtZiel && schichtZiel.block != null && schichtZiel.t !== zielT) {
@@ -126,11 +138,16 @@ export function Plan({ k }) {
     return <div className="maapp" data-anker="ma-plan"><div className="mx-page">{kopf}<Leer /><div style={{ height: "6px" }} /></div></div>;
   }
   const faellig = best.faellige.length;
-  const offenE = offen ? eins.find((e) => e.id === offen) : null;
+  const gewaehlt = offen ? eins.find((e) => e.id === offen) : null;
+  // Bureau : ohne Wahl steht rechts die erste Schicht, die eine Antwort braucht, sonst heute, sonst die erste.
+  const rechts = breit ? (gewaehlt || karten.find((e) => ["offen", "geaendert", "pendeln"].includes(bstVon(e).st) && !bstVon(e).sperre && geplanteSchicht(e))
+    || karten.find((e) => isoDay(dayDate(week.monday, e.tag)) === heuteIso) || karten[0] || null) : null;
+  const offenE = breit ? null : gewaehlt;
 
   return (
     <div className="maapp" data-anker="ma-plan">
       <div className="mx-page">
+        <div className="mx-col">
         {kopf}
         {faellig > 0 && (
           <div className="mx-wk-b">
@@ -197,6 +214,15 @@ export function Plan({ k }) {
         {k.lnZeile}{k.josanZeile}
         {k.sakraTeil}
         <div style={{ height: "6px" }} />
+        </div>
+        {rechts && (
+          <div className="mx-col">
+            <div className="mx-card" data-anker="ma-plan-detail">
+              <SchichtBlatt key={rechts.id} e={rechts} k={k} bst={bstVon(rechts)} m={sm(rechts)} abw={abwesend(rechts)}
+                gesperrt={gesperrt} onNotfall={() => setNotfall(true)} />
+            </div>
+          </div>
+        )}
       </div>
       <Blatt offen={!!offenE} onClose={() => setOffen(null)} label={tt("Schicht")}>
         {offenE && <SchichtBlatt e={offenE} k={k} bst={bstVon(offenE)} m={sm(offenE)} abw={abwesend(offenE)}
@@ -340,10 +366,12 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const fz = m.fahrzeug || {};
   return (
     <>
-      <div className="mx-sh-h" style={{ paddingBottom: "0" }}>
-        <span style={{ flex: "1" }} />
-        <button className="mx-x" onClick={onClose} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
-      </div>
+      {onClose && (
+        <div className="mx-sh-h" style={{ paddingBottom: "0" }}>
+          <span style={{ flex: "1" }} />
+          <button className="mx-x" onClick={onClose} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
+        </div>
+      )}
       <div className="mx-sh-b mx-sd-in" data-anker="ma-plan-schicht">
         <div className={`mx-sd-hero st-${kl}`}>
           <span className={`mx-stc ${pc}`}>{tt(wort)}</span>
