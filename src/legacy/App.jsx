@@ -19787,7 +19787,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         téléphone : elle ne recouvre pas sa barre d'onglets. */}
     <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
-    <header className="mahead">
+    <MaHeuteTor.Kopf /* 08.11 MA-DESIGN (jeton A) : en-tête palette, repli ma.kopf=alt */ name={name} daten={data} meId={me&&me.id} altEl={<header className="mahead">
       <div className="mahead-l"><LinienLogo farbe="weissgold" mini breite={48}/>
         {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
         <div>{(()=>{const h=new Date().getHours();
@@ -19905,7 +19905,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
             donc le drapeau qui decide de son acte, et le dit : mot ET dessin. */}
         {(()=>{const a=maAnsichtAustritt(viewAs);
           return <button className="iconbtn ma-aus" title={tt(a.titel)} onClick={onHome}>{I[a.ikone]}</button>;})()}
-        </div></header>
+        </div></header>}/>
     {/* 30.09.2026 · P5 (clause 232, F7) — CHAQUE ONGLET PORTE SON NOM. La
         Sakra-Mappe est l'accueil du Mitarbeiter, et sa recette commence par
         « ouvrir l'onglet Heute » : sans ancre sur l'onglet, ce premier geste

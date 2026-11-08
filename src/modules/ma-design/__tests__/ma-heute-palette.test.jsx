@@ -43,10 +43,10 @@ describe("MA-DESIGN · Heute (palette)", () => {
     expect(h).toContain("Vor Ort seit 06:52 · pünktlich");
     expect(h).toContain("Noch offen");
   });
-  it("① nach : « Schicht beendet », « Zur Unterschrift · 2 », plus de Route", () => {
+  it("① nach : « Schicht beendet », « Zur Unterschrift · 3 » (Kontrolle signable, image), plus de Route", () => {
     const h = rend("nach");
     expect(h).toContain("Schicht beendet");
-    expect(h).toContain("Zur Unterschrift · 2");
+    expect(h).toContain("Zur Unterschrift · 3");
     expect(h).not.toContain('data-anker="heute.route"');
   });
   it("① frei : « Heute frei », la prochaine Schicht, titre « Für dich »", () => {
@@ -86,5 +86,37 @@ describe("MA-DESIGN · Heute (palette)", () => {
   it("⑤ la porte : repli « alt » rend les éléments d'avant tels quels", () => {
     const h = renderToStaticMarkup(<MaHeuteTor alt lageEl={<div data-anker="lage-ma.tor">alt-lage</div>} sakraEl={<p>alt-sakra</p>} />);
     expect(h).toBe('<div data-anker="lage-ma.tor">alt-lage</div><p>alt-sakra</p>');
+  });
+});
+
+// ============================================================
+//  ⑥ (C.rel-cets, mutant M2) : en MODE NEUF, la porte garde l'ancre « lage-ma.tor » (l'accueil, hotfix 02.11)
+//     et rend le nouveau Heute ; ⑦ l'en-tête : neuf = .mx-top + gestes d'avant, repli = l'en-tête d'avant.
+// ============================================================
+import MaKopfTor from "../MaKopfTor.jsx";
+
+describe("MA-DESIGN · les portes (Heute, en-tête)", () => {
+  it("⑥ mode neuf : ancre lage-ma.tor gardée autour du nouveau Heute", () => {
+    const seed = heuteSeed("vor");
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+    const Lage = () => null;
+    const h = renderToStaticMarkup(<QueryClientProvider client={qc}>
+      <MaHeuteTor alt={false} lageEl={<div data-anker="lage-ma.tor"><Lage name="MA-13" heuteQuellen={seed.props.q} onPlan={() => {}} /></div>} sakraEl={<p>alt-sakra</p>} />
+    </QueryClientProvider>);
+    expect(h).toMatch(/^<div data-anker="lage-ma\.tor"><div class="mx-page" data-anker="ma-heute"/);
+    expect(h).not.toContain("alt-sakra");
+  });
+  it("⑦ en-tête : neuf = .mx-top, cloche et avatar devant, autres gestes gardés ; repli = l'en-tête d'avant", () => {
+    const Bell = () => <button data-anker="glocke">b</button>;
+    const alt = (<header className="mahead"><div className="mahead-l">L</div><div className="mahead-r">
+      <button data-anker="ma-avatar" title="Profil" aria-label="Profil" onClick={() => {}}>MN</button>
+      <button data-anker="ma-tutorial">t</button><Bell who={{ art: "ma", id: "x" }} /><button className="ma-aus">aus</button></div></header>);
+    const neu = renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" alt={false} />);
+    expect(neu).toContain('<header class="mx-top" data-anker="ma-kopf">');
+    expect(neu).toContain('data-anker="ma-gruss"');
+    expect(neu).toMatch(/data-anker="glocke".*class="mx-avb no-print" data-anker="ma-avatar".*<span class="mx-av">13<\/span>/);
+    expect(neu).toContain('data-anker="ma-tutorial"'); expect(neu).toContain('class="ma-aus"');
+    expect(neu).not.toContain("mahead");
+    expect(renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" alt />)).toBe(renderToStaticMarkup(alt));
   });
 });
