@@ -19,6 +19,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
+import { initialen } from "./kopfLogik.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART } from "../../lib/sakra-mappe.js";
@@ -225,6 +226,13 @@ export function ZurUnterschriftKarte({ zu = null, onDokument = null }) {
     </section>);
 }
 
+// Kontakte : la rangée d'avatars de la palette (2, 14, 17) ; couleurs des canaux d'équipe par jetons
+// (ma-app-tokens.json, js_farbzuordnung) — le premier garde le nachtblau de .mx-av.
+const AV_FARBE = [null, "var(--lila)", "var(--st-info)", "var(--st-ok)", "var(--st-warn)"];
+const kontaktZeile = (L) => {
+  const gr = []; for (const k of L) { const lab = k.label || ""; const g = gr.find((x) => x.lab === lab); if (g) g.n.push(k.name); else gr.push({ lab, n: [k.name] }); }
+  return gr.map((g) => [g.lab ? tt(g.lab === "Kollege" && g.n.length > 1 ? "Kollegen" : g.lab) : "", g.n.filter(Boolean).join(", ")].filter(Boolean).join(" ")).join(" · ");
+};
 const ZEILE_IC = { kontakte: "users", hinweise: "info", massnahme: "site", dokumente: "doc", material: "material", chat: "team" };
 function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "" }) {
   const liste = (x) => (x && Array.isArray(x.liste) ? x.liste : []);
@@ -284,6 +292,7 @@ export function Sheet({ titel, unter = "", onZu, children }) {
 export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, onChat = null, onDokument = null, onNichtErhalten = null, name = "" }) {
   const [offen, setOffen] = useState(null);
   const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen });
+  const kontakte = (ms && ms.kontakte && Array.isArray(ms.kontakte.liste) ? ms.kontakte.liste : []).filter((k) => k && k.name);
   if (!zeilen.length) return null;
   const z0 = offen ? zeilen.find((z) => z.k === offen) : null;
   return (
@@ -295,8 +304,10 @@ export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, onChat = null, onD
             aria-haspopup={z.k === "chat" ? undefined : "dialog"}
             onClick={() => { if (z.k === "chat") { if (onChat) onChat(); } else setOffen(z.k); }}>
             <span className="mx-ri"><Ic n={ZEILE_IC[z.k] || "info"} /></span>
-            <span className="mx-tx"><b>{tt(z.t)}</b><small>{z.s}</small></span>
-            {z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
+            <span className="mx-tx"><b>{tt(z.t)}</b><small>{z.k === "kontakte" && kontakte.length ? kontaktZeile(kontakte) : z.s}</small></span>
+            {z.k === "kontakte" && kontakte.length ? <span className="mx-avs" aria-hidden="true">{kontakte.slice(0, 3).map((k, i) => (
+              <span key={i} className="mx-av sm" style={AV_FARBE[i] ? { background: AV_FARBE[i] } : undefined}>{initialen(k.name)}</span>))}</span>
+            : z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
             <Ic n="chev" />
           </button>))}
       </div>

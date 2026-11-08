@@ -50,7 +50,7 @@ const zu = (mitLn014 = true) => ({ gemessen: true, liste: [
 ] });
 
 const mappe = { schichten: [{ einsatz: { id: "s5", baustelle: "BS-014", kunde: "Schienenwechsel Gleis 3", funktion: "Betra 4711 · SiPla", anr: "2291" },
-  kontakte: { liste: [{ name: "Einsatzleitung MA-2" }, { name: "Kollegen MA-14, MA-17" }] },
+  kontakte: { liste: [{ name: "MA-2", label: "Einsatzleitung" }, { name: "MA-14", label: "Kollege" }, { name: "MA-17", label: "Kollege" }] },
   hinweise: { liste: [{ text: "Gleis 4 bleibt befahren" }, { text: "Zufahrt Ladestraße" }] },
   dokumente: { liste: [{ id: "d1", wort: "Betra" }, { id: "d2", wort: "SiPla" }, { id: "cl014", wort: "Checkliste", fuerMich: [1], offen: 1 }, { id: "kb014", wort: "Kontrollbogen" }] },
   material: { erwartet: ["Warnleuchten-Kiste"] } }] };
@@ -74,6 +74,7 @@ export function heuteSeed(moment = "vor") {
   const q = { data: null, me: { id: "ma13", name: "MA-13" }, nurLesen: false, toast: leer, mappe: frei ? null : mappe, istSakra: true,
     teamUngelesen: 3, onTab: leer, onChat: leer, onSchicht: leer, onProfil: leer, verf: {}, psaq: {}, anwesen: {} };
   return {
+    kopf: { name: "MA-13", jetzt: SEED_JETZT[moment], phase: frei ? null : moment, glockeZahl: 5, zusatz: frei ? "🌙 Nicht stören" : "" },
     props: { q, name: "MA-13", jetzt: SEED_JETZT[moment], zurUnterschrift: zu(!frei || true), kw: frei ? "KW 45" : "KW 46",
       naechste: frei ? { wochentag: "Mo.", von: "07:00", baustelle: "BS-014" } : null,
       onPlan: leer, onDokument: leer, onNichtErhalten: leer, onAushaenge: leer, onAbweichung: leer, onJosan: leer,
