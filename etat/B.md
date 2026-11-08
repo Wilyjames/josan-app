@@ -1214,3 +1214,10 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - Base coord/hotfix-accueil 9f5a2c069c (design-css de Wilfrid fusionné). Transmise à B.dispo, B.k5 et B.k7-s.
 - B.dispo : jeton appliqué (35ad4e4481) ; Mein Konto refait (8d0a7249e9 : 1 bandeau, 4 sauts) ; refusion sur 9f5a2c069c ; RENDU à venir chez C.rel-css.
 - B.k7-s : a, d, f faits (260800, 260900, 260950) ; g = 260960 dispo_status_lesen (accord B).
+
+## 06:42Z
+- 250600 ACCEPTÉ sous condition (cas AU fileId, chez B.k5) ; 250500 à relire (demandé).
+- design-css en STAGING (9f5a2c069c).
+- B1-r4 : T3 ACCEPTÉ ; M4 ACCEPTÉ ; FAB à corriger ; « lu par tous » via 260900.
+- B.ma3 relancé : rouges-t4 ⑤ et refusion 9f5a2c069c.
+- B.k7-s : liste KOMM 1-7 complète (s1q6), RPC à envoyer à KOMM-6.
