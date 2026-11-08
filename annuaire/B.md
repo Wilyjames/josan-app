@@ -99,3 +99,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.ks3 (ARCHIVÉE 11:35Z, E8 e6a6778f52) | session_013TyqLGRsHgyykCXAobjz6H | KOMM E8 bezug.konv (coord/komm-e8-bezug, 270500 DÉFINITIF) | depuis 789859abbb | ouverte 11:19Z |
 | B.k5-r (ARCHIVÉE 11:36Z, 90bf09cc52) | session_013TyqLHtkbUCdfjW4USSY2t | ma-v22-k5 icônes 18 px --mx-ic-m + mesures | coque e3280666c5 | ouverte 11:23Z |
 | B1-r7 | session_013TyqLF93yex7H1defK77X1 | ma-design-b1 tête finale : b1-sous, MaTeamHeld+schrift 34, avatars, pilules, porte 390 | claude/ma-design-b1 depuis 1b596b978f | ouverte 11:27Z |
+| B.ks2-r | session_013TyqLJHjTj1jvqNiFrF9Rm | komm-serveur-2 verrou for update ma_checkin_status (delta 270600 provisoire) | coord/komm-serveur-2 depuis 5e47f00c73 | ouverte 11:37Z |
