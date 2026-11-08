@@ -133,4 +133,11 @@ describe("E8 · ＋ → Anforderung pose details.bezug.konv (serveur 270500)", (
     expect(senden.indexOf("onFertig()")).toBeLessThan(senden.indexOf("catch (e)"));
     expect(d).toMatch(/fehler\.length > 0 && <p className="dt-anf-fehler" role="alert"/);
   });
+  it("K4-PLUS (Option hinzufügen) : « Senden » de l'Umfrage est fermé pendant l'envoi et sans formulaire valide ; l'envoi referme le panneau", () => {
+    const m = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/KommMenue.jsx"), "utf8");
+    expect(m).toMatch(/<button type="submit" className="btn pri" disabled=\{busy \|\| !gueltig\} data-anker="team\.umfrage\.senden"/);
+    const k = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/KommTeam.jsx"), "utf8");
+    expect(k).toContain('const onUmfrageNeu = nurLesen || !uFaden ? null : (frage, optionen, mehrfach) => mit(async () => { await kommServer.umfrageAnlegen(uFaden, neueId(), frage, optionen, mehrfach, { nurLesen }); await uLaden(); setRechts(""); }');
+    expect(k).toMatch(/busy=\{busy\}/);
+  });
 });

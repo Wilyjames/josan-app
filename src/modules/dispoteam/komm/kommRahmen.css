@@ -325,3 +325,8 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 #komm-maquette.teamapp #typeRow .typanh{min-height:var(--tap)}
 #komm-maquette.teamapp .km-pop>button[role="menuitem"]{height:auto;min-height:var(--tap)}
 #komm-maquette.teamapp .km-pop{max-height:calc(100dvh - 2 * var(--sp-2));overflow-y:auto}
+
+/* KOMM-10 · Wortlaut 459 (A 15:00Z) : dans la pastille .sel de la barre de mode (Fällig, Baustelle), la liste de la maison remplace le
+   <select> natif ; la pastille porte déjà le cadre — le bouton de la liste s'y fond (pas de double contour). */
+#komm-maquette.teamapp .sel .jw-knopf{border:0;background:transparent;box-shadow:none;padding-left:0;min-height:var(--tap)}
+#komm-maquette.teamapp .dt-feld .jw-knopf{padding:0 var(--sp-3);min-height:var(--tap)}
