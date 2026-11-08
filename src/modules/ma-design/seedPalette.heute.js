@@ -32,7 +32,7 @@ export default function heute(welt, h) {
   for (const [id, name] of [["ma-13", "MA-13"], ["ma-14", "MA-14"], ["ma-17", "MA-17"], ["ma-2", "MA-2"], ["ma-3", "MA-3"]]) h.person({ id, name });
   const kw45 = h.woche("2026-11-02");
   if (!kw45.blocks.length) {
-  h.block(kw45, "BS-021 · Südkreuz", { 0: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", z: z021, p: [["150 SA", "MA-13"]] }, 1: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
+  h.block(kw45, "BS-021 · Hafenblock · Weiche 12", { 0: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", z: z021, p: [["150 SA", "MA-13"]] }, 1: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
   h.block(kw45, BS014, { 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", z: z014, p: [["150 SA", "MA-13"]] } });
   }
   const kw46 = h.woche("2026-11-09");
@@ -42,8 +42,8 @@ export default function heute(welt, h) {
       0: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
       1: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
     });
-    h.block(kw46, "BS-021 · Südkreuz", { 2: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
-    h.block(kw46, "BS-040 · Hafen", { 5: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
+    h.block(kw46, "BS-021 · Hafenblock · Weiche 12", { 2: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
+    h.block(kw46, "BS-040 · BÜ Lindenweg", { 5: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
   }
   // Ce que Heute lit sur la cellule du lundi, posé AUSSI quand une autre fenêtre (Plan) a déjà dessiné KW 46 :
   // Zusatz (Hinweise, Eigentum, Arbeit) complété sans rien écraser, et le Material du Kasten.
@@ -51,7 +51,10 @@ export default function heute(welt, h) {
   // conduire la PREMIÈRE personne de la cellule — d'où MA-14 en tête de l'équipe quand la cellule est la nôtre.
   const b014 = kw46.blocks.find((b) => b && Array.isArray(b.titles) && String(b.titles[0] || "").startsWith("BS-014"));
   if (!b014) return;
-  for (const d of [0, 1]) if (b014.days[d]) b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
+  for (const d of [0, 1]) if (b014.days[d]) {
+    b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
+    if (!b014.days[d].ap) b014.days[d].ap = "Einsatzleitung MA-2";   // Kontakte « Einsatzleitung MA-2 » (heute-*.png)
+  }
   if (!Array.isArray(b014.mat) || !b014.mat.length) b014.mat = MAT.map(([artikelId, name, menge]) => ({ tag: 0, name, menge: String(menge), einheit: "Stk", artikelId }));
   if (!welt.demoStates.material) h.beitrag({ material: materialPalette(BS014) });
   // Check-in (heute-waehrend.png « Vor Ort seit 06:52 · pünktlich ») : le monde dit ce qui s'est passé JUSQU'À
