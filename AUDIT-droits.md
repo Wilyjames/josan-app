@@ -119,6 +119,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-design-b2 (B2) t437 | e4338bfacb | ACCEPTÉ (garde viewAs) | = 1f5f8a82b4 plus des teintes d'avatar |
 | ma-design-b1 (B1-r2) M3/M4 viewAs, qeni | 34b061cf17 | M3 ACCEPTÉ ; M4 sous condition | teamLeser : aucune lecture auth.uid en Nur-Ansicht, mutants tués ; quittance DispoFaden : mutant M-quittung survivant (renderToStaticMarkup n'exécute pas useEffect) → cas exécuté exigé ; remarque : useSchichtUnread et uebersicht lisent encore sur le compte connecté (préexistant) |
 | FAILLE PROD state:antraege (alerte B.k5 5t8p) | 01538b559b | URGENT, CONFIRMÉE | Sonde PGlite : un MA passe sa propre demande u1 en genehmigt, puis change bis après la décision, par app_state_eigen_schreiben (règle {liste, eigen name:name} sans eigen_regel) ; les lignes d'autrui intactes ; correctif attendu : 250600 (eigen_regel : 3 gestes en liste blanche, une ligne neuve seulement en eingereicht ou beantragt) ; vérifier aussi sonstige_antraege |
+| team-ma-dispo-k7 260400 tête fusionnée, dkso | f82fc11fc9 | ACCEPTÉ, bon à poser | 01538b559b ancêtre ; 260400 identique à d5e386ae31 ; manifeste résolu par l'union ; aucune branche de design ; 50/50 ; la prod a0914353a2 a avancé : nouveau conflit du manifeste seulement, à résoudre par l'union, M02 vert |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
