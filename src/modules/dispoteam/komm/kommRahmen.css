@@ -318,3 +318,10 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 #komm-maquette.teamapp .dt-chips{flex-wrap:wrap;overflow:visible;margin:0;gap:var(--sp-2)}
 #komm-maquette.teamapp .dt-chip{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:999px;background:var(--flaeche)}
 #komm-maquette.teamapp .dt-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--st-ok) 14%,var(--flaeche));border-color:color-mix(in srgb,var(--st-ok) 40%,transparent)}
+
+/* KOMM-10 · dt svvg (A 14:33Z) : loi du pouce, 44 au toucher partout — « Anhang » de la bande des types (paysage bas : 90×30) et les
+   entrées des menus de Team (.km-pop, 121×40). Les menus plus hauts restent dans l'écran : hauteur bornée, défilement interne.
+   (Les réactions .rx du menu de la bulle ne sont pas des enfants directs : elles restent chez KOMM-9.) */
+#komm-maquette.teamapp #typeRow .typanh{min-height:var(--tap)}
+#komm-maquette.teamapp .km-pop>button[role="menuitem"]{height:auto;min-height:var(--tap)}
+#komm-maquette.teamapp .km-pop{max-height:calc(100dvh - 2 * var(--sp-2));overflow-y:auto}

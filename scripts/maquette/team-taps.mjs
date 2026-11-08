@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -415,10 +415,16 @@ try {
     }
     // MJ-E8L (dt l55y) : en paysage bas (< 430 de haut) le ＋ est caché ; au doigt, ＋types → « Anhang » → menu → « Anforderung an
     // Mitarbeiter » → formulaire. Chaque geste est un vrai clic sur la boîte visible (cible atteignable, rien ne la couvre). Mutant e8l.
-    if ((w === 568 && h === 320) || (w === 844 && h === 390)) {
+    // + dt svvg (A 14:33Z) : chaque cible du chemin fait ≥ 44 de haut au toucher (« Anhang », Dokument, Anforderung). Mutant tap44.
+    if ((w === 568 && h === 320) || (w === 844 && h === 390) || (w === 667 && h === 375)) {
+      if (MUTANT === "tap44") await pa.addStyleTag({ content: "#komm-maquette.teamapp .km-pop>button[role=menuitem]{height:40px!important;min-height:0!important}#komm-maquette.teamapp #typeRow .typanh{min-height:0!important;height:30px!important}" });
       if (MUTANT === "e8l") await pa.addStyleTag({ content: "#komm-maquette.teamapp #typeRow .typanh{display:none!important}" });
       await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team");
+      const klein = [];
       const doigt = async (sel) => { const e = await pa.$(sel); const b = e && await e.boundingBox(); if (!b || b.width < 1) return false;
+        if (b.height < 44 - 0.5) klein.push(sel.replace(/.*data-anker="([^"]+)".*/, "$1") + ":" + Math.round(b.height));
+        if (sel.includes(".km-pop")) { const d = await pa.$('#komm-maquette .km-pop [data-anker="team.menue.datei"]'); const db = d && await d.boundingBox();
+          if (!db || db.height < 44 - 0.5) klein.push("team.menue.datei:" + (db ? Math.round(db.height) : "fehlt")); }
         const x = b.x + b.width / 2, y = b.y + b.height / 2;
         const oben = await pa.evaluate(([px, py, q]) => { const t = document.elementFromPoint(px, py); return !!(t && t.closest(q)); }, [x, y, sel]);
         if (!oben) return false; await pa.mouse.click(x, y); await pa.waitForTimeout(400); return true; };
@@ -428,6 +434,7 @@ try {
       else if (!(await doigt('#komm-maquette .km-pop [data-anker="team.menue.anforderung"]'))) weg.push("menue");
       else { await pa.waitForTimeout(500); if (!(await pa.$('#komm-maquette #left form, #komm-maquette #left .dt-anf-neu'))) weg.push("formular"); }
       if (weg.length) rot.push({ g: `${w}x${h}`, was: "e8-paysage", art: "unerreichbar", sur: weg.join("|") });
+      if (klein.length) rot.push({ g: `${w}x${h}`, was: "e8-paysage", art: "cible-44", sur: klein.join("|") });
       await klick(pa, "team.rail.chats");
     }
     // css wrj6 (A 14:25Z) : « Anforderungen › verwalten » à 320/390 — le texte des lignes a sa marge (≥ --sp-2), le titre une seule
