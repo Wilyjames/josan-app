@@ -34,8 +34,10 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 | e | 260500 | dispo_gruppe_senden : + frage / aufgabe / erinnerung (champs vérifiés, aufgabe = sonder.aufgabe_geben) | team-dispo-server-k7/gruppe-arten-pglite 10/10, 4 mutants | 8 rouges sans 260500 |
 | c | 260600 | team_alle_nachrichten + art/dringend/frist ; team_alle_senden(id, jsonb) ; team_alle_erledigt + team_alle_erledigt_setzen ; team_alle_lesen typé | team-dispo-server-k7/alle-typisiert-pglite 9/9, 4 mutants | 9 rouges sans 260600 |
 | b | 260700 | team_reaktion_* : clé 'team:alle' (porte team_alle_mitglied) ; retrait Alle = emoji null | team-dispo-server-k7/reaktion-alle-pglite 8/8, 4 mutants | 7 rouges sans 260700 |
+| a | 260800 | team_drole_label (copie de DROLE_LABEL) ; team_alle_lesen + rolle (Dispo) / funktion (1re de la fiche Stammdaten, MA) | team-dispo-server-k7/alle-rolle-pglite 8/8, 3 mutants | 8 rouges sans 260800 |
 
 ## Décidé (pas demandé)
+- a : la funktion d'un MA est montrée à tout membre du fil, comme son prénom (étiquette de poste, D6) ; rien d'autre de la fiche. t2i : la liste des clés d'un message Dispo gagne « rolle ».
 - b : clé dédiée 'team:alle' dans team_reaktionen (pas de table neuve) ; AUCUN DELETE neuf : sur Alle, le retrait met emoji à null (colonne rendue nullable) ; le DELETE de 203100 pour chat:konv est recopié inchangé. Les portes team_alle_mitglied et team_dispo_konto/team_ma_konto ont les mêmes règles : mutants R1/R4 retirent les deux.
 - c : « erledigt » personnel et définitif (consigne à chacun ; décocher = DELETE) ; droits inchangés, tout membre peut envoyer Erinnerung/Dringend (D6), aucun push (décision 202200). L'ancienne team_alle_senden(id, text) reste.
 - e : sichtbarAb = instant affiché, la carte n'est pas cachée avant (pas de réécriture de dispo_gruppe_lesen, que 260400 réécrit ailleurs) ; pas de réponse de groupe ni d'« erledigt » de groupe (le manque dit « accepte »).
@@ -48,3 +50,4 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 - 08.11 : bases coord/hotfix-accueil ed3ae15da2 puis 773e16f301 fusionnées (ordres de B) ; manifeste = ausstehend de la base + 260500/600/700 ; m02 vert.
 - 08.11 : RENDU paquet 1 (e, c, b) à C.aud-droits. Bancs-gardes verts sauf wache1 = les 8 tables team_* de la base ; eslint . = 200.
 - g : DÉCIDÉ aucune migration — dispo_status_setzen (150050) pose déjà le statut choisi dans state:dispoprofiles ; banc-garde seul (ordre de B).
+- 08.11 : a vert (260800) ; t2i aligné (+ rolle) ; m02 vert.
