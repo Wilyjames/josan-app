@@ -30,11 +30,14 @@ export default function MeinStatus({ tt = (s) => s, nurLesen = false, repo = sta
   const [busy, setBusy] = useState(false);
   const [fehler, setFehler] = useState("");
   useEffect(() => {
-    if (anfang !== undefined) return undefined;
+    // 08.11.2026 · MJ-V1 (C.rel-dt is3x) : dans la vue empruntée (viewAs, nurLesen), le statut lu
+    // serait celui du COMPTE CONNECTÉ, pas du profil vu — on ne le demande pas au serveur.
+    if (anfang !== undefined || nurLesen) return undefined;
     let aus = false;
     repo.meiner().then((s) => { if (!aus) { setMein(s || null); setGeladen(true); } }, () => { if (!aus) setGeladen(false); });
     return () => { aus = true; };
-  }, [repo, anfang]);
+  }, [repo, anfang, nurLesen]);
+  if (nurLesen) return null;   // MJ-V1 : pas de « Mein Status » d'un autre compte dans la vue empruntée
   if (!geladen) return null;   // pas un compte Mitarbeiter (ou serveur muet) : l'écran ne devine pas
   const aktiv = statusAktiv(mein);
   const oeffnen = () => {
