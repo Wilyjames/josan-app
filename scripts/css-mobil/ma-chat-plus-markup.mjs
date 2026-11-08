@@ -15,7 +15,7 @@ const blase = (inhalt) => `<div class="bub"><div class="bub-n"><span aria-hidden
 const blasen = [blase("Morgen 6 Uhr am Tor 3?")];
 const extra = [];
 // chaque tête ajoute son morceau ; un morceau présent qui casse fait échouer la sonde (jamais un vert à vide).
-for (const f of ["ma-chat-plus-markup-umfrage.mjs", "ma-chat-plus-markup-sprache.mjs"]) {
+for (const f of ["ma-chat-plus-markup-umfrage.mjs", "ma-chat-plus-markup-sprache.mjs", "ma-chat-plus-markup-termin.mjs"]) {
   const u = new URL("./" + f, import.meta.url);
   if (!existsSync(fileURLToPath(u))) continue;
   const m = await import(u.href); extra.push(...(await m.default({ h, renderToStaticMarkup, tt, blase })));
