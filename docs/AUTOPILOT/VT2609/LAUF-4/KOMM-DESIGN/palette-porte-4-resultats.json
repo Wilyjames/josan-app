@@ -12,7 +12,7 @@
   "ok": false
  },
  "dk-postfach": {
-  "strict": 10.86,
+  "strict": 10.85,
   "bandes_tol3": 5.83,
   "seuil": 6,
   "ok": true
@@ -24,16 +24,16 @@
   "ok": true
  },
  "dk-antraege": {
-  "strict": 13.13,
-  "bandes_tol3": 7.72,
+  "strict": 13.12,
+  "bandes_tol3": 7.64,
   "seuil": 6,
   "ok": false
  },
  "dk-anforderungen": {
-  "strict": 9.82,
-  "bandes_tol3": 7.51,
+  "strict": 9.16,
+  "bandes_tol3": 5.75,
   "seuil": 6,
-  "ok": false
+  "ok": true
  },
  "dk-einstellungen": {
   "strict": 7.35,
@@ -60,7 +60,7 @@
   "ok": true
  },
  "ph-chat-offen": {
-  "strict": 30.34,
+  "strict": 30.33,
   "bandes_tol3": 23.53,
   "seuil": 11,
   "ok": false
@@ -72,8 +72,8 @@
   "ok": true
  },
  "ph-postfach": {
-  "strict": 16.03,
-  "bandes_tol3": 8.02,
+  "strict": 15.98,
+  "bandes_tol3": 8.01,
   "seuil": 11,
   "ok": true
  },
@@ -84,14 +84,14 @@
   "ok": true
  },
  "ph-antraege": {
-  "strict": 25.15,
-  "bandes_tol3": 8.15,
+  "strict": 24.62,
+  "bandes_tol3": 7.33,
   "seuil": 11,
   "ok": true
  },
  "ph-anforderungen": {
-  "strict": 18.74,
-  "bandes_tol3": 7.58,
+  "strict": 19.73,
+  "bandes_tol3": 4.94,
   "seuil": 11,
   "ok": true
  }

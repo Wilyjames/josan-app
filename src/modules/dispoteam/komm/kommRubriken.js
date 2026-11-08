@@ -9,20 +9,18 @@
 //   · Anträge      = state:antraege (Urlaub, Krank, Tausch, Vorschuss…).
 //  Aucune donnée inventée : un champ absent laisse sa case vide.
 // ============================================================
-import { zeileZeit, initialen, tyVonArt, TY } from "./kommAnsicht.js";
+import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.js";
 
 /** Le nom de l'expéditeur d'une notification : `daten.von`, sinon le titre avant « · ». */
 export const glockeAbsender = (n) => String((n && n.daten && (n.daten.vonName || n.daten.von)) || String((n && n.titel) || "").split(" · ")[0] || "Josan").trim();
 
 /** Une notification → une ligne de bellPanel. */
-// KOMM-DESIGN-4 : le texte de l'avis commence souvent par sa sorte (« Verweis: … ») — l'étiquette la dit déjà.
-const ohneArt = (text, art) => (art && text.toLowerCase().startsWith(art.toLowerCase() + ":") ? text.slice(art.length + 1).trimStart() : text);
 export function mitteilungZeile(n, jetzt = Date.now()) {
   const d = (n && n.daten) || {};
   const ty = tyVonArt(d.art);
   const tags = [ty !== "msg" ? TY[ty].l : "", d.erwaehnt ? "Erwähnt" : "", n.prioritaet === "kritisch" ? "Dringend" : ""].filter(Boolean).join(" · ");
   const wer = glockeAbsender(n);
-  return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: ohneArt(String(n.text || ""), ty !== "msg" ? TY[ty].l : ""),
+  return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: String(n.text || ""),
     ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || d.art === "umfrage", ziel: n.ziel || null, chat: d.chat || null };
 }
 export const MITTEILUNG_FILTER = Object.freeze([["alle", "Alle"], ["ungelesen", "Ungelesen"], ["erwaehnt", "Erwähnungen"], ["aufgaben", "Aufgaben"]]);
@@ -64,9 +62,11 @@ const datumKurz = (iso) => { const d = new Date(String(iso || "") + (String(iso 
 /** Un Antrag → une ligne de antrPanel. */
 export function antragZeile(a, jetzt = Date.now()) {
   const T = ANTRAG_TYP[a.typ] || ANTRAG_TYP.sonst;
-  const zeit = zeileZeit(a.erstellt, jetzt);
+  // KOMM-DESIGN-4 : la palette donne le jour ET l'heure (« Heute 06:58 », « Gestern 18:40 », « Di. 17:20 ») ; au-delà d'une semaine, la date.
+  const tag = tagWort(a.erstellt, jetzt);
+  const zeit = !tag ? "" : /^\d/.test(tag) ? tag : (tag === "Heute" || tag === "Gestern" ? tag : tag.slice(0, 2) + ".") + " " + uhr(a.erstellt);
   const zeitraum = a.von ? datumKurz(a.von) + (a.bis && a.bis !== a.von ? " – " + datumKurz(a.bis) : "") : "";
-  return { id: a.id, name: a.name || "", ini: initialen(a.name), typ: T, titel: (a.name || "") + " · " + T.l, tm: /^\d\d:\d\d$/.test(zeit) ? "Heute " + zeit : zeit,
+  return { id: a.id, name: a.name || "", ini: initialen(a.name), typ: T, titel: (a.name || "") + " · " + T.l, tm: zeit,
     pv: a.typ === "urlaub" && zeitraum ? zeitraum : a.detail || zeitraum || "", status: antragStatus(a) };
 }
 
@@ -76,6 +76,8 @@ export function antragZeile(a, jetzt = Date.now()) {
 export function antragRegeln(drole, { entscheidet, entscheider, label = (d) => d } = {}) {
   const typen = Object.keys(ANTRAG_TYP).filter((k) => k !== "sonst").concat("sonstige");
   const name = (k) => (ANTRAG_TYP[k === "sonstige" ? "sonst" : k] || ANTRAG_TYP.sonst).l;
+  // les noms courts de la ligne des règles (palette : « Urlaub, Mitarbeitergespräch und Sonstiges: … · Krankmeldung: … »)
+  const kurz = (k) => ({ urlaub: "Urlaub", krank: "Krankmeldung", sonstige: "Sonstiges" }[k] || name(k));
   const meine = typeof entscheidet === "function" ? typen.filter((k) => entscheidet(drole, k)).map(name) : [];
   const oder = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " oder " + l[l.length - 1] : l[0] || "");
   const gruppen = [];
@@ -83,7 +85,7 @@ export function antragRegeln(drole, { entscheidet, entscheider, label = (d) => d
     const wer = typeof entscheider === "function" ? oder((entscheider(k) || []).map(label)) : "";
     if (!wer) continue;
     const g = gruppen.find((x) => x.wer === wer);
-    if (g) g.typen.push(name(k)); else gruppen.push({ wer, typen: [name(k)] });
+    if (g) g.typen.push(kurz(k)); else gruppen.push({ wer, typen: [kurz(k)] });
   }
   return { meine, regeln: gruppen.map((g) => oder(g.typen).replace(" oder ", " und ") + ": " + g.wer) };
 }

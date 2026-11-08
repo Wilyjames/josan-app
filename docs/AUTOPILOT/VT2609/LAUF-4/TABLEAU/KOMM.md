@@ -291,3 +291,40 @@ dk-cockpit 18,87 → 15,98 | 28,04 (coque) · ph-chats 5,98 → 5,92 ok | 19,84 
 ph-mitteilungen 6,60 → 6,55 ok · ph-postfach 8,10 → 8,02 ok · ph-aufgaben 4,11 → 4,07 ok · ph-antraege 14,68 → 8,15 ok · ph-anforderungen 7,67 → 7,58 ok.
 Images app | palette : KOMM-DESIGN/palette-porte-4-*.png ; sombre : sombre-4-390-chats.png, sombre-4-1440-chats.png ; breite-4-*.png ; -resultats.json.
 Reste pour la suite : dk-mitteilungen / anforderungen / profil (tailles, couleurs d'avatar = jetons de la maison), contraste des puces non pressées en sombre.
+
+## KOMM-DESIGN-4 — suite (ordre de A 05:36Z : dk-mitteilungen / anforderungen / antraege / profil sous 6 %, manques serveur)
+Fait :
+- Anforderungen : couleur d'icône par TYPE (plus rouge si en retard), pastille d'échéance crit / hot / warm / grise d'après
+  faelligkeit.gruppe (palette .dp.*), 2e ligne = l'unique destinataire sinon le libellé du type, pas de « + » en tête (palette) ;
+  seed dev aligné sur les 12 demandes de l'image (destinataires). dk 7,51 → 5,75 ok ; ph 7,58 → 4,94.
+- Couleurs d'avatar : l'annuaire (verzeichnisSetzen) = profils Dispo PUIS Mitarbeiter (prop `mitarbeiter`), comme la palette
+  (MA-13… après MA-25) ; avant, un Mitarbeiter prenait une couleur de hachage. Monde komm : MA-20, MA-13…MA-19.
+- Anträge : jour ET heure (« Gestern 18:40 », « Di. 17:20 ») ; noms courts dans la ligne des règles (« Urlaub », « Krankmeldung »,
+  « Sonstiges »).
+- Banc dispoteam-modern-browser ① rouge après l'annuaire (dépendance `mitarbeiter` = [] neuf à chaque rendu) → clé de noms → vert.
+DÉCIDÉ :
+- Mitteilungen : « Verweis: Verweis: » gardé — la palette l'affiche ainsi (seule référence) ; ma correction de doublon retirée.
+- Pied « Vorschau: Neue Nachricht empfangen » non ajouté : le service worker (public/sw.js) montre le vrai titre et le vrai texte,
+  la phrase serait fausse.
+- Jetons d'avatar de la palette gardés (AVC, « couleurs vives → statuts sourds, voulu » INTEGRATION.md) : le grand avatar de
+  dk-profil pèse 2,21 points à lui seul ((85,146,203) image / (104,135,171) jeton, 32 sur le bleu).
+- Règles des Anträge : les vrais droits du dev nomment plus de profils que l'image → 2 lignes de plus ; pas réécrites.
+RESTE (expliqué) : chaque vue dk porte ≈ 2,8–3,3 points dans le fil « Ganzes Team » de droite : la carte Erinnerung
+(« Freitag », « Als erledigt markieren ») que dispo_gruppe_senden refuse (décision 06.11) — d'où dk-mitteilungen / antraege / profil
+au-dessus de 6 % alors que dk-chats passe.
+MANQUES SERVEUR (pour B.k7), l'UI reste inerte, rien de faux :
+1. Alle Mitarbeiter · rôle de l'auteur (« Geschäftsführung », « Sakra ») : team_alle_lesen (20261108202200) ne rend que wer/seite ;
+   manque `rolle` = libellé du drole pour un profil Dispo, `funktion` du Mitarbeiter pour la Baustelle.
+2. Alle Mitarbeiter · réactions : team_reaktion_setzen / team_reaktionen_lesen / team_reaktion_nachricht_da (20261108203100) n'acceptent
+   que les clés chat:konv:% ; manque l'accès aux messages de team_alle_nachrichten (clé dédiée ou table team_alle_reaktionen + 2 RPC).
+3. Alle Mitarbeiter · Erinnerung (Frist, « Als erledigt markieren ») et Dringend : team_alle_nachrichten n'a que `text` ; manque
+   colonnes art / dringend / frist, team_alle_senden(p_id, p_text) → contenu jsonb, et un geste « erledigt » (RPC + lecture de l'état).
+4. Alle Mitarbeiter · coches de lecture des miens : team_alle_lesen.gelesen est vrai pour mes messages ; manque le nombre de lecteurs
+   (team_alle_gelesen compté par message).
+5. Ganzes Team · Erinnerung / Frage / Aufgabe : dispo_gruppe_senden (20261108240300) n'accepte que nachricht / audio / empfehlung /
+   verweis (décision 06.11) — c'est l'écart des fils dk-*.
+6. Groupes · ligne de liste : team_gruppen_meine.letzte sans `wer` (préfixe « MA-4: ») ; `offen` = confirmations, pas non-lus.
+7. Profil · « Info » (Verfügbar, Auf der Baustelle…) : pas de statut choisi pour un profil Dispo (dispopraesenz = en ligne / vu à ;
+   chat/status.js = statut d'un MA dans un fil de chantier).
+Chiffres (bandes+tol3 | strict) après cette suite : dk-anforderungen 5,75 ok | 9,16 · dk-mitteilungen 6,26 | 10,10 · dk-antraege 7,64 | 13,12 ·
+dk-profil 8,69 | 10,35 · ph-anforderungen 4,94 | 19,73 · ph-antraege 7,33 | 24,62 ; autres vues inchangées (palette-porte-4-resultats.json).

@@ -1,7 +1,7 @@
 // 08.11.2026 · KOMM-DESIGN-4 — fils de chantier dans la liste Team, en-tête des Anträge tiré des droits, box-sizing de la palette.
 import { describe, it, expect } from "vitest";
 import { chatZeilen } from "../komm/kommAnsicht.js";
-import { antragRegeln, mitteilungZeile } from "../komm/kommRubriken.js";
+import { antragRegeln, antragZeile } from "../komm/kommRubriken.js";
 import { TEAM_KOLLISION_CSS } from "../../../styles/team-kollision.js";
 import { teamSombre, regeln } from "../../../styles/team-sombre.js";
 
@@ -21,8 +21,8 @@ describe("komm-design-4", () => {
     const r = antragRegeln("chefin", { entscheidet: (d, t) => t !== "tausch", entscheider: (t) => (t === "krank" ? ["einsatzleiter", "chefin"] : ["chefin"]),
       label: (d) => ({ chefin: "Geschäftsführung", einsatzleiter: "Einsatzleitung" }[d]) });
     expect(r.meine).toEqual(["Urlaub / Abwesenheit", "Krankmeldung (AU)", "Vorschuss", "Mitarbeitergespräch", "Sonstiger Antrag"]);
-    expect(r.regeln[0]).toMatch(/^Urlaub \/ Abwesenheit, Schicht-Tausch, .* und Sonstiger Antrag: Geschäftsführung$/);
-    expect(r.regeln).toContain("Krankmeldung (AU): Einsatzleitung oder Geschäftsführung");
+    expect(r.regeln[0]).toMatch(/^Urlaub, Schicht-Tausch, .* und Sonstiges: Geschäftsführung$/);
+    expect(r.regeln).toContain("Krankmeldung: Einsatzleitung oder Geschäftsführung");
   });
   it("sombre : chaque texte --tm-nacht/--grund de la palette reçoit sa jumelle [data-theme=dark] sur --tinte, @media gardé ; le reste non", () => {
     const css = ".teamapp .a{color:var(--tm-nacht);margin:0}\n@media (min-width:0px){.teamapp.teamapp .m.me .bub{background:var(--tm-nacht);color:var(--grund)}}\n.teamapp .b{background-color:var(--tm-nacht)}";
@@ -31,9 +31,9 @@ describe("komm-design-4", () => {
       "@media (min-width:0px){[data-theme=dark] .teamapp.teamapp .m.me .bub{color:var(--tinte)}}"]);
     expect(TEAM_KOLLISION_CSS).toContain("[data-theme=dark] .teamapp .row .nm{color:var(--tinte)}");
   });
-  it("Mitteilung : la sorte n'est pas dite deux fois (« Verweis: Verweis: »)", () => {
-    expect(mitteilungZeile({ id: "n", text: "Verweis: BS-021 Hafenblock", daten: { art: "verweis" } }).pv).toBe("BS-021 Hafenblock");
-    expect(mitteilungZeile({ id: "n", text: "Warnwesten bestellt", daten: {} }).pv).toBe("Warnwesten bestellt");
+  it("Antrag : le jour ET l'heure, comme la palette (Heute 06:58 · Gestern 18:40 · Mo. 17:20)", () => {
+    const tm = (d) => antragZeile({ id: "a", typ: "urlaub", erstellt: d.toISOString() }, JETZT).tm;
+    expect([tm(new Date(2026, 10, 12, 6, 58)), tm(new Date(2026, 10, 11, 18, 40)), tm(new Date(2026, 10, 9, 17, 20))]).toEqual(["Heute 06:58", "Gestern 18:40", "Mo. 17:20"]);
   });
   it("la remise à zéro des collisions rend le border-box de la palette (all:revert le perdait)", () => {
     expect(TEAM_KOLLISION_CSS).toMatch(/\{all:revert;box-sizing:border-box\}/);

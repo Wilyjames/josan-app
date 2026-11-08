@@ -135,20 +135,24 @@ export { Av };
 
 /** Anforderungen (reqPanel de la maquette) sur team_anforderungen_lesen ; le détail et « Neue Anforderung »
  *  restent dans le panneau de prod (DispoAnforderungen), ouvert par une ligne ou par « Verwalten ». */
-const ANF_IKONE = { schicht_bestaetigen: "cal", ln_anfordern: "doc", tankbeleg_anfordern: "fuel", verfuegbarkeit_abfragen: "q", aushang_lesebestaetigung: "mega", checkliste: "task" };
+const ANF_IKONE = { schicht_bestaetigen: "cal", ln_anfordern: "doc", tankbeleg_anfordern: "fuel", verfuegbarkeit_abfragen: "q", aushang_lesebestaetigung: "mega", checkliste: "task", wochenplan_senden: "cal" };
+// KOMM-DESIGN-4 (dk-anforderungen) : la couleur de l'icône dit le TYPE, l'échéance a sa pastille (crit / hot / warm / grise).
+const ANF_FARBE = { schicht_bestaetigen: "color-mix(in srgb,var(--st-info) 80%,var(--lila))", aushang_lesebestaetigung: "var(--lila)", checkliste: "var(--lila)" };
+const ANF_DP = { dringend: "hot", heute_morgen: "warm" };
 export function AnforderungenPanel({ lesung, ansicht, onErinnern, onVerwalten, busy = false }) {
   const [f, setF] = useState("alle");
   const a = ansicht(lesung, f);
   const z = a.zaehler || {};
   const n = (a.ueberfaelligIds || []).length;
   const typVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, x.typ]));
+  const gruppeVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, (x.faelligkeit && x.faelligkeit.gruppe) || ""]));
   const zeile = (r, erledigt) => (
     <button key={r.id} className="row rq-row" onClick={onVerwalten} data-anker={"team.anf." + r.id}>
-      <span className="sh-ic" style={{ "--c": r.status === "ueberfaellig" ? "var(--crit)" : "var(--tm-gold-mitte)" }}><Ic n={ANF_IKONE[typVon[r.id]] || "task"} /></span>
-      <span className="body"><span className="l"><span className="nm">{r.text || tt(r.titel)}</span><span className={"dp " + (erledigt ? "warm" : r.status === "ueberfaellig" ? "crit" : "warm")}>{tt(r.etikett)}</span></span>
-        <span className="l"><span className="pv">{(r.empfaenger.map((e) => e.name).filter(Boolean).join(", ") || tt(r.titel)) + " · " + r.stand + " " + tt("erledigt")}</span></span></span></button>);
+      <span className="sh-ic" style={{ "--c": ANF_FARBE[typVon[r.id]] || "var(--tm-gold-mitte)" }}><Ic n={ANF_IKONE[typVon[r.id]] || "task"} /></span>
+      <span className="body"><span className="l"><span className="nm">{r.text || tt(r.titel)}</span><span className={"dp " + (erledigt ? "warm" : r.status === "ueberfaellig" ? "crit" : ANF_DP[gruppeVon[r.id]] || "")}>{tt(r.etikett)}</span></span>
+        <span className="l"><span className="pv">{(r.empfaenger.length === 1 && r.empfaenger[0].name ? r.empfaenger[0].name : tt(r.titel)) + " · " + r.stand + " " + tt("erledigt")}</span></span></span></button>);
   return <>
-    <div className="lh"><h1>{tt("Anforderungen")}</h1><button className="ib" aria-label={tt("Verwalten")} title={tt("Neue Anforderung")} onClick={onVerwalten} data-anker="team.anf.verwalten"><Ic n="plus" /></button></div>
+    <div className="lh"><h1>{tt("Anforderungen")}</h1></div>{/* KOMM-DESIGN-4 : la palette n'a pas de « + » ici — « Neu anlegen » passe par le chat (texte ci-dessous) ; une ligne ouvre le panneau de prod */}
     <p className="rq-lead">{tt("Was du von Mitarbeitern brauchst, sortiert nach Frist. Neu anlegen: im Chat über ＋ → „Anforderung an Mitarbeiter“.")}</p>
     <Chips liste={[["alle", "Alle"], ["ueberfaellig", "Überfällig"], ["bald", "Heute & morgen"]]} wert={f} setWert={setF} zahl={(k) => (k === "ueberfaellig" ? z.ueberfaellig || 0 : 0)} />
     {n > 0 && <button type="button" className="rq-all" disabled={busy} onClick={() => onErinnern(a.ueberfaelligIds)} data-anker="team.anf.erinnern"><Ic n="bell" />{tt("Alle Überfälligen erinnern")} ({n})</button>}

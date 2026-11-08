@@ -162,14 +162,23 @@ function bauen(jetzt) {
   ];
 
   // Anforderungen (team_anforderungen_lesen) : 4 en retard (pastille rouge du rail).
-  const F = (n, typ, text, gesamt, erledigt, ueberfaellig, gruppe, label) => ({ id: "komm-r" + n, typ, details: { text }, gesamt, erledigt, ueberfaellig,
-    faelligkeit: { gruppe, etikett: label }, angelegt_am: um(1, "09:00", jetzt), zurueckgezogen_am: null });
+  // KOMM-DESIGN-4 : les 12 lignes de dk-anforderungen (les trois dernières sont sous le bord de l'image) ; `wer` = l'unique destinataire.
+  const F = (n, typ, text, gesamt, erledigt, ueberfaellig, gruppe, label, wer = null) => ({ id: "komm-r" + n, typ, details: { text }, gesamt, erledigt, ueberfaellig,
+    faelligkeit: { gruppe, etikett: label }, angelegt_am: um(1, "09:00", jetzt), zurueckgezogen_am: null,
+    empfaenger: wer ? [{ profil: "komm-p-" + n, name: wer, status: erledigt ? "erledigt" : ueberfaellig ? "ueberfaellig" : "offen", erinnert_zahl: 0 }] : [] });
   const anforderungen = { anforderungen: [
-    F(1, "aushang_lesebestaetigung", "Neue Sicherheitsunterweisung Arbeiten im Gleisbereich", 8, 5, 3, "dringend", "Überfällig"),
-    F(2, "verfuegbarkeit_abfragen", "Verfügbarkeit für KW 47 melden", 12, 11, 1, "dringend", "Überfällig"),
-    F(3, "tankbeleg_anfordern", "Tankbeleg KA-121 nachreichen", 2, 0, 2, "dringend", "Überfällig"),
-    F(4, "ln_anfordern", "Leistungsnachweis BS-014 Nordring · Fr., 06.11.", 3, 1, 2, "dringend", "Überfällig"),
-    F(5, "schicht_bestaetigen", "Schicht Mo., 16.11. bestätigen", 6, 4, 0, "heute_morgen", "Morgen"),
+    F(1, "ln_anfordern", "Leistungsnachweis fehlt", 1, 0, 1, "dringend", "Überfällig", "MA-13"),
+    F(2, "ln_anfordern", "LN abgelehnt · bitte korrigieren", 1, 0, 1, "dringend", "Überfällig", "LN-Management"),
+    F(3, "tankbeleg_anfordern", "Tankbeleg seit einer Woche offen", 1, 0, 1, "dringend", "Überfällig", "Kraftstoff"),
+    F(4, "tankbeleg_anfordern", "Tankbeleg fehlt noch", 1, 0, 1, "dringend", "Überfällig", "Kraftstoff"),
+    F(5, "schicht_bestaetigen", "Schicht bestätigen · geändert", 1, 0, 0, "dringend", "in 4 Std.", "MA-13"),
+    F(6, "wochenplan_senden", "Dein Wochenplan · KW 46", 1, 0, 0, "heute_morgen", "morgen", "MA-13"),
+    F(7, "aushang_lesebestaetigung", "Aushang: Sicherheitsunterweisung", 8, 4, 0, "spaeter", "Mo. 09.11."),
+    F(8, "checkliste", "Unterweisung: Arbeiten im Gleisbereich", 5, 2, 0, "spaeter", "Mo. 09.11."),
+    F(9, "checkliste", "✍️ STELLUNGNAHME ERBETEN", 1, 0, 0, "spaeter", "Di. 10.11.", "MA-4"),
+    F(10, "verfuegbarkeit_abfragen", "Verfügbarkeit für KW 47 melden", 12, 11, 0, "spaeter", "Fr. 13.11."),
+    F(11, "schicht_bestaetigen", "Schicht Mo., 16.11. bestätigen", 6, 4, 0, "spaeter", "Mo. 16.11."),
+    F(12, "tankbeleg_anfordern", "Tankbeleg KA-121 nachreichen", 2, 0, 0, "spaeter", "Di. 17.11."),
   ] };
 
   // Schwarzes Brett (state:anschlaege) et Eingänge von Mitarbeitern (team_eingaenge_lesen).
@@ -181,7 +190,9 @@ function bauen(jetzt) {
   // ({ faden (chat/logic.js wochenFaeden), letzte (message du fil), u }) — remplace, dans ce monde seulement, les fils du plan de démo.
   const baustellen = [{ faden: { id: "komm-bs014", baustelle: "BS-014 Nordring", archiviert: false, zeitraumLabel: "" },
     letzte: { id: "komm-bs014-m1", ts: um(0, "06:58", jetzt), wer: "MA-17", text: "Signalhorn für Posten 2 fehlt noch." }, u: 1 }];
-  return { anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen };
+  return { anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
+    // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
+    verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
 }
 
 let stand = null;

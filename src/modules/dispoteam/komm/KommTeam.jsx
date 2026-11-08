@@ -238,7 +238,12 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
   const rahmen = useRef(null);
   const mobil = useResthoehe(rahmen);
   // L'annuaire donne les couleurs (index, comme la maquette) : posé avant tout calcul de ligne.
-  useMemo(() => verzeichnisSetzen(Object.values(dispoProfiles || {})), [dispoProfiles]);
+  // KOMM-DESIGN-4 : l'annuaire des couleurs = les profils Dispo PUIS les Mitarbeiter (comme la palette : MA-13… après MA-25) ;
+  // sans eux, un Mitarbeiter prenait une couleur de hachage. Monde komm (DEV) : les Mitarbeiter des images.
+  const kwVerz = kommWelt();
+  const verzMa = kwVerz ? kwVerz.verzeichnis : Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  const verzSchluessel = verzMa.map((m) => (m && (m.id || m.name)) || "").join("|");   // `mitarbeiter` vaut [] neuf à chaque rendu : la clé dit s'il a changé
+  useMemo(() => verzeichnisSetzen([...Object.values(dispoProfiles || {}), ...verzMa]), [dispoProfiles, verzSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps -- verzMa est résumé par verzSchluessel
   const jetzt = useMinute();
   const sichtbar = useSichtbar();
   const [panel, setPanel] = useState("chats");
