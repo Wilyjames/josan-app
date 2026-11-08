@@ -20,7 +20,7 @@ import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
 import PostfachAktionen from "./PostfachAktionen.jsx";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile } from "./kommRubriken.js";
+import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile, eigeneAbteilungen } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
@@ -72,10 +72,11 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   const funktionVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer)));
     return m ? funktionAnzeige(m.funktion, m.zweitfunktion) : ""; };
   const meine = chatAbteilungenFuer(drole).map((a) => a.label);
+  const eigene = eigeneAbteilungen(drole).map((a) => a.label);   // où sonne la cloche (abteilungEmpfaenger), pas un nom de profil
   const gruppen = useMemo(() => posteingangNachMitarbeiter(faeden || []), [faeden]);
   const rolle = DROLE_LABEL[drole] || drole || "";
   const lead = !meine.length ? "Dein Profil " + rolle + " hat kein Abteilungs-Postfach."
-    : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (drole === "chefin" ? " (bei dir: Geschäftsführung)." : ".")   // E2 : le texte de postPanel
+    : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (eigene.length ? " (bei dir: " + eigene.join(", ") + ")." : ".")   // E2 : le texte de postPanel
       : "Dein Profil " + rolle + " bekommt die Post an: " + meine.join(", ") + ".";
   if (akte) return <PostfachAktionen maId={akte.id} wer={akte.wer || akte.id} funktion={funktionVon(akte)} nurLesen={nurLesen} toast={toast} onZurueck={() => setAkte(null)} />;
   return <>
@@ -227,7 +228,7 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
   };
   // KOMM-DESIGN-4 : qui pose des Aushänge, lu dans la matrice (schreiben.anschlaege, SCHREIB_BEREICHE) — l'ordre du standard d'abord.
   const std = (SCHREIB_BEREICHE.anschlaege && SCHREIB_BEREICHE.anschlaege.standard) || [];
-  const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, std))
+  const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"]))   // le repli = le standard du catalogue (banc W4)
     .sort((a, b) => (std.indexOf(a) < 0 ? 99 : std.indexOf(a)) - (std.indexOf(b) < 0 ? 99 : std.indexOf(b)));
   // KOMM-DESIGN-6 : « 📢 An ALLE » = tous les sujets (ROLE_TOPICS, l'ancien allTopics) ; Anheften = schreiben.chat_anheften
   // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall (DISPO_ALLOW).

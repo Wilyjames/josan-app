@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr } from "./postfachAktionen.js";
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
@@ -54,7 +55,7 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
           <button type="button" className="btn" disabled={laeuft} onClick={() => setKorr({ ref: r.ref, feld: "vor_ort", zeit: aktionUhr(z.vorOrtAm), grund: "" })} data-anker={"team.akte.korr." + r.ref}>{tt("↩ Check-in korrigieren")}</button>
         </div>); })}
       {korr && <form className="km-akte-form" onSubmit={(e) => { e.preventDefault(); korrSenden(); }} data-anker="team.akte.korr.form">
-        <label className="rq-f"><small>{tt("Feld")}</small><select className="inp" value={korr.feld} onChange={(e) => setKorr({ ...korr, feld: e.target.value })}>{KORREKTUR_FELDER.map(([f, l]) => <option key={f} value={f}>{tt(l)}</option>)}</select></label>
+        <label className="rq-f"><small>{tt("Feld")}</small><JosanWahl className="inp" value={korr.feld} onChange={(e) => setKorr({ ...korr, feld: e.target.value })}>{KORREKTUR_FELDER.map(([f, l]) => <option key={f} value={f}>{tt(l)}</option>)}</JosanWahl></label>
         <label className="rq-f"><small>{tt("Richtige Uhrzeit")}</small><input className="inp" type="time" value={korr.zeit} onChange={(e) => setKorr({ ...korr, zeit: e.target.value })} required /></label>
         <label className="rq-f"><small>{tt("Grund (Pflicht)")}</small><textarea className="inp" rows={2} value={korr.grund} onChange={(e) => setKorr({ ...korr, grund: e.target.value })} placeholder={tt("z. B. Handy ohne Netz, Ankunft laut Sakra 07:02")} required /></label>
         <p className="rq-hint">{tt("Vier Augen: die Korrektur gilt erst, wenn ein anderer Prüfer sie übernimmt. Die alte Zeit bleibt im Verlauf.")}</p>
