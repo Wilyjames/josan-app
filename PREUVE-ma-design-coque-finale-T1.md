@@ -95,3 +95,15 @@ Correctif demandé, en un banc :
   - `.mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}` : px bruts, le banc ③ fige ces valeurs ;
   - les zones invisibles se recouvrent entre boutons voisins (TeamFuerDich ja/nein, .mx-btn sm), et la sonde elementFromPoint n'a tourné qu'à 1374 px. C'est à C.rel-css de vérifier à 390.
 - Verdict : ACCEPTÉ.
+
+## 5ac88a4d5e (ndb4) · M22, px → jetons (sur 5635)
+- Invariants OK. ESLint 0. Bancs maHeute + ma-design + maTabbar + charte : 151/151.
+- Banc stil-jetons, mutants 4/4 tués :
+  - J1 : margin 12px dans stil.js ;
+  - J2 : border-radius 14px ;
+  - J4 : margin-inline 6px ;
+  - J3 : padding 20px dans maquette-tabbar.css.
+- Px bruts restants :
+  - comme annoncé : 1px (×13), rayon 3px, 232px (A), --mx-tabbar-h (60px), @media 640/721/1023/1024, max-width:360px en @media ;
+  - non annoncé, hors du champ du banc (qui ne lit que les marges et rayons) : `flex:1 1 140px` dans stil.js. Mineur.
+- Verdict : ACCEPTÉ, avec 5635 (v8ub).
