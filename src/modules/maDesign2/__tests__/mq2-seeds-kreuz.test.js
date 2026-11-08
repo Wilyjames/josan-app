@@ -6,8 +6,10 @@
 //     personne d'un id. On rejoue l'assemblage fragment par fragment, dans SON ordre : tout ce qu'un fragment a posé
 //     (feuille d'objet, élément de liste par id) doit survivre aux suivants ; un même id de personne, un même nom ;
 //   ② la Verfügbarkeit de ma-13 vue identique par Heute et par le Profil : la même clé `verf` (VOM_LADER → état React,
-//     lue par les deux) ; Heute (verfuegbarkeitOffen, la prod) montre « Verfügbarkeit pflegen » ⇔ le Profil n'a aucun
-//     jour posé dans ses 3 semaines ; et dk-heute.png montre « Verfügbarkeit pflegen » (rangée SPÄTER) → aucun jour ;
+//     lue par les deux) ; RÈGLE TRANCHÉE (A, M2 option c ; 1b 8f4f3740cb) : Heute (verfuegbarkeitOffen, la prod) montre
+//     « Verfügbarkeit pflegen » tant qu'UNE des 3 semaines calendaires à venir (lun.–dim., la semaine en cours à partir
+//     d'aujourd'hui) n'a aucun jour posé dans le Profil ; elle part quand les 3 semaines en ont chacune au moins un.
+//     Cas : c1 (18/21/22.11, tous en KW 47) → reste ; 3 semaines tenues → part ; et dk-heute.png la montre ;
 //   ③ le Plan s'ouvre sur la semaine du jour (règle de L1442, déjà bancée en M1 : mq2-woche-urlaub ①) — ici jugée sur
 //     le monde assemblé de TOUS les fragments : au 09.11 → la semaine du lundi 09.11.
 //  Mutants (un par point) : un fragment qui remplace `msgs` ; un autre nom pour ma-13 ; un jour posé le 12.11 ;
@@ -70,8 +72,19 @@ const verfSicht = (welt) => {
   const t0 = new Date(JETZT.getFullYear(), JETZT.getMonth(), JETZT.getDate());
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const profilTage = Array.from({ length: 21 }, (_, i) => iso(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i))).filter((d) => mine[d]);
-  return { heutePflegen: verfuegbarkeitOffen(verf, ICH, JETZT), profilTage };
+  // jours posés par semaine calendaire (lundi 09.11, 16.11, 23.11), à partir d'aujourd'hui — la règle, écrite à part
+  const mo = new Date(t0); mo.setDate(t0.getDate() - ((t0.getDay() + 6) % 7));
+  const wochen = [0, 1, 2].map((w) => Array.from({ length: 7 }, (_, i) => new Date(mo.getFullYear(), mo.getMonth(), mo.getDate() + w * 7 + i))
+    .filter((d) => d >= t0 && mine[iso(d)]).length);
+  return { heutePflegen: verfuegbarkeitOffen(verf, ICH, JETZT), profilTage, wochen };
 };
+/** La règle tranchée : « pflegen » tant qu'une des 3 semaines n'a aucun jour. */
+const regelPflegen = (s) => s.wochen.some((n) => n === 0);
+/** L'ancienne règle (avant 8f4f3740cb) : « pflegen » ⇔ aucun jour dans les 21 jours — le mutant. */
+const alteRegel = (s) => s.profilTage.length === 0;
+const mitVerf = (tage) => paletteWelt(BASIS, { ...FRAGMENTE, "../zzz/seedPalette.verf.js": { verfPalette: () => ({ verf: { [ICH]: tage } }) } });
+const C1 = { "2026-11-18": "plus", "2026-11-21": "nein", "2026-11-22": "nein" };   // PROFIL_VERF de c1
+const DREI = { "2026-11-10": "plus", "2026-11-17": "nein", "2026-11-24": "plus" };  // une par semaine
 
 /** ③ la règle de L1442 telle qu'écrite dans App.jsx, appliquée au monde assemblé. */
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
@@ -90,8 +103,16 @@ describe("MA-DESIGN-2b · banc croisé des seeds MA (M26)", () => {
   it("② Verfügbarkeit de ma-13 : une seule source, Heute et Profil d'accord, et comme dk-heute.png", () => {
     expect(VOM_LADER).toContain("verf");                                      // l'état React que Heute et le Profil lisent
     const s = verfSicht(welt);
-    expect(s.heutePflegen).toBe(s.profilTage.length === 0);
-    expect(s, "dk-heute.png : « Verfügbarkeit pflegen » (SPÄTER) — aucun jour posé dans les 3 semaines du Profil").toEqual({ heutePflegen: true, profilTage: [] });
+    expect(s.heutePflegen).toBe(regelPflegen(s));
+    expect(s.heutePflegen, "dk-heute.png : « Verfügbarkeit pflegen » (SPÄTER)").toBe(true);
+    // c1 : 18/21/22.11, tous en KW 47 → la ligne reste ; le Profil montre bien ses 3 jours
+    const c1 = verfSicht(mitVerf(C1));
+    expect(c1).toEqual({ heutePflegen: true, profilTage: ["2026-11-18", "2026-11-21", "2026-11-22"], wochen: [0, 3, 0] });
+    expect(c1.heutePflegen).toBe(regelPflegen(c1));
+    // 3 semaines tenues (au moins un jour chacune) → la ligne part
+    const drei = verfSicht(mitVerf(DREI));
+    expect(drei).toEqual({ heutePflegen: false, profilTage: ["2026-11-10", "2026-11-17", "2026-11-24"], wochen: [1, 1, 1] });
+    expect(drei.heutePflegen).toBe(regelPflegen(drei));
   });
   it("③ le Plan s'ouvre sur la semaine du jour, sur le monde de tous les fragments", () => {
     const z = APP[1441];
@@ -99,11 +120,14 @@ describe("MA-DESIGN-2b · banc croisé des seeds MA (M26)", () => {
     expect(montag(welt.weeks[wi])).toBe("2026-11-9");
     expect(montag(welt.weeks[regel("    setWi(d.weeks.length>1?1:0);", welt)])).not.toBe("2026-11-9");   // mutant : l'ancienne ligne
   });
-  it("mutants : `msgs` remplacé, un autre nom pour ma-13, un jour posé le 12.11 → rouge", () => {
+  it("mutants : `msgs` remplacé, un autre nom pour ma-13, l'ancienne règle « aucun jour » → rouge", () => {
     const fremd = (palette) => ({ ...FRAGMENTE, "../zzz/seedPalette.mutant.js": { mutantPalette: palette } });
     expect(widersprueche(fremd(() => ({ msgs: [] }))).some((x) => /efface\/change msgs/.test(x))).toBe(true);
     expect(widersprueche(fremd(() => ({ mitarbeiter: [{ id: ICH, name: "MA-99" }] }))).some((x) => /ma-13 s'appelle « MA-99 »/.test(x))).toBe(true);
-    const w2 = paletteWelt(BASIS, fremd(() => ({ verf: { [ICH]: { "2026-11-12": "nein" } } })));
-    expect(verfSicht(w2)).toEqual({ heutePflegen: false, profilTage: ["2026-11-12"] });
+    // l'ancienne règle aurait retiré la ligne pour c1 : elle contredit la règle tranchée (et dk-heute.png)
+    const c1 = verfSicht(mitVerf(C1));
+    expect(alteRegel(c1)).toBe(false);
+    expect(alteRegel(c1)).not.toBe(regelPflegen(c1));
+    expect(alteRegel(c1)).not.toBe(c1.heutePflegen);
   });
 });
