@@ -102,7 +102,7 @@ const EINGANG_WEITER = Object.freeze({ urlaub: "Anträge", krank: "Anträge", ab
  * conversations réelles, la plus récente en haut. Chaque ligne a la forme de
  * rowShell : { id, art: "grp" | "dm", titel, farbe, ikone, ini, tm, pv, wer, u, urg, pin, mein, stand }.
  */
-export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null } = {}) {
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null } = {}) {
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
@@ -137,6 +137,16 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     const l = g.letzte || null;
     dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: GRP.gruppe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
       wer: l && l.wer ? l.wer + ": " : "", mein: false, pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "", u: Number(g.offen) || 0, urg: false, pin: false, archiviert: !!g.archiviert });
+  }
+  // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine (chat/logic.js wochenFaeden, BS-014 de la palette) :
+  // { faden, letzte (dernier message du fil, chat/repository), u (non-lus, useSchichtUnread) }.
+  for (const b of Array.isArray(baustellen) ? baustellen : []) {
+    const f = b && b.faden; if (!f || !f.id) continue;
+    const l = b.letzte || null;
+    dms.push({ id: "bs:" + f.id, konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : GRP.site, ikone: "site",
+      ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: l && l.wer ? l.wer + ": " : "", mein: false,
+      pv: l ? (l.zurueckgezogen ? "Nachricht zurückgezogen" : String(l.text || (l.dateiName ? "📎 " + l.dateiName : ""))) : (f.zeitraumLabel || ""),
+      u: Number(b.u) || 0, urg: false, pin: false, archiviert: !!f.archiviert });
   }
   dms.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
   zeilen.push(...dms);

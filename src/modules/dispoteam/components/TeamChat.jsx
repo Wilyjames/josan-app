@@ -30,7 +30,7 @@ const TeamAppRoh = import.meta.env.DEV ? lazy(() => import("../komm/roh/TeamAppR
 //  Alle Mitarbeiter, Aufgaben, Anforderungen ; Anträge/Mitteilungen ouvrent leurs écrans).
 //  L'ancien « Showroom » (sa clé de stockage) n'y est plus qu'en lecture : « Archiv Showroom » (décision #48).
 
-export default function TeamChat({ nurLesen = false, account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null }) {
+export default function TeamChat({ nurLesen = false, account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null, week = null, ziel = null }) {
   const email = em(account && account.email);
   const ichName = anzeigeName({ name: (dispoIch(email, dispoProfiles) || {}).name, email, drole });   // jamais l'adresse
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
@@ -44,6 +44,6 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
   if (TeamAppRoh && typeof location !== "undefined" && location.search.includes("komm=roh")) return <Suspense fallback={null}><TeamAppRoh /></Suspense>;
   return (
     <KommTeam ich={ich} nurLesen={!!nurLesen} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} onListe={onListe}
-      toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} />
+      toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} week={week} ziel={ziel} />
   );
 }

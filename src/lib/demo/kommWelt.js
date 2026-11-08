@@ -177,7 +177,11 @@ function bauen(jetzt) {
     von: "MA-1", vonRolle: "chefin", ts: um(0, "07:30", jetzt), gueltigBis: "2026-12-31" }];
   const eingaenge = [{ id: "komm-e1", art: "urlaub", abteilung: "verwaltung", ref: null, ts: um(0, "06:58", jetzt), bestaetigt_am: um(0, "06:59", jetzt), wer: "MA-17", mein: false }];
 
-  return { anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen };
+  // 08.11 KOMM-DESIGN-4 · le fil de chantier des images (BS-014 Nordring) : la forme de KommTeam `baustellen`
+  // ({ faden (chat/logic.js wochenFaeden), letzte (message du fil), u }) — remplace, dans ce monde seulement, les fils du plan de démo.
+  const baustellen = [{ faden: { id: "komm-bs014", baustelle: "BS-014 Nordring", archiviert: false, zeitraumLabel: "" },
+    letzte: { id: "komm-bs014-m1", ts: um(0, "06:58", jetzt), wer: "MA-17", text: "Signalhorn für Posten 2 fehlt noch." }, u: 1 }];
+  return { anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen };
 }
 
 let stand = null;

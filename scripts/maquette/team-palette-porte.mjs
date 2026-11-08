@@ -30,7 +30,7 @@ export const VUES = {
   "dk-chats": ["chats", "team"], "dk-mitteilungen": ["bell", "team"], "dk-postfach": ["post", "team"], "dk-aufgaben": ["aufg", "team"],
   "dk-antraege": ["antr", "team"], "dk-anforderungen": ["outbox", "team"], "dk-einstellungen": ["set", "team"], "dk-profil": ["me", "team"],
   "dk-cockpit": ["chats", "team"],
-  "ph-chats": ["chats", null], "ph-chat-offen": ["chats", "team"], "ph-mitteilungen": ["bell", null], "ph-postfach": ["post", null],
+  "ph-chats": ["chats", null], "ph-chat-offen": ["chats", "alle"], "ph-mitteilungen": ["bell", null], "ph-postfach": ["post", null],
   "ph-aufgaben": ["aufg", null], "ph-antraege": ["antr", null], "ph-anforderungen": ["outbox", null],
 };
 const SCHWELLE = (v) => (v.startsWith("dk-") ? 6 : 11);
@@ -94,8 +94,9 @@ try {
     if (!fs.existsSync(datei)) continue;
     const ref = await referenz(datei);
     const tel = vue.startsWith("ph-");
-    const vw = tel ? 390 : ref.width, vh = tel ? 844 : ref.height;
-    const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: tel ? ref.width / 390 : 1, timezoneId: "Europe/Berlin", locale: "de-DE" });
+    // KOMM-DESIGN-4 : les dk-*.jpg sont des écrans de 1440 px CSS réduits à 1400 (en-tête) — l'app est rendue à 1440 et réduite de même.
+    const vw = tel ? 390 : 1440, vh = tel ? 844 : Math.round(ref.height * 1440 / ref.width);
+    const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: ref.width / vw, timezoneId: "Europe/Berlin", locale: "de-DE" });
     const pa = await ctx.newPage();
     await teamOeffnen(pa);
     if (vue !== "dk-cockpit") {
