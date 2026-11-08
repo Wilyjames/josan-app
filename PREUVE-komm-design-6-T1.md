@@ -84,3 +84,24 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
 - Mutants ✅ (2/2 tués) : REAKTIONEN_SCHNELL à 6 → komm-vertrag/komm-design-7 rouge 1 ; REAKTIONEN à 6 → 2 rouges.
 - Mineur : kommAnsicht.js:34 QUICK (la barre .qreact de KOMM et l'ordre d'Alle) reste à 6 sans ✅. ✅ ne peut donc pas être posé depuis KOMM et se range en dernier (rang 99).
 - Verdict : REJETÉ, charte rro8 inchangée (Majeur).
+
+## KOMM-8 tête 2 · 4c6d83ca18 (ovyc)
+- Contrairement à l'annonce, la tête TRAITE rro8 :
+  - le banc klassen lit kommRahmen.css (KOMM_RAHMEN_CSS ajouté à STYLE) ;
+  - team.js .av.xl passe à `font-size:calc(var(--s)*.32)` ;
+  - .qreact est défini.
+- Dumps : klassen 1 (.mc-frist, la même qu'en base fe359b50aa) et schrift 34 (0 nouveau). **rro8 est LEVÉ.**
+- Mutants charte :
+  - .km-rsuche retiré → klassen +1, tué : le témoin du banc élargi fonctionne ;
+  - 64px remis → schrift 35, tué ;
+  - .km-umfrage retiré → reste vert. C'est une limite connue du banc, qui ne juge que les classes posées seules (ici className="rb2 km-rweiss km-umfrage"). Mineur.
+- Invariants 22520/1901/21440. ESLint 0 (dispoteam, kommWelt, team-taps). Build 0.
+- dist : aucune trace de Glatteis, komm-a3, kommWelt, komm-u1 ni « Wann passt die Baubesprechung ». La branche n'a pas seed-prod-banc, le contrôle a été fait à la main.
+- vitest dispoteam + chat + charte : 717 verts + 1 skip. Les 2 rouges sont klassen et schrift, au niveau exact de la base (rouges hérités, résolus par la coque).
+- Mutants Umfrage :
+  - U1 (DM non trié) → 3 rouges, tué ;
+  - **U2 (garde nurLesen retirée de onAbstimmen, KommTeam.jsx:662) → VERT, SURVIT.** Les écritures Umfrage (anlegen, abstimmen, schliessen) n'ont qu'une garde d'écran. Contrairement à gruppeErledigt, kommServer ne porte pas de garde nurAnsicht(o), et aucun banc n'éprouve la garde. Sous viewAs, retirer la garde ferait écrire le compte qui regarde, sans que rien ne rougisse. Majeur.
+- Mineurs :
+  - `.km-antw .ib{width:24px;height:24px}` : px bruts ;
+  - merge-tree contre la coque 3e901ea7a0 : conflits dans design.klassen-existieren.test.js (les deux ajoutent une feuille à STYLE), qualitaet.js et tokens.js. Il faut une union, et A tranche l'ordre de la cascade.
+- Verdict : REJETÉ (Majeur U2). rro8 est levé.
