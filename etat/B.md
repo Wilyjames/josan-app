@@ -1333,3 +1333,7 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:24Z
 - B1-r5 70dcc0479a : paletteVersen restreinte à chat:, banc team-palette-quelle (toutes clés), mutant rouge → OUI demandé à A. B1-r5 attend A1.
+
+## 08:29Z
+- B.k7-s ACCEPTÉ (v3at, 11/11) → archivée. ⑤ strict : KOMM ajoute if(nurLesen) return dans ProfilPanel + M-info-rpc (A, kywm). 260970 à numéroter.
+- B1-r5 : qsk6 REJETÉ klassen 83→62 → kwj3. B3 : C.rel-css t5zt 3 correctifs responsive → eufb.
