@@ -131,3 +131,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 15:32Z : coque 872865e52e ; B3 05fb35390b ; c1 2075a7313e.
 | B1-r8 (ARCHIVÉE 15:45Z, RECYCLE 1af9e16fff ; finale partielle 1285809246, porte Team 4,88/3,48) | session_013TyqLGnCB9wq5FZinHF9LA | ma-design-b1 | claude/ma-design-b1 | k4, css, cets, dt, aud |
 | B1-r9 (OUVERTE 15:44Z, Opus) | session_013TyqLFBRs3cGDGvdp5jCsG | ma-design-b1 tête finale : coque, 4 mutants SSR, Ich bin da, L20005, barrel, ma.team, r35, 484 | claude/ma-design-b1 depuis 1af9e16fff | k4, css, cets, dt, aud |
+| B.reseau (OUVERTE 15:48Z, Opus) | session_013TyqLJN7PHiuQG5iqGTH21 | URGENT palette → *.supabase.co : appelants + banc réseau ; r25-r26 ⑥ instable | coord/b-palette-reseau depuis b407 | cets, aud-droits |
+| B.fin16 (OUVERTE 15:49Z, Sonnet) | session_013TyqLH22cQNodZz9FVAEXz | FINITIONS 16 Bestaetigen → mx-sheet dans .maapp | coord/b-fin16-bestaetigen depuis b407 | css, k4 |
