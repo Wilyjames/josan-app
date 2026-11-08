@@ -130,10 +130,10 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     return <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
       baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;
   }
-  if (ansicht === "alle") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
-  if (ansicht === "gruppen") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
-  if (ansicht === "sakra") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
-  if (ansicht === "brett") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
+  if (ansicht === "alle") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
+  if (ansicht === "gruppen") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
+  if (ansicht === "sakra") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
+  if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   const fdZahl = fd.daten ? fd.daten.n : offen.n;
   const kopf = { zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,

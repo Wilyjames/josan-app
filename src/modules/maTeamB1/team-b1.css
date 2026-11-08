@@ -49,15 +49,15 @@
    dans sa ligne, montrée aussi au téléphone (la palette y cache .mx-tl-head). */
 @media (max-width:63.9375em){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}}
 
-/* B1-r5 : --mx-tabbar-h (83, maquette-tabbar.css) est PÉRIMÉ depuis la coque c73f71bfb1 (padding-bas de .mx-tabbar 26 → 2 px : la barre mesure 61 px) —
-   le FAB retranche l'écart (22 = --sp-4 + 1,5 × --sp-1) pour rester à 12 px de la barre ; à signaler à A (le jeton et le bouton J).
+/* B1-r5 (B 08.11, thème 7h8l) : --mx-tabbar-h vaut 60 (corrigé par 1b) → le calc de rattrapage est retiré ; le FAB suit l'IMAGE (team.png, qui fait foi,
+   pas la note ja61) : ≈17 px de la barre (--sp-4 + 1/4 de --sp-1), 59 px de côté (--sp-6 + --sp-5 + 3/4 de --sp-1).
    B1-r4 (C.rel-css ja61) : J est MASQUÉ sur Team → plus de pile barre + J : 12 px au-dessus de la barre au téléphone,
    16 px du bas au bureau (le banc tap-team rougit « fab-luecke » sinon, et toujours si le FAB recoupe la barre ou J).
    Historique : /* bouton flottant « Neue Nachricht » — B1-r3 (C.rel-css M1) : AU-DESSUS de la barre (--mx-tabbar-h) ET du bouton Josan
    (.jd-knopf, 48 px, posé à --mx-tabbar-h + 12 px par maquette-tabbar.css) : même pile que .chat-fab de la coque.
    83 px = --mx-tabbar-h de la coque (maquette-tabbar.css), écrit en clair : le banc des jetons n'admet que des jetons de couleur MA ;
    le banc du vrai tap (werkzeug/tap-team.cjs) rougit si la barre change de hauteur. */
-.maapp .mx-team-fab{position:fixed;right:var(--sp-4);bottom:calc(var(--mx-tabbar-h) - var(--sp-4) - var(--sp-1)*1.5 + env(safe-area-inset-bottom,calc(var(--sp-1)*0)) + var(--sp-3));z-index:9;width:calc(var(--sp-6) + var(--sp-5));height:calc(var(--sp-6) + var(--sp-5));border-radius:calc(var(--sp-4) + calc(var(--sp-1)/2));display:grid;place-items:center;
+.maapp .mx-team-fab{position:fixed;right:var(--sp-4);bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom,calc(var(--sp-1)*0)) + var(--sp-4) + var(--sp-1)/4);z-index:9;width:calc(var(--sp-6) + var(--sp-5) + var(--sp-1)*.75);height:calc(var(--sp-6) + var(--sp-5) + var(--sp-1)*.75);border-radius:calc(var(--sp-4) + calc(var(--sp-1)/2));display:grid;place-items:center;
   background:linear-gradient(135deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--auf-akzent);box-shadow:0 calc(var(--sp-2) + calc(var(--sp-1)/2)) calc(var(--sp-4) + var(--sp-1)*1.5) calc(-1*calc(var(--sp-2) + calc(var(--sp-1)/2))) color-mix(in srgb,var(--akzent) 80%,transparent)}
 .maapp .mx-team-fab svg{width:var(--sp-5);height:var(--sp-5)}
 

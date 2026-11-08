@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { paletteTeam, paletteGruppenMeine } from "../paletteTeam.js";
 import { chatsZeilen } from "../chatsZeilen.js";
-import { versenPlan, VOM_LADER, AUCH_MAGAZIN } from "../../maDesign2/paletteVersen.js";
+import { versenPlan } from "../../maDesign2/paletteVersen.js";
 import { paletteWelt } from "../../ma-design/seedPalette.js";
 const R = join(dirname(fileURLToPath(import.meta.url)), "../..");
 describe("Team MA · source palette gardée", () => {
@@ -36,9 +36,9 @@ describe("Team MA · source palette gardée", () => {
   });
   it("TOUT LE MONDE PALETTE (tous les fragments seedPalette.*.js) : seules les clés chat:konv:… changent de clé de magasin (avant : state:<clé>)", () => {
     const w = paletteWelt({ stammdaten: {} }, import.meta.glob("../../**/seedPalette.*.js", { eager: true }));
-    const avant = (k) => "state:" + k;
-    const geaendert = versenPlan(w).map((p, i) => [Object.keys(w.demoStates).filter((k) => !VOM_LADER.includes(k) || AUCH_MAGAZIN.includes(k))[i], p[0]])
-      .filter(([k, neu]) => k && neu !== avant(k) && !(k === "urlaubKonto")).map(([k, neu]) => k + " : " + avant(k) + " → " + neu);
+    const avant = (k) => "state:" + k;   // la règle d'avant ma ligne ; urlaubKonto = cas spécial d'A (SONDER), inchangé par moi
+    const geaendert = Object.keys(w.demoStates).map((k) => [k, (versenPlan({ paletteWelt: true, demoStates: { [k]: w.demoStates[k] } })[0] || [])[0]])
+      .filter(([k, neu]) => neu && neu !== avant(k) && k !== "urlaubKonto").map(([k, neu]) => k + " : " + avant(k) + " → " + neu);
     expect(geaendert.length).toBeGreaterThan(0);   // la règle agit (au moins le fil Schicht-Chat BS-014)
     expect(geaendert.every((z) => /^chat:konv:/.test(z))).toBe(true);
     // les clés qui portent « : » dans le monde : listées, aucune autre que chat:konv:

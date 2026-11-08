@@ -105,7 +105,7 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
           luecke: j ? null : (tb && innerWidth < 1024 ? tb.top - r.bottom : innerHeight - r.bottom), breit: innerWidth >= 1024 }; });
       if (!f) R.push({ art: "fab-verdeckt", was: "absent" });
       else { if (!f.frei) R.push({ art: "fab-verdeckt", was: f.was }); if (f.tb) R.push({ art: "fab-ueber-tabbar" }); if (f.j) R.push({ art: "fab-ueber-j" });
-        const soll = f.breit ? 16 : 12; if (f.luecke != null && Math.abs(f.luecke - soll) > 2) R.push({ art: "fab-luecke", was: `${Math.round(f.luecke)} px (attendu ${soll})` }); }
+        const soll = f.breit ? 16 : 17; /* B1-r5 : l image team.png fait foi (17 px de la barre au téléphone) */ if (f.luecke != null && Math.abs(f.luecke - soll) > 2) R.push({ art: "fab-luecke", was: `${Math.round(f.luecke)} px (attendu ${soll})` }); }
       await antraege("chats");
       // B1 : vrai tap sur « Für dich »
       await tap('#b1-vue [data-a="w-tab"][data-v="todo"]', "fuerdich-tap");
