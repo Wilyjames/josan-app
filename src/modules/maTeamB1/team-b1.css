@@ -11,7 +11,7 @@
 
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
-@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-team .mx-tseg button{font-size:var(--mx-fs-md);padding-inline:var(--sp-3);flex:none}.maapp .mx-top[data-tab="chat"]{padding-top:calc(var(--sp-3) + calc(var(--sp-1)/2));padding-bottom:calc(var(--sp-1)/2)}}
+@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp:has(.mx-team-dk){height:100vh;overflow:hidden}.maapp .macontent.macontent.macontent:has(.mx-team-dk){flex:1;min-height:0;overflow:hidden;padding-bottom:0}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-team .mx-tseg button{font-size:var(--mx-fs-md);padding-inline:var(--sp-3);flex:none}.maapp .mx-top[data-tab="chat"]{padding-top:calc(var(--sp-3) + calc(var(--sp-1)/2));padding-bottom:calc(var(--sp-1)/2)}}
 .maapp .mx-team{position:relative;padding-bottom:var(--sp-2);background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
@@ -58,10 +58,9 @@
   background:linear-gradient(135deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--auf-akzent);box-shadow:0 calc(var(--sp-2) + calc(var(--sp-1)/2)) calc(var(--sp-4) + var(--sp-1)*1.5) calc(-1*calc(var(--sp-2) + calc(var(--sp-1)/2))) color-mix(in srgb,var(--akzent) 80%,transparent)}
 .maapp .mx-team-fab svg{width:var(--sp-5);height:var(--sp-5)}
 
-/* bureau : la palette (.mx-tdk) dans la page qui défile — le volet reste en vue */
-.maapp .mx-tdk.mx-team-dk{height:auto;align-items:start}
-.maapp .mx-team-dk>.mx-tl{overflow:visible;padding-top:var(--sp-3)}
-.maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(calc(var(--sp-7)*15 + var(--sp-5) + var(--sp-4)),calc(100vh - calc(var(--sp-7)*3 + var(--sp-4))))}
+/* bureau (A sn0b, dk-team.png) : la tête et le panneau de droite restent fixes, SEULE la liste défile (.mx-tl de la palette : overflow-y:auto) ;
+   la coque (colonne flex) est bornée à la fenêtre, la zone de contenu prend le reste (flex:1, min-height:0) et ne défile plus. */
+.maapp .mx-team-dk>.mx-tl{padding-top:var(--sp-3)}
 .maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:var(--sp-4);margin:0 var(--sp-4) 0 auto;display:grid}
 
 /* Gesendet : le second sélecteur (Offen | Gesendet) = .mx-tseg de la palette, tel quel ; Abgelehnt grisé, sans bouton */
