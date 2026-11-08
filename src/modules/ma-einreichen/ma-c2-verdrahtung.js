@@ -1,12 +1,9 @@
 // Branchement des écrans C2 convertis (MaC2Einreichen.jsx) : la maquette
-// délègue ses gestes par data-a / data-v ; on lit le même attribut ici.
+// nomme ses gestes par data-a / data-v ; chaque bouton les rend à l'hôte (tippe).
 // Aucune écriture, aucune lecture d'identité : le geste remonte à l'hôte.
-export function lies(e) {
-  const root = e.currentTarget;
-  if (e.target === root) return { a: "hintergrund", v: null };
-  const b = e.target.closest && e.target.closest("[data-a]");
-  if (!b || !root.contains(b)) return null;
-  return { a: b.getAttribute("data-a"), v: b.getAttribute("data-v") };
+export function tippe(e, onAktion) {
+  const b = e.currentTarget;
+  if (onAktion) onAktion({ a: b.getAttribute("data-a"), v: b.getAttribute("data-v") });
 }
 
 // clé de la maquette (team.html FORMS) → id de l'entrée de prod

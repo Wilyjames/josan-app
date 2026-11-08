@@ -5,7 +5,6 @@
 // verrou par ref, même prepFile 1400 px, même payload vers onSubmit (= submit d'App).
 // Aucune lecture d'identité ici : onSubmit garde ses gardes viewAs.
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { prepFile } from "../../lib/files.js";
 import { fehlerInSicht } from "../../lib/fehlerInSicht.js";
@@ -13,6 +12,7 @@ import { abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/log
 import { C2Krank, C2Gespraech, C2Sonst, C2Vorschuss } from "./MaC2Einreichen.jsx";
 import { ANTRAG_LABEL, antragWerte } from "./ma-c2-verdrahtung.js";
 import "./ma-c2-host.css";
+
 
 const SICHT = { krank: C2Krank, gespraech: C2Gespraech, sonstige: C2Sonst, vorschuss: C2Vorschuss };
 const datumFehlerWort = (f) => tt(DATUM_UNGUELTIG_TEXT) + " — " + tt(f && f.feld === "bis" ? "Bis" : "Von") + ": " + ((f && f.wert) || "");
@@ -55,6 +55,6 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     });
     sendetRef.current = false; setBusy(false);
   };
-  const blatt = <div className="maapp ma-c2-portal" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} busy={busy} /></div>;
-  return typeof document === "undefined" ? blatt : createPortal(blatt, document.body);
+  const blatt = <div className="ma-c2-hote" style={{ position: "fixed", inset: 0, zIndex: 1000 }} data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} busy={busy} /></div>;
+  return blatt;
 }

@@ -1,19 +1,16 @@
 /* Hôte des feuilles Einreichen (écrit à la main, sans couleur) : la feuille est
-   posée sur body par un portail, sous sa propre racine .maapp (les règles de la
-   palette sont rattachées à .maapp), hors de .macontent dont les règles de
-   texte écraseraient celles de la palette. .mx-scrim et .mx-sheet de la
-   palette sont en absolute (cadre du téléphone) : l'hôte fixe le cadre. */
-.maapp.ma-c2-portal{position:fixed;inset:0;z-index:1000;display:block;min-height:0;background:transparent}
-.maapp.ma-c2-portal .mx-sheet{padding-bottom:env(safe-area-inset-bottom,0px)}
+   rendue dans l'arbre de l'écran MA (.maapp), sans portail (n°301 : la liste
+   des portails est close) ; l'hôte fixe le cadre sur la fenêtre. */
+.maapp .ma-c2-hote .mx-sheet{padding-bottom:env(safe-area-inset-bottom,0px)}
 /* La règle globale de l'app (button{min-height:44px}) n'existe pas dans la palette. */
-.maapp.ma-c2-portal button{min-height:0}
-.maapp.ma-c2-portal [data-a="w-form"]:disabled{opacity:.5;cursor:not-allowed}
+.maapp .ma-c2-hote button{min-height:0}
+.maapp .ma-c2-hote [data-a="w-form"]:disabled{opacity:.5;cursor:not-allowed}
 /* Tuile « Häufig » : la palette prévoit une seule ligne de texte ; la conversion porte titre + destinataire. */
-.maapp.ma-c2-portal .mx-qt button small{display:block}
+.maapp .ma-c2-hote .mx-qt button small{display:block}
 /* L'attribut hidden doit gagner sur display:flex des composants (refus vide #wferr). */
-.maapp.ma-c2-portal [hidden]{display:none}
+.maapp .ma-c2-hote [hidden]{display:none}
 /* Champ fichier : titre puis précision, l'un sous l'autre. */
-.maapp.ma-c2-portal .mx-file .mx-tx b,.maapp.ma-c2-portal .mx-file .mx-tx small{display:block}
+.maapp .ma-c2-hote .mx-file .mx-tx b,.maapp .ma-c2-hote .mx-file .mx-tx small{display:block}
 /* 320 px : les quatre tuiles tiennent dans la largeur (minmax(0,1fr) au lieu de 1fr). */
-.maapp.ma-c2-portal .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}
-.maapp.ma-c2-portal .mx-qt button{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}
+.maapp .ma-c2-hote .mx-qt button{min-width:0;overflow-wrap:anywhere;hyphens:auto}
