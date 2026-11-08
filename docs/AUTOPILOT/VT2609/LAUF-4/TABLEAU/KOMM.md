@@ -360,3 +360,18 @@ Outils (scratch, à recréer) : porte = scripts/maquette/team-palette-porte.mjs 
 ne jamais fusionner ma-design*) sur les tiers ref|app découpés de l'image porte, args `<ref> <app> <diff> <seuil> 120 60 24 --tolerance 3` ;
 sombre/largeurs = scripts/maquette/team-breiten.mjs <sortie>.
 Jetons App.jsx : L6139 utilisée (week, ziel), sur place, 22520 lignes ; L6136 non utilisée.
+
+## KOMM-DESIGN-5 — 08.11 (reprise de la passation ci-dessus)
+Fait (aucun serveur touché, règle 389 intacte, App.jsx 22520) :
+- Mitteilungen : l'emoji de tête 🎤 / 📊 d'un aperçu devient l'icône de la palette (pvIcon : mic / poll), texte réel gardé ;
+  une Umfrage compte dans « Aufgaben ». Banc komm-rubriken rouge → vert. ph-mitteilungen 6,55 → 6,46 ; dk 6,26 inchangé.
+- Bandes 240 et 720 de dk-mitteilungen : le recalage (dy −60…−128) suit le fil « Ganzes Team » de droite, collé en bas et plus
+  court de ≈ 95 px sans la carte Erinnerung (écart ACCEPTÉ) ; la liste de gauche, juste à dy 0, paie ce décalage
+  (≈ 1,9 pt). Couleurs d'avatar : jetons DÉCIDÉS. Rien d'autre de non serveur à prendre côté liste.
+- Sombre (kommRahmen.css, bloc KOMM-DESIGN-4 complété ; le clair ne bouge pas) : puces non pressées, icônes du rail non
+  actives, boutons des en-têtes (✓✓, recherche, ⋮) en --tx-muted / --icon (avant (38,50,69) sur (20,25,34)) ; piste de
+  l'interrupteur --linie-stark ; épinglé sur --flaeche teintée d'or (avant crème fixe, texte pâle) et nom en --ink ;
+  compteur gris du rail en --tinte.
+Mesures en clair (bandes+tol3), toutes inchangées sauf ph-mitteilungen : dk chats 5,56 · mitteilungen 6,26 · postfach 5,83 ·
+aufgaben 5,45 · antraege 7,64 · anforderungen 5,75 · einstellungen 5,39 · profil 8,69 ; ph chats 5,92 · chat-offen 23,53 ·
+mitteilungen 6,46 · postfach 8,01 · aufgaben 4,07 · antraege 7,33 · anforderungen 4,94.

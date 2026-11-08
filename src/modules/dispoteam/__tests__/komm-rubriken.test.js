@@ -17,6 +17,13 @@ describe("komm-rubriken · lecture", () => {
     expect(mitteilungenFiltern([z, gelesen], "ungelesen").map((x) => x.id)).toEqual(["n1"]);
     expect(mitteilungenFiltern([z, gelesen], "erwaehnt").map((x) => x.id)).toEqual(["n1"]);
   });
+  it("Mitteilung : l'emoji de tête 🎤 / 📊 devient l'icône de la maquette (pvIcon), le texte reste", () => {
+    const sprach = mitteilungZeile({ id: "n3", titel: "MA-2 · Dispo", text: "🎤 0:14", created_at: iso(9, 20) }, JETZT);
+    expect(sprach).toMatchObject({ pvIc: "mic", pv: "0:14" });
+    const umfrage = mitteilungZeile({ id: "n4", titel: "MA-2 · Dispo", text: "📊 Umfrage: Wann?", created_at: iso(8, 30) }, JETZT);
+    expect(umfrage).toMatchObject({ pvIc: "poll", pv: "Umfrage: Wann?", aufgabe: true });
+    expect(mitteilungZeile({ id: "n5", titel: "x", text: "Hallo 🎤", created_at: iso(8, 0) }, JETZT)).toMatchObject({ pvIc: null, pv: "Hallo 🎤" });
+  });
   it("Postfach : l'Abteilung, son sigle, le dernier mot", () => {
     const z = postZeile({ konvId: "k", abteilung: { label: "LN-Management" }, letzteTs: iso(16, 30, 1), letzterVon: "MA-21", letzterText: "abgelehnt", ungelesen: 2 }, JETZT);
     expect(z).toMatchObject({ titel: "LN-Management", kuerzel: "LN", tm: "Gestern", pv: "MA-21: abgelehnt", u: 2 });

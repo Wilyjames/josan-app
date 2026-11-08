@@ -96,7 +96,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         <button type="button" className="ib" aria-label={tt("Menü")} title={tt("Menü")}><Ic n="dots" /></button>
       </header>
       <div id="pinned">{pin && <button type="button" className="pinbar" data-anker="team.pin" onClick={() => { const el = msgsRef.current && msgsRef.current.querySelector('[data-m="' + pin.id + '"]'); if (el) el.scrollIntoView({ block: "center" }); }}>
-        <Ic n="pin" /><span><b style={{ color: "var(--tm-nacht)", fontWeight: 500 }}>{pin.name}:</b> {pin.text}</span></button>}</div>
+        <Ic n="pin" /><span><b style={{ color: "var(--ink)", fontWeight: 500 }}>{pin.name}:</b> {pin.text}</span></button>}</div>
       <div className="msgs" id="msgs" aria-live="polite" ref={msgsRef} onScroll={(e) => { const b = e.currentTarget; setUnten(b.scrollHeight - b.scrollTop - b.clientHeight < 140); }}>
         <div className="sys"><Ic n="lock" />{sys}</div>
         {!eintraege.length && <div className="welcome" style={{ margin: "30px auto" }}><Av z={zeile} cls="lg" /><b>{tt(zeile.titel)}</b><span /></div>}

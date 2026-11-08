@@ -43,7 +43,7 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
       <button key={z.id} className={"row " + (z.ungelesen ? "unread" : "")} onClick={() => onOeffnen(z)} data-anker={"team.bell." + z.id}>
         <span className="av" style={{ "--ab": avatarFarbe(z.wer) }}>{z.ini}</span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
-          <span className="l"><span className="pv">{z.tags && <span style={{ color: "var(--green-d)" }}>{tt(z.tags)}: </span>}{z.pv}</span>{z.ungelesen && <span className="badge dot" />}</span></span>
+          <span className="l"><span className="pv">{z.tags && <span style={{ color: "var(--green-d)" }}>{tt(z.tags)}: </span>}{z.pvIc && <Ic n={z.pvIc} />}{z.pv}</span>{z.ungelesen && <span className="badge dot" />}</span></span>
       </button>))}
       {!liste.length && <div className="empty-l">{tt(glocke && glocke.fehler ? "Mitteilungen gerade nicht lesbar" : "Keine Mitteilungen")}</div>}</div>
     <PushSchalter pushStatus={pushStatus} onAktivieren={onPush} />

@@ -17,6 +17,15 @@
    trait sur des --tm-* FIXES (navy) ; en sombre, titres, noms, icônes et traits restaient navy sur fond sombre. Ils suivent ici
    les jetons de la maison qui basculent (--tinte, --tx-muted, --flaeche) ; le clair est inchangé. */
 [data-theme=dark] .teamapp{--ink:var(--tinte);--icon:color-mix(in srgb,var(--tx-muted) 80%,var(--tinte));--faint:color-mix(in srgb,var(--tx-muted) 70%,var(--flaeche));--line:color-mix(in srgb,var(--tinte) 14%,var(--flaeche))}
+/* 08.11 KOMM-DESIGN-5 · sombre, suite : les règles de la palette qui posent une encre FIXE (--tm-tinte2, --tm-sand-fl) sans passer
+   par ces variables — puces non pressées, icônes du rail non actives, boutons des en-têtes (✓✓, recherche, ⋮), piste de
+   l'interrupteur, fond de l'épinglé — suivent aussi les jetons qui basculent. */
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .chip:not([aria-pressed="true"]){color:var(--tx-muted)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .rail .rb:not([aria-current="true"]) .rpill{color:var(--tx-muted)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .lh button, [data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .chead button{color:var(--icon)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .rail .rb .c.k{color:var(--tinte)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .switch{background:var(--linie-stark)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .pinbar{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche))}
 
 /* 08.11 KOMM-DESIGN-4 · DÉCIDÉ de A (06:03Z) : sous 390 px (389 : la palette garde le rail à 390, ph-chat-offen ; seuil de A 400 abaissé sur sa demande), un fil ouvert garde la place pour les messages (≥ 300 px à 320×640).
    Le retour passe par la flèche de l'en-tête du fil (ansicht « list »), qui rend rubriques et onglets. */
