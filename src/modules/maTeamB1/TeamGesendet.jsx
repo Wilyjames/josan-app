@@ -7,6 +7,7 @@ import "./team-tokens.css";
 import "./team-maquette.css";
 import "./team-abteilungen.css";
 import "./team-app-schutz.css";
+import "./team-zustaende.css";
 import { gesendetZahl } from "./gesendetGruppen.js";
 
 export default function TeamGesendet({ gruppen = [] }) {
@@ -143,8 +144,9 @@ export default function TeamGesendet({ gruppen = [] }) {
                     {g.label}
                   </b>
                 </div>
-                {g.eintraege.map((k) => (
-                <button className="mx-team-t-row" data-a="w-open" data-v={k.id} key={k.id}>
+                {g.eintraege.map((k) => {
+                  // Abgelehnt (décision de B) : carte grisée, motif visible, SANS bouton ; statut sur --st-gefahr.
+                  const innen = (<>
                   <span className="mx-team-sh-ic" style={{ "--c": "var(--mx-team-flaeche-98)" }}>
                     <svg className="mx-team-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M6.8 4.8 5 3.1 3.6 4.5l1.8 1.8 1.4-1.5ZM4 10.5H1v2h3v-2Zm9-10h-2v3h2v-3Zm7.5 3.9-1.4-1.4-1.8 1.8 1.4 1.4 1.8-1.8Zm-3.3 13.7 1.8 1.8 1.4-1.4-1.8-1.8-1.4 1.4ZM20 10.5v2h3v-2h-3Zm-8-5a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm-1 17h2v-3h-2v3Zm-7.5-3.9 1.4 1.4 1.8-1.8-1.4-1.4-1.8 1.8Z" />
@@ -157,17 +159,25 @@ export default function TeamGesendet({ gruppen = [] }) {
                     <small className="mx-team-xs">
                       {k.an}
                     </small>
+                    {k.grund && (
+                    <small className="mx-team-grund">
+                      {k.grund}
+                    </small>
+                    )}
                     <span className="mx-team-steps">
                       {k.schritte.map((l, i) => (
-                      <span className={i <= k.st ? "mx-team-on" : undefined} key={i}>
+                      <span className={k.abgelehnt && i === 2 ? "mx-team-gefahr" : i <= k.st ? "mx-team-on" : undefined} key={i}>
                         <i />
                         {l}
                       </span>
                       ))}
                     </span>
                   </span>
-                </button>
-                ))}
+                  </>);
+                  return k.abgelehnt
+                    ? <div className="mx-team-t-row mx-team-aus" data-v={k.id} key={k.id}>{innen}</div>
+                    : <button className="mx-team-t-row" data-a="w-open" data-v={k.id} key={k.id}>{innen}</button>;
+                })}
                   </Fragment>
                 ))}
               </div>

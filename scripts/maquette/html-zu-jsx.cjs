@@ -25,6 +25,7 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
+const { stilTeilen } = require("./stil-teilen.cjs");   // 08.11 : « ; » hors parenthèses et guillemets (url(data:…;base64,…))
 
 const [, , quelle, tab, moment, name, ziel, ...rest] = process.argv;
 if (!ziel) { console.error("usage: <maquette.html> <onglet> <moment> <Composant> <sortie.jsx> [options]"); process.exit(2); }
@@ -52,7 +53,8 @@ const PRAEFIX = opt.praefix || "md-";
     if (tab !== "-") await p.evaluate(({ tab, moment }) => { W.view = "ph"; W.moment = moment; W.tab = tab; W.sheet = null; render(); }, { tab, moment });
     for (const k of klicks) { await p.click(k); await p.waitForTimeout(150); }
   }
-  const jsx = await p.evaluate(({ tab, moment, mitOptionen, wurzel, PRAEFIX }) => {
+  const jsx = await p.evaluate(({ tab, moment, mitOptionen, wurzel, PRAEFIX, TEILEN }) => {
+    const stilTeilen = new Function("return (" + TEILEN + ")")();
     /* global W, render */
     if (!mitOptionen) { W.view = "ph"; W.moment = moment; W.tab = tab; W.sheet = null; render(); }
     const main = document.getElementById("main");
@@ -66,7 +68,7 @@ const PRAEFIX = opt.praefix || "md-";
       const n = a.name.toLowerCase();
       if (n === "class") return `className=${q(a.value.trim().split(/\s+/).filter(Boolean).map((c) => PRAEFIX + c).join(" "))}`;
       if (n === "style") {
-        const o = a.value.split(";").map((d) => d.trim()).filter(Boolean).map((d) => {
+        const o = stilTeilen(a.value).map((d) => {
           const i = d.indexOf(":"); const k = d.slice(0, i).trim(); const v = d.slice(i + 1).trim();
           return `${k.startsWith("--") ? q(k) : camel(k)}: ${q(v)}`;
         });
@@ -97,7 +99,7 @@ const PRAEFIX = opt.praefix || "md-";
     const teile = [...main.children].filter((c) => !c.classList.contains("offb"));
     const aus = teile.map((c) => walk(c, "      ")).join("\n");
     return mitOptionen ? { jsx: aus, body: [...document.body.classList] } : aus;
-  }, { tab, moment, mitOptionen, wurzel: opt.wurzel || null, PRAEFIX });
+  }, { tab, moment, mitOptionen, wurzel: opt.wurzel || null, PRAEFIX, TEILEN: stilTeilen.toString() });
   await b.close();
   const kopf = `// AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),\n`
     + `// onglet « ${tab} », moment « ${moment} », 390×844, par scripts/maquette/html-zu-jsx.cjs.\n`
