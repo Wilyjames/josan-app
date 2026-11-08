@@ -19,3 +19,10 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - Mutant : glob eager remis → seed-prod-banc exit 1 (App-*.js : rolle:"Sakra") ; seed-palette ③④ ROUGES → TUÉ.
 - ma-design + maTabbar + maDesign2 : 94/94.
 → MAJEUR bobe LEVÉ, pour la coque et pour les branches qui la fusionnent (2b).
+
+## Tête finale 153535077e (C yqba / A ply5) — a86b2345e1 + coque b2a76a1ed5
+- Invariants OK ; maDesign2 + ma-design + maTabbar + maHeute + hotfix-0211 : 183/183 ; ESLint 0.
+- Charte : klassen 0, schrift 33 (base fe359b50aa : 1/34), 0 nouveau. Delta maDesign2 : 0 px, 0 hex, 0 style en ligne (les 2 « px » sont dans un banc).
+- dist : seed-prod-banc à 8 marques, exit 0. 0 trace de rolle:"Sakra", SEED_PALETTE, KA-118, pal-kf, MA-13. palette.demodata-*.js = bouchon de prod.
+- Mutant : glob eager remis → exit 1 (App-*.js : rolle:"Sakra") → TUÉ.
+→ MAJEUR bobe LEVÉ sur 2b.
