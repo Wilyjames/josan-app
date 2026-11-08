@@ -1352,3 +1352,7 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:44Z
 - B.perf RENDU 1 863089c7d2 (condition z5vj) porté à C.aud-droits + A. B.perf passe au lot ✅ 260700.
+
+## 08:48Z
+- 250900 v2 : SQL OK ; 3 bancs (lesbar, MA inactif, alt illisible) + ordre du tableau (décision B, SQL) → B.k5. 250800 J3 ACCEPTÉ.
+- A : zeitWort OUI, L19794 OK, coque d90560a4d6 (thème Team + seed hors dist, tabbar 60) → B1-r5 fusionne, .mx-team, FAB image, data-welt.
