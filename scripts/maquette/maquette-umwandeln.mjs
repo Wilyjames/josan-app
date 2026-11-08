@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // ============================================================
-//  08.11.2026 · LAUF 4 · B1 (MA-DESIGN-B1) — CONVERSION AUTOMATIQUE DE LA
-//  MAQUETTE « Team MA » (coord/uebergabe : maquettes/team.html#ma).
+//  08.11.2026 · LAUF 4 · B1 — CONVERSION AUTOMATIQUE D'UNE MAQUETTE EN JSX.
+//  UN SEUL script, partagé par B1, B2, B3 : chaque lot passe SON fichier de
+//  vues (--konfig), personne ne modifie ce script pour son écran.
 //
 //  Méthode imposée (ordre de Wilfrid via A, relayé par B) :
 //   ① le HTML de la section est EXTRAIT puis converti en JSX par OUTIL ;
@@ -9,23 +10,31 @@
 //   ③ le JS de démo n'est pas repris ;
 //   ④ ce qui suit la conversion brute ne contient que des branchements.
 //
-//  team.html#ma est rendu par son propre JS (gabarits wHome/wChat) : le HTML
-//  n'existe qu'APRÈS exécution. Le script ouvre donc la maquette dans
-//  Chromium (Playwright, 390×844, comme la porte), atteint chaque vue par un
-//  CLIC sur ses propres boutons (data-a), lit le DOM de #phoneWrap et
-//  l'écrit en JSX. Aucune donnée n'est retouchée à la main.
+//  Les maquettes sont rendues par leur propre JS : le HTML n'existe
+//  qu'APRÈS exécution. Le script ouvre donc la maquette dans Chromium
+//  (Playwright, viewport de la porte), atteint chaque vue par des CLICS sur
+//  ses propres boutons, lit le DOM du sélecteur `wurzel` et l'écrit en JSX.
+//  Le CSS (toutes les balises <style>) est copié, sélecteurs préfixés ; le
+//  conteneur préfixe JOUE le <body> (body/html/:root et classes du body).
+//  Contre-vérification : remettre les sélecteurs d'origine redonne la
+//  source à l'octet près, sinon le script échoue.
 //
-//  Vues : chats (Chats), fuerDich (Für dich · Offen), gesendet (Für dich · Gesendet).
+//  Konfig (JSON, chemin relatif à la racine du dépôt) :
+//    { "quelle": { "ref": "origin/coord/uebergabe", "pfad": "maquettes/team.html" },
+//      "hash": "#ma", "viewport": [390, 844], "wurzel": "#phoneWrap",
+//      "huelle": ["shell"],            // classes des ancêtres à recréer autour de wurzel
+//      "praefix": ".mtb1", "ziel": "src/modules/maTeamB1", "css": "team-ma.css",
+//      "vues": [ { "name": "chats", "komponente": "TeamChatsRoh", "klicks": [] }, … ] }
 //
 //  Usage :
-//    node scripts/maquette/team-ma-umwandeln.mjs              # lit origin/coord/uebergabe
-//    node scripts/maquette/team-ma-umwandeln.mjs --maquette <team.html> [--bilder <dir>]
-//  Sorties : src/modules/maTeamB1/roh/*.roh.jsx, src/modules/maTeamB1/team-ma.css
-//  (--bilder : captures 390×844 de chaque vue de la maquette, pour la porte).
+//    node scripts/maquette/maquette-umwandeln.mjs --konfig scripts/maquette/team-ma.konfig.json
+//         [--maquette <fichier.html>] [--bilder <dir>]
+//  Sorties : <ziel>/roh/<name>.roh.jsx, <ziel>/<css>
+//  (--bilder : captures de chaque vue de la maquette, pour la porte).
 // ============================================================
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,33 +44,29 @@ const { chromium } = require("playwright");
 const postcss = require("postcss");
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const ZIEL = join(WURZEL, "src/modules/maTeamB1");
-const PRAEFIX = ".mtb1";
-const QUELLE_REF = "origin/coord/uebergabe";
-const QUELLE_PFAD = "maquettes/team.html";
-
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
+if (!arg("--konfig")) { console.error("--konfig <fichier.json> manque"); process.exit(2); }
+const K = JSON.parse(readFileSync(resolve(WURZEL, arg("--konfig")), "utf8"));
+const ZIEL = join(WURZEL, K.ziel);
+const PRAEFIX = K.praefix;
+const QUELLE_REF = K.quelle.ref;
+const QUELLE_PFAD = K.quelle.pfad;
+const [BREITE, HOEHE] = K.viewport || [390, 844];
+const VUES = K.vues;
 
 function maquetteLesen() {
   const p = arg("--maquette");
   if (p) return { pfad: resolve(p), stand: "Datei " + p };
   const sha = execFileSync("git", ["rev-parse", "--short=10", QUELLE_REF], { cwd: WURZEL }).toString().trim();
   const html = execFileSync("git", ["show", `${QUELLE_REF}:${QUELLE_PFAD}`], { cwd: WURZEL, maxBuffer: 64 << 20 });
-  const d = mkdtempSync(join(tmpdir(), "team-ma-"));
-  const pfad = join(d, "team.html");
+  const d = mkdtempSync(join(tmpdir(), "maquette-"));
+  const pfad = join(d, QUELLE_PFAD.split("/").pop());
   writeFileSync(pfad, html);
   return { pfad, stand: `${QUELLE_REF}:${QUELLE_PFAD} @ ${sha}` };
 }
 
-// Les vues, atteintes par les boutons de la maquette elle-même.
-const VUES = [
-  { name: "chats", komponente: "TeamChatsRoh", klicks: [] },
-  { name: "fuerDich", komponente: "TeamFuerDichRoh", klicks: ['[data-a="w-tab"][data-v="todo"]'] },
-  { name: "gesendet", komponente: "TeamGesendetRoh", klicks: ['[data-a="w-tab"][data-v="todo"]', '[data-a="w-seg2"][data-v="sent"]'] },
-];
-
 // ---------- DOM → JSX (exécuté DANS la page) ----------
-function domNachJsx(wurzelSel) {
+function domNachJsx({ sel: wurzelSel, tiefe: start }) {
   const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
   const BOOL = new Set(["disabled", "hidden", "checked", "selected", "readonly", "required", "multiple", "autofocus", "open", "novalidate", "allowfullscreen", "inert"]);
   const MAP = {
@@ -119,7 +124,7 @@ function domNachJsx(wurzelSel) {
     return `${tiefe(d)}${auf}>\n${kinder.join("\n")}\n${tiefe(d)}</${tag}>`;
   }
   const w = document.querySelector(wurzelSel);
-  return w ? knoten(w, 3) : null;
+  return w ? knoten(w, start) : null;
 }
 
 // ---------- CSS : copie, seulement préfixée ----------
@@ -175,16 +180,16 @@ async function main() {
   let css = null, bodyKlassen = [];
   try {
     for (const v of VUES) {
-      const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+      const p = await b.newPage({ viewport: { width: BREITE, height: HOEHE } });
       const fehler = [];
       p.on("pageerror", (e) => fehler.push(e.message));
-      await p.goto("file://" + pfad + "#ma");
-      await p.waitForSelector(".ph-nav");
+      await p.goto("file://" + pfad + (K.hash || ""));
+      await p.waitForSelector(K.wurzel);
       for (const k of v.klicks) { await p.click(k); await p.waitForTimeout(150); }
       await p.evaluate(() => document.fonts.ready);
       if (fehler.length) throw new Error(`Vue ${v.name} : erreur JS de la maquette : ${fehler[0]}`);
-      const jsx = await p.evaluate(domNachJsx, "#phoneWrap");
-      if (!jsx) throw new Error(`Vue ${v.name} : #phoneWrap absent`);
+      const jsx = await p.evaluate(domNachJsx, { sel: K.wurzel, tiefe: 2 + (K.huelle || []).length });
+      if (!jsx) throw new Error(`Vue ${v.name} : ${K.wurzel} absent`);
       if (css === null) {
         css = await p.evaluate(() => [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n"));
         bodyKlassen = await p.evaluate(() => [...document.body.classList]);
@@ -197,12 +202,16 @@ async function main() {
 
   mkdirSync(join(ZIEL, "roh"), { recursive: true });
   for (const e of ergebnisse) {
-    const kopf = `// ROH — généré par scripts/maquette/team-ma-umwandeln.mjs (conversion brute, ne pas éditer à la main).\n// Source : ${stand} · vue « ${e.name} » · 390×844.\n`;
-    const corps = `export default function ${e.komponente}() {\n  return (\n    <div className="mtb1 ${bodyKlassen.join(" ")}">\n      <div className="shell">\n${e.jsx}\n      </div>\n    </div>\n  );\n}\n`;
+    const kopf = `// ROH — généré par scripts/maquette/maquette-umwandeln.mjs (conversion brute, ne pas éditer à la main).\n// Source : ${stand} · vue « ${e.name} » · ${BREITE}×${HOEHE}.\n`;
+    const huelle = K.huelle || [], ein = (n) => "  ".repeat(n);
+    const klasse = [PRAEFIX.replace(/^\./, ""), ...bodyKlassen].join(" ");
+    const auf = [`${ein(2)}<div className="${klasse}">`, ...huelle.map((h, i) => `${ein(3 + i)}<div className="${h}">`)];
+    const zu = [...huelle.map((_, i) => `${ein(3 + huelle.length - 1 - i)}</div>`), `${ein(2)}</div>`];
+    const corps = `export default function ${e.komponente}() {\n  return (\n${auf.join("\n")}\n${e.jsx}\n${zu.join("\n")}\n  );\n}\n`;
     writeFileSync(join(ZIEL, "roh", `${e.name}.roh.jsx`), kopf + corps);
   }
-  const cssKopf = `/* Copié de ${stand} (balises <style>), à l'octet près ; seuls les sélecteurs sont préfixés par « ${PRAEFIX} » (scripts/maquette/team-ma-umwandeln.mjs). */\n`;
-  writeFileSync(join(ZIEL, "team-ma.css"), cssKopf + cssPraefixieren(css, bodyKlassen));
+  const cssKopf = `/* Copié de ${stand} (balises <style>), à l'octet près ; seuls les sélecteurs sont préfixés par « ${PRAEFIX} » (scripts/maquette/maquette-umwandeln.mjs). */\n`;
+  writeFileSync(join(ZIEL, K.css), cssKopf + cssPraefixieren(css, bodyKlassen));
   console.log(`OK ${ergebnisse.length} vues · CSS ${css.length} octets (contre-vérifié) · source ${stand}`);
 }
 

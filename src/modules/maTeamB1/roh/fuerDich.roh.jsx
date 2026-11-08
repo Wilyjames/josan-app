@@ -1,4 +1,4 @@
-// ROH — généré par scripts/maquette/team-ma-umwandeln.mjs (conversion brute, ne pas éditer à la main).
+// ROH — généré par scripts/maquette/maquette-umwandeln.mjs (conversion brute, ne pas éditer à la main).
 // Source : origin/coord/uebergabe:maquettes/team.html @ 78c2eecb84 · vue « fuerDich » · 390×844.
 export default function TeamFuerDichRoh() {
   return (
