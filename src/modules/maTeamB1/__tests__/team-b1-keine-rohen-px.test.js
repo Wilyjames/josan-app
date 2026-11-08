@@ -5,19 +5,33 @@
 //  ③ zurueck, bouton du bandeau push et .mx-ib0 du bandeau ont une zone de touche ≥ 44 px (--tap) sans changer leur taille visuelle
 //     (::after transparent, position:relative) — la preuve au vrai tap : werkzeug/tap-team.cjs, boucle « zone ».
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const M = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lies = (f) => readFileSync(join(M, f), "utf8");
 const ohneKommentar = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
+/** L'expression d'un attribut style= : « {{ "--c": … }} » (objet entier) ou « tic(…) », sans ce qui suit la balise. */
+export function styleAusdruck(zeile) {
+  const i = zeile.indexOf("style=") + 6; let tief = 0, j = i;
+  for (; j < zeile.length; j++) { const c = zeile[j]; if (c === "{") tief++; else if (c === "}") { tief--; if (tief === 0) { j++; break; } } }
+  const a = zeile.slice(i, j);
+  return a.startsWith("{") && !a.startsWith("{{") ? a.slice(1, -1).trim() : a.replace(/^\{\{\s*/, "{{ ").replace(/\s*\}\}$/, " }}");
+}
 export const rohePx = (css) => ohneKommentar(css).match(/(?<![\w.-])-?[1-9]\d*(?:\.\d+)?px/g) || [];
 describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   it("① plus un seul px brut dans les règles", () => { expect(rohePx(lies("team-b1.css"))).toEqual([]); });
-  it("② styles en ligne : seulement --c (donnée) et tic()", () => {
-    for (const f of ["DispoFaden.jsx", "TeamGesendet.jsx", "TeamFil.jsx", "TeamChats.jsx", "TeamFuerDich.jsx"]) {
-      for (const m of lies(f).matchAll(/style=\{([^\n]*)/g)) expect(m[1], f).toMatch(/^\{ "--c": (g\.farbe|r\.farbe|soft \?|)|^tic\(/);
+  it("② styles en ligne : seulement l'objet ENTIER { \"--c\": <teinte> } ou tic(…), dans TOUS les .jsx du module", () => {
+    const erlaubt = [/^\{\{ "--c": (g\.farbe|r\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe) \}\}$/, /^tic\([^()]*(\([^()]*\)[^()]*)*\)$/];
+    const dateien = readdirSync(M).filter((f) => f.endsWith(".jsx"));
+    expect(dateien.length).toBeGreaterThan(8);
+    const fautifs = [];
+    for (const f of dateien) for (const zeile of lies(f).split("\n")) {
+      if (!zeile.includes("style=")) continue;
+      const e = styleAusdruck(zeile.slice(zeile.indexOf("style=")));
+      if (!erlaubt.some((r) => r.test(e))) fautifs.push(f + " : " + e);
     }
+    expect(fautifs).toEqual([]);
     expect(lies("TeamFil.jsx")).toMatch(/type="file"[^>]*\bhidden\b/);
     expect(lies("TeamFil.jsx")).toMatch(/mx-team-c-info/);
   });

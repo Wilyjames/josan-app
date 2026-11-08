@@ -35,7 +35,7 @@ import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
 import { useTeamPush } from "./teamPush.js";
-import { paletteTeam } from "./paletteTeam.js";
+import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 
 function Zurueck({ onZurueck, tt }) {
@@ -68,6 +68,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
+  const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
   const push = useTeamPush({ nurLesen });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
   const gesendet = useTeamMaGesendet(name);
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
@@ -129,13 +130,12 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     return <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
       baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;
   }
-  if (ansicht === "alle") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
-  if (ansicht === "gruppen") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
-  if (ansicht === "sakra") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
-  if (ansicht === "brett") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
+  if (ansicht === "alle") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
+  if (ansicht === "gruppen") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
+  if (ansicht === "sakra") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
+  if (ansicht === "brett") return <div className="mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   const fdZahl = fd.daten ? fd.daten.n : offen.n;
-  const pz = paletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20)
   const kopf = { zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
   if (ansicht === "sent") return <TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} onOeffne={antraege} {...kopf} />;
@@ -144,7 +144,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
       onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />;
   }
   return (<>
-    {fehler && <p className="ma-team-b1-fehler" role="alert">{fehler}</p>}
+    {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}
     <TeamChats zeilen={zeilen} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}

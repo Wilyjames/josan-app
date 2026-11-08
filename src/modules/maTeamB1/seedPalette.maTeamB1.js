@@ -8,7 +8,7 @@
 //  Personnes et lieux anonymisés (MA-n, BS-0nn). Aucun appel, aucune écriture : celui qui monte la
 //  démo (point d'appel commun de A) lit ces objets. demoData.js n'est pas touché.
 // ============================================================
-export const SEED_MA_TEAM_B1 = Object.freeze({
+export const SEED_MA_TEAM_B1 = /* @__PURE__ */ Object.freeze({
   quelle: "maquettes/team.html#ma (177b3409cb^)",
   jetzt: "2026-11-09T09:00:00",
   ich: { id: "m13", name: "MA-13" },
@@ -88,7 +88,7 @@ export function schichtChatBs014(welt) {
 /** B1-r5 · une Unterweisung de Team OUVERTE pour MA-13 (heute-*.png : « Arbeiten im Gleisbereich · im Team », due Di., 10.11.).
  *  Magasin Team `state:team-unterweisungen` ; Heute le LIT en lecture seule (il n'y écrit jamais). Un magasin déjà posé est gardé. */
 export const TEAM_UNTERWEISUNGEN_KEY = "team-unterweisungen";   // clé du monde → magasin state:team-unterweisungen (paletteVersen)
-export const UNTERWEISUNG_MA13 = Object.freeze({ id: "unt-gleisbereich-ma13", maId: "ma-13", ma: "MA-13", titel: "Arbeiten im Gleisbereich",
+export const UNTERWEISUNG_MA13 = /* @__PURE__ */ Object.freeze({ id: "unt-gleisbereich-ma13", maId: "ma-13", ma: "MA-13", titel: "Arbeiten im Gleisbereich",
   ort: "im Team", frist: "2026-11-10", status: "offen", bestaetigt_am: null });
 
 export default function team(welt) {

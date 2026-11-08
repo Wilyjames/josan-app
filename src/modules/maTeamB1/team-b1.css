@@ -20,9 +20,9 @@
 .maapp .mx-team-push-ic{width:var(--sp-6);height:var(--sp-6);border-radius:50%;display:grid;place-items:center;background:var(--flaeche);color:var(--st-info);flex:none}
 .maapp .mx-team-push-ic svg{width:calc(var(--sp-4) + calc(var(--sp-1)/2));height:calc(var(--sp-4) + calc(var(--sp-1)/2))}
 .maapp .mx-team-push .mx-tx{flex:1;min-width:0;hyphens:manual}
-.maapp .mx-team-push b{display:block;font-size:var(--fs-sm);font-weight:var(--fw-text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.maapp .mx-team-push small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.maapp .mx-team-push .mx-btn{height:var(--sp-6);padding:0 calc(var(--sp-2) + calc(var(--sp-1)/2));border-radius:calc(var(--sp-7)*21);font-size:var(--fs-sm);background:var(--st-info);color:var(--mx-auf-nacht);flex:none}
+.maapp .mx-team-push b{display:block;font-size:var(--mx-fs-sm);font-weight:var(--fw-text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-team-push small{display:block;font-size:var(--mx-fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-team-push .mx-btn{height:var(--sp-6);padding:0 calc(var(--sp-2) + calc(var(--sp-1)/2));border-radius:calc(var(--sp-7)*21);font-size:var(--mx-fs-sm);background:var(--st-info);color:var(--mx-auf-nacht);flex:none}
 .maapp .mx-team-push .mx-ib0{width:calc(var(--sp-5) + var(--sp-1));height:calc(var(--sp-5) + var(--sp-1));flex:none}
 
 /* héros : la palette (.mx-hero) + un en-tête cliquable et un pied « offene Punkte » */
@@ -33,7 +33,7 @@
   background:color-mix(in srgb,var(--mx-auf-nacht) 6%,transparent);border-top:calc(var(--sp-1)/4) solid color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);font-weight:var(--fw-text);text-align:left}
 .maapp .mx-team-held-fuss>span:first-of-type{flex:none}
 .maapp .mx-team-held-fuss>span:last-child{margin-left:auto}
-.maapp .mx-team-ueber{font-style:normal;font-size:var(--fs-sm);font-weight:var(--fw-stark);padding:calc(var(--sp-1)/2) var(--sp-2);border-radius:calc(var(--sp-2) + calc(var(--sp-1)/4));background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.maapp .mx-team-ueber{font-style:normal;font-size:var(--mx-fs-sm);font-weight:var(--fw-stark);padding:calc(var(--sp-1)/2) var(--sp-2);border-radius:calc(var(--sp-2) + calc(var(--sp-1)/4));background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 
 /* lignes : heure et pastille d'un fil non lu, coche « lu par tous » */
 .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--st-ok);font-weight:var(--fw-text)}
@@ -78,7 +78,7 @@
 
 /* fil Disposition : le sujet (Thema) dans la barre d'écriture de la palette */
 .maapp .mx-team-dispo{min-height:60vh}
-.maapp .mx-team-dispo .mx-team-thema{height:calc(var(--sp-6) + calc(var(--sp-2) + calc(var(--sp-1)/2)));border:0;border-radius:calc(var(--sp-4) + var(--sp-1) + calc(var(--sp-1)/4));padding:0 calc(var(--sp-2) + calc(var(--sp-1)/2));background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie);color:var(--tinte);font-size:var(--fs-md);max-width:calc(var(--sp-7)*2 + calc(var(--sp-3) + calc(var(--sp-1)/2)))}
+.maapp .mx-team-dispo .mx-team-thema{height:calc(var(--sp-6) + calc(var(--sp-2) + calc(var(--sp-1)/2)));border:0;border-radius:calc(var(--sp-4) + var(--sp-1) + calc(var(--sp-1)/4));padding:0 calc(var(--sp-2) + calc(var(--sp-1)/2));background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie);color:var(--tinte);font-size:var(--mx-fs-md);max-width:calc(var(--sp-7)*2 + calc(var(--sp-3) + calc(var(--sp-1)/2)))}
 
 /* B1-r3 · Für dich (Offen | Gesendet) : Zurück dans l'en-tête, réponses sous la carte, Checkliste dépliée */
 .maapp .mx-team .mx-team-kopf{display:flex;align-items:center;gap:calc(var(--sp-1)*1.5)}
@@ -104,3 +104,7 @@
 .maapp .mx-team .mx-cav.mx-team-c-info{--c:var(--st-info)}
 .maapp .mx-team .mx-cav.mx-team-c-gold{--c:var(--mx-gold-tief)}
 .maapp .mx-team input[type="file"][hidden]{display:none}
+
+/* B1-r5 : les enveloppes de TeamMaB1 (Alle, Gruppen, Sakra, Brett : Zurück + composant de prod) et le message d'erreur (C.rel-cets qsk6 : classes non définies) */
+.maapp .mx-team-huelle{padding:0 var(--sp-4) var(--sp-4)}
+.maapp .mx-team-fehler{margin:0 var(--sp-4) var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-2);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--mx-fs-sm)}

@@ -17,7 +17,7 @@ import { istSakra } from "../ln/logic.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
 import { teamLeser } from "./teamLeser.js";
-import { paletteTeam } from "./paletteTeam.js";
+import { usePaletteTeam } from "./paletteLaden.js";
 
 const letzteVon = (list) => {
   const l = (list || []).filter(Boolean); const m = l[l.length - 1];
@@ -40,10 +40,10 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
   const kanal = useSakraKanal(data, me || {});
   const leser = useMemo(() => ({ istDispo: false, istSakra: sakraJa, id: michId, name: (me && me.name) || name || "" }), [sakraJa, michId, me, name]);
   const brett = useAnschlaege(leser);
+  const pal = usePaletteTeam();   // B1-r5 : monde palette seulement (DEV, import dynamique) — null en production
   const stand = faeden.map((q) => q.dataUpdatedAt).join(",");
   return useMemo(() => {
     // B1-r5 : monde palette seulement → les lignes de team.png (SEED_MA_TEAM_B1), jamais les hooks ; ailleurs null
-    const pal = paletteTeam();
     if (pal) { const z = chatsZeilen({ ...pal, jetzt: new Date(pal.jetzt) }); return { zeilen: z, zahlen: { ...chatsZahlen(z), ...pal.zahlen } }; }
     const letzte = Object.fromEntries(konvIds.map((id, i) => [id, letzteVon(faeden[i] && faeden[i].data)]));
     const zeilen = chatsZeilen({ baustellen, unread, letzte, alle: alle.data || null, gruppen: (gruppen.data && gruppen.data.gruppen) || [],
@@ -52,7 +52,7 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
     return { zeilen, zahlen: chatsZahlen(zeilen) };
     // faeden : relu par `stand` (le tableau de useQueries change à chaque rendu)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [baustellen, unread, stand, alle.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen, glocke]);
+  }, [baustellen, unread, stand, alle.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen, glocke, pal]);
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
@@ -86,7 +86,7 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }
     konvId: bau ? bau.id : null, zeit: s ? s.uhrzeit || "" : "", titel: s ? String(s.baustelle || "") : "",
     ort: s ? String(s.funktion || "") : "", offen: offen.n, ueberfaellig: offen.ue, da, busy };
   // B1-r5 : monde palette → le héros de team.png (texte et compte de l'image) ; le geste « Ich bin da » reste le vrai (da, busy)
-  const pal = paletteTeam();
+  const pal = usePaletteTeam();
   const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy } : held;
   return { held: heldOut, checkin, offen: pal ? { n: pal.held.offen, ue: pal.held.ueberfaellig } : offen };
 }

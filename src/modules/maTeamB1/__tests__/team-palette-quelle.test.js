@@ -24,8 +24,11 @@ describe("Team MA · source palette gardée", () => {
     const g = paletteGruppenMeine(true).gruppen.find((x) => x.typ === "unterweisung");
     expect(g).toMatchObject({ typ: "unterweisung", frist: "2026-11-10", thema: "Arbeiten im Gleisbereich" }); expect(g.offen).toBeGreaterThan(0);
   });
-  it("gruppen.js : la source palette passe AVANT le magasin de démo, et seulement si elle rend quelque chose", () => {
-    expect(readFileSync(join(R, "chat/gruppen.js"), "utf8")).toMatch(/async meine\(\) \{\n\s+const pal = paletteGruppenMeine\(\); if \(pal\) return pal;/);
+  it("gruppen.js : la source palette passe AVANT le magasin de démo, par import DYNAMIQUE (jamais statique : le seed ne va pas en prod)", () => {
+    const g = readFileSync(join(R, "chat/gruppen.js"), "utf8");
+    expect(g).toMatch(/async meine\(\) \{\n\s+const pm = await paletteLaden\(\); const pal = pm && pm\.paletteGruppenMeine\(\); if \(pal\) return pal;/);
+    expect(g).not.toMatch(/import [^;\n]*from "\.\.\/maTeamB1\/palette(Team)?\.js"/);
+    for (const f of ["useTeamMaChats.js", "TeamMaB1.jsx"]) expect(readFileSync(join(R, "maTeamB1", f), "utf8"), f).not.toMatch(/from "\.\/(paletteTeam|seedPalette\.maTeamB1)\.js"/);
   });
   it("paletteVersen : « chat:… » = clé du magasin telle quelle ; toute autre clé reste state:<clé> (« conf2 » → state:conf2)", () => {
     const k = versenPlan({ paletteWelt: true, demoStates: { "chat:konv:b_x": { messages: [] }, "team-unterweisungen": { items: [] }, conf2: { a: 1 } } }).map((p) => p[0]);

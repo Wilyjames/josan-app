@@ -7,7 +7,7 @@
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
-import { paletteGruppenMeine } from "../maTeamB1/paletteTeam.js";   // B1-r5 : source palette gardée (null hors du monde palette)
+import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -107,7 +107,7 @@ const verwalter = (g, p = ICH) => g.mitglieder.some((m) => m.id === p && m.verwa
 const gruppe = (id) => { const g = st().gruppen.find((x) => x.id === id); if (!g || !mitglied(g)) throw verweigert(); return g; };
 const demo = {
   async meine() {
-    const pal = paletteGruppenMeine(); if (pal) return pal;   // B1-r5 : monde palette seulement (DEV, ?welt=palette) — team.png ligne pour ligne
+    const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); if (pal) return pal;   // B1-r5 : monde palette seulement (DEV, ?welt=palette) — team.png ligne pour ligne
     const s = st();
     return { darf_anlegen: true, gruppen: s.gruppen.filter((g) => mitglied(g)).map((g) => {
       const ns = s.nachrichten.filter((n) => n.gruppe === g.id);
