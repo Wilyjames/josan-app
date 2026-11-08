@@ -65,6 +65,11 @@ describe("MA-DESIGN · Heute (palette)", () => {
     expect(h).toContain('<span class="mx-due u">seit 7 Tagen</span>');
     expect(h).toContain('<span class="mx-due">kein Termin</span>');
   });
+  it("② la semaine : le code de la Baustelle, pas son nom (« BS-014 · Nordring · Gleis 3 » → 014)", () => {
+    const h = rend("vor");
+    expect(h).toMatch(/<i>014<\/i>/);
+    expect(h).not.toMatch(/<i>BS-014/);
+  });
   it("③ Zur Unterschrift et Alles zur Schicht gardent leurs ancres", () => {
     const h = rend("vor");
     for (const a of ["sakra-mappe-zur-unterschrift", "sakra-mappe-zu-oeffnen", "sakra-mappe-zu-wartet", "heute.alles-zur-schicht", "start.ma.woche", "sakra-mappe-aushaenge"])

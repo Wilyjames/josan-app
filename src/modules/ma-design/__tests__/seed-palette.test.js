@@ -48,13 +48,14 @@ describe("MA-DESIGN · monde de démo « palette »", () => {
   it("④ absent du bundle de prod (dist/ plus récent que le seed)", () => {
     const dist = new URL("../../../../dist/assets/", import.meta.url);
     if (!existsSync(dist)) return;
-    const quellen = ["../seedPalette.js", "../seedPalette.heute.js"].map((p) => statSync(new URL(p, import.meta.url)).mtimeMs);
+    const quellen = ["../seedPalette.js", "../seedPalette.heute.js", "../../maDesign2/paletteVersen.js"].map((p) => statSync(new URL(p, import.meta.url)).mtimeMs);
     const js = readdirSync(dist).filter((f) => f.endsWith(".js")).map((f) => join(dist.pathname, f));
     if (!js.length || Math.min(...js.map((f) => statSync(f).mtimeMs)) < Math.max(...quellen)) return;   // dist/ plus ancien : le banc de build le dit
     for (const f of js) {
       const t = readFileSync(f, "utf8");
       expect(t.includes("BS-014 · Nordring"), f).toBe(false);
       expect(t.includes("seedPalette."), f).toBe(false);
+      expect(t.includes("paletteVersen"), f).toBe(false);   // 08.11 MA-DESIGN-2b (A) : le versement du monde au magasin, DEV seulement
     }
   });
 });

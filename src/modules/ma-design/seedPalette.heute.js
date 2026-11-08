@@ -5,9 +5,18 @@
 export const reihenfolge = 90;
 
 const BS014 = "BS-014 · Nordring · Gleis 3";
-const z014 = { betra: "Betra 4711", sipla: "SiPla", artDerArbeit: "Schienenwechsel Gleis 3" };
+// Hinweise de la palette (heute-*.png « Gleis 4 bleibt befahren · Zufahrt Ladestraße », pastille 2).
+const z014 = { betra: "Betra 4711", sipla: "SiPla", artDerArbeit: "Schienenwechsel Gleis 3",
+  hinweise: [{ text: "Gleis 4 bleibt befahren", kategorie: "sicherheit", kritisch: true }, { text: "Zufahrt Ladestraße über Tor 2", kategorie: "organisation" }] };
+
+import { baueAnschlag } from "../anschlaege/logic.js";
 
 export default function heute(welt, h) {
+  // Aushänge (heute-vor.png : 1, « Sicherheitsunterweisung Winterbetrieb », Geschäftsführung, bis 31.12.2026) :
+  // versé à state:anschlaege par paletteVersen (2b), APRÈS seedeDemoAnschlaege. Si une autre fenêtre l'a posé, on le garde.
+  if (!welt.demoStates.anschlaege) h.beitrag({ anschlaege: { items: [{ ...baueAnschlag({ id: "an-palette-winter", titel: "Sicherheitsunterweisung Winterbetrieb",
+    text: "Ab 16.11. gilt der Winterbetrieb: Streugut an jedem Zugang, Handlampen geladen, Kälteschutz in der PSA. Bitte lesen und bestätigen.",
+    zielgruppe: "alle", von: "Geschäftsführung", vonRolle: "chefin", gueltigBis: "2026-12-31", ts: "2026-11-06T08:00:00.000Z" }), demo: true }] } });
   for (const [id, name] of [["ma-13", "MA-13"], ["ma-14", "MA-14"], ["ma-17", "MA-17"], ["ma-2", "MA-2"], ["ma-3", "MA-3"]]) h.person({ id, name });
   const kw45 = h.woche("2026-11-02");
   if (!kw45.blocks.length) {
