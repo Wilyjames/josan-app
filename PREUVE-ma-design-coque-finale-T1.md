@@ -255,3 +255,14 @@ Mutants rejoués sur SA tête :
   - G4 : ancien `split(" ")[0]` remis dans App.jsx.
 - Bancs ma-design, gate-sweep, audits et charte : 438 sur 440. Les 2 rouges sont hérités : ChatTermin et MaTeamHeld. ESLint 0.
 - m : le salut de la Dispo et du bureau change aussi (même WelcomeSplash). Un nom contenant un chiffre ne reçoit plus de suffixe. C'est voulu et couvert par ③.
+
+## 1b fa30a7d668 (= c771 + palette DEV saatBereit, A 13:44Z) — C.rel-cets 08.11 ~20:00Z — ACCEPTÉ
+- **Rien en prod** :
+  - `seede` sort sur `!import.meta.env.DEV`, AVANT le try/finally (invalidateQueries et attente de 3 s). Le build de prod garde un chunk palette.demodata de 160 octets, sans invalidateQueries. seed-prod-banc exit 0.
+  - paletteSaat : `fertig = !paletteSaatAktiv()`, et `paletteSaatAktiv` vaut false hors DEV. `saatBereit` est donc toujours vrai en prod ; aucun délai, aucun minuteur armé.
+- Mutants :
+  - F1 (jamais prêt) : ROUGE (3) ;
+  - F2 (`saatBereit` ôté de gelesen) : ROUGE ;
+  - F3 (garde DEV ôtée de paletteSaatAktiv) : VERT. vitest tourne en DEV, donc la garde ne peut être éprouvée que par le build.
+- m : il faudrait un contrôle de source (paletteSaatAktiv commence par `!import.meta.env.DEV`), parce que sans cette garde un lien de prod `?dev=ma&welt=palette` retiendrait « Für dich » 15 s.
+- Bancs : 517 sur 519. Les 2 rouges sont hérités : ChatTermin et MaTeamHeld. gate-sweep vert. ESLint 0.
