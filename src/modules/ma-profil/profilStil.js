@@ -29,7 +29,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-inp2.mx-prof-font{max-width:calc(var(--sp-7)*3 + var(--sp-5) + var(--sp-1)/2)}
 .maapp .mx-prof-page .mx-prof-end{height:calc(var(--sp-1)*1.5)}
 .maapp .mx-prof-u .mx-tx small+small{margin-top:calc(var(--sp-1)/2)}
-.maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 1px var(--linie)}
+.maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie)}
 .maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-2);align-items:center}
 .maapp .mx-prof-fgh>:first-child{flex:1 1 calc(var(--sp-7)*3 + var(--sp-1)*1.5);min-width:0}
 .maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
