@@ -114,6 +114,11 @@ ${smFix.join("\n")}
    (Stunden, Tank, Material, Team gardaient 14 px — 2b, A 05:05Z). Classe répétée, pas de !important. */
 .maapp .macontent.macontent:has(.mx-page){padding-left:0;padding-right:0}
 @media (min-width:1024px){.maapp .macontent.macontent:has(.mx-page){max-width:none}}
+/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà calc(84px + safe-area) (maquette-tabbar.css) ;
+   le contenu ne garde donc qu'un jeton d'espacement et finit juste au-dessus de la barre, comme la palette — au lieu des
+   120 px de maPremium. La safe-area, déjà comptée par .maapp, n'est pas ajoutée une seconde fois. Sans mx-tabbar
+   (repli), rien ne change. */
+.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-4)}
 /* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
@@ -146,8 +151,10 @@ ${smFix.join("\n")}
       autres se rognent (icône d'abord) au lieu de déborder ou de se chevaucher. */
 .maapp .mx-sc-a{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(min-content,1.35fr)}
 .maapp .mx-sc-a .mx-sa{min-width:0;overflow:hidden;text-overflow:ellipsis}
-/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub : la ligne passe à la ligne, la puce se rogne. */
-.maapp .mx-ur{flex-wrap:wrap}
+/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub, sur la même ligne (nowrap, la puce se rogne) ;
+      sous 360 px seulement, la ligne passe à la ligne. */
+.maapp .mx-ur{flex-wrap:nowrap}
+@media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}
 .maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
 .maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* TEAM — la mise en page de team.png / dk-team.png fait foi, les couleurs restent celles de la maison ; seules les

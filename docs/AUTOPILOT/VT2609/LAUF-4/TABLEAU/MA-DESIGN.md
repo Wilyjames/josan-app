@@ -56,3 +56,8 @@ vor 10.51 · läuft 10.94 · nach 11.75 · frei 27.90 % (bandes 120 + tol 3). Ca
  · frei : la liste « Für dich » (sources des autres fenêtres) et la carte Josan ;
  · tolérés : FS_SKALA, 800, pouce 44 px (lien Fahrgemeinschaft du héros), halo → ombre intérieure.
 
+
+## État (08.11, 07:15)
+- Fin de page : sous la mx-tabbar, `.macontent:has(.mx-page)` garde `--sp-4` (la safe-area est déjà dans le 84 px de `.maapp`) ; Heute à 390 : 17 px entre la dernière carte et la barre. Stunden/Plan ne sont pas encore en mx-page sur cette branche : 120/136 px, rien de caché.
+- `.mx-ur` nowrap, wrap sous 360 px (la carte Urlaub vient de 2b : non rendue ici).
+- Mineur-5 (⑤ en jsdom) : en attente, aucune bibliothèque DOM dans le dépôt.
