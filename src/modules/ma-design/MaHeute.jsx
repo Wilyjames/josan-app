@@ -19,6 +19,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
+import { zeileBild } from "./zeileBild.js";
 import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
@@ -51,14 +52,6 @@ const COL = {
   amber: { "--c": "var(--st-warn)", "--c-s": "var(--st-warn-fl)" },
   green: { "--c": "var(--st-ok)", "--c-s": "var(--st-ok-fl)" },
 };
-// Une ligne de la liste à faire → son icône et sa couleur (maquette).
-const ZEILE_BILD = [
-  [/^unterschreiben/, "pen", "red"], [/^ln$/, "doc", "red"], [/^(bestaetigen|weitere)/, "plan", "blue"],
-  [/^nachweise/, "doc", "amber"], [/^psa-/, "tool", "gold"], [/^praesenz-/, "users", "gold"],
-  [/^einweisung-/, "learn", "blue"], [/^unterweisung/, "learn", "blue"], [/^fg$/, "car", "gold"],
-  [/^tankbeleg/, "receipt", "amber"], [/^verfuegbarkeit/, "inbox", "blue"], [/^k-/, "list", "blue"],
-];
-const zeileBild = (id) => (ZEILE_BILD.find(([re]) => re.test(String(id || ""))) || [null, "list", "blue"]).slice(1);
 const SANFT = new Set(["diese Woche", "geplant", "offen"]);
 const fristKlasse = (z) => "mx-due" + (SANFT.has(z.due) ? " s" : (z.g === 0 || /^(seit|überfällig)/.test(z.due || "")) ? " u" : "");
 
