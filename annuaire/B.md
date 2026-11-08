@@ -107,6 +107,7 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B1-r8 | session_013TyqLGnCB9wq5FZinHF9LA | B1 : n0→x44 (cets 3l3i) + css r1ic | claude/ma-design-b1 depuis fdd44550ee | ouverte 12:35Z |
 | B.gs (ARCHIVÉE 12:55Z, 94ad6cf52f ACCEPTÉ cets) | session_013TyqLJ8WaM8cQtqNXfQEaM | gate-sweep W0 casse (*.demodata.js), C.rel-cets | coord/gate-sweep-w0 depuis 0b072c4552 | ouverte 12:35Z |
 | B.ks3-f | session_013TyqLJsELmYtyPP1TVZjEp | E8 fusion 1c0e + bancs Z/G/B | coord/komm-e8-bezug depuis a86030933e | ouverte 12:45Z |
-| B.c1-g | session_013TyqLFLtcxMVP8ftJbqbLi | Profil ESLint bancs + mutant surface sombre | c1 90bf / c2 be38 | ouverte 12:45Z |
+| B.c1-g (ARCHIVÉE 13:10Z, c1 56c7 / c2 5a83 ; ajouts refusés) | session_013TyqLFLtcxMVP8ftJbqbLi | Profil ESLint bancs + mutant surface sombre | c1 90bf / c2 be38 | ouverte 12:45Z |
 | B.k5-f (ARCHIVÉE 12:51Z, k5 847f9c7744 / dispo 561e628e7f) | session_013TyqLHcrNavvaNswh7msZF | .brk-zeile/.mtk-zeile → jetons ; note E3 dispo | ma-heute-srv-k5 f8d5 / dispo 2c6e | ouverte 12:45Z |
 | B.gs-m | session_013TyqLFoKcT7vStwWXaPiHQ | gate-sweep w0-saat indépendant du chemin (m1 cets) | coord/gate-sweep-w0 depuis 94ad6cf52f | ouverte 13:07Z |
+| B.c1-h | session_013TyqLEX7zoxMs2QxUQDf3m | Profil 1 px + mineurs css fxwi | c1 56c7 / c2 5a83 | ouverte 13:10Z |
