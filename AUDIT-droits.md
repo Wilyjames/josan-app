@@ -176,6 +176,14 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-design-c1 Profil c1 f843 | 2075a7313e | ACCEPTÉ | Actions absentes sous nurLesen + handlers gardés ; Verfügbarkeit en div (lecture) ; sPw et sPush null sous viewAs ; 37/37 tête et arbre b407+2075 (local) ; 7 tués ; A-foto, A-komme et A-panne survivent (seed sans véhicule ni FG) → bancs dus par c1, équivalents pour les droits ; 0 rouge |
 | ma-design-b1 B1-r8 f843 | 1285809246 (contient ebb1) | ACCEPTÉ | Actions absentes sous nurLesen + écritures refusées dans les hooks ; teamLeser M3 sans RPC auth.uid ; mein Sakra = apparence seulement ; 145/145 tête et arbre b407+1285 (local) ; V-antraege et V-fab tués ; 4 équivalents → bancs « absent » dus par B1 ; remarque MaTeamHeld disabled ; 0 rouge |
 
+### b390 · réseau monde palette → *.supabase.co (URGENT, contre-vérification) — 2026-11-08 16:05Z
+- Méthode : Playwright + CDP en welt=palette, URL/clé Supabase INVENTÉES, toute requête hors localhost interrompue (route.abort), URL sans query, pile via fetch enveloppé + instrumentation temporaire restaurée.
+- Chiffres (14 requêtes hors localhost, identiques partout) : ARBRE train-ecrans-1 @ b407e4ae23 ; têtes coque 872865e52e et 266884d598, B3 38c355cba4 (= 58a4 + note), c1 2075a7313e et c19908d464, c2 3cfd52c873 et 582da6f3af.
+- ROUGE B3 : Tank, VerbrauchMeineWoche.jsx:68 (queryFn) → planung.listWeeks → listWeeksTables → GET /rest/v1/plan_wochen (3 + 1 refetch sous Profil), sans garde palette.
+- ROUGE c1 : Profil, ProfilMaquette (effet Unterweisungen, viewAs nul en palette) → eigene-unterweisungen.js → GET /rest/v1/schulungen (3).
+- 0 : Heute, Plan, Stunden, Team, Material (le hit isolé sous Material est le refetch Tank).
+- Banc réseau de B (coord/b-palette-reseau) : NON LIVRÉ à 16:05Z, à vérifier avec son mutant. Pas de staging avant.
+
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
