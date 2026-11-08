@@ -1,0 +1,14 @@
+320x568 ok
+360x640 ok
+390x844 ok
+568x320 senden:tap-ailleurs@josan-knopf~BUTTON.jd-knopf no-print zurueck:tap-ailleurs@josan-tiroir-kontext~H3.jt-h
+667x375 senden:tap-ailleurs@josan-knopf~BUTTON.jd-knopf no-print zurueck:tap-ailleurs@josan-tiroir.tor~DIV.jd-tiroir-schleier no-print
+844x390 senden:tap-ailleurs@josan-knopf~BUTTON.jd-knopf no-print zurueck:tap-ailleurs@josan-tiroir.tor~DIV.jd-tiroir-schleier no-print
+768x1024 senden:tap-ailleurs@josan-knopf~circle.[object SVGAnimatedString]
+820x1180 senden:tap-ailleurs@josan-knopf~circle.[object SVGAnimatedString]
+896x414 senden:tap-ailleurs@josan-knopf~BUTTON.jd-knopf no-print zurueck:tap-ailleurs@josan-tiroir.tor~DIV.jd-tiroir-schleier no-print
+1024x768 senden:tap-ailleurs@josan-knopf~circle.[object SVGAnimatedString]
+1280x800 senden:tap-ailleurs@josan-knopf~circle.[object SVGAnimatedString]
+1440x900 senden:tap-ailleurs@josan-knopf~circle.[object SVGAnimatedString]
+1920x1080 senden:tap-ailleurs@josan-knopf~circle.[object SVGAnimatedString]
+TEAM_TAPS ROUGE 14 défaut(s) · mutant k2
