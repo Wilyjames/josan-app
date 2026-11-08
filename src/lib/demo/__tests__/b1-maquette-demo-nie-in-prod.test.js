@@ -4,11 +4,12 @@
 //  ② la porte d'entrée `?dev=ma` est fermée hors développement (import.meta.env.DEV = false).
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { harnischKonto } from "../../dev-harnisch.js";
 import * as daten from "../maquetteB1.demodata.js";
 
-const SRC = resolve(__dirname, "../../..");
+const SRC = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 function dateien(dir, out = []) {
   for (const n of readdirSync(dir)) {
