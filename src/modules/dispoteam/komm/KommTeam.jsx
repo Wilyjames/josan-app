@@ -191,7 +191,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
               onClick={() => setTyp(k)}><Ic n={TY[k].i} />{tt(TY[k].l)}</button>;
           })}
           <button type="button" className="urgb" aria-pressed={dringend && dringendOk} disabled={!dringendOk} title={dringendOk ? undefined : tt("In diesem Chat nicht möglich")} onClick={() => setDringend((x) => !x)}><Ic n="warn" />{tt("Dringend")}</button>
-          <button type="button" className="typanh" onClick={() => anhaengen()} data-anker="team.anhang.typen"><Ic n="plus" />{tt("Anhang")}</button>
+          <button type="button" className="typanh" aria-haspopup={onAnforderung ? "menu" : undefined} onClick={(e) => { if (!onAnforderung) { anhaengen(); return; } const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang.typen"><Ic n="plus" />{tt("Anhang")}</button>
         </div>
         <div className="cbar" id="replyBar" hidden />
         <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{datei.name}</b></span>
