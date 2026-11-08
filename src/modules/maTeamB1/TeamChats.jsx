@@ -61,7 +61,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
       <div className="mx-tl-body">
         {pushAus && (
           <div className="mx-team-push" role="status">
-            <I d={P.glocke} />
+            <span className="mx-team-push-ic"><I d={P.glocke} /></span>
             <span className="mx-tx"><b>{"Benachrichtigungen aus"}</b><small>{"Damit du nichts verpasst"}</small></span>
             <button type="button" className="mx-btn sm pri" data-a="w-enable" onClick={onEinschalten}>{"Einschalten"}</button>
             <button type="button" className="mx-ib0" data-a="w-later" aria-label="Später" onClick={onSpaeter}><I d={P.x} /></button>
