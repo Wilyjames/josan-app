@@ -1,0 +1,25 @@
+// 08.11.2026 · B.css-mobile (LAUF 4) · le titre de l en-tete (.mainbar-t) n est jamais coupe : tout le texte tient
+// dans sa boite (scrollWidth <= clientWidth, deux lignes au plus), sur chaque vue du menu du master, a 320 et 360 px.
+// Mesure d avant : « Lohnabrechnungen » 134 px dans 104 px, coupe net a « Lohnabrechnur ».
+// Usage : node scripts/css-mobil/bureau-titel-320.mjs <url-dev-local> <sortie.json>   — sortie 1 si un rouge.
+import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
+const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const [BASIS, AUS] = process.argv.slice(2);
+if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS || "")) { console.error("dev local seulement"); process.exit(2); }
+const b = await chromium.launch(); const out = []; let rot = 0;
+for (const [w, h] of [[320, 568], [360, 640]]) {
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true })).newPage();
+  await p.goto(BASIS + "/?demo=dispo", { waitUntil: "networkidle" }); await p.waitForTimeout(800);
+  await p.getByText("Administrator", { exact: true }).first().click(); await p.waitForTimeout(2500);
+  const vues = await p.evaluate(() => [...new Set([...document.querySelectorAll(".side-nav [data-view]")].map((e) => e.dataset.view))]);
+  for (const v of vues) {
+    await p.evaluate((v) => document.querySelector(`.side-nav [data-view="${v}"]`).click(), v); await p.waitForTimeout(500);
+    const r = await p.evaluate(() => { const e = document.querySelector(".mainbar-t"); if (!e) return null; const lh = parseFloat(getComputedStyle(e).lineHeight) || 18;
+      return { t: e.textContent.trim(), sw: e.scrollWidth, cw: e.clientWidth, sh: e.scrollHeight, ch: e.clientHeight, zeilen: Math.round(e.scrollHeight / lh) }; });
+    if (r && (r.sw > r.cw + 1 || r.sh > r.ch + 1)) { out.push({ w, v, ...r }); rot++; }
+  }
+  await p.context().close();
+}
+await b.close(); writeFileSync(AUS, JSON.stringify({ rot, out }, null, 1));
+console.log(`bureau-titel-320 : ${rot} titre(s) coupe(s)`); for (const e of out.slice(0, 8)) console.log(`${e.w} ${e.v} « ${e.t} » ${e.sw}/${e.cw}px ${e.sh}/${e.ch}px`);
+process.exit(rot ? 1 : 0);
