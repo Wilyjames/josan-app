@@ -9,15 +9,15 @@ import "./team-b1.css";
 import I from "./Ikon.jsx";
 import { P, HAKEN } from "./teamIkonen.js";
 import TeamKopf from "./TeamKopf.jsx";
-import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";   // B1-r8 (S38) : le motif d'un bouton refusé en Nur-Ansicht
 const GRUND_SENDET = "Wird gerade gesendet …";
 
 const TIC = { tausch: ["var(--st-info)", "var(--mx-info-fl)"], dringend: ["var(--st-gefahr)", "var(--st-gefahr-fl)"], sonst: ["var(--mx-gold-tief)", "var(--st-warn-fl)"] };
 const tic = (k) => { const [c, s] = TIC[k] || TIC.sonst; return { "--c": c, "--c-s": s }; };
 
 function Antwort({ id, ja, nein, sendet, nurLesen, jaText = "Annehmen", neinText = "Ablehnen" }) {
-  const zu = nurLesen || !!sendet[id];
-  const grund = nurLesen ? MA_ANSICHT_SPERRWORT : sendet[id] ? GRUND_SENDET : "";
+  if (nurLesen) return null;   // B1-r8 (règle viewAs de A) : absente en Nur-Ansicht, jamais grisée
+  const zu = !!sendet[id];
+  const grund = zu ? GRUND_SENDET : "";
   return (
     <span className="mx-acts mx-team-antwort">
       <button type="button" className="mx-btn sm pri" data-a="w-ja" data-v={id} disabled={zu} title={zu ? grund : ""} aria-busy={!!sendet[id]} onClick={ja}>{jaText}</button>
@@ -86,11 +86,11 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
                 {k.punkte.length > 0 && auf === k.id && (
                   <div className="mx-team-liste">
                     {k.punkte.map((p, i) => (
-                      <button type="button" className="mx-chk" key={i} aria-pressed={(haken[k.id] || new Set()).has(i) ? "true" : "false"}
-                        disabled={nurLesen} title={nurLesen ? MA_ANSICHT_SPERRWORT : ""} onClick={() => umschalten(k.id, i)}><i><I d={HAKEN} /></i><span>{p}</span></button>
+                      nurLesen ? <span className="mx-chk" key={i}><i><I d={HAKEN} /></i><span>{p}</span></span> : <button type="button" className="mx-chk" key={i} aria-pressed={(haken[k.id] || new Set()).has(i) ? "true" : "false"}
+                        onClick={() => umschalten(k.id, i)}><i><I d={HAKEN} /></i><span>{p}</span></button>
                     ))}
-                    <button type="button" className="mx-btn sm pri" data-a="w-senden" data-v={k.id} disabled={nurLesen || !!sendet[k.id]} title={nurLesen ? MA_ANSICHT_SPERRWORT : sendet[k.id] ? GRUND_SENDET : ""}
-                      onClick={() => onCheckliste(k, [...(haken[k.id] || [])].sort((a, b) => a - b))}>{"Senden"}</button>
+                    {!nurLesen && <button type="button" className="mx-btn sm pri" data-a="w-senden" data-v={k.id} disabled={!!sendet[k.id]} title={sendet[k.id] ? GRUND_SENDET : ""}
+                      onClick={() => onCheckliste(k, [...(haken[k.id] || [])].sort((a, b) => a - b))}>{"Senden"}</button>}
                   </div>
                 )}
               </div>

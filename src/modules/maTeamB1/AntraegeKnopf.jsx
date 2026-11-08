@@ -4,11 +4,12 @@
 import MaKopfSlot from "../ma-design/MaKopfSlot.jsx";
 import I from "./Ikon.jsx";
 import { P } from "./teamIkonen.js";
-import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";   // B1-r8 (S38) : le motif d'un bouton refusé en Nur-Ansicht
 
 export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false }) {
+  // B1-r8 (règle viewAs de A) : en Nur-Ansicht une action impossible est ABSENTE, jamais grisée
+  if (nurLesen) return null;
   const knopf = (
-    <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" data-anker="ma-team-b1.antraege" onClick={onAntraege} disabled={nurLesen} title={nurLesen ? MA_ANSICHT_SPERRWORT : ""}>
+    <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" data-anker="ma-team-b1.antraege" onClick={onAntraege}>
       <I d={P.plus} />{"Anträge & Belege"}
     </button>
   );

@@ -89,7 +89,7 @@ function MaTeamHeldInnen({ alleSchichten, me, tt = (s) => s, nurLesen = false, t
         <div className="mth-gesten">
           {da
             ? <span className="mth-da" data-anker="ma-team.held.da"><Ik n="check" />{tt("Vor Ort gemeldet")}</span>
-            : <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={nurLesen || busy} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={ich}><Ik n="pin" />{tt("Ich bin da")}</button>}
+            : <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={nurLesen || busy} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : busy ? tt("Die Meldung wird gerade gesendet …") : undefined} onClick={ich}><Ik n="pin" />{tt("Ich bin da")}</button>}
           <button type="button" data-anker="ma-team.held.chat" onClick={() => onChat && onChat(s)}><Ik n="talk" />{tt("Chat")}</button>
         </div>
       </>}
