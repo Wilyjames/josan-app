@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-08T13:08:10.901Z",
+ "erzeugtAm": "2026-11-08T15:04:42.139Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1305,
+   "fonctions": 1311,
    "triggers": 462
   },
   "regles": [
@@ -73841,7 +73841,7 @@
   "kraftstoffRepository.ablehnen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2801,
+   "zeile": 2787,
    "art": "rpc",
    "tablesParRpc": {
     "anfrage_ablehnen": [
@@ -73998,122 +73998,122 @@
      ]
     },
     "tabelle:agg_kosten_baustelle": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:agg_kraftstoff": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfragen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_transaktionen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:ma_konten": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:ma_konto_bewegungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
@@ -74127,37 +74127,37 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     }
@@ -74166,7 +74166,7 @@
   "kraftstoffRepository.anfrageWiederOeffnen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2869,
+   "zeile": 2855,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -74529,7 +74529,7 @@
   "kraftstoffRepository.annehmen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2784,
+   "zeile": 2770,
    "art": "rpc",
    "tablesParRpc": {
     "anfrage_ablehnen": [
@@ -74677,122 +74677,122 @@
      ]
     },
     "tabelle:agg_kosten_baustelle": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:agg_kraftstoff": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfragen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_transaktionen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:ma_konten": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:ma_konto_bewegungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
@@ -74806,37 +74806,37 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     }
@@ -74845,7 +74845,7 @@
   "kraftstoffRepository.aufrechnungFreischalten": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2840,
+   "zeile": 2826,
    "art": "rpc",
    "tablesParRpc": {
     "anfrage_ablehnen": [
@@ -75002,122 +75002,122 @@
      ]
     },
     "tabelle:agg_kosten_baustelle": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:agg_kraftstoff": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfragen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_transaktionen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:ma_konten": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:ma_konto_bewegungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
@@ -75131,37 +75131,37 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     }
@@ -75170,7 +75170,7 @@
   "kraftstoffRepository.belegEinreichen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2656,
+   "zeile": 2642,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -75305,7 +75305,7 @@
      ]
     },
     "kv:state:tankbelegzuordnung": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3288",
+     "ecrit": "src/modules/kraftstoff/repository.js:3274",
      "par": [
       "src/modules/kraftstoff/repository.js#zuordnungAendern@src/modules/kraftstoff/repository.js:797"
      ]
@@ -75327,117 +75327,117 @@
      ]
     },
     "tabelle:agg_kosten_baustelle": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:agg_kraftstoff": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:kraftstoff_anfragen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:ma_konten": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:ma_konto_bewegungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
@@ -75450,37 +75450,37 @@
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2479",
+     "ecrit": "src/modules/kraftstoff/repository.js:2465",
      "fonctionServeur": "tankbeleg_einreichen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
     }
@@ -75489,7 +75489,7 @@
   "kraftstoffRepository.belegErgaenzen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2669,
+   "zeile": 2655,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -75852,7 +75852,7 @@
   "kraftstoffRepository.belegPruefen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2826,
+   "zeile": 2812,
    "art": "rpc",
    "tablesParRpc": {
     "anfrage_ablehnen": [
@@ -75993,7 +75993,7 @@
      ]
     },
     "kv:state:tankbelegzuordnung": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3288",
+     "ecrit": "src/modules/kraftstoff/repository.js:3274",
      "par": [
       "src/modules/kraftstoff/repository.js#belegAutoZuordnen@src/modules/kraftstoff/repository.js:1799",
       "src/modules/kraftstoff/repository.js#zuordnungAendern@src/modules/kraftstoff/repository.js:197"
@@ -76017,122 +76017,122 @@
      ]
     },
     "tabelle:agg_kosten_baustelle": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:agg_kraftstoff": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_anfragen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kraftstoff_transaktionen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:ma_konten": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
     "tabelle:ma_konto_bewegungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     },
@@ -76146,37 +76146,37 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_ablehnen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:320"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2497",
+     "ecrit": "src/modules/kraftstoff/repository.js:2483",
      "fonctionServeur": "anfrage_annehmen",
      "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:174"
     }
@@ -76185,7 +76185,7 @@
   "kraftstoffRepository.belegverlustErfassen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2670,
+   "zeile": 2656,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -76497,7 +76497,7 @@
   "kraftstoffRepository.belegverlustZuruecknehmen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2876,
+   "zeile": 2862,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -76860,7 +76860,7 @@
   "kraftstoffRepository.bewegungStornieren": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2875,
+   "zeile": 2861,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -77223,7 +77223,7 @@
   "kraftstoffRepository.chatSenden": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2856,
+   "zeile": 2842,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -77586,7 +77586,7 @@
   "kraftstoffRepository.doppelVersuchVerwerfen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2896,
+   "zeile": 2882,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -77667,55 +77667,55 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:fuelreq": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3471"
+     "ecrit": "src/modules/kraftstoff/repository.js:3457"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3475",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3461",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3475",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3461",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3475",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3461",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -77723,7 +77723,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -77731,7 +77731,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77740,7 +77740,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77749,7 +77749,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77758,7 +77758,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77767,7 +77767,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77776,7 +77776,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77785,7 +77785,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77794,7 +77794,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77803,7 +77803,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77812,7 +77812,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77821,7 +77821,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77830,7 +77830,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77839,7 +77839,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77848,7 +77848,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77857,7 +77857,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77866,7 +77866,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77875,7 +77875,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77884,8 +77884,8 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3475",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3461",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -77893,8 +77893,8 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3475",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3461",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -77902,7 +77902,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77911,7 +77911,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77920,7 +77920,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77929,7 +77929,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77938,7 +77938,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3480",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3466",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -77949,7 +77949,7 @@
   "kraftstoffRepository.doppelbelegFreigeben": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2895,
+   "zeile": 2881,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -78030,55 +78030,55 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:fuelreq": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3444"
+     "ecrit": "src/modules/kraftstoff/repository.js:3430"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3447",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3433",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3447",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3433",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3447",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3433",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -78086,7 +78086,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -78094,7 +78094,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78103,7 +78103,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78112,7 +78112,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78121,7 +78121,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78130,7 +78130,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78139,7 +78139,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78148,7 +78148,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78157,7 +78157,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78166,7 +78166,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78175,7 +78175,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78184,7 +78184,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78193,7 +78193,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78202,7 +78202,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78211,7 +78211,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78220,7 +78220,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78229,7 +78229,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78238,7 +78238,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78247,8 +78247,8 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3447",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3433",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -78256,8 +78256,8 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3447",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3433",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -78265,7 +78265,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78274,7 +78274,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78283,7 +78283,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78292,7 +78292,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78301,7 +78301,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3452",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:3438",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -78312,7 +78312,7 @@
   "kraftstoffRepository.einreichen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2610,
+   "zeile": 2596,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -78461,107 +78461,107 @@
      ]
     },
     "tabelle:agg_kosten_baustelle": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:agg_kraftstoff": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:kraftstoff_anfragen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:kraftstoff_umwege": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
@@ -78575,32 +78575,32 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2467",
+     "ecrit": "src/modules/kraftstoff/repository.js:2453",
      "fonctionServeur": "kraftstoff_anfrage_einreichen",
      "definieEn": "supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43"
     }
@@ -78609,7 +78609,7 @@
   "kraftstoffRepository.erinnern": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2855,
+   "zeile": 2841,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -78972,7 +78972,7 @@
   "kraftstoffRepository.freigabeKorrigieren": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2870,
+   "zeile": 2856,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -79335,7 +79335,7 @@
   "kraftstoffRepository.lohnabzugAblehnen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2864,
+   "zeile": 2850,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -79449,7 +79449,7 @@
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1959",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
@@ -79457,14 +79457,14 @@
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1959",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1959",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -79634,7 +79634,7 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1959",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -79643,7 +79643,7 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1959",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -79698,7 +79698,7 @@
   "kraftstoffRepository.lohnabzugBestaetigen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2860,
+   "zeile": 2846,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -79812,7 +79812,7 @@
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1891",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
@@ -79820,14 +79820,14 @@
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1891",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1891",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -79997,7 +79997,7 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1891",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -80006,7 +80006,7 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:1891",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -80061,7 +80061,7 @@
   "kraftstoffRepository.lohnabzugStornieren": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2871,
+   "zeile": 2857,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -80424,7 +80424,7 @@
   "kraftstoffRepository.lohnabzugVorschlagen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2859,
+   "zeile": 2845,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -80787,7 +80787,7 @@
   "kraftstoffRepository.pruefungWiederOeffnen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2874,
+   "zeile": 2860,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -80914,7 +80914,7 @@
      ]
     },
     "kv:state:tankbelegzuordnung": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3288",
+     "ecrit": "src/modules/kraftstoff/repository.js:3274",
      "par": [
       "src/modules/kraftstoff/repository.js#zuordnungAendern@src/modules/kraftstoff/repository.js:2094"
      ]
@@ -81157,7 +81157,7 @@
   "kraftstoffRepository.rueckzahlungAnfordern": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2697,
+   "zeile": 2683,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -81239,34 +81239,34 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:fuelreq": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2723"
+     "ecrit": "src/modules/kraftstoff/repository.js:2709"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
@@ -81282,7 +81282,7 @@
      ]
     },
     "kv:state:tankbelegzuordnung": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3288",
+     "ecrit": "src/modules/kraftstoff/repository.js:3274",
      "par": [
       "src/modules/kraftstoff/repository.js#zuordnungAendern@src/modules/kraftstoff/repository.js:197"
      ]
@@ -81298,7 +81298,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -81306,7 +81306,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81315,7 +81315,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81324,7 +81324,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81333,7 +81333,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81342,7 +81342,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81351,7 +81351,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81360,7 +81360,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81369,7 +81369,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81378,7 +81378,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81387,7 +81387,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81396,7 +81396,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81405,7 +81405,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81414,7 +81414,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81423,7 +81423,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81432,7 +81432,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81441,7 +81441,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81450,7 +81450,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81475,7 +81475,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81484,7 +81484,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81493,7 +81493,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81502,7 +81502,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81511,7 +81511,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2733",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2719",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81522,7 +81522,7 @@
   "kraftstoffRepository.rueckzahlungErledigen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2739,
+   "zeile": 2725,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -81604,34 +81604,34 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:fuelreq": {
-     "ecrit": "src/modules/kraftstoff/repository.js:2761"
+     "ecrit": "src/modules/kraftstoff/repository.js:2747"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
@@ -81647,7 +81647,7 @@
      ]
     },
     "kv:state:tankbelegzuordnung": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3288",
+     "ecrit": "src/modules/kraftstoff/repository.js:3274",
      "par": [
       "src/modules/kraftstoff/repository.js#zuordnungAendern@src/modules/kraftstoff/repository.js:197"
      ]
@@ -81663,7 +81663,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -81671,7 +81671,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81680,7 +81680,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81689,7 +81689,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81698,7 +81698,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81707,7 +81707,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81716,7 +81716,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81725,7 +81725,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81734,7 +81734,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81743,7 +81743,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81752,7 +81752,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81761,7 +81761,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81770,7 +81770,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81779,7 +81779,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81788,7 +81788,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81797,7 +81797,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81806,7 +81806,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81815,7 +81815,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81840,7 +81840,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81849,7 +81849,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81858,7 +81858,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81867,7 +81867,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81876,7 +81876,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2771",
+      "src/lib/verlauf.js#logEreignis@src/modules/kraftstoff/repository.js:2757",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -81887,7 +81887,7 @@
   "kraftstoffRepository.rueckzahlungWiederOeffnen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2877,
+   "zeile": 2863,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -82250,7 +82250,7 @@
   "kraftstoffRepository.tankbelegDirektAnlegen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2677,
+   "zeile": 2663,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -82364,8 +82364,8 @@
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
       "src/modules/kraftstoff/repository.js#doppelTor@src/modules/kraftstoff/repository.js:869",
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3384",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3370",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
@@ -82373,16 +82373,16 @@
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
       "src/modules/kraftstoff/repository.js#doppelTor@src/modules/kraftstoff/repository.js:869",
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3384",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3370",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
       "src/modules/kraftstoff/repository.js#doppelTor@src/modules/kraftstoff/repository.js:869",
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3384",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233",
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3370",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -82552,8 +82552,8 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#doppelTor@src/modules/kraftstoff/repository.js:869",
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3384",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3370",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -82562,8 +82562,8 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#doppelTor@src/modules/kraftstoff/repository.js:869",
-      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3384",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3233"
+      "src/modules/kraftstoff/repository.js#glockeZurueckziehen@src/modules/kraftstoff/repository.js:3370",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3219"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -82618,7 +82618,7 @@
   "kraftstoffRepository.tankbelegDirektLoeschen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2678,
+   "zeile": 2664,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -82930,7 +82930,7 @@
   "kraftstoffRepository.tankbelegWiederherstellen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2683,
+   "zeile": 2669,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -83057,7 +83057,7 @@
      ]
     },
     "kv:state:tankbelegzuordnung": {
-     "ecrit": "src/modules/kraftstoff/repository.js:3288",
+     "ecrit": "src/modules/kraftstoff/repository.js:3274",
      "par": [
       "src/modules/kraftstoff/repository.js#zuordnungAendern@src/modules/kraftstoff/repository.js:1048"
      ]
@@ -83300,7 +83300,7 @@
   "kraftstoffRepository.tuevAbweisen": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2650,
+   "zeile": 2636,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -83657,7 +83657,7 @@
   "kraftstoffRepository.verbrauchRegelnSpeichern": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2883,
+   "zeile": 2869,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -83969,7 +83969,7 @@
   "kraftstoffRepository.vorschussFehlend": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2673,
+   "zeile": 2659,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -84083,7 +84083,7 @@
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
       "src/modules/kraftstoff/repository.js#belegGlockenZurueckziehen@src/modules/kraftstoff/repository.js:1523",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3187",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3173",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
@@ -84091,14 +84091,14 @@
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
       "src/modules/kraftstoff/repository.js#belegGlockenZurueckziehen@src/modules/kraftstoff/repository.js:1523",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3187"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3173"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
       "src/modules/kraftstoff/repository.js#belegGlockenZurueckziehen@src/modules/kraftstoff/repository.js:1523",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3187",
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3173",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -84268,7 +84268,7 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#belegGlockenZurueckziehen@src/modules/kraftstoff/repository.js:1523",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3187"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3173"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -84277,7 +84277,7 @@
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/kraftstoff/repository.js#belegGlockenZurueckziehen@src/modules/kraftstoff/repository.js:1523",
-      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3187"
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3173"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -84332,7 +84332,7 @@
   "kraftstoffRepository.wegToleranzSpeichern": {
    "modul": "kraftstoff",
    "datei": "src/modules/kraftstoff/repository.js",
-   "zeile": 2886,
+   "zeile": 2872,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
