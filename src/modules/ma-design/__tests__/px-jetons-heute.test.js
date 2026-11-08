@@ -22,7 +22,7 @@ describe("FIX-HEUTE ③ · px bruts → jetons (n°10, n°41)", () => {
     expect(zehn(MA_APP_CSS).length).toBeGreaterThanOrEqual(1);
     for (const d of zehn(MA_APP_CSS)) { expect(d).toContain("var(--mx-ziel)"); expect(roh(d)).toBe(false); }
     expect(MA_APP_CSS).not.toMatch(/calc\([^)]*44px/);
-    const mutant = MA_APP_CSS.replace(".mx-hm{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}", ".mx-hm{margin-block:calc((1.45em - 44px) / 2)}");
+    const mutant = MA_APP_CSS.replace(".mx-hm{min-height:var(--mx-ziel);margin-block:calc((1.45em - var(--mx-ziel)) / 2)}", ".mx-hm{min-height:var(--mx-ziel);margin-block:calc((1.45em - 44px) / 2)}");
     expect(zehn(mutant).some(roh)).toBe(true);
   });
   it("② n°41 : chevron en jetons, --mx-ic-xs = 13 px", () => {

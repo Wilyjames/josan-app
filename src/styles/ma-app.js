@@ -825,7 +825,7 @@ export const MA_APP_CSS = `
 .maapp .mx-tkwk button.mx-on small{color:var(--ma-gold-hell)}
 .maapp .mx-tkwk button.mx-on span{color:var(--nacht-dunst)}
 .maapp .mx-tkwk button.mx-on.neg b{color:var(--mx-rot-nacht)}
-.maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}
+.maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text);padding-right:calc(var(--mx-ic-xs) + var(--sp-1))}
 .maapp .mx-tkwk button b{display:block;font-size:var(--mx-fs-xl);font-weight:var(--mx-fw-stark);margin-top:2px;font-variant-numeric:tabular-nums}
 .maapp .mx-tkwk button span{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted)}
 .maapp .mx-tkwk button:last-child{grid-column:1/-1}
@@ -1206,7 +1206,9 @@ export const MA_APP_CSS = `
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
-.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
+.maapp .mx-hero .mx-meta .mx-hm{min-height:var(--mx-ziel);margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
+/* FIX-HEUTE ④ (n°10) : la marge négative suppose une boîte de --mx-ziel ; au bureau le bouton n'en faisait que 24,4 px
+   (pas de min-height ≥ 1024) et sa ligne tombait à 0 px de flux, collée à la ligne d'avant. La boîte prend la cible partout. */
 /* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
 .maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
 /* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
@@ -1252,6 +1254,7 @@ export const MA_APP_CSS = `
       sous 360 px seulement, la ligne passe à la ligne. */
 .maapp .mx-ur{flex-wrap:nowrap}
 @media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}
+@media (max-width:359px){.maapp .mx-row:has(> .mx-cnt-w){flex-wrap:wrap}.maapp .mx-row > .mx-cnt-w{order:1;flex-basis:100%;padding-left:calc(var(--sp-6) + var(--sp-3))}}
 .maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
 .maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* TEAM — la mise en page de team.png / dk-team.png fait foi, les couleurs restent celles de la maison ; seules les
