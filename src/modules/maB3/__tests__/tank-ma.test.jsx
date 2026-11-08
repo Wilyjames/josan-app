@@ -1,6 +1,8 @@
 // B3 · TankMa : l'écran converti lit les données réelles (useKraftstoff), pas la démo de la maquette.
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 let KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
 vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF, useFahrzeuge: () => ({ fahrzeuge: [], gelesen: true }) }));
@@ -23,6 +25,27 @@ const frei = (id, tage, extra = {}) => ({
 const html = () => renderToStaticMarkup(<TankMa me={{ id: "ma1" }} name="Test" />);
 
 describe("TankMa", () => {
+  it("Ende von Tank = palette : « Mein Kraftstoff-Konto » mit echtem Minuszeichen, danach nichts (kein Beleg-Formular, kein km-Stand)", () => {
+    KF = { laedt: false, anfragen: [frei("a1", 8, { besonderheit: true, besonderheitGrund: "Materialabholung" })], saldo: -3.2, bewegungen: [{ id: "x" }] };
+    const h = html();
+    const ende = h.slice(h.lastIndexOf("Mein Kraftstoff-Konto"));
+    expect(ende).toContain("\u22123,20");           // U+2212, nicht « - »
+    expect(ende).not.toMatch(/>-3,20/);
+    expect(ende).toContain("Verlauf ansehen (1)");
+    expect(ende).not.toMatch(/km-Stand|Kilometerstand|Beleg hochladen|type="file"/i);
+    // Die Karte nennt den Grund nicht ein zweites Mal (er steht im Titel) ; Unterzeile wie die Palette « KA-… · Datum »
+    expect(h).not.toMatch(/<small>[^<]*Materialabholung/);   // der Grund steht nur im Titel, nicht in der Unterzeile
+  });
+  it("MUTANT (Quelle) : U+2212 im Code von TankMa.jsx durch « - » ersetzt, die Minus-Prüfung wird ROT", () => {
+    const quelle = readFileSync(fileURLToPath(new URL("../TankMa.jsx", import.meta.url)), "utf8");
+    const minusAus = (q) => new Function("t", "return " + /const minus = (\(t\) => [^;\n]*);/.exec(q)[1] + ";")(); // die Funktion aus der QUELLE
+    const gruen = (q) => minusAus(q)("-3,20") === "\u22123,20";
+    expect(gruen(quelle)).toBe(true);
+    const mutiert = quelle.replace('.replace(/^-/, "\\u2212")', '.replace(/^-/, "-")');
+    expect(mutiert).not.toBe(quelle);
+    expect(gruen(mutiert)).toBe(false);
+  });
+
   it("sans donnée : aucun texte de démo de la maquette", () => {
     KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
     const h = html();

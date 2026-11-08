@@ -17,6 +17,7 @@ import Blatt from "./Blatt.jsx";
 import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
 import MeineAnfragen from "../kraftstoff/components/MeineAnfragen.jsx";
+import "./ma-b3.css";
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
 const tagKurz = (a) => {
@@ -25,6 +26,9 @@ const tagKurz = (a) => {
   return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : "";
 };
 const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
+
+// palette : das echte Minuszeichen (U+2212), nicht der Bindestrich von euro()
+const minus = (t) => String(t).replace(/^-/, "\u2212");
 
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil }) {
   const buero = useBuero();
@@ -96,7 +100,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </button>
             <button data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
               <b className={u.saldo < 0 ? "neg" : ""}>
-                {laedt ? "…" : euro(u.saldo)}
+                {laedt ? "…" : minus(euro(u.saldo))}
               </b>
               <small>
                 {"Mein Konto"}
@@ -218,7 +222,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                         </span>
                       </span>
                       <small>
-                        {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (werkstattText(a) || a.besonderheitGrund ? " · " + (werkstattText(a) || a.besonderheitGrund) : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
+                        {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (werkstattText(a) ? " · " + werkstattText(a) : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
                       </small>
                       <span className="mx-tkc-n">
                         {a.kmBerechnet != null && <i>
@@ -270,7 +274,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <button className="mx-tkk" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
             <b className={u.saldo < 0 ? "mx-r" : ""}>
-              {euro(u.saldo)}
+              {minus(euro(u.saldo))}
             </b>
             <span>
               {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."}

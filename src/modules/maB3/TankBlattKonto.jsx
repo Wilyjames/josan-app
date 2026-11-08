@@ -3,8 +3,10 @@
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
 import { euro } from "../../lib/format.js";
 
+// Das echte Minuszeichen (U+2212), nicht der Bindestrich von euro() — wie TankMa.
+const minus = (t) => String(t).replace(/^-/, "\u2212");
 const GRUND_TITEL = { lohnabzug: "Vom Lohn abgezogen", tankbeleg_differenz: "Tankbeleg-Differenz", storno_vorschuss: "Fehlendes Geld" };
-const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) + "." : ""; };
+const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""; };
 
 export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege = [], onClose, onTeam }) {
   const vorschlag = (lohnabzuege || []).find((l) => l.status === "vorgeschlagen") || null;
@@ -25,7 +27,7 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
             {"Differenzen aus Tankbelegen"}
           </small>
         </span>
-        <button className="mx-x" data-a="close" aria-label="Schließen" onClick={onClose}>
+        <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
@@ -34,7 +36,7 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
       <div className="mx-sh-b">
         <div className="mx-tkk big">
           <b className={saldo < 0 ? "mx-r" : ""}>
-            {euro(saldo)}
+            {minus(euro(saldo))}
           </b>
           <span>
             {vorschlag && <i className="mx-lab">
@@ -64,7 +66,7 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
                 </small>
               </span>
               <b className={"mx-amt " + (b.betrag < 0 ? "neg" : "pos")}>
-                {euro(b.betrag)}
+                {minus(euro(b.betrag))}
               </b>
               <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
