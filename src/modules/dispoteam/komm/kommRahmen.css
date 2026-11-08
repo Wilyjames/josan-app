@@ -17,3 +17,20 @@
    trait sur des --tm-* FIXES (navy) ; en sombre, titres, noms, icônes et traits restaient navy sur fond sombre. Ils suivent ici
    les jetons de la maison qui basculent (--tinte, --tx-muted, --flaeche) ; le clair est inchangé. */
 [data-theme=dark] .teamapp{--ink:var(--tinte);--icon:color-mix(in srgb,var(--tx-muted) 80%,var(--tinte));--faint:color-mix(in srgb,var(--tx-muted) 70%,var(--flaeche));--line:color-mix(in srgb,var(--tinte) 14%,var(--flaeche))}
+
+/* 08.11 KOMM-DESIGN-4 · DÉCIDÉ de A (06:03Z) : sous 400 px, un fil ouvert garde la place pour les messages (≥ 300 px à 320×640).
+   Le retour passe par la flèche de l'en-tête du fil (ansicht « list »), qui rend rubriques et onglets. */
+@media (max-width:399px){
+  /* (0) la bande d'onglets Kommunikation (coque) se retire tant que le fil est ouvert — sans elle, 246 px au plus */
+  .content:has(#komm-maquette .app[data-view="thread"])>.zentrale{display:none}
+  /*    (la hauteur suit : useResthoehe remesure à chaque changement de vue, KommTeam.jsx) */
+  /* (1) le rail des rubriques se masque */
+  #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
+  /* (2) l'épinglé : une ligne, coupée (le toucher mène au message) */
+  #komm-maquette.teamapp .app[data-view="thread"] .pinbar{height:auto;min-height:0;padding-top:5px;padding-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #komm-maquette.teamapp .app[data-view="thread"] .pinbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* (3) l'en-tête du fil sur une ligne : le nom seul, la liste des membres reste dans le menu */
+  #komm-maquette.teamapp .app[data-view="thread"] .chead{height:auto;min-height:0;padding-top:4px;padding-bottom:4px}
+  #komm-maquette.teamapp .app[data-view="thread"] .chead .who small{display:none}
+  #komm-maquette.teamapp .app[data-view="thread"] .chead .av{--s:36px}
+}

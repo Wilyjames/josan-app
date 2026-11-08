@@ -336,3 +336,9 @@ Contrôle sans seuil (ordre de A 05:59Z), dans la coque Dispo (barre latérale) 
 - 320 × 640 : tout tient sans défilement horizontal (Team déborde de 4 px de chaque côté, masqué) ; fil ouvert serré
   (≈ 120 px utiles entre coque, rubriques, en-tête, épinglé, saisie et barre du bas) — à l'œil de Wilfrid.
 - Toast « Aus dem Wochenplan abgeleitet… » : démo de l'app, pas Team.
+Étroit (DÉCIDÉ de A 06:03Z) — sous 400 px, fil ouvert (kommRahmen.css, @media (max-width:399px), .app[data-view="thread"]) :
+rail masqué ; épinglé sur une ligne coupée ; en-tête sur une ligne (nom seul, avatar 36 px) ; + la bande d'onglets Kommunikation
+(coque, 86 px) retirée tant que le fil est ouvert — sans elle on plafonnait à ≈ 246 px. useResthoehe remesure à chaque changement
+de vue (la hauteur est posée en ligne). Retour par la flèche : bande, rail et hauteur reviennent (vérifié 320/360/390).
+Messages utiles : 320×640 et 360×640 : 172 → 326 px ; 390×844 : 376 → 530 px. Captures etroit-4-*.png.
+Effet sur la porte : ph-chat-offen (390, la palette garde le rail) bandes 23,53 → 22,04, strict 30,34 → 36,41 ; ph-chats inchangé.

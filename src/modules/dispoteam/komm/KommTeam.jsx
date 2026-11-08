@@ -208,7 +208,7 @@ function uhrFaellig(s) {
 /** La hauteur : de son bord haut au bas de la fenêtre (l'iframe de la maquette : 100dvh − l'en-tête).
  *  Rend aussi `mobil` : la requête `mq` de la maquette ((max-width:720px),(max-height:520px) and (max-width:1000px)),
  *  mesurée sur le conteneur comme elle l'était sur l'iframe. */
-function useResthoehe(ref) {
+function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` — sous 400 px, ouvrir un fil retire la bande d'onglets (kommRahmen.css) : on remesure
   const [mobil, setMobil] = useState(false);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -230,13 +230,12 @@ function useResthoehe(ref) {
     mess();
     window.addEventListener("resize", mess);
     return () => window.removeEventListener("resize", mess);
-  }, [ref]);
+  }, [ref, ansicht]);
   return mobil;
 }
 
 export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "", glockeWer = null, antraege = null, week = null, ziel = null }) {
   const rahmen = useRef(null);
-  const mobil = useResthoehe(rahmen);
   // L'annuaire donne les couleurs (index, comme la maquette) : posé avant tout calcul de ligne.
   // KOMM-DESIGN-4 : l'annuaire des couleurs = les profils Dispo PUIS les Mitarbeiter (comme la palette : MA-13… après MA-25) ;
   // sans eux, un Mitarbeiter prenait une couleur de hachage. Monde komm (DEV) : les Mitarbeiter des images.
@@ -251,6 +250,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
   const [q, setQ] = useState("");
   const [cur, setCur] = useState(start || FIX.team);
   const [ansicht, setAnsicht] = useState("list");
+  const mobil = useResthoehe(rahmen, ansicht);
   const [spaeter, setSpaeter] = useState(false);
   const [busy, setBusy] = useState(false);
   // Le bandeau des notifications : la règle de TeamPushHinweis (visible tant qu'elles sont désactivées
