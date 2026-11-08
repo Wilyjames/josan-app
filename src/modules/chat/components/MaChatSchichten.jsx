@@ -691,7 +691,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
             <input ref={dateiRef} type="file" accept="image/*,application/pdf" capture="environment" style={{ display: "none" }}
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
             {/* 07.11.2026 · T2-a (v13-4) : dans un chat, le ＋ est un trombone « Anhängen » — fichiers seulement, jamais d'Antrag. */}
-            <button className="btn-ghost sm" data-anker="ma-chat.anhaengen" title={tt("Foto / Datei anhängen")} aria-label={tt("Anhängen")} aria-expanded={anhMenu} onClick={() => setAnhMenu((o) => !o)}>📎 <span className="chat-anh-txt">{tt("Anhängen")}</span></button>
+            <button className="btn-ghost sm" data-anker="ma-chat.anhaengen" title={tt("Foto / Datei anhängen")} aria-label={tt("Anhängen")} aria-expanded={anhMenu} onClick={() => setAnhMenu((o) => !o)}>📎 <span>{tt("Anhängen")}</span></button>
             {/* étape 3 (B 7z9i c) : 📷 ouvre directement l'appareil photo (capture="environment") ; la galerie reste dans 📎. */}
             <button type="button" className="btn-ghost sm" data-anker="ma-chat.anhaengen.kamera" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => anhWaehlen("kamera")}>📷</button>
             {anhMenu && <span className="chat-anh-menu" role="menu">

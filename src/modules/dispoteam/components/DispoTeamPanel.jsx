@@ -239,7 +239,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
         {empf && <div className="dt-empf-kopf"><span className="dt-empf-marke"><DtIcon name="empfehlung" groesse={13} />{tt("Empfehlung")}</span>{m.titel && <b className="dt-empf-t">{m.titel}</b>}</div>}
         {art === "aufgabe" && <div className="dt-aufgabe-karte"><b className="dt-empf-t">{m.titel}</b>
           {m.faellig && <span className="dt-faellig">{tt("fällig")} {datumZeit(m.faellig)}</span>}</div>}
-        {art === "audio" && <div className="dt-audio"><AudioBlase audio={m.audio} tt={tt} /></div>}
+        {art === "audio" && <div><AudioBlase audio={m.audio} tt={tt} /></div>}
         {m.text && art !== "audio" && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className={"dt-text" + (gross ? " dt-text-gross" : "")}>{gross ? m.text : <TextMitFormat text={m.text} />}</div>}
         {art === "frage" && <div className="dt-frage" role="group" aria-label={tt("Antworten")}>
           {mein
