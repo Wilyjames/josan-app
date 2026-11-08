@@ -131,7 +131,8 @@ const SONDE = ({ racine, tel }) => {
     }
     if (hautOk && largeOk) continue;
     // Le libellé : quel axe manque à la plus grande boîte ; si elle est assez grande, ses sondes ont raté (couverte ou décalée).
-    const pourquoi = best.h >= 43.5 && best.w >= 43.5 ? " (sondes ±21 hors de l'élément)" : `${best.h >= 43.5 ? "" : " (<44 en hauteur)"}${best.w >= 43.5 ? "" : " (<44 en largeur)"}`;
+    const qui = () => { const cx = best.l + best.w / 2, cy = best.t + best.h / 2; for (const [x, y] of [[cx, cy - 21], [cx, cy + 21], [cx - 21, cy], [cx + 21, cy]]) { const t = document.elementFromPoint(x, y); if (!t || (t !== e && !e.contains(t))) return t ? nom(t.closest("button,a,[role=button],input,textarea") || t) : "hors fenêtre"; } return "?"; };
+    const pourquoi = best.h >= 43.5 && best.w >= 43.5 ? ` (zone couverte : une sonde ±21 touche « ${qui()} »)` : `${best.h >= 43.5 ? "" : " (<44 en hauteur)"}${best.w >= 43.5 ? "" : " (<44 en largeur)"}`;
     petits.push(`${nom(e)} ${Math.round(best.w)}×${Math.round(best.h)}${pourquoi}`);
   }
   // L'input interne de DatumFeld (src/components/DatumFeld.jsx, span.datum-feld) est voulu : texte transparent sous le calque maison.

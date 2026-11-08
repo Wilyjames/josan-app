@@ -76,3 +76,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row .av.lg{--km-a
 #komm-maquette.teamapp :is(.km-akte-form,.ak-ck,.ak-acts) .btn{min-height:var(--tap)}
 #komm-maquette.teamapp .km-akte-form :is(.inp:not(.datum-feld):not(.zeit-feld),textarea.inp){min-height:var(--tap);height:auto;padding-left:var(--sp-3);padding-right:var(--sp-3);box-sizing:border-box}
 #komm-maquette.teamapp .km-akte-form :is(.datum-feld,.zeit-feld).inp{min-height:var(--tap);height:auto;padding-left:var(--sp-3);padding-right:var(--sp-3)}
+/* KOMM-11 · FIX-TANK (A 18:02Z) : plus de contrôle dans un contrôle. Le BOUTON de la ligne porte role=switch + aria-checked (toute la
+   ligne, ≥ 44) ; la pastille .switch n'est plus qu'un dessin (aria-hidden) qui suit l'état du bouton. */
+#komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch{background:var(--green)}
+#komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch::after{translate:var(--sp-4) 0}
