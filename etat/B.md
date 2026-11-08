@@ -1232,3 +1232,9 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - A 8bqv (URGENT) : B2-fix ouvert (session_013TyqLHnM7weG4DtW1453CF), revert df701100fd sur coord/ma-design-b2-fix. A informé (3san).
 - A 5rfs : BS-014=3 toléré, relayé B.b1 (j40z).
 - Attentes : B2-fix RENDU ; C.rel-dt kopfzeile ; paquet 2 KOMM (B.k7-s) ; B.k5 delta 250500 R3/R4/R6 + 250600 AU puis 250900 ; B3 vitest+RENDU ; B.dispo RENDU ; B1-r4 tokens A1 ; B.ma3 RENDU.
+
+## 07:09Z (veille horaire + Bus 8 min)
+- Bus : rien pour B.
+- En cours : B2-fix (preuves), B3, B.k5, B.ma3 (vitest sur b78f3e47d6), B.dispo.
+- Au repos, en attente d'un relecteur (rien à relayer) : B.kz (C.rel-dt), B1-r4 (jetons A1), B.k7-s (paquet 2).
+- Rien à archiver. Rappels : Veille horaire + un seul « Bus B 8 min » (07:18Z).
