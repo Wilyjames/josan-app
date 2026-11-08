@@ -164,3 +164,13 @@ Le reste est conforme :
 - klassen 1 (.mc-frist) et schrift 34 (MaTeamHeld) = la base fe35, levés côté 1b et B1.
 
 Train : merge-tree avec 578e, fdd4 et 180a en CONFLIT dans audit-schirm-rendu, klassen-existieren, styles/tokens.js, qualitaet.js et les docs (avec fdd4, aussi chat/gruppen.js). L'union adossée est à faire (TRANCHÉ A).
+
+## KOMM-10 b6117e0e70 (= 32e3 + Hintergrund 6 3fa6 + fusion KOMM-9 8434) — C.rel-cets 08.11 ~15:40Z — REJET MAINTENU
+
+La tête a été construite avant le verdict 2jox. Rien de MJ1 à MJ3 n'est touché (audit-schirm-rendu : 0 ligne de diff contre 32e3 ; TeamAppRoh.jsx toujours sous src/).
+- MJ1 ⑨ ×3 : les listes et le code sont inchangés depuis 32e3, donc les mutants P1, P3 et P6 de 32e3 restent valables.
+- MJ2 gesten ① et ② : ROUGES (TeamAppRoh).
+- MJ3 gruppen-ui ⑦ : ROUGE.
+- **MJ4, hérité de KOMM-9 par la fusion de 8434.** Le M4 de 76de (yy0r) n'est pas corrigé : `MarkiertListe({ nurLesen, … })` n'a pas de défaut. Ôter `nurLesen={nurLesen}` à KommRubriken.jsx:188 laisse dispoteam/__tests__ VERT (33 fichiers / 293 tests).
+- Hintergrund 6 : `.wsw` en `repeat(auto-fill,minmax(var(--tap),1fr))` (kommRahmen.css). Conforme à la charte (jeton --tap, 0 px). Le banc est team-taps.mjs, un script navigateur que je ne rejoue pas ; la vérification revient à css et dt.
+- Le reste est vert : audits sauf ①②, gate-sweep, team-3css et dispoteam, soit 644 verts. ESLint 0.
