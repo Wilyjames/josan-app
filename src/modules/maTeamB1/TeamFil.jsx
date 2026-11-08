@@ -1,0 +1,125 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B1-r3 — (b) le FIL OUVERT de l'onglet Team, sur la PALETTE MA
+//  (.mx-chat, .mx-ch-h, .mx-msgs, .mx-bm/.mx-bm.me, .mx-who, .mx-bb/.mx-txt/.mx-tm2, .mx-fatt, .mx-comp, .mx-sendb, .mx-ro, .mx-sysm).
+//  Les MÊMES portes que ChatFil de prod (MaChatSchichten.jsx), sans recopier de règle :
+//   CH-07 chatRepository.alsGelesen(konvId, michId) à l'ouverture et à chaque nouveau message — JAMAIS en Nur-Ansicht ;
+//   CH-08 useReaktionen + ReaktionenUnter (gesperrt en Nur-Ansicht / archivé / retiré) ;
+//   CH-10 ChatAnhang (pièce jointe ouverte en DateiVorschau) ; l'envoi d'une pièce : prepFile + saveFile, une rédaction = un fichier (R16) ;
+//   envoi : konv.senden({ text, dateiId, dateiName, baustelle, sendeSchluessel }, { nurLesen }) + sendeGelungen + brouillonNachSenden.
+//  DÉCIDÉ : Umfrage, Termin, Sprachnachricht, Korrektur/Zurückziehen et la feuille « Anträge & Belege » restent dans
+//  ChatFil de prod, ouvert par « Alle Funktionen » (onVoll) — parce que les recopier ici doublerait des règles
+//  (R6, MJ-V2/V3, t-3) ; le plus réversible : rien n'est perdu, la palette porte le fil de tous les jours.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { useKonversation } from "../chat/hooks.js";
+import { chatRepository } from "../chat/repository.js";
+import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../chat/logic.js";
+import { useReaktionen } from "../chat/useReaktionen.js";
+import ReaktionenUnter from "../chat/components/Reaktionen.jsx";
+import ChatAnhang from "../chat/components/ChatAnhang.jsx";
+import DateiVorschau from "../../components/DateiVorschau.jsx";
+import { prepFile, saveFile } from "../../lib/files.js";
+import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
+import I from "./Ikon.jsx";
+import { IKONE } from "./teamIkonen.js";
+
+const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
+const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
+const KLAMMER = "M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z";
+const MEHR = "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z";
+const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); };
+
+export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, repo = chatRepository }) {
+  const { schicht, art, archiviert, abteilung } = aktiv;
+  const konv = useKonversation(aktiv.konvId, michId, { michName: name });
+  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // CH-08
+  const [txt, setTxt] = useState(() => aktiv.vorlage || "");
+  const [anhang, setAnhang] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [vorschau, setVorschau] = useState(null);
+  const [hinweis, setHinweis] = useState(null);
+  const schluesselRef = useRef(null);
+  const anhangRef = useRef(null);
+  const dateiRef = useRef(null);
+  const endRef = useRef(null);
+  const anzahl = konv.list.length;
+  // CH-07 : la quittance de lecture — comme ChatFil, absorbée si le serveur la refuse ; jamais en Nur-Ansicht
+  useEffect(() => { if (nurLesen) return; repo.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[team] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen, repo]);
+  useEffect(() => { const e = endRef.current; if (e && e.parentElement) e.parentElement.scrollTop = e.parentElement.scrollHeight; }, [anzahl]);
+
+  const senden = async () => {
+    const t = txt.trim();
+    if (nurLesen || (!t && !anhang) || archiviert || busy) return;
+    setBusy(true);
+    if (!schluesselRef.current) schluesselRef.current = neuerSendeSchluessel(aktiv.konvId, michId);
+    try {
+      let dateiId = null, dateiName = null;
+      if (anhang) {
+        if (!anhangRef.current) {
+          const pf = await prepFile(anhang, 1600);
+          const neuId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "chat-" + Date.now();
+          await saveFile(neuId, pf);
+          anhangRef.current = { dateiId: neuId, dateiName: pf.name };
+        }
+        ({ dateiId, dateiName } = anhangRef.current);
+      }
+      const r = await konv.senden({ text: t, dateiId, dateiName,
+        baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : (schicht && schicht.baustelle) || "",
+        sendeSchluessel: schluesselRef.current }, { nurLesen });
+      const v = sendeGelungen(r);
+      if (v.gesendet) {
+        setTxt((jetzt) => brouillonNachSenden(t, jetzt));
+        setAnhang((jetzt) => (jetzt === anhang ? null : jetzt));
+        setHinweis(null); schluesselRef.current = null; anhangRef.current = null;
+      } else setHinweis(v.grund === "archiviert" ? "archiviert" : "nurLesen");
+    } catch (e) { console.warn("[team] senden", e); }
+    setBusy(false);
+  };
+
+  const titel = art === "abteilung" ? (abteilung && abteilung.label) || "" : (schicht && schicht.baustelle) || "";
+  const gesperrt = nurLesen || !!archiviert;
+  return (
+    <div className="mx-chat mx-team-fil" data-anker="ma-team-b1.fil" data-konv={aktiv.konvId}>
+      <div className="mx-ch-h">
+        <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
+        <span className="mx-cav" style={{ "--c": art === "abteilung" ? "var(--st-info)" : "var(--mx-gold-tief)" }}><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /></span>
+        <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : tt("Baustellen-Chat")}</small></span>
+        {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
+      </div>
+      <div className="mx-msgs">
+        {anzahl ? konv.list.map((m) => {
+          const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli
+          const zu = gesperrt || !!m.zurueckgezogen;
+          return (
+            <div key={m.id} data-anker={"ma-team-b1.nachricht." + m.id} className={mine ? "mx-bm me" : "mx-bm"} {...rk.gesten(m.id, zu)}>
+              {!mine && <span className="mx-who">{m.vonName}</span>}
+              <div className="mx-bb">
+                {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} /></span>
+                  : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
+                <span className="mx-txt">{m.zurueckgezogen ? tt("Gelöscht") : m.text}</span>
+                <span className="mx-tm2">{zeit(m.ts || m.zeit)}</span>
+              </div>
+              <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
+            </div>
+          );
+        }) : <div className="mx-sysm">{tt("Noch keine Nachrichten.")}</div>}
+        <span ref={endRef} />
+      </div>
+      {archiviert ? <div className="mx-ro">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
+        : nurLesen ? <div className="mx-ro">{tt(MA_ANSICHT_SPERRWORT)}</div> : (<>
+          {hinweis && <div className="mx-sysm" role="alert">{tt(hinweis === "archiviert" ? "Dieser Chat ist archiviert." : MA_ANSICHT_SPERRWORT)}</div>}
+          {anhang && <div className="mx-file mx-team-anhang"><I d={KLAMMER} /><span>{anhang.name}</span>
+            <button type="button" className="mx-ib0" aria-label={tt("Anhang entfernen")} onClick={() => { setAnhang(null); anhangRef.current = null; }}>{"×"}</button></div>}
+          <div className="mx-comp">
+            <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
+            <button type="button" className="mx-ib0" data-a="w-anhang" aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><I d={KLAMMER} /></button>
+            <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
+              placeholder={tt("Nachricht")} aria-label={tt("Nachricht")} />
+            <button type="button" className="mx-sendb" data-a="w-senden" aria-label={tt("Senden")} disabled={busy || (!txt.trim() && !anhang)} onClick={senden}><I d={SENDEN} /></button>
+          </div>
+        </>)}
+      {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
+    </div>
+  );
+}

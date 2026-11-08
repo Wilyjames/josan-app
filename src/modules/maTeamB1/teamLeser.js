@@ -10,13 +10,18 @@
 import { anforderungenRepository } from "../anforderungen/index.js";
 import { gruppenServer } from "../chat/gruppen.js";
 import { teamServer } from "../chat/teamRechte.js";
+import { tauschRepository } from "../anforderungen/tauschRepository.js";
+import { sonstigeAntraegeRepository } from "../antraege/repository.js";
 
 const nichts = () => Promise.resolve(null);
 export function teamLeser(nurLesen) {
-  if (nurLesen) return { fuerDich: nichts, gruppenMeine: nichts, alleLesen: nichts };
+  // B1-r3 : Für dich lit aussi team_tausch_lesen (auth.uid) et les Anträge (TS-02) — même porte, même règle
+  if (nurLesen) return { fuerDich: nichts, gruppenMeine: nichts, alleLesen: nichts, tauschLesen: nichts, antraege: nichts };
   return {
     fuerDich: () => anforderungenRepository.fuerDich(),
     gruppenMeine: () => gruppenServer.meine().catch(() => null),
     alleLesen: () => teamServer.alleLesen(null).catch(() => null),
+    tauschLesen: () => tauschRepository.lesen(),
+    antraege: () => sonstigeAntraegeRepository.uebersicht(),
   };
 }

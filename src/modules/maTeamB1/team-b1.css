@@ -10,7 +10,7 @@
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
 @media (min-width:1024px){.maapp .macontent:has(.mx-team){max-width:none}}
-.maapp .mx-team{position:relative;padding-bottom:84px;background:var(--grund)}
+.maapp .mx-team{position:relative;padding-bottom:calc(83px + 12px + 48px + 12px + 56px);background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
 .maapp .mx-team-push{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:8px 10px 8px 8px;border-radius:14px;background:var(--mx-info-fl);color:var(--tinte);
@@ -43,8 +43,11 @@
 @media (max-width:1023px){.maapp .macontent .mx-team .mx-tl-head{display:flex}}
 .maapp .mx-team .mx-tseg button{white-space:nowrap}
 
-/* bouton flottant « Neue Nachricht » (au-dessus de la barre du bas) */
-.maapp .mx-team-fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+/* bouton flottant « Neue Nachricht » — B1-r3 (C.rel-css M1) : AU-DESSUS de la barre (--mx-tabbar-h) ET du bouton Josan
+   (.jd-knopf, 48 px, posé à --mx-tabbar-h + 12 px par maquette-tabbar.css) : même pile que .chat-fab de la coque.
+   83 px = --mx-tabbar-h de la coque (maquette-tabbar.css), écrit en clair : le banc des jetons n'admet que des jetons de couleur MA ;
+   le banc du vrai tap (werkzeug/tap-team.cjs) rougit si la barre change de hauteur. */
+.maapp .mx-team-fab{position:fixed;right:16px;bottom:calc(83px + env(safe-area-inset-bottom,0px) + 12px + 48px + 12px);z-index:9;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
   background:var(--akzent);color:var(--auf-akzent);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--akzent) 80%,transparent)}
 .maapp .mx-team-fab svg{width:24px;height:24px}
 
@@ -52,7 +55,7 @@
 .maapp .mx-team-dk{height:auto;align-items:start}
 .maapp .mx-team-dk>.mx-tl{overflow:visible;padding-top:12px}
 .maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(760px,calc(100vh - 160px))}
-.maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:84px;margin:0 16px 0 auto;display:grid}
+.maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:calc(83px + 12px + 48px + 12px);margin:0 16px 0 auto;display:grid}
 
 /* Gesendet : le second sélecteur (Offen | Gesendet) sur .mx-tseg à deux colonnes ; Abgelehnt grisé, sans bouton */
 .maapp .mx-team .mx-tseg.mx-team-seg2{grid-template-columns:repeat(2,1fr)}
@@ -67,3 +70,14 @@
 /* fil Disposition : le sujet (Thema) dans la barre d'écriture de la palette */
 .maapp .mx-team-dispo{min-height:60vh}
 .maapp .mx-team-dispo .mx-team-thema{height:42px;border:0;border-radius:21px;padding:0 10px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte);font-size:var(--fs-md);max-width:110px}
+
+/* B1-r3 · Für dich (Offen | Gesendet) : Zurück dans l'en-tête, réponses sous la carte, Checkliste dépliée */
+.maapp .mx-team .mx-team-kopf{display:flex;align-items:center;gap:6px}
+.maapp .mx-team .mx-team-zurueck{width:36px;height:36px;flex:none;margin-right:auto}   /* la palette cache le titre au téléphone (flex-end) : Zurück reste à gauche */
+.maapp .mx-team .mx-team-zurueck svg{width:22px;height:22px}
+.maapp .mx-team .mx-task.mx-team-frage{align-items:flex-start}
+.maapp .mx-team .mx-team-antwort{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.maapp .mx-team .mx-team-antwort .mx-btn{flex:1 1 120px}
+.maapp .mx-team .mx-team-liste{display:flex;flex-direction:column;gap:8px;padding:4px 16px 12px 66px}
+.maapp .mx-team .mx-team-liste>.mx-btn{align-self:flex-start}
+.maapp .mx-team .mx-team-dringend-t{color:var(--st-gefahr)}

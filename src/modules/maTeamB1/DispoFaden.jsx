@@ -8,14 +8,14 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung } from "./dispoFaden.js";
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
 import I from "./Ikon.jsx";
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
-export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {} }) {
+export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null }) {
   const [txt, setTxt] = useState("");
   const [topic, setTopic] = useState(t0);
   const maId = me && me.id;
@@ -24,8 +24,11 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if ((msgs || []).some((m) => m.maId === maId && m.from === "dispo" && !m.rm)) setMsgs((p) => alsGelesen(p, maId, true));
   }, [msgs, maId, quittiert, setMsgs]);
   const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  const abt = themaAbteilung(topic);
   const senden = () => {
     if (nurLesen) return toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+    // CH-03 : le Thema a son Abteilung → son fil, brouillon prérempli (rien n'est écrit ici)
+    if (abt && onAbteilung) { onAbteilung({ abteilungId: abt, label: TOPICS[topic], text: txt.trim() }); setTxt(""); return; }
     const n = dispoNachricht({ me, name, topic, text: txt });
     if (!n || !setMsgs) return;
     setMsgs((p) => [...(p || []), n]);
@@ -48,6 +51,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
           </div>
         )) : <div className="mx-sysm">{tt("Noch keine Nachrichten mit der Disposition.")}</div>}
       </div>
+      {!nurLesen && abt && onAbteilung && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}
       {nurLesen ? <div className="mx-ro">{tt(MA_ANSICHT_SPERRWORT)}</div> : (
         <div className="mx-comp">
           <select className="mx-team-thema" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label={tt("Thema")}>

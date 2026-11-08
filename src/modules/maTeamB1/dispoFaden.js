@@ -14,3 +14,9 @@ export function alsGelesen(msgs, maId, quittiert) {
     ? (msgs || []).map((m) => (m.maId === maId && m.from === "dispo" ? { ...m, rm: true } : m)) : msgs;
 }
 
+
+// B1-r3 · CH-03 : un Thema qui a SON Abteilung (Lohn, Kraftstoff, Material, LN — ids de CHAT_ABTEILUNGEN) ne part pas
+// dans le fil Disposition : il ouvre le fil de cette Abteilung, brouillon prérempli (la cloche part avec l'envoi du fil).
+// Allgemein et Problem restent à la Disposition (EINREICHEN_ZIEL : problem → disposition).
+export const THEMA_ABTEILUNG = Object.freeze({ lohn: "lohn", kraftstoff: "kraftstoff", material: "material", ln: "ln" });
+export const themaAbteilung = (topic) => (Object.prototype.hasOwnProperty.call(THEMA_ABTEILUNG, topic) ? THEMA_ABTEILUNG[topic] : null);
