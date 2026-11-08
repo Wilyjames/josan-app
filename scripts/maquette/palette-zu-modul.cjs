@@ -138,6 +138,11 @@ ${smFix.join("\n")}
    de la barre partout (heute-vor.png : 46 px d'image / 1,359). Seul un onglet qui porte le bouton flottant du chat
    (.chat-fab, posé au-dessus de la barre) garde la réserve de maPremium, sinon le bouton couvrirait la dernière ligne. */
 .maapp:has(> .mx-tabbar) .macontent.macontent.macontent:not(:has(.chat-fab)){padding-bottom:var(--sp-6)}
+/* T1 (A 12:28Z, css 9nzm) : les pilules de Team (.seg2.wide de MaChat) étaient écrasées de 320 à 430 — « Gesendet »
+   mordait sur « Für dich » (22 px chacun à 320). La grille (grid-auto-flow:column de .maapp .seg2) passe à la ligne au lieu de rétrécir sous le mot ; un mot qui
+   ne tient même pas seul sur sa ligne finit par « … ». */
+.maapp .macontent.macontent .seg2.wide{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr));flex-wrap:wrap}
+.maapp .macontent.macontent .seg2.wide>button{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Bureau (A 08:33Z, point 3) : la barre est le menu de gauche (.mx-side), rien n'est à réserver en bas ; les 120 px de
    maPremium laissaient un vide sous le contenu (Plan 2004/1874, Stunden 1230/1121, Team 2698/2248). La dernière carte
    finit à --sp-6 (padding de .mx-page) du bas, comme dk-*.png ; un écran sans .mx-page (Team) garde --sp-6. */
@@ -358,6 +363,9 @@ for (const [sel, t] of GROESSE) {
 }
 // Bureau : le titre de page à 26 px (tokens.json « 26px ab 1024 px »), plus le palier 4xl (25 px, l'heure du héros).
 css = css.split(".maapp .mx-top .mx-hi b{font-size:var(--fs-4xl)}").join(".maapp .mx-top .mx-hi b{font-size:var(--mx-fs-26)}");
+// Textes coupés (A 12:28Z, css 9nzm) : la palette coupe net (text-overflow:clip) une douzaine de lignes d'une ligne ;
+// de 320 à 600 un mot tronqué sans « … » se lit comme un mot faux. Toute coupe de la coque finit par « … ».
+css = css.split("text-overflow:clip").join("text-overflow:ellipsis");
 const MX_FW_STARK = 700;   // l'image : 700 (la palette convertie l'avait passée à 800)
 css = css.split("var(--fs-").join("var(--mx-fs-").split("var(--fw-stark)").join("var(--mx-fw-stark)");
 css = `/* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
