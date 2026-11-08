@@ -116,3 +116,24 @@ describe("KOMM · ZentraleBand rend les onglets Team", () => {
     expect(html).toContain("zentrale.kommunikation.wa");
   });
 });
+
+// K1 (C.rel-k4) : Team = le chat seul, sur toute la page. La mesure réelle (chat au premier
+// écran à 390 et 1440, rien entre la bande et le chat) est dans scripts/v10/komm-team-groessen.mjs.
+describe("KOMM · K1 — rien au-dessus du chat Team", () => {
+  it("« Team online » (DispoTeamLeiste) se tait sur Team et reste sur les autres écrans", () => {
+    const src = readFileSync("src/modules/dispoteam/components/DispoTeamLeiste.jsx", "utf8");
+    expect(src).toContain("view === TEAM_KOPF) return null;");
+  });
+  it("TeamChat ne pose plus ni bandeau ni Gruppen au-dessus du chat : ils vont dans la liste", () => {
+    const src = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
+    const rahmen = src.slice(src.indexOf('<div className="dt-tab-rahmen">'));
+    expect(rahmen.indexOf("<DispoTeamPanel")).toBeGreaterThan(-1);
+    expect(rahmen.slice(0, rahmen.indexOf("<DispoTeamPanel"))).not.toMatch(/<TeamPushHinweis|<TeamGruppen/);
+    const kopf = src.slice(src.indexOf("seiteKopf={"), src.indexOf("seiteInhalt=") > -1 ? src.indexOf("seiteInhalt=") : src.indexOf("seiteFuss="));
+    expect(kopf).toContain("<TeamPushHinweis");
+    expect(src).toMatch(/seiteFuss=\{[^}]*<Suspense fallback=\{null\}><TeamGruppen/);
+    const panel = readFileSync("src/modules/dispoteam/components/DispoTeamPanel.jsx", "utf8");
+    expect(panel).toContain("{tab && seiteKopf}");
+    expect(panel).toContain("{tab && seiteFuss}");
+  });
+});

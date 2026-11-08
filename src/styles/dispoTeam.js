@@ -391,14 +391,13 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
   .dt-panel.dt-tab.dt-mit-faden{height:calc(100dvh - 48px);min-height:0}
   .dt-faden{padding:8px 12px;gap:8px}
 }
-/* — 08.11.2026 · KOMM-2 (a) : le rail de Team (Chats · Anforderungen …) et le panneau Anforderungen.
-   Un panneau autre que Chats cache les chats sans les démonter (data-rail). Jetons seuls ; rien ne défile en largeur. */
-.dt-rail{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+/* — 08.11.2026 · KOMM-2 (a) : le rail de Team (Chats · Anforderungen …), en tête de la colonne liste (K1),
+   et le panneau Anforderungen, qui prend la place de la liste. Jetons seuls ; rien ne défile en largeur. */
+.dt-rail{display:flex;flex-wrap:wrap;gap:8px;min-width:0;padding:12px 12px 0}
 .dt-rail-k{flex:0 1 auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:600;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:break-word}
 .dt-rail-k[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte,#fff)}
 .dt-rail-k:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
-.dt-tab-rahmen[data-rail]:not([data-rail=chats])>:not(.dt-rail):not(.dt-push-hinweis):not(.dt-anforderungen){display:none}
-.dt-anforderungen{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--flaeche);border:1px solid var(--linie);color:var(--tinte);min-width:0}
+.dt-anforderungen{display:flex;flex-direction:column;gap:12px;padding:12px;color:var(--tinte);min-width:0;overflow-y:auto}
 .dt-anf-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .dt-anf-leiste h2{margin:0;font-size:var(--fs-lg)}
 .dt-anforderungen .btn{min-height:44px}

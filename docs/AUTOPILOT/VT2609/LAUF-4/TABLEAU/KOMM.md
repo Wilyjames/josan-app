@@ -29,6 +29,7 @@ Aucune ligne d'App.jsx ni de roles.js ; aucun SQL ; aucun droit : les onglets su
 - t1 : bande + onglets Team, banc `komm-team-ersetzt` (15 cas, ROUGE sur e8154a83a5, VERT ici), banc responsive `scripts/v10/komm-team-groessen.mjs`.
 - t1 RENDU : responsive 0 défaut sur 15 tailles × 4 écrans (Team, Mitteilungen, Anträge, WhatsApp) ; fusion prod fa52d75a50.
 - t1b (KOMM-3) : Anträge redevient une carte (ordre de prod, entre Durchführung et Abwesenheiten), bande à 6 cartes, onglets Team « Chats · Mitteilungen » ; pastille : `menueZentrale` compte toujours `antr` et `zentraleZiel` y mène. Banc `komm-team-ersetzt` 18 cas (7 ROUGES sur 4235f3dd25, VERTS ici) ; responsive 0 défaut sur 15 tailles × 4 écrans (Team, Mitteilungen, Anträge hors Team, WhatsApp) ; prod coord/hotfix-accueil fa52d75a50 déjà fusionnée.
+- t1c (KOMM-3, renvoi de C sur 4235f3dd25) : prod 06626b3822 fusionnée. K1 (C.rel-k4) : Team = le chat seul — « Team online » (DispoTeamLeiste) se tait sur Team, le bandeau des notifications et les Gruppen passent dans la colonne liste (DispoTeamPanel seiteKopf/seiteFuss) ; B1 (C.rel-css) : barre d'onglets SOUS les cartes (flex-wrap, 100 %), un libellé = une ligne. Banc komm-team-groessen : + lignes par onglet (Range.getClientRects), onglets sous les cartes, rien entre bande et chat, chat ≥ 240 px au premier écran (toute taille ≥ 700 px de haut, dont 390 et 1440) — 108 défauts avant, 0 après. Garde ⑥ de ma-chat-sprache-ui réduit à dispoteam/audio + DispoChatFaeden (commit séparé 3a54f2b741, accord de A).
 
 ## Showroom (question de A)
 La vue `showroom` EST Team : le menu la nomme « Team » (App.jsx:3459) et elle monte `TeamChat` (App.jsx:6136) depuis
@@ -82,3 +83,9 @@ Têtes prévues (a), dans l'ordre :
    schreiben.plan) + **sondage dans les chats de chantier** (`umfragenRepository`, clé chat:konv).
 6. **Fiche MA « Aktionen »** : corriger un check-in (`sonstigeAntraegeRepository.checkinKorrigieren`, motif obligatoire),
    Anforderung Dokument (tête 1).
+
+## KOMM-2 — état (KOMM-3)
+- t1 Anforderungen (0b2d129a23), refusionnée sur fdec110807 : le rail de Team (Chats · Anforderungen) est en tête de la
+  COLONNE LISTE (K1 : rien au-dessus du chat) ; le panneau Anforderungen remplace la liste (DispoTeamPanel `seiteInhalt`),
+  la conversation ouverte reste montée. Porte : anforderungenRepository → team_anforderung_* (20261108203000, posée).
+  Hors session (dev), le panneau dit « gerade nicht lesbar » — rien n'est inventé. Banc dispo-anforderungen ; responsive 0 défaut.

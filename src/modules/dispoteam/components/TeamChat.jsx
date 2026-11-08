@@ -43,19 +43,21 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
   const [rail, setRail] = useState("chats");
   const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : [];
   return (
-    <div className="dt-tab-rahmen" data-rail={rail}>
-    <TeamPushHinweis toast={toast} />
-    <nav className="dt-rail" aria-label={tt("Team")} data-anker="team.rail">
-      {TEAM_RAIL.map((r) => <button key={r.k} type="button" className="dt-rail-k" aria-pressed={rail === r.k} onClick={() => setRail(r.k)} data-anker={"team.rail." + r.k}>{tt(r.label)}</button>)}
-    </nav>
-    {rail === "anforderungen" && <Suspense fallback={<section className="dt-anforderungen" aria-busy="true" />}>
-      <DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} />
-    </Suspense>}
-    {/* Les chats restent montés (fil ouvert, brouillon) : cachés par CSS (data-rail), pas démontés. */}
-    <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense>
+    <div className="dt-tab-rahmen">
+    {/* 08.11.2026 · KOMM K1 (C.rel-k4) : Team = le chat seul, sur toute la page — rien au-dessus. Le rail,
+        le bandeau des notifications et les Gruppen entrent dans la colonne de la liste (seiteKopf / seiteFuss) ;
+        un panneau du rail (Anforderungen …) prend la place de la liste (seiteInhalt), le chat ouvert reste monté. */}
     <Suspense fallback={<section className="dt-panel dt-tab" aria-label={tt("Team")} aria-busy="true" data-anker="team.chat.laedt" />}>
     <DispoTeamPanel modus="tab" ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={start}
-      onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles} />
+      onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles}
+      seiteKopf={<>
+        <nav className="dt-rail" aria-label={tt("Team")} data-anker="team.rail">
+          {TEAM_RAIL.map((r) => <button key={r.k} type="button" className="dt-rail-k" aria-pressed={rail === r.k} onClick={() => setRail(r.k)} data-anker={"team.rail." + r.k}>{tt(r.label)}</button>)}
+        </nav>
+        <TeamPushHinweis toast={toast} /></>}
+      seiteInhalt={rail === "anforderungen" ? <Suspense fallback={<section className="dt-anforderungen" aria-busy="true" />}>
+        <DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} /></Suspense> : null}
+      seiteFuss={rail === "chats" ? <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense> : null} />
     </Suspense>
     <Suspense fallback={null}>
     <AlleMitarbeiterKanal tt={tt} nurLesen={!!nurLesen} toast={toast} />

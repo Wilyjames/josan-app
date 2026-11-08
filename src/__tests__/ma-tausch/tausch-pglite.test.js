@@ -20,6 +20,7 @@ const MEHR = {
   emil:  { sub: uid(2), email: "p-emil@josan-test.invalid",      maId: "emil-e",  name: "Emil Ernst" },    // Testkonto
   fritz: { sub: uid(3), email: "fritz.frey@tausch.test",         maId: "fritz-f", name: "Fritz Frey" },    // ohne Fiche
   gina:  { sub: uid(4), email: "gina.gross@tausch.test",         maId: "gina-g",  name: "Gina Gross" },    // ausgetreten
+  lena:  { sub: uid(6), email: "lena.leitung@tausch.test", role: "buero", drole: "teamleiter", name: "Lena Leitung" },     // trägt das Recht, ist aber KEINE Dispo
   vera:  { sub: uid(5), email: "vera.verwaltung@tausch.test", role: "disposition", drole: "verwaltung", name: "Vera Verwaltung" }, // Dispo OHNE sonder.antrag_tausch
 };
 
@@ -121,7 +122,7 @@ describe("Tausch · vorschlagen", () => {
     }
     expect(await wer("anna", () => db.query("update public.team_tausch set status = 'genehmigt'").then((r) => r.affectedRows))).toBe(0);
     for (const f of ["team_tausch_ma_konto(uuid)", "team_tausch_dispo_konto(uuid)", "team_tausch_kollege(text)", "team_tausch_pruefen_hinfaellig(text)",
-      "team_tausch_inhaber(text, int, int, int, text, text, boolean)"]) {
+      "team_tausch_inhaber(text, int, int, int, text, text, boolean)", "team_tausch_anzeige_name(text, text)"]) {
       expect(await eins(db, "select has_function_privilege('authenticated', $1, 'execute') as a, has_function_privilege('anon', $1, 'execute') as n", [`public.${f}`]))
         .toEqual({ a: false, n: false });
     }
@@ -146,7 +147,7 @@ describe("Tausch · antworten, entscheiden", () => {
     const vorher = await planText();
     expect(await wer("ben", () => antworten("t-1", true))).toMatchObject({ status: "angenommen", neu: true });
     expect(await planText()).toBe(vorher);
-    for (const w of ["anna", "ben", "alt", "probe", "vera"]) expect((await wer(w, () => fehler(entscheiden("t-1", true)))).split(":")[0]).toBe("42501");
+    for (const w of ["anna", "ben", "alt", "probe", "vera", "lena"]) expect((await wer(w, () => fehler(entscheiden("t-1", true)))).split(":")[0]).toBe("42501");
     const r = await als(db, "tom", () => entscheiden("t-1", true, "passt"));
     expect(r).toMatchObject({ status: "genehmigt", entscheid_grund: "passt", neu: true });
     expect(await als(db, "eva", () => entscheiden("t-1", true))).toMatchObject({ status: "genehmigt", neu: false });
@@ -196,7 +197,7 @@ describe("Tausch · antworten, entscheiden", () => {
     const e = await als(db, "eva", () => lesen());
     expect(e.sicht).toBe("dispo");
     expect(e.eintraege.map((x) => x.id)).toEqual(expect.arrayContaining(["t-1", "t-2", "t-3", "t-4", "t-5", "t-ben2"]));
-    for (const w of ["cem", "alt", "probe", "emil", "vera"]) expect((await wer(w, () => fehler(lesen()))).split(":")[0]).toBe("42501");
+    for (const w of ["cem", "alt", "probe", "emil", "vera", "lena"]) expect((await wer(w, () => fehler(lesen()))).split(":")[0]).toBe("42501");
     expect(await als(db, null, () => code(lesen()))).toBe("42501");
   });
 
@@ -204,6 +205,21 @@ describe("Tausch · antworten, entscheiden", () => {
     // offen : t-5 (d5) ; dazu d2, d3, d4, d6 → 5 offen ; d0 = der sechste
     for (const [id, d] of [["q-2", 2], ["q-3", 3], ["q-4", 4], ["q-6", 6]]) await wer("anna", () => vorschlagen(id, d, "ben-b"));
     expect(await wer("anna", () => fehler(vorschlagen("q-0", 0, "ben-b")))).toBe("54000:Zu viele Tausch-Vorschläge");
+  });
+
+  it("Lena trägt sonder.antrag_tausch, ist aber kein Dispo-Konto : das Recht allein öffnet nichts", async () => {
+    expect(await wer("lena", () => eins(db, "select public.authorize('sonder.antrag_tausch') as a"))).toEqual({ a: true });   // sonst wäre der Fall leer
+  });
+
+  it("dieselbe Anzeige wie team_anzeige_name (m-k1) : nie eine Adresse", async () => {
+    const proben = [["Anna  Arndt", "a@x.test"], ["ben.bauer@x.test", "ben.bauer@x.test"], ["", "carl.cohn+1@x.test"], [null, null], ["  ", ""]];
+    for (const [n, e] of proben) {
+      const r = await eins(db, "select public.team_tausch_anzeige_name($1, $2) as a, public.team_anzeige_name($1, $2) as b", [n, e]);
+      expect(r.a, JSON.stringify([n, e])).toBe(r.b);
+    }
+    const t = (await als(db, "eva", () => lesen())).eintraege.find((x) => x.id === "t-1");
+    expect(t.von.name).toBe("Anna Arndt");
+    expect(JSON.stringify(t)).not.toMatch(/@/);
   });
 
   it("die zwei Tabellen haben ihre Klasse (wache1)", async () => {
@@ -257,6 +273,10 @@ describe("Tausch · Mutanten (jeder getötet)", () => {
   it("M8 ohne Zukunfts-Garde : eine vergangene Schicht wird vorgeschlagen", async () => {
     expect(await mutant("team_tausch_vorschlagen", "raise exception 'Nur eine künftige Schicht (ab morgen)'", "raise notice 'vorbei'",
       () => wer("ben", () => fehler(eins(db, "select public.team_tausch_vorschlagen('m8', 'KW44', 0, 1, 1, 'anna-a', null)"))))).toBe("ok");
+  });
+  it("M9 Dispo-Tür ohne die Rolle : Lena (Büro, mit dem Recht) liest alle Tausche", async () => {
+    expect(await mutant("team_tausch_dispo_konto", "p.role = 'disposition' and ", "",
+      () => wer("lena", () => fehler(lesen())))).toBe("ok");
   });
   it("M6 ohne Empfänger-Garde : Dora antwortet auf Bens Tausch", async () => {
     expect(await mutant("team_tausch_antworten", "if not found or t.an <> ich then", "if not found then",

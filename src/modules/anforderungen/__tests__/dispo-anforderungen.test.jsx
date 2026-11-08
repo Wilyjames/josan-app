@@ -83,5 +83,10 @@ describe("KOMM-2 · le panneau et le rail", () => {
     expect(TEAM_RAIL.some((r) => /antr/i.test(r.k))).toBe(false);
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toContain("DispoAnforderungen");
+    // K1 : le rail et le panneau vivent DANS la colonne liste du chat, jamais au-dessus.
+    const chat = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
+    expect(chat).toMatch(/seiteKopf=\{<>\s*<nav className="dt-rail"/);
+    expect(chat).toContain('seiteInhalt={rail === "anforderungen" ?');
+    expect(readFileSync("src/modules/dispoteam/components/DispoTeamPanel.jsx", "utf8")).toContain("{tab && seiteInhalt ? seiteInhalt");
   });
 });
