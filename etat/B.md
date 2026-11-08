@@ -1349,3 +1349,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:41Z
 - B1-r5 delta 3 d3fc85c811 : héros 1 rangée, Montag (zeitWort <=7, règle prod → OUI A demandé), porte vor 20,08/14,67 %. FAB → aligné image après tabbar 1b.
+
+## 08:44Z
+- B.perf RENDU 1 863089c7d2 (condition z5vj) porté à C.aud-droits + A. B.perf passe au lot ✅ 260700.
