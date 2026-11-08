@@ -1,0 +1,28 @@
+light 320x568 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":55,"ur":[22,44,55,22,55,44,22]}
+light 360x640 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":49,"ur":[22,44,49,22,33,44,22]}
+light 375x667 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":49,"ur":[22,44,49,22,33,44,22]}
+light 390x844 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":49,"ur":[22,22,49,22,33,44,22]}
+light 412x915 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":44,"ur":[22,22,44,22,33,44,22]}
+light 430x932 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":44,"ur":[22,22,44,22,33,22,22]}
+light 568x320 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":23,"ur":[22,22,23,22,33,22,22]}
+light 667x375 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":23,"ur":[22,22,23,22,33,22,22]}
+light 844x390 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":[],"genH":23,"ur":[22,22,23,22,33,22,22]}
+light 768x1024 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":[],"genH":23,"ur":[22,22,23,22,33,22,22]}
+light 1024x768 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":[],"genH":22,"ur":[22,22,22,22,33,22,22]}
+light 1280x800 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":["Vormonat:32x32","Nächster Mon:32x32","Tag:41x25","Woche:60x25","Monat:56x25"],"genH":22,"ur":[22,22,22,22,33,22,22]}
+light 1440x900 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":["Vormonat:32x32","Nächster Mon:32x32","Tag:41x25","Woche:60x25","Monat:56x25"],"genH":22,"ur":[22,22,22,22,33,22,22]}
+light 1920x1080 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":["Vormonat:32x32","Nächster Mon:32x32","Tag:41x25","Woche:60x25","Monat:56x25"],"genH":22,"ur":[22,22,22,22,33,22,22]}
+dark 320x568 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":55,"ur":[22,44,55,22,55,44,22]}
+dark 360x640 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":49,"ur":[22,44,49,22,33,44,22]}
+dark 375x667 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":49,"ur":[22,44,49,22,33,44,22]}
+dark 390x844 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":49,"ur":[22,22,49,22,33,44,22]}
+dark 412x915 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":44,"ur":[22,22,44,22,33,44,22]}
+dark 430x932 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":44,"ur":[22,22,44,22,33,22,22]}
+dark 568x320 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":23,"ur":[22,22,23,22,33,22,22]}
+dark 667x375 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":["Vormonat:32x44","Nächster Mon:32x44","Tag:43x44"],"genH":23,"ur":[22,22,23,22,33,22,22]}
+dark 844x390 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":[],"genH":23,"ur":[22,22,23,22,33,22,22]}
+dark 768x1024 {"sc":["notranslate","notranslate"],"gap":39,"jd":"cache","fab":"abs","bar":"ok","small":[],"genH":23,"ur":[22,22,23,22,33,22,22]}
+dark 1024x768 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":[],"genH":22,"ur":[22,22,22,22,33,22,22]}
+dark 1280x800 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":["Vormonat:32x32","Nächster Mon:32x32","Tag:41x25","Woche:60x25","Monat:56x25"],"genH":22,"ur":[22,22,22,22,33,22,22]}
+dark 1440x900 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":["Vormonat:32x32","Nächster Mon:32x32","Tag:41x25","Woche:60x25","Monat:56x25"],"genH":22,"ur":[22,22,22,22,33,22,22]}
+dark 1920x1080 {"sc":["notranslate","notranslate"],"gap":120,"jd":"cache","fab":"abs","bar":"abs","small":["Vormonat:32x32","Nächster Mon:32x32","Tag:41x25","Woche:60x25","Monat:56x25"],"genH":22,"ur":[22,22,22,22,33,22,22]}
