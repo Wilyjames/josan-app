@@ -11,6 +11,9 @@ const alle = new Set([...css.matchAll(/\.([A-Za-z_][\w-]*)/g)].map((m) => m[1]))
 const paare = new Set([...css.matchAll(/\.(mx-[\w-]+)\.([\w-]+)/g)].map((m) => m[1] + "." + m[2]));
 // Toujours modificateur (couleur, état) quand ils NE sont pas premiers d'un élément : g r b o p neg warn bes gold line ok abh u s c3 c4 no
 const KURZ = new Set(["g", "r", "b", "o", "p", "neg", "warn", "bes", "gold", "line", "ok", "abh", "u", "s", "c3", "c4", "no", "pos", "sel", "dim", "full"]);
+// Variables de couleur du prototype (--gold-d …) → jetons de la maison, d'après ma-app-tokens.json de la palette.
+const tok = JSON.parse(execFileSync("git", ["show", "origin/coord/uebergabe:maquettes/palette/files/ma-app-tokens.json"], { maxBuffer: 64 << 20 }).toString());
+const farbe = new Map([...(tok.farben || []), ...(tok.zusatz || [])].filter((e) => e.prototyp && e.jeton).map((e) => [e.prototyp, e.jeton]));
 const gestrichen = new Set(), unbekannt = new Set();
 function abbilden(s) {
   let erster = null;
@@ -30,7 +33,9 @@ for (const f of process.argv.slice(2)) {
   t = t.replace(/className=("[^"]*"|\{[^}]*\})/g, (m, v) => {
     return "className=" + abbilden(v);
   });
-  t = t.replace(/<div className="mad">/g, "<div>");
+  t = t.replace(/<div>/g, "<div>");
+  t = t.replace(/var\((--[\w-]+)\)/g, (m, v) => (farbe.has(v) ? "var(" + farbe.get(v) + ")" : (unbekannt.add(v), m)));
   fs.writeFileSync(f, t);
 }
+if (unbekannt.size) console.log("klassen-mx : variables CSS sans jeton dans la palette :", [...unbekannt].join(" "));
 console.log("klassen-mx : retirées (sans règle dans la palette) :", [...gestrichen].join(" ") || "aucune");
