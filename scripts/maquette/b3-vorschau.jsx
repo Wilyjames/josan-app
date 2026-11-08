@@ -11,13 +11,7 @@ import MaterialMa from "../../src/modules/maB3/MaterialMa.jsx";
 import { seedTank, seedMaterial, seedWoche, DEMO_START, DEMO_PREIS } from "../../src/modules/maB3/seedPalette.maB3.js";
 
 const st = document.createElement("style");
-// BASE que la palette ne livre pas (reprise de la tête du prototype : reset des boutons, icônes svg.i, police) — à confirmer par A1.
-const BASE = `.maapp{font-family:var(--jf);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
-.maapp button,.maapp input,.maapp textarea{font:inherit;color:inherit}
-.maapp button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
-.maapp svg.mx-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}`;
-// la palette est déjà dans css (QUALITAET_CSS, intégrée par A1) ; ?base=0 mesure SANS le reset local.
-st.textContent = css + (new URLSearchParams(location.search).get("base") === "0" ? "" : BASE);
+st.textContent = css;   // la palette et son reset de base (:where) sont dans css (A1) : aucun reset local
 document.head.appendChild(st);
 setDemo(true);
 const ecran = new URLSearchParams(location.search).get("ecran") || "tank";
