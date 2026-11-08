@@ -1,0 +1,57 @@
+# MA-DESIGN-B1 · B1-r6 (porte brute, team.png / dk-team.png)
+
+Horloge : coque-team.cjs fixe 2026-11-09T05:30:00Z avec timezoneId Europe/Berlin = 06:30 local (= Paris) : même état « vor » que la référence. Références lues sur origin/coord/uebergabe (maquettes/palette/ecrans/, absentes de ma branche).
+Références vérifiées au sha256 (c1b28f29… / 83af2d39…, identiques à ref-palette/ de coord/preuves-k4). Base fcb152fd5a fusionnée (LIENS-LAUF-4.json : version de la base).
+Porte BRUTE, app réelle, bandes 120 + tol3 : 390 **13,28 % → 7,06 %** ; bureau 1268×825 (dk-team ÷1,083, app découpée à 825) **11,99 % → 7,06 %** → toujours ROUGE (> 5 %).
+
+## (a) corrigé, B1 (team-b1.css, banc ⑤ + contre-preuve rouge sur l'ancien CSS EXIT=1)
+- héros : surtitre en casse normale/blanc atténué, lieu en graisse normale, pilules 37 px, hauteur 233→222 px (image 217) ;
+- dégradé du héros foncé→clair (110°) : 12,44 → 7,56 % à 390 ;
+- pied : compteur en disque blanc à chiffre vert, 53 px ; maison pleine et verte sur « Ich bin da » ;
+- panneau « Wähle einen Chat » (bureau) : pastille verte 56 px.
+Complément de B (09:10Z), fait : cloche du bandeau retirée au téléphone (visible au bureau, comme dk-team) ; onglets à icônes bulle/étoile/cloche au bureau (police 12 px pour tenir) ; colonne liste 450 → 414 px ; pastille « Wähle einen Chat » 56 px ; héros : titre 24,7 px, « Archiviert » 17 px normal ; lignes 78 px au téléphone (padding 14).
+Réserve sous la liste : NON réduite à 3 px comme demandé. Sur team.png le FAB ne recoupe PAS la liste : il loge dans ≈125 px de blanc sous « Verwaltung », avant la barre (b1r7 de B l'a lu à l'envers). Réserve calée à 124 px (140 avant) ; à 3 px la mesure montait (7,8 %). La page de l'image (1654 px css) tient avec la barre ; l'écart de 2434 vs 2248 de C.rel-k4 vient du reste de la page, pas de cette réserve.
+Sombre réel (html[data-theme=dark]) : « Einschalten » 1,9 → 9,1:1 (texte --auf-akzent) ; surtitre 4,2 → 6:1 (blanc 92 %) ; pilule et disque du pied blancs, chiffre vert (la version intermédiaire flaeche les rendait illisibles, 1,75:1, corrigé) ; lieu et titre ≥ 5,4:1. Banc werkzeug/kontrast-dunkel.cjs : EXIT 0 ; sur l'ancien CSS EXIT=1 (Einschalten 1,88, badge 1,75, « Ich bin da » 1,75). Compteurs d'onglets 1,93:1 : jeton d'A1 (voir b-12).
+Essayé et retiré (aucun gain) : avatar 52 px.
+
+## (b) hors B1 : sélecteur · attendu (team.png) · mesuré · propriétaire
+1. `.maapp`, `.mx-tph` fond · rgb(254,254,254) · rgb(250,248,244) · jeton de fond, A1/1b (ma-app-tokens.js).
+2. `.mx-tseg button[aria-pressed=false]` fond · ≈ rgb(239,240,242), texte gris · rgb(241,236,226) · ma-app.js L482-484, A1.
+3. `.mx-team-push .mx-btn` (Einschalten) · ≈ rgb(29,123,236) · rgb(60,101,152) (--st-info #3C6598) · jeton A1.
+4. `.mx-team-push` fond · ≈ rgb(235,243,254) · rgb(232,237,243) · jeton A1. Cloche `.mx-team-push-ic` : absente au 390 de l'image, présente (disque blanc) ; croix fine grise attendue, mesurée épaisse/foncée · A1.
+5. `.mx-ub.mx-team-dringend` fond · ≈ rgb(229,1,54) · rgb(162,51,47) (--st-gefahr #A2332F) · jeton A1.
+6. `small.mx-team-neu` (heure) · vert ≈ rgb(18,141,110), graisse normale · rgb(55,110,68) (--st-ok), 600 · jeton A1 (ma règle team-b1.css L39 le lit).
+7. `.mx-cav svg`, icône Archiviert, coches : icônes PLEINES sur l'image, contour dans l'app · icônes de la palette (Ikon, A1).
+8. Filigrane maison du héros : absent de l'app · décor A1 (.mx-hero).
+9. Badge BS-014 : image 1, app 3 · décision A/B (6ak0), non touché.
+10. Règle ma-app.js L1254 : dégradé du héros inversé (b→a) ; je le surcharge dans team-b1.css, A1 peut le corriger à la source puis je retire ma ligne.
+12. Compteurs d'onglets `.mx-tseg i` : blanc sur --mx-team-zahl (vert vif) = 1,93:1 en clair comme en sombre · ma-app.js L1256 (A1). Texte sombre ou fond plus profond à choisir par A1 ; le banc de contraste les ignore volontairement.
+13. Typographie : titres de ligne (17 px, 700) et hero ont la LARGEUR de l'image à 1 % près (« BS-014 Nordring » 136,9 contre 135,7 px) → pas d'échelle --mx-fs fautive ; seul le titre du héros était 5 % trop grand (corrigé dans team-b1.css).
+11. Pane vide (bureau), fond blanc attendu · jeton 1 ; fin de page : rien ne diffère de façon mesurable dans les bandes.
+
+## Bancs
+maTeamB1 + ma-design + maDesign2 : 171/171 (maTeamB1 : 83 + ⑤ + ⑥) ; contre-preuve sur l'ancien CSS : ④ ⑤ ⑥ rouges, EXIT=1. Borne « < 80 règles » de team-ma-jetons TENUE sans la toucher : 79 (fusion de sélecteurs). tap-team 28/28. ESLint 0.
+**droits-fuites : objets touchés = team-b1.css, bancs maTeamB1 (team-b1-keine-rohen-px) ; aucune table, RPC ni droit ; App.jsx 22520 / roles.js 1901 / styles.js 21440 inchangés ; bancs-gardes = EXIT 0 (voir message).**
+
+## Suite 09:56Z (décision A dn3f)
+- Fusionné : coque f1147cd749 puis base 8af76ac805 (seul conflit : LIENS-LAUF-4.json, version de la base). Invariants 22520 / 1901 / 21440.
+- Banc de la coque : src/modules/ma-design/__tests__/kontrast-dunkel.test.js (autre fichier que mon werkzeug/kontrast-dunkel.cjs : pas de conflit, rien supprimé). Mon banc juge maintenant AUSSI les compteurs en sombre ; option « hell » pour le relevé en clair.
+- Dégradé : la coque garde b→a (ma-app.js L1257, ex-L1254) → ma surcharge (a→b, 110°) est CONSERVÉE.
+- Étiquette « Heute · 07:00–16:00 » : le fichier est TeamChats.jsx (pas de MaTeamHeld.jsx). Casse normale et blanc 92 % déjà dans e52ce1643f ; filigrane maison ajouté (fond SVG blanc 12 %, à droite, sans règle de plus : 79 règles). Capture app : b1r6-held-app390.png (image de référence non versée).
+- Mesure : sombre réel : compteurs 5,02:1 (1,93 avant), Einschalten 9,14, surtitre 5,97, lieu/titre/pied ≥ 5,4 ; banc EXIT 0. Clair : compteurs 1,93 (jeton de l'image, relevé seulement), Einschalten 5,99, surtitre 5,97.
+- Porte BRUTE : 390 **6,87 %** ; bureau **7,05 %** → toujours ROUGE (> 5 %) ; le reste est le thème clair d'A1/1b (liste b).
+
+## Suite 10:05Z (A xdjr, remplace la consigne de 09:56Z) — coque 6e5c971faa + base 8af76ac805
+- Réserve : ma réserve = --sp-2 (8 px) ; la coque pose .macontent 120 px + .maapp 60 px. Blanc réel entre « Verwaltung » et la barre : 128 px (277 avant), page 1677 px (image 1654). Outil : coque-team.cjs mesure maintenant jusqu'au bas de .macontent (padding de fin de page compris), sinon la porte voyait une page plus courte que la vraie.
+- Bureau, protocole : vue réelle 1285×836 à DPR 1373/1285 = capture de 1373×894 (même rapport que dk-team.png, 1,0686). Tête : .mx-top[data-tab=chat] padding 14 / 2 px (titre −9, onglets −22 : le titre était à y 24, il est à 14 ; la rangée d'onglets à 90, elle est à 68) ; libellés d'onglets 14 px, pilules larges (padding 12 px, flex:none).
+- Arête de colonne (ti4p) : la coque fixe l'en-tête à 450 px (ma-app.js L1232) et la grille à 450 ; MA surcharge à 414 px faisait deux arêtes (682 contre 646) : surcharge RETIRÉE, une seule arête à 682, continue (en-tête + liste). Écart restant, décision d'A (« 450 px ») : l'image donne 450 px NATIFS = 421 px CSS.
+- Étiquette et filigrane : propres au héros de TeamChats.jsx (pas de MaTeamHeld.jsx, pas de filigrane dans .mx-hero) : déjà faits (09:56Z). Rien de doublon avec 1b.
+- Sombre : non-lu vert 5,02:1 et compteurs 5,02:1 (jeton de la coque) ; pastille rose « 1 » 2,25:1 → texte --auf-akzent (règle de team-b1.css, 9:1) ; banc kontrast-dunkel étendu (non-lu vert / rose), EXIT 0 ; sur l'ancien CSS EXIT 1.
+- Avatars d'initiales (item 5) : le style est déjà « lettre teintée sur fond teinté » (--c, 14 % de --flaeche). Ce qui diffère est la TEINTE, que la maison ne fournit pas : valeurs de l'image (fond / lettre, jeton à poser par A1, a --mx-team-abt-*) : Kraftstoff KR (250,231,224) / (183,60,16), mesuré (242,227,226) / (162,51,47) = --st-gefahr ; Qualität QU (239,226,243) / (77,30,102), mesuré --lila (91,62,122) ; Einsatzleitung EI (226,236,248) / (32,91,159), mesuré --st-info (60,101,152) ; Materialwirtschaft MA (236,234,235) / (118,93,86), mesuré --mx-nacht3 (27,50,78) : brun-gris attendu, marine mesuré ; Verwaltung VE (241,230,236) / (129,27,66), mesuré --lila : rose-magenta attendu, violet mesuré. Table JETON dans gesendetGruppen.js (mon fichier) : je la rebranche dès que les jetons existent (aucune couleur en dur : banc team-jetons-kontrast).
+- Bancs : maTeamB1 + ma-design + maDesign2 : 183/183 (+ ⑦, ⑥ étendu) ; ④ ⑥ ⑦ rouges sur l'ancien CSS (EXIT 1) ; règles 79 (< 80 intacte) ; ESLint 0.
+
+## Suite 10:20Z — coque bb8e336ce4, bureau, réconciliation B2
+- Coque bb8e336ce4 fusionnée (remplace 6e5c971faa ; conflit unique seed-prod-banc.mjs : marques B1 + pal-chat-014). Dégradé de la coque désormais a→b (ma-app.js L1264) : ma SURCHARGE EST RETIRÉE (le banc ⑤ vérifie qu'il n'y en a plus). Filigrane en pseudo-élément ::after (mes fichiers, blanc 12 %).
+- Mesure (vor, app réelle, bandes 120, tol3) : 390 6,27 % ; bureau 1285×836 (DPR 1373/1285) 5,71 %.
+- A) Bureau : seule la liste défile. La palette prévoyait déjà .mx-tl{overflow-y:auto} ; MES surcharges (hauteur auto, tl overflow visible, panneau sticky) en faisaient une page qui défile : retirées. La coque (colonne flex) est bornée à la fenêtre (.maapp:has(.mx-team-dk) 100vh), la zone de contenu prend le reste sans défiler. Banc werkzeug/scroll-bureau.cjs (vrai défilement, 1285×836) : la liste défile (scrollTop 671), page 0, tête et panneau identiques → EXIT 0 ; mutant « toute la page défile » (ancien CSS) : EXIT 1 (liste sans débordement, page à 671, tête à −671, document 1539 > 836). Banc statique ⑧ en plus.
+- B) Réconciliation : claude/ma-design-b2 @ ad00a999b4 fusionnée dans claude/ma-design-b1 (16 conflits, tous dans maTeamB1 + vorschau.cjs). B2 portait une copie ANCIENNE de B1 (fb2ebef73f : « maTeamB1 remis à la tête de B1-r3 ») : sur ces 16 fichiers la version B1 prime, il n'y a aucune ligne B2 propre à y perdre (un seul commit B2 les touche, et c'est ce retour en arrière). MaTeamUnterSchirm.jsx (maTeamB2/) et tout maTeamB2 repris tels quels ; il reste monté par TeamMaB1.jsx L130. Bancs B1 + B2 + coque : 50 fichiers, 222 tests verts, ESLint 0 sur maTeamB1 + maTeamB2.

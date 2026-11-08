@@ -22,8 +22,10 @@ const SRC = path.resolve(process.cwd(), "src");
 // donc absentes de `css` — comme PW_STIL. Seules ces deux-là ; une classe sans aucun style reste rouge.
 import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx)
 import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
+// B1/B2 (C.rel-cets qsk6) : les feuilles Team sont importées par leur composant (import "./team-b1.css"), donc absentes de `css` — lues ici
+const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
 import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -73,5 +75,12 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
     expect([...new Set(fehlend)],
       "ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur")
       .toEqual([]);
+  });
+
+  it("TÉMOIN · le banc lit team-b1.css : sans cette feuille, une classe .mx-team-* est signalée ; retirer sa règle la fait rougir", () => {
+    const re = /\.mx-team-fab(?![a-z0-9-])/;
+    expect(re.test(STYLE), "la règle .mx-team-fab est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE.replace(TEAM_CSS, "")), "sans les feuilles Team, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE.replace(/\.mx-team-fab/g, ".mx-team-xxx")), "règle retirée → rouge").toBe(false);
   });
 });

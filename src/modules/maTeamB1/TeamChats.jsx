@@ -1,0 +1,103 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B1-r2 — Team MA · « Chats », sur la PALETTE MA (rejet C.rel-k4, M1/M2).
+//  Construit avec les composants mx- de la palette (src/styles/ma-app.js, section « Team ») :
+//  .mx-tph, .mx-tl-head + .mx-einr, .mx-tseg, .mx-hero (+ .mx-btn), .mx-trow (.mx-cav, .mx-l1/.mx-l2, .mx-ub),
+//  .mx-trow.arch, bureau .mx-tdk (.mx-tl | .mx-tc, .mx-tempty). Ce que la palette n'a pas (bandeau push,
+//  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
+//  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
+// ============================================================
+import "./team-b1.css";
+import I from "./Ikon.jsx";
+import AntraegeKnopf from "./AntraegeKnopf.jsx";
+import { P, IKONE, HAKEN } from "./teamIkonen.js";
+
+// teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
+const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: "var(--tx-muted)", unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: "var(--lila)" };
+
+const WAEHLE = (
+  <div className="mx-tempty">
+    <I d={P.chat} />
+    <b>{"Wähle einen Chat"}</b>
+    <small>{"Baustellen, Abteilungen und Kanäle. Mit ＋ Anträge & Belege gehen Anträge, Belege und Nachweise direkt an die richtige Abteilung."}</small>
+  </div>
+);
+
+function Zeile({ r, onOeffne }) {
+  const soft = r.art === "abt" || r.art === "dispo";
+  return (
+    <button type="button" className={r.ungelesen > 0 ? "mx-trow mx-team-unread" : "mx-trow"} data-a="w-open" data-v={r.id} onClick={() => onOeffne(r)}>
+      <span className={soft ? "mx-cav t" : "mx-cav"} style={{ "--c": soft ? r.farbe : AB[r.art] || AB.gruppe }}>
+        {soft ? r.kurz : <I d={IKONE[r.art] || IKONE.gruppe} />}
+      </span>
+      <span className="mx-tx">
+        <span className="mx-l1"><b>{r.titel}</b><small className={r.ungelesen > 0 ? "mx-team-neu" : undefined}>{r.zeit}</small></span>
+        <span className="mx-l2">
+          {r.bestaetigt ? <span className="mx-okl" data-anker="ma-team-b1.unterweisung-bestaetigt"><I d={HAKEN} />{"Unterweisung bestätigt"}</span>
+            : <span>{r.eigene && <I d={HAKEN} className={r.vonAllen ? "mx-i mx-team-haken mx-team-allegelesen" : "mx-i mx-team-haken"} data-anker={r.vonAllen ? "ma-team-b1.von-allen-gelesen" : "ma-team-b1.eigene"} />}{r.vorschau}</span>}
+          {r.ungelesen > 0 && <i className={r.dringend ? "mx-ub mx-team-dringend" : "mx-ub"}>{r.ungelesen}</i>}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
+  onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
+  breit = false, rechts = null }) {
+  const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
+  const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
+  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich], ["bell", "Mitteilungen", z.mitteilungen]];
+  const liste = (
+    <div className="mx-tph mx-team">
+      <AntraegeKnopf onAntraege={onAntraege} nurLesen={nurLesen} />
+      <div className="mx-tseg" role="group" aria-label="Team">
+        {seg.map(([v, l, n]) => (
+          <button type="button" key={v} data-a="w-tab" data-v={v} aria-pressed={tab === v ? "true" : "false"} onClick={() => onTab(v)}>
+            <span className="mx-team-tabik"><I d={IK[v]} /></span>{l}{n > 0 && <i>{n}</i>}
+          </button>
+        ))}
+      </div>
+      <div className="mx-tl-body">
+        {pushAus && (
+          <div className="mx-team-push" role="status">
+            <span className="mx-team-push-ic"><I d={P.glocke} /></span>
+            <span className="mx-tx"><b>{"Benachrichtigungen aus"}</b><small>{"Damit du nichts verpasst"}</small></span>
+            <button type="button" className="mx-btn sm pri" data-a="w-enable" onClick={onEinschalten}>{"Einschalten"}</button>
+            <button type="button" className="mx-ib0" data-a="w-later" aria-label="Später" onClick={onSpaeter}><I d={P.x} /></button>
+          </div>
+        )}
+        {held && (
+          <div className="mx-hero mx-team-held">
+            <button type="button" className="mx-team-held-kopf" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}>
+              <span className="mx-k">{held.zeit ? `Heute · ${held.zeit}` : "Heute"}</span>
+              <h2>{held.titel}</h2>
+              <span className="mx-site">{held.ort}</span>
+            </button>
+            <div className="mx-acts">
+              <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={nurLesen || held.da || held.busy}>
+                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
+              </button>
+              <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>
+            </div>
+            {held.offen > 0 && (
+              <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" onClick={() => onTab("todo")}>
+                <i className="mx-ub">{held.offen}</i><span>{"offene Punkte"}</span>
+                {held.ueberfaellig > 0 && <em className="mx-team-ueber">{`${held.ueberfaellig} überfällig`}</em>}
+                <span aria-hidden="true">{"›"}</span>
+              </button>
+            )}
+          </div>
+        )}
+        {z.archiviert > 0 && (
+          <button type="button" className="mx-trow arch" data-a="w-tab" data-v="archive" onClick={() => onTab("archive")}>
+            <I d={P.archiv} /><span className="mx-tx"><b>{"Archiviert"}</b></span><small>{z.archiviert}</small>
+          </button>
+        )}
+        {zeilen.filter((r) => !r.archiviert).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+      </div>
+      <button type="button" className="mx-team-fab" data-a="w-sheet" data-v="neu" onClick={onNeu} disabled={nurLesen} aria-label="Neue Nachricht" title="Neue Nachricht"><I d={P.neu} /></button>
+    </div>
+  );
+  if (!breit) return liste;
+  return <div className="mx-tdk mx-team-dk"><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || WAEHLE}</div></div>;
+}
