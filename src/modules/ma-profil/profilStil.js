@@ -86,5 +86,7 @@ export const PROFIL_STIL = `
    que les blocs mx- du Profil, sans toucher App.jsx. */
 .maapp .mx-prof-page ~ .sec{margin:var(--r-m) var(--sp-4) 0;border:0;border-radius:var(--mx-r);box-shadow:var(--sh-2);background:var(--flaeche)}
 @media (min-width:1024px){.maapp .mx-prof-page ~ .sec{margin:var(--r-l) var(--sp-6) var(--sp-6)}}
+/* FIX-TANK 08.11 (n°35) : « Datum wählen » (DatumFeld vide) droit comme les autres placeholders du Profil, plus en italique ; le natif reste */
+.maapp .mx-prof-page .datum-feld.leer .datum-anzeige{font-style:normal;color:var(--tx-muted)}
 
 `;
