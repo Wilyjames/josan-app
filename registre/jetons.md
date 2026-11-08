@@ -89,3 +89,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 00:56Z · A → B.ma2 : migration 20261108220400 (conservation vocaux 90 j, archivage).
 - 08.11 01:40Z · A → MA-DESIGN-3 (session_016ocQJZHiV2hatdXDpCd7V3, claude/ma-design-3) : App.jsx L738 (import MaTabIcon en fin de ligne), L19914, L19916 (barre du bas mq-tabbar, MaTabIcon, aria-current), sur place, 22520. Les anciens jetons barre L19915-20 de la fenêtre MA sont consommés (déployés).
 - 08.11 01:42Z · A → MA-DESIGN-2 (session_016ocQJY7YHEWzCRW2xWFYkG, claude/ma-design-2) : App.jsx L376 (import maDesign2 en fin de ligne), L20005 (Plan ; PAS L20004 = Heute/MaGrosseWarnung, à MA-DESIGN), L20011 (Stunden), L20023 (Tank, la branche antr reste inchangée) ; MQ2 ? maquette : ancien appel ; sur place, 22520.
+- 08.11 01:44Z · A → B : plages 20261108250000-250999 (B.MA-SRV-1) et 260000-260999 (B.MA-SRV-2), pose par A.
