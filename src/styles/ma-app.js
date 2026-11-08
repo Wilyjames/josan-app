@@ -5,6 +5,13 @@
 //  Tout est sous .maapp, classes mx-. Eingebunden in src/styles/qualitaet.js.
 // ============================================================
 export const MA_APP_CSS = `
+/* ---------- Base du prototype (absente de la palette) ---------- */
+.maapp :where([class*="mx-"]),.maapp :where([class*="mx-"] *){box-sizing:border-box}
+.maapp :where(.mx-app,.mx-top,.mx-page){color:var(--tinte);font-family:var(--jf);font-size:var(--fs-lg);line-height:1.45;-webkit-font-smoothing:antialiased}
+.maapp :where([class*="mx-"] button,button[class*="mx-"],[class*="mx-"] input,[class*="mx-"] textarea){font:inherit;color:inherit}
+.maapp :where([class*="mx-"] button,button[class*="mx-"]){cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+.maapp :where([class*="mx-"]) :focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:8px}
+.maapp :where(svg.mx-i){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* ===== Mitarbeiter-App · Komponenten (mobil zuerst) ===== */
 .maapp .mx-seg{display:inline-flex;background:var(--flaeche);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--linie)}
 .maapp .mx-seg button{padding:6px 12px;border-radius:999px;font-weight:500;font-size:var(--fs-md);color:var(--tx-body);white-space:nowrap}
