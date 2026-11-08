@@ -32,3 +32,5 @@
 @media (min-width:64em){.maapp .mx-chat.mx-team{padding-bottom:0}}
 /* B1-r8 · bureau : la colonne des messages (cartes de groupe, bulles) est bornée et centrée dans le panneau, plus collée à gauche */
 @media (min-width:64em){.maapp .mx-team-sakra .mx-msgs,.maapp .mx-team-gruppe .mx-msgs,.maapp .mx-team-brett .mx-msgs{padding-inline:max(var(--sp-3),calc((100% - var(--mx-team-liste-b)*1.5)/2))}}
+/* B1-r8 (css B1-m1) : le champ Nachricht du Sakra-Kanal (palette .mx-comp input 42) prend la cible tactile --mx-ziel */
+.maapp .mx-team-sakra .mx-comp input{height:var(--mx-ziel)}

@@ -71,7 +71,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
         </>)}
         {daten.gruppen.map((g) => (
           <section key={g.gruppe} data-gruppe={g.gruppe}>
-            <div className="mx-sec-h"><h3 className={g.gruppe === "dringend" ? "mx-team-dringend-t" : undefined}>{g.label}</h3><small>{g.karten.length}</small></div>
+            <div className="mx-sec-h"><h3 className={g.gruppe === "dringend" ? "mx-b2-gefahr" /* B1-r8 : même règle que team-b2.css (.maapp .mx-team, --st-gefahr) */ : undefined}>{g.label}</h3><small>{g.karten.length}</small></div>
             {g.karten.map((k) => (
               <div key={k.id}>
                 <button type="button" className="mx-task" data-a="w-task" data-v={k.id} data-typ={k.typ}
