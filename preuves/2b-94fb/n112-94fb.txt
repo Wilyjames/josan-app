@@ -1,0 +1,3 @@
+mx-btn gold full h19 disp:flex fd:row ov:visible minh:auto flex:1 1 0% pad:0px 18px
+mx-sh-b h91 disp:flex fd:column ov:auto minh:auto flex:0 1 auto pad:4px 18px 10px
+mx-sheet on h172 disp:flex fd:column ov:visible minh:0px flex:0 1 auto pad:0px

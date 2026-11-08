@@ -1,0 +1,1 @@
+border-box bw 3px bg rgb(250, 248, 244)

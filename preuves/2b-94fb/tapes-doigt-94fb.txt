@@ -1,0 +1,14 @@
+320 ...................................
+360 ...................................
+375 ...................................
+390 ...................................
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForTimeout: Target page, context or browser has been closed
+    at /tmp/claude-0/-home-user-josan-app/c8933c70-fb74-50db-8741-15e8dd8b12ac/scratchpad/dbg4.cjs:5:79 {
+  log: []
+}
+
+Node.js v22.23.4
