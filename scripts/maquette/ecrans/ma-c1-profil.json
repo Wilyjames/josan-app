@@ -1,0 +1,28 @@
+{
+  "maquette": "maquettes/ma-mitarbeiter-app.html",
+  "ref": "origin/coord/uebergabe",
+  "etats": [
+    "W.tab='profil';W.sheet=null;render()",
+    "W.foto='data:image/gif;base64,R0lGODlhAQABAAAAACw=';W.dokAnf={t:'Führerschein',done:false};W.fz.bei='FZ-11 · Ford Transit';W.fz.panne='Reifen';W.fz.rep=true;W.untProb='Heizung';W.fz.anf='egal';W.pwShow=true;W.push=true;W.ns=true;W.nwFile=true;render()",
+    "W.foto=null;W.dokAnf=null;W.fz.bei=null;W.fz.panne=null;W.fz.anf=null;W.fzAnf=true;W.untProb=null;W.fz.zur='FZ-11';render()"
+  ],
+  "selecteur": ".pf-page",
+  "prefixe": "mc1-",
+  "portee": "mc1",
+  "composant": "MaC1ProfilRoh",
+  "jsx": "src/modules/ma-design/ma-c1-profil.roh.jsx",
+  "css": "src/modules/ma-design/ma-c1-profil.css",
+  "viewport": [
+    390,
+    844
+  ],
+  "ignorerStyles": [
+    0
+  ],
+  "racines": {
+    ".screen": [
+      "background"
+    ]
+  },
+  "capture": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/MA-C1/maquette-profil-390.png"
+}
