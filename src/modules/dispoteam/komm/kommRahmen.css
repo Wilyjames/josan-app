@@ -436,10 +436,11 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 #komm-maquette.teamapp .km-voll-knopf:hover{background:color-mix(in srgb,var(--tm-nacht) 11%,transparent)}
 #komm-maquette.teamapp .km-voll-knopf:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 #komm-maquette.teamapp .km-voll-pille{display:inline-flex;align-items:center;gap:2px;min-height:var(--sp-5);padding:0 var(--sp-2);border-radius:var(--sp-7);
-  background:var(--badge);color:var(--flaeche);font-size:var(--fs-xs);font-weight:700}
+  background:color-mix(in srgb,var(--akzent) 16%,var(--flaeche));color:var(--akzent-tx);font-size:var(--fs-xs);font-weight:700}   /* teintée : le chiffre porte l'alerte (AA), sans aplat */
 #komm-maquette.teamapp .km-voll-pille .i{width:14px;height:14px}
-#komm-maquette.teamapp .km-voll-pille.k{background:var(--tm-nacht)}
-[data-theme=dark] #komm-maquette.teamapp .km-voll-pille.k{background:color-mix(in srgb,var(--tm-auf-nacht) 24%,var(--flaeche));color:var(--tm-auf-nacht)}
+#komm-maquette.teamapp .km-voll-pille.k{background:color-mix(in srgb,var(--tm-nacht) 9%,var(--flaeche));color:var(--tm-nacht)}
+[data-theme=dark] #komm-maquette.teamapp .km-voll-pille{background:color-mix(in srgb,var(--akzent) 22%,var(--flaeche));color:var(--tm-auf-nacht)}
+[data-theme=dark] #komm-maquette.teamapp .km-voll-pille.k{background:color-mix(in srgb,var(--tm-auf-nacht) 14%,var(--flaeche));color:var(--tm-auf-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .km-voll-knopf{background:color-mix(in srgb,var(--tm-auf-nacht) 12%,transparent);color:var(--tm-auf-nacht)}
 @media (min-width:1280px){#komm-maquette.teamapp:has(.km-voll) #left>.lh{padding-left:calc(var(--team-voll-breite,180px) + var(--sp-2))}}
 /* Sous 1280, la colonne de gauche fait 320–440 : la sortie et ses pastilles prennent leur propre rangée au-dessus du titre (le titre garde

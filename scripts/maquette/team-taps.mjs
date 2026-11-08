@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | vollbildtitel | umbenennen | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | vollbildtitel | umbenennen | profil | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -834,6 +834,31 @@ try {
         }
       }
       await pa.keyboard.press("Escape"); await klick(pa, "team.rail.chats");
+    }
+    // KOMM-11 · dk-profil < 6 % (A 21:54Z) : à 1440, Profil rapproché de l'image — Profil actif = anneau fin seul (pas de pastille
+    // dorée), légende de la photo sur deux lignes, « Foto hochladen » au plus près de l'or de la palette ET ≥ 4,5:1 sous le blanc.
+    // Mutant profil (la pastille dorée et l'ancien bouton reviennent).
+    if (w === 1440 && h === 900) {
+      if (MUTANT === "profil") await pa.addStyleTag({ content: '#komm-maquette.teamapp .rail .rb.me[aria-current="true"]{background:var(--akzent)!important}html:not([data-theme=dark]) #komm-maquette.teamapp .pf-foto .btn.pri{background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))!important}' });
+      await pa.evaluate(() => { const k = document.querySelector('#komm-maquette [data-anker="team.kopf.umschalten.liste"]'); if (k && k.getAttribute("aria-expanded") !== "true") k.click(); });
+      await pa.waitForTimeout(300); await klick(pa, "team.rail.me"); await pa.waitForTimeout(500);
+      const pr = await pa.evaluate(() => {
+        const rgb = (t) => (t.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+        const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }, lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        const me = document.querySelector('#komm-maquette [data-anker="team.rail.me"]'), sm = document.querySelector("#komm-maquette .pf-foto small"), bt = document.querySelector("#komm-maquette .pf-foto .btn.pri");
+        if (!me || !sm || !bt) return { fehlt: true };
+        const c = document.createElement("canvas").getContext("2d"); c.fillStyle = getComputedStyle(bt).backgroundColor; c.fillRect(0, 0, 1, 1); const b = [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
+        const lh = parseFloat(getComputedStyle(sm).lineHeight) || 16;
+        return { meBg: getComputedStyle(me).backgroundColor, zeilen: Math.round(sm.getBoundingClientRect().height / lh), btn: b, kontrast: +(1.05 / (lum(b) + 0.05)).toFixed(2), weiss: rgb(getComputedStyle(bt).color) }; });
+      const g = `${w}x${h}`;
+      if (pr.fehlt) rot.push({ g, was: "profil", art: "fehlt" });
+      else {
+        if (!/rgba\(0, 0, 0, 0\)|transparent/.test(pr.meBg)) rot.push({ g, was: "profil", art: "me-pastille", sur: pr.meBg });
+        if (pr.zeilen > 2) rot.push({ g, was: "profil", art: "legende", px: [pr.zeilen] });
+        if (pr.kontrast < 4.5) rot.push({ g, was: "profil", art: "foto-kontrast", px: [pr.kontrast] });
+        if (pr.btn[0] < 141) rot.push({ g, was: "profil", art: "foto-or", px: pr.btn });   // l'or de la palette : R 168 ; 141 = 83 % (dk-profil)
+      }
+      await klick(pa, "team.rail.chats");
     }
     // KOMM-11 · messagerie hors Team (A 17:21Z, B.css-mobile) : au téléphone (390), dans chaque écran [class*=rf-komm] de la bande
     // Kommunikation (WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten, Mitteilungen), tout geste visible fait ≥ 44 × 44 (boîte). En dernier :
