@@ -1442,7 +1442,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setWi(d.weeks.length>1?1:0);
     const S=d.demoStates||{};
     setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
-    setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});
+    setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});setZeitbefundeS(S.zeitbefunde||null); // 08.11 MA-DESIGN-2b (jeton A) : le sidecar du Lohn-Manager du monde démo (null sans)
     // Lot H4 (473, 517) : ist, anwesen et psaq aussi dans le magasin, sinon la première écriture du Zeitbefund efface la mesure semée.
     // Lot H5 : et les GENS, pour la même raison. L'écran reçoit `normSd(d.stammdaten)` par sa propriété ; les portes
     // (Funktionsliste, Zuordnung) relisent `app:stammdaten`. Sans ce versement elles n'y trouvent personne et refusent

@@ -42,8 +42,12 @@ function kasten(titel, addr, tage, mat = []) {
 }
 
 /** La semaine KW 46 et le tri-état de MA-13, comme sur les images.
- *  `montag` : Date du lundi (défaut 09.11.2026). Retour : { week, conf2, fahrgemeinschaften }. */
-export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
+ *  `montag` : Date du lundi (défaut 09.11.2026). Retour : { week, conf2, fahrgemeinschaften }.
+ *  `jetzt` : le monde dit ce qui s'est passé JUSQU'À MAINTENANT (comme le check-in de seedPalette.heute.js) :
+ *  avant le lundi (heute-frei.png, So. 08.11.) MA-13 a tout confirmé et la Fahrt du lundi est zugesagt ; la
+ *  Fahrt du mardi n'est proposée que le lundi matin. Le lundi, l'Einsatzleitung change Mi, ajoute Sa et Fr
+ *  attend (plan.png). */
+export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`), jetzt = new Date()) {
   const monday = new Date(montag);
   const mo = monday.toISOString();
   const jour = (d) => { const x = new Date(monday); x.setDate(x.getDate() + d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };   // jour local (Berlin), pas UTC
@@ -82,11 +86,19 @@ export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   // « Ganze Woche bestätigen » a couvert Mo–Fr (gedeckt) ; Sa est arrivée après.
   const gedeckt = { am: `${jour(0)}T06:10:00.000Z`, schluessel: meine().filter((e) => e.tag <= 4).map(sKey) };
   const conf2 = { [wKey(week.tag, PALETTE_ICH)]: { ts: `${jour(0)}T06:10:00.000Z`, schichten, gedeckt } };
+  const vorMontag = jetzt.getTime() < monday.getTime();
+  if (vorMontag) {   // heute-frei.png : rien à confirmer, la semaine entière confirmée le samedi soir
+    const sa = `${jour(-2)}T18:00:00.000Z`;
+    for (const k of Object.keys(schichten)) delete schichten[k];
+    for (const e of meine()) conf(e, { ts: sa });
+    conf2[wKey(week.tag, PALETTE_ICH)] = { ts: sa, schichten, gedeckt: { am: sa, schluessel: meine().map(sKey) } };
+  }
   // « Meine Fahrgemeinschaft » (dk-plan.png, Mi.) : MA-13 fährt, Abfahrt 06:15 am Depot, niemand eingetragen.
   // Forme de state:fahrgemeinschaften (fahrgemeinschaftenRepository) : { fahrgemeinschaften: [...] }.
   const fahrgemeinschaften = { fahrgemeinschaften: [{ id: "palette-fg-mi", status: "Bestätigt", datum: jour(2),
     baustelle: blocks[1].titles[2], uhrzeit: "07:00", abfahrtEmpfohlen: "06:15", treffpunkt: "Depot Nord, Halle 2",
-    fahrer: { maId: "ma-13", name: PALETTE_ICH, start: "Depot Nord, Halle 2" }, mitfahrer: [], empfangen: {} },
+    fahrer: { maId: "ma-13", name: PALETTE_ICH, start: "Depot Nord, Halle 2" }, mitfahrer: [],
+    empfangen: { "ma-13": `${jour(-2)}T17:40:00.000Z` } },   // le Fahrer l'a reçue samedi (fgOffen : sinon « Ich komme? »)
     // Mo. + Di. BS-014 : MA-14 fährt, MA-13 fährt mit (heute-vor.png « Fahrgemeinschaft: MA-14 fährt », « Ich komme?
     // Di., 10.11. »). Posées ICI, en données : le semis demoWeltRest de 1b prend la 2e semaine du monde (KW 41 ici)
     // et ne pose rien si la clé est pleine — la Fahrt du lundi n'aurait jamais existé. Lundi : déjà zugesagt.
@@ -94,7 +106,9 @@ export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
       uhrzeit: "07:00", abfahrtEmpfohlen: "06:15", treffpunkt: "Depot Nord, Halle 2",
       fahrer: { maId: "ma-14", name: "MA-14", start: "Depot Nord, Halle 2" },
       mitfahrer: [{ maId: "ma-13", name: PALETTE_ICH }],
-      empfangen: t === 0 ? { "ma-13": `${jour(0)}T05:40:00.000Z` } : {} }))] };
+      empfangen: t === 0 ? { "ma-13": `${jour(-2)}T17:40:00.000Z` } : {} }))
+      // la Fahrt du mardi n'existe qu'à partir du lundi 06:00 (heute-frei.png : aucune « Ich komme? » ouverte)
+      .filter((f) => f.id !== "palette-fg-bs014-1" || jetzt.getTime() >= new Date(`${jour(0)}T06:00:00`).getTime())] };
   return { week, conf2, fahrgemeinschaften };
 }
 

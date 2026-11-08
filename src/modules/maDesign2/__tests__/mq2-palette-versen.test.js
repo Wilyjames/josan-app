@@ -1,7 +1,7 @@
 // MA-DESIGN-2b · paletteVersen (jeton A, 08.11) : le monde palette va au magasin APRÈS les seedeDemo*,
 // générique (toute clé de demoStates hors chargeur), rien hors monde palette (contre-preuve), une seule
 // ligne gardée DEV dans App.jsx ; le conf2 assemblé garde Plan (KW 46) ET Stunden (KW 40–45, 47).
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { versenPlan, paletteVersen, VOM_LADER } from "../paletteVersen.js";
 import { paletteWelt } from "../../ma-design/seedPalette.js";
@@ -46,7 +46,9 @@ describe("MA-DESIGN-2b · paletteVersen", () => {
   });
   it("state:fahrgemeinschaften : fusion par id — la Fahrt déjà posée (lundi, 1b) reste à côté de celle du mercredi", async () => {
     const mag = { "state:fahrgemeinschaften": { fahrgemeinschaften: [{ id: "fg-mo", fahrer: { name: "MA-14" } }] } };
-    await paletteVersen(welt(), { lies: async (k, fb) => (k in mag ? mag[k] : fb), schreib: async (k, v) => { mag[k] = v; } });
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-09T10:00:00"));   // plan.png : la Fahrt du mardi existe dès lundi 06:00
+    const w = welt(); vi.useRealTimers();
+    await paletteVersen(w, { lies: async (k, fb) => (k in mag ? mag[k] : fb), schreib: async (k, v) => { mag[k] = v; } });
     expect(mag["state:fahrgemeinschaften"].fahrgemeinschaften.map((x) => x.id).sort()).toEqual(["fg-mo", "palette-fg-bs014-0", "palette-fg-bs014-1", "palette-fg-mi"]);
     expect(mag["state:fahrgemeinschaft"]).toBeUndefined();
   });

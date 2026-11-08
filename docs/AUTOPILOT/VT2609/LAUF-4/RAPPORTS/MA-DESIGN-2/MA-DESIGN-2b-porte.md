@@ -434,3 +434,19 @@ Reste, avec propriétaire :
   (39+41+32+40+37+32 h ≈ 221 h sur KW 40–45 ; Soll 6 × 40 h) ; la période est la règle de prod `maStundenZeitraum`
   (12 semaines closes, « seit 17.08.26 ») — décision A.
 - « Für dich » frei : carte Heute (heute-frei.png), sans ligne FG — A1.
+
+## Jeton L1445 (zeitbefunde) + Heute frei (A 06:15–06:24Z)
+
+- App.jsx L1445 (jeton A, sur place, 22520) : `setZeitbefundeS(S.zeitbefunde||null);` en fin de la ligne de code
+  `setLnStateS(S.ln||{});setIstS(…)`. Stunden : Fr 06.11 « abgerechnet », « Ist-Zeit fehlt 1 » (vérifié au navigateur).
+  Banc `mq2-zeitbefunde-demo.test.js` 3/3 ; mutant (appel retiré) → ① rouge, vérifié puis restauré.
+- Monde selon l'heure (comme le check-in de seedPalette.heute.js) : `planPalette(montag, jetzt)`.
+  Avant lundi 00:00 (heute-frei.png) : toute la KW 46 confirmée samedi soir, aucune « Schichten bestätigen » ;
+  dès lundi : Mi geändert, Fr offen, Sa dazugekommen (plan.png, inchangé).
+- FG : Fahrt du lundi (MA-14) reçue samedi ; Fahrt du mercredi (MA-13 fährt) reçue samedi ; Fahrt du mardi
+  (MA-14 fährt, 06:15) proposée lundi 06:00 → heute-frei sans « Ich komme? », heute-vor « Ich komme? Di., 10.11. ».
+- state:ln du monde palette (fragment Stunden) : KW 40–45 geprüft sauf BS-014 Do/Fr 29.–30.10. (angefordert) et
+  BS-014 Fr 06.11. (abgelehnt, « Unterschrift fehlt »). `lnOffenFuerMa` sur ce seed : 3 + les deux BS-021 (LN digital du Sakra).
+- Reste : App.jsx L1464 `setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})))` — les semeurs LN
+  génériques de la démo écrivent aussi dans le monde palette (26.10.|0|3 hochgeladen, 02.11.|0|0 abgelehnt « unleserlich »,
+  02.11.|0|1 hochgeladen) → Heute frei montre « 2 Leistungsnachweise offen · BS-021 02.11. ». Jeton demandé.

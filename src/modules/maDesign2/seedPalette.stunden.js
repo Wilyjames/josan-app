@@ -53,7 +53,7 @@ function woche(monday, tage) {
   return { tag: weekTagFor(mo), monday: mo, blocks };
 }
 
-/** { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden } — KW 40–45 et KW 47
+/** { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden, ln } — KW 40–45 et KW 47
  *  (la KW 46 vient du fragment Plan ; l'assembleur range les semaines par date). */
 export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   const mon = (wochenZurueck) => { const m = new Date(montagKw46); m.setDate(m.getDate() - 7 * wochenZurueck); return m; };
@@ -105,7 +105,20 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
   ];
   // stammdaten.vertragsWochenstunden : « Vertrag 40 h/Woche » (sonst Standard + Hinweis « fehlen »)
   const vertragsWochenstunden = { [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
-  return { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden };
+  // state:ln (rec v1 de ln/logic.js, clé `${tag}|${bloc}|${jour}`) : heute-frei.png « 3 Leistungsnachweise offen ·
+  // BS-014 · Fr., 06.11. abgelehnt: Unterschrift fehlt · +2 weitere ». Tout le reste de KW 40–45 est geprüft ;
+  // ouverts dans l'app : BS-014 Do/Fr 29.–30.10. (angefordert, pas de rec) et BS-014 Fr 06.11. (abgelehnt) ; BS-021
+  // Mo/Di 02.–03.11. sans rec : leur LN est le LN digital du Sakra (« Zur Unterschrift », fragment Heute de 1b).
+  const ln = {};
+  for (const w of weeks.filter((x) => x.monday < mon(0).toISOString())) for (const e of weekEinsaetze(w).filter((x) => x.name === PALETTE_ICH)) {
+    const key = `${w.tag}|${e.block}|${e.tag}`;
+    if (w === kw45 && e.baustelle === "BS-021 · Hafenblock") continue;   // LN digital du Sakra (Zur Unterschrift, fragment Heute)
+    if (w === weeks[ALT.length - 1] && (e.tag === 3 || e.tag === 4)) continue;   // KW 44 Do/Fr 29.–30.10. : angefordert (« +2 weitere »)
+    ln[key] = w === kw45 && e.tag === 4
+      ? { st: "abgelehnt", wer: PALETTE_ICH, ts: ts(4), fileId: "palette-ln-0611", fname: "LN_BS-014_06.11.pdf", motiv: "Unterschrift fehlt", pruefer: "MA-2", pruefTs: ts(6) }
+      : { st: "geprueft", wer: PALETTE_ICH, ts: `${w.monday.slice(0, 10)}T18:00:00.000Z`, fileId: `palette-ln-${key}`, fname: "LN.pdf", pruefer: "MA-2", pruefTs: `${w.monday.slice(0, 10)}T19:00:00.000Z` };
+  }
+  return { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden, ln };
 }
 
 /** Assemblage (seedPalette.js de 1b) : `stammdaten.vertragsWochenstunden` se pose dans les stammdaten du
