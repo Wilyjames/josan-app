@@ -12,3 +12,27 @@ Ordre de Wilfrid (03:42Z, par B). Base : prod d74040e7a0 + 48c4cdc3a7 (240400). 
 ## État
 - 08.11 : 260100 vert.
 - 08.11 : RENDU 260100 (bancs-gardes verts, wache1 = rouge de la base). RECYCLE B.k7 (428k tokens) : 240500 et 260200+ à une fenêtre neuve.
+
+## 240500 — pièce jointe PDF dans le groupe Dispo (B.k7-r)
+- Base : fusion de 43f74928ae (B.k5, 240100-240300). Le manifeste « ausstehend » est l'union des deux côtés ; 240500 = koerper:dispo_gruppe_senden.
+- dispo_gruppe_senden = 240300 + bloc ANHANG :
+  - dateiId : forme [A-Za-z0-9_-]{1,80} ;
+  - la pièce app_state 'file:<id>' existe et l'appelant la lit (app_state_lesbar) ;
+  - le type stocké est application/pdf ;
+  - seulement sur une nachricht ou une empfehlung ;
+  - dateiName vient de la pièce stockée.
+- Banc gruppe-anhang-pglite : 10/10, 4 mutants tués. Contre-preuve : 8 rouges sur 240300 seule.
+- DÉCIDÉ : PDF seul, parce que c'est le manque nommé (97rn) ; élargir aux images serait un create or replace d'une ligne.
+- DÉCIDÉ : dispo_gruppe_zurueckziehen n'est pas touché (le contenu d'un message retiré reste dans inhalt, comme avant), parce que c'est hors du manque et que ce serait une réécriture d'une fonction acceptée. Constat transmis à C.aud-droits.
+
+## Carte 260200+ (grep du 08.11, base 5548a1b9c5) — corrige ldou point par point
+| # | Ordre de B | Constat (grep) | Suite |
+|---|---|---|---|
+| 1 | kanal Schicht / Baustelle | EXISTE dans app_state : chat:konv:* (fils Schicht et Bau b_<woche>_b<block>, Abt a_<abt>_<slug>) ; team_faden_runde (202000), ma_chat_umfrage/termin/sprache s'y accrochent. Pas de table. ldou « Baustelle MANQUE » est inexact (INTERACTIONS CH-01 BRANCHÉ). | rien côté serveur |
+| 2 | réponse MA au fil Dispo | state:dispomsgs est interne à la Dispo (_dispo_nachricht_ich exige un compte Dispo). Le MA répond à la Dispo par son fil Abt / Bau (CH-02, CH-03). | DÉCIDÉ : pas de pont MA → dispomsgs, parce que ce serait ouvrir un magasin interne Dispo à une session MA (fuite) ; le fil Abt existe |
+| 3 | Gesendet | team_eingaenge_lesen rend déjà au MA SES envois (202100). Le « statut » vit dans chaque magasin (state:antraege, sonstige_antraege…). Constat INTERACTIONS NO-06 : team_eingang_melden n'a AUCUN appelant client. | côté client (appeler eingangMelden), pas de migration |
+| 4 | team_aufgaben | teamAufgabe.js écrit dans state:koordination.todos ; le MA ne lit jamais « Aufgabe » (v23). AN-06 passe par team_anforderung. | DÉCIDÉ : pas de table team_aufgaben, parce que l'existant (Anforderung + todos) porte le flux |
+| 5 | Brett-Quittung | state:anschlaege + state:anschlag_lesungen BRANCHÉS (AU-01..04) ; state:brett/brettack en lecture seule. | rien |
+| 6 | compteur des non-lus | chat_ungelesen_tabellen + team_alle_gelesen_setzen existent ; NO-04 pastilles BRANCHÉES côté client. | rien côté serveur |
+| 7 | Gruppe verlassen | MANQUE SERVEUR (CH-06). mitglieder_setzen retire par DELETE. | 260200 : sortie ARCHIVÉE (sans DELETE) |
+| 8 | cloche Unterweisung | team_gruppe_senden avec bestaetigung : à vérifier | après 260200 |
