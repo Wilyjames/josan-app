@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-11-08T05:06:01.892Z",
+  "erzeugtAm": "2026-11-08T05:30:15.901Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -133,7 +133,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "anfrage_annehmen": {
@@ -193,7 +194,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "app_speicher_statistik": {
@@ -275,7 +277,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "app_state_eigen_viele_lesen": {
@@ -365,7 +368,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "app_state_schreibbar": {
@@ -444,7 +448,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "aufrechnung_freischalten": {
@@ -495,7 +500,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "baustelle_loeschen_vorschau": {
@@ -557,6 +563,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "tabellen_klassen"
      ]
     },
@@ -630,6 +637,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "tabellen_klassen"
      ]
     },
@@ -700,7 +708,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "betriebsdaten_zaehlen": {
@@ -780,7 +789,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "direkt_konversation_oeffnen": {
@@ -833,6 +843,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "zuweisungen"
      ]
     },
@@ -1512,7 +1523,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "kosten_zuordnung_bestaetigen": {
@@ -1565,7 +1577,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "kosten_zuordnung_manuell": {
@@ -1619,7 +1632,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "kosten_zuordnung_zuruecksetzen": {
@@ -1672,7 +1686,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "kraftstoff_anfrage_einreichen": {
@@ -1730,6 +1745,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "zuweisungen"
      ]
     },
@@ -1780,7 +1796,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "kv_tabellen_lesen": {
@@ -2002,7 +2019,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "ln_pruefen": {
@@ -2063,6 +2081,7 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -2122,6 +2141,7 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -2182,6 +2202,7 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -2291,7 +2312,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "ma_chat_sprache_ablegen": {
@@ -2727,7 +2749,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "nicht_stoeren_lesen": {
@@ -2868,7 +2891,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "plan_woche_lesen": {
@@ -2940,6 +2964,7 @@
       "pg_catalog.pg_constraint",
       "plan_spalten_rechte",
       "profiles",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -3000,6 +3025,7 @@
       "pg_catalog.pg_constraint",
       "plan_spalten_rechte",
       "profiles",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -3093,7 +3119,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "push_geraet_eintragen": {
@@ -3144,7 +3171,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "push_kette_bereit": {
@@ -3217,7 +3245,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "schicht_ablehnen": {
@@ -3273,6 +3302,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -3329,6 +3359,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -3385,6 +3416,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "wochenplan_versand"
      ]
     },
@@ -3470,7 +3502,8 @@
       "plan_bloecke",
       "plan_wochen",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "stammdaten_fiche_schreiben": {
@@ -3526,7 +3559,8 @@
       "plan_bloecke",
       "plan_wochen",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "stammdaten_fichen_lesen": {
@@ -3595,7 +3629,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "tankbeleg_pruefen": {
@@ -3654,7 +3689,8 @@
       "plan_wochen",
       "profiles",
       "schicht_zeilen",
-      "schichten"
+      "schichten",
+      "storage.objects"
      ]
     },
     "team_alle_gelesen_setzen": {
@@ -4062,6 +4098,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "verlauf_domaenen"
      ]
     },
@@ -4233,6 +4270,7 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "tabellen_klassen"
      ]
     },
@@ -4302,14 +4340,15 @@
       "profiles",
       "schicht_zeilen",
       "schichten",
+      "storage.objects",
       "wochenplan_versand"
      ]
     }
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 1259,
-    "triggers": 459,
+    "fonctions": 1260,
+    "triggers": 460,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
    "regles": [

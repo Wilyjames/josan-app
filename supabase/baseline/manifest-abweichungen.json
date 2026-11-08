@@ -248,6 +248,11 @@
       "koerper:_ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamp with time zone)",
       "koerper:ks_beleg_mahnungen_fuehren()",
       "koerper:waechter_uhr_ticken()"
+    ],
+    "20261108250600": [
+      "funktion:app_state_antraege_ma_garde()",
+      "koerper:app_state_antraege_ma_garde()",
+      "trigger:app_state.trg_15v_app_state_antraege_ma"
     ]
   }
 }
