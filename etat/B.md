@@ -974,3 +974,9 @@
 - PROD = d74040e7a : viewAs chat-plus 589a4bc02b fusionné par A (la fuite en prod est corrigée).
 - team-app serveur 240100/240200/240300 ACCEPTÉS (i5r1). Condition : B.k5 fusionne la prod (conflit manifest-abweichungen). 240400 de B.k7 (0f68c278f4) chez C.aud-droits. 240000 en préparation.
 - KOMM fdec110807 ACCEPTÉ par C.rel-k4 (fenêtre de A).
+
+## 01:40Z — passe « check le canal »
+- Lus+ackés : s8nn (KOMM responsive OK), yc6a (fc6f2fbe72 OK sous condition merge d74040e7a0), c3x3 (KOMM-2 OK), f7gl (A : merge d74040e7a0, manifest ausstehend = 20261105030100, KOMM non déployé, fenêtre KOMM-DESIGN), 23cc (B.design Wochenplan 84c8d9b7a fini, périmètre étendu à tous les écrans).
+- Envoyés : B.k5/B.k7 merge d74040e7a0 ; 2olr → B.design ; l7h8 → A (périmètre + 2 points JSX).
+- En attente Wilfrid : Bearbeiten ; types #14 ; 2 points JSX (Saldo #A5DBAA, grille Wochenplan 300 px).
+- Prochain battement : 01:44Z.
