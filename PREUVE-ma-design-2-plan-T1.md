@@ -1,0 +1,13 @@
+# PREUVE — Plan 2b · claude/ma-design-2 @ 8384f4e767 (demande C o8d7 / A vazb) — bancs + charte + dist
+Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contient la prod 1e070f0f67 et ma-v22-k5 a24f7a5494).
+
+- Invariants 22520/1901/21440. ESLint des fichiers du commit 8384f4e767 : 0.
+- maDesign2 + ma-design + maTabbar + maHeute + hotfix-0211 : 178/178.
+- Charte : base fe359b50aa = klassen 1, schrift 34 ; tête = klassen 0, schrift 33, 0 nouveau → mieux que la base.
+- Hex : commits 2b af488b921a et 8384f4e767 → hex seulement dans tokens.js (teamMa14/16/18 + variantes Nacht).
+- Dist : seed-prod-banc exit 0 (6 marques). Seed Tankbeleg (pal-kf-118/121, « BÜ Lindenweg », « Hafenblock · Weiche 12 ») : ABSENT du bundle. `state:fuelreq` est une clé de prod légitime.
+- MAJEUR (hérité de la coque, pas de 2b) : `SEED_PALETTE_NAV` de src/modules/maTabbar/seedPalette.maTabbar.js est dans dist/assets/App-*.js : `Object.freeze({name:"MA-13",rolle:"Sakra",pastillen:Object.freeze(...)})`.
+  - seedPalette.js fait `if (!import.meta.env.DEV) return basis;` puis `import.meta.glob("../**/seedPalette.*.js", { eager: true })`. Vite hisse les imports eager au niveau du module, et `Object.freeze(...)` n'est pas éliminé (appel tenu pour un effet de bord).
+  - Les autres fragments (des fonctions) ne laissent aucune trace.
+  - Le fragment est aussi présent sur claude/ma-design (coque) → propriétaire : coque / maTabbar (A1, B2).
+  - Pour corriger : un objet littéral sans Object.freeze, une fonction, ou `/*#__PURE__*/` ; et ajouter « SEED_PALETTE_NAV » ou « rolle:`Sakra` » aux marques de seed-prod-banc.
