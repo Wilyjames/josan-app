@@ -205,3 +205,10 @@ TESTS
 - À demander à B : son accord pour optional.css.
 
 - 02:48Z : DÉCISION Wilfrid .mx-side = A : sur bureau, la MA-App prend le menu de la palette (dk-*).
+
+## DÉCISIONS DE WILFRID (08.11, 02:50Z) pour la carte cmp/INTERACTIONS.md
+- D1 A, D2 A, D3 A, D5 B (Verwaltung), D7 A, D9 A, D10 A.
+- D11 : a oui, b non, c oui, d oui.
+- #14 A ; Bearbeiten : non.
+- Menu de gauche sur bureau : .mx-side repris (A).
+- Onglet d ouverture : EN ATTENTE.

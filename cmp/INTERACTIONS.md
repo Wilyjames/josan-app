@@ -362,3 +362,10 @@ Principe : **serveur avant écran** ; **KOMM-DESIGN et B1 ensemble** (même inte
 **Étape 6 — DISPO-AUTRE (hors fenêtres, à attribuer)** : PR-07 (PSA dans Durchführung), EI-09 (routage unique), AV-03 (blocage Schulung), LN-07, MT-04 côté Material, NW-01 côté Verwaltung, EI-10 côté `antr`.
 
 **Contrôle final** : rejouer chaque « test aller-retour » avec un compte MA et un compte Dispo réels (jamais en viewAs : en viewAs les lectures RPC se font avec le compte Dispo et rien n'est écrit).
+
+## DÉCISIONS DE WILFRID (08.11, 02:50Z) pour la carte cmp/INTERACTIONS.md
+- D1 A, D2 A, D3 A, D5 B (Verwaltung), D7 A, D9 A, D10 A.
+- D11 : a oui, b non, c oui, d oui.
+- #14 A ; Bearbeiten : non.
+- Menu de gauche sur bureau : .mx-side repris (A).
+- Onglet d ouverture : EN ATTENTE.
