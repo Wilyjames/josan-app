@@ -72,3 +72,14 @@ Reste, avec son propriétaire :
  · .acc déjà neutre sous .maapp (ma-start.js r363.8) ; boutons Bestätigen / Noch unsicher / Ablehnen : libellé entier (passe à la ligne) ;
  · reste : LN BS-021 « Version 2 · 2/5 » (5 zones : autre modèle ou feuilles), Unterweisung « Arbeiten im Gleisbereich · bis Di., 10.11. »
    (source = l'Unterweisung de Team, pas l'Aushang), « Profil · Sakra » du panneau (rolle non passé par App.jsx).
+
+## Écarts tolérés (A)
+| # | Écart | Image côte à côte | Décision |
+|---|---|---|---|
+| T1 | nach : « PSA & Kleidung bestätigen » et « Präsenz deines Teams melden » absents (heute-nach.png les garde après la Schicht) | `RAPPORTS/MA-DESIGN/nach-psa-praesenz-toleriert.png` (gauche image, droite app) | A 07:07Z : NON au changement, la règle et le banc ma-cablage-heute ④ restent ; une Schicht finie ne demande ni PSA ni Präsenz. Masque C.rel-k4 (A) sur ces deux lignes. Brut nach 13,18 %. |
+
+État 08.11 · Plan (2b fusionné sur cette tête, app-uhr.cjs KW 46, bandes 120 + tol 3) : 7,69 % → 6,17 %.
+ · Ablehnen / Noch unsicher / Bestätigen : libellés entiers sur une rangée à 390 (12,5 px, jeu serré), passe à la ligne plus étroit ;
+ · « Nur unbestätigte zeigen » : cible 44 px hors du flux (19 px sous le bandeau, comme l'image) ;
+ · bande Josan de fin de page masquée dans le monde palette seulement (DEV, html[data-welt=palette]) : le Führerschein de KW 49 l'allumait sous Plan, Stunden… ;
+ · .mx-mnav : pas touché (2b garde son 44×44, Stunden seul).
