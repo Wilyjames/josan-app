@@ -15,6 +15,9 @@
 //  ⑦ groupe Dispo : épingler, lire, limite de 3, retrait
 //  ⑧ le droit : catalogue, semis aux trois rôles, rien rendu au second passage ;
 //     la table dit sa classe ; anon n'exécute rien
+//  ⑨ un compte HORS Dispo qui PORTE le droit (Anna, Mitarbeiter, via role_permissions) :
+//     42501 partout, id existant comme absent — MUTANT ANHEFTEN_MUTANT=2 (porte
+//     « dispo_gruppe_mitglied » ôtée, M2 de C.aud-droits yk3t) : ⑨ tombe
 //  Tout INVENTÉ (monde team-t2k, plus Ina, Dispo).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -59,12 +62,24 @@ beforeAll(async () => {
   db = await weltAufbauen();
   await db.query("insert into auth.users (id, email) values ($1, 'ina.innen@t2k.test')", [INA]);
   await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'ina.innen@t2k.test', 'disposition', 'verwaltung', 'Ina Innen', true)", [INA]);
+  await mutantSetzen();
+}, 180000);
+afterAll(async () => { if (db) await db.close(); });
+
+/** Les mutants : posés au départ, et de nouveau après le second passage de la migration (⑧),
+ *  qui sinon rendrait la fonction d'origine aux cas suivants. */
+async function mutantSetzen() {
   if (process.env.ANHEFTEN_MUTANT === "1") {   // ROUGE prouvé : sans la vérification « beteiligt », ③ doit tomber
     const src = (await eins(db, "select pg_get_functiondef('public._dispo_anheften(text,text,boolean)'::regprocedure) as d")).d;
     await db.exec(src.replace("if v_m is null or not public._dispo_nachricht_beteiligt(v_m, ich, (select o_email from public._dispo_nachricht_ich()), 'beide') then", "if v_m is null then"));
   }
-}, 180000);
-afterAll(async () => { if (db) await db.close(); });
+  if (process.env.ANHEFTEN_MUTANT === "2") {   // ROUGE prouvé (M2, yk3t) : sans la porte « membre de la Dispo », ⑨ doit tomber
+    const src = (await eins(db, "select pg_get_functiondef('public._dispo_anheften(text,text,boolean)'::regprocedure) as d")).d;
+    const neu = src.replace("if ich is null or not public.dispo_gruppe_mitglied(ich)\n     or not public.hat_recht_fuer", "if ich is null\n     or not public.hat_recht_fuer");
+    if (neu === src) throw new Error("M2 : motif introuvable");
+    await db.exec(neu);
+  }
+}
 
 describe("dispo · épingler un message (schreiben.chat_anheften)", () => {
   it("① la table ne se lit ni ne s'écrit en direct", async () => {
@@ -159,6 +174,7 @@ describe("dispo · épingler un message (schreiben.chat_anheften)", () => {
     expect(await rollen()).toEqual(["administrator", "geschaeftsfuehrung", "teamleiter"]);
     await db.query("delete from public.role_permissions where permission = 'schreiben.chat_anheften' and rolle::text = 'teamleiter'");
     await spielen(db, MIG);                                                      // second passage : rien n'est rendu
+    await mutantSetzen();
     expect(await rollen()).toEqual(["administrator", "geschaeftsfuehrung"]);
     expect(await dmPin("tom", await dm("tom", "eva"))).toBe("42501");          // Tom a perdu le droit
     expect((await eins(db, "select klasse from public.tabellen_klassen where tabelle = 'dispo_chat_angeheftet'")).klasse).toBe("betrieb");
@@ -166,5 +182,24 @@ describe("dispo · épingler un message (schreiben.chat_anheften)", () => {
     expect(fn).toBeNull();
     const intern = (await eins(db, "select string_agg(p.proname, ',') f from pg_proc p where p.proname in ('_dispo_anheften', '_dispo_anheft_faden') and has_function_privilege('authenticated', p.oid, 'execute')")).f;
     expect(intern).toBeNull();
+  });
+
+  it("⑨ un compte hors Dispo qui porte le droit : refusé partout, id existant comme absent", async () => {
+    const rollen = (await db.query("select unnest(public.rollen_von($1))::text r", [KONTEN.anna.sub])).rows.map((x) => x.r);
+    expect(rollen.length, "Anna a un rôle").toBeGreaterThan(0);
+    for (const ro of rollen) await db.query("insert into public.role_permissions (rolle, permission) values ($1, 'schreiben.chat_anheften') on conflict do nothing", [ro]);
+    try {
+      expect((await eins(db, "select public.hat_recht_fuer($1, 'schreiben.chat_anheften') b", [KONTEN.anna.sub])).b, "Anna PORTE le droit").toBe(true);
+      const g = await dg("tom");
+      const d = await dm("tom", "eva");
+      expect(await dgPin("anna", g), "groupe, id existant").toBe("42501");
+      expect(await dgPin("anna", "dg-gibts-nicht"), "groupe, id absent").toBe("42501");
+      expect(await dmPin("anna", d), "DM, id existant").toBe("42501");
+      expect(await dmPin("anna", "dm-gibts-nicht"), "DM, id absent").toBe("42501");
+      expect(await lebend(g)).toBe(0);
+      expect(await lesen("anna")).toBe("42501");
+    } finally {
+      for (const ro of rollen) await db.query("delete from public.role_permissions where rolle::text = $1 and permission = 'schreiben.chat_anheften'", [ro]);
+    }
   });
 });
