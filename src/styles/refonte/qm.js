@@ -159,6 +159,32 @@ ${k(".qmu-rest-t", Q)}{font-size:14px;font-weight:650;color:var(--tinte)}
 @media(min-width:821px){
  ${k(".qmu-btn", Q)}{min-height:28px;padding:0 9px}
 }
+/* == ANKER-css-seite-qm == L écran en ordre : le compte d un Raum DANS sa puce, aucune bande
+   vide sous une liste, les quatre sections du bas en cartes comme les Räume, les sources muettes
+   en liste calme, et au téléphone « Öffnen » à droite de son fait au lieu d une barre pleine
+   largeur sous chaque ligne. Rien ne se cache, aucun texte ne bouge. */
+${k(".qmu-phase-raum", Q)}{padding:0 3px 0 10px;gap:6px}
+${k(".qmu-phase-raum>.qmu-z", Q)}{min-height:18px;padding:0 7px;background:var(--flaeche);color:var(--tinte)}
+${k(".qmu-raum>.qmu-liste,.qmu-phase .qmu-liste,.qmu-rest>.qmu-liste", Q)}{padding-bottom:0}
+${k(".qmu-raum>.qmu-liste:last-child", Q)}{border-bottom:0}
+${k(".qmu-rest", Q)}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:var(--rf-qm-schatten);padding:16px 18px;gap:10px}
+${k(".qmu-rest>.qmu-liste", Q)}{margin:0 -18px;border-bottom:0}
+${k(".qmu-rest>.qmu-liste>.qmu-f:last-child", Q)}{border-bottom:0}
+${k(".qmu-raum .qmu-stumm", Q)}{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:10px 14px}
+${k(".qmu-raum .qmu-stumm>.qmu-stumm-t", Q)}{padding-bottom:6px}
+${k(".qmu-raum .qmu-stumm>.qmu-stumm-p", Q)}{background:transparent;border-radius:0;border-top:1px solid var(--linie-weich);padding:6px 0;color:var(--tx-muted);line-height:1.4}
+@container qmu (min-width:640px) and (max-width:999px){
+ ${k(".qmu-phasen>.qmu-phase:last-child:nth-child(odd)", Q)}{grid-column:1/-1}
+}
+@container qmu (max-width:420px){
+ ${k(".qmu-f:not(:has(>.qmu-z))", Q)}{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic t btn" "ic n btn"}
+ ${k(".qmu-f:has(>.qmu-z):has(>.qmu-btn)", Q)}{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"ic t z btn" "ic n n btn"}
+ ${k(".qmu-f>.qmu-btn", Q)}{justify-self:end;align-self:center;width:auto;min-width:88px}
+ ${k(".qmu-f:not(:has(>.qmu-f-ic))", Q)}{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:4px 10px}
+ ${k(".qmu-f:not(:has(>.qmu-f-ic))>*", Q)}{flex:0 1 auto;max-width:100%;text-align:left}
+ ${k(".qmu-f:not(:has(>.qmu-f-ic))>.qmu-btn", Q)}{margin-left:auto;width:auto}
+}
+/* ---- fin ANKER-css-seite-qm ---- */
 `;
 
 // ---- 64 · Abweichungen & Maßnahmen (.nk) ----
