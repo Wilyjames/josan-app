@@ -13,7 +13,7 @@ import path from "node:path";
 import process from "node:process";
 
 const ref = process.argv[2] || "88eef738c7";
-const MIGF = "supabase/migrations/20261108270900_waechter_uk_bedarf_berlin.sql";
+const MIGF = "supabase/migrations/20261108270900_w532_uk_berlin_tag_ohne_timestamp_date.sql";
 const BANC_B = "src/__tests__/ma-heute-srv/uk-berlin-tag-wanduhr-pglite.test.js";
 const BANC_NR = "src/__tests__/pose-270900/nicht-regression-270900.test.js";
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" });

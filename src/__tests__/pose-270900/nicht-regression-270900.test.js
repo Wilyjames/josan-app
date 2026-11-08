@@ -20,7 +20,9 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, MIG, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 const ALT = "20261108250800_waechter_uk_bedarf.sql";
-const NEU = "20261108270900_waechter_uk_bedarf_berlin.sql";
+// A 08.11 17:40Z : la 270900 POSÉE en staging est celle de SUITE-W (w532, comportement identique + garde ①b) ;
+// la variante waechter_uk_bedarf_berlin de B.sondes n'est pas fusionnée (même numéro). Le banc suit la posée.
+const NEU = "20261108270900_w532_uk_berlin_tag_ohne_timestamp_date.sql";
 // sha256 de 250800 sur coord/train-ecrans-1 @ 776a7526b9 (posée en staging : ne change plus)
 const ALT_SHA = "51f86ca1ae651d8871d201ec849e9f8c8f392d09af74807e19afdd1795dd0a38";
 
@@ -51,7 +53,9 @@ describe("pose 270900 · non-régression de _uk_js_berlin_tag", () => {
   it("la définition vivante dit son fuseau (rouge sans 270900)", async () => {
     const def = (await db.query("select pg_get_functiondef('public._uk_js_berlin_tag(text)'::regprocedure) d")).rows[0].d;
     expect(def).not.toMatch(/\(p::timestamp\)::date/);
-    expect(def).toContain("(p::timestamp at time zone 'Europe/Berlin') at time zone 'Europe/Berlin'");
+    expect(def).toContain("perform p::timestamp");           // garde ①b : une heure invalide reste refusée
+    expect(def).toContain("left(p, 10)::date");              // heure locale de Berlin : son jour, sans passer par timestamp::date
+    expect(def).toContain("at time zone 'Europe/Berlin'");   // instants (Z / décalage) : jour de Berlin
   });
 
   it("le jour de Berlin aux bornes minuit / DST, quel que soit le fuseau de session", async () => {
