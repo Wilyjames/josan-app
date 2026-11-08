@@ -82,7 +82,7 @@ describe("MaterialMa", () => {
     const r = html();
     expect(r.indexOf("Absperrgitter")).toBeLessThan(r.indexOf("Handlampe"));
     // Gegenprobe 2 : ohne gruppe fehlt die Bildzeile « Beleuchtung · 2 Stück » (ROT, wenn die Karte die Gruppe nicht läse)
-    MAT = { laedt: false, inventar: inv.map(({ gruppe, ...a }) => a), rueckgaben: [], bewegungen: folge };
+    MAT = { laedt: false, inventar: inv.map((a) => { const k = { ...a }; delete k.gruppe; return k; }), rueckgaben: [], bewegungen: folge };
     expect(html()).not.toContain("Beleuchtung · 2 Stück");
   });
 });
