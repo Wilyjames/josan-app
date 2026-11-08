@@ -1454,3 +1454,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B1-r7 INTERROMPUE : ajout chat/MaTeamHeld + chat/ChatTermin à SANS_DEFAUT (masquage) → annuler ; ChatTermin = KOMM-10 ; MaTeamHeld corriger ou entrée justifiée (comme TabBadges) + mutant.
 - B3 relancée (fb132094f0 toujours). Consigne « 0 entrée ajoutée » à toutes les fenêtres.
 - 11:57Z : A p9g3 → 270700 (surcharges p_ma ma:<id>, définitif) confié B.ks2-r après 270600. aud-droits pz6i : ACCEPTÉ E8 dépassé, attend tête n/m.
+- 11:58Z : B.ks2-r RENDU 270600 00c875ca7c relayé rel-trig/aud-droits/A ; gardes EXIT à venir avec 270700.
