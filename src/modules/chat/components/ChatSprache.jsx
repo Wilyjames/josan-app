@@ -116,12 +116,14 @@ export default function SpracheAufnahme({ tt = (s) => s, onSenden, onPhase = nul
 let laufend = null;   // une seule lecture à la fois dans la page
 
 /** Le lecteur dans la bulle. `sprache` = { id, dauerMs, welle } du message. */
-export function SpracheBlase({ sprache, tt = (s) => s, repo = spracheRepository }) {
+export function SpracheBlase({ sprache, tt = (s) => s, repo = spracheRepository, abgelaufen = false }) {
   const [phase, setPhase] = useState("bereit");   // bereit | laedt | spielt | pause | fehler
   const [anteil, setAnteil] = useState(0);
   const audioRef = useRef(null);
   useEffect(() => () => { const a = audioRef.current; if (a) { a.pause(); if (laufend === a) laufend = null; } }, []);
   if (!sprache || !sprache.id) return null;
+  // 08.11.2026 · vocaux 90 jours (20261108220400) : échue, la note se dit, sans lecteur ni appel au serveur.
+  if (abgelaufen) return <div className="spr-blase spr-abgelaufen fns" data-anker="ma-chat.sprache.abgelaufen">🎤 {tt("Sprachnachricht abgelaufen")}</div>;
   const welle = sprache.welle && sprache.welle.length ? sprache.welle : Array.from({ length: 24 }, () => 30);
   const umschalten = async () => {
     const a0 = audioRef.current;
