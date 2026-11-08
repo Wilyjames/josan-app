@@ -19,6 +19,7 @@ import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
 import { gruppenServer } from "../chat/gruppen.js";
 import { lnRepository } from "../ln/repository.js";
+import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js";
 
 /** Le contact d'Einweisung du Zusatz → le mot de la ligne (« Einweisung SAS »). */
 const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
@@ -78,13 +79,19 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   // « Lu » = toutes les sources datées sont là : Mappe + LN (basisGelesen, la règle de tunLeer chez l'hôte),
   // Fahrgemeinschaft et Kraftstoff réussis. L'état du Kraftstoff se lit au cache (même clé que useKraftstoff).
   const qc = useQueryClient();
+  // n°39 (interaktion.invalidation-clefs) : la Unterweisung se confirme dans Team (TeamGruppen, son propre état), pas ici.
+  // Au retour sur Heute, la ligne doit déjà être partie — pas après staleTime (30 s) ni le balayage des 15 s : Heute
+  // invalide SA clé à chaque montage. Jamais en vue empruntée (rien n'y est lu).
+  useEffect(() => { if (!nurLesen) qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }, { cancelRefetch: false }); }, [qc, nurLesen]);
   const kfStatus = qc.getQueryState(["kraftstoff", "uebersicht", (me && me.id) || "?"]);
   // C 11:06Z : la Unterweisung de Team (team_gruppen_meine) compte aussi — sauf en vue empruntée, où elle n'est jamais lue.
   // A 12:28Z (css 9nzm, S1) : le Leistungsnachweis aussi. L'hôte (useMaLnOffen) rend une liste — vide — avant que
   // state:ln soit lu, donc basisGelesen passait vrai ~600 ms trop tôt (« 3 offen · 0/3 » puis « 4 offen · 0/4 »).
   // La même lecture, la même clé, le même cache que l'hôte (useMaLnOffen / useSakraLn) : aucun appel de plus.
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
-  const gelesen = !!basisGelesen && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
+  // A 13:44Z (DEV palette seulement) : les documents du monde palette se sèment après le montage ; toujours vrai ailleurs.
+  const saatBereit = usePaletteSaatBereit();
+  const gelesen = !!basisGelesen && saatBereit && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
   const { liste, erledigt } = useMemo(() => {
     // L'ordre de la palette (heute-*.png), le même dans chaque groupe : les documents, la Schicht (PSA, Einweisung,
     // Präsenz), les LN manquants, puis Unterweisung, Fahrgemeinschaft, Tankbeleg, et les Schichten à confirmer.

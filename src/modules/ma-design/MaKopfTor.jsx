@@ -18,6 +18,7 @@ import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
+import { usePaletteSaatBereit } from "./paletteSaat.js";
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -27,12 +28,51 @@ const rechtsVon = (el) => {
 // Palette : la cloche et l'avatar à droite du salut, rien d'autre (DÉCIDÉ A 04:22Z). Les autres gestes
 // d'avant (Profil, Tutorial, Unterweisung, Suche, Avatar, Abmelden…) passent dans un menu (mx-sheet)
 // ouvert par l'avatar rond : MÊMES onClick, rien de supprimé.
+// L'amorce du tutoriel intégré (profil + sicht, pas d'onClick à elle : elle porte le sien).
+const istAnstoss = (k) => isValidElement(k) && k.props && typeof k.props.profil === "string" && "sicht" in k.props;
+// L'Avatar d'avant (id, name, size ; ni geste ni mot) : une pastille « M » dorée sans texte dans le menu, absente de la
+// maquette — le nom est déjà le titre du menu et l'avatar rond son bouton (css fxwi) : il n'y entre pas.
+const istDekoAvatar = (k) => isValidElement(k) && k.props && "size" in k.props && "name" in k.props
+  && typeof k.props.onClick !== "function" && !k.props.title && !k.props["aria-label"];
 const istHaupt = (k) => isValidElement(k) && k.props && (k.props["data-anker"] === "ma-avatar" || (k.props.who && k.props.who.art === "ma"));
+
+/** Les lignes du menu de l'avatar (mx-sheet) : le Profil, puis les autres gestes d'avant, puis « Frag Josan ».
+ *  Exporté pour le banc (css fxwi : chaque ligne a un mot lisible). */
+export function KopfGesten({ altEl = null, zu = () => {} }) {
+  const rechts = rechtsVon(altEl);
+  const profil = rechts.find((k) => istHaupt(k) && k.props["data-anker"] === "ma-avatar") || null;
+  const neben = rechts.filter((k) => !istHaupt(k) && !istDekoAvatar(k));
+  // Une ligne du menu par geste : son mot (title / aria-label), son icône d'avant, SON onClick ; un geste
+  // sans onClick (TutorialAnstoss, Avatar) est rendu tel quel.
+  const zeile = (k, i) => {
+    const wort = k.props.title || k.props["aria-label"];
+    // css fxwi (A 13:22Z) : aucune ligne sans libellé. L'amorce du tutoriel (TutorialAnstoss : « 🎓 0 / 1 », chapitres vus
+    // de cet écran) reçoit son mot ; elle peut ne rien rendre (bascule fermée), la ligne se tait alors (CSS :has).
+    if (istAnstoss(k)) return (<div key={"t" + i} className="mx-row" data-anker="ma-kopf-tutorial-anstoss">
+      <span className="mx-ri">{k}</span><span className="mx-tx"><b>{tt("Diese Seite erklären")}</b><small>{tt("Kapitel gesehen")}</small></span></div>);
+    if (typeof k.props.onClick !== "function" || !wort) return <div key={"r" + i} className="mx-row">{k}</div>;
+    return (<button key={"g" + i} type="button" className="mx-row" data-anker={k.props["data-anker"] || undefined}
+      onClick={(ev) => { zu(); k.props.onClick(ev); }}>
+      <span className="mx-ri" aria-hidden="true">{k.props.children}</span><span className="mx-tx"><b>{tt(wort)}</b></span><Ic n="chev" /></button>);
+  };
+  return (
+    <div className="mx-rows" data-anker="ma-kopf-gesten">
+      {profil ? zeile(profil, "p") : null}
+      {neben.map(zeile)}
+      <button type="button" className="mx-row" data-anker="ma-kopf-josan" onClick={() => { zu(); josanUeberKnopf(); }}>
+        <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button>
+    </div>);
+}
 
 export default function MaKopfTor({ altEl = null, name = "", daten = null, meId = "", tab = "heute", nurLesen = false, alt = kopfAlt() }) {
   // « 🌙 Nicht stören » : la même lecture que KopfZeile (maHeute), dite dans la ligne de date de la palette.
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
+  // A 14:22Z (DÉCIDÉ) : la bannière de la cloche n'annonce que les avis arrivés APRÈS le premier chargement ; ceux déjà là
+  // se voient par la pastille. La cloche le fait déjà (ankunft.js : sa première lecture est la base). Dans le monde palette
+  // (DEV), le semis écrit encore ses avis après le montage (« Schicht erfasst », demoWeltRest, +3,7 s) : la cloche ne s'y
+  // monte qu'une fois le semis fini, pour que sa première lecture les trouve DÉJÀ LÀ. En production : toujours vrai.
+  const saatBereit = usePaletteSaatBereit();
   const jetzt = new Date();
   let phase, frei = false;
   try { const alle = daten ? heuteSchichten(daten, name, meId, jetzt) : null; frei = !!alle && !alle.length;
@@ -61,38 +101,26 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   if (alt) return altEl;
   const rechts = rechtsVon(altEl);
   const glocke = rechts.filter((k) => istHaupt(k) && k.props["data-anker"] !== "ma-avatar");
-  const profil = rechts.find((k) => istHaupt(k) && k.props["data-anker"] === "ma-avatar") || null;
-  const neben = rechts.filter((k) => !istHaupt(k));
   const zu = () => setMenu(false);
+  // r35 (essai 4) : l'en-tête d'avant nommait la personne en entier ; le menu de l'avatar la nomme encore (« Anna Muster ·
+  // Menü »), pour l'écran comme pour le lecteur d'écran — le salut, lui, ne dit que le prénom.
+  const menuWort = [String(name || "").trim(), tt("Menü")].filter(Boolean).join(" · ");
+  const kopfWort = [tt("Kopfzeile"), String(name || "").trim()].filter(Boolean).join(" · ");
   // Hors Heute : le titre de l'écran (date sans KW) ; Team : le titre seul et son geste à droite (team.png).
   const titel = kopfTitel(tab), nurTitel = kopfNurTitel(tab);
-  // Une ligne du menu par geste : son mot (title / aria-label), son icône d'avant, SON onClick ; un geste
-  // sans onClick (TutorialAnstoss, Avatar) est rendu tel quel.
-  const zeile = (k, i) => {
-    const wort = k.props.title || k.props["aria-label"];
-    if (typeof k.props.onClick !== "function" || !wort) return <div key={"r" + i} className="mx-row">{k}</div>;
-    return (<button key={"g" + i} type="button" className="mx-row" data-anker={k.props["data-anker"] || undefined}
-      onClick={(ev) => { zu(); k.props.onClick(ev); }}>
-      <span className="mx-ri" aria-hidden="true">{k.props.children}</span><span className="mx-tx"><b>{tt(wort)}</b></span><Ic n="chev" /></button>);
-  };
   return (<>
-    <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined}>
+    <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined} aria-label={kopfWort}>
       <span className="mx-hi">
         {nurTitel ? null : <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>}
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
           : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>}
       </span>
       <KopfSlotPlatz />
-      {nurTitel ? null : glocke}
+      {nurTitel || !saatBereit ? null : glocke}
       {nurTitel ? null : <button type="button" className="mx-avb no-print" data-anker="ma-kopf-menu" aria-haspopup="dialog" aria-expanded={menu}
-        title={tt("Menü")} aria-label={tt("Menü")} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>}
+        title={menuWort} aria-label={menuWort} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>}
     </header>
     {menu ? <Sheet titel={name || tt("Menü")} onZu={zu}>
-      <div className="mx-rows" data-anker="ma-kopf-gesten">
-        {profil ? zeile(profil, "p") : null}
-        {neben.map(zeile)}
-        <button type="button" className="mx-row" data-anker="ma-kopf-josan" onClick={() => { zu(); josanUeberKnopf(); }}>
-          <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button>
-      </div>
+      <KopfGesten altEl={altEl} zu={zu} />
     </Sheet> : null}</>);
 }

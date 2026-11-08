@@ -74,7 +74,7 @@ export const MA_APP_CSS = `
 .maapp .mx-hero .mx-acts{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
 .maapp .mx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;font-weight:var(--fw-text);font-size:var(--mx-fs-15-5);white-space:nowrap}
 .maapp .mx-btn svg{width:19px;height:19px}
-.maapp .mx-btn.gold{background:linear-gradient(180deg,color-mix(in srgb,var(--mx-gold),var(--ma-gold-hell) 22%),var(--mx-gold));color:var(--auf-akzent);flex:1;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--mx-gold) 70%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent)}
+.maapp .mx-btn.gold{background:var(--mx-gold);color:var(--auf-akzent);flex:1;box-shadow:inset 0 calc(var(--sp-5) - var(--sp-1)) calc(var(--sp-5) - var(--sp-1)) calc(var(--sp-1) - var(--sp-5)) color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 6px 16px -6px color-mix(in srgb,var(--mx-gold) 70%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent)}
 .maapp .mx-btn.glass{background:color-mix(in srgb,var(--mx-auf-nacht) 9%,transparent);color:var(--mx-auf-nacht);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);padding:0 14px}
 .maapp .mx-btn.here{flex:1;background:color-mix(in srgb,var(--mx-live) 14%,transparent);color:var(--mx-live);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-live) 30%,transparent);cursor:default}
 .maapp .mx-btn.pri{background:var(--mx-nacht);color:var(--mx-auf-nacht)}
@@ -138,12 +138,12 @@ export const MA_APP_CSS = `
 .maapp .mx-avs .mx-av:first-child{margin-left:0}
 
 /* Woche */
-.maapp .mx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:4px 14px 16px}
-.maapp .mx-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;background:var(--grund);font-size:var(--mx-fs-xs);color:var(--tx-muted)}
+.maapp .mx-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;--mxw-r:calc((var(--sp-3) + var(--sp-4)) / 2);--mxw-h:calc((var(--sp-1) + var(--sp-2)) / 4);--mxw-e:max(var(--mxw-h), calc((7 * var(--mx-ziel) + 2 * var(--mxw-r) - 100%) / 2));padding:var(--sp-1) max(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e))) var(--sp-4);margin-inline:min(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e)))} /* 9nzm ① (jeton A 12:58Z, 2b) : la cellule entière est la cible, ≥ --mx-ziel ; gap 0, la pastille garde sa taille (bord transparent : un demi-écart, ou au téléphone ce qu'il faut pour garder la pastille d'avant, (100vw − 2·--sp-7)/7 ; là où 7 cellules tiennent, dessin et positions identiques à la maquette) ; ≤ 359 px la rangée prend 7 × --mx-ziel en débordant de la marge de la carte, sans défilement de la page. */
+.maapp .mx-day{--mxd-b:max(var(--mxw-h), calc((var(--mx-ziel) - min((100vw - 2 * var(--sp-7)) / 7, 100vw - 2 * var(--sp-4) - 6 * var(--mx-ziel))) / 2));min-width:var(--mx-ziel);min-height:var(--mx-ziel);border:solid transparent;border-width:0 var(--mxd-b);display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:calc(13px + var(--mxd-b)) / 13px;background-color:var(--grund);background-clip:padding-box;font-size:var(--mx-fs-xs);color:var(--tx-muted)}
 .maapp .mx-day b{font-size:var(--mx-fs-lg);color:var(--tinte);font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
 .maapp .mx-day i{font-style:normal;font-size:var(--mx-fs-xxs);font-weight:var(--fw-text);color:var(--mx-gold-tief);height:13px}
 .maapp .mx-day.off i{color:var(--mx-blass)}
-.maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}
+.maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}
 .maapp .mx-day.today b{color:var(--mx-auf-nacht)}
 .maapp .mx-day.today i{color:var(--ma-gold-hell)}
 
@@ -181,7 +181,7 @@ export const MA_APP_CSS = `
 .maapp .mx-sh-h .mx-tic{width:42px;height:42px}
 .maapp .mx-sh-h b{display:block;font-size:var(--mx-fs-xl)}
 .maapp .mx-sh-h small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-md)}
-.maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none}
+.maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none;position:relative}.maapp .mx-sh-h .mx-x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles (34) en zone --mx-ziel (M20) */
 .maapp .mx-sh-b{padding:4px 18px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:var(--mx-fs-lg);color:var(--tx-body)}
 .maapp .mx-sh-f{padding:10px 18px 28px;display:flex;gap:8px;flex:none}
 .maapp .mx-sh-f .mx-btn{flex:1}
@@ -528,7 +528,7 @@ export const MA_APP_CSS = `
 .maapp .mx-ch-h .mx-tx{flex:1;min-width:0}
 .maapp .mx-ch-h b{display:block;font-size:var(--mx-fs-lg)}
 .maapp .mx-ch-h small{display:block;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
-.maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none}
+.maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */
 .maapp .mx-ib0:hover{background:color-mix(in srgb,var(--tinte) 6%,transparent)}
 .maapp .mx-cbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--mx-nacht);color:var(--mx-linie-stark);font-size:var(--mx-fs-sm);flex:none}
 .maapp .mx-cbar svg{width:15px;height:15px;color:var(--ma-gold-hell)}
@@ -1057,7 +1057,8 @@ export const MA_APP_CSS = `
 .maapp b{hyphens:auto;-webkit-hyphens:auto}
 .maapp .mx-acts .mx-btn.gold{flex:1 1 150px;white-space:nowrap}
 /* Halo des Helden : Licht als innerer Schatten (wie ma-start.js), kein neuer Verlauf */
-.maapp .mx-hero{background-image:radial-gradient(circle 121px at calc(100% - 54px) 26px,color-mix(in srgb,var(--ma-gold-hell) 26%,transparent),transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 12px 30px -14px color-mix(in srgb,var(--mx-nacht) 55%,transparent)}
+.maapp .mx-hero{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 12px 30px -14px color-mix(in srgb,var(--mx-nacht) 55%,transparent)}
+.maapp .mx-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:calc(var(--sp-7) * 3);height:calc(var(--sp-7) * 3);right:calc(54px - calc(var(--sp-7) * 3) / 2);top:calc(26px - calc(var(--sp-7) * 3) / 2);border-radius:50%;background:color-mix(in srgb,var(--ma-gold-hell) 30%,transparent);filter:blur(calc(var(--sp-7)))}
 
 /* ===== Telefon und Tablet bis 1023 px (im Prototyp: .ph) ===== */
 @media (max-width:1023px){
@@ -1122,6 +1123,27 @@ export const MA_APP_CSS = `
    ne tient même pas seul sur sa ligne finit par « … ». */
 .maapp .macontent.macontent .seg2.wide{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr));flex-wrap:wrap}
 .maapp .macontent.macontent .seg2.wide>button{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* css fxwi (A 13:22Z) : la ligne « Diese Seite erklären » du menu de l'avatar se tait si l'amorce du tutoriel ne rend
+   rien (bascule fermée), et « Kapitel gesehen » ne se dit que sous un compte « 0 / 1 ». */
+.maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss)){display:none}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss-stand:not(.tut-anstoss-fortsetzen))) .mx-tx small{display:none}
+/* C ebhm (A 13:30Z) : « Neue Benachrichtigung » (.nbell-ruf de NotificationBell, position fixed au téléphone, absolute au
+   bureau) recouvrait le héros à 10:00. Dans l'en-tête de la palette elle entre DANS LE FLUX : une ligne pleine sous le
+   salut, qui pousse le contenu, rien de masqué (320 / 390 / 1440). L'enveloppe de la cloche s'efface (display:contents)
+   le temps de la bannière seulement ; la cloche et sa pastille ne bougent pas. */
+.maapp .mx-top:has(.nbell-ruf){flex-wrap:wrap}
+.maapp .mx-top .nbell-wrap:has(> .nbell-ruf){display:contents}
+.maapp .mx-top .nbell-ruf{position:static;order:99;flex:1 0 100%;width:auto;max-width:none;margin:var(--sp-2) 0 0;box-shadow:none}
+/* A 14:22Z (DÉCIDÉ) : elle se retire seule, sans bloquer — entrée puis repli en douceur, calés sur les 9 s de la cloche
+   (RUF_MS, NotificationBell.jsx) : à 9 s elle est déjà repliée quand React la retire. Sans mouvement si l'appareil le demande. */
+@keyframes mx-ruf{0%{opacity:0;max-height:0;margin-top:0}6%,88%{opacity:1;max-height:calc(var(--sp-7) * 3);margin-top:var(--sp-2)}100%{opacity:0;max-height:0;margin-top:0}}
+.maapp .mx-top .nbell-ruf{overflow:hidden;animation:mx-ruf 9s ease both}
+@media (prefers-reduced-motion:reduce){.maapp .mx-top .nbell-ruf{animation:none}}
+/* A 13:34Z (« tout corriger ») : le salut de connexion (.wtoast, WelcomeSplash, fixed en haut, hors de .maapp) passait sur
+   le salut de l'en-tête et le héros. Dans l'app MA il s'affiche en bas : au-dessus de la barre d'onglets au téléphone
+   (60 px = --sp-7 + --sp-3), au bas de l'écran au bureau (pas de barre) — jamais sur le salut ni le héros. */
+.app-bg:has(.maapp) > .wtoast{top:auto;bottom:calc(var(--sp-7) + var(--sp-3) + var(--sp-3) + env(safe-area-inset-bottom))}
+@media (min-width:1024px){.app-bg:has(.maapp) > .wtoast{bottom:var(--sp-6)}}
 /* Bureau (A 08:33Z, point 3) : la barre est le menu de gauche (.mx-side), rien n'est à réserver en bas ; les 120 px de
    maPremium laissaient un vide sous le contenu (Plan 2004/1874, Stunden 1230/1121, Team 2698/2248). La dernière carte
    finit à --sp-6 (padding de .mx-page) du bas, comme dk-*.png ; un écran sans .mx-page (Team) garde --sp-6. */
@@ -1288,8 +1310,8 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 [data-theme="dark"] .maapp .mx-av.mx-av-f{color:var(--mx-nacht)}
 /* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
    posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:var(--mx-team-held-b);box-shadow:inset calc(var(--sp-7) * 2) calc(var(--sp-7) * 2) calc(var(--sp-7) * 3) calc(0px - var(--sp-6)) var(--mx-team-held-a),0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);box-shadow:inset 0 calc(var(--sp-5) + var(--sp-1)) calc(var(--sp-5) + var(--sp-1)) calc(0px - var(--sp-4)) var(--mx-team-aktion-a),0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
