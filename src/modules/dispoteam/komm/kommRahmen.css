@@ -92,7 +92,7 @@
   #komm-maquette.teamapp .comp .typtog{display:inline-flex}
   #komm-maquette.teamapp .comp .typtog[aria-pressed="true"]{color:var(--akzent)}
   #komm-maquette.teamapp .comp #attBtn{display:none}
-  #komm-maquette.teamapp #typeRow .typanh{display:inline-flex}
+  #komm-maquette.teamapp #typeRow .typanh{display:inline-flex;order:-1} /* MJ-E8L : en tête de la bande — à 568 elle défile et « Anhang » finissait hors écran */
   #komm-maquette.teamapp .chead{height:auto;min-height:0;padding-top:0;padding-bottom:0}
   #komm-maquette.teamapp .chead .who small{display:none}
   #komm-maquette.teamapp .chead .av{--s:var(--sp-6)}
