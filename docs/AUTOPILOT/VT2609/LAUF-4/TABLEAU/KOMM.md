@@ -923,3 +923,16 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   1) créer src/components/ZeitFeld.jsx sur le modèle EXACT de src/components/DatumFeld.jsx : il RECOUVRE l'input natif type="time" (value/onChange inchangés), affichage palette « 14:30 Uhr », 44 de haut, jetons, focus/erreur/désactivé, clair et sombre ; l'utiliser dans PostfachAktionen (type="time" de la correction) et ChatTermin (Uhrzeit, L76) ; banc + mutant (un input time nu → rouge), comme agenten-datumfeld ③.
   2) en-tête du fil sous la mainbar (kommRahmen.css:6) : corrigé par KOMM-10 → fusionner sa tête (dccd… puis la suivante), puis rejouer team-k9-ziele ③.
   3) bandes d'onglets à 320 sans « … » ni fondu : débordement avec fondu ou défilement visible, comme la palette (à KOMM-9).
+
+## KOMM-11 · tête 1 (08.11) — reprise de KOMM-9 (ef0dfec714) ; tête KOMM unique du train
+- Fusion claude/komm-design dccd293274 puis ca054d44b0 (cadre Team sous la mainbar, .qr 44, backticks team-sombre).
+- ZeitFeld (src/components/ZeitFeld.jsx + zeitFeld.css) : calque de DatumFeld sur l'input time natif (value/onChange inchangés), « 14:30 Uhr »,
+  « Uhrzeit wählen » à vide, 44, focus, erreur (fehler/aria-invalid), éteint, horloge palette visible en sombre. Branché : PostfachAktionen
+  (Richtige Uhrzeit), ChatTermin (Uhrzeit), DispoTeamPanel ×2. Import sur la ligne de DatumFeld (ancres inchangées). Banc komm-zeitfeld ①–④ ;
+  mutants (input time nu, horloge sombre ôtée) ROUGES. Inventaire premium 1–3 fermés (JosanWahl, DatumFeld, ZeitFeld).
+- qualitaet.js : TEAM_KOLLISION_CSS avant BREITE_FEIN_CSS ; KommRubriken : repli schreiben.anschlaege = SCHREIB_BEREICHE.anschlaege.standard.
+  Banc komm-11 ; mutant (ordre ancien) ROUGE.
+- Porte officielle (bandes 120/60, tol 3) sur ZeitFeld : dk 2,69–5,72 · ph 2,89–8,28, tout sous 6/11.
+- dispoteam-modern-browser ① : VERT seul sur ma tête ET sur b407+ma tête (worktree) — à rejouer chez A.
+- vitest dispoteam+chat 1072/1073 : komm-aller-retour ⑥ attend MA-DESIGN-B1 (vert sur l'arbre d'intégration, KOMM-10).
+- RESTE : onglets 320, h5cg, ⌄ sondage MA, Termin 320, inventaire 29–40.
