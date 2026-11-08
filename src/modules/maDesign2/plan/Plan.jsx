@@ -196,7 +196,7 @@ export function Plan({ k }) {
 
   return (
     <div data-anker="ma-plan">
-      <div className="mx-page">
+      <div className="mx-page mx-q-plan">
         <div className="mx-col">
         {kopf}
         {faellig > 0 && (

@@ -7,6 +7,7 @@ Kit : `scripts/recette/ecrans-ma-komm.mjs`. Il ne fait que mesurer : il ne corri
 - **Uniquement en dev local.** Le kit lance son propre `vite` sur `127.0.0.1`, en vidant toutes les variables `VITE_SUPABASE_*`. Avec `--base`, il n'accepte que `127.0.0.1` ou `localhost`, et s'arrête (exit 2) pour tout autre hôte.
 - **Un pare-feu dans le navigateur.** Toute requête ou websocket vers un autre hôte que 127.0.0.1 / localhost est **bloquée avant de partir**, et la case passe au ROUGE (raison « RÉSEAU hors 127.0.0.1 »).
 - **Le build servi ne marche pas avec le kit.** Le harnais `?dev=` n'existe qu'en développement (`src/lib/dev-harnisch.js` : `harnischKonto` rend `null` hors `import.meta.env.DEV`). Un `vite preview` montrerait donc l'écran de connexion à tous les profils. Le kit sert avec `npm run dev`, ou avec le vite qu'il lance lui-même.
+- **Aucun serveur étranger.** Si le port du kit répond déjà (un vite orphelin servirait un autre arbre), le kit refuse de mesurer (exit 2). Le vite qu'il lance est arrêté avec tout son groupe de processus.
 - **Les captures vont hors du dépôt.** Le kit refuse (exit 2) un dossier de sortie qui se trouve dans le dépôt.
 
 ## Lancer
@@ -59,7 +60,7 @@ Codes de sortie :
 |---|---|
 | console | aucune erreur console, aucune exception de page, aucune réponse HTTP ≥ 400 |
 | débordement | ni le document ni aucun élément visible ne dépasse la fenêtre, sauf dans un conteneur qui défile en x |
-| cibles | au téléphone (largeur < 600), chaque bouton, lien, champ ou onglet visible mesure **≥ 44 px dans les deux sens** |
+| cibles | au téléphone (largeur < 600), chaque bouton, lien, champ ou onglet visible offre une zone de toucher **≥ 44 px dans les deux sens**. Les boîtes candidates sont l'élément et ses `::before` / `::after` en position absolue (`transform` compris). Une boîte passe si elle mesure ≥ 44 × 44 et si ses quatre sondes à ±21 px de son centre (`elementFromPoint`) touchent l'élément. Dans MA, cette mesure se fait sur l'écran tel qu'il s'ouvre, avant les gestes |
 | natif | aucun `<select>` ni `<input type=date/time/datetime-local/month/week>` visible, aucune boîte confirm / alert / prompt |
 | réseau | rien vers un autre hôte que 127.0.0.1 |
 
@@ -71,7 +72,7 @@ Les contrôles d'écran (débordement, cibles, natif) portent sur `#komm-maquett
 2. **`envoi sans effet`, et un refus qui laisse ➤ actif** (section « Envois » du tableau). Une saisie offerte qui n'aboutit pas est un refus silencieux.
 3. **console / exception.** Une erreur sur un écran neuf, c'est ce qu'on verra en premier dans M1 de la surveillance (`client_fehler`).
 4. **natif, débordement.** Défauts d'écran nets, souvent faciles à corriger.
-5. **`cibles <44`.** Le relevé est volontairement strict : 44 × 44 dans les deux sens, pour tout élément cliquable. Les puces de filtre de 30 px et les emoji de réaction de 19 px y apparaissent. À trier : une vraie cible trop petite, ou une puce dont la zone cliquable dépasse le dessin.
+5. **`cibles <44`.** La raison dit ce qui manque : « <44 en hauteur / en largeur » (aucune boîte assez grande), ou « sondes ±21 hors de l'élément » (la boîte est assez grande, mais quelque chose la couvre ou elle est décalée).
 
 Pour chaque rouge, la raison complète est dans `tableau.md`, section « Rouges », et la capture dans `png/<profil>__<écran>__<taille>.png`.
 

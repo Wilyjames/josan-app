@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T18:04:29.143Z",
+ "erzeugtAm": "2026-11-08T18:40:51.494Z",
  "lots": [
   "kontrolle"
  ],
@@ -22944,7 +22944,7 @@
       "src/modules/maB3/Blatt.jsx",
       "src/modules/maB3/MaterialBlattBs.jsx",
       "src/modules/maB3/MaterialBlattPr.jsx",
-      "src/modules/maB3/MaterialBlattTeil.jsx",
+      "src/modules/maB3/MaterialBlattUebergabe.jsx",
       "src/components/QrCode.jsx",
       "src/components/ZahlFeld.jsx",
       "src/components/SignaturPad.jsx",

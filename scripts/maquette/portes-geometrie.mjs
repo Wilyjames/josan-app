@@ -58,3 +58,33 @@ export function bureauGeometrie(datei) {
   const dpr = breite / BUREAU_CSS;
   return { w: BUREAU_CSS, dpr, h: Math.round(hoehe / dpr) };
 }
+
+// ── T-LOGO (décision de Wilfrid 18:07Z, relayée par A : « je garde josan cockpit ») ─────────────────────────────────────
+// Au bureau, le logo de la barre latérale diffère de l'image, et c'est voulu. Masque de CETTE SEULE ZONE : un rectangle,
+// identique dans l'image et dans la capture (pixels de dk-*.png, même échelle que la capture), rempli de la même couleur des
+// deux côtés. Le 390 n'a pas de barre : jamais masqué. Le rapport donne le chiffre BRUT et le chiffre MASQUÉ.
+// Rectangle : l'emplacement du logo, sous le bord haut de la barre et au-dessus de la première entrée (« Heute », y ≈ 95 dans
+// dk-*.png) — logo de l'image « J JOSAN » x 27–140, y 23–57.
+export const LOGO_MASKE = Object.freeze({ x: 16, y: 10, w: 220, h: 78, farbe: [12, 24, 40] });
+// GARDE de surface : la zone du logo et rien d'autre. Un masque plus grand, hors de la barre (x > 250) ou qui mord sur la
+// navigation (y > 92) est REFUSÉ — un masque ne sert jamais à faire passer autre chose que le logo.
+export const LOGO_MASKE_MAX = Object.freeze({ flaeche: 18000, rechts: 250, unten: 92 });
+
+/** Lève une erreur si le masque dépasse la zone du logo. */
+export function pruefeMaske(m) {
+  const ok = m && m.w > 0 && m.h > 0 && m.x >= 0 && m.y >= 0 && m.w * m.h <= LOGO_MASKE_MAX.flaeche
+    && m.x + m.w <= LOGO_MASKE_MAX.rechts && m.y + m.h <= LOGO_MASKE_MAX.unten;
+  if (!ok) throw new Error(`masque refusé (T-LOGO) : ${JSON.stringify(m)} dépasse la zone du logo ${JSON.stringify(LOGO_MASKE_MAX)}`);
+  return m;
+}
+
+/** Copie `ein` vers `aus` (PNG) avec le rectangle du masque rempli de sa couleur ; vérifie le masque d'abord. */
+export function maskeAnwenden(PNG, ein, aus, m = LOGO_MASKE) {
+  pruefeMaske(m);
+  const png = PNG.sync.read(fs.readFileSync(ein));
+  for (let y = m.y; y < Math.min(png.height, m.y + m.h); y++) for (let x = m.x; x < Math.min(png.width, m.x + m.w); x++) {
+    const i = (y * png.width + x) * 4; png.data[i] = m.farbe[0]; png.data[i + 1] = m.farbe[1]; png.data[i + 2] = m.farbe[2]; png.data[i + 3] = 255;
+  }
+  fs.writeFileSync(aus, PNG.sync.write(png));
+  return aus;
+}
