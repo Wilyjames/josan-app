@@ -1,0 +1,340 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B.ks2 — lot komm-serveur-2 (A jin9, B4) — 20261108270100 :
+//  Postfach › Aktionen, vu par le bureau, sous un vrai Postgres (PGlite), monde team-t2k.
+//  ① Check-in-Protokoll : Dispo lit celui d'un MA ; le MA lit le sien ; personne d'autre
+//  ② Check-in korrigieren : trace (qui, quand, avant, après, motif), ajout seul, l'original
+//    jamais réécrit, la dernière fait foi ; refus nommés ; idempotent
+//  ③ tables fermées (aucun droit de table, aucun DELETE), classe betrieb
+//  ④ Abwesenheit erfassen : une ligne « eingereicht » dans state:antraege, sans suite de
+//    paie ni de plan ; chevauchement refusé ; idempotent
+//  ⑤ Dokument anfordern : le type dokument_anfordern, réponse par la RPC existante
+//  ⑥ Schulung : inscrire, lire (Dispo / le MA lui-même), archiver (jamais effacer)
+//  Mutants à la fin (chacun tué). Rouge sans 270100 (KS2_ROT=1). Tout est INVENTÉ.
+// ============================================================
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { weltAufbauen, als, eins, KONTEN } from "../team-t2k/_welt.js";
+import { migrationsListe, spielen, MIG } from "../bugs947/l15/_pglite-dekor.js";
+import { POSTFACH } from "../team-dispo-server-k7/_vertrag.js";
+
+export const AKTIONEN = "20261108270100_team_postfach_aktionen.sql";
+const ROT = process.env.KS2_ROT === "1";
+const id = (n) => KONTEN[n].sub;
+let db;
+const START = new Date(Date.now() - 3 * 3600e3);
+const plus = (min) => new Date(START.getTime() + min * 60e3).toISOString();
+const REF = "2026-W45:0:2:anna-a";
+const REF2 = "2026-W45:1:3:anna-a";
+const rpc = (wer, sql, p = []) => als(db, wer, () => db.query(sql, p));
+const r1 = (wer, sql, p) => rpc(wer, sql, p).then((x) => x.rows[0].r, (e) => e.code);
+const prot = (wer, profil = null) => r1(wer, "select public.team_checkin_protokoll($1) r", [profil]);
+const korr = (wer, kid, feld, neu, grund = "Telefonisch bestätigt", ref = REF, profil = id("anna")) =>
+  r1(wer, "select public.team_checkin_korrigieren($1, $2, $3, $4, $5, $6) r", [kid, profil, ref, feld, neu, grund]);
+const abw = (wer, aid, typ, von, bis = null, profil = id("anna")) =>
+  r1(wer, "select public.team_abwesenheit_erfassen($1, $2, $3, $4, $5, $6) r", [aid, profil, typ, von, bis, "ruft an"]);
+const antraege = async () => JSON.parse((await eins(db, "select value from public.app_state where key = 'state:antraege'")).value);
+const tag = (d) => new Date(Date.now() + d * 86400e3).toISOString().slice(0, 10);
+
+beforeAll(async () => {
+  if (!ROT) expect(migrationsListe()).toContain(AKTIONEN);
+  db = await weltAufbauen({ ohne: ROT ? [AKTIONEN] : [] });
+  const zeile = "insert into public.ma_checkin_status (profile_id, zuweisung_ref, mitarbeiter_id, baustelle, start_am, unterwegs_am, vor_ort_am, feierabend_am, minuten) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)";
+  await db.query(zeile, [id("anna"), REF, "anna-a", "Baustelle Nord", plus(0), plus(-30), plus(10), null, 10]);
+  await db.query(zeile, [id("anna"), REF2, "anna-a", "Baustelle Süd", plus(-1440), plus(-1470), plus(-1435), plus(-960), 5]);
+  await db.query(zeile, [id("ben"), "2026-W45:0:2:ben-b", "ben-b", "Baustelle Nord", plus(0), null, plus(0), null, 0]);
+  await db.query("insert into public.app_state (key, value, version) values ('state:antraege', $1, 7) on conflict (key) do update set value = excluded.value, version = 7",
+    [JSON.stringify([{ id: "u-alt-1", typ: "urlaub", name: "Ben Bauer", maId: "ben-b", von: tag(3), bis: tag(5), status: "genehmigt" }])]);
+}, 600000);
+afterAll(async () => { await db?.close(); });
+
+describe("① Check-in-Protokoll", () => {
+  it("la Dispo lit celui d'Anna ; Anna lit le sien ; la forme suit le contrat", async () => {
+    const p = await prot("tom", id("anna"));
+    expect(p.map((z) => z.ref)).toEqual([REF, REF2]);
+    expect(Object.keys(p[0]).sort()).toEqual(POSTFACH.PROTOKOLL_ZEILE);
+    expect(Object.keys(p[0].original).sort()).toEqual(POSTFACH.PROTOKOLL_ORIGINAL);
+    expect(p[0]).toMatchObject({ baustelle: "Baustelle Nord", minuten: 10, korrigiert: false, korrekturen: [] });
+    expect((await prot("anna")).map((z) => z.ref)).toEqual([REF, REF2]);
+    expect((await prot("anna", id("anna"))).length).toBe(2);
+  });
+  it("personne d'autre : Ben (MA) pour Anna, Testkonto, Dispo inactive, anon ; la Dispo sur une cible non-MA", async () => {
+    expect(await prot("ben", id("anna"))).toBe("42501");
+    for (const n of ["probe", "alt", null]) expect(await prot(n, id("anna")), String(n)).toBe("42501");
+    expect(await prot("tom", id("eva"))).toBe("22023");
+    expect(await prot("tom", null)).toBe("22023");
+  });
+});
+
+describe("② Check-in korrigieren", () => {
+  it("une correction : la trace (qui, quand, avant, après, motif), l'original intact, minuten recalculées", async () => {
+    const r = await korr("tom", "korr_0001", "vor_ort", plus(25), "Kam später, laut Polier");
+    expect(r.neu).toBe(true);
+    expect(r.zeile).toMatchObject({ korrigiert: true, minuten: 25, original: { minuten: 10 } });
+    expect(new Date(r.zeile.vorOrtAm).toISOString()).toBe(plus(25));
+    expect(new Date(r.zeile.original.vorOrtAm).toISOString()).toBe(plus(10));
+    const k = r.zeile.korrekturen[0];
+    expect(Object.keys(k).sort()).toEqual(POSTFACH.KORREKTUR);
+    expect(k).toMatchObject({ feld: "vor_ort", grund: "Kam später, laut Polier", wer: "Tom" });
+    expect(new Date(k.alt).toISOString()).toBe(plus(10));
+    const roh = await eins(db, "select vor_ort_am, minuten from public.ma_checkin_status where zuweisung_ref = $1", [REF]);
+    expect([new Date(roh.vor_ort_am).toISOString(), roh.minuten]).toEqual([plus(10), 10]);   // jamais réécrit
+    const t = await eins(db, "select akteur, am from public.team_checkin_korrekturen where id = 'korr_0001'");
+    expect(t.akteur).toBe(id("tom"));
+    expect(Math.abs(new Date(t.am) - Date.now())).toBeLessThan(120e3);
+  });
+  it("une seconde correction : les deux restent, la dernière fait foi ; « alt » = la valeur effective d'avant", async () => {
+    const r = await korr("eva", "korr_0002", "vor_ort", plus(20), "Korrektur der Korrektur");
+    expect(r.zeile.korrekturen.length).toBe(2);
+    expect(r.zeile.minuten).toBe(20);
+    expect(new Date(r.zeile.korrekturen[1].alt).toISOString()).toBe(plus(25));
+    expect((await prot("anna"))[0].minuten).toBe(20);                         // Anna voit ce qu'on a changé de SON heure
+  });
+  it("rejeu de la même id : rien de neuf ; l'id d'un autre bureau : refus", async () => {
+    expect((await korr("tom", "korr_0001", "vor_ort", plus(40))).neu).toBe(false);
+    expect(await korr("eva", "korr_0001", "vor_ort", plus(40))).toBe("42501");
+    expect((await eins(db, "select count(*)::int n from public.team_checkin_korrekturen")).n).toBe(2);
+  });
+  it("refus nommés", async () => {
+    expect(await korr("anna", "korr_m001", "vor_ort", plus(30))).toBe("42501");             // MA
+    expect(await korr("probe", "korr_m002", "vor_ort", plus(30))).toBe("42501");            // Testkonto
+    expect(await korr("tom", "korr_m003", "vor_ort", plus(30), "  ")).toBe("22023");        // motif
+    expect(await korr("tom", "korr_m004", "pause", plus(30))).toBe("22023");                // champ
+    expect(await korr("tom", "korr_m005", "vor_ort", new Date(Date.now() + 3600e3).toISOString())).toBe("22023");   // futur
+    expect(await korr("tom", "korr_m006", "vor_ort", plus(-60 * 15))).toBe("22023");        // hors fenêtre du plan
+    expect(await korr("tom", "korr_m007", "unterwegs", plus(30))).toBe("22023");            // unterwegs après vor_ort
+    expect(await korr("tom", "korr_m008", "feierabend", plus(5))).toBe("22023");            // feierabend avant vor_ort
+    expect(await korr("tom", "korr_m009", "vor_ort", plus(20))).toBe("22023");              // aucune différence
+    expect(await korr("tom", "korr_m010", "vor_ort", plus(30), "x", "2026-W45:9:9:anna-a")).toBe("22023");   // pas de check-in
+    expect(await korr("tom", "korr_m011", "vor_ort", plus(30), "Grund", REF, id("eva"))).toBe("22023");      // cible non-MA
+    expect(await korr("tom", "x", "vor_ort", plus(30))).toBe("22023");                      // id
+    const ben = await korr("tom", "korr_m012", "feierabend", plus(60), "Grund", "2026-W45:0:2:ben-b", id("ben"));
+    expect(ben.neu).toBe(true);
+    expect((await eins(db, "select count(*)::int n from public.team_checkin_korrekturen")).n).toBe(3);
+  });
+});
+
+describe("③ tables fermées", () => {
+  for (const t of ["team_checkin_korrekturen", "team_schulungen"]) {
+    it(`${t} : RLS sans policy, aucun droit de table (même rejouée après les droits par défaut), classe betrieb`, async () => {
+      if (!ROT) await spielen(db, AKTIONEN);    // en contre-preuve, la migration reste absente
+      for (const r of ["authenticated", "anon"]) {
+        expect((await eins(db, `select has_table_privilege('${r}', 'public.${t}', 'select, insert, update, delete') a`)).a, r).toBe(false);
+      }
+      const z = await eins(db, `select c.relrowsecurity rls, (select count(*) from pg_policy p where p.polrelid = c.oid)::int pol from pg_class c where c.oid = 'public.${t}'::regclass`);
+      expect(z).toEqual({ rls: true, pol: 0 });
+      expect(await rpc("tom", `delete from public.${t}`).then(() => "ok", (e) => e.code)).toBe("42501");
+      expect(await rpc("tom", `update public.${t} set id = id`).then(() => "ok", (e) => e.code)).toBe("42501");
+      expect((await eins(db, "select klasse from public.tabellen_klassen where tabelle = $1", [t])).klasse).toBe("betrieb");
+    });
+  }
+  it("les aides internes ne s'appellent pas ; les RPC : authenticated oui, anon non", async () => {
+    for (const f of ["team_postfach_ma(uuid)", "team_checkin_zeile(uuid, text)"]) {
+      expect((await eins(db, `select has_function_privilege('authenticated', 'public.${f}', 'execute') a`)).a, f).toBe(false);
+    }
+    for (const f of POSTFACH.RPC) {
+      expect(await eins(db, `select has_function_privilege('anon', 'public.${f}', 'execute') n, has_function_privilege('authenticated', 'public.${f}', 'execute') a`), f)
+        .toEqual({ n: false, a: true });
+    }
+  });
+});
+
+describe("④ Abwesenheit erfassen", () => {
+  it("une ligne « eingereicht », quelle team_postfach, version +1 ; aucune suite de plan ni de paie", async () => {
+    const r = await abw("tom", "abw_00001", "krank", tag(0), tag(1));
+    expect(r).toEqual({ id: "abw_00001", neu: true, status: "eingereicht" });
+    const l = await antraege();
+    expect(l.length).toBe(2);
+    expect(l[1]).toMatchObject({ id: "abw_00001", typ: "krank", maId: "anna-a", name: "Anna Arndt", von: tag(0), bis: tag(1),
+      status: "eingereicht", quelle: "buero", kanal: "team_postfach", erfasstVon: id("tom") });
+    expect((await eins(db, "select version from public.app_state where key = 'state:antraege'")).version).toBe(8);
+    // le lecteur des absences ACCORDÉES (plan / Bestätigung) ne la compte pas
+    const n = (await eins(db, "select count(*)::int n from public.bestaetigung_abwesenheiten($1::jsonb, null) a where a.antrag_id = 'abw_00001'", [JSON.stringify(l)])).n;
+    expect(n).toBe(0);
+  });
+  it("rejeu : rien ; chevauchement : konflikt, rien d'écrit ; un autre MA sur des jours libres : écrit", async () => {
+    expect(await abw("tom", "abw_00001", "krank", tag(0), tag(1))).toEqual({ id: "abw_00001", neu: false });
+    expect(await abw("eva", "abw_00002", "abwesend", tag(1))).toEqual({ id: "abw_00002", neu: false, konflikt: "abw_00001" });
+    expect(await abw("tom", "abw_00003", "krank", tag(4), null, id("ben"))).toEqual({ id: "abw_00003", neu: false, konflikt: "u-alt-1" });
+    expect((await antraege()).length).toBe(2);
+    expect((await abw("tom", "abw_00004", "abwesend", tag(1), null, id("ben"))).neu).toBe(true);
+    expect((await antraege()).length).toBe(3);
+  });
+  it("refus nommés : MA, Testkonto, type urlaub, bis < von, trop loin en arrière, cible non-MA", async () => {
+    expect(await abw("anna", "abw_m0001", "krank", tag(9))).toBe("42501");
+    expect(await abw("probe", "abw_m0002", "krank", tag(9))).toBe("42501");
+    expect(await abw("tom", "abw_m0003", "urlaub", tag(9))).toBe("22023");
+    expect(await abw("tom", "abw_m0004", "krank", tag(9), tag(8))).toBe("22023");
+    expect(await abw("tom", "abw_m0005", "krank", tag(-40))).toBe("22023");
+    expect(await abw("tom", "abw_m0006", "krank", tag(9), null, id("eva"))).toBe("22023");
+    expect((await antraege()).length).toBe(3);
+  });
+  it("le droit existant décide : un drole sans domaine abwesenheit / zeitbefund (material) est refusé", async () => {
+    await db.query("update public.profiles set drole = 'material' where id = $1", [id("eva")]);
+    try { expect(await abw("eva", "abw_m0007", "krank", tag(9))).toBe("42501"); }
+    finally { await db.query("update public.profiles set drole = 'einsatzleiter' where id = $1", [id("eva")]); }
+    expect((await antraege()).length).toBe(3);
+  });
+  it("state:antraege absente : la clé naît avec la ligne", async () => {
+    await db.exec("begin");
+    try {
+      await db.query("delete from public.app_state where key = 'state:antraege'");
+      expect((await abw("tom", "abw_00009", "krank", tag(2))).neu).toBe(true);
+      expect((await antraege()).map((e) => e.id)).toEqual(["abw_00009"]);
+    } finally { await db.exec("rollback"); }
+  });
+});
+
+describe("⑤ Dokument anfordern", () => {
+  const frist = () => new Date(Date.now() + 2 * 86400e3).toISOString();
+  it("le type dokument_anfordern : details.dokument obligatoire ; la MA répond par team_anforderung_antworten", async () => {
+    const r = await r1("tom", "select public.team_anforderung_stellen($1, 'dokument_anfordern', $2, $3, $4) r",
+      ["dok_00001", frist(), [id("anna")], { dokument: "AU-Bescheinigung", text: "Bitte bis Freitag" }]);
+    expect(r).toMatchObject({ id: "dok_00001", empfaenger: 1 });
+    const a = await eins(db, "select details, public.team_anforderung_titel(typ) t, public.team_anforderung_fluss(typ) f from public.team_anforderung where id = 'dok_00001'");
+    expect(a).toEqual({ details: { dokument: "AU-Bescheinigung", text: "Bitte bis Freitag" }, t: "Dokument senden", f: null });
+    expect(await r1("tom", "select public.team_anforderung_stellen($1, 'dokument_anfordern', $2, $3, $4) r",
+      ["dok_00002", frist(), [id("anna")], { text: "ohne Dokument" }])).toBe("22023");
+    expect(await r1("anna", "select public.team_anforderung_stellen($1, 'dokument_anfordern', $2, $3, $4) r",
+      ["dok_00003", frist(), [id("ben")], { dokument: "AU" }])).toBe("42501");
+    expect(await r1("anna", "select public.team_anforderung_antworten('dok_00001', $1) r", [{ beleg: "file:abc123" }]))
+      .toEqual({ id: "dok_00001", status: "erledigt" });
+  });
+  it("les huit types d'avant gardent leur titre et leur flux", async () => {
+    const r = await eins(db, `select public.team_anforderung_titel('erinnerung') a, public.team_anforderung_titel('checkliste') b,
+      public.team_anforderung_fluss('ln_anfordern') c, public.team_anforderung_fluss('erinnerung') d`);
+    expect(r).toEqual({ a: "Erinnerung", b: "Baustellen-Checkliste", c: "ln", d: null });
+  });
+});
+
+describe("⑥ Schulung", () => {
+  const erf = (wer, sid, profil = id("anna"), thema = "Sicherheitsunterweisung Gleisbau") =>
+    r1(wer, "select public.team_schulung_erfassen($1, $2, $3, $4, $5) r", [sid, profil, thema, tag(10), "Raum 2"]);
+  const les = (wer, profil = null) => r1(wer, "select public.team_schulungen_lesen($1) r", [profil]);
+  it("inscrire ; la Dispo et Anna la lisent ; Ben non", async () => {
+    expect(await erf("tom", "sch_00001")).toEqual({ id: "sch_00001", neu: true });
+    expect(await erf("tom", "sch_00001")).toEqual({ id: "sch_00001", neu: false });
+    expect(await erf("eva", "sch_00001")).toBe("42501");
+    const d = await les("eva", id("anna"));
+    expect(d.length).toBe(1);
+    expect(Object.keys(d[0]).sort()).toEqual(POSTFACH.SCHULUNG);
+    expect(d[0]).toMatchObject({ thema: "Sicherheitsunterweisung Gleisbau", von_name: "Tom", archiviert_am: null });
+    expect((await les("anna")).length).toBe(1);
+    expect(await les("ben", id("anna"))).toBe("42501");
+    expect(await erf("anna", "sch_m0001", id("ben"))).toBe("42501");
+    expect(await erf("tom", "sch_m0002", id("anna"), " ")).toBe("22023");
+    expect(await erf("tom", "sch_m0003", id("eva"))).toBe("22023");
+  });
+  it("archiver : Anna ne la voit plus, la Dispo la voit archivée ; la ligne reste", async () => {
+    const a = await r1("tom", "select public.team_schulung_archivieren('sch_00001') r");
+    expect(a.archiviert_am).toBeTruthy();
+    expect(await r1("tom", "select public.team_schulung_archivieren('sch_00001') r")).toEqual(a);   // idempotent
+    expect(await r1("anna", "select public.team_schulung_archivieren('sch_00001') r")).toBe("42501");
+    expect(await les("anna")).toEqual([]);
+    expect((await les("tom", id("anna")))[0].archiviert_am).toBeTruthy();
+    expect((await eins(db, "select count(*)::int n from public.team_schulungen")).n).toBe(1);
+  });
+});
+
+const mutant = async (fn, alt, neu, wer, sql, p) => {
+  let def = (await eins(db, `select pg_get_functiondef('${fn}'::regprocedure) as d`)).d;
+  const paare = Array.isArray(alt) ? alt : [[alt, neu]];
+  for (const [a, n] of paare) { expect(def).toContain(a); def = def.replace(a, n); }
+  await db.exec("begin");
+  try {
+    await db.exec(def);
+    await db.query("savepoint s");
+    await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: id(wer), role: "authenticated" })]);
+    await db.exec("set local role authenticated");
+    let r;
+    try { r = (await db.query(sql, p)).rows[0].r; } catch (e) { r = e.code; await db.query("rollback to savepoint s"); }
+    await db.exec("reset role");
+    return r;
+  } finally { await db.exec("rollback"); }
+};
+const KORR = "public.team_checkin_korrigieren(text, uuid, text, text, timestamptz, text)";
+const KSQL = "select public.team_checkin_korrigieren($1, $2, $3, $4, $5, $6) r";
+
+describe("mutants (chacun tué)", () => {
+  it("M1 sans la porte du bureau : Anna corrige sa propre heure", async () => {
+    const r = await mutant(KORR, "if not public.team_dispo_konto(ich) then raise", "if false then raise",
+      "anna", KSQL, ["korr_mu01", id("anna"), REF, "vor_ort", plus(1), "selbst"]);
+    expect(r.neu).toBe(true);
+  });
+  it("M2 sans « p_profil = ich » : Ben lit le Protokoll d'Anna", async () => {
+    const r = await mutant("public.team_checkin_protokoll(uuid, date)", "and (p_profil is null or p_profil = ich) then\n    wer := ich;",
+      "then\n    wer := coalesce(p_profil, ich);", "ben", "select public.team_checkin_protokoll($1) r", [id("anna")]);
+    expect(r.map((z) => z.ref)).toContain(REF);
+  });
+  it("M3 la première correction fait foi au lieu de la dernière", async () => {
+    const r = await mutant("public.team_checkin_zeile(uuid, text)", "k.feld = 'vor_ort' order by k.am desc, k.id desc", "k.feld = 'vor_ort' order by k.am, k.id",
+      "tom", "select public.team_checkin_protokoll($1) r", [id("anna")]);
+    expect(r[0].minuten).toBe(25);
+  });
+  it("M4 sans l'ordre : unterwegs après vor_ort passe", async () => {
+    const r = await mutant(KORR, "(u is not null and v is not null and u > v) or ", "",
+      "tom", KSQL, ["korr_mu04", id("anna"), REF, "unterwegs", plus(30), "Grund"]);
+    expect(r.neu).toBe(true);
+  });
+  it("M5 sans « Keine Änderung » : une correction vide se trace", async () => {
+    const r = await mutant(KORR, "if w_alt is not distinct from p_neu then raise", "if false then raise",
+      "tom", KSQL, ["korr_mu05", id("anna"), REF, "vor_ort", plus(20), "Grund"]);
+    expect(r.neu).toBe(true);
+  });
+  it("M6 sans le chevauchement : une seconde absence le même jour s'écrit", async () => {
+    const r = await mutant("public.team_abwesenheit_erfassen(text, uuid, text, date, date, text)", "if v_konflikt is not null then", "if false then",
+      "eva", "select public.team_abwesenheit_erfassen($1, $2, $3, $4, $5, $6) r", ["abw_mu06", id("anna"), "abwesend", tag(1), null, null]);
+    expect(r.neu).toBe(true);
+  });
+  it("M7 « genehmigt » au lieu d'« eingereicht » : le lecteur des absences accordées la compte", async () => {
+    const fn = "public.team_abwesenheit_erfassen(text, uuid, text, date, date, text)";
+    const def = (await eins(db, `select pg_get_functiondef('${fn}'::regprocedure) as d`)).d;
+    const alt = "'status', 'eingereicht',\n";
+    expect(def).toContain(alt);
+    await db.exec("begin");
+    try {
+      await db.exec(def.replace(alt, "'status', 'genehmigt',\n"));
+      await als(db, "tom", () => db.query("select public.team_abwesenheit_erfassen('abw_mu07', $1, 'krank', $2::date, null, null)", [id("anna"), tag(20)]));
+      const l = await antraege();
+      const n = (await eins(db, "select count(*)::int n from public.bestaetigung_abwesenheiten($1::jsonb, null) a where a.antrag_id = 'abw_mu07'", [JSON.stringify(l)])).n;
+      expect(n).toBe(1);
+    } finally { await db.exec("rollback"); }
+  });
+  it("M8 sans la version optimiste : une écriture sur une version périmée écrase au lieu de refuser (PT409)", async () => {
+    const fn = "public.team_abwesenheit_erfassen(text, uuid, text, date, date, text)";
+    const SQL = "select public.team_abwesenheit_erfassen('abw_mu08', $1, 'krank', $2::date, null, null) r";
+    const peri = ["v_da := found;", "v_da := found; v_ver := v_ver - 1;"];      // une version lue périmée
+    expect(await mutant(fn, [peri], null, "tom", SQL, [id("anna"), tag(25)])).toBe("PT409");
+    const r = await mutant(fn, [peri, ["where key = 'state:antraege' and version is not distinct from v_ver;", "where key = 'state:antraege';"]], null,
+      "tom", SQL, [id("anna"), tag(25)]);
+    expect(r.neu).toBe(true);
+  });
+  it("M9 sans « dokument » obligatoire : une demande sans pièce nommée passe", async () => {
+    const def = (await eins(db, "select pg_get_functiondef('public.team_anforderung_details_rein(text, jsonb)'::regprocedure) as d")).d;
+    const alt = "raise exception 'Dokument fehlt' using errcode = '22023';";
+    expect(def).toContain(alt);
+    await db.exec("begin");
+    try {
+      await db.exec(def.replace(alt, "null;").replace("aus := aus || jsonb_build_object('dokument', btrim(d ->> 'dokument'));", "null;"));
+      const r = await als(db, "tom", () => db.query("select public.team_anforderung_stellen('dok_mu09', 'dokument_anfordern', $1, $2, '{}'::jsonb) r",
+        [new Date(Date.now() + 86400e3).toISOString(), [id("anna")]])).then((x) => x.rows[0].r, (e) => e.code);
+      expect(r.id).toBe("dok_mu09");
+    } finally { await db.exec("rollback"); }
+  });
+  it("M10 sans le filtre d'archive pour le MA : Anna voit une Schulung archivée", async () => {
+    const r = await mutant("public.team_schulungen_lesen(uuid)", "and (dispo or s.archiviert_am is null)", "",
+      "anna", "select public.team_schulungen_lesen(null) r");
+    expect(r.length).toBe(1);
+  });
+  it("M11 un « grant select … to authenticated » dans la migration : le droit de table revient", async () => {
+    const sql = fs.readFileSync(path.join(MIG, AKTIONEN), "utf8");
+    const alt = "revoke all on public.team_checkin_korrekturen from public, anon, authenticated;";
+    expect(sql).toContain(alt);
+    await db.exec("begin");
+    try {
+      await db.exec(sql.replace(alt, alt + "\ngrant select, delete on public.team_checkin_korrekturen to authenticated;"));
+      expect((await eins(db, "select has_table_privilege('authenticated', 'public.team_checkin_korrekturen', 'delete') a")).a).toBe(true);
+    } finally { await db.exec("rollback"); }
+  });
+});

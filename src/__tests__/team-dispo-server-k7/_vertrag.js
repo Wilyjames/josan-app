@@ -23,3 +23,36 @@ export const FADEN_INHALT = Object.freeze({
 /** dispo_status_lesen() → [{ id, wer, status: { text, emoji, bis } }] — 260960. */
 export const STATUS_ZEILE = Object.freeze(["id", "status", "wer"]);
 export const STATUS_STATUS = Object.freeze(["bis", "emoji", "text"]);
+
+// ============================================================
+//  08.11.2026 · B.ks2 — lot komm-serveur-2 (A jin9), pour KOMM-7. Ajout seul.
+// ============================================================
+
+/** B4 · Postfach › Aktionen — 20261108270100. Garde : compte Dispo actif (team_dispo_konto).
+ *  RPC (args) → rendu :
+ *   team_checkin_protokoll(p_profil uuid, p_seit date = J-31)        → PROTOKOLL_ZEILE[] (Dispo : le MA ; MA : p_profil null = soi)
+ *   team_checkin_korrigieren(p_id, p_profil, p_ref, p_feld, p_neu timestamptz, p_grund)
+ *        p_feld ∈ KORREKTUR_FELDER              → { id, neu: bool, zeile: PROTOKOLL_ZEILE }
+ *   team_abwesenheit_erfassen(p_id, p_profil, p_typ ∈ ABWESENHEIT_TYPEN, p_von date, p_bis date = p_von, p_notiz)
+ *        → { id, neu: true, status: "eingereicht" } | { id, neu: false } (rejeu) | { id, neu: false, konflikt: <id> }
+ *   team_anforderung_stellen(p_id, "dokument_anfordern", p_frist, p_an, { dokument: "…", text? })   (RPC existante)
+ *   team_schulung_erfassen(p_id, p_profil, p_thema, p_datum date?, p_notiz?)  → { id, neu }
+ *   team_schulung_archivieren(p_id)                                            → { id, archiviert_am }
+ *   team_schulungen_lesen(p_profil uuid?)                                      → SCHULUNG[] (MA : les siennes, non archivées)
+ *  Erreurs : 42501 (pas le droit), 22023 (refus nommé, message allemand), PT409 (state:antraege changé : relire). */
+export const POSTFACH = Object.freeze({
+  RPC: Object.freeze([
+    "team_checkin_protokoll(uuid, date)",
+    "team_checkin_korrigieren(text, uuid, text, text, timestamptz, text)",
+    "team_abwesenheit_erfassen(text, uuid, text, date, date, text)",
+    "team_schulung_erfassen(text, uuid, text, date, text)",
+    "team_schulung_archivieren(text)",
+    "team_schulungen_lesen(uuid)",
+  ]),
+  PROTOKOLL_ZEILE: Object.freeze(["baustelle", "feierabendAm", "korrekturen", "korrigiert", "minuten", "original", "ref", "startAm", "unterwegsAm", "vorOrtAm"]),
+  PROTOKOLL_ORIGINAL: Object.freeze(["feierabendAm", "minuten", "unterwegsAm", "vorOrtAm"]),
+  KORREKTUR: Object.freeze(["alt", "am", "feld", "grund", "id", "neu", "wer"]),
+  KORREKTUR_FELDER: Object.freeze(["unterwegs", "vor_ort", "feierabend"]),
+  ABWESENHEIT_TYPEN: Object.freeze(["krank", "abwesend"]),
+  SCHULUNG: Object.freeze(["am", "archiviert_am", "datum", "id", "notiz", "thema", "von_name"]),
+});
