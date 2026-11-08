@@ -1030,3 +1030,11 @@
 - En verdict : MJ-V4 2d57b1fe15 (hotfix prod), vocaux f3a86631f4, Nachweis 74a1d2f08f, mtfoto b7fd597354.
 - B.dispo : correctif W3b MJ-D3 en cours.
 - Pause maquettes toujours en vigueur.
+
+## 03:10Z (veille horaire)
+- Bus vide. Pause maquettes : B1, B2 et B3 à l'arrêt.
+- B.dispo : W3b MJ-D3 corrigé 97f0c2e6f9 → C.rel-dt.
+- Acceptés depuis 02:52Z : vocaux 220400, Nachweis (UI + droits). Réponse odhv : voie 2.
+- B.design (suite, 013TyqLGWqw5…) en train de convertir la palette Team : demandé si c'est un ordre de Wilfrid postérieur à la pause.
+- En verdict : MJ-V4 (hotfix prod), mtfoto, 74a1d2f08f, 97f0c2e6f9.
+- Triggers : 1 « Bus B 8 min » + la veille horaire.
