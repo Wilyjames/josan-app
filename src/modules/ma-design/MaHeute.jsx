@@ -257,9 +257,15 @@ const kontaktZeile = (L) => {
 // Arbeit & Sicherung : la palette dit « Schienenwechsel Gleis 3 · Betra 4711 · SiPla » — ce que le Zusatz de la cellule
 // nomme (Art der Arbeit, Betra, SiPla) ; sans Zusatz, le client et la fonction comme avant.
 const massnahmeZeile = (e, z = null) => (z && [z.artDerArbeit, z.betra, z.sipla].filter(Boolean).join(" · ")) || [e.kunde, e.funktion].filter(Boolean).join(" · ");
+// A 15:36Z (inventaire, materialZeile) : « davon bei dir » compte les postes ATTENDUS par cette Schicht qui sont chez toi,
+// pas tout ce que le magasin met chez toi (la palette dit 3 quand l'Einsatz attend 6 postes dont 3 sont chez toi ; tout
+// le stock de la personne en disait 5). Un nom se lit d'une chaîne ou d'un objet du Lager (name / artikel / bezeichnung).
+const materialName = (x) => String((x && typeof x === "object" ? x.name || x.artikel || x.bezeichnung : x) || "").trim().toLowerCase();
 const materialZeile = (m, ueb = 0) => {
-  const n = Array.isArray(m.posten) ? m.posten.length : Array.isArray(m.erwartet) ? m.erwartet.length : 0;
-  const b = Array.isArray(m.beiMir) ? m.beiMir.length : 0;
+  const liste = Array.isArray(m.posten) ? m.posten : Array.isArray(m.erwartet) ? m.erwartet : [];
+  const n = liste.length;
+  const namen = new Set(liste.map(materialName).filter(Boolean));
+  const b = Array.isArray(m.beiMir) ? m.beiMir.filter((x) => namen.has(materialName(x))).length : 0;
   return n ? [`${n} ${tt(n === 1 ? "Position" : "Positionen")}`, b ? `${b} ${tt("davon bei dir")}` : "", ueb ? tt("Übergabe bestätigen") : ""].filter(Boolean).join(" · ") : "";
 };
 const ZEILE_IC = { kontakte: "users", hinweise: "info", massnahme: "site", dokumente: "doc", material: "material", chat: "team" };
