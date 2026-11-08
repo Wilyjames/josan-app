@@ -25,7 +25,8 @@
 //    console  — aucune erreur console ni exception de page ;
 //    débord   — aucun débordement horizontal (document, et aucun élément visible au-delà de la fenêtre
 //               hors d'un conteneur qui défile en x) ;
-//    cibles   — au téléphone (390×844), tout bouton / lien / champ visible fait ≥ 44 px de haut ET de large ;
+//    cibles   — au téléphone (390×844), tout bouton / lien / champ visible offre ≥ 44 px de haut ET de large :
+//               sa boîte, ou à défaut sa zone de toucher sondée à ±21 px du centre (::after étendu compris) ;
 //    natif    — aucun <select>, aucun <input type=date|time|datetime-local|month|week> visible,
 //               aucune boîte confirm/alert/prompt du navigateur ;
 //    réseau   — aucune requête (ni websocket) vers un autre hôte que 127.0.0.1 / localhost.
@@ -77,11 +78,17 @@ if (!BASE_ARG) {
   const env = { ...process.env };
   for (const k of Object.keys(env)) if (k.startsWith("VITE_SUPABASE")) delete env[k];
   for (const k of ["VITE_SUPABASE_URL", "VITE_SUPABASE_KEY", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_KEY_PRODUKTION"]) env[k] = "";
-  vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore", env });
+  // GARDE : un serveur qui répond déjà sur ce port servirait un AUTRE arbre (un vite orphelin d'une passe précédente) — on refuse.
+  const occupe = await fetch(`${BASE}/`).then(() => true, () => false);
+  if (occupe) { console.error(`GARDE : le port ${PORT} répond déjà (vite orphelin ?) — libère-le ou passe --port. Rien n'est mesuré.`); process.exit(2); }
+  // Le binaire vite du dépôt, en groupe de processus à lui : l'arrêt tue tout le groupe (npx ne transmettait pas l'arrêt).
+  vite = spawn(path.join(ROOT, "node_modules", ".bin", "vite"), ["--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore", env, detached: true });
 }
+const viteStop = () => { if (!vite) return; try { process.kill(-vite.pid, "SIGTERM"); } catch { try { vite.kill(); } catch { /* déjà parti */ } } vite = null; };
+process.on("exit", viteStop);
 let pret = false;
 for (let i = 0; i < 180; i++) { try { if ((await fetch(BASE + "/")).ok) { pret = true; break; } } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
-if (!pret) { console.error(`serveur local injoignable : ${BASE}`); if (vite) vite.kill(); process.exit(2); }
+if (!pret) { console.error(`serveur local injoignable : ${BASE}`); viteStop(); process.exit(2); }
 
 // ---------- sondes dans la page ----------
 const SONDE = ({ racine, tel }) => {
@@ -95,8 +102,37 @@ const SONDE = ({ racine, tel }) => {
   for (const e of root.querySelectorAll("*")) { if (deb.length > 6) break; const r = e.getBoundingClientRect(); if (r.width > 0 && r.right > vw + 1 && vis(e) && !defileX(e)) deb.push(`${nom(e)} → ${Math.round(r.right)}px`); }
   const petits = [];
   if (tel) for (const e of root.querySelectorAll("button,a[href],[role=button],input:not([type=hidden]),textarea,select,[role=tab],[role=checkbox],[role=switch]")) {
-    if (!vis(e) || e.disabled) continue; const r = e.getBoundingClientRect();
-    if (r.width < 44 || r.height < 44) petits.push(`${nom(e)} ${Math.round(r.width)}×${Math.round(r.height)}`);
+    if (!vis(e) || e.disabled) continue; let r = e.getBoundingClientRect();
+    if (r.width >= 44 && r.height >= 44) continue;
+    // LA ZONE DE TOUCHER peut dépasser la boîte : ::before/::after en position absolue, parfois décalés du texte.
+    // On mesure la boîte de toucher = élément ∪ pseudo-éléments, puis on SONDE son centre à ±21 (une cible de 44 a
+    // ses bords à ±22) par elementFromPoint : un toucher sur un pseudo-élément rend son élément.
+    if (r.top < 60 || r.bottom > innerHeight - 60 || r.left < 0 || r.right > vw) { e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); r = e.getBoundingClientRect(); }
+    // Boîtes candidates : l'élément, puis chaque pseudo-élément en position absolue (left/top + translation du transform).
+    const boites = [{ l: r.left, t: r.top, w: r.width, h: r.height }];
+    if (getComputedStyle(e).position !== "static") for (const ps of ["::before", "::after"]) {
+      const cs = getComputedStyle(e, ps);
+      if (cs.content === "none" || cs.content === "normal" || cs.position !== "absolute" || cs.display === "none" || cs.pointerEvents === "none") continue;
+      const w = parseFloat(cs.width), h = parseFloat(cs.height); if (!(w > 0 && h > 0)) continue;
+      const L = parseFloat(cs.left), T = parseFloat(cs.top), R = parseFloat(cs.right), B = parseFloat(cs.bottom);
+      let x0 = Number.isFinite(L) ? r.left + e.clientLeft + L : r.right - e.clientLeft - (Number.isFinite(R) ? R : 0) - w;
+      let y0 = Number.isFinite(T) ? r.top + e.clientTop + T : r.bottom - e.clientTop - (Number.isFinite(B) ? B : 0) - h;
+      const m = /matrix\(([^)]+)\)/.exec(cs.transform || ""); if (m) { const v = m[1].split(",").map(Number); x0 += v[4] || 0; y0 += v[5] || 0; }
+      boites.push({ l: x0, t: y0, w, h });
+    }
+    const touche = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
+    // Une boîte passe sur un axe si elle mesure ≥ 44 sur cet axe ET que ses deux sondes à ±21 du centre touchent l'élément.
+    let hautOk = false, largeOk = false, best = boites[0];
+    for (const b of boites) {
+      const cx = b.l + b.w / 2, cy = b.t + b.h / 2;
+      const h = b.h >= 43.5 && touche(cx, cy - 21) && touche(cx, cy + 21), w = b.w >= 43.5 && touche(cx - 21, cy) && touche(cx + 21, cy);
+      if (h && w) { hautOk = largeOk = true; break; }
+      if (b.w * b.h > best.w * best.h) best = b;
+    }
+    if (hautOk && largeOk) continue;
+    // Le libellé : quel axe manque à la plus grande boîte ; si elle est assez grande, ses sondes ont raté (couverte ou décalée).
+    const pourquoi = best.h >= 43.5 && best.w >= 43.5 ? " (sondes ±21 hors de l'élément)" : `${best.h >= 43.5 ? "" : " (<44 en hauteur)"}${best.w >= 43.5 ? "" : " (<44 en largeur)"}`;
+    petits.push(`${nom(e)} ${Math.round(best.w)}×${Math.round(best.h)}${pourquoi}`);
   }
   // L'input interne de DatumFeld (src/components/DatumFeld.jsx, span.datum-feld) est voulu : texte transparent sous le calque maison.
   const natifs = [...root.querySelectorAll("select,input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week]")].filter((e) => vis(e) && !e.closest(".datum-feld")).map((e) => `${e.tagName.toLowerCase()}${e.type ? "[" + e.type + "]" : ""} ${nom(e)}`);
@@ -128,11 +164,12 @@ const raz = (etat) => { etat.console.length = 0; etat.reseau.length = 0; etat.di
 const klickAnker = async (pa, a) => { const t = await pa.$(`[data-anker="${a}"]`); if (!t) return false; await t.evaluate((e) => e.click()); await pa.waitForTimeout(700); return true; };
 const toastsZu = (pa) => pa.evaluate(() => document.querySelectorAll('.toast button, .toasts button, [data-anker*="toast"] button').forEach((x) => { try { x.click(); } catch { /* rien */ } })).catch(() => {});
 
-async function messen({ pa, etat }, profil, ecran, taille, racine, gestes, nurReseau = false) {
+async function messen({ pa, etat }, profil, ecran, taille, racine, gestes, nurReseau = false, vorab = null) {
   const tel = taille[0] < 600;
   // Case de REFUS : l'écran mesuré n'est pas celui du kit (coque Dispo ou MA) — seuls réseau, console et boîtes natives comptent.
   const fehlt = !nurReseau && racine && !(await pa.$(racine));
-  const s = nurReseau ? { deb: [], petits: [], natifs: [] } : fehlt ? { deb: [], petits: [], natifs: [], err: `${racine} absent (écran quitté)` } : await pa.evaluate(SONDE, { racine, tel }).catch((e) => ({ deb: [], petits: [], natifs: [], err: String(e).slice(0, 120) }));
+  // `vorab` : la sonde prise sur l'écran tel qu'il s'ouvre, avant les gestes (une feuille laissée par un geste couvrirait les cibles).
+  const s = nurReseau ? { deb: [], petits: [], natifs: [] } : vorab ? vorab : fehlt ? { deb: [], petits: [], natifs: [], err: `${racine} absent (écran quitté)` } : await pa.evaluate(SONDE, { racine, tel }).catch((e) => ({ deb: [], petits: [], natifs: [], err: String(e).slice(0, 120) }));
   const raisons = [];
   if (etat.reseau.length) raisons.push(`RÉSEAU hors 127.0.0.1 : ${[...new Set(etat.reseau)].join(", ")}`);
   if (etat.console.length) raisons.push(`console (${etat.console.length}) : ${[...new Set(etat.console)].slice(0, 3).join(" | ")}`);
@@ -282,9 +319,13 @@ try {
           for (const e of MA_ECRANS) {
             raz(etat);
             let g = [];
-            try { const ok = await maOeffnen(pa, e); g = ok ? await maGestes(pa, e) : [{ geste: "ouvrir", ok: false, detail: "écran introuvable" }]; }
-            catch (err) { g = [{ geste: "ouvrir", ok: false, detail: String(err.message || err).split("\n")[0].slice(0, 100) }]; }
-            await messen(k, profil, MA_NOM[e], taille, null, g);
+            let vorab = null;
+            try {
+              const ok = await maOeffnen(pa, e);
+              if (ok) vorab = await pa.evaluate(SONDE, { racine: null, tel: taille[0] < 600 }).catch(() => null);
+              g = ok ? await maGestes(pa, e) : [{ geste: "ouvrir", ok: false, detail: "écran introuvable" }];
+            } catch (err) { g = [{ geste: "ouvrir", ok: false, detail: String(err.message || err).split("\n")[0].slice(0, 100) }]; }
+            await messen(k, profil, MA_NOM[e], taille, null, g, false, vorab);
           }
           // KOMM : le Mitarbeiter n'y a pas accès (pas de Dispo, pas de #komm-maquette)
           raz(etat);
@@ -331,7 +372,7 @@ try {
       } finally { await k.ctx.close(); }
     }
   }
-} finally { await browser.close(); if (vite) vite.kill(); }
+} finally { await browser.close(); viteStop(); }
 
 // ---------- tableau ----------
 const ecrans = [...new Set(lignes.map((l) => l.ecran))];
