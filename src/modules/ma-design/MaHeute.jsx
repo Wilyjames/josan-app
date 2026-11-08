@@ -19,7 +19,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
-import { initialen } from "./kopfLogik.js";
+import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART } from "../../lib/sakra-mappe.js";
@@ -34,6 +34,7 @@ import { checkinAusfuehren } from "../maHeute/checkin.js";
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
+import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -237,10 +238,10 @@ const kontaktZeile = (L) => {
 // Sous-titres de la palette : Arbeit & Sicherung = ce qui se fait et ses papiers (l'A-Nr. est déjà dans le héros) ;
 // Material = combien de postes, combien déjà chez toi.
 const massnahmeZeile = (e) => [e.kunde, e.funktion].filter(Boolean).join(" · ");
-const materialZeile = (m) => {
+const materialZeile = (m, ueb = 0) => {
   const n = Array.isArray(m.posten) ? m.posten.length : Array.isArray(m.erwartet) ? m.erwartet.length : 0;
   const b = Array.isArray(m.beiMir) ? m.beiMir.length : 0;
-  return n ? [`${n} ${tt(n === 1 ? "Position" : "Positionen")}`, b ? `${b} ${tt("davon bei dir")}` : ""].filter(Boolean).join(" · ") : "";
+  return n ? [`${n} ${tt(n === 1 ? "Position" : "Positionen")}`, b ? `${b} ${tt("davon bei dir")}` : "", ueb ? tt("Übergabe bestätigen") : ""].filter(Boolean).join(" · ") : "";
 };
 const ZEILE_IC = { kontakte: "users", hinweise: "info", massnahme: "site", dokumente: "doc", material: "material", chat: "team" };
 function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "" }) {
@@ -298,9 +299,10 @@ export function Sheet({ titel, unter = "", onZu, children }) {
     </div></>);
 }
 
-export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, onChat = null, onDokument = null, onNichtErhalten = null, name = "" }) {
+export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, uebergaben = 0, onChat = null, onDokument = null, onNichtErhalten = null, name = "" }) {
   const [offen, setOffen] = useState(null);
-  const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen });
+  // Material : la pastille compte les gestes (Übergaben à confirmer), pas les postes (palette « 1 », rouge).
+  const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen }).map((z) => (z.k === "material" ? { ...z, n: uebergaben, dringend: uebergaben > 0 } : z));
   const kontakte = (ms && ms.kontakte && Array.isArray(ms.kontakte.liste) ? ms.kontakte.liste : []).filter((k) => k && k.name);
   if (!zeilen.length) return null;
   const z0 = offen ? zeilen.find((z) => z.k === offen) : null;
@@ -314,7 +316,7 @@ export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, onChat = null, onD
             onClick={() => { if (z.k === "chat") { if (onChat) onChat(); } else setOffen(z.k); }}>
             <span className="mx-ri"><Ic n={ZEILE_IC[z.k] || "info"} /></span>
             <span className="mx-tx"><b>{tt(z.t)}</b><small>{(z.k === "kontakte" && kontakte.length ? kontaktZeile(kontakte) : z.k === "massnahme" ? massnahmeZeile(ms.einsatz || {})
-              : z.k === "material" ? materialZeile(ms.material || {}) : "") || z.s}</small></span>
+              : z.k === "material" ? materialZeile(ms.material || {}, uebergaben) : "") || z.s}</small></span>
             {z.k === "kontakte" && kontakte.length ? <span className="mx-avs" aria-hidden="true">{kontakte.slice(0, 3).map((k, i) => (
               <span key={i} className="mx-av sm" style={AV_FARBE[i] ? { background: AV_FARBE[i] } : undefined}>{initialen(k.name)}</span>))}</span>
             : z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
@@ -367,6 +369,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
   // liste et Aushänge déjà faits, pour mesurer l'écart contre les images sans réseau ni base.
   const V = vorgabe || {};
+  // « Abweichung melden » (QM-01) : le formulaire d'avant ET la liste des Meldungen, dans une feuille de la palette
+  // (DÉCIDÉ A 04:22Z) ; sous Heute, le bloc d'avant est masqué en mode neuf (MA_APP_CSS, coque).
+  const [abwOffen, setAbwOffen] = useState(false);
   const zeit = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const breit = useBreit();
   const meId = (q && q.me && q.me.id) || "";
@@ -400,11 +405,14 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
-  const alles = ms ? <AllesZurSchichtKarte ms={ms} chatUngelesen={q.teamUngelesen || 0} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
+  const alles = ms ? <AllesZurSchichtKarte ms={ms} chatUngelesen={q.teamUngelesen || 0} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
   const woche = q ? <WocheKarte tage={V.woche || wocheMoSo(q.data, name, zeit)} kw={kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
-  const leise = (onAbweichung || onJosan) ? <div className="mx-quiet">
-    {onAbweichung ? <button type="button" data-anker="heute.abweichung" onClick={onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
+  const abwBlatt = abwOffen && q && q.me ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
+    <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} /></div>
+  </Sheet> : null;
+  const leise = (onAbweichung || onJosan || q) ? <div className="mx-quiet">
+    {onAbweichung || q ? <button type="button" data-anker="heute.abweichung" onClick={q && q.me ? () => setAbwOffen(true) : onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
     {onJosan ? <button type="button" data-anker="heute.josan" onClick={onJosan}><Ic n="spark" />{tt("Frag Josan")}</button> : null}</div> : null;
   const josan = josanHinweis ? <div className="mx-josan" data-anker="heute.josan-denkt-mit"><Ic n="spark" />
     <span><b>{tt("Josan denkt mit:")}</b> {josanHinweis.text} {josanHinweis.onZiel ? <button type="button" className="mx-lnk" onClick={josanHinweis.onZiel}>{tt("Im Profil ansehen")}</button> : null}</span></div> : null;
@@ -416,5 +424,6 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
         <div className="mx-col">{held}{aushaenge}{aufgaben}{leise}{josan}</div>
         <div className="mx-col">{zu}{alles}{woche}{neu}</div>
       </>) : (<>{held}{aushaenge}{aufgaben}{zu}{alles}{woche}{leise}{josan}</>)}
+      {abwBlatt}
     </div>);
 }

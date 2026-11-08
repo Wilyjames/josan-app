@@ -19,7 +19,9 @@
 //    pour chaque .mx-X.sm de la palette, padding et font-size que NI la base NI le .sm de la palette
 //    ne posent sont remis (padding 0, font-size inherit) — spécificité 0,3,0, sans !important ;
 //  · le voile .app-bg::after (écran incurvé, ≥ 1021 px) neutralisé sous la coque MA seulement
-//    (.app-bg:has(.maapp)) : la palette n'en a pas (DÉCIDÉ A, 08.11 04:17Z).
+//    (.app-bg:has(.maapp)) : la palette n'en a pas (DÉCIDÉ A, 08.11 04:17Z) ;
+//  · la COQUE MA (DÉCIDÉ A, 04:22Z) : marges du téléphone (.macontent + .mx-page), et sous le nouveau
+//    Heute les doublons de la palette masqués (Brett, LN fehlt, bouton J, bloc Abweichung d'avant).
 const fs = require("fs"), path = require("path");
 const [, , dir, out] = process.argv;
 let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
@@ -33,6 +35,10 @@ ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;
 ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
 ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
 ersetze("var(--bc))", "var(--bc)");
+// Charte 4b : un jeton de texte ne peint que « color ». Les étiquettes SVG du graphique (Stunden)
+// prennent donc la couleur du texte par color et la passent au tracé par currentColor — même rendu.
+ersetze(".mx-ax{font-size:var(--fs-3xs);fill:var(--tx-muted);", ".mx-ax{font-size:var(--fs-3xs);color:var(--tx-muted);fill:currentColor;");
+ersetze(".mx-vl{font-size:var(--fs-3xs);fill:var(--tx-body);", ".mx-vl{font-size:var(--fs-3xs);color:var(--tx-body);fill:currentColor;");
 // Verlauf (Stunden) : « 09.11. » en graisse 800 mesure 46,8 px (Inter 15 px, chiffres tabulaires) ; 44 px le cassait (A, 08.11 04:08Z).
 ersetze(".maapp .mx-sdt{width:44px;", ".maapp .mx-sdt{width:50px;");
 ersetze(".maapp .mx-sdt b{font-size:var(--fs-lg);", ".maapp .mx-sdt b{white-space:nowrap;font-size:var(--fs-lg);");
@@ -84,6 +90,18 @@ const basis = `/* ---------- Base du prototype (absente de la palette) ---------
 css = basis + css + `
 /* ---------- Collision « .sm » de styles.js (voir l'en-tête du générateur) ---------- */
 ${smFix.join("\n")}
+/* ---------- Coque MA (DÉCIDÉ A 08.11 04:22Z), tout réversible par les replis ma.heute / ma.kopf ---------- */
+/* UNE seule marge, celle de la palette (A 04:38Z) : quand .macontent porte un écran palette (.mx-page),
+   il ne pose plus de marge latérale ni de largeur maximale — .mx-page donne 16 px (téléphone) / 32 px (bureau). */
+.maapp .macontent:has(.mx-page){padding-left:0;padding-right:0}
+@media (min-width:1024px){.maapp .macontent:has(.mx-page){max-width:none}}
+/* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
+   (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
+   Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
+/* la feuille et son voile passent au-dessus de la barre d'onglets de la coque (z 30) et du voile écran (z 40) */
+.maapp .mx-scrim{z-index:45}
+.maapp .mx-sheet{z-index:46}
+.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="josan-knopf"],[data-anker="heute.abweichung.tor"]){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 `;
