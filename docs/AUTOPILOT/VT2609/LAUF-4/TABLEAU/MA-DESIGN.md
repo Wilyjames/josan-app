@@ -123,3 +123,7 @@ vor 3,97 · läuft 6,50 · nach 8,22 · frei 3,36 %. Règle ⑥ coupée (essai, 
 État 08.11 · A 09:09Z : règle ⑥ bornée à g 1 / g 2 (DRINGEND : ordre par type), banc ⑥ (mutants : règle retirée, règle en g 0).
 T5 élargi, T8 inscrit. Brut 390 : vor 3,85 · läuft 4,53 · nach 8,05 · frei 6,45 %. Masqué T1–T8 : vor 3,85 · läuft 4,53 ·
 nach 3,65 · frei 3,43 %.
+
+État 08.11 · A 09:46Z (C1, 6ejq, jbnn) : en sombre, --mx-gold-tief = or clair (« Zum Plan » 3,17 → 8,63 ; codes semaine
+3,49 → 9,51 ; « Im Profil ansehen » 3,14 → 8,54 ; « 150 SA » 3,14 → 8,54, mesurés à l'écran 390) ; pastilles .mx-bdg en nuit
+(1,85–2,25 → ≥ 7) ; --mx-team-* sombres ≥ 5:1 sous le blanc. Banc kontrast-dunkel (3 mutants rouges). Clair inchangé.
