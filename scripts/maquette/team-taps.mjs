@@ -747,11 +747,11 @@ try {
       await klick(pa, "team.rail.chats");
     }
     // KOMM-11 · messagerie hors Team (A 17:21Z, B.css-mobile) : au téléphone (390), dans chaque écran [class*=rf-komm] de la bande
-    // Kommunikation (WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten), tout geste visible fait ≥ 44 × 44 (boîte). En dernier :
+    // Kommunikation (WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten, Mitteilungen), tout geste visible fait ≥ 44 × 44 (boîte). En dernier :
     // il quitte Team. Mutant rfkomm (la règle de 44 ôtée).
     if (w === 390 && h === 844) {
-      if (MUTANT === "rfkomm") await pa.addStyleTag({ content: "[class*=rf-komm] :is(.btn-ghost,.btn-dark){min-height:36px!important;min-width:0!important}[class*=rf-komm] input[type=checkbox]{appearance:auto!important;width:16px!important;height:16px!important;margin:0!important;border:0!important}" });
-      const views = await pa.evaluate(() => [...document.querySelectorAll('[data-anker^="zentrale.kommunikation."]')].map((e) => e.getAttribute("data-anker")).filter((a) => !/showroom|team/.test(a)));
+      if (MUTANT === "rfkomm") await pa.addStyleTag({ content: "[class*=rf-komm] :is(.btn-ghost,.btn-dark,.mz-filter-chip){min-height:30px!important;height:30px!important;min-width:0!important}[class*=rf-komm] input[type=checkbox]{appearance:auto!important;width:16px!important;height:16px!important;margin:0!important;border:0!important}" });
+      const views = await pa.evaluate(() => [...document.querySelectorAll('[data-anker^="zentrale.kommunikation."]')].map((e) => e.getAttribute("data-anker")).filter((a) => !/showroom/.test(a) && (!/team/.test(a) || /\.msgs$/.test(a))));   // + Mitteilungen (team.msgs : mz-filter-chip)
       if (views.length < 4) rot.push({ g: `${w}x${h}`, was: "rf-komm", art: "fehlt", px: [views.length] });
       for (const v of views) {
         await klick(pa, v); await pa.waitForTimeout(1200);
