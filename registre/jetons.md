@@ -93,3 +93,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 01:44Z · A → KOMM-DESIGN (session_016ocQJb1Hpb8iApPU5oULMS, claude/komm-design) : App.jsx L6136 (ajout showroom={props.showroom} sur TeamChat, lecture seule Archiv Showroom), sur place, 22520.
 - 08.11 01:50Z · Jeton barre (L738, L19914, L19916) : MA-DESIGN-3 → B2 (claude/ma-design-b2) dès que A3 a poussé sur claude/ma-design-3. Correction Wilfrid : A3 = Tank + Material ; B = Team MA + barre.
 - 08.11 02:04Z · A → MA-DESIGN (claude/ma-design) : App.jsx L71 (import ma-stil.js), L19794 (ma-gruss), L19907 (classe ma-aus), sur place, 22520.
+- 08.11 02:08Z · A → KOMM-DESIGN : App.jsx L6139 (TeamChat + antraege, msgs, topics, glockeWer en lecture seule), sur place, 22520.
