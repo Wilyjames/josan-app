@@ -250,7 +250,7 @@ export function Plan({ k }) {
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
         </div>
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
-        {k.sakraTeil}
+        {/* sakraTeil (Zeiterfassung — mein Team) : dans le Schichtblatt de la Schicht du jour où l'on est Sakra (plan.png n'a rien sous la semaine) */}
         <div style={{ height: "6px" }} />
         </div>
         {rechts && (
@@ -312,7 +312,11 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
   const tp = treffpunktTeile(e.tp).text;
   const antwortBar = !abw && !vorbei && geplanteSchicht(e) && !bst.sperre && ["offen", "geaendert", "pendeln"].includes(bst.st);
   const lnRec = lnRecMitInhalt(lnState[lnKey(week.tag, e.block, d)]);
-  const lnZeile = !storno && !abw && (vorbei || heute) && geplanteSchicht(e) && (!sak || gleicherName(sak.name, name));
+  // Heute erst nach Schichtende (plan.png : 10:00, Schicht 07:00–16:00 → keine LN-Zeile) ; ohne Endzeit wie bisher.
+  const bisMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.bis || "")), vonMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.von || ""));
+  const jetzt = new Date(), jetztM = jetzt.getHours() * 60 + jetzt.getMinutes();
+  const heuteVorbei = !bisMin || (vonMin && +bisMin[1] * 60 + +bisMin[2] <= +vonMin[1] * 60 + +vonMin[2]) ? !bisMin : +bisMin[1] * 60 + +bisMin[2] <= jetztM;
+  const lnZeile = !storno && !abw && (vorbei || (heute && heuteVorbei)) && geplanteSchicht(e) && (!sak || gleicherName(sak.name, name));
   const istRec = ist[e.id];
   const fz = m.fahrzeug || {};
   return (
@@ -662,6 +666,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             <div className="mx-safe">{safe.map((x, i) => <div key={i}>{tt(x)}</div>)}</div>
           </details>
         )}
+        {binSakra && heute && k.sakraTeil}
         <div className="mx-sd-links">
           {geplant && <button disabled={nurLesen} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}⚠ {tt("Problem auf dieser Baustelle melden")}</button>}
           {geplant && <button className="ma-kann-nicht" disabled={nurLesen} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}✋ {tt("Kann nicht — Einsatzleitung informieren")}</button>}
