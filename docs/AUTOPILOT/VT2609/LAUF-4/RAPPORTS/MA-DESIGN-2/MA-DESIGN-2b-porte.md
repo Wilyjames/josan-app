@@ -305,3 +305,21 @@ L20784 (`return(MQ2.plan?<Plan k={{…}}/>:(<>`) · L21217 (`</>));`). 22520 lig
      Nord, Halle 2 : non lisibles sur heute-vor.png, valeurs de mon choix.
    Magasin vérifié au navigateur : 3 Fahrten (Mo, Di MA-14 ; Mi MA-13). Plan inchangé : 390 5,74 % ; bureau liste
    7,18 %, panneau 5,48 %.
+
+## Coque b4caf65a6e (or --mx-gold, 3 casses, date) — A 05:24Z
+
+Casses revérifiées en vrai : 390 `.mx-sc-a` tient (« Noch unsic… » tronqué, plus de débordement) ; 1024 la puce
+« verdrängt » passe à la ligne dans la carte ; 1024 le n° SAP ne chevauche plus l'icône (il passe sur 2 lignes).
+Bureau : référence ramenée à l'échelle de l'app (÷ 1,083 → 1269 px, app capturée à 1269) ; colonnes au DOM.
+
+| Mesure (bandes 120 + tol3) | Écart |
+|---|---|
+| Plan 390 (coque entière) | 6,65 % |
+| Stunden 390 (coque entière) | 10,63 % |
+| Plan bureau · liste / panneau | **4,58 % / 4,73 %** |
+| Stunden bureau · liste / panneau | 7,00 % / **3,82 %** |
+
+Décalage des colonnes de référence à l'échelle : −2 à +4 px → aucune marge interne de .mx-col en cause.
+Plan 390 remonte (5,74 → 6,65) : la barre de réponse tient maintenant (la palette déborde, « Bes… ») — chaque
+carte « offen » diffère ; le reste = teintes des jetons (avatar 16, bleu nuit). Stunden liste : Verlauf (règle
+de prod acceptée). Images `coque-*.jpg` mises à jour (bureau : référence ÷ 1,083).
