@@ -1317,6 +1317,15 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    recouvrait l'écart) et l'avis de notification (carte qui rogne) passent à --mx-ziel ; la rangée de pilules défile
    (overflow-x : elle rogne la zone) → 2 px de marge intérieure de chaque côté, repris par la marge : le dessin ne bouge pas. */
 .maapp .mx-side nav button{min-height:var(--mx-ziel)}
+/* 2c (A 16:37Z) : barre latérale à la taille de dk-plan.png — libellé 14 (maquette ≈ 14), aucun écart entre rangées :
+   le pas tombe de 46 à 44 (maquette ≈ 42 ; la cible --mx-ziel reste le plancher). Sonde ma-seitenleiste. */
+.maapp .mx-side nav{gap:0}
+.maapp .mx-side nav button{font-size:var(--mx-fs-14)}
+/* 2c (Wilfrid 08.11) : en haut de la barre, le logo au trait blanc et or (LinienLogo weissgold) et « JOSAN COCKPIT » :
+   JOSAN blanc, COCKPIT or, espacés comme la barre de l'admin. */
+.maapp .mx-brand{padding:var(--sp-1) var(--sp-2) var(--sp-5);letter-spacing:0}
+.maapp .mx-brand .linien-schrift b{color:var(--mx-auf-nacht);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-17);letter-spacing:.24em}
+.maapp .mx-brand .linien-schrift i{width:auto;height:auto;display:inline;background:none;border-radius:0;color:var(--ma-gold-hell);font-style:normal;font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-11);letter-spacing:.32em}
 .maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}
 .maapp .nbell-ruf-x{min-width:var(--mx-ziel)}
 .maapp .mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}
