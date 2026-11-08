@@ -12,3 +12,8 @@
 /* Collision avec la règle globale `.av` (styles.js) : la palette pose .av en grille et l'icône de groupe à 56 % ;
    sans piste explicite, le pourcentage se résout contre une piste « auto » (≈ 14 px). La piste prend toute la pastille. */
 #komm-maquette.teamapp .av{grid-template-columns:100%;grid-template-rows:100%}
+
+/* 08.11 KOMM-DESIGN-4 · thème sombre (INTEGRATION.md, point ouvert 3) : la palette pose ses quatre variables de texte et de
+   trait sur des --tm-* FIXES (navy) ; en sombre, titres, noms, icônes et traits restaient navy sur fond sombre. Ils suivent ici
+   les jetons de la maison qui basculent (--tinte, --tx-muted, --flaeche) ; le clair est inchangé. */
+[data-theme=dark] .teamapp{--ink:var(--tinte);--icon:color-mix(in srgb,var(--tx-muted) 80%,var(--tinte));--faint:color-mix(in srgb,var(--tx-muted) 70%,var(--flaeche));--line:color-mix(in srgb,var(--tinte) 14%,var(--flaeche))}

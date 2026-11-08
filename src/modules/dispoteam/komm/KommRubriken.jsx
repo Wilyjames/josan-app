@@ -7,11 +7,13 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE } from "../../../lib/roles.js";
+import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { Ic, Av } from "./kommTeile.jsx";
 import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER } from "./kommRubriken.js";
+import { mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln } from "./kommRubriken.js";
+import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
 
 const Chips = ({ liste, wert, setWert, zahl = () => 0 }) => (
   <div className="chips">{liste.map(([k, l]) => <button key={k} className="chip" aria-pressed={wert === k} onClick={() => setWert(k)}>{tt(l)}{zahl(k) ? " · " + zahl(k) : ""}</button>)}</div>);
@@ -74,11 +76,13 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen }) {
 
 export function AntraegePanel({ antraege, drole, jetzt, onOeffnen }) {
   const [f, setF] = useState("todo");
+  const regeln = useMemo(() => antragRegeln(drole, { entscheidet: kannBearbeiten, entscheider: antragEntscheider, label: (d) => DROLE_LABEL[d] || d }), [drole]);
   const alle = Array.isArray(antraege) ? antraege.filter((a) => a && a.id && !a.geloescht) : [];
   const liste = alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))).map((a) => antragZeile(a, jetzt));
   return <>
     <div className="lh"><h1>{tt("Anträge")}</h1></div>
-    <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.</p>
+    <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}
+      {regeln.regeln.length > 0 && <span className="rq-hint" style={{ display: "block" }}>{regeln.regeln.join(" · ")}</span>}</p>
     <Chips liste={ANTRAG_FILTER} wert={f} setWert={setF} zahl={(k) => alle.filter((a) => antragPasst(a, k)).length} />
     <div className="list">{liste.map((z) => (
       <button key={z.id} className="row an-row" onClick={() => onOeffnen(z)} data-anker={"team.antr." + z.id}>
@@ -105,15 +109,19 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onArchiv, onProfi
 }
 
 export function ProfilPanel({ name, drole, onKonto }) {
+  // KOMM-DESIGN-4 : qui pose des Aushänge, lu dans la matrice (schreiben.anschlaege, SCHREIB_BEREICHE) — l'ordre du standard d'abord.
+  const std = (SCHREIB_BEREICHE.anschlaege && SCHREIB_BEREICHE.anschlaege.standard) || [];
+  const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, std))
+    .sort((a, b) => (std.indexOf(a) < 0 ? 99 : std.indexOf(a)) - (std.indexOf(b) < 0 ? 99 : std.indexOf(b)));
   return <>
     <div className="lh"><h1>{tt("Profil")}</h1></div>
     <div className="list" style={{ background: "var(--rail)" }}>
-      <div className="pf-foto"><span className="av xl" style={{ "--ab": AVC[0] }}>DU</span>
+      <div className="pf-foto"><div className="av xl" style={{ "--ab": AVC[0] }}>DU</div>{/* div : la règle globale .pf-foto>span:first-child (styles.js, 0,2,1) aplatissait l'avatar */}
         <div className="pf-fa"><button type="button" className="btn pri" onClick={onKonto}><Ic n="cam" />{tt("Foto hochladen")}</button></div>
         <small>{tt("Dein Foto erscheint in Chats, Listen und Kopfzeilen, überall wo du auftauchst.")}</small></div>
       <div className="rs"><h4>{tt("Dein Name")}</h4><div>{(name || tt("Du")) + " · " + tt(DROLE_LABEL[drole] || drole || "")}</div></div>
-      <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><span className="sel rolesel"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span></span>
-        <div className="rq-hint" style={{ marginTop: 8 }}>{tt("Die Rechte kommen aus der Rechte-Matrix.")}</div></div>
+      <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
+        <div className="rq-hint" style={{ marginTop: 8 }}>{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}.</div></div>
       <div className="rs"><h4>{tt("Info")}</h4><div className="ri" style={{ padding: "8px 0" }}><span className="t"><b>{tt("Verfügbar")}</b></span><span style={{ color: "var(--green)" }}><Ic n="check" /></span></div></div>
     </div>
   </>;

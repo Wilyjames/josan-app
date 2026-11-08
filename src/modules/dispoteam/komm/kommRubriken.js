@@ -15,12 +15,14 @@ import { zeileZeit, initialen, tyVonArt, TY } from "./kommAnsicht.js";
 export const glockeAbsender = (n) => String((n && n.daten && (n.daten.vonName || n.daten.von)) || String((n && n.titel) || "").split(" · ")[0] || "Josan").trim();
 
 /** Une notification → une ligne de bellPanel. */
+// KOMM-DESIGN-4 : le texte de l'avis commence souvent par sa sorte (« Verweis: … ») — l'étiquette la dit déjà.
+const ohneArt = (text, art) => (art && text.toLowerCase().startsWith(art.toLowerCase() + ":") ? text.slice(art.length + 1).trimStart() : text);
 export function mitteilungZeile(n, jetzt = Date.now()) {
   const d = (n && n.daten) || {};
   const ty = tyVonArt(d.art);
   const tags = [ty !== "msg" ? TY[ty].l : "", d.erwaehnt ? "Erwähnt" : "", n.prioritaet === "kritisch" ? "Dringend" : ""].filter(Boolean).join(" · ");
   const wer = glockeAbsender(n);
-  return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: String(n.text || ""),
+  return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: ohneArt(String(n.text || ""), ty !== "msg" ? TY[ty].l : ""),
     ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || d.art === "umfrage", ziel: n.ziel || null, chat: d.chat || null };
 }
 export const MITTEILUNG_FILTER = Object.freeze([["alle", "Alle"], ["ungelesen", "Ungelesen"], ["erwaehnt", "Erwähnungen"], ["aufgaben", "Aufgaben"]]);
@@ -66,4 +68,22 @@ export function antragZeile(a, jetzt = Date.now()) {
   const zeitraum = a.von ? datumKurz(a.von) + (a.bis && a.bis !== a.von ? " – " + datumKurz(a.bis) : "") : "";
   return { id: a.id, name: a.name || "", ini: initialen(a.name), typ: T, titel: (a.name || "") + " · " + T.l, tm: /^\d\d:\d\d$/.test(zeit) ? "Heute " + zeit : zeit,
     pv: a.typ === "urlaub" && zeitraum ? zeitraum : a.detail || zeitraum || "", status: antragStatus(a) };
+}
+
+/** 08.11 KOMM-DESIGN-4 · l'en-tête des Anträge de la palette (« Angemeldet als … Du entscheidest: … » + qui décide chaque type),
+ *  tiré des droits réels (antraege/logic.js : kannBearbeiten, antragEntscheider — l'écran Rechte) : rien d'écrit à la main.
+ *  `entscheidet(drole, typ)` et `entscheider(typ)` sont injectés (bancs) ; `label(drole)` = DROLE_LABEL. Types dans l'ordre d'ANTRAG_TYP. */
+export function antragRegeln(drole, { entscheidet, entscheider, label = (d) => d } = {}) {
+  const typen = Object.keys(ANTRAG_TYP).filter((k) => k !== "sonst").concat("sonstige");
+  const name = (k) => (ANTRAG_TYP[k === "sonstige" ? "sonst" : k] || ANTRAG_TYP.sonst).l;
+  const meine = typeof entscheidet === "function" ? typen.filter((k) => entscheidet(drole, k)).map(name) : [];
+  const oder = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " oder " + l[l.length - 1] : l[0] || "");
+  const gruppen = [];
+  for (const k of typen) {
+    const wer = typeof entscheider === "function" ? oder((entscheider(k) || []).map(label)) : "";
+    if (!wer) continue;
+    const g = gruppen.find((x) => x.wer === wer);
+    if (g) g.typen.push(name(k)); else gruppen.push({ wer, typen: [name(k)] });
+  }
+  return { meine, regeln: gruppen.map((g) => oder(g.typen).replace(" oder ", " und ") + ": " + g.wer) };
 }

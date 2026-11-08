@@ -245,3 +245,42 @@ Mesure tolérante : découper l'image porte (maquette | app | diff, tiers) puis 
 3. Ligne BS-014 Nordring (fil de chantier) : passer `week` par L6139 (jeton déjà à moi) → wochenFaeden(week) dans chatZeilen.
 4. Tailles de la conversation (bulles, en-tête) ; dk-cockpit = Team monté dans la coque (hauteur, Kopfleiste).
 5. Sombre : le thème de l'app est un interrupteur, pas prefers-color-scheme → team-breiten.mjs doit l'activer (chercher la clé du thème).
+
+## KOMM-DESIGN-4 — état (08.11)
+Mesure : bandes 120 px recalées + --tolerance 3 (ecart-bandes.cjs de claude/ma-design, la règle 2b d'ecart.cjs b937a3e4f9) sur
+les captures de la porte (team-palette-porte.mjs) ; strict = la porte elle-même. Chiffres : voir RENDU (tableau plus bas).
+Fait :
+1. Porte : les dk-*.jpg sont des écrans 1440 px CSS réduits à 1400 → l'app est rendue à 1440 et réduite de même (DPR 1400/1440),
+   comme les ph-* (390 CSS, DPR 600/390). ph-chat-offen ouvre « Alle Mitarbeiter » (le fil de l'image), plus « Ganzes Team ».
+2. box-sizing : la remise à zéro team-kollision.js (`all:revert`) remettait .bub/.card/.chip/.row… en content-box ; la palette
+   est en border-box (`.teamapp *`) → redit dans la même règle. Bulles à 88 % justes au téléphone.
+3. Cloche du monde komm : 72 → 10 (= dk-mitteilungen). Les 61 en trop = avis posés au démarrage par les sentinelles du plan de
+   démo (Fahrgemeinschaft, dok-ablauf, Unterkunft prüfen…) ; sous welt=komm (DEV) la cloche ne garde que les avis `komm-*`
+   (notifications/repository.js, kv.list et demo.list). Le toast « Neue Benachrichtigung » part avec (plus d'arrivée).
+4. BS-014 / fils de chantier : `week` et `ziel` (oeffneZiel) passés par L6139 (sur place, 22520 lignes) → TeamChat → KommTeam ;
+   wochenFaeden(week) non archivés, dernier message (cache chatQK), non-lus useSchichtUnread ; clic = le fil sur l'écran de prod
+   (Nachrichten, konvId). Monde komm : le fil de l'image (kommWelt.baustellen, DEV seulement).
+5. « 1 ungelesene Nachricht » (.unreadbar de la palette) avant la première bulle d'autrui non lue (Alle : `gelesen` serveur).
+6. Anträge : en-tête de la palette tiré des droits réels (antragRegeln ← kannBearbeiten / antragEntscheider) : « Du entscheidest: … »
+   + qui décide chaque type. dk 15,2 → 7,7 ; ph 14,6 → 8,2.
+7. Profil : avatar rond 200 px (la règle globale `.pf-foto>span:first-child` (0,2,1) l'aplatissait → div) ; sélecteur de profil
+   avec chevron (ouvre Konto, où se change le profil) ; « Aushänge … » lu dans la matrice (schreiben.anschlaege).
+8. Sombre : interrupteur « Hell / Dunkel » cliqué par team-breiten.mjs (390 et 1440 sombre, 768/1024 clair et sombre).
+   Les 4 variables de texte de la palette sur --tm-* fixes (--ink, --icon, --faint, --line) basculent sous [data-theme=dark]
+   (kommRahmen.css) ; src/styles/team-sombre.js dérive de TEAM_CSS une jumelle [data-theme=dark] {color:var(--tinte)} pour
+   chaque texte --tm-nacht/--grund (18 règles), et garde navy le texte des fonds clairs fixes (pastille active, filtres pressés, bandeau).
+Bancs : komm-design-4.test.js (4), komm-rubriken, komm-archiv-showroom, komm-team-ersetzt verts ; notifications 616 verts ; ESLint vert.
+DÉCIDÉ :
+- Porte rendue à 1440 CSS pour les dk (et ph-chat-offen sur Alle), seuils inchangés, parce que les images de la palette sont des
+  écrans 1440 réduits — rendre l'app à 1400 CSS comparait deux mises en page différentes ; c'est la capture qui suit l'image, pas une borne.
+- Pas de mobnav : les ph-* de la palette gardent la barre de rubriques en haut (déjà là) ; rien en bas dans ph-chats.
+- Cloche du monde komm limitée aux avis komm-* (DEV seulement), parce que les sentinelles du plan de démo ne sont pas dans les images.
+- Fils de chantier ouverts sur l'écran de prod (comme Antrag/Postfach/Brett), parce que le fil a ses droits et ses gestes là-bas.
+- Profil : seule la phrase « Aushänge » est tirée de la matrice ; « An ALLE / Anheften / Aufgaben zuweisen » laissées, parce que je
+  ne trouve pas leur clé de droit côté client (ne rien écrire à la main).
+- dk-cockpit non touché : l'écart est la coque (barre latérale, Kopfleiste avec titre), hors palette (INTEGRATION.md).
+MANQUE SERVEUR (écart restant, pas d'écriture de remplacement) :
+- ph-chat-offen (Alle Mitarbeiter) : team_alle_lesen ne porte ni rôle (« Geschäftsführung », « Sakra »), ni réactions
+  (team_reaktionen ne couvre que chat:konv), ni Erinnerung/Dringend → la palette est plus haute et défilée autrement.
+- Profil « Info » : pas de statut Dispo côté serveur (chat/status.js = statut MA d'un fil de chantier).
+- Groupes : préfixe « MA-4: » et pastille rouge (team_gruppen_meine sans `wer`, `offen` = confirmations).

@@ -73,6 +73,9 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   const [unten, setUnten] = useState(true);
   const anzahl = eintraege.length;
   useEffect(() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }, [anzahl, zeile.id]);
+  // « 1 ungelesene Nachricht » (.unreadbar de la palette) : avant la première bulle d'autrui que le serveur dit non lue (`neu`).
+  const erstNeu = eintraege.findIndex((e) => !e.tag && e.m && e.m.neu);
+  const nNeu = eintraege.filter((e) => !e.tag && e.m && e.m.neu).length;
   const grow = () => { const t = taRef.current; if (!t) return; t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
   const kandidaten = useMemo(() => (typ === "ver" ? verweisKandidaten(quellen || {}, "", 60).filter((k) => k.typ === "baustelle") : []), [typ, quellen]);
   const hat = !!(text.trim() || datei || (typ === "ver" && ref));
@@ -93,14 +96,14 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         <button type="button" className="ib" aria-label={tt("Menü")} title={tt("Menü")}><Ic n="dots" /></button>
       </header>
       <div id="pinned">{pin && <button type="button" className="pinbar" data-anker="team.pin" onClick={() => { const el = msgsRef.current && msgsRef.current.querySelector('[data-m="' + pin.id + '"]'); if (el) el.scrollIntoView({ block: "center" }); }}>
-        <Ic n="pin" /><span><b style={{ color: "var(--ink)", fontWeight: 500 }}>{pin.name}:</b> {pin.text}</span></button>}</div>
+        <Ic n="pin" /><span><b style={{ color: "var(--tm-nacht)", fontWeight: 500 }}>{pin.name}:</b> {pin.text}</span></button>}</div>
       <div className="msgs" id="msgs" aria-live="polite" ref={msgsRef} onScroll={(e) => { const b = e.currentTarget; setUnten(b.scrollHeight - b.scrollTop - b.clientHeight < 140); }}>
         <div className="sys"><Ic n="lock" />{sys}</div>
         {!eintraege.length && <div className="welcome" style={{ margin: "30px auto" }}><Av z={zeile} cls="lg" /><b>{tt(zeile.titel)}</b><span /></div>}
         {eintraege.map((e, i) => e.tag
           ? <div key={"t" + i} className="daypill">{tt(e.tag)}</div>
-          : <Blase key={e.m.id || i} e={e} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id}
-              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} />)}
+          : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id}
+              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} />])}
       </div>
       <button className="down" id="down" aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
       {sperre ? <form className="comp" id="form" autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
@@ -363,7 +366,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
   } else if (cur === FIX.alle) {
     istGruppe = true; arten = ["nachricht"];
     eintraege = blasen(alleInfo.nachrichten.map((n) => ({ id: n.id, ts: n.ts, from: n.wer, fromName: n.wer, wer: n.wer, text: n.text, zurueckgezogen: n.zurueckgezogen, _mein: n.mein,
-      _d: { id: n.id, ts: n.ts, text: n.text, name: n.wer, rolle: n.seite === "dispo" ? "Dispo" : "", nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer), reacts: [], zurueckgezogen: n.zurueckgezogen, roh: n } })), { istMein: (m) => m._mein, jetzt });
+      _d: { id: n.id, ts: n.ts, text: n.text, name: n.wer, rolle: n.seite === "dispo" ? "Dispo" : "", nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer), reacts: [], zurueckgezogen: n.zurueckgezogen, roh: n, neu: !n.gelesen && !n.mein } })), { istMein: (m) => m._mein, jetzt });
     untertitel = alleUntertitel(alleZ.zaehler);
     sys = tt("Nur Mitglieder dieses Teams sehen diese Nachrichten.") + " " + tt("Alles, was hier geschrieben wird, sehen alle Mitarbeiter aus Dispo und Baustelle.");
     if (!alleZ.mitglied) sperre = tt("Alle Mitarbeiter ist gerade nicht lesbar.");

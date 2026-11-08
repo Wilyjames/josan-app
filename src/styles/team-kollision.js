@@ -6,9 +6,10 @@
 // (.teamapp .x = 0,2,0 au moins). Liste relevée par recherche des sélecteurs globaux de même nom (08.11).
 // Exclus après mesure : .badge et .c (les pastilles comptent sur leur règle globale de forme).
 // 08.11 KOMM-DESIGN-4 : `all:revert` remettait box-sizing au content-box du navigateur ; la palette pose `.teamapp *{box-sizing:border-box}` (même poids, avant) → redit ici.
+import { TEAM_SOMBRE_CSS } from "./team-sombre.js";   // 08.11 KOMM-DESIGN-4 : le sombre de Team, après tout le reste
 const NAMEN = ["av", "b", "bar", "bl", "btn", "bub", "card", "cbar", "chev", "chip", "chk", "dl", "dot", "empty", "f2", "field",
   "grow", "inp", "k", "modal", "n", "no", "ok", "pf-foto", "r", "search", "seg", "seg2", "shell", "sm", "toast", "wm", "xs", "row"];
 export const TEAM_KOLLISION_NAMEN = Object.freeze(NAMEN);
 export const TEAM_KOLLISION_CSS = `
 .teamapp :where(${NAMEN.map((n) => "." + n).join(",")}){all:revert;box-sizing:border-box}
-`;
+` + TEAM_SOMBRE_CSS;
