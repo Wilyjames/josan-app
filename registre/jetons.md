@@ -105,3 +105,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 03:50Z · A → B3 : confirmation L20023 (branche tank), L20043, L21494.
 - 08.11 03:58Z · A → MA-DESIGN-1b : App.jsx L71 (import MaHeuteTor en fin de ligne), sur place, 22520.
 - 08.11 04:14Z · A → MA-DESIGN-1b : App.jsx L19790–L19908 (header mahead → MaKopf, repli ma.kopf=alt), sur place, 22520 ; B2 garde L19914-19919.
+- 08.11 04:16Z · A → B3 : App.jsx L636, L739, L21467 (imports faul Tank/Material, onTeam sur MaAntraege), sur place, 22520.
