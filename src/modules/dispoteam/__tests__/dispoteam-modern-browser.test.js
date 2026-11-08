@@ -62,15 +62,31 @@ describe("Teil 4 · im Browser", () => {
 
   it("② « ↓ neue Nachrichten », Zitat rollt zum Original, Reaktionen beim Überfahren, Emoji-Suche", async () => {
     const page = await oeffnen("szene=haken&n=60");
-    await page.evaluate(() => { document.querySelector(".dt-faden").scrollTop = 0; });
-    await page.waitForTimeout(100);
+    // 08.11.2026 · instable sous charge (A eprq) : on n attend plus un délai fixe, on attend des ÉTATS.
+    // (1) le fil a reçu SON évènement de défilement (le composant ne sait qu il n est plus en bas qu à
+    //     ce moment-là, onScroll → untenRef) ; une image de plus pour que React l ait traité.
+    await page.evaluate(() => new Promise((fertig) => {
+      const f = document.querySelector(".dt-faden");
+      if (f.scrollTop === 0) return fertig();
+      f.addEventListener("scroll", () => requestAnimationFrame(() => fertig()), { once: true });
+      f.scrollTop = 0;
+    }));
+    expect(await page.evaluate(() => { const f = document.querySelector(".dt-faden"); return f.scrollTop === 0 && f.scrollHeight - f.clientHeight > 80; }), "le fil est en haut, loin du bas").toBe(true);
     await page.evaluate(() => window.__bank.neu({ id: "neu1", from: "ben.bauer@example.test", fromId: "k-0", to: ["ida@example.test"], toIds: ["k-ida"], text: "Neu!", ts: new Date().toISOString(), readBy: [] }));
     await page.waitForSelector('[data-anker="dispoteam.neu-unten"]');
     await page.click('[data-anker="dispoteam.neu-unten"]');
     await page.waitForSelector('[data-anker="dispoteam.neu-unten"]', { state: "detached" });
     // Zitat → Original
     await page.click('[data-anker="dispoteam.zitat.a4"]');
-    await page.waitForTimeout(700);
+    // (2) le défilement doux vers l original est TERMINÉ : la position ne bouge plus pendant 5 images.
+    //     Mesuré sous charge : 770 à 2216 ms après le clic (620 ms seul) ; l ancien délai fixe de 700 ms
+    //     laissait le fil encore en mouvement pour l assertion « im Blick » et pour le survol qui suit.
+    await page.waitForFunction(() => {
+      const f = document.querySelector(".dt-faden"); const w = window.__dtRuhe || (window.__dtRuhe = { pos: -1, still: 0 });
+      if (Math.abs(f.scrollTop - w.pos) < 0.5) w.still += 1; else { w.still = 0; w.pos = f.scrollTop; }
+      return w.still >= 5;
+    }, null, { polling: "raf" });
+    await page.evaluate(() => { delete window.__dtRuhe; });
     expect(await page.locator('[data-msg-id="a4"]').isVisible()).toBe(true);
     const imBlick = await page.evaluate(() => { const f = document.querySelector(".dt-faden").getBoundingClientRect(); const r = document.querySelector('[data-msg-id="a4"]').getBoundingClientRect(); return r.top >= f.top && r.bottom <= f.bottom; });
     expect(imBlick).toBe(true);
