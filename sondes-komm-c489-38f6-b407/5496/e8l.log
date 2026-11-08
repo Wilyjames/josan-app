@@ -1,0 +1,18 @@
+320x568 (doigt)
+    B ⋮ligne invisible menu=NON
+    C ＋ ok 44x44 menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ INPUT: reçoit focus=INPUT
+390x844 (doigt)
+    B ⋮ligne invisible menu=NON
+    C ＋ ok 44x44 menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ INPUT: reçoit focus=INPUT
+568x320 (doigt)
+    B ⋮ligne invisible menu=NON
+    C ＋ (paysage: ＋types ok 44x44 puis 📎 ok 94x44) menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ INPUT: reçoit focus=INPUT
+844x390 (doigt)
+    B ⋮ligne invisible menu=NON
+    C ＋ (paysage: ＋types ok 44x44 puis 📎 ok 89x44) menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ INPUT: reçoit focus=INPUT
+1024x768 (souris)
+    B ⋮ligne invisible menu=NON
+    C ＋ ok 44x44 menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ INPUT: reçoit focus=INPUT
+1440x900 (souris)
+    B ⋮ligne invisible menu=NON
+    C ＋ ok 44x44 menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ INPUT: reçoit focus=INPUT
