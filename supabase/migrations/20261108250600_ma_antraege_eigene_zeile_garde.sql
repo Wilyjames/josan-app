@@ -28,7 +28,8 @@
 --      d'autre (les autres champs restent égaux) :
 --       (a) AU nachreichen (abwesenheit/logic.js#mitAuNachgereicht) : la ligne
 --           d'avant est un Krank SANS AU (ni fileId ni auVorhanden) ; ne
---           changent que fileId (non vide, une pièce qu'il peut lire),
+--           changent que fileId (non vide, une pièce que CE compte a déposée :
+--           app_state_ma_dateiautor ; absente ou d'un autre → refusée),
 --           fname, auNachgereicht, auVorhanden (= true) ;
 --       (b) réponse à une Rückfrage (EI-10) : la ligne d'avant est en
 --           « rueckfrage » ; status → « eingereicht », rueckfrageAntwort
@@ -187,7 +188,10 @@ begin
        and (v_a -> 'auVorhanden') is distinct from 'true'::jsonb
        and jsonb_typeof(v_b -> 'fileId') = 'string' and btrim(v_b ->> 'fileId') <> ''
        and (v_b -> 'auVorhanden') = 'true'::jsonb
-       and public.app_state_ma_lese_datei(v_pf || 'file:' || btrim(v_b ->> 'fileId')) then
+       -- la pièce est SA pièce : déposée par ce compte (app_state_ma_dateiautor, posé à l'envoi par
+       -- trg_16_d4_datei_autor). Une pièce absente (illisible) ou d'un autre : refusée (C.aud-droits, 4bnh).
+       and exists (select 1 from public.app_state_ma_dateiautor d
+                    where d.key = v_pf || 'file:' || btrim(v_b ->> 'fileId') and d.profil = auth.uid()) then
       continue;
     end if;
 
