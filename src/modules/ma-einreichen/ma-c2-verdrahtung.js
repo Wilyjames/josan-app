@@ -58,3 +58,8 @@ export const PROBLEM_KATEGORIEN = Object.freeze([
   { k: "material", t: "Material", s: "an die Materialwirtschaft" },
   { k: "abweichung", t: "Abweichung", s: "an die Qualitätsstelle" },
 ]);
+
+// NO-06 : après un dépôt accepté, l'Antrag est annoncé à team_eingang_melden
+// (Empfangsbestätigung). Le typ d'App.jsx → la clé de team_einreichen_ziel ;
+// les autres (krank, urlaub, gespraech, vorschuss) portent déjà le même nom.
+export const EINGANG_ART = Object.freeze({ sonstige: "sonstiges", tausch: "schicht_tausch" });

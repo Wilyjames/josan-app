@@ -5,7 +5,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { EINREICHEN } from "../../chat/einreichen.js";
-import { c2Eintrag, c2ProblemZiel, antragWerte, C2_ANTRAG_TYPEN, PROBLEM_KATEGORIEN } from "../ma-c2-verdrahtung.js";
+import { c2Eintrag, c2ProblemZiel, antragWerte, C2_ANTRAG_TYPEN, PROBLEM_KATEGORIEN, EINGANG_ART } from "../ma-c2-verdrahtung.js";
 import { C2ProblemWahl } from "../MaC2ProblemWahl.jsx";
 import MaC2EinreichenBlatt from "../MaC2EinreichenBlatt.jsx";
 import MaC2Antrag from "../MaC2Antrag.jsx";
@@ -73,5 +73,19 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     const h = renderToStaticMarkup(<C2ProblemWahl onAktion={() => {}} nurLesen />);
     expect(h).toContain("mx-sheet on");
     expect((h.match(/data-a="w-problem"[^>]*disabled=""/g) || []).length).toBe(5);
+  });
+  it("⑧ NO-06 aller-retour : un dépôt accepté s'annonce à team_eingang_melden, un refus ne s'annonce pas", () => {
+    const app = lies(join(ICI, "../../../legacy/App.jsx"));
+    const zeilen = app.split("\n");
+    const i = zeilen.findIndex((z) => z.includes("teamServer.eingangMelden("));
+    expect(i).toBeGreaterThan(0);
+    expect(zeilen[i]).toBe('      setModal(null);teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));');
+    // la ligne d'avant porte les refus de la porte (!ok, doppelt) : ils sortent AVANT l'annonce
+    expect(zeilen[i - 1]).toMatch(/if\(!tor\.ok\)\{[^}]*return;\}if\(tor\.doppelt\)\{setModal\(null\);return;\}/);
+    expect(zeilen.slice(i - 4, i).join("\n")).toMatch(/if\(tor\.konflikt\)/);
+    expect(app.split("teamServer.eingangMelden(").length - 1).toBe(1); // un seul appel, aucun chemin parallèle
+    // chaque typ d'Antrag a une Art connue de team_einreichen_ziel (migration t2b)
+    const mig = lies(join(ICI, "../../../../supabase/migrations/20261108202000_team_t2b_einreichen_ziel_bauleitung.sql"));
+    for (const t of ["krank", "urlaub", "gespraech", "vorschuss", "sonstige", "tausch"]) expect(mig, t).toContain("('" + (EINGANG_ART[t] || t) + "'");
   });
 });
