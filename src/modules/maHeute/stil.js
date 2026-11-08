@@ -22,6 +22,8 @@ export const MA_CABLAGE_CSS = `
 .maapp .mc-held .mc-meta{display:flex;flex-direction:column;gap:4px;margin:8px 0;color:var(--tx-body);font-size:14px;min-width:0}
 .maapp .mc-held .mc-meta>*{overflow-wrap:anywhere}
 .maapp .mc-held .mc-hp{color:var(--tx-body);margin:6px 0 10px;font-size:14px}
+/* « n mit Frist heute » : le texte du héros, comme heute-frei.png (pas de gras d'un <b> nu). */
+.maapp .mc-held .mc-frist{font-weight:inherit;color:inherit}
 .maapp .mc-bar{height:6px;border-radius:3px;background:var(--linie);overflow:hidden;margin:6px 0 10px}
 .maapp .mc-bar>i{display:block;height:100%;background:var(--akzent)}
 .maapp .mc-acts{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
@@ -67,7 +69,7 @@ export const MA_CABLAGE_CSS = `
 .maapp .mc-woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .maapp .mc-tag{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;min-height:60px;padding:6px 2px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:11px;cursor:pointer}
 .maapp .mc-tag b{font-size:15px}
-.maapp .mc-tag i{font-style:normal;font-size:10px;color:var(--tx-muted);max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
+.maapp .mc-tag i{font-style:normal;font-size:var(--mx-fs-3xs);color:var(--tx-muted);max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
 .maapp .mc-tag.heute{border-color:var(--akzent);background:var(--akzent-weich,var(--flaeche))}
 .maapp .mc-tag.frei{opacity:.7}
 .maapp .mc-msg{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--linie-weich,var(--linie));min-width:0}
