@@ -80,3 +80,15 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - M26 : les mutants du banc croisé (msgs remplacé, autre nom pour ma-13, jour posé le 12.11) sont dans le banc et rougissent. Mon essai K1 (un Fahrer ma-13 → ma-31 dans le seed Plan) reste vert, mais ce n'est pas une contradiction au sens du banc : non compté.
 - DUS (48pl), non traités sur cette tête : Urlaub ABSENT sous nurLesen, « Meine Verfügbarkeit » ABSENTE sous nurLesen, marge de fin de Plan.
 - Verdict : la partie jugée (M20, M16, M26) est ACCEPTÉE. 2b ne peut pas être ACCEPTÉ en entier tant que 48pl est dû.
+
+## 2d81703b86 (4zs0) : viewAs 48pl et fin de Plan
+- Le delta propre à 2b : Plan.jsx `onProfil={k.nurLesen ? null : k.onProfil || null}` (deux endroits) ; Stunden.jsx `{onUrlaub && <button…>}` ; .mx-q-luft retiré.
+- Invariants OK. Bancs 230/230. Build 0. seed-prod-banc exit 0.
+- Mutants, 4/4 tués :
+  - U1 : garde Plan retirée aux deux endroits (2 rouges) ;
+  - U3 : garde retirée à un seul endroit (2 rouges) ;
+  - U2 : Urlaub remis en désactivé (3 rouges) ;
+  - U4 : espaceur remis (3 rouges).
+- **48pl LEVÉ** : Urlaub et Verfügbarkeit sont ABSENTS sous nurLesen, et éprouvés.
+- ESLint : 2 erreurs dans MaHeute.jsx:388/395, HÉRITÉES de 1b (24pc) par la fusion de 692. Le code propre à 2b est à 0. Elles se lèvent avec 1b.
+- Verdict : ACCEPTÉ pour la part de 2b, avec la garde ESLint héritée de 1b.
