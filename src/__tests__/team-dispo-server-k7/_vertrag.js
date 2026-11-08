@@ -102,3 +102,25 @@ export const MARKIERT = Object.freeze({
 export const GRUPPE_ZEILE_VOR_270300 = Object.freeze(["bild", "id", "letzte", "mitglieder", "name", "offen", "typ", "ungelesen", "verwalter"]);
 export const GRUPPE_NACHRICHT = Object.freeze(["am", "bestaetigt", "bestaetigt_von", "bestaetigt_zahl", "bestaetigung", "dringend", "id", "mein", "text", "wer", "zurueckgezogen"]);
 export const GRUPPEN_DRINGEND = Object.freeze({ RPC: Object.freeze(["team_gruppe_dringend_senden(uuid, text, text)"]) });
+
+// ============================================================
+//  08.11.2026 · B.ks3 — KOMM E8 (A p9k5), pour KOMM-9. Ajout seul. 20261108270500 (définitif, A vg6i).
+// ============================================================
+
+/** E8 · le lien d'une Anforderung vers sa source (« Quelle · n von m »).
+ *  CRÉER : team_anforderung_stellen(…, p_details) (RPC existante, signature inchangée) avec
+ *    p_details.bezug.konv ∈ KONV_ARTEN : "brett" | "alle" | "dispo_gruppe" | "gruppe:<uuid team_gruppen>"
+ *    (+ p_details.bezug.nachricht? = l'id du message source, ^[A-Za-z0-9._:-]{1,80}$, sinon ignorée).
+ *    L'expéditeur doit POUVOIR LIRE la source (membre du groupe…) ; source inconnue / illisible / DM KV → 22023
+ *    « Quelle nicht verfügbar », rien n'est créé. Le serveur pose bezug.konv (normalisé), bezug.quelle (l'art),
+ *    bezug.nachricht. Sans konv : aucune de ces clés.
+ *  LIRE : team_anforderungen_lesen() (Dispo) et team_fuer_dich_lesen().offen[] (MA) : chaque Anforderung gagne
+ *    quelle = QUELLE | null. name = « Schwarzes Brett » | « Alle » | « Dispo-Gruppe » | le nom du groupe ;
+ *    gruppe_typ = team_gruppen.typ (art gruppe) sinon null ; n / m = Empfänger erledigt / gesamt au panneau Dispo,
+ *    null chez le MA. Lecteur qui ne peut pas lire la source MAINTENANT : quelle null ET details.bezug sans
+ *    konv / quelle / nachricht. Affichage : `${quelle.name} · ${quelle.n} von ${quelle.m}` (Dispo). */
+export const KOMM_E8 = Object.freeze({
+  KONV_ARTEN: Object.freeze(["brett", "alle", "dispo_gruppe", "gruppe"]),
+  BEZUG_SERVER: Object.freeze(["konv", "nachricht", "quelle"]),
+  QUELLE: Object.freeze(["art", "gruppe_typ", "konv", "m", "n", "nachricht", "name"]),
+});
