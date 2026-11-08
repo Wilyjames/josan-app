@@ -1375,3 +1375,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - 09:13Z Veille horaire : 4 fenêtres actives (B.k5 réserves D/P en cours ; B1-r6 ; B3 ; B.dispo E1 981d07a678 + ② acc675dbd6 livrés → attend verdicts css/cets). Rappels : 1 « Bus B 8 min » (09:18Z) + veille horaire, aucun doublon. team.png/dk-team.png absents des branches → C.rel-k4 prié de pousser ref-palette/ (3h5h) ; B1-r6 avance sans mesure.
 - 09:19Z 250700 D/P ACCEPTÉ (85t5) ; 250900 : fusion fcb152fd5a (manifeste union + docs) chez B.k5 ; KOMM a9d52981cd ACCEPTÉ droits (svw8). ref-palette poussée 15483a321d → B1-r6. Or sombre = --mx-gold-tief non basculé → A1 (proposition B3).
 - 09:27Z B.k5 RENDU 69a5878eea (base fusionnée, 49/49) → A prêt à poser ; B.k5 ARCHIVÉE (reste 18px = jeton A1 → nouvelle fenêtre).
+- 09:28Z A jin9 nouveau lot komm-serveur-2 → B.ks2 session_013TyqLFrniXQoMkyJgFrzpF (Opus), plage 270000-270999.
