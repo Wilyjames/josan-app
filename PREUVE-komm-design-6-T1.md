@@ -208,3 +208,9 @@ La tête a été construite avant le verdict 2jox. Rien de MJ1 à MJ3 n'est touc
   - klassen 1 (.mc-frist) et schrift 34 (MaTeamHeld), soit le dump identique à fe35, 0 nouveau.
 - ESLint 0 (dispoteam, team.js, dispoTeam.js, AM depuis 8434). gate-sweep vert.
 - B4 et 270700 (p_ma) : droits, à juger par aud-droits. B5 au doigt et les contrastes : dt et k4.
+
+## KOMM-9 307b225072 (= be84 + fusion KOMM-10 63c9) — C.rel-cets 08.11 ~18:30Z — part KOMM-9 ACCEPTÉE (non-régression)
+- Le delta n'est que la fusion de 63c9 (banc nourri, E8 quelle), déjà jugée en d255615.
+- Rejoués : MJ4 (M4 prop ôtée) ROUGE ; P3 (SchichtFahrgemeinschaft null) ROUGE sur komm-schirm-nourri.
+- Bancs dispoteam, audits, gate-sweep, team-3css et team-gruppen : 670 verts. Restent rouges, hérités de KOMM-10 : gesten ①② (TeamAppRoh) et gruppen-ui ⑦. ⑨ est vert. ESLint 0.
+- La branche a avancé à 0701234290 (fusion hotfix 98f6, 270800) : delta serveur et pglite seulement. Il revient à aud-droits et trig, hors de mon champ.
