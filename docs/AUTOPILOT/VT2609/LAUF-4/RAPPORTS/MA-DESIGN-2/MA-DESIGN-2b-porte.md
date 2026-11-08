@@ -190,3 +190,17 @@ Bureau : la coque de l'app n'a pas encore le menu latéral .mx-side (1b) — non
 - Chat : MaPlan (App.jsx L20492–20494) ne reçoit pas `onChat` ; il faut aussi la signature (L20494).
 - Coque entière téléphone (bandes 120 + tol3) : Plan 12,34 % (16,97 avant), Stunden 10,42 %.
   Images `coque-plan-390.jpg`, `coque-stunden-390.jpg` (app | palette).
+
+## Mise à jour 08.11 (A 04:50Z : banc ROUGE coquille-app-schichtkarte)
+
+- Rouge reproduit : `src/modules/ln/__tests__/coquille-app-schichtkarte.test.jsx` 3/3 (la carte du Plan neuf
+  n'avait pas la ligne LN ; elle n'était que dans le panneau). Banc inchangé.
+- Correction : ligne LN PAR CARTE (`data-testid="mc-ln-nachweis"`, `.mx-sc-a` + `.mx-pc` + `.mx-mini`), hors du
+  bouton de la carte, pour une Schicht planifiée du jour ou passée, seulement pour qui dépose (pas de Sakra ou
+  soi-même Sakra) ; « hochladen » (data-anker « mitarbeiter-ln ») + « digital erfasst ✓ » si rien ou refusé ;
+  coquille `{}` = rien (`lnRecMitInhalt`). La puce « LN fehlt » du pied de carte y est absorbée.
+- Vert : coquille-app-schichtkarte 3/3, + maDesign2, ma-design, r3637, hotfix-0311, sim5, train-r35 (98/98).
+- DÉCIDÉ : ligne seulement le jour même et après, parce qu'un LN se dépose après le travail et que la palette
+  n'en montre aucune sur les Schichten à venir (comme MaPlan pour les actions d'une Schicht annulée).
+- Porte Plan 390 (harnais isolé, bandes 120 + tol3) : 9,99 % (6,58 avant) — la ligne de la carte du lundi,
+  absente de plan.png, décale la suite.

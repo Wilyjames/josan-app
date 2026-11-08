@@ -22,6 +22,7 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · MA-DESIGN-2b · Plan bureau : cadre .sel = Schicht ouverte, Funktion + Name, Sakra ⭐ + Chat (si k.onChat). Plan 1440 9,37 %.
 - 08.11 · MA-DESIGN-2b · Fahrzeug-Start (fiche MA-13 par le fragment), LN fehlt masqué, sakraTeil gardé. Coque tél. : Plan 12,34 %, Stunden 10,42 %. Chat : signature MaPlan L20494 hors jeton.
 - 08.11 · MA-DESIGN-2b · Chat du Sakra branché (jeton A : App.jsx L20005 prop onChat après lnZeile, L20494 signature onChat=null, L20784 k.onChat) → onglet Team. 22520. Écarts acceptés : zeitbefunde (Ist-Zeit fehlt 2, démo), sakraTeil dans le Plan. Attente : coque 1b (titre + .mx-side).
+- 08.11 · MA-DESIGN-2b · banc rouge coquille-app-schichtkarte (A 04:50Z) → ligne LN par carte (jour même et passé) ; 3/3 vert. Plan 390 9,99 %.
 
 ## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
 1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et

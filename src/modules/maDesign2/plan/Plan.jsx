@@ -302,7 +302,7 @@ export const mitFunktionsName = (fn, zweit) => {
 };
 
 function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) {
-  const { week, data, all, name, ist, lnState } = k;
+  const { week, data, all, name, ist, lnState, setLnState, setLnForm, nurLesen, toast } = k;
   const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const storno = kl === "x" && !e.wirk.zaehlt;
@@ -310,6 +310,7 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
   const tp = treffpunktTeile(e.tp).text;
   const antwortBar = !abw && !vorbei && geplanteSchicht(e) && !bst.sperre && ["offen", "geaendert", "pendeln"].includes(bst.st);
   const lnRec = lnRecMitInhalt(lnState[lnKey(week.tag, e.block, d)]);
+  const lnZeile = !storno && !abw && (vorbei || heute) && geplanteSchicht(e) && (!sak || gleicherName(sak.name, name));
   const istRec = ist[e.id];
   const fz = m.fahrzeug || {};
   return (
@@ -352,17 +353,35 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
                   <span className={`mx-pc ${istRec ? (istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o") : "o"}`}>
                     {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : tt("Ist wird geprüft")) : tt("Ist-Zeit fehlt")}
                   </span>
-                  {(!sak || gleicherName(sak.name, name)) && (
-                    <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : "g") : "r"}`}>
-                      {lnRec ? (lnRec.st === "abgelehnt" ? tt("LN abgelehnt") : "✓ " + tt("LN")) : tt("LN fehlt")}
-                    </span>
-                  )}
                 </>
               )}
             </span>
           </>
         )}
       </button>
+      {lnZeile && (
+        <>
+          {" "}
+          {/* La ligne LN de la carte (comme la carte de MaPlan, data-testid « mc-ln-nachweis ») : jour même ou
+              passé, Schicht planifiée, et seulement pour qui dépose (pas de Sakra ou soi-même Sakra). Hors du
+              bouton de la carte (pas de bouton dans un bouton). Aucun <div> dedans (banc coquille-app-schichtkarte). */}
+          <div className="mx-sc-a" data-testid="mc-ln-nachweis">
+            <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : lnRec.st === "geprueft" ? "g" : "o") : "r"}`}>
+              {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}
+            </span>
+            {(!lnRec || lnRec.st === "abgelehnt") && (
+              <>
+                <button data-anker="mitarbeiter-ln" className="mx-mini gold" disabled={nurLesen} onClick={() => {
+                  const anr = (week.blocks[e.block] && week.blocks[e.block].days[d] && week.blocks[e.block].days[d].anr) || "";
+                  const dd = dayDate(week.monday, d); const i2 = dd ? isoDay(dd) : isoDay(new Date());
+                  setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
+                }}>{tt("hochladen")}</button>
+                <button className="mx-mini" disabled={nurLesen} onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>
+              </>
+            )}
+          </div>
+        </>
+      )}
       {antwortBar && (
         <>
           {" "}
