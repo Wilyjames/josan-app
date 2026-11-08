@@ -1,0 +1,99 @@
+/* Josan Konzept — nouvelle forme, même fond.
+   Le HTML de chaque écran est celui de la prod : aucune donnée, aucun bouton ajouté ou retiré.
+   Intacts : barre latérale (aside.side), Kopfleiste (.mainbar), bande du Ressort (section.zentrale),
+   en-têtes de module (.mod-kopf, .mod-bereiche). Tout le reste change de forme. */
+:root{--j-ivory:#F3F0E8;--j-paper:#FFFFFF;--j-navy:#1B2537;--j-navy2:#2A3650;--j-gold:#C9A44C;--j-gold-tx:#80621B;--j-gold-soft:#F6EDD6;
+--j-ink:#18202E;--j-mut:#5D6676;--j-line:#E4DED1;--j-line2:#EEE9DF;--j-ok:#2A6B45;--j-warn:#9A6A12;--j-bad:#9B2C2C;--j-grey:#5F6672;--j-info:#2C5F9E;
+--j-r:18px;--j-sh:0 1px 2px rgba(27,37,55,.05),0 8px 24px -12px rgba(27,37,55,.14)}
+
+/* ---------- toile ---------- */
+html body .main>.content{background:var(--j-ivory)!important}
+html body .main .content :is(.kf-lt,.stk,.mat-mod,.stamm-schirm,.wb-bilanz,.ln-mgmt,.mz-mod,.rf-komm){gap:28px!important}
+
+/* ---------- sections : en-tête à gauche, contenu à droite ---------- */
+html body .main .content section.sec{container-type:inline-size}
+html body .main .content section.sec>.j-sec{display:block;width:100%!important;min-width:0!important;flex:1 1 100%!important;box-sizing:border-box!important}
+html body .main .content section.sec{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;
+  padding:0!important;margin:0 0 30px!important;border-top:1px solid var(--j-line)!important;padding-top:18px!important}
+html body .main .content section.sec>.j-sec>.sec-h{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 12px!important;padding:0 0 12px!important;border:0!important;background:transparent!important;min-height:0!important}
+html body .main .content section.sec>.j-sec>.sec-h .sec-n{display:inline-grid!important;place-items:center!important;width:34px!important;height:34px!important;min-width:34px!important;padding:0!important;border-radius:50%!important;background:var(--j-navy)!important;color:var(--j-gold)!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
+html body .main .content section.sec>.j-sec>.sec-h .sec-t{font-size:12.5px!important;font-weight:700!important;letter-spacing:.11em!important;color:var(--j-ink)!important;line-height:1.35!important}
+html body .main .content section.sec>.j-sec>.sec-h .grow{flex:1 1 0!important}
+html body .main .content section.sec>.j-sec>.sec-sub{background:transparent!important;border:0!important;padding:0 0 12px!important;color:var(--j-mut)!important;font-size:13px!important;line-height:1.55!important;max-width:70ch!important}
+html body .main .content section.sec>.j-sec>.sec-b{background:var(--j-paper)!important;border:1px solid var(--j-line)!important;border-radius:var(--j-r)!important;box-shadow:var(--j-sh)!important;padding:18px 20px!important;min-width:0!important}
+@container (min-width:960px){
+  html body .main .content section.sec>.j-sec{display:grid!important;grid-template-columns:240px minmax(0,1fr)!important;column-gap:32px!important;align-items:start!important}
+  html body .main .content section.sec>.j-sec>*{grid-column:2!important}
+  html body .main .content section.sec>.j-sec>.sec-h{grid-column:1!important;grid-row:1!important;flex-direction:column!important;align-items:flex-start!important;position:sticky!important;top:12px!important;padding:2px 0 0!important}
+  html body .main .content section.sec>.j-sec>.sec-h .grow{display:none!important}
+  html body .main .content section.sec>.j-sec>.sec-sub{grid-column:1!important;grid-row:2!important;padding:12px 0 0!important;font-size:12.5px!important}
+  html body .main .content section.sec>.j-sec>.sec-b{grid-row:1 / span 3!important}
+}
+
+/* ---------- chiffres clés : un bandeau ---------- */
+html body .main .content .kpis:not(.mod-kopf .kpis){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:0!important;background:var(--j-paper)!important;border:1px solid var(--j-line)!important;border-radius:var(--j-r)!important;overflow:hidden!important;box-shadow:var(--j-sh)!important}
+html body .main .content section.sec>.j-sec>.sec-b>.kpis:not(.mod-kopf .kpis){border:0!important;box-shadow:none!important;border-radius:0!important}
+html body .main .content .kpis:not(.mod-kopf .kpis)>.kpi{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;background:transparent!important;border:0!important;border-radius:0!important;
+  padding:16px 18px 14px!important;min-height:0!important;box-shadow:inset -1px 0 0 var(--j-line2),inset 0 -1px 0 var(--j-line2)!important}
+html body .main .content .kpis:not(.mod-kopf .kpis) .kpi .ka{position:static!important;order:-2!important;width:22px!important;height:3px!important;border-radius:3px!important;margin:0 0 12px!important}
+html body .main .content .kpis:not(.mod-kopf .kpis) .kpi .kv{font-size:32px!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1!important;font-variant-numeric:tabular-nums!important}
+html body .main .content .kpis:not(.mod-kopf .kpis) .kpi .kl{order:2!important;margin-top:8px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:var(--j-mut)!important}
+html body .main .content .kpis:not(.mod-kopf .kpis) .kpi.klickbar:hover{background:var(--j-gold-soft)!important}
+
+/* ---------- listes d'enregistrements : grille de cartes ---------- */
+html body .main .content .kf-liste{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))!important;gap:14px!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:2px!important}
+html body .main .content .kf-liste>.kf-item{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0!important;background:var(--j-paper)!important;border:1px solid var(--j-line)!important;border-top:4px solid var(--j-line)!important;border-radius:16px!important;
+  padding:14px 16px 12px!important;box-shadow:var(--j-sh)!important;min-width:0!important}
+html body .main .content .kf-liste>.kf-item.gruen{border-top-color:var(--j-ok)!important}
+html body .main .content .kf-liste>.kf-item.orange{border-top-color:var(--j-warn)!important}
+html body .main .content .kf-liste>.kf-item.rot{border-top-color:var(--j-bad)!important}
+html body .main .content .kf-liste>.kf-item.grau{border-top-color:var(--j-grey)!important}
+html body .main .content .kf-liste>.kf-item.info{border-top-color:var(--j-info)!important}
+html body .main .content .kf-liste>.kf-item.klickbar:hover{transform:translateY(-1px)!important;box-shadow:0 12px 28px -14px rgba(27,37,55,.32)!important}
+html body .main .content .kf-item .kf-item-h{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;justify-content:space-between!important;gap:6px 10px!important}
+html body .main .content .kf-item .kf-item-t{font-size:15px!important;font-weight:650!important;letter-spacing:-.01em!important;color:var(--j-ink)!important}
+html body .main .content .kf-item .kf-item-z{display:flex!important;flex-wrap:wrap!important;gap:4px 12px!important;font-size:12.5px!important;color:var(--j-mut)!important}
+html body .main .content .kf-item .kf-item-g{font-size:12.5px!important;line-height:1.5!important}
+html body .main .content .kf-item>.kf-lt-akt{margin-top:auto!important;padding-top:10px!important;border-top:1px dashed var(--j-line)!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;justify-content:flex-end!important}
+html body .main .content .kf-liste.esk-liste,html body .main .content .gf-kacheln{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))!important}
+
+/* ---------- signaux, décisions, tâches : cartes à liseré ---------- */
+html body .main .content :is(ul.kp-liste,ul.ef-liste,ul.jd-liste,ul.qmu-liste,ul.bz-liste){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))!important;gap:12px!important;padding:0!important;margin:0!important;list-style:none!important}
+html body .main .content :is(li.kp-a,li.ef-e,li.jd-satz,li.qmu-f){background:var(--j-paper)!important;border:1px solid var(--j-line)!important;border-left:5px solid var(--j-grey)!important;border-radius:14px!important;padding:14px 16px!important;box-shadow:var(--j-sh)!important;margin:0!important;min-width:0!important}
+html body .main .content :is(.kp-rot,.ef-e-rot,.jd-rot,.qmu-rot){border-left-color:var(--j-bad)!important}
+html body .main .content :is(.kp-orange,.ef-e-orange,.jd-orange,.qmu-orange){border-left-color:var(--j-warn)!important}
+html body .main .content :is(.kp-info,.ef-e-info,.jd-info){border-left-color:var(--j-info)!important}
+html body .main .content :is(.kp-gruen,.ef-e-gruen,.jd-gruen){border-left-color:var(--j-ok)!important}
+html body .main .content :is(.kp-a-text,.ef-e-t){font-size:14.5px!important;font-weight:650!important;color:var(--j-ink)!important}
+html body .main .content dl.kp-a-felder{display:grid!important;grid-template-columns:auto 1fr!important;gap:3px 12px!important;font-size:12.5px!important;margin:10px 0!important}
+html body .main .content dl.kp-a-felder dt{color:var(--j-mut)!important;font-size:11px!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+
+/* ---------- tableaux ---------- */
+html body .main .content table{border-collapse:separate!important;border-spacing:0!important;font-size:13px!important}
+html body .main .content table th{background:var(--j-ivory)!important;color:var(--j-mut)!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.09em!important;text-transform:uppercase!important;padding:10px 14px!important;border:0!important;border-bottom:1px solid var(--j-line)!important;white-space:nowrap}
+html body .main .content table td{padding:12px 14px!important;border:0!important;border-bottom:1px solid var(--j-line2)!important;vertical-align:middle!important;font-variant-numeric:tabular-nums}
+html body .main .content table tbody tr:last-child td{border-bottom:0!important}
+html body .main .content table tbody tr:hover td{box-shadow:inset 0 0 0 999px rgba(201,164,76,.07)!important}
+html body .main .content table td:first-child{font-weight:600!important}
+html body .main .content .table-scroll{overflow-x:auto!important;border:1px solid var(--j-line)!important;border-radius:14px!important;background:var(--j-paper)!important}
+
+/* ---------- boutons, champs, étiquettes ---------- */
+html body .main .content :is(.btn-prim,.btn-dark,.btn-ghost){border-radius:999px!important;font-weight:650!important}
+html body .main .content .btn-prim{padding-left:18px!important;padding-right:18px!important;box-shadow:0 6px 16px -8px rgba(201,164,76,.7)!important}
+html body .main .content .btn-dark{padding-left:18px!important;padding-right:18px!important}
+html body .main .content .btn-ghost{padding-left:14px!important;padding-right:14px!important}
+html body .main .content .inp{border-radius:12px!important;background-color:#FBFAF6!important;border:1px solid var(--j-line)!important;min-height:40px!important}
+html body .main .content .inp:focus{outline:2px solid rgba(201,164,76,.5)!important;outline-offset:1px!important;background-color:#fff!important}
+html body .main .content :is(.kf-chip,.ef-chip,.wchip,.sm-chip){border-radius:6px!important;font-size:11px!important;font-weight:700!important;letter-spacing:.04em!important;padding:3px 8px!important}
+html body .main .content .hint{border-radius:12px!important}
+
+/* ---------- blocs de la prod ---------- */
+html body .main .content .dt-leiste{border-radius:var(--j-r)!important;border:1px solid var(--j-line)!important;box-shadow:none!important;background:var(--j-paper)!important}
+html body .main .content .jd-band{border-radius:var(--j-r)!important;border:1px dashed var(--j-line)!important;box-shadow:none!important}
+
+/* ---------- téléphone ---------- */
+@media (max-width:720px){
+  html body .main .content section.sec>.j-sec>.sec-b{padding:14px!important;border-radius:14px!important}
+  html body .main .content .kpis:not(.mod-kopf .kpis){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .main .content .kpis:not(.mod-kopf .kpis) .kpi .kv{font-size:26px!important}
+}
