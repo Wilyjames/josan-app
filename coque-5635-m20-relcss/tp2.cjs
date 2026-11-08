@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const port of [5225,5224]){const ctx=await b.newContext({viewport:{width:320,height:800},isMobile:true,hasTouch:true});const p=await ctx.newPage();
+await p.goto('http://localhost:'+port+'/ma/heute?dev=ma&welt=palette&mid=ma-13');await p.waitForSelector('.maapp');await p.waitForTimeout(2500);
+await p.locator('.mx-tabbar button:has-text("Team")').first().tap();await p.waitForTimeout(1000);
+console.log(port,await p.evaluate(()=>[...document.querySelectorAll('.maapp .seg2 button')].map(e=>{const q=e.getBoundingClientRect();const a=getComputedStyle(e,'::after');const c=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return e.textContent.trim().slice(0,8)+' after:'+(a.content==='none'?'-':a.width+'x'+a.height)+(e.contains(c)?'':' centre→'+(c.closest('button')||c).textContent.trim().slice(0,8))}).join(' ; ')));await ctx.close()}await b.close()})();

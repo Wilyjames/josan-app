@@ -1,0 +1,2 @@
+Coque 5635f4d2a8 (M20) — C.rel-css. tz.cjs : chaque cible visible, centre par elementFromPoint, puis 25 points sur max(rect,44)² ; 16 tailles.
+tz-light.log : 16 tailles clair. tz-dark-INVALIDE-observer.log : 1er passage sombre, init en échec (ignoré) ; repassé sombre réel (data-theme=dark, fond rgb(20,25,34)) sur 320/390/667/768/1024/1440 : mesures identiques au clair.

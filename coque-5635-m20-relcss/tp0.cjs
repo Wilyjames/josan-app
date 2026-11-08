@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:320,height:800},isMobile:true,hasTouch:true,locale:'de-DE'});const p=await ctx.newPage();
+await p.goto('http://localhost:5224/ma/heute?dev=ma&welt=palette&mid=ma-13');await p.waitForSelector('.maapp');await p.waitForTimeout(2500);
+await p.locator('.mx-tabbar button:has-text("Team")').first().tap();await p.waitForTimeout(1000);
+console.log(await p.evaluate(()=>{const g=[...document.querySelectorAll('.maapp button')].find(e=>/^Gesendet/.test(e.textContent.trim()));if(!g)return 'absent';const out=[];let y=g;for(let i=0;i<4;i++){y=y.parentElement;const q=y.getBoundingClientRect();out.push(y.className+' '+Math.round(q.left)+'-'+Math.round(q.right)+' sw'+y.scrollWidth+' cw'+y.clientWidth+' ox:'+getComputedStyle(y).overflowX)}const sib=[...g.parentElement.children].map(e=>{const q=e.getBoundingClientRect();return e.textContent.trim().slice(0,10)+' '+Math.round(q.left)+'-'+Math.round(q.right)+' '+e.className});return out.join(' | ')+' || '+sib.join(' ; ')}));
+await p.screenshot({path:process.env.S+'/tp-320.png'});await b.close()})();
