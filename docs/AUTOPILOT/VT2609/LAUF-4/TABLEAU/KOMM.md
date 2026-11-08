@@ -136,3 +136,29 @@ panneau droit (info/recherche), menus ⋮, épinglé, vocal, pièce jointe en gr
 Conversion brute (ordre de Wilfrid via A, 08.11) : scripts/maquette/team-app-jsx.mjs (DOM rendu → JSX) → komm/roh/TeamAppRoh.jsx ;
 scripts/maquette/team-app-css.mjs (CSS embarqué → kommMaquette.css). Visible en dev : ?dev=dispo&komm=roh. Captures roh-cote-{1440,390}.png.
 Archiv Showroom : jeton A L6136 posé (282deac1b2), banc komm-archiv-showroom.
+
+## PASSATION KOMM-DESIGN → KOMM-DESIGN-2 (08.11, ~02:20Z) — reprendre ICI
+Tête claude/komm-design (voir git log). Montage prod = KommTeam câblé (A : « TeamChat garde le montage câblé »).
+Brute = komm/roh/TeamAppRoh.jsx (dev seulement : ?dev=dispo&komm=roh).
+PORTE (A/Wilfrid) : `node scripts/maquette/team-porte.mjs /tmp/maq/maquettes/kommunikation <sortie>` → zone Team (iframe .k-team ↔ #komm-maquette),
+écart < 1 % à 1440×900 ET à 390×844, image porte-<w>.png (maquette | app | différences en rouge). Base mesurée : 14,00 % / 16,11 % (seed absent).
+Maquette : git archive origin/coord/uebergabe maquettes/kommunikation | tar -x -C /tmp/maq. Données de démo = le <script> de p/team-app.html
+(PL personnes l.94, CONV fils l.152, M messages l.180+, N cloche l.258, ANTR l.484, AUFG l.693) ; gabarits renderRail/chatRow/msgHtml/renderComposer.
+À FAIRE, dans l'ordre :
+1. Seed dev SÉPARÉ `?dev=dispo&welt=komm` (la démo des autres écrans ne change pas), dans la couche de démo, JAMAIS chargé en prod (+ banc) :
+   module src/lib/demo/teamApp.demodata.js, importé seulement sous `import.meta.env.DEV` (main.jsx/dev-harnisch) ; demoData() (src/lib/demoData.js,
+   App.jsx ~1440-1456 le pose dans l'état React) doit l'appliquer → dispoprofiles (PL, dans l'ordre : la couleur = AVC/NAMEC[index de l'annuaire],
+   initiales « M1 », « 10 », « DU »), dispomsgs (DM MA-3, MA-2…), demo:dispogruppe (M.team = Ganzes Team : épinglé MA-1 + PDF + réactions,
+   MA-9, ma réponse 🙏, Termin MA-11 « Sicherheitsunterweisung 14 », Erinnerung MA-11 « Als erledigt markieren », MA-7 + BS-040).
+   Fichiers PARTAGÉS (prévenir A avant) : chat/teamRechte.js (pas de démo pour team_alle_* ni team_eingaenge_*), chat/gruppen.js (démo team_gruppen :
+   les groupes de la maquette Dispo, Einsatzleitung, Unterweisung Gleisbereich, Lager & Material archivé).
+2. KommTeam : couleurs par index de l'annuaire, initiales, ligne « Archiviert », épinglé (pinbar), carte Termin (event), Erinnerung + « Als erledigt
+   markieren », doc PDF, réactions, ref BS-040 (subl), chiffres du rail (Mitteilungen 10, Postfach 3, Aufgaben 1, Anträge 6, Anforderung 4 rouge).
+   Jeton App.jsx demandé à A (L6139 : antraege, msgs, topics, glockeWer, lecture seule) — réponse en attente.
+3. Retirer la bannière « Nur Mitglieder… » et la notification d'app : demande de A. Mais la maquette A ce .sys en tête du fil (DOM rendu) : elle est
+   seulement hors de vue, défilée. Faire défiler le fil en bas comme la maquette ; garder .sys. Le toast « Neue Benachrichtigung » vient de la
+   démo d'app (seedeDemoNotifications) : à couper sous welt=komm.
+4. « Alle Schirme » (bande) = le lien .k-home de la maquette vers son index (artefact de navigation de la maquette) : à confirmer avec A.
+BLOQUÉ chez A (question posée) : lignes Schwarzes Brett (anschlaege), Eingänge (team_eingaenge, NO-06), BS-014/BS-021 (Bau-Faden) avant D10 ?
+« Dispo » et « Einsatzleitung » de la maquette = groupes team_gruppen (CH-06), PAS des Abteilungen : non bloqués.
+Carte : coord/uebergabe cmp/INTERACTIONS.md, lignes KOMM-DESIGN (18). D1, D5, D9, D10, D11 : attendre Wilfrid.
