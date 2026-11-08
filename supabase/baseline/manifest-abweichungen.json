@@ -193,6 +193,14 @@
       "koerper:dispo_chat_umfrage_anlegen(p_faden text, p_id text, p_frage text, p_optionen text[], p_mehrfach boolean)",
       "koerper:dispo_chat_umfrage_schliessen(p_id text)",
       "koerper:dispo_chat_umfragen_lesen(p_faden text)"
+    ],
+    "20261108220400": [
+      "funktion:ma_chat_sprache_ablaufen()",
+      "funktion:ma_chat_sprache_frist()",
+      "koerper:ma_chat_sprache_ablaufen()",
+      "koerper:ma_chat_sprache_frist()",
+      "koerper:ma_chat_sprache_lesen(p_id text)",
+      "spalte:ma_chat_sprachnachrichten.abgelaufen_am"
     ]
   }
 }
