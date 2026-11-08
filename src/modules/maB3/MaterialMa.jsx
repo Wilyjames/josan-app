@@ -40,17 +40,17 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
-    <div className="mad">
+    <div>
       <button type="button" className="linkbtn" onClick={() => setAlt(null)}>‹ Material</button>
       <MaterialMaBereich maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} updateWeek={updateWeek}
         openId={alt.id || undefined} onOpenConsumed={() => setAlt({ id: null })} />
     </div>
   );
   return (
-    <div className="mad">
+    <div>
       {mitKopf && (
-      <header className="md-top">
-        <span className="md-hi">
+      <header className="mx-top">
+        <span className="mx-hi">
           <small>
             {"Mo., 09.11.2026"}
           </small>
@@ -58,25 +58,25 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {"Material"}
           </b>
         </span>
-        <button className="md-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
-          <i className="md-dotn">
+          <i className="mx-dotn">
             {"5"}
           </i>
         </button>
-        <button className="md-avb" data-a="tab" data-v="profil" aria-label="Profil">
-          <span className="md-av">
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+          <span className="mx-av">
             {"13"}
           </span>
         </button>
       </header>
       )}
-      <div className="md-page">
-        <section className="md-hero md-mth">
-          <div className="md-k">
+      <div className="mx-page">
+        <section className="mx-hero mx-mth">
+          <div className="mx-k">
             {"Mein Material"}
           </div>
           <h2>
@@ -84,11 +84,11 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             <br />
             {"Alles sauber zurück."}
           </h2>
-          <p className="md-hp">
+          <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
           </p>
-          <button className="md-btn md-gold md-mt-scan" data-a="mtScan" disabled={nurLesen} onClick={() => setAlt({ id: null })}>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <button className="mx-btn gold mx-mt-scan" data-a="mtScan" disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
               <circle cx="12" cy="13" r="3.5" />
             </svg>
@@ -101,7 +101,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               </small>
             </span>
           </button>
-          <div className="md-hst md-c4">
+          <div className="mx-hst c4">
             <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
                 {mein.length}
@@ -109,7 +109,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               <small>
                 {"offene Positionen"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -120,7 +120,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               <small>
                 {"Teile bei dir"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -131,7 +131,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               <small>
                 {"Baustellen"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -142,32 +142,32 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               <small>
                 {"in Prüfung"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
           </div>
         </section>
         {uebergaben.length > 0 && (
-        <section className="md-card md-mtu" id="mt-ueb">
-          <div className="md-sec-h">
+        <section className="mx-card mx-mtu" id="mt-ueb">
+          <div className="mx-sec-h">
             <h3>
               {"Übergabe am Einsatzort bestätigen (" + uebergaben.length + ")"}
             </h3>
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {"Das Lager hat dir Material hingelegt. Prüfe es und bestätige die Übernahme."}
           </p>
           {uebergaben.map((b) => { const a = artikelVon(b.artikelId); const draussen = uebergabeUnterwegsMenge(b, bewegungen); return (
-              <div key={b.id} className="md-mtu-c">
-                <div className="md-mtu-h">
-                  <span className="md-ri">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <div key={b.id} className="mx-mtu-c">
+                <div className="mx-mtu-h">
+                  <span className="mx-ri">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
                       <path d="M3 8l9 5 9-5M12 13v8" />
                     </svg>
                   </span>
-                  <span className="md-tx">
+                  <span className="mx-tx">
                     <b>
                       {(a ? a.name : b.artikelId) + " · " + draussen + " " + ((a && a.einheit) || "Stück")}
                     </b>
@@ -176,7 +176,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                     </small>
                   </span>
                 </div>
-                <div className="md-mtu-g">
+                <div className="mx-mtu-g">
                   <button data-a="mtFoto" data-v={b.id} onClick={() => setAlt({ id: null })}>
                     <small>
                       {"Zustand bei Ausgabe"}
@@ -185,7 +185,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {grossAnfang(b.zustand || "einsatzbereit")}
                     </b>
                     <span>
-                      <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="3" />
                         <circle cx="8.5" cy="8.5" r="1.8" />
                         <path d="m21 15-5-5L5 21" />
@@ -201,7 +201,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {b.notiz || "Keine Nachricht"}
                     </b>
                     <span>
-                      <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" />
                         <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
                       </svg>
@@ -209,8 +209,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                     </span>
                   </button>
                 </div>
-                <button className="md-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => setAlt({ id: null })}>
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <button className="mx-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => setAlt({ id: null })}>
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <circle cx="8.5" cy="8.5" r="1.8" />
                     <path d="m21 15-5-5L5 21" />
@@ -219,14 +219,14 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                     {"Foto des Ablageorts ansehen (zuerst öffnen)"}
                   </span>
                 </button>
-                <div className="md-mtu-a">
-                  <button className="md-btn md-gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                <div className="mx-mtu-a">
+                  <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
                     {"✓ Alles annehmen"}
                   </button>
-                  <button className="md-btn md-line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                  <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
                     {"◐ Nur teilweise …"}
                   </button>
-                  <button className="md-btn md-line md-no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                  <button className="mx-btn line no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
                     {"✗ Ablehnen"}
                   </button>
                 </div>
@@ -234,55 +234,55 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           ); })}
         </section>
         )}
-        <section className="md-card" id="mt-bei">
-          <div className="md-sec-h">
+        <section className="mx-card" id="mt-bei">
+          <div className="mx-sec-h">
             <h3>
               {"Noch bei mir (" + mein.length + ")"}
             </h3>
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {"Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst."}
           </p>
-          <div className="md-mtl">
+          <div className="mx-mtl">
             {mein.map((m) => { const a = artikelVon(m.artikelId); return (
-                <button key={m.artikelId + "|" + m.baustelle} className="md-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: m.artikelId })}>
-                  <span className="md-mtc-q">
-                    <span className="md-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: a ? qrSvg(matDeepLink(a.id, undefined, null, matQrKennung(a)), { size: 56 }) : "" }} />
+                <button key={m.artikelId + "|" + m.baustelle} className="mx-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: m.artikelId })}>
+                  <span className="mx-mtc-q">
+                    <span className="mx-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: a ? qrSvg(matDeepLink(a.id, undefined, null, matQrKennung(a)), { size: 56 }) : "" }} />
                     <small>
                       {a ? matArtikelCode(a) : ""}
                     </small>
                   </span>
-                  <span className="md-tx">
+                  <span className="mx-tx">
                     <b>
                       {m.name}
                     </b>
                     <small>
                       {matKategorieLabel(m.kategorie) + " · " + m.menge + " " + ((a && a.einheit) || "Stück")}
                     </small>
-                    <span className="md-mtc-m">
+                    <span className="mx-mtc-m">
                       <i>
-                        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                           <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                         </svg>
                         {m.baustelle}
                       </i>
                       <i>
-                        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                           <circle cx="12" cy="12" r="9.5" />
                           <path d="M12 6.5V12l3.5 2" />
                         </svg>
                         {"seit " + kurz(m.seit)}
                       </i>
-                      {kartenPuces(m).map((pz) => <i key={pz.art} className={pz.art === "frist" ? "md-due" : "md-abh"}>
-                        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                      {kartenPuces(m).map((pz) => <i key={pz.art} className={"mx-due " + (pz.art === "frist" ? "" : "abh")}>
+                        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
                           <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
                         </svg>
                         {pz.text}
                       </i>)}
                     </span>
-                    <span className="md-mtc-b">
+                    <span className="mx-mtc-b">
                       {"↩ Ins Lager zurückbringen"}
                     </span>
                   </span>
@@ -291,25 +291,25 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           </div>
         </section>
         {verlauf.length > 0 && (
-        <section className="md-card" id="mt-verl">
-          <div className="md-sec-h">
+        <section className="mx-card" id="mt-verl">
+          <div className="mx-sec-h">
             <h3>
               {"Mein Verlauf (" + verlauf.length + ")"}
             </h3>
           </div>
-          <div className="md-rows">
+          <div className="mx-rows">
             {verlauf.map((x) => { const a = artikelVon(x.artikelId); return (
-                <button key={x.id} className="md-row" data-a="mtArt" data-v={a ? matArtikelCode(a) : x.artikelId} onClick={() => setAlt({ id: x.artikelId })}>
-                  <span className={"md-ri " + (x.typ === "ausgabe" ? "md-b" : x.status === "abgelehnt" ? "md-r" : "md-g")}>
-                    {x.typ === "ausgabe" ? <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <button key={x.id} className="mx-row" data-a="mtArt" data-v={a ? matArtikelCode(a) : x.artikelId} onClick={() => setAlt({ id: x.artikelId })}>
+                  <span className={"mx-ri " + (x.typ === "ausgabe" ? "b" : x.status === "abgelehnt" ? "r" : "g")}>
+                    {x.typ === "ausgabe" ? <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 3 10.5 13.5" />
                       <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
-                    </svg> : <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    </svg> : <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <rect x="3" y="4" width="18" height="4.5" rx="1" />
                       <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
                     </svg>}
                   </span>
-                  <span className="md-tx">
+                  <span className="mx-tx">
                     <b>
                       {(a ? a.name : x.artikelId) + " · " + x.menge + " " + ((a && a.einheit) || "Stück")}
                     </b>
@@ -317,7 +317,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {berlinZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
                     </small>
                   </span>
-                  <span className={"md-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "md-g" : x.status === "abgelehnt" ? "md-r" : "md-o") : x.typ === "rueckgabe" ? "md-g" : "")}>
+                  <span className={"mx-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? "g" : "")}>
                     {x.typ === "rueckgabe" ? (x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : "zurückgebracht") : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "Rückgabe akzeptiert" : x.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung") : "mitgenommen"}
                   </span>
                 </button>

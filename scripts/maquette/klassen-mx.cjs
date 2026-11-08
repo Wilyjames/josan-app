@@ -28,10 +28,9 @@ function abbilden(s) {
 for (const f of process.argv.slice(2)) {
   let t = fs.readFileSync(f, "utf8");
   t = t.replace(/className=("[^"]*"|\{[^}]*\})/g, (m, v) => {
-    const k = abbilden(v);
-    return "className=" + k.replace(/"\s+/g, '"').replace(/\s+"/g, '"');
+    return "className=" + abbilden(v);
   });
-  t = t.replace(/className="mad"/g, "").replace(/<div >/g, "<div>");
+  t = t.replace(/<div className="mad">/g, "<div>");
   fs.writeFileSync(f, t);
 }
 console.log("klassen-mx : retirées (sans règle dans la palette) :", [...gestrichen].join(" ") || "aucune");

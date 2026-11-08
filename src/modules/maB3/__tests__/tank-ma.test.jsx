@@ -38,7 +38,7 @@ describe("TankMa", () => {
     expect(h).toContain("Tankbeleg seit einer Woche offen");
     expect(h).toContain("BS-021");
     expect(h).toContain("Beleg offen");
-    expect(h).toContain("md-neg");
+    expect(h).toContain("neg");
   });
   it("une Anfrage en Prüfung est comptée « in Prüfung »", () => {
     KF = { laedt: false, anfragen: [{ id: "a2", status: "eingereicht", besonderheit: true, besonderheitGrund: "Werkstatt", createdAt: alt(1), betragVorschlag: 14.77 }], saldo: 0, bewegungen: [] };

@@ -13,7 +13,7 @@ import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from 
 import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx";
 import MeineAnfragen from "../kraftstoff/components/MeineAnfragen.jsx";
 
-const STATUS_KLASSE = { eingereicht: "md-o", angenommen: "md-g", ausgezahlt: "md-g", beleg_erhalten: "md-b", abgeschlossen: "md-p", abgelehnt: "md-r" };
+const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
 const tagKurz = (a) => {
   const t = anfrageZeitpunkt(a);
   const d = t ? new Date(t) : null;
@@ -39,16 +39,16 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const beleg = (id) => { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); };
   if (ansicht === "neu") return <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setAnsicht("bild")} />;
   if (ansicht === "liste") return (
-    <div className="mad">
+    <div>
       <button type="button" className="linkbtn" onClick={() => setAnsicht("bild")}>‹ Tank</button>
       <MeineAnfragen me={me} toast={toast} nurLesen={nurLesen} />
     </div>
   );
   return (
-    <div className="mad">
+    <div>
       {mitKopf && (
-      <header className="md-top">
-        <span className="md-hi">
+      <header className="mx-top">
+        <span className="mx-hi">
           <small>
             {"Mo., 09.11.2026"}
           </small>
@@ -56,25 +56,25 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {"Tank"}
           </b>
         </span>
-        <button className="md-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
-          <i className="md-dotn">
+          <i className="mx-dotn">
             {"5"}
           </i>
         </button>
-        <button className="md-avb" data-a="tab" data-v="profil" aria-label="Profil">
-          <span className="md-av">
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+          <span className="mx-av">
             {"13"}
           </span>
         </button>
       </header>
       )}
-      <div className="md-page">
-        <section className="md-hero md-tkh">
-          <div className="md-k">
+      <div className="mx-page">
+        <section className="mx-hero mx-tkh">
+          <div className="mx-k">
             {"Kraftstoff"}
           </div>
           <h2>
@@ -82,16 +82,16 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             <br />
             {"dann tanken."}
           </h2>
-          <p className="md-hp">
+          <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach schickst du den Beleg in Team."}
           </p>
-          <button className="md-btn md-gold md-hcta" data-a="tkNew" disabled={nurLesen} onClick={() => setAnsicht("neu")}>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <button className="mx-btn gold mx-hcta" data-a="tkNew" disabled={nurLesen} onClick={() => setAnsicht("neu")}>
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
             {"Neue Anfrage"}
           </button>
-          <div className="md-hst md-c3">
+          <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>
               <b>
                 {laedt ? "…" : u.inPruefung}
@@ -99,69 +99,69 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               <small>
                 {"in Prüfung"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className={n ? "md-warn" : ""} data-a="tf" data-v="tank" onClick={() => (n ? beleg(u.fehlt[0].anfrage.id) : setAnsicht("liste"))}>
+            <button className={n ? "warn" : ""} data-a="tf" data-v="tank" onClick={() => (n ? beleg(u.fehlt[0].anfrage.id) : setAnsicht("liste"))}>
               <b>
                 {laedt ? "…" : n}
               </b>
               <small>
                 {n === 1 ? "Beleg offen" : "Belege offen"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
             <button data-a="tkKonto" onClick={() => setAnsicht("liste")}>
-              <b className={u.saldo < 0 ? "md-neg" : ""}>
+              <b className={u.saldo < 0 ? "neg" : ""}>
                 {laedt ? "…" : euro(u.saldo)}
               </b>
               <small>
                 {"Mein Konto"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
           </div>
         </section>
         {n > 0 && (
-        <section className="md-card md-tkw">
-          <div className="md-sec-h">
+        <section className="mx-card mx-tkw">
+          <div className="mx-sec-h">
             <h3>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                 <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
               </svg>
               {"Tankbeleg fehlt (" + n + ")"}
             </h3>
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {"Geld wurde ausgezahlt, der Beleg fehlt noch. Beleg fotografieren und in Team zur Anfrage senden."}
           </p>
-          <div className="md-rows">
+          <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
-              <div key={a.id} className="md-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => beleg(a.id)}>
-                <span className="md-ri md-r">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => beleg(a.id)}>
+                <span className="mx-ri r">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                     <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
                   </svg>
                 </span>
-                <span className="md-tx">
+                <span className="mx-tx">
                   <b>
                     {anfrageTitel(a)}
                   </b>
                   <small>
                     {(a.nummer ? a.nummer + " · " : "") + euro(anfrageBetrag(a)) + " am " + tagKurz(a)}
                   </small>
-                  <span className={"md-mst " + (stufe.dringend ? "md-r" : "md-o")}>
+                  <span className={"mx-mst " + (stufe.dringend ? "r" : "o")}>
                     {stufe.titel}
                   </span>
                 </span>
-                <button className="md-mini md-gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
+                <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
                   {"Senden"}
                 </button>
               </div>
@@ -170,8 +170,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
         </section>
         )}
         {!mw.weeksQ.isLoading && (
-        <section className="md-card">
-          <div className="md-sec-h">
+        <section className="mx-card">
+          <div className="mx-sec-h">
             <h3>
               {"Meine Woche · Kraftstoff"}
             </h3>
@@ -179,31 +179,31 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {kwLabel(mw.w && mw.w.tag)}
             </small>
           </div>
-          <div className="md-tkwk">
+          <div className="mx-tkwk">
             {kacheln.map((k) => (
-              <button key={k.key} className={k.key === "rest" ? "md-on" : ""} data-a="tkWk" data-v={k.key}>
+              <button key={k.key} className={k.key === "rest" ? "mx-on" : ""} data-a="tkWk" data-v={k.key}>
                 <small>
                   {k.label}
                 </small>
-                <b className={k.neg ? "md-neg" : ""}>
+                <b className={k.neg ? "neg" : ""}>
                   {k.wert}
                 </b>
                 <span>
                   {k.sub}
                 </span>
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m9 18 6-6-6-6" />
                 </svg>
               </button>
             ))}
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {wocheLead}
           </p>
         </section>
         )}
-        <section className="md-card" id="tk-liste">
-          <div className="md-sec-h">
+        <section className="mx-card" id="tk-liste">
+          <div className="mx-sec-h">
             <h3>
               {"Meine Anfragen"}
             </h3>
@@ -211,66 +211,66 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {anfragen.length}
             </small>
           </div>
-          <div className="md-tkl">
+          <div className="mx-tkl">
             {anfragen.map((a) => {
               const st = statusInfo(a.status);
               const fehlt = belegFehlt(a);
               return (
-                  <button key={a.id} className="md-tkc" data-a="tkDet" data-v={a.id} onClick={() => setAnsicht("liste")}>
-                    <span className={"md-tkc-i " + (a.besonderheit ? "md-bes" : "md-schicht")}>
-                      {a.besonderheit ? <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <button key={a.id} className="mx-tkc" data-a="tkDet" data-v={a.id} onClick={() => setAnsicht("liste")}>
+                    <span className={"mx-tkc-i " + (a.besonderheit ? "bes" : "")}>
+                      {a.besonderheit ? <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
                         <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
-                      </svg> : <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                      </svg> : <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                         <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                       </svg>}
                     </span>
-                    <span className="md-tx">
-                      <span className="md-l1">
+                    <span className="mx-tx">
+                      <span className="mx-l1">
                         <b>
                           {anfrageTitel(a)}
                         </b>
-                        <span className={"md-mst " + (STATUS_KLASSE[a.status] || "")}>
+                        <span className={"mx-mst " + (STATUS_KLASSE[a.status] || "")}>
                           {st.label}
                         </span>
                       </span>
                       <small>
                         {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (a.besonderheitGrund ? " · " + a.besonderheitGrund : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
                       </small>
-                      <span className="md-tkc-n">
+                      <span className="mx-tkc-n">
                         {a.kmBerechnet != null && <i>
                           {kmText(a)}
                         </i>}
                         {a.betragVorschlag != null && a.betragFreigegeben == null && <i>
                           {"Vorschlag " + euro(a.betragVorschlag)}
                         </i>}
-                        {a.betragFreigegeben != null && <i className="md-g">
+                        {a.betragFreigegeben != null && <i className="g">
                           {"✓ Freigegeben " + euro(a.betragFreigegeben)}
                         </i>}
                         {a.beleg && a.beleg.status !== "fehlt" && <i>
                           {"Beleg " + euro(a.beleg.belegBetrag)}
                         </i>}
-                        {fehlt && <i className="md-r">
-                          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                        {fehlt && <i className="r">
+                          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                             <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
                           </svg>
                           {"Tankbeleg fehlt"}
                         </i>}
                       </span>
-                      {a.status === "abgelehnt" && a.ablehnungsgrund && <span className="md-tkc-x">
+                      {a.status === "abgelehnt" && a.ablehnungsgrund && <span className="mx-tkc-x">
                         {"✕ Ablehnungsgrund: " + a.ablehnungsgrund}
                       </span>}
                     </span>
-                    <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="m9 18 6-6-6-6" />
                     </svg>
                   </button>
               );
             })}
           </div>
-          <p className="md-lead" style={{ paddingBottom: "12px" }}>
+          <p className="mx-lead" style={{ paddingBottom: "12px" }}>
             {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
             <b>
               {"Kraftstoff"}
@@ -278,21 +278,21 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {" in Team."}
           </p>
         </section>
-        <section className="md-card">
-          <div className="md-sec-h">
+        <section className="mx-card">
+          <div className="mx-sec-h">
             <h3>
               {"Mein Kraftstoff-Konto"}
             </h3>
           </div>
-          <button className="md-tkk" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
-            <b className={u.saldo < 0 ? "md-r" : ""}>
+          <button className="mx-tkk" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+            <b className={u.saldo < 0 ? "r" : ""}>
               {euro(u.saldo)}
             </b>
             <span>
               {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."}
             </span>
           </button>
-          <button className="md-tkv" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+          <button className="mx-tkv" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
             {"Verlauf ansehen (" + (kf.bewegungen || []).length + ")"}
           </button>
         </section>
