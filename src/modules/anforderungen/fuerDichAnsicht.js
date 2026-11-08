@@ -22,7 +22,7 @@ const s = (x) => (typeof x === "string" ? x.trim() : "");
 
 export function fuerDichKarte(a) {
   const t = ANFORDERUNG_TYP[a.typ];
-  const f = a.faelligkeit || {};
+  const f = a.faelligkeit;   // posé par team_fuer_dich_lesen (team_faelligkeit(frist), migration 20261108203000 l.435) : lu tel quel, aucun objet de remplacement
   const d = a.details && typeof a.details === "object" ? a.details : {};
   const von = s(a.von_name);
   const punkte = a.typ === "checkliste" && Array.isArray(d.punkte) ? d.punkte.map(s).filter(Boolean) : [];
@@ -33,9 +33,9 @@ export function fuerDichKarte(a) {
     titel: (t && t.ma) || s(a.titel) || "Anfrage",
     von: von ? "Von " + von : "Von der Disposition",
     text: s(d.text),
-    etikett: s(f.etikett),
-    ueberfaellig: !!f.ueberfaellig,
-    dringend: f.gruppe === "dringend",
+    etikett: s(f?.etikett),
+    ueberfaellig: !!f?.ueberfaellig,
+    dringend: f?.gruppe === "dringend",
     fluss: a.fluss || (t && t.fluss) || null,
     ziel: Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, a.fluss) ? FLUSS_ZIEL[a.fluss] : null,
     punkte,

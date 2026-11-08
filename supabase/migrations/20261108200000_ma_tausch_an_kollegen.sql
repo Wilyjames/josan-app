@@ -229,6 +229,24 @@ $$;
 revoke execute on function public.team_tausch_pruefen_hinfaellig(text) from public, anon, authenticated;
 grant execute on function public.team_tausch_pruefen_hinfaellig(text) to service_role;
 
+-- Der Name eines Beteiligten, NIE eine Adresse : WÖRTLICH public.team_anzeige_name (20261108203000, m-k1).
+-- Jene entsteht erst nach dieser Migration (203000 > 200000) ; die Kopie hier ist gleich, ein Banc
+-- (ma-tausch, « dieselbe Anzeige ») vergleicht beide auf denselben Eingaben.
+create or replace function public.team_tausch_anzeige_name(p_name text, p_email text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when btrim(coalesce(p_name, '')) <> '' and position('@' in p_name) = 0 then regexp_replace(btrim(p_name), '\s+', ' ', 'g')
+    else coalesce(nullif(btrim(initcap(regexp_replace(split_part(split_part(btrim(coalesce(nullif(p_email, ''), p_name, '')), '@', 1), '+', 1),
+                                                     '[._[:space:]]+', ' ', 'g'))), ''), 'Kollege')
+  end;
+$$;
+revoke execute on function public.team_tausch_anzeige_name(text, text) from public, anon, authenticated;
+grant execute on function public.team_tausch_anzeige_name(text, text) to service_role;
+
 -- Die Zeile, wie sie der Client liest (nie die Antwort eines Dritten : nur Beteiligte und die Dispo).
 create or replace function public.team_tausch_json(t public.team_tausch)
 returns jsonb
@@ -241,8 +259,8 @@ as $$
     'id', t.id, 'typ', t.typ, 'status', t.status,
     'schicht', jsonb_build_object('woche', t.woche, 'bi', t.bi, 'd', t.d, 'pi', t.pi,
                                   'schluessel', t.woche || '_' || t.bi || '_' || t.d || '_' || t.pi),
-    'von', jsonb_build_object('profil', t.von, 'ma', t.von_ma, 'name', (select p.name from public.profiles p where p.id = t.von)),
-    'an',  jsonb_build_object('profil', t.an,  'ma', t.an_ma,  'name', (select p.name from public.profiles p where p.id = t.an)),
+    'von', jsonb_build_object('profil', t.von, 'ma', t.von_ma, 'name', (select public.team_tausch_anzeige_name(p.name, p.email) from public.profiles p where p.id = t.von)),
+    'an',  jsonb_build_object('profil', t.an,  'ma', t.an_ma,  'name', (select public.team_tausch_anzeige_name(p.name, p.email) from public.profiles p where p.id = t.an)),
     'grund', t.grund, 'antwort_grund', t.antwort_grund, 'entscheid_grund', t.entscheid_grund,
     'erstellt_am', t.erstellt_am, 'beantwortet_am', t.beantwortet_am, 'entschieden_am', t.entschieden_am);
 $$;
