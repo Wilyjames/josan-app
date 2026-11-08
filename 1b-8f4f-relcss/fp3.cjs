@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const [w,h,th] of [[320,568,'light'],[390,844,'dark'],[768,1024,'light'],[1440,900,'dark']]){const t=w<1024;const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:t,hasTouch:t});
+ if(th==='dark')await ctx.addInitScript(()=>{const f=()=>{if(document.documentElement.getAttribute('data-theme')!=='dark')document.documentElement.setAttribute('data-theme','dark')};const go=()=>{f();new MutationObserver(f).observe(document.documentElement,{attributes:true})};document.documentElement?go():document.addEventListener('readystatechange',go,{once:true})});
+ const p=await ctx.newPage();
+await p.goto(`http://localhost:5230/ma/heute?dev=ma&welt=palette&mid=ma-13`);await p.waitForSelector('.maapp');await p.waitForTimeout(2500);try{await p.waitForSelector('.nbell-ruf',{timeout:9000});await p.locator('.nbell-ruf-x').first().click({force:true})}catch(e){}
+for(const tab of ['Heute','Plan','Stunden','Team','Tank','Material']){const l=p.locator(`.mx-tabbar button:has-text("${tab}"), .mx-side nav button:has-text("${tab}")`).filter({visible:true}).first();t?await l.tap():await l.click();await p.waitForTimeout(900);
+await p.evaluate(async()=>{const sc=[document.scrollingElement,...[...document.querySelectorAll('body *')].filter(e=>{const c=getComputedStyle(e);return /auto|scroll/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+2&&e.clientHeight>100})];for(let k=0;k<3;k++){for(const s of sc)s.scrollTop=s.scrollHeight;await new Promise(r=>setTimeout(r,200))}});
+await p.screenshot({path:`${process.env.S}/fp3-${w}-${tab}.png`,clip:{x:0,y:Math.max(0,h-320),width:w,height:Math.min(320,h)}})}await ctx.close()}await b.close()})();

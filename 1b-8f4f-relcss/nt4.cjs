@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const port of [5230])for(const w of [1280,1440]){const ctx=await b.newContext({viewport:{width:w,height:900},deviceScaleFactor:2});const p=await ctx.newPage();
+await p.goto(`http://localhost:${port}/ma/heute?dev=ma&welt=palette&mid=ma-13`);await p.waitForSelector('.maapp');await p.waitForTimeout(2000);await p.locator('.mx-side nav button:has-text("Heute")').first().click();await p.waitForTimeout(1000);
+const n=p.locator('[data-anker="heute.neu-in-team"]');if(!await n.count()){console.log(port,w,'pas de carte');await ctx.close();continue}
+const r=await n.evaluate(c=>{document.documentElement.style.scrollBehavior='auto';c.scrollIntoView({block:'center'});const q=c.getBoundingClientRect();const cs=getComputedStyle(c);const t=c.querySelector('h2,h3,.mx-h,[class*=title]')||c.firstElementChild;const msgs=[...c.querySelectorAll('.mx-msg')].map(m=>{const a=m.firstElementChild.getBoundingClientRect();return Math.round(a.left-q.left)+'/'+Math.round(q.right-m.getBoundingClientRect().right)});return 'carte pad '+cs.padding+' titre+'+Math.round(t.getBoundingClientRect().left-q.left)+' avatars+(gauche/droite msg) '+msgs.join(' ')});
+console.log(port,w,r);if(w===1440)await n.screenshot({path:`${process.env.S}/nt-${port}.png`});await ctx.close()}await b.close()})();

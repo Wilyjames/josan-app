@@ -1,0 +1,1 @@
+1b 8f4f3740cb — C.rel-css. fp.cjs : chaque onglet défilé jusqu en bas (tous les défileurs), interactifs couverts par la barre ou le FAB : aucun. « fin » = bas du dernier élément jusqu au haut de la barre ; barre de 60 px ; réserve de 32 px constante. fp3-planche-* : bas de page de 6 onglets à 320/390/768/1440. nt4.cjs : H1 toujours à 0/0 px.
