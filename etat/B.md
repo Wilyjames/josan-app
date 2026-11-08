@@ -1468,3 +1468,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - Rappels : un seul « Bus B 8 min » (12:14Z) + « Veille B horaire » ; aucun rappel de fenêtre.
 - 12:14Z : B.ks2-r RENDU a9d592ece7 (270600 + 270700, 18/18, rouge 17/18, gardes EXIT 0) relayé rel-trig/aud-droits/A (sha KOMM-9) → ARCHIVÉE.
 - 12:16Z : B.ks3 et B.k5-r jamais redémarrées après désarchivage (« Setup script failed », non récupérable) → ARCHIVÉES ; remplacées par B.ks3-r session_013TyqLFLqeFUJsmDk6NzSRf (Opus, E8 n/m) et B.k5-r2 session_013TyqLJgmnRRQHCW1dM7XDc (Sonnet, 36px). Leçon : préférer une fenêtre neuve au désarchivage.
+- 12:26Z : B.k5-r2 RENDU f8d5fc1c12 relayé → ARCHIVÉE. 270600 ACCEPTÉ ×2, feu vert staging (A). 270700 : remarque F (filtre team_postfach_ma) → B.ks2-f session_013TyqLEfEfDuS7c4jrSEYCx. Profil 1px bruts (C2 L61, C1 L32) → B.c1-f session_013TyqLGmP3oQy7kfahALfXY.
