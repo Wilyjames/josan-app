@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T04:07:43.184Z",
+ "erzeugtAm": "2026-11-08T04:18:41.366Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -33101,32 +33101,32 @@
    {
     "anker": "module.",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 78
+    "zeile": 87
    },
    {
     "anker": "module.admin",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 63
+    "zeile": 72
    },
    {
     "anker": "module.profil",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 58
+    "zeile": 67
    },
    {
     "anker": "module.rolle",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 60
+    "zeile": 69
    },
    {
     "anker": "module.speichern",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 99
+    "zeile": 108
    },
    {
     "anker": "module.vorschau",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 88
+    "zeile": 97
    },
    {
     "anker": "pdf-seiten",

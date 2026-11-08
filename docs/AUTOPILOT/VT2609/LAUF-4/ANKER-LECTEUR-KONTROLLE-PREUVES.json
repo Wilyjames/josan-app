@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T04:07:53.307Z",
+ "erzeugtAm": "2026-11-08T04:18:51.188Z",
  "lots": [
   "kontrolle"
  ],
@@ -22536,12 +22536,12 @@
       "ma-urlaubtage@src/legacy/App.jsx:19336[prop]",
       "ma.einsatzbereich@src/modules/lohn/components/EinsatzbereichFeld.jsx:37",
       "master-einladen@src/legacy/App.jsx:19350",
-      "module.@src/modules/rechte/ModuleJeProfil.jsx:78[ausdruck]",
-      "module.admin@src/modules/rechte/ModuleJeProfil.jsx:63",
-      "module.profil@src/modules/rechte/ModuleJeProfil.jsx:58",
-      "module.rolle@src/modules/rechte/ModuleJeProfil.jsx:60",
-      "module.speichern@src/modules/rechte/ModuleJeProfil.jsx:99",
-      "module.vorschau@src/modules/rechte/ModuleJeProfil.jsx:88",
+      "module.@src/modules/rechte/ModuleJeProfil.jsx:87[ausdruck]",
+      "module.admin@src/modules/rechte/ModuleJeProfil.jsx:72",
+      "module.profil@src/modules/rechte/ModuleJeProfil.jsx:67",
+      "module.rolle@src/modules/rechte/ModuleJeProfil.jsx:69",
+      "module.speichern@src/modules/rechte/ModuleJeProfil.jsx:108",
+      "module.vorschau@src/modules/rechte/ModuleJeProfil.jsx:97",
       "pdf-seiten-fehler@src/components/PdfSeiten.jsx:45",
       "pdf-seiten-laedt@src/components/PdfSeiten.jsx:44",
       "pdf-seiten@src/components/PdfSeiten.jsx:47",
