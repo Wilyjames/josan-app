@@ -26,6 +26,9 @@ const tagKurz = (a) => {
 };
 const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
 
+// palette : das echte Minuszeichen (U+2212), nicht der Bindestrich von euro()
+const minus = (t) => String(t).replace(/^-/, "\u2212");
+
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
@@ -96,7 +99,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </button>
             <button data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
               <b className={u.saldo < 0 ? "neg" : ""}>
-                {laedt ? "…" : euro(u.saldo)}
+                {laedt ? "…" : minus(euro(u.saldo))}
               </b>
               <small>
                 {"Mein Konto"}
@@ -218,7 +221,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                         </span>
                       </span>
                       <small>
-                        {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (werkstattText(a) || a.besonderheitGrund ? " · " + (werkstattText(a) || a.besonderheitGrund) : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
+                        {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (werkstattText(a) ? " · " + werkstattText(a) : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
                       </small>
                       <span className="mx-tkc-n">
                         {a.kmBerechnet != null && <i>
@@ -270,7 +273,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <button className="mx-tkk" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
             <b className={u.saldo < 0 ? "mx-r" : ""}>
-              {euro(u.saldo)}
+              {minus(euro(u.saldo))}
             </b>
             <span>
               {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."}

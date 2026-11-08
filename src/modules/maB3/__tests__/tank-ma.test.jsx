@@ -23,6 +23,23 @@ const frei = (id, tage, extra = {}) => ({
 const html = () => renderToStaticMarkup(<TankMa me={{ id: "ma1" }} name="Test" />);
 
 describe("TankMa", () => {
+  it("Ende von Tank = palette : « Mein Kraftstoff-Konto » mit echtem Minuszeichen, danach nichts (kein Beleg-Formular, kein km-Stand)", () => {
+    KF = { laedt: false, anfragen: [frei("a1", 8, { besonderheit: true, besonderheitGrund: "Materialabholung" })], saldo: -3.2, bewegungen: [{ id: "x" }] };
+    const h = html();
+    const ende = h.slice(h.lastIndexOf("Mein Kraftstoff-Konto"));
+    expect(ende).toContain("\u22123,20");           // U+2212, nicht « - »
+    expect(ende).not.toMatch(/>-3,20/);
+    expect(ende).toContain("Verlauf ansehen (1)");
+    expect(ende).not.toMatch(/km-Stand|Kilometerstand|Beleg hochladen|type="file"/i);
+    // Die Karte nennt den Grund nicht ein zweites Mal (er steht im Titel) ; Unterzeile wie die Palette « KA-… · Datum »
+    expect(h).not.toMatch(/<small>[^<]*Materialabholung/);   // der Grund steht nur im Titel, nicht in der Unterzeile
+  });
+  it("MUTANT : mit Bindestrich statt Minuszeichen wäre der Test ROT", () => {
+    KF = { laedt: false, anfragen: [frei("a1", 8)], saldo: -3.2, bewegungen: [{ id: "x" }] };
+    const h = html().replaceAll("\u22123,20", "-3,20");
+    expect(h.slice(h.lastIndexOf("Mein Kraftstoff-Konto"))).toMatch(/>-3,20/);   // die Mutante trägt den Bindestrich ; der echte Text nicht (siehe oben)
+  });
+
   it("sans donnée : aucun texte de démo de la maquette", () => {
     KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
     const h = html();
