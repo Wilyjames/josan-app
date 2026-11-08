@@ -16,7 +16,6 @@ import { useSonstigeAntraege } from "../../antraege/hooks.js";
 import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from "../../antraege/logic.js";
 import { checkinAusfuehren } from "../../maHeute/checkin.js";
 import { heutigeSchicht, bsKurz } from "../teamHeld.js";
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { IC } from "../../ma-design/icons.jsx";
 // B1-r8 (charte premium A l34o) : les icônes du héros et de la recherche viennent du jeu de la palette (plus d'émoticônes), taille --mx-ic-m
 const Ik = ({ n }) => <svg className="mth-ic" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -89,7 +88,7 @@ function MaTeamHeldInnen({ alleSchichten, me, tt = (s) => s, nurLesen = false, t
         <div className="mth-gesten">
           {da
             ? <span className="mth-da" data-anker="ma-team.held.da"><Ik n="check" />{tt("Vor Ort gemeldet")}</span>
-            : <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={nurLesen || busy} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : busy ? tt("Die Meldung wird gerade gesendet …") : undefined} onClick={ich}><Ik n="pin" />{tt("Ich bin da")}</button>}
+            : !nurLesen && <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={busy} title={busy ? tt("Die Meldung wird gerade gesendet …") : undefined} onClick={ich}><Ik n="pin" />{tt("Ich bin da")}</button>}
           <button type="button" data-anker="ma-team.held.chat" onClick={() => onChat && onChat(s)}><Ik n="talk" />{tt("Chat")}</button>
         </div>
       </>}
