@@ -53,3 +53,11 @@ Relecteur : C.rel-cets · 08.11.
 - Mutant : `<= 7` remis à `< 7` → team-chats-zeilen ROUGE → TUÉ.
 - chatsZeilen.js est une règle de PROD (TeamMaB1 monté à App L20012). Avec `<= 7`, une date vieille d'exactement 7 jours s'affiche avec le jour de la semaine d'aujourd'hui (« Montag » un lundi) → ambiguïté possible avec « aujourd'hui ». À valider par A.
 - coque b2a76a1ed5 toujours NON fusionnée → la réserve dist de 2110f3dec9 tient.
+
+## Delta 4 · 24c65d2151 (zdtd/djq6)
+- Contient b2a76a1ed5 (merge-base vérifié).
+- seed-prod-banc : union 11 marques (BS-014, seedPalette., paletteWelt, Südkreuz, paletteVersen, palette-fg-mi, SEED_PALETTE_NAV, rolle:"Sakra", g-unt-gleisbereich, unt-gleisbereich-ma13, team-unterweisungen) + normalisation quotes/·  → exit 0.
+- dist : aucun rolle:`Sakra`, michId:`ma-13`, g-unt-gleisbereich, MA-13, SEED_PALETTE_NAV ; hits « x47 » = bruit base64 (id:`x47` absent).
+- Invariants 22520/1901/21440 OK. klassen vert.
+- Bancs maTeamB1+B2+ma-design+klassen+schrift : 171/172 ; seul rouge schrift=33, 0 nouveau vs base fe359b50aa (MaTeamHeld 9 + maHeute/stil.js 24) → hérité, résolu par fusion coque bb70929fc8.
+- Verdict : réserve zcfk (dist) LEVÉE. ACCEPTÉ delta 4. Porte brute : k4.
