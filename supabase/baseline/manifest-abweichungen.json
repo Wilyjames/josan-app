@@ -230,6 +230,29 @@
     "20261108260500": [
       "koerper:dispo_gruppe_senden(p_id text, p_inhalt jsonb)"
     ],
+    "20261108260600": [
+      "constraint:team_alle_erledigt.team_alle_erledigt_nachricht_id_fkey",
+      "constraint:team_alle_erledigt.team_alle_erledigt_pkey",
+      "constraint:team_alle_erledigt.team_alle_erledigt_profil_fkey",
+      "constraint:team_alle_nachrichten.team_alle_nachrichten_art_check",
+      "constraint:team_alle_nachrichten.team_alle_nachrichten_frist_check",
+      "funktion:team_alle_erledigt_setzen(p_id text)",
+      "funktion:team_alle_senden(p_id text, p_inhalt jsonb)",
+      "index:team_alle_erledigt_pkey",
+      "koerper:team_alle_erledigt_setzen(p_id text)",
+      "koerper:team_alle_lesen(p_seit timestamp with time zone)",
+      "koerper:team_alle_senden(p_id text, p_inhalt jsonb)",
+      "recht:team_alle_erledigt anon",
+      "recht:team_alle_erledigt authenticated",
+      "recht:team_alle_erledigt service_role",
+      "spalte:team_alle_erledigt.erledigt_am",
+      "spalte:team_alle_erledigt.nachricht_id",
+      "spalte:team_alle_erledigt.profil",
+      "spalte:team_alle_nachrichten.art",
+      "spalte:team_alle_nachrichten.dringend",
+      "spalte:team_alle_nachrichten.frist",
+      "tabelle:team_alle_erledigt"
+    ],
     "20261108250100": [
       "constraint:ma_fg_antwort.ma_fg_antwort_anzahl_check",
       "constraint:ma_fg_antwort.ma_fg_antwort_baustelle_check",
