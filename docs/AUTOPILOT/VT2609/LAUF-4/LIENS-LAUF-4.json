@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-11-08T00:23:30.588Z",
+  "erzeugtAm": "2026-11-08T01:00:37.318Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -122,6 +122,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
       "kv_zeilen_domaenen",
@@ -181,6 +182,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
       "kv_zeilen_domaenen",
@@ -858,6 +860,7 @@
       "notifications"
      ],
      "liest": [
+      "dispo_dm_stumm",
       "dispo_gruppe_stumm",
       "mitarbeiter",
       "profiles"
@@ -1419,6 +1422,7 @@
      ],
      "liest": [
       "app_state",
+      "dispo_dm_stumm",
       "mitarbeiter",
       "profiles"
      ]
@@ -1708,6 +1712,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "fahrzeuge",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
@@ -1981,6 +1986,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
       "kv_zeilen_domaenen",
@@ -2040,6 +2046,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
       "kv_zeilen_domaenen",
@@ -3046,6 +3053,7 @@
       "push_uhr"
      ],
      "liest": [
+      "dispo_dm_stumm",
       "mitarbeiter",
       "net._http_response",
       "profiles",
@@ -3342,6 +3350,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "dokument_typen",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
@@ -3397,6 +3406,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "dokument_typen",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
@@ -3464,6 +3474,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "ist_zeiten",
       "kraftstoff_transaktionen",
       "kv_zeilen_domaene_index",
@@ -3522,6 +3533,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "ist_zeiten",
       "kraftstoff_transaktionen",
       "kv_zeilen_domaene_index",
@@ -3587,6 +3599,7 @@
       "team_anforderung_verlauf"
      ],
      "liest": [
+      "dispo_dm_stumm",
       "mitarbeiter",
       "profiles",
       "team_anforderung"
@@ -3601,6 +3614,7 @@
       "team_anforderung_verlauf"
      ],
      "liest": [
+      "dispo_dm_stumm",
       "mitarbeiter",
       "profiles"
      ]
@@ -4184,8 +4198,8 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 1224,
-    "triggers": 458,
+    "fonctions": 1231,
+    "triggers": 459,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
    "regles": [
@@ -157206,7 +157220,7 @@
     "orte": [
      {
       "datei": "src/lib/rechteKatalog.js",
-      "zeile": 196,
+      "zeile": 204,
       "einheit": "c15ScharfeTuerenLesen"
      }
     ]
