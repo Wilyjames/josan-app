@@ -1330,3 +1330,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:23Z
 - B1-r5 delta 534d81401e : palette=team.png (source gardée), Unterweisung gruppen.js:110, pushAus branché, contre-preuves ok ; porte 22,99/14,87 ROUGE → reste A1 (classes coque ↔ jetons). paletteVersen.js (A) 1 ligne à valider. team-ma-t2a ① hérité → A.
+
+## 08:24Z
+- B1-r5 70dcc0479a : paletteVersen restreinte à chat:, banc team-palette-quelle (toutes clés), mutant rouge → OUI demandé à A. B1-r5 attend A1.
