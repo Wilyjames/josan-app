@@ -1396,3 +1396,6 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - 10:33Z A : jetons abt + colonne 421 → 1b (cpl2) ; M16 sombre → B1-r6 ; M20 Kraftstoff --mx-ziel → B3.
 - 10:39Z B1-r6 RENDU 93e6861387 (B1+B2 21d9304fbf, bb8e, M11) relayé k4/css/cets/A ; porte 6,27/5,71 ; reste M27/M28/M24/M13/M16 + avatars.
 - 10:41Z B.ks2 RENDU 6c282838db relayé rel-trig/aud-droits/A. B.c1 : c1 ebb0dde889 / c2 d5adc00784 relayés ; M2 BLOQUÉ → A (reco (c) règle Heute 1b).
+
+## 10:43Z
+- PROD posée (A vg8w, go Wilfrid) : 15 migrations 221000…260970, bundle index-iIjtqJfB.js, manifeste ca77b2a1fa ; ausstehend = 030100. → B.ks2 fusionne ca77b2a1fa. KOMM-8 verdicts aud-droits (r7bg/fz16) = lot A, notés.
