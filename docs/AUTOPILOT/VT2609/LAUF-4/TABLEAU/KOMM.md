@@ -502,3 +502,27 @@ elles REMPLACENT les questions 1 et 2 ci-dessus :
   mitteilungen 4,33 · postfach 8,06. LES 16 SOUS LE SEUIL.
 - g complété : kommServer.statusLesen → dispo_status_lesen (260960), repli silencieux ; ProfilPanel lit mon entrée (statusAusServer,
   par compte), sinon l'annuaire ; relit après dispo_status_setzen. Bancs komm-design-6 : API e (liste blanche), f (groupes), g (statut).
+
+## KOMM-DESIGN-6 → KOMM-DESIGN-7 — RECYCLE (08.11, ~07:35Z), reprendre ICI
+Tête : celle de ce commit (après 4aeaa243b8). Rendues à A : c4c8920ee0, ab934473be, 8d154cefcc (en revue C), 69aa34c8c4, 4aeaa243b8.
+État : les 16 vues sous le seuil (mesures plus haut). Écarts tolérés : section « Écarts tolérés (A) ». Rouge ma-chat-termin-ui ⑤ : A le
+traite au train, NE PAS TOUCHER.
+FAIT de l'API B.k7-s (team-dispo-server-k7.md, origin/coord/team-dispo-server-k7, tête c4f434bd08) : e, f, g (voir plus haut).
+À FAIRE (ordre de A : câblage client KOMM 1–7, repli propre tant que la RPC n'existe pas, tête séparée de 8d154cefcc) :
+- c · fil « Alle Mitarbeiter » typé : envoi team_alle_senden(p_id, p_inhalt jsonb {text, art?, frist?, dringend?}) — l'ancienne
+  (p_id, p_text) reste : essayer la nouvelle, repli sur l'ancienne si PGRST202/42883 (kommServer.js a `fehlt`/`leise`) ;
+  team_alle_erledigt_setzen(p_id) → « Als erledigt markieren » sur MES Erinnerungen vivantes (art erinnerung, erledigt false).
+  Client : src/modules/chat/teamRechte.js (teamServer.alleLesen L59 — fichier du lot chat, mais KOMM l'a déjà touché : DEMANDER à A
+  avant d'y écrire ; sinon envelopper dans kommServer.js) ; rendu dans KommTeam.jsx (alleInfo / alleAntwort, L368).
+- a · team_alle_lesen rend `drole` (DROLE_LABEL) ou `funktion` (brute) → la petite étiquette à côté du nom (bulle .sender small).
+- d · `leser` sur mes messages ; « lu par tous » si leser >= zaehler.dispo + zaehler.baustelle - 1 → coches bleues (Tick stand).
+- b · réactions sur Alle : team_reaktion_setzen('team:alle', id, emoji|null), team_reaktionen_lesen('team:alle') → lignes
+  {nachricht_id, emoji, anzahl, meine, namen} ; six emojis fixes (QUICK de kommAnsicht ?) — vérifier la liste du serveur.
+- Seed monde komm (kommWelt.js `alle`) : ajouter drole/funktion, dringend, une Erinnerung, leser, réactions comme ph-chat-offen
+  (image ph-chat-offen.jpg) ; la mesure ph-chat-offen (9,78) devrait baisser.
+- Erinnerung d'un GROUPE : « Als erledigt markieren » n'a pas de RPC (question posée à A : pour B.k7-s ?).
+Outils (scratch, à recréer) : palette = `git archive origin/coord/uebergabe maquettes/palette-team | tar -x` ; ecart-bandes.cjs de
+origin/claude/ma-design (require pngjs absolu) ; mesure = team-palette-porte.mjs puis découpe ref|app du triptyque et
+`ecart-bandes.cjs ref app diff 6|11 120 60 24 --tolerance 3` ; coupe en colonnes x=470 pour séparer liste et fil.
+Bancs : node scripts/maquette/team-taps.mjs (MUTANT=k1|k2|k3 rouges) ; vitest src/modules/dispoteam src/lib/demo src/modules/todo.
+App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
