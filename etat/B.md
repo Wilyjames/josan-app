@@ -1318,3 +1318,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:09Z
 - Base fe359b50aa (staging) : wache1-klassen, termin delta 3830, kopfzeile 6f13, mein-konto d355, ma-v22-k5 a24f. B.kz ARCHIVÉE. perf 20261108251000 définitif, revue C. k5 : A prend 500Δ+700+800 ensemble une fois 800 accepté.
+
+## 08:18Z
+- B1-r5 RENDU 2e45 (5f796f78e9) : porte app réelle 39,87/16,28 % ROUGE (données palette ≠ team.png). Décision B : monde palette = team.png (source gardée), Unterweisung par team_gruppen_meine, pushAus à brancher, contre-preuves des bancs modifiés. A : --mx-tabbar-h périmé (A1).
