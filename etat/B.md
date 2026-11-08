@@ -1024,3 +1024,9 @@
 - Reste ouvert : Ist ±15 min auto.
 - B.k5 : Nachweis fusionné 74a1d2f08f → C.rel-css ; cas M2 de 240000 rappelé.
 - Pause maquettes : B1 ac32f32321, B2 7e7bb50d10, B3 ce2474f2de (arrêtées).
+
+## 02:52Z
+- ACCEPTÉS : 35c488ca81 (MJ-T3/V3, oh4m) → débloque 240400 ; 240000 d64fee68f4 (dyue). Pose demandée à A, ordre envoyé.
+- En verdict : MJ-V4 2d57b1fe15 (hotfix prod), vocaux f3a86631f4, Nachweis 74a1d2f08f, mtfoto b7fd597354.
+- B.dispo : correctif W3b MJ-D3 en cours.
+- Pause maquettes toujours en vigueur.
