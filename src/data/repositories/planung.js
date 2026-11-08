@@ -21,7 +21,7 @@
 //  sinon 'kv'. En mode DÉMO : toujours 'kv' (= l'implémentation mémoire
 //  actuelle, aucune requête réseau).
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant } from "../../lib/tagMarken.js"; import { demoWeltOhneNetz } from "../../lib/demoWeltNetz.js";   // FIX-TANK 08.11
 import { sGet, sSet, DEMO, dualSchreiben, istTeamModus, schreibungVormerken, sSeriell, frischGelesen,
   ausstehendeSchreibungen } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
@@ -632,7 +632,7 @@ export async function indexMitEntscheidung({ entscheidung, kv: kvLesen, tabellen
   return zusatz.length ? [...ausKv, ...zusatz] : ausKv;
 }
 
-async function listWeeksTables() {
+async function listWeeksTables() { if (demoWeltOhneNetz()) return null;   // FIX-TANK 08.11 : monde palette (DEV) — l'index vit dans plan:index, jamais dans plan_wochen (ligne neutre : planung.js est cité par numéro de ligne)
   const supabase = await sb();
   const { data, error } = await supabase.from("plan_wochen")
     .select("tag,monday").not("kopf", "is", null).is("deleted_at", null)

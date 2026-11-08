@@ -42,6 +42,12 @@ export const PROFIL_GLOCKEN = Object.freeze([
 //   Depot Nord, Halle 2 ») — le Plan le lit dans ces Stammdaten ; « Musterweg 1 » s'y affichait à la place.
 export const PROFIL_STAMM = Object.freeze({ start: "Depot Nord, Halle 2", tel: "+490000000013", geburtstag: "", notfallName: "", notfallTel: "" });
 
+/** state:unterkunft — une Unterkunft avec la Belegung de MA-13 (pseudonymes seulement ; sert à mesurer les rangées 📆 📍 ☎ 🏗 du Profil, charte B 15:25Z). */
+export const PROFIL_UNTERKUNFT = Object.freeze([
+  { id: "uk-test-1", name: "Pension Musterstadt (Test)", adresse: "Musterweg 5, 00000 Musterstadt", kontakt: "+490000000099", baustelle: "BS-014 Nordring",
+    belegungen: [{ id: "ub-test-1", maId: "ma-13", name: "MA-13", von: "2026-11-02", bis: "2026-12-20" }] },
+]);
+
 /** Forme de l'assembleur (fonction `…Palette()`) : `mitarbeiter` ajoutés, toute autre clé →
  *  demoStates[clé]. L'hôte de la démo lit aujourd'hui `qualis` et `verf` ; `lohn` et
  *  `glocken` sont posés pour qui les lira (state:lohn et la cloche ne passent pas par demoStates). */
@@ -49,6 +55,7 @@ export function profilPalette() {
   return {
     mitarbeiter: [{ ...PROFIL_MA, ...PROFIL_STAMM }],
     qualis: PROFIL_QUALIS.map((q) => ({ ...q })),
+    unterkunft: { unterkuenfte: PROFIL_UNTERKUNFT.map((u) => ({ ...u, belegungen: u.belegungen.map((b) => ({ ...b })) })) },   // forme du magasin state:unterkunft
     verf: { ...PROFIL_VERF },
     lohn: PROFIL_LOHN.map((l) => ({ ...l })),
     glocken: PROFIL_GLOCKEN.map((g) => ({ ...g })),

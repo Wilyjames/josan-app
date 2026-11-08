@@ -1,20 +1,29 @@
-# HEX-DIGUE — rapport (B.hex-digue, demande de A 14:26Z)
+# HEX-DIGUE — rapport (B.hex-digue ; demandes de A 14:26Z et cku7 14:55Z)
 
-Base : claude/ma-design a2ab0c2549 (tête de 1b). Branche : coord/hex-digue.
+Branche coord/hex-digue = claude/ma-design 8b4b6439c6 (coque, union) fusionnée, plus mes commits.
 
-## Compte (banc wortlaut-444, `css` exporté, motif /#[0-9a-fA-F]{3,8}\b/g, commentaires compris)
-- avant : 3987 (rouge, plafond 3902) · après : 3839 (vert, marge 63) · Δ = −148
-- mutant : L1256 remise à #1b222d → 3840 (+1 exact) ; banc resserré à 3839 → EXIT=1 « expected 3840 to be less than or equal to 3839 » ; mutant et banc remis.
-- RGB 607 (inchangé), font-weight:900 135 (inchangé). Aucun rgb()/hsl(), aucun !important ajouté.
+## Comptes (sur `css` exporté, avec les imports)
+| compteur | banc, motif | base 8b4b (coque) | ma tête (union) |
+|---|---|---|---|
+| hex | wortlaut-444, /#[0-9a-fA-F]{3,8}\b/g, commentaires compris, plafond 3902 | 3962 (rouge) | 3808 (vert, marge 94) |
+| dégradés | p0 (≤183, + document), p2 (toBe), wortlaut-556 (≤180), /(linear\|radial\|conic)-gradient/g hors commentaires | 180 (p0 et p2 rouges : 178 attendu) | 175 |
+| hex dans le corps de styles.js | p0 (document) et p2 (toBe), corps de `export const css=` sans commentaires | 1741 | 1597 |
 
-## Jetons (déclarés UNE fois, styles.js L81, :root de premier niveau, jamais redéfinis)
-- `--hd-nacht-1:#1b222d` — 88 occurrences remplacées
-- `--hd-nacht-2:#28323f` — 62 occurrences remplacées (dont `--linie:#28323F` de [data-theme=dark])
-- 150 remplacements − 2 déclarations = −148. Chaque ligne changée = substitution exacte hex → var() (vérifié par script : 0 ligne incohérente).
-- Zones exclues (ligne entière laissée telle quelle) : chat, kanal, komm, msg, .ma-, .mx-/--mx, team-pill, mateam, ma-profil, einreich, jw-zeile, madesign ; ±3 lignes autour de L81, 559, 6748, 7061, 7122, 14989, 21403. Aucune occurrence dans url(), ${…} ni @keyframes.
-- styles.js 21440 lignes (121 lignes modifiées sur place) ; App.jsx 22520 et roles.js 1901 non touchés.
+RGB 607 et font-weight:900 135 inchangés. Aucun rgb()/hsl(), aucun !important ajouté. styles.js : 21440 lignes. App.jsx 22520 et roles.js 1901 non touchés.
 
-## Sélecteurs touchés (ligne : sélecteur)
+## Jetons (déclarés une seule fois, styles.js L81, :root de premier niveau, jamais redéfinis)
+- `--hd-nacht-1:#1b222d` : 86 occurrences remplacées dans des règles.
+- `--hd-nacht-2:#28323f` : 60 occurrences remplacées dans des règles.
+- `--hd-verlauf-prim:linear-gradient(180deg,${C.primSoft},${C.prim})` : cité par 6 règles (L634 .wm-slot:hover .wm-slot-ic, L2538 .nc-ack, L2546 .nc-akt-bestaetigen.prim, L2698 .kfs-dot.on i, L3342 .stk .btn.ok, L3401 .mainbar-t:before). .btn-prim (L134, la marque) et .btn-ics (L822, texte vérifié par wortlaut-556) gardent leur littéral. Effet : −5 dégradés et −10 hex.
+- Les déclarations de jetons (--bd, --card, --flaeche, --linie, L5674/5676/9475/9479) gardent leur littéral, parce que les résolveurs de p0 et p2 lisent la valeur nue. Une première version les avait converties, ce qui faisait 3 rouges dans p0 et p2 ; c'est corrigé.
+- Zones exclues (ligne entière laissée telle quelle) : chat, kanal, komm, msg, .ma-, .mx-/--mx, team-pill, mateam, ma-profil, einreich, jw-zeile, madesign. Aussi ±3 lignes autour de L81, 559, 6748, 7061, 7122, 14989 et 21403. Aucune occurrence dans url(), ${…} ni @keyframes. Chaque ligne changée est une substitution exacte, vérifiée par script.
+- Plafonds descendus (jamais montés) aux comptes mesurés : p2.phasec-premium toBe(1741→1597) et toBe(178→175) ; docs/DESIGN-PREMIUM.md « 1 741 → 1 597 » et « Plafond de 178 → 175 », avec la ligne d'histoire.
+
+## Mutants (+1 exact chacun, fichiers remis ensuite)
+- hex : L1256 remise à #1b222d → 3809 ; wortlaut-444 resserré à 3808 → EXIT=1 « expected 3809 to be less than or equal to 3808 ».
+- dégradés : L3342 remise en littéral → 176. p2 EXIT=1 (« expected 176 to be 175 ») ; p0 EXIT=1 (document 175, feuille 176) ; wortlaut-556 resserré à 175 → EXIT=1 « expected 176 to be less than or equal to 175 ». À sa borne actuelle (180), wortlaut-556 ne le voit pas, car 176 ≤ 180.
+
+## Sélecteurs touchés pour les hex (ligne : sélecteur)
 - L745 : [data-theme=dark] .k2-tblist li
 - L1256 : [data-theme=dark] .table-scroll thead th
 - L1361 : [data-theme=dark] .sec
@@ -96,8 +105,6 @@ Base : claude/ma-design a2ab0c2549 (tête de 1b). Branche : coord/hex-digue.
 - L5407 : [data-theme=dark] .pf-foto>span:first-child
 - L5519 : (déclaration hors accolade sur cette ligne : background-image:linear-gradient(90deg,#1B222D 34%,rgba(27,3)
 - L5520 : (déclaration hors accolade sur cette ligne : linear-gradient(90deg,rgba(27,34,45,0),#1B222D 66%),)
-- L5674 : (déclaration hors accolade sur cette ligne : --bd:1px solid #28323F;--bd-soft:1px solid #242E3B;--bd-stro)
-- L5676 : (déclaration hors accolade sur cette ligne : --card:#1B222D;--green:#8FD19E;)
 - L5765 : [data-theme=dark] .wfakt
 - L5777 : [data-theme=dark] .befund-kopf .n
 - L5886 : [data-theme=dark] .btn-notif
@@ -133,30 +140,39 @@ Base : claude/ma-design a2ab0c2549 (tête de 1b). Branche : coord/hex-digue.
 - L8061 : [data-theme=dark] .hint.lohn-leer
 - L8180 : [data-theme=dark] .lohn-klr .klr-nr
 - L8209 : [data-theme=dark] .lohn-klr .klr-storno
-- L9475 : (déclaration hors accolade sur cette ligne : --flaeche:#1B222D;)
-- L9479 : (déclaration hors accolade sur cette ligne : --linie:#28323F;)
 
-## Pixels (Playwright/Chromium, vite dev, ?dev=dispo → Administrator, 1280×900 pleine page, horloge figée 2026-11-08T10:00+01:00, reducedMotion)
-Écrans : Cockpit, Disposition, Wochen-Übersicht, Unterkunft, Kraftstoff, Material — chacun en thème sombre et clair (12 captures).
-Deux passes avant (avant/avant2) et deux passes après (apres/apres2). Bruit connu, identique avant/après : le toast .nbell-ruf (masqué) et l'ordre du menu latéral « Nach Nutzung ordnen » (zone 16..264 × 204..602, varie d'une passe à l'autre).
+## Pixels (Playwright/Chromium, vite dev, ?dev=dispo → Administrator, 1280×900 pleine page, horloge figée 2026-11-08T10:00+01:00, reducedMotion, toast .nbell-ruf masqué des deux côtés)
+AVANT = coque 8b4b (worktree), deux passes ; APRÈS = ma tête, deux passes. Écrans : Cockpit, Disposition, Wochen-Übersicht, Unterkunft, Kraftstoff, Material, en sombre et en clair.
 ```
 dark-Cockpit.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
-dark-Disposition.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=28429 diff_hors_bruit=0
+dark-Disposition.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
 dark-Kraftstoff.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
-dark-Material.png: brut=28661 instable(bruit avant/avant2 ∪ apres/apres2)=28661 diff_hors_bruit=0
+dark-Material.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
 dark-Unterkunft.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
-dark-Wochen-Übersicht.png: brut=28429 instable(bruit avant/avant2 ∪ apres/apres2)=28429 diff_hors_bruit=0
+dark-Wochen-Übersicht.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
 light-Cockpit.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
-light-Disposition.png: brut=28430 instable(bruit avant/avant2 ∪ apres/apres2)=28430 diff_hors_bruit=0
-light-Kraftstoff.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=28950 diff_hors_bruit=0
-light-Material.png: brut=28662 instable(bruit avant/avant2 ∪ apres/apres2)=28662 diff_hors_bruit=0
-light-Unterkunft.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=28986 diff_hors_bruit=0
+light-Disposition.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
+light-Kraftstoff.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
+light-Material.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
+light-Unterkunft.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
 light-Wochen-Übersicht.png: brut=0 instable(bruit avant/avant2 ∪ apres/apres2)=0 diff_hors_bruit=0
-TOTAL hors bruit 0 brut 114182
+TOTAL hors bruit 0 brut 0
 ```
-Témoin positif : --hd-nacht-1 décalé à #1c222d → 33 pixels changent sur Cockpit sombre (la capture voit ces couleurs). Remis.
+Témoin positif (premier passage) : --hd-nacht-1 décalé à #1c222d → 33 pixels changent sur Cockpit sombre.
 
-## Bancs (vitest, design.*, design-*, wortlaut-*, audit-* : 202 fichiers)
-- avant : EXIT=1, 5 rouges · après : EXIT=1, 4 rouges. Le mien (wortlaut-444 « la digue ») est corrigé : wortlaut-444 seul EXIT=0.
-- Rouges préexistants, identiques avant et après, hors de mon objet : audit-knopf-ohne-grund (S38) ; audit-schirm-rendu chat/ChatTermin et chat/MaTeamHeld ; wortlaut-532-k14-kein-instant-ohne-zeitzone (migrations).
-- ESLint src/styles.js : EXIT=0.
+## Bancs
+- p0.design-premium, p2.phasec-premium, wortlaut-556, wortlaut-444 : base 8b4b EXIT=1 (3 rouges) ; ma tête EXIT=0 (146/146).
+- design.*, design-*, wortlaut-*, audit-*, et tout banc qui compte les dégradés ou les hex ou lit DESIGN-PREMIUM (262 fichiers) : EXIT=1, 4 rouges. Ce sont les mêmes 4 que sur la base 8b4b, hors de mon objet : audit-knopf-ohne-grund (S38) ; audit-schirm-rendu chat/ChatTermin et chat/MaTeamHeld ; wortlaut-532-k14 (migrations).
+- ESLint (styles.js, p2.phasec-premium.test.js) : EXIT=0.
+
+## 08.11.2026 · 15:25Z — wortlaut-556 descend à 175 (décision de A, bn0k)
+- Borne de wortlaut-556 : 180 → 175 (resserrement). La feuille porte 175.
+- Mutant : L3342 remise en littéral → 176 → wortlaut-556 EXIT=1 « expected 176 to be less than or equal to 175 ». Remis ensuite.
+- p0, p2, wortlaut-556, wortlaut-444 : EXIT=0 (146/146). ESLint sur le banc : EXIT=0.
+
+## 08.11.2026 · 15:55Z — rouges de l'arbre b407/21c2 (C tyha, A f8zh)
+Mesuré sur 21c2015678 + 006c42e32e (fusion locale, rien poussé) :
+1. z5-buero-kalender (« var(--hd-nacht-1) to match /^#hex$/ ») et 2. kontrast-dunkel / mq2-kontrast-dunkel (« null reading '1' ») : déjà VERTS avec 006c. 894485104b avait rendu le littéral aux déclarations de jetons (--card, --flaeche, --linie, --bd). Le rouge venait de 3afb2e7f83 seul. Aucun lecteur adapté.
+3. messung-k1843-k1844 : ROUGE avec 006c. Le banc lit le texte `[data-theme=dark] .table-scroll .tbl td.b:first-child,…{background:#1B222D}`. Le rendu n'avait pas changé (var → même valeur), mais le texte gardé par le banc, lui, avait changé. Correction : L4844 reprend son littéral, à l'octet près celui de la base. Pour que le plafond ne monte pas, compensation de −1 : L634 `.wm-slot:hover .wm-slot-ic` cite `var(--auf-akzent)` (jeton existant, `:root` L9430, valeur constante #221A08) au lieu de `#221A08`. Les comptes restent à 3808 / 175 / 1597.
+4. p1.schirme-premium (Material, écrans 4/5) : déjà VERT avec 006c. La cause était la même que pour 1 et 2 (résolveur sur des jetons de surface).
+Mutant 3 : remettre var(--hd-nacht-1) à L4844 → messung-k1843 EXIT=1, c'est-à-dire l'état de 006c mesuré plus haut.

@@ -24,7 +24,9 @@ export function maSakraAnsicht(store, { michId = null, michName = "", baustelle 
     const von = m.vonId || m.vonName;
     const erste = neuerTag || von !== vonVorher;
     vonVorher = von;
-    const mein = !!(michId && m.vonId === michId);
+    // B1-r8 (css B1-m3, team.html wMsg : « const me=m.f===WME » → bulle « me » à droite, Sakra-Kanal compris) : un message
+    // sans vonId (seed de démo seedeDemoSakraKanal, anciens messages) est le mien quand son auteur porte mon nom.
+    const mein = m.vonId ? !!(michId && m.vonId === michId) : !!(michName && m.vonName === michName);
     const ref = m.schichtRef || m.baustelleRef;
     return {
       id: m.id, mein, erste, tag: neuerTag ? tag : null, zeit: uhrzeit(m.ts),

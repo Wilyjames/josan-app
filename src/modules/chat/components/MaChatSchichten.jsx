@@ -665,12 +665,16 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
                 const p = partnerAus(data, mmb.name);
                 return (
                   <div key={mmb.name} className="chat-team-zeile">
-                    <button className="team-pill chat-team-pill" disabled={nurLesen}
-                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Privat schreiben")}
-                      onClick={() => onDirekt(schicht, mmb.name)}>
-                      <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
-                      <span className="ctp-msg">✉</span>
-                    </button>
+                    {/* B1-r9 (règle viewAs de A) : en Nur-Ansicht « Privat schreiben » est ABSENT ; le collègue reste lisible. */}
+                    {nurLesen
+                      ? <span className="team-pill chat-team-pill" data-anker="ma-team.team-pill.lesen">
+                          <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
+                        </span>
+                      : <button className="team-pill chat-team-pill" title={tt("Privat schreiben")}
+                          onClick={() => onDirekt(schicht, mmb.name)}>
+                          <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
+                          <span className="ctp-msg">✉</span>
+                        </button>}
                     <span className="chat-team-aktionen">{(p.tel || p.mail) && (
                       <ContactActions name={p.name} tel={p.tel} mail={p.mail} size="sm" showLabel={false}
                         waMsg={tt("Hallo, kurze Frage zur Schicht:")} />

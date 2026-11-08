@@ -45,6 +45,9 @@ import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
 import { heuteIso } from "../../../lib/dates.js";
+import { IC } from "../../ma-design/icons.jsx";
+// Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
+const KfIc = ({ n }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "var(--mx-ic-m, 1.125em)", height: "var(--mx-ic-m, 1.125em)", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
 
 // L etape ① juge aussi le motif (lot H2) : la porte vit dans ../stufeFehler.js.
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
@@ -700,7 +703,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kfs-opts">
             <button className={"kfs-opt" + (!entwurf.besonderheit ? " on" : "")} data-anker="kraftstoff.motiv-schicht"
               onClick={() => patch({ besonderheit: false, motiv: null })}>
-              🛠 <b>{tt("Schicht")}</b><span>{tt("Fahrt zu einem geplanten Einsatz")}</span>
+              <KfIc n="tool" /><b>{tt("Schicht")}</b><span>{tt("Fahrt zu einem geplanten Einsatz")}</span>
             </button>
           </div>
           {/* Clause 419 ③ : hors planning, une liste FERMEE. Chaque motif a sa
@@ -748,7 +751,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   <span className="kfs-sd"><b>{dateLabel(s.datum)}</b><em>{tt(DAYS[s.tag])}</em></span>
                   <span className="kfs-sm"><b>{s.baustelle}</b><span>{s.uhrzeit} · {s.funktion}</span></span>
                   {/* Bloc 17 : l'état de la porte se VOIT sur la carte. */}
-                  {!s.bestaetigt && <span className="kf-chip rot">⛔ {tt("nicht bestätigt")}</span>}
+                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}
                   {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
                 </button>
               ))}
@@ -785,7 +788,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                         patch({ baustellen: on ? cur.filter((b) => b.schichtId !== s.schichtId)
                           : [...cur, { schichtId: s.schichtId, baustelle: s.baustelle, tag: s.tag, datum: dateLabel(s.datum) }] }); }}>
                       <span className="kfs-sm"><b>{s.baustelle}</b><span>{dateLabel(s.datum)} · {s.uhrzeit}</span></span>
-                      {!s.bestaetigt && <span className="kf-chip rot">⛔ {tt("nicht bestätigt")}</span>}
+                      {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}
                       {on && <span className="kfs-check">✓</span>}
                     </button>
                   );
@@ -996,7 +999,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kfs-t">{tt("Alles prüfen & senden")}</div>
           <div className="kfs-recap">
             <div className="kf-row">
-              <span className="kf-k">{entwurf.besonderheit ? "⭐ " + tt("Besonderheit") : "🛠 " + tt("Schicht")}</span>
+              <span className="kf-k">{entwurf.besonderheit ? "⭐ " + tt("Besonderheit") : <><KfIc n="tool" />{tt("Schicht")}</>}</span>
               <span className="kf-v">
                 {entwurf.besonderheit
                   ? (() => {

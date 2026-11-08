@@ -33,7 +33,7 @@ vi.mock("../hooks.js", async () => {
 const { EINREICHEN, einreichenHaeufig, einreichenNachAbteilung, einreichenZiel } = await import("../einreichen.js");
 const { CHAT_ABTEILUNGEN, abteilungKonvId } = await import("../logic.js");
 const { EINREICHEN_ZIEL, TEAM_DISPOSITION } = await import("../einreichenZiel.js");
-const { default: MaEinreichen } = await import("../components/MaEinreichen.jsx");
+const { default: MaEinreichen, EinreichenBlatt } = await import("../components/MaEinreichen.jsx");
 const { default: MaChatSchichten, ChatFil } = await import("../components/MaChatSchichten.jsx");
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -135,8 +135,11 @@ describe("T2-a · écran Team MA", () => {
 
   it("⑤ lecture seule : « Einreichen » est désarmé", () => {
     const html = renderToStaticMarkup(<MaEinreichen nurLesen offenAnfang onWahl={() => {}} />);
-    expect(html).toMatch(/data-anker="ma-einreichen"[^>]*disabled=""/);
-    expect(html).toMatch(/data-v="krank"[^>]*disabled=""/);
+    // règle viewAs de A (08.11) : sous nurLesen, « ＋ Einreichen » est ABSENT (plus de bouton désarmé), la feuille aussi
+    expect(html).not.toMatch(/data-anker="ma-einreichen"/);
+    expect(renderToStaticMarkup(<MaEinreichen offenAnfang onWahl={() => {}} />)).toMatch(/data-anker="ma-einreichen"/);   // mutant : sans nurLesen, il est là
+    expect(renderToStaticMarkup(<EinreichenBlatt nurLesen onWahl={() => {}} />)).not.toMatch(/chat-abt-karte/);   // EinreichenBlatt : aucune carte sous nurLesen
+    expect(html).not.toMatch(/data-v="krank"/);   // règle viewAs de A (08.11) : sous nurLesen, l'action est ABSENTE de la feuille
   });
 
   it("⑦ v20 : les demandes ouvrent le formulaire actuel quand App.jsx le confie", () => {

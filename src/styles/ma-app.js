@@ -563,9 +563,11 @@ export const MA_APP_CSS = `
 .maapp .mx-fimg{width:220px;max-width:100%;aspect-ratio:4/3;border-radius:10px;background:var(--mx-linie-stark) center/cover}
 .maapp .mx-lnk{align-self:flex-start;color:var(--mx-gold-tief);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-md)}
 .maapp .mx-comp{display:flex;align-items:center;gap:4px;padding:8px 10px 10px;background:var(--grund);box-shadow:0 -1px 0 var(--linie);flex:none}
-.maapp .mx-comp input{flex:1;min-width:0;height:42px;border-radius:21px;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);padding:0 14px;font-size:var(--mx-fs-lg);outline:none}
-.maapp .mx-sendb{width:42px;height:42px;border-radius:50%;background:var(--mx-nacht);color:var(--mx-auf-nacht);display:grid;place-items:center;flex:none}
+.maapp .mx-comp input{flex:1;min-width:0;height:42px;text-overflow:ellipsis;border-radius:21px;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);padding:0 14px;font-size:var(--mx-fs-lg);outline:none}
+.maapp .mx-sendb{width:var(--mx-ziel);height:var(--mx-ziel);border-radius:50%;background:var(--mx-nacht);color:var(--mx-auf-nacht);display:grid;place-items:center;flex:none}
 .maapp .mx-sendb svg{width:18px;height:18px}
+/* FIX-TEAM (refus de C) : en sombre, le Nachtblau du bouton se fondait dans le fond (1,02:1) ; il s'inverse. */
+[data-theme="dark"] .maapp .mx-sendb{background:var(--mx-auf-nacht);color:var(--mx-nacht)}
 .maapp .mx-ro{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 14px 28px;background:var(--grund);color:var(--tx-muted);font-size:var(--mx-fs-md);box-shadow:0 -1px 0 var(--linie);flex:none}
 .maapp .mx-ro svg{width:16px;height:16px}
 
@@ -1118,6 +1120,8 @@ export const MA_APP_CSS = `
    de la barre partout (heute-vor.png : 46 px d'image / 1,359). Seul un onglet qui porte le bouton flottant du chat
    (.chat-fab, posé au-dessus de la barre) garde la réserve de maPremium, sinon le bouton couvrirait la dernière ligne. */
 .maapp:has(> .mx-tabbar) .macontent.macontent.macontent:not(:has(.chat-fab)){padding-bottom:var(--sp-6)}
+/* FIX-TEAM inv. 20 : le fil Disposition de Team (DispoFaden) remplit .macontent jusqu'à la barre d'onglets — saisie collée en bas. (0,7,0) > la ligne ci-dessus. */
+.maapp:has(> .mx-tabbar) .macontent.macontent.macontent.macontent:has(> .mx-team-dispo){display:flex;flex-direction:column;padding-bottom:0}
 /* T1 (A 12:28Z, css 9nzm) : les pilules de Team (.seg2.wide de MaChat) étaient écrasées de 320 à 430 — « Gesendet »
    mordait sur « Für dich » (22 px chacun à 320). La grille (grid-auto-flow:column de .maapp .seg2) passe à la ligne au lieu de rétrécir sous le mot ; un mot qui
    ne tient même pas seul sur sa ligne finit par « … ». */
@@ -1127,6 +1131,14 @@ export const MA_APP_CSS = `
    rien (bascule fermée), et « Kapitel gesehen » ne se dit que sous un compte « 0 / 1 ». */
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss)){display:none}
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss-stand:not(.tut-anstoss-fortsetzen))) .mx-tx small{display:none}
+/* M1b-1 (A 15:36Z, css1 ic-320.png) : dans la tuile de 32 px, l'amorce empilait 🎓 et « 0 / 1 » sur 3 lignes (48 px dans
+   32). Le bouton de l'amorce couvre désormais TOUTE la ligne (sa cible ≥ 44 px, y compris sous la règle tablette R35) ;
+   son icône se pose sur la tuile vide (16 px de marge de ligne + la moitié de 32 − 17), et le compte se range au bout de
+   la ligne, sur une ligne, comme les compteurs des autres lignes (.mx-cnt). Rien ne déborde de la tuile. */
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;gap:0;width:auto;height:auto;min-width:0;min-height:0;padding:0 0 0 calc(16px + (32px - 17px) / 2);border:0;border-radius:0;background:transparent;color:var(--mx-gold-tief);box-shadow:none}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss:focus-visible{box-shadow:var(--ring)}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss-stand{position:absolute;top:50%;right:var(--sp-3);bottom:auto;left:auto;transform:translateY(-50%);min-width:0;padding:0;background:none;box-shadow:none;white-space:nowrap;font-size:var(--mx-fs-sm);font-weight:var(--fw-text);line-height:1.2;color:var(--tx-muted)}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"]:has(.tut-anstoss-stand){padding-right:calc(var(--sp-3) + 4em)}
 /* C ebhm (A 13:30Z) : « Neue Benachrichtigung » (.nbell-ruf de NotificationBell, position fixed au téléphone, absolute au
    bureau) recouvrait le héros à 10:00. Dans l'en-tête de la palette elle entre DANS LE FLUX : une ligne pleine sous le
    salut, qui pousse le contenu, rien de masqué (320 / 390 / 1440). L'enveloppe de la cloche s'efface (display:contents)
@@ -1134,6 +1146,10 @@ export const MA_APP_CSS = `
 .maapp .mx-top:has(.nbell-ruf){flex-wrap:wrap}
 .maapp .mx-top .nbell-wrap:has(> .nbell-ruf){display:contents}
 .maapp .mx-top .nbell-ruf{position:static;order:99;flex:1 0 100%;width:auto;max-width:none;margin:var(--sp-2) 0 0;box-shadow:none}
+/* P1 (C coque 8728, A 16:12Z) : dans l'en-tête (.mx-top), la remise à zéro « .maapp :where([class*="mx-"] button,…) »
+   (0,1,0, plus tardive) effaçait la marge intérieure du corps de la bannière (.nbell-ruf-b, styles.js) : texte à 3 px du
+   bord. La palette la rend, en jetons. */
+.maapp .mx-top .nbell-ruf-b{padding:var(--sp-2) var(--sp-3)}
 /* A 14:22Z (DÉCIDÉ) : elle se retire seule, sans bloquer — entrée puis repli en douceur, calés sur les 9 s de la cloche
    (RUF_MS, NotificationBell.jsx) : à 9 s elle est déjà repliée quand React la retire. Sans mouvement si l'appareil le demande. */
 @keyframes mx-ruf{0%{opacity:0;max-height:0;margin-top:0}6%,88%{opacity:1;max-height:calc(var(--sp-7) * 3);margin-top:var(--sp-2)}100%{opacity:0;max-height:0;margin-top:0}}

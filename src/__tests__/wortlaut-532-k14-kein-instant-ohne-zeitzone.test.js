@@ -44,7 +44,12 @@ const FAUTE = /::\s*timestamp(?:tz)?\s*\)?\s*::\s*date\b/gi;
 const HISTORISCH = Object.freeze({
   "20260912140000_m1_planung_schichten_eigene_tabellen.sql": 1,
   "20261010100000_w532_plan_woche_schreiben.sql": 1,
+  // 08.11.2026 · suite-w : _uk_js_berlin_tag (B.k5) portait « (p::timestamp)::date »
+  // sur la branche date-heure sans décalage ; remplacée par 20261108270900, et la
+  // DERNIÈRE définition est tenue propre plus bas (garde ①b).
+  "20261108250800_waechter_uk_bedarf.sql": 1,
 });
+const UK_BERLIN_TAG_ERSATZ = "20261108270900_w532_uk_berlin_tag_ohne_timestamp_date.sql";
 
 /** Le corps d'une fonction tel qu'un fichier le définit (de « create or replace
  *  function public.<nom>( » au premier « end $$; » qui suit). */
@@ -74,6 +79,13 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
       if (n) funde[f] = n;
     }
     expect(funde).toEqual(HISTORISCH);
+  });
+
+  it("①b la DERNIÈRE définition de _uk_js_berlin_tag est celle de 270900, et ne tire aucun jour sans fuseau", () => {
+    expect(letzteDefinition("_uk_js_berlin_tag")).toBe(UK_BERLIN_TAG_ERSATZ);
+    const k = koerper(UK_BERLIN_TAG_ERSATZ, "_uk_js_berlin_tag");
+    expect(k).not.toBeNull();
+    expect(wirkt(k.join("\n")).match(FAUTE)).toBeNull();
   });
 });
 

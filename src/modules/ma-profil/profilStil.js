@@ -59,6 +59,21 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-seg.mx-prof-segf{gap:var(--sp-1)}
 .maapp .mx-prof-page .mx-seg.mx-prof-segf button{min-width:var(--mx-ziel);min-height:var(--mx-ziel)}
 
+/* Charte premium (A l34o) : tout geste du Profil fait 44 px de haut au moins, à TOUTES les largeurs (au bureau, la règle maison de la palette
+   laissait .sm2 à 38 px, Hell/Dunkel à 31 px, les liens texte à 21 px). Le lien reste en ligne (inline-flex), centré. */
+.maapp .mx-prof-page :is(.mx-btn,.mx-seg button){min-height:var(--mx-ziel)}
+.maapp .mx-prof-page .mx-lnk{display:inline-flex;align-items:center;min-height:var(--mx-ziel)}
+
+/* États (charte premium, A l34o) : erreur, désactivé / nurLesen. Le focus existe déjà (palette : anneau --mx-gold sur .mx-fld input, outline --akzent
+   au clavier). Erreur = anneau --st-gefahr (aria-invalid posé par ProfilMaquette) ; désactivé = voilé et curseur « refusé » — la palette ne
+   dessinait aucun état désactivé pour .mx-btn / .mx-lnk / .mx-file / .mx-vd, un bouton gesperrt avait donc l'air actif. Le « 100 % » (désactivé
+   par nature, sans aria-label) reste net. */
+.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid="true"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
+.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
+.maapp .mx-prof-page :is(.mx-btn,.mx-lnk,.mx-file,.mx-vd):disabled,.maapp .mx-prof-page .mx-seg button[aria-label]:disabled{opacity:.45;cursor:not-allowed}
+.maapp .mx-prof-page .mx-fld :is(input,textarea):disabled{opacity:.6;cursor:not-allowed}
+.maapp .mx-prof-page .mx-fld .mx-prof-dat:has(input:disabled){opacity:.6;cursor:not-allowed}
+
 /* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
    palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
 .maapp .mx-prof-page .mx-prof-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}

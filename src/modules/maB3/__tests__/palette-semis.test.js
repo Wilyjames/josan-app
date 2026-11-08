@@ -47,7 +47,9 @@ const schaetzung = async (matrixAlt) => {
   const { planungRepository } = await import("../../../data/repositories/planung.js");
   const week = welt.weeks.find((w) => w.tag.startsWith("09.11"));
   await planungRepository.writeWeek(week.tag, week);
-  if (!geseedet) { geseedet = true; await (await import("../../demo/maB3Palette.js")).seedAlles(); }
+  if (!geseedet) { geseedet = true; const paare = []; const m13 = welt.stammdaten.mitarbeiter.find((x) => x.id === "ma-13");   // wie das Fragment : die Paare aus dem Monde
+    for (const w of welt.weeks) for (const b of w.blocks) for (const r of b.pers || []) for (const d of r.perDay || []) if (d && d.gemeldet === "MA-13" && d.auto && b.addr) paare.push({ von: m13.start, nach: b.addr });
+    await (await import("../../demo/maB3Palette.js")).seedAlles(paare); }
   const { distanzRepository, DISTANZ_KEY } = await import("../../einsatzsteuerung/repository.js");
   if (matrixAlt) { const { matrixSchreiben, MATRIX_ART } = await import("../../einsatzsteuerung/logic.js");
     await (await import("../../../lib/storage.js")).sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: "Lindenallee 8, 67346 Speyer", nach: "Hafenblock 3, 67059 Ludwigshafen" }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) }); }

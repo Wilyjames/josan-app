@@ -3,7 +3,7 @@
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
 export default function MaterialBlattPr({ offen = [], entschieden = [], artikelVon = () => null, berlinZeit = (t) => String(t || ""), onArt, onJump, onClose }) {
   return (
-    <div>
+    <>
       <div className="mx-sh-h">
         <span className="mx-tic" style={{ "--c": "var(--mx-gold-tief)", "--c-s": "var(--akzent-weich)" }}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -93,6 +93,6 @@ export default function MaterialBlattPr({ offen = [], entschieden = [], artikelV
           {"Noch bei mir"}
         </button>
       </div>
-    </div>
+    </>
   );
 }

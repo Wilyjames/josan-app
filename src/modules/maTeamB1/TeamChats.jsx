@@ -88,9 +88,10 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
               <span className="mx-site">{held.ort}</span>
             </button>
             <div className="mx-acts">
-              <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={nurLesen || held.da || held.busy}>
+              {!nurLesen && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy}
+                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
                 <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
-              </button>
+              </button>}
               <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>
             </div>
             {held.offen > 0 && (
@@ -110,7 +111,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
         {zeilen.filter((r) => !r.archiviert).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
         </>)}
       </div>
-      <button type="button" className="mx-team-fab" data-a="w-sheet" data-v="neu" onClick={onNeu} disabled={nurLesen} aria-label="Neue Nachricht" title="Neue Nachricht"><I d={P.neu} /></button>
+      {!nurLesen && <button type="button" className="mx-team-fab" data-a="w-sheet" data-v="neu" onClick={onNeu} aria-label="Neue Nachricht" title="Neue Nachricht"><I d={P.neu} /></button>}
     </div>
   );
   if (!breit) return liste;

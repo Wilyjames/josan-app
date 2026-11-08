@@ -9,7 +9,7 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js";
-import LinienIcon from "./LinienIcon.jsx";
+import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css";
 
 // REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
 // peint par la feuille (refonte/szene.js, attribut data-kurz) : aucun texte ajoute au DOM.
@@ -29,6 +29,23 @@ function zumAbschnitt(knopf, titel) {
 // Au telephone la bande defile en largeur : le module ouvert est ramene dans la bande (sa seule barre, jamais la page).
 const zeigeAktiv = (el) => { const n = el && el.parentElement; if (!n || !el.getBoundingClientRect) return; const r = el.getBoundingClientRect(), b = n.getBoundingClientRect(); if (r.right > b.right || r.left < b.left) n.scrollLeft += r.left - b.left - 16; };
 
+// KOMM-11 (08.11) : à 320 la bande coupait « Durch… » net. Comme la palette (.xs.ovf de team.js) : l'état de
+// débordement est posé sur la bande (data-ueberlauf = start | mitte | ende), le fondu se met du côté qui déborde
+// (zentraleBand.css). Rien n'est posé quand tout tient. Ref à nettoyage (React 19).
+const ueberlauf = (n) => {
+  if (!n) return undefined;
+  const setzen = () => {
+    const mehr = n.scrollWidth - n.clientWidth;
+    const z = mehr <= 1 ? "" : n.scrollLeft <= 1 ? "start" : n.scrollLeft >= mehr - 1 ? "ende" : "mitte";
+    if ((n.dataset.ueberlauf || "") !== z) { if (z) n.dataset.ueberlauf = z; else delete n.dataset.ueberlauf; }
+  };
+  setzen();
+  n.addEventListener("scroll", setzen, { passive: true });
+  const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
+  if (ro) ro.observe(n);
+  return () => { n.removeEventListener("scroll", setzen); if (ro) ro.disconnect(); };
+};
+
 export default function ZentraleBand({ view, nav, go, konto = null }) {
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
   const z = konto ? kontoBand(konto) : zentraleBand(view, nav);
@@ -43,7 +60,7 @@ export default function ZentraleBand({ view, nav, go, konto = null }) {
           <p className="zentrale-satz">{tt(z.satz)}</p>
         </div>
       </div>
-      <nav className="zentrale-glieder" aria-label={tt("Module des Ressorts")}>
+      <nav className="zentrale-glieder" ref={ueberlauf} aria-label={tt("Module des Ressorts")}>
         {z.glieder.map((g) => (
           <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined} ref={g.an ? zeigeAktiv : undefined} title={g.unter ? tt(g.unter) : undefined}
             data-anker={`zentrale.${z.id}.${g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (!g.an && typeof go === "function") go(g.view); }}>
