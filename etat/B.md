@@ -1508,3 +1508,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:16Z : B.gs-m échec setup (non récupérable) → archivée ; remplacée par B.gs-m2 session_013TyqLJNaf9yPAg6atwaqRE (consigne complète). Bus vide. Prochaine passe 13:24Z.
 - 13:17Z : RENDU B3 a51166ea81 relayé (k4/css/cets) ; fusion 1e64+5068 demandée à B3.
 - 13:21Z : B3 27b5b77b1f (1e64+5068) relayé ; demandé brut post-fusion + 10 familles.
+- 13:31Z : B3 archivée (27b5) ; rejets de semis k4 → B3-r session_013TyqLHvnsqMysAoUDTbfXs. B1-r8 : g-unt daté + recherche 44 (A lw6p/q8vn). ESLint essai 4 → c1-h. 270800 ✓ aud-droits + trig ; feu vert staging C → A. SYNC A/C.
