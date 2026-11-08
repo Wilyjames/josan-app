@@ -30,13 +30,16 @@ export function Blatt({ offen, onClose, children, label = "Details" }) {
     return () => window.removeEventListener("keydown", k);
   }, [offen, onClose]);
   if (typeof document === "undefined") return null;
+  // Portal in die Wurzel .maapp der App (die Palette hängt an .maapp) — kein eigenes
+  // .maapp : die Wurzel trägt min-height 100vh, ein zweites wäre ein leerer Bildschirm.
+  const ziel = document.querySelector(".maapp") || document.body;
   return createPortal(
-    <div className="maapp mq2-blatt" style={{ pointerEvents: offen ? "auto" : "none" }}>
+    <>
       <div className={"mx-scrim" + (offen ? " on" : "")} onClick={onClose} />
       <div className={"mx-sheet" + (offen ? " on" : "")} role="dialog" aria-modal="true" aria-label={label} aria-hidden={!offen}>
         {offen ? children : null}
       </div>
-    </div>,
-    document.body,
+    </>,
+    ziel,
   );
 }

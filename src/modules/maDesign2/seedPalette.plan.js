@@ -79,6 +79,8 @@ export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
     5: { u: "21:00-05:00", a: "A-2280", kr: true, tp: "Rastplatz Ost, Ausfahrt 12",
       p: [["325 BÜP", PALETTE_ICH], ["100 SI", "MA-14", 1], ["200 HELFER", "MA-18"]] },
   }));
-  const conf2 = { [wKey(week.tag, PALETTE_ICH)]: { ts: `${jour(0)}T06:10:00.000Z`, schichten } };
+  // « Ganze Woche bestätigen » a couvert Mo–Fr (gedeckt) ; Sa est arrivée après.
+  const gedeckt = { am: `${jour(0)}T06:10:00.000Z`, schluessel: meine().filter((e) => e.tag <= 4).map(sKey) };
+  const conf2 = { [wKey(week.tag, PALETTE_ICH)]: { ts: `${jour(0)}T06:10:00.000Z`, schichten, gedeckt } };
   return { week, conf2 };
 }

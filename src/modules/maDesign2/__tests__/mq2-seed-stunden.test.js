@@ -14,12 +14,15 @@ describe("MA-DESIGN-2b · seedPalette.stunden", () => {
   const netto = (w) => weekEinsaetze(w).filter((e) => e.name === PALETTE_ICH).reduce((t, e) => t + spiegelFuer(e, karte).echt, 0);
 
   it("Netto je Woche KW 40–45 : 39 · 41 · 32 · 40 · 37 · 31:55 h", () => {
-    expect(s.weeks.map(netto)).toEqual([39, 41, 32, 40, 37].map((h) => h * 60).concat([31 * 60 + 55]));
+    expect(s.weeks.slice(0, 6).map(netto)).toEqual([39, 41, 32, 40, 37].map((h) => h * 60).concat([31 * 60 + 55]));
+    expect(netto(s.weeks[6])).toBe(17 * 60);   // KW 47 geplant
   });
   it("KW 45 : Mo Ist · Di Ist fehlt · Do Ist · Fr abgerechnet 8:00", () => {
     const e = allEinsaetze({ weeks: s.weeks }).filter((x) => x.wi === 5 && x.name === PALETTE_ICH);   // wie Stunden.jsx
     const sp = (t) => spiegelFuer(e.find((x) => x.tag === t), karte);
     expect([sp(0).istZeit, sp(1).istZeit, sp(3).istZeit]).toEqual([true, false, true]);
+    const ohneIst = allEinsaetze({ weeks: s.weeks.slice(0, 6) }).filter((x) => x.name === PALETTE_ICH && !spiegelFuer(x, karte).istZeit && !spiegelFuer(x, karte).abrechnung);
+    expect(ohneIst.length).toBe(1);   // « Ist-Zeit fehlt 1 »
     expect(sp(4).abrechnung && sp(4).echt).toBe(480);
   });
   it("nur Daten, kein Netz, kein Konto", () => {

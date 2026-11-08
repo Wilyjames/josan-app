@@ -8,7 +8,8 @@
 //  Render kann, steht in planGesten.js (gleiche Schreibwege).
 //  Was die Palette zeigt und nirgends herkommt : leer + MQ2_MANQUE_PLAN.
 // ============================================================
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
+import { useBreit } from "../breit.js";
 import { Blatt } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
@@ -45,6 +46,14 @@ const TEL = <I d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3
 const OK = <I d="M20 6 9 17l-5-5" />;
 const KOPIE = <I><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></I>;
 const WARN = <I><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 17h.01" /></I>;
+const LEUTE = <I><path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" /><circle cx="9" cy="7.5" r="3.8" /><path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" /></I>;
+const KISTE = <I><path d="M21 8 12 3 3 8v8l9 5 9-5z" /><path d="M3 8l9 5 9-5M12 13v8" /></I>;
+const DOK = <I><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" /><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" /></I>;
+const FAHNE = <I><path d="M4.5 21.5V4M4.5 4h12.5l-2.2 4.2L17 12.5H4.5" /></I>;
+const WERKZEUG = <I d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />;
+const ROUTE = <I d="M3.5 11 21 3l-8 17.5-2-7.5z" />;
+const UHR = <I><circle cx="12" cy="12" r="9.5" /><path d="M12 6.5V12l3.5 2" /></I>;
+const WT = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];
 const AV = ["--st-info", "--mx-nacht3", "--st-ok", "--lila", "--st-warn", "--mx-gold-tief"];
 
 /** Kürzel im Avatar : Zahl am Ende des Namens (MA-14 → 14), sonst Initialen. */
@@ -69,16 +78,22 @@ export function kartenStatus(e, bst, { vorbei = false, heute = false } = {}) {
   return ["o", "o", "offen"];
 }
 
-// Bureau ≥ 1024 px (Palette : .mx-page in zwei Spalten .mx-col) : das Detail steht rechts, kein Blatt.
-const BREIT = "(min-width:1024px)";
-const breitAbo = (f) => {
-  if (typeof window === "undefined" || !window.matchMedia) return () => {};
-  const m = window.matchMedia(BREIT);
-  m.addEventListener("change", f);
-  return () => m.removeEventListener("change", f);
+
+
+const MON = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
+/** « 09. – 15. Nov. 2026 » (über den Monatswechsel : « 30. Nov. – 06. Dez. 2026 »). */
+// eslint-disable-next-line react-refresh/only-export-components
+export const spanne = (a, b) => {
+  if (!a || !b) return "";
+  const m = (d) => tt(MON[d.getMonth()]);
+  return a.getMonth() === b.getMonth()
+    ? `${p2(a.getDate())}. – ${p2(b.getDate())}. ${m(b)} ${b.getFullYear()}`
+    : `${p2(a.getDate())}. ${m(a)} – ${p2(b.getDate())}. ${m(b)} ${b.getFullYear()}`;
 };
-const breitJetzt = () => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BREIT).matches : false);
-const useBreit = () => useSyncExternalStore(breitAbo, breitJetzt, () => false);
+
+/** « 07:00-16:00 » → « 07:00 – 16:00 » (Schreibweise der Palette). */
+// eslint-disable-next-line react-refresh/only-export-components
+export const zeit = (u) => String(u || "").replace(/\s*-\s*/, " – ");
 
 const nacht = (e) => !!(e.von && e.bis && e.bis < e.von);
 const kopieren = (v, toast) => {
@@ -109,7 +124,8 @@ export function Plan({ k }) {
   const ns = week ? best.neueSeit() : { neue: [] };
   const neuIds = new Set((ns.neue || []).map((e) => e.id));
   const gesperrt = bstBusy || nurLesen || !wocheFreigegeben;
-  const autoTage = eins.filter((e) => e.auto).length;
+  const autoTage = eins.filter((e) => e.auto && geplanteSchicht(e)).length;
+  const geplantN = eins.filter(geplanteSchicht).length;   // wie `total` : eine stornierte Schicht zählt nicht
 
   const bstVon = (e) => ({ ...best.statusVon(e),
     sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : null });
@@ -126,18 +142,21 @@ export function Plan({ k }) {
       {" "}
       <span className="mx-wk-c">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
-        <small>{montag ? `${p2(montag.getDate())}.` : ""} – {sonntag ? dateLabel(sonntag) : ""}{eins.length ? ` · ${eins.length} ${eins.length === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
+        <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
       </span>
       {" "}
       <button className="mx-ib" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
     </div>
   );
 
-  if (!week) return <div className="maapp" data-anker="ma-plan"><div className="mx-page"><Leer /></div></div>;
+  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    return <div className="maapp" data-anker="ma-plan"><div className="mx-page">{kopf}<Leer /><div style={{ height: "6px" }} /></div></div>;
+    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer /><div style={{ height: "6px" }} /></div></div>;
   }
-  const faellig = best.faellige.length;
+  // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
+  // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
+  const wartend = karten.filter((e) => { const b = bstVon(e); return !b.sperre && geplanteSchicht(e) && !abwesend(e) && ["offen", "geaendert", "pendeln"].includes(b.st); }).length;
+  const faellig = best.faellige.length ? Math.max(wartend, best.faellige.length) : wartend;
   const gewaehlt = offen ? eins.find((e) => e.id === offen) : null;
   // Bureau : ohne Wahl steht rechts die erste Schicht, die eine Antwort braucht, sonst heute, sonst die erste.
   const rechts = breit ? (gewaehlt || karten.find((e) => ["offen", "geaendert", "pendeln"].includes(bstVon(e).st) && !bstVon(e).sperre && geplanteSchicht(e))
@@ -145,7 +164,7 @@ export function Plan({ k }) {
   const offenE = breit ? null : gewaehlt;
 
   return (
-    <div className="maapp" data-anker="ma-plan">
+    <div data-anker="ma-plan">
       <div className="mx-page">
         <div className="mx-col">
         {kopf}
@@ -273,7 +292,7 @@ function Karte({ e, d, heute, vorbei, k, bst, m, abw, neu, gesperrt, onOpen, ant
     <div id={`mcard-${e.block}-${e.tag}`} className={`mx-sc st-${kl}${heute && !storno ? " today" : ""}`}>
       <button className="mx-sc-m" data-anker="ma-plan-karte" onClick={onOpen}>
         <span className="mx-sc-t">
-          {storno ? <span className="mx-fnc">{e.funktion}</span> : <b>{e.uhrzeit}</b>}
+          {storno ? <span className="mx-fnc">{e.funktion}</span> : <b>{zeit(e.uhrzeit)}</b>}
           {nacht(e) && <i className="mx-nt">{tt("Nacht")}</i>}
           {e.kritisch && <i className="mx-kr">{WARN}{tt("kritisch")}</i>}
           <span className={`mx-stc ${pc}`}>{tt(wort)}</span>
@@ -290,7 +309,7 @@ function Karte({ e, d, heute, vorbei, k, bst, m, abw, neu, gesperrt, onOpen, ant
               <span>{m.voll && m.kunde ? `${m.kunde}${m.anr ? " · " + m.anr : ""}` : sak && !gleicherName(sak.name, name) ? `${tt("Sakra:")} ${sak.name} ⭐` : sak ? tt("du bist Sakra") + " ⭐" : ""}</span>
             </span>
             {marke && !uhrzeitMarkeGesehen(marke) && (
-              <span className="mx-sc-ch uhr">🕒 {tt("Uhrzeit geändert:")}{" "}<s>{marke.alt}</s>{" "}→ {marke.neu || "—"} · {tt("Bestätigung bleibt gültig")}</span>
+              <span className="mx-sc-ch uhr">🕒 {tt("Uhrzeit geändert:")}{" "}<s>{zeit(marke.alt)}</s>{" "}→ {zeit(marke.neu) || "—"} · {tt("Bestätigung bleibt gültig")}</span>
             )}
             {bst.st === "geaendert" && (
               <span className="mx-sc-ch">{tt("Geändert:")} {(bst.aenderungen || []).map((a) => tt(a.feld)).join(", ") || tt("Schicht")} — {tt("bitte neu bestätigen")}</span>
@@ -326,7 +345,7 @@ function Karte({ e, d, heute, vorbei, k, bst, m, abw, neu, gesperrt, onOpen, ant
           <div className="mx-sc-a">
             <button className="mx-sa no" disabled={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
             <button className="mx-sa q" disabled={gesperrt} onClick={() => antworte(e, "pendeln")}>⏳ {tt("Noch unsicher")}</button>
-            <button className="mx-sa ok" disabled={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
+            <button className="mx-sa ok" disabled={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{tt("Bestätigen")}</button>
           </div>
         </>
       )}
@@ -362,7 +381,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const team = binSakra ? all.filter((x) => x.block === e.block && x.tag === d && !gleicherName(x.name, name)) : [];
   const istRec = ist[e.id];
   const antwortBar = !abw && !vorbei && geplant && !bst.sperre && ["offen", "geaendert", "pendeln"].includes(bst.st);
-  const tageS = `${tt(DAYS_S[d])}., ${dd ? dateLabel(dd) : ""}`;
+  const tageS = dd ? `${tt(WT[dd.getDay()])}, ${p2(dd.getDate())}. ${tt(MON[dd.getMonth()])} ${dd.getFullYear()}` : "";
   const fz = m.fahrzeug || {};
   return (
     <>
@@ -376,7 +395,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         <div className={`mx-sd-hero st-${kl}`}>
           <span className={`mx-stc ${pc}`}>{tt(wort)}</span>
           <small>{tageS}</small>
-          <b>{e.uhrzeit}</b>
+          <b>{zeit(e.uhrzeit)}</b>
           <span>{e.baustelle}</span>
           <span className="mx-fnc hero">{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? ` · ${tt("du bist Sakra")}` : ""}</span>
           {bst.st === "geaendert" && <em>{tt("Geändert — bitte neu bestätigen")}</em>}
@@ -395,32 +414,32 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         {(fz.du || (fz.mit && fz.mit.length > 0)) && (
           <div className="mx-car big">{AUTO}<span>{fz.du ? <b>{tt("Du fährst")}</b> : <>{tt("Fahrzeug:")}{" "}<b>{fz.mit.map((x) => x.name).join(", ")}</b></>}</span></div>
         )}
-        {(m.sap || m.shareId || m.anr) && (
+        {!m.ausfall && (
           <div className="mx-nums">
-            {[["SAP-Nr.", m.sap], ["Share-ID", m.shareId], ["A-Nr.", m.anr]].filter(([, v]) => v).map(([l, v]) => (
-              <div key={l} className="mx-num"><small>{tt(l)}</small><b>{v}</b>
-                <button className="mx-cpy" aria-label={`${tt(l)} ${tt("kopieren")}`} onClick={() => kopieren(v, toast)}>{KOPIE}</button></div>
+            {[["SAP-Nr.", m.sap], ["Share-ID", m.shareId], ["A-Nr.", m.anr]].filter(([l, v]) => v || l !== "A-Nr.").map(([l, v]) => (
+              <div key={l} className="mx-num"><small>{tt(l)}</small><b>{v || "—"}</b>
+                {v ? <button className="mx-cpy" aria-label={`${tt(l)} ${tt("kopieren")}`} onClick={() => kopieren(v, toast)}>{KOPIE}</button> : null}</div>
             ))}
           </div>
         )}
         <div className="mx-sd-rows">
           {t.text && (
-            <div className="mx-sd-r"><span><small>{tt("Treffpunkt")}</small><b>{t.text}</b></span>
-              {(t.url || route) && <a className="mx-mini" href={t.url || route} target="_blank" rel="noreferrer">{tt("Route")}</a>}</div>
+            <div className="mx-sd-r">{PIN}<span><small>{tt("Treffpunkt")}</small><b>{t.text}</b></span>
+              {(t.url || route) && <a className="mx-mini" href={t.url || route} target="_blank" rel="noreferrer">{ROUTE}{tt("Route")}</a>}</div>
           )}
           {(m.addr || m.kunde) && (
-            <div className="mx-sd-r"><span><small>{tt("Adresse · Auftraggeber")}</small><b>{[m.addr, m.kunde].filter(Boolean).join(" · ")}</b></span></div>
+            <div className="mx-sd-r">{DOK}<span><small>{tt("Adresse · Auftraggeber")}</small><b>{[m.addr, m.kunde].filter(Boolean).join(" · ")}</b></span></div>
           )}
           {sak && (
-            <div className="mx-sd-r"><span><small>{tt("Sakra")}</small><b>{binSakra ? tt("Du") : sak.name}</b></span>
+            <div className="mx-sd-r">{LEUTE}<span><small>{tt("Sakra")}</small><b>{binSakra ? tt("Du") : `${sak.name} ⭐`}</b></span>
               {!binSakra && m.sakra && m.sakra.tel ? <a className="mx-mini" href={"tel:+" + m.sakra.tel}>{tt("Anrufen")}</a> : null}</div>
           )}
         </div>
         {(m.team || []).length > 0 && (
           <div className="mx-sd-sec">
-            <h4>{tt("Team")}{" "}<small>{m.team.length + 1} {tt("Personen")}</small></h4>
+            <h4>{LEUTE}{tt("Team")}{" "}<small>{m.team.length + 1} {tt("Personen")}</small></h4>
             <div className="mx-tm"><span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>{kuerzel(name)}</span>
-              <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? " · Sakra ⭐" : ""}</small></span></div>
+              <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? " · Sakra ⭐" : ""}{fz.du ? " · 🚗" : ""}</small></span></div>
             {m.team.map((p, i) => (
               <div key={p.name} className="mx-tm"><span className="mx-av sm" style={{ background: `var(${AV[i % AV.length]})` }}>{kuerzel(p.name)}</span>
                 <span><b>{p.name}{p.auto ? " 🚗" : ""}</b><small>{funktionAnzeige(p.funktion, p.zweitfunktion)}{p.sakra ? " · Sakra ⭐" : ""}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
@@ -429,7 +448,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {(m.material || []).length > 0 && (
           <div className="mx-sd-sec">
-            <h4>{tt("Material für diesen Tag")}{" "}<small>{m.material.length}</small></h4>
+            <h4>{KISTE}{tt("Material für diesen Tag")}{" "}<small>{m.material.length}</small></h4>
             {m.material.map((mm, i) => (
               <div key={i} className="mx-mrow"><span><b>{mm.name}</b><small>{[mm.menge && `${mm.menge} ${mm.einheit || ""}`.trim(), mm.standort].filter(Boolean).join(" · ")}</small></span>
                 {mm.tagesStatus ? <span className="mx-mst">{tt(mm.tagesStatus)}</span> : null}</div>
@@ -438,7 +457,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {m.voll && (m.artDerArbeit || m.betra || m.sipla || m.unterlagen) && (
           <div className="mx-sd-sec">
-            <h4>{tt("Arbeit & Sicherung")}</h4>
+            <h4>{DOK}{tt("Arbeit & Sicherung")}</h4>
             <div className="mx-kv2">
               {[["Art der Arbeit", m.artDerArbeit], ["Betra", m.betra], ["SiPla", m.sipla], ["Unterlagen", m.unterlagen]].filter(([, v]) => v)
                 .map(([l, v]) => [<span key={l + "l"}>{tt(l)}</span>, <b key={l + "v"}>{v}</b>])}
@@ -447,7 +466,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {(m.ap || (m.kontakte || []).length > 0 || m.einweisung) && (
           <div className="mx-sd-sec">
-            <h4>{tt("Kontakte & Einweisung")}</h4>
+            <h4>{TEL}{tt("Kontakte & Einweisung")}</h4>
             {m.ap && <div className="mx-mrow"><span><b>{tt("Ansprechpartner")}</b><small>{m.ap}</small></span></div>}
             {(m.kontakte || []).map((c, i) => (
               <div key={i} className="mx-mrow"><span><b>{tt(c.art)}</b><small>{[c.name, c.ort, c.zeit, c.tel].filter(Boolean).join(" · ")}</small></span></div>
@@ -460,18 +479,21 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {(m.hinweis || e.kritisch || (m.zusatzHinweise || []).length > 0 || (m.bemerkungen || []).length > 0) && (
           <div className="mx-sd-sec">
-            <h4>{tt("Hinweise")}</h4>
+            <h4>{FAHNE}{tt("Hinweise")}</h4>
             {e.kritisch && <div className="mx-sd-warn sm"><span>{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</span></div>}
             {(m.zusatzHinweise || []).map((h, i) => <div key={i} className={h.kritisch ? "mx-sd-warn sm" : "mx-info"}><span>{h.text}</span></div>)}
             {m.hinweis && <div className="mx-info">📝 {m.hinweis}</div>}
             {(m.bemerkungen || []).map((b, i) => <div key={"b" + i} className="mx-info">📝 {b}</div>)}
           </div>
         )}
+        {!m.voll && !m.ausfall && sak && !binSakra && (
+          <div className="mx-sd-note">{INFO}<span>{tt("Als")} {funktionAnzeige(e.funktion, e.zweitfunktion).split(" · ").pop()} {tt("bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra")} {sak.name}.</span></div>
+        )}
         {slots.unterkunft && slots.unterkunft(e, iso)}
         {slots.richtigstellung && slots.richtigstellung(e)}
         {heute && !abw && bst.st !== "abgelehnt" && geplant && (
           <div className="mx-sd-sec">
-            <h4>{tt("Heute")}{" "}<small>{tt("nur am Tag der Schicht")}</small></h4>
+            <h4>{PIN}{tt("Heute")}{" "}<small>{tt("nur am Tag der Schicht")}</small></h4>
             <div className="mx-pres" role="group" aria-label={tt("Dein Status")}>
               {[["unterwegs", "🚗 unterwegs"], ["vorort", "🟢 vor Ort"], ["feierabend", "🏁 feierabend"]].map(([s, l]) => (
                 <button key={s} aria-pressed={!!(anw && anw.st === s)} disabled={nurLesen}
@@ -503,7 +525,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {dd && dd <= new Date() && e.wirk.zaehlt && (
           <div className="mx-sd-sec" data-testid="mc-ln-ist">
-            <h4>{tt("Nach der Schicht")}</h4>
+            <h4>{UHR}{tt("Nach der Schicht")}</h4>
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
               {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : tt("wird geprüft")}</span> : null}
@@ -542,8 +564,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {geplant && (
           <details className="mx-sd-sec acc">
-            <summary><h4>{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
-            <ul className="mx-psa-l">{psa.map((x, i) => <li key={i}>{tt(x)}</li>)}</ul>
+            <summary><h4>{WERKZEUG}{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
+            <ul className="mx-psa-l">{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
             <button className="mx-chk pri" aria-pressed={!!psaq[e.id]} disabled={nurLesen} data-anker="mitarbeiter-psa" data-id={e.id}
               onClick={() => setPsaq({ ...psaq, [e.id]: psaq[e.id] ? undefined : { ts: new Date().toISOString(), name } })}><i />{tt("PSA vollständig — hiermit bestätigt")}</button>
             <div className="mx-safe">{safe.map((x, i) => <div key={i}>{tt(x)}</div>)}</div>

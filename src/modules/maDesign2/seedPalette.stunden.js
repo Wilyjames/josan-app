@@ -23,14 +23,14 @@ import { PALETTE_ICH, PALETTE_MONTAG } from "./seedPalette.plan.js";
 export const PALETTE_MA_ID = "ma-13";
 
 /** Netto 8:00 (07:00–15:30, 30 min Pause) ; die anderen Längen ergeben die Balken. */
-const U = { h8: "07:00-15:30", h7: "07:00-14:30", h9: "07:00-16:45", h5: "07:00-12:00" };
+const U = { h8: "07:00-15:30", h7: "07:00-14:30", h9: "07:00-16:45", h4: "07:00-11:00" };   // h4 : unter 5 h, keine Pause (PAUSENREGEL)
 // KW 40 … 44 : Tage Mo–Fr (null = frei), Netto 39 · 41 · 32 · 40 · 37 h
 const ALT = [
   ["h8", "h8", "h8", "h8", "h7"],
   ["h8", "h8", "h9", "h8", "h8"],
   ["h8", "h8", null, "h8", "h8"],
   ["h8", "h8", "h8", "h8", "h8"],
-  ["h8", "h8", "h5", "h8", "h8"],
+  ["h8", "h8", "h4", "h8", "h9"],
 ];
 
 function woche(monday, tage) {
@@ -41,7 +41,7 @@ function woche(monday, tage) {
     if (!bloecke.has(t.bs)) bloecke.set(t.bs, b(t.bs, ""));
     const x = bloecke.get(t.bs);
     x.titles[d] = t.bs;
-    Object.assign(x.days[d], { uhrzeit: t.u, kunde: "Auftraggeber A", anr: t.a || "", status: t.st || "Erfolgreich" });
+    Object.assign(x.days[d], { uhrzeit: t.u, kunde: "Auftraggeber A", anr: t.a || "", status: t.st == null ? "Erfolgreich" : t.st });
     if (!x._p.has(PALETTE_ICH)) { const r = leereZeile(); x._p.set(PALETTE_ICH, r); x.pers.push(r); }
     x._p.get(PALETTE_ICH).perDay[d] = { funktion: t.f, gemeldet: PALETTE_ICH, abgerechnet: "", auto: "" };
   }
@@ -50,7 +50,8 @@ function woche(monday, tage) {
   return { tag: weekTagFor(mo), monday: mo, blocks };
 }
 
-/** { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege } — KW 40–45. */
+/** { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege } — KW 40–45 et KW 47
+ *  (la KW 46 vient du fragment Plan ; l'assembleur range les semaines par date). */
 export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   const mon = (wochenZurueck) => { const m = new Date(montagKw46); m.setDate(m.getDate() - 7 * wochenZurueck); return m; };
   const weeks = ALT.map((tage, i) => woche(mon(6 - i), tage.map((k) => (k ? { bs: "BS-014 · Nordring", u: U[k], f: "150 SA", a: "A-2291" } : null))));
@@ -66,10 +67,19 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
   const e45 = weekEinsaetze(kw45).filter((e) => e.name === PALETTE_ICH);
   const am = (tag) => e45.find((e) => e.tag === tag);
   const ts = (tag) => { const d = new Date(mon(1)); d.setDate(d.getDate() + tag); d.setHours(18, 0, 0, 0); return d.toISOString(); };
-  const ist = {
+  // KW 40–44 : Ist wie geplant, bestätigt (das Bild zählt nur eine fehlende Ist-Zeit : Di 03.11.)
+  const ist = {};
+  for (const w of weeks.slice(0, ALT.length)) for (const e of weekEinsaetze(w).filter((x) => x.name === PALETTE_ICH))
+    ist[e.id] = { von: e.von, bis: e.bis, st: "ok", ts: `${w.monday.slice(0, 10)}T18:00:00.000Z`, plan: e.net, maId: PALETTE_MA_ID, name: PALETTE_ICH };
+  Object.assign(ist, {
     [am(0).id]: { von: "06:55", bis: "15:40", st: "ok", ts: ts(0), plan: am(0).net, maId: PALETTE_MA_ID, name: PALETTE_ICH },
     [am(3).id]: { von: "22:00", bis: "06:10", st: "ok", ts: ts(4), plan: am(3).net, maId: PALETTE_MA_ID, name: PALETTE_ICH },
-  };
+  });
+  // KW 47 (16.–22.11.) : geplant, zwei Tage vor dem Urlaub (Balken « 17 »)
+  weeks.push(woche(mon(-1), [
+    { bs: "BS-014 · Nordring", u: "07:00-16:00", f: "150 SA", a: "A-2291", st: "" },
+    { bs: "BS-014 · Nordring", u: "07:00-16:00", f: "150 SA", a: "A-2291", st: "" },
+  ]));
   const fr = am(4);
   // l'id du Zeitbefund, telle que le lecteur de la prod la calcule (jamais recopiée à la main)
   // (comme l'écran Stunden la lit : allEinsaetze porte `monday`, pas de `sid`)

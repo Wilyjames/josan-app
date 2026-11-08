@@ -32,6 +32,8 @@ const HEX = { "#5b6bd6": "--st-info", "#3d7a9c": "--mx-nacht3", "#00897b": "--st
 // Modifikatoren : Namen, die in der Palette an einer mx-Klasse kleben (.mx-btn.gold).
 const mods = new Set([...css.matchAll(/\.mx-[a-zA-Z0-9_-]+((?:\.[a-zA-Z0-9_-]+)+)/g)]
   .flatMap((m) => m[1].split(".").filter(Boolean)));
+// … und an nackten Elementen (.mx-ubar i.pl, .mx-cmp div.on)
+for (const m of css.matchAll(/(?:^|[\s>,(~+])[a-z]+((?:\.[a-zA-Z0-9_-]+)+)/g)) m[1].split(".").filter(Boolean).forEach((x) => mods.add(x));
 // erste Klasse = Block, folgende = Modifikator, wenn die Palette ihn so kennt
 const klasse = (k, erste) => {
   if (k === "mad") return "maapp";
@@ -45,9 +47,21 @@ for (const d of dateien) {
   let s = readFileSync(d, "utf8");
   const vor = s;
   // Klassen in Stringliteralen : jedes Wort md-… oder das Wort mad
-  s = s.replace(/(["'`])((?:(?!\1)[^\n\\$])*)\1/g, (m, q, inhalt) => {
+  s = s.replace(/(["'`])((?:(?!\1)[^\n\\$])*)\1/g, (m, q, inhalt, pos, ganz) => {
     if (!/\bmd-|(^|\s)mad(\s|$)/.test(inhalt)) return m;
-    const erste = /^(md-|mad\b)/.test(inhalt);   // " md-on" (angehängt) ist ein Modifikator
+    // Kontext (MA-DESIGN-2b) : manche Namen sind in der Palette Block UND Modifikator
+    // (.mx-on / div.on, .mx-pl / i.pl, .mx-r / .mx-kpi.r). Daher :
+    //  · ein Zweig eines Ternärs (« ? "md-g" : "md-r" ») ist ein Modifikator ;
+    //  · eine einzelne Klasse an einem nackten Element (<i className="md-pl">) ist ein
+    //    Modifikator, wenn die Palette « i.pl » schreibt.
+    const davor = ganz.slice(Math.max(0, pos - 80), pos);
+    // Ternär-Zweig, an eine Blockklasse angehängt (« "mx-kpi " + (a ? "md-g" : "md-r") ») ;
+    // ein Ternär, der die ganze Klasse ist (« {a ? "md-pl" : "md-b"} »), folgt der Element-Regel.
+    const ternaer = /\+\s*\([^"'`]*[?:]\s*$/.test(davor) || /\+\s*\([^"'`]*\?\s*["'`][^"'`]*["'`]\s*:\s*$/.test(davor);
+    const tag = (davor.match(/<([a-z]+)\s[^<>]*className=\{?[^"'`<>{}]*$/) || [])[1];
+    const einzeln = /^md-[a-zA-Z0-9_-]+$/.test(inhalt);
+    const amElement = einzeln && tag && new RegExp(`(^|[\\s,>~+(]|\\})${tag}\\.${inhalt.slice(3)}(?![a-zA-Z0-9_-])`).test(css);
+    const erste = /^(md-|mad\b)/.test(inhalt) && !ternaer && !amElement;   // " md-on" (angehängt) ist ein Modifikator
     let n = 0;
     return q + inhalt.replace(/(^|[\s+])(md-[a-zA-Z0-9_-]+|mad)(?=$|[\s+])/g, (_, v, k) => v + klasse(k, erste && n++ === 0)) + q;
   });

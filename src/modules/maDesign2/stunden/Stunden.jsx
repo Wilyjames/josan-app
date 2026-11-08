@@ -12,6 +12,7 @@
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze } from "../../../lib/woche.js";
@@ -72,7 +73,7 @@ function StdRow({ r, onOpen }) {
   const [l, c] = r.today ? ["läuft heute", "o"] : SRC[r.src];
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
-      <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
+      <span className="mx-sdt"><small>{r.d}</small><b style={{ whiteSpace: "nowrap" }}>{r.n}.{r.m}.</b>{/* 44 px (Palette) für Graisse 700 ; mit 800 (--fw-stark) bräche « . » um — an 1b gemeldet */}</span>
       <span className="mx-tx"><b>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
       <b className="mx-hh">{fmtH(r.net)}</b>
@@ -99,11 +100,12 @@ function WeekChart({ ws, sollMin }) {
         </g>);
       })}
     </svg>
-    <div className="mx-wleg"><span><i className="mx-b" />{tt("geleistet")}</span><span><i className="mx-pl" />{tt("geplant")}</span><span><i className="mx-sl" />Soll {sH} h</span></div>
+    <div className="mx-wleg"><span><i className="mx-b" />{tt("geleistet")}</span><span><i className="pl" />{tt("geplant")}</span><span><i className="sl" />Soll {sH} h</span></div>
   </>);
 }
 
 export function Stunden({ data, name, befund, onZuSchicht = null }) {
+  const breit = useBreit();
   const sd = data.stammdaten || {};
   const vwMa = useVerwaltung();
   const [antraegeU, setAntraegeU] = useState([]);
@@ -197,9 +199,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
         <div key={r.mk} className="mx-srow st"><span className="mx-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{zu[r.mk] ? " · " + tt("abgeschlossen") : ""}</small></span><b className="mx-hh">{fmtH(r.net)}</b></div>
       )) : leer("Noch keine Einsätze."));
 
-  return (
-    <div className="maapp mq2-schirm" data-anker="mitarbeiter-stunden">
-      <div className="mx-page">
+  // Blöcke der Seite ; am Bureau in zwei Spalten wie dk-stunden.png (links Held + Verlauf,
+  // rechts Kacheln + Balken + Urlaub), am Telefon in der Reihenfolge der Konvertierung.
+  const held = (
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
             <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat">{CHEV}</button>
@@ -210,15 +212,21 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
           <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
         </section>
+  );
+  const kpis = (
         <div className="mx-kpis">
-          <div className={"mx-kpi " + (saldo >= 0 ? "mx-g" : "mx-r")}><small>{tt("Stundenkonto")}</small><b>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className={"mx-kpi " + (saldo >= 0 ? "g" : "r")}><small>{tt("Stundenkonto")}</small><b>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
           <div className="mx-kpi"><small>{tt("Resturlaub")}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{tt("davon verplant")}: —</span></div>
           <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small>{tt("Ist-Zeit fehlt")}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
         </div>
+  );
+  const balken = (
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Netto je Woche")}</h3><small>KW {ws[0].kw} – {ws[ws.length - 1].kw}</small></div>
           <div className="mx-chartw"><WeekChart ws={ws} sollMin={sollWoche} /></div>
         </section>
+  );
+  const verlauf = (
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Verlauf")}</h3>
             <span className="mx-seg sm" style={{ marginLeft: "auto" }}>{[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]].map(([k, l]) => <button key={k} onClick={() => setSeg(k)} aria-pressed={seg === k ? "true" : "false"}>{tt(l)}</button>)}</span></div>
@@ -226,6 +234,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
           {liste}
           <div style={{ height: "8px" }} />
         </section>
+  );
+  const urlaub = (
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
           <div className="mx-ul">
@@ -233,7 +243,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
             <div className="mx-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
             <div className="mx-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
-            <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: "0%" }} /></div>
+            <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="pl" style={{ width: "0%" }} /></div>
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : ""} style={saldo < 0 ? { color: "var(--st-gefahr)" } : undefined}>{saldoTx}</b></div>
             <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
@@ -242,6 +252,18 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
             <button className="mx-btn line full" disabled title={tt("Kommt mit der Interaktionskarte")}>{SONNE}{tt("Urlaub beantragen")}</button>
           </div>
         </section>
+  );
+  return (
+    <div className="mq2-schirm" data-anker="mitarbeiter-stunden">
+      <div className="mx-page">
+        {breit ? (
+          <>
+            <div className="mx-col">{held}{verlauf}</div>
+            <div className="mx-col">{kpis}{balken}{urlaub}</div>
+          </>
+        ) : (
+          <>{held}{kpis}{balken}{verlauf}{urlaub}</>
+        )}
         <div style={{ height: "6px" }} />
       </div>
       <Blatt offen={!!offen} onClose={() => setTagId(null)} label={tt("Tag")}>
@@ -263,7 +285,7 @@ function TagBlatt({ r, zu, onClose, onPlan }) {
   return (<>
     <BlattKopf icon={UHR} c="gold" t={`${r.d}., ${r.n}.${r.m}.${r.j}`} s={`${r.site}${r.fn ? " · " + r.fn : ""}`} onClose={onClose} />
     <div className="mx-sh-b">
-      <div className="mx-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "mx-on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
+      <div className="mx-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
       {r.korr && <div className="mx-info" style={{ fontSize: "13px" }}><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}
       {r.src === "plan" && <div className="mx-sd-warn sm">{WARN}<span>{tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}
       {r.geplant && <div className="mx-info" style={{ fontSize: "13px" }}>{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
