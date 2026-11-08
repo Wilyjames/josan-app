@@ -122,3 +122,28 @@ Bancs : maTeamB2 8/8 (47 tests), klassen et schrift verts. Les rouges d'audit et
 
 - **MJ1 — vert vide.** team-b2-wache-nurlesen, « welt=palette : 0 appel », appelle `bestaetigenGeste(... nachrichtId: "n0")`. Or le seed n'a pas de « n0 » : le message en attente est **x44**. `wartetAufMich(undefined)` renvoie déjà `ok:false`, donc la garde palette n'est jamais testée. Même si on l'ôte, un clic dans le monde palette appellerait `server.bestaetigen`. Correction : `nachrichtId: "x44"` (et l'assertion `s.r` reste `[]`).
 - m1 : MB7, limite du banc klassen, non imputable à B2-r.
+
+## B1-r7 TÊTE FINALE fdd44550ee (= 09b6881b88 + docs ; contient b1-sous 2b78 et 1b 10789) — C.rel-cets 08.11 ~14:10Z — REJETÉ (1 Majeur, une ligne)
+
+- **SANS_DEFAUT `chat/MaTeamHeld` : la correction du banc est justifiée.**
+  - MaTeamHeld.jsx n'a jamais eu de défaut : depuis sa création (ac6dc0b2fb), il exporte MaTeamHeld et TeamSuche par nom. `git log -S"export default"` est vide, et MaChatSchichten l'importe par nom.
+  - Mutants :
+
+    | Mutant | Résultat |
+    |---|---|
+    | H1 `export default` ajouté | ROUGE (3) |
+    | H2 MaTeamHeld lève une exception | ROUGE (4) |
+    | H3 TeamSuche lève une exception | ROUGE (4) |
+    | H4 MaTeamHeld `return null` | ROUGE (chat) |
+
+  - C'est la seule entrée ajoutée par B1. Les autres, venues de 10789, sont jugées côté 1b.
+- schrift et klassen : verts (le rouge hérité « schrift 34 » est levé). MaTeamHeld « sans poison » : vert.
+- Rouges restants :
+  - ChatTermin « sans poison », hérité de KOMM-10 ;
+  - gate-sweep ×3, hérité de 1b, levé en 578e. Admis.
+  - Bancs : 794 sur 798 au vert (audits, gate-sweep, charte, maTeamB2, chat).
+- ESLint 0 (AM depuis 10789). Invariants ✓.
+- Merge-tree :
+  - avec 578e, C1 4604 et C2 261d : propre ;
+  - **avec 2b 180a : CONFLIT App.jsx:20011-20017**. B1 a la ligne chat `teamAlt()?…`, 2b a `nurLesen={nurLesen}` sur Stunden. Il faut l'union des deux (nombre de lignes inchangé). À faire au train.
+- **MJ1 — le bilan B2-r n'est pas intégré.** team-b2-wache-nurlesen.test.jsx:40 et :74 ont toujours `nachrichtId: "n0"`. Le mutant MB4 (garde palette de bestaetigenGeste ôtée) reste VERT sur fdd4 (47/47). Correction : "n0" → "x44" (et l. 40 aussi, par cohérence).
