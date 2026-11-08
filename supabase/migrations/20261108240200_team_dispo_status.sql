@@ -18,7 +18,8 @@
 --    SECURITY DEFINER lisent et écrivent ;
 --  · tout appel : membre actif de la Disposition (dispo_gruppe_mitglied : actif,
 --    rôle disposition, jamais un Testkonto) ; un Mitarbeiter ne lit rien ;
---  · SETZEN : l'auteur est auth.uid() ; 10 Status vivants au plus par personne ;
+--  · SETZEN : l'auteur est auth.uid() ; 10 Status vivants au plus par personne,
+--    30 publications par 24 h (retirées comprises), un verrou par auteur ;
 --    l'id rejoué par le même auteur ne crée rien (geste rejoué) ;
 --  · GESEHEN : le Status d'un AUTRE, vivant ; SON « vu » seulement ;
 --  · ZURÜCKZIEHEN : l'auteur seulement ; la ligne reste (zurueckgezogen_am) ;
@@ -75,7 +76,7 @@ insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, o
    null, 1),
   ('dispo_chat_status_gesehen', 'betrieb',
    'B.k5 (08.11.2026, P2-6) : la marque « vu » d''un Status 24 h. Trace de lecture du quotidien.',
-   null, 1)
+   null, 2)
 on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
   quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
 
@@ -98,6 +99,9 @@ begin
   if ich is null or not public.dispo_gruppe_mitglied(ich) then
     raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
+  -- Un auteur à la fois : le quota ci-dessous ne se double pas par deux appels
+  -- simultanés (remarque B.k7).
+  perform pg_advisory_xact_lock(hashtext('dispo_chat_status_setzen'), hashtext(ich::text));
   if p_id is null or p_id !~ '^[A-Za-z0-9_-]{6,80}$' then
     raise exception 'Status-Id ungültig' using errcode = '22023';
   end if;
@@ -120,6 +124,11 @@ begin
   if (select count(*) from public.dispo_chat_status s
        where s.profil = ich and s.ablauf_am > now() and s.zurueckgezogen_am is null) >= 10 then
     raise exception 'Zu viele Status' using errcode = '22023';
+  end if;
+  -- Publier/retirer en boucle : 30 publications par 24 h au plus, retirées comprises.
+  if (select count(*) from public.dispo_chat_status s
+       where s.profil = ich and s.erstellt_am > now() - interval '24 hours') >= 30 then
+    raise exception 'Zu viele Status heute' using errcode = '22023';
   end if;
   insert into public.dispo_chat_status (id, profil, text, farbe, erstellt_am, ablauf_am)
   values (p_id, ich, t, f, now(), now() + interval '24 hours')

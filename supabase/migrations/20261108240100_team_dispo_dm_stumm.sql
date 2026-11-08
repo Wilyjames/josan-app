@@ -14,9 +14,15 @@
 --  quelle_id « dm:<msg>…:konto:<destinataire> ») et écrite par glocke_senden.
 --  L'expéditeur ne doit PAS savoir qu'on l'a mis en sourdine : la règle se tient
 --  donc chez le destinataire, au seul point où toute cloche passe — un trigger
---  BEFORE INSERT sur public.notifications, qui jette la ligne (return null) si
---  le destinataire a mis CET expéditeur en sourdine. Aucune fonction existante
---  n'est réécrite (glocke_senden reste celle de 20261107170000).
+--  BEFORE INSERT OR UPDATE sur public.notifications. Si le destinataire a mis
+--  CET expéditeur en sourdine, la ligne est GARDÉE mais rendue muette : lue
+--  (gelesen_am), « poussée » (push_gesendet_am, push_ergebnis 'stumm'), donc
+--  ni compteur, ni push. Jeter la ligne (return null) changeait la réponse de
+--  glocke_senden à l'expéditeur (geschrieben 0, unveraendert 1) : un oracle
+--  (remarque B.k7, prouvée par banc). Sur UPDATE, seule une cloche « réarmée »
+--  (push_gesendet_am passé de posé à null : le conflit de glocke_senden) est
+--  rendue muette ; l'horloge des push et la lecture n'y touchent pas. Aucune fonction existante n'est réécrite (glocke_senden reste celle
+--  de 20261107170000).
 --  Ce qui sonne quand même : la cloche « Erwähnung » (typ dispo_erwaehnung,
 --  240300, P2-11) et tout autre typ — seul « dispo_nachricht » en dm: se tait.
 --
@@ -128,9 +134,13 @@ as $$
 begin
   if new.typ = 'dispo_nachricht' and new.quelle_id like 'dm:%'
      and new.absender_id is not null and new.empfaenger_id is not null
+     and (tg_op = 'INSERT' or (old.push_gesendet_am is not null and new.push_gesendet_am is null))
      and exists (select 1 from public.dispo_dm_stumm s
                   where s.profil = new.empfaenger_id and s.partner = new.absender_id and s.stumm) then
-    return null;   -- rien n'est écrit, rien ne part (ni la ligne, ni son push)
+    -- la ligne reste (même réponse à l'expéditeur) ; elle ne compte ni ne pousse
+    new.gelesen_am       := coalesce(new.gelesen_am, now());
+    new.push_gesendet_am := now();
+    new.push_ergebnis    := 'stumm';
   end if;
   return new;
 end;
@@ -138,5 +148,5 @@ $$;
 revoke execute on function public.dispo_dm_stumm_glocke() from public, anon, authenticated;
 
 drop trigger if exists trg_05_dispo_dm_stumm on public.notifications;
-create trigger trg_05_dispo_dm_stumm before insert on public.notifications
+create trigger trg_05_dispo_dm_stumm before insert or update on public.notifications
   for each row execute function public.dispo_dm_stumm_glocke();

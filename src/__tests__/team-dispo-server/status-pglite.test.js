@@ -4,7 +4,8 @@
 //  ① les tables ne se lisent ni ne s'écrivent en direct (Dispo, MA, anon)
 //  ② anon, Mitarbeiter, compte désactivé, Testkonto : refusés partout
 //  ③ texte vide / trop long / à caractère de contrôle / avec un emoji de santé, couleur hors palette,
-//     id mal formé : refusés ; la couleur se compare en minuscules
+//     id mal formé : refusés ; la couleur se compare en minuscules —
+//     MUTANT STATUS24_MUTANT=2 (garde santé ôtée) : ③ tombe
 //  ④ publier ; l'id rejoué ne double rien ; l'id d'un AUTRE est refusé
 //  ⑤ les collègues le lisent (prénom, jamais l'e-mail) ; « vu » par moi ;
 //     la liste des « vu » n'est rendue qu'à l'auteur — MUTANT STATUS24_MUTANT=1
@@ -12,7 +13,8 @@
 //  ⑥ marquer vu le sien : sans effet ; un Status absent : refusé
 //  ⑦ échu (> 24 h) ou retiré : ne se lit plus ; retirer celui d'un autre : refusé ;
 //     la ligne reste (pas de DELETE)
-//  ⑧ 10 Status vivants au plus ; les tables disent leur classe ; anon n'exécute rien
+//  ⑧ 10 Status vivants au plus ; 30 publications par 24 h (retirées comprises) ;
+//     les tables disent leur classe et leur ordre ; anon n'exécute rien
 //  Tout INVENTÉ (monde team-t2k).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -32,6 +34,10 @@ beforeAll(async () => {
   if (process.env.STATUS24_MUTANT === "1") {   // ROUGE prouvé : la liste des « vu » rendue à tous, ⑤ doit tomber
     const src = (await eins(db, "select pg_get_functiondef('public.dispo_chat_status_lesen()'::regprocedure) as d")).d;
     await db.exec(src.replace("'gesehen_von', case when s.profil = ich then", "'gesehen_von', case when true then"));
+  }
+  if (process.env.STATUS24_MUTANT === "2") {   // ROUGE prouvé : sans la garde santé, ③ doit tomber
+    const src = (await eins(db, "select pg_get_functiondef('public.dispo_chat_status_setzen(text,text,text)'::regprocedure) as d")).d;
+    await db.exec(src.replace("if t ~ '(🤒|", "if false and t ~ '(🤒|"));
   }
 }, 180000);
 afterAll(async () => { if (db) await db.close(); });
@@ -102,8 +108,19 @@ describe("dispo_chat_status · le Status 24 h de la Disposition", () => {
   it("⑧ 10 Status vivants au plus ; classes ; anon n'exécute rien", async () => {
     for (let i = 0; i < 10; i++) expect(await setzen("eva", "st-eva-n" + i, "Nr. " + i)).toBe("ok");
     expect(await setzen("eva", "st-eva-n10", "Einer zu viel")).toBe("22023");
-    for (const t of ["dispo_chat_status", "dispo_chat_status_gesehen"])
-      expect((await eins(db, "select klasse from public.tabellen_klassen where tabelle = $1", [t])).klasse, t).toBe("betrieb");
+    // publier/retirer en boucle : 30 publications par 24 h, retirées comprises
+    for (let i = 0; i < 10; i++) expect(await zurueck("eva", "st-eva-n" + i)).toBe("ok");
+    let n = Number((await eins(db, "select count(*)::int n from public.dispo_chat_status where profil = $1 and erstellt_am > now() - interval '24 hours'", [KONTEN.eva.sub])).n);
+    for (let i = 0; n < 30; i++, n++) {
+      expect(await setzen("eva", "st-eva-r" + i, "Runde " + i)).toBe("ok");
+      expect(await zurueck("eva", "st-eva-r" + i)).toBe("ok");
+    }
+    expect(await setzen("eva", "st-eva-r-zuviel", "Eine zu viel heute")).toBe("22023");
+    for (const [t, o] of [["dispo_chat_status", 1], ["dispo_chat_status_gesehen", 2]]) {
+      const k = await eins(db, "select klasse, ordnung from public.tabellen_klassen where tabelle = $1", [t]);
+      expect(k.klasse, t).toBe("betrieb");
+      expect(k.ordnung, t + " : la FK pointe vers dispo_chat_status").toBe(o);
+    }
     const fn = (await eins(db, "select string_agg(p.proname, ',') f from pg_proc p where p.proname like 'dispo_chat_status%' and has_function_privilege('anon', p.oid, 'execute')")).f;
     expect(fn).toBeNull();
   });

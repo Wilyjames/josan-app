@@ -27,8 +27,9 @@ Points 2 (Bearbeiten) et 8 (types Frage/Aufgabe/Erinnerung/Dringend) : NON faits
   - Refus : soi-même, null, non membre → toujours 22023 (une seule réponse : pas d'oracle sur qui est membre, remarque B.k7).
 - `dispo_dm_stumm_lesen() → [{partner, stumm}]` : SES sourdines actives seulement.
 - **Effet** : la cloche du DM est fabriquée par le CLIENT (`dispoteam/logic.js#dmGlocke`, typ `dispo_nachricht`, `quelle_id` `dm:<id>…:konto:<destinataire>`) et écrite par `glocke_senden`.
-  - Le trigger `trg_05_dispo_dm_stumm` (BEFORE INSERT sur `notifications`) jette cette ligne si le destinataire a coupé l'expéditeur.
-  - Le client n'a rien à faire, et l'expéditeur ne sait pas qu'il est en sourdine.
+  - Le trigger `trg_05_dispo_dm_stumm` (BEFORE INSERT OR UPDATE sur `notifications`) GARDE la ligne, mais la rend muette si le destinataire a coupé l'expéditeur : `gelesen_am` posé, `push_gesendet_am` posé, `push_ergebnis = 'stumm'`. Elle n'est donc pas comptée comme non lue et ne part pas en push. Une cloche réarmée (renvoi au texte changé) reste muette.
+  - L'expéditeur reçoit de `glocke_senden` exactement la même réponse, coupé ou non : pas d'oracle (remarque B.k7).
+  - Côté client destinataire : une ligne qui arrive déjà lue (`gelesen_am` non nul, ou `push_ergebnis = 'stumm'`) ne doit faire ni son ni bannière.
   - Seuls le typ `dispo_nachricht` et la quelle `dm:` se taisent. `dispo_erwaehnung` passe.
 - Le groupe « Dispo » garde sa sourdine à lui : `dispo_gruppe_stumm_setzen(p_stumm boolean)`, inchangée.
 
@@ -38,7 +39,7 @@ Points 2 (Bearbeiten) et 8 (types Frage/Aufgabe/Erinnerung/Dringend) : NON faits
   - `p_id` : `^[A-Za-z0-9_-]{6,80}$`, donné par le client. L'id rejoué par le même auteur renvoie `neu:false` ; l'id d'un autre → 42501.
   - `p_text` : 1–200 signes (espaces resserrés), sans caractère de contrôle, sans emoji de santé (🤒 🤕 😷 🤧 🤮 🤢 🏥 💊 🩺 🩹 🩼 🦠 💉 → 22023 ; remarque B.k7).
   - `p_farbe` ∈ `#a8822f #4e5d94 #b7832f #9b2c2c #029d8f #6b4e8c #3e6680 #b5651d` (palette STC de la maquette) ; casse et blancs ignorés, stockée en minuscules (remarque B.k7).
-  - 10 Status vivants au plus par personne.
+  - 10 Status vivants au plus par personne ; 30 publications par 24 h, retirées comprises (→ 22023). Un verrou par auteur (`pg_advisory_xact_lock`) empêche deux appels simultanés de dépasser le quota.
 - `dispo_chat_status_lesen() → [{profil, vorname, ich, gesehen, items: [{id, text, farbe, erstellt_am, ablauf_am, gesehen, gesehen_von}]}]`
   - Les miens d'abord, puis les non vus.
   - `gesehen_von` (liste de prénoms) n'est rendu qu'à l'auteur ; pour les autres, `null`.
