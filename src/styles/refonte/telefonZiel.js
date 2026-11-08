@@ -1,0 +1,92 @@
+// 08.11.2026 · B.css-mobile (LAUF 4) — LA CIBLE DU POUCE SUR TÉLÉPHONE, rendue à la couche refonte.
+//
+// MESURE (dev local, ?demo=dispo, Administrator, 360×640, Chromium tactile) : la bande des modules
+// (.zentrale-glied), les boutons-liens (.linkbtn), les boutons des Bereiche et de la tête de module,
+// les btn-ghost / btn-dark d'Unterkunft et de Material font 40 px de haut, parfois 28 à 36 px —
+// sous le plancher de 44 px que la maison écrit dans --tap (styles.js) et que sa règle globale
+// « ≤ 820 px : button, .linkbtn, .btn… { min-height:44px } » pose déjà. La refonte, posée en
+// dernier et plus spécifique, l'écrasait : soit par des tailles de bureau sans @media, soit par des
+// blocs téléphone écrits à 40 px (« TÉLÉPHONE AU DOIGT … font 40 px »).
+//
+// LA CURE, une seule et à la source : on relit les feuilles de la refonte, on retient chaque règle
+// qui touche un GESTE sur téléphone avec une hauteur en px sous 44, et on la reprend, même sélecteur
+// donc même spécificité, dans un bloc téléphone posé APRÈS tout le reste, à var(--tap). Rien n'est
+// écrit à la main : une règle de 40 px ajoutée demain est reprise d'elle-même. Le bureau ne bouge pas.
+// Hors champ, par consigne : la messagerie (kommunikation.js) et l'app MA (maapp.js), que A corrige.
+const GESTE = /^(?:[a-z]*)?(?:[.#[:\w-][^\s>+~]*)?(?:button|\.linkbtn|\.btn(?:-[\w-]+)?|\.zentrale-glied|\.mod-bereich|\.filebtn|summary)(?![\w-])/;
+const TELEFON_MEDIA = "@media (max-width:820px),(pointer:coarse) and (max-height:500px)";
+
+function regeln(css) {
+  const out = []; const stapel = []; let puffer = ""; let i = 0;
+  const s = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  while (i < s.length) {
+    const c = s[i];
+    if (c === "{") {
+      const kopf = puffer.trim(); puffer = "";
+      if (kopf.startsWith("@")) { stapel.push(kopf); i++; continue; }
+      const ende = s.indexOf("}", i);
+      out.push([stapel.join(" "), kopf, s.slice(i + 1, ende)]);
+      i = ende + 1; continue;
+    }
+    if (c === "}") { stapel.pop(); puffer = ""; i++; continue; }
+    puffer += c; i++;
+  }
+  return out;
+}
+// Le bloc s'applique-t-il sur un téléphone (portrait 320–430, paysage jusqu'à 932) ?
+function telefon(media) {
+  if (!media) return true;
+  if (/print/.test(media) || /hover:\s*hover/.test(media)) return false;
+  const min = media.match(/min-width:\s*(\d+)px/);
+  if (min && +min[1] > 430) return false;
+  return true;
+}
+// Le sujet d'un sélecteur (sa dernière composante) est-il un geste ? Les pseudo-éléments n'en sont pas.
+function geste(teil) {
+  if (/::?(before|after|placeholder|marker)/.test(teil)) return false;
+  const sujet = teil.trim().split(/\s*[\s>+~]\s*/).pop() || "";
+  return GESTE.test(sujet);
+}
+const KLEIN = (decl, prop) => {
+  const m = decl.match(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*(\\d+(?:\\.\\d+)?)px`));
+  return m && +m[1] < 44 ? +m[1] : null;
+};
+
+/** Les règles « geste sous 44 px sur téléphone » d'une feuille : [{ sel, hoehe, breite }]. */
+export function zuKlein(css) {
+  const rot = [];
+  for (const [media, sel, decl] of regeln(css)) {
+    if (!telefon(media)) continue;
+    const teile = sel.split(",").filter(geste);
+    if (!teile.length) continue;
+    const h = KLEIN(decl, "height"), mh = KLEIN(decl, "min-height");
+    if (h === null && mh === null) continue;
+    const w = KLEIN(decl, "width");
+    rot.push({ sel: teile.join(","), hoehe: h !== null, breite: w !== null && h !== null && w === h });
+  }
+  return rot;
+}
+
+/** Le bloc téléphone qui rend 44 px (var(--tap)) à chaque geste trouvé. */
+export function telefonZiel(css) {
+  const rot = zuKlein(css);
+  if (!rot.length) return "";
+  const z = rot.map(({ sel, hoehe, breite }) =>
+    `${sel}{min-height:var(--tap)${hoehe ? ";height:var(--tap)" : ""}${breite ? ";width:var(--tap);min-width:var(--tap)" : ""}}`);
+  return `${TELEFON_MEDIA}{${z.join("")}}`;
+}
+
+// LE TÉLÉPHONE COUCHÉ (568×320, 844×390…) : sa largeur dépasse 620/640/820 px, donc les règles de BUREAU
+// (min-width:621/641/821 px) s'y appliquent et posent 28–38 px aux gestes. La hauteur, elle, dit le
+// téléphone : sous 500 px de haut avec un doigt, la cible du pouce redevient le plancher. Un min-height
+// l'emporte sur un height fixe, donc il suffit ; le !important est la seule façon de passer au-dessus
+// des sélecteurs de bureau de la maison sans les réécrire un par un. Bureau (souris) et tablette debout
+// ne bougent pas. Les champs (input, select) aussi : on y pose le doigt. Le lien DANS une phrase d avertissement
+// (.warn-gross>.linkbtn, display:inline) garde sa ligne : c est l exception du lien dans le texte.
+// Hors champ : la messagerie (rf-komm*) et Dispo-Team (dt-*), que A corrige.
+const QUER_GESTE = "button,[role=button],.btn,.btn-ghost,.btn-prim,.btn-dark,.linkbtn:not(.warn-gross>.linkbtn),.iconbtn,.chip,.filebtn,summary,select,input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=color])";
+const HORS = ":not(:where([class*=rf-komm],[class*=dt-tab],.dispoteam) *)";
+export const TELEFON_QUER_CSS = `@media (pointer:coarse) and (max-height:500px){`
+  + `.shell .main :is(${QUER_GESTE})${HORS},.shell .side-nav :is(button),.shell .main>.mainbar :is(.mbt,.nbell,.tut-anstoss)`
+  + `{min-height:var(--tap)!important}`
+  + `.shell .main>.mainbar :is(.mbt,.nbell){min-width:var(--tap)!important}}`;

@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const CSS = readFileSync(fileURLToPath(new URL("../../modules/ma-design/ma-shell.css", import.meta.url)), "utf8");
-const block = (q) => q.slice(q.indexOf("/* FIX-TANK 08.11 (inventaire n°16)"));
+const block = (q) => { const i = q.indexOf("/* FIX-TANK 08.11 (inventaire n°16)"); const j = q.indexOf("/* FIX-TANK", i + 10); return q.slice(i, j < 0 ? undefined : j); };   // le bloc n°16 seul
 const regeln = (q) => block(q).replace(/\/\*[\s\S]*?\*\//g, "").split("}").map((r) => r.trim()).filter((r) => r.includes("{"));
 const gut = (q) => {
   const R = regeln(q).filter((r) => /frage-|modal-h|m-actions/.test(r));

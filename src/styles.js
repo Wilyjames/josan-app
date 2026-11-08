@@ -2564,7 +2564,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .nbell{background:rgba(27,34,45,.9);color:#C4CEDA;border-color:#2A3442}
 [data-theme=dark] .nbell.has{color:#E7CE8E;border-color:rgba(194,154,75,.4);background:rgba(194,154,75,.12)}
 [data-theme=dark] .nbell-badge{box-shadow:0 0 0 2px #10151D}
-[data-theme=dark] .nbell-panel,[data-theme=dark] .nbell-ruf{background:#151B24;border-color:#2A3442}
+[data-theme=dark] .nbell-panel,[data-theme=dark] .nbell-ruf{background:#151B24;border-color:#2A3442}[data-theme=dark] .nbell-ruf-k{color:var(--akzent-tx)}[data-theme=dark] .nbell-ruf-x{color:var(--tx-muted)}
 [data-theme=dark] .nc-head b,[data-theme=dark] .nbell-ruf-b{color:#E8EDF3}
 [data-theme=dark] .nc-head,[data-theme=dark] .nc-filter{border-bottom-color:#232C39}
 [data-theme=dark] .nc-filter button{background:var(--hd-nacht-1);border-color:#2A3442;color:#93A0AF}
@@ -4852,7 +4852,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    ronde 5 a mesure huit ecrans avec des cibles de 15 a 42 px (cloche, Mitteilungen, LN, Material-QR,
    System-Health, Abwesenheiten, Dokumente, Durchführung). Plutot que huit rustines : toute cible
    interactive fait au moins 44 px de haut sous 820 px ; les gestes destructeurs de System-Health aussi. */
-@media(max-width:820px){
+@media(max-width:820px),(pointer:coarse) and (max-height:500px){
  button,[role=button],.btn,.btn-ghost,.linkbtn,.iconbtn,.chip,.seg button,.off-btn,.anw,.nbell-panel button,.nbell-panel .linkbtn,.vlf-filter .chip{min-height:44px;box-sizing:border-box}
  .nbell-panel .filter button,.nbell-panel .chip{padding:10px 12px}
  /* 08.10.2026 : LA REGLE NE DISAIT PAS CE QUE SON COMMENTAIRE PROMETTAIT.

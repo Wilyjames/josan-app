@@ -1,8 +1,10 @@
 // FIX-TANK · n°28 — la Schätzung de Tank en monde palette : 28,05 € · 1 Fahrt mit Auto · 152 km (tank.png).
-// L'écran calcule AVEC l'Unterkunft du monde (le Profil y loge MA-13 du 02.11 au 20.12) : la Fahrt part du lit du soir.
-// Le banc palette-semis calculait sans elle (unterkuenfte: null) et restait vert pendant que l'écran disait « — ».
-// Ici le calcul est celui de l'écran ; les paires du semis sont celles de weltPaare (planFahrten).
-// Mutant : les paires recopiées à la main depuis le domicile (l'ancien fragment) → « — », ROUGE.
+// L'écran calcule AVEC l'Unterkunft du monde : quand MA-13 y dort pendant la Fahrt, la Fahrt part du lit du soir.
+// Le défaut (08.11, Belegung 02.11–20.12) : les paires du semis, recopiées depuis le domicile, ne connaissaient pas ce départ → « — ».
+// Le banc palette-semis calculait sans Unterkunft (unterkuenfte: null) et restait vert pendant que l'écran disait « — ».
+// Depuis le train (MA-DESIGN-2c, 17:01Z), le séjour du monde commence le 23.11 : la Fahrt du 11.11 part du domicile. Le banc garde
+// donc DEUX choses : ① le monde tel quel donne 28,05 € ; ② un monde où MA-13 dort en Unterkunft pendant la Fahrt donne aussi 28,05 €
+// avec les paires de weltPaare (planFahrten) — et « — » avec les anciennes paires recopiées (mutant, ROUGE).
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import { setDemo } from "../../lib/storage.js";
 
@@ -10,6 +12,11 @@ beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new D
 afterAll(() => vi.useRealTimers());
 
 let WELT = null; let geseedet = false;
+const mitBettWaehrendFahrt = (w) => {   // le monde, avec MA-13 logé du 02.11 au 20.12 (l'état du défaut)
+  const v = structuredClone(w);
+  for (const u of v.demoStates.unterkunft.unterkuenfte) for (const b of u.belegungen) if (b.maId === "ma-13") b.von = "2026-11-02";
+  return v;
+};
 async function welt() {
   if (WELT) return WELT;
   setDemo(true);
@@ -26,8 +33,8 @@ const altePaare = (w) => {   // l'ancien fragment : départ = domicile, toujours
   return p;
 };
 
-async function kachel(paareVon) {
-  const w = await welt();
+async function kachel(paareVon, variante = (x) => x) {
+  const w = variante(await welt());
   const { weltPaare } = await import("../../modules/maB3/seedPalette.maB3.js");
   const { planungRepository } = await import("../../data/repositories/planung.js");
   const week = w.weeks.find((x) => x.tag.startsWith("09.11"));
@@ -49,16 +56,20 @@ async function kachel(paareVon) {
 }
 
 describe("n°28 · Schätzung de Tank, Unterkunft comprise", () => {
-  it("le monde loge bien MA-13 en Unterkunft pendant la Fahrt (sinon ce banc ne prouve rien)", async () => {
-    const w = await welt();
-    expect(w.demoStates.unterkunft.unterkuenfte.some((u) => u.belegungen.some((b) => b.maId === "ma-13" && b.von <= "2026-11-11" && b.bis >= "2026-11-11"))).toBe(true);
-  });
-  it("Schätzung = 28,05 € · 1 Fahrt mit Auto · 152 km", async () => {
+  it("① le monde tel quel : Schätzung = 28,05 € · 1 Fahrt mit Auto · 152 km", async () => {
     const k = await kachel("neu");
     expect(k.wert).toBe("28,05 €"); expect(k.sub).toBe("1 Fahrt mit Auto · 152 km");
   });
+  it("② MA-13 en Unterkunft pendant la Fahrt (sinon ce banc ne prouve rien) : la variante loge bien le 11.11", async () => {
+    const v = mitBettWaehrendFahrt(await welt());
+    expect(v.demoStates.unterkunft.unterkuenfte.some((u) => u.belegungen.some((b) => b.maId === "ma-13" && b.von <= "2026-11-11" && b.bis >= "2026-11-11"))).toBe(true);
+  });
+  it("② … et les paires de weltPaare donnent 28,05 € · 152 km", async () => {
+    const k = await kachel("neu", mitBettWaehrendFahrt);
+    expect(k.wert).toBe("28,05 €"); expect(k.sub).toBe("1 Fahrt mit Auto · 152 km");
+  });
   it("Mutant : les paires recopiées depuis le domicile → « — », ROUGE", async () => {
-    const k = await kachel("alt");
+    const k = await kachel("alt", mitBettWaehrendFahrt);
     expect(k.wert).not.toBe("28,05 €");
   });
 });
