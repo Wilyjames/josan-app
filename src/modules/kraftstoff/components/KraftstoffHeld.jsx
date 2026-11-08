@@ -7,6 +7,7 @@
 // ============================================================
 import { useEffect } from "react";
 import { tt } from "../../../i18n.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { euro } from "../../../lib/format.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../tankHeld.js";
 import { stilEinsetzen } from "../../maHeute/stil.js";
@@ -22,7 +23,7 @@ export default function KraftstoffHeld({ anfragen = [], saldo = 0, laedt = false
         <h2>{tt("Erst anfragen, dann tanken.")}</h2>
         <p className="mc-hp">{tt("Die Disposition prüft die Anfrage und sendet dir das Geld. Danach schickst du den Beleg.")}</p>
         <div className="mc-acts">
-          <button type="button" className="mc-btn gold" data-anker="kraftstoff.held.neu" disabled={nurLesen}
+          <button type="button" className="mc-btn gold" data-anker="kraftstoff.held.neu" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
             onClick={() => { if (!nurLesen && onNeu) onNeu(); }}>＋ {tt("Neue Anfrage")}</button>
         </div>
         <div className="mc-stat">
@@ -46,7 +47,7 @@ export default function KraftstoffHeld({ anfragen = [], saldo = 0, laedt = false
               <span className="mc-tx"><b>{tt(anfrageTitel(a))}</b>
                 <small>{b != null ? euro(b) : "—"}{a.schichtInfo && a.schichtInfo.datum ? " · " + a.schichtInfo.datum : ""}</small>
                 <span className={"mc-chip" + (stufe.dringend ? " r" : "")}>{tt(stufe.titel)}</span></span>
-              <button type="button" className="mc-mini" disabled={nurLesen}
+              <button type="button" className="mc-mini" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                 onClick={() => { if (!nurLesen) { if (onListe) onListe(); setTimeout(() => zurAnfrageScrollen(a.id), 0); } }}>{tt("Senden")}</button>
             </div>);
         })}
