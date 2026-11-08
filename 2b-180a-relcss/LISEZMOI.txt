@@ -1,0 +1,4 @@
+2b 180ab61a4f — C.rel-css.
+bl.cjs : feuille Notfall (Plan → Notfall), 10 tailles × clair/sombre réel. Le portail est posé dans .maapp et la feuille couvre bien la barre en tactile.
+bl2/bl3 : le bouton « 112 » (a.mx-btn.gold.full) fait 19 px de haut (flex:1 1 0%, padding 0 18px, dans .mx-sh-b en colonne) et sa zone de 44 px ne touche que 3 points sur 9 ; Schließen (.mx-x) 34×44 en mobile et 34×34 au bureau, sans ::after. bl0 : identique sur 557db37105 (cela existait déjà).
+nt180 : Neu in Team affiche des heures relatives (12:56, gestern).
