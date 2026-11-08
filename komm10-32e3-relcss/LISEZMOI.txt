@@ -1,0 +1,1 @@
+KOMM-10 32e3fef43b — C.rel-css. uf10.cjs : Umfrage (⋮ → créer → envoyer → voter → finir), taps au doigt aux coordonnées (touchscreen.tap) après scrollIntoView au centre. km9.cjs : contrastes et cibles par rubrique. Sondage : 138 px de large à toutes les tailles (uf-vote-dark-390.png).
