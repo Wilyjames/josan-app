@@ -1389,3 +1389,7 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - 10:14Z B.ks2 RENDU bdfb8ed71e relayé A + aud-droits + rel-trig ; delta DM pour B5 demandé.
 - 10:18Z B.ks2 delta DM df69fe9c00 (270400) relayé A + aud-droits + rel-trig. B.ks2 attend verdicts.
 - 10:19Z B1-r6 delta 4 49c7bb4139 (réserve 128, tête bureau, arête unique, rose 9:1 ; 6,94/6,14 sur 6e5c) — gardé jusqu'au RENDU complet ; A : jetons avatars + colonne 421.
+
+## 10:24Z
+- Coque bb8e336ce4 ACCEPTÉE ×3 (06ca). Inventaire MA complet (we9d) réparti : B1-r6 M27/M28/M24/M13 (+M11, B2) ; B3 M12/M25 ; B.c1 OUVERTE session_013TyqLJJA18pyuL2w7AsioF (M2/M9/C2/M22).
+- komm-serveur-2 : rel-trig À CORRIGER (F1 verworfen effectif, F2 X8/X9) ; DM ACCEPTÉ ; A tranche F1 (übernommen seul, offen→vorschlag), RESTRICT, numéros 270100-400 définitifs → B.ks2 tête unique.
