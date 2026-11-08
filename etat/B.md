@@ -1517,3 +1517,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:43Z : B1-r8 preuves : tap 28/28 ; heute-frei 6,44 (résidu 1b, routé A) ; B1-r8 gardée ouverte jusqu'aux verdicts.
 - 13:44Z : gate-sweep 3bb2ab4bbc (m2) relayé cets/A ; gs-m2 ouverte jusqu'au verdict.
 - 13:45Z : c1 91ec2c68c8 (4+3) relayé ; c1-h ouverte jusqu'aux verdicts.
+- 13:50Z : B1 a73e porte ✓ k4, MJ1 ✓ cets → dû MaTeamHeld:39 → --mx-ziel (B1-r8). C1 91ec ✓ cets ; C2 766f REJ (mutant L26 périmé) + m1 contrôle source → c1-h. gate-sweep 3bb2 : verdict cets attendu.
