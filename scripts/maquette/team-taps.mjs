@@ -11,8 +11,14 @@
 //          jusqu'en bas, restent au-dessus du josan-knopf et de la barre fixe du bas ; K5 ☀ / DU du rail ≥ 44 × 44 au téléphone ;
 //          K3 (768×1024, 1024×768) « Nach unten » au-dessus de la saisie ; K4 (sombre, 390×844) lien de la carte Benachrichtigungen ≥ 4,5:1
 //          et carte pas crème.
+//   T6 (KOMM-DESIGN-8, inventaire B6–B9) : à 1440×900 et 390×844, dans chaque rubrique du rail et dans le fil ouvert, TOUT bouton
+//          (button, [role=button]) de #komm-maquette, affiché ou non (les chevrons ne paraissent qu'au survol), non désactivé, a une
+//          action : un onClick / onPointerDown / onMouseDown React, ou c'est un submit de formulaire. Rouge sinon (« bouton mort »).
+//   T7 (KOMM-DESIGN-8, B10) : à 1440×900, dans Chats (monde komm : un Dringend non lu dans Alle et dans Einsatzleitung), au moins
+//          une pastille de ligne a le fond --crit.
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7.
+//   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -37,6 +43,8 @@ const MUT_CSS = {
   css4: "[data-theme=dark] #komm-maquette.teamapp .banner{background:rgb(247,241,227)!important}",
   css5: "#komm-maquette.teamapp #rail .rb.sm{min-width:0!important;min-height:0!important;width:32px!important;height:34px!important}",
   // k2b : la bande d'onglets revient au-dessus du fil en paysage bas, et Josan reste affiché.
+  // t7 : la pastille Dringend reprend la couleur ordinaire (l'état d'avant B10 : urg écrit à false).
+  t7: "#komm-maquette.teamapp .badge.urg{background:var(--badge)!important}",
   k2b: "@media (max-height:520px){.content:has(#komm-maquette .app[data-view=\"thread\"])>.zentrale{display:flex!important}body [data-anker=\"josan-knopf\"]{display:flex!important}}",
 };
 const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
@@ -45,6 +53,16 @@ for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; }
 const browser = await chromium.launch();
 const klick = async (pa, a) => { const t = await pa.$(`[data-anker="${a}"]`); if (t) { await t.evaluate((e) => e.click()); await pa.waitForTimeout(500); } };
 const rot = [];
+// T6 : les boutons sans action de #komm-maquette (React délègue ses écouteurs : on lit les props de l'élément).
+const tote = (pa) => pa.evaluate(() => [...document.querySelectorAll("#komm-maquette button, #komm-maquette [role=button]")].filter((e) => {
+  if (e.disabled || e.closest("[hidden]")) return false;
+  const k = Object.keys(e).find((x) => x.startsWith("__reactProps$")), p = (k && e[k]) || {};
+  if (p.onClick || p.onPointerDown || p.onMouseDown) return false;
+  if ((e.getAttribute("type") || "submit") === "submit" && e.tagName === "BUTTON" && e.form) return false;
+  return true;
+}).map((e) => e.getAttribute("data-anker") || e.getAttribute("aria-label") || e.className || e.textContent.trim().slice(0, 20)));
+const T6_MUT = () => { const h = document.querySelector("#komm-maquette .chead"); if (h) { const b = document.createElement("button"); b.type = "button"; b.className = "ib"; b.setAttribute("aria-label", "Suchen"); h.appendChild(b); }
+  const r = document.querySelector("#komm-maquette #clist .row .ics"); if (r) { const c = document.createElement("span"); c.className = "rowmenu"; c.setAttribute("role", "button"); c.setAttribute("aria-label", "Chat-Menü"); r.appendChild(c); } };
 const tapAuf = async (pa, sel, w, h, was) => {
   const b = await pa.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: r.top, u: r.bottom, l: r.left, r: r.right }; }).catch(() => null);
   if (!b) { rot.push({ g: `${w}x${h}`, was, art: "fehlt" }); return; }
@@ -138,6 +156,25 @@ try {
         if (unter.length) rot.push({ g: `${w}x${h}`, was: "typen", art: "josan-deckt", sur: unter.join("|") });
         await tog.evaluate((e) => e.click()); await pa.waitForTimeout(300);
       }
+    }
+    // T7 : la pastille rouge des chats
+    if (w === 1440 && h === 900) {
+      await klick(pa, "team.rail.chats");
+      const rouge = await pa.evaluate(() => { const c = getComputedStyle(document.getElementById("komm-maquette")).getPropertyValue("--crit").trim(); const p = document.createElement("span"); p.style.color = c; document.body.appendChild(p); const crit = getComputedStyle(p).color; p.remove();
+        return [...document.querySelectorAll("#komm-maquette #clist .row .badge")].filter((b) => getComputedStyle(b).backgroundColor === crit).length; });
+      if (!rouge) rot.push({ g: `${w}x${h}`, was: "dringend", art: "kein-rot" });
+    }
+    // T6 : tout bouton a une action — chaque rubrique du rail, puis le fil ouvert (en-tête, bulles, saisie)
+    if ((w === 1440 && h === 900) || (w === 390 && h === 844)) {
+      for (const rub of ["chats", "bell", "post", "aufg", "antr", "outbox", "set", "me", "chats"]) {
+        await klick(pa, "team.rail." + rub);
+        if (MUTANT === "t6") await pa.evaluate(T6_MUT);
+        for (const t of await tote(pa)) rot.push({ g: `${w}x${h}`, was: "knopf:" + rub, art: "ohne-aktion", sur: t });
+      }
+      const zt = await pa.$('[data-anker="team.zeile.team"]');
+      if (zt) { await zt.evaluate((e) => e.click()); await pa.waitForTimeout(500); }
+      if (MUTANT === "t6") await pa.evaluate(T6_MUT);
+      for (const t of await tote(pa)) rot.push({ g: `${w}x${h}`, was: "knopf:faden", art: "ohne-aktion", sur: t });
     }
     // rel-css K3 : « Nach unten » (rendu visible) au-dessus de la saisie
     if ((w === 768 && h === 1024) || (w === 1024 && h === 768)) {

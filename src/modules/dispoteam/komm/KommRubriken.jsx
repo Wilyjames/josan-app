@@ -148,7 +148,7 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onArchiv, onProfi
       <div className="km-einst">
         <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? undefined : onPush}><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
-          <div className="wsw">{WALLS.map((w) => <button key={w} type="button" style={{ background: w }} aria-pressed={wand === w} aria-label={tt("Hintergrund")} onClick={() => setWand(w)} />)}</div></div>
+          <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div></div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>
         <button type="button" className="tgl" disabled title={tt("Bald verfügbar")}><Ic n="star" /><span className="grow">{tt("Markierte Nachrichten")}</span></button>
       </div></div>

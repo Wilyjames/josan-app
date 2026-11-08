@@ -181,6 +181,14 @@ const demo = {
     await sSet(DEMO_KEY, { ...d, reaktionen: da ? d.reaktionen.filter((x) => !(x.n === id && x.p === k && x.e === emoji)) : [...d.reaktionen, { n: id, p: k, e: emoji }] });
     return !da;
   },
+  // 260970 en démo (monde komm) : MON « erledigt » d'une Erinnerung vivante.
+  async erledigt(id) {
+    const d = await demoLesen();
+    const n = d.nachrichten.find((x) => x.id === id && x.inhalt && x.inhalt.art === "erinnerung" && x.erledigt === false);
+    if (!n) return null;
+    await sSet(DEMO_KEY, { ...d, nachrichten: d.nachrichten.map((x) => (x === n ? { ...x, erledigt: true } : x)) });
+    return true;
+  },
   async stumm(ich, an) { const d = await demoLesen(); await sSet(DEMO_KEY, { ...d, stumm: { ...(d.stumm || {}), [schluesselVon(ich)]: !!an } }); return !!an; },
 };
 const rpc = async (name, args) => {
@@ -197,6 +205,8 @@ const server = {
   stumm: (_ich, an) => rpc("dispo_gruppe_stumm_setzen", { p_stumm: !!an }),
 };
 const weg = () => (DEMO ? demo : server);
+/** Démo seulement (kommServer.gruppeErledigt dans le monde komm) : le serveur réel passe par dispo_gruppe_erledigt_setzen. */
+export const gruppeDemoErledigt = (id) => (DEMO ? demo.erledigt(id) : Promise.resolve(null));
 
 export const dispoGruppeRepository = {
   /** { nachrichten, mitglieder, stumm } — oder null (kein Mitglied, oder die Migration fehlt noch). */

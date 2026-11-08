@@ -81,13 +81,17 @@ function bauen(jetzt) {
   ];
   // « Ganzes Team » (demo:dispogruppe) : les messages que le serveur sait porter.
   const k = (id) => kontoVon(id);
-  const gn = (n, von, ts, inhalt) => ({ id: "komm-g" + n, von: k(von), ts, inhalt });
+  // B11 : l'image montre « Als erledigt markieren » sous l'Erinnerung (seed erledigt:false). EN ATTENTE de A : la ligne (+42 px) cale le
+  // fil 42 px plus haut que la capture (qui coupe déjà MA-7, artefact KOMM-6) → dk-profil 6,47 % > 6. Le geste est câblé (gruppe.js).
+  const B11_SEED = false;
+  const gn = (n, von, ts, inhalt, extra = {}) => ({ id: "komm-g" + n, von: k(von), ts, inhalt, ...extra });
   const nachrichten = [
     gn(1, "m1", um(3, "07:30", jetzt), { text: "Ab Montag gilt der neue Einsatzplan. Bitte alle bis Freitag lesen, Rückfragen gern hier." }),
     gn(2, "m9", um(3, "11:02", jetzt), { text: "Transporter 3 steht ab Mittwoch in der Werkstatt. Fahrten bitte mit mir abstimmen." }),
     gn(3, "me", um(3, "11:10", jetzt), { text: "Danke! Ich plane Transporter 4 als Ersatz ein." }),
     // KOMM-DESIGN-6 : l'Erinnerung de l'image (API e de B.k7-s : art erinnerung + sichtbarAb), échéance le vendredi qui vient.
-    gn(5, "m11", um(2, "08:02", jetzt), { art: "erinnerung", text: "Bitte Abwesenheiten für Dezember bis 20.11. eintragen.", sichtbarAb: freitagAb(jetzt) }),
+    gn(5, "m11", um(2, "08:02", jetzt), { art: "erinnerung", text: "Bitte Abwesenheiten für Dezember bis 20.11. eintragen.", sichtbarAb: freitagAb(jetzt) },
+      B11_SEED ? { erledigt: false } : {}),   // B11 (inventaire) : 260970 rend `erledigt` (le mien) — voir B11_SEED
     gn(6, "m7", um(2, "09:15", jetzt), { text: "Begehung BS-040 verschiebt sich auf 14 Uhr.", art: "verweis", verweis: { typ: "baustelle", id: "bs-040", label: "BS-040 Schulhaus" } }),
   ];
   const alleIds = PERSONEN.map((p) => k(p[0]));
@@ -228,7 +232,7 @@ function bauen(jetzt) {
   const antragRechte = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter"], vorschuss: ["lohn", "chefin", "master"],
     gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
   // KOMM-DESIGN-6 · API f de B.k7-s (team_gruppen_meine : letzte.wer/mein + ungelesen) : ce que le serveur ajoutera, pour les images.
-  const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4" }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
+  const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4", dringend_ungelesen: 1 }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
   return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
     verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
@@ -262,6 +266,7 @@ export function kommGruppen(gruppen, welt = kommWelt(), gelesen = null) {
   return gruppen.map((g) => {
     const x = g && welt.gruppenListe[g.id];
     if (!x) return g;
-    return { ...g, ungelesen: gelesen && gelesen.has(g.id) ? 0 : x.ungelesen, letzte: g.letzte ? { ...g.letzte, wer: x.wer, mein: !!x.mein } : g.letzte };
+    const zu = gelesen && gelesen.has(g.id);
+    return { ...g, ungelesen: zu ? 0 : x.ungelesen, ...(x.dringend_ungelesen ? { dringend_ungelesen: zu ? 0 : x.dringend_ungelesen } : {}), letzte: g.letzte ? { ...g.letzte, wer: x.wer, mein: !!x.mein } : g.letzte };
   });
 }

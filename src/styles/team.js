@@ -279,7 +279,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .av.sm{--s:40px}
 .teamapp .av.xs{--s:28px}
 .teamapp .av.lg{--s:56px}
-.teamapp .av.xl{--s:200px;font-size:64px}
+.teamapp .av.xl{--s:200px;font-size:calc(var(--s)*.32)}
 .teamapp .av.grp{background:var(--ab,var(--linie));color:var(--tm-auf-nacht)}
 .teamapp .av.grp svg{width:56%;height:56%}
 .teamapp .av.ring{box-shadow:0 0 0 2px var(--panel),0 0 0 4.5px var(--badge)}

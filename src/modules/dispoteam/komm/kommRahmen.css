@@ -153,3 +153,23 @@
 @media (max-width:760px), (max-height:520px) and (max-width:1000px){
   #komm-maquette.teamapp #rail .rb.sm{min-width:44px;min-height:44px;justify-content:center}
 }
+
+/* 08.11 KOMM-DESIGN-8 · B6–B9 : les menus de la palette (showMenu : fixe, placé sous son ancre par KommMenue.jsx) et le panneau
+   de droite (renderRight « info » / « search »). Invisible tant que la place n'est pas mesurée (pas de saut au premier rendu). */
+#komm-maquette.teamapp .km-pop{left:var(--km-mx,0px);top:var(--km-my,0px)}
+#komm-maquette.teamapp .km-pop:not([data-pos]){visibility:hidden}
+#komm-maquette.teamapp .km-rsuche{padding:var(--sp-2) 0;background:var(--panel)}
+#komm-maquette.teamapp .km-rsuche .search{margin:var(--sp-1) var(--sp-3)}
+#komm-maquette.teamapp .km-rweiss{background:var(--panel)}
+#komm-maquette.teamapp .km-rtext{font-size:var(--fs-lg)}
+/* 08.11 KOMM-DESIGN-8 · B14 / D1 : la pastille de fond prend sa couleur d'un jeton (--c), plus de background en ligne. */
+#komm-maquette.teamapp .wsw button{background:var(--c)}
+/* B14 : un fond choisi (≠ le 1er) teinte le fil ; en sombre, une teinte légère sur la surface sombre (pas de crème). */
+#komm-maquette.teamapp[style*="--wallc"] .msgs{background-color:var(--wallc)}
+[data-theme=dark] #komm-maquette.teamapp[style*="--wallc"] .msgs{background-color:color-mix(in srgb,var(--wallc) 10%,var(--flaeche))}
+/* B10 / D2 : la pastille rouge (Dringend non lu) par classe, plus de background en ligne. */
+#komm-maquette.teamapp .badge.urg{background:var(--crit)}
+/* B13 : les réponses d'une Frage (2 à 4) dans la barre de mode, en pastilles saisissables. */
+#komm-maquette.teamapp .km-antw input{border:0;background:none;outline:0;font:inherit;color:var(--ink);width:9ch;min-width:0}
+#komm-maquette.teamapp .km-antw .ib{width:24px;height:24px}
+#komm-maquette.teamapp .mode button.sel{gap:var(--sp-1);padding-right:var(--km-eng);color:var(--link,var(--akzent))}

@@ -64,5 +64,12 @@ export const TEAM_TOKENS_CSS = `
   --tm-name-9:${C.teamName9};
   --tm-name-10:${C.teamName10};
   --tm-name-11:${C.teamName11};
+  /* Chat-Hintergrund, Palette Team (WALLS) */
+  --tm-wall-0:${C.teamWall0};
+  --tm-wall-1:${C.teamWall1};
+  --tm-wall-2:${C.teamWall2};
+  --tm-wall-3:${C.teamWall3};
+  --tm-wall-4:${C.teamWall4};
+  --tm-wall-5:${C.teamWall5};
 }
 `;

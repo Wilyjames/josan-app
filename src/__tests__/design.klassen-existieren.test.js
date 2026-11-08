@@ -19,10 +19,13 @@ import { css } from "../styles.js"; import { PW_STIL } from "../components/profi
 
 const SRC = path.resolve(process.cwd(), "src");
 // Banc élargi (décision de B, 08.11.2026) : deux feuilles posées dans <head> À L'EXÉCUTION par leur module,
-// donc absentes de `css` — comme PW_STIL. Seules ces deux-là ; une classe sans aucun style reste rouge.
+// donc absentes de `css` — comme PW_STIL. Seules ces deux-là (et la feuille KOMM ci-dessous) ; une classe sans aucun style reste rouge.
 import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx)
 import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// KOMM (C.rel-cets rro8, B15) : la feuille de l'écran Team, importée par son module (KommTeam.jsx:21 `import "./kommRahmen.css"`) —
+// Vite la pose dans <head> au chargement du module, donc absente de `css`. Lue ici comme les deux ci-dessus.
+const KOMM_RAHMEN_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/kommRahmen.css"), "utf8");
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + KOMM_RAHMEN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

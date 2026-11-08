@@ -648,3 +648,30 @@ Bancs : node scripts/maquette/team-taps.mjs (MUTANT=k1|k2|k2b|k3|k4|k4b|css1|css
 src/modules/todo src/modules/chat src/__tests__/team-dispo-server-k7 --exclude '**/dispoteam-modern-browser.test.js' (1018/1018) ;
 eslint src/modules/dispoteam src/lib/demo. Mesures (16 sous le seuil) : dk 1,99 3,54 1,37 2,09 3,82 1,28 2,29 4,00 1,98 ;
 ph anf 4,22 antr 5,39 aufg 2,40 chat-offen 8,39 chats 4,51 mitt 4,33 post 8,06. App.jsx 22520 ; jetons L6136/L6139 non utilisés.
+
+## KOMM-DESIGN-8 · tête 1 (08.11) — B15, B6–B9, B10, B11, B13, B14 ; bancs T6, T7 (file de A, inventaire 0dc156c785)
+- B15 (C.rel-cets rro8) : banc klassen lit kommRahmen.css (importée par KommTeam.jsx, absente de `css`) ; `.qreact` → `.rx` (la classe
+  de la palette, définie dans team.js) ; team.js `.av.xl` font-size 64px → calc(var(--s)*.32) (= 64 px). Reste au rouge dans ce banc :
+  `.mc-frist` (maHeute/HeuteKarten.jsx, déjà sur hotfix-accueil) — pas KOMM.
+- B6–B9 : KommMenue.jsx (+ kommMenue.js) = showMenu/mbtn et renderRight de la palette. 🔍 → panneau « Nachrichten durchsuchen »
+  (searchRes, saut à la bulle) ; ⋮ du fil (headMenu) → Gruppeninfo/Kontaktinfo, Suchen, Chat schließen ; `.who` → Info ;
+  ⋮ de Chats (leftMenu) → Neue Gruppe, Archiviert, Alle als gelesen markieren (les RPC de lecture de chaque fil), Einstellungen ;
+  chevron de ligne (chatMenu) → Chat öffnen, Als gelesen markieren (RPC du fil) / Als ungelesen markieren (marque de CET appareil,
+  comme c.markUnread). Absents faute de serveur (pas de contrôle mort) : Stumm, Archivieren, Markierte (B5), Anheften de chat.
+- B10 : Alle rouge = un Dringend non lu d'autrui (team_alle_lesen.dringend, 260600) ; groupes Team rouges dès que team_gruppen_meine
+  rend `dringend_ungelesen` > 0 (champ à construire chez B ; nom à confirmer). Pastille par classe `.badge.urg` (plus de style en ligne).
+  Seed komm : Einsatzleitung dringend_ungelesen 1. Alle reste sans rouge en dev : le non-lu de l'image (MA-13 « Verstanden… ») n'est
+  pas Dringend dans l'image (le marquer ajoute « Dringend » à sa bulle : ph-chat-offen 8,39 → 28,31). Question à A.
+- B11 : geste câblé (demo : gruppe.js erledigt ; serveur : 260970). Seed `erledigt:false` (B11_SEED, kommWelt.js) EN ATTENTE de A :
+  la ligne « Als erledigt markieren » (+42 px) cale le fil plus haut que la capture (qui coupe déjà MA-7, artefact noté KOMM-6) →
+  9 vues dk montent (dk-profil 1,98 → 6,47 > 6, anforderungen 5,22, cockpit 5,50). Défilement non truqué.
+- B13 : Frage → 2 à 4 réponses saisies dans la barre de mode (Ja/Nein par défaut, + Antwort, ×) ; DM : antworten → nachrichtBauen.
+  (Le groupe Ganzes Team n'ouvre pas encore Frage côté client : GRUPPE_ARTEN inchangé.)
+- B14 : Chat-Hintergrund gardé (localStorage komm.team.wand), le 1er coché par défaut = fond de la charte ; les autres teintent
+  le fil (--wallc ; en sombre, 10 % sur la surface). Jetons --tm-wall-0..5 = hex de la palette (E17 : les jetons approchés étaient pâles).
+- T6 (team-taps) : à 1440×900 et 390×844, chaque rubrique + le fil ouvert : tout button/[role=button] non désactivé a un onClick
+  (props React) ou est un submit. Sur l'ancien KommTeam.jsx : ROUGE (63 : ⋮, chevrons, .who, 🔍) ; MUTANT t6 → ROUGE.
+- T7 : komm-dringend.test.js (vitest ; mutant urg:false → ROUGE) + team-taps 1440 (pastille --crit ; MUTANT t7 → ROUGE).
+- Bancs tête 1 : team-taps VERT 0 (13 tailles) ; MUTANT t6 / t7 → ROUGE ; vitest dispoteam+demo+todo+chat+team-dispo-server-k7 1025
+  (+1 skip) ; eslint 0 ; mesures 16 sous le seuil : dk 1,99 3,54 1,37 2,08 3,73 1,24 2,29 4,00 1,98 ; ph anf 4,22 antr 5,39 aufg 2,40
+  chat-offen 8,39 chats 4,49 mitt 4,33 post 8,06. App.jsx 22520, roles.js 1901, dist : 0 marque komm.

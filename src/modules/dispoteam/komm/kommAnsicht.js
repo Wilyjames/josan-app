@@ -102,13 +102,19 @@ const EINGANG_WEITER = Object.freeze({ urlaub: "Anträge", krank: "Anträge", ab
  * conversations réelles, la plus récente en haut. Chaque ligne a la forme de
  * rowShell : { id, art: "grp" | "dm", titel, farbe, ikone, ini, tm, pv, wer, u, urg, pin, mein, stand }.
  */
+/** B10 : la pastille rouge d'un groupe Team = des messages Dringend non lus. Le champ `dringend_ungelesen` de team_gruppen_meine est
+ *  à construire chez B : absent (serveur actuel) = pas de rouge ; présent = affiché, sans autre geste (comme `erledigt`, 260970). */
+export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen) > 0; }
+/** B10 : Alle Mitarbeiter — un message Dringend (team_alle_lesen, 260600) que je n'ai pas lu et pas écrit. */
+export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
+
 export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null } = {}) {
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
   zeilen.push({ id: FIX.alle, art: "grp", titel: "Alle Mitarbeiter", farbe: GRP.alle, ikone: "mega", pin: true, ts: la ? la.ts : "",
     tm: la ? zeileZeit(la.ts, jetzt) : "", wer: la && !la.mein ? (la.wer || "") + ": " : "", pv: la ? (la.zurueckgezogen ? "Nachricht zurückgezogen" : la.text || "") : (alle && alle.fehlt ? "gerade nicht lesbar" : ""),
-    mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: false, leer: !alle || !alle.mitglied });
+    mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: !!(alle && alle.dringendU), leer: !alle || !alle.mitglied });
   // Schwarzes Brett (state:anschlaege) : le dernier Aushang, épinglé (D10).
   if (Array.isArray(brett)) {
     const b = brett.reduce((x, a) => (!x || String(a && a.ts) > String(x.ts) ? a : x), null);
@@ -144,7 +150,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
       // KOMM-DESIGN-6 · API f (B.k7-s) : `ungelesen` (non-lus) quand le serveur le rend, sinon `offen` (confirmations dues) ;
       // l'auteur en préfixe sauf pour mes messages (`letzte.mein`).
       wer: l && l.wer && !l.mein ? l.wer + ": " : "", mein: !!(l && l.mein), pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "",
-      u: Number.isFinite(g.ungelesen) ? g.ungelesen : Number(g.offen) || 0, urg: false, pin: false, archiviert: !!g.archiviert });
+      u: Number.isFinite(g.ungelesen) ? g.ungelesen : Number(g.offen) || 0, urg: dringendUngelesen(g), pin: false, archiviert: !!g.archiviert });
   }
   // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine (chat/logic.js wochenFaeden, BS-014 de la palette) :
   // { faden, letzte (dernier message du fil, chat/repository), u (non-lus, useSchichtUnread) }.
@@ -208,5 +214,6 @@ export function alleUntertitel(zaehler) {
   return d || b ? d + " Dispo · " + b + " Baustelle · alle sehen alles" : "alle sehen alles";
 }
 
-/** Les fonds de chat de la maquette (WALLS), en jetons (team-tokens.json → js_farbzuordnung). */
-export const WALLS = Object.freeze(["var(--flaeche-tief)", "var(--st-ok-fl)", "var(--linie)", "var(--st-info-fl)", "var(--tm-wm-linie)", "var(--lila-fl)"]);
+/** Les fonds de chat de la palette (WALLS), en jetons --tm-wall-* (tokens.js, hex de la palette — E17 : les jetons approchés étaient plus pâles).
+ *  Le 1er est le fond de la charte (le fil reste blanc, comme dk-einstellungen) ; les autres teintent le fil par --wallc. */
+export const WALLS = Object.freeze([0, 1, 2, 3, 4, 5].map((i) => "var(--tm-wall-" + i + ")"));

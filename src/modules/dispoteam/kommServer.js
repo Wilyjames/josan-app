@@ -158,7 +158,7 @@ export const kommServer = {
   /** 260970 : une Erinnerung du groupe Ganzes Team, erledigt. `null` si la RPC manque ; lève sur refus. nurLesen : rien. */
   gruppeErledigt: async (id, o) => {
     if (nurAnsicht(o)) return null;
-    if (kommWelt()) return null;
+    if (kommWelt()) { const { gruppeDemoErledigt } = await import("./gruppe.js"); return gruppeDemoErledigt(id); }   // B11 : le seed porte erledigt:false
     const r = await leiseSchreiben("dispo_gruppe_erledigt_setzen", { p_id: id });
     return r === undefined ? null : r;
   },
