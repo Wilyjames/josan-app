@@ -1,0 +1,1159 @@
+
+ RUN  v4.1.11 /tmp/claude-0/-home-user-josan-app/75ae33e1-4177-5c7a-aefa-68f3dc8fa2e5/scratchpad/b1
+
+ ❯ |baenke| src/modules/gemeinsam/__tests__/wortlaut-512-josanwahl-breite.test.jsx (14 tests | 1 failed) 23ms
+     × 36 px la ligne au bureau, 44 au telephone, et un seul ecrivain par valeur 11ms
+ ❯ |baenke| src/modules/gemeinsam/__tests__/josanwahl-459-la-liste-de-la-maison.test.jsx (16 tests | 1 failed) 50ms
+     × chaque ligne a la hauteur du pouce (depuis 512 : au telephone, dans le bloc 512 ; 36 px au bureau, a la souris) 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/modules/gemeinsam/__tests__/josanwahl-459-la-liste-de-la-maison.test.jsx > KETTE · l'appel converti, et la feuille qui l'habille > chaque ligne a la hauteur du pouce (depuis 512 : au telephone, dans le bloc 512 ; 36 px au bureau, a la souris)
+AssertionError: expected '\ufeff// Theme (couleurs) + CSS de l\…' to match /@media\(max-width:560px\)\{\s*\.jw-ze…/
+
+- Expected:
+/@media\(max-width:560px\)\{\s*\.jw-zeile\{min-height:44px\}/
+
++ Received:
+"﻿// Theme (couleurs) + CSS de l'app — extrait tel quel de la v15_1.
+// ANKER-APP-MITARBEITER
+
+// Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
+// (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from \"./styles/tokens.js\"; import { TABLET_CSS } from \"./styles/tablet.js\"; import { QUALITAET_CSS } from \"./styles/qualitaet.js\";
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from \"./styles/signatur-quer.js\"; import { UK_BEDARF_CSS } from \"./styles/unterkunft-bedarf.js\"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+// 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
+// Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
+// commentaires). main.jsx n'en voulait que la couleur C, et l'importait
+// statiquement : toute la chaîne partait donc dans le paquet d'entrée, avant
+// même l'écran de connexion (qui a sa propre feuille, AuthGate CSS). Les
+// jetons (C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA) vivent maintenant
+// dans src/styles/tokens.js ; main.jsx, AuthGate et lib/ui-schrift.js n'y
+// importent plus que lui. Ce fichier les RÉ-EXPORTE : tous les importeurs
+// existants (et les bancs) continuent de marcher sans changement.
+// La feuille css elle-même ne se charge qu'avec l'App (après la connexion).
+// ZEILENNEUTRAL : ces lignes remplacent 1:1 l'ancien bloc de la palette, pour
+// que les citations par numéro de ligne (styles.js:83, :1147 …) tiennent.
+// Les lignes 23 et 24 de la palette sont citées par des bancs : elles sont
+// maintenant dans styles/tokens.js, aux MÊMES numéros de ligne.
+// Ajouter une couleur : dans tokens.js (jamais ici). Ajouter une règle :
+// dans css ci-dessous, à la place voulue de la cascade — l'ordre compte.
+//
+// (fin du bloc de la palette)
+
+// UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
+// génère (08.08.2026). Les écrans héritent de var(--jf) — défini dans
+// index.html ; les fenêtres d'impression et les PDF n'héritent de rien, on
+// leur passe donc la même pile en clair, par cette constante.
+// FONT_STACK et FONT_MONO : voir styles/tokens.js (ré-exportés plus haut).
+// (les documents imprimés les importent d ici comme avant.)
+
+// L'ÉCHELLE TYPOGRAPHIQUE (08.08.2026). L'app portait 34 tailles éparses —
+// 12, 12.5, 13, 13.5, 11, 11.5, 10, 10.5 … — posées au coup par coup : deux
+// blocs voisins ne s'alignaient jamais tout à fait. Onze paliers désormais,
+// serrés là où vit le texte (9–13 px) et plus larges pour les titres. Le
+// corps de texte n'a bougé que d'un demi-pixel : on range, on ne redessine
+// pas. Les documents IMPRIMÉS gardent leurs valeurs en dur — ce sont des
+// pages autonomes, avec leurs propres contraintes de mise en page.
+// FS_SKALA, l'échelle des tailles de texte : voir styles/tokens.js (ré-exportée
+// plus haut). Onze paliers --fs-3xs … --fs-5xl, de 9 à 30 px ; fsVariablen
+// (lib/ui-schrift.js) les recalcule au cran de lecture choisi.
+//
+//
+
+// ============================================================
+//  CLAUSE 441 (07.10.2026, citee 437 par erreur jusqu au 08.10) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
+//
+//  « quand on agrandit ce n espas harmonieux... », dit avec une capture du
+//  menu au cran 140 %. Mesure du meme soir, cran 140 : le menu tient 320 px,
+//  son contenu en demande 327, le bouton de la cle depasse de 7 px, et cinq
+//  libelles sont coupes, dont « Abweichungen & Maßnahmen » a qui il manque
+//  81 px. La cause n'est pas dans les libelles : la colonne du menu etait
+//  ecrite en PIXELS (236 px au bureau, 200 px sous 1020 px, 320 px pour le
+//  tiroir) pendant que tout ce qu'elle contient suit « --fs-* ». Le texte
+//  grandissait dans un contenant qui ne grandissait pas.
+//
+//  Ces trois largeurs passent donc par la meme porte que la police :
+//  « fsVariablen » les recalcule au meme cran, et la feuille ne connait plus
+//  que les variables. Au cran 100 % les valeurs sont celles d'avant, au
+//  pixel pres ; aucune autre largeur de l'app ne bouge.
+// ============================================================
+//  08.10.2026 · CLAUSES 443 ET 459 — LA COLONNE S'ELARGIT AU CRAN NORMAL.
+//  Wilfrid : « Je trouve le menu mobile trop serrer... c est a redesigner »,
+//  puis « tout doit etre premium ultra beau et raffine ». Mesure au cran
+//  100 % sur un ecran de 1440 px, APRES la correction de l'en-tete de groupe :
+//  il manquait 36 px a « UNTERKUNFT & FAHRTEN » et 19 px a « Nach Nutzung
+//  ordnen », qui s'abregeaient tous les deux, et un libelle de nav sortait du
+//  menu de 7 px. Une ellipse sur un nom est un dernier recours, pas un
+//  dessin. La colonne passe donc de 236 a 280 px, soit le besoin mesure plus
+//  huit pixels de marge pour les cinq autres langues ; la colonne etroite
+//  (sous 1020 px) suit dans la meme proportion.
+// SEITE_SKALA, les trois largeurs de la colonne du menu (280 / 236 / 320 px) :
+// voir styles/tokens.js (ré-exportée plus haut). Le commentaire ci-dessus
+// (clauses 441, 443 et 459) dit pourquoi elles suivent l'échelle de la police.
+//
+//
+
+export const css=`
+:root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
+ --jf:${FONT_STACK};--jf-mono:${FONT_MONO};
+ ${Object.entries(FS_SKALA).map(([n, v]) => `${n}:${v}px`).join(\";\")};
+ ${Object.entries(SEITE_SKALA).map(([n, v]) => `${n}:${v}px`).join(\";\")}}
+*{box-sizing:border-box}body{margin:0}button{cursor:pointer;font-family:inherit}a{font-family:inherit;text-decoration:none}
+.app-bg{min-height:100vh;background:${C.paper};font-family:var(--jf);color:${C.ink};
+ background-image:radial-gradient(1100px 480px at 85% -8%,rgba(194,154,75,.06),transparent 60%),radial-gradient(900px 420px at -8% 2%,rgba(47,115,119,.05),transparent 55%)}
+/* Écran de chargement — premium (Wortlaut 18.07), cohérent avec #boot0. */
+.boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:var(--jf);
+  background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)}
+.boot-c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:bootin .6s ease}
+.boot-logo{background:none;padding:0;border-radius:0;   /* 06.11 design : le trait or (LinienLogo), plus la pastille blanche */
+  filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));
+  animation:none}
+.boot-mark{display:flex;flex-direction:column;align-items:center;gap:4px}
+.boot-mark b{color:var(--nacht-creme);font-weight:900;font-size:var(--fs-3xl);letter-spacing:8px}
+.boot-mark i{color:${C.prim};font-style:normal;font-weight:800;font-size:var(--fs-xs);letter-spacing:9px}
+.boot-bar{width:158px;height:3px;border-radius:3px;background:rgba(194,154,75,.16);overflow:hidden}
+.boot-bar span{display:block;height:100%;width:42%;border-radius:3px;
+  background:linear-gradient(90deg,transparent,${C.prim},#EAD9AE,transparent);animation:bootslide 1.25s ease-in-out infinite}
+.boot-sub{font-size:var(--fs-sm);letter-spacing:2.5px;color:#6E7C8E;text-transform:uppercase}
+@keyframes bootin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bootfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bootslide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}
+@keyframes pulse{to{transform:scale(1.5);opacity:.5}}
+::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:#C9D1DA;border-radius:6px}
+input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid ${C.prim};outline-offset:1px;border-radius:6px}
+
+/* ---------- Buttons ---------- */
+.btn-dark{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,${C.shell3},${C.shell});color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:800;font-size:var(--fs-md);box-shadow:var(--sh);transition:transform .13s,box-shadow .13s}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid ${C.line};color:${C.ink};padding:10px 15px;border-radius:12px;font-weight:700;font-size:var(--fs-md);transition:border-color .13s,transform .13s}
+.btn-ghost:hover{border-color:${C.slate2};transform:translateY(-1px)}
+/* 01.10.2026 · WORTLAUT 318, « corrige » — LA LARGEUR D UN BOUTON SUIT SON
+   LIBELLE, ET NE SE PREND PLUS D OFFICE.
+   Cette regle portait width:100%. Elle avait ete dessinee pour le bouton
+   UNIQUE d un formulaire, ou la pleine largeur est juste ; mais elle est la
+   classe du geste principal de toute la maison, et partout ou ce geste vit
+   PARMI d autres, elle ecrasait ses voisins.
+   LE COMPTE, parce qu une opinion ne corrige rien : deux cent soixante-quatorze
+   emplois dans soixante fichiers, et TRENTE-TROIS endroits qui avaient deja du
+   defaire ce width a la main — seize regles dans cette feuille et dix-sept
+   styles poses en ligne dans les composants. Mesure a l ecran le meme jour :
+   1 090 px pour un mot de 81 dans la file du Kompass, 648 px pour un mot de 48
+   dans le lecteur de rapport, et le plus gros controle d un panneau etait celui
+   qu on ne peut pas presser.
+   CE QUE LE CHANGEMENT NE PEUT PAS CASSER : un bouton ne devient jamais
+   introuvable ni illisible, il devient AUSSI LARGE QUE SON MOT. La seule chose
+   qui comptait vraiment, la pleine largeur au pouce, est deja dite par les
+   conteneurs qui la veulent (.aktionen-unten, .kp-akt, .blr-neu-akt, .lnp-akt
+   et les autres), et ces regles-la n ont pas bouge.
+   QUI VEUT LA PLEINE LARGEUR LA DEMANDE : .btn-prim-breit, ci-dessous. */
+.btn-prim{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:var(--fs-lg);box-shadow:0 6px 18px rgba(194,154,75,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .13s}
+/* Le geste qui prend toute la place, dit en toutes lettres. */
+.btn-prim-breit{width:100%}
+.btn-prim:hover{transform:translateY(-1px)}.btn-prim:disabled{opacity:.45;transform:none;box-shadow:none}
+.sm{padding:9px 13px;font-size:var(--fs-sm)}
+.linkbtn{background:none;border:none;font-weight:800;font-size:var(--fs-sm);padding:0;overflow-wrap:break-word}/* X16-LANG-20/22, 22.10 : overflow-wrap ajoute, et c est la cure que la maison a deja ecrite pour ce cas exact (note du 01.10 sur .drow .grow : « ... qui tient la promesse du 04.09 pour LA CHAINE SANS ESPACE, qui etait son vrai cas »). Mesure d O4 : les boutons-liens du Datencenter debordent de 16 a 18 px EN POLONAIS SEULEMENT, et — le detail qui dit tout — A 1440 px COMME A 375 px. Ce n est donc pas une affaire d etroitesse : c est une cellule plus courte qu un MOT, a n importe quelle largeur. Le repli de la barre existe deja (.kf-lt-akt, flex-wrap:wrap) mais un repli passe a la ligne ENTRE deux boutons ; il ne fait rien pour un bouton dont LE MOT est plus large que la cellule — et .linkbtn est le bouton-lien de la maison : ni fond, ni bordure, ni retrait, sa boite EST son texte. INERTE QUAND LE MOT TIENT : overflow-wrap n agit qu a l endroit ou il y aurait debordement, ne resserre rien et ne pose aucune largeur — c est ce qui permet de le poser sur une classe employee 98 fois sans rien changer ailleurs. ET .dc-zahl NE LE RECOIT PAS, deliberement : elle porte un NOMBRE (tabular-nums, text-align:center), et « 12 » rompu se lit comme deux nombres. Si son depassement est reel, la cause est dans son CONTENANT : route. */
+.linkbtn.mt{margin-top:10px}
+/* 05.09 : ✎ / 🗑 dans l'en-tête d'une fiche (Dokumente & Scheine) mesuraient
+   15 × 51 px au pouce (a9-r07, loi L2 : 44 px). La cible grandit, la ligne non. */
+.kf-item-h .linkbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-10px 0;padding:0 4px}
+.iconbtn{background:${C.shell3};border:none;color:#B9C2CC;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.mini{background:${C.shell3};border:none;color:#C6CDD6;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-lg)}
+.mini.danger{color:#E3A0A0}.mini:hover{background:#2A3140}
+
+/* ---------- Forms ---------- */
+.inp{border:1.5px solid ${C.line};border-radius:11px;padding:11px 12px;font-size:var(--fs-lg);background:#fff;color:${C.ink};width:100%;transition:border-color .13s}
+.inp:focus{outline:none;border-color:${C.prim};box-shadow:0 0 0 3px rgba(47,115,119,.12)}
+.inp.cell{padding:7px 9px;font-size:var(--fs-md);border-radius:8px}.inp.pin{width:76px}
+.inp.search{max-width:280px}
+/* 04.09.2026 (15 h), audit des champs — LES FAMILLES (R1, R3, R4, R8) : une regle pour des dizaines de champs */
+.inp[type=number],.inp.num{text-align:right;font-variant-numeric:tabular-nums}
+.inp.sm{padding:9px 13px;font-size:var(--fs-md)} /* R3 : .sm etait ecrase par .inp — 18 champs mentaient */
+.inp.mini{height:auto;padding:7px 9px;font-size:var(--fs-md);border-radius:9px;width:9ch} /* R4 : plus le .mini du bouton-icone */
+.inp.w-menge{width:calc(6ch + 24px)}.inp.w-zeit{width:calc(8ch + 24px)}.inp.w-betrag{width:calc(10ch + 24px)}.inp.w-kurz{width:20ch}.inp.w-text{width:100%;min-width:24ch} /* R8 : largeurs nommees en ch — + le padding de .inp (border-box), sinon « 100 » ne tient pas (Wilfrid 17 h 10, Bewertungsregeln) */
+@media(max-width:390px){.inp[class*=\"w-\"]{max-width:100%}}
+.lbl{font-size:var(--fs-xxs);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase;margin:8px 0 5px;display:block}
+.hint{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.55;background:${C.lineSoft};padding:10px 12px;border-radius:10px;margin-top:8px}
+.errbox{background:${C.redSoft};color:${C.red};border:1px solid #F0C9C9;padding:10px;border-radius:10px;font-size:var(--fs-md);margin-top:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap}
+textarea.inp{resize:vertical;font-size:var(--fs-sm);line-height:1.55;font-family:inherit} /* R2 : toute textarea de la maison */
+textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois lignes au moins pour un motif, une question, un message */
+
+/* ---------- Toasts ---------- */
+/* Lot H3 (Wortlaut 473, U-ZE-04 et U-ZE-05) : au telephone le toast prend toute la largeur en bas
+   et couvrait le bouton ze-ruecknahme, que le doigt ne pouvait plus atteindre. Un toast ne porte
+   aucun geste : il laisse passer le doigt (pointer-events:none). */
+.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}.app-bg:has(.maapp>.tabbar)>.toasts{bottom:calc(80px + env(safe-area-inset-bottom))/* EXT-11 28.10 : a la tablette aussi le toast tombait sur la barre d onglets du Mitarbeiter (banc ext11 2, 768 px) */}
+.toast{background:${C.shell};color:#fff;padding:11px 16px;border-radius:12px;font-size:var(--fs-md);font-weight:700;box-shadow:var(--sh2);animation:tin .18s ease}
+.toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+@keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Login ---------- */
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.lg-brand{background:${C.shell};position:relative;overflow:hidden;display:flex;align-items:center;padding:48px}
+.lg-deco{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(220,187,122,.05) 0 2px,transparent 2px 30px)}
+.lg-brand-in{position:relative;max-width:520px}
+.lg-logo{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+.lg-rail{width:5px;height:46px;border-radius:3px;background:linear-gradient(${C.prim},${C.prim});display:block}
+.lg-rail.sm{height:36px;width:4px}
+.lg-kick{color:${C.primSoft};font-size:var(--fs-md);letter-spacing:3px;font-weight:900}
+.lg-kick2{color:#8894A2;font-size:var(--fs-xxs);letter-spacing:2px;font-weight:700;margin-top:2px}
+.lg-brand h1{color:#fff;font-size:56px;line-height:.96;margin:0 0 16px;font-weight:900;letter-spacing:-1.8px}
+.lg-brand p{color:#B9C2CC;font-size:var(--fs-lg);line-height:1.6;margin:0 0 16px}
+.mode-badge{display:inline-block;font-size:var(--fs-xs);font-weight:800;padding:6px 12px;border-radius:20px}
+.mode-badge.team{background:rgba(47,107,51,.28);color:#A5DBAA;border:1px solid rgba(47,107,51,.5)}
+.mode-badge.lokal{background:rgba(255,255,255,.09);color:#B9C2CC;border:1px solid rgba(255,255,255,.14)}
+.lg-kpis{display:flex;gap:22px;margin-top:26px}
+.lg-kpis div{display:flex;flex-direction:column}
+.lg-kpis b{color:#fff;font-size:var(--fs-3xl);font-weight:900}
+.lg-kpis span{color:#8894A2;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-top:2px}
+.lg-form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 22px;background:${C.paper}}
+.lg-card{background:#fff;border:1px solid ${C.line};border-radius:22px;box-shadow:var(--sh2);padding:26px;width:100%;max-width:420px}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:${C.lineSoft};border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-width:max-content;min-height:44px;border:none;background:transparent;padding:11px 10px;border-radius:9px;font-weight:800;font-size:var(--fs-md);color:var(--tx-muted);white-space:nowrap}
+.seg button.on{background:${C.shell};color:#fff;box-shadow:var(--sh)}
+.lg-div{height:1px;background:${C.line};margin:18px 0 14px}
+.lg-src{display:flex;gap:10px}
+.lg-foot{margin-top:18px;color:${C.slate2};font-size:var(--fs-xs)}
+
+/* ---------- Dispo Shell ---------- */
+.shell{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh}
+/* Capture du 11.09.2026 : \"le menu doit rester accessible meme en defilant\".
+   La coquille est deja pensee pour ca -- position:sticky + height:100vh ici,
+   .side-nav plus bas garde son propre defilement interne (flex:1;
+   min-height:0;overflow-y:auto) quand la liste depasse la fenetre, et
+   .shell reserve la colonne (grid-template-columns:236px 1fr) : le contenu
+   ne peut pas passer dessous puisque sticky ne sort jamais du flux normal,
+   contrairement a fixed. Ce qui manquait reellement : un z-index explicite
+   -- sans lui .side n'est prioritaire sur RIEN de positionne dans le
+   contenu (aucun z-index n'est \"au-dessus\" par defaut, seul l'ordre du DOM
+   deciderait). Il passe desormais au-dessus de l'entete (.mainbar,
+   z-index:20) et rejoint la meme famille que la barre Mitarbeiter (.tabbar,
+   z-index:30 -- \"toujours visible\"), tout en restant sous les tiroirs,
+   voiles et modales (side-ov, side-schleier, k2-modal : 1000 et plus). */
+/* 08.10.2026 · CHARTE DU MENU, regle 2.1 : UNE SEULE COUCHE PAR SELECTEUR.
+   « .side » etait ecrit TROIS fois, a 216, 1159 et 3140, et deux de ces
+   ecritures etaient MORTES : le degrade a 180 degres de la premiere et les
+   deux premieres ombres n atteignaient jamais l ecran, la derniere ecriture
+   gagnant a chaque fois. Mesure avant ce rangement, prise au navigateur :
+   fond : le degrade a 135 degres des trois bleus nuit 16/23/34, 27/39/64
+   et 35/51/80, c est-a-dire le jeton --navy, et ombre : le filet or 194/154/75
+   a .16 en dedans, puis le noir a .7 en 6px 0 34px -20px (les valeurs sont
+   ecrites sans leur fonction pour que la digue ne compte que le code).
+   Les trois sont fondues ici, aux valeurs RENDUES : rien ne bouge a l ecran,
+   et trois couleurs en dur disparaissent avec le code mort. */
+.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
+.side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
+.side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
+.side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
+.side-nav{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-bottom:6px}
+/* \"Mitarbeiter-Ansicht\" = groupe de nav identique aux autres, séparé par un filet subtil */
+.mvs-grp{margin-top:8px;padding-top:4px;border-top:1px solid rgba(255,255,255,.08)}
+.mvs-grp .side-grp-items button{padding-top:8px;padding-bottom:8px}
+.mvs-grp .side-grp-items .av,.mvs-grp .side-grp-items .av-img{flex:0 0 auto;border-radius:50%}
+/* Salutation subtile à la connexion — petite pastille translucide en haut, s'efface */
+.wtoast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:10px;padding:8px 15px 8px 9px;border-radius:999px;background:rgba(16,22,32,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(194,154,75,.32);box-shadow:0 12px 30px rgba(0,0,0,.32);color:#EAF0F6;cursor:pointer;max-width:calc(100vw - 24px);animation:wtIn .4s cubic-bezier(.2,.9,.3,1.2),wtOut .5s ease 1.9s forwards}
+.wtoast .av,.wtoast .av-img{border-radius:50%;box-shadow:0 0 0 2px rgba(194,154,75,.5);flex:0 0 auto}
+.wtoast-t{font-size:var(--fs-md);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtoast-t b{font-weight:800}
+.wtoast-wave{display:inline-block;transform-origin:70% 70%;animation:wsWave 1.4s ease-in-out infinite}
+@keyframes wtIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes wtOut{to{opacity:0;transform:translate(-50%,-14px)}}
+@keyframes wsWave{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(20deg)}40%{transform:rotate(-10deg)}}
+/* Barre démo raffinée : bandeau sombre glassy + menu déroulant élégant (bac à sable) */
+.demo-bar{position:sticky;top:0;z-index:9500;display:flex;align-items:center;gap:10px;padding:calc(7px + env(safe-area-inset-top)) 14px 7px;min-height:40px;box-sizing:border-box;background:rgba(11,17,26,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(194,154,75,.32);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.demo-badge{font-size:var(--fs-xxs);font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#12253D;background:linear-gradient(135deg,#D4BC85,#B99A56);padding:5px 11px;border-radius:999px;flex:0 0 auto;box-shadow:0 3px 10px rgba(194,154,75,.4)}
+.demo-exit{flex:0 0 auto;margin-left:auto;width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C7D0DB;font-size:var(--fs-lg);cursor:pointer;line-height:1}
+.demo-exit:hover{background:rgba(255,255,255,.13);color:#fff}
+.demoact .mainbar{top:calc(40px + env(safe-area-inset-top))}
+.drp{position:relative;flex:1 1 auto;max-width:280px;min-width:0}
+.drp-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#EAF0F6;font-family:inherit;font-size:var(--fs-md);font-weight:700;cursor:pointer}
+.drp-btn:hover{background:rgba(255,255,255,.1)}
+.drp-cur{display:flex;align-items:center;gap:8px;min-width:0}
+.drp-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drp-btn>i{font-style:normal;color:#C29A4B;font-size:var(--fs-xs);transition:transform .2s;flex:0 0 auto}
+.drp.open .drp-btn>i{transform:rotate(180deg)}
+.drp-ov{position:fixed;inset:0;z-index:15}
+.drp-panel{position:absolute;top:calc(100% + 7px);left:0;right:0;background:rgba(17,23,33,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:15px;box-shadow:0 24px 56px rgba(0,0,0,.55);padding:7px;max-height:64vh;overflow-y:auto;z-index:20;animation:drpIn .18s ease}
+@keyframes drpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.drp-sec{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:#7E8B9C;padding:9px 10px 4px}
+.drp-item{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:none;border-radius:10px;background:none;color:#C7D0DB;font-family:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer;text-align:left;transition:background .12s,color .12s}
+.drp-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.drp-item.on{background:rgba(194,154,75,.15);color:#EAD9AE}
+.drp-item .av,.drp-item .av-img{border-radius:50%;flex:0 0 auto}
+.drp-ic{width:22px;text-align:center;font-size:var(--fs-lg);flex:0 0 auto}
+.side-nav button{display:flex;align-items:center;gap:11px;background:transparent;border:none;color:#9BA6B2;padding:10px 12px;border-radius:11px;font-size:var(--fs-md);font-weight:700;position:relative;transition:background .14s,color .14s,transform .14s}
+.side-nav button svg{opacity:.72;transition:opacity .14s}
+.side-nav button:hover svg{opacity:.95}
+.side-nav button.on svg{opacity:1;color:${C.primSoft}}
+.side-nav .badge{margin-left:auto;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;min-width:17px;height:17px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+/* ============================================================
+   12.09.2026 — LE PIED DE LA BARRE, RAFFINÉ (ordre de Wilfrid : « rends cela
+   plus raffiné, plus premium, plus chic »). Le vocabulaire est celui de la
+   maison, pas un style de plus : le filet d'or de l'en-tête, le verre dépoli
+   des cartes, le liseré intérieur clair qui donne l'épaisseur, et les chiffres
+   tabulaires pour qu'un pourcentage ne danse pas quand il change.
+   ============================================================ */
+.side-foot{display:flex;flex-direction:column;gap:9px;padding:14px 4px 2px;margin-top:auto;flex-shrink:0;
+  border-top:1px solid rgba(194,154,75,.16);min-width:0;max-width:100%;position:relative}
+.side-foot:before{content:\"\";position:absolute;top:-1px;left:4px;right:4px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(194,154,75,.55),transparent)}
+.mode-pill{font-size:var(--fs-3xs);font-weight:800;text-transform:uppercase;letter-spacing:1.6px;padding:5px 10px;border-radius:999px;text-align:center;opacity:.92}
+.mode-pill.team{background:rgba(47,107,51,.25);color:#A5DBAA}.mode-pill.lokal{background:rgba(255,255,255,.08);color:#9BA6B2}
+.main{min-width:0}
+.mainbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 26px;background:rgba(244,246,249,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid ${C.line}}
+.mainbar-t{font-size:var(--fs-2xl);font-weight:900;letter-spacing:-.3px}
+.content{padding:22px 26px 80px;max-width:1440px}
+.wp{display:flex;gap:6px;align-items:center}
+.wp select{border:1.5px solid ${C.line};border-radius:10px;padding:8px 11px;font-size:var(--fs-md);font-weight:800;background:#fff}
+.wp button{border:1.5px solid ${C.line};background:#fff;border-radius:10px;width:40px;height:var(--tap);font-size:var(--fs-xl)}
+.wp button:disabled{opacity:.35}
+
+/* ---------- Cockpit ---------- */
+.cock-head{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:18px 22px;margin-bottom:16px;box-shadow:var(--sh)}
+.cock-date{font-size:var(--fs-2xl);font-weight:900}
+.cock-sub{color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;margin-top:3px}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ring-label{font-size:var(--fs-xxs);font-weight:800;color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
+.cock-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px;align-items:start}
+/* 17.10.2026, Wilfrid : « c est trop long, ca doit avoir une taille normale et
+   on doit scroller ». Les deux cartes du cockpit (HEUTE IM EINSATZ, WARNUNGEN
+   & KONFLIKTE) rendaient leurs listes entieres et faisaient la page. La borne
+   est derivee de l ecran (part de la hauteur visible), jamais un pixel fige,
+   et le defilement vit DANS la carte. Pas d overscroll-behavior ici : pose
+   sur un corps qui ne deborde pas, il tuerait le doigt sur telephone. */
+.cock-cols .sec-b{max-height:clamp(260px,48vh,560px);overflow-y:auto}
+.time-pill{background:${C.primPale};color:var(--tx-gold);font-weight:900;font-size:var(--fs-sm);padding:4px 9px;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.warnrow{border-left:4px solid;background:${C.lineSoft};border-radius:9px;padding:10px 12px;font-size:var(--fs-md);font-weight:600;margin-bottom:8px}
+.okrow{display:flex;gap:9px;align-items:center;color:${C.green};font-weight:700;font-size:var(--fs-md);padding:8px 2px}
+/* UN JETON NE DOIT PAS ELARGIR SON CONTENEUR — MAIS IL DOIT RESTER LISIBLE.
+   Premiere tentative : max-width + ellipse. Wilfrid l'a vu tout de suite —
+   « Ausfallschicht unbezahlt » devenait « Ausfallschicht unbez… ». Un statut
+   tronque est PIRE qu'un statut sur deux lignes : on ne sait plus si la
+   Schicht est payee ou non, et c'est exactement ce que le libelle existe pour
+   dire.
+   Donc il revient a la ligne au lieu de deborder ou d'etre coupe. Un jeton de
+   deux lignes reste un jeton ; un jeton illisible n'est plus rien.
+   Attention : PAS de backtick dans ce fichier — le CSS vit dans un template
+   literal, et un backtick de commentaire ferme la chaine. Fait deux fois. */
+/* 13.09.2026 — UN MOT NE SE COUPE PAS EN DEUX, ET LA MAISON L AVAIT DEJA
+   PAYE DEUX FOIS. « NI / CHT / IM / BEST / AN / D » a l ecran de Wilfrid, puis
+   la pastille de covoiturage cassee entre son pictogramme et sa lettre. Les
+   deux fois, une rustine LOCALE : elargir une colonne, forcer nowrap sur une
+   classe. La racine restait ici. Troisieme fois le 13.09 : « GESPERR / T FUR /
+   BUP » dans la matrice des documents.
+   overflow-wrap:anywhere ne se contente pas d autoriser la coupure : il rend
+   la largeur MINIMALE de la boite egale a UN CARACTERE. N importe quelle
+   colonne etroite peut donc l ecraser a une lettre par ligne, meme quand la
+   place existait. break-word autorise la meme coupure de secours, mais garde
+   la largeur minimale du PLUS LONG MOT : la colonne doit lui laisser cette
+   place, et le mot reste entier. C est exactement ce que les deux rustines
+   d avant cherchaient a obtenir, une par une. */
+.wchip{font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:.3px;max-width:100%;overflow-wrap:break-word}
+/* ---------- LE FAIT : un libelle et un nombre ----------
+   .wchip est un JETON DE STATUT — uppercase, 900, nowrap, minuscule. Il est
+   fait pour « KEIN SAKRA », « MIT AUTO » : trois mots qu'on lit d'un coup.
+
+   Toute la journee du 15.08 je l'ai detourne pour porter des FAITS CHIFFRES —
+   « CA. 165.00 EUR, OHNE FAHRZEUGANTEIL, UNTERKUNFT, KRAFTSTOFF ». Une phrase
+   de soixante caracteres en capitales grasses qui ne peut pas revenir a la
+   ligne : elle deborde, elle crie, et elle ecrase les vrais jetons a cote.
+
+   Un fait n'est pas un statut. Il se lit posement, il porte un nombre qu'on
+   compare, et il a le droit de revenir a la ligne. D'ou cette classe. */
+.wfakt{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;
+  border-radius:9px;background:${C.lineSoft};border:1px solid ${C.line};
+  font-size:var(--fs-xxs);line-height:1.5;max-width:100%}
+.wfakt .k{color:${C.slate2};font-weight:600}
+/* Chiffres a chasse fixe : deux montants l'un sous l'autre doivent s'aligner,
+   sinon on les compare a l'oeil et on se trompe. */
+.wfakt .v{color:var(--tx-muted);font-weight:700;font-variant-numeric:tabular-nums}
+/* Le complement — « ohne Unterkunft », « geteilt durch 3 ». Il DOIT rester
+   lisible (c'est lui qui dit ce que le nombre ignore) mais il ne doit pas
+   pousser le nombre hors de l'ecran : il tronque, le nombre jamais. */
+.wfakt .r{color:${C.slate2};font-weight:400;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wfakt.gut{background:${C.greenSoft};border-color:#D6E4D8}.wfakt.gut .v{color:${C.green}}
+.wfakt.warn{background:${C.amberSoft};border-color:#EDDCC6}.wfakt.warn .v{color:${C.amber}}
+.wfakt.schlecht{background:${C.redSoft};border-color:#EDD3D0}.wfakt.schlecht .v{color:${C.red}}
+
+/* ---------- LA RANGEE DE BANDEAU ----------
+   Huit bandeaux empiles portaient huit copies du meme style en ligne
+   (display:flex, flexWrap:wrap, gap:8, alignItems:center). Huit copies d'une
+   meme intention, c'est huit occasions de diverger — et c'est deja arrive :
+   certains avaient alignItems:flex-start, d'autres non.
+
+   Le titre a une largeur MINIMALE fixe : sans elle, les huit titres commencent
+   a huit abscisses differentes et l'oeil ne trouve plus la colonne. */
+.geld-banner.reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  margin-bottom:8px;padding:8px 14px}
+.geld-banner.reihe>b{min-width:132px;flex-shrink:0}
+.geld-banner.reihe .grow{flex:1}
+@media(max-width:700px){.geld-banner.reihe>b{min-width:0;flex-basis:100%}}
+/* ---------- LE TIROIR DE BEFUND : trois niveaux, une seule forme ----------
+   Il se rendait avec un filet de 3px, un titre en gras et un compte entre
+   parentheses — le tout en styles en ligne. Trois problemes :
+   le titre ne se distinguait pas des lignes qu'il coiffe, « (1) » entre
+   parentheses se lit comme une note et pas comme un compte, et les couleurs
+   de niveau vivaient dans le JSX au lieu de la feuille.
+
+   L'ordre des niveaux a un sens — ce qui EMPECHE, ce qui alerte, ce qu'on
+   ignore — et la forme doit le porter : le fond se fonce avec la gravite,
+   pas seulement le filet. Un lecteur presse doit voir le rouge avant de lire.
+*/
+.befund{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+/* Le filet du niveau NEUTRE en slate2, pas en line : mesure a l'ecran, un filet #EAE5DB sur un fond #F1ECE2 est invisible — deux tons du meme beige.
+   Un accent qu'on ne voit pas n'accentue rien, et les trois niveaux se
+   mettaient alors a se ressembler, ce qui est exactement ce que la hierarchie
+   existe pour empecher. */
+.befund-sek{border-left:3px solid ${C.slate2};border-radius:0 8px 8px 0;
+  padding:6px 10px;background:${C.lineSoft}}
+.befund-sek.verboten{border-left-color:${C.red};background:${C.redSoft}}
+.befund-sek.warnung{border-left-color:${C.amber};background:${C.amberSoft}}
+.befund-kopf{display:flex;align-items:center;gap:6px;font-size:var(--fs-xxs);
+  font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--tx-muted)}
+.befund-sek.verboten .befund-kopf{color:${C.red}}
+.befund-sek.warnung .befund-kopf{color:${C.amber}}
+/* Le compte est un JETON, pas une parenthese : on le voit sans le chercher. */
+.befund-kopf .n{background:#fff;border:1px solid ${C.line};border-radius:999px;
+  padding:0 6px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.befund-zeile{margin-top:3px;font-size:var(--fs-xxs);color:var(--tx-muted);line-height:1.6}
+.befund-zeile b{color:${C.ink};margin-right:6px}
+.wchip.red{background:${C.redSoft};color:${C.red}}.wchip.amber{background:${C.amberSoft};color:${C.amber}}.wchip.blue{background:#E7EEF6;color:${C.blue}}
+
+/* ---------- KPI / Sections ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.kpis.big{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:#fff;border-radius:var(--r);padding:14px 15px;position:relative;overflow:hidden;border:1px solid ${C.line};box-shadow:var(--sh)}
+.kpi .ka{position:absolute;left:0;top:0;bottom:0;width:4px}
+.kpi-row{display:flex;justify-content:space-between;align-items:flex-start}
+.kv{font-size:var(--fs-3xl);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.3px}
+.kv.long{font-size:var(--fs-xl)}
+.kpi{min-width:0}
+.kic{opacity:.75}
+.kl{font-size:var(--fs-3xs);font-weight:var(--fw-text);color:var(--tx-muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px}
+.sec{background:#fff;border-radius:var(--r2);margin-bottom:16px;overflow:hidden;box-shadow:var(--sh);border:1px solid ${C.line}}
+.sec-h{background:${C.shell};display:flex;align-items:center;border-bottom:2px solid ${C.prim}}
+.sec-n{background:${C.prim};color:#221A08;font-weight:900;font-size:var(--fs-sm);padding:9px 13px;min-width:38px;text-align:center}
+.sec-t{color:#fff;font-weight:800;font-size:var(--fs-sm);letter-spacing:.7px;padding:9px 14px}
+.sec-act{margin-left:auto;padding-right:14px}
+.sec-act .linkbtn{color:${C.primSoft}}
+.sec-sub{font-size:var(--fs-sm);color:var(--tx-muted);padding:10px 18px 0}.sec-b{padding:15px 18px}
+.empty{background:#fff;border-radius:var(--r);padding:26px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);border:1.5px dashed ${C.line}}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bl{font-size:var(--fs-md);font-weight:700;width:140px;flex-shrink:0}
+.bt{flex:1;height:18px;background:${C.lineSoft};border-radius:6px;overflow:hidden}
+.bf{height:100%;border-radius:6px;transition:width .3s}
+.bv{font-size:var(--fs-sm);color:var(--tx-muted);font-weight:700;width:100px;text-align:right;font-variant-numeric:tabular-nums}
+/* Tableaux bornés : hauteur max + défilement interne + en-tête collant (lisible quand c'est long) */
+.table-scroll{overflow:auto;max-height:62vh}
+.table-scroll thead th{position:sticky;top:0;z-index:2;background:#fff;border-bottom:none;box-shadow:inset 0 -2px 0 ${C.prim}}
+td.r,th.r{white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
+.tbl th{text-align:left;font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:2px solid ${C.prim};white-space:nowrap}
+.tbl td{padding:8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}.tbl .r{text-align:right}
+/* 12.10.2026 · phase D (M3 : .pet 22 fois, 2,87 et 2,75 en CLAIR sur les
+   beiges #F7F1E3 et #F1ECE2). ENCORE L ACCENT EMPLOYE COMME ENCRE : C.prim
+   est l or des fonds, pas celui des textes. --akzent-tx est le meme or en
+   encre et rend 5,95 et 5,69. Troisieme fois aujourd hui, apres .linkbtn et
+   la mobbar : un jeton d accent ne porte pas du texte. */
+.b{font-weight:800}.pet{color:var(--akzent-tx);font-weight:900}.fns{color:var(--tx-muted)}.mono{font-variant-numeric:tabular-nums}
+.tagfn{background:${C.shell};color:${C.primSoft};font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.km{width:76px;border:1.5px solid ${C.line};border-radius:7px;padding:6px;text-align:right}
+.dayblk{margin-bottom:14px}
+.dayname{font-size:var(--fs-xs);font-weight:900;color:${C.prim};text-transform:uppercase;letter-spacing:.8px;padding-bottom:7px;margin-bottom:4px;border-bottom:1px solid ${C.lineSoft}}
+.drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
+.drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
+.drow.dim{opacity:.45}
+.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}/* R35 Cockpit HEUTE IM EINSATZ (Inhaber, Prod 3.4 ; retour coordination 7510e72b4) : une table calme. Grille aux colonnes FIXES : heure, nom (une ligne, le texte entier au survol), fonction JUSTE apres le nom, puis la Baustelle et le groupe des marques. Les marques (Sakra, presence, voiture, kritisch) forment UN groupe aligne a droite, dans cet ordre, sans trou pour une marque absente. La disposition suit la largeur de la CARTE (requete de conteneur) : une ligne des 700 px ; deux lignes de 380 a 699 px (la carte du Cockpit a 1280 px en fait 476), la Baustelle et les marques sous le nom ; trois en dessous (marques toujours a droite). Sous 1020 px la carte touche le bord droit : marge a droite pour que rien ne passe sous le bouton flottant de l assistant. */.cock-cols .sec-b{container-type:inline-size}.drow.heute-zeile{display:grid;grid-template-columns:6.6rem minmax(0,12rem) 5.2rem minmax(0,1fr);grid-template-areas:\"zeit name fn .\" \". z2 z2 z2\";grid-template-rows:26px 26px;column-gap:10px;row-gap:2px;align-items:center;flex-wrap:nowrap}.drow.heute-zeile>.time-pill{grid-area:zeit;text-align:center;overflow:hidden;text-overflow:ellipsis}.drow.heute-zeile>.w150{grid-area:name;width:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drow.heute-zeile>.tagfn{grid-area:fn;justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis}.heute-z2{grid-area:z2;display:flex;align-items:center;gap:10px;min-width:0}.drow.heute-zeile .heute-z2>.grow{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.heute-marken{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}.heute-marken>*{white-space:nowrap}.heute-marken>.hm-auto{line-height:1}.heute-marken:empty{display:none}@container (min-width:700px){.drow.heute-zeile{grid-template-columns:7rem minmax(0,12rem) 5.2rem minmax(0,1fr);grid-template-areas:\"zeit name fn z2\";grid-template-rows:30px}}@container (max-width:379px){.drow.heute-zeile{grid-template-columns:6.6rem minmax(0,1fr);grid-template-areas:\"zeit name\" \"fn bst\" \". mk\";grid-template-rows:26px 22px 26px}.drow.heute-zeile>.tagfn{justify-self:start}.heute-z2{display:contents}.drow.heute-zeile .heute-z2>.grow{grid-area:bst}.heute-z2>.heute-marken{grid-area:mk;margin-left:0;justify-self:end}}@media(max-width:1020px){.drow.heute-zeile{padding-right:3.75rem}}
+/* 01.10.2026 — LE PLANCHER DE LA COLONNE DE TEXTE (Wortlaut 308 : « ca par
+   exemple c est une honte », capture du Baustellen-Postfach au telephone).
+   CE QUE LE 04.09 VOULAIT, et qui reste vrai : un nom compose ou un nom de
+   fichier SANS ESPACE ne doit plus deborder la ligne. Sa correction avait
+   pose min-width:0 sur .drow .grow.
+   CE QUE CETTE CORRECTION A FABRIQUE, mesure au telephone le 01.10 : avec
+   flex:1 (donc base 0) et plus AUCUN plancher, la colonne de texte se laisse
+   comprimer jusqu a la largeur d une lettre des que ses voisins sont larges —
+   une phrase de quarante caracteres coupee au milieu des mots a cote de deux
+   boutons. Le defaut n avait pas ete vu parce que la regle avait ete jugee
+   sur un NOM DE FICHIER et jamais sur une PHRASE.
+   CE QUE CELLE-CI FAIT : un plancher de 18 caracteres, borne a 100% pour que
+   la colonne passe a sa propre ligne (le flex-wrap du .drow est deja la) au
+   lieu de s ecraser ; et overflow-wrap:anywhere, qui tient la promesse du
+   04.09 pour la chaine sans espace, qui etait son vrai cas. */
+.drow .grow{min-width:min(100%,18ch);overflow-wrap:break-word}
+
+/* ---------- Plan Edit ---------- */
+.plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.conf-pill{background:#fff;border:1.5px solid ${C.line};padding:9px 15px;border-radius:20px;font-size:var(--fs-sm);font-weight:800;color:var(--tx-gold)}
+.addweek{margin-left:auto;display:flex;gap:8px}.addweek .inp{width:150px;padding:9px}
+.print-title{display:none}
+.bcard{background:#fff;border-radius:var(--r2);margin-bottom:14px;overflow:hidden;box-shadow:var(--sh);border:1px solid ${C.line}}
+.bhead{background:${C.shell};padding:10px 14px;display:flex;align-items:center;gap:12px}
+.bname-in{background:transparent;border:none;color:${C.primSoft};font-size:var(--fs-xl);font-weight:900;flex:1}
+.bname-in::placeholder{color:#6b7482}.bname-in:focus{outline:none;border-bottom:1px solid ${C.prim}}
+.bhead-btns{display:flex;gap:7px}
+.hinweis-row{display:flex;align-items:center;gap:10px;background:${C.primPale};padding:9px 14px;border-bottom:1px solid ${C.line}}
+.hinweis-ic{color:${C.primDeep};font-weight:900}
+.hinweis-in{flex:1;border:none;background:transparent;font-size:var(--fs-md);color:${C.ink}}
+.hinweis-in:focus{outline:none}
+.addr-row{display:flex;align-items:center;gap:10px;background:${C.primPale};padding:9px 14px;border-bottom:1px solid ${C.line}}
+.addr-ic{color:${C.primDeep};font-weight:900}
+.kmwrap{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+.kmauto{font-style:normal;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xs);font-weight:900;padding:2px 6px;border-radius:7px;text-transform:uppercase}
+.totrow2 td{border-top:2px solid ${C.prim};background:${C.lineSoft}}
+.daychips{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
+.daychip{border:1.5px solid ${C.line};background:${C.lineSoft};color:var(--tx-muted);font-weight:var(--fw-text);font-size:var(--fs-sm);padding:8px 0;width:46px;border-radius:10px;transition:all .13s}
+.daychip:hover{border-color:${C.slate2}}
+.daychip.on{background:${C.prim};border-color:${C.prim};color:#221A08;box-shadow:0 3px 10px rgba(47,115,119,.3)}
+.edday{padding:11px 14px;border-bottom:1px solid ${C.lineSoft}}
+.edday-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.edday-h b{font-size:var(--fs-md);width:88px}
+.ed-in{border:1.5px solid ${C.line};border-radius:9px;padding:7px 9px;font-size:var(--fs-md);background:#fff}
+.ed-in:focus{outline:none;border-color:${C.prim}}
+.ed-in.t{width:114px}.ed-in.s{width:106px}
+/* LE SELECT DE STATUT SE DIMENSIONNE SUR SON CONTENU.
+   Il valait 132px en dur. Mesure du 15.08 : \"Ausfallschicht unbezahlt\" demande
+   151px de texte, plus la fleche et les marges — le statut le plus lourd de
+   consequence (la Schicht est-elle payee ?) etait le seul qu'on ne pouvait pas
+   lire en entier.
+   Et une largeur fixe ne survit pas a la traduction : le meme libelle fait
+   \"Poste annule non paye\" en francais, plus long encore. Un chiffre en dur
+   dans une feuille de style est un pari sur la langue de celui qui l'a ecrit.
+   width:auto prend la plus large des options, donc toutes les lignes gardent
+   la meme largeur : on ne perd pas l'alignement en gagnant la lisibilite. */
+.st-sel{width:auto;min-width:132px;max-width:100%}
+.chk{display:flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted)}
+.chk.kr.on{color:${C.red}}
+/* Test final 10.08 · S-145 — UNE CASE DE 19 PX NE SE COCHE PAS AVEC DES GANTS.
+   Mesuré à 344 px : la case native fait 13×13 et son label 88×19. Le minimum
+   tactile est 44 px (WCAG 2.5.5). Sur un chantier, en hiver, une cible d'un
+   tiers de la taille se rate — et une case de paie ratée se coche à côté.
+   On agrandit la ZONE, pas le dessin : la case garde son allure, seule la
+   surface qui reçoit le doigt grandit. */
+@media(pointer:coarse),(max-width:560px){
+  .chk{min-height:44px;padding:0 6px;margin:-6px 0}
+  .chk input[type=checkbox]{width:22px;height:22px;flex:0 0 auto}
+}
+.edpers{padding-left:88px}
+.edp-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.edp-row .ed-in{min-width:168px}
+.edp-del{background:transparent;border:none;color:${C.red};font-size:var(--fs-2xl);line-height:1} fieldset.nur-lesen,fieldset.zs-lesend{border:0;padding:0;margin:0;min-width:0}
+.btn-addp{background:${C.lineSoft};border:1.5px dashed ${C.slate2};color:${C.ink2};padding:8px 14px;border-radius:10px;font-size:var(--fs-sm);font-weight:700;transition:all .13s}
+.btn-addp:hover{border-color:${C.prim};color:${C.prim}}
+
+/* ---------- Wochen-Mosaik (7 Tage) ---------- */
+.wm{margin-bottom:16px}
+.wm-lbl{font-size:var(--fs-xs);font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--tx-muted);margin:0 0 12px 2px}
+.wm-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px 2px;flex-wrap:wrap}
+.wm-kw{font-size:var(--fs-lg);font-weight:900;color:${C.ink};letter-spacing:.2px}
+.wm-range{font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted)}
+.wm-found{font-size:var(--fs-xs);font-weight:800;color:var(--tx-gold);background:${C.primPale};border:1px solid ${C.primSoft};padding:2px 9px;border-radius:20px;margin-left:auto}
+.fsearch{margin-bottom:14px}
+.fsearch-bar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:8px 12px;box-shadow:var(--sh)}
+.fsearch-bar:focus-within{border-color:${C.prim};box-shadow:0 0 0 3px rgba(185,154,86,.15)}
+.fsearch-ic{font-size:var(--fs-lg);flex-shrink:0}
+.fsearch-bar input{flex:1;border:none;background:transparent;font-size:var(--fs-lg);color:${C.ink};outline:none;font-weight:600;min-width:0}
+.fsearch-bar input::placeholder{color:${C.slate2};font-weight:500}
+.fsearch-fbtn{background:${C.lineSoft};border:1px solid ${C.line};color:var(--tx-body);font-size:var(--fs-sm);font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.fsearch-fbtn.on{background:${C.primPale};border-color:${C.primSoft};color:var(--tx-gold)}
+.fsearch-x{background:${C.lineSoft};border:none;color:var(--tx-muted);width:28px;height:28px;border-radius:50%;font-size:var(--fs-xl);line-height:1;cursor:pointer;flex-shrink:0}
+.fsearch-x:hover{background:${C.line};color:${C.ink}}
+.fsearch-facets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px;padding:11px 12px;background:#fff;border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh)}
+.fsearch-facets select{border:1.5px solid ${C.line};border-radius:9px;padding:7px 9px;font-size:var(--fs-sm);font-weight:700;color:${C.ink};background:#fff;cursor:pointer}
+.fsearch-facets select:focus{outline:none;border-color:${C.prim}}
+.fsearch-chk{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:800;color:var(--tx-body);background:${C.lineSoft};border:1px solid ${C.line};padding:7px 11px;border-radius:9px;cursor:pointer}
+.wm-warn{font-size:var(--fs-sm);color:#F0C674;flex-shrink:0;margin-left:1px}
+.wm-del{margin-left:2px;background:transparent;border:none;color:#9db0c4;font-size:var(--fs-xl);line-height:1;cursor:pointer;padding:0 2px;opacity:0;flex-shrink:0;transition:opacity .1s}
+.wm-card:hover .wm-del,.wm-card:focus-within .wm-del{opacity:1}
+.wm-del:hover{color:#E3A0A0}
+/* n°326 : la croix qui declenche la cascade ne se peint pas comme celle qui
+   vide un jour. Meme ambre que .wm-warn — le vocabulaire de l'avertissement
+   existe deja dans cette mosaique, on ne lui en invente pas un second. */
+.wm-del.kaskade{color:#F0C674}
+.wm-resize{max-width:980px;margin:8px auto 2px;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none}
+.wm-resize-grip{width:56px;height:5px;border-radius:3px;background:${C.line};transition:background .12s}
+.wm-resize:hover .wm-resize-grip{background:${C.prim}}
+
+/* ---------- WhatsApp-Export (Premium) ---------- */
+.wax-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.wax-prog{margin-left:auto;display:flex;gap:18px;font-size:var(--fs-sm);color:var(--tx-muted);font-weight:700;align-items:center}
+.wax-prog span{display:inline-flex;align-items:center;gap:6px}.wax-prog b{color:${C.ink};font-size:var(--fs-lg)}
+.wax-pd{width:8px;height:8px;border-radius:50%;display:inline-block}.wax-pd.sent{background:${C.green}}.wax-pd.ok{background:${C.green}}
+.wax-grid{display:grid;grid-template-columns:264px 1fr;gap:16px;align-items:start}
+.wax-list{display:flex;flex-direction:column;gap:6px;max-height:74vh;overflow:auto;padding-right:2px}
+.wax-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid ${C.line};border-radius:11px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;transition:all .12s}
+.wax-row:hover{border-color:${C.slate2};box-shadow:var(--sh)}
+.wax-row.on{border-color:${C.prim};box-shadow:0 0 0 2px rgba(185,154,86,.18);background:${C.primPale}}
+.wax-dot{width:9px;height:9px;border-radius:50%;background:${C.slate2};flex-shrink:0}.wax-dot.sent{background:${C.green}}.wax-dot.ok{background:${C.green}}
+.wax-rn{font-size:var(--fs-md);font-weight:800;color:${C.ink};flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wax-rc{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);background:${C.lineSoft};padding:1px 7px;border-radius:20px;flex-shrink:0}
+.wax-tag{font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:20px;flex-shrink:0;letter-spacing:.2px}
+.wax-tag.sent{background:#DCF8C6;color:#0B6B39}.wax-tag.ok{background:${C.greenSoft};color:${C.green}}.wax-tag.off{background:${C.lineSoft};color:var(--tx-muted)}
+.wax-detail{background:#fff;border:1px solid ${C.line};border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.wax-dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
+.wax-dname{font-size:var(--fs-lg);font-weight:900;color:${C.ink};display:flex;align-items:center;gap:8px}
+.wax-dmeta{font-size:var(--fs-xs);color:var(--tx-muted);font-weight:600;margin-top:2px}
+.wax-sentchip{font-size:var(--fs-xxs);font-weight:900;color:#0B6B39;background:#DCF8C6;padding:2px 8px;border-radius:20px}
+.wax-dbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wax-phone{background:#E7DED6;padding:22px 20px;max-height:60vh;overflow:auto}
+/* 12.10.2026 : l'aperçu du plan en image (WhatsApp) et sa bascule Text / Bild. */
+.wax-vorschau{display:flex;gap:8px;padding:10px 20px 0}
+.wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
+.wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
+.wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
+button.btn-wa:disabled{opacity:.55;cursor:default}
+.wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
+.wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
+@media(max-width:760px){.wax-grid{grid-template-columns:1fr}.wax-list{max-height:none}}
+.wm-scroll{overflow:auto;padding-bottom:6px;border-radius:14px}
+.wm-grid{display:grid;grid-template-columns:repeat(7,minmax(168px,1fr));gap:10px;min-width:1080px}
+.wm-col{background:${C.paper};border:1px solid ${C.lineSoft};border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:9px;min-height:200px}
+.wm-col.we{background:${C.lineSoft}}
+.wm-col.today{box-shadow:inset 0 0 0 2px ${C.primSoft}}
+.wm-dh{display:flex;align-items:baseline;gap:7px;padding:2px 2px 10px;border-bottom:1.5px solid ${C.lineSoft}}
+.wm-dh .wm-d{font-size:var(--fs-lg);font-weight:900;color:${C.ink};letter-spacing:.3px}
+.wm-dh .wm-n{font-size:var(--fs-sm);font-weight:700;color:${C.slate2}}
+.wm-col.today .wm-dh{border-bottom-color:${C.prim}}.wm-col.today .wm-d{color:${C.primDeep}}
+.wm-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:0 12px 12px 0;box-shadow:var(--sh);cursor:pointer;height:152px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .12s,transform .12s}
+.wm-card:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.wm-card:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+.wm-card.st-g{border-left-color:${C.green}}.wm-card.st-b{border-left-color:${C.blue}}.wm-card.st-a{border-left-color:${C.amber}}.wm-card.st-r{border-left-color:${C.red}}.wm-card.st-x{border-left-color:${C.slate2}}
+.wm-card-h{background:linear-gradient(120deg,#183258,#22467F);padding:8px 11px;display:flex;align-items:center;gap:7px;flex-shrink:0}
+.wm-rail{width:3px;align-self:stretch;min-height:15px;border-radius:2px;background:linear-gradient(${C.primSoft},${C.prim});flex-shrink:0}
+.wm-name{color:${C.primSoft};font-size:var(--fs-md);font-weight:900;line-height:1.16;flex:1;min-width:0;white-space:normal;overflow-wrap:break-word}
+.wm-multi{font-size:var(--fs-3xs);font-weight:900;color:${C.primSoft};background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.45);padding:1px 6px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.wm-card-b{padding:8px 11px;flex:1;display:flex;flex-direction:column;overflow:hidden}
+.wm-meta{font-size:var(--fs-xs);color:var(--tx-muted);font-weight:600;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-team{display:flex;flex-direction:column;gap:3px;flex:1;overflow:hidden}
+.wm-prow{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);line-height:1.25}
+.wm-fn{font-weight:900;color:var(--tx-gold);background:${C.primPale};padding:1px 6px;border-radius:6px;font-size:var(--fs-3xs);white-space:nowrap;flex-shrink:0}
+.wm-nm{color:var(--tx-body);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.wm-car{font-size:var(--fs-xs);flex-shrink:0} /* T7 23.10 (Wilfrid : « ca doit etre bien visuel ») : le jeton 🏠 de la ligne d equipe de la mosaique, a cote du 🚗 — compact, la grille est dense au telephone. Jetons de statut seuls, aucune couleur en dur. */ .wm-zusatz{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;white-space:nowrap} .wm-uk{display:inline-block;flex-shrink:0;font-size:var(--fs-3xs);line-height:1;padding:1px 3px;border-radius:5px;font-weight:var(--fw-zahl)} .wm-uk.ok{background:var(--st-ok-fl);box-shadow:inset 0 0 0 1px var(--st-ok)} .wm-uk.warn{background:var(--st-warn-fl);box-shadow:inset 0 0 0 1px var(--st-warn)} .wm-uk.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr);box-shadow:inset 0 0 0 1px var(--st-gefahr)}
+.wm-more{font-size:var(--fs-xxs);font-weight:800;color:${C.slate2};margin-top:1px}
+.wm-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px;border-top:1px solid ${C.lineSoft}}
+.wm-conf{font-size:var(--fs-xs);font-weight:800;color:${C.green}}.wm-conf.muted{color:${C.slate2}}
+.wm-flags{display:flex;gap:4px}
+.wm-fl{font-size:var(--fs-3xs);font-weight:900;color:var(--tx-muted);background:${C.lineSoft};padding:2px 6px;border-radius:5px;letter-spacing:.3px}
+.wm-fl.on{color:#fff;background:${C.green}}
+.wm-add{border:1.5px dashed ${C.line};background:none;color:${C.slate2};font-weight:800;font-size:var(--fs-sm);padding:10px;border-radius:10px;cursor:pointer;margin-top:4px}
+.wm-add:hover{border-color:${C.prim};color:${C.primDeep}}
+.wm-free{font-size:var(--fs-md);font-weight:700;color:${C.slate2};text-align:center;padding:16px 0}
+.wm-slot{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.primSoft};border-radius:0 12px 12px 0;box-shadow:var(--sh);cursor:pointer;height:152px;display:flex;flex-direction:column;overflow:hidden;transition:all .14s}
+.wm-slot:hover{border-color:${C.prim};border-left-color:${C.prim};box-shadow:var(--sh2);transform:translateY(-1px)}
+.wm-slot-h{background:linear-gradient(120deg,#1b3560,#274a82);padding:8px 11px;display:flex;align-items:center;gap:7px;flex-shrink:0;opacity:.6;transition:opacity .14s}
+.wm-slot:hover .wm-slot-h{opacity:.92}
+.wm-slot-hn{color:${C.primSoft};font-size:var(--fs-sm);font-weight:800;letter-spacing:.2px}
+.wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
+.wm-slot:hover .wm-slot-ic{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border-color:${C.prim}}
+/* 12.10.2026 · phase D, REPRISE DU MEME JOUR APRES LE JUGEMENT DE M3.
+   ICI VIVAIT TOUTE LA BASE DE .wm-slot-t, ET ELLE ETAIT MORTE EN ENTIER.
+   Au premier passage je n avais retire que sa COULEUR, en laissant les quatre
+   autres proprietes : le juge a releve « recouvert, pas corrige », et il a
+   raison. Une seconde ecriture de .wm-slot-t, plus bas et a specificite
+   egale, redeclare EXACTEMENT ces memes proprietes (font-size, font-weight,
+   letter-spacing, text-transform, transition) et gagne a chaque fois ; son
+   :hover voisin l etait aussi, recouvert par un second :hover identique a la
+   teinte pres. Retirer la couleur d une regle morte et laisser le reste, c est
+   precisement ce que je reproche aux autres : le recouvrement se RETIRE, la
+   regle fautive se reecrit la ou elle est fausse. Les deux lignes partent
+   donc en entier ; le rendu ne bouge pas, et le banc le prouve avant/apres.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-wochenplan.test.js */
+.bcard-flash{outline:3px solid ${C.prim};outline-offset:3px;border-radius:var(--r2)}
+
+/* ---------- Kasten „dessiné\" (Desktop-Edit) ---------- */
+.k2{border:1px solid ${C.line}}
+.k2-head{background:linear-gradient(120deg,${C.shell},${C.shell2});padding:12px 16px;display:flex;align-items:center;gap:12px}
+.k2-rail{width:5px;align-self:stretch;min-height:26px;border-radius:3px;background:linear-gradient(${C.primSoft},${C.prim});flex-shrink:0}
+.k2-name{background:transparent;border:none;color:${C.primSoft};font-size:var(--fs-xl);font-weight:var(--fw-stark);flex:1;letter-spacing:.2px;min-width:80px}
+.k2-name::placeholder{color:#6b7482}.k2-name:focus{outline:none;border-bottom:1px solid ${C.prim}}
+.k2-span{background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.5);color:${C.primSoft};font-size:var(--fs-xs);font-weight:var(--fw-text);padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.k2-hbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;flex-shrink:0;max-width:100%;min-width:0}
+.k2-mini{background:rgba(255,255,255,.08);border:none;color:${C.primSoft};width:30px;height:30px;border-radius:8px;font-size:var(--fs-lg);display:inline-flex;align-items:center;justify-content:center}
+.k2-mini:hover{background:rgba(255,255,255,.16)}.k2-mini.danger{color:#E3A0A0}
+/* 16.10.2026, Wilfrid (« tt les ecrans modifies doivent etre gepruft css ») :
+   un k2-mini qui PORTE UN MOT (Zwilling, Zeile, Zwilling fertig) n entre pas
+   dans un carre de 30 px — le mot debordait sous l icone au telephone. La
+   largeur suit le contenu ; le carre reste le plancher des boutons a icone. */
+.k2-hbtns .k2-mini{width:auto;min-width:30px;padding:0 8px;gap:6px;white-space:nowrap}
+.k2-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:${C.primPale};padding:8px 16px;border-bottom:1px solid ${C.line}}
+.k2-ic{color:${C.primDeep};font-weight:var(--fw-stark);flex-shrink:0}
+.k2-in{border:1.5px solid ${C.line};border-radius:9px;padding:7px 9px;font-size:var(--fs-md);background:#fff;color:${C.ink}}
+.k2-in:focus{outline:none;border-color:${C.prim};box-shadow:0 0 0 3px rgba(185,154,86,.15)}
+.k2-in.flat{border:none;background:transparent;flex:1;padding:5px 0;min-width:80px}.k2-in.flat:focus{box-shadow:none}
+/* 16.10.2026 : sur le bandeau beige un champ nu se lisait comme du texte mort
+   et se tronquait au telephone — le filet dit « ici on ecrit ». */
+.k2-strip .k2-in.flat{border-bottom:1px dashed ${C.primSoft};border-radius:0}
+.k2-strip .k2-in.flat:focus{border-bottom:1px solid ${C.prim}}
+.k2-paar{display:flex;align-items:center;gap:10px;flex:1 1 230px;min-width:min(100%,230px)}
+.k2-rechnr{max-width:180px;flex:0 1 180px}
+.k2-in.t{width:120px}.k2-in.s{width:110px}.k2-in.grow{flex:1;min-width:150px}
+.k2-days{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
+.k2-day{padding:13px 16px;border-bottom:1px solid ${C.lineSoft}}
+.k2-dayh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.k2-dn{font-size:var(--fs-md);font-weight:var(--fw-stark);color:${C.ink};min-width:78px}
+.k2-logi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.k2-teamwrap{overflow-x:auto}
+.k2-team{width:100%;border-collapse:collapse;min-width:540px}
+.k2-team th{font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:var(--tx-muted);font-weight:800;text-align:left;padding:0 8px 7px;border-bottom:2px solid ${C.prim}}
+.k2-team th.c{text-align:center;min-width:46px}
+.k2-team td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}
+/* Capture du 11.09.2026 : cette colonne d'action ne porte presque toujours
+   qu'une croix de suppression -- \"width:46px\" (une largeur FIXE) lui allait
+   donc. Le Material y ajoute EN PLUS, parfois, un jeton de statut rouge
+   (\"nicht im Bestand\", \"fehlt X\") : force dans 46px avec l'overflow-wrap
+   anywhere du jeton (.wchip), le mot se repliait lettre par lettre --
+   \"NI / CHT / IM / BEST / AN / D\" a l'ecran de Wilfrid -- au lieu de revenir
+   a la ligne entre deux MOTS. min-width (au lieu de width) laisse la colonne
+   grandir jusqu'au mot le plus long quand il le faut, comme .absenz-tbl le
+   fait deja plus bas dans ce fichier ; les lignes qui n'ont que la croix ne
+   changent pas. Jamais d'abreviation : le libelle reste entier. */
+.k2-team td.c{text-align:center;min-width:46px}
+/* 12.09.2026 — LA PASTILLE DE COVOITURAGE SE CASSAIT EN DEUX. Dans la colonne
+   « 🚗 » du plan (46 px), .wchip porte overflow-wrap:anywhere — utile pour
+   les longues pastilles de la colonne Unterkunft, fatal pour celle-ci : le
+   pictogramme restait en haut et la lettre (F, M, !, V) tombait dessous, hors
+   de la ligne. Un pictogramme et sa lettre sont UN mot : ils ne se coupent
+   pas, et leur colonne prend la largeur qu'il leur faut. */
+.k2-team td.k2-auto{white-space:nowrap}
+.wchip.fg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;overflow-wrap:normal;padding:3px 6px;vertical-align:middle}
+.k2-in.cell{width:100%}
+.k2-team td .wchip{margin-left:6px}
+.k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:var(--tx-muted);font-weight:800}
+.k2-mat{min-width:460px}
+/* Meme capture : dans cette colonne du Material, la pastille rouge partageait
+   la meme ligne que la croix de suppression (juste apres elle, cote a cote)
+   -- c'est ce partage qui ecrasait le mot avant meme que min-width n'entre
+   en jeu. Elle passe sur sa propre ligne, sous la croix. */
+.k2-mat td.c .wchip{display:block;margin:4px 0 0;white-space:nowrap}   /* 11.09 17 h 20, mesure d écran : 2,8 lignes à 108 px de colonne ; la colonne grandit, le mot ne se coupe plus */
+.k2-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;background:${C.lineSoft};border-top:1px solid ${C.line}}
+.k2-chk{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-sm);font-weight:800;color:var(--tx-body);background:#fff;border:1px solid ${C.line};padding:5px 10px;border-radius:20px;cursor:pointer}
+.k2-chk.kr.on{color:${C.red};border-color:${C.red}}
+.k2-flags{margin-left:auto;display:flex;gap:8px}
+.k2-close{background:${C.primPale};border:1px solid ${C.primSoft};color:var(--tx-gold);font-size:var(--fs-xs);font-weight:var(--fw-text);padding:6px 11px;border-radius:8px;white-space:nowrap;cursor:pointer}
+.k2-close:hover{background:#fff}
+.k2-full{margin:0;box-shadow:var(--sh2)}
+.k2-modal{position:fixed;inset:0;z-index:1000;background:rgba(8,14,22,.6);overflow-y:auto;padding:22px 14px}
+.k2-modal-panel{max-width:920px;margin:0 auto}
+.k2-below{max-width:960px;margin:20px auto 0;scroll-margin-top:14px}
+.k2-detail{max-width:980px;margin:22px auto 0;scroll-margin-top:14px}
+.k2-ph{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 22px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.55;background:#fff;border:1.5px dashed ${C.line};border-radius:16px;max-width:520px;margin:0 auto}
+.k2-ph-ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-3xl)}
+/* 16.10.2026 : l etat vide n est pas un heros — en RANGEE discrete au lieu
+   d un medaillon centre dans 28 px de vide, au bureau comme au telephone. */
+.k2-empty{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.5}
+.k2-empty-ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-lg);flex-shrink:0}
+/* ⛽ Kraftstoff & Tankbelege im Baustellenkasten (Dossier chantier, lecture seule) */
+.k2-fuel{padding:2px 16px 14px}
+.k2-fuelsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 13px;background:${C.primPale};border:1px solid ${C.primSoft};border-radius:10px;font-size:var(--fs-md);color:${C.ink}}
+.k2-fuelsum b{font-weight:900;color:${C.primDeep}}
+.k2-fuelsum-l{font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:var(--tx-muted);font-weight:800}
+.k2-fuelsum-sep{color:var(--tx-muted)}
+.k2-fuelsum .fns{margin-left:auto}
+.k2-tblist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.k2-tblist li{padding:9px 12px;background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.amber};border-radius:9px;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body)}
+.k2-tblist li>div{margin-top:5px}
+.k2-tblist li .lnp-akt{margin-top:7px}
+.k2-tb-ma{font-weight:800;color:${C.ink}}
+.k2-tb-note{color:var(--tx-body)}
+[data-theme=dark] .k2-tblist li{background:#161C26;border-color:#28323F;border-left-color:${C.amber}}
+.bcard.k2{scroll-margin-top:12px}
+
+/* ---------- Matrix ---------- */
+.matrix-scroll{overflow:auto;background:#fff;border-radius:var(--r2);border:1px solid ${C.line};box-shadow:var(--sh)}
+.matrix{border-collapse:collapse;font-size:var(--fs-sm);min-width:100%}
+.matrix th,.matrix td{border:1px solid ${C.lineSoft};text-align:center;padding:0}
+.matrix .stick{position:sticky;left:0;background:${C.shell};color:#fff;text-align:left;padding:8px 12px;font-weight:800;z-index:2;min-width:168px}
+.matrix thead .stick{z-index:3}
+.kwcol{background:${C.shell2};color:#fff;font-weight:800;padding:7px 6px;cursor:pointer;white-space:nowrap;font-size:var(--fs-xs);min-width:64px}
+.kwcol small{display:block;color:#8894A2;font-size:var(--fs-3xs);margin-top:3px}.kwcol:hover{background:${C.prim}}
+.mcell{height:42px;min-width:54px;vertical-align:middle;line-height:1.15}
+.mcell.has b{display:block;font-size:var(--fs-md)}.mcell.has span{display:block;font-size:var(--fs-3xs);opacity:.75}
+.mcell.tot{background:${C.lineSoft};font-weight:800;color:var(--tx-muted)}
+.totrow .stick{background:${C.prim};color:#221A08}
+.sumcol{background:${C.lineSoft};font-weight:900;color:var(--tx-gold);padding:6px 10px;position:sticky;right:0;min-width:70px}
+
+/* ---------- WhatsApp ---------- */
+.wa-card{background:#fff;border-radius:var(--r2);margin-bottom:14px;overflow:hidden;border:1.5px solid ${C.line};box-shadow:var(--sh)}
+.wa-card.sent{border-color:#BBD8BD;background:linear-gradient(180deg,#fff,#F7FBF7)}
+.wa-head{padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid ${C.lineSoft}}
+.wa-name{font-size:var(--fs-lg);font-weight:900}.wa-meta{font-size:var(--fs-sm);color:var(--tx-muted);margin-top:3px}
+.conf-badge{background:${C.greenSoft};color:${C.green};font-size:var(--fs-xxs);font-weight:900;padding:3px 9px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.wa-btns{display:flex;gap:8px}
+.btn-wa{display:inline-flex;align-items:center;gap:7px;background:#25D366;color:#0A2E1F;padding:10px 14px;border-radius:11px;font-weight:900;font-size:var(--fs-md);box-shadow:0 4px 12px rgba(37,211,102,.35)}
+.wa-msg{background:${C.lineSoft};margin:0;padding:13px 17px;font-size:var(--fs-sm);line-height:1.6;font-family:inherit;white-space:pre-wrap;color:${C.ink2}}
+
+/* ---------- Anträge ---------- */
+.antrag-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid ${C.lineSoft}}
+.antrag-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-xl);color:#fff;flex-shrink:0}
+.antrag-ic.sm{width:30px;height:30px;border-radius:9px;font-size:var(--fs-lg)}
+/* .antrag-ic portait sa couleur EN LIGNE dans le JSX ; le bleu de la maison
+   devient une classe, comme ses soeurs. Blanc sur le bleu de la maison : 6,1:1. */
+.antrag-ic.blau{background:${C.blue}}
+.antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:var(--tx-body);margin-top:3px}
+.antrag-m{font-size:var(--fs-xs);color:var(--tx-muted);margin-top:4px}
+.antrag-btns{display:flex;gap:8px}
+.antrag-btns .ok{background:${C.green};color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
+.antrag-btns .no{background:#fff;color:${C.red};border:1.5px solid #EACBCB;padding:9px 14px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
+.stpill{font-size:var(--fs-xxs);font-weight:900;padding:5px 11px;border-radius:11px;text-transform:uppercase}
+.stpill.g{background:${C.greenSoft};color:${C.green}}.stpill.r{background:${C.redSoft};color:${C.red}}
+.param-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* ---------- MA App ---------- */
+.maapp{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:${C.paper}}
+.mahead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:${C.shell};position:sticky;top:0;z-index:20}
+.mahead-l{display:flex;gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,${C.prim},${C.primDeep});color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:var(--fs-lg)}
+.ma-name{color:#fff;font-size:var(--fs-xl);font-weight:900}.ma-sub{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700}
+.macontent{flex:1;padding:14px 14px 130px}
+/* n°303 · Wortlaut 162 — le MOT de la vue empruntée. Il tient tout en haut de
+   l'ecran, il ne cache rien, et il dit ou l'on agit : sur son propre ecran. */
+.ma-nurlesen{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:10px 12px;border-radius:12px;
+  background:#F3F1E9;border:1px solid #E2D9BD;color:${C.ink}}
+.ma-nurlesen b{font-size:var(--fs-sm);font-weight:900;letter-spacing:.2px}
+.ma-nurlesen span{font-size:var(--fs-xxs);font-weight:600;line-height:1.45;color:var(--tx-muted)}
+.filebtn.is-gesperrt{opacity:.5;cursor:not-allowed}
+/* PROPRIETAIRE : coquille (App). La barre d onglets appartient au cadre de
+   l app — aucune grammaire de module ne la redefinit. */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid ${C.line};display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;color:${C.slate2};font-size:var(--fs-xxs);font-weight:800}
+.tabbar button.on{color:${C.prim}}
+.tabbar button.on svg{filter:drop-shadow(0 2px 5px rgba(47,115,119,.4))}
+.ma-week{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ma-hsum{font-size:var(--fs-sm);font-weight:800;color:var(--tx-muted)}
+.next-card{border-radius:var(--r2);padding:14px 16px;color:#fff;background:linear-gradient(135deg,${C.shell2},${C.shell});box-shadow:var(--sh2);margin-bottom:10px}
+.next-card.d1,.next-card.today{background:linear-gradient(155deg,#7A1A1A,${C.red})}
+.next-card.d3{background:linear-gradient(135deg,#9A4E17,${C.amber})}
+.next-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.next-kick{font-size:var(--fs-3xs);font-weight:900;letter-spacing:1.4px;color:rgba(255,255,255,.8)}
+.next-count{font-size:var(--fs-sm);font-weight:800;color:${C.primSoft}}
+.next-main{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:7px;flex-wrap:wrap}
+.next-main b{font-size:var(--fs-xl)}.next-main span{font-size:var(--fs-sm);opacity:.9}
+.next-psa{margin-top:9px;font-size:var(--fs-sm);background:rgba(255,255,255,.14);padding:8px 10px;border-radius:10px;line-height:1.4}
+.next-psa.soft{background:rgba(255,255,255,.1)}
+.wecker-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.btn-ics,.btn-notif{border:none;border-radius:14px;padding:12px;font-weight:900;font-size:var(--fs-sm);text-align:left;line-height:1.25}
+.btn-ics{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;box-shadow:0 6px 16px rgba(194,154,75,.35)}
+.btn-notif{background:#fff;border:1.5px solid ${C.line};color:${C.ink}}
+.btn-notif.on{border-color:${C.green};color:${C.green}}
+.btn-ics small,.btn-notif small{display:block;font-weight:600;font-size:var(--fs-xxs);opacity:.75;margin-top:3px}
+:root{--lila:${C.lilac};--lila-fl:${C.lilacSoft}}.autochip{background:var(--lila-fl);color:var(--lila);padding:10px 14px;border-radius:12px;font-size:var(--fs-sm);font-weight:700;margin-bottom:10px}
+.mdays{}
+.mday{margin-bottom:12px}.mday.off{opacity:.5}
+.mday-h{display:flex;align-items:center;gap:10px;padding:4px 2px 7px}
+.mday-date{width:38px;height:38px;border-radius:12px;background:#fff;border:1.5px solid ${C.line};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mday-date b{font-size:var(--fs-lg)}.mday-date em{font-size:var(--fs-3xs);color:var(--tx-muted);font-style:normal;font-weight:800}
+.mday.today .mday-date{background:${C.prim};border-color:${C.prim}}
+.mday.today .mday-date b,.mday.today .mday-date em{color:#fff}
+.mday-name{font-size:var(--fs-sm);font-weight:900;text-transform:uppercase}
+.today-dot{background:${C.prim};color:#221A08;font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:8px;margin-left:8px;font-style:normal}
+.frei{color:${C.slate2};font-style:italic;font-size:var(--fs-sm);margin-left:auto}
+.mcard{background:#fff;border-radius:var(--r);padding:13px;margin-bottom:8px;border:1px solid ${C.line};border-left:4px solid ${C.prim};box-shadow:var(--sh)}
+.mc-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;gap:10px}
+.mc-t b{font-size:var(--fs-lg)}.mc-time{font-size:var(--fs-md);font-weight:900;color:${C.prim};white-space:nowrap;font-variant-numeric:tabular-nums}
+.mc-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mc-k{font-size:var(--fs-sm);color:var(--tx-muted)}
+.mc-kollegen{margin-top:8px;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:600}
+/* 21.10.2026, Wortlaut 552 : la ligne du vehicule de la carte de Schicht prend
+   le jeton de la voiture (.autochip), resserre a la taille d une ligne. */
+.mc-fahrzeug{margin:8px 0 0;padding:6px 10px;border-radius:9px}
+.mc-hinweis{margin-top:8px;background:${C.primPale};color:var(--tx-gold);border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);font-weight:700}
+.ma-warn{margin-top:8px;background:${C.redSoft};color:${C.red};border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);font-weight:800}
+.mc-acc{margin-top:9px;border-top:1px dashed ${C.line};padding-top:8px}
+.acc{width:100%;background:${C.lineSoft};border:none;border-radius:10px;padding:9px 11px;font-size:var(--fs-sm);font-weight:800;display:flex;align-items:center;gap:8px;margin-top:6px;color:${C.ink}}
+.acc i{font-style:normal;background:${C.shell};color:${C.primSoft};font-size:var(--fs-3xs);padding:1px 7px;border-radius:8px}
+.acc .chev{margin-left:auto;transition:transform .15s;color:var(--tx-muted)}
+.acc.open .chev{transform:rotate(180deg)}
+.acc-list{margin:6px 0 2px;padding:2px 0 2px 6px;list-style:none}
+.acc-list li{font-size:var(--fs-sm);padding:5px 8px 5px 24px;position:relative;line-height:1.4}
+.acc-list li:before{content:\"☐\";position:absolute;left:4px;color:${C.prim};font-weight:900}
+.acc-list.safe li:before{content:\"›\";color:${C.prim}}
+.cbar{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:100%;max-width:520px;padding:12px 14px;background:linear-gradient(transparent,${C.paper} 30%);z-index:25}
+.cbtn{width:100%;background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:14px;border-radius:14px;font-size:var(--fs-lg);font-weight:900;box-shadow:0 8px 22px rgba(47,107,51,.35)}
+.cbtn:disabled{background:${C.slate2};box-shadow:none;color:${C.ink}} /* W3 · 27.10 : blanc sur gris = 2,6:1 (« Diese Woche keine Einsätze ») ; l'encre passe 6:1 dans les deux thèmes */
+.cok{width:100%;background:#fff;color:${C.green};border:2px solid ${C.green};padding:12px;border-radius:14px;font-size:var(--fs-lg);font-weight:900;text-align:center}
+.konto .kpis{grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+.spark{width:100%;display:block}
+.spark-legend{display:flex;justify-content:space-between;font-size:var(--fs-xxs);color:var(--tx-muted);font-weight:700;margin-top:4px}
+.antr-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.antr-btns.big{margin-bottom:14px}
+.antr-btns button{background:#fff;border:1.5px solid ${C.line};border-radius:14px;padding:14px 6px;font-size:var(--fs-3xl);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .13s,border-color .13s;box-shadow:var(--sh)}
+.antr-btns button:hover{transform:translateY(-1px);border-color:${C.prim}}
+.antr-btns span{font-size:var(--fs-xs);font-weight:800;color:${C.ink}}
+.antr-list{background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:6px 14px;box-shadow:var(--sh)}
+.antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}
+.antr-item:last-child{border-bottom:none}
+.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px}
+.st-chip{font-size:var(--fs-3xs);font-weight:900;padding:4px 9px;border-radius:10px;text-transform:uppercase}
+.st-chip.eingereicht{background:${C.amberSoft};color:${C.amber}}
+.st-chip.genehmigt{background:${C.greenSoft};color:${C.green}}
+.st-chip.abgelehnt{background:${C.redSoft};color:${C.red}}
+.prof-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-md)}
+.prof-row span{color:var(--tx-muted);font-weight:600}
+.modal-bg{position:fixed;inset:0;background:rgba(16,19,25,.55);display:flex;align-items:center;justify-content:center;z-index:50;backdrop-filter:blur(3px);padding:14px;box-sizing:border-box}
+.modal{background:#fff;border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:flIn .26s cubic-bezier(.2,.9,.3,1.15)}
+/* UPDATE 2 · 29.09.2026 (clause 219) — LA SEULE RÈGLE DE STYLE DE LA MISSION B4.
+   Le panneau de Schicht et l'aperçu d'import portent des tableaux et des
+   champs longs ; 520 px les coupait en colonnes d'un mot. Seule max-width
+   change : le width:100% d'au-dessus garde la pleine largeur du téléphone,
+   et .modal-bg garde sa gouttière de 14 px — sous 430 px rien ne déborde,
+   parce qu'aucune largeur EN PIXELS n'est imposée ici.
+   (Aucun accent grave dans ce fichier : il refermerait le gabarit.) */
+.modal.modal-weit{max-width:880px}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.modal-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-xl)}
+.modal-x{margin-left:auto;background:none;border:none;font-size:var(--fs-4xl);color:var(--tx-muted);line-height:1}
+.modal-b{--modal-b-oben:16px;padding:var(--modal-b-oben) 18px 24px;display:flex;flex-direction:column}
+.modal-b .btn-prim{margin-top:14px}
+
+/* ---------- Print ---------- */
+@media print{
+ .no-print,.side,.mainbar,.toasts{display:none!important}
+ .print-only{display:inline!important}
+ .shell{display:block}.content{padding:0;max-width:none}
+ .table-scroll{max-height:none!important;overflow:visible!important}
+ .table-scroll thead th{position:static!important}
+ .app-bg{background:#fff}
+ .print-title{display:block;font-size:var(--fs-xl);font-weight:900;margin-bottom:12px}
+ .bcard{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+ .edday{border-bottom:1px solid #ddd}
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1020px){.shell{grid-template-columns:var(--side-w-eng) 1fr}.kpis.big{grid-template-columns:repeat(4,1fr)}.cock-cols{grid-template-columns:1fr}}
+@media(max-width:820px){
+ .login{grid-template-columns:1fr}.lg-brand{padding:34px 24px}.lg-brand h1{font-size:42px}
+ .shell{grid-template-columns:1fr}
+ /* Ici vivait une règle \".side{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;…}\"
+    (barre de navigation en bas d'écran). Retirée le 23.09.2026 : code mort. L'aside est toujours rendu avec les
+    deux classes \"side no-print\" (App.jsx), et sur toute la plage 0 à 820 px la règle \".side.no-print\" du tiroir,
+    dans le bloc @media(max-width:1020px) plus bas, la supplantait entièrement : elle pose les dix mêmes propriétés
+    avec deux classes contre une, plus !important sur position et flex-direction, sous une requête qui ne dépend
+    que de la largeur. Morte depuis l'arrivée du tiroir mobile (commit e0c31dca). Vérifié hors ligne par simulation
+    de cascade (93 largeurs de 240 à 1100 px, tiroir ouvert et fermé, thème clair et sombre) : aucune valeur
+    calculée ne change ; témoin positif, retirer le tiroir en change 5 560. */
+ /* 23.09.2026 : ici vivaient aussi cinq règles de l'ancienne barre du bas, retirées comme code mort :
+    \".side-brand,.side-foot .mode-pill,.side-out span{display:none}\", \".side-nav{flex-direction:row;…}\",
+    \".side-nav button.on:before{…bottom:0;height:3px}\", \".side-foot{flex-direction:row;padding:0}\" et
+    \".side-out{border:none;padding:8px}\". Le tiroir, dans le second bloc @media(max-width:1020px) plus bas,
+    les supplante toutes (!important ou deux classes contre une), et le \"flex-direction:row\" du pied reste posé
+    par la règle \".side-foot\" du premier bloc 1020px. Preuve dans un vrai navigateur (page de banc, iframes de
+    320 à 1280 px, tiroir ouvert et fermé, thème clair et sombre) : retirées ensemble avec les six du bloc
+    1020px, aucune propriété calculée ni aucun rectangle ne change ; témoins positifs vivants. La règle
+    \".side-nav button\" qui suit RESTE : elle donne encore min-width:58px aux en-têtes de groupe (.side-grp-h). */
+ .side-nav button{flex-direction:column;gap:3px;font-size:var(--fs-3xs);padding:7px 6px;min-width:58px}
+ .content{padding:16px 14px 96px}
+ .kpis,.kpis.big{grid-template-columns:repeat(2,1fr)}
+ .param-grid{grid-template-columns:1fr}
+ .edpers{padding-left:0}.addweek{margin-left:0;width:100%}
+ .mainbar{padding:12px 14px}
+}
+
+/* ===== V8 ===== */
+/* Logo COULEUR d'origine (train Josan-Bahnbetrieb) sur pastille blanche pour
+   rester lisible sur le fond navy (Wortlaut 18.07 : « ce logo entièrement »). */
+.logo-chip{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex;align-items:center;
+  box-shadow:0 5px 16px -7px rgba(6,20,38,.55),inset 0 0 0 1px rgba(194,154,75,.3)}
+.logo-chip img{display:block}
+.av-img{border-radius:13px;object-fit:cover;display:block;background:#fff}
+.q-chip{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:var(--fs-sm);padding:6px 14px;border-radius:999px;margin:12px 0 4px;letter-spacing:.4px}
+.q-mini{font-size:var(--fs-3xs);font-weight:800;letter-spacing:1px;color:${C.sky};padding:2px 18px 10px}
+.side-brand{padding:16px 18px 4px}
+.side-grp{margin-bottom:4px}
+.side-grp-l{font-size:var(--fs-3xs);letter-spacing:1.3px;color:#51678A;font-weight:800;padding:12px 18px 5px}
+.mainbar-t{font-weight:900;font-size:var(--fs-lg);color:${C.ink};letter-spacing:.2px}
+.kpi-row{display:flex;align-items:center;justify-content:space-between}
+.kic{opacity:.5}
+.lg-logo{margin-bottom:16px}
+.lg-div{height:1px;background:${C.line};margin:18px 0 14px}
+.lg-src{display:flex;gap:10px;flex-wrap:wrap}
+.errbox{background:${C.redSoft};color:${C.red};font-size:var(--fs-sm);font-weight:700;padding:9px 12px;border-radius:10px;margin:4px 0 10px}
+.seg2{display:inline-flex;background:${C.lineSoft};border-radius:12px;padding:3px;gap:3px}
+.seg2 button{border:none;background:transparent;padding:9px 16px;border-radius:9px;font-weight:800;font-size:var(--fs-sm);color:var(--tx-muted);cursor:pointer;font-family:inherit}
+.seg2 button.on{background:#fff;color:var(--tx-gold);box-shadow:0 1px 5px rgba(10,27,46,.14)}
+.seg2.wide{display:flex;width:100%;margin-bottom:12px}
+.seg2.wide button{flex:1 1 auto}
+.mp{display:inline-flex;align-items:center;gap:8px}
+.mp.center{display:flex;justify-content:center;margin-bottom:14px}
+.mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
+.mp button:disabled{opacity:.3;cursor:default}
+.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:var(--tx-body);min-width:160px;text-align:center}
+.sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:var(--tx-gold);font-weight:var(--fw-text);font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
+.ed-line2{display:flex;gap:8px;margin:-2px 0 10px;padding-left:88px}
+.ed-line2 .grow{flex:1;min-width:120px}
+.st-big{display:inline-block;margin:4px 8px 4px 0;padding:8px 13px;border-radius:10px;font-size:var(--fs-sm);font-weight:700}
+.st-big.g{background:${C.greenSoft};color:${C.green}}.st-big.a{background:${C.amberSoft};color:${C.amber}}
+.st-big.r{background:${C.redSoft};color:${C.red}}.st-big.n{background:${C.lineSoft};color:${C.slate}}
+.msgs-layout{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start}
+.msgs-list{background:#fff;border:1px solid ${C.line};border-radius:16px;overflow:hidden}
+.msgs-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:none;border-bottom:1px solid ${C.lineSoft};background:#fff;cursor:pointer;text-align:left;font-family:inherit}
+.msgs-item:last-child{border-bottom:none}
+/* 12.10.2026 · meme decision pour la ligne ouverte du fil. Son voile sombre
+   avait DEUX defauts et non un : K14 l a mesure a 14 % d opacite, ce qui le
+   composait en un gris-charbon presque confondu avec le fond de la page (il
+   ne disait donc pas bien la selection) et faisait rater les six teintes.
+   Une ligne selectionnee se dit par sa BARRE laterale, l idiome des listes,
+   qui ne recouvre aucun point : le fond reste celui du repos dans les deux
+   themes. */
+.msgs-item.on{box-shadow:inset 3px 0 0 var(--fokus);font-weight:700}
+.mi-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mi-body b{font-size:var(--fs-md);color:${C.ink}}
+.mi-body em{font-style:normal;font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-thread{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:14px;display:flex;flex-direction:column;min-height:440px}
+.bubbles{flex:1;overflow:auto;max-height:56vh;display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+/* PROPRIETAIRE : kommunikation (fil de messages). Toute autre grammaire qui
+   veut une bulle passe par ces classes — elle ne les redefinit pas. */
+.bub{max-width:80%;background:${C.lineSoft};border-radius:14px 14px 14px 4px;padding:9px 12px;align-self:flex-start}
+/* 05.09 : blanc sur l or plein (#B0893C) lisait 3,2:1 — sous la loi. Meme
+   famille, un cran plus clair, et l encre de la maison par-dessus : 7,8:1. */
+.bub.me{background:${C.primSoft};color:${C.ink};border-radius:14px 14px 4px 14px;align-self:flex-end}
+.bub-t{font-size:var(--fs-md);line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.bub-m{font-size:var(--fs-3xs);opacity:.65;margin-top:3px;font-weight:700}
+.bub-n{display:flex;align-items:center;gap:6px;font-size:var(--fs-xxs);font-weight:800;color:${C.primDeep};margin-bottom:4px}
+.chat-input{display:flex;gap:8px;margin-top:10px}
+.chat-input .inp{flex:1;margin:0}
+/* 01.10.2026 · Wortlaut 318 — CETTE REGLE N A PLUS BESOIN DE FORCER LA
+   CASCADE. Elle portait DEUX fois la cascade forcee, uniquement pour defaire
+   le width:100% que .btn-prim prenait d office ; le defaut etant corrige a la
+   racine, les deux tombent, et le plafond de la maison descend d autant.
+   ET SA CIBLE ATTEINT ENFIN LE POUCE : sans rembourrage vertical, ce bouton
+   mesurait DIX-HUIT pixels de haut — mesure a l ecran, a 1 440 px comme a
+   375 — pour une regle de maison qui en exige quarante-quatre. Le defaut est
+   anterieur a ce lot ; il se ferme ici parce qu on ne laisse pas un rouge
+   derriere soi. */
+.sendbtn{width:auto;padding:0 16px;min-height:var(--tap);display:flex;align-items:center;justify-content:center}
+.chatwrap{max-width:780px;margin:0 auto}
+.team-strip{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.team-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid ${C.line};border-radius:999px;padding:3px 10px 3px 4px;font-size:var(--fs-xs);font-weight:700;color:${C.ink}}
+.team-pill em{font-style:normal}
+/* P6 — Chat par Schicht (liste des Schichten = fils de discussion) */
+.chat-schichtliste{display:flex;flex-direction:column;gap:10px}
+.chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s;flex-shrink:0}/* 26.10.2026 — « corrige ceci urgemment » : depuis fcf0c2e11 (25.10, D2) la liste est bornée et défile, et au téléphone « button{min-height:44px} » (l.4856) remplace le minimum automatique d'un élément flex — les cartes, des <button>, s'écrasaient à 44 px et l'équipe passait SOUS la carte suivante (mesuré : boîte 47 px, contenu 98 px, 9/9). Une carte ne rétrécit jamais : c'est la liste qui défile. Posé en fin de ligne : le fichier garde ses 21440 lignes. */
+.chat-schicht-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
+/* 12.09.2026 — LE COURRIER DES MITARBEITER (ordre de Wilfrid : écrire à une
+   Abteilung, et un écran de réception côté Disposition). */
+.chat-abt{margin-bottom:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:16px;background:${C.card}}
+.chat-abt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
+.chat-abt-h b{font-size:var(--fs-lg);color:var(--tx-body)}
+.chat-abt-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.chat-abt-karte{display:flex;align-items:center;gap:9px;text-align:left;width:100%;background:#fff;
+  border:1px solid ${C.line};border-radius:12px;padding:9px 11px;cursor:pointer;position:relative}
+.chat-abt-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
+.chat-abt-karte.neu{border-color:${C.prim};background:${C.skyPale}}
+.chat-abt-karte.archiv{opacity:.72}
+.cak-ic{font-size:var(--fs-2xl);line-height:1}
+.cak-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cak-txt b{font-size:var(--fs-md);color:${C.ink}}
+.cak-txt small{font-size:var(--fs-xxs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}
+.chat-abt-archiv{margin-top:10px}
+.chat-abt-archiv summary{cursor:pointer;font-size:var(--fs-sm);font-weight:800;color:var(--tx-muted);padding:4px 0}
+.chat-post-zeile{display:flex;align-items:stretch;gap:8px}
+.chat-post-zeile .chat-schicht-karte{flex:1;min-width:0}
+.chat-post-zeile>.btn-ghost{flex:0 0 auto;align-self:center;white-space:nowrap}
+.chat-schicht-karte.neu{border-color:${C.prim}}
+.chat-schicht-karte.archiv{opacity:.72;background:${C.paper}}
+[data-theme=dark] .chat-abt{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .chat-abt-karte{background:#151B24;border-color:#28323F}
+[data-theme=dark] .cak-txt b{color:#D8DFE9}
+.csk-head{display:flex;align-items:center;gap:8px}
+.csk-bst{font-weight:900;font-size:var(--fs-lg);color:${C.primDeep};flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csk-tag{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.csk-tag.aktiv{background:#E9F3EA;color:${C.green}}
+.csk-tag.archiv{background:${C.lineSoft};color:var(--tx-muted)}
+.csk-badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.csk-meta{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
+.csk-team{display:flex;flex-wrap:wrap;gap:5px}
+.csk-pill{display:inline-flex;align-items:center;gap:5px;background:${C.lineSoft};border-radius:999px;padding:2px 9px 2px 3px;font-size:var(--fs-xs);font-weight:700;color:${C.ink}}
+.chat-fil-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cfh-titel{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.cfh-titel b{font-size:var(--fs-lg);color:${C.primDeep};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfh-titel .fns{font-size:var(--fs-xs)}
+.chat-team-strip .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit}
+.chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
+.chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px;flex:0 0 auto}.chat-team-zeile .chat-team-pill em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-team-strip,.chat-team-liste{margin-bottom:10px}
+.chat-team-liste{display:flex;flex-direction:column;gap:8px;--ctz-pastille:minmax(0,13.5rem);--ctz-geste:32px}
+.chat-team-zeile{display:grid;grid-template-columns:var(--ctz-pastille) max-content;align-items:center;gap:10px;justify-content:start}
+.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;box-sizing:border-box;width:100%;min-width:0;justify-content:flex-start;overflow:hidden}
+.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}.chat-team-aktionen{display:flex;align-items:center;justify-self:start}.chat-team-aktionen .contact-actions{flex-wrap:nowrap;gap:var(--sp-2)}
+.cfh-contact{flex:0 0 auto}.chat-team-aktionen .ca-btn{box-sizing:border-box;flex:0 0 auto;width:var(--ctz-geste);height:var(--ctz-geste);min-height:var(--ctz-geste);padding:0;justify-content:center}@media(max-width:820px){.chat-team-liste{--ctz-pastille:minmax(0,1fr);--ctz-geste:var(--tap)}}
+[data-theme=dark] .chat-team-zeile .chat-team-pill{background:#1B222D;border-color:#28323F}
+.chat-datei{font-weight:700;opacity:.85}
+.lohn-form{display:grid;grid-template-columns:1fr 150px 1fr auto;gap:10px;align-items:center}
+.filebtn{justify-content:center;cursor:pointer}
+.filebtn.full{width:100%;margin:4px 0 10px}
+.tbl.loehne input.lohn,.inp.lohn{width:56px;padding:6px;text-align:right;font-variant-numeric:tabular-nums} /* R5 : la classe lohn tient partout */
+/* 08.10.2026 — UN small QUI N ETAIT PAS PLUS PETIT, ET QUI NE SE
+   DISTINGUAIT QUE PAR SA TRANSPARENCE. Les treize en-tetes des
+   Stundenloehne portent le NUMERO de la fonction dans le th et son SIGLE
+   dans un small. Mesure : le th vaut --fs-3xs, soit 9 px au bureau, et le
+   small valait --fs-3xs AUSSI ; le th est gras par defaut, et le small
+   portait 700 LUI AUSSI. Meme taille, meme graisse : il ne restait que
+   opacity .65 pour dire lequel des deux est le second. Une hierarchie
+   tenue par la seule transparence ne se lit plus des que la vue baisse,
+   et 9 px est deja sous le plancher de lecture de la maison, qui est 12.
+   CE QUI CHANGE, ET CE QUE CA COUTE. La graisse descend a 400, qui est le
+   cran du second texte dans cette maison (doctrine S10 ter) ; la
+   transparence cede la place au jeton de texte efface, qui suit le theme
+   sombre tout seul ; et la taille rejoint le plancher CHEZ LES DEUX
+   LECTEURS DU JETON — --fs-sm vaut 12 px au bureau, et le telephone prend
+   --fs-xs, qui y vaut 12 aussi (voir le releve de l echelle a 620 px).
+   La largeur ne bouge pas : le sigle le plus long est ATWS BED, huit
+   caracteres, environ 5...
+
+ ❯ src/modules/gemeinsam/__tests__/josanwahl-459-la-liste-de-la-maison.test.jsx:127:17
+    125|
+    126|   it("chaque ligne a la hauteur du pouce (depuis 512 : au telephone, d…
+    127|     expect(css).toMatch(/@media\(max-width:560px\)\{\s*\.jw-zeile\{min…
+       |                 ^
+    128|     expect(css).toMatch(/\.jw-knopf\{[^}]*min-height:44px/);
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |baenke| src/modules/gemeinsam/__tests__/wortlaut-512-josanwahl-breite.test.jsx > SOURCE · le remede existe la ou le defaut vivait > 36 px la ligne au bureau, 44 au telephone, et un seul ecrivain par valeur
+AssertionError: expected 'WORTLAUT 512, 08.10.2026 : LES LISTES…' to match /@media\(max-width:560px\)\{\s*\.jw-ze…/
+
+- Expected:
+/@media\(max-width:560px\)\{\s*\.jw-zeile\{min-height:44px\}/
+
++ Received:
+"WORTLAUT 512, 08.10.2026 : LES LISTES RENDENT LEURS LIGNES ECRASEES.
+   « regarde les erreur c est a corriger....il ya bcp d erreur comme ca
+   dans l application » (Wilfrid, CEO, 16 h 25, deux captures : les
+   semaines du Wochenplan en colonne de quelques pixels, les caracteres
+   empiles ; la modale Sollbesetzung, « 175 · SA W » sur deux lignes dans
+   des cartes de 60 px). Mesure (docs/AUTOPILOT/LISTEN-512) : la feuille
+   prenait la largeur du bouton et rien d autre, un bouton de 58 px rendait
+   six lignes de 140 px ; en production, la feuille vivait encore dans la
+   barre .wp dont « .wp button{width:34px;height:36px} » ecrasait chaque
+   ligne. Le remede vit a sa source : la largeur se demande (blattBreite,
+   josanWahlOptionen.js), la ligne ne se replie plus (.jw-zeile-t, nowrap et
+   ellipse, regle 459 corrigee sur place), 36 px la ligne au bureau (regle
+   459 corrigee sur place). Ici, ce qui n existait pas : 44 px la ligne au
+   telephone, ou le tiroir du bas garde sa pleine largeur (regle 459,
+   left:0;right:0, intacte). Aucune couleur, rien de force.
+   ============================================================ */
+@media (max-width:560px), (hover:none) and (pointer:coarse){
+ .jw-zeile{min-height:44px}
+}
+/* ---- "
+
+ ❯ src/modules/gemeinsam/__tests__/wortlaut-512-josanwahl-breite.test.jsx:94:18
+     92|     expect(css).not.toMatch(/\.jw-zeile\{display:flex[^}]*min-height:4…
+     93|     const bloc = css.slice(css.indexOf("WORTLAUT 512"), css.indexOf("f…
+     94|     expect(bloc).toMatch(/@media\(max-width:560px\)\{\s*\.jw-zeile\{mi…
+       |                  ^
+     95|   });
+     96|   it("le tiroir du telephone garde sa pleine largeur : la regle 459 le…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 28 passed (30)
+   Start at  15:46:52
+   Duration  332ms (transform 161ms, setup 92ms, import 160ms, tests 73ms, environment 0ms)
+
