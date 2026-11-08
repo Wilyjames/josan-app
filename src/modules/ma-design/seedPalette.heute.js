@@ -51,7 +51,10 @@ export default function heute(welt, h) {
   // conduire la PREMIÈRE personne de la cellule — d'où MA-14 en tête de l'équipe quand la cellule est la nôtre.
   const b014 = kw46.blocks.find((b) => b && Array.isArray(b.titles) && String(b.titles[0] || "").startsWith("BS-014"));
   if (!b014) return;
-  for (const d of [0, 1]) if (b014.days[d]) b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
+  for (const d of [0, 1]) if (b014.days[d]) {
+    b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
+    if (!b014.days[d].ap) b014.days[d].ap = "Einsatzleitung MA-2";   // Kontakte « Einsatzleitung MA-2 » (heute-*.png)
+  }
   if (!Array.isArray(b014.mat) || !b014.mat.length) b014.mat = MAT.map(([artikelId, name, menge]) => ({ tag: 0, name, menge: String(menge), einheit: "Stk", artikelId }));
   if (!welt.demoStates.material) h.beitrag({ material: materialPalette(BS014) });
   // Check-in (heute-waehrend.png « Vor Ort seit 06:52 · pünktlich ») : le monde dit ce qui s'est passé JUSQU'À
