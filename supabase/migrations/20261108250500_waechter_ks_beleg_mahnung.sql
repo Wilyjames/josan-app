@@ -28,15 +28,22 @@
 --    waechter_uhr.uebernommen. Le navigateur se tait exactement à cette
 --    condition (serverFuehrt) : jamais deux porteurs, jamais un jumeau.
 --
--- CE QU'ELLE NE FAIT PAS : elle ne touche ni aktiv, ni uebernommen, ni le CHECK
---  de 20261108250200 (uebernommen = '{}'). Tant que ce CHECK tient, ③ reste
---  INERTE. L'élargir à cette seule famille est demandé à C.rel-trig (constat du
---  08.11) ; la passation (uebernommen) reste au Deploy.
+--  ④ le CHECK de 20261108250200 (uebernommen = '{}') est ÉLARGI à cette SEULE
+--    famille, dans le même passage (décision de B, 08.11, sur le constat envoyé à
+--    C.rel-trig) : waechter_uhr_nur_gefuehrte (uebernommen <@ ['ks-beleg-mahnung']).
+--    Les familles uk-* restent interdites : le serveur ne les mène pas encore
+--    (« aucune famille sans meneur »). Chaque migration uk-* (250700…) élargira
+--    le CHECK à SA famille, avec sa tâche.
+-- CE QU'ELLE NE FAIT PAS : elle ne touche ni aktiv ni uebernommen ; la passation
+--  (uebernommen = ['ks-beleg-mahnung']) reste au Deploy. Jusque-là, ③ est INERTE.
 --  Les familles uk-bedarf / uk-leerstand / uk-freigabe : une migration chacune, après.
 -- DROITS : ①② SECURITY DEFINER, search_path '', exécutables par PERSONNE
 --  (revoke public, anon, authenticated, service_role) ; seul le tick les appelle.
 -- Rejouable : create or replace.
 -- ROLLBACK : rejouer waechter_uhr_ticken() de 20261031122000 ;
+--   update public.waechter_uhr set uebernommen = '{}' where id = 1;
+--   alter table public.waechter_uhr drop constraint if exists waechter_uhr_nur_gefuehrte;
+--   alter table public.waechter_uhr add constraint waechter_uhr_nichts_uebernommen check (uebernommen = '{}'::text[]);
 --   drop function if exists public.ks_beleg_mahnungen_fuehren();
 --   drop function if exists public._ks_beleg_mahnungen_soll(jsonb, timestamptz);
 -- Banc : src/__tests__/ma-heute-srv/ks-beleg-mahnung-server-pglite.test.js
@@ -303,3 +310,14 @@ begin
   return case when ok then 'gelaufen' else 'teilweise' end;
 end $$;
 revoke execute on function public.waechter_uhr_ticken() from public, anon, authenticated, service_role;
+
+-- ------------------------------------------------------------
+-- ④ LE CHECK : seule une famille que le serveur MÈNE peut être « uebernommen »
+-- ------------------------------------------------------------
+alter table public.waechter_uhr drop constraint if exists waechter_uhr_nichts_uebernommen;
+alter table public.waechter_uhr drop constraint if exists waechter_uhr_nur_gefuehrte;
+alter table public.waechter_uhr add constraint waechter_uhr_nur_gefuehrte
+  check (uebernommen <@ array['ks-beleg-mahnung']::text[]);
+comment on constraint waechter_uhr_nur_gefuehrte on public.waechter_uhr is
+  'B.k5 (08.11.2026, 250500) : seule une famille que waechter_uhr_ticken() mène peut être uebernommen (aujourd''hui : ks-beleg-mahnung). '
+  'Chaque migration qui fait mener une famille au serveur élargit ce CHECK à SA famille.';

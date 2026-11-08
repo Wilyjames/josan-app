@@ -12,9 +12,10 @@
 //   ③ mener : les cloches arrivent chez le MA (ma:<maId>) et, à 14 jours, chez
 //     Kraftstoff ; rejouer n'écrit rien ; le Beleg arrivé RETIRE sa cloche
 //     (zurueckgezogen_am), sans DELETE — MUTANT KS_MUTANT=2 (retrait ôté) : ③ tombe
-//   ④ le tick : inerte tant que la famille n'est pas « uebernommen » (le CHECK de
-//     250200 tient) ; une fois uebernommen (CHECK levé dans le banc, comme le fera la
-//     passation), le tick mène la famille
+//   ④ le tick : inerte tant que la famille n'est pas « uebernommen » ; le CHECK
+//     élargi accepte ks-beleg-mahnung SEULE (les uk-* lèvent 23514, aucune famille sans
+//     meneur) ; une fois uebernommen (la passation), le tick mène la famille —
+//     MUTANT KS_MUTANT=3 (CHECK ôté) : ④ tombe
 //   ⑤ personne n'exécute ① ② ; le tick reste fermé à tous
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -98,6 +99,7 @@ beforeAll(async () => {
   };
   if (process.env.KS_MUTANT === "1") await mutant("public._ks_beleg_mahnungen_soll(jsonb,timestamptz)", "unnest(array['belegVerlust', 'fehlendesGeld'])", "unnest(array['fehlendesGeld'])");
   if (process.env.KS_MUTANT === "2") await mutant("public.ks_beleg_mahnungen_fuehren()", "set zurueckgezogen_am = now()", "set zurueckgezogen_am = n.zurueckgezogen_am");
+  if (process.env.KS_MUTANT === "3") await q("alter table public.waechter_uhr drop constraint waechter_uhr_nur_gefuehrte");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -141,8 +143,15 @@ describe("ks-beleg-mahnung · le serveur mène la relance du Tankbeleg", () => {
     await q("select public.waechter_uhr_ticken()");
     expect((await q("select letzte_zahlen z from public.waechter_uhr"))[0].z).not.toHaveProperty("ks_beleg_mahnung");
     expect((await glocken()).every((x) => x.zurueckgezogen_am !== null), "rien de remis").toBe(true);
-    // la passation (Deploy) : le CHECK de 250200 levé pour CETTE famille, uebernommen posé
-    await q("alter table public.waechter_uhr drop constraint waechter_uhr_nichts_uebernommen");
+    // le CHECK : ks-beleg-mahnung seule ; une famille sans meneur est refusée
+    expect((await q("select count(*)::int n from pg_constraint where conname = 'waechter_uhr_nichts_uebernommen'"))[0].n).toBe(0);
+    for (const f of ["uk-bedarf", "uk-leerstand", "uk-freigabe"]) {
+      let c = "ok"; try { await q(`update public.waechter_uhr set uebernommen = array['${f}'] where id = 1`); } catch (e) { c = e.code; }
+      expect(c, f).toBe("23514");
+    }
+    let c2 = "ok"; try { await q("update public.waechter_uhr set uebernommen = array['ks-beleg-mahnung', 'uk-bedarf'] where id = 1"); } catch (e) { c2 = e.code; }
+    expect(c2).toBe("23514");
+    // la passation (Deploy) : uebernommen posé pour la famille que le serveur mène
     await q("update public.waechter_uhr set uebernommen = array['ks-beleg-mahnung'] where id = 1");
     expect((await q("select public.waechter_uhr_ticken() r"))[0].r).toBe("gelaufen");
     expect((await q("select letzte_zahlen z from public.waechter_uhr"))[0].z.ks_beleg_mahnung).toEqual({ gesetzt: 6, zurueckgezogen: 0 });

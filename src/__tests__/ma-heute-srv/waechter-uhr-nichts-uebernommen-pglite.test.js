@@ -8,6 +8,8 @@
 //     WUHR_MUTANT=1 (CHECK ôté) : ③ tombe
 //   ④ la migration rejouée sur une ligne vide passe ; sur une ligne qui porte
 //     une famille, elle S'ARRÊTE (23514) au lieu de poser un CHECK NOT VALID
+//  Le monde s'arrête à CETTE migration (f <= MIG) : 250500 élargit ensuite le CHECK à
+//  ks-beleg-mahnung (décision de B, 08.11), ce que son propre banc prouve.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -24,7 +26,7 @@ const code = async (sql) => { try { await db.exec(sql); return "ok"; } catch (e)
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) await spielen(db, f);
+  for (const f of migrationsListe()) if (f <= MIG) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   if (process.env.WUHR_MUTANT === "1") await db.exec("alter table public.waechter_uhr drop constraint waechter_uhr_nichts_uebernommen");   // ROUGE prouvé : ③ doit tomber
