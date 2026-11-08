@@ -75,4 +75,18 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
       "ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur")
       .toEqual([]);
   });
+  // M9 (MA-C1, 08.11) : les .mx-prof-* du Profil vivent dans profilStil.js, lu par STYLE ci-dessus.
+  // Le banc les juge TOUTES (même en compagnie d'une autre classe) ; un mutant (une classe retirée de la feuille) le rend rouge.
+  const profJsx = fs.readFileSync(path.join(SRC, "modules/ma-profil/ProfilMaquette.jsx"), "utf8");
+  const profKlassen = [...new Set([...profJsx.matchAll(/\bmx-prof-[a-z0-9-]+/g)].map((m) => m[0]).filter((k) => !k.endsWith("-")))];
+  const fehlt = (sheet) => profKlassen.filter((k) => !new RegExp(`\\.${k}(?![a-z0-9-])`).test(sheet));
+  it("M9 · les classes .mx-prof-* de ProfilMaquette sont toutes définies par profilStil.js", () => {
+    expect(profKlassen.length).toBeGreaterThanOrEqual(10);
+    expect(fehlt(STYLE)).toEqual([]);
+  });
+  it("M9 · mutant : une classe .mx-prof-* retirée de la feuille rend le banc ROUGE", () => {
+    const k = profKlassen[0];
+    const mutiert = PROFIL_STIL.replace(new RegExp(`\\.${k}(?![a-z0-9-])`, "g"), ".mx-prof-weg");
+    expect(fehlt(css + PW_STIL + mutiert)).toContain(k);
+  });
 });
