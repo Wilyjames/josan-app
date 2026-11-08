@@ -7,10 +7,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { UMFRAGE_TAKT_MS, umfragenKarte, naechsteWahl, wahlAnwenden, umfragenRepository } from "./umfragen.js";
 
-export function useUmfragen(konvId, { aus = false, stand = 0, ichName = "", onFehler = null, repo = umfragenRepository } = {}) {
+// 08.11.2026 · MJ-V2 (C.rel-dt is3x) : sous `nurLesen` (vue empruntée), « meine » et « eigene » viennent
+// du COMPTE CONNECTÉ, pas du profil vu : l'écran les ignore (aucune option cochée, pas de « schließen »),
+// et aucun geste ne part. Les totaux et les noms restent ceux du fil.
+export function ohneEigenes(karte) {
+  if (!(karte instanceof Map)) return karte;
+  const m = new Map();
+  for (const [id, u] of karte) m.set(id, u ? { ...u, meine: [], eigene: false } : u);
+  return m;
+}
+
+export function useUmfragen(konvId, { aus = false, stand = 0, ichName = "", onFehler = null, repo = umfragenRepository, nurLesen = false } = {}) {
   const [st, setSt] = useState({ konvId: null, karte: null });
   const lauf = useRef(0);
-  const karte = st.konvId === konvId ? st.karte : null;
+  const roh = st.konvId === konvId ? st.karte : null;
+  const karte = nurLesen ? ohneEigenes(roh) : roh;
   const holen = useCallback(() => {
     if (!konvId || aus) return Promise.resolve();
     const n = ++lauf.current;
@@ -27,14 +38,15 @@ export function useUmfragen(konvId, { aus = false, stand = 0, ichName = "", onFe
   const von = useCallback((id) => (karte && id ? karte.get(id) || null : null), [karte]);
   const waehlen = useCallback(async (id, index) => {
     const u = von(id);
-    if (!u || u.geschlossen) return;
+    if (nurLesen || !u || u.geschlossen) return;
     const neu = naechsteWahl(u, index);
     setSt((s) => { const m = new Map(s.konvId === konvId && s.karte instanceof Map ? s.karte : []); m.set(id, wahlAnwenden(u, neu, ichName)); return { konvId, karte: m }; });
     try { await repo.abstimmen(id, neu); } catch (e) { if (onFehler) onFehler(e); } finally { holen(); }
-  }, [konvId, von, ichName, onFehler, holen, repo]);
+  }, [konvId, von, ichName, onFehler, holen, repo, nurLesen]);
   const schliessen = useCallback(async (id) => {
+    if (nurLesen) return;
     try { await repo.schliessen(id); } catch (e) { if (onFehler) onFehler(e); } finally { holen(); }
-  }, [onFehler, holen, repo]);
+  }, [onFehler, holen, repo, nurLesen]);
   const anlegen = useCallback((id, u) => repo.anlegen(konvId, id, u).finally(() => { holen(); }), [konvId, holen, repo]);
   return { von, waehlen, schliessen, anlegen, holen, aus };
 }
