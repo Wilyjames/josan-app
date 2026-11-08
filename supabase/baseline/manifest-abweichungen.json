@@ -252,7 +252,8 @@
     "20261108250600": [
       "funktion:app_state_antraege_ma_garde()",
       "koerper:app_state_antraege_ma_garde()",
-      "trigger:app_state.trg_15v_app_state_antraege_ma"
+      "trigger:app_state.trg_15v_app_state_antraege_ma",
+      "trigger:dokumente_wache_probe.probe_trg_15v_app_state_antraege_ma"
     ]
   }
 }

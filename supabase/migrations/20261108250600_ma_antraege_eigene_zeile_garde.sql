@@ -64,8 +64,12 @@
 --   preuve ANTR_MUTANT=1 : sans la garde, l'auto-accord et la prolongation
 --   passent).
 --
+--  ③ la sonde dokumente_wache_probe réalignée (dokumente_probe_wachen_angleichen,
+--    comme 20261108209950) : l'ordre de pose ne change pas le catalogue.
+--
 -- ROLLBACK (rejouable) :
 --   drop trigger if exists trg_15v_app_state_antraege_ma on public.app_state;
+--   select public.dokumente_probe_wachen_angleichen();
 --   drop function if exists public.app_state_antraege_ma_garde();
 -- =============================================================================
 
@@ -226,3 +230,14 @@ create trigger trg_15v_app_state_antraege_ma
   before insert or update on public.app_state
   for each row when (new.key in ('state:antraege', 'demo:state:antraege', 'state:sonstige_antraege', 'demo:state:sonstige_antraege'))
   execute function public.app_state_antraege_ma_garde();
+
+-- La sonde (dokumente_wache_probe, 20261103171100) recopie les déclencheurs BEFORE UPDATE de
+-- app_state : on la réaligne ici, comme 20261107192700 et 20261108209950, pour que l'ordre de pose
+-- ne change rien (w4-reihenfolge-31-32). Gardé, rejouable ; aucune garde touchée.
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;
