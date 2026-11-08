@@ -328,3 +328,11 @@ MANQUES SERVEUR (pour B.k7), l'UI reste inerte, rien de faux :
    chat/status.js = statut d'un MA dans un fil de chantier).
 Chiffres (bandes+tol3 | strict) après cette suite : dk-anforderungen 5,75 ok | 9,16 · dk-mitteilungen 6,26 | 10,10 · dk-antraege 7,64 | 13,12 ·
 dk-profil 8,69 | 10,35 · ph-anforderungen 4,94 | 19,73 · ph-antraege 7,33 | 24,62 ; autres vues inchangées (palette-porte-4-resultats.json).
+Contrôle sans seuil (ordre de A 05:59Z), dans la coque Dispo (barre latérale) — KOMM-DESIGN/coque-4-*.png :
+- Onglets Kommunikation : Team · WhatsApp · Bestätigungen · Durchführung · Anträge · Abwesenheiten — plus d'onglet Showroom ni
+  Mitteilungen (Team les remplace ; Anträge garde sa carte, ordre de Wilfrid). Le sous-sélecteur « Chats | Mitteilungen »
+  (ZentraleBand) est masqué sur Team et réapparaît sur l'écran Mitteilungen ouvert par Brett/Postfach/fil de chantier (retour).
+- 1024 / 1100 / 1150 : liste + fil côte à côte, rail des rubriques coupé à droite (défile), pas de défilement horizontal.
+- 320 × 640 : tout tient sans défilement horizontal (Team déborde de 4 px de chaque côté, masqué) ; fil ouvert serré
+  (≈ 120 px utiles entre coque, rubriques, en-tête, épinglé, saisie et barre du bas) — à l'œil de Wilfrid.
+- Toast « Aus dem Wochenplan abgeleitet… » : démo de l'app, pas Team.
