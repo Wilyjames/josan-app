@@ -1,15 +1,16 @@
 // M22 (MA-C2, 08.11, refait après ld59) : ma-c2-host.css ne porte plus aucun px brut — l'échelle de la maison (--sp-*, --r-*) ou calc()
-// de ces jetons ; AUCUN jeton privé --mx-px-* (le banc le REFUSE). Tolérés et documentés : conditions @media / @container, commentaires, 0px, trait 1px.
+// de ces jetons ; AUCUN jeton privé --mx-px-* (le banc le REFUSE). Tolérés et documentés : conditions @media / @container, commentaires, 0px.
 // Mutant : un px brut → ROUGE.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import process from "node:process";
 import path from "node:path";
 
 const CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ma-einreichen/ma-c2-host.css"), "utf8");
 const pxBrut = (sheet) => sheet
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/@(?:media|container)\s*\([^)]*\)/g, "@cond")
-  .match(/(?<![\w-])\d*\.?\d+px/g)?.filter((x) => x !== "0px" && x !== "1px") || [];   // tolérés : 0px (fallback d'env()) et le trait 1px
+  .match(/(?<![\w-])\d*\.?\d+px/g)?.filter((x) => x !== "0px") || [];   // toléré : 0px (fallback d'env())
 const fassade = (sheet) => /--mx-px-/.test(sheet);
 
 describe("Einreichen-Hôte · 0 px brut", () => {
@@ -22,6 +23,7 @@ describe("Einreichen-Hôte · 0 px brut", () => {
     expect(pxBrut(CSS + ".maapp .ma-c2-hote .mx-info{gap:8px}")).toEqual(["8px"]);
     expect(pxBrut(CSS.replace("calc(var(--sp-4) + var(--sp-1)/2)", "18px"))).toEqual(["18px"]);
     expect(pxBrut(".maapp{--mx-px-8:8px}")).toEqual(["8px"]);
+    expect(pxBrut(CSS.replace("0 0 0 calc(var(--sp-1)/4) color-mix", "0 0 0 1px color-mix"))).toEqual(["1px"]);   // le trait 1px n'est plus toléré
     expect(fassade(".maapp{--mx-px-8:8px}" + CSS)).toBe(true);     // la façade est refusée
   });
   // Décision B (08.11) : plus aucun style en ligne dans les écrans Einreichen / Suche (ni --c / --c-s, ni position fixed) :

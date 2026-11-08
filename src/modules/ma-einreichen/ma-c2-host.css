@@ -12,10 +12,12 @@
 .maapp .ma-c2-hote [hidden]{display:none}
 /* Champ fichier : titre puis précision, l'un sous l'autre. */
 .maapp .ma-c2-hote .mx-file .mx-tx b,.maapp .ma-c2-hote .mx-file .mx-tx small{display:block}
-/* Tuiles « Häufig » : au téléphone, deux par ligne, pour que « Leistungsnachweis » ou
-   « Abwesenheit » ne soient jamais coupés (mineur m4, C.rel-k4) ; quatre dès 1024 px. */
+/* Tuiles « Häufig » : comme la palette (.mx-qt{repeat(4,1fr)}) dès 1024 px ; au téléphone, deux par ligne, pour que « Leistungsnachweis » ou
+   « Abwesenheit » ne soient jamais coupés (mineur m4, C.rel-k4). À 4 colonnes (113 px à 1440) le mot ne tient pas sur une ligne : il se coupe
+   alors à sa coupure douce (Leistungs&shy;nachweis → « Leistungs- / nachweis »), jamais n'importe où (hyphens:manual) — C.rel-css C2-3. */
 .maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(2,minmax(0,1fr))}
 .maapp .ma-c2-hote .mx-qt button{min-width:0}
+.maapp .ma-c2-hote .mx-qt button b{hyphens:manual}
 @media (min-width:1024px){.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Bandeau d'information : l'icône à distance du texte, comme sur les autres écrans (m2). */
 .maapp .ma-c2-hote .mx-info{display:flex;gap:var(--sp-2);align-items:flex-start}
@@ -44,3 +46,21 @@
 .maapp .ma-c2-hote .mx-c2-ok{--c:var(--st-ok);--c-s:var(--st-ok-fl)}
 .maapp .ma-c2-hote .mx-c2-lila{--c:var(--lila);--c-s:var(--lila-fl)}
 .maapp .ma-c2-hote .mx-c2-body{--c:var(--tx-body);--c-s:var(--grund)}
+
+/* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld de la feuille Krankmeldung : la boîte de la palette passe sur
+   l'enveloppe, le natif (mm/dd/yyyy du navigateur) reste transparent sous le calque. Même geste que .mx-prof-dat du Profil. */
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
+.maapp .ma-c2-hote .mx-c2-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .ma-c2-hote .mx-c2-dat.leer .datum-anzeige{color:var(--tx-muted)}
+
+/* Sombre (constat k4 c1q) : la feuille ne flotte plus sur la page — voile plus dense par un jeton (--c2-scrim, part de --mx-nacht) et une
+   surface qui se détache (un peu de --tinte dans --flaeche) avec un filet et l'ombre de la maison. Clair : le voile de la palette (38 %), inchangé. */
+.maapp .ma-c2-hote{--c2-scrim:38%}
+[data-theme=dark] .maapp .ma-c2-hote{--c2-scrim:72%}
+.maapp .ma-c2-hote .mx-scrim{background:color-mix(in srgb,var(--mx-nacht) var(--c2-scrim),transparent)}
+[data-theme=dark] .maapp .ma-c2-hote .mx-sheet{background:color-mix(in srgb,var(--tinte) 7%,var(--flaeche));box-shadow:0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--tinte) 16%,transparent),var(--sh-2)}
+
+/* Cibles tactiles (C.rel-css C2-2) : la croix « Schließen » de la feuille passe de 34×34 à 44×44 (jeton de cible de la palette). */
+.maapp .ma-c2-hote .mx-sh-h .mx-x{width:var(--mx-ziel);height:var(--mx-ziel)}
