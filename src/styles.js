@@ -556,9 +556,9 @@ td.r,th.r{white-space:nowrap}
    vide un jour. Meme ambre que .wm-warn — le vocabulaire de l'avertissement
    existe deja dans cette mosaique, on ne lui en invente pas un second. */
 .wm-del.kaskade{color:#F0C674}
-
-
-
+/* 08.11.2026 · E1 (A 6e73, verdict C.rel-css d3du) : dès 600 px, le Kasten ouvert reste COLLÉ en bas de la fenêtre, là où la ligne a été tapée (il ne s'ouvre plus 4300 px plus bas) ; il défile dedans. Sous 600 px, rien ne change. */
+:root{--wm-kasten-hoch:62vh}
+@media (min-width:600px){.k2-detail{position:sticky;bottom:0;z-index:30;max-height:var(--wm-kasten-hoch);overflow:auto;overscroll-behavior:contain;background:var(--flaeche);box-shadow:var(--sh-2)}}
 
 /* ---------- WhatsApp-Export (Premium) ---------- */
 .wax-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -7058,8 +7058,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-add{transition:border-color var(--tr),color var(--tr),background var(--tr)}
 .wm-add:active{transform:scale(.99)}
 @media(pointer:coarse){.wm-card .wm-del{opacity:1}}
-
-
+/* 08.11.2026 · m1 (A 6e73) : « HEUTE » (.wm-today) dépassait l'en-tête de son jour, donc .wm, de 6 à 20 px à 667/768/1024 ; l'en-tête du jour passe à la ligne au lieu de déborder, le mot reste entier. */
+.wm .wm-linien .wm-kopf.today{flex-wrap:wrap;row-gap:2px;min-width:0}
 
 .k2-in{border:var(--bd);border-radius:var(--r-s);
  transition:border-color var(--tr),box-shadow var(--tr)}
