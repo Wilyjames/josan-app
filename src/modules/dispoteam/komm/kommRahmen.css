@@ -75,7 +75,15 @@
   .main:has(#komm-maquette.teamapp)>.mainbar :is(.mbt,.nbell){background:transparent;border-color:color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-elfenbein)}
   .main:has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 var(--sp-3);border-radius:var(--sp-7);border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
   .content:has(#komm-maquette.teamapp)>.zentrale{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+  /* KOMM-11 · inventaire 30 : à 768 « Abwesenheiten » passait SOUS la recherche, la cloche et la sortie (la barre est posée en absolu,
+     ~164 px à droite). La bande réserve cette place et défile avec fondu (ZentraleBand, data-ueberlauf) ; à 1440 rien ne bouge. */
+  .content:has(#komm-maquette.teamapp)>.zentrale{padding-right:180px}
+  .content:has(#komm-maquette.teamapp)>.zentrale{flex-wrap:nowrap}
+  .content:has(#komm-maquette.teamapp)>.zentrale .zentrale-glieder{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   #komm-maquette.teamapp{height:calc(100dvh - 57px)}
+  /* KOMM-11 · inventaire 29 : le bouton Josan « J » (fixe, 56 px, à 16 px du bord) couvrait le micro et la dernière puce de la saisie
+     (768 et 1440). La saisie lui laisse son couloir à droite, seulement quand il est là. */
+  body:has([data-anker="josan-knopf"]) #komm-maquette.teamapp #form{padding-right:60px;box-sizing:border-box}
 }
 
 /* 08.11 KOMM-DESIGN-7 · MJ-K4 (C.rel-dt 6zrh, DÉCIDÉ de A) : sous 430 px de haut (paysage bas : 568×320, 667×375, 844×390, 896×414),
