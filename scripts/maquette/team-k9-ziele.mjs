@@ -201,7 +201,12 @@ try {
       else if (m.t < m.ft - 1 || m.u > m.fu + 1) rot.push({ g, was: "menu", art: "hors-du-fil", box: [m.t, m.u, m.ft, m.fu].map(Math.round) });
       else if (!m.mark) rot.push({ g, was: "menu", art: "sans-Markieren" });
       else {
-        const mk = await pa.$eval('#komm-maquette [data-anker="team.markieren"]', (e) => { e.scrollIntoView({ block: "nearest", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: e.textContent.trim() }; });
+        // KOMM-11 : le défilement déclenche le recalage du menu (BlasenMenue : scroll + ResizeObserver, une image plus tard) ; on mesure
+        // après deux images, sinon le toucher vise l'ancienne place (cause de l'instabilité : le menu bougeait sous le doigt). `vorher` est journalisé.
+        const mk = await pa.$eval('#komm-maquette [data-anker="team.markieren"]', async (e) => { const v = e.getBoundingClientRect(); e.scrollIntoView({ block: "nearest", behavior: "instant" });
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const r = e.getBoundingClientRect();
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: e.textContent.trim(), vorher: Math.round(v.top) }; });
+        if (process.env.K9_SPUR) console.log("markieren", g, mk.vorher, "→", Math.round(mk.y));
         await pa.touchscreen.tap(mk.x, mk.y); await pa.waitForTimeout(900);
         const ok = await pa.evaluate((t) => document.body.innerText.includes(t === "Markieren" ? "Markiert" : "Markierung entfernt"), mk.t);
         if (!ok) rot.push({ g, was: "Markieren", art: "pas-de-toast" });
