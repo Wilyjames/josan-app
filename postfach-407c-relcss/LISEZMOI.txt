@@ -1,0 +1,5 @@
+Hotfix Postfach 407c22c317 — C.rel-css. Contrôle a posteriori en local (aucun accès staging/prod).
+Le bloc PushErreichbarkeit ne s'affiche pas en DEMO : dans ma copie locale seulement (aucun commit), erreichbarkeitLesen() renvoie des données fictives si ?fakeerr=1 (aktiv 20, 9 sans appareil MA-1…9, 2 sans compte MA-31/32).
+hf.cjs : 16 tailles × clair/sombre réel. Summary 44 px partout, chevron ▸/▾, ouverture au tap ; .nc-gruppe-h en grille : point | titre/motif | chevron, sans débordement ni rognage.
+« COUV » dans hf-all.log = lignes situées sous le bas visible de .nc-body (pas de défilement dans la sonde) ; hf3.cjs : un swipe réel fait défiler la liste (faux positif).
+hf4.cjs : en paysage téléphone (667×375, 844×390), le panneau cloche déborde de l'écran (bas à 569/577) et seuls 25 à 45 px de liste restent visibles. Identique sur ca77b2a1fa (avant le hotfix) : cela existait déjà.
