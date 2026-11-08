@@ -291,3 +291,17 @@ palette (1b), rien dans mon JSX :
 L376 (import MQ2, Stunden, Plan) · L1458 (paletteVersen, DEV + paletteWelt) · L20005 (onChat sur MaPlan) ·
 L20011 (Stunden derrière MQ2.stunden, repli MaStunden) · L20494 (signature MaPlan : onChat=null) ·
 L20784 (`return(MQ2.plan?<Plan k={{…}}/>:(<>`) · L21217 (`</>));`). 22520 lignes.
+
+## Alignements de monde (A 05:21Z)
+
+1. Lundi 09.11 : déjà « 150 SA » sur BS-014 pour MA-13 dans le monde assemblé (325 BÜP = samedi BS-040, plan.png).
+2. Fahrgemeinschaft : la clé que lit la prod est `state:fahrgemeinschaften` (fahrgemeinschaftenRepository — Heute,
+   MaHeute, Plan, SchichtFahrgemeinschaft ; demoWeltRest de 1b écrit aussi celle-là), PAS `state:fahrgemeinschaft`
+   (les « fahrten » manuelles). Gardée.
+   - paletteVersen fusionne désormais `state:fahrgemeinschaften` par id (rien n'est écrasé).
+   - DÉCIDÉ : les Fahrten Mo + Di BS-014 (MA-14 fährt, MA-13 Mitfahrer ; lundi zugesagt, mardi « Ich komme? ») sont
+     posées en données par mon fragment, parce que le semis demoWeltRest prend la 2e semaine du monde (KW 41 dans le
+     monde palette) et ne pose rien si la clé est pleine : la Fahrt du lundi n'existait pas. Abfahrt 06:15 / Depot
+     Nord, Halle 2 : non lisibles sur heute-vor.png, valeurs de mon choix.
+   Magasin vérifié au navigateur : 3 Fahrten (Mo, Di MA-14 ; Mi MA-13). Plan inchangé : 390 5,74 % ; bureau liste
+   7,18 %, panneau 5,48 %.

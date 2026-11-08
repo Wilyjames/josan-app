@@ -86,7 +86,15 @@ export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   // Forme de state:fahrgemeinschaften (fahrgemeinschaftenRepository) : { fahrgemeinschaften: [...] }.
   const fahrgemeinschaften = { fahrgemeinschaften: [{ id: "palette-fg-mi", status: "Bestätigt", datum: jour(2),
     baustelle: blocks[1].titles[2], uhrzeit: "07:00", abfahrtEmpfohlen: "06:15", treffpunkt: "Depot Nord, Halle 2",
-    fahrer: { maId: "ma-13", name: PALETTE_ICH, start: "Depot Nord, Halle 2" }, mitfahrer: [], empfangen: {} }] };
+    fahrer: { maId: "ma-13", name: PALETTE_ICH, start: "Depot Nord, Halle 2" }, mitfahrer: [], empfangen: {} },
+    // Mo. + Di. BS-014 : MA-14 fährt, MA-13 fährt mit (heute-vor.png « Fahrgemeinschaft: MA-14 fährt », « Ich komme?
+    // Di., 10.11. »). Posées ICI, en données : le semis demoWeltRest de 1b prend la 2e semaine du monde (KW 41 ici)
+    // et ne pose rien si la clé est pleine — la Fahrt du lundi n'aurait jamais existé. Lundi : déjà zugesagt.
+    ...[0, 1].map((t) => ({ id: `palette-fg-bs014-${t}`, status: "Bestätigt", datum: jour(t), baustelle: blocks[0].titles[t],
+      uhrzeit: "07:00", abfahrtEmpfohlen: "06:15", treffpunkt: "Depot Nord, Halle 2",
+      fahrer: { maId: "ma-14", name: "MA-14", start: "Depot Nord, Halle 2" },
+      mitfahrer: [{ maId: "ma-13", name: PALETTE_ICH }],
+      empfangen: t === 0 ? { "ma-13": `${jour(0)}T05:40:00.000Z` } : {} }))] };
   return { week, conf2, fahrgemeinschaften };
 }
 

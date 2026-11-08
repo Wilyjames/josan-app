@@ -38,6 +38,11 @@ describe("MA-DESIGN-2b · seedPalette.plan", () => {
     const f = fgDerSchicht(fahrgemeinschaften.fahrgemeinschaften, { maId: "ma-13", name: PALETTE_ICH, datum: "2026-11-11", baustelle: mi.baustelle });
     expect(f && f.binFahrer).toBe(true);
     expect(f.fg.abfahrtEmpfohlen).toBe("06:15");
+    const mo = weekEinsaetze(week).find((e) => e.name === PALETTE_ICH && e.tag === 0);
+    const fm = fgDerSchicht(fahrgemeinschaften.fahrgemeinschaften, { maId: "ma-13", name: PALETTE_ICH, datum: "2026-11-09", baustelle: mo.baustelle });
+    expect([fm.binFahrer, fm.fg.fahrer.name, fm.zugesagt]).toEqual([false, "MA-14", true]);
+    const di = fgDerSchicht(fahrgemeinschaften.fahrgemeinschaften, { maId: "ma-13", name: PALETTE_ICH, datum: "2026-11-10", baustelle: mo.baustelle });
+    expect([di.fg.fahrer.name, di.zugesagt]).toEqual(["MA-14", false]);
   });
   it("Plan senden (state:wa) für KW 40–47, KW 46 dabei", () => {
     const { week } = planPalette();
