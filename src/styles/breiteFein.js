@@ -94,7 +94,7 @@ export const BREITE_FEIN_CSS = `${CSS_SWEEP_0411_CSS}${TUTORIAL_SEITE_CSS}
 }
 @media print{.content .qmu .qmu-raum>.qmu-liste{max-height:none;overflow:visible}}
 
-/* MEIN KONTO — la bande de la Zentrale au-dessus des sections. */
-.konto-schirm>.zentrale{margin-bottom:var(--sp-4)}
+/* MEIN KONTO — 08.11.2026 (B, DÉCIDÉ) : un seul bandeau navy. L'onglet « Mein Konto » de la Kopfleiste (en-tête gelé) reste ; la bande de la Zentrale de l'écran ne se peint plus, ici seulement (spécificité 0,4,0 : elle doit battre « .shell .content .zentrale{display:flex} » de refonte/szene.js, posé après). */
+.shell .content .konto-schirm>.zentrale{display:none}
 .konto-schirm .sec{scroll-margin-top:calc(var(--sp-7) + var(--sp-6))}
 `;

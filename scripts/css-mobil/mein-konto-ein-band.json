@@ -1,0 +1,57 @@
+{
+ "rot": 0,
+ "out": [
+  {
+   "w": 390,
+   "h": 844,
+   "baender": [
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 116,
+     "h": 56
+    }
+   ],
+   "R": []
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "baender": [
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 116,
+     "h": 56
+    }
+   ],
+   "R": []
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "baender": [
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 86,
+     "h": 56
+    }
+   ],
+   "R": []
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "baender": [
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 57,
+     "h": 56
+    }
+   ],
+   "R": []
+  }
+ ]
+}
