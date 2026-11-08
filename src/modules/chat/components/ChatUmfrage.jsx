@@ -92,7 +92,7 @@ export function UmfrageErstellen({ tt = (s) => s, onErstellen, onAbbrechen, star
         {grund && <span className="fns">{tt(grund)}</span>}
         <span className="grow" />
         <button type="button" className="linkbtn" disabled={busy} onClick={onAbbrechen}>{tt("Abbrechen")}</button>
-        <button type="button" className="btn-prim sm" data-anker="ma-chat.umfrage.senden" disabled={busy || !!grund} onClick={los}>{busy ? "…" : tt("Umfrage senden")}</button>
+        <button type="button" className="btn-prim sm" data-anker="ma-chat.umfrage.senden" disabled={busy || !!grund} title={grund ? tt(grund) : undefined} onClick={los}>{busy ? "…" : tt("Umfrage senden")}</button>
       </div>
     </div>
   );

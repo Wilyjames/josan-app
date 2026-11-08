@@ -119,9 +119,9 @@ export const BAUSTELLEN_CHAT_CSS = `
    dans la bulle. Jetons seulement, clair ET sombre ; rien de flottant ; tout se replie à 320 px. — */
 .cst-karte{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);min-width:0}
 .cst-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0;font-size:var(--fs-sm)}
-.cst-kopf>.fns{min-width:0;overflow-wrap:anywhere}
+.cst-kopf>.fns{min-width:0;overflow-wrap:break-word}
 .cst-aendern{margin-left:auto}
-.cst-puce{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:1px 8px;border-radius:999px;border:1px solid var(--linie-weich);background:color-mix(in srgb,var(--tinte) 5%,var(--flaeche));font-size:var(--fs-xxs);font-weight:600;line-height:1.5;color:var(--tx-body);white-space:normal;overflow-wrap:anywhere}
+.cst-puce{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:1px 8px;border-radius:999px;border:1px solid var(--linie-weich);background:color-mix(in srgb,var(--tinte) 5%,var(--flaeche));font-size:var(--fs-xxs);font-weight:600;line-height:1.5;color:var(--tx-body);white-space:normal;overflow-wrap:break-word}
 .bub-n:has(.cst-puce){flex-wrap:wrap;row-gap:2px}
 .bub-n .cst-puce{margin-left:2px;flex:0 1 auto}
 .cst-puce.cst-gross{font-size:var(--fs-xs);padding:2px 10px}
@@ -142,7 +142,7 @@ export const BAUSTELLEN_CHAT_CSS = `
    derrière le texte), le formulaire sous le fil. Jetons seulement, clair ET sombre ; cibles ≥ 40 px ; rien de flottant. — */
 .umf-karte{display:flex;flex-direction:column;gap:6px;min-width:min(240px,100%);max-width:100%}
 .umf-kopf{display:flex;align-items:flex-start;gap:6px;font-size:var(--fs-sm);line-height:1.4;min-width:0}
-.umf-frage{min-width:0;overflow-wrap:anywhere}
+.umf-frage{min-width:0;overflow-wrap:break-word}
 .umf-hinweis{font-size:var(--fs-xxs)}
 .umf-liste{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
 .umf-option{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer;overflow:hidden;box-sizing:border-box}
@@ -152,7 +152,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .umf-marke,.umf-text,.umf-zahl{position:relative}
 .umf-marke{flex:0 0 auto;color:var(--tx-muted)}
 .umf-option.an .umf-marke{color:var(--st-ok)}
-.umf-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.umf-text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .umf-zahl{flex:0 0 auto;font-size:var(--fs-xxs);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx-body)}
 .umf-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:var(--fs-xxs)}
 .umf-beenden{min-height:32px}

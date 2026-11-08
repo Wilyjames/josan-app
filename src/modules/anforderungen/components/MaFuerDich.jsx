@@ -109,8 +109,8 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
         <div key={t.id} className="fd-tausch" data-anker="fuer-dich-tausch">
           <span className="fd-text"><b>{tt(t.titel)}</b><small>{t.von}{t.schicht ? " · " + t.schicht : ""}{t.grund ? " · " + t.grund : ""}</small></span>
           <div className="fd-tausch-a">
-            <button type="button" className="btn" disabled={nurLesen || !!sendet[t.id]} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, true)}>{tt("Annehmen")}</button>
-            <button type="button" className="btn line" disabled={nurLesen || !!sendet[t.id]} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, false)}>{tt("Ablehnen")}</button>
+            <button type="button" className="btn" disabled={nurLesen || !!sendet[t.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, true)}>{tt("Annehmen")}</button>
+            <button type="button" className="btn line" disabled={nurLesen || !!sendet[t.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, false)}>{tt("Ablehnen")}</button>
           </div>
         </div>
       ))}
