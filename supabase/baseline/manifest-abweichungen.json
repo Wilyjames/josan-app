@@ -76,6 +76,12 @@
       "koerper:_uk_js_zahl(p jsonb)",
       "koerper:_uk_js_zahl_text(p double precision)",
       "koerper:uk_bedarf_fuehren()"
+    ],
+    "20261108250900": [
+      "funktion:kraftstoff_anfrage_nummer_setzen()",
+      "koerper:kraftstoff_anfrage_nummer_setzen()",
+      "trigger:app_state.trg_18k_kraftstoff_anfrage_nummer",
+      "trigger:dokumente_wache_probe.probe_trg_18k_kraftstoff_anfrage_nummer"
     ]
   }
 }
