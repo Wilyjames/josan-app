@@ -1,0 +1,48 @@
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschRepository.js
+REQ GET http://127.0.0.1:5195/src/modules/anforderungen/tauschAnsicht.js
+{"w":320,"h":568,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":360,"h":740,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":375,"h":812,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":390,"h":844,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":414,"h":896,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":430,"h":932,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":568,"h":320,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":844,"h":390,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":600,"h":960,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":768,"h":1024,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":1024,"h":768,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":1180,"h":820,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":1280,"h":800,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":1440,"h":900,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+{"w":1920,"h":1080,"n":2,"ueber":0,"rechts":0,"verdeckt":0,"minTap":44,"texte":["Maximilian-Alexander von Mustermann-Überlangername · KW46 · ","Ida · KW47 · Mi (KW+1)"]}
+DOUBLE-TAP appels antworten = 1 [{"p_id":"t1","p_ja":true,"p_grund":null}] | toasts: [] ["2e tap refusé: locator.click: Timeout 1000ms exceeded.\nCall log:\n\u001b[2m  - wa","Ablehnen refusé: locator.click: Timeout 1000ms exceeded.\nCall log:\n\u001b[2m  - wa"]
