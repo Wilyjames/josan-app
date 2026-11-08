@@ -1,41 +1,26 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index 7a9e99ebdf..e499f83a16 100644
+index a64d1c8f8f..529f8aaf58 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
  import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
-   wocheNeuVerankern } from "../lib/ladeplan.js";
+   wocheNeuVerankern, bootVorab, bootZustandLesen, flaggeUndIndex } from "../lib/ladeplan.js"; import { imLeerlauf } from "../lib/imLeerlauf.js"; import { kraftstoffLeitstandVorladen } from "../lib/kraftstoffVorladen.js"; import { archivPlanen, archivAbrufen } from "../lib/archivAbruf.js";   // R3.5.5 EXT-27 H7
  import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
--import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
-+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { Ic as MdIc } from "../modules/ma-design/icons.jsx";
+-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js";   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
++import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import "../modules/ma-design/ma-stil.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js";   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
  import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
- import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
- import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx";
-@@ -650,7 +650,7 @@ const KundenModusSperre=faul(()=>import("../components/KundenModus.jsx").then((m
- // MaDokument ; la fonction `sakraMappe` se charge à la demande dans MA (voir
- // `sakraMappeFn`), et tant qu'elle n'est pas là la Mappe rend « nicht
- // gemessen », jamais une Mappe vide.
--const SakraMappe=faul(()=>import("../components/SakraMappe.jsx"));
-+const MaHeuteDesign=faul(()=>import("../modules/ma-design/MaHeuteDesign.jsx"));const maKopfDatum=(d)=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+3-((t.getUTCDay()+6)%7));const j4=new Date(Date.UTC(t.getUTCFullYear(),0,4));const kw=1+Math.round(((t-j4)/864e5-3+(j4.getUTCDay()+6)%7)/7);return tt(["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()])+"., "+String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()+" · "+tt("KW")+" "+kw;};const maZuAnker=(a)=>{const el=typeof document!=="undefined"&&document.querySelector(`[data-anker="${a}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});};
- const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
- // 30.09.2026 · E3 (update 11, clause 219) — L'ÉCRAN n°13 DE LA SECTION 5.
- // Il se charge À LA DEMANDE, par son CHEMIN et non par `../modules/ln/index.js` :
-@@ -19848,7 +19848,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
-       <div className="mahead-l"><LogoChip h={24}/>
+ import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js";
+ import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben } from "../modules/einsatzsteuerung/planSenden.js"; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+@@ -19791,7 +19791,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
+       <div className="mahead-l"><LinienLogo farbe="weissgold" mini breite={48}/>
          {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
          <div>{(()=>{const h=new Date().getHours();
 -          return <div className="ma-gruss" data-anker="ma-gruss">{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}</div>;})()}
-+          return <div className="ma-gruss md-hi" data-anker="ma-gruss"><small>{maKopfDatum(new Date())}</small><b>{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}{name?", "+String(name).split(" ")[0]:""}</b></div>;})()}
-           <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
-       <div className="mahead-r">
++          return <div className="ma-gruss md-hi" data-anker="ma-gruss"><b>{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}{name?", "+String(name).split(" ")[0]:""}</b></div>;})()}
+           <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div><MaCab.KopfZeile/></div></div>
+       <div className="mahead-r">{/* 07.11 T2-a v20 : le Profil passe sur l avatar de l en-tête (jeton A J2) */}<button type="button" className="iconbtn ma-avatar no-print" data-anker="ma-avatar" title={tt("Profil")} aria-label={tt("Profil")} aria-pressed={tab==="profil"} onClick={()=>setTab("profil")}>{String(name||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?"}</button>
          {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
-@@ -19961,12 +19961,12 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
-             const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
-             if(idx>=0&&data.weeks[idx])setWi(idx);
-             if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
--        <Avatar id={me?.id} name={name} size={36}/>
-+        <button type="button" className="md-avb" aria-label={tt("Profil")} onClick={()=>setTab("profil")}><Avatar id={me?.id} name={name} size={36}/></button>
-         {/* n°297 : la SEULE sortie de cet ecran. En `viewAs` elle ne deconnecte
+@@ -19904,7 +19904,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
              personne — elle rend la main a la Disposition (App l. 1036). Elle lit
              donc le drapeau qui decide de son acte, et le dit : mot ET dessin. */}
          {(()=>{const a=maAnsichtAustritt(viewAs);
@@ -44,21 +29,3 @@ index 7a9e99ebdf..e499f83a16 100644
          </div></header>
      {/* 30.09.2026 · P5 (clause 232, F7) — CHAQUE ONGLET PORTE SON NOM. La
          Sakra-Mappe est l'accueil du Mitarbeiter, et sa recette commence par
-@@ -19974,7 +19974,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
-         ne visait rien. L'ancre vient de l'ID de l'onglet, jamais de son
-         libellé, qui change avec la langue. */}
-     <nav className="tabbar" data-anker="ma-tabbar">
--      {[["heute",tt("Heute"),I.check],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
-+      {[["heute",tt("Heute"),<MdIc n="heute"/>],["plan",tt("Plan"),<MdIc n="plan"/>],["stunden",tt("Stunden"),<MdIc n="stunden"/>],["chat",tt("Chat"),<MdIc n="team"/>],["material",tt("Material"),<MdIc n="material"/>],["antr",tt("Anträge"),<MdIc n="inbox"/>],["profil",tt("Profil"),<MdIc n="users"/>]].map(([id,l,ic])=>(
-         <button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
-           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
-           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
-@@ -20023,7 +20023,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
-       {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN}
-         lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
-         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
--      {tab==="heute"&&!maDokId&&<SakraMappe name={name}
-+      {tab==="heute"&&!maDokId&&<MaHeuteDesign name={name} data={data} onCheckin={nurLesen?null:()=>{setTab("antr");setAntrOeffne({bereich:"checkin",t:Date.now()});}} onAbweichung={()=>maZuAnker("heute.abweichung.tor")} onFrag={()=>maZuAnker("assistent.feld")}
-         jetztText={dateLabel(isoDay(new Date()))}
-         mappe={sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,
-           materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),
