@@ -8,8 +8,11 @@ Module : src/modules/ma-einreichen/. Référence : palette (maquettes/palette, c
 | Formulaires Krank, Gespräch, Sonstige, Vorschuss | branchés (logique AntragModal.ok à l'identique), App.jsx L99 + L20066 avec repli | RAPPORTS/MA-C2/{sonstige,gespraech}-390.png |
 | Problem melden par catégorie (EI-07/FZ-05) | branché sur les gestes existants (65f2e44315), RENDU 62jx / 8wfv | RAPPORTS/MA-C2/problem-390.png |
 | Urlaub, Tausch | restent sur AntragModal (repli, DÉCIDÉ accepté) | — |
-| NO-06, EI-10, EI-03 | jetons demandés à A (bus 1qiq) : L19728 + L99 (NO-06), L21556 (EI-10, EI-03) ; diff prévu dans 1qiq | — |
-| Panneaux du bas sans onglet (hors Fahrzeug/Unterkunft/FG → C.ma-c1) | à faire : relever la liste exacte dans App.jsx (montages hors `tab===`), dans l'ordre de cmp/INTERACTIONS.md | — |
+| NO-06 | FAIT (jetons A foho L19728 + L99) : eingangMelden après dépôt accepté, EINGANG_ART, banc ⑧ | — |
+| EI-10, EI-03 | MANQUE SERVEUR → A (aucun écrivain MA : réponse à une Rückfrage, AU après coup) ; L21556 non touchée | — |
+| T1 responsive (C.rel-css 1fch) | B1/M1/M2 corrigés 08e2d7ccaf ; banc scripts/css-mobil/ma-c2-t1-senden-tastatur.cjs 0 rouge (9 tailles × 3 formulaires) | RAPPORTS/MA-C2/krank-t1-320.png |
+| Feuille Suche (MaSearch) | module ma-suche, Tor + repli, maSuchTreffer partagé ; jetons L20059 + L99 demandés (bus alfi) | — |
+| Panneaux du bas sans onglet | relevé MaApp : NotificationBell (en-tête A1), MaSearch (C2), MaC2Antrag (fait), FirstLogin (NW-06 → C1), JosanKnopf (bouton) | — |
 
 ## Passation (RECYCLE)
 - Outils : scripts/maquette/klassen-mx.cjs + ecrans/ma-c2-mx.json (classes c2- → mx-) ; conversion brute db39c76af7 (team.html#ma, script retiré).
@@ -17,4 +20,4 @@ Module : src/modules/ma-einreichen/. Référence : palette (maquettes/palette, c
 - Bancs : src/modules/ma-einreichen/__tests__/ma-c2-einreichen.test.jsx (7 cas). Rouges hérités de claude/ma-design (audit-gesten, audit-schirm, charte4b, klassen-existieren, schrift-einheitlich, r355, r3638) : pas de C2.
 - Capture locale : `npx vite --port 5173`, `?dev=ma&mid=dorian-hellmann`, onglet Team, `[data-anker="ma-einreichen"]`.
 
-Dernier état : 2026-11-08 04:22Z — tête 4698b4f877 (+ ce commit), RECYCLE envoyé.
+Dernier état : 2026-11-08 05:5xZ — tête 08e2d7ccaf (+ ce commit). En attente : jetons alfi.
