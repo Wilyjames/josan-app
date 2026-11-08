@@ -616,3 +616,7 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   Ordre de pose : 260700 avant le client (A).
 - Bancs : team-taps VERT 0 (13 tailles) ; vitest dispoteam+demo+todo+chat 937/937 (+1 skip ; modern-browser ① confié à B.dispo, non
   touché) ; eslint 0. Mesures inchangées (16 sous le seuil, ph-chat-offen 8,39). App.jsx 22520.
+- Tête 6 : fusion coord/hotfix-accueil fcb152fd5a (serveur KOMM posé en staging, 260500 → 260970, ✅ dans 260700) — 0889fa3a57 ;
+  LIENS-LAUF-4.json --ours puis régénéré. komm-vertrag lit désormais les migrations DE L'ARBRE (260970 présente) et _vertrag.js posé.
+  vitest dispoteam+demo+todo+chat+team-dispo-server-k7 (PGlite, ⑤ compris) 1018/1018 (+1 skip) ; team-taps VERT 0 ; eslint 0 ;
+  mesures inchangées (16 sous le seuil). MJ-K2b et ✅ : déjà dans a9d52981cd.
