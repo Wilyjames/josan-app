@@ -96,7 +96,7 @@ import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe } from "../lib/geo.js";
-import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
+import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
 import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
@@ -19725,7 +19725,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       if(tor.konflikt)
         return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
       if(!tor.ok){toast(tt("Nicht gespeichert"),"err");setModal(null);return;}if(tor.doppelt){setModal(null);return;}
-      setModal(null);
+      setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
       // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
       logEreignis({domaene:"antraege",aktion:"antrag_eingereicht",
@@ -20056,14 +20056,14 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           ni les adresses privées des autres. */}
       {tab==="profil"&&!MQ_PROFIL&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen} weeks={data.weeks}/>}{tab==="profil"&&<MeineUnterschriften dokumente={maDokumente} person={maUnterschreiber} psaq={psaq} weeks={data.weeks} onOeffnen={(id)=>{setMaDokId(id);setTab("heute");}}/>}
       {!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}</div>
-    {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
+    {maSuche&&<MaC2SucheTor ersatz={MaSearch} data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
         if(zielTab==="plan"&&z){if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
           if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}
         // n°300 : côté salarié aussi — sa recherche résout l'unité, son écran
         // doit s'ouvrir dessus.
         if(zielTab==="material"&&z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}}}/>}
-    {modal&&<AntragModal typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}
+    {modal&&MQ_EINR.antrag&&C2_ANTRAG_TYPEN.includes(modal)&&<MaC2Antrag typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}/>}{modal&&!(MQ_EINR.antrag&&C2_ANTRAG_TYPEN.includes(modal))&&<AntragModal typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {/* n°303 : l'assistant de premier démarrage ÉCRIT ses Stammdaten (langue,
         contact d'urgence, `setupOk`). Sous des yeux étrangers il ne s'ouvre

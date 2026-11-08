@@ -32,6 +32,11 @@ const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + 
 const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
 const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css");
 
+// UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
+// sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
+const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
+const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css");
+
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
