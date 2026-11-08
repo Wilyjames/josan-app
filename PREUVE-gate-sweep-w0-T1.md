@@ -28,3 +28,8 @@ Mineur :
   - A2 : alias ignoré (6).
 - ESLint 0.
 - m2 : l'auto-contrôle « les racines témoins sont bien là où on le dit » suppose que le dépôt n'est PAS sous /tmp (l.193). Il rougit dans mon worktree `/tmp/…/wd2` (11 sur 12) et passe depuis /home/user. Ce test vérifie la fixture, pas le comportement : à assouplir en `IM_DEPOT ≠ TMP_SERVICE`, ou à ignorer quand RACINE est sous /tmp. Non bloquant.
+
+## 3bb2ab4bbc (m2 : auto-contrôle indépendant du chemin) — C.rel-cets 08.11 ~18:55Z — ACCEPTÉ
+- La condition l.193 compare désormais des chemins RELATIFS à RACINE et à WURZEL, et ne lit plus jamais « /tmp/ ».
+- Dans l'environnement où m2 rougissait (dépôt sous /tmp, TMPDIR=/tmp) : 52/52 au vert (w0-saat et gate-sweep). Le m2 est levé.
+- Le code du balayage est inchangé depuis 8918 : les mutants R1, A1 et A2 jugés là restent valables.

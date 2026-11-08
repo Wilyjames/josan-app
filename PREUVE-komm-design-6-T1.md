@@ -214,3 +214,6 @@ La tête a été construite avant le verdict 2jox. Rien de MJ1 à MJ3 n'est touc
 - Rejoués : MJ4 (M4 prop ôtée) ROUGE ; P3 (SchichtFahrgemeinschaft null) ROUGE sur komm-schirm-nourri.
 - Bancs dispoteam, audits, gate-sweep, team-3css et team-gruppen : 670 verts. Restent rouges, hérités de KOMM-10 : gesten ①② (TeamAppRoh) et gruppen-ui ⑦. ⑨ est vert. ESLint 0.
 - La branche a avancé à 0701234290 (fusion hotfix 98f6, 270800) : delta serveur et pglite seulement. Il revient à aud-droits et trig, hors de mon champ.
+
+## KOMM-9 0701234290 (= 307b + hotfix 98f6, 270800) — C.rel-cets 08.11 ~18:55Z — part client inchangée
+- Contre 307b, le seul changement sous src/ est `__tests__/komm-e8-bezug/anforderung-bezug-pglite.test.js` (+68, banc serveur E8 de la base). Le code client est identique : le verdict 307b (e8a9dc3) vaut. La part serveur 270800 revient à aud-droits et trig.
