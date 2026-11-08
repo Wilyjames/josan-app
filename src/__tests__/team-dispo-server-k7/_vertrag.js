@@ -42,6 +42,7 @@ export const STATUS_STATUS = Object.freeze(["bis", "emoji", "text"]);
  *        → { id, neu: true, status: "eingereicht" } | { id, neu: false } (rejeu) | { id, neu: false, konflikt: <id> }
  *   team_anforderung_stellen(p_id, "dokument_anfordern", p_frist, p_an, { dokument: "…", text? })   (RPC existante)
  *   team_schulung_zuweisen(p_id, p_profil, p_thema, p_datum date?, p_notiz?)  → { id, neu }
+ *        (zuweisen / archivieren : compte Dispo OU droit schulungen.write, jamais un Testkonto — A 1g2b)
  *   team_schulung_archivieren(p_id)                                            → { id, archiviert_am }
  *   team_schulungen_lesen(p_profil uuid?)                                      → SCHULUNG[] (MA : les siennes, non archivées)
  *   team_schulungen_verwaltung_lesen(p_seit date = J-366, p_mit_archiv = false) → SCHULUNG_VERWALTUNG[] (droit schulungen.select)
