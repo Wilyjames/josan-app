@@ -140,6 +140,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-7 KOMM r8ys (vaut pour 7uc9) | 7912c3b818 | ACCEPTÉ sous condition | Bouton erledigt gardé (champ présent, hors nurLesen) ; 7 entrées kommServer gardées, mutants tués ; dist propre ; M-gelesen-welt et M-leise-faux tués ; RESTE M-info-rpc qui survit, et ⑤ k7-s rouge (if (nurLesen) return dans l'effet de ProfilPanel) ; C attend la tête 4 |
 | perf-b1-kosten b2fy/evfi (251000) | 247abb614f | ACCEPTÉ sous condition | Corps équivalents (piège NULL de lpt vérifié), ACL inchangées ; 227/227 ; wkarte join et tz eigen tués ; P-lpt-null et P-id-tous (fuites entre MA) vus seulement par le banc de temps → cas absolu requis dans perf-b1-identite |
 | ma-heute-srv 250900 KA-<n> v2 + 250800 J3 (u304) | f6d7051134 | ACCEPTÉ sous condition | Table insert-only fermée, séquences fermées, trigger AFTER sans réécriture ; lesen : MA par maId, sinon app_state_lesbar ; 57/57 ; 4 mutants tués ; L-lesbar et L-aktiv SURVIVENT → cas de banc requis (profil actif sans droit fuelreq ; MA inactif) ; 250800 : fail-closed seulement |
+| perf-b1-kosten 2qwu (251000 définitif) | 863089c7d2 | ACCEPTÉ, z5vj levée | SQL identique à 247abb614f ; sondes absolues P1/P2 + compteur namensschluessel ; P-lpt-null et P-id-tous tués sans banc de temps ; CORRECTION : ce sont des mutants équivalents en sortie (préfiltre), pas des fuites |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
