@@ -4,7 +4,6 @@
 // Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
 import { useMemo, useState } from "react";
-import "../ma-design/ma-stil.js";
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { meinMaterial, meinVerlauf, matArtikelCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge } from "../material/logic.js";

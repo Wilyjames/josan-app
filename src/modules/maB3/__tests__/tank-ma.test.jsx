@@ -6,7 +6,6 @@ let KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
 vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF }));
 vi.mock("../../kraftstoff/components/KraftstoffAnfrage.jsx", () => ({ default: () => null }));
 vi.mock("../../kraftstoff/components/MeineAnfragen.jsx", () => ({ default: () => null }));
-vi.mock("../../ma-design/ma-stil.js", () => ({}));
 vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({
   useMeineWoche: () => ({ weeksQ: { isLoading: false, isError: false, data: null }, wochen: null, laedt: false, fehler: false, w: null, z: null }),
 }));
@@ -35,7 +34,7 @@ describe("TankMa", () => {
     KF = { laedt: false, anfragen: [frei("a1", 8)], saldo: -3.2, bewegungen: [] };
     const h = html();
     expect(h).toContain("Tankbeleg fehlt (1)");
-    expect(h).toContain("Tankbeleg seit einer Woche offen");
+    expect(h).toContain("seit einer Woche offen");
     expect(h).toContain("BS-021");
     expect(h).toContain("Beleg offen");
     expect(h).toContain("neg");

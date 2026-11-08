@@ -18,7 +18,6 @@ vi.mock("../../kraftstoff/verbrauchSchaetzung.js", async (orig) => ({ ...(await 
 vi.mock("../../../data/repositories/planung.js", () => ({ planungRepository: { listWeeks: async () => [], readWeek: async () => null } }));
 vi.mock("../../kraftstoff/components/KraftstoffAnfrage.jsx", () => ({ default: () => null }));
 vi.mock("../../kraftstoff/components/MeineAnfragen.jsx", () => ({ default: () => null }));
-vi.mock("../../ma-design/ma-stil.js", () => ({}));
 
 const { default: VerbrauchMeineWoche } = await import("../../kraftstoff/components/VerbrauchMeineWoche.jsx");
 const { default: TankMa } = await import("../TankMa.jsx");

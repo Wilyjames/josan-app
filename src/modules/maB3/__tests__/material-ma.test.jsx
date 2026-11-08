@@ -5,7 +5,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 let MAT = { laedt: false, inventar: [], bewegungen: [], rueckgaben: [] };
 vi.mock("../../material/hooks.js", () => ({ useMaterial: () => MAT }));
 vi.mock("../../material/components/MaterialMaBereich.jsx", () => ({ default: () => null }));
-vi.mock("../../ma-design/ma-stil.js", () => ({}));
 
 import MaterialMa from "../MaterialMa.jsx";
 

@@ -1,0 +1,34 @@
+// B3 · harnais de capture : un écran maB3 monté seul, sous .maapp, avec la feuille de l'app, les jetons et le CSS de la palette
+// (src/styles/ma-app-tokens.js et ma-app.js : copies LOCALES de maquettes/palette/files/, non versionnées ; A1 les intègre).
+// URL : /scripts/maquette/b3-vorschau.html?ecran=tank|material
+import { createRoot } from "react-dom/client";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../src/data/queryClient.js";
+import { css } from "../../src/styles.js";
+import { MA_APP_TOKENS_CSS } from "../../src/styles/ma-app-tokens.js";
+import { MA_APP_CSS } from "../../src/styles/ma-app.js";
+import { setDemo } from "../../src/lib/storage.js";
+import TankMa from "../../src/modules/maB3/TankMa.jsx";
+import MaterialMa from "../../src/modules/maB3/MaterialMa.jsx";
+import { seedTank } from "../../src/modules/maB3/demoDaten.js";
+
+const st = document.createElement("style");
+// BASE que la palette ne livre pas (reprise de la tête du prototype : reset des boutons, icônes svg.i, police) — à confirmer par A1.
+const BASE = `.maapp{font-family:var(--jf);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.maapp button,.maapp input,.maapp textarea{font:inherit;color:inherit}
+.maapp button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+.maapp svg.mx-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}`;
+st.textContent = css + MA_APP_TOKENS_CSS + MA_APP_CSS + BASE;
+document.head.appendChild(st);
+setDemo(true);
+const ecran = new URLSearchParams(location.search).get("ecran") || "tank";
+(async () => {
+  const ma = await seedTank();
+  const me = { id: ma, name: "Dorian Hellmann" };
+  const E = ecran === "material"
+    ? <MaterialMa maName={me.name} maId={ma} weeks={[]} toast={() => {}} mitKopf />
+    : <TankMa me={me} name={me.name} sd={{}} toast={() => {}} mitKopf />;
+  createRoot(document.getElementById("root")).render(
+    <QueryClientProvider client={queryClient}><div className="maapp">{E}</div></QueryClientProvider>);
+  window.__ok = 1;
+})();

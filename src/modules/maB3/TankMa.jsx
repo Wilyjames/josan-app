@@ -3,7 +3,6 @@
 // Feuilles tkNew / tkDet / tkKonto : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent les composants existants de kraftstoff/ (KraftstoffAnfrage, MeineAnfragen).
 import { useState } from "react";
-import "../ma-design/ma-stil.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt } from "../kraftstoff/logic.js";
@@ -158,7 +157,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                     {(a.nummer ? a.nummer + " · " : "") + euro(anfrageBetrag(a)) + " am " + tagKurz(a)}
                   </small>
                   <span className={"mx-mst " + (stufe.dringend ? "r" : "o")}>
-                    {stufe.titel}
+                    {stufe.tage >= 14 ? "seit zwei Wochen offen" : stufe.tage >= 7 ? "seit einer Woche offen" : stufe.titel}
                   </span>
                 </span>
                 <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
@@ -181,7 +180,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <div className="mx-tkwk">
             {kacheln.map((k) => (
-              <button key={k.key} className={k.key === "rest" ? "mx-on" : ""} data-a="tkWk" data-v={k.key}>
+              <button key={k.key} className={k.key === "rest" ? "mx-on on" : ""} data-a="tkWk" data-v={k.key}>
                 <small>
                   {k.label}
                 </small>
@@ -284,7 +283,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {"Mein Kraftstoff-Konto"}
             </h3>
           </div>
-          <button className="mx-tkk" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+          <button className="mx-tkk tkk" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
             <b className={u.saldo < 0 ? "r" : ""}>
               {euro(u.saldo)}
             </b>
