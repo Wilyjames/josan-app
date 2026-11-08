@@ -1256,3 +1256,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - 9p9o → B.k7-s : 2 bancs (condition) + 3 remarques corrigées (dont greatest(bis,seit)) + RPC groupe erledigt 260970 (xq1a).
 - B.dispo : copie C.rel-cets + contre-preuves demandées.
 - 1nsg KOMM-6 ACCEPTÉ (fenêtre A), noté.
+
+## 07:31Z
+- B3 RENDU a1c8c75621 : porte brute 10–19 % (pas < 5), vitest 46 rouges (34 coque), eslint 201 hérité ; App 6 lignes à confirmer → A (46t7). B3 reste ouverte jusqu aux jetons A1 et à la coque.
