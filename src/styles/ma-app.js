@@ -74,7 +74,7 @@ export const MA_APP_CSS = `
 .maapp .mx-hero .mx-acts{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
 .maapp .mx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;font-weight:var(--fw-text);font-size:var(--mx-fs-15-5);white-space:nowrap}
 .maapp .mx-btn svg{width:19px;height:19px}
-.maapp .mx-btn.gold{background:linear-gradient(180deg,color-mix(in srgb,var(--mx-gold),var(--ma-gold-hell) 22%),var(--mx-gold));color:var(--auf-akzent);flex:1;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--mx-gold) 70%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent)}
+.maapp .mx-btn.gold{background:var(--mx-gold);color:var(--auf-akzent);flex:1;box-shadow:inset 0 calc(var(--sp-5) - var(--sp-1)) calc(var(--sp-5) - var(--sp-1)) calc(var(--sp-1) - var(--sp-5)) color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 6px 16px -6px color-mix(in srgb,var(--mx-gold) 70%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent)}
 .maapp .mx-btn.glass{background:color-mix(in srgb,var(--mx-auf-nacht) 9%,transparent);color:var(--mx-auf-nacht);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);padding:0 14px}
 .maapp .mx-btn.here{flex:1;background:color-mix(in srgb,var(--mx-live) 14%,transparent);color:var(--mx-live);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-live) 30%,transparent);cursor:default}
 .maapp .mx-btn.pri{background:var(--mx-nacht);color:var(--mx-auf-nacht)}
@@ -1057,7 +1057,8 @@ export const MA_APP_CSS = `
 .maapp b{hyphens:auto;-webkit-hyphens:auto}
 .maapp .mx-acts .mx-btn.gold{flex:1 1 150px;white-space:nowrap}
 /* Halo des Helden : Licht als innerer Schatten (wie ma-start.js), kein neuer Verlauf */
-.maapp .mx-hero{background-image:radial-gradient(circle 121px at calc(100% - 54px) 26px,color-mix(in srgb,var(--ma-gold-hell) 26%,transparent),transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 12px 30px -14px color-mix(in srgb,var(--mx-nacht) 55%,transparent)}
+.maapp .mx-hero{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 12px 30px -14px color-mix(in srgb,var(--mx-nacht) 55%,transparent)}
+.maapp .mx-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:calc(var(--sp-7) * 3);height:calc(var(--sp-7) * 3);right:calc(54px - calc(var(--sp-7) * 3) / 2);top:calc(26px - calc(var(--sp-7) * 3) / 2);border-radius:50%;background:color-mix(in srgb,var(--ma-gold-hell) 30%,transparent);filter:blur(calc(var(--sp-7)))}
 
 /* ===== Telefon und Tablet bis 1023 px (im Prototyp: .ph) ===== */
 @media (max-width:1023px){
@@ -1304,8 +1305,8 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 [data-theme="dark"] .maapp .mx-av.mx-av-f{color:var(--mx-nacht)}
 /* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
    posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:var(--mx-team-held-b);box-shadow:inset calc(var(--sp-7) * 2) calc(var(--sp-7) * 2) calc(var(--sp-7) * 3) calc(0px - var(--sp-6)) var(--mx-team-held-a),0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);box-shadow:inset 0 calc(var(--sp-5) + var(--sp-1)) calc(var(--sp-5) + var(--sp-1)) calc(0px - var(--sp-4)) var(--mx-team-aktion-a),0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
