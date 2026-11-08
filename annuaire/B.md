@@ -111,3 +111,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.k5-f (ARCHIVÉE 12:51Z, k5 847f9c7744 / dispo 561e628e7f) | session_013TyqLHcrNavvaNswh7msZF | .brk-zeile/.mtk-zeile → jetons ; note E3 dispo | ma-heute-srv-k5 f8d5 / dispo 2c6e | ouverte 12:45Z |
 | B.gs-m | session_013TyqLFoKcT7vStwWXaPiHQ | gate-sweep w0-saat indépendant du chemin (m1 cets) | coord/gate-sweep-w0 depuis 94ad6cf52f | ouverte 13:07Z |
 | B.c1-h | session_013TyqLEX7zoxMs2QxUQDf3m | Profil 1 px + mineurs css fxwi | c1 56c7 / c2 5a83 | ouverte 13:10Z |
+
+- 13:14Z : 270800 définitif (A tlxr) et ✓ trig (sp9y). B1 tête 7ccd6008a1 (B1-r8 en cours).
