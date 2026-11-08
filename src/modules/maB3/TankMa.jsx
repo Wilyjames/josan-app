@@ -3,6 +3,7 @@
 // Feuilles tkNew / tkDet / tkKonto : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent les composants existants de kraftstoff/ (KraftstoffAnfrage, MeineAnfragen).
 import { useState } from "react";
+import { werkstattText } from "./werkstattText.js";
 import { useBuero } from "./useBuero.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
@@ -216,7 +217,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                         </span>
                       </span>
                       <small>
-                        {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (a.besonderheitGrund ? " · " + a.besonderheitGrund : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
+                        {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (werkstattText(a) || a.besonderheitGrund ? " · " + (werkstattText(a) || a.besonderheitGrund) : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
                       </small>
                       <span className="mx-tkc-n">
                         {a.kmBerechnet != null && <i>

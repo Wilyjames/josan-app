@@ -15,7 +15,7 @@ const A = (id, nummer, extra) => ({ id, nummer, maId: MA, name: "MA-13", hinRuec
 export async function seedTank() {
   const anfragen = [
     A("ka-124", "KA-124", { status: "eingereicht", besonderheit: false, createdAt: "2026-11-06T07:12:00Z", schichtInfo: { baustelle: "BS-014 · Nordring", datum: "06.11.2026", uhrzeit: "07:00 – 16:00" }, kmBerechnet: 80, betragVorschlag: 14.77 }),
-    A("ka-121", "KA-121", { status: "angenommen", besonderheit: true, besonderheitGrund: "Werkstatt", createdAt: "2026-11-06T07:10:00Z", kmBerechnet: 228, betragVorschlag: 42, betragFreigegeben: 42 }),
+    A("ka-121", "KA-121", { status: "angenommen", besonderheit: true, besonderheitGrund: "Werkstatt", motiv: "werkstatt", werkstattTermin: { art: "inspektion", fahrzeugId: "FZ-07", zeitpunkt: "nach_schichtende" }, createdAt: "2026-11-06T07:10:00Z", kmBerechnet: 228, betragVorschlag: 42, betragFreigegeben: 42 }),
     A("ka-118", "KA-118", { status: "angenommen", besonderheit: false, createdAt: "2026-11-02T05:58:00Z", schichtInfo: { baustelle: "BS-021 · Hafenblock", datum: "02.11.2026", uhrzeit: "07:00 – 15:30" }, kmBerechnet: 352, betragVorschlag: 64.97, betragFreigegeben: 68.4 }),
     A("ka-109", "KA-109", { status: "beleg_erhalten", besonderheit: false, createdAt: "2026-10-27T06:02:00Z", schichtInfo: { baustelle: "BS-021 · Hafenblock", datum: "27.10.2026", uhrzeit: "07:00 – 15:30" }, kmBerechnet: 298, betragVorschlag: 55.04, betragFreigegeben: 55.1 }),
     A("ka-102", "KA-102", { status: "abgeschlossen", besonderheit: true, besonderheitGrund: "Materialabholung", createdAt: "2026-10-22T06:45:00Z", kmBerechnet: 101, betragVorschlag: 18.13, betragFreigegeben: 18.6 }),

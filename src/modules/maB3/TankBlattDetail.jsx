@@ -1,4 +1,5 @@
 import { euro } from "../../lib/format.js";
+import { werkstattText } from "./werkstattText.js";
 import { anfrageFrise, anfrageTitel, anfrageBetrag } from "../kraftstoff/tankHeld.js";
 import { anfrageZeitpunkt, belegFehlt, routenPunkte } from "../kraftstoff/logic.js";
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
@@ -61,12 +62,12 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
               {[fahrzeug.kennzeichen, fahrzeug.name].filter(Boolean).join(" · ")}
             </b>
           </div>}
-          {a.besonderheit && a.besonderheitGrund && <div>
+          {a.besonderheit && (werkstattText(a) || a.besonderheitGrund) && <div>
             <small>
               {"Besonderheit"}
             </small>
             <b>
-              {a.besonderheitGrund}
+              {werkstattText(a) || a.besonderheitGrund}
             </b>
           </div>}
           {betrag != null && <div className="mx-on">
