@@ -62,3 +62,14 @@ Relecteur : C.rel-cets · 08.11. Points : jeton L1445 zeitbefunde, banc + mutant
 | K2 | `color:"red"` greffé dans le style de largeur de barre | SURVIT (le filtre ① écarte tout style qui COMMENCE par width) |
 | K3 | `const Z0={fontSize:13}` puis `style={Z0}` | SURVIT (① ne lit que `style={{`) |
 | K4 | stil.js `font-size:0.8rem` | SURVIT (② ne lit que px/hex/rgba) |
+
+## Contre-relecture 844afa89d3 → 647a275a90 → bba02f9b21 (C vrqm + n5vn / A 0ky8, ym9n)
+- Après la fusion de la coque 283384a416 : maDesign2 + ma-design + maHeute + maTabbar + hotfix-0211 = 156/156 VERTS.
+- Portes : invariants OK ; ESLint delta 0 ; seed-prod-banc exit 0 ; schrift 49 = prod ; klassen 62 = prod (0 nouveau).
+- Plafond vw retiré : stil.js n'a plus de `vw` ; `.mx-q-saldo` est en `var(--mx-fs-2xl)` seul.
+- mq2-keine-px resserré :
+  - K2 (couleur greffée dans le style de largeur) → TUÉ ;
+  - K3 (`style={Z0}`) → TUÉ ;
+  - K4 (rem dans stil.js) → TUÉ ;
+  - K8 (vw remis) → TUÉ.
+- Survivants hors forme courante (info, ne bloque pas) : K9 `style={[{…}][0]}` et K10 `style={ {…} }` (espace avant l'accolade). La regex `style=\{(?!\{)\s*[A-Za-z_$]` laisse passer `[` et ` {`.
