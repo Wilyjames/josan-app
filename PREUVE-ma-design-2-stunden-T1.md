@@ -32,3 +32,14 @@ Relecteur : C.rel-cets · 08.11. Points : jeton L1445 zeitbefunde, banc + mutant
   - ET étendre le banc aux chaînes `"Npx"` ;
   - témoin : C1 doit rougir.
 - Info pour C.rel-k4 (styles en ligne) : il reste 92 `style={{` dans maDesign2 (Stunden 8, StundenBrut 24, Plan 15, PlanBrut 42, autres 3).
+
+## Tête 8eb8710914 (C a98a, remplace d1a3c58c53) — jeton A L1464
+- L1464 (branche démo) : `setLnStateS(import.meta.env.DEV&&d.paletteWelt?(S.ln||{}):seedeDemoLnManagement(…))`. App.jsx 22520. seed-prod-banc exit 0 : `paletteWelt` absent du bundle de prod.
+- AUCH_MAGAZIN = ["antraege","ln"]. ln BS-021 = { st:"digital" }, un état valide (ln/logic.js → « eingereicht »).
+- ma-design + maDesign2 : 71/71 VERTS (68 + 3 de mq2-ln-demo).
+- Mutants :
+  - L1 (garde palette retirée) → TUÉ (①) ;
+  - L2 (ln retiré du magasin) → TUÉ (③) ;
+  - L4 (garde DEV retirée) → TUÉ (①) ;
+  - L3 (BS-021 « digital » retiré du seed) → SURVIT. Mineur : ligne du seed sans banc.
+- MAJEUR-1 inchangé : 12 `fontSize: "Npx"` toujours là (Stunden 4, StundenBrut 6, PlanBrut 2), banc toujours aveugle. 92 `style={{` inchangés.
