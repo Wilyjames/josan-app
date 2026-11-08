@@ -7,7 +7,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { MA_APP_TOKENS_CSS } from "../../../styles/ma-app-tokens.js";
+import { MA_APP_TOKENS_CSS as ROH } from "../../../styles/ma-app-tokens.js";
+import { jetonsAufgeloest } from "./jetonsAufloesen.js";
+// La coque lit par var() les valeurs déjà déclarées une fois (digue wortlaut-444) : on les juge en valeurs.
+const MA_APP_TOKENS_CSS = jetonsAufgeloest(ROH);
 
 const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
