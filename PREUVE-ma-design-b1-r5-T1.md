@@ -153,3 +153,8 @@ Bancs : maTeamB2 8/8 (47 tests), klassen et schrift verts. Les rouges d'audit et
 - SANS_DEFAUT MaTeamHeld : H1 (défaut ajouté) reste ROUGE (3). Fusions de 1b (578e, 50680e65f6) et de la base 1e64 : les listes ⑨ et gesten l.435 sont reprises de 1b.
 - Bancs maTeamB2, maTeamB1, audits, gate-sweep, charte et vide-par-dessein-nourris : 490 sur 491. Le seul rouge, ChatTermin, est hérité de KOMM-10. gate-sweep vert. ESLint 0. Invariants ✓.
 - **À corriger dans la tête finale (charte, même exigence que B3)** : MaTeamHeld.jsx:39 `.mth-suche input{…min-height:44px}` (était 42px brut) → `var(--mx-ziel)`.
+
+## B1-r8 bd7ef862d9 (MaTeamHeld:39 → --mx-ziel) — C.rel-cets 08.11 ~19:45Z — point charte LEVÉ
+- `.mth-suche input{…min-height:var(--mx-ziel)}`. Le mutant `44px` remis rougit team-suche-ziel-token. ESLint 0. Bancs maTeamB1, maTeamB2, audits et charte : 482 sur 483 (ChatTermin hérité). gate-sweep vert.
+- m (hors B1, signalé à 1b) : MaTeamHeld.jsx garde des px bruts. Ligne 37 (`gap:8px`, `min-height:44px`, `border-radius:12px`) date de ac6dc0b2fb (k6) ; ligne 40 (`.mth-suche button{min-width:44px;min-height:44px}`) date de la coque bb70929fc8.
+- Le verdict final de B1 sera donné sur la tête complète (css attendu).

@@ -29,3 +29,12 @@ Les bornes de @media (359, 389, 1024 px) sont admises. Le banc material-bureau-k
 
 ## Mineur
 - m1 : tank-ma « MUTANT : mit Bindestrich… » est une tautologie. Le test mute la chaîne HTML puis constate la mutation. Le vrai garde est le test précédent (T1 rouge), donc ce faux mutant est à retirer ou à remplacer.
+
+## B3 28c3b65edd (partielle : charte livrée, QR et Schätzung ; brut et beauté dus) — C.rel-cets 08.11 ~19:45Z — MAJEUR CHARTE LEVÉ
+- Le CSS de B3 sort du générateur et passe dans `src/modules/maB3/ma-b3.css`, importé par MaterialMa et TankMa. Il ne contient que des jetons : gap calc(--sp-2 + --sp-1/2), column-gap --sp-2, padding calc(--sp-1 × 1,5), zone ::after --mx-ziel. ma-app.js perd ses 13 lignes B3.
+- Mutants, tous ROUGES :
+  - X1 : `column-gap:8px` (2) ;
+  - X2 : zone --mx-ziel du lien Kraftstoff ôtée ;
+  - X3 : « - » au lieu de U+2212 (2) : le faux mutant tautologique m1 est remplacé par un vrai.
+- Bancs : 411 sur 413. Les 2 rouges sont hérités : ChatTermin et MaTeamHeld. gate-sweep vert. ESLint 0. seed-prod-banc exit 0 (16 marques).
+- La tête finale (brut et beauté) sera jugée en non-régression.

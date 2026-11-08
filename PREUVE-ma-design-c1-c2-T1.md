@@ -86,3 +86,8 @@ C2 : bancs ma-einreichen, ma-suche, px-brut-c2host, c2-schoenheit et chat, 428/4
 - Le reste est vert :
   - ESLint 0, le correctif de C1 est porté ;
   - mutants ROUGES : C2f (surface sombre ôtée, mon m1 levé), C2h (croix 44 ôtée), C2i (hyphens ôté).
+
+## C1 e979cecaff / C2 7d4ff3b717 — C.rel-cets 08.11 ~19:45Z — C1 ACCEPTÉ, C2 ACCEPTÉ
+- C1 : design.tap-profil-quelle.test.js est le contrôle de source demandé. C1g (cible Schrift ôtée) et C1h (grille 4+3 ôtée) sont ROUGES ; mon m1 est levé. ESLint 0.
+- C2 : px-brut-c2host vise `0 0 0 calc(var(--sp-1)/4) color-mix`. Le banc passe à 27/27 ; le mutant C2j (`1px`) est ROUGE (2). ESLint 0. **Le rejet de 766f est levé.**
+- Les deux : gate-sweep hérité de 1b (refusion 578e/c771 due avant le train).
