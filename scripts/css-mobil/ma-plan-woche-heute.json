@@ -1,0 +1,29 @@
+{
+ "faelle": {
+  "390|2026-11-09T10:00:00+01:00": {
+   "soll": 46,
+   "ist": 46,
+   "text": "KW 46 diese Woche",
+   "ok": true
+  },
+  "390|2026-11-11T08:00:00+01:00": {
+   "soll": 46,
+   "ist": 46,
+   "text": "KW 46 diese Woche",
+   "ok": true
+  },
+  "1280|2026-11-09T10:00:00+01:00": {
+   "soll": 46,
+   "ist": 46,
+   "text": "KW 46 diese Woche",
+   "ok": true
+  },
+  "1280|2026-11-11T08:00:00+01:00": {
+   "soll": 46,
+   "ist": 46,
+   "text": "KW 46 diese Woche",
+   "ok": true
+  }
+ },
+ "rot": 0
+}

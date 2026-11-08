@@ -1439,7 +1439,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(!(demoOn||(account&&account.__devDemo))||data)return;
     const d=demoData();
     setData({weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)});
-    setWi(d.weeks.length>1?1:0);
+    {const t=weekIndexForDate(d,today0());setWi(t>=0?t:(d.weeks.length>1?1:0));} // 08.11 MA-DESIGN-2b (jeton A L1442) : la semaine du jour, comme la prod (L1528)
     const S=d.demoStates||{};
     setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
     setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});setZeitbefundeS(S.zeitbefunde||null); // 08.11 MA-DESIGN-2b (jeton A) : le sidecar du Lohn-Manager du monde démo (null sans)
@@ -20008,7 +20008,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
-      {tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}
+      {tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}
       {tab==="chat"&&(teamAlt()?<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>:<TeamMaB1 data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen} tt={tt}/>)}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas

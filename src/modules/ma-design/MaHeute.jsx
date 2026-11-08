@@ -1,7 +1,7 @@
 // ============================================================
 //  08.11.2026 · MA-DESIGN — HEUTE, d'après la palette MA (coord/uebergabe maquettes/palette).
 //
-//  Structure : celle de la maquette convertie (brut/HeuteBrut.jsx), classes mx- de la palette
+//  Structure : celle de la maquette convertie (brut/HeuteBrut.jsx, retiré le 08.11), classes mx- de la palette
 //  (src/styles/ma-app.js), sous la racine .maapp. Aucun CSS ici, aucune couleur en dur : les
 //  seules variables posées en ligne sont celles que la palette prévoit (--c/--c-s des tuiles,
 //  --p de l'anneau).
@@ -380,16 +380,28 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
     </section>);
 }
 
-export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null }) {
-  const AV = { dispo: "D", baustelle: "B", abteilung: "A" };
+// Neu in Team (dk-heute.png) : l'heure aujourd'hui, « gestern » la veille, sinon la date courte (jour de Berlin) ;
+// la Baustelle par son code seul (« MA-14 · BS-014 ») ; l'avatar dit la personne (« 2 », « 14 ») ou « D » (Disposition),
+// en nachtblau pour l'Abteilung, en lila pour la Dispo et les fils de Schicht.
+const berlinTagIso = (d) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+export function neuZeit(ts, jetzt = new Date()) {
+  const d = ts ? new Date(ts) : null; if (!d || isNaN(d)) return "";
+  const g = new Date(jetzt.getTime() - 86400000);
+  if (berlinTagIso(d) === berlinTagIso(jetzt)) return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+  if (berlinTagIso(d) === berlinTagIso(g)) return tt("gestern");
+  return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" });
+}
+export const neuAvatar = (m) => (m.art === "dispo" ? "D" : initialen(m.wer) || "•");
+export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, jetzt = null }) {
+  const j = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   return (
     <section className="mx-card" data-anker="heute.neu-in-team">
       <div className="mx-sec-h"><h3>{tt("Neu in Team")}</h3><small>{ungelesen > 0 ? `${ungelesen} ${tt("ungelesen")}` : tt("alles gelesen")}</small>
         {onTeam ? <button type="button" className="mx-r" data-anker="heute.neu-in-team.oeffnen" onClick={onTeam}>{tt("Team öffnen")}</button> : null}</div>
       {eintraege.length ? <div className="mx-msgs">{eintraege.map((m) => (
         <div key={m.id} className="mx-msg" data-anker="heute.neu-in-team.msg" data-art={m.art}>
-          <span className="mx-av sm" aria-hidden="true">{AV[m.art] || "•"}</span>
-          <span className="mx-tx"><b>{tt(m.wer)}{m.wo ? ` · ${m.wo}` : ""}</b><span>{uhr(m.ts)}</span><p>{m.text}</p></span>
+          <span className={m.art === "abteilung" ? "mx-av sm" : "mx-av sm mx-av-f"} style={m.art === "abteilung" ? undefined : { background: "var(--lila)" }} aria-hidden="true">{neuAvatar(m)}</span>
+          <span className="mx-tx"><b>{tt(m.wer)}{m.wo ? ` · ${m.art === "baustelle" ? bsKurz(m.wo) : m.wo}` : ""}</b><span>{neuZeit(m.ts, j)}</span><p>{m.text}</p></span>
         </div>))}</div> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
     </section>);
 }
@@ -470,7 +482,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     {onJosan ? <button type="button" data-anker="heute.josan" onClick={onJosan}><Ic n="spark" />{tt("Frag Josan")}</button> : null}</div> : null;
   const josan = josanHinweis ? <div className="mx-josan" data-anker="heute.josan-denkt-mit"><Ic n="spark" />
     <span><b>{tt("Josan denkt mit:")}</b> {josanHinweis.text} {josanHinweis.onZiel ? <button type="button" className="mx-lnk" onClick={josanHinweis.onZiel}>{tt("Im Profil ansehen")}</button> : null}</span></div> : null;
-  const neu = neuInTeam ? <NeuInTeamKarte {...neuInTeam} /> : null;
+  const neu = neuInTeam ? <NeuInTeamKarte {...neuInTeam} jetzt={zeit} /> : null;
 
   return (
     <div className="mx-page" data-anker="ma-heute" data-moment={s0 ? ph.phase : "frei"}>

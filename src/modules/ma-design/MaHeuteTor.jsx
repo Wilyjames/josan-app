@@ -15,6 +15,13 @@ import MaHeute from "./MaHeute.jsx";
 import MaKopfTor from "./MaKopfTor.jsx";
 import { heuteBasis } from "./heuteBasis.js";
 import { heuteAlt } from "./heuteSchalter.js";
+import { useNeuInTeamDaten } from "./neuInTeamDaten.js";
+
+/** MaHeute avec « Neu in Team » (A 10:06Z : MaHeuteTor ne le passait pas, la carte de dk-heute.png ne montait jamais). */
+function MaHeuteMitTeam(props) {
+  const neuInTeam = useNeuInTeamDaten(props.q, props.name);
+  return <MaHeute {...props} neuInTeam={neuInTeam} />;
+}
 
 
 // Abweichung melden et Frag Josan vivent juste sous Heute (MaAbweichungMelden QM-01, AssistentFrage) :
@@ -53,7 +60,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   const basis = josanHinweis && hMonat.nachweise.liste.length === 1 ? basisRoh.filter((z) => z.id !== "nachweise") : basisRoh;
   // L'ancre « lage-ma.tor » reste : le Reiter « heute » EST l'accueil (hotfix 02.11), les bancs et les portes la cherchent.
   return (<div data-anker="lage-ma.tor">
-    <MaHeute q={q} name={L.name || S.name || ""} jetzt={jetzt} basis={basis}
+    <MaHeuteMitTeam q={q} name={L.name || S.name || ""} jetzt={jetzt} basis={basis}
       basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
       onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
