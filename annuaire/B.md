@@ -75,3 +75,5 @@ rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lan
 | B.k8 (ARCHIVÉE 23:05Z, inutile : P3 déjà fait par B.k5 bc7c15687f ; avant OUVERTE 23:02Z, Sonnet) : MA v22 cartes à faire du chat (P3 de B.k5) | session_013TyqLEaww99XKFNmE9pQ9k | ma-v22-k8 | coord/ma-v22-k8 | C.rel-k4 + C.aud-droits | — |
 
 | B.css-w (Wilfrid, PC) | session_013TyqLG3bMEJm14SVCmaycX | Opus | design/css-seite-fuer-seite — CSS page par page (DESIGN-PREMIUM) ; pilotée par Wilfrid, synchronisée 00:45Z |
+| B.MA-SRV-1 | session_013TyqLFWa3H24C6kGjq14Tu | Opus | coord/ma-srv-1 · serveur+câblage Heute/Plan/Stunden/Tank · migr 250000-250999 · attend INTERACTIONS.md (créée 01:45Z) |
+| B.MA-SRV-2 | session_013TyqLGJgwP82RsXiFhdWXR | Opus | coord/ma-srv-2 · serveur+câblage Team MA↔Dispo · migr 260000-260999 · attend INTERACTIONS.md (créée 01:45Z) |
