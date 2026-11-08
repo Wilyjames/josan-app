@@ -44,6 +44,10 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
    qui défile) gardait le flex:1 de .mx-btn.gold → base 0 → « 112 » écrasé à 19 px. Il garde sa hauteur (flex:none)
    et au moins --mx-ziel. La croix « Schließen » (.mx-x, 34) : zone invisible centrée --mx-ziel (M20). */
 .maapp .mx-q-blatt .mx-sh-b > .mx-btn{flex:none;min-height:var(--mx-ziel)}
+/* 2c (C, css2 pdan) : EN SOMBRE, le bouton principal des feuilles de 2b (.mx-btn.pri = --mx-nacht) se fondait dans la
+   feuille (1,12:1). Il prend l'or de la palette (comme « Urlaub beantragen ») : fond ≥ 3:1 sur la
+   feuille, texte ≥ 4,5:1 sur le fond (sonde ma-ln-blatt, état « kontrast »). En clair : inchangé. */
+html[data-theme="dark"] .maapp .mx-q-blatt .mx-sh-f .mx-btn.pri{background:var(--akzent);color:var(--auf-akzent)}
 .maapp .mx-q-blatt .mx-sh-h .mx-x{position:relative}
 .maapp .mx-q-blatt .mx-sh-h .mx-x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 .maapp details.mx-q-stretch > summary{position:relative}

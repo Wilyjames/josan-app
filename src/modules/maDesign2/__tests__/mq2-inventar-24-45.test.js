@@ -21,6 +21,8 @@ const ROLLE = "{tt(\"Als\")} {funktionsName(funktionsCode(e.funktion)) || funkti
 const n24 = (src) => LN(src).includes('<div className="mx-sh-f mx-q-stapel">') && LN(src).includes(TUILE) && LN(src).includes(DATEI) && !/📄|📎/.test(LN(src))
   && /const DOK = <I[ >]/.test(src) && /const KLAMMER = <I[ >]/.test(src);
 const n45 = (src) => src.includes(OK_KNOPF) && src.includes(ROLLE);
+const DUNKEL_PRI = 'html[data-theme="dark"] .maapp .mx-q-blatt .mx-sh-f .mx-btn.pri{background:var(--akzent);color:var(--auf-akzent)}';
+const dunkelPri = (css) => css.includes(DUNKEL_PRI);
 const einzeilig = (css) => /\.maapp \.mx-q-einzeilig\{[^}]*white-space:nowrap/.test(css) && !/\.maapp \.mx-q-einzeilig\{[^}]*text-overflow:ellipsis/.test(css)
   && /\.maapp \.mx-sh-f\.mx-q-stapel\{flex-direction:column-reverse\}/.test(css);   // entière : pile, jamais coupée
 
@@ -41,6 +43,10 @@ describe("MA-DESIGN-2c · inventaire n°24 et n°45 (Plan)", () => {
     expect(ok.mutant).toBe(false); expect(ok.rot).toBe(0);
     expect(mu.mutant).toBe(true);
     for (const k of ["hell-320", "hell-390", "dunkel-320", "dunkel-390"]) expect(mu.tailles[k].map((r) => r.art), k).toContain("zeile");
+  });
+  it("C (css2 pdan) : en sombre, le bouton principal des feuilles prend l'or (fond ≥ 3:1, texte ≥ 4,5:1, sonde « kontrast »)", () => {
+    expect(dunkelPri(MQ2_CSS)).toBe(true);
+    expect(dunkelPri(MQ2_CSS.replace(DUNKEL_PRI, ""))).toBe(false);   // mutant : la règle retirée → rouge
   });
   it("mutants → rouge", () => {
     expect(n24(PLAN.replace(TUILE, '<span className="mx-tic mx-q-ok"><Emo z="📄" /></span>'))).toBe(false);
