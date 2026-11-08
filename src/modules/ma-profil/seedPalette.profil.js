@@ -39,3 +39,16 @@ export const PROFIL_GLOCKEN = Object.freeze([
 
 /** Stammdaten du MA (champs que le Profil lit et écrit). */
 export const PROFIL_STAMM = Object.freeze({ start: "Musterweg 1, 00000 Musterstadt", tel: "+490000000013", geburtstag: "", notfallName: "", notfallTel: "" });
+
+/** Forme de l'assembleur (fonction `…Palette()`) : `mitarbeiter` ajoutés, toute autre clé →
+ *  demoStates[clé]. L'hôte de la démo lit aujourd'hui `qualis` et `verf` ; `lohn` et
+ *  `glocken` sont posés pour qui les lira (state:lohn et la cloche ne passent pas par demoStates). */
+export function profilPalette() {
+  return {
+    mitarbeiter: [{ ...PROFIL_MA, ...PROFIL_STAMM }],
+    qualis: PROFIL_QUALIS.map((q) => ({ ...q })),
+    verf: { ...PROFIL_VERF },
+    lohn: PROFIL_LOHN.map((l) => ({ ...l })),
+    glocken: PROFIL_GLOCKEN.map((g) => ({ ...g })),
+  };
+}
