@@ -9,10 +9,11 @@ const { chromium } = require("playwright");
 const [, , comp, png, ...rest] = process.argv;
 const port = rest[0] && !rest[0].startsWith("--") ? rest.shift() : "5173";
 const opt = {}; for (let i = 0; i < rest.length; i += 2) {
-  if (!["--stil", "--element", "--app-schrift"].includes(rest[i]) || rest[i + 1] === undefined) { console.error("option inconnue ou sans valeur : " + rest[i]); process.exit(2); }
+  if (!["--stil", "--element", "--app-schrift", "--viewport"].includes(rest[i]) || rest[i + 1] === undefined) { console.error("option inconnue ou sans valeur : " + rest[i]); process.exit(2); }
   opt[rest[i].slice(2)] = rest[i + 1]; }
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const [VB, VH] = (opt.viewport || "390x844").split("x").map(Number);
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: VB, height: VH }, deviceScaleFactor: 1 });
   await p.goto(`http://localhost:${port}/scripts/maquette/vorschau-mount.jsx`);
   await p.goto(`http://localhost:${port}/__vorschau_leer__`).catch(() => {});
   await p.setContent(`<!doctype html><html><head><meta charset=utf-8>${opt["app-schrift"] ? `<link rel="stylesheet" href="http://localhost:${port}/fonts/inter.css">` : ""}</head><body></body></html>`);

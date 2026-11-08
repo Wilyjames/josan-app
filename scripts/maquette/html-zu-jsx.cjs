@@ -21,6 +21,7 @@
 //   --praefix <p->       préfixe des classes (défaut « md- ») ; --scope <cls> classe de portée (défaut « mad »)
 //   --body-klassen       ajoute à la portée les classes du <body>, préfixées (team.html#ma : body.embed)
 //   onglet « - »         ne touche ni W ni render() (maquette sans W : team.html)
+//   --viewport <LxH>     taille de la page (défaut 390x844) : bureau, ex. 1208x900 (1440 − menu 232)
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
@@ -31,7 +32,7 @@ const opt = {};
 for (let i = 0; i < rest.length; i++) {
   const k = rest[i];
   if (k === "--body-klassen") { opt.bodyKlassen = true; continue; }
-  if (!["--hash", "--wurzel", "--klicks", "--praefix", "--scope"].includes(k) || rest[i + 1] === undefined) {
+  if (!["--hash", "--wurzel", "--klicks", "--praefix", "--scope", "--viewport"].includes(k) || rest[i + 1] === undefined) {
     console.error("option inconnue ou sans valeur : " + k); process.exit(2);
   }
   opt[k.slice(2)] = rest[++i];
@@ -42,7 +43,8 @@ const PRAEFIX = opt.praefix || "md-";
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const [VB, VH] = (opt.viewport || "390x844").split("x").map(Number);
+  const p = await b.newPage({ viewport: { width: VB, height: VH }, deviceScaleFactor: 1 });
   await p.goto("file://" + path.resolve(quelle) + (opt.hash || ""), { waitUntil: "load" });
   await p.waitForTimeout(500);
   if (mitOptionen) {
@@ -105,7 +107,7 @@ const PRAEFIX = opt.praefix || "md-";
   if (!mitOptionen) src = `${kopf}export default function ${name}() {\n  return (\n    <div className="mad">\n${jsx}\n    </div>\n  );\n}\n`;
   else {
     const scope = [opt.scope || "mad", ...(opt.bodyKlassen ? jsx.body.map((c) => PRAEFIX + c) : [])].join(" ");
-    const kopf2 = `// AUTO — conversion brute de ${path.basename(quelle)}${opt.hash || ""} (coord/uebergabe), 390×844,\n`
+    const kopf2 = `// AUTO — conversion brute de ${path.basename(quelle)}${opt.hash || ""} (coord/uebergabe), ${VB}×${VH},\n`
       + `// par scripts/maquette/html-zu-jsx.cjs ${["onglet " + tab, "moment " + moment, opt.wurzel ? "wurzel " + opt.wurzel : null, klicks.length ? "klicks " + JSON.stringify(klicks) : null].filter(Boolean).join(" · ")}.\n`
       + `// NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.\n`;
     src = `${kopf2}export default function ${name}() {\n  return (\n    <div className="${scope}">\n${jsx.jsx}\n    </div>\n  );\n}\n`;
