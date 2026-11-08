@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-11-08T00:57:59.584Z",
+  "erzeugtAm": "2026-11-08T01:38:08.071Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -4184,7 +4184,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 1224,
+    "fonctions": 1225,
     "triggers": 458,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
@@ -157206,7 +157206,7 @@
     "orte": [
      {
       "datei": "src/lib/rechteKatalog.js",
-      "zeile": 196,
+      "zeile": 198,
       "einheit": "c15ScharfeTuerenLesen"
      }
     ]
