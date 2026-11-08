@@ -1,0 +1,8 @@
+390 L Sakra Zurück après défilement y/size 8 44x44
+390 L Gruppe Zurück après défilement y/size 8 44x44
+390 D Sakra Zurück après défilement y/size 8 44x44
+390 D Gruppe Zurück après défilement y/size 8 44x44
+1440 L Sakra Zurück après défilement y/size 64 44x44
+1440 L Gruppe Zurück après défilement y/size 64 44x44
+1440 D Sakra Zurück après défilement y/size 64 44x44
+1440 D Gruppe Zurück après défilement y/size 64 44x44
