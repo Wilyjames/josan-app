@@ -1,9 +1,43 @@
-// AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
-// onglet « tank », moment « vor », 390×844, par scripts/maquette/html-zu-jsx.cjs.
-// NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
-export default function TankMa() {
+// BRANCHEMENTS (commit séparé) : tout ce qui suit la copie de TankBrut ne touche ni structure ni classes ;
+// valeurs réelles (useKraftstoff, tankUebersicht) et gestionnaires uniquement.
+// Feuilles tkNew / tkDet / tkKonto : pas encore convertibles (option de l'outil commun en attente) —
+// en attendant, elles ouvrent les composants existants de kraftstoff/ (KraftstoffAnfrage, MeineAnfragen).
+import { useState } from "react";
+import "../ma-design/ma-stil.js";
+import { euro } from "../../lib/format.js";
+import { useKraftstoff } from "../kraftstoff/hooks.js";
+import { statusInfo, anfrageZeitpunkt, belegFehlt } from "../kraftstoff/logic.js";
+import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
+import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx";
+import MeineAnfragen from "../kraftstoff/components/MeineAnfragen.jsx";
+
+const STATUS_KLASSE = { eingereicht: "md-o", angenommen: "md-g", ausgezahlt: "md-g", beleg_erhalten: "md-b", abgeschlossen: "md-p", abgelehnt: "md-r" };
+const MEINE_WOCHE_BEREIT = false;   // manque : la ligne « Meine Woche » (VerbrauchMeineWoche) n'est pas extraite en données
+const tagKurz = (a) => {
+  const t = anfrageZeitpunkt(a);
+  const d = t ? new Date(t) : null;
+  return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : "";
+};
+const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
+
+export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false }) {
+  const [ansicht, setAnsicht] = useState("bild");
+  const kf = useKraftstoff(me);
+  const laedt = kf.laedt;
+  const anfragen = kf.anfragen || [];
+  const u = tankUebersicht({ anfragen, saldo: kf.saldo, jetzt: new Date() });
+  const n = u.fehlt.length;
+  const beleg = (id) => { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); };
+  if (ansicht === "neu") return <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setAnsicht("bild")} />;
+  if (ansicht === "liste") return (
+    <div className="mad">
+      <button type="button" className="linkbtn" onClick={() => setAnsicht("bild")}>‹ Tank</button>
+      <MeineAnfragen me={me} toast={toast} nurLesen={nurLesen} />
+    </div>
+  );
   return (
     <div className="mad">
+      {mitKopf && (
       <header className="md-top">
         <span className="md-hi">
           <small>
@@ -28,6 +62,7 @@ export default function TankMa() {
           </span>
         </button>
       </header>
+      )}
       <div className="md-page">
         <section className="md-hero md-tkh">
           <div className="md-k">
@@ -41,16 +76,16 @@ export default function TankMa() {
           <p className="md-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach schickst du den Beleg in Team."}
           </p>
-          <button className="md-btn md-gold md-hcta" data-a="tkNew">
+          <button className="md-btn md-gold md-hcta" data-a="tkNew" disabled={nurLesen} onClick={() => setAnsicht("neu")}>
             <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
             {"Neue Anfrage"}
           </button>
           <div className="md-hst md-c3">
-            <button data-a="tkJump" data-v="pruef">
+            <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>
               <b>
-                {"1"}
+                {laedt ? "…" : u.inPruefung}
               </b>
               <small>
                 {"in Prüfung"}
@@ -59,20 +94,20 @@ export default function TankMa() {
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-warn" data-a="tf" data-v="tank">
+            <button className={n ? "md-warn" : ""} data-a="tf" data-v="tank" onClick={() => (n ? beleg(u.fehlt[0].anfrage.id) : setAnsicht("liste"))}>
               <b>
-                {"2"}
+                {laedt ? "…" : n}
               </b>
               <small>
-                {"Belege offen"}
+                {n === 1 ? "Beleg offen" : "Belege offen"}
               </small>
               <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button data-a="tkKonto">
-              <b className="md-neg">
-                {"−3,20 €"}
+            <button data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+              <b className={u.saldo < 0 ? "md-neg" : ""}>
+                {laedt ? "…" : euro(u.saldo)}
               </b>
               <small>
                 {"Mein Konto"}
@@ -83,6 +118,7 @@ export default function TankMa() {
             </button>
           </div>
         </section>
+        {n > 0 && (
         <section className="md-card md-tkw">
           <div className="md-sec-h">
             <h3>
@@ -90,59 +126,41 @@ export default function TankMa() {
                 <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                 <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
               </svg>
-              {"Tankbeleg fehlt (2)"}
+              {"Tankbeleg fehlt (" + n + ")"}
             </h3>
           </div>
           <p className="md-lead">
             {"Geld wurde ausgezahlt, der Beleg fehlt noch. Beleg fotografieren und in Team zur Anfrage senden."}
           </p>
           <div className="md-rows">
-            <div className="md-tkm" role="button" tabIndex="0" data-a="tkDet" data-v="KA-118">
-              <span className="md-ri md-r">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
-                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"BS-021 · Hafenblock"}
-                </b>
-                <small>
-                  {"KA-118 · 68,40 € am Mo., 02.11."}
-                </small>
-                <span className="md-mst md-r">
-                  {"seit einer Woche offen"}
+            {u.fehlt.map(({ anfrage: a, stufe }) => (
+              <div key={a.id} className="md-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => beleg(a.id)}>
+                <span className="md-ri md-r">
+                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
+                    <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
+                  </svg>
                 </span>
-              </span>
-              <button className="md-mini md-gold" data-a="tkBeleg" data-v="KA-118">
-                {"Senden"}
-              </button>
-            </div>
-            <div className="md-tkm" role="button" tabIndex="0" data-a="tkDet" data-v="KA-121">
-              <span className="md-ri md-r">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
-                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Besonderheit · Werkstatt"}
-                </b>
-                <small>
-                  {"KA-121 · 42,00 € am Fr., 06.11."}
-                </small>
-                <span className="md-mst md-o">
-                  {"Tankbeleg fehlt noch"}
+                <span className="md-tx">
+                  <b>
+                    {anfrageTitel(a)}
+                  </b>
+                  <small>
+                    {(a.nummer ? a.nummer + " · " : "") + euro(anfrageBetrag(a)) + " am " + tagKurz(a)}
+                  </small>
+                  <span className={"md-mst " + (stufe.dringend ? "md-r" : "md-o")}>
+                    {stufe.titel}
+                  </span>
                 </span>
-              </span>
-              <button className="md-mini md-gold" data-a="tkBeleg" data-v="KA-121">
-                {"Senden"}
-              </button>
-            </div>
+                <button className="md-mini md-gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
+                  {"Senden"}
+                </button>
+              </div>
+            ))}
           </div>
         </section>
+        )}
+        {MEINE_WOCHE_BEREIT && (
         <section className="md-card">
           <div className="md-sec-h">
             <h3>
@@ -228,231 +246,74 @@ export default function TankMa() {
             {"KA-124 wartet auf die Prüfung (Vorschlag 14,77 €). Tippe auf eine Zahl für die Details."}
           </p>
         </section>
+        )}
         <section className="md-card" id="tk-liste">
           <div className="md-sec-h">
             <h3>
               {"Meine Anfragen"}
             </h3>
             <small>
-              {"6"}
+              {anfragen.length}
             </small>
           </div>
           <div className="md-tkl">
-            <button className="md-tkc" data-a="tkDet" data-v="KA-124">
-              <span className="md-tkc-i md-schicht">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
-                  <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <span className="md-l1">
-                  <b>
-                    {"BS-014 · Nordring"}
-                  </b>
-                  <span className="md-mst md-o">
-                    {"eingereicht"}
-                  </span>
-                </span>
-                <small>
-                  {"KA-124 · Fr., 06.11. · 07:00 – 16:00"}
-                </small>
-                <span className="md-tkc-n">
-                  <i>
-                    {"≈ 80 km ⇄"}
-                  </i>
-                  <i>
-                    {"Vorschlag 14,77 €"}
-                  </i>
-                </span>
-              </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-121">
-              <span className="md-tkc-i md-bes">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
-                  <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <span className="md-l1">
-                  <b>
-                    {"Besonderheit · Werkstatt"}
-                  </b>
-                  <span className="md-mst md-g">
-                    {"angenommen"}
-                  </span>
-                </span>
-                <small>
-                  {"KA-121 · Fr., 06.11. · Inspektion FZ-07 nach Schichtende"}
-                </small>
-                <span className="md-tkc-n">
-                  <i>
-                    {"≈ 228 km ⇄"}
-                  </i>
-                  <i className="md-g">
-                    {"✓ Freigegeben 42,00 €"}
-                  </i>
-                  <i className="md-r">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
-                      <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
+            {anfragen.map((a) => {
+              const st = statusInfo(a.status);
+              const fehlt = belegFehlt(a);
+              return (
+                  <button key={a.id} className="md-tkc" data-a="tkDet" data-v={a.id} onClick={() => setAnsicht("liste")}>
+                    <span className={"md-tkc-i " + (a.besonderheit ? "md-bes" : "md-schicht")}>
+                      {a.besonderheit ? <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
+                        <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
+                      </svg> : <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
+                        <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
+                      </svg>}
+                    </span>
+                    <span className="md-tx">
+                      <span className="md-l1">
+                        <b>
+                          {anfrageTitel(a)}
+                        </b>
+                        <span className={"md-mst " + (STATUS_KLASSE[a.status] || "")}>
+                          {st.label}
+                        </span>
+                      </span>
+                      <small>
+                        {(a.nummer ? a.nummer + " · " : "") + tagKurz(a) + (a.besonderheit ? (a.besonderheitGrund ? " · " + a.besonderheitGrund : "") : a.schichtInfo && a.schichtInfo.uhrzeit ? " · " + a.schichtInfo.uhrzeit : "")}
+                      </small>
+                      <span className="md-tkc-n">
+                        {a.kmBerechnet != null && <i>
+                          {kmText(a)}
+                        </i>}
+                        {a.betragVorschlag != null && a.betragFreigegeben == null && <i>
+                          {"Vorschlag " + euro(a.betragVorschlag)}
+                        </i>}
+                        {a.betragFreigegeben != null && <i className="md-g">
+                          {"✓ Freigegeben " + euro(a.betragFreigegeben)}
+                        </i>}
+                        {a.beleg && a.beleg.status !== "fehlt" && <i>
+                          {"Beleg " + euro(a.beleg.belegBetrag)}
+                        </i>}
+                        {fehlt && <i className="md-r">
+                          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
+                            <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
+                          </svg>
+                          {"Tankbeleg fehlt"}
+                        </i>}
+                      </span>
+                      {a.status === "abgelehnt" && a.ablehnungsgrund && <span className="md-tkc-x">
+                        {"✕ Ablehnungsgrund: " + a.ablehnungsgrund}
+                      </span>}
+                    </span>
+                    <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
                     </svg>
-                    {"Tankbeleg fehlt"}
-                  </i>
-                </span>
-              </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-118">
-              <span className="md-tkc-i md-schicht">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
-                  <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <span className="md-l1">
-                  <b>
-                    {"BS-021 · Hafenblock"}
-                  </b>
-                  <span className="md-mst md-g">
-                    {"angenommen"}
-                  </span>
-                </span>
-                <small>
-                  {"KA-118 · Mo., 02.11. · 07:00 – 15:30"}
-                </small>
-                <span className="md-tkc-n">
-                  <i>
-                    {"≈ 352 km ⇄"}
-                  </i>
-                  <i className="md-g">
-                    {"✓ Freigegeben 68,40 €"}
-                  </i>
-                  <i className="md-r">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
-                      <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
-                    </svg>
-                    {"Tankbeleg fehlt"}
-                  </i>
-                </span>
-              </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-109">
-              <span className="md-tkc-i md-schicht">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
-                  <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <span className="md-l1">
-                  <b>
-                    {"BS-021 · Hafenblock"}
-                  </b>
-                  <span className="md-mst md-b">
-                    {"Beleg erhalten"}
-                  </span>
-                </span>
-                <small>
-                  {"KA-109 · Di., 27.10. · 07:00 – 15:30"}
-                </small>
-                <span className="md-tkc-n">
-                  <i>
-                    {"≈ 298 km ⇄"}
-                  </i>
-                  <i className="md-g">
-                    {"✓ Freigegeben 55,10 €"}
-                  </i>
-                  <i>
-                    {"Beleg 51,90 €"}
-                  </i>
-                </span>
-              </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-102">
-              <span className="md-tkc-i md-bes">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
-                  <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <span className="md-l1">
-                  <b>
-                    {"Besonderheit · Materialabholung"}
-                  </b>
-                  <span className="md-mst md-p">
-                    {"abgeschlossen"}
-                  </span>
-                </span>
-                <small>
-                  {"KA-102 · Do., 22.10."}
-                </small>
-                <span className="md-tkc-n">
-                  <i>
-                    {"≈ 101 km ⇄"}
-                  </i>
-                  <i className="md-g">
-                    {"✓ Freigegeben 18,60 €"}
-                  </i>
-                  <i>
-                    {"Beleg 18,60 €"}
-                  </i>
-                </span>
-              </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-097">
-              <span className="md-tkc-i md-bes">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
-                  <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <span className="md-l1">
-                  <b>
-                    {"Besonderheit · Fahrt für das Büro"}
-                  </b>
-                  <span className="md-mst md-r">
-                    {"abgelehnt"}
-                  </span>
-                </span>
-                <small>
-                  {"KA-097 · Mo., 19.10."}
-                </small>
-                <span className="md-tkc-n">
-                  <i>
-                    {"≈ 122 km ⇄"}
-                  </i>
-                  <i>
-                    {"Vorschlag 22,40 €"}
-                  </i>
-                </span>
-                <span className="md-tkc-x">
-                  {"✕ Ablehnungsgrund: Die Fahrt wurde schon mit KA-095 abgerechnet."}
-                </span>
-              </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
+                  </button>
+              );
+            })}
           </div>
           <p className="md-lead" style={{ paddingBottom: "12px" }}>
             {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
@@ -468,16 +329,16 @@ export default function TankMa() {
               {"Mein Kraftstoff-Konto"}
             </h3>
           </div>
-          <button className="md-tkk" data-a="tkKonto">
-            <b className="md-r">
-              {"−3,20 €"}
+          <button className="md-tkk" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+            <b className={u.saldo < 0 ? "md-r" : ""}>
+              {euro(u.saldo)}
             </b>
             <span>
-              {"Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet."}
+              {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."}
             </span>
           </button>
-          <button className="md-tkv" data-a="tkKonto">
-            {"Verlauf ansehen (3)"}
+          <button className="md-tkv" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+            {"Verlauf ansehen (" + (kf.bewegungen || []).length + ")"}
           </button>
         </section>
         <div style={{ height: "6px" }} />
