@@ -749,7 +749,7 @@ export function abteilungEmpfaenger(konvId, vonRolle = null) {
 // ------------------------------------------------------------
 /** Fabrique un message de chat normalisé (groupe ou privé). `dateiId` référence
  *  une pièce jointe (photo d'accès, LN, défaut matériel) stockée via saveFile. */
-export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel, umfrageId, sprache } = {}) {
+export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel, umfrageId, sprache, terminId } = {}) {
   // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
   // 02.09.2026, agents) : l'id était fabriqué par le message LUI-MÊME
   // (Date.now + Math.random), donc l'appelant ne pouvait proposer aucune clé
@@ -775,6 +775,8 @@ export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, date
     ...(clean(umfrageId) ? { umfrageId: clean(umfrageId) } : {}),
     // 07.11.2026 · B.ma2 t-3 : la Sprachnachricht (ma_chat_sprachnachrichten) — id, durée, forme d'onde ; jamais le son.
     ...(spracheFeld(sprache) ? { sprache: spracheFeld(sprache) } : {}),
+    // 07.11.2026 · B.ma2 t-4 : le Termin (ma_chat_termine) que la bulle porte.
+    ...(clean(terminId) ? { terminId: clean(terminId) } : {}),
   };
 }
 

@@ -64,7 +64,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-neu,.tg-knopf{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--akzent) 45%,transparent);background:var(--flaeche);color:var(--akzent-tx);font:inherit;font-size:var(--fs-sm);font-weight:650;cursor:pointer;white-space:nowrap}
 .tg-reihe{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;min-width:0}
 .tg-chip{flex:0 0 auto;display:flex;align-items:center;gap:10px;max-width:min(300px,80vw);min-height:52px;padding:8px 12px;border-radius:14px;border:1px solid var(--linie);background:var(--flaeche-tief);color:var(--tinte);font:inherit;text-align:left;cursor:pointer}
-.tg-chip-t{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto;line-height:1.3}
+.tg-chip-t{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:normal;overflow-wrap:break-word;hyphens:auto;line-height:1.3}
 .tg-chip-t b{font-size:var(--fs-sm)}
 .tg-chip-u{font-size:var(--fs-xs);color:var(--tx-muted)}
 .tg-offen,.tg-marke{flex:0 0 auto;padding:2px 8px;border-radius:999px;font-size:var(--fs-xxs);font-weight:700;color:var(--tinte);background:color-mix(in srgb,var(--gold) 28%,var(--flaeche))}
@@ -75,9 +75,9 @@ export const BAUSTELLEN_CHAT_CSS = `
 .modal.tg-fenster{display:flex;flex-direction:column;width:min(640px,100%);max-height:calc(100dvh - 32px);min-width:0}
 .modal.tg-form{overflow-y:auto}
 .modal.tg-form>*{flex-shrink:0}
-.tg-fenster-t{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.tg-fenster-t{min-width:0;white-space:normal;overflow-wrap:break-word}
 .tg-kopf{display:flex;align-items:center;gap:10px;min-width:0}
-.tg-kopf-t{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.tg-kopf-t{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:break-word;hyphens:auto}
 .tg-aktionen{display:flex;justify-content:flex-end;padding:8px 22px 0}
 .tg-faden{flex:1 1 auto;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px 22px}
 .tg-msg{align-self:flex-start;display:flex;flex-direction:column;gap:6px;max-width:88%;min-width:0;padding:10px 14px;border-radius:16px 16px 16px 6px;background:var(--flaeche-tief);border:1px solid var(--linie)}
@@ -85,10 +85,10 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-pflicht{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 .tg-msg-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:var(--fs-xs);color:var(--tx-muted)}
 .tg-msg-k b{color:var(--tinte)}
-.tg-msg-t{font-size:var(--fs-sm);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;hyphens:auto}
+.tg-msg-t{font-size:var(--fs-sm);line-height:1.5;white-space:pre-wrap;overflow-wrap:break-word;hyphens:auto}
 .tg-bestaetigen{align-self:flex-start;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--st-ok) 45%,transparent);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:650;cursor:pointer;white-space:normal;text-align:left}
 .tg-ok{font-size:var(--fs-xs);font-weight:650;color:var(--st-ok)}
-.tg-wer-best{font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:anywhere}
+.tg-wer-best{font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:break-word}
 .tg-zurueck{align-self:flex-start;min-height:32px}
 .tg-fenster .linkbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 8px}
 .tg-eingabe{display:flex;flex-direction:column;gap:8px;padding:12px 22px 16px;border-top:1px solid var(--linie)}
@@ -97,7 +97,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-check{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:var(--fs-sm);cursor:pointer}
 .tg-senden{min-height:44px}
 .tg-typen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin:0 22px}
-.tg-typ{display:flex;flex-direction:column;gap:4px;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}
+.tg-typ{display:flex;flex-direction:column;gap:4px;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;overflow-wrap:break-word;hyphens:auto}
 .tg-typ span{font-size:var(--fs-xs);color:var(--tx-muted)}
 .tg-typ.an{border-color:var(--akzent);background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche))}
 .tg-typ:disabled:not(.an){opacity:.45;cursor:default}
@@ -105,13 +105,14 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-datei input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tg-leute{list-style:none;margin:0 22px;padding:0;display:flex;flex-direction:column;gap:4px;max-height:min(260px,40dvh);overflow-y:auto}
 .tg-leute li{flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px;padding:4px 8px;border-radius:10px;background:var(--flaeche-tief)}
-.tg-leute-n{flex:1 1 140px;min-width:0;font-size:var(--fs-sm);overflow-wrap:anywhere}
+.tg-leute-n{flex:1 1 140px;min-width:0;font-size:var(--fs-sm);overflow-wrap:break-word}
 .tg-weg .tg-leute-n{text-decoration:line-through;color:var(--tx-muted)}
 .tg-seite{font-size:var(--fs-xs);color:var(--tx-muted)}
-.tg-nachweise{display:flex;flex-direction:column;gap:8px}
+.tg-nachweise{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--flaeche);border:1px solid var(--linie);color:var(--tinte);min-width:0}
+.tg-nachweise .tg-leute-n{flex:none;font-weight:650}
 .tg-nachweise ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tg-nachweise li{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:var(--flaeche-tief)}
-.tg-nw-t{font-size:var(--fs-sm);overflow-wrap:anywhere}
+.tg-nw-t{font-size:var(--fs-sm);overflow-wrap:break-word}
 .tg-neu:focus-visible,.tg-knopf:focus-visible,.tg-chip:focus-visible,.tg-typ:focus-visible,.tg-bestaetigen:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media (max-width:560px){.tg-aktionen,.tg-faden,.tg-eingabe{padding-left:12px;padding-right:12px}.tg-typen,.tg-leute,.tg-bild-zeile{margin-left:12px;margin-right:12px}}
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){.modal.tg-fenster{max-height:calc(100dvh - 16px)}.tg-band{padding:8px 12px}}
@@ -119,9 +120,9 @@ export const BAUSTELLEN_CHAT_CSS = `
    dans la bulle. Jetons seulement, clair ET sombre ; rien de flottant ; tout se replie à 320 px. — */
 .cst-karte{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);min-width:0}
 .cst-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0;font-size:var(--fs-sm)}
-.cst-kopf>.fns{min-width:0;overflow-wrap:anywhere}
+.cst-kopf>.fns{min-width:0;overflow-wrap:break-word}
 .cst-aendern{margin-left:auto}
-.cst-puce{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:1px 8px;border-radius:999px;border:1px solid var(--linie-weich);background:color-mix(in srgb,var(--tinte) 5%,var(--flaeche));font-size:var(--fs-xxs);font-weight:600;line-height:1.5;color:var(--tx-body);white-space:normal;overflow-wrap:anywhere}
+.cst-puce{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:1px 8px;border-radius:999px;border:1px solid var(--linie-weich);background:color-mix(in srgb,var(--tinte) 5%,var(--flaeche));font-size:var(--fs-xxs);font-weight:600;line-height:1.5;color:var(--tx-body);white-space:normal;overflow-wrap:break-word}
 .bub-n:has(.cst-puce){flex-wrap:wrap;row-gap:2px}
 .bub-n .cst-puce{margin-left:2px;flex:0 1 auto}
 .cst-puce.cst-gross{font-size:var(--fs-xs);padding:2px 10px}
@@ -142,7 +143,7 @@ export const BAUSTELLEN_CHAT_CSS = `
    derrière le texte), le formulaire sous le fil. Jetons seulement, clair ET sombre ; cibles ≥ 40 px ; rien de flottant. — */
 .umf-karte{display:flex;flex-direction:column;gap:6px;min-width:min(240px,100%);max-width:100%}
 .umf-kopf{display:flex;align-items:flex-start;gap:6px;font-size:var(--fs-sm);line-height:1.4;min-width:0}
-.umf-frage{min-width:0;overflow-wrap:anywhere}
+.umf-frage{min-width:0;overflow-wrap:break-word}
 .umf-hinweis{font-size:var(--fs-xxs)}
 .umf-liste{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
 .umf-option{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer;overflow:hidden;box-sizing:border-box}
@@ -152,7 +153,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .umf-marke,.umf-text,.umf-zahl{position:relative}
 .umf-marke{flex:0 0 auto;color:var(--tx-muted)}
 .umf-option.an .umf-marke{color:var(--st-ok)}
-.umf-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.umf-text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .umf-zahl{flex:0 0 auto;font-size:var(--fs-xxs);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx-body)}
 .umf-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:var(--fs-xxs)}
 .umf-beenden{min-height:32px}
@@ -179,7 +180,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .spr-zeit,.spr-dauer{flex:0 0 auto;font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .spr-pegel,.spr-welle{display:inline-flex;align-items:center;gap:1px;min-width:0;overflow:hidden;height:24px}
 .spr-pegel{flex:1 1 60px}
-.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--tx-muted)}
+.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--st-neutral)}   /* 08.11 B.design charte4b : jeton de statut, pas de texte (la barre est un état « inactif ») */
 .spr-welle i.an{background:var(--st-ok)}
 .spr-max,.spr-status{font-size:var(--fs-xxs);min-width:0}
 .spr-vorhoeren{flex:1 1 160px;min-width:0;max-width:100%;height:40px}
@@ -190,4 +191,40 @@ export const BAUSTELLEN_CHAT_CSS = `
 .spr-play:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .spr-welle{flex:1 1 80px}
 .spr-nv{flex:1 1 100%}
+/* — 07.11.2026 · B.ma2 t-4 · Termin (ChatTermin.jsx), maquette Team partie MA : la carte au calendrier dans la bulle,
+   « Zusagen / Zugesagt ✓ » ; le formulaire reprend celui des Umfragen. Jetons seulement ; cibles ≥ 40 px. — */
+.ter-karte{display:flex;flex-direction:column;gap:8px;min-width:min(240px,100%);max-width:100%}
+.ter-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.ter-blatt{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;min-height:48px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);overflow:hidden}
+.ter-blatt b{display:block;width:100%;padding:2px 0;text-align:center;font-size:var(--fs-3xs);font-weight:800;letter-spacing:0;white-space:nowrap;hyphens:none;color:var(--flaeche);background:var(--st-gefahr)}
+.ter-blatt span{font-size:var(--fs-lg);font-weight:800;line-height:1.3;color:var(--tinte);font-variant-numeric:tabular-nums}
+.ter-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ter-titel{font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
+.ter-text small{font-size:var(--fs-xxs);color:var(--tinte);overflow-wrap:anywhere}   /* m-T1 (C.rel-dt) : 4.42:1 en clair sur la bulle teintée avec --tx-body */
+.ter-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ter-zusagen{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--st-ok);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.ter-zusagen.an{background:color-mix(in srgb,var(--st-ok) 16%,var(--flaeche))}
+.ter-zusagen:disabled{cursor:default;opacity:.7}
+.ter-zusagen:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.ter-absagen{min-height:32px}
+.ter-abgesagt{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:var(--fs-xxs);font-weight:700;color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+.ter-karte.ist-abgesagt .ter-titel{text-decoration:line-through}
+.ter-form-zeit{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.ter-form-zeit .cst-label{flex:1 1 130px}
+/* 08.11.2026 · B.ma2 · MJ-T2 (C.rel-dt rjyy/ycwf) : la barre d'onglets du MA est fixe en bas et
+   recouvrait, à l'ouverture du fil, la rangée 🎤 📎 ➤ (1280×800) ou la zone de texte (1024×768).
+   La saisie se montre au-dessus de la barre (fadenEndeZeigen, useTabbarHoehe.js) ; --ma-tabbar-h
+   (0 si la barre n'est pas fixe) sert aussi de marge quand le navigateur l'amène à l'écran (focus). */
+.ma-chat-eingabe{scroll-margin-bottom:calc(var(--ma-tabbar-h,0px) + var(--sp-2))}
+/* MJ-T3 (C.rel-dt scsy) : si la saisie ne tient pas au-dessus du bouton flottant Josan, elle lui laisse sa
+   largeur à droite (--ma-josan-platz, posée par josanPlatzSetzen ; 0 sinon). */
+.ma-chat-eingabe{padding-right:var(--ma-josan-platz,0px)}
+/* 08.11.2026 · B.ma2 · MJ-S2 (C.rel-dt nlb8) : .fns (gris) tombait à 3.12:1 sur le doré de la bulle de l'auteur (.bub.me, clair).
+   « Sprachnachricht abgelaufen » et « Gelöscht » prennent la couleur de la bulle, en italique ; l'indication et le pied
+   de l'Umfrage passent à --tinte dans la bulle de l'auteur. Mesuré : ma-chat-plus-kontrast.mjs, auteur et autrui. */
+.spr-abgelaufen{color:inherit;font-style:italic;font-size:var(--fs-xs)}
+.chat-geloescht{color:inherit;font-style:italic}
+.bub.me .umf-hinweis,.bub.me .umf-fuss{color:var(--tinte)}
+/* 08.11 · klassen-existieren : AudioAufnahme.jsx (dispoteam/audio, KOMM) pose ces deux classes sur des <div> sans style — définies ici, display:block = le rendu d'un div, aucun changement visible. */
+.dta-block,.dta-start{display:block}
 `;
