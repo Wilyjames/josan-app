@@ -5,8 +5,7 @@
 //  Das Muster der Maison : `.modal-bg` / `.modal` (Tastenblatt, Datencenter).
 // ============================================================
 import { memo, Profiler, useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; // même ligne : les ancres du relevé citent des numéros de ligne
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "../../chat/components/ChatAnhang.jsx";
