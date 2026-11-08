@@ -161,6 +161,8 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-design-9 KOMM-9 B5 ja1n/atys | 76dedf795d | ACCEPTÉ | Garde nurAnsicht sur lesen/markieren/entmarkieren, défaut fermé (3 composants), démo jamais au serveur ; 299/300 ; 9 tués, G-bekannt et U-liste-btn équivalents ; remarque : cache `bekannt` du module à vider à la déconnexion |
 | komm-serveur-2 270600 y4q8 | 00c875ca7c | ACCEPTÉ | Corps = 270100 + for update après les gardes ; grants identiques ; gardes rejouées sur 270600 6/6 tuées ; 192/192 ; merge 0b07 propre ; 0 design |
 | komm-serveur-2 270700 pxm0 | a9d592ece7 | ACCEPTÉ | 5 surcharges p_ma en délégation SQL pure vers la fonction uuid (gardes inchangées) ; résolveur service_role seul, nil pour un MA inconnu ; 210/210 ; R-filtre/grant/anon/null tués, R-postfach équivalent ; merge 1c0e propre ; 0 design |
+| komm-e8-bezug E8 n/m qoq4 (delta depuis e6a6) | a86030933e | ACCEPTÉ staging, CONDITION avant prod | n/m agrégés au panneau Dispo seul (m = team_ma_konto, n = erledigt ou unterwiesen) ; 212/212 ; N-m-retires, N-profil, N-m0, N-ma-nm, L-purge tués ; N-gruppe et N-retire-msg survivent → 2 bancs dus avant prod ; conflit manifeste seul (union) ; commits partagés = E8 fusionné dans KOMM-9 |
+| ma-design-b1 B1-r7 finale vznf | fdd44550ee | ACCEPTÉ | Contient b1-sous ; montage MaTeamUnterSchirm avec nurLesen aussi au panneau de droite ; 7 mutants B2-r rejoués et tués, 2 équivalents ; 139/139 ; aucun SQL |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
