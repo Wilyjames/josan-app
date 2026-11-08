@@ -20483,7 +20483,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
               onClick={anfrageSenden}>{anfrage.busy?tt("Wird gesendet …"):tt("Anfrage senden")}</button>
           </div>
         </div></div></div>}
-    {sheetFz&&<FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me?.name||""}
+    {sheetFz&&<FahrzeugProtokollSheet palette fahrzeug={sheetFz} fp={fp} wer={me?.name||""}
       selbst maVorgabe={{id:me?.id,name:me?.name}} toast={toast} onClose={()=>setSheetFz(null)}/>}
   </>);
 }

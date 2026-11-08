@@ -27,10 +27,14 @@ const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingab
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
 // l'écran qui l'ouvre (`rolle`) ; le flux QR self-service n'en a pas, et c'est
 // exactement le point : là-bas, seul le conducteur courant signe sa restitution.
+// FIX-TANK 08.11 (n°15, décision A 17:31Z) : dans l'app MA, les onglets Übernahme / Rückgabe portent une flèche au trait, pas ➡ / ↩.
+const PFEIL_UEB = "M4 12h15M13 6l6 6-6 6";
+const PFEIL_RUECK = "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11";
+const PfeilIc = ({ d }) => <svg className="fz-pfeil" viewBox="0 0 24 24" aria-hidden="true" width="1.125em" height="1.125em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }}><path d={d} /></svg>;
 // FIX-TANK 08.11 (n°15) : le permis (🪪) en icône au trait — secIkone ne connaît pas 🪪.
 const FsIc = () => <svg viewBox="0 0 24 24" aria-hidden="true" width="1.125em" height="1.125em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", verticalAlign: "middle" }}><path d="M3 5h18v14H3zM7 10h4M7 14h6M15 10h3" /></svg>;
 
-export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
+export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, palette = false }) {   // palette : monté dans l'app MA (.maapp) — onglets en icônes au trait (FIX-TANK, décision A 17:31Z) ; la Dispo garde ➡ / ↩
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
   const startArt = letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme";
   const [art, setArt] = useState(startArt);
@@ -123,8 +127,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <div className="fns">{tt("Übergabe und Rückgabe finden im BETRIEB statt. Das Protokoll wird in der App ausgefüllt und auf dem Telefon unterschrieben.")}</div>
           </div>
           <div className="seg2" style={{ margin: "8px 0" }}>
-            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>➡ {tt("Übernahme")}</button>
-            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>↩ {tt("Rückgabe")}</button>
+            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>{palette ? <PfeilIc d={PFEIL_UEB} /> : "➡ "}{tt("Übernahme")}</button>
+            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>{palette ? <PfeilIc d={PFEIL_RUECK} /> : "↩ "}{tt("Rückgabe")}</button>
           </div>
           {/* Corriger un champ efface le motif : il ne survit pas à sa réparation. */}
           <div className="fp-form" onInput={() => { if (fehler) setFehler(""); }}
