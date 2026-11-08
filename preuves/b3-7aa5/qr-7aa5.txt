@@ -1,0 +1,5 @@
+320 M-4F7K2Q txt72/tuile76 | M-9P3W1X txt77/tuile76 | M-2R8T5Z-007 txt104/tuile76 DÉBORDE | M-3V6B9J txt71/tuile76
+390 M-4F7K2Q txt72/tuile76 | M-9P3W1X txt77/tuile76 | M-2R8T5Z-007 txt104/tuile76 DÉBORDE | M-3V6B9J txt71/tuile76
+430 M-4F7K2Q txt72/tuile76 | M-9P3W1X txt77/tuile76 | M-2R8T5Z-007 txt104/tuile76 DÉBORDE | M-3V6B9J txt71/tuile76
+768 M-4F7K2Q txt72/tuile76 | M-9P3W1X txt77/tuile76 | M-2R8T5Z-007 txt104/tuile76 DÉBORDE | M-3V6B9J txt71/tuile76
+1280 M-4F7K2Q txt67/tuile76 | M-9P3W1X txt71/tuile76 | M-2R8T5Z-007 txt96/tuile76 DÉBORDE | M-3V6B9J txt66/tuile76

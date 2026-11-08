@@ -1,0 +1,5 @@
+320 BS-014 · Nordring[85px,2l] Besonderheit · Werksta[70px,4l] BS-021 · Hafenblock[70px,3l] BS-021 · Hafenblock[66px,3l] Besonderheit · Materia[62px,5l] Besonderheit · Fahrt f[92px,3l] hyph:auto
+340 BS-014 · Nordring[105px,2l] Besonderheit · Werksta[90px,3l] BS-021 · Hafenblock[90px,2l] BS-021 · Hafenblock[86px,2l] Besonderheit · Materia[82px,4l] Besonderheit · Fahrt f[112px,3l] hyph:auto
+359 BS-014 · Nordring[124px,2l] Besonderheit · Werksta[109px,2l] BS-021 · Hafenblock[109px,2l] BS-021 · Hafenblock[105px,2l] Besonderheit · Materia[101px,4l] Besonderheit · Fahrt f[131px,2l] hyph:auto
+360 BS-014 · Nordring[125px,1l,…] Besonderheit · Werksta[110px,1l,…] BS-021 · Hafenblock[110px,1l,…] BS-021 · Hafenblock[106px,1l,…] Besonderheit · Materia[102px,1l,…] Besonderheit · Fahrt f[132px,1l,…] hyph:auto
+390 BS-014 · Nordring[129px,1l] Besonderheit · Werksta[140px,1l,…] BS-021 · Hafenblock[140px,1l,…] BS-021 · Hafenblock[136px,1l,…] Besonderheit · Materia[132px,1l,…] Besonderheit · Fahrt f[162px,1l,…] hyph:auto
