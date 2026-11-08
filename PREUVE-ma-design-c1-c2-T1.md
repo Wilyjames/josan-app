@@ -72,3 +72,17 @@ C2 : bancs ma-einreichen, ma-suche, px-brut-c2host, c2-schoenheit et chat, 428/4
   - Les mutants C1a–e de 4604 ne sont pas touchés par ce delta.
 - **C2 be38 : REJET MAINTENU.** ESLint reste à 5 erreurs (no-undef `process` dans design.c2-schoenheit et design.px-brut-c2host). Le correctif de C1 n'est pas porté. Le delta du filet est conforme.
 - m (C1 et C2) : `calc(var(--sp-1)*.375)` vaut **1,5 px** (--sp-1 = 4 px), pas 1 px. Le filet s'épaissit de moitié par un multiplicateur arbitraire. Il n'y a pas de jeton de filet dans la maison. Je propose à A un jeton de filet dans tokens.js (p. ex. `--filet:1px`), plutôt que ce calc. C'est de la beauté, pour k4.
+
+## C1 91ec2c68c8 (74be filet 1 px + Schrift 44 ; 91ec Verfügbarkeit 4+3 sous 390) / C2 766f33d25c (5a83 ESLint + banc surface ; 766f anneau 1 px, Ab, croix 44, LN une ligne) — C.rel-cets 08.11 ~18:45Z
+
+**C1 91ec : ACCEPTÉ.**
+- Le filet vaut `calc(var(--sp-1)/4)` = 1 px exact, donc mon m antérieur est levé. Le mutant C1i (`1px` brut) est ROUGE.
+- ESLint 0. Bancs 71 sur 74 : les 3 rouges sont gate-sweep, hérité (C1 n'a pas 578e ; refusion due).
+- m1 : la cible 44 « Schrift kleiner/größer » (C1g) et la grille 4+3 (C1h) ne sont gardées que par le script navigateur `tap`. Leurs mutants restent VERTS sous vitest. Il faudrait un contrôle de source, comme mq2-*-44.
+
+**C2 766f : REJETÉ (porte de banc ROUGE telle que livrée).**
+- design.px-brut-c2host.test.js:26 mute la chaîne `calc(var(--sp-1)*.375)`, qui n'existe plus depuis le passage à `/4`. Le mutant ne mute donc plus rien et l'assertion `['1px']` échoue : 73 sur 77, 1 rouge propre plus 3 de gate-sweep hérité.
+- Correction d'une ligne : remplacer la chaîne par `0 0 0 calc(var(--sp-1)/4) color-mix`.
+- Le reste est vert :
+  - ESLint 0, le correctif de C1 est porté ;
+  - mutants ROUGES : C2f (surface sombre ôtée, mon m1 levé), C2h (croix 44 ôtée), C2i (hyphens ôté).
