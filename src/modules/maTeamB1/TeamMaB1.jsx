@@ -7,7 +7,7 @@
 //  TeamGruppen D8/G7). B1-r3 : Für dich est sur la palette (TeamFuerDich, TS-02) — DÉCIDÉ : la forme maquette du fil ouvert reste à convertir,
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
-import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
@@ -16,10 +16,8 @@ import { abteilungKonvId } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
 import { unterSchirmZiel } from "./teamUnterSchirm.js";
 
-// (d) B2 : le sous-écran n'est monté que si maTeamB2/ est là (accepté et fusionné) — sinon {} et les composants de prod
-const B2_MODUL = import.meta.glob("../maTeamB2/MaTeamUnterSchirm.jsx");
-const B2_LADER = Object.values(B2_MODUL)[0] || null;
-const MaTeamUnterSchirm = B2_LADER ? lazy(B2_LADER) : null;
+// B1-r4 (consigne 5) : les sous-écrans de B2 (claude/ma-design-b2 eb4c056640, ACCEPTÉ) par import STATIQUE.
+import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";
 import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
 import TeamGruppen from "../chat/components/TeamGruppen.jsx";
 import SakraKanal from "../ln/components/SakraKanal.jsx";
@@ -76,7 +74,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const oeffne = useCallback(async (z) => {
     setFehler("");
     if (z.art === "alle") return setAnsicht("alle");
-    const u = unterSchirmZiel(z, { nurLesen, b2: !!MaTeamUnterSchirm });
+    const u = unterSchirmZiel(z, { nurLesen, b2: true });
     if (u && u.gesperrt) { setFehler(tt("In der Ansicht nicht verfügbar")); return; }   // viewAs : le groupe ne s'ouvre pas
     if (u && u.unter) { setUnter(u.unter); return setAnsicht("unter"); }
     if (u) return setAnsicht(u.ansicht);
@@ -124,9 +122,9 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} /> : null;
   if (fil && !breit) return fil;
   if (dispo && !breit) return dispo;
-  if (ansicht === "unter" && unter && MaTeamUnterSchirm) {
-    return <Suspense fallback={null}><MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
-      baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} /></Suspense>;
+  if (ansicht === "unter" && unter) {
+    return <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
+      baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;
   }
   if (ansicht === "alle") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
   if (ansicht === "gruppen") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;

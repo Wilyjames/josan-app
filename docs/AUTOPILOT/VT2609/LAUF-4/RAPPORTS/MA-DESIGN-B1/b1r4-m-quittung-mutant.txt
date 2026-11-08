@@ -1,0 +1,5 @@
+     × ① pur : viewAs / sans maId / tout lu → faux ; vue propre + Dispo non lu → vrai 5ms
+     × ② viewAs : setMsgs n'est jamais appelé 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 1 passed (3)
+EXIT=1 (mutant: return !!maId && …, sans !!quittiert)

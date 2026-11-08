@@ -1,7 +1,8 @@
 // B1-r3 · l'en-tête commun de Für dich (Offen | Gesendet) sur la palette : .mx-tl-head + .mx-tseg + .mx-tseg.mx-team-seg2.
 // Rejet C.rel-css M2 : chaque bouton a son geste (Zurück, onglets, Offen | Gesendet, Anträge & Belege) — aucune impasse.
+// B1-r4 : « Anträge & Belege » vit dans l'en-tête de la coque (MaKopfSlot), plus dans le corps (C.rel-css fm7e).
 import I from "./Ikon.jsx";
-import { P } from "./teamIkonen.js";
+import AntraegeKnopf from "./AntraegeKnopf.jsx";
 
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 
@@ -13,8 +14,8 @@ export default function TeamKopf({ titel = "Für dich", zahlen = {}, seg2 = "ope
     <div className="mx-tl-head mx-team-kopf">
       <button type="button" className="mx-ib0 mx-team-zurueck" data-a="w-back" data-anker="ma-team-b1.zurueck" aria-label="Zurück" onClick={onZurueck}><I d={ZURUECK} /></button>
       <b>{titel}</b>
-      <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" onClick={onAntraege} disabled={nurLesen}><I d={P.plus} />{"Anträge & Belege"}</button>
     </div>
+    <AntraegeKnopf onAntraege={onAntraege} nurLesen={nurLesen} />
     <div className="mx-tseg" role="group" aria-label="Team">
       {seg.map(([v, l, n]) => (
         <button type="button" key={v} data-a="w-tab" data-v={v} aria-pressed={v === "todo" ? "true" : "false"} onClick={() => onTab(v)}>

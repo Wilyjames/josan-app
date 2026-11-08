@@ -38,10 +38,9 @@
 .maapp .mx-team .mx-ub.mx-team-dringend{background:var(--st-gefahr)}
 .maapp .mx-team .mx-team-haken{width:15px;height:15px;margin-right:3px;vertical-align:-2px;color:var(--st-info)}
 .maapp .mx-team .mx-trow.arch>small{margin-left:auto;color:var(--mx-gold-tief);font-weight:var(--fw-stark)}
-/* téléphone : la palette range « Anträge & Belege » dans l'en-tête (.mx-top .mx-einr) et cache .mx-tl-head ; tant que
-   l'en-tête de A1 ne porte pas ce bouton, la ligne reste montrée (sans le titre, comme la palette) pour ne pas perdre le geste */
-@media (max-width:1023px){.maapp .macontent .mx-team .mx-tl-head{display:flex}}
-.maapp .mx-team .mx-tseg button{white-space:nowrap}
+/* B1-r4 : « Anträge & Belege » est dans l'en-tête de la coque (MaKopfSlot). Repli ma.kopf=alt seulement : le bouton d'avant,
+   dans sa ligne, montrée aussi au téléphone (la palette y cache .mx-tl-head). */
+@media (max-width:1023px){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}}
 
 /* bouton flottant « Neue Nachricht » — B1-r3 (C.rel-css M1) : AU-DESSUS de la barre (--mx-tabbar-h) ET du bouton Josan
    (.jd-knopf, 48 px, posé à --mx-tabbar-h + 12 px par maquette-tabbar.css) : même pile que .chat-fab de la coque.
@@ -57,8 +56,7 @@
 .maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(760px,calc(100vh - 160px))}
 .maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:calc(83px + 12px + 48px + 12px);margin:0 16px 0 auto;display:grid}
 
-/* Gesendet : le second sélecteur (Offen | Gesendet) sur .mx-tseg à deux colonnes ; Abgelehnt grisé, sans bouton */
-.maapp .mx-team .mx-tseg.mx-team-seg2{grid-template-columns:repeat(2,1fr)}
+/* Gesendet : le second sélecteur (Offen | Gesendet) = .mx-tseg de la palette, tel quel ; Abgelehnt grisé, sans bouton */
 .maapp .mx-team .mx-team-abt{align-items:center;gap:10px}
 .maapp .mx-team .mx-sub.mx-team-aus{cursor:default;color:var(--tx-muted)}
 .maapp .mx-team .mx-sub.mx-team-aus .mx-cav{filter:grayscale(1);opacity:.55}

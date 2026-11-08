@@ -7,6 +7,11 @@ export function dispoNachricht({ me, name, topic = "allgemein", text, jetzt = ne
   if (!t || !me) return null;
   return { id: uid(), maId: me.id, name, from: "ma", topic, text: t, ts: jetzt.toISOString(), rd: false, rm: true };
 }
+/** B1-r4 · M-quittung (C.aud-droits mkfv) : la lecture Dispo se quittance-t-elle MAINTENANT ? Seulement si `quittiert`
+ *  (maAnsichtLesequittung(viewAs) : faux en vue empruntée), un maId, et un message de la Dispo encore non lu (rm). */
+export function quittungFaellig({ quittiert, maId, msgs }) {
+  return !!quittiert && !!maId && (msgs || []).some((m) => m && m.maId === maId && m.from === "dispo" && !m.rm);
+}
 /** Les messages de la Dispo marqués lus — seulement si la lecture est quittancée. */
 export function alsGelesen(msgs, maId, quittiert) {
   if (!quittiert || !maId) return msgs;

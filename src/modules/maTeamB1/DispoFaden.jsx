@@ -8,7 +8,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig } from "./dispoFaden.js";
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
 import I from "./Ikon.jsx";
 
@@ -20,8 +20,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   const [topic, setTopic] = useState(t0);
   const maId = me && me.id;
   useEffect(() => {
-    if (!setMsgs || !quittiert || !maId) return;
-    if ((msgs || []).some((m) => m.maId === maId && m.from === "dispo" && !m.rm)) setMsgs((p) => alsGelesen(p, maId, true));
+    if (setMsgs && quittungFaellig({ quittiert, maId, msgs })) setMsgs((p) => alsGelesen(p, maId, true));
   }, [msgs, maId, quittiert, setMsgs]);
   const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   const abt = themaAbteilung(topic);

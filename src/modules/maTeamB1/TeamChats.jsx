@@ -8,6 +8,7 @@
 // ============================================================
 import "./team-b1.css";
 import I from "./Ikon.jsx";
+import AntraegeKnopf from "./AntraegeKnopf.jsx";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
 
 // teintes d'avatar : jetons MA seulement (M2)
@@ -32,7 +33,7 @@ function Zeile({ r, onOeffne }) {
         <span className="mx-l1"><b>{r.titel}</b><small className={r.ungelesen > 0 ? "mx-team-neu" : undefined}>{r.zeit}</small></span>
         <span className="mx-l2">
           {r.bestaetigt ? <span className="mx-okl" data-anker="ma-team-b1.unterweisung-bestaetigt"><I d={HAKEN} />{"Unterweisung bestätigt"}</span>
-            : <span>{r.gelesenVonAllen && <I d={HAKEN} className="md-i mx-team-haken" />}{r.vorschau}</span>}
+            : <span>{r.gelesenVonAllen && <I d={HAKEN} className="mx-i mx-team-haken" />}{r.vorschau}</span>}
           {r.ungelesen > 0 && <i className={r.dringend ? "mx-ub mx-team-dringend" : "mx-ub"}>{r.ungelesen}</i>}
         </span>
       </span>
@@ -47,10 +48,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
   const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich], ["bell", "Mitteilungen", z.mitteilungen]];
   const liste = (
     <div className="mx-tph mx-team">
-      <div className="mx-tl-head">
-        <b>{"Team"}</b>
-        <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" onClick={onAntraege} disabled={nurLesen}><I d={P.plus} />{"Anträge & Belege"}</button>
-      </div>
+      <AntraegeKnopf onAntraege={onAntraege} nurLesen={nurLesen} />
       <div className="mx-tseg" role="group" aria-label="Team">
         {seg.map(([v, l, n]) => (
           <button type="button" key={v} data-a="w-tab" data-v={v} aria-pressed={tab === v ? "true" : "false"} onClick={() => onTab(v)}>

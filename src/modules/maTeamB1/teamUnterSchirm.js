@@ -1,8 +1,8 @@
 // ============================================================
 //  08.11.2026 · LAUF 4 · B1-r3 — (d) les SOUS-ÉCRANS de B2 (MaTeamUnterSchirm, claude/ma-design-b2 @ 03c7ba0ef5,
 //  ligne : MA-DESIGN-B2/MONTAGE-SOUS-ECRANS.md). Pur.
-//  DÉCIDÉ : maTeamB2/ n'est pas sur cette branche et n'entre qu'ACCEPTÉ (décision B) — le conteneur le cherche par
-//  import.meta.glob (rien si absent, aucune casse) et garde les composants de prod tant qu'il manque ; le plus réversible.
+//  B1-r4 : maTeamB2/ pris de claude/ma-design-b2 eb4c056640 (ACCEPTÉ), monté par import statique — le conteneur
+//  appelle toujours b2: true ; la branche { ansicht } (prod) ne reste que pour l'appel sans option (bancs d'avant).
 //  viewAs / Nur-Ansicht : le sous-écran GROUPE ne s'ouvre pas (team_gruppe_lesen répond pour auth.uid) — consigne de B.
 // ============================================================
 

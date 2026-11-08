@@ -1,8 +1,7 @@
 // 08.11.2026 · LAUF 4 · B1-r3 — (d) le montage des sous-écrans de B2 (MaTeamUnterSchirm).
 //  ① groupe / Unterweisung → « gruppe » (id = gruppeId), Sakra → « sakra », Brett → « brett », le reste → null ;
 //  ② viewAs / Nur-Ansicht : le sous-écran GROUPE ne s'ouvre pas (gesperrt), avec ou sans B2 ; Sakra/Brett s'ouvrent ;
-//  ③ sans maTeamB2/ (pas encore accepté) : les composants de prod (gruppen, sakra, brett) ; le conteneur ne l'importe
-//     QUE par import.meta.glob (aucun import statique qui casserait tant qu'il manque) et passe la ligne de B2 telle quelle.
+//  ③ B1-r4 : maTeamB2/ ACCEPTÉ (eb4c056640) → import STATIQUE, b2 toujours vrai ; plus de glob ; la ligne de B2 telle quelle.
 //  Contre-preuve : ①②③ ROUGE sur 570b53b957 (teamUnterSchirm.js absent ; en viewAs, le groupe s'ouvrait sur TeamGruppen).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -27,11 +26,11 @@ describe("Team MA · sous-écrans de B2", () => {
     }
     expect(unterSchirmZiel(S, { nurLesen: true, b2: true })).toEqual({ unter: { art: "sakra", id: null } });
   });
-  it("③ sans B2 : prod ; import par glob seulement", () => {
-    expect([G, S, B].map((z) => unterSchirmZiel(z))).toEqual([{ ansicht: "gruppen" }, { ansicht: "sakra" }, { ansicht: "brett" }]);
+  it("③ B2 accepté : import statique, b2 toujours vrai, plus de glob", () => {
     const c = readFileSync(join(M, "TeamMaB1.jsx"), "utf8");
-    expect(c).not.toMatch(/^import .*maTeamB2/m);
-    expect(c).toMatch(/import\.meta\.glob\("\.\.\/maTeamB2\/MaTeamUnterSchirm\.jsx"\)/);
+    expect(c).toMatch(/^import MaTeamUnterSchirm from "\.\.\/maTeamB2\/MaTeamUnterSchirm\.jsx";$/m);
+    expect(c).not.toMatch(/import\.meta\.glob/);
+    expect(c).toMatch(/unterSchirmZiel\(z, \{ nurLesen, b2: true \}\)/);
     expect(c).toMatch(/<MaTeamUnterSchirm art=\{unter\.art\} id=\{unter\.id\} me=\{me\} istSakra=\{istSakra\(data, name\)\}/);
     expect(c).toMatch(/nurLesen=\{nurLesen\} onZurueck=\{zurueck\}/);
     expect(c).toMatch(/if \(u && u\.gesperrt\)/);

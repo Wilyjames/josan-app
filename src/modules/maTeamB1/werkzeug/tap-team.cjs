@@ -13,6 +13,10 @@
 //   fil-tap        (b) un tap sur la ligne Abteilung Lohn n'ouvre pas le fil PALETTE (TeamFil, .mx-comp)
 //   thema-abt      (c) CH-03 : Disposition, Thema « Lohn », texte, ➤ → le fil a_lohn_* ne s'ouvre pas avec ce brouillon
 //   ansicht-*      Nur-Ansicht (390×844 et 1440×900) : fil sans .mx-ro / avec saisie, Für dich sans le mot, ou une RPC partie
+//   antraege-im-koerper / antraege-nicht-im-kopf / antraege-verdeckt / antraege-tap (B1-r4, C.rel-css fm7e) :
+//                  « Anträge & Belege » doit être dans header.mx-top (MaKopfSlot), JAMAIS dans le corps, libre, et le tap
+//                  doit demander l'onglet « antr » — en Chats ET en Für dich
+//  B1-r4 : chaque taille en clair PUIS en sombre (data-theme sur <html>, tenu par un observateur) — THEMA=light|dark pour un seul.
 //  Usage : node tap-team.cjs [basis=http://localhost:5173] [sortie.json]   (NUR=1 : 390×844 seulement, pour déboguer)
 // ============================================================
 const { chromium } = require("playwright"); const { writeFileSync } = require("node:fs");
@@ -23,7 +27,8 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
   return { x, y, frei: !!o && (o === e || e.contains(o)), was: o ? String(o.className || o.tagName).slice(0, 60) : "rien" }; }, sel);
 (async () => {
   const b = await chromium.launch(); const out = []; let rot = 0;
-  for (const [w, h] of G) {
+  const THEMEN = process.env.THEMA ? [process.env.THEMA] : ["light", "dark"];
+  for (const thema of THEMEN) for (const [w, h] of G) {
     const mobil = w < 900; const R = [];
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mobil, hasTouch: mobil });
     const p = await ctx.newPage();
@@ -34,9 +39,23 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       if (mobil) await p.touchscreen.tap(m.x, m.y); else await p.mouse.click(m.x, m.y); await p.waitForTimeout(500);
       if (!(await p.locator("#b1-vue").count()) && !R.some((x) => x.art === "weg")) R.push({ art: "weg", was: "après " + art + " · " + p.url().replace(BASIS, "") });
       return true; };
+    const antraege = async (wo) => {
+      if (await p.locator('#b1-vue [data-a="w-sheet"][data-v="menu"]').count()) R.push({ art: "antraege-im-koerper", was: wo });
+      const sel = 'header.mx-top [data-anker="ma-team-b1.antraege"]';
+      if (!(await p.locator(sel).count())) { R.push({ art: "antraege-nicht-im-kopf", was: wo }); return; }
+      await p.evaluate(() => { window.__b1Ziel = null; window.scrollTo(0, 0); });
+      const m = await p.evaluate((q) => { const e = document.querySelector(q); const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const o = document.elementFromPoint(x, y); return { x, y, frei: r.width > 0 && !!o && (o === e || e.contains(o)), was: o ? String(o.className || o.tagName).slice(0, 60) : "rien" }; }, sel);
+      if (!m.frei) { R.push({ art: "antraege-verdeckt", was: wo + " · " + m.was }); return; }
+      if (mobil) await p.touchscreen.tap(m.x, m.y); else await p.mouse.click(m.x, m.y); await p.waitForTimeout(300);
+      const z = await p.evaluate(() => window.__b1Ziel); if (!z || z.tab !== "antr") R.push({ art: "antraege-tap", was: wo + " · " + JSON.stringify(z) });
+    };
     try {
       await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "domcontentloaded", timeout: 60000 });
-      await p.waitForSelector(".maapp", { timeout: 60000 }); await p.waitForTimeout(2500);
+      await p.waitForSelector(".maapp", { timeout: 60000 });
+      await p.evaluate((t) => { const r = document.documentElement; const halt = () => { if (r.dataset.theme !== t) r.dataset.theme = t; };
+        halt(); new MutationObserver(halt).observe(r, { attributes: true, attributeFilter: ["data-theme"] }); }, thema);
+      await p.waitForTimeout(2500);
       const k = p.locator('[data-anker="ma-tab-chat"]'); if (await k.count()) await k.first().click(); await p.waitForTimeout(1500);
       await p.addScriptTag({ type: "module", content: `
         import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
@@ -64,9 +83,11 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         return { frei: !!o && (o === fab || fab.contains(o)), was: o ? String(o.className || o.tagName).slice(0, 60) : "rien", tb: hit(r, tb), j: hit(r, j) }; });
       if (!f) R.push({ art: "fab-verdeckt", was: "absent" });
       else { if (!f.frei) R.push({ art: "fab-verdeckt", was: f.was }); if (f.tb) R.push({ art: "fab-ueber-tabbar" }); if (f.j) R.push({ art: "fab-ueber-j" }); }
+      await antraege("chats");
       // B1 : vrai tap sur « Für dich »
       await tap('#b1-vue [data-a="w-tab"][data-v="todo"]', "fuerdich-tap");
       if (!(await p.locator('#b1-vue [data-anker="ma-team-b1.fuer-dich"]').count())) R.push({ art: "fuerdich-tap" });
+      else await antraege("fuer-dich");
       // M2 : Offen | Gesendet | Zurück | Chats
       await tap('#b1-vue [data-a="w-seg2"][data-v="sent"]', "gesendet-tap");
       if (!(await p.locator('#b1-vue [data-a="w-seg2"][data-v="sent"][aria-pressed="true"]').count())) R.push({ art: "gesendet-tap" });
@@ -94,7 +115,7 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         if (!v || !/^a_lohn_/.test(v.konv || "") || v.text !== "Frage zum Lohn") R.push({ art: "thema-abt", was: JSON.stringify(v) });
       }
       // Nur-Ansicht : remonté en vue empruntée, aucune RPC, aucun champ
-      if ((w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      if (thema === THEMEN[0] && ((w === 390 && h === 844) || (w === 1440 && h === 900))) {
         const rpc = []; p.on("request", (q) => { if (/\/rest\/v1\/rpc\/|\/rest\/v1\//.test(q.url())) rpc.push(q.url().replace(/^.*\/rest\/v1\//, "")); });
         await p.evaluate(async (B) => { window.__b1 = { nurLesen: true }; const d0 = window.__b1d; const d = document.createElement("div"); d.id = "b1-vue";
           d0.replaceWith(d); window.__b1d = d; const { monteIn } = await import(B + "/src/modules/maTeamB1/__vorschau__/monteIn.jsx"); await monteIn(d, B + "/src/modules/maTeamB1/__vorschau__/VTeamMaB1.jsx?ansicht"); }, BASIS);
@@ -108,9 +129,9 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         if (rpc.length) R.push({ art: "ansicht-rpc", was: [...new Set(rpc)].slice(0, 5).join(",") });
       }
     } catch (e) { R.push({ art: "fehler", was: String(e.message).slice(0, 120) }); }
-    out.push({ w, h, R }); rot += R.length; await ctx.close();
+    out.push({ thema, w, h, R }); rot += R.length; await ctx.close();
   }
   await b.close(); writeFileSync(AUS, JSON.stringify({ basis: BASIS, rot, out }, null, 1));
-  console.log(`team vrai tap : ${out.length} tailles, ${rot} rouge(s)`); for (const e of out) if (e.R.length) console.log(e.w + "x" + e.h, JSON.stringify(e.R));
+  console.log(`team vrai tap : ${out.length} tailles, ${rot} rouge(s)`); for (const e of out) if (e.R.length) console.log(e.thema, e.w + "x" + e.h, JSON.stringify(e.R));
   process.exit(rot ? 1 : 0);
 })().catch((e) => { console.error(e.message); process.exit(2); });

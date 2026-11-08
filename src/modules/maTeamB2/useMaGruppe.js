@@ -1,0 +1,59 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B2 — LE BRANCHEMENT DU GROUPE CÔTÉ MA (CH-06, AU-05).
+//  Lit le groupe (team_gruppe_lesen) et confirme une Unterweisung
+//  (team_gruppe_bestaetigen), par le client existant chat/gruppen.js.
+//  En viewAs / lecture seule (`nurLesen`) : rien n'est écrit, le geste le dit.
+//  `server` est injectable pour le banc ; par défaut gruppenServer (démo ou RPC).
+// ============================================================
+import { useCallback, useEffect, useState } from "react";
+import { gruppenServer } from "../chat/gruppen.js";
+import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
+
+export const NUR_LESEN_GRUND = "Nur lesen: Diese Ansicht bestätigt nichts.";
+
+/** Le geste « Gelesen & verstanden », sans React : le banc le joue tel quel. */
+export async function bestaetigenGeste({ server = gruppenServer, gruppe, nachrichtId, nurLesen = false }) {
+  if (nurLesen) return { ok: false, grund: NUR_LESEN_GRUND };
+  const n = gruppe && (gruppe.nachrichten || []).find((x) => x.id === nachrichtId);
+  if (!wartetAufMich(n)) return { ok: false, grund: "Keine Bestätigung offen." };
+  await server.bestaetigen(nachrichtId);
+  return { ok: true, gruppe: await server.lesen(gruppe.id) };
+}
+
+/** « Gruppe verlassen » (260200 team_gruppe_verlassen, acceptée, pas encore posée) : le geste ne part
+ *  que si le client porte `verlassen` (test de présence), jamais en viewAs, jamais en Unterweisung (G7). */
+export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen = false }) {
+  if (nurLesen) return { ok: false, grund: NUR_LESEN_GRUND };
+  if (!gruppe || gruppe.typ === "unterweisung") return { ok: false, grund: VERLASSEN_UNTERWEISUNG };
+  if (!verlassenVerfuegbar(server)) return { ok: false, grund: VERLASSEN_FEHLT };
+  try { await server.verlassen(gruppe.id); return { ok: true }; } catch { return { ok: false, grund: VERLASSEN_FEHLT }; }
+}
+
+/** viewAs (remarque 1 de C.aud-droits) : team_gruppe_lesen juge sur auth.uid et rendrait le groupe du
+ *  compte RÉEL. En Nur-Ansicht on ne lit donc rien : aucun appel, l'écran dit pourquoi. */
+export const NICHT_IN_ANSICHT = "In der Ansicht nicht verfügbar.";
+export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false }) {
+  if (nurLesen || !gruppeId) return null;
+  return server.lesen(gruppeId);
+}
+
+export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false, jetzt = null } = {}) {
+  // L'état est rattaché à l'id lu : un autre groupe ouvert ne montre jamais l'ancien.
+  const [stand, setStand] = useState({ id: null, gruppe: null, fehler: null });
+  useEffect(() => {
+    let lebt = true;
+    const laden = ladeGruppe({ server, gruppeId, nurLesen });
+    if (!laden) return undefined;
+    laden.then((g) => { if (lebt) setStand({ id: gruppeId, gruppe: g, fehler: null }); },
+      (e) => { if (lebt) setStand({ id: gruppeId, gruppe: null, fehler: e }); });
+    return () => { lebt = false; };
+  }, [gruppeId, server, nurLesen]);
+  const roh = stand.id === gruppeId ? stand.gruppe : null;
+  const bestaetigen = useCallback(async (nachrichtId) => {
+    const r = await bestaetigenGeste({ server, gruppe: roh, nachrichtId, nurLesen });
+    if (r.ok) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });
+    return r;
+  }, [server, roh, nurLesen, gruppeId]);
+  const verlassen = useCallback(() => verlassenGeste({ server, gruppe: roh, nurLesen }), [server, roh, nurLesen]);
+  return { verlassen, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
+}
