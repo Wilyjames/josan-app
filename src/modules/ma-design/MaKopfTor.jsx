@@ -36,7 +36,13 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   // Monde « palette » (DEV) : la cloche garde 5 non lues, comme les captures (vraies lectures, paletteKopf.js).
   const glockeWer = (rechtsVon(altEl).find((k) => isValidElement(k) && k.props && k.props.who && k.props.who.art === "ma") || { props: {} }).props.who || null;
   const werId = glockeWer ? glockeWer.id : null;
-  useEffect(() => { if (alt || !werId) return; glockePalette(glockeWer).catch(() => {}); }, [alt, werId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A 05:50Z : c'est MOI qui fixe le compte final, APRÈS tous les fragments (certains sèment plus tard, B3 à +2 s) :
+  // on règle tout de suite, puis encore à +4 s et +10 s.
+  useEffect(() => {
+    if (alt || !werId) return undefined;
+    const t = [0, 4000, 10000].map((ms) => setTimeout(() => { glockePalette(glockeWer).catch(() => {}); }, ms));
+    return () => t.forEach(clearTimeout);
+  }, [alt, werId]); // eslint-disable-line react-hooks/exhaustive-deps
   if (alt) return altEl;
   const jetzt = new Date();
   let phase;
