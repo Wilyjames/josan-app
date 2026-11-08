@@ -1,0 +1,48 @@
+// ============================================================
+//  08.11.2026 · MA-DESIGN-2b (jeton A) — LE MONDE « PALETTE » VERSÉ DANS LE MAGASIN.
+//
+//  DEV seulement, monde palette seulement (?dev=ma&welt=palette) : App.jsx l'appelle en fin de
+//  chargeur démo, APRÈS les seedeDemo*, par un import dynamique gardé `import.meta.env.DEV &&
+//  d.paletteWelt` — le build de production l'élimine (banc scripts/maquette/seed-prod-banc.mjs).
+//
+//  Le chargeur ne pose dans l'état React qu'une liste fixe de `demoStates` (VOM_LADER) ; les autres
+//  clés que les écrans lisent dans le magasin (conf2, zeitbefunde, fahrgemeinschaften, …) restaient
+//  vides, et seedeDemoBestaetigung écrasait state:conf2. Générique : toute clé de `d.demoStates`
+//  hors VOM_LADER va dans `state:<clé>` ; `urlaubKonto` se fond dans state:verwaltung.
+//  (stammdaten.* : posé par le fragment à l'assemblage, puisque l'écran reçoit stammdaten avant.)
+// ============================================================
+import { sGet, sSet } from "../../lib/storage.js";
+import { VERWALTUNG_KEY } from "../verwaltung/repository.js";
+
+/** Les clés que le chargeur d'App.jsx pose lui-même (setXxxS(S.xxx)) : on n'y touche pas. */
+export const VOM_LADER = Object.freeze(["antraege", "anwesen", "brett", "brettack", "conf", "dispomsgs", "dispoprofiles",
+  "finanzen", "fuelwk", "hinweise", "ist", "ln", "msgs", "psaq", "qualis", "rechnreg", "showroom", "verf", "wa"]);
+/** Clés que le chargeur pose dans l'état React SEULEMENT, mais que des lecteurs relisent au magasin
+ *  (state:antraege : Urlaub « verdrängt », Verwaltung) : versées aussi, valeur identique. */
+export const AUCH_MAGAZIN = Object.freeze(["antraege"]);
+/** Clés du monde qui vivent dans les stammdaten (posées à l'assemblage), jamais dans un `state:`. */
+export const STAMMDATEN = Object.freeze(["vertragsWochenstunden"]);
+/** Clé du monde → (magasin, fusion). */
+const SONDER = { urlaubKonto: { key: VERWALTUNG_KEY, mit: (alt, v) => ({ ...(alt || {}), urlaubKonto: { ...((alt && alt.urlaubKonto) || {}), ...v } }) } };
+
+/** Le plan de versement, pur : [[clé du magasin, (ancien) => nouveau]]. */
+export function versenPlan(d) {
+  if (!d || !d.paletteWelt || !d.demoStates) return [];
+  const plan = [];
+  for (const [k, v] of Object.entries(d.demoStates)) {
+    if ((VOM_LADER.includes(k) && !AUCH_MAGAZIN.includes(k)) || STAMMDATEN.includes(k) || v == null) continue;
+    const s = SONDER[k];
+    plan.push(s ? [s.key, (alt) => s.mit(alt, v)] : ["state:" + k, () => v]);
+  }
+  return plan;
+}
+
+/** Verse le monde palette dans le magasin. Rend les clés écrites. */
+export async function paletteVersen(d, { lies = sGet, schreib = sSet } = {}) {
+  const geschrieben = [];
+  for (const [key, neu] of versenPlan(d)) {
+    try { await schreib(key, neu(await lies(key, null))); geschrieben.push(key); }
+    catch (e) { console.warn("[palette] versen", key, e); }
+  }
+  return geschrieben;
+}

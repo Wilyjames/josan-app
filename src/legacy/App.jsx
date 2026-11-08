@@ -1455,7 +1455,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
     setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);
     // P2 : la semaine COURANTE de la démo montre les 4 états de Bestätigung
-    seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);
+    seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);if(import.meta.env.DEV&&d.paletteWelt)import("../modules/maDesign2/paletteVersen.js").then(m=>m.paletteVersen(d)).catch(e=>console.warn("[palette]",e)); // 08.11 MA-DESIGN-2b (jeton A) : monde palette → magasin, APRÈS les seedeDemo* (DEV seulement)
     // P3 : Kraftstoff-Anfragen (3 statuts + Beleg manquant + saldo) + Fuhrpark
     seedeDemoKraftstoff(d.weeks);
     // P4 : LN du Sakra (angefordert/eingereicht/abgelehnt) — merge dans state:ln
