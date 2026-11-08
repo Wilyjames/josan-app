@@ -10,7 +10,7 @@
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
 @media (min-width:1024px){.maapp .macontent:has(.mx-team){max-width:none}}
-.maapp .mx-team{position:relative;padding-bottom:calc(83px + 12px + 48px + 12px + 56px);background:var(--grund)}
+.maapp .mx-team{position:relative;padding-bottom:calc(83px + 12px + 56px + 12px);background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
 .maapp .mx-team-push{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:8px 10px 8px 8px;border-radius:14px;background:var(--mx-info-fl);color:var(--tinte);
@@ -45,11 +45,13 @@
    dans sa ligne, montrée aussi au téléphone (la palette y cache .mx-tl-head). */
 @media (max-width:1023px){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}}
 
-/* bouton flottant « Neue Nachricht » — B1-r3 (C.rel-css M1) : AU-DESSUS de la barre (--mx-tabbar-h) ET du bouton Josan
+/* B1-r4 (C.rel-css ja61) : J est MASQUÉ sur Team → plus de pile barre + J : 12 px au-dessus de la barre au téléphone,
+   16 px du bas au bureau (le banc tap-team rougit « fab-luecke » sinon, et toujours si le FAB recoupe la barre ou J).
+   Historique : /* bouton flottant « Neue Nachricht » — B1-r3 (C.rel-css M1) : AU-DESSUS de la barre (--mx-tabbar-h) ET du bouton Josan
    (.jd-knopf, 48 px, posé à --mx-tabbar-h + 12 px par maquette-tabbar.css) : même pile que .chat-fab de la coque.
    83 px = --mx-tabbar-h de la coque (maquette-tabbar.css), écrit en clair : le banc des jetons n'admet que des jetons de couleur MA ;
    le banc du vrai tap (werkzeug/tap-team.cjs) rougit si la barre change de hauteur. */
-.maapp .mx-team-fab{position:fixed;right:16px;bottom:calc(83px + env(safe-area-inset-bottom,0px) + 12px + 48px + 12px);z-index:9;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+.maapp .mx-team-fab{position:fixed;right:16px;bottom:calc(83px + env(safe-area-inset-bottom,0px) + 12px);z-index:9;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
   background:var(--akzent);color:var(--auf-akzent);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--akzent) 80%,transparent)}
 .maapp .mx-team-fab svg{width:24px;height:24px}
 
@@ -57,7 +59,7 @@
 .maapp .mx-team-dk{height:auto;align-items:start}
 .maapp .mx-team-dk>.mx-tl{overflow:visible;padding-top:12px}
 .maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(760px,calc(100vh - 160px))}
-.maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:calc(83px + 12px + 48px + 12px);margin:0 16px 0 auto;display:grid}
+.maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:16px;margin:0 16px 0 auto;display:grid}
 
 /* Gesendet : le second sélecteur (Offen | Gesendet) = .mx-tseg de la palette, tel quel ; Abgelehnt grisé, sans bouton */
 .maapp .mx-team .mx-team-abt{align-items:center;gap:10px}

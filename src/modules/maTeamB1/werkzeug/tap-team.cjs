@@ -8,6 +8,7 @@
 //   kopf-unter-mahead (B1) le haut de l'écran Team passe sous le bas de l'en-tête de la coque (header.mx-top, ou .mahead)
 //   fuerdich-tap   (B1) un vrai tap sur « Für dich » n'ouvre pas Für dich
 //   fab-verdeckt   (M1) le centre de « Neue Nachricht » n'est pas ce bouton
+//   fab-luecke     (C.rel-css ja61) J masqué : le FAB n'est pas à 12 px de la barre (téléphone) / 16 px du bas (bureau)
 //   fab-ueber-tabbar / fab-ueber-j (M1) la boîte du bouton recoupe la barre du bas ou le bouton Josan
 //   gesendet-tap / offen-tap / zurueck-tap / chats-tap (M2) le geste ne mène pas à l'écran attendu
 //   fil-tap        (b) un tap sur la ligne Abteilung Lohn n'ouvre pas le fil PALETTE (TeamFil, .mx-comp)
@@ -21,7 +22,7 @@
 // ============================================================
 const { chromium } = require("playwright"); const { writeFileSync } = require("node:fs");
 const BASIS = process.argv[2] || "http://localhost:5173"; const AUS = process.argv[3] || "tap-team.json";
-const G = process.env.NUR ? [[390,844]] : [[320,568],[568,320],[360,640],[375,667],[667,375],[390,844],[844,390],[414,896],[896,414],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]];
+const G = process.env.GR ? process.env.GR.split(",").map((x) => x.split("x").map(Number)) : process.env.NUR ? [[390,844]] : [[320,568],[568,320],[360,640],[375,667],[667,375],[390,844],[844,390],[414,896],[896,414],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]];
 const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" });
   const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; const o = document.elementFromPoint(x, y);
   return { x, y, frei: !!o && (o === e || e.contains(o)), was: o ? String(o.className || o.tagName).slice(0, 60) : "rien" }; }, sel);
@@ -80,9 +81,12 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         const r = fab.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         const hit = (a, z) => !!a && !!z && a.left < z.right && z.left < a.right && a.top < z.bottom && z.top < a.bottom;
         const tb = q(document.querySelector('.maapp [data-anker="ma-tabbar"], .maapp .mx-tabbar, .maapp .tabbar')); const j = q(document.querySelector(".maapp .jd-knopf"));
-        return { frei: !!o && (o === fab || fab.contains(o)), was: o ? String(o.className || o.tagName).slice(0, 60) : "rien", tb: hit(r, tb), j: hit(r, j) }; });
+        return { frei: !!o && (o === fab || fab.contains(o)), was: o ? String(o.className || o.tagName).slice(0, 60) : "rien", tb: hit(r, tb), j: hit(r, j),
+          // B1-r4 (C.rel-css ja61) : sans J visible, le FAB se pose à 12 px au-dessus de la barre (téléphone) ou à 16 px du bas (bureau)
+          luecke: j ? null : (tb && innerWidth < 1024 ? tb.top - r.bottom : innerHeight - r.bottom), breit: innerWidth >= 1024 }; });
       if (!f) R.push({ art: "fab-verdeckt", was: "absent" });
-      else { if (!f.frei) R.push({ art: "fab-verdeckt", was: f.was }); if (f.tb) R.push({ art: "fab-ueber-tabbar" }); if (f.j) R.push({ art: "fab-ueber-j" }); }
+      else { if (!f.frei) R.push({ art: "fab-verdeckt", was: f.was }); if (f.tb) R.push({ art: "fab-ueber-tabbar" }); if (f.j) R.push({ art: "fab-ueber-j" });
+        const soll = f.breit ? 16 : 12; if (f.luecke != null && Math.abs(f.luecke - soll) > 2) R.push({ art: "fab-luecke", was: `${Math.round(f.luecke)} px (attendu ${soll})` }); }
       await antraege("chats");
       // B1 : vrai tap sur « Für dich »
       await tap('#b1-vue [data-a="w-tab"][data-v="todo"]', "fuerdich-tap");
