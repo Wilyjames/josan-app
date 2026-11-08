@@ -593,3 +593,13 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   instantané, la page a scroll-behavior smooth), K3, K4, K5. Mutants css1 css3 css4 css5 k4 k4b : tous ROUGES. Complet : VERT 0 (13 tailles).
 - Mesures inchangées (16 sous le seuil). vitest dispoteam+demo+todo+ma-chat-termin 536/537 (+1 skip) — le rouge, modern-browser ①
   (commit < 16 ms), vient de la charge : seul, 2 × vert ; ce banc ne touche pas KOMM. eslint 0. App.jsx 22520.
+
+## KOMM-DESIGN-7 · tête 4 — conditions de C.aud-droits 861l (ProfilPanel) ; M1 et K1–K5 déjà dans 92e7ba8dc8
+- ProfilPanel : l'effet qui appelle kommServer.statusLesen commence par `if (nurLesen) return undefined;` (juge ⑤ de B.k7-s) ; la garde
+  de l'enveloppe (nurAnsicht) reste : deux gardes. ⑤ rejoué dans l'arbre k7-s 0167b28ad0 avec src/modules/dispoteam, chat et kommWelt
+  de cette tête : dispo-info-status-garde-pglite 13/13 VERT.
+- Banc komm-profil-info (ProfilPanel appelé comme une fonction, crochets réduits — pas de DOM dans le dépôt) : ① hors DEMO, « Pause » →
+  dispo_status_setzen par dispoRpc, jamais setDispoProfiles ; ② sous nurLesen, statusLesen jamais appelé, boutons fermés.
+  MUTANT M-info-rpc (`rpc: DEMO ? null : dispoRpc` → `rpc: null`) : ROUGE ① ; MUTANT garde de l'effet retirée : ROUGE ②.
+- Bancs : vitest dispoteam+demo+todo+ma-chat-termin 538/538 (+1 skip) et modern-browser seul 8/8 ; eslint 0. Pas de changement visuel
+  depuis 92e7ba8dc8 (team-taps VERT 0 et porte 16/16 sous le seuil, mesurés là). App.jsx 22520.
