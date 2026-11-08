@@ -41,6 +41,12 @@
       "trigger:app_state.trg_15v_app_state_antraege_ma",
       "trigger:dokumente_wache_probe.probe_trg_15v_app_state_antraege_ma"
     ],
+    "20261108250700": [
+      "funktion:kraftstoff_werkstatt_termin_form()",
+      "koerper:kraftstoff_werkstatt_termin_form()",
+      "trigger:app_state.trg_15t_kraftstoff_werkstatt_termin",
+      "trigger:dokumente_wache_probe.probe_trg_15t_kraftstoff_werkstatt_termin"
+    ],
     "20261108250800": [
       "funktion:_uk_bedarf_soll(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date)",
       "funktion:_uk_js_berlin_tag(p text)",
