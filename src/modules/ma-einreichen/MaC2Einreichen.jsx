@@ -205,7 +205,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
             <div className="mx-fld">
               <label className="mx-fld">
                 <span>
-                  Krank von
+                  Ab
                   <i>*</i>
                 </span>
                 <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" />

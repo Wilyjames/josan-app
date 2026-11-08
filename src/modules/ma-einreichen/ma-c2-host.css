@@ -13,10 +13,11 @@
 /* Champ fichier : titre puis précision, l'un sous l'autre. */
 .maapp .ma-c2-hote .mx-file .mx-tx b,.maapp .ma-c2-hote .mx-file .mx-tx small{display:block}
 /* Tuiles « Häufig » : au téléphone, deux par ligne, pour que « Leistungsnachweis » ou
-   « Abwesenheit » ne soient jamais coupés (mineur m4, C.rel-k4) ; quatre dès 1024 px. */
+   « Abwesenheit » ne soient jamais coupés (mineur m4, C.rel-k4). Aussi au bureau : à quatre colonnes (113 px à 1440), « Leistungsnachweis »
+   se coupait en « Leistungsnach-/weis » (C.rel-css C2-3) ; deux colonnes partout, et aucune coupure de mot (hyphens:manual). */
 .maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(2,minmax(0,1fr))}
 .maapp .ma-c2-hote .mx-qt button{min-width:0}
-@media (min-width:1024px){.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.maapp .ma-c2-hote .mx-qt button b{hyphens:manual}
 /* Bandeau d'information : l'icône à distance du texte, comme sur les autres écrans (m2). */
 .maapp .ma-c2-hote .mx-info{display:flex;gap:var(--sp-2);align-items:flex-start}
 .maapp .ma-c2-hote .mx-info svg{flex:none;width:calc(var(--sp-4) + var(--sp-1)/2);height:calc(var(--sp-4) + var(--sp-1)/2);margin-top:calc(var(--sp-1)/2)}
@@ -58,4 +59,7 @@
 .maapp .ma-c2-hote{--c2-scrim:38%}
 [data-theme=dark] .maapp .ma-c2-hote{--c2-scrim:72%}
 .maapp .ma-c2-hote .mx-scrim{background:color-mix(in srgb,var(--mx-nacht) var(--c2-scrim),transparent)}
-[data-theme=dark] .maapp .ma-c2-hote .mx-sheet{background:color-mix(in srgb,var(--tinte) 7%,var(--flaeche));box-shadow:0 0 0 calc(var(--sp-1)*.375) color-mix(in srgb,var(--tinte) 16%,transparent),var(--sh-2)}
+[data-theme=dark] .maapp .ma-c2-hote .mx-sheet{background:color-mix(in srgb,var(--tinte) 7%,var(--flaeche));box-shadow:0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--tinte) 16%,transparent),var(--sh-2)}
+
+/* Cibles tactiles (C.rel-css C2-2) : la croix « Schließen » de la feuille passe de 34×34 à 44×44 (jeton de cible de la palette). */
+.maapp .ma-c2-hote .mx-sh-h .mx-x{width:var(--mx-ziel);height:var(--mx-ziel)}
