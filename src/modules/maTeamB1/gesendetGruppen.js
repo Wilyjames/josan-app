@@ -9,13 +9,13 @@
 import { gesendetAnsicht } from "../chat/gesendetAnsicht.js";
 import { antragZiel } from "../antraege/logic.js";
 
-//  La teinte de l'avatar d'Abteilung, reprise de la maquette (team.html, ABTC),
-//  indexée par le libellé que donne antragZiel. Présentation seulement.
-const FARBE = Object.freeze({
-  Verwaltung: "#c2185b", Lohnbuchhaltung: "#7b5cd6", Einsatzleitung: "#1f6fd1", "LN-Management": "#4f5bd5",
-  Kraftstoff: "#d9480f", Materialwirtschaft: "#8d6e63", Qualitätsstelle: "#7b1fa2", Fuhrpark: "#00897b", Disposition: "#5b6bd6",
+//  La teinte de l'avatar d'Abteilung : un JETON par destinataire (team-abteilungen.css, repris
+//  de la table ABTC de la maquette), indexé par le libellé que donne antragZiel.
+const JETON = Object.freeze({
+  Verwaltung: "verwaltung", Lohnbuchhaltung: "lohn", Einsatzleitung: "einsatz", "LN-Management": "ln",
+  Kraftstoff: "kraftstoff", Materialwirtschaft: "material", Qualitätsstelle: "qm", Fuhrpark: "fuhrpark", Disposition: "dispo",
 });
-export const gruppenFarbe = (label) => FARBE[label] || "#5f7ea0";
+export const gruppenFarbe = (label) => `var(--mx-tm-abt-${JETON[label] || "sonst"})`;
 export const gruppenKurz = (label) => String(label || "").slice(0, 2).toUpperCase();
 
 /** Les envois du Mitarbeiter, groupés par destinataire, dans l'ordre de
