@@ -1,7 +1,7 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
 import DatumFeld from "../../components/DatumFeld.jsx";
-import { tippe } from "./ma-c2-verdrahtung.js";
+import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js";
 
 export function C2Menu({ onAktion, nurLesen = false }) {
   return (
@@ -17,6 +17,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
               </svg>
             </button>
           </div>
+          {nurLesen ? <p className="mx-lead" data-anker="ma-einreichen.nur-ansicht">{NUR_ANSICHT_EINREICHEN}</p> : (<>
           <p className="mx-lead">
             Urlaub, Krankmeldung, Tankbeleg, Leistungsnachweis und mehr. Alles geht direkt an die zuständige Stelle, die Antwort kommt hier im Chat.
           </p>
@@ -160,13 +161,14 @@ export function C2Menu({ onAktion, nurLesen = false }) {
           <p className="mx-hint2">
             Die Antwort kommt im Chat der zuständigen Stelle und unter „Für dich › Gesendet“.
           </p>
+          </>)}
         </div>
       </div>
     </div>
   );
 }
 
-export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
+export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -201,19 +203,19 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
             <span>Geht sofort als dringend an die Einsatzleitung. Sie plant deine Schichten um.</span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
+          <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <label className="mx-fld">
                 <span>
                   Krank von
                   <i>*</i>
                 </span>
-                <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" />
+                <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" aria-invalid={fehlerFeld.includes("wf-von") ? "true" : undefined} />
                 <small data-for="wf-von" />
               </label>
               <label className="mx-fld">
                 <span>Bis (voraussichtlich)</span>
-                <DatumFeld id="wf-bis" className="mx-c2-dat" defaultValue="" />
+                <DatumFeld id="wf-bis" className="mx-c2-dat" defaultValue="" aria-invalid={fehlerFeld.includes("wf-bis") ? "true" : undefined} />
                 <small data-for="wf-bis" />
               </label>
             </div>
@@ -263,7 +265,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
   );
 }
 
-export function C2Sonst({ onAktion, onSenden, fehler = "", busy = false }) {
+export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -300,13 +302,13 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", busy = false }) {
             </span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
+          <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <span>
                 Dein Anliegen
                 <i>*</i>
               </span>
-              <textarea id="wf-anl" rows="2" placeholder="Worum geht es?" />
+              <textarea id="wf-anl" rows="2" placeholder="Worum geht es?" aria-invalid={fehlerFeld.includes("wf-anl") ? "true" : undefined} />
             </div>
             <label className="mx-file mx-c2-body" id="wf-file-l">
               <input id="wf-file" type="file" accept="image/*,application/pdf" hidden />
@@ -341,7 +343,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", busy = false }) {
   );
 }
 
-export function C2Gespraech({ onAktion, onSenden, fehler = "", busy = false }) {
+export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -376,7 +378,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", busy = false }) {
             <span>Kommt bei der Geschäftsführung unter „Anträge“ an. Sie meldet sich bei dir.</span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
+          <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <span>
                 Thema
@@ -400,7 +402,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", busy = false }) {
   );
 }
 
-export function C2Vorschuss({ onAktion, onSenden, fehler = "", busy = false }) {
+export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -435,14 +437,14 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", busy = false }) {
             <span>Kommt bei der Lohnbuchhaltung an. Entscheiden: Lohn und Geschäftsführung.</span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
+          <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <span>
                 Betrag
                 <i>*</i>
               </span>
               <span>
-                <input id="wf-betrag" type="text" inputMode="decimal" placeholder="Betrag in €" autoComplete="off" />
+                <input id="wf-betrag" type="text" inputMode="decimal" placeholder="Betrag in €" autoComplete="off" aria-invalid={fehlerFeld.includes("wf-betrag") ? "true" : undefined} />
                 <b>€</b>
               </span>
             </div>

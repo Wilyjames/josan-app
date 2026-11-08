@@ -8,7 +8,7 @@ import process from "node:process";
 import path from "node:path";
 
 const lies = (f) => fs.readFileSync(path.resolve(process.cwd(), f), "utf8");
-const CSS = lies("src/modules/ma-einreichen/ma-c2-host.css"), JSX = lies("src/modules/ma-einreichen/MaC2Einreichen.jsx");
+const CSS = lies("src/modules/ma-einreichen/ma-c2-host.css"), JSX = lies("src/modules/ma-einreichen/MaC2Einreichen.jsx"), JSX_E = JSX;
 const eng = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, "");
 export const kreuz = (css) => /\.mx-sh-h\.mx-x\{[^}]*width:var\(--mx-ziel\)[^}]*height:var\(--mx-ziel\)[^}]*\}/.test(eng(css));
 export const kacheln = (css) => /\.mx-qt\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/.test(eng(css))
@@ -23,6 +23,14 @@ export const abwesend = (srcs) => srcs.every((s) => !/disabled=\{nurLesen\}/.tes
 
 const KOPF = lies("src/modules/chat/components/MaEinreichen.jsx");
 export const kopfAbwesend = (jsx) => !/disabled=\{nurLesen\}/.test(jsx) && /\{!nurLesen && <button type="button" className="btn-prim" data-anker="ma-einreichen"/.test(jsx) && /!nurLesen && <button key=\{g\.id \+ e\.id\}/.test(jsx);
+
+const ANTRAG = lies("src/modules/ma-einreichen/MaC2Antrag.jsx");
+// Erreur d'UN champ (B 15:25Z) : chaque refus de champ passe par refuse(msg, id) ; les champs portent aria-invalid ; l'anneau --st-gefahr est dans la feuille.
+export const feldFehler = (antrag, jsx, css) => ["wf-von", "wf-bis", "wf-betrag", "wf-anl"].every((id) => antrag.includes(`"${id}"`) && jsx.includes(`aria-invalid={fehlerFeld.includes("${id}") ? "true" : undefined}`))
+  && (antrag.match(/return refuse\(/g) || []).length === 5 && jsx.includes("onInput={(e) => onFeld && onFeld(e.target.id)}")
+  && /\.mx-fld:is\(input,textarea\)\[aria-invalid="true"\]\{box-shadow:inset000calc\(var\(--sp-1\)\*\.375\)var\(--st-gefahr\)\}/.test(css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, ""))
+  && css.includes('.mx-c2-dat:has(input[aria-invalid="true"])');
+export const nurAnsicht = (jsx, pw) => jsx.includes('{nurLesen ? <p className="mx-lead" data-anker="ma-einreichen.nur-ansicht">{NUR_ANSICHT_EINREICHEN}</p> : (<>') && pw.includes('{nurLesen ? <p className="mx-lead" data-anker="ma-einreichen.nur-ansicht">{NUR_ANSICHT_EINREICHEN}</p> : (<>');
 
 describe("Einreichen · cibles et libellés (source)", () => {
   it("croix Schließen à --mx-ziel ; mutant 34 px ROUGE", () => {
@@ -52,5 +60,17 @@ describe("Einreichen · cibles et libellés (source)", () => {
     expect(kopfAbwesend(KOPF)).toBe(true);
     expect(kopfAbwesend(KOPF.replace('{!nurLesen && <button type="button" className="btn-prim"', '<button type="button" disabled={nurLesen} className="btn-prim"'))).toBe(false);
     expect(kopfAbwesend(KOPF.replace("!nurLesen && <button key={g.id + e.id}", "<button key={g.id + e.id} disabled={nurLesen}"))).toBe(false);
+  });
+  it("erreur d'UN champ : refuse(msg, id) + aria-invalid + anneau ; mutants ROUGES", () => {
+    expect(feldFehler(ANTRAG, JSX_E, CSS)).toBe(true);
+    expect(feldFehler(ANTRAG.replace('return refuse(tt("Bitte Betrag angeben."), "wf-betrag");', 'return setFehler(tt("Bitte Betrag angeben."));'), JSX_E, CSS)).toBe(false);
+    expect(feldFehler(ANTRAG, JSX_E.replace('aria-invalid={fehlerFeld.includes("wf-bis") ? "true" : undefined}', ""), CSS)).toBe(false);
+    expect(feldFehler(ANTRAG, JSX_E, CSS.replace("[aria-invalid=\"true\"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}", "[aria-invalid=\"true\"]{}"))).toBe(false);
+  });
+  it("sous nurLesen la feuille n'affiche qu'UNE ligne ; mutant (garde retirée) ROUGE", () => {
+    const pw = lies("src/modules/ma-einreichen/MaC2ProblemWahl.jsx");
+    expect(nurAnsicht(JSX_E, pw)).toBe(true);
+    expect(nurAnsicht(JSX_E.replace('{nurLesen ? <p className="mx-lead" data-anker="ma-einreichen.nur-ansicht">', '{false ? <p className="mx-lead" data-anker="ma-einreichen.nur-ansicht">'), pw)).toBe(false);
+    expect(nurAnsicht(JSX_E, pw.replace("{NUR_ANSICHT_EINREICHEN}", "{null}"))).toBe(false);
   });
 });

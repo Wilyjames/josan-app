@@ -4,7 +4,7 @@
 // Profil, fil Materialwirtschaft, Abweichung à Heute). Composants de la palette
 // (mx-sheet, mx-sh-h, mx-card / mx-row) ; libellés de la feuille team.html
 // (FORMS.problem : catégories et destinataires).
-import { tippe, PROBLEM_KATEGORIEN } from "./ma-c2-verdrahtung.js";
+import { tippe, PROBLEM_KATEGORIEN, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 const WARN = "M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z";
@@ -25,6 +25,7 @@ export function C2ProblemWahl({ onAktion, nurLesen = false }) {
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={X} /></svg>
           </button>
         </div>
+        {nurLesen ? <p className="mx-lead" data-anker="ma-einreichen.nur-ansicht">{NUR_ANSICHT_EINREICHEN}</p> : (<>
         <div className="mx-card mx-rows">
           {!nurLesen && PROBLEM_KATEGORIEN.map((c) => (
             <button key={c.k} className="mx-row" onClick={(e) => tippe(e, onAktion)} data-a="w-problem" data-v={c.k}>
@@ -35,6 +36,7 @@ export function C2ProblemWahl({ onAktion, nurLesen = false }) {
           ))}
         </div>
         <p className="mx-hint2">Bei Unfall bitte zusätzlich anrufen.</p>
+        </>)}
       </div>
     </div>
   );

@@ -63,3 +63,7 @@ export const PROBLEM_KATEGORIEN = Object.freeze([
 // (Empfangsbestätigung). Le typ d'App.jsx → la clé de team_einreichen_ziel ;
 // les autres (krank, urlaub, gespraech, vorschuss) portent déjà le même nom.
 export const EINGANG_ART = Object.freeze({ sonstige: "sonstiges", tausch: "schicht_tausch" });
+
+// Règle viewAs de A (08.11, C aztw / k4 ti4p) : sous nurLesen la feuille Einreichen (si un lien direct l'ouvre) n'affiche QUE cette ligne :
+// ni intro, ni titre de section, ni liste vide.
+export const NUR_ANSICHT_EINREICHEN = "In der Nur-Ansicht kann nichts eingereicht werden";

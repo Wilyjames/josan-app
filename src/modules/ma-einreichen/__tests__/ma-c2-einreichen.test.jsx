@@ -41,6 +41,11 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     const lecture = renderToStaticMarkup(<MaC2EinreichenBlatt nurLesen onWahl={() => {}} />);
     // règle viewAs de A (08.11) : une action impossible sous nurLesen est ABSENTE (plus de bouton « disabled »)
     expect((lecture.match(/data-a="w-form"/g) || []).length).toBe(0);
+    // lien direct sous nurLesen : UNE ligne, ni intro ni titre de section au-dessus de listes vides (C aztw / k4 ti4p)
+    expect(lecture).toContain("In der Nur-Ansicht kann nichts eingereicht werden");
+    for (const t of ["Häufig", "Weitere Anträge", "Schicht &amp; Baustelle", "Alles geht direkt", "mx-eg-h", "mx-hint2"]) expect(lecture, t).not.toContain(t);
+    for (const t of ["Häufig", "Weitere Anträge", "Alles geht direkt"]) expect(blatt, t).toContain(t);          // mutant : sans nurLesen, ils sont là
+    expect(blatt).not.toContain("In der Nur-Ansicht kann nichts eingereicht werden");
     expect((blatt.match(/data-a="w-form"/g) || []).length).toBe(10);
     expect((blatt.match(/data-a="w-form"[^>]*disabled=""/g) || []).length).toBe(0);
     for (const t of C2_ANTRAG_TYPEN) {
@@ -75,6 +80,8 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     const h = renderToStaticMarkup(<C2ProblemWahl onAktion={() => {}} nurLesen />);
     expect(h).toContain("mx-sheet on");
     expect((h.match(/data-a="w-problem"/g) || []).length).toBe(0);   // lecture seule : les 5 catégories sont absentes
+    expect(h).toContain("In der Nur-Ansicht kann nichts eingereicht werden");
+    expect(h).not.toContain("mx-rows"); expect(h).not.toContain("Bei Unfall");
     expect((renderToStaticMarkup(<C2ProblemWahl onAktion={() => {}} />).match(/data-a="w-problem"/g) || []).length).toBe(5);
   });
   it("⑧ NO-06 aller-retour : un dépôt accepté s'annonce à team_eingang_melden, un refus ne s'annonce pas", () => {
