@@ -69,6 +69,11 @@ try {
       // qui porte un compte, règle G1), puis la bande — l'onglet Team ou la carte de l'écran.
       if (!(await page.$('[data-anker="zentrale.kommunikation"]'))) await page.$eval('[data-view="showroom"]', (e) => e.click());
       await page.waitForSelector('[data-anker="zentrale.kommunikation"]', { timeout: 30000 }).catch(() => {});
+      // Hors Team (ex. WhatsApp), la barre d'onglets n'existe pas : d'abord la carte Team.
+      if (mitTeam && !(await page.$('[data-anker="zentrale.kommunikation.team"]'))) {
+        await page.$eval('[data-anker="zentrale.kommunikation.showroom"]', (e) => e.click()).catch(() => {});
+        await page.waitForSelector('[data-anker="zentrale.kommunikation.team"]', { timeout: 30000 }).catch(() => {});
+      }
       const ziel = mitTeam ? `zentrale.kommunikation.team.${view}` : `zentrale.kommunikation.${view}`;
       await page.$eval(`[data-anker="${ziel}"]`, (e) => e.click()).catch(() => {});
       if (mitTeam) await page.waitForSelector(`[data-anker="zentrale.kommunikation.team.${view}"][aria-current="page"]`, { timeout: 30000 }).catch(() => {});
