@@ -4,7 +4,8 @@
 //  + validité), avec accusé de lecture « gelesen & verstanden ✓ ».
 // ============================================================
 import { autorAnzeige } from "../autorAnzeige.js";   // AUD-D07-G2-008 : jamais l'adresse comme auteur
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
+import { BrettKanalKontext, BRETT_KANAL_TEXT } from "../brettKanal.js";   // MA v22 · B.k5 point 2 : le Brett en canal (Team MA)
 import { tt } from "../../../i18n.js";
 import { getFile } from "../../../lib/files.js";
 import { frage } from "../../../lib/frage.js";
@@ -30,6 +31,8 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   );
   const an = useAnschlaege(leser);
   const [vorschau, setVorschau] = useState(null);
+  const alsKanal = useContext(BrettKanalKontext);
+  const [kanalOffen, setKanalOffen] = useState(false);
 
   if (an.liste.length === 0) return null;
 
@@ -63,7 +66,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
     setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
 
-  return (
+  const inhalt = (
     <div className="ma-anschlaege">
       {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       <div className="ma-an-head">📌 {tt("Schwarzes Brett")}{an.ungelesen > 0 && <span className="wchip red">{an.ungelesen} {tt("neu")}</span>}</div>
@@ -145,12 +148,35 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                     )}
                   </>
                 : quittiert
-                  ? <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>
+                  ? <button className="linkbtn" onClick={() => lesen(a)} data-anker={alsKanal ? "team.ma.brett.gelesen" : undefined}>{alsKanal ? "✓ " + tt(BRETT_KANAL_TEXT.knopf) : tt("gelesen & verstanden ✓")}</button>
                   : null}
             </div>
           </div>
         );
       })}
     </div>
+  );
+  if (!alsKanal) return inhalt;
+  // MA v22 · B.k5 point 2 — en canal : une ligne, le fil s'ouvre en lecture seule.
+  return (
+    <>
+      <button type="button" className="brk-zeile" data-anker="team.ma.brett" onClick={() => setKanalOffen(true)}>
+        <span className="brk-ic" aria-hidden="true">📌</span>
+        <span className="brk-t"><b>{tt(BRETT_KANAL_TEXT.titel)}</b><small>{tt(BRETT_KANAL_TEXT.unter)}</small></span>
+        {an.ungelesen > 0 && <span className="wchip red">{an.ungelesen} {tt("neu")}</span>}
+        <span className="brk-pfeil" aria-hidden="true">›</span>
+      </button>
+      {kanalOffen && (
+        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setKanalOffen(false)}>
+          <div className="modal brk-fenster" role="dialog" aria-modal="true" aria-label={tt(BRETT_KANAL_TEXT.titel)} data-anker="team.ma.brett.fenster">
+            <div className="modal-h"><b>📌 {tt(BRETT_KANAL_TEXT.titel)}</b>
+              <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={() => setKanalOffen(false)}>×</button></div>
+            <p className="brk-hinweis">🔒 <span>{tt(BRETT_KANAL_TEXT.hinweis)}</span></p>
+            {inhalt}
+            <div className="brk-fuss" data-anker="team.ma.brett.nur-lesen">📌 {tt(BRETT_KANAL_TEXT.fuss)}</div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

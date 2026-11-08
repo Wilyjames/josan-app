@@ -47,6 +47,7 @@ import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { use
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
+import MaTodoKarten from "../maKanaele/MaTodoKarten.jsx";   // ma-v22-k5 k5-3 : cartes à faire en tête du fil (préavis B.k6)
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
@@ -380,7 +381,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
 export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, onEinreichen = null, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
-  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name });   // étape 4
+  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // MJ-V4   // étape 4
   const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
   // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
   const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
@@ -683,7 +684,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
 
       {blatt && <EinreichenBlatt tt={tt} hierAbteilung={abteilung && abteilung.id}
         onWahl={(e) => { setBlatt(false); onEinreichen && onEinreichen(e); }} />}
-      <div className="bubbles">
+      <div className="bubbles"><MaTodoKarten konvId={aktiv.konvId} abteilung={abteilung && abteilung.id} name={name} onZiel={(t) => onEinreichen && onEinreichen({ formular: { tab: t } })} onVorlage={nurLesen || archiviert ? null : (v) => setTxt(v)} nurLesen={nurLesen} />
         {konv.list.length ? konv.list.map((m) => {
           // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
           // messages « miens » quand les deux côtés étaient nuls/vides — le
