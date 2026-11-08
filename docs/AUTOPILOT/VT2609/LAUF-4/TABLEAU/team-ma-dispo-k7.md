@@ -47,3 +47,4 @@ Ordre de Wilfrid (03:42Z, par B). Base : prod d74040e7a0 + 48c4cdc3a7 (240400). 
   - Côté client, EINREICHEN_ZIEL, ANTRAG_SICHT_FEST et ENTSCHEID_RECHT disent la même chose.
 - DÉCIDÉ : AUCUNE migration, parce qu'il n'y a rien à réaligner (« réutiliser l'existant »). Le numéro 20261108250600 reste LIBRE pour A.
 - Banc-garde d5-urlaub-verwaltung-pglite 6/6, qui verrouille D5 B serveur et client. Mutants D1 (Urlaub → Lohn) et D2 (Verwaltung sans le droit) tués ; ce sont eux, la contre-preuve.
+- 08.11 : 260400 FUITE dispo_gruppe_lesen (retiré = inhalt null) + cas A-kopf et G-konto (C.aud-droits) ; RENDU br79. Bancs-gardes verts, sauf wache1 = rouge de la base et w4 r332 = banc de temps instable (vert rejoué 2/2).
