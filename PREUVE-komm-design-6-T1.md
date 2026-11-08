@@ -140,3 +140,27 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
   - MarkiertListe({ nurLesen, … }) n'a PAS de défaut fermé, contrairement à l'annonce. Sans la prop, elle lit (team_markierte_lesen) et montre « Entfernen », qui écrit (team_nachricht_entmarkieren) sous la vue empruntée.
   - Remède : `nurLesen = true` dans MarkiertListe, et un banc qui rend EinstellungenPanel/MarkiertListe sous nurLesen (aucune lecture, pas d'« Entfernen »).
 - Verdict : REJETÉ (M4).
+
+## KOMM-10 claude/komm-design @ 32e3fef43b (liste 1–8 ; b291 + E8 81a2) — C.rel-cets 08.11 ~14:40Z — REJETÉ
+
+Contrôle STRICT ⑨ / SANS_DEFAUT (m4fl), un mutant par entrée :
+
+| Entrée | Mutants | Verdict |
+|---|---|---|
+| SANS_DEFAUT chat/ChatTermin | CT1 défaut ajouté ROUGE ; CT2 TerminKarte lève ROUGE ; CT3 TerminErstellen lève ROUGE ; CT4 TerminKarte null ROUGE | ✓ justifié : aucun défaut depuis sa création (22595bea7f), import par nom (MaChatSchichten) |
+| SANS_DEFAUT chat/MaTeamHeld et maHeute/TabBadges | doublons de B1 et 1b, déjà prouvés (H1–H4, T1–T2) | ✓ |
+| ⑨ maHeute/FuerDichPlatz | P1 `return null` : VERT sur 85 fichiers / 672 tests | ✗ |
+| ⑨ maHeute/SchichtFahrgemeinschaft | P3 : VERT sur 135 / 1119 | ✗ |
+| ⑨ chat/MaGesendet | P6 : seul rouge, team-gruppen/gruppen-ui ⑦, qui est AUSSI rouge sans le mutant | ✗ (survit) |
+
+Les citations de KOMM-10 (ma2-heute-frei-frist, ma-cablage-barre-schicht, gesendet-ansicht) ne nourrissent pas ces trois écrans. Elles font partie des suites utilisées pour les mutants.
+
+Rouges NOUVEAUX propres à KOMM-10 (verts sur la base 0b072c4552) :
+- **gesten ① et ②** : 71 `<button>` sans geste et 4 `<a href="#">`, tous dans `src/modules/dispoteam/komm/roh/TeamAppRoh.jsx`. C'est la brute de maquette (823870dd0e), apparue en 1af5 et absente de 0b1a. Elle est DEV seulement (lazy, `?komm=roh`), mais elle vit sous src/ et le banc la juge.
+- **team-gruppen/gruppen-ui ⑦** : « TeamChat monte la bande une fois… », `expected +0 to be 1`. Vert sur la base.
+
+Le reste est conforme :
+- gate-sweep vert, team-3css vert. ESLint 0 (AM depuis la base). Invariants ✓.
+- klassen 1 (.mc-frist) et schrift 34 (MaTeamHeld) = la base fe35, levés côté 1b et B1.
+
+Train : merge-tree avec 578e, fdd4 et 180a en CONFLIT dans audit-schirm-rendu, klassen-existieren, styles/tokens.js, qualitaet.js et les docs (avec fdd4, aussi chat/gruppen.js). L'union adossée est à faire (TRANCHÉ A).
