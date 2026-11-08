@@ -143,3 +143,61 @@ describe("MaStundenV5 · l'écran", () => {
     expect(src).not.toMatch(/z-index/);
   });
 });
+
+// ------------------------------------------------------------
+//  MJ-D3 (C.rel-dt 9etj, 08.11) — les rouges de Stunden v5 en SOMBRE.
+//  « var(--red,#B42318) » : --red n'existe nulle part, le repli en dur
+//  s'appliquait aussi en sombre (2,43:1 sur « Ist-Zeit fehlt »,
+//  « Jetzt nachtragen › », « Vertrag 40 h/Woche »). La sonde résout chaque
+//  couleur rouge du module dans le thème sombre de la feuille, comme le
+//  navigateur : variable définie → sa valeur sombre ; sinon → le repli.
+// ------------------------------------------------------------
+describe("MJ-D3 · les rouges de Stunden v5 se lisent en sombre (≥ 4,5:1)", () => {
+  const MOD = readFileSync(join(process.cwd(), "src/modules/ma/MaStundenV5.jsx"), "utf8");
+  const FEUILLE = readFileSync(join(process.cwd(), "src/styles.js"), "utf8");
+  const i = FEUILLE.indexOf("[data-theme=dark]{\n /* Les six surfaces sombres");
+  const SOMBRE = FEUILLE.slice(i, FEUILLE.indexOf("\n}", i));
+  const sombre = Object.fromEntries([...SOMBRE.matchAll(/(--[a-z0-9-]+):(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
+  const definie = (v) => new RegExp(`${v.replace(/-/g, "\\-")}:`).test(FEUILLE);
+  const resoudre = (val) => {
+    let m;
+    while ((m = /var\((--[a-z0-9-]+)(?:,([^()]*(?:\([^()]*\))?[^()]*))?\)/.exec(val))) {
+      const [tout, nom, repli] = m;
+      const v = sombre[nom] || (definie(nom) ? null : (repli || "").trim());
+      if (v == null) throw new Error(`${nom} est défini mais sans valeur sombre littérale`);
+      val = val.replace(tout, v);
+    }
+    return val.trim();
+  };
+  const rgb = (c) => {
+    let m = /^#([0-9a-f]{6})$/i.exec(c); if (m) return [0, 2, 4].map((k) => parseInt(m[1].slice(k, k + 2), 16));
+    m = /^rgba?\((\d+),(\d+),(\d+)(?:,([\d.]+))?\)$/.exec(c.replace(/\s/g, "")); if (m) return { rgb: [+m[1], +m[2], +m[3]], a: m[4] == null ? 1 : +m[4] };
+    throw new Error("couleur illisible : " + c);
+  };
+  const plat = (c, fond) => { const r = rgb(c); if (Array.isArray(r)) return r; return r.rgb.map((x, k) => Math.round(r.a * x + (1 - r.a) * fond[k])); };
+  const lum = (c) => { const [r, g, b] = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const kontrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const ROUGE = /var\(--red|var\(--st-gefahr\)|#B42318|180,\s*35,\s*24/i;
+  const regeln = [...MOD.slice(MOD.indexOf("STUNDEN_V5_CSS = `")).matchAll(/([^{}`]+)\{([^{}]+)\}/g)]
+    .map((m) => ({ sel: m[1].trim(), decl: Object.fromEntries(m[2].split(";").filter((d) => d.includes(":")).map((d) => [d.slice(0, d.indexOf(":")).trim(), d.slice(d.indexOf(":") + 1).trim()])) }))
+    .filter((r) => r.decl.color && ROUGE.test(r.decl.color));
+  const SURFACES = ["--grund", "--flaeche", "--flaeche-hoch", "--flaeche-tief"];
+
+  it("⑯ chaque texte rouge du module, sur chaque surface sombre (ou sur son propre fond), ≥ 4,5:1", () => {
+    expect(regeln.length).toBeGreaterThanOrEqual(4);
+    const faible = [];
+    for (const r of regeln) for (const s of SURFACES) {
+      const base = rgb(sombre[s]);
+      const fond = r.decl.background ? plat(resoudre(r.decl.background), base) : base;
+      const k = kontrast(plat(resoudre(r.decl.color), fond), fond);
+      if (k < 4.5) faible.push(`${r.sel} sur ${s} : ${k.toFixed(2)}`);
+    }
+    expect(faible).toEqual([]);
+  });
+  it("⑰ aucun rouge en dur ni variable inexistante : le jeton du thème, sans repli", () => {
+    expect(MOD).not.toMatch(/var\(--red\b/);
+    expect(MOD).not.toMatch(/#B42318|rgba\(180,\s*35,\s*24/i);
+    expect(MOD).not.toMatch(/var\(--st-gefahr(-fl)?,/);
+    expect(MOD.match(/var\(--st-gefahr\)/g).length).toBeGreaterThanOrEqual(6);
+  });
+});
