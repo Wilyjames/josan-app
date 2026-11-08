@@ -117,6 +117,17 @@ describe("③ on ne marque que ce qu'on lit", () => {
   });
 });
 
+describe("③bis démarquer ne touche que la sienne (C.aud-droits 3sig, M-entm-autre)", () => {
+  it("Tom et Anna marquent le même message ; Tom démarque ; la marque d'Anna reste", async () => {
+    expect((await mark("tom", "gruppe", "grp_000001")).markiert).toBe(true);
+    const anna = () => eins(db, "select entfernt_am from public.team_markierungen where profil = $1 and quelle = 'gruppe' and nachricht_id = 'grp_000001'", [id("anna")]);
+    expect((await anna()).entfernt_am).toBeNull();
+    expect((await ent("tom", "gruppe", "grp_000001")).markiert).toBe(false);
+    expect((await anna()).entfernt_am).toBeNull();
+    expect((await eins(db, "select entfernt_am is not null e from public.team_markierungen where profil = $1 and nachricht_id = 'grp_000001'", [id("tom")])).e).toBe(true);
+  });
+});
+
 const mutant = async (fn, alt, neu, wer, sql, p) => {
   const def = (await eins(db, `select pg_get_functiondef('${fn}'::regprocedure) as d`)).d;
   expect(def).toContain(alt);
@@ -135,6 +146,22 @@ const mutant = async (fn, alt, neu, wer, sql, p) => {
 const LESBAR = "public.team_markierung_lesbar(text, text, uuid)";
 
 describe("mutants (chacun tué)", () => {
+  it("M-entm-autre sans « profil = ich » dans l'UPDATE : démarquer chez Tom retire aussi la marque d'Anna", async () => {
+    const def = (await eins(db, "select pg_get_functiondef('public.team_nachricht_entmarkieren(text, text)'::regprocedure) as d")).d;
+    const alt = "where profil = ich and quelle = p_quelle";
+    expect(def).toContain(alt);
+    await db.exec("begin");
+    try {
+      await db.exec(def.replace(alt, "where quelle = p_quelle"));
+      await db.query("update public.team_markierungen set entfernt_am = null where profil = $1 and nachricht_id = 'grp_000001'", [id("tom")]);
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: id("tom"), role: "authenticated" })]);
+      await db.exec("set local role authenticated");
+      await db.query("select public.team_nachricht_entmarkieren('gruppe', 'grp_000001')");
+      await db.exec("reset role");
+      const e = (await db.query("select entfernt_am from public.team_markierungen where profil = $1 and nachricht_id = 'grp_000001'", [id("anna")])).rows[0].entfernt_am;
+      expect(e).not.toBeNull();
+    } finally { await db.exec("rollback"); }
+  });
   it("M1 sans la porte de membre du groupe : Ben marque un message d'un groupe qui n'est pas le sien", async () => {
     const r = await mutant(LESBAR, "and public.team_gruppe_mitglied(n.gruppe, p_profil)", "",
       "ben", "select public.team_nachricht_markieren('gruppe', 'grp_000001') r");

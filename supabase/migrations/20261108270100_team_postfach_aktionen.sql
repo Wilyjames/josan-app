@@ -49,7 +49,8 @@
 --      la file « zu prüfen » (①bis) et sonne UNE fois chez chaque Prüfer.
 --    · team_checkin_pruefung_offen(p_alle) / team_checkin_pruefung_entscheiden
 --      (p_korrektur, uebernommen|verworfen, p_notiz) — le Prüfer ; une décision
---      par correction, jamais par son auteur (quatre yeux).
+--      par correction, jamais par son auteur (quatre yeux) ; « übernommen »
+--      revérifie l'ordre contre les valeurs effectives (sinon refus, reste offen).
 --    · team_abwesenheit_erfassen(p_id, p_profil, p_typ, p_von, p_bis, p_notiz)
 --      — Dispo AVEC le droit existant de poser une absence au bureau (r32 :
 --      domaine abwesenheit ou zeitbefund ; la garde trg_17 juge de même).
@@ -414,6 +415,8 @@ declare
   k   public.team_checkin_korrekturen;
   x   public.team_checkin_pruefungen;
   nz  text := nullif(btrim(coalesce(p_notiz, '')), '');
+  z   jsonb;
+  u timestamptz; v timestamptz; f timestamptz;
 begin
   if not public.team_checkin_pruefer(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
   if p_ergebnis is null or p_ergebnis not in ('uebernommen', 'verworfen') then raise exception 'Ergebnis unbekannt' using errcode = '22023'; end if;
@@ -425,6 +428,19 @@ begin
   if found then
     if x.ergebnis = p_ergebnis then return jsonb_build_object('korrektur', p_korrektur, 'ergebnis', x.ergebnis, 'am', x.am, 'neu', false); end if;
     raise exception 'Schon entschieden' using errcode = '22023';
+  end if;
+  -- C.rel-trig / C (wo0e) : « übernommen » rend la correction EFFECTIVE ; l'ordre unterwegs ≤ vor_ort ≤
+  -- feierabend (et feierabend exige un vor_ort) est revérifié contre les valeurs effectives d'AUJOURD'HUI,
+  -- cette correction comprise. S'il ne tient pas : refus explicite, rien n'est écrit, la correction reste offen.
+  if p_ergebnis = 'uebernommen' then
+    z := public.team_checkin_zeile(k.profile_id, k.zuweisung_ref);
+    if z is null then raise exception 'Kein Check-in' using errcode = '22023'; end if;
+    u := (z ->> 'unterwegsAm')::timestamptz; v := (z ->> 'vorOrtAm')::timestamptz; f := (z ->> 'feierabendAm')::timestamptz;
+    case k.feld when 'unterwegs' then u := k.neu; when 'vor_ort' then v := k.neu; else f := k.neu; end case;
+    if (f is not null and v is null)
+       or (u is not null and v is not null and u > v) or (v is not null and f is not null and v > f) then
+      raise exception 'Reihenfolge stimmt nicht — die Korrektur bleibt offen' using errcode = '22023';
+    end if;
   end if;
   insert into public.team_checkin_pruefungen (korrektur_id, ergebnis, notiz, von) values (p_korrektur, p_ergebnis, nz, ich)
   returning * into x;

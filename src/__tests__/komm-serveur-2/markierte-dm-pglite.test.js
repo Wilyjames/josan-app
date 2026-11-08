@@ -37,6 +37,7 @@ const DMS = () => [
   { id: "dm-ks2-0003", from: KONTEN.tom.email, fromId: id("tom"), toIds: [id("eva")], text: "", zurueckgezogen: true, ts: iso(-900e3), readBy: [] },
   { id: "dm-ks2-0004", from: KONTEN.tom.email, fromId: id("tom"), toIds: [id("eva")], art: "erinnerung", sichtbarAb: iso(86400e3), text: "Morgen Übergabe", ts: iso(-600e3), readBy: [] },
   { id: "dm-ks2-0005", from: KONTEN.tom.email, fromId: id("tom"), toIds: [id("alt")], text: "An Alt", ts: iso(-300e3), readBy: [] },
+  { id: "dm-ks2-0006", from: KONTEN.tom.email, fromId: id("tom"), toIds: [id("probe")], text: "An den Testkonto", ts: iso(-200e3), readBy: [] },
 ];
 
 beforeAll(async () => {
@@ -86,6 +87,14 @@ describe("② non-participant → refus ; la marque d'autrui → invisible", () 
     }
     const eva = await alsX("eva", () => db.query("select profil from public.team_markierungen where quelle = 'dm'")).then((x) => x.rows.map((r) => r.profil));
     expect(eva).toEqual([id("eva")]);
+  });
+});
+
+describe("②bis DM-test (C.aud-droits 3sig) : un Testkonto Dispo qui participe au DM ne le lit pas", () => {
+  it("team_markierung_lesbar('dm', …, Testkonto destinataire) → null ; marquer → refus", async () => {
+    expect((await eins(db, "select public.team_markierung_lesbar('dm', 'dm-ks2-0006', $1) r", [id("probe")])).r).toBeNull();
+    expect((await eins(db, "select public.team_markierung_lesbar('dm', 'dm-ks2-0006', $1) r", [id("tom")])).r).toMatchObject({ text: "An den Testkonto" });
+    expect(await mark("probe", "dm-ks2-0006")).toBe("42501");
   });
 });
 
@@ -148,6 +157,17 @@ describe("mutants (chacun tué)", () => {
         .replace("and public._dispo_nachricht_beteiligt(m, v_id, v_email, 'wer')\n", "\n"));
       const t = (await db.query("select public.team_markierung_lesbar('dm', 'dm-ks2-0001', $1) r", [id("anna")])).rows[0].r;
       expect(t.text).toBe("Kannst du morgen Tor 2?");
+    } finally { await db.exec("rollback"); }
+  });
+  it("DM-test sans « not ist_testkonto » dans la branche dm : le Testkonto lit le DM", async () => {
+    const def = (await eins(db, `select pg_get_functiondef('${LESBAR}'::regprocedure) as d`)).d;
+    const alt = "and coalesce(btrim(p.email), '') <> '' and not public.ist_testkonto(p.email);";
+    expect(def.split(alt).length - 1).toBe(1);
+    await db.exec("begin");
+    try {
+      await db.exec(def.replace(alt, "and coalesce(btrim(p.email), '') <> '';"));
+      const r = (await db.query("select public.team_markierung_lesbar('dm', 'dm-ks2-0006', $1) r", [id("probe")])).rows[0].r;
+      expect(r).toMatchObject({ text: "An den Testkonto" });
     } finally { await db.exec("rollback"); }
   });
   it("M3 sans le filtre « retiré » : Eva marque une bulle vidée", async () => {

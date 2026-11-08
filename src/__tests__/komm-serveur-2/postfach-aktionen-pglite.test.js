@@ -44,6 +44,7 @@ const REF = "2026-W45:0:2:anna-a";
 const REF2 = "2026-W45:1:3:anna-a";
 const REF3 = "2026-W44:0:1:anna-a";          // trois jours avant : X9 (fenêtre du plan)
 const REF_B2 = "2026-W45:2:4:ben-b";         // unterwegs sans vor_ort : X8
+const REF_B3 = "2026-W45:3:5:ben-b";         // l'ordre revérifié à « übernommen » (wo0e 4)
 const rpc = (wer, sql, p = []) => alsX(wer, () => db.query(sql, p));
 const r1 = (wer, sql, p) => rpc(wer, sql, p).then((x) => x.rows[0].r, (e) => e.code);
 const prot = (wer, profil = null) => r1(wer, "select public.team_checkin_protokoll($1) r", [profil]);
@@ -67,6 +68,7 @@ beforeAll(async () => {
   await db.query(zeile, [id("ben"), "2026-W45:0:2:ben-b", "ben-b", "Baustelle Nord", plus(0), null, plus(0), null, 0]);
   await db.query(zeile, [id("anna"), REF3, "anna-a", "Baustelle West", plus(-4320), plus(-4340), plus(-4310), null, 10]);
   await db.query(zeile, [id("ben"), REF_B2, "ben-b", "Baustelle Ost", plus(-120), plus(-140), null, null, null]);
+  await db.query(zeile, [id("ben"), REF_B3, "ben-b", "Baustelle Ost", plus(-600), plus(-630), plus(-590), null, 10]);
   await db.query("insert into public.app_state (key, value, version) values ('state:antraege', $1, 7) on conflict (key) do update set value = excluded.value, version = 7",
     [JSON.stringify([{ id: "u-alt-1", typ: "urlaub", name: "Ben Bauer", maId: "ben-b", von: tag(3), bis: tag(5), status: "genehmigt" }])]);
 }, 600000);
@@ -209,6 +211,27 @@ describe("②bis la file « zu prüfen » (Verwaltung / Lohn)", () => {
     expect(new Date(z.feierabendAm).toISOString()).toBe(plus(-960));                      // verworfen : la valeur d'avant, pour toujours
     expect(z.vorschlag).toMatchObject({ feierabend: null, unterwegs: { korrektur: "korr_g002" } });
     expect(z.korrigiert).toBe(false);
+  });
+  it("E1 : verworfen sur unterwegs → la valeur d'avant ; la correction encore ouverte reste dans vorschlag", async () => {
+    expect((await korr("gina", "korr_g003", "unterwegs", plus(-1475), "laut Polier", REF2)).neu).toBe(true);
+    expect((await entsch("vera", "korr_g003", "verworfen")).ergebnis).toBe("verworfen");
+    const z = (await prot("tom", id("anna"))).find((x) => x.ref === REF2);
+    expect(new Date(z.unterwegsAm).toISOString()).toBe(plus(-1470));                    // l'original : la verworfen ne compte pas
+    expect(z.vorschlag.unterwegs.korrektur).toBe("korr_g002");                           // la plus récente OUVERTE
+  });
+  it("« übernommen » revérifie l'ordre : unterwegs (ouverte) puis vor_ort (ouverte) — la 1re confirmée, la 2e refusée et reste offen", async () => {
+    expect((await korr("tom", "korr_o001", "unterwegs", plus(-595), "laut Polier", REF_B3, id("ben"))).neu).toBe(true);   // ≤ vor_ort -590
+    expect((await korr("tom", "korr_o002", "vor_ort", plus(-600), "laut Polier", REF_B3, id("ben"))).neu).toBe(true);     // ≥ unterwegs -630
+    expect((await entsch("vera", "korr_o001", "uebernommen")).neu).toBe(true);
+    const e = await rpc("vera", "select public.team_checkin_pruefung_entscheiden('korr_o002', 'uebernommen', null) r").then(() => "ok", (x) => `${x.code} ${x.message}`);
+    expect(e).toBe("22023 Reihenfolge stimmt nicht — die Korrektur bleibt offen");
+    expect((await eins(db, "select count(*)::int n from public.team_checkin_pruefungen where korrektur_id = 'korr_o002'")).n).toBe(0);
+    expect((await offen("vera")).map((x) => x.korrektur)).toContain("korr_o002");
+    const z = (await prot("tom", id("ben"))).find((x) => x.ref === REF_B3);
+    expect(new Date(z.unterwegsAm).toISOString()).toBe(plus(-595));
+    expect(new Date(z.vorOrtAm).toISOString()).toBe(plus(-590));
+    expect(z.vorschlag.vor_ort.korrektur).toBe("korr_o002");
+    expect((await entsch("vera", "korr_o002", "verworfen")).ergebnis).toBe("verworfen");   // le refus n'a rien figé : on peut la rejeter
   });
   it("RESTRICT : un profil qui porte une correction ne s'efface pas ; une correction tranchée non plus", async () => {
     for (const [tab, col] of [["team_checkin_korrekturen", "profile_id"], ["team_checkin_pruefungen", "korrektur_id"]]) {
@@ -412,6 +435,32 @@ describe("mutants (chacun tué)", () => {
       "where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'vor_ort'",
       "tom", "select public.team_checkin_protokoll($1) r", [id("anna")]);
     expect(r[0].minuten).toBe(15);
+  });
+  it("E1 « ignorer ergebnis » sur unterwegs : la verworfen korr_g003 devient la valeur", async () => {
+    const r = await mutant("public.team_checkin_zeile(uuid, text)",
+      "and x.ergebnis = 'uebernommen'\n   where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'unterwegs'",
+      "\n   where k.profile_id = p_profil and k.zuweisung_ref = p_ref and k.feld = 'unterwegs'",
+      "tom", "select public.team_checkin_protokoll($1) r", [id("anna")]);
+    expect(new Date(r.find((x) => x.ref === REF2).unterwegsAm).toISOString()).toBe(plus(-1475));
+  });
+  it("O1 sans la revérification de l'ordre à « übernommen » : la correction qui casse l'ordre passe", async () => {
+    // korr_o002 est verworfen au banc : on rejoue la situation sur une correction neuve, dans la transaction du mutant
+    const def = (await eins(db, "select pg_get_functiondef('public.team_checkin_pruefung_entscheiden(text, text, text)'::regprocedure) as d")).d;
+    const alt = "if p_ergebnis = 'uebernommen' then\n    z := public.team_checkin_zeile";
+    expect(def).toContain(alt);
+    await db.exec("begin");
+    try {
+      await db.exec(def.replace(alt, "if false then\n    z := public.team_checkin_zeile"));
+      await db.query("insert into public.team_checkin_korrekturen (id, profile_id, zuweisung_ref, feld, alt, neu, grund, akteur) values ('korr_o003', $1, $2, 'vor_ort', $3, $4, 'Grund', $5)",
+        [id("ben"), REF_B3, plus(-590), plus(-600), id("tom")]);
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: id("vera"), role: "authenticated" })]);
+      await db.exec("set local role authenticated");
+      const r = (await db.query("select public.team_checkin_pruefung_entscheiden('korr_o003', 'uebernommen', null) r")).rows[0].r;
+      await db.exec("reset role");
+      expect(r.neu).toBe(true);
+      const z = (await db.query("select public.team_checkin_zeile($1, $2) z", [id("ben"), REF_B3])).rows[0].z;
+      expect(new Date(z.vorOrtAm) < new Date(z.unterwegsAm)).toBe(true);                // l'ordre est cassé
+    } finally { await db.exec("rollback"); }
   });
   it("X8 sans « Feierabend ohne vor Ort » : la correction passe", async () => {
     const r = await mutant(KORR, "if f is not null and v is null then raise", "if false then raise",
