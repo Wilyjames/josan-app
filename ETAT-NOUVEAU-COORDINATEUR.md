@@ -186,3 +186,20 @@ TESTS
 - KOMM-3 (session_016ocQJYn4392US7BLaye1jD) : Anträge reste, puis KOMM-2 (a).
 - B : la fuite viewAs de chat-plus (en prod) est en priorité absolue chez B.ma2 ; la part serveur team-app utilise la plage 240000.
 - Décisions attendues de Wilfrid : #14, #48, Bearbeiten.
+
+## 02:46Z, 08.11 : PAUSE MAQUETTE (ordre de Wilfrid, 02:13Z)
+- Prod : d74040e7a0 / index-DLsWq6Vf.js. Elle sert sur les 3 URL.
+- Toutes les fenêtres maquette sont en pause, et ne reprennent qu'au signal de Wilfrid :
+  - côté A : MA-DESIGN-1b session_016ocQJXfnjAiFHTAGUfzv1Y, MA-DESIGN-2b session_016ocQJYjP3XRH3ybaqJXdDg, KOMM-DESIGN-2 session_016ocQJXx9DzLoaYrSSMtix9 ;
+  - B1, B2, B3, C1, C2.
+- RÉFÉRENCE MA = PALETTE (maquettes/palette) :
+  - ecrans/ : 9 téléphones et 6 bureau, découpés, seule source de captures ;
+  - files/ : jetons et composants mx- sous .maapp, INTEGRATION.md.
+- Prototype MA retiré (ordre de Wilfrid, 177b3409cb).
+- Carte des interactions : cmp/INTERACTIONS.md.
+- Décisions attendues de Wilfrid :
+  - .mx-side bureau (A ou B) ;
+  - D1-D11, #14, Bearbeiten ;
+  - onglet d'ouverture.
+  La proposition d'un autre assistant n'a PAS été validée (« faux »).
+- À demander à B : son accord pour optional.css.
