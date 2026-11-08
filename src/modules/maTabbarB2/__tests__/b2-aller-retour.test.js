@@ -6,6 +6,9 @@
 //   AU-04 Aushang modifié             Dispo écrit → MA lit (« erneut lesen »)
 //   CH-05 Sakra-Kanal                 LN écrit  → Sakra lit, Sakra répond → LN lit
 //   LN-08 LN papier                   MA écrit  → LN-Management lit (même dépôt que LN-02)
+//   NO-04 pastilles de la barre      Dispo/Tank écrit → la pastille MA monte ; MA agit → elle redescend
+//         (juges réels de TabBadges.jsx ; le compte « dispo » est encore calculé en ligne
+//          dans App.jsx L19622 : il sortira avec le jeton, pas avant)
 //  Aucune présentation ici : seulement les dépôts et les juges que l'écran
 //  de la maquette lira. Une seule source par geste (DOUBLON AU-01 : state:anschlaege).
 // ============================================================
@@ -17,6 +20,8 @@ import { lesungenBilanz, ungeleseneAnzahl, alleAnschlaege } from "../../anschlae
 import { kanalRepository } from "../../ln/kanalRepository.js";
 import { kanalSichtFuerLeser } from "../../ln/kanal.js";
 import { lnRepository, LN_KEY } from "../../ln/repository.js";
+import { teamUngelesenSumme } from "../../maHeute/logic.js";
+import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
 
 const DISPO = { von: "Silke Arndt", vonRolle: "material" };
 const MA = "p-ayse";
@@ -117,5 +122,28 @@ describe("LN-08 · LN papier téléversé → même dépôt que LN-02", () => {
     expect(ln[key]).toMatchObject({ st: "hochgeladen" });
     expect(JSON.stringify(ln[key])).toContain("f-papier");
     expect(await lnRepository.list()).toHaveProperty([key]);
+  });
+});
+
+describe("NO-04 · pastilles de la barre du bas", () => {
+  it("Team : un message Dispo non lu, un chat de Baustelle et un fil d'Abteilung s'additionnent ; tout lu → 0", () => {
+    expect(teamUngelesenSumme({ dispo: 1, schichten: { "k-bs014": 2 }, abteilungen: [{ ungelesen: 4 }] })).toBe(7);
+    expect(teamUngelesenSumme({ dispo: 0, schichten: { "k-bs014": 0 }, abteilungen: [{ ungelesen: 0 }] })).toBe(0);
+    expect(teamUngelesenSumme({ dispo: "x", schichten: { a: null }, abteilungen: [null] })).toBe(0);
+  });
+
+  it("Tank : le Tank-Manager verse (Beleg « fehlt ») → pastille 1 ; le MA dépose le Beleg → 0", () => {
+    const jetzt = new Date("2026-11-09T10:00:00Z");
+    const anfrage = { id: "t1", status: "angenommen", datum: "2026-11-02",
+      transaktion: { betrag: 40 }, beleg: { status: "fehlt" } };
+    expect(tankUebersicht({ anfragen: [anfrage], jetzt }).fehlt).toHaveLength(1);
+    const mitBeleg = { ...anfrage, beleg: { status: "eingereicht", fileId: "f-beleg" } };
+    expect(tankUebersicht({ anfragen: [mitBeleg], jetzt }).fehlt).toHaveLength(0);
+  });
+
+  it("Tank : un versement à 0,00 € ne demande aucun Beleg (pas de pastille)", () => {
+    const jetzt = new Date("2026-11-09T10:00:00Z");
+    const null0 = { id: "t2", datum: "2026-11-02", transaktion: { betrag: 0 }, beleg: { status: "fehlt" } };
+    expect(tankUebersicht({ anfragen: [null0], jetzt }).fehlt).toHaveLength(0);
   });
 });
