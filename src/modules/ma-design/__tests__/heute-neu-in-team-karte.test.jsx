@@ -6,7 +6,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { NeuInTeamKarte, neuZeit, neuAvatar } from "../MaHeute.jsx";
+import { NeuInTeamKarte } from "../MaHeute.jsx";
+import { neuZeit, neuAvatar } from "../neuInTeamAnzeige.js";
 
 const jetzt = new Date("2026-11-09T05:40:00Z");   // Mo. 06:40 Berlin
 const eintraege = [
@@ -21,6 +22,16 @@ describe("Heute · la carte « Neu in Team » (dk-heute.png)", () => {
     expect(neuZeit(eintraege[1].ts, jetzt)).toBe("gestern");
     expect(neuZeit("2026-11-07T23:30:00Z", jetzt)).toBe("gestern");   // 00:30 Berlin le 08 = la veille (jour de Berlin, pas UTC)
     expect(neuZeit("2026-11-06T10:00:00Z", jetzt)).toBe("06.11.");
+  });
+  it("①b changement d'heure (C 11:06Z) : jour calendaire local, jamais −86 400 000 ms", () => {
+    // Lun. 30.03.2026 00:30 : la veille (dim. 29.03) n'a duré que 23 h ; −24 h tombe le sam. 28.03 à 23:30 → l'ancienne
+    // arithmétique disait « 29.03. » au lieu de « gestern ».
+    expect(neuZeit(new Date(2026, 2, 29, 10, 0).toISOString(), new Date(2026, 2, 30, 0, 30))).toBe("gestern");
+    expect(neuZeit(new Date(2026, 2, 28, 23, 50).toISOString(), new Date(2026, 2, 30, 0, 30))).toBe("28.03.");
+    // Lun. 26.10.2026 23:30 : dim. 25.10 (25 h) 00:10 → « gestern ».
+    expect(neuZeit(new Date(2026, 9, 25, 0, 10).toISOString(), new Date(2026, 9, 26, 23, 30))).toBe("gestern");
+    // aujourd'hui = jour LOCAL : 00:20 local le 09.11 est le 08.11 en UTC — c'est quand même aujourd'hui.
+    expect(neuZeit(new Date(2026, 10, 9, 0, 20).toISOString(), new Date(2026, 10, 9, 6, 40))).toBe("00:20");
   });
   it("② et ③ : « MA-14 · BS-014 », avatars 2 / D / 14", () => {
     const h = renderToStaticMarkup(<NeuInTeamKarte eintraege={eintraege} ungelesen={3} jetzt={jetzt} />);

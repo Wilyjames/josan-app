@@ -78,7 +78,8 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   // Fahrgemeinschaft et Kraftstoff réussis. L'état du Kraftstoff se lit au cache (même clé que useKraftstoff).
   const qc = useQueryClient();
   const kfStatus = qc.getQueryState(["kraftstoff", "uebersicht", (me && me.id) || "?"]);
-  const gelesen = !!basisGelesen && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success";
+  // C 11:06Z : la Unterweisung de Team (team_gruppen_meine) compte aussi — sauf en vue empruntée, où elle n'est jamais lue.
+  const gelesen = !!basisGelesen && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
   const { liste, erledigt } = useMemo(() => {
     // L'ordre de la palette (heute-*.png), le même dans chaque groupe : les documents, la Schicht (PSA, Einweisung,
     // Präsenz), les LN manquants, puis Unterweisung, Fahrgemeinschaft, Tankbeleg, et les Schichten à confirmer.
