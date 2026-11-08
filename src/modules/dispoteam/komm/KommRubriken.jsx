@@ -9,6 +9,9 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, DISPO_ALLOW } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
+import { DEMO } from "../../../lib/storage.js";
+import { statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf } from "../modern.js";
+import { dispoRpc } from "../nachrichtenRepository.js";
 import { Ic, Av } from "./kommTeile.jsx";
 import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
@@ -105,7 +108,7 @@ export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null,
   const [f, setF] = useState("mir");
   const [laeuft, setLaeuft] = useState(false);
   const wer = useMemo(() => ({ kontoId: (ich && ich.kontoId) || "", drole: (ich && ich.drole) || "" }), [ich]);
-  const alle = (todos && todos.alleTodos) || [];
+  const alle = useMemo(() => (todos && todos.alleTodos) || [], [todos]);
   const ansicht = useMemo(() => teamAufgabenAnsicht(alle, f, wer), [alle, f, wer]);
   const zeilen = useMemo(() => ansicht.zeilen.map((z) => aufgabeZeile(z, alle.find((t) => t.id === z.id), wer, { jetzt, label: (d) => DROLE_LABEL[d] || d })), [ansicht, alle, wer, jetzt]);
   const oeffnen = darfModul && typeof go === "function" ? () => go("todos") : null;
@@ -148,7 +151,25 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onArchiv, onProfi
   </>;
 }
 
-export function ProfilPanel({ name, drole, onKonto }) {
+/** Les statuts « Info » de la palette (ABOUT). « Verfügbar » = pas de statut. */
+const INFO = ["Verfügbar", "Auf der Baustelle", "In Besprechung", "Pause", "Nicht stören"];
+
+export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = null, setDispoProfiles = null, toast = null, nurLesen = false }) {
+  // KOMM-DESIGN-6 · « Info » = MON statut Dispo, le même que DispoTeamPanel (MeinStatus) : lu dans l'annuaire (statusVon), écrit par
+  // dispo_status_setzen (20261106150050) — en démo, l'annuaire local. « Verfügbar » efface le statut. Rien d'écrit pour un autre.
+  const [lokal, setLokal] = useState(null);
+  const [eigen, setEigen] = useState("");
+  const sicht = lokal && lokal.basis === dispoProfiles ? lokal.sicht : dispoProfiles;
+  const jetzig = ich ? statusVon(sicht, { email: ich.email, id: ich.kontoId }) : null;
+  const aktuell = jetzig ? jetzig.text || "" : "Verfügbar";
+  const darf = !!(ich && ich.email && !nurLesen && (DEMO ? typeof setDispoProfiles === "function" : true));
+  const setzen = async (text) => {
+    const status = text && text !== "Verfügbar" ? statusBauen({ text }) : null;
+    try {
+      await meinStatusSpeichern(meinStatusAufruf({ dispoProfiles, ich, status, setDispoProfiles, setLokal, rpc: DEMO ? null : dispoRpc }));
+      if (toast) toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
+    } catch (e) { if (toast) toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
+  };
   // KOMM-DESIGN-4 : qui pose des Aushänge, lu dans la matrice (schreiben.anschlaege, SCHREIB_BEREICHE) — l'ordre du standard d'abord.
   const std = (SCHREIB_BEREICHE.anschlaege && SCHREIB_BEREICHE.anschlaege.standard) || [];
   const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, std))
@@ -170,7 +191,13 @@ export function ProfilPanel({ name, drole, onKonto }) {
       <div className="rs"><h4>{tt("Dein Name")}</h4><div>{(name || tt("Du")) + " · " + tt(DROLE_LABEL[drole] || drole || "")}</div></div>
       <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
         <div className="rq-hint" style={{ marginTop: 8 }}>{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
-      <div className="rs"><h4>{tt("Info")}</h4><div className="ri" style={{ padding: "8px 0" }}><span className="t"><b>{tt("Verfügbar")}</b></span><span style={{ color: "var(--green)" }}><Ic n="check" /></span></div></div>
+      <div className="rs"><h4>{tt("Info")}</h4>
+        {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri" style={{ padding: "8px 0" }} disabled={!darf} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
+          <span className="t"><b>{tt(a)}</b></span>{aktuell === a && <span style={{ color: "var(--green)" }}><Ic n="check" /></span>}</button>)}
+        {darf && <form style={{ display: "flex", gap: 10, marginTop: 10 }} onSubmit={(e) => { e.preventDefault(); if (eigen.trim()) { setzen(eigen.trim()); setEigen(""); } }}>
+          <input className="inp thin" value={eigen} onChange={(e) => setEigen(e.target.value)} maxLength={80} placeholder={tt("Eigener Text, z. B. Auf BS-021")} aria-label={tt("Eigener Info-Text")} />
+          <button type="submit" className="btn pri">{tt("OK")}</button></form>}</div>
+      <div className="empty-l" style={{ padding: "10px 30px" }}>{tt("Dein Team sieht diese Info neben deinem Namen.")}</div>
     </div>
   </>;
 }

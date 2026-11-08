@@ -474,3 +474,22 @@ elles REMPLACENT les questions 1 et 2 ci-dessus :
   Anträge « Du entscheidest » sans Schicht-Tausch (l'image se contredit : sa ligne des règles ne donne le Tausch qu'à l'Einsatzleitung) ;
   Profil « Aufgaben zuweisen » = todosall réel (+ Einsatzleitung, QM). MANQUE serveur NOUVEAU : statut « Info » du Profil (Verfügbar,
   Auf der Baustelle, In Besprechung, Pause, Nicht stören, texte libre ; « Dein Team sieht diese Info neben deinem Namen ») → B.k7-s.
+
+## Écarts tolérés (A)
+- Date du Termin « Do., 14. Nov. » (l'image se trompe : le 14.11.2026 est un samedi) — A, 08.11.
+- dk-cockpit, coque Dispo : ordre du menu latéral, « Profil wechseln », rubriques par rôle, onglet Anträge, compteurs réels — A, 08.11.
+- « ☰ Alle Schirme » : la pastille dorée de la Kopfleiste est le bouton de recherche de la coque, icône seule, sans ce texte
+  (il le décrirait mal) ; mainbar d'App.jsx non touchée — A, 08.11 (sur c4c8920ee0).
+
+## KOMM-DESIGN-6 · câblage client de l'API B.k7-s (team-dispo-server-k7.md, tête c4f434bd08 ; rien n'est encore posé)
+- e : liste blanche de gruppe.js + antworten, faellig, sichtbarAb, dringend (la bulle les rend déjà ; absents = Nachricht). Seed komm :
+  l'Erinnerung de l'image (art erinnerung, sichtbarAb vendredi). Échéance des bulles par fristTag (« Morgen », « Freitag »…).
+  « Als erledigt markieren » d'une Erinnerung de GROUPE : pas de RPC dans l'API (seulement Alle, c) → pas de bouton.
+- f : chatZeilen lit `ungelesen` (sinon `offen`) et `letzte.wer/mein` ; kommServer.gruppeGelesen → team_gruppe_gelesen_setzen à
+  l'ouverture, repli SILENCIEUX si la RPC manque (PGRST202/42883). Monde komm : kommGruppen (en mémoire) pose Dispo 4 / Einsatzleitung 1.
+- g : Profil « Info » = MON statut Dispo existant (annuaire statusVon ; écriture meinStatusSpeichern → dispo_status_setzen 150050,
+  démo : setDispoProfiles) ; « Verfügbar » = pas de statut ; texte libre ≤ 80. dispo_status_lesen pas nécessaire (l'annuaire le porte).
+- À FAIRE (session suivante) : c / b / a / d — fil Alle typé (Erinnerung + erledigt, dringend, drole/funktion, leser), réactions team:alle.
+- Mesures (bandes 120, tol 3) : dk anforderungen 1,99 · antraege 3,54 · aufgaben 1,37 · chats 2,09 · cockpit 3,82 · einstellungen 1,28 ·
+  mitteilungen 2,29 · postfach 4,00 · profil 1,98 ; ph anforderungen 4,22 · antraege 5,39 · aufgaben 2,40 · chat-offen 9,78 · chats 4,51 ·
+  mitteilungen 4,33 · postfach 8,06. LES 16 SOUS LE SEUIL.

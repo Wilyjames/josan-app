@@ -40,7 +40,9 @@ const schluesselVon = (m) => em(m && (m.id || m.email));
 
 // m5 : liste blanche du contenu (même liste que dispo_gruppe_senden, 20261106150100) — jamais Absender,
 // Vermerke, Reaktionen ou Name aus dem Inhalt.
-const INHALT_KEYS = Object.freeze(["text", "art", "titel", "verweis", "zitat", "audio"]);
+// 08.11 KOMM-DESIGN-6 : + l'API e de B.k7-s (team-dispo-server-k7.md) — frage `antworten`, aufgabe `faellig`, erinnerung `sichtbarAb`,
+// `dringend` sur toute art. Tant que le serveur ne les rend pas, ils sont absents : la bulle reste une Nachricht (rien de faux).
+const INHALT_KEYS = Object.freeze(["text", "art", "titel", "verweis", "zitat", "audio", "antworten", "faellig", "sichtbarAb", "dringend"]);
 const inhaltKeys = (x) => {
   const aus = {};
   if (x && typeof x === "object") for (const k of INHALT_KEYS) if (x[k] !== undefined) aus[k] = x[k];

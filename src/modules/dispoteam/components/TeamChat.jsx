@@ -31,7 +31,7 @@ const TeamAppRoh = import.meta.env.DEV ? lazy(() => import("../komm/roh/TeamAppR
 //  Alle Mitarbeiter, Aufgaben, Anforderungen ; Anträge/Mitteilungen ouvrent leurs écrans).
 //  L'ancien « Showroom » (sa clé de stockage) n'y est plus qu'en lecture : « Archiv Showroom » (décision #48).
 
-export default function TeamChat({ nurLesen = false, account, drole: droleKonto, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null, week = null, ziel = null }) {
+export default function TeamChat({ nurLesen = false, account, drole: droleKonto, dispoProfiles, setDispoProfiles = null, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null, week = null, ziel = null }) {
   const email = em(account && account.email);
   // 08.11 KOMM-DESIGN-6 (décision de A) : dans le monde komm (DEV, ?welt=komm), le dev est « Geschäftsführung » dans Team ; ailleurs, le profil réel.
   const welt = kommWelt();
@@ -47,7 +47,7 @@ export default function TeamChat({ nurLesen = false, account, drole: droleKonto,
   // Dev seulement (`?dev=dispo&komm=roh`) : la conversion brute de la maquette, pour la comparer ; jamais au build.
   if (TeamAppRoh && typeof location !== "undefined" && location.search.includes("komm=roh")) return <Suspense fallback={null}><TeamAppRoh /></Suspense>;
   return (
-    <KommTeam ich={ich} nurLesen={!!nurLesen} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} onListe={onListe}
+    <KommTeam ich={ich} nurLesen={!!nurLesen} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} onListe={onListe}
       toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} week={week} ziel={ziel} />
   );
 }

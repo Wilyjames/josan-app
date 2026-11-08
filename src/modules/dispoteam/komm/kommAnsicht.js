@@ -141,7 +141,10 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     const grpFarbe = (!g.archiviert && grpFarben[grpRang++]) || GRP.gruppe;
     const l = g.letzte || null;
     dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
-      wer: l && l.wer ? l.wer + ": " : "", mein: false, pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "", u: Number(g.offen) || 0, urg: false, pin: false, archiviert: !!g.archiviert });
+      // KOMM-DESIGN-6 · API f (B.k7-s) : `ungelesen` (non-lus) quand le serveur le rend, sinon `offen` (confirmations dues) ;
+      // l'auteur en préfixe sauf pour mes messages (`letzte.mein`).
+      wer: l && l.wer && !l.mein ? l.wer + ": " : "", mein: !!(l && l.mein), pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "",
+      u: Number.isFinite(g.ungelesen) ? g.ungelesen : Number(g.offen) || 0, urg: false, pin: false, archiviert: !!g.archiviert });
   }
   // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine (chat/logic.js wochenFaeden, BS-014 de la palette) :
   // { faden, letzte (dernier message du fil, chat/repository), u (non-lus, useSchichtUnread) }.

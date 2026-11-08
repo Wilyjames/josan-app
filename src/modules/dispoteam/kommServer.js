@@ -23,7 +23,15 @@ const still = async (name, args) => {
   try { return await rpc(name, args); } catch (e) { console.warn("[komm]", name, e); return null; }
 };
 
+// KOMM-DESIGN-6 · une RPC de B.k7-s pas encore posée (PGRST202 / 42883 « function … does not exist ») : repli SILENCIEUX, rien d'affiché.
+const fehlt = (e) => /PGRST202|42883|does not exist|Could not find the function/i.test(String((e && (e.code || "")) + " " + ((e && e.message) || "")));
+const leise = async (name, args) => {
+  try { return await rpc(name, args); } catch (e) { if (!fehlt(e)) console.warn("[komm]", name, e); return null; }
+};
+
 export const kommServer = {
+  /** API f (B.k7-s) : à l'ouverture d'un groupe Team, mes non-lus tombent à 0. `null` tant que la RPC n'existe pas. */
+  gruppeGelesen: (gruppeId) => (kommWelt() ? Promise.resolve(new Date().toISOString()) : leise("team_gruppe_gelesen_setzen", { p_gruppe: gruppeId })),
   /** [{ quelle: 'gruppe'|'dm', id, am, von }] — les messages épinglés que je vois. */
   angeheftetLesen: () => { const kw = kommWelt(); return kw ? Promise.resolve(kw.angeheftet) : still("dispo_chat_angeheftet_lesen", {}); },
   /** Épingler / détacher : `quelle` 'gruppe' (Ganzes Team) ou 'dm'. Lève sur refus. */

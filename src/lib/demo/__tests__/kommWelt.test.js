@@ -25,7 +25,7 @@ describe("kommWelt · le seed dev de Team", () => {
   });
   it("④ Ganzes Team : seulement les champs de la liste blanche de dispo_gruppe_senden", () => {
     const w = _kommWeltBauen(new Date(2026, 10, 12, 10).getTime());
-    const erlaubt = ["text", "art", "titel", "verweis", "zitat", "audio"];
+    const erlaubt = ["text", "art", "titel", "verweis", "zitat", "audio", "antworten", "faellig", "sichtbarAb", "dringend"];   // + API e (B.k7-s)
     for (const n of w.gruppe.nachrichten) expect(Object.keys(n.inhalt).every((k) => erlaubt.includes(k))).toBe(true);
   });
   it("⑤ les heures des images, le jour relatif au chargement", () => {

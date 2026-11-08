@@ -48,6 +48,10 @@ export const emailVon = (id) => (id === "me" ? ICH_EMAIL : mail(id));
 export const kontoVon = (id) => (id === "me" ? "dev-konto-dispo" : "komm-" + id);
 const nameVon = (id) => (PERSONEN.find((p) => p[0] === id) || [id, id])[1];
 
+/** Le vendredi qui vient (jamais aujourd'hui), 16:00 heure locale — la Frist « Freitag » des images. */
+export function freitagAb(jetzt = Date.now()) {
+  const d = new Date(jetzt); d.setHours(16, 0, 0, 0); d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7)); return d.toISOString();
+}
 /** Un horodatage : `tage` jours avant aujourd'hui, à « hh:mm » (heure locale). */
 export function um(tage, hhmm, jetzt = Date.now()) {
   const [h, m] = String(hhmm).split(":").map(Number);
@@ -76,7 +80,8 @@ function bauen(jetzt) {
     gn(1, "m1", um(3, "07:30", jetzt), { text: "Ab Montag gilt der neue Einsatzplan. Bitte alle bis Freitag lesen, Rückfragen gern hier." }),
     gn(2, "m9", um(3, "11:02", jetzt), { text: "Transporter 3 steht ab Mittwoch in der Werkstatt. Fahrten bitte mit mir abstimmen." }),
     gn(3, "me", um(3, "11:10", jetzt), { text: "Danke! Ich plane Transporter 4 als Ersatz ein." }),
-    gn(5, "m11", um(2, "08:02", jetzt), { text: "Bitte Abwesenheiten für Dezember bis 20.11. eintragen." }),
+    // KOMM-DESIGN-6 : l'Erinnerung de l'image (API e de B.k7-s : art erinnerung + sichtbarAb), échéance le vendredi qui vient.
+    gn(5, "m11", um(2, "08:02", jetzt), { art: "erinnerung", text: "Bitte Abwesenheiten für Dezember bis 20.11. eintragen.", sichtbarAb: freitagAb(jetzt) }),
     gn(6, "m7", um(2, "09:15", jetzt), { text: "Begehung BS-040 verschiebt sich auf 14 Uhr.", art: "verweis", verweis: { typ: "baustelle", id: "bs-040", label: "BS-040 Schulhaus" } }),
   ];
   const alleIds = PERSONEN.map((p) => k(p[0]));
@@ -197,7 +202,7 @@ function bauen(jetzt) {
     letzte: { id: "komm-bs014-m1", ts: um(0, "06:58", jetzt), wer: "MA-17", text: "Signalhorn für Posten 2 fehlt noch." }, u: 1 }];
   // 08.11 KOMM-DESIGN-6 · Aufgaben (state:koordination, todos) : dk-/ph-aufgaben — « Für mich · 1 », « Von mir vergeben · 1 »,
   // « An Abteilungen · 2 ». Les champs sont ceux de koordination/logic.js (todoFehler les accepte). Frist « Freitag » = le vendredi qui vient.
-  const freitag = (() => { const d = new Date(jetzt); d.setHours(16, 0, 0, 0); d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7)); return d.toISOString(); })();
+  const freitag = freitagAb(jetzt);
   const T = (id, titel, extra) => ({ id: "komm-t" + id, titel, prioritaet: "wichtig", quelle: "zugewiesen", erstellt: um(1, "09:00", jetzt), ...extra });
   const aufgaben = [
     T(1, "Einsatzplan KW 46 prüfen und freigeben.", { status: "zugewiesen", besitzerId: ICH_EMAIL, besitzerName: "Du", besitzerRolle: ICH_ROLLE, gesetztVon: "MA-1", deadline: freitag }),
@@ -208,7 +213,9 @@ function bauen(jetzt) {
   // Qui décide quel Antrag, DANS CE MONDE (la ligne des règles des images ; les droits réels, eux, restent ceux de l'écran Rechte).
   const antragRechte = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter"], vorschuss: ["lohn", "chefin", "master"],
     gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
-  return { aufgaben, antragRechte, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
+  // KOMM-DESIGN-6 · API f de B.k7-s (team_gruppen_meine : letzte.wer/mein + ungelesen) : ce que le serveur ajoutera, pour les images.
+  const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4" }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
+  return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
     verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
 }
@@ -231,4 +238,16 @@ export function kommTodos(todos, welt = kommWelt(), lokal = null, setzen = null)
   const liste = Array.isArray(lokal) ? lokal : welt.aufgaben;
   return { ...todos, laedt: false, alleTodos: liste, refresh: async () => {},
     todoSpeichern: async (t) => { const n = liste.map((x) => (x.id === t.id ? { ...x, ...t } : x)); if (typeof setzen === "function") setzen(n); return t; } };
+}
+
+/** 08.11 KOMM-DESIGN-6 · le fragment « groupes » du monde komm (API f : letzte.wer/mein, ungelesen), EN MÉMOIRE, posé sur la
+ *  réponse de team_gruppen_meine (branche démo du lot chat, non modifiée). `gelesen` = les groupes ouverts depuis le chargement
+ *  (team_gruppe_gelesen_setzen) : leur `ungelesen` tombe à 0. Hors du monde komm : `gruppen` tel quel. */
+export function kommGruppen(gruppen, welt = kommWelt(), gelesen = null) {
+  if (!welt || !welt.gruppenListe || !Array.isArray(gruppen)) return gruppen;
+  return gruppen.map((g) => {
+    const x = g && welt.gruppenListe[g.id];
+    if (!x) return g;
+    return { ...g, ungelesen: gelesen && gelesen.has(g.id) ? 0 : x.ungelesen, letzte: g.letzte ? { ...g.letzte, wer: x.wer, mein: !!x.mein } : g.letzte };
+  });
 }
