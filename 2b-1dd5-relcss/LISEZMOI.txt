@@ -1,0 +1,1 @@
+2b 1dd57cfb72 — C.rel-css. psa.cjs : summary PSA, 5 taps au doigt réels (touchscreen.tap) à -21, -11, 0, +11 et +21 px du centre ; chaque tap doit ouvrir ou fermer le details. 7 tailles × 2 thèmes : tout passe. n112.cjs et n112b.cjs : bouton 112 toujours à 19 px (flex:1 1 0%), zone 3/9.
