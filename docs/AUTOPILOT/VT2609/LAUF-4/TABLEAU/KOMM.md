@@ -426,3 +426,16 @@ banc de taps : node scripts/maquette/team-taps.mjs (MUTANT=k1|k2|k3 doit rougir)
 Mesures brutes à cette tête : dk chats 5,58 · mitteilungen 6,26 · postfach 5,83 · aufgaben 5,45 · antraege 7,66 · anforderungen 5,75 ·
 einstellungen 5,39 · profil 8,69 · cockpit 16,00 ; ph chats 5,92 · chat-offen 23,39 · mitteilungen 6,31 · postfach 8,01 · aufgaben 4,07 ·
 antraege 7,33 · anforderungen 4,94. App.jsx 22520 lignes ; L6139 utilisé, L6136 libre.
+DÉCISIONS DE A reçues après le RECYCLE (06:34Z, verdicts sur 29db38c7c0 : C.aud-droits vs2v ACCEPTÉ ; C.rel-k4 tadm 11/16 vues passent) —
+elles REMPLACENT les questions 1 et 2 ci-dessus :
+- À KOMM, commun aux 9 vues dk : défilement du fil « Ganzes Team » calé comme la palette ; avatars aux couleurs de la palette
+  (M1 orange, M5 teal, 17 violet ; plus de brun ni de prune ; grand avatar bleu dans dk-profil) ; compteurs du rail : Chats 5,
+  cloche 11, « 19 Dispo ».
+- dk-antraege / dk-profil : en DEV (monde démo) seulement, le rôle du dev = « Geschäftsführung » (pas Administrator), texte des droits
+  de l'image.
+- Carte Erinnerung : serveur (manque e, B.k7-s) — câbler dès que la RPC existe.
+- TOLÉRÉ par A : date du Termin « Do., 14. Nov. » (le 14.11.2026 est un samedi, l'image se trompe) — ne rien changer.
+- TOLÉRÉ par A : dk-cockpit, coque Dispo (ordre du menu, Lohn & Gehalt, onglet Anträge, compteurs réels = vraie navigation par droits).
+  Corriger seulement le panneau Team, et la barre de titre « Team » si elle a des icônes en trop par rapport à l'image.
+- Mineur C.rel-cets : `.dta-block,.dta-start{display:block}` (dispoteam/audio), définition neutre pour le banc klassen → choisir :
+  un vrai style, ou retirer les classes de AudioAufnahme.jsx.
