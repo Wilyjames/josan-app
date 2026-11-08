@@ -380,7 +380,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
 export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, onEinreichen = null, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
-  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name });   // étape 4
+  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // MJ-V4   // étape 4
   const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
   // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
   const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
