@@ -9,8 +9,8 @@
 //  ④ m1 (Heute frei) : « Unterweisung » ne quitte « Für dich » que si la carte Aushänge la montre ;
 //  ⑤ Unterweisung de Team (DÉCIDÉ A 07:28Z) : « Arbeiten im Gleisbereich · im Team » / « bis Di., 10.11. », lue de
 //     team_gruppen_meine, jamais en viewAs (mutant tué : enabled sans !nurLesen) ; sans groupe ouvert : null ;
-//  ⑥ DÉCIDÉ A 08:54Z (prod aussi) : dans un groupe, à urgence égale (retards datés `seit`), le plus ancien d'abord
-//     (heute-frei.png : Tankbeleg gesendet 02.11 avant LN 06.11) (mutant tué : aeltesteZuerst retiré de la liste) ;
+//  ⑥ DÉCIDÉ A 08:54Z, borné A 09:09Z (prod aussi) : en g 1 / g 2, à urgence égale (retards datés `seit`), le plus ancien
+//     d'abord ; DRINGEND garde l'ordre par type (mutants tués : aeltesteZuerst retiré ; appliqué aussi à g 0) ;
 //  ⑦ DÉCIDÉ A 08:54Z : « Verfügbarkeit pflegen » en HEUTE & MORGEN (g 1) un jour sans Schicht, en SPÄTER (g 2) un jour
 //     de Schicht (mutant tué : g 2 fixe).
 // ============================================================
@@ -104,15 +104,18 @@ describe("Heute · la liste à faire comme la palette", () => {
     expect(q).toContain('queryFn: () => gruppenServer.meine().catch(() => null), enabled: !nurLesen');
     expect(q).toContain("const tu = nurLesen ? null : teamUnterweisung(gruppenQ.data);");
   });
-  it("⑥ à urgence égale, le plus ancien d'abord, entre leurs seules places", () => {
-    const L = aeltesteZuerst([{ id: "a", g: 0 }, { id: "ln", g: 0, seit: "2026-11-06" }, { id: "b", g: 0 },
-      { id: "tank", g: 0, seit: "2026-11-02T08:00:00.000Z" }, { id: "fg", g: 1, seit: "2026-11-01" }]);
-    expect(L.map((z) => z.id)).toEqual(["a", "tank", "b", "ln", "fg"]);
-    // dans la liste de Heute : deux retards datés du groupe Dringend, le plus ancien passe devant
-    const mitSeit = [...basis.map((z) => (z.id === "ln" ? { ...z, seit: "2026-11-06" } : z)), { id: "alt", g: 0, verb: "Alt", seit: "2026-11-02" }];
-    const g0 = liste({ ...props, basis: mitSeit }, fg).filter((z) => (z.g ?? 1) === 0).map((z) => z.id);
-    expect(g0.indexOf("alt")).toBeLessThan(g0.indexOf("ln"));
-    expect(g0.slice(0, 4)).toEqual(["unterschreiben", "psa-s5", "einweisung-s5", "praesenz-s5"]);
+  it("⑥ g 1 / g 2 : le plus ancien d'abord, entre leurs seules places ; DRINGEND garde l'ordre par type (A 09:09Z)", () => {
+    const L = aeltesteZuerst([{ id: "a", g: 1 }, { id: "ln1", g: 1, seit: "2026-11-06" }, { id: "b", g: 1 },
+      { id: "tank1", g: 1, seit: "2026-11-02T08:00:00.000Z" }, { id: "ln0", g: 0, seit: "2026-11-06" }, { id: "tank0", g: 0, seit: "2026-11-01" }]);
+    expect(L.map((z) => z.id)).toEqual(["a", "tank1", "b", "ln1", "ln0", "tank0"]);
+    // dans la liste de Heute : deux retards datés de HEUTE & MORGEN, le plus ancien passe devant ; en DRINGEND, rien ne bouge
+    const mitSeit = [...basis, { id: "neu1", g: 1, verb: "Neu", seit: "2026-11-06" }, { id: "alt1", g: 1, verb: "Alt", seit: "2026-11-02" },
+      { id: "neu0", g: 0, verb: "Neu0", seit: "2026-11-06" }, { id: "alt0", g: 0, verb: "Alt0", seit: "2026-11-02" }];
+    const L2 = liste({ ...props, basis: mitSeit }, fg);
+    const ids = (g) => L2.filter((z) => (z.g ?? 1) === g).map((z) => z.id);
+    expect(ids(1).indexOf("alt1")).toBeLessThan(ids(1).indexOf("neu1"));
+    expect(ids(0).indexOf("neu0")).toBeLessThan(ids(0).indexOf("alt0"));
+    expect(ids(0).slice(0, 4)).toEqual(["unterschreiben", "psa-s5", "einweisung-s5", "praesenz-s5"]);
   });
   it("⑦ Verfügbarkeit : HEUTE & MORGEN un jour sans Schicht, SPÄTER un jour de Schicht", () => {
     const v = (heute) => liste({ ...props, heute, mappe: { schichten: [] }, verf: undefined }, fg).find((z) => z.id === "verfuegbarkeit");

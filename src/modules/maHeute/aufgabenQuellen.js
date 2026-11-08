@@ -50,12 +50,13 @@ export function teamUnterweisung(antwort) {
 
 /** Les lignes de la liste à faire, lues des sources de la maquette ; chaque `on…` est une porte de l'hôte.
  *  Un seul calcul, partagé par la liste (HeuteAufgabenQuellen) et par « Heute frei » (le compte des Fristen du jour). */
-/** DÉCIDÉ A 08:54Z (prod aussi) : dans un même groupe, à urgence égale, le plus ancien passe d'abord. « À urgence égale » :
+/** DÉCIDÉ A 08:54Z, borné A 09:09Z (prod aussi) : dans HEUTE & MORGEN et SPÄTER, à urgence égale, le plus ancien d'abord. « À urgence égale » :
  *  les lignes qui portent une date `seit` (envoi ou création : le LN montré, le Tankbeleg envoyé) — des retards datés.
  *  Elles s'échangent entre LEURS places, du plus ancien au plus récent ; les autres lignes ne bougent pas. */
 export function aeltesteZuerst(liste = []) {
   const L = [...liste];
-  for (const g of new Set(L.map((z) => z && (z.g ?? 1)))) {
+  // A 09:09Z : en g 1 et g 2 seulement ; DRINGEND garde l'ordre par type (LN puis Tankbeleg).
+  for (const g of new Set(L.map((z) => z && (z.g ?? 1)).filter((g) => g !== 0))) {
     const pos = L.map((z, i) => (z && (z.g ?? 1) === g && z.seit ? i : -1)).filter((i) => i >= 0);
     const sortiert = pos.map((i) => L[i]).sort((a, b) => String(a.seit).localeCompare(String(b.seit)));
     pos.forEach((i, k) => { L[i] = sortiert[k]; });
