@@ -133,6 +133,9 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-design KOMM-6 aadt (monde komm + gardes) | 8d154cefcc | ACCEPTÉ (ma part) | kommWelt null hors DEV et welt=komm ; GF, aufgaben et antragRechte passent par cette garde ; 36/36 ; vite build sans donnée komm ; mutants kommTodos et kommWeltAktiv tués, mutant DEV équivalent ; gardes nurLesen toujours inatteignables (App L6136) et non prouvées : non bloquant, banc requis avant tout viewAs Dispo |
 | komm-design KOMM mk36 (repli, e/f/g, monde komm) | 69aa34c8c4 (+ eb0130cc3b) | ACCEPTÉ sous condition | Monde komm DEV seul, dist propre ; repli null si RPC absente ; statut par dispo_status_setzen ; 6/6 mutants survivent sur 69aa, 3 tués sur eb01 ; CONDITION : cas de banc pour M-gelesen-welt, M-leise-faux et M-info-rpc ; ALERTE : eb01 appelle dispo_status_lesen → banc ⑤ de k7-s rouge au train, il faut une garde viewAs et ⑤ à revoir |
 | komm-design KOMM evm4 | eb0130cc3b | ACCEPTÉ sous condition | Repli de dispo_status_lesen sans faux (null → annuaire) ; statusLesen (lecture) et gruppeGelesen (écriture du repère) tournent sous nurLesen : inatteignable aujourd'hui, garde et banc requis ; plus la condition de 7mcc et le banc ⑤ de k7-s |
+| ma-heute-srv 250500 R8 nbto | 0f906169e4 | rien pour les droits | SQL identique à la prod 162c6977e6 (250500/250600 posées) ; banc seul ; R8 chez rel-trig |
+| ma-heute-srv 250700 werkstattTermin as1s | 0f906169e4 | ACCEPTÉ | Trigger de forme seul (22023), Dispo jugée aussi, retrait permis, revoke à tous ; 45/45 ; 6/6 mutants tués |
+| ma-heute-srv 250800 uk-bedarf gfp1 (ma part) | 0f906169e4 | ACCEPTÉ | CHECK : + uk-bedarf seul ; fonctions fermées ; destinataires = UK_BEDARF_LESER, texte sans nom ; mutants CHECK, leser et grant tués ; remarque : retrait par quelle seule survit (pendant de R8) |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
