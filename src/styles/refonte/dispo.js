@@ -279,4 +279,12 @@ ${alle(".kf-item", "padding:12px 14px")}
  .shell .dispo-cockpit .heute-zeile :is(.w150,.grow.fns){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 }
 /* ---- fin ANKER-css-seite-cockpit ---- */
+/* == ANKER-css-seite-wochenbilanz == Wochenübersicht : les neuf chiffres en une bande à filets (quatre par
+   rangée, la dernière rangée s étire) au lieu de neuf tuiles dont la dernière restait seule. */
+.shell .wb-bilanz .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
+.shell .wb-bilanz .kpis>.kpi{flex:1 1 calc(25% - 1px);min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+@media (max-width:620px){
+ .shell .wb-bilanz .kpis>.kpi{flex-basis:calc(50% - 1px)}
+}
+/* ---- fin ANKER-css-seite-wochenbilanz ---- */
 `;

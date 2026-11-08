@@ -326,6 +326,16 @@ ${k(".dok-meta", D)}{font-size:12px;color:var(--tx-muted)}
 ${k(".dok-hinweis", D)}{background:transparent;border:1px dashed var(--rf-qm-rahmen);border-radius:12px;color:var(--tx-muted);font-size:12.5px;font-style:normal}
 ${k(".dok-regeln,.dok-archiv", D)}{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;box-shadow:none}
 ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)}
+/* == ANKER-css-seite-verlauf == Verlauf : Einträge, Heute, Bereiche, Im Archiv en une bande à filets au lieu
+   de quatre tuiles séparées. Au téléphone, le chiffre prend le palier --fs-xl : « unbekannt » ne se coupe
+   plus au milieu du mot. */
+.shell .vlf .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
+.shell .vlf .kpis>.kpi{flex:1 1 calc(25% - 1px);min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+@media (max-width:620px){
+ .shell .vlf .kpis>.kpi{flex-basis:calc(50% - 1px)}
+ .shell .vlf .kpis>.kpi .kv{font-size:var(--fs-xl);overflow-wrap:normal;word-break:normal}
+}
+/* ---- fin ANKER-css-seite-verlauf ---- */
 `;
 
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU;
