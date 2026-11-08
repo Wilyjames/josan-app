@@ -260,4 +260,23 @@ ${alle(".kf-item", "padding:12px 14px")}
  .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td.b{min-width:260px}
 }
 /* ---- fin ANKER-css-seite-postfach-datencenter ---- */
+/* == ANKER-css-seite-cockpit == Cockpit de la Disposition : les huit chiffres (Einsätze heute … Warnungen)
+   en une bande à filets au lieu de huit tuiles en deux rangées ; chaque case reste cliquable, le survol
+   la teinte. Le filet est le fond du cadre vu à travers un interstice de 1 px : juste à chaque retour.
+   Au bureau quatre par rangée (4 + 4) ; au téléphone deux. Au téléphone aussi, « Heute im Einsatz » ne
+   coupe plus l heure (« 05:45 – 13:… ») ni le nom de la Baustelle : la colonne de l heure prend sa largeur
+   et le nom passe à la ligne. */
+.shell .dispo-cockpit .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
+.shell .dispo-cockpit .kpis>.kpi{flex:1 1 200px;min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+.shell .dispo-cockpit .kpis>.kpi.klickbar:hover{background:var(--flaeche-tief);box-shadow:none;transform:none}
+@media (min-width:621px){
+ .shell .dispo-cockpit .kpis>.kpi{flex-basis:calc(25% - 1px)}
+}
+@media (max-width:620px){
+ .shell .dispo-cockpit .kpis>.kpi{flex-basis:calc(50% - 1px)}
+ .shell .dispo-cockpit .heute-zeile{grid-template-columns:auto minmax(0,1fr)}
+ .shell .dispo-cockpit .heute-zeile .time-pill{overflow:visible;text-overflow:clip}
+ .shell .dispo-cockpit .heute-zeile :is(.w150,.grow.fns){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+}
+/* ---- fin ANKER-css-seite-cockpit ---- */
 `;
