@@ -1,0 +1,32 @@
+light 320x568 {"hs":"","side":false,"content":"0..320","deb":["SPAN(rogné par mx-sc-k)+11","SPAN(rogné par mx-sc-k)+11","SPAN(rogné par mx-sc-k)+11","SPAN(rogné par mx-sc-k)+11"],"cut":[],"n":20,"nb":0,"bad":[]}
+light 360x640 {"hs":"","side":false,"content":"0..360","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 375x667 {"hs":"","side":false,"content":"0..375","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 390x844 {"hs":"","side":false,"content":"0..390","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 412x915 {"hs":"","side":false,"content":"0..412","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 430x932 {"hs":"","side":false,"content":"0..430","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 568x320 {"hs":"","side":false,"content":"24..544","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 667x375 {"hs":"","side":false,"content":"75..593","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 844x390 {"hs":"","side":false,"content":"163..681","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 768x1024 {"hs":"","side":false,"content":"125..643","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 1024x768 {"hs":"","side":true,"content":"232..1024","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 1100x800 {"hs":"","side":true,"content":"232..1100","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 1150x800 {"hs":"","side":true,"content":"232..1150","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+light 1280x800 {"hs":"","side":true,"content":"232..1280","deb":[],"cut":[],"n":28,"nb":0,"bad":[]}
+light 1440x900 {"hs":"","side":true,"content":"232..1440","deb":[],"cut":[],"n":28,"nb":0,"bad":[]}
+light 1920x1080 {"hs":"","side":true,"content":"232..1920","deb":[],"cut":[],"n":28,"nb":0,"bad":[]}
+dark 320x568 {"hs":"","side":false,"content":"0..320","deb":["SPAN(rogné par mx-sc-k)+11","SPAN(rogné par mx-sc-k)+11","SPAN(rogné par mx-sc-k)+11","SPAN(rogné par mx-sc-k)+11"],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 360x640 {"hs":"","side":false,"content":"0..360","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 375x667 {"hs":"","side":false,"content":"0..375","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 390x844 {"hs":"","side":false,"content":"0..390","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 412x915 {"hs":"","side":false,"content":"0..412","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 430x932 {"hs":"","side":false,"content":"0..430","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 568x320 {"hs":"","side":false,"content":"24..544","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 667x375 {"hs":"","side":false,"content":"75..593","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 844x390 {"hs":"","side":false,"content":"163..681","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 768x1024 {"hs":"","side":false,"content":"125..643","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 1024x768 {"hs":"","side":true,"content":"232..1024","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 1100x800 {"hs":"","side":true,"content":"232..1100","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 1150x800 {"hs":"","side":true,"content":"232..1150","deb":[],"cut":[],"n":20,"nb":0,"bad":[]}
+dark 1280x800 {"hs":"","side":true,"content":"232..1280","deb":[],"cut":[],"n":28,"nb":0,"bad":[]}
+dark 1440x900 {"hs":"","side":true,"content":"232..1440","deb":[],"cut":[],"n":28,"nb":0,"bad":[]}
+dark 1920x1080 {"hs":"","side":true,"content":"232..1920","deb":[],"cut":[],"n":28,"nb":0,"bad":[]}
