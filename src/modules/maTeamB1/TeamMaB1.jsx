@@ -41,6 +41,7 @@ import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 // FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
 import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
 import { blattZiel } from "./antraegeBlatt.js";
+import { schichtZumOeffnen } from "./schichtOeffnen.js";
 
 function Zurueck({ onZurueck, tt }) {
   return <button type="button" className="btn-ghost" data-anker="ma-team-b1.zurueck" onClick={onZurueck}>‹ {tt("Zurück")}</button>;
@@ -93,11 +94,12 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: !!z.archiviert }); return setAnsicht("fil"); }
     if (z.art === "bau") {
       // R7 : le fil d'une Baustelle s'ouvre par schichtKonvId (en mode tables, l'id logique ne désigne aucune conversation)
-      const b = (zeilen.find((x) => x.konvId === z.konvId) || {});
+      // FIX-TEAM 09.11 : l'id du fil vient de z.konvId (la ligne porte id « bau:… ») ; le titre de la ligne pour le héros
+      const o = schichtZumOeffnen(z, zeilen);
       let konvId;
-      try { konvId = await chatRepository.schichtKonvId({ id: z.konvId, ...b }); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
+      try { konvId = o && await chatRepository.schichtKonvId(o.schicht); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
       if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
-      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: z.titel }, archiviert: !!b.archiviert });
+      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: o.titel }, archiviert: o.archiviert });
       setAnsicht("fil");
     }
   }, [zeilen, tt, nurLesen]);
