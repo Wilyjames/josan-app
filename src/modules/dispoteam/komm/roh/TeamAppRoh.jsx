@@ -5,12 +5,11 @@
 //  de la maquette (MA-1 …) sont celles de la maquette ; elles seront remplacées par les
 //  données réelles dans des commits séparés, d'après la carte des interactions.
 // ============================================================
-import "../kommMaquette.css";
 import "../kommRahmen.css";
 
 export default function TeamAppRoh() {
   return (
-    <div className="komm-maquette" id="komm-maquette" data-anker="team.chat" data-quelle="maquette-roh">
+    <div className="teamapp" id="komm-maquette" data-anker="team.chat" data-quelle="maquette-roh">
       <div className="shell">
         {" "}
         <header className="host">

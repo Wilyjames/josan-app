@@ -162,3 +162,13 @@ Maquette : git archive origin/coord/uebergabe maquettes/kommunikation | tar -x -
 BLOQUÉ chez A (question posée) : lignes Schwarzes Brett (anschlaege), Eingänge (team_eingaenge, NO-06), BS-014/BS-021 (Bau-Faden) avant D10 ?
 « Dispo » et « Einsatzleitung » de la maquette = groupes team_gruppen (CH-06), PAS des Abteilungen : non bloqués.
 Carte : coord/uebergabe cmp/INTERACTIONS.md, lignes KOMM-DESIGN (18). D1, D5, D9, D10, D11 : attendre Wilfrid.
+
+## KOMM-DESIGN-2 — REPRISE sur la PALETTE TEAM (08.11, ~03:45Z)
+Juge = coord/uebergabe maquettes/palette-team/img (dk-* 1400×875, ph-* 390×844), plus team-app.html.
+Étape 1 posée : src/styles/team-tokens.js + src/styles/team.js (TEAM_CSS = team-komponenten.css tel quel, sans dégradés),
+dans QUALITAET_CSS après MA_START_CSS ; racine Team = `.teamapp` (KommTeam + roh) ; kommMaquette.css retiré ;
+kommRahmen.css réduit à la place de Team (Kopfleiste et barre latérale de l'app intactes).
+Porte : scripts/maquette/team-palette-porte.mjs <palette-team> <sortie> (seuils 6 % bureau / 11 % téléphone).
+SIGNALÉ à A : les 401 !important de la palette font rougir p0/p1/p2/p3/charte4b (plafond 105) — gardés, décision B.
+Rouges hérités (déjà sur la tête avant la palette) : charte4b jeton, schrift-einheitlich, r3638, team-3css ①②③, gruppen-ui ⑦, v10 anywhere, wortlaut-444.
+Suite : seed welt=komm, rubriques dans Team (Mitteilungen, Postfach, Anträge, Einstellungen, Profil), câblage INTERACTIONS.

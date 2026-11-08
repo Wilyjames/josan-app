@@ -3,7 +3,7 @@
 //  la maquette de Wilfrid (coord/uebergabe, maquettes/kommunikation/p/10-Team.html,
 //  dont le contenu est team-app.html), TRANSPOSÉE TELLE QUELLE : même structure,
 //  mêmes classes, mêmes textes (rail · liste · conversation · saisie), sa feuille
-//  recopiée dans kommMaquette.css sous `.komm-maquette`.
+//  sa feuille = la PALETTE TEAM de Wilfrid (src/styles/team.js, TEAM_CSS sous `.teamapp`, 08.11 KOMM-DESIGN-2).
 //
 //  Les valeurs de démo sont remplacées par les données et les gestes RÉELS, avec
 //  les branchements déjà écrits (passation KOMM-3, TABLEAU/KOMM.md) :
@@ -18,7 +18,6 @@
 //  Ce qui n'existe pas au serveur reste visible, vide (« gerade nicht lesbar »).
 // ============================================================
 import { createElement, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import "./kommMaquette.css";
 import "./kommRahmen.css";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -482,7 +481,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
     <button key={k} className="rb" aria-label={tt(l)} title={tt(l)} aria-current={panel === k || (k === "chats" && ["archived", "new"].includes(panel)) ? "true" : "false"} onClick={() => panelWahl(k)} data-anker={"team.rail." + k}>
       <span className="rpill"><Ro n={k} /></span><span className="lb">{tt(lb)}</span>{c}</button>);
   return (
-    <div className="komm-maquette" id="komm-maquette" ref={rahmen} data-anker="team.chat">
+    <div className="teamapp" id="komm-maquette" ref={rahmen} data-anker="team.chat">
       <div className="shell">
         <div className="app" id="app" data-view={ansicht}>
           <nav className="rail" id="rail" aria-label={tt("Bereiche")}>
