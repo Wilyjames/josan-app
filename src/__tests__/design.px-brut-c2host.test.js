@@ -3,6 +3,7 @@
 // Mutant : un px brut → ROUGE.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import process from "node:process";
 import path from "node:path";
 
 const CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ma-einreichen/ma-c2-host.css"), "utf8");

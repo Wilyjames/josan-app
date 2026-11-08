@@ -2,6 +2,7 @@
 // ② pas de flèche orpheline (sans libellé) entre « Krank von » et « Bis » ; ③ le voile de la feuille (Suche, Einreichen) par un jeton,
 // plus dense en sombre. Chaque banc a son mutant (le défaut remis → ROUGE).
 import fs from "node:fs";
+import process from "node:process";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 
@@ -12,6 +13,7 @@ const KRANK = lire("src/modules/ma-einreichen/MaC2Einreichen.jsx");
 const CSS = lire("src/modules/ma-einreichen/ma-c2-host.css");
 const SUCHE = lire("src/modules/ma-suche/MaC2Suche.jsx");
 
+const dunkel = (css) => /\[data-theme=dark\] \.maapp \.ma-c2-hote \.mx-sheet\{background:color-mix\(in srgb,var\(--tinte\) 7%,var\(--flaeche\)\)/.test(css);
 const nativDatum = (src) => src.match(/<input\b[^>]*type=["']date["']/g) || [];
 const waise = (src) => (src.match(/<span>\s*<svg\b[^>]*>\s*<path d="M14 9V5l7 7-7 7v-4\.1[^"]*"\s*\/>\s*<\/svg>\s*<\/span>/g) || []);
 const schleier = (css) => /\.maapp \.ma-c2-hote \.mx-scrim\{background:color-mix\(in srgb,var\(--mx-nacht\) var\(--c2-scrim\),transparent\)\}/.test(css)
@@ -40,5 +42,11 @@ describe("MA-C2 · beauté (k4 c1q)", () => {
   it("③ mutant : voile retiré (ou aussi léger en sombre) → ROUGE", () => {
     expect(schleier(CSS.replace(/\.maapp \.ma-c2-hote \.mx-scrim\{[^}]*\}/, ""))).toBe(false);
     expect(schleier(CSS.replace("--c2-scrim:72%", "--c2-scrim:38%"))).toBe(false);
+  });
+  it("③ surface sombre de la feuille : 7 % de --tinte dans --flaeche", () => {
+    expect(dunkel(CSS)).toBe(true);
+  });
+  it("③ mutant : surface sombre retirée → ROUGE", () => {
+    expect(dunkel(CSS.replace("background:color-mix(in srgb,var(--tinte) 7%,var(--flaeche));", ""))).toBe(false);
   });
 });
