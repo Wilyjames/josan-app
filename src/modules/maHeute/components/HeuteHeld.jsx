@@ -54,8 +54,8 @@ export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast,
       {ph.prozent > 0 && <div className="mc-bar" aria-hidden="true"><i style={{ width: ph.prozent + "%" }} /></div>}
       <div className="mc-acts">
         {ph.phase === "nach" && typeof zuUnterschrift === "number" && (zuUnterschrift > 0
-          ? <button type="button" className="mc-btn gold" data-anker="heute.zur-unterschrift" disabled={!onUnterschrift} onClick={onUnterschrift || undefined}>✍ {tt("Zur Unterschrift")} · {zuUnterschrift}</button>
-          : <button type="button" className="mc-btn" data-anker="heute.zur-unterschrift" disabled>✓ {tt("Alles unterschrieben")}</button>)}
+          ? <button type="button" className="mc-btn gold" data-anker="heute.zur-unterschrift" disabled={!onUnterschrift} title={!onUnterschrift ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={onUnterschrift || undefined}>✍ {tt("Zur Unterschrift")} · {zuUnterschrift}</button>
+          : <button type="button" className="mc-btn" data-anker="heute.zur-unterschrift" disabled title={tt("Alles unterschrieben — nichts mehr offen")}>✓ {tt("Alles unterschrieben")}</button>)}
         {mitCheckin && ph.phase !== "nach" && <HeuteCheckin me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} />}
         {route && ph.phase !== "nach" && <a className="mc-btn" data-anker="heute.route" href={route} target="_blank" rel="noreferrer">🗺 {tt("Route")}</a>}
         {onFahrgemeinschaft && <button type="button" className="mc-btn" data-anker="heute.fahrgemeinschaft" onClick={() => onFahrgemeinschaft(schicht)}>🚗 {tt("Fahrgemeinschaft")}</button>}
