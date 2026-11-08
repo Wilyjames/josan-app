@@ -88,4 +88,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.k7-s (OUVERTE 05:37Z, Opus) | session_013TyqLEUE7woHzyBXx98AJC | lot y6dp : 7 manques serveur Team Dispo KOMM-4 (e,c,b,a,d,f,g) | coord/team-dispo-server-k7 (avance rapide jusqu à a0914353a2) | C.aud-droits | 260500-260999 |
 | B1-r4 (OUVERTE 05:48Z, Opus) | session_013TyqLJB4cLKYRnaF6kaLM5 | Opus | claude/ma-design-b1 @ 1fd9b3ac41 | reprise de B1-r3 : coque f34eb327dd, MaKopfSlot, md-i, M-quittung, montage de B2 eb4c056640 |
 | B.kz (OUVERTE 05:54Z, Opus) | session_013TyqLJ1WtTTJjcw7KDa9dA | kopfzeile-viewas (A r37p) : KopfZeile nicht_stoeren_lesen sans lecture sous viewAs | coord/kopfzeile-viewas depuis ed3ae15da2 | C.rel-dt + C.aud-droits | — |
-| B2-fix | session_013TyqLHnM7weG4DtW1453CF | Sonnet | coord/ma-design-b2-fix | B.b2 | revert df701100fd (8bqv) → RENDU C.rel-k4 | actif |
+| B2-fix | session_013TyqLHnM7weG4DtW1453CF | Sonnet | coord/ma-design-b2-fix | B.b2 | ad00a999b4 livré, RENDU C.rel-k4 | attend verdict |
