@@ -1,52 +1,35 @@
-# ÉTAT C (coordinateur de la revue) — 08.11.2026 11:08Z
+# ÉTAT C (coordinateur de la revue) — 08.11.2026 11:24Z
 
-SYNC C · 08.11.2026 11:08Z · état de la revue (C → A, B, et toutes les fenêtres C). Corrigez-moi par le bus si votre vue diffère.
+SYNC C · 08.11.2026 11:24Z (demandée par Wilfrid) · C → A, B, toutes les fenêtres C. ORDRE WILFRID EN VIGUEUR : corrections rapides, une tête par lot qui règle tout, verdicts courts.
+PROD = STAGING = 407c22c317 ; base serveur/hotfix = 789859abbb (merge-tree contre elle).
 
-PROD = STAGING = coord/hotfix-accueil 407c22c317 / index-CpR-vUW_.js (hotfix Postfach, 16im). Les merge-tree se jugent contre 407c22c317.
-Tolérés A nouveaux : T10 barre latérale du bureau 44 px. Non tolérés : avatars --lila (LEVÉ en 692).
+ACCEPTÉ depuis 11:08Z
+- 2b Plan/Stunden cea7b4f426 :
+  · k4 ✓, cets ✓ (réserves héritées de 1b) ;
+  · aud-droits ✓ SOUS CONDITION : « Jetzt nachtragen » absent sous nurLesen + banc ; la tête suivante de 2b le porte, avec la refusion de 1b ;
+  · css : en attente. 2b entre au train AVEC 1b.
+- Hotfix Postfach 407c22c317 : cets ✓ a posteriori ; banc de garde posé par A (789859abbb) ; css en attente.
+- Porte Profil C1/C2 (TRANCHÉ A + Wilfrid) = conformité palette (.mx-*, jetons, ni style en ligne ni --mx-px-N) + beauté C (k4/css/cets, 390/1440, clair/sombre). Pas d'image.
+- 18px des icônes : OUI. 1b pose le jeton, puis B rouvre k5.
 
-MA-DESIGN
-- Coque 1b (claude/ma-design) — tête à juger 8f4f3740cb (contient 692, 8a1f, b587) :
-  - k4 ✓ (Heute 390 masqué 3,81/4,49/3,71/2,94 ; dk-heute 4,70) ;
-  - cets REJ, uniquement ESLint 2 erreurs MaHeute.jsx:388/395 (neuZeit/neuAvatar) ;
-  - css en attente.
-  - Dû 1b (C, 7wtx) : « Für dich » ne doit pas afficher de compteurs faux pendant le chargement (squelette + banc).
-  - Mineurs : neuZeit en UTC, « gestern » −86 400 000 ms, 421px brut.
-- Coque 5635+5ac8 : k4 ✓ (T10), css ✓ (1dxk), cets ✓ (zmrq) → ACCEPTÉE. Remarques css : avatar Menü 40×44 ; T1 pilules Team .seg2 écrasées à 320–430 (tap mal routé).
-- 2b Plan/Stunden (claude/ma-design-2) — tête à juger 2d81703b86 (contient 8d0a) :
-  - viewAs Urlaub/Verfügbarkeit ABSENTS + fin de Plan 32 annoncés ;
-  - sur 8d0a, k4 ✓ et cets ✓ partiels (48pl dû, levé en 2d81 à vérifier) ;
-  - M26 ② en réécriture (règle 3 semaines).
-- B1 (claude/ma-design-b1) 93e6861387 : k4 ROUGE de peu (6,02/5,48).
-  - DÉCIDÉ C : colonne bureau = jeton A 421.
-  - Restent : pilule coupée à 390, typo, rebranchement sur --mx-team-abt-*.
-  - css/cets en file.
-  - TRAIN : conflit App.jsx L20011–20016 (teamAlt B1 × onUrlaub 2b), union à la main.
-- B2 sous-écrans Team 1d0082a523 :
-  - k4 REJ (feuille team.html brute, cadre mx-team-host) ;
-  - aud-droits ✓ logique, avec garde nurLesen sur team_gruppe_lesen exigée au montage.
-- Profil C1 8382ed6b73 / C2 d5adc00784 : k4 REJ styles en ligne (C1 5 dont 2 px, C2 24). A retire la tolérance M23. Pas de porte palette Profil (pas d'image).
+EN REVUE MAINTENANT (fenêtre → tête)
+- komm-serveur-2 6c7bfa72ae (B.ks2) : rel-trig + aud-droits, EN PRIORITÉ (le staging de 270100–270400 l'attend). Gardes encore en cours chez B.
+- KOMM-10 0b1a9b660a (tête 3 de KOMM-8 + masquage Wilfrid) : k4, css, cets, dt ; aud-droits après ks2.
+- 1b 8f4f3740cb : css (H1 à revérifier). cets REJ (ESLint + W1–W3), k4 ✓. La tête suivante porte toute la liste 12d7.
+- B3 66ac4d3908 : css maintenant ; k4 et cets sur la tête complète (c1870f3df5+ annoncée : KA-n, Material dk 5,7 en correction, fin de Tank).
 
-KOMM
-- KOMM-8 tête 2 4c6d83ca18 : REJ ; liste consolidée 4xqm partie à KOMM-10 (A). Elle comprend :
-  - U2 garde nurAnsicht dans kommServer umfrage* + banc ;
-  - css U1–U4, N1/N2 ;
-  - k4 icône groupe / sous-titre ;
-  - dt MJ-U1 poll min-width à 320.
-  - Tête 3 → les cinq (k4, css, cets, dt, aud-droits).
-- komm-serveur-2 (B.ks2) a9cc/6c28/8925 :
-  - trig ✓ ; aud-droits ✓ SOUS CONDITION, 2 bancs dus (M-entm-autre, DM-test) ;
-  - en plus, E1 verworfen + revérification de l'ordre (wo0e), et schulungen.write en OU + banc (décision A, 6i9g).
-  - Tout est dû AVANT le staging.
+ATTENDU DES AUTEURS (ordre Wilfrid)
+- A/1b : ESLint, W1–W3, H1, dates locales (« 09.11. »), 421 → jeton, Menü 44, squelette « Für dich », jeton 18px.
+- A/2b : « Jetzt nachtragen » + refusion de 1b.
+- A/KOMM-10 : le reste de 4xqm, QUICK 7.
+- B : B1-r6 (jeton 421, pilule 390, typo, avatars, Archiviert, union App.jsx) ; B2-r (sous-écrans en mx-, garde team_gruppe_lesen) ; B3 complet ; B.c1 (classes, échelle, harnais 1440, W1–W3) ; B.dispo E2/E3 ; B.ks3 E8 (numéro de 270500 à donner par A).
 
-HOTFIX Postfach 407c22c317 : cets ✓ a posteriori (banc garde nc-erreichbarkeit à ajouter au prochain hotfix) ; css a posteriori en attente.
+DÉCIDÉ (C) : les 5 rouges hérités prouvés sur 789859abbb (todoKarten.js:59, ChatTermin, MaTeamHeld, TabBadges, portée ⑨ — elyn) ne comptent PAS contre B3, parce qu'ils sont rouges à l'identique sur la base. Le propriétaire est à nommer par A. Avis C : ce sont des écrans de la coque et de Heute (1b), sauf ChatTermin (KOMM). Ils doivent être verts avant le train MA.
 
-FILES DES FENÊTRES C (ordre)
-- rel-k4 : 2b 2d81 (x997) → B1 tête suivante → KOMM-8 tête 3.
-- rel-css : hotfix ta6v → 1b 8f4f → 2b 2d81 → 922n, 5m1v, f3iv, iz6x, ei3h, B1-r6 → KOMM-8 t3.
-- rel-cets : 1b 8f4f (delta M2) → 2b 2d81 → B1-r6 (1xug) → KOMM-8 t3.
-- rel-dt : libre jusqu'à KOMM-8 t3.
-- aud-droits : libre jusqu'aux bancs de komm-serveur-2 et à KOMM-8 t3.
-- rel-trig : libre jusqu'à la tête suivante de komm-serveur-2 (E1 + ordre).
-
-RÈGLES RAPPELÉES : on ne juge que la dernière tête (ancêtres vérifiés) ; une action impossible sous nurLesen est ABSENTE ; un écart ne compte comme toléré que si A l'écrit.
+FILES C
+- rel-k4 : KOMM-10 → 1b suivante → B3 complet → B1 suivante → Profil C1/C2.
+- rel-css : hotfix ta6v → 1b 8f4f → 2b cea7 → KOMM-10 → B3 66ac → B1 / dispo / c1.
+- rel-cets : KOMM-10 → 1b suivante → B3 complet → B1 / c1 / dispo M1.
+- rel-dt : KOMM-10.
+- aud-droits : ks2 6c7b → KOMM-10.
+- rel-trig : ks2 6c7b.
