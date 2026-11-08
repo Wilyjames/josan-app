@@ -145,6 +145,8 @@ ${smFix.join("\n")}
    de la barre partout (heute-vor.png : 46 px d'image / 1,359). Seul un onglet qui porte le bouton flottant du chat
    (.chat-fab, posé au-dessus de la barre) garde la réserve de maPremium, sinon le bouton couvrirait la dernière ligne. */
 .maapp:has(> .mx-tabbar) .macontent.macontent.macontent:not(:has(.chat-fab)){padding-bottom:var(--sp-6)}
+/* FIX-TEAM inv. 20 : le fil Disposition de Team (DispoFaden) remplit .macontent jusqu\'à la barre d\'onglets — saisie collée en bas. (0,7,0) > la ligne ci-dessus. */
+.maapp:has(> .mx-tabbar) .macontent.macontent.macontent.macontent:has(> .mx-team-dispo){display:flex;flex-direction:column;padding-bottom:0}
 /* T1 (A 12:28Z, css 9nzm) : les pilules de Team (.seg2.wide de MaChat) étaient écrasées de 320 à 430 — « Gesendet »
    mordait sur « Für dich » (22 px chacun à 320). La grille (grid-auto-flow:column de .maapp .seg2) passe à la ligne au lieu de rétrécir sous le mot ; un mot qui
    ne tient même pas seul sur sa ligne finit par « … ». */
@@ -416,6 +418,13 @@ const ZWEI_B = [[".maapp .mx-week{display:grid;grid-template-columns:repeat(7,1f
   [".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none}", ".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */"],
   [".maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}", ".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}"]];
 for (const [alt, neu] of ZWEI_B) { if (css.split(alt).length !== 2) throw new Error("2b · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
+// FIX-TEAM (refus de C, inventaire 19) : la barre d'écriture de la palette. Le placeholder coupé finit en « … » ; le bouton
+// d'envoi prend la cible --mx-ziel (42 → 44) et, en sombre, s'inverse (Nachtblau sur fond nuit : 1,02:1).
+// Banc : src/modules/maTeamB1/werkzeug/komponist-team.cjs (390, clair + sombre, mutants rouges).
+const FIX_TEAM = [[".maapp .mx-comp input{flex:1;min-width:0;height:42px;border-radius", ".maapp .mx-comp input{flex:1;min-width:0;height:42px;text-overflow:ellipsis;border-radius"],
+  [".maapp .mx-sendb{width:42px;height:42px;", ".maapp .mx-sendb{width:var(--mx-ziel);height:var(--mx-ziel);"],
+  [".maapp .mx-sendb svg{width:18px;height:18px}", ".maapp .mx-sendb svg{width:18px;height:18px}\n/* FIX-TEAM (refus de C) : en sombre, le Nachtblau du bouton se fondait dans le fond (1,02:1) ; il s'inverse. */\n[data-theme=\"dark\"] .maapp .mx-sendb{background:var(--mx-auf-nacht);color:var(--mx-nacht)}"]];
+for (const [alt, neu] of FIX_TEAM) { if (css.split(alt).length !== 2) throw new Error("FIX-TEAM · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
 css = `/* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
 .maapp{${Object.entries(MX_FS).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")};--mx-fw-stark:${MX_FW_STARK}}
 @media (min-width:1024px){.maapp{${Object.entries(MX_FS_BUREAU).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")}}}
