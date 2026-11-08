@@ -19,13 +19,14 @@
 }
 /* Téléphone : la barre fixe ne recouvre pas la fin du contenu. */
 @media (max-width:1023px){
-  .maapp:has(> .mx-tabbar){padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+  .maapp:has(> .mx-tabbar){padding-bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px))}
 }
 /* 08.11 (C.rel-css B1/M1, décision B) : la barre ne se laisse recouvrir par aucun bouton flottant.
-   --mx-tabbar-h = hauteur de la barre de la palette hors encoche (8 + 49 + 26 px, mesurée 83 px à 390/768/844).
+   --mx-tabbar-h = hauteur de la barre hors encoche, celle de l'image (10 + 49 + 1 px = 60, mesurée à 390 ; ma-app.js,
+   padding de .mx-tabbar) — banc ma-tabbar-hoehe : jeton = barre mesurée. Avant le 08.11 : 83 px (8 + 49 + 26).
    Le bouton Josan (.jd-knopf) se pose au-dessus ; « Neue Nachricht » (.chat-fab) reste empilé au-dessus de lui,
    comme dans styles/maPremium.js (48 px de J + l'écart). Seule la position change : leurs modules ne sont pas touchés.
    Spécificité : (0,3,0) bat .maapp .jd-knopf (0,2,0) ; (0,5,0) bat ${S} .chat-fab (0,4,0) de maPremium.js. */
-.maapp{--mx-tabbar-h:83px}
+.maapp{--mx-tabbar-h:60px}
 .maapp:has(> .mx-tabbar) .jd-knopf{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px)}
 .maapp:has(> .mx-tabbar) .macontent .chat-fab.chat-fab{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px + 48px + 12px)}

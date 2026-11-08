@@ -128,11 +128,12 @@ ${smFix.join("\n")}
    (Stunden, Tank, Material, Team gardaient 14 px — 2b, A 05:05Z). Classe répétée, pas de !important. */
 .maapp .macontent.macontent:has(.mx-page){padding-left:0;padding-right:0}
 @media (min-width:1024px){.maapp .macontent.macontent:has(.mx-page){max-width:none}}
-/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà calc(84px + safe-area) (maquette-tabbar.css) ;
+/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà --mx-tabbar-h + safe-area (maquette-tabbar.css) ;
+   la dernière carte reste à 32 px (--sp-6) de la barre, comme l'image (34 px) ;
    le contenu ne garde donc qu'un jeton d'espacement et finit juste au-dessus de la barre, comme la palette — au lieu des
    120 px de maPremium. La safe-area, déjà comptée par .maapp, n'est pas ajoutée une seconde fois. Sans mx-tabbar
    (repli), rien ne change. */
-.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-4)}
+.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-6)}
 /* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
