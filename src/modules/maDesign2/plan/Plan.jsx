@@ -1,5 +1,5 @@
 // ============================================================
-//  MA-DESIGN-2b · PLAN — die Rohkonvertierung (PlanBrut.jsx) mit den echten
+//  MA-DESIGN-2b · PLAN — die Rohkonvertierung (PlanBrut.jsx, retirée le 08.11 ; historique git) mit den echten
 //  Daten von MaPlan (legacy/App.jsx). Klassen : die der Palette (mx-, unter
 //  .maapp ; scripts/maquette (Skript md→mx)), Struktur : die der Konvertierung.
 //
@@ -29,6 +29,7 @@ import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, 
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { avKlasse, mq2StilEinsetzen } from "../stil.js";
 
 /** Was die Palette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -120,6 +121,7 @@ const kopieren = (v, toast) => {
 };
 
 export function Plan({ k }) {
+  mq2StilEinsetzen();
   const { data, name, me, week, wi, abs, toast, nurLesen, wocheFreigegeben, eins, all, best, bstBusy, karten,
     nurUnbest, setNurUnbest, antworte, wocheOk, total, notif, askNotif, zuWoche, hinweise, schichtZiel } = k;
   const [offen, setOffen] = useState(null);       // id der Schicht im Blatt
@@ -170,7 +172,7 @@ export function Plan({ k }) {
 
   if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer /><div style={{ height: "6px" }} /></div></div>;
+    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer /><div className="mx-q-luft" /></div></div>;
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
@@ -251,7 +253,7 @@ export function Plan({ k }) {
         </div>
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
         {/* sakraTeil (Zeiterfassung — mein Team) : dans le Schichtblatt de la Schicht du jour où l'on est Sakra (plan.png n'a rien sous la semaine) */}
-        <div style={{ height: "6px" }} />
+        <div className="mx-q-luft" />
         </div>
         {rechts && (
           <div className="mx-col">
@@ -278,7 +280,7 @@ export function Plan({ k }) {
 function Leer() {
   return (
     <div className="mx-card mx-pl-empty">
-      <span className="mx-tic" style={{ "--c": "var(--mx-gold-tief)", "--c-s": "var(--akzent-weich)" }}>{KAL}</span>
+      <span className="mx-tic mx-q-gold">{KAL}</span>
       <b>{tt("Diese Woche hast du keine Einsätze.")}</b>
       <small>{tt("Sobald die Einsatzplanung dir den Plan schickt, steht die Woche hier. Bis dahin: trag im Profil ein, wann du kannst.")}</small>
     </div>
@@ -290,7 +292,7 @@ function Avatare({ m, name }) {
   return (
     <span className="mx-avs">
       {leute.filter((p) => !p.du).map((p) => (
-        <span key={p.name} className="mx-av sm" style={{ background: avFarbe(p.name), color: "var(--flaeche)", padding: 0 }}>{kuerzel(p.name)}</span>
+        <span key={p.name} className={"mx-av sm " + avKlasse(p.name)}>{kuerzel(p.name)}</span>
       ))}
     </span>
   );
@@ -332,7 +334,7 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
         <span className={"mx-sc-s" + (storno ? " x" : "")}>{e.baustelle}</span>
         {" "}
         {storno ? (
-          <span className="mx-sc-ch" style={{ color: "var(--tx-muted)" }}>{tt("Kein Einsatz an diesem Tag.")} · {tt("kein Leistungsnachweis nötig")}</span>
+          <span className="mx-sc-ch mx-q-leise">{tt("Kein Einsatz an diesem Tag.")} · {tt("kein Leistungsnachweis nötig")}</span>
         ) : (
           <>
             <span className="mx-sc-k">
@@ -372,7 +374,7 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
               passé, Schicht planifiée, et seulement pour qui dépose (pas de Sakra ou soi-même Sakra). Hors du
               bouton de la carte (pas de bouton dans un bouton). Aucun <div> dedans (banc coquille-app-schichtkarte). */}
           <div className="mx-sc-a" data-testid="mc-ln-nachweis">
-            <span className="mx-quiet" style={{ gridColumn: "1 / -1", alignItems: "center" }}>{/* rangée qui passe à la ligne (C.rel-css M1, 320–375 px) */}
+            <span className="mx-quiet mx-q-voll">{/* rangée qui passe à la ligne (C.rel-css M1, 320–375 px) */}
             <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : lnRec.st === "geprueft" ? "g" : "o") : "r"}`}>
               {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}
             </span>
@@ -480,8 +482,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   return (
     <>
       {onClose && (
-        <div className="mx-sh-h" style={{ paddingBottom: "0" }}>
-          <span style={{ flex: "1" }} />
+        <div className="mx-sh-h mx-q-pb0">
+          <span className="mx-q-fill" />
           <button className="mx-x" onClick={onClose} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
         </div>
       )}
@@ -533,10 +535,10 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         {(m.team || []).length > 0 && (
           <div className="mx-sd-sec">
             <h4>{LEUTE}{tt("Team")}{" "}<small>{m.team.length + 1} {tt("Personen")}</small></h4>
-            <div className="mx-tm"><span className="mx-av sm" style={{ background: "var(--mx-nacht3)", padding: 0 }}>{kuerzel(name)}</span>
+            <div className="mx-tm"><span className="mx-av sm mx-q-ich">{kuerzel(name)}</span>
               <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? " · Sakra ⭐" : ""}{fz.du ? " · 🚗" : ""}</small></span></div>
             {m.team.map((p) => (
-              <div key={p.name} className="mx-tm"><span className="mx-av sm" style={{ background: avFarbe(p.name), color: "var(--flaeche)", padding: 0 }}>{kuerzel(p.name)}</span>
+              <div key={p.name} className="mx-tm"><span className={"mx-av sm " + avKlasse(p.name)}>{kuerzel(p.name)}</span>
                 <span><b>{p.name}{p.sakra ? " ⭐" : ""}{p.auto ? " 🚗" : ""}</b><small>{p.sakra ? funktionAnzeige(p.funktion, p.zweitfunktion) + " · Sakra" : mitFunktionsName(p.funktion, p.zweitfunktion)}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
             ))}
           </div>
@@ -658,7 +660,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           </div>
         )}
         {geplant && (
-          <details className="mx-sd-sec acc" style={{ alignItems: "stretch" }}>
+          <details className="mx-sd-sec acc mx-q-stretch">
             <summary><h4>{WERKZEUG}{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
             <ul className="mx-psa-l">{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
             <button className="mx-chk pri" aria-pressed={!!psaq[e.id]} disabled={nurLesen} data-anker="mitarbeiter-psa" data-id={e.id}
@@ -690,7 +692,7 @@ function NotfallBlatt({ k, onClose }) {
   return (
     <>
       <div className="mx-sh-h">
-        <span className="mx-tic" style={{ "--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)" }}>{TEL}</span>
+        <span className="mx-tic mx-q-rot">{TEL}</span>
         <span><b>{tt("Notfall")}</b><small>{tt("Im Zweifel immer zuerst 112.")}</small></span>
         <button className="mx-x" onClick={onClose} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
       </div>
@@ -710,7 +712,7 @@ function ProblemBlatt({ k }) {
       {prob && (
         <>
           <div className="mx-sh-h">
-            <span className="mx-tic" style={{ "--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)" }}>{WARN}</span>
+            <span className="mx-tic mx-q-rot">{WARN}</span>
             <span><b>{tt("Problem melden —")} {prob.baustelle}</b><small>{tt(DAYS[prob.tag])}{prob.date ? " " + dateLabel(prob.date) : ""}</small></span>
             <button className="mx-x" onClick={() => setProb(null)} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
           </div>
@@ -733,12 +735,12 @@ function LnBlatt({ k }) {
   const { lnForm, setLnForm, lnFileRef, upLn } = k;
   return (
     <>
-      <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} style={{ display: "none" }} onChange={upLn} />
+      <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} hidden onChange={upLn} />
       <Blatt offen={!!lnForm} onClose={() => setLnForm(null)} label={tt("Leistungsnachweis hochladen")}>
         {lnForm && (
           <>
             <div className="mx-sh-h">
-              <span className="mx-tic" style={{ "--c": "var(--st-ok)", "--c-s": "var(--st-ok-fl)" }}>📄</span>
+              <span className="mx-tic mx-q-ok">📄</span>
               <span><b>{tt("Leistungsnachweis hochladen")}</b><small>{lnForm.baustelle}</small></span>
               <button className="mx-x" onClick={() => setLnForm(null)} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
             </div>

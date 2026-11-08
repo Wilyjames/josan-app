@@ -12,10 +12,10 @@ const tag = new Date(2026, 10, 2);
 const e = (sp, extra = {}) => ({ id: "KW45_0_0_0", date: tag, baustelle: "Kaiserslautern Hbf", funktion: "100", von: "07:00", bis: "16:00", net: 510, wi: 0, block: 0, tag: 0, sp, ...extra });
 
 describe("MA-DESIGN-2 · Stunden", () => {
-  it("MA-DESIGN-2b : keine md-Klasse mehr ; jede mx-Klasse stammt aus der Rohkonvertierung oder der Palette", () => {
-    const brut = klassen(lies("../stunden/StundenBrut.jsx"));
+  it("MA-DESIGN-2b : keine md-Klasse mehr ; jede mx-Klasse stammt aus der Palette oder der eigenen Feuille (stil.js)", () => {
+    const brut = klassen(lies("../stil.js"));
     const css = klassen(lies("../../../styles/ma-app.js"));
-    for (const f of ["../stunden/Stunden.jsx", "../stunden/StundenBrut.jsx", "../Blatt.jsx"]) expect(lies(f)).not.toMatch(/["' ]md-[a-z]/);
+    for (const f of ["../stunden/Stunden.jsx", "../Blatt.jsx"]) expect(lies(f)).not.toMatch(/["' ]md-[a-z]/);
     const fremd = [...klassen(lies("../stunden/Stunden.jsx")), ...klassen(lies("../Blatt.jsx"))].filter((k) => !brut.has(k) && !css.has(k));
     expect(fremd).toEqual([]);
   });

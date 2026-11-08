@@ -15,14 +15,14 @@ const e = (x = {}) => ({ id: "s1", tag: 0, block: 0, baustelle: "BS-014", wirk: 
 
 describe("MA-DESIGN-2b · Plan", () => {
   it("keine md-Klasse und keine Farbe von Hand in Plan, Gesten, Blatt", () => {
-    for (const f of ["../plan/Plan.jsx", "../plan/planGesten.js", "../plan/PlanBrut.jsx"]) {
+    for (const f of ["../plan/Plan.jsx", "../plan/planGesten.js", "../stil.js"]) {
       const s = lies(f);
       expect(s).not.toMatch(/\bmd-[a-z]/);
       expect(s).not.toMatch(/#[0-9a-fA-F]{3,6}\b(?![^"]*\.ics)|rgba?\(/);
     }
   });
-  it.skipIf(!existsSync(PALETTE))("jede mx-Klasse des Plans steht in der Rohkonvertierung oder in der Palette", () => {
-    const erlaubt = new Set([...mx(lies("../plan/PlanBrut.jsx")), ...mx(readFileSync(PALETTE, "utf8"))]);
+  it.skipIf(!existsSync(PALETTE))("jede mx-Klasse des Plans steht in der Palette (ma-app.js) oder in der eigenen Feuille (stil.js)", () => {
+    const erlaubt = new Set([...mx(lies("../stil.js")), ...mx(readFileSync(PALETTE, "utf8"))]);
     const fremd = [...mx(lies("../plan/Plan.jsx"))].filter((k) => !erlaubt.has(k));
     expect(fremd).toEqual([]);
   });

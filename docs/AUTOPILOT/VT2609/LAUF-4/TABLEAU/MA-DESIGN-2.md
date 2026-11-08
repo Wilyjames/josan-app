@@ -36,6 +36,11 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
   `.acc` legacy (styles.js:848) — 1b ; Fr 06.11 « abgerechnet » + Ist-Zeit fehlt 1 : App.jsx L1446 setZeitbefundeS (jeton demandé à A) ;
   héros « Gesamt Okt.–Nov. 73:05 » et Stundenkonto « +3:30 » : incompatibles avec les barres de la même image (période prod maStundenZeitraum, 12 semaines) — A.
 - 08.11 · MA-DESIGN-2b · jeton L1445 zeitbefunde (banc + mutant) ; monde selon l'heure (frei/vor/Plan) ; « Genommen 2026 » sans <br> ni style en ligne (coque .mx-ur : 2 lignes à 390, 1 ligne au bureau).
+- 08.11 · MA-DESIGN-2b · coque 471f0f9266 fusionnée ; plus AUCUN style en ligne (sauf largeurs des barres) → src/modules/maDesign2/stil.js (mx-q-*, jetons --mx-fs-*/--sp-*/--st-*) ; Vormonat/Nächster 44 px ; banc mq2-keine-px (+ mutant) ; ébauches mortes retirées (PlanBrut, StundenBrut, Tank). Brut : Stunden 390 3,47 % · bureau 2,96/2,62 % ; Plan 390 5,41 % · bureau 3,55/3,28 %.
+
+## Décisions A
+- Stunden « Geplant » = Schichten planifiées confirmées OU en attente (`geplanteSchicht`), comme le Plan (« 5 Einsätze ») — option (a) SIGNÉE par A (06:46Z), vaut aussi en prod. Le Konto n'est pas touché : maStundenTeilen ne compte que le geleistet, une Schicht passée non confirmée est écartée.
+- Monde palette selon l'heure (avant lundi : tout confirmé ; dès lundi : Mi/Fr/Sa en attente) — A 06:35Z.
 
 ## Écarts tolérés (A)
 - Stunden : héros « Gesamt Okt.–Nov.: 73:05 h » et Stundenkonto « +3:30 h » de l'image — DÉCIDÉ A 06:24Z : la règle de prod

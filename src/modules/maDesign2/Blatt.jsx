@@ -5,15 +5,16 @@
 // ============================================================
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { mq2StilEinsetzen } from "./stil.js";
 
-const COL = { red: ["var(--st-gefahr)", "var(--st-gefahr-fl)"], gold: ["var(--mx-gold-tief)", "var(--akzent-weich)"], blue: ["var(--st-info)", "var(--mx-info-fl)"], amber: ["var(--st-warn)", "var(--st-warn-fl)"], green: ["var(--st-ok)", "var(--st-ok-fl)"] };
+const COL = { red: "mx-q-rot", gold: "mx-q-gold", blue: "mx-q-blau", amber: "mx-q-amber", green: "mx-q-ok" };
 
 /** H(i,c,t,s) der Maquette — `icon` ist das <svg> aus der Rohkonvertierung. */
 export function BlattKopf({ icon, c = "gold", t, s, onClose }) {
-  const [f, fs] = COL[c] || COL.gold;
+  mq2StilEinsetzen();
   return (
     <div className="mx-sh-h">
-      <span className="mx-tic" style={{ "--c": f, "--c-s": fs }}>{icon}</span>
+      <span className={"mx-tic " + (COL[c] || COL.gold)}>{icon}</span>
       <span><b>{t}</b><small>{s}</small></span>
       <button className="mx-x" onClick={onClose} aria-label="Schließen">
         <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>

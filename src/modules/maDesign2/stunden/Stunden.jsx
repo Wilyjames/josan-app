@@ -16,6 +16,7 @@ import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { mq2StilEinsetzen } from "../stil.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
@@ -42,11 +43,7 @@ export const MQ2_MANQUE_STUNDEN = Object.freeze([
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const p2 = (n) => String(n).padStart(2, "0");
 const spanne = (a, b) => (a && b ? `${a} – ${b}` : "—");
-// Titres de KPI : la palette les tient sur une ligne avec « … » ; sous 390 px « STUNDENKONTO » serait rogné.
-// On laisse passer à la ligne aux césures douces (Stunden·konto, Rest·urlaub) ; à 390 et plus, rien ne change.
-const KPI_TITEL = { whiteSpace: "normal", overflow: "visible", textOverflow: "clip", hyphens: "manual" };
-// Le solde « −11:05 h » reste sur une ligne : sous 390 px il rapetisse avec la largeur au lieu de sortir de la tuile.
-const KPI_SALDO = { whiteSpace: "nowrap", fontSize: "min(var(--fs-2xl), 4.85vw)" };
+// Titres de KPI : sous 390 px « STUNDENKONTO » passe à la ligne aux césures douces (Stunden·konto, Rest·urlaub) — .mx-q-titel (stil.js).
 // Verlauf wie die Palette : « BS-014 · Nordring » (Nummer · Name) ; der Abschnitt (« Gleis 3 ») steht im Tagesblatt.
 const baustelleKurz = (s) => String(s || "").split(" · ").slice(0, 2).join(" · ");
 const trenne = (s) => String(s).replace("Stundenkonto", "Stunden\u00ADkonto").replace("Resturlaub", "Rest\u00ADurlaub");
@@ -124,6 +121,7 @@ function WeekChart({ ws, sollMin }) {
 }
 
 export function Stunden({ data, name, befund, onZuSchicht = null }) {
+  mq2StilEinsetzen();
   const breit = useBreit();
   const sd = data.stammdaten || {};
   const vwMa = useVerwaltung();
@@ -207,7 +205,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
 
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
-  const leer = (t) => <div className="mx-none" style={{ padding: "8px 16px" }}>{tt(t)}</div>;
+  const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
   const liste = seg === "tag"
     ? (<>
       {planned.length > 0 && <><div className="mx-grp-l">{tt("Geplant")}</div>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
@@ -227,9 +225,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const held = (
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
-            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat">{CHEV}</button>
+            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat" className="mx-q-ziel">{CHEV}</button>
             <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
-            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat">{CHEV}</button>
+            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat" className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
@@ -238,9 +236,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   );
   const kpis = (
         <div className="mx-kpis">
-          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small style={KPI_TITEL}>{trenne(tt("Stundenkonto"))}</small><b style={saldo >= 0 ? KPI_SALDO : { ...KPI_SALDO, color: "var(--st-gefahr)" }}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
-          <div className="mx-kpi"><small style={KPI_TITEL}>{trenne(tt("Resturlaub"))}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
-          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small style={KPI_TITEL}>{trenne(tt("Ist-Zeit fehlt"))}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
+          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small className="mx-q-titel">{trenne(tt("Stundenkonto"))}</small><b className={"mx-q-saldo" + (saldo < 0 ? " mx-q-neg" : "")}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className="mx-kpi"><small className="mx-q-titel">{trenne(tt("Resturlaub"))}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
+          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
         </div>
   );
   const balken = (
@@ -252,10 +250,10 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const verlauf = (
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Verlauf")}</h3>
-            <span className="mx-seg sm" style={{ marginLeft: "auto" }}>{[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]].map(([k, l]) => <button key={k} onClick={() => setSeg(k)} aria-pressed={seg === k ? "true" : "false"}>{tt(l)}</button>)}</span></div>
+            <span className="mx-seg sm mx-q-rechts">{[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]].map(([k, l]) => <button key={k} onClick={() => setSeg(k)} aria-pressed={seg === k ? "true" : "false"}>{tt(l)}</button>)}</span></div>
           <p className="mx-lead">{tt("So rechnet die Lohnabrechnung: vom Lohn-Manager abgerechnete Stunden zuerst, dann bestätigte Ist-Zeiten, sonst der Plan. Gezählt wird erst nach Schichtende. Storniert zählt nicht.")}</p>
           {liste}
-          <div style={{ height: "8px" }} />
+          <div className="mx-q-luft2" />
         </section>
   );
   const urlaub = (
@@ -267,7 +265,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
             <div className="mx-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>
-            <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : ""} style={saldo < 0 ? { color: "var(--st-gefahr)" } : undefined}>{saldoTx}</b></div>
+            <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>
             <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
             {sk.fehlt && <p className="mx-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
@@ -308,11 +306,11 @@ function TagBlatt({ r, zu, onClose, onPlan }) {
     <BlattKopf icon={UHR} c="gold" t={`${r.d}., ${r.n}.${r.m}.${r.j}`} s={`${r.site}${r.fn ? " · " + r.fn : ""}`} onClose={onClose} />
     <div className="mx-sh-b">
       <div className="mx-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
-      {r.korr && <div className="mx-info" style={{ fontSize: "13px" }}><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}
+      {r.korr && <div className="mx-info mx-q-klein"><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}
       {r.src === "plan" && <div className="mx-sd-warn sm">{WARN}<span>{tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}
-      {r.geplant && <div className="mx-info" style={{ fontSize: "13px" }}>{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
-      {zu && <div className="mx-info" style={{ fontSize: "13px" }}>{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
-      <div className="mx-info" style={{ fontSize: "12.5px", color: "var(--tx-muted)" }}>{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>
+      {r.geplant && <div className="mx-info mx-q-klein">{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
+      {zu && <div className="mx-info mx-q-klein">{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
+      <div className="mx-info mx-q-klein mx-q-leise">{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>
     </div>
     {fuss && <div className="mx-sh-f">{fuss}</div>}
   </>);
