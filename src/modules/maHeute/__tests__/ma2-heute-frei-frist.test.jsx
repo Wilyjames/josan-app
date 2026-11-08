@@ -84,7 +84,7 @@ describe("Heute frei · M2 : rien n'est dit « Nichts » tant qu'une source n'es
     expect(fristHeuteZahl({ aufgaben: [{ g: 0 }], fuerDich: [], gelesen: false })).toBe(1);
     expect(fristHeuteZahl({ aufgaben: [], fuerDich: [], gelesen: true })).toBe(0);
   });
-  it("useHeuteAufgaben dit `gelesen` : Mappe + LN (basisGelesen), Fahrgemeinschaft et Kraftstoff lus", async () => {
+  it("useHeuteAufgaben dit `gelesen` : Mappe + LN (basisGelesen), Fahrgemeinschaft, Kraftstoff et Unterweisung de Team lus", async () => {
     const { createElement: h } = await import("react");
     const { prerenderToNodeStream } = await import("react-dom/static");
     const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
@@ -96,10 +96,16 @@ describe("Heute frei · M2 : rien n'est dit « Nichts » tant qu'une source n'es
       const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: qc }, h(Sonde)));
       let s = ""; for await (const t of prelude) s += t; return /data-g="(\w+)"/.exec(s)[1];
     };
-    const geladen = (qc) => { qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []); qc.setQueryData(["kraftstoff", "uebersicht", "ma-1"], { anfragen: [] }); };
+    const ohneLnTeam = (qc) => { qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []); qc.setQueryData(["kraftstoff", "uebersicht", "ma-1"], { anfragen: [] }); };
+    const ohneTeam = (qc) => { ohneLnTeam(qc); qc.setQueryData(["ln", "state"], {}); };   // A 12:28Z : state:ln lu aussi
+    // C 11:06Z : la Unterweisung de Team (team_gruppen_meine) compte aussi.
+    const geladen = (qc) => { ohneTeam(qc); qc.setQueryData(["team-gruppen-meine", "heute"], null); };
     expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, geladen)).toBe("true");
     expect(await lies({ me: ME, name: ME.name, basisGelesen: false }, geladen)).toBe("false");   // Mappe / LN pas lues
     expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, null)).toBe("false");      // FG et Kraftstoff en chargement
+    expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, ohneTeam)).toBe("false");  // Team en chargement
+    expect(await lies({ me: ME, name: ME.name, basisGelesen: true, nurLesen: true }, ohneTeam)).toBe("true");   // viewAs : jamais lue
+    expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, (qc) => { ohneLnTeam(qc); qc.setQueryData(["team-gruppen-meine", "heute"], null); })).toBe("false");   // state:ln en chargement
   });
   it("l'hôte : basisGelesen = la règle de tunLeer (zurUnterschrift.gemessen && Array.isArray(lnFehlt)) ; HeuteFreiQuellen passe `gelesen`", () => {
     const q = readFileSync(new URL("../../smart/components/LageMitarbeiter.jsx", import.meta.url), "utf8");

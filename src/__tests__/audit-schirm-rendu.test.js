@@ -284,7 +284,7 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage", "material/MaterialQrCodes"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage", "material/MaterialQrCodes", "maHeute/TabBadges"]);   // 08.11.2026 · MA-DESIGN (A 11:28Z) : maHeute/TabBadges porte QUATRE pastilles nommées (Pastille, TankPastille, TeamPastille, PlanPastille) et aucun défaut — la barre MA les monte une à une ; même cas que MaterialQrCodes.   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
 //  Fall B ter (31.10.2026, K1-BAU-BANK6, r363.6, Zugkopf 48cba8f30) : `material/MaterialQrCodes`
 //  (34af460b2, QR je Material) porte TROIS composants nommés (QrDoppelte l.25,
 //  QrCodeAendern l.54, QrVerlauf l.89) et aucun défaut, rendus par MaterialBereich.
@@ -729,6 +729,19 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // Tous PEIGNENT nourris : modules/chat/__tests__/team-alle-offen, modules/chat/__tests__/team-reaktionen-ui,
       // __tests__/team-gruppen/gruppen-ui et modules/dispoteam/__tests__/team-chat-tab.
       "chat/AlleMitarbeiterKanal", "chat/Reaktionen", "chat/TeamGruppen", "dispoteam/TeamPushHinweis",
+      // 08.11.2026 · MA-DESIGN (A 11:28Z, rouges hérités de 789859abbb) — six écrans MA muets PAR DESSEIN, sac vide :
+      // `maHeute/FuerDichPlatz` (Für dich ne se lit pas sans compte Mitarbeiter : la requête n'a rien, `if (nurLesen) return null`
+      // et la liste vide se tait) ; `maHeute/HeuteHeld` (`if (!schicht) return null` — pas de Schicht, pas de héros) ;
+      // `maHeute/SchichtFahrgemeinschaft` (`if (!f) return null` — aucune FG pour ce jour) ; `anforderungen/MaFuerDich`
+      // (`offenAnf === 0 && tausch.length === 0` → rien à demander) ; `chat/ChatStatus` (`if (!geladen) return null` —
+      // l'écran ne devine pas un statut qu'il n'a pas lu) ; `chat/MaGesendet` (`liste === null` — rien n'est encore lu).
+      // Tous PEIGNENT nourris, et le mutant `return null` rougit leur banc (C.rel-cets MJ1) : FuerDichPlatz,
+      // SchichtFahrgemeinschaft, MaGesendet, MaFuerDich et HeuteHeld dans dispoteam/__tests__/komm-schirm-nourri (banc de
+      // KOMM-10, repris à l'identique, A 13:15Z) — et aussi ma-design/__tests__/vide-par-dessein-nourris et
+      // vide-par-dessein-fg-nourrie ; HeuteHeld encore dans
+      // maHeute/__tests__/ma-cablage-checkin et ma-cablage-held-unterschrift ; ChatStatus dans chat/__tests__/ma-chat-status-ui.
+      "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
+      "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

@@ -38,7 +38,7 @@ import { planStatusSetzen } from "./nachweis.js";
 import { demoSchichtenDev } from "./demoSchichtenDev.js";
 import { wKey } from "../modules/bestaetigung/logic.js";
 
-export function demoData(){
+import { seedPalette } from "../modules/ma-design/seedPalette.js";export function demoData(){return seedPalette(demoDataBasis());}function demoDataBasis(){   // 08.11 MA-DESIGN (A) : le monde « palette », DEV + ?dev=ma&welt=palette seulement
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
   const nm=new Date(monday);nm.setDate(monday.getDate()+7);
   // 02.10.2026 · clause 345 — LE JOUR DE LA SEMAINE PAR SON INDEX. Les statuts
