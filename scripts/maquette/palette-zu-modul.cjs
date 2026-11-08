@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+// La palette MA (coord/uebergabe, maquettes/palette/files) devient src/styles/ma-app.js.
+// Usage : node scripts/maquette/palette-zu-modul.cjs <dossier files/> src/styles/ma-app.js
+// Transformations, toutes listées ici (INTEGRATION.md, ordre A du 08.11) :
+//  · barre d'état (.mx-status) et cadre (.mx-device) retirés : ils appartiennent à la maquette ;
+//  · barre, sheet, scrim, toast : absolute → fixed, avec safe-area ;
+//  · .mx-app occupe l'écran (100dvh) au lieu du cadre du téléphone ;
+//  · .mx-side seulement ≥ 1024 px, .mx-tabbar seulement < 1024 px (décision de Wilfrid : menu repris) ;
+//  · l'anneau .mx-ring en SVG (optional.css n'entre pas) ;
+//  · coquille « var(--bc)) » de la palette corrigée.
+const fs = require("fs"), path = require("path");
+const [, , dir, out] = process.argv;
+let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
+const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "utf8");
+const ersetze = (alt, neu) => { if (!css.includes(alt)) throw new Error("introuvable : " + alt); css = css.split(alt).join(neu); };
+css = css.split("\n").filter((l) => !/\.mx-status\b|\.mx-device\b/.test(l)).join("\n");
+ersetze(".maapp .mx-app{height:100%;", ".maapp .mx-app{height:100dvh;");
+ersetze(".maapp .mx-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 6px 26px;",
+  ".maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));");
+ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;");
+ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
+ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
+ersetze("var(--bc))", "var(--bc)");
+ersetze("@media (max-width:1023px){\n", "@media (max-width:1023px){\n  .maapp .mx-side{display:none}\n");
+ersetze("@media (min-width:1024px){\n", "@media (min-width:1024px){\n  .maapp .mx-tabbar{display:none}\n");
+const ring = `/* Anneau de progression en SVG (optional.css n'entre pas) :
+   <span class="mx-ring"><svg viewBox="0 0 36 36"><circle class="mx-ring-f" cx="18" cy="18" r="16"/>
+   <circle class="mx-ring-p" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="P 100"/></svg><b>…</b></span> */
+.maapp .mx-ring{width:34px;height:34px;position:relative;display:grid;place-items:center;flex:none;margin-left:auto;align-self:center}
+.maapp .mx-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.maapp .mx-ring circle{fill:none;stroke-width:4}
+.maapp .mx-ring .mx-ring-f{stroke:var(--linie-weich)}
+.maapp .mx-ring .mx-ring-p{stroke:var(--akzent)}
+.maapp .mx-ring b{position:relative}
+`;
+ersetze(".maapp .mx-ring b{", ring + ".maapp .mx-ring b{");
+for (const t of [css, druck]) if (/[`\\]|\$\{/.test(t)) throw new Error("caractère à échapper dans la palette");
+const kopf = `// ============================================================
+//  Mitarbeiter-App · feuille des composants (palette « Atelier », coord/uebergabe
+//  maquettes/palette/files). FICHIER FABRIQUÉ : ne pas retoucher à la main,
+//  relancer scripts/maquette/palette-zu-modul.cjs (les écarts à la palette y sont listés).
+//  Tout est sous .maapp, classes mx-. Eingebunden in src/styles/qualitaet.js.
+// ============================================================
+`;
+fs.writeFileSync(out, kopf + "export const MA_APP_CSS = `\n" + css.trim() + "\n`;\n\n// Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).\nexport const MA_APP_DRUCK_CSS = `\n" + druck.trim() + "\n`;\n");
+console.log("écrit", out, css.length + druck.length, "octets");
