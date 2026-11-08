@@ -155,6 +155,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-serveur-2 cpgm (270100–270400) | 6c7bfa72ae (tête 5e47f00c73) | ACCEPTÉ | Conditions levées : M-entm-autre et DM-test tués ; OU schulungen.write (actif via rollen_von, Testkonto exclu) : S-or-recht/test/sansdroit/dispo tués ; E1-ordre tué ; 188/188 ; merge contre 789859abbb propre ; 0 commit design |
 | ma-design-2 2b 6zz8 | 557db37105 | ACCEPTÉ | ③ levée (tuile sans « Jetzt nachtragen » sous nurLesen), feuille du jour sans saisie, Plan Ist readOnly + speichern refusé ; lecture par maByName du MA regardé, rien sur l'observateur ; 86/86 ; 5 mutants tués, T-feuille-prop équivalent (navigation seule) |
 | ma-design-b1-sous B2-r 8lvp | 2b78a0868a | ACCEPTÉ | ladeGruppe et Sakra ne lisent rien sous nurLesen (NichtInAnsicht) ; « Gelesen & verstanden » absent + geste refusé ; 139/139 ; 7 mutants tués, W-brett-cb et W-sakra-lu équivalents |
+| komm-e8-bezug E8 2ati/nscz (270500) | e6a6778f52 | ACCEPTÉ | konv validé avec les droits de l'expéditeur, quelle/nachricht posés par le serveur ; purge pour le lecteur sans droit ; n/m à la Dispo seulement ; recopies additives ; 205/205 ; 6 mutants tués, Q-alle équivalent (alle = dispo ∪ ma) ; merge 7898 propre ; 0 design |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
