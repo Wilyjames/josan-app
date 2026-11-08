@@ -332,12 +332,12 @@ export default function MaC1ProfilRoh() {
               <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
                 <small>Mo</small>
                 <b>16.11.</b>
-                <i>BS-014</i>
+                <i className="mc1-xs">BS-014</i>
               </div>
               <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
                 <small>Di</small>
                 <b>17.11.</b>
-                <i>BS-014</i>
+                <i className="mc1-xs">BS-014</i>
               </div>
               <button className="mc1-vd mc1-g" data-a="vTap" data-v="18.11." aria-label="Mi 18.11.: frei">
                 <small>Mi</small>
@@ -347,12 +347,12 @@ export default function MaC1ProfilRoh() {
               <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
                 <small>Do</small>
                 <b>19.11.</b>
-                <i>Urlaub</i>
+                <i className="mc1-xs">Urlaub</i>
               </div>
               <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
                 <small>Fr</small>
                 <b>20.11.</b>
-                <i>Urlaub</i>
+                <i className="mc1-xs">Urlaub</i>
               </div>
               <button className="mc1-vd mc1-r" data-a="vTap" data-v="21.11." aria-label="Sa 21.11.: nicht verfügbar">
                 <small>Sa</small>

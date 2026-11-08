@@ -95,7 +95,7 @@ const page = await browser.newPage({ viewport: { width: (cfg.viewport || [390])[
 await page.goto("file://" + path.resolve(maqFile));
 const touches = new Set(); const erreurs = new Set(); let jsx = null;
 for (const [k, etat] of cfg.etats.entries()) {
-  await page.evaluate(etat);
+  await page.evaluate(etat); await page.waitForTimeout(300);   // la maquette pose des classes après coup (.xs)
   const res = await page.evaluate(({ sels, selecteur, P, SCOPE, primaire, probes, racines }) => {
     const root = document.querySelector(selecteur);
     if (!root) return { err: "sélecteur introuvable : " + selecteur };
