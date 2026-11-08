@@ -25,7 +25,8 @@
 --    anon, authenticated) ; seules les RPC SECURITY DEFINER lisent et écrivent ;
 --  · SETZEN / LESEN : membre actif de la Disposition (dispo_gruppe_mitglied :
 --    actif, rôle disposition, jamais un Testkonto) ; SA sourdine seulement ;
---    le partenaire est un membre de la Disposition, jamais soi-même ;
+--    le partenaire est un membre de la Disposition, jamais soi-même ; tout
+--    partenaire invalide → la MÊME réponse 22023 (pas d'oracle) ;
 --  · pas de DELETE : lever la sourdine = stumm=false (la ligne reste).
 -- Rejouable (if not exists / create or replace / drop trigger if exists).
 -- ROLLBACK :
@@ -76,11 +77,10 @@ begin
   if ich is null or not public.dispo_gruppe_mitglied(ich) then
     raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
-  if p_partner is null or p_partner = ich or p_stumm is null then
-    raise exception 'Eingabe ungültig' using errcode = '22023';
-  end if;
-  if not public.dispo_gruppe_mitglied(p_partner) then
-    raise exception 'Keine Berechtigung' using errcode = '42501';
+  -- Une seule réponse pour tout partenaire invalide (null, soi-même, non membre) :
+  -- pas d'oracle sur qui est membre (remarque B.k7).
+  if p_stumm is null or p_partner is null or p_partner = ich or not public.dispo_gruppe_mitglied(p_partner) then
+    raise exception 'Partner ungültig' using errcode = '22023';
   end if;
   insert into public.dispo_dm_stumm as s (profil, partner, stumm, geaendert_am)
   values (ich, p_partner, p_stumm, now())

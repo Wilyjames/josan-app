@@ -3,7 +3,7 @@
 //  (migration 20261108240100_team_dispo_dm_stumm.sql), sous un vrai Postgres (PGlite).
 //  ① la table ne se lit ni ne s'écrit en direct (Dispo, MA, anon)
 //  ② anon et Mitarbeiter n'appellent rien ; désactivé et Testkonto refusés
-//  ③ partenaire : soi-même, un MA ou un compte hors Dispo → refusés
+//  ③ partenaire : soi-même, un MA ou un compte hors Dispo → refusés, TOUS en 22023 (pas d'oracle)
 //  ④ chacun lit SA sourdine seulement
 //  ⑤ la cloche « dispo_nachricht » d'un DM (chemin réel : glocke_senden de
 //     l'expéditeur) se TAIT chez le destinataire qui l'a mis en sourdine —
@@ -56,7 +56,7 @@ describe("dispo_dm_stumm · la sourdine d'une conversation privée", () => {
 
   it("③ partenaire : soi-même, un Mitarbeiter, un compte désactivé ou un Testkonto → refusés", async () => {
     expect(await setzen("tom", KONTEN.tom.sub, true)).toBe("22023");
-    for (const p of ["anna", "alt", "probe"]) expect(await setzen("tom", KONTEN[p].sub, true), p).toBe("42501");
+    for (const p of ["anna", "alt", "probe"]) expect(await setzen("tom", KONTEN[p].sub, true), p).toBe("22023");   // même réponse que soi-même : pas d'oracle
     expect(await setzen("tom", null, true)).toBe("22023");
   });
 

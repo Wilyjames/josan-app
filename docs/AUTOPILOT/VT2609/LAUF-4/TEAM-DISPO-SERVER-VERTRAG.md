@@ -24,7 +24,7 @@ Points 2 (Bearbeiten) et 8 (types Frage/Aufgabe/Erinnerung/Dringend) : NON faits
 
 - `dispo_dm_stumm_setzen(p_partner uuid, p_stumm boolean) → {partner, stumm}`
   - partner = un membre actif de la Disposition, jamais soi-même.
-  - Refus : soi-même ou null → 22023 ; non membre → 42501.
+  - Refus : soi-même, null, non membre → toujours 22023 (une seule réponse : pas d'oracle sur qui est membre, remarque B.k7).
 - `dispo_dm_stumm_lesen() → [{partner, stumm}]` : SES sourdines actives seulement.
 - **Effet** : la cloche du DM est fabriquée par le CLIENT (`dispoteam/logic.js#dmGlocke`, typ `dispo_nachricht`, `quelle_id` `dm:<id>…:konto:<destinataire>`) et écrite par `glocke_senden`.
   - Le trigger `trg_05_dispo_dm_stumm` (BEFORE INSERT sur `notifications`) jette cette ligne si le destinataire a coupé l'expéditeur.
@@ -36,8 +36,8 @@ Points 2 (Bearbeiten) et 8 (types Frage/Aufgabe/Erinnerung/Dringend) : NON faits
 
 - `dispo_chat_status_setzen(p_id text, p_text text, p_farbe text) → {id, ablauf_am, neu}`
   - `p_id` : `^[A-Za-z0-9_-]{6,80}$`, donné par le client. L'id rejoué par le même auteur renvoie `neu:false` ; l'id d'un autre → 42501.
-  - `p_text` : 1–200 signes (espaces resserrés), sans caractère de contrôle.
-  - `p_farbe` ∈ `#A8822F #4E5D94 #B7832F #9B2C2C #029d8f #6B4E8C #3E6680 #b5651d` (palette STC de la maquette, casse exacte).
+  - `p_text` : 1–200 signes (espaces resserrés), sans caractère de contrôle, sans emoji de santé (🤒 🤕 😷 🤧 🤮 🤢 🏥 💊 🩺 🩹 🩼 🦠 💉 → 22023 ; remarque B.k7).
+  - `p_farbe` ∈ `#a8822f #4e5d94 #b7832f #9b2c2c #029d8f #6b4e8c #3e6680 #b5651d` (palette STC de la maquette) ; casse et blancs ignorés, stockée en minuscules (remarque B.k7).
   - 10 Status vivants au plus par personne.
 - `dispo_chat_status_lesen() → [{profil, vorname, ich, gesehen, items: [{id, text, farbe, erstellt_am, ablauf_am, gesehen, gesehen_von}]}]`
   - Les miens d'abord, puis les non vus.

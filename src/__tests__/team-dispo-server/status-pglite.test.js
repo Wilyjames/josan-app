@@ -3,7 +3,8 @@
 //  (migration 20261108240200_team_dispo_status.sql), sous un vrai Postgres (PGlite).
 //  ① les tables ne se lisent ni ne s'écrivent en direct (Dispo, MA, anon)
 //  ② anon, Mitarbeiter, compte désactivé, Testkonto : refusés partout
-//  ③ texte vide / trop long / à caractère de contrôle, couleur hors palette, id mal formé : refusés
+//  ③ texte vide / trop long / à caractère de contrôle / avec un emoji de santé, couleur hors palette,
+//     id mal formé : refusés ; la couleur se compare en minuscules
 //  ④ publier ; l'id rejoué ne double rien ; l'id d'un AUTRE est refusé
 //  ⑤ les collègues le lisent (prénom, jamais l'e-mail) ; « vu » par moi ;
 //     la liste des « vu » n'est rendue qu'à l'auteur — MUTANT STATUS24_MUTANT=1
@@ -19,7 +20,7 @@ import process from "node:process";
 import { weltAufbauen, als, code, eins, KONTEN } from "../team-t2k/_welt.js";
 
 let db;
-const FARBE = "#4E5D94";
+const FARBE = "#4e5d94";
 const setzen = (n, id, t, f = FARBE) => als(db, n, () => code(db.query("select public.dispo_chat_status_setzen($1, $2, $3)", [id, t, f])));
 const lesen = (n) => als(db, n, async () => { try { return (await db.query("select public.dispo_chat_status_lesen() r")).rows[0].r; } catch (e) { return e.code; } });
 const gesehen = (n, id) => als(db, n, () => code(db.query("select public.dispo_chat_status_gesehen($1)", [id])));
@@ -57,10 +58,11 @@ describe("dispo_chat_status · le Status 24 h de la Disposition", () => {
     expect(await setzen("tom", "st-ctrl01", "a\u0007b")).toBe("22023");
     expect(await setzen("tom", "st-farb01", "Hallo", "#000000")).toBe("22023");
     expect(await setzen("tom", "kurz", "Hallo")).toBe("22023");
+    for (const e of ["🤒", "😷", "💊", "🏥", "🩺"]) expect(await setzen("tom", "st-krank-" + e.codePointAt(0), "Heute " + e + " zuhause"), e).toBe("22023");
   });
 
   it("④ publier ; l'id rejoué ne double rien ; l'id d'un autre est refusé", async () => {
-    expect(await setzen("tom", "st-tom-01", "Sicherung steht auf BS-014")).toBe("ok");
+    expect(await setzen("tom", "st-tom-01", "Sicherung steht auf BS-014", " #4e5d94 ")).toBe("ok");   // la casse et les blancs ne comptent pas
     expect(await setzen("tom", "st-tom-01", "Sicherung steht auf BS-014")).toBe("ok");
     expect(Number((await eins(db, "select count(*)::int n from public.dispo_chat_status where id = 'st-tom-01'")).n)).toBe(1);
     expect(await setzen("eva", "st-tom-01", "Fremd")).toBe("42501");
@@ -87,7 +89,7 @@ describe("dispo_chat_status · le Status 24 h de la Disposition", () => {
   });
 
   it("⑦ échu ou retiré : ne se lit plus ; retirer celui d'un autre : refusé ; la ligne reste", async () => {
-    expect(await setzen("eva", "st-eva-01", "Werkstatt-Termin T3: Mittwoch 9 Uhr", "#B7832F")).toBe("ok");
+    expect(await setzen("eva", "st-eva-01", "Werkstatt-Termin T3: Mittwoch 9 Uhr", "#B7832F")).toBe("ok");   // majuscules acceptées, stockées en minuscules
     expect(await zurueck("tom", "st-eva-01")).toBe("42501");
     expect(await zurueck("eva", "st-eva-01")).toBe("ok");
     expect(von(await lesen("tom"), "eva")).toBeUndefined();

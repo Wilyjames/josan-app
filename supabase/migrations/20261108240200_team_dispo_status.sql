@@ -26,9 +26,10 @@
 --    des « vu » n'est rendue qu'à l'auteur ; le nom affiché est le prénom
 --    (dispo_anzeige_vorname, jamais un e-mail) ;
 --  · pas de DELETE.
---  Donnée de santé (Art. 9 DSGVO, remarque C.aud-droits 8nvr sur le statut MA) :
---  le Status est un texte libre que l'auteur choisit de montrer à ses collègues
---  de la Disposition ; aucun motif ni emoji de santé n'est proposé par l'écran.
+--  Donnée de santé (Art. 9 DSGVO, remarque C.aud-droits 8nvr sur le statut MA,
+--  garde de 220150 étendue, remarque B.k7) : un texte qui porte un emoji de
+--  maladie ou de soin (🤒 🤕 😷 🤧 🤮 🤢 🏥 💊 🩺 🩹 🩼 🦠 💉) est refusé (22023).
+--  La couleur se compare en minuscules (lower/btrim), CHECK de la table en minuscules.
 -- Rejouable (if not exists / create or replace).
 -- ROLLBACK :
 --   drop function if exists public.dispo_chat_status_setzen(text, text, text);
@@ -44,7 +45,7 @@ create table if not exists public.dispo_chat_status (
   id                text primary key check (id ~ '^[A-Za-z0-9_-]{6,80}$'),
   profil            uuid not null references public.profiles (id) on delete cascade,
   text              text not null check (char_length(text) between 1 and 200 and text !~ '[[:cntrl:]]'),
-  farbe             text not null check (farbe in ('#A8822F', '#4E5D94', '#B7832F', '#9B2C2C', '#029d8f', '#6B4E8C', '#3E6680', '#b5651d')),
+  farbe             text not null check (farbe in ('#a8822f', '#4e5d94', '#b7832f', '#9b2c2c', '#029d8f', '#6b4e8c', '#3e6680', '#b5651d')),
   erstellt_am       timestamptz not null default now(),
   ablauf_am         timestamptz not null default (now() + interval '24 hours'),
   zurueckgezogen_am timestamptz,
@@ -91,6 +92,7 @@ as $$
 declare
   ich uuid := auth.uid();
   t   text := nullif(btrim(regexp_replace(coalesce(p_text, ''), '[[:space:]]+', ' ', 'g')), '');
+  f   text := lower(btrim(coalesce(p_farbe, '')));
   r   public.dispo_chat_status;
 begin
   if ich is null or not public.dispo_gruppe_mitglied(ich) then
@@ -107,7 +109,12 @@ begin
   if t is null or char_length(t) > 200 or t ~ '[[:cntrl:]]' then
     raise exception 'Status-Text ungültig' using errcode = '22023';
   end if;
-  if p_farbe is null or p_farbe not in ('#A8822F', '#4E5D94', '#B7832F', '#9B2C2C', '#029d8f', '#6B4E8C', '#3E6680', '#b5651d') then
+  -- Donnée de santé (Art. 9 DSGVO ; C.aud-droits 8nvr sur le statut MA, 220150) : aucun emoji
+  -- de maladie ou de soin dans un Status (remarque B.k7).
+  if t ~ '(🤒|🤕|😷|🤧|🤮|🤢|🏥|💊|🩺|🩹|🩼|🦠|💉)' then
+    raise exception 'Status: keine Gesundheitsangaben' using errcode = '22023';
+  end if;
+  if f not in ('#a8822f', '#4e5d94', '#b7832f', '#9b2c2c', '#029d8f', '#6b4e8c', '#3e6680', '#b5651d') then
     raise exception 'Status-Farbe nicht erlaubt' using errcode = '22023';
   end if;
   if (select count(*) from public.dispo_chat_status s
@@ -115,7 +122,7 @@ begin
     raise exception 'Zu viele Status' using errcode = '22023';
   end if;
   insert into public.dispo_chat_status (id, profil, text, farbe, erstellt_am, ablauf_am)
-  values (p_id, ich, t, p_farbe, now(), now() + interval '24 hours')
+  values (p_id, ich, t, f, now(), now() + interval '24 hours')
   returning * into r;
   return jsonb_build_object('id', r.id, 'ablauf_am', r.ablauf_am, 'neu', true);
 end;
