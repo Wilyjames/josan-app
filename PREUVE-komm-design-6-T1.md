@@ -35,3 +35,13 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
 - Les couleurs d'avatar et de groupe (C.teamAv*/teamName*, --tm-av-*, grpFarben) ne sont gardées par aucun banc.
 - KommRubriken.jsx `style={{ marginTop: 8 }}` : un style en ligne en px (7f1b condition 3) → classe + `--sp-2`.
 - dispoTeam.js : `#fff` en repli de var().
+
+## Tête eb0130cc3b (C iurx + aucj / A 3jh3) — delta 8d154cefcc..eb0130cc3b (69aa34c8c4, 1492756a28, 4aeaa243b8, passation)
+- Bancs dispoteam + lib/demo + team-aufgaben + termin : 332 verts. Rouges : ⑤ termin (connu) et le banc de perf « 1000 Nachrichten < 16 ms », qui passe seul (8/8) → instable sous charge, non compté.
+- Invariants OK ; ESLint delta 0.
+- Charte : klassen 69, schrift 52 → MAJEUR-1 inchangé.
+- Hex : 0 nouveau hors tokens.js. Nouveaux styles en ligne en px dans KommRubriken.jsx (statut Info) : `padding:"8px 0"`, `gap:10, marginTop:10`, `padding:"10px 30px"`, plus `color:var(--green)`. S'ajoutent au `marginTop: 8` → Mineur.
+- Mutants API e/f/g :
+  - E2 « dringend » retiré d'INHALT_KEYS → TUÉ (API e) ;
+  - E1 `leise` relance l'erreur au lieu du repli → SURVIT : aucun banc ne prouve le repli silencieux quand la RPC manque ;
+  - E3 `fehlt()` toujours faux (journalisation seulement) → SURVIT, sans effet visible.
