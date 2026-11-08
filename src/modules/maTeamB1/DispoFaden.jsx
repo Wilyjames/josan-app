@@ -11,6 +11,7 @@ import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig } from "./dispoFaden.js";
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
 import I from "./Ikon.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
@@ -53,9 +54,9 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
       {!nurLesen && abt && onAbteilung && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}
       {nurLesen ? <div className="mx-ro">{tt(MA_ANSICHT_SPERRWORT)}</div> : (
         <div className="mx-comp">
-          <select className="mx-team-thema" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label={tt("Thema")}>
+          <JosanWahl className="mx-team-thema" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label={tt("Thema")}>
             {Object.entries(TOPICS).map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}
-          </select>
+          </JosanWahl>
           <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") senden(); }} placeholder={tt("Nachricht an die Disposition")} aria-label={tt("Nachricht an die Disposition")} />
           <button type="button" className="mx-sendb" onClick={senden} aria-label={tt("Senden")}><I d={SENDEN} /></button>
         </div>

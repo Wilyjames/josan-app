@@ -8,7 +8,7 @@
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
 import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
@@ -74,7 +74,9 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const gesendet = useTeamMaGesendet(name);
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
   const breit = useBreit();
-  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); }, []);
+  const qc = useQueryClient();
+  // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
+  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]);
 
   const oeffne = useCallback(async (z) => {
     setFehler("");
