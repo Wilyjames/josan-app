@@ -669,9 +669,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           </details>
         )}
         {binSakra && heute && k.sakraTeil}
-        <div className="mx-sd-links">
+        <div className="mx-sd-links mx-q-links">
           {geplant && <button disabled={nurLesen} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}⚠ {tt("Problem auf dieser Baustelle melden")}</button>}
-          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}✋ {tt("Kann nicht — Einsatzleitung informieren")}</button>}
+          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}✋ {tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</button>}
           <button onClick={onNotfall}>{TEL}{tt("Notfall")}</button>
         </div>
       </div>

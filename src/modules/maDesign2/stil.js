@@ -45,6 +45,9 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-info.mx-q-klein{font-size:var(--mx-fs-sm)}
 .maapp .mx-mnav button.mx-q-ziel{width:${ZIEL};height:${ZIEL};padding:calc((${ZIEL} - var(--sp-6)) / 2);margin:calc((var(--sp-6) - ${ZIEL}) / 2);background-clip:content-box}
 .maapp .mx-wk-c.mx-q-wk b{line-height:1.2}
+.maapp .mx-sd-links.mx-q-links{align-items:stretch}
+.maapp .mx-sd-links.mx-q-links button{height:auto;min-height:calc(var(--sp-6) + var(--sp-2));padding:var(--sp-2);text-align:center;line-height:1.25;min-width:0;overflow-wrap:break-word;hyphens:manual}
+.maapp .mx-sd-links.mx-q-links button svg{flex:none}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 
