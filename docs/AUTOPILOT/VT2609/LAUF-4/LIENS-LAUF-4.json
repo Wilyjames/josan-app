@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-11-08T01:00:37.318Z",
+  "erzeugtAm": "2026-11-08T01:43:25.394Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -539,6 +539,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "information_schema.columns",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
@@ -611,6 +612,7 @@
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
       "ausgangsdokumente",
+      "dispo_dm_stumm",
       "information_schema.columns",
       "ist_zeiten",
       "kv_zeilen_domaene_index",
@@ -860,6 +862,7 @@
       "notifications"
      ],
      "liest": [
+      "app_state",
       "dispo_dm_stumm",
       "dispo_gruppe_stumm",
       "mitarbeiter",
@@ -1389,6 +1392,7 @@
      ],
      "liest": [
       "app_config",
+      "dispo_dm_stumm",
       "mitarbeiter",
       "profiles",
       "role_permissions"
@@ -1443,6 +1447,7 @@
      "liest": [
       "app_config",
       "app_state",
+      "dispo_dm_stumm",
       "mitarbeiter",
       "profiles",
       "role_permissions"
@@ -3627,6 +3632,7 @@
       "team_anforderung_verlauf"
      ],
      "liest": [
+      "dispo_dm_stumm",
       "mitarbeiter",
       "profiles"
      ]
@@ -4198,7 +4204,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 1231,
+    "fonctions": 1233,
     "triggers": 459,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
@@ -157220,7 +157226,7 @@
     "orte": [
      {
       "datei": "src/lib/rechteKatalog.js",
-      "zeile": 204,
+      "zeile": 206,
       "einheit": "c15ScharfeTuerenLesen"
      }
     ]

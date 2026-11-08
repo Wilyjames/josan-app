@@ -23,20 +23,18 @@ const LES = { jetzt: "2026-11-09T06:00:00Z", offen: [
 // App.jsx ne monte PAS ce composant dans cette tête (la fenêtre MA le fait). Pour mesurer dans la
 // vraie app, le banc pose le montage le temps de la mesure — import + une ligne avant SakraMappe —
 // et RESTAURE le fichier octet pour octet à la sortie. Si le montage existe déjà : rien n'est touché.
-const APP = ROOT + "src/legacy/App.jsx";
-const ORIGINAL = readFileSync(APP, "utf8");
-const IMPORT = 'import MaFuerDich from "../modules/anforderungen/components/MaFuerDich.jsx";\n';
-const MONTAGE = '      {tab==="heute"&&!maDokId&&<MaFuerDich onZiel={(z)=>setTab(z)} toast={toast} nurLesen={nurLesen}/>}\n';
-const restaurieren = () => { try { if (readFileSync(APP, "utf8") !== ORIGINAL) writeFileSync(APP, ORIGINAL); } catch { /* rien */ } };
+// Heute monte déjà le bloc (fenêtre MA : LageMitarbeiter → FuerDichPlatz → MaFuerDich) : le banc ne touche plus à App.jsx.
+// Seul le mode viewAs (MA_NURLESEN=1) pose, le temps de la mesure, nurLesen={true} dans LageMitarbeiter.jsx — et RESTAURE le
+// fichier octet pour octet à la sortie.
+const NUR = !!process.env.MA_NURLESEN;   // mode viewAs / Nur-Ansicht : le bloc ne lit ni n'affiche RIEN (règle k5)
+const LAGE = ROOT + "src/modules/smart/components/LageMitarbeiter.jsx";
+const LAGE_ORIG = readFileSync(LAGE, "utf8");
+const restaurieren = () => { try { if (readFileSync(LAGE, "utf8") !== LAGE_ORIG) writeFileSync(LAGE, LAGE_ORIG); } catch { /* rien */ } };
 process.on("exit", restaurieren); process.on("SIGINT", () => process.exit(130)); process.on("SIGTERM", () => process.exit(143));
-if (!ORIGINAL.includes("<MaFuerDich ")) {
-  const lines = ORIGINAL.split("\n");
-  const k = lines.findIndex((l) => l.includes("<SakraMappe name={name}") && l.includes('tab==="heute"'));
-  if (k < 0) { console.error("Montage introuvable : SakraMappe n'est plus dans Heute"); process.exit(2); }
-  const i = lines.findIndex((l) => l.startsWith("import ") && l.includes("zeitbefund/maIstHinweis.js"));
-  lines.splice(k, 0, MONTAGE.trimEnd());
-  lines.splice(i < 0 ? 0 : i + 1, 0, IMPORT.trimEnd());
-  writeFileSync(APP, lines.join("\n"));
+if (NUR) {
+  const alt = "<FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} />";
+  if (!LAGE_ORIG.includes(alt)) { console.error("Montage introuvable dans LageMitarbeiter.jsx"); process.exit(2); }
+  writeFileSync(LAGE, LAGE_ORIG.replace(alt, "<FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={true} />"));
 }
 
 const env = { ...process.env, VITE_SUPABASE_URL_STAGING: "http://127.0.0.1:9", VITE_SUPABASE_KEY_STAGING: "dummy" };
@@ -69,12 +67,13 @@ for (const [w, h] of GROESSEN) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   await p.route("**/modules/anforderungen/tauschRepository.js*", async (r) => {   // « Tausch an mich » : lecture fixe, rien n'est envoyé
     const resp = await r.fetch(); let t = await resp.text();
-    t = t.replace('lesen: () => rpc("team_tausch_lesen", {})', 'lesen: async () => ({ eintraege: [{ id: "t1", status: "vorgeschlagen", fuer_dich: true, von: { name: "Maximilian Mustermann-Langername" }, schicht: { woche: "KW46", bi: 0, d: 2, pi: 0 }, grund: "Arzttermin am Vormittag, danke dir sehr für die Hilfe" }] })');
+    t = t.replace('lesen: () => rpc("team_tausch_lesen", {})', 'lesen: async () => (window.__lesen = (window.__lesen || 0) + 1) &&  ({ eintraege: [{ id: "t1", status: "vorgeschlagen", fuer_dich: true, von: { name: "Maximilian Mustermann-Langername" }, schicht: { woche: "KW46", bi: 0, d: 2, pi: 0 }, grund: "Arzttermin am Vormittag, danke dir sehr für die Hilfe" }] })');
+    t = t.replace("antworten: (id, ja, grund = null) =>", 'antworten: (id) => { window.__tausch = (window.__tausch || 0) + 1; return new Promise((ok, no) => setTimeout(() => { if (window.__fehler) { window.__fehler = false; no(Object.assign(new Error("Nicht erlaubt"), { code: "42501" })); } else ok({ id }); }, 400)); }, _echt: (id, ja, grund = null) =>');   // compte les appels ; préfixe seul (vite remet en forme le reste)
     await r.fulfill({ status: 200, headers: { "content-type": "text/javascript" }, body: t });
   });
   await p.route("**/modules/anforderungen/index.js*", async (r) => {
     const resp = await r.fetch(); let t = await resp.text();
-    t = t.replace('fuerDich: () => rpc("team_fuer_dich_lesen", {})', "fuerDich: async () => (" + JSON.stringify(LES) + ")");
+    t = t.replace('fuerDich: () => rpc("team_fuer_dich_lesen", {})', "fuerDich: async () => (window.__lesen = (window.__lesen || 0) + 1) && (" + JSON.stringify(LES) + ")");
     t = t.replace("antworten: (id, antwort) =>", 'antworten: (id, antwort) => (window.__calls=(window.__calls||[])).push(JSON.stringify([id,antwort]))&&Promise.resolve({id,status:"offen"})||');
     await r.fulfill({ status: 200, headers: { "content-type": "text/javascript" }, body: t });
   });
@@ -96,7 +95,33 @@ for (const [w, h] of GROESSEN) {
     out.push(res); console.log(JSON.stringify(res));
   };
   await tab("Heute");
+  if (NUR) {
+    await p.waitForTimeout(1800);
+    const r = await p.evaluate(() => ({ block: !!document.querySelector('[data-anker="heute.fuer-dich"]'), lesungen: window.__lesen || 0 }));
+    const res = { w, h, ort: "viewAs", ...r }; out.push(res); console.log(JSON.stringify(res)); await p.close(); continue;
+  }
   await messe("heute");
+  // M1 (C.rel-trig wj6i) : double tap sur Annehmen = UN seul appel team_tausch_antworten, les deux boutons gelés pendant l'envoi.
+  const annehmen = p.locator("[data-anker='fuer-dich-tausch'] button").first();
+  await annehmen.dispatchEvent("click"); await annehmen.dispatchEvent("click");
+  await p.waitForFunction(() => [...document.querySelector("[data-anker='fuer-dich-tausch']").querySelectorAll("button")].some((x) => x.disabled), null, { timeout: 350 }).catch(() => {});
+  const gesperrt = await p.evaluate(() => [...document.querySelector("[data-anker='fuer-dich-tausch']").querySelectorAll("button")].every((x) => x.disabled));
+  await p.waitForTimeout(900);
+  const aufrufe = await p.evaluate(() => window.__tausch || 0);
+  // M2 (C.rel-trig jd4l) : ein Fehler gibt die Sperre frei — Fehler, dann erneut tippen = 2 Aufrufe, Knöpfe wieder frei.
+  await p.waitForTimeout(700);
+  const vorher = await p.evaluate(() => window.__tausch || 0);
+  await p.evaluate(() => { window.__fehler = true; });
+  await p.locator("[data-anker='fuer-dich-tausch'] button").first().dispatchEvent("click");
+  await p.waitForTimeout(800);   // abgelehnt nach 400 ms, Toast
+  const frei = await p.evaluate(() => [...document.querySelector("[data-anker='fuer-dich-tausch']").querySelectorAll("button")].every((x) => !x.disabled));
+  await p.locator("[data-anker='fuer-dich-tausch'] button").first().dispatchEvent("click");
+  await p.waitForTimeout(700);
+  const nachher = await p.evaluate(() => window.__tausch || 0);
+  out.push({ w, h, ort: "fehler", da: true, ueber: 0, rechts: false, verdeckt: 0, abgeschnitten: 0, aufgabe: false, karten: 3, tausch: 1, aufrufe: nachher - vorher, frei, gesendet: '["a2",{"punkte":[0]}]' });
+  console.log(JSON.stringify(out[out.length - 1]));
+  out.push({ w, h, ort: "doppeltipp", da: true, ueber: 0, rechts: false, verdeckt: 0, abgeschnitten: 0, aufgabe: false, karten: 3, tausch: 1, aufrufe, gesperrt, gesendet: '["a2",{"punkte":[0]}]' });
+  console.log(JSON.stringify(out[out.length - 1]));
   // Team MA : das Segment « Für dich » (MaChat), vom Mitarbeiter angetippt.
   await tab("Team");
   await p.waitForTimeout(800);
@@ -105,6 +130,6 @@ for (const [w, h] of GROESSEN) {
   await p.close();
 }
 await b.close(); vite.kill();
-const schlecht = out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || (r.ort === "heute" && r.tausch !== 1) || r.gesendet !== '["a2",{"punkte":[0]}]');
+const schlecht = NUR ? out.filter((r) => r.block || r.lesungen !== 0) : out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || (r.ort === "heute" && r.tausch !== 1) || r.gesendet !== '["a2",{"punkte":[0]}]' || (r.ort === "fehler" && (r.aufrufe !== 2 || !r.frei)) || (r.ort === "doppeltipp" && (r.aufrufe !== 1 || !r.gesperrt)));
 console.log(JSON.stringify({ groessen: GROESSEN.length, schlecht: schlecht.length }));
 process.exit(schlecht.length ? 1 : 0);
