@@ -308,3 +308,13 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in sr
    jetons que KOMM-9 pour .pf-foto .btn.pri (kommRubriken.css E20). */
 html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette.teamapp .btn.pri:not(:disabled){color:var(--tm-nacht)}
+
+/* KOMM-10 · css wrj6 (A 14:25Z) : le panneau Anforderungen (DispoAnforderungen dans « Anforderungen › verwalten » / « Neue Anforderung »).
+   Les boutons de .teamapp perdent leur rembourrage : la ligne .dt-anf reprend le sien (jetons --sp), le texte ne touche plus la carte ;
+   le titre est déjà dans l'en-tête du panneau (h1) — le h2 du module se tait ici ; les filtres passent à la ligne, sans rien couper. */
+#komm-maquette.teamapp .dt-anf-kopf{padding:var(--sp-2) var(--sp-3)}
+#komm-maquette.teamapp .dt-anf-leiste h2{display:none}
+#komm-maquette.teamapp .dt-anf-leiste{justify-content:flex-end}
+#komm-maquette.teamapp .dt-chips{flex-wrap:wrap;overflow:visible;margin:0;gap:var(--sp-2)}
+#komm-maquette.teamapp .dt-chip{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:999px;background:var(--flaeche)}
+#komm-maquette.teamapp .dt-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--st-ok) 14%,var(--flaeche));border-color:color-mix(in srgb,var(--st-ok) 40%,transparent)}
