@@ -234,14 +234,14 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
   const summe = reacts.reduce((s, r) => s + r.zahl, 0);
   if (m.zurueckgezogen) return (
     <div className={"m " + (mein ? "me " : "") + (first ? "first" : "")} data-m={m.id}><div className="bub">
-      {!mein && first && istGruppe && <div className="sender" style={{ color: m.nc }}>{m.name}</div>}
+      {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}</div>}
       <span className="txt del"><em>{tt("Gelöscht")}</em></span><span className="meta">{uhr(m.ts)}</span></div></div>);
   return (
     <div className={"m " + (mein ? "me " : "") + (first ? "first " : "") + (reacts.length ? "has-r" : "")} data-m={m.id}>
       {!mein && istGruppe && <span className="gav">{first && <span className="av xs" style={{ "--ab": m.ac }}>{m.ini}</span>}</span>}
       <div className={"bub " + (m.dringend ? "urgent" : "")}>
         <button type="button" className="chev" aria-label={tt("Nachrichtenmenü")} onClick={onReaktMenu}><Ic n="chev" /></button>
-        {!mein && first && istGruppe && <div className="sender" style={{ color: m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>}
+        {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>}
         {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
         {m.datei && <div className="doc"><span className="fi">{m.datei.ext}</span><span><b>{m.datei.name}</b><small>{m.datei.ext}</small></span><span className="dl"><Ic n="dl" /></span></div>}
         {m.event && <div className="event"><span className="cal"><b>{m.event.monat}</b><span>{m.event.tag}</span></span><span className="t"><b>{m.event.titel}</b><small>{m.event.zeile}</small><br /><small>{m.event.zusagen}</small></span></div>}
@@ -250,12 +250,12 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
           ? <label className={"todo " + (m.erledigt ? "done" : "")}><input type="checkbox" checked={!!m.erledigt} disabled={busy || m.erledigt || !m.aufgabeId} aria-label={tt("Erledigt")} onChange={() => onErledigt(m.roh)} /><span className="txt">{m.text}</span></label>
           : m.text ? <span className="txt"><Reich text={m.text} /></span> : null}
         {m.verweis && m.text && <div className="subl"><span><Ic n="site" />{m.verweis.label}</span></div>}
-        {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span style={{ color: "var(--green)" }}><Ic n="check" />{tt("Erledigt")}</span>}</div>}
+        {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span className="km-ok"><Ic n="check" />{tt("Erledigt")}</span>}</div>}
         {ty === "q" && m.antwort && <div className="answers"><div><b>{tt("Antwort")}:</b> {m.antwort}</div></div>}
         <span className="meta">{uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>
         {ty === "q" && !mein && !m.antwortGesehen && (m.optionen || []).length > 0 && <div className="qr">{m.optionen.map((o) => <button key={o} type="button" disabled={busy} onClick={() => onAntwort(m.roh, o)}>{o}</button>)}</div>}
         {m.best && m.best.art === "offen" && <div className="qr"><button type="button" disabled={busy} onClick={() => onErledigt(m.roh, "bestaetigen")} data-anker="team.gruppe.bestaetigen"><Ic n="check" />{tt("Gelesen und verstanden — bestätigen")}</button></div>}
-        {m.best && m.best.art !== "offen" && <div className="subl"><span style={{ color: "var(--green)" }}><Ic n="check" />{m.best.art === "erledigt" ? tt("Bestätigt") : m.best.zahl + " " + tt("Bestätigungen")}</span></div>}
+        {m.best && m.best.art !== "offen" && <div className="subl"><span className="km-ok"><Ic n="check" />{m.best.art === "erledigt" ? tt("Bestätigt") : m.best.zahl + " " + tt("Bestätigungen")}</span></div>}
         {ty === "rem" && m.erledigbar && <div className="qr"><button type="button" disabled={busy} onClick={() => onErledigt(m.roh, m.erledigbar)} data-anker="team.erinnerung.erledigt"><Ic n="check" />{tt("Als erledigt markieren")}</button></div>}
         {m.poll && <div className="poll" data-anker="team.umfrage"><div className="q">{m.poll.frage}</div>
           <div className="h"><Ic n="poll" />{tt(m.poll.geschlossen ? "Umfrage beendet" : m.poll.mehrfach ? "Wähle eine oder mehrere Optionen" : "Wähle eine Option")}</div>
@@ -785,7 +785,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       <Av z={z} />
       <span className="body">
         <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
-        <span className="l"><span className="pv">{z.mein && z.stand ? <span style={{ color: z.stand === "gelesen" ? "var(--tick)" : "var(--faint)" }}><Tick stand={z.stand} /></span> : z.wer}{ohneZeichen(tt(z.pv))}</span>
+        <span className="l"><span className="pv">{z.mein && z.stand ? <span className={"km-tick" + (z.stand === "gelesen" ? " km-gelesen" : "")}><Tick stand={z.stand} /></span> : z.wer}{ohneZeichen(tt(z.pv))}</span>
           <span className="ics">{z.pin && <Ic n="pin" />}{z.u > 0 && <span className={"badge" + (z.urg ? " urg" : "")} data-anker={z.urg ? "team.zeile.dringend" : undefined}>{z.u}</span>}
             <span className="rowmenu" role="button" tabIndex={0} aria-label={tt("Chat-Menü")} aria-haspopup="menu" data-anker={"team.zeile.menue." + z.id}
               onClick={(e) => { e.stopPropagation(); const a = e.currentTarget; setMenue((x) => (x && x.anker === a ? null : { art: "zeile", anker: a, z })); }}

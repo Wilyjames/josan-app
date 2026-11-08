@@ -4,10 +4,11 @@
    La barre latérale et la Kopfleiste de l'app restent comme elles sont (ordre de Wilfrid, 08.11).
    Ces règles n'agissent QUE lorsque l'écran Team est ouvert (:has(.teamapp)). */
 #komm-maquette.teamapp{display:block;position:relative;width:auto;height:calc(100dvh - 113px);margin:-22px -26px 0;overflow:hidden}
+/* D3 : le seul !important de la feuille — les .content du téléphone posent leur padding en !important (styles.js). */
 .content:has(#komm-maquette.teamapp){padding-bottom:0!important;overflow:hidden}
-.main:has(#komm-maquette.teamapp) .nav-faden{display:none!important}
-.content:has(#komm-maquette.teamapp) .zentrale-team{display:none!important}
-.content:has(#komm-maquette.teamapp)>.jd-band-ende{display:none!important}
+.main:has(#komm-maquette.teamapp) .nav-faden{display:none}
+.content:has(#komm-maquette.teamapp) .zentrale-team{display:none}
+.content:has(#komm-maquette.teamapp)>.jd-band-ende{display:none}
 @media (max-width:760px){#komm-maquette.teamapp{margin-left:-14px;margin-right:-14px}}
 /* Collision avec la règle globale `.av` (styles.js) : la palette pose .av en grille et l'icône de groupe à 56 % ;
    sans piste explicite, le pourcentage se résout contre une piste « auto » (≈ 14 px). La piste prend toute la pastille. */
@@ -36,10 +37,10 @@
   /* (1) le rail des rubriques se masque */
   #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
   /* (2) l'épinglé : une ligne, coupée (le toucher mène au message) */
-  #komm-maquette.teamapp .app[data-view="thread"] .pinbar{height:auto;min-height:0;padding-top:5px;padding-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #komm-maquette.teamapp .app[data-view="thread"] .pinbar{height:auto;min-height:0;padding-top:var(--sp-1);padding-bottom:var(--sp-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #komm-maquette.teamapp .app[data-view="thread"] .pinbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* (3) l'en-tête du fil sur une ligne : le nom seul, la liste des membres reste dans le menu */
-  #komm-maquette.teamapp .app[data-view="thread"] .chead{height:auto;min-height:0;padding-top:4px;padding-bottom:4px}
+  #komm-maquette.teamapp .app[data-view="thread"] .chead{height:auto;min-height:0;padding-top:var(--sp-1);padding-bottom:var(--sp-1)}
   #komm-maquette.teamapp .app[data-view="thread"] .chead .who small{display:none}
   #komm-maquette.teamapp .app[data-view="thread"] .chead .av{--s:36px}
 }
@@ -70,9 +71,9 @@
   .main:has(#komm-maquette.teamapp)>.mainbar>.mainbar-t{display:none}
   .main:has(#komm-maquette.teamapp)>.mainbar .tut-anstoss,
   .main:has(#komm-maquette.teamapp)>.mainbar .dt-kopf,
-  .main:has(#komm-maquette.teamapp)>.mainbar .m-dup{display:none!important}
+  .main:has(#komm-maquette.teamapp)>.mainbar .m-dup{display:none}
   .main:has(#komm-maquette.teamapp)>.mainbar :is(.mbt,.nbell){background:transparent;border-color:color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-elfenbein)}
-  .main:has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 14px;border-radius:999px;border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
+  .main:has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 var(--sp-3);border-radius:var(--sp-7);border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
   .content:has(#komm-maquette.teamapp)>.zentrale{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
   #komm-maquette.teamapp{height:calc(100dvh - 57px)}
 }
@@ -94,7 +95,7 @@
   #komm-maquette.teamapp #typeRow .typanh{display:inline-flex}
   #komm-maquette.teamapp .chead{height:auto;min-height:0;padding-top:0;padding-bottom:0}
   #komm-maquette.teamapp .chead .who small{display:none}
-  #komm-maquette.teamapp .chead .av{--s:32px}
+  #komm-maquette.teamapp .chead .av{--s:var(--sp-6)}
   #komm-maquette.teamapp .chead .pintog{display:inline-flex}
   #komm-maquette.teamapp .comp .crow{min-height:0;padding-top:var(--sp-1);padding-bottom:var(--sp-1)}
   #komm-maquette.teamapp .comp .crow>.ib{margin-bottom:0}
@@ -140,7 +141,7 @@
 #komm-maquette.teamapp[data-fluid] #rail{overflow-x:auto;overflow-y:hidden}
 #komm-maquette.teamapp .km-regeln-btn{display:none}
 #komm-maquette.teamapp[data-fluid] .km-regeln:not([data-auf]){display:none}
-#komm-maquette.teamapp[data-fluid] .km-regeln-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-1);padding:0;border:0;background:none;color:var(--link,var(--akzent));font:inherit;font-weight:var(--km-halb);cursor:pointer}
+#komm-maquette.teamapp[data-fluid] .km-regeln-btn{display:inline-flex;align-items:center;min-height:var(--tap);margin-top:var(--sp-1);padding:0;border:0;background:none;color:var(--link,var(--akzent));font:inherit;font-weight:var(--km-halb);cursor:pointer}
 
 /* 08.11 KOMM-DESIGN-7 · K4 (C.rel-css) : en sombre, la carte « Benachrichtigungen » passe sur les jetons sombres (comme l'épinglé) ;
    texte et lien lisibles (lien ≥ 4,5:1 sur la carte, mesuré par le banc). */
@@ -153,7 +154,7 @@
 
 /* 08.11 KOMM-DESIGN-7 · K5 (C.rel-css) : au téléphone (rail en bande), ☀ et DU ont une cible tactile d'au moins 44 × 44. */
 @media (max-width:760px), (max-height:520px) and (max-width:1000px){
-  #komm-maquette.teamapp #rail .rb.sm{min-width:44px;min-height:44px;justify-content:center}
+  #komm-maquette.teamapp #rail .rb.sm{min-width:var(--tap);min-height:var(--tap);justify-content:center}
 }
 
 /* 08.11 KOMM-DESIGN-8 · B6–B9 : les menus de la palette (showMenu : fixe, placé sous son ancre par KommMenue.jsx) et le panneau
@@ -234,3 +235,9 @@
 @media (min-width:721px) and (min-height:521px){
   #komm-maquette.teamapp .bub{font-size:var(--fs-md);line-height:1.45}
 }
+/* D2 (inventaire) : plus de couleur en ligne — le nom de l'expéditeur prend sa couleur d'annuaire par un jeton (--nc), « erledigt » /
+   « Bestätigt » et la coche de la ligne par classes. */
+#komm-maquette.teamapp .sender{color:var(--nc,var(--ink))}
+#komm-maquette.teamapp .km-ok{color:var(--green)}
+#komm-maquette.teamapp .km-tick{color:var(--faint)}
+#komm-maquette.teamapp .km-tick.km-gelesen{color:var(--tick)}

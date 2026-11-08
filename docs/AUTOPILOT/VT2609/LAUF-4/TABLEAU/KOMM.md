@@ -766,3 +766,16 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
 - E16 : au bureau .bub --fs-md / 1.45 (palette bureau team.js l.119 ; la règle téléphone l.197 sans requête l'écrasait) → « Danke! » sur une ligne.
 - BANCS : team-taps 13 géométries VERT (E9 E10 E14 E15 E16 ajoutés) ; mutants e9 e10 e16 ROUGE ; E15 sans relecture → ROUGE [5,5] ;
   komm-design-10 10/10 ; vitest KOMM : 2 rouges hors KOMM (klassen .mc-frist hérité ; modern-browser sous charge, 8/8 seul) ; eslint 0.
+
+## KOMM-DESIGN-10 · tête 3 (08.11) — dette D2, D3, D4, D6 ; D7 gardé
+- D2 : KommTeam.jsx sans couleur en ligne — expéditeur par jeton --nc, « erledigt »/« Bestätigt » .km-ok, coche de ligne .km-tick(.km-gelesen).
+  Restent en ligne des jetons seuls (--ab, --w, --nc), comme D1/B14.
+- D3 : kommRahmen.css 5 → 1 !important (.content padding-bottom : les .content du téléphone sont en !important dans styles.js) ;
+  44 → --tap, 32 → --sp-6, 4/5 → --sp-1, 999 → --sp-7, 14 → --sp-3. Restent : géométrie de la coque (113/57/22/26) et requêtes @media.
+- D4 : dispoTeam.js .dt-rail*/.dt-anf* : 4/8/12/16/44 px → jetons (valeurs identiques), repli #fff retiré (--akzent-tinte défini).
+- D6 : team.js 2353 → 1699 px : 654 valeurs à jeton EXACT (4 8 12 16 24 32 48 → --sp-*, 44 → --tap), hors conditions @media et
+  commentaires ; porte identique au centième sur les 16 vues (rendu inchangé). Les autres px (6, 10, 14, 18…) n'ont pas de jeton.
+- D7 : TeamAppRoh.jsx GARDÉ — à retirer « à la fin » (passation), Team pas fini (KOMM-9 sur les rubriques).
+- BANCS : team-taps 13 géométries VERT ; porte (bandes tol. 3) = tête 2 ; vitest KOMM + team-3css : rouges hors de cette tête — klassen
+  .mc-frist (hérité), modern-browser (charge, 8/8 seul), team-3css ①②③ (attend l'ancien montage Alle de TeamChat, remplacé par KommTeam
+  depuis KOMM-2 ; même rouge avec le dispoTeam.js d'avant) ; eslint 0.
