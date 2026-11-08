@@ -1536,3 +1536,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:24Z SYNC : coque a2ab0c2549 (propre sur les 4 têtes, pas de repush) ; hotfix 1dcb21f581 (prod 270500 + 270800). Têtes finales b1 a207, b3 7aa5, c1 366c, c2 4fb7. Fenêtres : B3-r2, B1-r8, c1-h (verdicts attendus), B.rouges (shards). SYNC A/C.
 - 14:30Z : coque 1b fa30 ✓ ×3. B1 a207 REJETÉ par dt (.jw-zeile 36 px à 568×320, styles.js L21403) → B1-r8 ; jeton styles.js demandé à A. B.hex-digue ouverte, session_013TyqLEfW3GEU1qDvAGodQy (wortlaut-444 −50 hex, coord/hex-digue).
 - 14:31Z : B1 c6004c2173 (banc jw-toucher seul) ; jeton styles.js L21403 attendu de A.
+- 14:36Z SYNC : jeton L21403 → B1-r8 ; B3 7aa5 QR levé k4 (B3 vert) ; hex-digue démarrée ; B.rouges shards.
