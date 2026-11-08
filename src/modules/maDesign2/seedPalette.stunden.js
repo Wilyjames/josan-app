@@ -44,7 +44,7 @@ function woche(monday, tage) {
     if (!bloecke.has(t.bs)) bloecke.set(t.bs, b(t.bs, ""));
     const x = bloecke.get(t.bs);
     x.titles[d] = t.bs;
-    Object.assign(x.days[d], { uhrzeit: t.u, kunde: "Auftraggeber A", anr: t.a || "", status: t.st == null ? "Erfolgreich" : t.st });
+    Object.assign(x.days[d], { uhrzeit: t.u, kunde: t.k || "Auftraggeber A", anr: t.a || "", status: t.st == null ? "Erfolgreich" : t.st });
     if (!x._p.has(PALETTE_ICH)) { const r = leereZeile(); x._p.set(PALETTE_ICH, r); x.pers.push(r); }
     x._p.get(PALETTE_ICH).perDay[d] = { funktion: t.f, gemeldet: PALETTE_ICH, abgerechnet: "", auto: "" };
   }
@@ -60,8 +60,10 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
   const weeks = ALT.map((tage, i) => woche(mon(6 - i), tage.map((k) => (k ? { bs: "BS-014 · Nordring", u: U[k], f: "150 SA", a: "A-2291" } : null))));
   // KW 45 (02.–08.11.) wie im Verlauf des Bildes
   const kw45 = woche(mon(1), [
-    { bs: "BS-021 · Hafenblock", u: "07:00-15:30", f: "200 HELFER", a: "A-2304" },
-    { bs: "BS-021 · Hafenblock", u: "07:00-15:30", f: "150 SA", a: "A-2304" },
+    // KW 45 Mo/Di BS-021 : le client qui déclenche le Leistungsnachweis (InfraGo, A-2301) — le LN BS-021 que Heute
+    // montre « Zur Unterschrift » (fragment Heute de 1b) ; le nom « Hafenblock » reste celui de la palette Plan (A 05:50Z).
+    { bs: "BS-021 · Hafenblock", u: "07:00-15:30", f: "200 HELFER", a: "A-2301", k: "InfraGo" },
+    { bs: "BS-021 · Hafenblock", u: "07:00-15:30", f: "150 SA", a: "A-2301", k: "InfraGo" },
     null,
     { bs: "BS-040 · BÜ Lindenweg", u: "22:00-06:10", f: "325 BÜP", a: "A-2280" },
     { bs: "BS-014 · Nordring", u: "07:00-15:30", f: "150 SA", a: "A-2291" },

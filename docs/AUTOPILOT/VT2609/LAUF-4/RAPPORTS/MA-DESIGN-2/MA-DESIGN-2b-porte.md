@@ -336,3 +336,9 @@ de prod acceptée). Images `coque-*.jpg` mises à jour (bureau : référence ÷ 
    - même à 12 px (+0,05 em) le mot fait ≈ 109 px pour 90 px utiles (tuile 114 − 2×12) ; sur stunden.png il
      déborde déjà le rembourrage (11 px). → décision de taille/espacement dans la palette (1b).
 Stunden 390 (coque entière) : 9,20 % (10,63 avant).
+
+## Monde (A 05:50Z) : KW 45 BS-021 → InfraGo, A-2301
+
+`seedPalette.stunden.js` : Mo 02.11 / Di 03.11 BS-021 « Hafenblock » portent maintenant le client InfraGo, A-2301
+(déclencheur du LN BS-021 « Zur Unterschrift » de Heute) ; nom gardé. Contrôle : captures coque entière Stunden 390
+et Plan 390 avant/après **identiques au pixel** (ImageChops : aucune différence).
