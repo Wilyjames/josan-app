@@ -180,3 +180,6 @@ AJOUTS d'A (16:11Z, pour la relève) :
 - Krank/frei (--mx-blass) : déjà FAIT (7868544d18, jeton clair) — L247/L250 lisent le jeton, Plan compris.
 - n°26 (MeineUnterschriften) part chez FIX-TANK : plus à MA-DESIGN.
 - 2c (82e5e0fba2, claude/ma-design-2) : ma-app.js L142, rayon .mx-day en var(--r-knopf) ; à garder si on régénère (générateur ZWEI_B déjà aligné chez 2c).
+
+## FIX-HEUTE (coord/fix-heute, depuis coord/train-ecrans-1)
+- ① a635da2de0 viewAs : check-in, Abweichung, « Nicht erhalten » ABSENTS sous nurLesen ; « Öffnen und unterschreiben » → « Öffnen » ; sans porte, ligne lisible (div), plus aucun « In dieser Ansicht nicht verfügbar » — banc heute-viewas-absent (mutant check-in grisé : rouge). Bancs adaptés à la règle : ma-cablage-checkin ③ (désarmé → absent, + garde checkinAusfuehren), knopf-mit-grund (≥ 6 → exactement 3 boutons désactivés à motif).
