@@ -313,7 +313,7 @@ export function Sheet({ titel, unter = "", onZu, children }) {
     <div className={"mx-scrim" + (an ? " on" : "")} role="presentation" onClick={onZu} />
     <div className={"mx-sheet" + (an ? " on" : "")} role="dialog" aria-modal="true" aria-label={titel} data-anker="heute.panel">
       <div className="mx-sh-h"><h3>{titel}</h3>{unter ? <small>{unter}</small> : null}
-        <button type="button" className="mx-ib0" data-anker="heute.panel.schliessen" aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
+        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
       <div className="mx-sh-b">{children}</div>
     </div></>);
 }
@@ -470,7 +470,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
   const abwBlatt = abwOffen && q && q.me ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
-    <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} /></div>
+    <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} palette onZu={() => setAbwOffen(false)} /></div>
   </Sheet> : null;
   const leise = (onAbweichung || onJosan || q) ? <div className="mx-quiet">
     {onAbweichung || q ? <button type="button" data-anker="heute.abweichung" onClick={q && q.me ? () => setAbwOffen(true) : onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
