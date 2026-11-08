@@ -9,7 +9,7 @@ Référence : `coord/uebergabe` `maquettes/palette/` (INTEGRATION.md) ; Profil n
 | Classes → palette `mx-` (script `scripts/maquette/mx-zuordnung.mjs`) | fait |
 | Module `src/modules/ma-profil/ProfilMaquette.jsx` : 14 sections, logique de MaProfil + 3 panneaux reprise | fait |
 | Bureau ≥ 1024 : 2 colonnes (comme la maquette) | fait |
-| Règles Profil absentes de la palette (`profil-ergaenzung.css`, classes mx-prof-*, jetons) | fait, décidé par A (7y0p, j8ie) |
+| Règles Profil absentes de la palette (`profilStil.js` → `<style>`, classes mx-prof-*, jetons) | fait, décidé par A (7y0p, j8ie) |
 | App.jsx : L654, L20045, L20046, L20049, L20053, L20057 (jetons cklk, 7y0p, j8ie) | commité, 22520 lignes ; repli MQ_PROFIL=false |
 
-Dernier état : 2026-11-08 — Profil branché dans l'app (bascule MQ_PROFIL), fragment seed src/modules/ma-profil/seedPalette.profil.js.
+Dernier état : 2026-11-08 — RENDU envoyé (tête 5b28c18775) ; chaîne au point fixe, banc lauf4 207/207, Profil 12/12, eslint = base.
