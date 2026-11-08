@@ -99,3 +99,22 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - W1 (jours passés) et W3 (2 semaines) restent verts. Ce sont les frontières de logic.js de 1b, déjà relevées en Majeur sur 8f4f (tbd5), et non le fait de 2b.
 - ESLint MaHeute.jsx:388/395 : hérité de 1b (24pc).
 - Verdict : 2b ACCEPTÉ pour sa part. Il hérite des deux réserves de 1b (ESLint, frontières M2), qui se lèvent avec 1b puis une refusion.
+
+## 557db37105 (6qjo) = cea7 + 4f4c (viewAs 7wro) + coque e3280666c5
+- Invariants OK. ESLint 0 sur les fichiers modifiés, et MaHeute.jsx à 0 : **24pc LEVÉ** (neuZeit et neuAvatar sont passés dans neuInTeamAnzeige.js).
+- Bancs maDesign2 + ma-design + maHeute : 236/236.
+- Mutants viewAs, 4/4 tués :
+  - S2 : feuille du jour qui garde la saisie sous nurLesen (2 rouges) ;
+  - S3 : garde saveIst retirée ;
+  - S4 : « speichern » non désactivé ;
+  - S5 : nurLesen non passé à L20011 (3 rouges).
+- **W1 et W3 restent VERTS** : logic.js est inchangé depuis 8f4f. Les frontières M2 de 1b restent DUES.
+- Rouges hérités (ordre de Wilfrid) : klassen et schrift VERTS sur cette tête (.mc-frist corrigé). Les 7 fichiers de bancs citant todoKarten, TabBadges, MaTeamHeld, ChatTermin ou mc-frist : 48/48.
+- **NOUVEAU, MAJEUR (lignée coque 1b) : gate-sweep GARDE ROUGE**, « aucune porte ne PERD un contrôle déjà vert » :
+  - dokumentAblage.unterschreiben · WRONG ACTOR et LIVE RIGHT REMOVED : gruen → ohne ;
+  - 3 tests rouges sur 40 ;
+  - bisection : fe359b50aa VERT, fcb152fd5a VERT, 789859abbb VERT (51/51 avec liens) ; ROUGE sur bb70929fc8, c6ced59223, 69ae, bb8e, 5ac8, 692, e328, cea7 et 557d ;
+  - suspects dans le delta coque : demoData() enveloppé par seedPalette (src/lib/demoData.js) et documents « palette » ajoutés à demoWeltOktober.js. Le résolveur du banc (aufrufer.mjs ablageGabaritTor → dokumentAufloesen / listWeeks) lit ce monde.
+  - Je ne l'avais pas joué sur les têtes coque acceptées plus tôt : c'est corrigé ici.
+- liens.test ⑦ : registre en retard (20 lignes), à régénérer. Mineur, train.
+- Verdict : part 2b (viewAs, ESLint) ACCEPTÉE. DUS avant le train : W1–W3 (1b) et gate-sweep (1b).
