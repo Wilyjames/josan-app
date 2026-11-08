@@ -131,3 +131,5 @@ nach 3,65 · frei 3,43 %.
 
 État 08.11 · A 10:12Z : T9 (heure et « Einschalten » assombris ≥ 4,5:1). .mc-frist défini dans maHeute/stil.js depuis ef78815fe1
 (klassen-existieren vert sur cette tête ; rouge seulement sur coord/hotfix-accueil, qui n'a pas ce commit). Team 390 × B1 : 6,93 %.
+
+- 08.11 · M22 : maHeute/stil.js 115 → 20 px bruts, maquette-tabbar.css 14 → 9, en --sp-* / --r-* (0 écart numérique, 369 + 22 déclarations résolues). Restent : trait 1px, rayon 3px (sous --r-s), largeur du côté 232px (= .mx-side), --mx-tabbar-h, @media. Banc stil-jetons (mutant tué). Mesures 390 inchangées : vor 3.85 · läuft 4.53 · nach 8.05 · frei 6.45 (masqué nach 3.65 · frei 3.43).

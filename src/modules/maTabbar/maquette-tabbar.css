@@ -12,8 +12,8 @@
 @media (min-width:1024px){
   .maapp .mx-side{
     position:fixed;top:0;bottom:0;left:0;z-index:8;overflow-y:auto;
-    padding-top:max(22px, env(safe-area-inset-top));
-    padding-left:max(14px, env(safe-area-inset-left));
+    padding-top:max(calc(var(--sp-5) - var(--sp-1) / 2), env(safe-area-inset-top));
+    padding-left:max(calc(var(--sp-3) + var(--sp-1) / 2), env(safe-area-inset-left));
   }
   .maapp:has(> .mx-side){padding-left:calc(232px + env(safe-area-inset-left, 0px))}
 }
@@ -28,5 +28,5 @@
    comme dans styles/maPremium.js (48 px de J + l'écart). Seule la position change : leurs modules ne sont pas touchés.
    Spécificité : (0,3,0) bat .maapp .jd-knopf (0,2,0) ; (0,5,0) bat ${S} .chat-fab (0,4,0) de maPremium.js. */
 .maapp{--mx-tabbar-h:60px}
-.maapp:has(> .mx-tabbar) .jd-knopf{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px)}
-.maapp:has(> .mx-tabbar) .macontent .chat-fab.chat-fab{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px + 48px + 12px)}
+.maapp:has(> .mx-tabbar) .jd-knopf{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + var(--sp-3))}
+.maapp:has(> .mx-tabbar) .macontent .chat-fab.chat-fab{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + var(--sp-3) + var(--sp-7) + var(--sp-3))}
