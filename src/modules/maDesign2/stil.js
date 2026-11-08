@@ -36,6 +36,12 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-q-pb0{padding-bottom:0}
 .maapp .mx-q-fill{flex:1}
 .maapp details.mx-q-stretch{align-items:stretch}
+/* 9nzm ② (C.rel-css) : la rangée « PSA & Sicherheit » (summary du détail, 20–23 px) → cible --mx-ziel par la zone
+   invisible centrée de M20 (::after, au moins --mx-ziel de haut, toute la largeur) : le dessin de la maquette ne bouge
+   pas (une vraie hauteur de 44 poussait le bas du panneau : dk-plan 4,23 → 5,02 %), le titre se replie librement et
+   rien n'est rogné (aucune hauteur fixe, leçon ti4p). */
+.maapp details.mx-q-stretch > summary{position:relative}
+.maapp details.mx-q-stretch > summary::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--mx-ziel));transform:translateY(-50%)}
 .maapp .mx-q-leer{padding:var(--sp-2) var(--sp-4)}
 .maapp .mx-kpi.mx-kpi.mx-kpi small.mx-q-titel{white-space:normal;overflow:visible;text-overflow:clip;hyphens:manual}
 .maapp .mx-kpi.mx-kpi b.mx-q-saldo{white-space:nowrap;font-size:var(--mx-fs-2xl)}
