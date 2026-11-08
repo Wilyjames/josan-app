@@ -68,6 +68,7 @@
       "tabelle:team_alle_erledigt"
     ],
     "20261108260700": [
+      "constraint:team_reaktionen.team_reaktionen_emoji_check",
       "constraint:team_reaktionen.team_reaktionen_schluessel_check",
       "koerper:team_reaktion_nachricht_da(p_schluessel text, p_nachricht text)",
       "koerper:team_reaktion_setzen(p_schluessel text, p_nachricht text, p_emoji text)",

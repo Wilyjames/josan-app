@@ -5,6 +5,7 @@
 //  ① Dispo et MA réagissent à un message Alle ; une seule par personne ; lesen compte
 //  ② retirer = emoji null (la ligne reste, aucun DELETE) ; lesen l'ignore
 //  ③ message absent ou retiré → 22023 ; emoji hors liste → 22023
+//  ⑤ la liste des emojis permis : les sept, ✅ compris (fonction et CHECK), sur les deux fils
 //  ④ non-membres → 42501 ; chat:konv inchangé ; une autre clé reste refusée
 //  Mutants à la fin (chacun tué). Rouge sans 260700. DONNÉES INVENTÉES.
 // ============================================================
@@ -67,6 +68,23 @@ describe("réactions sur le fil Alle", () => {
     expect(await eins(db, `select has_function_privilege('anon', 'public.team_reaktion_setzen(text, text, text)', 'execute') s,
       has_function_privilege('anon', 'public.team_reaktionen_lesen(text)', 'execute') l`)).toEqual({ s: false, l: false });
     expect(await code(db.query("insert into public.team_reaktionen (schluessel, nachricht_id, profil, emoji) values ('team:x', 'r-1', $1, '👍')", [KONTEN.ma.sub]))).toBe("23514");
+  });
+
+  // ⑤ (A, 08.11.2026) : ✅ s'ajoute aux emojis permis — la fonction ET la CHECK de table, sur les deux fils.
+  // Contre-preuve : sur 0167b28ad0 (six emojis), ✅ rend 22023.
+  it("⑤ la liste des emojis permis : exactement les sept, ✅ compris ; un sosie reste refusé", async () => {
+    const SIEBEN = ["👍", "❤️", "😂", "😮", "😢", "🙏", "✅"];
+    const def = (await eins(db, "select pg_get_constraintdef(oid) d from pg_constraint where conname = 'team_reaktionen_emoji_check'")).d;
+    expect([...def.matchAll(/'([^']*)'::text/g)].map((m) => m[1]).sort()).toEqual([...SIEBEN].sort());
+    for (const e of SIEBEN) {
+      expect([e, await setzen("ma", A, "r-1", e)]).toEqual([e, "ok"]);
+      expect(await eins(db, "select emoji from public.team_reaktionen where schluessel = $1 and nachricht_id = 'r-1' and profil = $2", [A, KONTEN.ma.sub])).toEqual({ emoji: e });
+    }
+    expect((await lesen("ma")).find((x) => x.emoji === "✅")).toMatchObject({ nachricht_id: "r-1", meine: true });
+    for (const e of ["✔️", "✔", "☑️", "✅✅", "✅️"]) expect([e, await setzen("ma", A, "r-1", e)]).toEqual([e, "22023"]);
+    expect(await setzen("ma", "chat:konv:" + B0, "m0", "✅")).toBe("ok");
+    expect(await setzen("ma", "chat:konv:" + B0, "m0", null)).toBe("ok");
+    expect(await setzen("ma", A, "r-1", "🙏")).toBe("ok");   // l'état d'avant ⑤ (②) pour la suite
   });
 });
 

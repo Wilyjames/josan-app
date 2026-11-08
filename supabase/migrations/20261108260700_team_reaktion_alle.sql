@@ -12,10 +12,14 @@
 --     est CELLE DU FIL (team_alle_mitglied, 202200 : actif, Dispo ou MA, pas de
 --     Testkonto) ; pour chat:konv, rien ne change (mêmes lignes qu'en 203100).
 --  ④ AUCUN DELETE NEUF : sur 'team:alle', retirer sa réaction garde la ligne
---     (emoji null, colonne rendue nullable ; la CHECK des 6 emojis tient) ;
+--     (emoji null, colonne rendue nullable ; la CHECK des emojis tient) ;
 --     lesen ignore emoji null et les réactions d'un message retiré. Le DELETE
 --     de 203100 (retrait sur chat:konv) est recopié tel quel, inchangé.
---  Le profil vient toujours de auth.uid() ; six emojis fixes ; jamais anon.
+--  ⑤ (A, 08.11.2026, re-revue C.aud-droits) : ✅ s'ajoute aux emojis permis —
+--     sept emojis fixes, dans team_reaktion_setzen ET dans la CHECK de table
+--     team_reaktionen_emoji_check (203100), remplacée de façon rejouable. Pour
+--     les deux fils (chat:konv et team:alle). Rien d'autre ne change.
+--  Le profil vient toujours de auth.uid() ; sept emojis fixes ; jamais anon.
 -- DROITS : objets existants seulement (droits-fuites : team_reaktion_setzen,
 --  team_reaktionen_lesen, team_reaktion_nachricht_da, team_reaktionen) ; grants
 --  inchangés. Un MA lit les réactions du fil Alle parce qu'il lit le fil (D6).
@@ -23,6 +27,9 @@
 --   alter table public.team_reaktionen drop constraint team_reaktionen_schluessel_check,
 --     add constraint team_reaktionen_schluessel_check check (schluessel ~ '^([a-z0-9_-]{1,40}:)?chat:konv:[^[:space:]]{1,200}$');
 --   (les lignes 'team:alle' doivent être archivées avant ; emoji not null : idem.)
+--   ⑤ : les lignes à ✅ archivées avant, puis
+--   alter table public.team_reaktionen drop constraint team_reaktionen_emoji_check,
+--     add constraint team_reaktionen_emoji_check check (emoji in ('👍', '❤️', '😂', '😮', '😢', '🙏'));
 -- Banc : src/__tests__/team-dispo-server-k7/reaktion-alle-pglite.test.js.
 -- =============================================================================
 
@@ -35,6 +42,15 @@ do $do$ begin
   if not exists (select 1 from pg_constraint where conname = 'team_reaktionen_schluessel_check') then
     alter table public.team_reaktionen add constraint team_reaktionen_schluessel_check
       check (schluessel = 'team:alle' or schluessel ~ '^([a-z0-9_-]{1,40}:)?chat:konv:[^[:space:]]{1,200}$');
+  end if;
+  -- ⑤ ✅ : la CHECK des emojis de 203100 (six) cède la place à la même liste plus ✅ (null reste admis : retrait Alle)
+  if exists (select 1 from pg_constraint where conname = 'team_reaktionen_emoji_check'
+              and pg_get_constraintdef(oid) not like '%✅%') then
+    alter table public.team_reaktionen drop constraint team_reaktionen_emoji_check;
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'team_reaktionen_emoji_check') then
+    alter table public.team_reaktionen add constraint team_reaktionen_emoji_check
+      check (emoji in ('👍', '❤️', '😂', '😮', '😢', '🙏', '✅'));
   end if;
 end $do$;
 
@@ -101,7 +117,7 @@ begin
      where r.schluessel = p_schluessel and r.nachricht_id = p_nachricht and r.profil = ich;
     return;
   end if;
-  if e not in ('👍', '❤️', '😂', '😮', '😢', '🙏') then
+  if e not in ('👍', '❤️', '😂', '😮', '😢', '🙏', '✅') then   -- ⑤ ✅
     raise exception 'Reaktion nicht erlaubt' using errcode = '22023';
   end if;
   insert into public.team_reaktionen (schluessel, nachricht_id, profil, emoji)
