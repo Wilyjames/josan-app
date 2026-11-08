@@ -1455,3 +1455,8 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B3 relancée (fb132094f0 toujours). Consigne « 0 entrée ajoutée » à toutes les fenêtres.
 - 11:57Z : A p9g3 → 270700 (surcharges p_ma ma:<id>, définitif) confié B.ks2-r après 270600. aud-droits pz6i : ACCEPTÉ E8 dépassé, attend tête n/m.
 - 11:58Z : B.ks2-r RENDU 270600 00c875ca7c relayé rel-trig/aud-droits/A ; gardes EXIT à venir avec 270700.
+
+## 12:03Z — SYNCHRONISATION
+- gate-sweep ROUGE depuis la coque bb70 (propriétaire 1b), train MA bloqué ; fenêtres prévenues (ne pas toucher, citer hérité).
+- ks2-r : 270700 poussé 978d4e8968, RENDU attendu (EXIT gardes 2706+2707). c2 261d7d9657 poussé ; C1 colonnes en cours.
+- B1-r7, B3, B.ks3, B.k5-r relancées pour état/RENDU.
