@@ -19,7 +19,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
     <div className="mx-chat mx-b2-team" data-anker="team.ma.gruppe">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><I id="zurueck" /></button>
-        <span className="mx-cav lg" style={{ "--c": "var(--st-info)" }}><I id="gruppe" /></span>
+        <span className="mx-cav lg" style={{ "--c": "var(--tx-muted)" }}><I id="gruppe" /></span>
         <span className="mx-tx"><b>{a.name}</b><small>{a.untertitel}</small></span>
         <button type="button" className="mx-ib0" aria-label="Info zur Gruppe" data-a="w-ginfo" onClick={onInfo}><I id="info" /></button>
       </div>
@@ -64,7 +64,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
       {infoOffen && (
         <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Info" data-a="sheet">
           <div className="mx-sh-h">
-            <span className="mx-cav lg" style={{ "--c": "var(--st-info)" }}><I id="gruppe" /></span>
+            <span className="mx-cav lg" style={{ "--c": "var(--tx-muted)" }}><I id="gruppe" /></span>
             <span><b>{a.name}</b><small>{a.infoUntertitel} · {a.mitgliederZahl}</small></span>
             <button type="button" className="mx-x" aria-label="Schließen" onClick={onInfoZu}><I id="zu" /></button>
           </div>
