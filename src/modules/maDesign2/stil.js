@@ -9,10 +9,14 @@
 //  maHeute/stil.js : la feuille de la coque (ma-app.js, 1b) n'est pas touchée.
 // ============================================================
 
+import { C } from "../../styles/tokens.js";
+
 /** La cible tactile de 44 px (règle de la maison), en jetons : 48 − 4. */
 const ZIEL = "calc(var(--sp-7) - var(--sp-1))";
 
 export const MQ2_CSS = `
+.maapp{--mx-team-ma14:${C.teamMa14};--mx-team-ma16:${C.teamMa16};--mx-team-ma18:${C.teamMa18}}
+html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:${C.teamMa16Nacht};--mx-team-ma18:${C.teamMa18Nacht}}
 .maapp .mq2-schirm{min-width:0}
 .maapp .mx-q-luft{height:var(--sp-1)}
 .maapp .mx-q-luft2{height:var(--sp-2)}
@@ -23,10 +27,10 @@ export const MQ2_CSS = `
 .maapp .mx-tic.mx-q-amber{--c:var(--st-warn);--c-s:var(--st-warn-fl)}
 .maapp .mx-av.mx-q-av{color:var(--flaeche);padding:0}
 .maapp .mx-av.mx-q-av0{background:var(--mx-team-held-b)}
-.maapp .mx-av.mx-q-av1{background:var(--lila)}
+.maapp .mx-av.mx-q-av1{background:var(--mx-team-ma16)}
 .maapp .mx-av.mx-q-av2{background:var(--mx-team-unterweisung)}
-.maapp .mx-av.mx-q-av3{background:var(--st-warn)}
-.maapp .mx-av.mx-q-av4{background:var(--st-info)}
+.maapp .mx-av.mx-q-av3{background:var(--mx-team-ma18)}
+.maapp .mx-av.mx-q-av4{background:var(--mx-team-ma14)}
 .maapp .mx-av.mx-q-ich{background:var(--mx-nacht3);padding:0}
 .maapp .mx-q-leise{color:var(--tx-muted)}
 .maapp .mx-q-voll{grid-column:1 / -1;align-items:center}
