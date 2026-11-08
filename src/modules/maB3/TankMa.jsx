@@ -3,6 +3,7 @@
 // Feuilles tkNew / tkDet / tkKonto : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent les composants existants de kraftstoff/ (KraftstoffAnfrage, MeineAnfragen).
 import { useState } from "react";
+import { tt } from "../../i18n.js";
 import useKaNummern from "./useKaNummern.js";
 import { werkstattText } from "./werkstattText.js";
 import { useBuero } from "./useBuero.js";
@@ -69,7 +70,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach schickst du den Beleg in Team."}
           </p>
-          <button className="mx-btn gold mx-hcta" data-a="tkNew" disabled={nurLesen} onClick={() => setAnsicht("neu")}>
+          <button className="mx-btn gold mx-hcta" data-a="tkNew" disabled={nurLesen} title={nurLesen ? tt("Nur lesen — in dieser Ansicht kannst du nichts ändern.") : ""} onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -146,7 +147,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                     {stufe.tage >= 14 ? "seit zwei Wochen offen" : stufe.tage >= 7 ? "seit einer Woche offen" : stufe.titel}
                   </span>
                 </span>
-                <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
+                <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} title={nurLesen ? tt("Nur lesen — in dieser Ansicht kannst du nichts ändern.") : ""} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
                   {"Senden"}
                 </button>
               </div>
