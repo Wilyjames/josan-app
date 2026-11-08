@@ -54,3 +54,4 @@ team-gruppen, team-ma-dispo-k7, team-t2k, team-reaktionen, w4, w2/m02, wache1, m
 - 08.11 : delta DM (270400). Banc 13/13, 6 mutants ; KS2_ROT=1 : 11/13 rouges (restent verts : les refus et « jamais écrit »).
   Gardes EXIT 0 (m02, wache1, droits-fuites, dispomsgs-garde, rechte-niemand, team-dispo-server-k7, komm-serveur-2 : 29 fichiers, 386 tests).
   Manifeste vergleich EXIT 0. ESLint 0. RENDU delta à B.
+- REPRENDRE ICI (08.11, tête df69fe9c00) : lot complet. En attente des verdicts C.aud-droits / C.rel-trig (transmis par B), puis des numéros définitifs d'A (270100/270200/270300/270400 provisoires). Rien à coder d'ici là.
