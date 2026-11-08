@@ -1143,3 +1143,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B2 : sous-écrans ACCEPTÉS (C.rel-k4 ftum/rpo8). Restent m1 (couleurs) et m2 (mx-sysm). Réserve de train : maTeamB1 doit être restauré depuis claude/ma-design-b1 (x2lz).
 - B3 : coque b4caf65a6e à fusionner à la place de 0908ee339e, référence bureau ramenée ×1/1,083 (s7qc).
 - Windows: B1-r3 and B3 running; B.ma2 rebuilding on a0914353a; B.k5 and B2 woken; B.k7-r waiting for A's pose; B.ma3 waiting for C.rel-cets.
+
+## 05:19Z
+- A 86v4 : Team = mise en page de l image, alignée par A1 dans la palette (.mx-trow ~77 px, .mx-cav rond 50 px, .mx-tseg en pilules) ; couleurs maison. Correctif envoyé à B1-r3 (9f4a) et B2 (a4mj) : aucune classe parallèle. Plan 2b ACCEPTÉ, C2 ACCEPTÉ, Profil ACCEPTÉ côté palette (cible tactile chez C.rel-css). Ce sont des lots de A, rien à faire pour B.
