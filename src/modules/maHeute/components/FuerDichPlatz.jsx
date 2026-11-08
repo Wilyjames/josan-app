@@ -9,5 +9,8 @@
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
 
 export default function FuerDichPlatz({ onZiel, toast, nurLesen = false }) {
+  // 08.11 · C.rel-k4 M1 : team_fuer_dich_lesen lit auth.uid(). En vue empruntée (nurLesen = viewAs), on
+  // lirait les Anforderungen du compte connecté et on les montrerait comme celles du MA regardé : pas de bloc.
+  if (nurLesen) return null;
   return <MaFuerDich onZiel={(ziel) => { if (ziel && onZiel) onZiel(ziel); }} toast={toast} nurLesen={nurLesen} />;
 }

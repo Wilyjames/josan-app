@@ -9,7 +9,7 @@ const CHAT = readFileSync(new URL("../modules/chat/components/MaChatSchichten.js
 describe("MA-App v22 · Team MA : segment Für dich", () => {
   it("App.jsx garde ses 22520 lignes", () => { expect(APP.length).toBe(22520); });
   it("le 3e bouton du sélecteur de segments", () => {
-    const l = APP.filter((x) => x.includes('onClick={()=>setSeg("fd")}>{tt("Für dich")}</button></div>'));
+    const l = APP.filter((x) => x.includes('onClick={()=>setSeg("fd")}>{tt("Für dich")}</button>'));
     expect(l.length).toBe(1);
     expect(l[0]).toContain('<button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>');
   });
@@ -21,7 +21,7 @@ describe("MA-App v22 · Team MA : segment Für dich", () => {
   });
   it("MaChatSchichten : le wrapper rend MaFuerDich pour fuerDich, sinon l'écran des Schichten", () => {
     expect(CHAT).toContain('import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";');
-    expect(CHAT).toMatch(/export default function MaChatSchichten\(props\) \{\s*if \(props\.fuerDich\)/);
+    expect(CHAT).toMatch(/export default function MaChatSchichten\(props\) \{\s*(if \(props\.gesendet\)[^\n]*\n\s*)?if \(props\.fuerDich\)/);
     expect(CHAT).toContain("einreichen({ tab: z })");
     expect(CHAT).toContain("<MaChatSchichtenInhalt {...props} />");
   });

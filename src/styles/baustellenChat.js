@@ -116,4 +116,79 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-neu:focus-visible,.tg-knopf:focus-visible,.tg-chip:focus-visible,.tg-typ:focus-visible,.tg-bestaetigen:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media (max-width:560px){.tg-aktionen,.tg-faden,.tg-eingabe{padding-left:12px;padding-right:12px}.tg-typen,.tg-leute,.tg-bild-zeile{margin-left:12px;margin-right:12px}}
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){.modal.tg-fenster{max-height:calc(100dvh - 16px)}.tg-band{padding:8px 12px}}
+/* — 07.11.2026 · B.ma2 t-1 · « Mein Status » (ChatStatus.jsx) : une carte sobre en tête du chat MA, la puce à côté du nom
+   dans la bulle. Jetons seulement, clair ET sombre ; rien de flottant ; tout se replie à 320 px. — */
+.cst-karte{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);min-width:0}
+.cst-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0;font-size:var(--fs-sm)}
+.cst-kopf>.fns{min-width:0;overflow-wrap:anywhere}
+.cst-aendern{margin-left:auto}
+.cst-puce{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:1px 8px;border-radius:999px;border:1px solid var(--linie-weich);background:color-mix(in srgb,var(--tinte) 5%,var(--flaeche));font-size:var(--fs-xxs);font-weight:600;line-height:1.5;color:var(--tx-body);white-space:normal;overflow-wrap:anywhere}
+.bub-n:has(.cst-puce){flex-wrap:wrap;row-gap:2px}
+.bub-n .cst-puce{margin-left:2px;flex:0 1 auto}
+.cst-puce.cst-gross{font-size:var(--fs-xs);padding:2px 10px}
+.cst-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.cst-vorschlaege,.cst-emojis{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.cst-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche-tief);color:var(--tinte);font:inherit;font-size:var(--fs-xs);cursor:pointer}
+.cst-emoji{min-width:40px;min-height:40px;padding:0;border-radius:999px;border:1px solid transparent;background:transparent;font-size:var(--fs-lg);line-height:1;cursor:pointer}
+.cst-emoji.an{border-color:var(--st-ok);background:color-mix(in srgb,var(--st-ok) 14%,transparent)}
+.cst-label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-xs);color:var(--tx-body);min-width:0}
+.cst-label .inp{width:100%;box-sizing:border-box;min-width:0}
+.cst-heute{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm)}
+.cst-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.cst-chip:focus-visible,.cst-emoji:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+@media (max-width:360px){.cst-karte{padding:var(--sp-2) var(--sp-3)}.cst-emoji{min-width:36px;min-height:36px}}
+/* m-ST2 (C.rel-dt, t-1) : au téléphone, le FAB ✎ du chat (56 px, fixe à droite) ne mord plus sur « Abbrechen » / « Speichern » : la rangée lui laisse sa colonne. */
+@media (max-width:620px){.cst-knoepfe{padding-right:64px}}
+/* — 07.11.2026 · B.ma2 t-2 · Umfragen (ChatUmfrage.jsx) : la carte dans la bulle (une ligne par réponse, barre de part
+   derrière le texte), le formulaire sous le fil. Jetons seulement, clair ET sombre ; cibles ≥ 40 px ; rien de flottant. — */
+.umf-karte{display:flex;flex-direction:column;gap:6px;min-width:min(240px,100%);max-width:100%}
+.umf-kopf{display:flex;align-items:flex-start;gap:6px;font-size:var(--fs-sm);line-height:1.4;min-width:0}
+.umf-frage{min-width:0;overflow-wrap:anywhere}
+.umf-hinweis{font-size:var(--fs-xxs)}
+.umf-liste{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
+.umf-option{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer;overflow:hidden;box-sizing:border-box}
+.umf-option.an{border-color:var(--st-ok)}
+.umf-option:disabled{cursor:default}
+.umf-balken{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--st-ok) 16%,transparent);pointer-events:none}
+.umf-marke,.umf-text,.umf-zahl{position:relative}
+.umf-marke{flex:0 0 auto;color:var(--tx-muted)}
+.umf-option.an .umf-marke{color:var(--st-ok)}
+.umf-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.umf-zahl{flex:0 0 auto;font-size:var(--fs-xxs);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx-body)}
+.umf-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:var(--fs-xxs)}
+.umf-beenden{min-height:32px}
+.umf-option:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.umf-form{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-2);padding:var(--sp-3);border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);min-width:0}
+.umf-form-kopf{font-size:var(--fs-sm)}
+.umf-form-zeile{display:flex;align-items:center;gap:6px;min-width:0}
+.umf-form-zeile .inp{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box}
+.umf-weg{flex:0 0 auto;min-width:40px;min-height:40px}
+.umf-plus{align-self:flex-start;min-height:40px}
+/* — 07.11.2026 · B.ma2 t-3 · Sprachnachrichten (ChatSprache.jsx) : 🎤 dans la rangée d'envoi, la barre de prise qui la
+   remplace, le lecteur dans la bulle (▶, forme d'onde qui avance, durée). Jetons seulement ; cibles ≥ 40 px. — */
+.spr-mikro{min-width:40px;min-height:40px}
+/* MJ-S1 (C.rel-dt, t-3) : le libellé « Anhängen » (77 px) débordait du rond de 42 px du 📎 et recouvrait le 🎤 voisin.
+   Dans la rangée, le 📎 garde son seul pictogramme ; le nom reste lu par aria-label et title. */
+.chat-send-row .chat-anh-txt{display:none}
+.spr-leiste{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.spr-block{display:flex;flex:1 1 100%;flex-direction:column;gap:6px;min-width:0}
+.spr-knopf{min-width:40px;min-height:40px}
+.spr-senden{min-width:44px;min-height:44px}
+.spr-punkt{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--st-gefahr)}
+@media (prefers-reduced-motion:no-preference){.spr-punkt{animation:spr-blink 1s steps(2,start) infinite}}
+@keyframes spr-blink{to{opacity:.35}}
+.spr-zeit,.spr-dauer{flex:0 0 auto;font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.spr-pegel,.spr-welle{display:inline-flex;align-items:center;gap:1px;min-width:0;overflow:hidden;height:24px}
+.spr-pegel{flex:1 1 60px}
+.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--tx-muted)}
+.spr-welle i.an{background:var(--st-ok)}
+.spr-max,.spr-status{font-size:var(--fs-xxs);min-width:0}
+.spr-vorhoeren{flex:1 1 160px;min-width:0;max-width:100%;height:40px}
+.spr-fehler{flex:1 1 100%}
+.spr-blase{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:min(200px,100%);max-width:100%}
+.spr-play{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--st-ok);color:var(--flaeche);font-size:var(--fs-md);line-height:1;cursor:pointer}
+.spr-play:disabled{opacity:.6;cursor:default}
+.spr-play:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.spr-welle{flex:1 1 80px}
+.spr-nv{flex:1 1 100%}
 `;

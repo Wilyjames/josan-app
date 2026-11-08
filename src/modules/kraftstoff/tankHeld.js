@@ -55,3 +55,13 @@ export function zurAnfrageScrollen(id, doc = typeof document !== "undefined" ? d
   if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return true; }
   return false;
 }
+
+/** La frise d'une Anfrage (maquette v22, détail) : eingereicht → angenommen →
+ *  Beleg erhalten → abgeschlossen ; « ausgezahlt » compte comme angenommen ;
+ *  refusée : eingereicht → abgelehnt. `aktiv` = index de l'étape atteinte. */
+export const FRISE_SCHRITTE = Object.freeze(["eingereicht", "angenommen", "Beleg erhalten", "abgeschlossen"]);
+export function anfrageFrise(status) {
+  if (status === "abgelehnt") return { abgelehnt: true, schritte: ["eingereicht", "abgelehnt"], aktiv: 1 };
+  const i = { eingereicht: 0, angenommen: 1, ausgezahlt: 1, beleg_erhalten: 2, abgeschlossen: 3 }[status];
+  return { abgelehnt: false, schritte: [...FRISE_SCHRITTE], aktiv: i == null ? 0 : i };
+}

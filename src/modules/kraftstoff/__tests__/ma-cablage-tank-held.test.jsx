@@ -8,7 +8,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { tankUebersicht, mahnStufeZu, anfrageTitel } from "../tankHeld.js";
+import { tankUebersicht, mahnStufeZu, anfrageTitel, anfrageFrise } from "../tankHeld.js";
+import AnfrageFrise from "../components/AnfrageFrise.jsx";
 import KraftstoffHeld from "../components/KraftstoffHeld.jsx";
 
 const JETZT = new Date("2026-11-09T10:00:00+01:00");
@@ -56,5 +57,16 @@ describe("Tank · héros et relances", () => {
     expect(app).toMatch(/<KraftstoffBereich ohneZurueck=\{!!nur\}/);
     const b = readFileSync(new URL("../components/KraftstoffBereich.jsx", import.meta.url), "utf8");
     expect(b).toContain("onZurueck && !ohneZurueck &&");
+  });
+  it("⑤ la frise du détail (maquette v22) : eingereicht → angenommen → Beleg erhalten → abgeschlossen ; abgelehnt à part", () => {
+    expect(anfrageFrise("eingereicht").aktiv).toBe(0);
+    expect(anfrageFrise("ausgezahlt").aktiv).toBe(1);
+    expect(anfrageFrise("beleg_erhalten").aktiv).toBe(2);
+    expect(anfrageFrise("abgeschlossen").aktiv).toBe(3);
+    expect(anfrageFrise("abgelehnt")).toEqual({ abgelehnt: true, schritte: ["eingereicht", "abgelehnt"], aktiv: 1 });
+    const html = renderToStaticMarkup(<AnfrageFrise status="ausgezahlt" />);
+    expect((html.match(/<li class="on"/g) || []).length).toBe(2);
+    expect(html).toContain("Beleg erhalten");
+    expect(readFileSync(new URL("../components/MeineAnfragen.jsx", import.meta.url), "utf8")).toContain("<AnfrageFrise status={a.status} />");
   });
 });

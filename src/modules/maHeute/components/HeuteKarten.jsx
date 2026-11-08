@@ -2,7 +2,7 @@
 //  07.11.2026 · LAUF 4 · fenêtre MA — HEUTE : semaine Mo–So, « Neu in Team »,
 //  « Alles zur Schicht » en lignes compactes (maquette v22). Purs : aucun hook.
 // ============================================================
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { stilEinsetzen } from "../stil.js";
 import { alleszurSchichtZeilen } from "../logic.js";
@@ -41,41 +41,116 @@ const zeitVon = (ts) => {
   return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 };
 
-export function NeuInTeam({ nachrichten = [], ungelesen = 0, onTeam }) {
+export function NeuInTeam({ nachrichten = null, eintraege = null, ungelesen = 0, onTeam }) {
   useEffect(() => { stilEinsetzen(); }, []);
+  const L = eintraege || (nachrichten || []).map((m) => ({ id: m.id, art: "dispo", wer: "Disposition", wo: "", text: m.text || "", ts: m.ts }));
+  const AV = { dispo: "D", baustelle: "B", abteilung: "A" };
   return (
     <section className="mc-karte" data-anker="heute.neu-in-team">
       <div className="mc-sec"><h3>{tt("Neu in Team")}</h3>
         <small>{ungelesen > 0 ? `${ungelesen} ${tt("ungelesen")}` : tt("alles gelesen")}</small>
         {onTeam && <button type="button" className="mc-r" data-anker="heute.neu-in-team.oeffnen" onClick={onTeam}>{tt("Team öffnen")}</button>}</div>
-      {nachrichten.length ? nachrichten.map((m) => (
-        <div key={m.id} className="mc-msg" data-anker="heute.neu-in-team.msg">
-          <span className="mc-av" aria-hidden="true">D</span>
-          <span className="mc-tx"><b>{tt("Disposition")}</b><span>{zeitVon(m.ts)}</span><p>{m.text || ""}</p></span>
+      {L.length ? L.map((m) => (
+        <div key={m.id} className="mc-msg" data-anker="heute.neu-in-team.msg" data-art={m.art}>
+          <span className="mc-av" aria-hidden="true">{AV[m.art] || "•"}</span>
+          <span className="mc-tx"><b>{tt(m.wer)}{m.wo ? ` · ${m.wo}` : ""}</b><span>{zeitVon(m.ts)}</span><p>{m.text}</p></span>
         </div>)) : <p className="mc-lead">{tt("Noch keine Nachrichten.")}</p>}
     </section>
   );
 }
 
-export function AllesZurSchicht({ ms, chatUngelesen = 0, onChat }) {
+/** Le panneau d'une ligne : ce que la Mappe sait de cette section, lu tel quel. */
+function SchichtPanelInhalt({ k, ms, onDokument }) {
+  const liste = (x) => (x && Array.isArray(x.liste) ? x.liste : []);
+  const e = ms.einsatz || {};
+  if (k === "kontakte") {
+    const L = liste(ms.kontakte);
+    return L.length ? <ul className="mc-pl">{L.map((x, i) => (
+      <li key={i} data-anker="heute.panel.kontakt"><b>{x.name || tt("ohne Namen")}</b>{x.label ? <small> · {tt(x.label)}</small> : null}
+        {x.telefon ? <a className="mc-btn" href={`tel:${String(x.telefon).replace(/\s+/g, "")}`}>📞 {x.telefon}</a> : <small> · {tt("keine Nummer hinterlegt")}</small>}</li>))}</ul>
+      : <p className="mc-lead">{tt("Für diese Schicht ist kein Kontakt hinterlegt.")}</p>;
+  }
+  if (k === "hinweise") {
+    const L = liste(ms.hinweise);
+    return L.length ? <ul className="mc-pl">{L.map((h, i) => (
+      <li key={i} data-anker="heute.panel.hinweis">{h.kritisch ? "⚠ " : ""}{h.text}{h.kategorieLabel ? <small> · {tt(h.kategorieLabel)}</small> : null}</li>))}</ul>
+      : <p className="mc-lead">{tt("Für diese Schicht ist kein Hinweis hinterlegt.")}</p>;
+  }
+  if (k === "massnahme") {
+    const F = [["Baustelle", e.baustelle], ["Kunde", e.kunde], ["A-Nr.", e.anr], ["Funktion", e.funktion], ["Treffpunkt", e.treffpunkt], ["Ansprechpartner", e.ansprechpartner], ["Uhrzeit", e.uhrzeit]].filter(([, v]) => v);
+    return <dl className="mc-dl">{F.map(([t, v]) => <div key={t}><dt>{tt(t)}</dt><dd>{v}</dd></div>)}</dl>;
+  }
+  if (k === "dokumente") {
+    const L = liste(ms.dokumente);
+    return L.length ? <ul className="mc-pl">{L.map((d) => (
+      <li key={d.id || d.wort} data-anker="heute.panel.dokument"><b>{tt(d.wort || "Dokument")}</b>
+        {d.version ? <small> · {tt("Version")} {d.version}</small> : null}
+        {onDokument && d.id ? <button type="button" className="mc-mini" onClick={() => onDokument(d.id)}>
+          {Array.isArray(d.fuerMich) && d.fuerMich.length && d.offen > 0 ? tt("Öffnen und unterschreiben") : tt("Öffnen")}</button> : null}</li>))}</ul>
+      : <p className="mc-lead">{tt("Für diese Schicht liegt kein Dokument vor.")}</p>;
+  }
+  if (k === "material") {
+    const m = ms.material || {};
+    const P = Array.isArray(m.posten) ? m.posten : (Array.isArray(m.erwartet) ? m.erwartet.map((x) => ({ name: typeof x === "string" ? x : (x && x.name) || "" })) : []);
+    return P.length ? <ul className="mc-pl">{P.map((p, i) => (
+      <li key={i} data-anker="heute.panel.material"><b>{p.name}</b>{p.menge != null ? <small> · {p.menge}{p.einheit ? " " + p.einheit : ""}</small> : null}</li>))}</ul>
+      : <p className="mc-lead">{tt("Für diese Schicht ist kein Material geplant.")}</p>;
+  }
+  return null;
+}
+
+export function AllesZurSchicht({ ms, chatUngelesen = 0, onChat, onDokument, startOffen = null }) {
   useEffect(() => { stilEinsetzen(); }, []);
+  const [offen, setOffen] = useState(startOffen);
+  useEffect(() => {
+    if (!offen || typeof document === "undefined") return undefined;
+    const esc = (ev) => { if (ev.key === "Escape") setOffen(null); };
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [offen]);
   const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen });
   if (!zeilen.length) return null;
-  const geh = (z) => {
-    if (!z.ziel) { if (onChat) onChat(); return; }
-    try { const el = document.querySelector(`[data-anker="${z.ziel}"]`) || document.querySelector('[data-anker="sakra-mappe"]');
-      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ }
-  };
+  const z0 = offen ? zeilen.find((z) => z.k === offen) : null;
   return (
     <section className="mc-karte" data-anker="heute.alles-zur-schicht">
       <div className="mc-sec"><h3>{tt("Alles zur Schicht")}</h3><small>{ms.einsatz.baustelle}</small></div>
       {zeilen.map((z) => (
-        <button key={z.k} type="button" className="mc-zeile" data-anker="heute.alles-zur-schicht.zeile" data-k={z.k} onClick={() => geh(z)}>
+        <button key={z.k} type="button" className="mc-zeile" data-anker="heute.alles-zur-schicht.zeile" data-k={z.k}
+          aria-haspopup={z.k === "chat" ? undefined : "dialog"}
+          onClick={() => { if (z.k === "chat") { if (onChat) onChat(); } else setOffen(z.k); }}>
           <span className="mc-ic" aria-hidden="true">{z.ic}</span>
           <span className="mc-tx"><b>{tt(z.t)}</b><small>{z.s}</small></span>
           {z.n > 0 && <span className={"mc-cnt" + (z.dringend ? " u" : "")}>{z.n}</span>}
           <span aria-hidden="true">›</span>
         </button>))}
+      {z0 && <div className="mc-sheet-grund" data-anker="heute.panel" role="presentation" onClick={(ev) => { if (ev.target === ev.currentTarget) setOffen(null); }}>
+        <div className="mc-sheet" role="dialog" aria-modal="true" aria-label={tt(z0.t)} data-k={z0.k}>
+          <div className="mc-sec"><h3><span aria-hidden="true">{z0.ic}</span> {tt(z0.t)}</h3><small>{ms.einsatz.baustelle}</small>
+            <button type="button" className="mc-r" data-anker="heute.panel.schliessen" onClick={() => setOffen(null)}>{tt("Schließen")}</button></div>
+          <SchichtPanelInhalt k={z0.k} ms={ms} onDokument={onDokument ? (id) => { setOffen(null); onDokument(id); } : null} />
+        </div>
+      </div>}
+    </section>
+  );
+}
+
+/** « Heute frei » (maquette v22) : pas de Schicht aujourd'hui ; la porte vers la prochaine.
+ *  `fristHeute` (fristHeuteZahl) : 0 → « Nichts mit Frist heute » ; n → « n mit Frist heute » ;
+ *  null (on ne sait pas) → seulement « Erhol dich gut. ». Jamais une phrase en dur sans donnée. */
+export function HeuteFrei({ naechste = null, onPlan = null, fristHeute = null }) {
+  useEffect(() => { stilEinsetzen(); }, []);
+  const text = naechste ? [naechste.wochentag, naechste.von, naechste.baustelle].filter(Boolean).join(" · ") : "";
+  return (
+    <section className="mc-held" data-anker="heute.frei">
+      <div className="mc-k">{tt("Heute")}</div>
+      <h2>{tt("Heute frei")}</h2>
+      {fristHeute === 0 ? <p className="mc-hp" data-anker="heute.frei.frist" data-n="0">{tt("Erhol dich gut. Nichts mit Frist heute.")}</p>
+        : <p className="mc-hp">{tt("Erhol dich gut.")}{fristHeute > 0
+          ? <> <b className="mc-frist" data-anker="heute.frei.frist" data-n={fristHeute}>{fristHeute} {tt("mit Frist heute")}</b></> : null}</p>}
+      {naechste ? <div className="mc-acts">
+        {onPlan ? <button type="button" className="mc-btn" data-anker="start.ma.naechste" onClick={onPlan}>📅 {tt("Nächste Schicht")}: {text}</button>
+          : <span className="mc-btn" data-anker="start.ma.naechste">📅 {tt("Nächste Schicht")}: {text}</span>}
+      </div> : <p className="mc-lead">{tt("Keine Schicht geplant")}</p>}
     </section>
   );
 }

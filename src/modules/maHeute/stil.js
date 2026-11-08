@@ -80,6 +80,29 @@ export const MA_CABLAGE_CSS = `
 .maapp .mc-fg .mc-acts>*{flex:1 1 140px}
 .maapp .mc-kw{font-size:12px;color:var(--tx-muted)}
 .maapp .mc-ns{font-size:12px;color:var(--tx-muted);display:inline-flex;align-items:center;gap:4px}
+.maapp .mc-frise{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:11px;color:var(--tx-muted)}
+.maapp .mc-frise.nein{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maapp .mc-frise li{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.maapp .mc-frise li i{display:block;height:4px;border-radius:2px;background:var(--linie)}
+.maapp .mc-frise li.on{color:var(--tinte);font-weight:600}
+.maapp .mc-frise li.on i{background:var(--akzent)}
+.maapp .mc-frise.nein li.on i{background:var(--st-gefahr)}
+.maapp .mc-sheet-grund{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:color-mix(in srgb,var(--tinte) 45%,transparent)}
+.maapp .mc-sheet{width:100%;max-width:640px;max-height:85vh;overflow:auto;background:var(--flaeche);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.maapp .mc-pl{list-style:none;margin:0;padding:0}
+.maapp .mc-pl li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--linie-weich,var(--linie));overflow-wrap:anywhere}
+.maapp .mc-pl li:first-child{border-top:0}
+.maapp .mc-pl li small{color:var(--tx-muted)}
+.maapp .mc-pl li .mc-btn,.maapp .mc-pl li .mc-mini{margin-left:auto}
+.maapp .mc-dl{margin:0}
+.maapp .mc-dl>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--linie-weich,var(--linie))}
+.maapp .mc-dl>div:first-child{border-top:0}
+.maapp .mc-dl dt{color:var(--tx-muted)}
+.maapp .mc-dl dd{margin:0;overflow-wrap:anywhere;color:var(--tinte)}
+@media (min-width:721px){
+.maapp .mc-sheet-grund{align-items:center}
+.maapp .mc-sheet{border-radius:18px}
+}
 @media (min-width:721px){
 .maapp .mc-stat>button{min-height:64px;padding:10px 14px}
 .maapp .mc-tag{min-height:68px;font-size:12px}

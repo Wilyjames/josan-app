@@ -23,6 +23,7 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay, DAYS_S, montagVonWeekTag } from "../../lib/dates.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
+import { spracheFeld } from "./sprache/vertrag.js";   // B.ma2 t-3
 import { maByName } from "../../lib/lohn.js";
 // 04.09.2026 — ronde ABC : le droit d'écrire sur un fil de chantier depuis la
 // Disposition (S61) vient de la MATRICE, jamais d'une liste recopiée ici.
@@ -748,7 +749,7 @@ export function abteilungEmpfaenger(konvId, vonRolle = null) {
 // ------------------------------------------------------------
 /** Fabrique un message de chat normalisé (groupe ou privé). `dateiId` référence
  *  une pièce jointe (photo d'accès, LN, défaut matériel) stockée via saveFile. */
-export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel } = {}) {
+export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel, umfrageId, sprache } = {}) {
   // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
   // 02.09.2026, agents) : l'id était fabriqué par le message LUI-MÊME
   // (Date.now + Math.random), donc l'appelant ne pouvait proposer aucune clé
@@ -770,6 +771,10 @@ export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, date
     dateiId: dateiId || null,
     gepinnt: !!gepinnt,
     gelesenVon: [],
+    // 07.11.2026 · B.ma2 t-2 : l'Umfrage (ma_chat_umfragen) que la bulle porte ; seulement si elle existe.
+    ...(clean(umfrageId) ? { umfrageId: clean(umfrageId) } : {}),
+    // 07.11.2026 · B.ma2 t-3 : la Sprachnachricht (ma_chat_sprachnachrichten) — id, durée, forme d'onde ; jamais le son.
+    ...(spracheFeld(sprache) ? { sprache: spracheFeld(sprache) } : {}),
   };
 }
 
