@@ -1,3 +1,4 @@
+import { uebergabeNochUnterwegs } from "../material/logic.js";
 // Le salut et les initiales de l'en-tête MA (MaKopf).
 // Salut : après la Schicht « Gute Arbeit » (heute-nach.png), sinon selon l'heure — les mots déjà
 // traduits de la maison (Schöne Nacht / Guten Morgen / Hallo / Guten Tag / Guten Abend).
@@ -14,4 +15,19 @@ export function initialen(name = "") {
   if (ziffern) return ziffern[1];
   const t = n.split(/\s+/).filter(Boolean);
   return ((t[0] || "")[0] || "").toUpperCase() + ((t.length > 1 ? t[t.length - 1][0] : "") || "").toUpperCase();
+}
+
+// Hors Heute, la palette dit le TITRE de l'écran sous « date · KW » (dk-plan.png « Mo., 09.11.2026 / Plan ») ;
+// le salut ne vit que sur Heute (A 04:38Z). Un onglet inconnu garde le salut.
+const TITEL = { plan: "Plan", stunden: "Stunden", team: "Team", tank: "Tank", material: "Material", profil: "Profil" };
+export function kopfTitel(tab) { return tab && tab !== "heute" ? TITEL[tab] || null : null; }
+
+// Material (Alles zur Schicht) : la pastille dit ce qui demande un geste — les Übergaben am Einsatzort
+// encore à confirmer (heute-vor.png « 1 », rouge), la même règle que MaterialMaBereich
+// (uebergabeNochUnterwegs + destinataire = moi, par id ou par nom). Pas de geste → pas de pastille.
+export function offeneUebergaben(bewegungen, meId = "", name = "") {
+  if (!Array.isArray(bewegungen)) return 0;
+  const id = String(meId || "").trim(), nm = String(name || "").trim().toLowerCase();
+  const mir = (b) => (!!id && String(b.empfaengerId || "").trim() === id) || (!!nm && String(b.empfaenger || "").trim().toLowerCase() === nm);
+  return bewegungen.filter((b) => b && mir(b) && uebergabeNochUnterwegs(b, bewegungen)).length;
 }

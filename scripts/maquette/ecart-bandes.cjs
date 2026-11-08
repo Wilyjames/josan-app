@@ -5,10 +5,17 @@
 // À donner AVEC le chiffre brut d'ecart.cjs, jamais à sa place.
 // Usage : node scripts/maquette/ecart-bandes.cjs <maquette.png> <app.png> <diff.png> [seuil%=5] [bande=120] [fenetre=60] [tolérance=24]
 //  · la maquette est mise à la largeur de l'app (les images ecrans/*.png sont agrandies) ;
-//  · sortie « ECART_BANDES 3.12 % (…) » ; code 0 sous le seuil, 1 au-dessus.
+//  · sortie « ECART_BANDES 3.12 % (…) » ; code 0 sous le seuil, 1 au-dessus ;
+//  · --tolerance N : la règle d'ecart.cjs (2b, A 08.11 04:08Z) appliquée APRÈS le recalage de chaque bande —
+//    un pixel est égal si un voisin de l'autre image à ≤ N px est dans la tolérance par canal, dans les
+//    deux sens. Mesure qui fait foi (A, 04:19Z) : bandes 120 px recalées + --tolerance 3, seuil < 5 %.
 const fs = require("fs");
 const { PNG } = require("pngjs");
-const [, , fa, fb, out, seuil = "5", bandeS = "120", fenS = "60", tolS = "24"] = process.argv;
+const args = process.argv.slice(2);
+let rayon = 0;
+const ti = args.indexOf("--tolerance");
+if (ti >= 0) { rayon = Math.max(0, parseInt(args[ti + 1], 10) || 0); args.splice(ti, 2); }
+const [fa, fb, out, seuil = "5", bandeS = "120", fenS = "60", tolS = "24"] = args;
 if (!out) { console.error("usage: <maquette.png> <app.png> <diff.png> [seuil%] [bande] [fenetre] [tolérance]"); process.exit(2); }
 const A0 = PNG.sync.read(fs.readFileSync(fa)), B = PNG.sync.read(fs.readFileSync(fb));
 // mise à l'échelle de la maquette (moyenne de boîte) à la largeur de l'app
@@ -24,6 +31,13 @@ const t = +tolS, H = +bandeS, F = +fenS, W = B.width;
 const px = (I, x, y) => (y * I.width + x) * 4;
 const anders = (ya, yb, x) => { const i = px(A, x, ya), j = px(B, x, yb);
   return Math.abs(A.data[i] - B.data[j]) > t || Math.abs(A.data[i + 1] - B.data[j + 1]) > t || Math.abs(A.data[i + 2] - B.data[j + 2]) > t; };
+// voisin de Q à ≤ rayon px de (x, yq) égal au pixel de P en (x, yp)
+const nah = (P, yp, Q, yq, x) => { const i = px(P, x, yp);
+  for (let dy = -rayon; dy <= rayon; dy++) { const yy = yq + dy; if (yy < 0 || yy >= Q.height) continue;
+    for (let dx = -rayon; dx <= rayon; dx++) { const xx = x + dx; if (xx < 0 || xx >= W) continue; const j = px(Q, xx, yy);
+      if (Math.abs(P.data[i] - Q.data[j]) <= t && Math.abs(P.data[i + 1] - Q.data[j + 1]) <= t && Math.abs(P.data[i + 2] - Q.data[j + 2]) <= t) return true; } }
+  return false; };
+const verschieden = (ya, y, x) => ya < 0 || ya >= A.height || (anders(ya, y, x) && !(rayon > 0 && nah(A, ya, B, y, x) && nah(B, y, A, ya, x)));
 const D = new PNG({ width: W, height: B.height });
 let n = 0, gesamt = 0, versatz = 0;
 for (let y0 = 0; y0 < B.height; y0 += H) {
@@ -36,7 +50,7 @@ for (let y0 = 0; y0 < B.height; y0 += H) {
   }
   versatz = best.dy;
   for (let y = y0; y < y0 + h; y++) for (let x = 0; x < W; x++) {
-    const ya = y + versatz, j = px(B, x, y), bad = ya < 0 || ya >= A.height || anders(ya, y, x);
+    const ya = y + versatz, j = px(B, x, y), bad = verschieden(ya, y, x);
     const g = Math.round((B.data[j] + B.data[j + 1] + B.data[j + 2]) / 3 * 0.25 + 190);
     if (bad) { n++; D.data[j] = 230; D.data[j + 1] = 30; D.data[j + 2] = 60; } else { D.data[j] = D.data[j + 1] = D.data[j + 2] = g; }
     D.data[j + 3] = 255;
@@ -45,5 +59,5 @@ for (let y0 = 0; y0 < B.height; y0 += H) {
 }
 fs.writeFileSync(out, PNG.sync.write(D));
 const pct = n / gesamt * 100;
-console.log(`ECART_BANDES ${pct.toFixed(2)} % (${n}/${gesamt} px, bandes ${H} px recalées ±${F}, décalage final ${versatz} px) → ${out}`);
+console.log(`ECART_BANDES ${pct.toFixed(2)} % (${n}/${gesamt} px, bandes ${H} px recalées ±${F}${rayon ? `, --tolerance ${rayon}` : ""}, décalage final ${versatz} px) → ${out}`);
 process.exit(pct < +seuil ? 0 : 1);

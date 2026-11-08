@@ -42,18 +42,20 @@ const Z = {
 
 const zuDok = (id, wort, baustelle, von, bis, version, u, n, fuer, art, fehlt) => ({ id, wort, baustelle, von, bis, version, gabarit: true,
   unterschrieben: u, imApp: n, fuerMich: Array.from({ length: fuer }, (_, i) => i), art, fehlt, vorlage: wort.toLowerCase() });
-const zu = (mitLn014 = true) => ({ gemessen: true, liste: [
+// läuft / nach : la Kontrolle BS-014 est signable (1/2 · 1 zu unterschreiben), comme sur heute-waehrend/nach.png.
+const zu = (mitLn014 = true, kontrolleOffen = false) => ({ gemessen: true, liste: [
   zuDok("ln021", "Leistungsnachweis", "BS-021", "2026-11-02", "2026-11-03", 2, 2, 5, 2, "unterschreiben"),
   zuDok("cl014", "Checkliste", "BS-014", "2026-11-09", "2026-11-10", 1, 2, 3, 1, "unterschreiben"),
-  zuDok("kb014", "Kontrolle", "BS-014", "2026-11-09", "2026-11-09", 1, 0, 2, 0, "wartet", ["Feststellungen des Kontrolleurs"]),
+  kontrolleOffen ? zuDok("kb014", "Kontrolle", "BS-014", "2026-11-09", "2026-11-09", 1, 1, 2, 1, "unterschreiben")
+    : zuDok("kb014", "Kontrolle", "BS-014", "2026-11-09", "2026-11-09", 1, 0, 2, 0, "wartet", ["Feststellungen des Kontrolleurs"]),
   ...(mitLn014 ? [zuDok("ln014", "Leistungsnachweis", "BS-014", "2026-11-09", "2026-11-10", 1, 0, 2, 0, "wartet", ["bis Uhrzeit Di., 10.11."])] : []),
 ] });
 
-const mappe = { schichten: [{ einsatz: { id: "s5", baustelle: "BS-014", kunde: "Schienenwechsel Gleis 3", funktion: "Betra 4711 · SiPla", anr: "2291" },
-  kontakte: { liste: [{ name: "Einsatzleitung MA-2" }, { name: "Kollegen MA-14, MA-17" }] },
+const mappe = (kontrolleOffen) => ({ schichten: [{ einsatz: { id: "s5", baustelle: "BS-014", kunde: "Schienenwechsel Gleis 3", funktion: "Betra 4711 · SiPla", anr: "2291" },
+  kontakte: { liste: [{ name: "MA-2", label: "Einsatzleitung" }, { name: "MA-14", label: "Kollege" }, { name: "MA-17", label: "Kollege" }] },
   hinweise: { liste: [{ text: "Gleis 4 bleibt befahren" }, { text: "Zufahrt Ladestraße" }] },
-  dokumente: { liste: [{ id: "d1", wort: "Betra" }, { id: "d2", wort: "SiPla" }, { id: "cl014", wort: "Checkliste", fuerMich: [1], offen: 1 }, { id: "kb014", wort: "Kontrollbogen" }] },
-  material: { erwartet: ["Warnleuchten-Kiste"] } }] };
+  dokumente: { liste: [{ id: "d1", wort: "Betra" }, { id: "d2", wort: "SiPla" }, { id: "cl014", wort: "Checkliste", fuerMich: [1], offen: 1 }, kontrolleOffen ? { id: "kb014", wort: "Kontrollbogen", fuerMich: [1], offen: 1 } : { id: "kb014", wort: "Kontrollbogen" }] },
+  material: { erwartet: ["Warnleuchten-Kiste", "Warnweste", "Handlampe", "Absperrbake", "Funkgerät", "Erste-Hilfe-Tasche"], beiMir: ["Warnweste", "Handlampe", "Funkgerät"] } }] });
 
 const aushaenge = [{ id: "au1", titel: "Sicherheitsunterweisung Winterbetrieb", grund: "neu", autor: "Geschäftsführung", gueltigBis: "31.12.2026" }];
 const neuInTeam = { ungelesen: 3, onTeam: () => {}, eintraege: [
@@ -71,11 +73,14 @@ export function heuteSeed(moment = "vor") {
       : moment === "nach" ? [Z.zu3, Z.praes, Z.ln, Z.tank0, Z.psaO, Z.unt, Z.fg, Z.best]
         : [Z.tank0, { ...Z.ln, g: 0 }, Z.verf];
   const erledigt = moment === "vor" ? 0 : moment === "frei" ? 0 : 1;
-  const q = { data: null, me: { id: "ma13", name: "MA-13" }, nurLesen: false, toast: leer, mappe: frei ? null : mappe, istSakra: true,
-    teamUngelesen: 3, onTab: leer, onChat: leer, onSchicht: leer, onProfil: leer, verf: {}, psaq: {}, anwesen: {} };
+  // Une Übergabe am Einsatzort à confirmer (heute-vor.png : pastille Material « 1 », rouge).
+  const UEBERGABE = [{ id: "bw-1", typ: "ausgabe", uebergabeArt: "depot", artikelId: "art-warnleuchte", menge: 4,
+    baustelle: "BS-014", empfaengerId: "ma13", empfaenger: "MA-13", ts: "2026-11-08T16:00:00Z" }];
+  const q = { data: null, me: { id: "ma13", name: "MA-13" }, nurLesen: false, toast: leer, mappe: frei ? null : mappe(moment === "laeuft" || moment === "nach"), istSakra: true,
+    teamUngelesen: 3, materialBewegungen: UEBERGABE, onTab: leer, onChat: leer, onSchicht: leer, onProfil: leer, verf: {}, psaq: {}, anwesen: {} };
   return {
     kopf: { name: "MA-13", jetzt: SEED_JETZT[moment], phase: frei ? null : moment, glockeZahl: 5, zusatz: frei ? "🌙 Nicht stören" : "" },
-    props: { q, name: "MA-13", jetzt: SEED_JETZT[moment], zurUnterschrift: zu(!frei || true), kw: frei ? "KW 45" : "KW 46",
+    props: { q, name: "MA-13", jetzt: SEED_JETZT[moment], zurUnterschrift: zu(true, moment !== "vor"), kw: frei ? "KW 45" : "KW 46",
       naechste: frei ? { wochentag: "Mo.", von: "07:00", baustelle: "BS-014" } : null,
       onPlan: leer, onDokument: leer, onNichtErhalten: leer, onAushaenge: leer, onAbweichung: leer, onJosan: leer,
       josanHinweis, neuInTeam,
