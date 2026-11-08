@@ -54,7 +54,8 @@ describe("Tank · héros et relances", () => {
   });
   it("④ l'onglet Tank ne promet plus un retour inerte", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(app).toMatch(/<KraftstoffBereich ohneZurueck=\{!!nur\}/);
+    // B3 : l'onglet Tank passe par KraftstoffEinstieg (TankMa, repli KraftstoffBereich) — mêmes props, même ohneZurueck.
+    expect(app).toMatch(/<KraftstoffEinstieg onTeam=\{onTeam\} ohneZurueck=\{!!nur\}/);
     const b = readFileSync(new URL("../components/KraftstoffBereich.jsx", import.meta.url), "utf8");
     expect(b).toContain("onZurueck && !ohneZurueck &&");
   });
