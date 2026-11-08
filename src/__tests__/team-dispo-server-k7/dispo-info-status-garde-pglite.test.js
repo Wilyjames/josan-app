@@ -15,6 +15,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
 import { weltAufbauen, als, eins, code, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
+import { statusLesenVerstoesse, HUELLE, AUFRUFER } from "./_status-lesen-aufrufer.js";
 
 export const STATUS_LESEN = "20261108260960_dispo_status_lesen.sql";
 
@@ -64,17 +65,37 @@ describe("Profil « Info » : le statut choisi d'un profil Dispo", () => {
     expect(await eins(db, "select has_function_privilege('anon', 'public.dispo_status_setzen(text, text, timestamptz)', 'execute') n")).toEqual({ n: false });
   });
 
-  it("⑤ viewAs : aucun écran ne lit dispo_status_lesen aujourd'hui — un branchement devra passer par la garde viewAs", async () => {
+  it("⑤ viewAs (décision B a6ww 7) : seul ProfilPanel → kommServer.statusLesen, gardé par « if (nurLesen) return », lit dispo_status_lesen", async () => {
     const fs = await import("node:fs");
     const path = await import("node:path");
-    const fichiers = [];
+    const dateien = {};
     const parcourir = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const f = path.join(d, e.name);
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") parcourir(f); }
-      else if (/\.(jsx?|mjs)$/.test(e.name) && fs.readFileSync(f, "utf8").includes("dispo_status_lesen")) fichiers.push(f);
+      else if (/\.(jsx?|mjs)$/.test(e.name)) dateien[path.relative(process.cwd(), f).split(path.sep).join("/")] = fs.readFileSync(f, "utf8");
     } };
     parcourir(path.join(process.cwd(), "src"));
-    expect(fichiers).toEqual([]);
+    expect(statusLesenVerstoesse(dateien)).toEqual([]);
+  });
+
+  it("⑤ le juge des appelants : gardé = vert ; non gardé, autre appelant, RPC hors enveloppe = rouge (mutants)", () => {
+    const huelle = "export const kommServer = { statusLesen: () => leise(\"dispo_status_lesen\", {}) };";
+    const gardé = `export function ProfilPanel({ nurLesen = false }) {
+  useEffect(() => { if (nurLesen) return; let weg = false; kommServer.statusLesen().then(() => {}); return () => { weg = true; }; }, [nurLesen]);
+  return null;
+}`;
+    expect(statusLesenVerstoesse({ [HUELLE]: huelle, [AUFRUFER]: gardé })).toEqual([]);
+    // M1 l'appelant non gardé (la forme de KOMM avant sa garde) : rouge
+    const ungeschuetzt = gardé.replace("if (nurLesen) return; ", "");
+    expect(statusLesenVerstoesse({ [HUELLE]: huelle, [AUFRUFER]: ungeschuetzt })).toHaveLength(1);
+    // M2 un autre appelant : rouge
+    expect(statusLesenVerstoesse({ [HUELLE]: huelle, [AUFRUFER]: gardé, "src/modules/x/Andere.jsx": "useEffect(() => { kommServer.statusLesen(); }, []);" })).toHaveLength(1);
+    // M3 la RPC appelée hors de l'enveloppe : rouge
+    expect(statusLesenVerstoesse({ [HUELLE]: huelle, "src/lib/y.js": "rpc('dispo_status_lesen')" })).toHaveLength(1);
+    // un commentaire qui nomme la RPC n'est pas un appel (le code KOMM en a deux) : vert
+    expect(statusLesenVerstoesse({ [HUELLE]: huelle, [AUFRUFER]: "// API g : dispo_status_lesen d'abord\n/* dispo_status_lesen ([{ id, wer, status }]) */\n" + gardé })).toEqual([]);
+    // M4 un appel hors de ProfilPanel dans le même fichier : rouge
+    expect(statusLesenVerstoesse({ [HUELLE]: huelle, [AUFRUFER]: gardé + "\nfunction Autre() { useEffect(() => { if (nurLesen) return; kommServer.statusLesen(); }, []); }" })).toHaveLength(1);
   });
 
   it("④ MA, Testkonto, désactivé : null ; statut expiré caché ; jamais d'e-mail", async () => {
