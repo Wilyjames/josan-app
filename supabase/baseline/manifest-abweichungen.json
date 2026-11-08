@@ -205,6 +205,10 @@
     "20261108240500": [
       "koerper:dispo_gruppe_senden(p_id text, p_inhalt jsonb)"
     ],
+    "20261108250300": [
+      "koerper:ma_chat_termin_absagen(p_id text)",
+      "koerper:ma_chat_termin_zusagen(p_id text, p_ja boolean)"
+    ],
     "20261108260100": [
       "constraint:team_anforderung.team_anforderung_typ_check",
       "koerper:team_anforderung_fluss(p_typ text)",
