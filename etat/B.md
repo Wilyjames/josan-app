@@ -1303,3 +1303,9 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:57Z
 - wache1 rouge sur base nue (8 tables, hérité) ; correctif coord/wache1-klassen 0c4d2b30fd ACCEPTÉ mais pas dans la base → DEMANDE A (j4nh). (203000 = T2-k, A s6g1 ; attribution B.dispo de B.k7-s corrigée par lui.)
+
+## 08:00Z
+- STAGING 362843df9b (termin-garde 9904 + rouges-t4 b78) = base serveur. Delta tg 3830480c17 ACCEPTÉ (udp7), à prendre par A.
+- B.ma3 : lot clos (rien au-delà de b78 hors fusions et ⑤ remplacé) ; pas de reprise.
+- dispoteam-modern-browser ② instable → B.dispo (coord/dispoteam-browser-stabil).
+- 250700 ACCEPTÉ droits (03se) ; 250800 droits ACCEPTÉ (xp7z), C.rel-trig À CORRIGER en cours chez B.k5.
