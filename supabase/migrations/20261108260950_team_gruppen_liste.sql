@@ -6,8 +6,8 @@
 -- QUOI (rejouable) :
 --  ① team_gruppen_meine — version 260200 + letzte.wer (règle des noms de
 --     team_gruppe_lesen : team_anzeige_name, sinon « Kollege ») et letzte.mein ;
---     + ungelesen = messages d'autrui, non retirés, après MON repère de lecture
---     (sinon après mon entrée dans le groupe, m.seit). « offen » ne change pas :
+--     + ungelesen = messages d'autrui, non retirés, après greatest(MON repère de
+--     lecture, mon entrée m.seit) — un membre revenu ne compte pas son absence. « offen » ne change pas :
 --     il reste le nombre de confirmations dues.
 --  ② table team_gruppen_gelesen (gruppe, profil, bis) : UN repère par membre,
 --     avancé, jamais reculé ; RLS sans policy, tout révoqué ; classe betrieb
@@ -87,10 +87,11 @@ begin
                                    'mein', n.von = ich)
                             from public.team_gruppen_nachrichten n where n.gruppe = g.id order by n.am desc limit 1),
                -- 260950 : les NON-LUS (distincts de « offen » = confirmations) : messages d'autrui, non retirés,
-               -- après MON repère (team_gruppen_gelesen), sinon après mon entrée dans le groupe.
+               -- après le plus récent de MON repère (team_gruppen_gelesen) et de mon entrée (m.seit) :
+               -- un membre revenu ne voit pas les messages de son absence comme non lus (remarque C, 9p9o).
                'ungelesen', (select count(*) from public.team_gruppen_nachrichten n
                               where n.gruppe = g.id and n.zurueckgezogen is null and n.von is distinct from ich
-                                and n.am > coalesce((select l.bis from public.team_gruppen_gelesen l where l.gruppe = g.id and l.profil = ich), m.seit)),
+                                and n.am > greatest((select l.bis from public.team_gruppen_gelesen l where l.gruppe = g.id and l.profil = ich), m.seit)),
                'offen', (select count(*) from public.team_gruppen_nachrichten n
                           where n.gruppe = g.id and n.bestaetigung and n.zurueckgezogen is null and n.von is distinct from ich
                             and not exists (select 1 from public.team_gruppen_bestaetigungen b where b.nachricht = n.id and b.profil = ich)))

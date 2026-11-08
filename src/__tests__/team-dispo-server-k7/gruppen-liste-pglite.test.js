@@ -11,7 +11,9 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, eins, KONTEN } from "../team-t2k/_welt.js";
-import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
+import fs from "node:fs";
+import path from "node:path";
+import { migrationsListe, spielen, MIG } from "../bugs947/l15/_pglite-dekor.js";
 
 export const LISTE = "20261108260950_team_gruppen_liste.sql";
 const id = (n) => KONTEN[n].sub;
@@ -71,6 +73,26 @@ describe("groupes Team · la ligne de liste", () => {
     expect((await meine("ben")).ungelesen).toBe(1);
   });
 
+  it("③ membre revenu avec un ancien repère : les messages de son absence ne comptent pas (remarque C 9p9o)", async () => {
+    await gelesen("ben");                                                     // repère ancien
+    expect((await meine("ben")).ungelesen).toBe(0);
+    await rpc("ben", "select public.team_gruppe_verlassen($1)", [g]);
+    await senden("tom", "tom_li_0004", "Während Ben weg ist (1)");
+    await senden("eva", "eva_li_0003", "Während Ben weg ist (2)");
+    await rpc("tom", "select public.team_gruppe_mitglieder_setzen($1, $2)", [g, [id("ben")]]);   // seit = maintenant
+    expect((await meine("ben")).ungelesen).toBe(0);
+    await senden("tom", "tom_li_0005", "Wieder da");
+    expect((await meine("ben")).ungelesen).toBe(1);
+  });
+
+  it("④ f-table-grant : la migration retire tout droit de table à authenticated (rejouée après les droits par défaut de Supabase)", async () => {
+    // Le décor (supabaseTischrechte) rend les droits par défaut APRÈS les migrations ; en prod ils sont posés AVANT
+    // (default privileges). On rejoue donc la migration après eux : c'est l'ordre de la prod.
+    await spielen(db, LISTE);
+    expect((await eins(db, "select has_table_privilege('authenticated', 'public.team_gruppen_gelesen', 'select, insert, update, delete') a")).a).toBe(false);
+    expect((await eins(db, "select has_table_privilege('anon', 'public.team_gruppen_gelesen', 'select, insert, update, delete') a")).a).toBe(false);
+  });
+
   it("④ table fermée, classe betrieb ; anon jamais", async () => {
     const r = await eins(db, "select c.relrowsecurity rls, (select count(*) from pg_policy p where p.polrelid = c.oid)::int pol from pg_class c where c.oid = 'public.team_gruppen_gelesen'::regclass");
     expect(r).toEqual({ rls: true, pol: 0 });
@@ -102,6 +124,21 @@ const mutant = async (fn, alt, neu, wer, sql, p) => {
 };
 
 describe("mutants (chacun tué)", () => {
+  it("F4 coalesce au lieu de greatest : le membre revenu compte les messages de son absence", async () => {
+    const r = await mutant("public.team_gruppen_meine()", "and n.am > greatest((select l.bis", "and n.am > coalesce((select l.bis",
+      "ben", "select public.team_gruppen_meine() r");
+    expect(r.gruppen.find((x) => x.id === g).ungelesen).toBe(3);
+  });
+  it("F5 un « grant select … to authenticated » dans la migration : le droit de table revient", async () => {
+    const sql = fs.readFileSync(path.join(MIG, LISTE), "utf8");
+    const alt = "revoke all on public.team_gruppen_gelesen from public, anon, authenticated;";
+    expect(sql).toContain(alt);
+    await db.exec("begin");
+    try {
+      await db.exec(sql.replace(alt, alt + "\ngrant select on public.team_gruppen_gelesen to authenticated;"));
+      expect((await eins(db, "select has_table_privilege('authenticated', 'public.team_gruppen_gelesen', 'select, insert, update, delete') a")).a).toBe(true);
+    } finally { await db.exec("rollback"); }
+  });
   it("F1 sans la porte de membre : Eva pose un repère dans un groupe dont elle n'est pas membre", async () => {
     expect(await rpc("eva", "select public.team_gruppe_gelesen_setzen($1)", [h]).then(() => "ok", (e) => e.code)).toBe("42501");
     const r = await mutant("public.team_gruppe_gelesen_setzen(uuid)", "if ich is null or not public.team_gruppe_mitglied(p_gruppe, ich) then", "if ich is null then",

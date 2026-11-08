@@ -119,7 +119,28 @@ async function lesMutant(alt, neu, wer) {
   } finally { await db.exec("rollback"); }
 }
 
+// Entrées brutes de l'annuaire : la clé est l'e-mail, comme l'écrit dispo_status_setzen.
+const annuaireSetzen = (eintraege) => db.query("update public.app_state set value = $1 where key = 'state:dispoprofiles'",
+  [JSON.stringify(Object.fromEntries(eintraege.map(([n, st]) => [KONTEN[n].email, { email: KONTEN[n].email, id: KONTEN[n].sub, status: st }])))]);
+const GUELTIG = { text: "Verfügbar", emoji: "🟢", bis: null };
+
+describe("conditions C.aud-droits 9p9o", () => {
+  it("g-liste-ma : l'entrée d'un profil Dispo inactif ou d'un Testkonto, au statut valable, ne sort pas", async () => {
+    await annuaireSetzen([["alt", GUELTIG], ["probe", GUELTIG], ["anna", GUELTIG], ["eva", GUELTIG]]);
+    expect((await lesen("eva")).map((x) => x.id)).toEqual([KONTEN.eva.sub]);
+  });
+  it("g-bis-illisible : bis = « demain » → caché", async () => {
+    await annuaireSetzen([["eva", { text: "Im Büro", emoji: "☕", bis: "demain" }], ["tom", GUELTIG]]);
+    expect((await lesen("eva")).map((x) => x.wer)).toEqual(["Tom"]);
+  });
+});
+
 describe("mutants (chacun tué)", () => {
+  it("L3 sans « membre actif de la Dispo » pour l'entrée : inactif, Testkonto et MA sortent", async () => {
+    await annuaireSetzen([["alt", GUELTIG], ["probe", GUELTIG], ["anna", GUELTIG], ["eva", GUELTIG]]);
+    const r = await lesMutant("       and public.dispo_gruppe_mitglied(p.id)\n", "\n", "eva");
+    expect(r.map((x) => x.id).sort()).toEqual([KONTEN.alt.sub, KONTEN.probe.sub, KONTEN.anna.sub, KONTEN.eva.sub].sort());
+  });
   it("L1 sans la porte : un MA lit les statuts de la Dispo", async () => {
     await db.query("update public.app_state set value = $1 where key = 'state:dispoprofiles'",
       [JSON.stringify({ [KONTEN.eva.email]: { email: KONTEN.eva.email, id: KONTEN.eva.sub, status: { text: "Im Büro", emoji: "☕", bis: null } } })]);

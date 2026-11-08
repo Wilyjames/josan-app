@@ -92,7 +92,31 @@ const mutant = async (alt, neu, sql) => {
   } finally { await db.exec("rollback"); }
 };
 
+describe("conditions C.aud-droits 9p9o", () => {
+  it("a-funktion-dispo : un auteur Dispo sans drole valide, même relié à une fiche, ne reçoit ni drole ni funktion", async () => {
+    const tl = (await eins(db, "select id from public.profiles where drole = 'teamleiter' limit 1")).id;
+    await stamm(SD([{ id: "tl-x", name: "Tom Leiter", funktionen: ["Bauleiter"] }]));
+    await db.query("update public.profiles set drole = null, mitarbeiter_id = 'tl-x' where id = $1", [tl]);
+    try {
+      const m = await msg("ro-teamleiter");
+      expect(m.drole).toBeUndefined();
+      expect(m.funktion).toBeUndefined();
+      expect(m.seite).toBe("dispo");
+    } finally { await db.query("update public.profiles set drole = 'teamleiter', mitarbeiter_id = null where id = $1", [tl]); }
+  });
+});
+
 describe("mutants (chacun tué)", () => {
+  it("A4 funktion sans « auteur Mitarbeiter » : l'auteur Dispo relié à une fiche reçoit une funktion", async () => {
+    const tl = (await eins(db, "select id from public.profiles where drole = 'teamleiter' limit 1")).id;
+    await stamm(SD([{ id: "tl-x", name: "Tom Leiter", funktionen: ["Bauleiter"] }]));
+    await db.query("update public.profiles set drole = null, mitarbeiter_id = 'tl-x' where id = $1", [tl]);
+    try {
+      expect(await mutant("when p.role::text = 'mitarbeiter' and f.funktion is not null", "when f.funktion is not null",
+        "select (select x ->> 'funktion' from jsonb_array_elements(public.team_alle_lesen() -> 'nachrichten') x where x ->> 'id' = 'ro-teamleiter') r"))
+        .toBe("Bauleiter");
+    } finally { await db.query("update public.profiles set drole = 'teamleiter', mitarbeiter_id = null where id = $1", [tl]); }
+  });
   it("A1 sans le lien fiche = auteur : Bert prend la funktion d'une autre fiche", async () => {
     await stamm(SD([{ id: "x-1", name: "Xaver", funktionen: ["Kranführer"] }, { id: "bert-b", name: "Bert Brandt" }]));
     expect(await mutant("and btrim(coalesce(e ->> 'id', '')) = nullif(btrim(coalesce(p.mitarbeiter_id, '')), '')", "",
