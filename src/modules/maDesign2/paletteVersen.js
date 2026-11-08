@@ -13,7 +13,7 @@
 // ============================================================
 import { sGet, sSet } from "../../lib/storage.js";
 import { VERWALTUNG_KEY } from "../verwaltung/repository.js";
-import { baustelleKonvId, baustelleFadenGruppen } from "../chat/logic.js";
+import { baustelleKonvId, baustelleFadenGruppen, abteilungKonvId } from "../chat/logic.js";
 import { CHAT_KONV_KEY } from "../chat/repository.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 
@@ -55,6 +55,18 @@ export function schichtChatEintrag(d, v) {
   }];
 }
 
+/** Le fil d'Abteilung du monde (seedPalette.chat.js) : la même clé que meineAbteilungsFaeden la lit. */
+export function abteilungChatEintrag(v) {
+  if (!v || !Array.isArray(v.messages) || !v.abteilung || !v.name) return null;
+  const konvId = abteilungKonvId(v.abteilung, v.name);
+  if (!konvId) return null;
+  return [CHAT_KONV_KEY(konvId), (alt) => {
+    const vorher = (alt && Array.isArray(alt.messages)) ? alt.messages : [];
+    const ids = new Set(vorher.map((m) => m && m.id));
+    return { ...(alt || {}), messages: [...vorher, ...v.messages.filter((m) => !ids.has(m.id))] };
+  }];
+}
+
 /** Le plan de versement, pur : [[clé du magasin, (ancien) => nouveau]]. */
 export function versenPlan(d) {
   if (!d || !d.paletteWelt || !d.demoStates) return [];
@@ -62,6 +74,7 @@ export function versenPlan(d) {
   for (const [k, v] of Object.entries(d.demoStates)) {
     if ((VOM_LADER.includes(k) && !AUCH_MAGAZIN.includes(k)) || STAMMDATEN.includes(k) || v == null) continue;
     if (k === "schichtChat") { const e = schichtChatEintrag(d, v); if (e) plan.push(e); continue; }
+    if (k === "abteilungChat") { const e = abteilungChatEintrag(v); if (e) plan.push(e); continue; }
     const s = SONDER[k];
     plan.push(s ? [s.key, (alt) => s.mit(alt, v)] : ["state:" + k, () => v]);
   }

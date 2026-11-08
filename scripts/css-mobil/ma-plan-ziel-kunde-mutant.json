@@ -1,0 +1,180 @@
+{
+ "mutant": true,
+ "tailles": {
+  "320x568": [
+   {
+    "p": "P2",
+    "art": "klein",
+    "was": "Vorherige Woche",
+    "gr": [
+     40,
+     44
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "daneben",
+    "was": "Vorherige Woche",
+    "punkt": [
+     -21,
+     0
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "klein",
+    "was": "Nächste Woche",
+    "gr": [
+     40,
+     44
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "daneben",
+    "was": "Nächste Woche",
+    "punkt": [
+     -21,
+     0
+    ]
+   },
+   {
+    "p": "P3",
+    "art": "scroll",
+    "was": "150 SAAuftraggeber A · A-2291",
+    "s": 217,
+    "c": 204
+   },
+   {
+    "p": "P3",
+    "art": "gekappt",
+    "was": "A-2291",
+    "text": [
+     259,
+     303
+    ],
+    "zeile": [
+     86,
+     290
+    ]
+   },
+   {
+    "p": "P3",
+    "art": "scroll",
+    "was": "150 SAAuftraggeber A · A-2291",
+    "s": 217,
+    "c": 204
+   },
+   {
+    "p": "P3",
+    "art": "gekappt",
+    "was": "A-2291",
+    "text": [
+     259,
+     303
+    ],
+    "zeile": [
+     86,
+     290
+    ]
+   },
+   {
+    "p": "P3",
+    "art": "scroll",
+    "was": "325 BÜPAuftraggeber A · A-2280",
+    "s": 232,
+    "c": 204
+   },
+   {
+    "p": "P3",
+    "art": "gekappt",
+    "was": "A-2280",
+    "text": [
+     271,
+     318
+    ],
+    "zeile": [
+     86,
+     290
+    ]
+   }
+  ],
+  "360x740": [
+   {
+    "p": "P2",
+    "art": "klein",
+    "was": "Vorherige Woche",
+    "gr": [
+     40,
+     44
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "daneben",
+    "was": "Vorherige Woche",
+    "punkt": [
+     -21,
+     0
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "klein",
+    "was": "Nächste Woche",
+    "gr": [
+     40,
+     44
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "daneben",
+    "was": "Nächste Woche",
+    "punkt": [
+     -21,
+     0
+    ]
+   }
+  ],
+  "390x844": [
+   {
+    "p": "P2",
+    "art": "klein",
+    "was": "Vorherige Woche",
+    "gr": [
+     40,
+     44
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "daneben",
+    "was": "Vorherige Woche",
+    "punkt": [
+     -21,
+     0
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "klein",
+    "was": "Nächste Woche",
+    "gr": [
+     40,
+     44
+    ]
+   },
+   {
+    "p": "P2",
+    "art": "daneben",
+    "was": "Nächste Woche",
+    "punkt": [
+     -21,
+     0
+    ]
+   }
+  ]
+ },
+ "rot": 18
+}

@@ -435,7 +435,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </svg>
             <span className="mx-tx">
               <b>{qf ? qf.name : tt("Datei (optional)")}</b>
-              <small style={{display: "block", color: "var(--tx-muted)"}}>{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
+              <small className="mx-prof-sm mx-prof-sm-m">{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
             </span>
           </button>
           <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} disabled={nurLesen} onChange={(e) => setQf(e.target.files?.[0] || null)} />
@@ -453,8 +453,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           : meineUw.zeilen.map((z) => <div className="mx-mat mx-prof-u" key={z.id}>
           <span className="mx-tx">
             <b>{z.thema || tt("Unterweisung")}</b>
-            <small style={{display: "block"}}>{(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}</small>
-            <small style={{display: "block"}}>{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
+            <small className="mx-prof-sm">{(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}</small>
+            <small className="mx-prof-sm">{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
           </span>
         </div>)}
       </div>
@@ -480,7 +480,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>
         <div className="mx-prof-row">
           <span>{tt("Schriftart")}</span>
-          <JosanWahl id="pfFont" className="mx-inp2" style={{maxWidth: "170px"}} value={ui.schrift || "standard"} title={tt("Schriftart")} aria-label={tt("Schriftart")} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
+          <JosanWahl id="pfFont" className="mx-inp2 mx-prof-font" value={ui.schrift || "standard"} title={tt("Schriftart")} aria-label={tt("Schriftart")} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
             {SCHRIFTEN.map((s2) => <option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}
           </JosanWahl>
         </div>
@@ -689,7 +689,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       <style>{PROFIL_STIL}</style>
       {buero
         ? <div className="mx-page mx-prof-page"><div className="mx-col">{A.slice(0, 6)}{B}</div><div className="mx-col">{A.slice(6)}{fuss}</div></div>
-        : <div className="mx-page mx-prof-page">{A}{B}{fuss}<div style={{height: "6px"}} /></div>}
+        : <div className="mx-page mx-prof-page">{A}{B}{fuss}<div className="mx-prof-end" /></div>}
       {maVorschau && <DateiVorschau file={maVorschau} name={maVorschau.name} onClose={() => setMaVorschau(null)} />}
       {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}
     </>

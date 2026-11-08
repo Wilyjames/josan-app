@@ -1,10 +1,10 @@
 /* LA COQUE MA DE LA MAQUETTE, posée sur l'écran existant (App.jsx · .maapp).
-   Valeurs reprises de ma-maquette.css (.top, .ib, .av) : l'en-tête
+   Valeurs reprises de la maquette (.top, .ib, .av ; ancien ma-maquette.css, retiré du CSS de prod le 08.11, M21) : l'en-tête
    clair « date · KW / Guten Morgen, Prénom », cloche et avatar ronds. Rien n'est inventé : chaque valeur vient d'une
    règle de la maquette, nommée en commentaire. */
 
-/* Les jetons de la maquette (:root de ma-maquette.css) valent pour tout l'écran MA. */
-.maapp,.mad{--shell:#0C1826;--shell2:#13233A;--shell3:#1B324E;
+/* Les jetons de la maquette (son :root) valent pour tout l'écran MA. */
+.maapp{--shell:#0C1826;--shell2:#13233A;--shell3:#1B324E;
   --ink:#1A2738;--body:#45505F;--muted:#5F656F;--faint:#9AA0A8;
   --gold:#B0893C;--gold-d:#8F7434;--gold-s:#D4BC85;--gold-p:#F4EBD6;
   --paper:#FAF8F4;--card:#FFFFFF;--line:#EAE5DB;--line-s:#F1ECE2;
@@ -13,7 +13,6 @@
   --r:18px;--sh:0 1px 2px rgba(26,39,56,.05),0 4px 16px rgba(26,39,56,.06)}
 .maapp.maapp{background:var(--paper);color:var(--ink);min-height:100vh;min-height:100dvh}
 /* La police reste celle que le salarié a choisie (Profil · Anzeige). */
-.maapp.maapp .mad{background:transparent;font-family:inherit}
 
 /* .top */
 .maapp.maapp .mahead{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;background:var(--paper);color:var(--ink);
@@ -21,8 +20,8 @@
 .maapp.maapp .mahead-l{flex:1;min-width:0;display:block;gap:0}
 .maapp.maapp .mahead-l .logo-chip,.maapp.maapp .mahead .ma-name,.maapp.maapp .mahead .ma-sub{display:none}
 .maapp.maapp .mahead .ma-gruss{display:block;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:0;opacity:1}
-.maapp.maapp .mahead .md-hi small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
-.maapp.maapp .mahead .md-hi b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;color:var(--ink);
+.maapp.maapp .mahead .ma-gruss small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
+.maapp.maapp .mahead .ma-gruss b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .maapp.maapp .mahead-r{display:flex;align-items:center;gap:12px}
 /* Ce que la maquette n'a pas dans l'en-tête : il vit ailleurs (Profil) ou reste
@@ -51,29 +50,15 @@
 
 /* La barre du bas appartient à MA-DESIGN-3 (jeton L738/L19914/L19916). */
 
-.mad .md-page .md-unterwegs:empty{display:none}
-.mad .md-hero a.md-btn{text-decoration:none}
 
 /* Mode sombre : la maquette est « bewusst nur hell » ; ses jetons sont repris
    ici dans la palette sombre de l'app, sans toucher au héros (déjà nuit). */
-[data-theme=dark] .maapp,[data-theme=dark] .mad{
+[data-theme=dark] .maapp{
   --ink:#E6ECF3;--body:#B8C3D1;--muted:#93A0B1;--faint:#6B7684;
   --paper:#0F141B;--card:#161D27;--line:#263040;--line-s:#1E2733;
   --gold-p:#2A2416;--green-s:#16261A;--red-s:#2E1717;--amber-s:#2E2213;--blue-s:#152131;--lilac-s:#221A2E;
 }
-[data-theme=dark] .mad .md-ring b,[data-theme=dark] .mad .md-quiet button,[data-theme=dark] .mad .md-mini,
-[data-theme=dark] .mad .md-btn.md-line,[data-theme=dark] .mad .md-zu-i.md-unterschreiben,[data-theme=dark] .mad .md-sheet{background:var(--card)}
-[data-theme=dark] .mad .md-row:hover,[data-theme=dark] .mad .md-task:hover{background:var(--line-s)}
-[data-theme=dark] .mad .md-josan{color:#D4BC85}
-/* Le panneau du bas couvre l'écran réel, pas un cadre de démonstration. */
-.mad .md-scrim{position:fixed;z-index:60}
-.mad .md-sheet{position:fixed;z-index:61;max-width:520px;margin:0 auto}
-/* offBand() de la maquette : la bande « unterwegs » ne se montre que si une
-   saisie attend, ou si l'écran ne lit pas le serveur en direct. */
-.mad .md-unterwegs:has(.uw[data-quelle="live"]):not(:has([data-anker="ln-unterwegs-offen"])){display:none}
-[data-theme=dark] .mad .md-hero{box-shadow:inset 0 0 0 1px #263040,0 12px 30px -14px rgba(0,0,0,.6)}
-/* Les icônes de la maquette hors de .mad (barre du bas, en-tête). */
-.maapp.maapp svg.md-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* 08.11 (A, M21) : les règles .mad/.md- de la maquette convertie (brut/HeuteBrut.jsx, retiré) sont parties avec elle. */
 
 /* ============================================================
    HEUTE DE LA PROD (modules/maHeute · classes mc-*) HABILLÉ COMME LA MAQUETTE.
