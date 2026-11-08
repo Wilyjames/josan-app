@@ -148,7 +148,7 @@ function StatusKarte({ stufe, ic, titel, wert, hint, children }) {
   const a = ampel(stufe);
   return (
     <div className="dg-card" style={{ borderColor: a.farbe }}>
-      <div className="dg-card-top" style={{ background: a.soft }}>
+      <div className="dg-card-top" style={{ "--dg-soft": a.soft }}>
         <span className="dg-card-ic">{ic}</span>
         <span className="dg-card-t">{tt(titel)}</span>
         <span className={"dg-ampel " + a.klasse}>{a.ic} {tt(a.label)}</span>
@@ -1142,7 +1142,7 @@ export default function DiagnoseView(props) {
         </div>
         <div className="sec-sub">{tt("Gesamtzustand der App — Fehler, Warnungen, Speicher und Synchronisation. Nur für den Administrator.")}</div>
         <div className="sec-b">
-          <div className="dg-gesamt" style={{ background: gA.soft, borderColor: gA.farbe }}>
+          <div className="dg-gesamt" style={{ "--dg-soft": gA.soft, borderColor: gA.farbe }}>
             <span className="dg-gesamt-ic">{gA.ic}</span>
             <div>
               <div className={"dg-gesamt-t " + gA.klasse}>{tt(gesamt === STUFE.OK ? "Alles im grünen Bereich" : gesamt === STUFE.WARN ? "Einige Punkte beachten" : "Kritische Punkte vorhanden")}</div>
