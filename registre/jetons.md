@@ -117,3 +117,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 06:18Z · A → B.kz (coord/kopfzeile-viewas badd364a9a) : App.jsx L19795 `<MaCab.KopfZeile/>` → `<MaCab.KopfZeile nurLesen={nurLesen}/>`, sur place, 22520 (condition C.aud-droits ia2m). Distinct de L19790 (1b, ma-design).
 - 08.11 06:38Z · A → MA-DESIGN-2b : App.jsx L1464 `setLnStateS(d.paletteWelt?(S.ln||{}):seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));`, sur place, 22520 (semeurs LN génériques hors monde palette).
 - 08.11 07:35Z · A → B1-r4 : RÉACTIVATION de L663 / L20012 (branchement TeamMaB1, repli ma.team=alt), sur place, 22520 — pour que C mesure.
+- 08.11 07:45Z · A → MA-DESIGN-1b : App.jsx L19917 (MaNav) ajout `rolle={istSakra(data,name)?tt("Sakra"):""}`, sur place, 22520. ATTENTION ligne de la plage B2 (L19914-19919) : conflit possible au train avec B2-fix, A le résout (union).
