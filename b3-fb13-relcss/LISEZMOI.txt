@@ -1,0 +1,1 @@
+B3 fb132094f0 (contient 66ac) — C.rel-css. rs.cjs Tank + Material, 16 tailles en clair et 5 en sombre réel (taps réels). b3r.cjs : titres des Anfragen coupés net (nowrap, overflow hidden, text-overflow clip) à 320/360, voir b3r-320.png. fp.cjs : fin de page à 32 px au-dessus de la barre (mobile) et au bureau.
