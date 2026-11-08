@@ -620,3 +620,31 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   LIENS-LAUF-4.json --ours puis régénéré. komm-vertrag lit désormais les migrations DE L'ARBRE (260970 présente) et _vertrag.js posé.
   vitest dispoteam+demo+todo+chat+team-dispo-server-k7 (PGlite, ⑤ compris) 1018/1018 (+1 skip) ; team-taps VERT 0 ; eslint 0 ;
   mesures inchangées (16 sous le seuil). MJ-K2b et ✅ : déjà dans a9d52981cd.
+
+## KOMM-DESIGN-7 → KOMM-DESIGN-8 — RECYCLE (08.11, ~09:30Z, 382 k de contexte), reprendre ICI
+Tête : celle de ce commit (après a5844b2180, la tête du staging, en relecture chez C : dt, css, k4, cets, aud-droits).
+Rendus à A : d135318a7b, 7912c3b818, dfea08a45e, 92e7ba8dc8, b74046c7f4, a9d52981cd, a5844b2180 (détail dans les sections KOMM-7 plus haut).
+FAIT : API B.k7-s c/b/a/d + e/f/g câblées (kommServer.js, gardes nurLesen ×7), contrat komm-vertrag (SQL de l'arbre + _vertrag.js +
+appels réels), 260970 (erledigt détecté), ✅ (7 emojis), MJ-K4, MJ-K2b, rel-css K1–K5, 861l (ProfilPanel), fusions hotfix-accueil
+jusqu'à fcb152fd5a. ✅ / « à la pose » : rien à basculer.
+FILE DE A (09:27Z), DANS L'ORDRE — inventaire : origin/coord/inventaire-komm @ b8cddd0ba5,
+docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/INVENTAIRE-MANQUES-KOMM.md (LE LIRE ; tout se corrige, consigne Wilfrid) :
+ 0) verdicts de C sur a5844b2180 ; C.rel-cets rro8 (B15) : kommRahmen.css lu par le banc klassen ; .qreact défini ; team.js:282 64px → jeton.
+ 1) bloquants client : B6–B9 boutons morts (headMenu, leftMenu, chatMenu selon la palette) ; B10 pastilles rouges Alle depuis `dringend`
+    (260600) — groupes Team : serveur chez B, afficher dès que le champ existe (comme erledigt) ; B11 seed erledigt:false ; B12 Umfrage
+    dans les fils Dispo (240400) ; B13 Frage 2 à 4 réponses libres ; B14 Chat-Hintergrund gardé, le 1er coché par défaut.
+ 2) beauté E2–E18, E20 (E1, E19 tolérés : ne pas toucher).
+ 3) dette : D1/D2 styles en ligne → classes+jetons ; D4 px bruts et #fff ; D5 hex en commentaire ; D3 retirer les 5 !important ;
+    D6 avec B15 ; D7 retirer TeamAppRoh à la fin ; D8 garder leise jusqu'à la prod.
+ 4) bancs T1–T7 (T5 à 1920 et sombre : à l'œil) ; T6 « tout bouton visible a un écouteur » OBLIGATOIRE + mutant.
+ B4 (Postfach > Aktionen), B5 (Markierte Nachrichten) : attendre le serveur de B (A le dira).
+ Livrer par têtes successives (une tête = un groupe cohérent), RENDU à chacune ; RECYCLE à ~70 % de contexte.
+NE PAS TOUCHER : dispoteam-modern-browser ① (confié à B.dispo ; rougit sous charge — jouer vitest avec --exclude puis seul).
+Outils (scratch, à recréer) : palette = `git archive origin/coord/uebergabe maquettes/palette-team | tar -x` ; ecart-bandes.cjs de
+origin/claude/ma-design (require pngjs absolu) ; cut.cjs (triptyque image|app|diff → 3 tiers) ; mesure = team-palette-porte.mjs puis
+`ecart-bandes.cjs ref app diff 6|11 120 60 24 --tolerance 3`. Sonde = copie de la mise en route de team-taps (vite :5198, ?dev=dispo&welt=komm,
+LISTE=1 pour rester en liste, ACT/Q/SHOT). La page de l'app a scroll-behavior:smooth → scrollTo({behavior:"instant"}).
+Bancs : node scripts/maquette/team-taps.mjs (MUTANT=k1|k2|k2b|k3|k4|k4b|css1|css3|css4|css5) ; vitest src/modules/dispoteam src/lib/demo
+src/modules/todo src/modules/chat src/__tests__/team-dispo-server-k7 --exclude '**/dispoteam-modern-browser.test.js' (1018/1018) ;
+eslint src/modules/dispoteam src/lib/demo. Mesures (16 sous le seuil) : dk 1,99 3,54 1,37 2,09 3,82 1,28 2,29 4,00 1,98 ;
+ph anf 4,22 antr 5,39 aufg 2,40 chat-offen 8,39 chats 4,51 mitt 4,33 post 8,06. App.jsx 22520 ; jetons L6136/L6139 non utilisés.
