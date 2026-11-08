@@ -121,6 +121,10 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
       ? { st: "abgelehnt", wer: PALETTE_ICH, ts: ts(4), fileId: "palette-ln-0611", fname: "LN_BS-014_06.11.pdf", motiv: "Unterschrift fehlt", pruefer: "MA-2", pruefTs: ts(6) }
       : { st: "geprueft", wer: PALETTE_ICH, ts: `${w.monday.slice(0, 10)}T18:00:00.000Z`, fileId: `palette-ln-${key}`, fname: "LN.pdf", pruefer: "MA-2", pruefTs: `${w.monday.slice(0, 10)}T19:00:00.000Z` };
   }
+  // KW 46, BS-014 Mo/Di 09.–10.11. (bloc 0 de planPalette) : LE LN de deux jours, préparé dans l'app (heute-nach.png
+  // « Zur Unterschrift · Leistungsnachweis · BS-014 · 09.11.2026 – 10.11.2026 · Deine Unterschrift folgt… ») — comme
+  // BS-021 la semaine d'avant : digital, donc pas « offen » après la fin de la Schicht (heute-nach.png : 3, pas 4).
+  for (const t of [0, 1]) ln[`${weekTagFor(mon(0).toISOString())}|0|${t}`] = { st: "digital", wer: PALETTE_ICH, ts: `${mon(0).toISOString().slice(0, 10)}T05:50:00.000Z` };
   return { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden, ln };
 }
 
