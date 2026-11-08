@@ -5,11 +5,13 @@
 //  taille d'avant, (largeur − 96)/7 ; les cellules tiennent dans la rangée et dans l'écran.
 //  App réelle sur le serveur de dev LOCAL (?dev=ma&welt=palette, MA-13, lun. 10:00) — jamais prod. 320/360/390/430.
 //  `--mutant` : remet l'écart de 6 px de la coque d'avant — la sonde DOIT voir rouge.
-//  Usage : node scripts/css-mobil/ma-heute-woche-tage.mjs [url] [sortie.json] [--mutant]
+//  `--modul=<fichier>` : sert ce ma-app.js à la place de la coque (le mutant du générateur : sortie SANS le bloc 2b).
+//  Usage : node scripts/css-mobil/ma-heute-woche-tage.mjs [url] [sortie.json] [--mutant] [--modul=<fichier>]
 // ============================================================
-import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
+import { createRequire } from "node:module"; import { writeFileSync, readFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const args = process.argv.slice(2); const MUTANT = args.includes("--mutant"); const pos = args.filter((a) => !a.startsWith("--"));
+const MODUL = (args.find((a) => a.startsWith("--modul=")) || "").slice(8) || null;
 const BASIS = pos[0] || "http://localhost:5179"; const AUS = pos[1] || "ma-heute-woche-tage.json";
 const G = [[320, 568], [360, 740], [390, 844], [430, 932]];
 const messen = () => {
@@ -30,10 +32,11 @@ const messen = () => {
   const d = document.scrollingElement; if (d.scrollWidth > d.clientWidth) R.push({ art: "hscroll", s: d.scrollWidth, c: d.clientWidth });
   return { R, zellen: rs.map((r) => Math.round(r.width * 10) / 10), pillen: tage.map((t, i) => { const cs = getComputedStyle(t); return Math.round((rs[i].width - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth)) * 10) / 10; }) };
 };
-const b = await chromium.launch(); const out = { mutant: MUTANT, tailles: {} }; let rot = 0;
+const b = await chromium.launch(); const out = { mutant: MUTANT || !!MODUL, ...(MODUL ? { modul: "générateur sans le bloc 2b" } : {}), tailles: {} }; let rot = 0;
 for (const [w, h] of G) {
   const p = await b.newPage({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin" });
   await p.clock.setFixedTime(new Date("2026-11-09T10:00:00+01:00"));
+  if (MODUL) await p.route(/\/src\/styles\/ma-app\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: readFileSync(MODUL, "utf8") }));
   await p.goto(BASIS + "/?dev=ma&welt=palette&mid=ma-13"); await p.waitForSelector(".maapp", { timeout: 60000 }); await p.waitForTimeout(2500);
   await p.locator(".maapp nav button, .maapp .mx-side button").filter({ hasText: "Heute" }).first().click();
   await p.waitForSelector('.maapp [data-anker="start.ma.woche"]', { timeout: 30000 }); await p.waitForTimeout(1200);

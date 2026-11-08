@@ -181,7 +181,7 @@ export const MA_APP_CSS = `
 .maapp .mx-sh-h .mx-tic{width:42px;height:42px}
 .maapp .mx-sh-h b{display:block;font-size:var(--mx-fs-xl)}
 .maapp .mx-sh-h small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-md)}
-.maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none}
+.maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none;position:relative}.maapp .mx-sh-h .mx-x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles (34) en zone --mx-ziel (M20) */
 .maapp .mx-sh-b{padding:4px 18px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:var(--mx-fs-lg);color:var(--tx-body)}
 .maapp .mx-sh-f{padding:10px 18px 28px;display:flex;gap:8px;flex:none}
 .maapp .mx-sh-f .mx-btn{flex:1}
@@ -528,7 +528,7 @@ export const MA_APP_CSS = `
 .maapp .mx-ch-h .mx-tx{flex:1;min-width:0}
 .maapp .mx-ch-h b{display:block;font-size:var(--mx-fs-lg)}
 .maapp .mx-ch-h small{display:block;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
-.maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none}
+.maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */
 .maapp .mx-ib0:hover{background:color-mix(in srgb,var(--tinte) 6%,transparent)}
 .maapp .mx-cbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--mx-nacht);color:var(--mx-linie-stark);font-size:var(--mx-fs-sm);flex:none}
 .maapp .mx-cbar svg{width:15px;height:15px;color:var(--ma-gold-hell)}

@@ -1,0 +1,22 @@
+{
+ "mutant": true,
+ "faelle": {
+  "2026-11-09T06:40:00+01:00": {
+   "werte": [
+    "9 offen",
+    "10 offen [LN]"
+   ],
+   "ok": false,
+   "andereSpaet": true
+  },
+  "2026-11-09T10:00:00+01:00": {
+   "werte": [
+    "8 offen",
+    "9 offen [LN]"
+   ],
+   "ok": false,
+   "andereSpaet": true
+  }
+ },
+ "rot": 2
+}
