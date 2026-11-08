@@ -1129,3 +1129,10 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - Coque MA complète : claude/ma-design 70a027a442 (marges, titre, menu avatar, nav B2, .mx-side). Diffusée à B1-r2, B2, B3.
 - B2 : nav ACCEPTÉE (reprise dans la coque). Sous-écrans REJETÉS, en refonte (palette, viewAs).
 - B.k5 : EI-10 en 250600, EI-03 en 250610.
+
+## 05:05Z
+- STAGING a0914353a = 01538b559b + 59ea970984 (240500/260200/260300) + a8eb0672c5 (250100/250200) + 860a8dbc83 (mtfoto).
+- 260400 ACCEPTÉ. MJ-S2 fait mais sur une branche sale : refait sur coord/ma-chat-vocaux-s2.
+- B1-r2 recyclée → B1-r3 (session_013TyqLEzwa28Q2pdxHEPzVa), à repartir de 570b53b957. Verdict responsive de C.rel-css transmis.
+- B2 : viewAs accepté (e4338bfacb). Coque 0908ee339e diffusée.
+- URGENT : trou state:antraege → B.k5 250600.
