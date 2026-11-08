@@ -147,3 +147,9 @@ Bancs : maTeamB2 8/8 (47 tests), klassen et schrift verts. Les rouges d'audit et
   - avec 578e, C1 4604 et C2 261d : propre ;
   - **avec 2b 180a : CONFLIT App.jsx:20011-20017**. B1 a la ligne chat `teamAlt()?…`, 2b a `nurLesen={nurLesen}` sur Stunden. Il faut l'union des deux (nombre de lignes inchangé). À faire au train.
 - **MJ1 — le bilan B2-r n'est pas intégré.** team-b2-wache-nurlesen.test.jsx:40 et :74 ont toujours `nachrichtId: "n0"`. Le mutant MB4 (garde palette de bestaetigenGeste ôtée) reste VERT sur fdd4 (47/47). Correction : "n0" → "x44" (et l. 40 aussi, par cohérence).
+
+## B1-r8 a73eec7395 (partielle : « heute-frei px + tap complet dus » selon B) — C.rel-cets 08.11 ~18:05Z — MJ1 LEVÉ, verdict final à la tête complète
+- MJ1 (n0 → x44) : LEVÉ. team-b2-wache-nurlesen.test.jsx:40 et :74 sont passés à x44 ; le mutant MB4 (garde palette ôtée) est maintenant ROUGE.
+- SANS_DEFAUT MaTeamHeld : H1 (défaut ajouté) reste ROUGE (3). Fusions de 1b (578e, 50680e65f6) et de la base 1e64 : les listes ⑨ et gesten l.435 sont reprises de 1b.
+- Bancs maTeamB2, maTeamB1, audits, gate-sweep, charte et vide-par-dessein-nourris : 490 sur 491. Le seul rouge, ChatTermin, est hérité de KOMM-10. gate-sweep vert. ESLint 0. Invariants ✓.
+- **À corriger dans la tête finale (charte, même exigence que B3)** : MaTeamHeld.jsx:39 `.mth-suche input{…min-height:44px}` (était 42px brut) → `var(--mx-ziel)`.
