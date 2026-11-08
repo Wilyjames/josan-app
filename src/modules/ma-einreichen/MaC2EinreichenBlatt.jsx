@@ -4,15 +4,16 @@
 import { createPortal } from "react-dom";
 import { EINREICHEN } from "../chat/einreichen.js";
 import { C2Menu } from "./MaC2Einreichen.jsx";
-import { C2_ZU_PROD } from "./ma-c2-verdrahtung.js";
+import { c2Eintrag } from "./ma-c2-verdrahtung.js";
 import "./ma-c2-host.css";
-
 
 export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose }) {
   const onAktion = ({ a, v }) => {
     if (a === "w-sheetx" || a === "hintergrund") { if (onClose) onClose(); return; }
     if (a === "w-form" && !nurLesen) {
-      const e = EINREICHEN.find((x) => x.id === C2_ZU_PROD[v]);
+      // TK-03 (carte INTERACTIONS) : le Tankbeleg ne passe plus par le fil Kraftstoff, il ouvre
+      // l'onglet Tank, où vit le formulaire Beleg (belegEinreichen, RPC tankbeleg_einreichen).
+      const e = c2Eintrag(v, EINREICHEN);
       if (e && onWahl) onWahl(e);
     }
   };

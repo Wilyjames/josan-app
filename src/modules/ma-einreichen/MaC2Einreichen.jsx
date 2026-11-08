@@ -279,10 +279,10 @@ export function C2Urlaub() {
   );
 }
 
-export function C2Krank() {
+export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
-      <div id="wsheet" className="mx-scrim on">
+      <div id="wsheet" className="mx-scrim on" onClick={(e) => { const x = lies(e); if (x && onAktion) onAktion(x); }}>
         <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)"}}>
@@ -314,7 +314,7 @@ export function C2Krank() {
             <span>Geht sofort als dringend an die Einsatzleitung. Sie plant deine Schichten um.</span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" novalidate>
+          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <label className="mx-fld">
                 <span>
@@ -366,8 +366,8 @@ export function C2Krank() {
               </span>
             </p>
             <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden />
-              <button className="mx-btn gold" type="submit" style={{"--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)"}}>
+              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)"}}>
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
                 </svg>
@@ -638,10 +638,10 @@ export function C2Tank() {
   );
 }
 
-export function C2Sonst() {
+export function C2Sonst({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
-      <div id="wsheet" className="mx-scrim on">
+      <div id="wsheet" className="mx-scrim on" onClick={(e) => { const x = lies(e); if (x && onAktion) onAktion(x); }}>
         <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--tx-body)", "--c-s": "var(--grund)"}}>
@@ -675,7 +675,7 @@ export function C2Sonst() {
             </span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" novalidate>
+          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <span>
                 Dein Anliegen
@@ -701,8 +701,8 @@ export function C2Sonst() {
               </span>
             </label>
             <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden />
-              <button className="mx-btn gold" type="submit" style={{"--c": "var(--tx-body)", "--c-s": "var(--grund)"}}>
+              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--tx-body)", "--c-s": "var(--grund)"}}>
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
                 </svg>
@@ -716,10 +716,10 @@ export function C2Sonst() {
   );
 }
 
-export function C2Gespraech() {
+export function C2Gespraech({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
-      <div id="wsheet" className="mx-scrim on">
+      <div id="wsheet" className="mx-scrim on" onClick={(e) => { const x = lies(e); if (x && onAktion) onAktion(x); }}>
         <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
@@ -751,7 +751,7 @@ export function C2Gespraech() {
             <span>Kommt bei der Geschäftsführung unter „Anträge“ an. Sie meldet sich bei dir.</span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" novalidate>
+          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <span>
                 Thema
@@ -760,8 +760,8 @@ export function C2Gespraech() {
               <textarea id="wf-thema" rows="2" placeholder="z. B. Einsatzplanung, Weiterbildung" />
             </div>
             <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden />
-              <button className="mx-btn gold" type="submit" style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
+              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
                 </svg>
@@ -775,10 +775,10 @@ export function C2Gespraech() {
   );
 }
 
-export function C2Vorschuss() {
+export function C2Vorschuss({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
-      <div id="wsheet" className="mx-scrim on">
+      <div id="wsheet" className="mx-scrim on" onClick={(e) => { const x = lies(e); if (x && onAktion) onAktion(x); }}>
         <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
@@ -810,7 +810,7 @@ export function C2Vorschuss() {
             <span>Kommt bei der Lohnbuchhaltung an. Entscheiden: Lohn und Geschäftsführung.</span>
           </div>
           {" "}
-          <form className="mx-sh-b" id="wform" novalidate>
+          <form className="mx-sh-b" id="wform" noValidate onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <span>
                 Betrag
@@ -851,8 +851,8 @@ export function C2Vorschuss() {
               </span>
             </p>
             <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden />
-              <button className="mx-btn gold" type="submit" style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
+              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
                 </svg>
