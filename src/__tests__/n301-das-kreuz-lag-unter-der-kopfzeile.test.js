@@ -368,7 +368,7 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
@@ -383,6 +383,15 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(q, nom + " : le portail vise l écran, pas un conteneur quelconque").toMatch(/createPortal\([\s\S]*?,\s*document\.body\s*\)/);
       expect(q, nom + " : et il dit pourquoi").toMatch(/n°301/);
     }
+    //  08.11.2026 · MA-DESIGN — LE PORTAIL QUI N'EST PAS UN VOILE : `modules/ma-design/MaKopfSlot.jsx` (A 05:12Z,
+    //  team.png) porte le geste d'un écran (« Anträge & Belege ») dans la place à droite du titre de l'en-tête palette
+    //  (`KopfSlotPlatz`). Il ne couvre rien et ne vise jamais `document.body` : il vise CETTE place, et sans elle
+    //  (repli ma.kopf=alt) l'écran garde son bouton d'avant (`ersatz`). Vérifié ici : un seul appel, la cible est la
+    //  place de l'en-tête, jamais le corps.
+    const slot = readFileSync(join(RACINE, "modules", "ma-design", "MaKopfSlot.jsx"), "utf8");
+    expect((slot.match(/createPortal\(/g) || []).length, "MaKopfSlot.jsx : un seul appel").toBe(1);
+    expect(slot, "MaKopfSlot.jsx : la cible est la place de l'en-tête").toMatch(/createPortal\(\s*children\s*,\s*ziel\s*\)/);
+    expect(slot, "MaKopfSlot.jsx : jamais le corps").not.toMatch(/document\.body/);
     const quelle = readFileSync(join(RACINE, "components", "DateiVorschau.jsx"), "utf8");
     expect(quelle, "le portail vise l'écran, pas un conteneur quelconque").toMatch(/createPortal\(\s*voile\s*,\s*document\.body\s*\)/);
     expect(quelle, "et il dit pourquoi").toMatch(/backdrop-filter/);
