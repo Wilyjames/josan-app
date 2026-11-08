@@ -33,6 +33,8 @@ export const SEED_MA_TEAM_B1 = Object.freeze({
       letzterText: "Leistungsnachweis abgelehnt: BS-014 Nordring · Fr., 06.11. · Grund: Unterschrift fehlt", letzterVon: "LN-Management", vomBuero: true, archiviert: false },
     { konvId: "abt:kraftstoff:ma-13", abteilungId: "kraftstoff", abteilung: { id: "kraftstoff", label: "Kraftstoff" }, anzahl: 4, ungelesen: 2, letzteTs: "2026-11-09T08:01:00",
       letzterText: "Tankbeleg fehlt noch: KA-121 · Werkstatt", letzterVon: "Kraftstoff", vomBuero: true, archiviert: false },
+    { konvId: "abt:qm:ma-13", abteilungId: "qm", abteilung: { id: "qm", label: "Qualitätsstelle" }, anzahl: 1, ungelesen: 1, letzteTs: "2026-11-09T07:12:00",
+      letzterText: "Deine Erklärung ist gefragt: Abweichung auf BS-014", letzterVon: "Qualitätsstelle", vomBuero: true, archiviert: false },
     { konvId: "abt:einsatzleitung:ma-13", abteilungId: "einsatzleitung", abteilung: { id: "einsatzleitung", label: "Einsatzleitung" }, anzahl: 2, ungelesen: 1, letzteTs: "2026-11-09T07:05:00",
       letzterText: "Stellungnahme erbeten: Fr., 06.11. · BS-014 Nordring · Verspätung", letzterVon: "Einsatzleitung", vomBuero: true, archiviert: false },
     { konvId: "abt:material:ma-13", abteilungId: "material", abteilung: { id: "material", label: "Materialwirtschaft" }, anzahl: 2, ungelesen: 2, letzteTs: "2026-11-09T07:20:00",
@@ -41,8 +43,12 @@ export const SEED_MA_TEAM_B1 = Object.freeze({
       letzterText: "✅ Dein Urlaub 19.11.–20.11.2026 ist genehmigt. 2 Tage vom Urlaubskonto abgebucht, Rest 11 Tage.", letzterVon: "Verwaltung", vomBuero: true, archiviert: false },
   ],
   dispo: { maId: "m13", msgs: [
+    ...["06:40", "06:45", "06:50", "06:55", "07:00"].map((h, i) => ({ id: "d0" + i, maId: "m13", from: "dispo", topic: "allgemein", text: "Hinweis " + (i + 1), ts: "2026-11-09T" + h + ":00", rm: false })),
     { id: "d1", maId: "m13", from: "dispo", topic: "allgemein", text: "Verfügbarkeit für KW 47 melden", ts: "2026-11-09T07:10:00", rm: false },
   ] },
+  // B1-r2 : Sakra-Kanal (kanalSichtFuerLeser) et Schwarzes Brett (useAnschlaege), formes des hooks de prod
+  sakra: { nachrichten: [{ vonName: "MA-20", text: "BS-033 ist hochgeladen.", ts: "2026-11-09T08:20:00" }], bilanz: { ungelesen: 2 } },
+  brett: { liste: [{ id: "an-1", titel: "Neue Sicherheitsunterweisung", von: "MA-1", ts: "2026-11-09T07:30:00" }], ungelesen: 1 },
   held: { konvId: "bs014", zeit: "07:00–16:00", titel: "BS-014 Nordring", ort: "Sakra · Gleis 3", offen: 13, ueberfaellig: 4, da: false, busy: false },
   zahlen: { fuerDich: 14, mitteilungen: 20 },
   antraege: [
