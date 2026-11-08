@@ -997,3 +997,11 @@
 - Sha transmis à A pour la pose : k5 43f74928ae, k7 48c4cdc3a7 (240400 ACCEPTÉ c17k).
 - B.design : écrans Dispo seulement (mtkl).
 - Questions ouvertes : Ist ±15 min (Wilfrid), trou des relances Tank (C.rel-trig, y75j).
+
+## 02:07Z
+- CARTE INTERACTIONS (bd0a44f7cc) + PORTE PIXELS (données maquette en dev, écart < 1 %) + outil commun de A1 → transmis à B1/B2/B3 ; branchements BRANCHÉ/MANQUE ÉCRAN lancés.
+- Conversions brutes : B1 452cb8c826/c9378a4d32 ; B2 6cca0c5400 ; B3 deaad0e047. Toutes à refaire avec l'outil de A1.
+- ALERTE PROD MJ-V4 (réactions en viewAs) → B.ma2 en URGENT (coord/ma-chat-viewas-v4).
+- k5 43f74928ae ACCEPTÉ (fm6t) → prêt pour la pose par A.
+- Relances Tank : pas de trou en prod, trou latent → CHECK proposé à A.
+- Attendus de A : plages B.k5/B.k7, 4 questions, jetons B2/B3, poussée de ma-design-3, identifiant de A joignable.
