@@ -16,7 +16,7 @@ export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose 
       if (e && onWahl) onWahl(e);
     }
   };
-  const blatt = <div className="mac2-host" data-anker="ma-einreichen.blatt"><C2Menu onAktion={onAktion} nurLesen={nurLesen} /></div>;
+  const blatt = <div className="maapp ma-c2-portal" data-anker="ma-einreichen.blatt"><C2Menu onAktion={onAktion} nurLesen={nurLesen} /></div>;
   // Hors de .maapp .macontent (ses règles de texte écraseraient celles de la maquette) : sur body.
   return typeof document === "undefined" ? blatt : createPortal(blatt, document.body);
 }
