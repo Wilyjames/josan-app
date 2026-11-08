@@ -11,6 +11,7 @@
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";   // n°124 : la boîte de la maison, pas window.confirm
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
 import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl } from "../dispoAnsicht.js";
 
@@ -111,7 +112,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
     catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert")); } finally { setLaeuft(false); }
   }, [toast]);
   const erinnern = (ids) => tun(() => repo.erinnern(ids), (n) => tt("Erinnerung gesendet") + (Number(n) ? " · " + n : ""));
-  const zurueck = (id) => { if (typeof window !== "undefined" && window.confirm && !window.confirm(tt("Anforderung zurückziehen?"))) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };
+  const zurueck = async (id) => { if (!await frage({ titel: tt("Anforderung zurückziehen?"), gefahr: true })) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };
 
   return (
     <section className="dt-anforderungen" aria-label={tt("Anforderungen")} data-anker="team.anforderungen">
