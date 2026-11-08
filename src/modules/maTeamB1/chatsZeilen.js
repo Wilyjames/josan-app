@@ -66,6 +66,12 @@ export function vonAllenGelesen(nachricht, zaehler) {
   return n > 0 && nachricht.leser >= n;
 }
 
+// FIX-TEAM · r35 ① (E1) : sans message, la ligne d'une Baustelle nomme les collègues de la Schicht (prénoms, comme MaChat).
+const kollegen = (team) => {
+  const n = (team || []).map((m) => String((m && m.name) || "").split(" ")[0]).filter(Boolean);
+  return n.length ? "Mit " + n.join(", ") : "Nur du auf dieser Baustelle.";
+};
+
 export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
   const uGlocke = unterweisungGlocke(glocke, gruppen);
   const team = [], stellen = [];
@@ -73,7 +79,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     if (!b || !b.id) continue;
     const l = letzte[b.id] || null;
     team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle"),
-      vorschau: l ? mitVon(l.von, l.text) : "", ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert });
+      vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert });
   }
   if (alle && Array.isArray(alle.nachrichten)) {
     const ns = alle.nachrichten.filter(Boolean), l = ns[ns.length - 1] || null;
