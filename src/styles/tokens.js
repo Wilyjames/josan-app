@@ -43,7 +43,11 @@ export const C={
   teamAbtQuBg:"#EFE2F3", teamAbtQuFg:"#4D1E66", teamAbtQuNacht:"#29214B",
   teamAbtEiBg:"#E2ECF8", teamAbtEiFg:"#205B9F", teamAbtEiNacht:"#183860",
   teamAbtMaBg:"#ECEAEB", teamAbtMaFg:"#765D56", teamAbtMaNacht:"#393945",
-  teamAbtVeBg:"#F1E6EC", teamAbtVeFg:"#811B42", teamAbtVeNacht:"#3D203D"
+  teamAbtVeBg:"#F1E6EC", teamAbtVeFg:"#811B42", teamAbtVeNacht:"#3D203D",
+  /* Avatars de Heute (A 10:45Z, dk-heute.png / heute-*.png) : l'indigo de « Neu in Team » et du 2e avatar des Kontakte
+     (#5C6AD4, lettre blanche 4,7:1), le bleu-vert du 3e (#3C7B9D, 4,65:1) ; en sombre, la teinte éclaircie sous la
+     lettre de nuit (8,44:1 et 9,1:1). */
+  avatarNeu:"#5C6AD4", avatarNeuNacht:"#A5AEF0", avatarSee:"#3C7B9D", avatarSeeNacht:"#8CC0DC"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
