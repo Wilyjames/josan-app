@@ -9,6 +9,7 @@
 //  Liste « Gelesen von / Zugestellt an », die Zahl der Ungelesenen.
 // ============================================================
 import { DEMO, sGet, sSet } from "../../lib/storage.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
 import { personName } from "../../lib/roles.js";
 import { em, kennungen, istTestkonto, uhrzeit, verweisNorm, TITEL_MAX } from "./logic.js";
 
@@ -39,7 +40,9 @@ const schluesselVon = (m) => em(m && (m.id || m.email));
 
 // m5 : liste blanche du contenu (même liste que dispo_gruppe_senden, 20261106150100) — jamais Absender,
 // Vermerke, Reaktionen ou Name aus dem Inhalt.
-const INHALT_KEYS = Object.freeze(["text", "art", "titel", "verweis", "zitat", "audio"]);
+// 08.11 KOMM-DESIGN-6 : + l'API e de B.k7-s (team-dispo-server-k7.md) — frage `antworten`, aufgabe `faellig`, erinnerung `sichtbarAb`,
+// `dringend` sur toute art. Tant que le serveur ne les rend pas, ils sont absents : la bulle reste une Nachricht (rien de faux).
+const INHALT_KEYS = Object.freeze(["text", "art", "titel", "verweis", "zitat", "audio", "antworten", "faellig", "sichtbarAb", "dringend"]);
 const inhaltKeys = (x) => {
   const aus = {};
   if (x && typeof x === "object") for (const k of INHALT_KEYS) if (x[k] !== undefined) aus[k] = x[k];
@@ -68,6 +71,8 @@ export function gruppeNormalisieren(roh, dispoProfiles = {}) {
       to: [], ts: n.ts, readBy: [],
       ...(zugestellt[n.id] ? { zugestellt: zugestellt[n.id] } : {}), ...(gelesen[n.id] ? { gelesenAm: gelesen[n.id] } : {}),
       ...(reaktionen[n.id] ? { reaktionen: reaktionen[n.id] } : {}),
+      // 260970 : `erledigt` (le mien) à côté d'inhalt, seulement sur une Erinnerung vivante — passé tel quel s'il est booléen, sinon absent.
+      ...(typeof n.erledigt === "boolean" ? { erledigt: n.erledigt } : {}),
     };
   }).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   return { nachrichten, mitglieder, stumm: !!r.stumm };
@@ -145,7 +150,7 @@ export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio
 // ------------------------------------------------------------
 //  Das Magazin : Server (RPC) oder Demo (MEM) — dieselben fünf Gesten.
 // ------------------------------------------------------------
-const demoLesen = async () => { const d = await sGet(DEMO_KEY, null); return d && typeof d === "object" ? d : { nachrichten: [], vermerke: [], reaktionen: [], stumm: {} }; };
+const demoLesen = async () => { const d = await sGet(DEMO_KEY, null); const kw = kommWelt(); if (kw && !(d && typeof d === "object")) return kw.gruppe; return d && typeof d === "object" ? d : { nachrichten: [], vermerke: [], reaktionen: [], stumm: {} }; };
 const demo = {
   async lesen(ich, dispoProfiles) {
     const d = await demoLesen();
@@ -176,6 +181,14 @@ const demo = {
     await sSet(DEMO_KEY, { ...d, reaktionen: da ? d.reaktionen.filter((x) => !(x.n === id && x.p === k && x.e === emoji)) : [...d.reaktionen, { n: id, p: k, e: emoji }] });
     return !da;
   },
+  // 260970 en démo (monde komm) : MON « erledigt » d'une Erinnerung vivante.
+  async erledigt(id) {
+    const d = await demoLesen();
+    const n = d.nachrichten.find((x) => x.id === id && x.inhalt && x.inhalt.art === "erinnerung" && x.erledigt === false);
+    if (!n) return null;
+    await sSet(DEMO_KEY, { ...d, nachrichten: d.nachrichten.map((x) => (x === n ? { ...x, erledigt: true } : x)) });
+    return true;
+  },
   async stumm(ich, an) { const d = await demoLesen(); await sSet(DEMO_KEY, { ...d, stumm: { ...(d.stumm || {}), [schluesselVon(ich)]: !!an } }); return !!an; },
 };
 const rpc = async (name, args) => {
@@ -192,6 +205,8 @@ const server = {
   stumm: (_ich, an) => rpc("dispo_gruppe_stumm_setzen", { p_stumm: !!an }),
 };
 const weg = () => (DEMO ? demo : server);
+/** Démo seulement (kommServer.gruppeErledigt dans le monde komm) : le serveur réel passe par dispo_gruppe_erledigt_setzen. */
+export const gruppeDemoErledigt = (id) => (DEMO ? demo.erledigt(id) : Promise.resolve(null));
 
 export const dispoGruppeRepository = {
   /** { nachrichten, mitglieder, stumm } — oder null (kein Mitglied, oder die Migration fehlt noch). */

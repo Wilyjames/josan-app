@@ -17,6 +17,7 @@ import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
 import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt } from "./logic.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
@@ -66,7 +67,7 @@ function rollenSperre(vonRolle, schreibRechte = null) {
 }
 
 const _anschlaegeRepositoryRoh = {
-  async list() { return sGet(ANSCHLAEGE_KEY, { items: [] }); },
+  async list() { const kw = kommWelt(); return kw ? { items: kw.anschlaege } : sGet(ANSCHLAEGE_KEY, { items: [] }); },
   async lesungen() { return sGet(LESUNGEN_KEY, {}); },
 
   /** Créer une annonce. */

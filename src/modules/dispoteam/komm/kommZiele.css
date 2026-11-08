@@ -1,0 +1,25 @@
+/* 08.11 KOMM-DESIGN-9 · verdict 76dedf795d — cibles 44 restantes de Team (repris de KOMM-10 par A ; le contraste de la liste, du rail
+   et du fil est chez KOMM-10, kommRahmen.css). Jetons seulement. Banc : scripts/maquette/team-k9-ziele.mjs. */
+/* Cibles 44 (--tap) sans pousser la mise en page : un ::after centré qui déborde.
+   Puces de filtre (30 de haut) : la rangée prend l'air qu'il faut pour que la cible ne soit pas rognée par son défilement. */
+#komm-maquette.teamapp .chips{padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+#komm-maquette.teamapp .chip{position:relative}
+#komm-maquette.teamapp .chip::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
+/* Einstellungen / Profil du rail (32 × 34, côte à côte à 2 d'écart dans un rail qui défile) : 44 × 44 pour de vrai, comme au téléphone. */
+#komm-maquette.teamapp .rail .rb.sm{min-width:var(--tap);min-height:var(--tap)}
+/* Réactions sous la bulle (k4 ti4p) : à la souris, la pastille reste COMPACTE comme l'image (« 👍✅ 4 ») ; au toucher, chaque réaction
+   prend 44 de large pour de vrai (2 d'écart : des ::after se recouvriraient) et 44 de haut par un ::after. */
+@media (hover:none),(pointer:coarse){
+  #komm-maquette.teamapp .reacts button{position:relative;min-width:var(--tap);justify-content:center}
+  #komm-maquette.teamapp .reacts button::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}
+/* dt svvg 4) En-tête du fil (Zurück, Angeheftet, Suchen, Menü, « Bereiche ») : 44 × 44 partout. Côte à côte, les boutons prennent
+   44 de large pour de vrai ; la hauteur passe par un ::after (l'en-tête bas du paysage garde sa hauteur ; il est déjà au-dessus du fil,
+   position:relative et z-index de la feuille). */
+#komm-maquette.teamapp .chead .ib{position:relative;min-width:var(--tap)}
+#komm-maquette.teamapp .chead .ib::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
+/* dt svvg 5) Onglets du rail au bureau (34 de haut dans un rail de 44 de padding-box) : 44 de haut par un ::after, visuel inchangé. */
+#komm-maquette.teamapp .rail .rb{position:relative}
+#komm-maquette.teamapp .rail .rb::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
+/* dt svvg 1) Saisie à 320 : le texte indicatif tient sur une ligne (« … » au besoin), la hauteur de la saisie ne bouge pas. */
+#komm-maquette.teamapp #text::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

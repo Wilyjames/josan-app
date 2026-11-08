@@ -18,6 +18,7 @@
 // ============================================================
 // ① vit dans einreichenZiel.js (fichier PUR, sans appel serveur, importé aussi par l'écran
 // T2-a — MJ-D1, décision B) : UNE seule table, ré-exportée ici sans changer une valeur.
+import { kommWelt } from "../../lib/demo/kommWelt.js";
 export { TEAM_DISPOSITION, EINREICHEN_ZIEL, einreichenAbteilung, einreichenAbteilungLabel } from "./einreichenZiel.js";
 
 // T2-f — le libellé d'un Eingang. « abwesend » : ce que le serveur rend à un profil Dispo
@@ -53,11 +54,11 @@ export const teamServer = {
   /** T2-f (MA) : { id, neu, abteilung, bestaetigt_am } — l'Empfangsbestätigung. Lève sur refus. */
   eingangMelden: (id, art, ref = null) => rpc("team_eingang_melden", { p_id: id, p_art: art, p_ref: ref }),
   /** T2-f : Dispo = tous les Eingänge ; MA = les siens (« Gesendet ») ; sinon null. */
-  eingaengeLesen: (seit = null) => still("team_eingaenge_lesen", { p_seit: seit }),
+  eingaengeLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve(kw.eingaenge) : still("team_eingaenge_lesen", { p_seit: seit }); },   // 08.11 KOMM-DESIGN-3 (DEV)
   /** T2-i : { nachrichten, zaehler: { dispo, baustelle } }, ou null (pas membre). */
-  alleLesen: (seit = null) => still("team_alle_lesen", { p_seit: seit }),
+  alleLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve({ ...kw.alle, nachrichten: (kw.alle.nachrichten || []).map((n) => ({ ...n })) }) : still("team_alle_lesen", { p_seit: seit }); },   // KOMM-DESIGN-10 : une copie (une lecture marquée se voit)   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
   /** T2-i : { id, neu }. Lève sur refus. */
   alleSenden: (id, text) => rpc("team_alle_senden", { p_id: id, p_text: text }),
-  alleGelesen: (ids) => still("team_alle_gelesen_setzen", { p_ids: ids }),
+  alleGelesen: (ids) => { const kw = kommWelt(); if (kw) { for (const n of kw.alle.nachrichten || []) if (ids.includes(n.id)) n.gelesen = true; return Promise.resolve(null); } return still("team_alle_gelesen_setzen", { p_ids: ids }); },   // KOMM-DESIGN-10 · E15 : monde « komm » (DEV)
   alleZurueckziehen: (id) => still("team_alle_zurueckziehen", { p_id: id }),
 };

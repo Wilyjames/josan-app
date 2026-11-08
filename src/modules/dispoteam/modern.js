@@ -169,7 +169,7 @@ export function statusVon(dispoProfiles, k, jetzt = Date.now()) {
 // ------------------------------------------------------------
 //  4.4 REAKTIONEN, GROSSE EMOJIS
 // ------------------------------------------------------------
-export const REAKTIONEN_SCHNELL = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏"]);
+export const REAKTIONEN_SCHNELL = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏", "✅"]);   // ✅ : 260700 (B.k7-s), décision A 08.11
 
 /** Meine Reaktion umschalten : da → weg (alle meine Kennungen), sonst dazu. */
 export function reaktionUmschalten(msgs, id, emoji, ich) {
