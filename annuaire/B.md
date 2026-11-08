@@ -100,7 +100,7 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.k5-r (RE-ARCHIVÉE 12:16Z, setup KO ; DÉSARCHIVÉE 11:47Z : 36px → jetons ; avant ARCHIVÉE 11:36Z, 90bf09cc52 ✓ k4) | session_013TyqLHtkbUCdfjW4USSY2t | ma-v22-k5 icônes 18 px --mx-ic-m + mesures | coque e3280666c5 | ouverte 11:23Z |
 | B1-r7 (ARCHIVÉE 12:33Z, tête finale 09b6881b88) | session_013TyqLF93yex7H1defK77X1 | ma-design-b1 tête finale : b1-sous, MaTeamHeld+schrift 34, avatars, pilules, porte 390 | claude/ma-design-b1 depuis 1b596b978f | ouverte 11:27Z |
 | B.ks2-r (ARCHIVÉE 12:14Z, a9d592ece7) | session_013TyqLJHjTj1jvqNiFrF9Rm | komm-serveur-2 verrou for update ma_checkin_status (delta 270600 DÉFINITIF + 270700 surcharges p_ma) | coord/komm-serveur-2 depuis 5e47f00c73 | ouverte 11:37Z |
-| B.ks3-r | session_013TyqLFLqeFUJsmDk6NzSRf | E8 n/m selon A 8g45 (270500) | coord/komm-e8-bezug depuis e6a6778f52 | ouverte 12:15Z |
+| B.ks3-r (ARCHIVÉE 12:34Z, a86030933e) | session_013TyqLFLqeFUJsmDk6NzSRf | E8 n/m selon A 8g45 (270500) | coord/komm-e8-bezug depuis e6a6778f52 | ouverte 12:15Z |
 | B.k5-r2 (ARCHIVÉE 12:25Z, f8d5fc1c12) | session_013TyqLJgmnRRQHCW1dM7XDc | .brk-ic/.mtk-ic 36px → jetons | coord/ma-heute-srv-k5 depuis 90bf09cc52 | ouverte 12:15Z |
 | B.ks2-f | session_013TyqLEfEfDuS7c4jrSEYCx | 270700 résolveur filtré team_postfach_ma (doublon mitarbeiter_id) | coord/komm-serveur-2 depuis a9d592ece7 | ouverte 12:25Z |
 | B.c1-f | session_013TyqLGmP3oQy7kfahALfXY | Profil 1px bruts → calc(--sp-1*.375) | c1 4604 / c2 261d | ouverte 12:25Z |
