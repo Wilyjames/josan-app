@@ -23,7 +23,7 @@
 - ESLint . = 200 = base ; 0 sur les 6 fichiers.
 
 ## MJ-V4 (même classe, hors de ce diff, présent en prod depuis 3a94651199, étape 4 réactions)
-- `team_reactions_lesen` renvoie `meine` calculé sur auth.uid() (20261108203100 l.126-133).
+- `team_reaktionen_lesen` renvoie `meine` calculé sur auth.uid() (20261108203100 l.126-133).
 - Reaktionen.jsx l.21 et l.30 marquent `.an` / aria-pressed selon `meine`. `gesperrt` bloque le geste, pas l'affichage.
 - En viewAs, la réaction du compte connecté apparaît donc comme celle du MA vu.
 - Correctif : `useReaktionen(..., { nurLesen })` → `meine: false`, comme ohneEigenes.
