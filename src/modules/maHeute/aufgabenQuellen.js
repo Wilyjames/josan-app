@@ -79,6 +79,10 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   // « Lu » = toutes les sources datées sont là : Mappe + LN (basisGelesen, la règle de tunLeer chez l'hôte),
   // Fahrgemeinschaft et Kraftstoff réussis. L'état du Kraftstoff se lit au cache (même clé que useKraftstoff).
   const qc = useQueryClient();
+  // n°39 (interaktion.invalidation-clefs) : la Unterweisung se confirme dans Team (TeamGruppen, son propre état), pas ici.
+  // Au retour sur Heute, la ligne doit déjà être partie — pas après staleTime (30 s) ni le balayage des 15 s : Heute
+  // invalide SA clé à chaque montage. Jamais en vue empruntée (rien n'y est lu).
+  useEffect(() => { if (!nurLesen) qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }, { cancelRefetch: false }); }, [qc, nurLesen]);
   const kfStatus = qc.getQueryState(["kraftstoff", "uebersicht", (me && me.id) || "?"]);
   // C 11:06Z : la Unterweisung de Team (team_gruppen_meine) compte aussi — sauf en vue empruntée, où elle n'est jamais lue.
   // A 12:28Z (css 9nzm, S1) : le Leistungsnachweis aussi. L'hôte (useMaLnOffen) rend une liste — vide — avant que
