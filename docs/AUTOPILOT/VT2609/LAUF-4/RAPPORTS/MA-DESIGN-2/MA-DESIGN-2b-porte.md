@@ -384,3 +384,22 @@ flex-wrap). Style en ligne : jetons seulement (0 hex, 0 rgba, 0 !important).
   En plus, `.maapp` padding-bottom 84 px (place de la barre fixe, couverte par elle).
 Stunden 390 coque entière, bandes 120 + tol3 : 9,83 % (9,57 avant ; la rangée est conforme à l'œil, le reste =
 écarts de données acceptés + 120 px de coque).
+
+## Plan — remesure coque entière (A 06:04Z), bandes 120 + tol3
+
+| Mesure | Écart |
+|---|---|
+| Plan 390 (KW 46) | 6,97 % |
+| Plan bureau · liste (264–793 à 1269 px) | 4,43 % |
+| Plan bureau · panneau (813–1237) | 4,32 % (4,71 avant correction) |
+
+Corrigé (style de Plan) : icônes des trois liens du panneau (drapeau, croix, téléphone, comme PlanBrut) ;
+« PSA & Sicherheit » centré sur fond gris → collision de `.acc` (styles.js:848, non préfixé : `align-items:center`,
+`margin-top`, fond) sur `details.mx-sd-sec.acc` ; contré en ligne `alignItems:"stretch"` (pour 1b : neutraliser `.acc` sous `.maapp`).
+Bandes lourdes du téléphone, non à moi : 0–360 en-tête (cloche, 1b) et semaine 15 px plus bas (marge haute de
+.macontent, 1b) ; « 40:30 h » contre « 40:00 h » (somme de prod, pause légale — écart accepté) ; 600 ligne LN par
+carte (acceptée) ; 1080 et 1440 rangée Ablehnen / Noch unsicher / Bestätigen : ma-app.js:1128–1129 (1b) —
+centrée + overflow hidden dans une piste étroite → « ⏳ Noch unsic » rogné des deux côtés ; 1680 « Zeiterfassung —
+mein Team » (sakraTeil, accepté). Panneau 0–240 : en-tête de coque et fond de `--mx-nacht` (1b).
+r3638 ③ : rouge depuis 2bbbc4ad4b (07.11 23:40, « MA v22 Plan P3 », jeton 7oz9, session 013TyqLJctdjGK7doHgHrUrw) —
+la classe `mc-auf/mc-zu` de MaPlan a changé ; pas à moi, non corrigé.

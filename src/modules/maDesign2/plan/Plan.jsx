@@ -54,6 +54,8 @@ const LEUTE = <I><path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" /><ci
 const KISTE = <I><path d="M21 8 12 3 3 8v8l9 5 9-5z" /><path d="M3 8l9 5 9-5M12 13v8" /></I>;
 const DOK = <I><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" /><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" /></I>;
 const FAHNE = <I><path d="M4.5 21.5V4M4.5 4h12.5l-2.2 4.2L17 12.5H4.5" /></I>;
+// Croix du lien « Kann nicht » du panneau (.mx-sd-links), comme la palette (PlanBrut.jsx).
+const KREUZ = <I d="M18 6 6 18M6 6l12 12" />;
 const WERKZEUG = <I d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />;
 const ROUTE = <I d="M3.5 11 21 3l-8 17.5-2-7.5z" />;
 const UHR = <I><circle cx="12" cy="12" r="9.5" /><path d="M12 6.5V12l3.5 2" /></I>;
@@ -652,7 +654,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           </div>
         )}
         {geplant && (
-          <details className="mx-sd-sec acc">
+          <details className="mx-sd-sec acc" style={{ alignItems: "stretch" }}>
             <summary><h4>{WERKZEUG}{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
             <ul className="mx-psa-l">{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
             <button className="mx-chk pri" aria-pressed={!!psaq[e.id]} disabled={nurLesen} data-anker="mitarbeiter-psa" data-id={e.id}
@@ -661,9 +663,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           </details>
         )}
         <div className="mx-sd-links">
-          {geplant && <button disabled={nurLesen} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>⚠ {tt("Problem auf dieser Baustelle melden")}</button>}
-          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>✋ {tt("Kann nicht — Einsatzleitung informieren")}</button>}
-          <button onClick={onNotfall}>{tt("Notfall")}</button>
+          {geplant && <button disabled={nurLesen} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}⚠ {tt("Problem auf dieser Baustelle melden")}</button>}
+          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}✋ {tt("Kann nicht — Einsatzleitung informieren")}</button>}
+          <button onClick={onNotfall}>{TEL}{tt("Notfall")}</button>
         </div>
       </div>
       {antwortBar && (
