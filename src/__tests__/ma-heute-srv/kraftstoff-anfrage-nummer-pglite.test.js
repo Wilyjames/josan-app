@@ -18,7 +18,11 @@
 //  Contre-preuves (KAN_MUTANT) : W trigger qui réécrit la valeur → ① ;
 //  M max()+1 au lieu de la séquence → ③ ; R rattrapage (demande d'avant
 //  numérotée) → ④ ; E filtre maId ôté → ⑤ ; T Testkonto admis → ⑤ ; D la démo tire la séquence prod → ⑦ ;
+//  B garde lesbar ôtée → ⑧ ; A garde aktiv ôtée → ⑨ ; O ordre inversé → ⑩ ;
+//  G ancienne valeur illisible traitée comme vide → ⑪ ;
 //  0 trigger ôté → ①②③⑤.
+//   ⑧ un profil actif sans droit sur state:fuelreq ne lit rien ; ⑨ un MA inactif ne lit rien ;
+//   ⑩ plusieurs neuves : l'ordre du tableau ; ⑪ ancienne valeur illisible : aucun rattrapage
 //   ⑦ (écart validé par B) demo: a sa séquence : un numéro démo n'avance pas la
 //     séquence prod ; nummer unique PAR quelle (23505 dans la même quelle)
 // ============================================================
@@ -36,6 +40,8 @@ const DISPO = "00000000-0000-4000-8000-0000000e9d01";
 const KF = "00000000-0000-4000-8000-0000000e9d02";
 const TEST = "00000000-0000-4000-8000-0000000e9d03";
 const AUS = "00000000-0000-4000-8000-0000000e9d04";
+const UKP = "00000000-0000-4000-8000-0000000e9d05";   // Dispo active, sans droit de lire state:fuelreq (drole unterkunft)
+const MA3 = "00000000-0000-4000-8000-0000000e9003";   // MA INACTIF
 const FN = "public.kraftstoff_anfrage_nummer_vergeben()";
 const LESEN = "public.kraftstoff_anfrage_nummern_lesen(text[])";
 let db;
@@ -87,6 +93,9 @@ beforeAll(async () => {
   await q(`insert into public.profiles (id, email, role, drole, name, aktiv) values
     ($1, 'dispo@kan.test', 'disposition', 'master', 'Dora Dispo', true), ($2, 'kf@kan.test', 'disposition', 'kraftstoff', 'Karl Kraft', true),
     ($3, 'probe@josan-test.invalid', 'disposition', 'master', 'Test Konto', true), ($4, 'aus@kan.test', 'disposition', 'master', 'Alt Konto', false)`, [DISPO, KF, TEST, AUS]);
+  await q("insert into auth.users (id, email) values ($1, 'uk@kan.test'), ($2, 'cem@kan.test')", [UKP, MA3]);
+  await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'uk@kan.test', 'disposition', 'unterkunft', 'Uta Unterkunft', true)", [UKP]);
+  await q("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, 'cem@kan.test', 'mitarbeiter', 'm-3', 'Cem Alt', false)", [MA3]);
   const mutant = async (fn, alt, neuText) => {
     const src = (await q(`select pg_get_functiondef('${fn}'::regprocedure) d`))[0].d;
     const m = src.split(alt).join(neuText); if (m === src) throw new Error("Mutant : motif introuvable " + alt); await db.exec(m);
@@ -100,6 +109,11 @@ beforeAll(async () => {
     "(select coalesce(max(k.nummer), 0) + 1 from public.kraftstoff_anfrage_nummern k where k.quelle = new.key)");
   if (M === "R") await mutant(FN, "and not exists (select 1 from jsonb_array_elements(case", "and true or not exists (select 1 from jsonb_array_elements(case");
   if (M === "D") await mutant(FN, "nextval('public.kraftstoff_anfrage_nummer_demo')", "nextval('public.kraftstoff_anfrage_nummer')");
+  // C.rel-trig (lf06) / C.aud-droits (lyj7) : B lesbar, A MA inactif, G ancienne valeur illisible ; B (f8i8) : l'ordre
+  if (M === "B") await mutant(LESEN, "  if not public.app_state_lesbar('state:fuelreq') then return; end if;\n", "");
+  if (M === "A") await mutant(LESEN, "v_p.aktiv is not true or ", "");
+  if (M === "G") await mutant(FN, "begin v_alt := old.value::jsonb; exception when others then return null; end;", "begin v_alt := old.value::jsonb; exception when others then v_alt := null; end;");
+  if (M === "O") await mutant(FN, "order by x.i\n", "order by x.i desc\n");
   if (M === "E") await mutant(LESEN, "\n                        and a.e ->> 'maId' = v_p.mitarbeiter_id", "");
   if (M === "T") await mutant(LESEN, " or public.ist_testkonto(v_p.email)", "");
 }, 300000);
@@ -206,5 +220,31 @@ describe("250900 · KA-<n> — attribué par le serveur, à côté de la valeur"
     expect(c, "unique (quelle, nummer)").toBe("23505");
     // la RPC ne sert que la prod
     expect((await lesen(DISPO, ["ka-d1", "ka-d2"])).length).toBe(0);
+  });
+
+  it("⑧ (B) un profil actif, non MA, SANS droit de lire state:fuelreq ne reçoit rien", async () => {
+    expect((await als(UKP, () => q("select public.app_state_lesbar('state:fuelreq') v")))[0].v, "le témoin : pas de droit").toBe(false);
+    expect((await lesen(UKP, ["ka-1", "ka-z", "ka-2"])).length).toBe(0);
+  });
+
+  it("⑨ (A) un MA INACTIF ne reçoit rien, même ses propres numéros", async () => {
+    await dispoSchreibt((w) => ({ ...w, anfragen: [...w.anfragen, neu("ka-m3", { maId: "m-3", name: "Cem Alt" })] }));
+    expect(Number.isInteger(await nr("ka-m3")), "sa demande est numérotée").toBe(true);
+    expect((await lesen(MA3, ["ka-m3"])).length).toBe(0);
+  });
+
+  it("⑩ (décision B) plusieurs neuves dans une écriture : numérotées dans l'ORDRE DU TABLEAU", async () => {
+    await dispoSchreibt((w) => ({ ...w, anfragen: [...w.anfragen, neu("ka-o9", { maId: "m-2" }), neu("ka-o1", { maId: "m-2" }), neu("ka-o5", { maId: "m-2" })] }));
+    const [a, b, c] = [await nr("ka-o9"), await nr("ka-o1"), await nr("ka-o5")];
+    expect([b - a, c - a], "ka-o9 (1er) → n, ka-o1 (2e) → n+1, ka-o5 (3e) → n+2").toEqual([1, 2]);
+  });
+
+  it("⑪ (G) ancienne valeur illisible : l'écriture suivante ne numérote rien (aucun rattrapage)", async () => {
+    const [{ value: vorher }] = await q("select value from public.app_state where key = 'state:fuelreq'");
+    await q("update public.app_state set value = '{kaputt' where key = 'state:fuelreq'");
+    await q("update public.app_state set value = $1 where key = 'state:fuelreq'", [JSON.stringify({ ...FUELREQ, anfragen: [...FUELREQ.anfragen, neu("ka-x")] })]);
+    expect(await nr("ka-x"), "ka-x sans numéro").toBeNull();
+    expect(await nr("ka-alt"), "ka-alt sans numéro").toBeNull();
+    await q("update public.app_state set value = $1 where key = 'state:fuelreq'", [vorher]);
   });
 });

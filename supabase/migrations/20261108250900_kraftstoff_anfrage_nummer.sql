@@ -18,7 +18,7 @@
 --  ② trg_95k_kraftstoff_anfrage_nummer : AFTER INSERT OR UPDATE OF value, seulement
 --    state:fuelreq et demo:state:fuelreq. Pour chaque anfragen[].id NEUF (absent de
 --    l'ancienne valeur, et pas encore numéroté) : un numéro (nextval), insert-only,
---    on conflict do nothing. Aucun DELETE : une demande retirée garde son numéro.
+--    on conflict do nothing, dans l'ordre du tableau. Aucun DELETE : une demande retirée garde son numéro.
 --    AUCUN RATTRAPAGE : une demande déjà présente dans l'ancienne valeur n'est
 --    jamais numérotée après coup (ancienne valeur illisible : rien n'est posé).
 --  ③ public.kraftstoff_anfrage_nummern_lesen(p_ids text[]) → setof (anfrage_id
@@ -83,13 +83,17 @@ begin
   if tg_op = 'UPDATE' then
     begin v_alt := old.value::jsonb; exception when others then return null; end;   -- ancienne valeur illisible : aucun rattrapage
   end if;
+  -- décision B (f8i8) : dans l'ORDRE DU TABLEAU (première occurrence de chaque id)
   for v_id in
-    select distinct b.e ->> 'id'
-      from jsonb_array_elements(v_neu -> 'anfragen') with ordinality b(e, i)
-     where jsonb_typeof(b.e) = 'object' and coalesce(b.e ->> 'id', '') <> ''
-       and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(v_alt -> 'anfragen') = 'array' then v_alt -> 'anfragen' else '[]'::jsonb end) a(e)
-                        where jsonb_typeof(a.e) = 'object' and a.e ->> 'id' = b.e ->> 'id')
-       and not exists (select 1 from public.kraftstoff_anfrage_nummern k where k.quelle = new.key and k.anfrage_id = b.e ->> 'id')
+    select x.id from (
+      select b.e ->> 'id' id, min(b.i) i
+        from jsonb_array_elements(v_neu -> 'anfragen') with ordinality b(e, i)
+       where jsonb_typeof(b.e) = 'object' and coalesce(b.e ->> 'id', '') <> ''
+         and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(v_alt -> 'anfragen') = 'array' then v_alt -> 'anfragen' else '[]'::jsonb end) a(e)
+                          where jsonb_typeof(a.e) = 'object' and a.e ->> 'id' = b.e ->> 'id')
+         and not exists (select 1 from public.kraftstoff_anfrage_nummern k where k.quelle = new.key and k.anfrage_id = b.e ->> 'id')
+       group by b.e ->> 'id') x
+     order by x.i
   loop
     insert into public.kraftstoff_anfrage_nummern (quelle, anfrage_id, nummer)
     values (new.key, v_id, case when new.key like 'demo:%' then nextval('public.kraftstoff_anfrage_nummer_demo')
