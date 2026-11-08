@@ -28,10 +28,10 @@
    44 de haut pour de vrai ; les petits boutons (Neuer Chat, menu de la liste, « Alle gelesen », Vorschau, Aktionen, sélecteur de profil)
    gardent leur dessin : 44 de large pour de vrai côte à côte (des ::after se recouvriraient), 44 de haut par un ::after.
    À la souris, rien ne change (la palette et la porte restent celles du bureau). Banc : team-k9-ziele ④ ; mutant h5cg. */
-@media (pointer:coarse){
+@media (pointer:coarse),(max-width:760px){
   #komm-maquette.teamapp :is(.tgl,.rq-all,.km-ri,.ri,.btn,.btn-prim,.linkbtn.km-weiter){min-height:var(--tap)}
   #komm-maquette.teamapp :is(#text,#lq,input.inp,.pinbar),#komm-maquette.teamapp #pinned .pinbar.pinbar{min-height:var(--tap)}
-  #komm-maquette.teamapp .ib{min-width:var(--tap)}
+  #komm-maquette.teamapp .ib{min-width:var(--tap);min-height:var(--tap)}
   #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel){position:relative}
   #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel)::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
   #komm-maquette.teamapp .km-vorschau-btn::after{left:50%;right:auto;width:max(100%,var(--tap));transform:translate(-50%,-50%)}
@@ -40,3 +40,17 @@
    un disque de 44 dans un en-tête de 44. Le disque est dessiné à 38, centré, DANS la cible de 44 (qui ne change pas). */
 #komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-nacht) 10%,transparent) 18.5px,transparent 19.5px)}
 [data-theme=dark] #komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-auf-nacht) 18%,transparent) 18.5px,transparent 19.5px)}
+/* KOMM-11 · recette APRÈS-A (A 17:20Z) : au téléphone (toucher OU largeur ≤ 760, la recette mesure la BOÎTE), les puces de filtre
+   font 44 de haut pour de vrai — la pastille visible reste à 30 : bordure transparente de 7 px haut/bas, fond peint dans le padding,
+   marge négative qui garde la mise en page. Les réactions prennent 44 de large (bloc des réactions ci-dessus). Banc : team-taps
+   « recette » ; mutant recette. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .chip{box-sizing:border-box;height:var(--tap);border-top:7px solid transparent;border-bottom:7px solid transparent;background-clip:padding-box;margin-top:-7px;margin-bottom:-7px}
+  #komm-maquette.teamapp .chip::after{content:none}
+}
+/* KOMM-11 · recette : le lien « Vorschau » (bouton texte, sans fond, 18 de haut) — au téléphone sa BOÎTE fait 44 ; une marge négative
+   garde la ligne à sa hauteur, le dessin ne change pas. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .km-vorschau-btn{display:inline-flex;align-items:center;min-height:var(--tap);margin-top:-13px;margin-bottom:-13px;vertical-align:middle}
+  #komm-maquette.teamapp .km-vorschau-btn::after{content:none}
+}

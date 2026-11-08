@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -725,6 +725,41 @@ try {
       }
       if (!gesehen) rot.push({ g: `${w}x${h}`, was: "avatar", art: "fehlt" });
       await klick(pa, "team.rail.chats");
+    }
+    // KOMM-11 · recette APRÈS-A (A 17:20Z) rejouée ici : à 390 (sans toucher, la recette mesure la BOÎTE), dans chaque rubrique de Team
+    // et dans le fil Ganzes Team, tout geste visible fait ≥ 44 × 44 (puces, réactions, Vorschau, boutons du Profil compris). Mutant recette.
+    if (w === 390 && h === 844) {
+      if (MUTANT === "recette") await pa.addStyleTag({ content: "#komm-maquette.teamapp .chip{height:30px!important;border-width:0!important;margin:0!important}#komm-maquette.teamapp .reacts button{min-width:0!important}" });
+      const kopfZu = await pa.$eval('#komm-maquette [data-anker="team.kopf.umschalten.liste"]', (e) => e.getAttribute("aria-expanded") !== "true").catch(() => false);
+      if (kopfZu) await klick(pa, "team.kopf.umschalten.liste");
+      const BOX = () => { const p = []; for (const x of document.querySelectorAll("#komm-maquette :is(button,a[href],[role=button],input:not([type=hidden]),textarea,select,[role=tab],[role=checkbox],[role=switch])")) {
+        const b = x.getBoundingClientRect(); if (b.width < 1 || b.height < 1 || x.disabled) continue; const cs = getComputedStyle(x);
+        if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) <= 0.01 || x.closest("[aria-hidden=true],[inert]")) continue;
+        if (b.width < 44 - 0.5 || b.height < 44 - 0.5) p.push(`${(x.getAttribute("data-anker") || x.getAttribute("aria-label") || x.textContent || x.tagName).trim().slice(0, 24)} ${Math.round(b.width)}x${Math.round(b.height)}`); } return [...new Set(p)]; };
+      for (const r of ["chats", "bell", "post", "aufg", "antr", "outbox", "set", "me"]) {
+        await klick(pa, "team.rail." + r); await pa.waitForTimeout(400);
+        for (const x of await pa.evaluate(BOX)) rot.push({ g: `${w}x${h}`, was: "recette " + r, art: "cible<44", sur: x });
+      }
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(600);
+      // Réactions sous la bulle : EN ATTENTE de l'arbitrage de A — la recette veut une boîte de 44 à 390 sans toucher, team-k9-ziele ①
+      // (KOMM-9) veut des réactions compactes à la souris à 390. Les deux mesurent la même boîte. Aujourd'hui : 44 au toucher seulement.
+      for (const x of await pa.evaluate(BOX)) if (!/^(👍|✅|🙏|❤️|😂|😮|🎉)/u.test(x)) rot.push({ g: `${w}x${h}`, was: "recette fil", art: "cible<44", sur: x });
+      await klick(pa, "team.rail.chats");
+    }
+    // KOMM-11 · messagerie hors Team (A 17:21Z, B.css-mobile) : au téléphone (390), dans chaque écran [class*=rf-komm] de la bande
+    // Kommunikation (WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten), tout geste visible fait ≥ 44 × 44 (boîte). En dernier :
+    // il quitte Team. Mutant rfkomm (la règle de 44 ôtée).
+    if (w === 390 && h === 844) {
+      if (MUTANT === "rfkomm") await pa.addStyleTag({ content: "[class*=rf-komm] :is(.btn-ghost,.btn-dark){min-height:36px!important;min-width:0!important}[class*=rf-komm] input[type=checkbox]{appearance:auto!important;width:16px!important;height:16px!important;margin:0!important;border:0!important}" });
+      const views = await pa.evaluate(() => [...document.querySelectorAll('[data-anker^="zentrale.kommunikation."]')].map((e) => e.getAttribute("data-anker")).filter((a) => !/showroom|team/.test(a)));
+      if (views.length < 4) rot.push({ g: `${w}x${h}`, was: "rf-komm", art: "fehlt", px: [views.length] });
+      for (const v of views) {
+        await klick(pa, v); await pa.waitForTimeout(1200);
+        const k = await pa.evaluate(() => { const p = []; for (const r of document.querySelectorAll("[class*=rf-komm]")) for (const x of r.querySelectorAll("button,a[href],[role=button],input:not([type=hidden]),select,textarea,[role=tab],[role=checkbox],[role=switch]")) {
+          const b = x.getBoundingClientRect(); if (b.width < 1 || b.height < 1 || x.disabled || getComputedStyle(x).visibility === "hidden" || x.closest("[aria-hidden=true]")) continue;
+          if (b.width < 44 - 0.5 || b.height < 44 - 0.5) p.push(`${String(x.className || x.tagName).slice(0, 24)} ${Math.round(b.width)}x${Math.round(b.height)}`); } return [...new Set(p)]; });
+        for (const x of k) rot.push({ g: `${w}x${h}`, was: "rf-komm " + v.split(".").pop(), art: "cible<44", sur: x });
+      }
     }
     await ctx.close();
     console.log(w + "x" + h, rot.filter((r) => r.g === `${w}x${h}`).map((r) => r.was + ":" + r.art + (r.sur ? "@" + r.sur : "") + (r.px ? "[" + r.px + "]" : "") + (r.box ? "[" + r.box + "]" : "")).join(" ") || "ok");

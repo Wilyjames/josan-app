@@ -270,4 +270,16 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 /* grand écran : un paragraphe garde une longueur de ligne lisible */
 .rf-komm .sec-sub,.rf-komm .sec-b>.hint{max-width:80ch}
 @media print{${SEC()}{box-shadow:none}}
+/* KOMM-11 · cibles au pouce de la messagerie (A 17:21Z, mesure de B.css-mobile : antrag-btns 32, btn-ghost.sm 32, mz-filter-chip 30,
+   ca-btn.ca-sm 23 ; ici WA btn-dark/btn-ghost 40, Durchführung btn-ghost.sm 40, Abwesenheiten case 24) — exclues de la cure de B
+   (telefonZiel.js : « hors champ, rf-komm »). Au téléphone (≤ 820 ou toucher), tout geste de [class*=rf-komm] fait 44 × 44 ;
+   au bureau, à la souris, rien ne bouge. La case à cocher garde son carré de 24 : la BOÎTE fait 44 (bordure transparente), le carré
+   est peint dans le padding. :not(#rf-komm-44) = poids d'un id (les règles .rf-komm-wa .wax-bar > .btn-ghost à 40 pèsent 0,3,0). Banc : team-taps « rf-komm » ; mutant rfkomm. */
+@media (max-width:820px),(pointer:coarse){
+  [class*=rf-komm] :is(button,.btn,.btn-ghost,.btn-dark,.linkbtn,.mz-filter-chip,.ca-btn,[role=button],[role=tab],a.btn):not(#rf-komm-44){min-height:var(--tap);min-width:var(--tap);box-sizing:border-box}
+  [class*=rf-komm] :is(.ca-btn.ca-sm,.btn-ghost.sm,.mz-filter-chip):not(#rf-komm-44){display:inline-flex;align-items:center;justify-content:center}
+  [class*=rf-komm] input[type=checkbox]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:var(--tap);height:var(--tap);margin:-10px;flex:none;border:10px solid transparent;border-radius:16px;background:var(--flaeche);background-clip:padding-box;outline:1.5px solid var(--linie-stark,#8a94a3);outline-offset:-11.5px;cursor:pointer}
+  [class*=rf-komm] input[type=checkbox]:checked{background:var(--akzent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;background-clip:padding-box;outline-color:var(--akzent)}
+  [class*=rf-komm] input[type=checkbox]:focus-visible{outline:2px solid var(--fokus,var(--akzent));outline-offset:-12px}
+}
 `;
