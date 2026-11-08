@@ -366,9 +366,19 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  (`modules/dispoteam/components/DispoTeamKopf.jsx`) naît dans la
     //  barre du haut, qui porte un backdrop-filter : sans portail, .modal-bg
     //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
+    //  08.11.2026 · LE PORTAIL DE « Gruppe umbenennen » (KOMM-11 a979ba37bb, demande de Wilfrid) :
+    //  `modules/dispoteam/komm/KommTeam.jsx` ouvre la fenêtre de gestion du groupe depuis le fil. Le cadre
+    //  KOMM porte `container-type`, qui devient le bloc conteneur des `position: fixed` : la fenêtre y serait
+    //  prise, le défaut de ce n°301. Elle vise donc `document.body` (vérifié ci-dessous) et son import le dit.
+    {
+      const kt = readFileSync(join(RACINE, "modules", "dispoteam", "komm", "KommTeam.jsx"), "utf8");
+      expect((kt.match(/createPortal\(/g) || []).length).toBe(1);
+      expect(kt).toMatch(/<GruppeBearbeiten[\s\S]*?<\/Suspense>, document\.body\)/);
+      expect(kt).toContain("hors du cadre (container-type");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
