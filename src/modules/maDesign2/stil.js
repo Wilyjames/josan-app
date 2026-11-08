@@ -15,8 +15,8 @@ import { C } from "../../styles/tokens.js";
 const ZIEL = "calc(var(--sp-7) - var(--sp-1))";
 
 export const MQ2_CSS = `
-.maapp{--mx-team-ma14:${C.teamMa14};--mx-team-ma16:${C.teamMa16};--mx-team-ma18:${C.teamMa18}}
-html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:${C.teamMa16Nacht};--mx-team-ma18:${C.teamMa18Nacht}}
+.maapp{--mx-team-ma14:${C.teamMa14};--mx-team-ma16:${C.teamMa16};--mx-team-ma18:${C.teamMa18};--mx-av-ma15:var(--mx-team-held-b);--mx-av-ma17:var(--mx-team-unterweisung)}
+html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:${C.teamMa16Nacht};--mx-team-ma18:${C.teamMa18Nacht};--mx-av-ma15:${C.teamMa15Nacht};--mx-av-ma17:${C.teamMa17Nacht}}
 .maapp .mq2-schirm{min-width:0}
 .maapp .mx-q-luft{height:var(--sp-1)}
 .maapp .mx-q-luft2{height:var(--sp-2)}
@@ -26,9 +26,9 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-tic.mx-q-blau{--c:var(--st-info);--c-s:var(--mx-info-fl)}
 .maapp .mx-tic.mx-q-amber{--c:var(--st-warn);--c-s:var(--st-warn-fl)}
 .maapp .mx-av.mx-q-av{color:var(--flaeche);padding:0}
-.maapp .mx-av.mx-q-av0{background:var(--mx-team-held-b)}
+.maapp .mx-av.mx-q-av0{background:var(--mx-av-ma15)}
 .maapp .mx-av.mx-q-av1{background:var(--mx-team-ma16)}
-.maapp .mx-av.mx-q-av2{background:var(--mx-team-unterweisung)}
+.maapp .mx-av.mx-q-av2{background:var(--mx-av-ma17)}
 .maapp .mx-av.mx-q-av3{background:var(--mx-team-ma18)}
 .maapp .mx-av.mx-q-av4{background:var(--mx-team-ma14)}
 .maapp .mx-av.mx-q-ich{background:var(--mx-nacht3);padding:0}
@@ -48,6 +48,12 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-sd-links.mx-q-links{align-items:stretch}
 .maapp .mx-sd-links.mx-q-links button{height:auto;min-height:calc(var(--sp-6) + var(--sp-2));padding:var(--sp-2);text-align:center;line-height:1.25;min-width:0;overflow-wrap:break-word;hyphens:manual}
 .maapp .mx-sd-links.mx-q-links button svg{flex:none}
+/* 44 px de cible (règle de la maison) sans bouger la page ni le rond de 40 : bord transparent de 2, fond au padding-box,
+   marge négative (40 − 44) / 2. */
+.maapp .mx-wk .mx-ib.mx-q-wkziel{width:${ZIEL};height:${ZIEL};border:calc((${ZIEL} - var(--sp-6) - var(--sp-2)) / 2) solid transparent;background-clip:padding-box;margin:calc((var(--sp-6) + var(--sp-2) - ${ZIEL}) / 2)}
+/* « Auftraggeber A · A-2291 » : repli plutôt que coupe (320) ; le numéro reste entier. */
+.maapp .mx-sc-k.mx-q-kunde{flex-wrap:wrap;white-space:normal;row-gap:var(--sp-1)}
+.maapp .mx-sc-k.mx-q-kunde .mx-q-anr,.maapp .mx-sc-k.mx-q-kunde .mx-fnc{white-space:nowrap}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 

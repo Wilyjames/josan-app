@@ -30,7 +30,7 @@ describe("MA-DESIGN-2 · Stunden", () => {
     expect(MQ2.stunden).toBe(true);
     expect(MQ2_MANQUE_STUNDEN.length).toBeGreaterThan(0);
     const app = lies("../../../legacy/App.jsx");
-    expect(app).toContain('{tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}');
+    expect(app).toContain('{tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}');
   });
   it("kein Konto, kein auth.uid() (geliehene Ansicht)", () => {
     for (const f of ["../stunden/Stunden.jsx", "../Blatt.jsx", "../index.js"]) expect(lies(f)).not.toMatch(/auth\.uid|supabase\.auth|getSession\(|getUser\(|useAuth\(|useAccount\(/);

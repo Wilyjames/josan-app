@@ -159,14 +159,14 @@ export function Plan({ k }) {
 
   const kopf = week && (
     <div className="mx-wk">
-      <button className="mx-ib" aria-label={tt("Vorherige Woche")} disabled={wi === 0} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
         <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
       </span>
       {" "}
-      <button className="mx-ib" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
     </div>
   );
 
@@ -337,9 +337,9 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
           <span className="mx-sc-ch mx-q-leise">{tt("Kein Einsatz an diesem Tag.")} · {tt("kein Leistungsnachweis nötig")}</span>
         ) : (
           <>
-            <span className="mx-sc-k">
+            <span className="mx-sc-k mx-q-kunde">
               <span className={"mx-fnc" + (m.voll ? " v" : "")}>{e.funktion}</span>
-              <span>{m.voll && m.kunde ? `${m.kunde}${m.anr ? " · " + m.anr : ""}` : sak && !gleicherName(sak.name, name) ? `${tt("Sakra:")} ${sak.name} ⭐` : sak ? tt("du bist Sakra") + " ⭐" : ""}</span>
+              <span>{m.voll && m.kunde ? <>{m.kunde}{m.anr ? <>{" · "}<span className="mx-q-anr">{m.anr}</span></> : null}</> : sak && !gleicherName(sak.name, name) ? `${tt("Sakra:")} ${sak.name} ⭐` : sak ? tt("du bist Sakra") + " ⭐" : ""}</span>
             </span>
             {marke && !uhrzeitMarkeGesehen(marke) && (
               <span className="mx-sc-ch uhr">🕒 {tt("Uhrzeit geändert:")}{" "}<s>{zeit(marke.alt)}</s>{" "}→ {zeit(marke.neu) || "—"} · {tt("Bestätigung bleibt gültig")}</span>
