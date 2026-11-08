@@ -1356,3 +1356,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 ## 08:48Z
 - 250900 v2 : SQL OK ; 3 bancs (lesbar, MA inactif, alt illisible) + ordre du tableau (décision B, SQL) → B.k5. 250800 J3 ACCEPTÉ.
 - A : zeitWort OUI, L19794 OK, coque d90560a4d6 (thème Team + seed hors dist, tabbar 60) → B1-r5 fusionne, .mx-team, FAB image, data-welt.
+
+## 08:50Z
+- B.perf RENDU 2 ✅ 260700 05354761be (fonction + CHECK prod 203100 remplacée) → C.aud-droits ; A : listes client REAKTIONEN à 6 = manque, propriétaire demandé.
