@@ -1472,3 +1472,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 12:33Z : B1-r7 TÊTE FINALE 09b6881b88 (390 4,92 ✓, bureau 3,48 ✓, MaTeamHeld vert, 1 entrée SANS_DEFAUT justifiée — vérifiée : aucun default sur la base) relayée k4/cets/css/aud-droits/A → ARCHIVÉE.
 - 12:34Z : B.ks3-r RENDU E8 a86030933e (SQL team_anforderungen_lesen changé selon 8g45 ; 24/24, contre-preuve 6 rouges) relayé aud-droits/rel-trig/A → ARCHIVÉE. DÉCIDÉ B : Brett « lecture confirmée » = aushang_lesebestaetigung.
 - 12:36Z : 270600 au staging (A). B2-r REJ cets n0→x44 + css r1ic absents de fdd44550ee → B1-r8 session_013TyqLGnCB9wq5FZinHF9LA. Dette gate-sweep W0 → B.gs session_013TyqLJ8WaM8cQtqNXfQEaM (coord/gate-sweep-w0).
+- 12:39Z : B.ks2-f RENDU d87177b967 (filtre déjà présent ; banc doublon + M4, SQL 270700 inchangé, diff vérifié = banc + TABLEAU) relayé trig/aud-droits/A → ARCHIVÉE.
