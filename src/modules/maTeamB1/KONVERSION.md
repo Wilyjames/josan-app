@@ -14,8 +14,9 @@ M=src/modules/maTeamB1; Z=$M/brut; O='--hash #ma --wurzel .shell --praefix mx-tm
 node scripts/maquette/html-zu-jsx.cjs /tmp/team.html - - TeamChatsBrut    $Z/TeamChatsBrut.jsx    $O
 node scripts/maquette/html-zu-jsx.cjs /tmp/team.html - - TeamFuerDichBrut $Z/TeamFuerDichBrut.jsx $O --klicks '["[data-a=\"w-tab\"][data-v=\"todo\"]"]'
 node scripts/maquette/html-zu-jsx.cjs /tmp/team.html - - TeamGesendetBrut $Z/TeamGesendetBrut.jsx $O --klicks '["[data-a=\"w-tab\"][data-v=\"todo\"]","[data-a=\"w-seg2\"][data-v=\"sent\"]"]'
+node scripts/maquette/html-zu-jsx.cjs /tmp/team.html - - TeamChatsBreitBrut $Z/TeamChatsBreitBrut.jsx $O --viewport 1208x900   # bureau : 1440 − menu .mx-side 232
 node scripts/maquette/css-praefix.cjs /tmp/team.html $M/team-maquette.css --alle-styles --skip "" --praefix mx-tm- --scope "maapp .mx-tm" --body-klassen embed --quelle-name "maquettes/team.html"
-node scripts/maquette/farben-zu-jetons.cjs --css $M/team-maquette.css --jsx $Z/TeamChatsBrut.jsx,$Z/TeamFuerDichBrut.jsx,$Z/TeamGesendetBrut.jsx \
+node scripts/maquette/farben-zu-jetons.cjs --css $M/team-maquette.css --jsx $Z/TeamChatsBrut.jsx,$Z/TeamFuerDichBrut.jsx,$Z/TeamGesendetBrut.jsx,$Z/TeamChatsBreitBrut.jsx \
   --praefix mx-tm --scope ".maapp .mx-tm" --palette /tmp/tok.json --tokens-css $M/team-tokens.css --tokens-json $M/team-tokens.json
 ```
 
