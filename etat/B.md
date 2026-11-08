@@ -1409,3 +1409,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 
 ## 11:08Z — SYNCHRONISATION (Wilfrid)
 Base 789859abbb (407c + banc) ; coque 8f4f3740cb. Ouvertes : B.ks2 69fa42ad6e (RENDU imminent, recycle après), B1-r6 93e6861387 (k4 6,02/5,48 → coque + M27/M28/M24/M13/M16), B3 d95d1d984d (M17, 407c, vitest, KA), B.dispo (E2/E3 → css ; M1 chez cets), B.c1 c1 87c1339335 / c2 a12e87492a (M22 échelle, styles → classes, M2 contre-preuves 3 semaines). Synchro envoyée à A et C.
+- 11:11Z Veille horaire : 5 fenêtres actives, 1 « Bus B 8 min » + veille, OK. SYNC A (4amn) et C (q2lq) lues : base 789859abbb ; B2 sous-écrans REJ k4 (team.html brute) + garde nurLesen team_gruppe_lesen (aud-droits) + pilules .seg2 320–430 → B1-r6 ; avatars --mx-avatar-neu/see. B.dispo : E2/E3 local b6410db075 + 407c f95f616d14, push à venir (~200k).
