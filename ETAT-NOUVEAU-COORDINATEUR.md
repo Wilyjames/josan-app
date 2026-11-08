@@ -338,3 +338,10 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
   - EN REVUE : 2b 52253842e5, KOMM-9 0701234290, KOMM-10 88b7690e47, B1 a73eec7395, Profil c1 91ec2c68c8 / c2 766f33d25c.
   - DUS : 1b (doublons « Zur Unterschrift » → heute-frei 6,44, puis l'attribution des rouges du vitest de l'essai 4) ; KOMM-9 (réserve 44 à 844×390) ; B3-r2 (semis QR, Verlauf, Schätzung).
 - LIENS-LAUF-4.json pèse 50,4 Mo : à surveiller (GitHub refuse au-delà de 100 Mo).
+
+## 08.11 14:55Z — veille + sync
+- PROD : serveur complet (270100–270800 ; 030100 reste hors prod), hotfix 1dcb21f581, bundle CpR-vUW_. Écrans MA + KOMM : pas encore.
+- Ordre de Wilfrid (14:00Z) : TOUS les rouges sont corrigés, qu'ils datent d'avant ou d'après. Aucune borne n'est relevée (wortlaut-444 hex, p0/p2/wortlaut-556 dégradés → B.hex-digue réduit ailleurs).
+- Coque : fa30 acceptée ×3. a2ab est rejetée par k4 (Team 5,86 : dégradés aplatis). 4879 apporte la bannière seulement pour les nouvelles arrivées et la pastille or. Le correctif Team (dégradés en jeton) est attendu chez 1b.
+- KOMM : tête unique chez KOMM-9 (5ae5 → suivante), liste consolidée h5cg ; KOMM-10 fournit la partie 844×390 et les mineurs Anforderungen.
+- C a ouvert une 2e fenêtre cets (goulot vitest).
