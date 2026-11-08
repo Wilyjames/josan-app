@@ -112,7 +112,7 @@ async function neuerKontext([w, h]) {
   await ctx.route("**/*", (route) => {
     const u = new URL(route.request().url());
     if (u.protocol === "data:" || u.protocol === "blob:" || HOTES_OK.has(u.hostname)) return route.continue();
-    etat.reseau.push(`${u.protocol}//${u.hostname}`); return route.abort("blockedbyclient");
+    etat.reseau.push(`${u.protocol}//${u.hostname}${u.pathname.slice(0, 60)}`); return route.abort("blockedbyclient");   // jamais la query (elle peut porter une clé)
   });
   const pa = await ctx.newPage();
   pa.on("websocket", (ws) => { const u = new URL(ws.url()); if (!HOTES_OK.has(u.hostname)) etat.reseau.push(`ws ${u.hostname}`); });
