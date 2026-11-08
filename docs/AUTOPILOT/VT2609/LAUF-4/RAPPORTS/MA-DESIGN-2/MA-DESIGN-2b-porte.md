@@ -204,3 +204,21 @@ Bureau : la coque de l'app n'a pas encore le menu latéral .mx-side (1b) — non
   n'en montre aucune sur les Schichten à venir (comme MaPlan pour les actions d'une Schicht annulée).
 - Porte Plan 390 (harnais isolé, bandes 120 + tol3) : 9,99 % (6,58 avant) — la ligne de la carte du lundi,
   absente de plan.png, décale la suite.
+
+## MESURE FINALE — coque complète (claude/ma-design 70a027a442 : marges, titre, menu avatar, nav B2, .mx-side)
+
+Vraie app, `?dev=ma&welt=palette&mid=ma-13`, horloge figée lundi 09.11.2026 10:00 Berlin, Inter,
+`captures/app-uhr.cjs` ; mesure qui fait foi (A) : bandes 120 px recalées + `ecart.cjs --tolerance 3`, image entière.
+
+| Écran | Écart | Image (app · palette) |
+|---|---|---|
+| Plan 390 | 5,74 % | `coque-plan-390.jpg` |
+| Stunden 390 | 10,93 % | `coque-stunden-390.jpg` |
+| Plan 1440 (1374 px, hauteur de dk-plan.png) | 10,96 % | `coque-plan-1440.jpg` |
+| Stunden 1440 (1374 px) | 10,38 % | `coque-stunden-1440.jpg` |
+
+Écarts voulus / acceptés (A) : graisse 800 ; loi du pouce 44 px ; ligne LN par carte (jour même et passé) ;
+« Zeiterfassung — mein Team » (sakraTeil) sous la semaine ; période et Stundenkonto de la prod ; zeitbefunde
+lu au démarrage (« Ist-Zeit fehlt 2 », démo). Au bureau, les bandes horizontales traversent trois colonnes
+(menu, liste, panneau) qui ne se décalent pas ensemble : un décalage d'une colonne compte sur toute la bande.
+`vergleich.py` : repli à la position valide la plus proche quand la dérive dépasse le bas de la référence.

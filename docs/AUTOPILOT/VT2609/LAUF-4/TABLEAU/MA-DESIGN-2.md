@@ -24,6 +24,7 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · MA-DESIGN-2b · Chat du Sakra branché (jeton A : App.jsx L20005 prop onChat après lnZeile, L20494 signature onChat=null, L20784 k.onChat) → onglet Team. 22520. Écarts acceptés : zeitbefunde (Ist-Zeit fehlt 2, démo), sakraTeil dans le Plan. Attente : coque 1b (titre + .mx-side).
 - 08.11 · MA-DESIGN-2b · banc rouge coquille-app-schichtkarte (A 04:50Z) → ligne LN par carte (jour même et passé) ; 3/3 vert. Plan 390 9,99 %.
 - 08.11 · MA-DESIGN-2b · fusion claude/ma-design 3869d1c000 (coque : titre d'écran, marges, menu avatar). Coque tél. bandes120+tol3 : Plan 5,74 %, Stunden 10,95 %. Attente : .mx-side (B2) pour la mesure finale + RENDU à C.
+- 08.11 · MA-DESIGN-2b · MESURE FINALE coque complète 70a027a442 : tél. Plan 5,74 % / Stunden 10,93 % ; bureau Plan 10,96 % / Stunden 10,38 %. Images coque-*-390/1440.jpg. RENDU → A (relecture C).
 
 ## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
 1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et

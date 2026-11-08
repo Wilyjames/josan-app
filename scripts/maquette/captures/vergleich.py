@@ -36,6 +36,7 @@ if os.environ.get("BANDES"):
             for dx in range(-4, 5):   # et ±4 px à l'horizontale (rééchantillonnage 530 → 390)
                 d = ImageStat.Stat(ImageChops.difference(R.crop((dx, ty, R.width + dx, ty + h)).convert("L"), a)).mean[0]
                 if bb is None or d < bb[0]: bb = (d, ty, dx)
+        if bb is None: bb = (0, max(0, min(t + y + vers, R.height - h)), 0)   # dérive au-delà du bas de la référence : position valide la plus proche
         out.paste(R.crop((bb[2], bb[1], R.width + bb[2], bb[1] + h)), (0, y)); vers = bb[1] - t - y; y += h
     out.save(oref); A.crop((0, 0, A.width, H)).save(oapp)
     print(f"bandes de {B} px, dernier décalage {vers}, hauteur {H}")
