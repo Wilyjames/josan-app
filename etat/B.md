@@ -1539,3 +1539,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:36Z SYNC : jeton L21403 → B1-r8 ; B3 7aa5 QR levé k4 (B3 vert) ; hex-digue démarrée ; B.rouges shards.
 - 14:38Z : c2 4fb7 ✓ css2 (seul cets manque). KOMM unie 5ae5 à reprendre (hors B).
 - 14:40Z : B1 e6dbf370cc (jw-zeile ✓) ; porte Team rouge 6,09/4,28 causée par la coque a2ab (dégradés Team retirés) → 1b via A.
+- 14:48Z : coque a2ab REJETÉE par k4 (Team 5,86, dégradés retirés) → 1b ; fa30 reste la dernière coque acceptée. B1 e6db : rouge = coque. B1 a207 ✓ css (r1ic levé) ; mineurs m1–m3 → B1-r8.
