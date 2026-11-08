@@ -180,7 +180,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .spr-zeit,.spr-dauer{flex:0 0 auto;font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .spr-pegel,.spr-welle{display:inline-flex;align-items:center;gap:1px;min-width:0;overflow:hidden;height:24px}
 .spr-pegel{flex:1 1 60px}
-.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--tx-muted)}
+.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--st-neutral)}   /* 08.11 B.design charte4b : jeton de statut, pas de texte (la barre est un état « inactif ») */
 .spr-welle i.an{background:var(--st-ok)}
 .spr-max,.spr-status{font-size:var(--fs-xxs);min-width:0}
 .spr-vorhoeren{flex:1 1 160px;min-width:0;max-width:100%;height:40px}
