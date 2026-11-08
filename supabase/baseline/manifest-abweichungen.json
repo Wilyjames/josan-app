@@ -201,6 +201,10 @@
       "koerper:ma_chat_sprache_frist()",
       "koerper:ma_chat_sprache_lesen(p_id text)",
       "spalte:ma_chat_sprachnachrichten.abgelaufen_am"
+    ],
+    "20261108250300": [
+      "koerper:ma_chat_termin_absagen(p_id text)",
+      "koerper:ma_chat_termin_zusagen(p_id text, p_ja boolean)"
     ]
   }
 }
