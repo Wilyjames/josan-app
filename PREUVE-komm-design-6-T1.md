@@ -73,3 +73,14 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
 - Bancs dispoteam + lib/demo + team-aufgaben + termin : 352/352 (+1 sauté). Ici, le banc de perf modern-browser ① est vert.
 - Charte contre la base fe359b50aa (1/34) : tête klassen 9, schrift 35 → INCHANGÉ (MAJEUR-1 de 0cxj), plus `.km-regeln-btn` (nouvelle, dans kommRahmen.css, que le banc ne lit pas).
 - modern-browser ① : rend DispoTeamPanel.jsx, que l'historique KOMM a modifié (komm t1c fdec110807 et suivants). Le dire « hors KOMM » est donc approximatif ; c'est un banc de perf qui ne rougit que sous charge.
+
+## Tête 5 · a9d52981cd (oawr / i942)
+- Delta b74046c7f4..a9d52981cd : 9 fichiers. Aucun ne touche le banc klassen, KommTeam.jsx/KommRubriken.jsx ni styles/team.js.
+- Dump klassen : 9 classes (base fe359b50aa : 1). Les nouvelles sont .km-eigen, .km-einst, .km-regeln-btn, .km-fuell, .km-halbfett, .km-min0, .qreact et .typanh. Ce sont les mêmes que rro8.
+- Dump schrift : 35 (base 34). La nouvelle est styles/team.js `font-size:64px`, la même que rro8.
+- Invariants 22520/1901/21440 OK.
+- Merge-tree contre fcb152fd5a : un seul conflit, docs/.../LIENS-LAUF-4.json, un artefact régénéré (Mineur).
+- vitest chat + dispoteam : 697/697 (1 skipped). team-reaktionen pglite : 11/11.
+- Mutants ✅ (2/2 tués) : REAKTIONEN_SCHNELL à 6 → komm-vertrag/komm-design-7 rouge 1 ; REAKTIONEN à 6 → 2 rouges.
+- Mineur : kommAnsicht.js:34 QUICK (la barre .qreact de KOMM et l'ordre d'Alle) reste à 6 sans ✅. ✅ ne peut donc pas être posé depuis KOMM et se range en dernier (rang 99).
+- Verdict : REJETÉ, charte rro8 inchangée (Majeur).
