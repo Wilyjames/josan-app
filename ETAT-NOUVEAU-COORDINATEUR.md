@@ -213,3 +213,16 @@ TESTS
 - Menu de gauche sur bureau : .mx-side repris (A).
 - Onglet d ouverture : EN ATTENTE.
 - Onglet d ouverture : PLAN, comme aujourd hui (Wilfrid, 02:51Z). MA_START_REITER="plan" reste inchangé.
+
+## Point 04:52Z (08.11) — A
+- WILFRID ABSENT depuis 04:33Z : « décide et tranche tout selon ta volonté ». A tranche ; règles inchangées.
+- PROD = 1e070f0f67 / index-CNiovkcy.js (inchangée). STAGING : client index-Dd-rRb8z.js (3b406fa50c) ; SQL staging = + 210000, 220300, 220400, 240000-240400, 250300 (coord/hotfix-accueil 01538b559b, cherry-pick fe70f187c5).
+- Pose PROD des 9 migrations REFUSÉE deux fois par le classifieur (03:57Z, 04:46Z) malgré la délégation → attend la phrase explicite de Wilfrid : « pose les 9 migrations en prod et déploie ». Ne pas contourner.
+- Paquet suivant (staging) : MJ-S2 isolé (B.ma2), 240500/260200/260300 59ea970984 ACCEPTÉ, 260400 fuite dispo_gruppe_lesen (B.k7, à relire — FUITE PROD : messages retirés servis), 260100 b723ab0ec1, 250100/250200 a8eb0672c5, mtfoto 860a8dbc83.
+- f2669f4dee (coord/ma-chat-termin) NE PAS fusionner : embarque claude/ma-design.
+- Écrans MA (palette maquettes/palette, porte = bandes 120 px + --tolerance 3, coque entière, < 5 % + œil Wilfrid) :
+  - Coque A1 claude/ma-design 3869d1c000 (+ B2 cf24edc4bc et paletteVersen 69782f1402 à fusionner) ; Heute vor 4,74 / läuft 4,37 ✓ (montrés à Wilfrid).
+  - Plan/Stunden A2 claude/ma-design-2 adda30ff46 : banc coquille-app-schichtkarte rouge (ligne LN) à rétablir.
+  - Profil C1 f06b67c5cb ACCEPTÉ (montré). Barre B2 cf24edc4bc ACCEPTÉ. Einreichen C2 en cours (T1). Team MA B1-r2 : REJETÉ 4 Majeurs, jeton suspendu. Tank/Material B3 en cours.
+- KOMM : KOMM-DESIGN-4 session_016ocQJXpiVV2fN7zvy3Aysb (palette Team, porte rouge 7–28 %).
+- Fenêtres A : MA-DESIGN-1b session_016ocQJXfnjAiFHTAGUfzv1Y, MA-DESIGN-2b session_016ocQJYjP3XRH3ybaqJXdDg, KOMM-DESIGN-4.
