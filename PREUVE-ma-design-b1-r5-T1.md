@@ -105,3 +105,20 @@ Relecteur : C.rel-cets · 08.11.
 - M13, constaté chez 1b : aufgabenQuellen.js:157, le useMemo n'a ni gruppenQ.data ni nurLesen dans ses dépendances (gruppenQ L75, utilisé L127). Le défaut signalé par B est réel.
 - ESLint MaHeute.jsx : hérité de 1b (24pc).
 - Verdict, pour ma part : ACCEPTÉ. La porte (390 5,96 %) relève de k4.
+
+## B2-r claude/ma-design-b1-sous @ 2b78a0868a — C.rel-cets 08.11 ~13:05Z — REJETÉ (1 Majeur, correction d'une ligne)
+
+Bancs : maTeamB2 8/8 (47 tests), klassen et schrift verts. Les rouges d'audit et de gate-sweep sont les mêmes 8 que sur la base aedec79603 (hérités : ③, ⑨, ChatTermin, MaTeamHeld, TabBadges, gate-sweep ×3), rien de nouveau. ESLint 0, invariants ✓, merge-tree contre b1 355a propre.
+
+| Mutant | Résultat |
+|---|---|
+| MB1 garde `sakra && nurLesen` ôtée | ROUGE ✓ |
+| MB2 garde `gruppe && nurLesen` ôtée | ROUGE ✓ |
+| MB3 `ladeGruppe` sans nurLesen | ROUGE ✓ |
+| **MB4 `bestaetigenGeste` sans `if (palette)`** | **VERT ✗** |
+| MB5 style en ligne `--c` remis | ROUGE ✓ |
+| MB6 `gap:5px` | ROUGE ✓ |
+| MB7 règle .mx-b2-c-info ôtée | VERT (limite connue de klassen : classe composée dynamiquement) — non imputé |
+
+- **MJ1 — vert vide.** team-b2-wache-nurlesen, « welt=palette : 0 appel », appelle `bestaetigenGeste(... nachrichtId: "n0")`. Or le seed n'a pas de « n0 » : le message en attente est **x44**. `wartetAufMich(undefined)` renvoie déjà `ok:false`, donc la garde palette n'est jamais testée. Même si on l'ôte, un clic dans le monde palette appellerait `server.bestaetigen`. Correction : `nachrichtId: "x44"` (et l'assertion `s.r` reste `[]`).
+- m1 : MB7, limite du banc klassen, non imputable à B2-r.
