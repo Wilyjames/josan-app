@@ -158,7 +158,7 @@ export default function MaAbweichungMelden({
   return (
     <div className="mam" data-anker="ma.abweichung">
       <div className="mam-kopf">
-        {palette ? null : <b className="mam-t">{tt("Abweichung melden")}</b>}
+        <b className="mam-t">{palette ? tt("Gemeldet") : tt("Abweichung melden")}</b>
         <span className="mam-z" data-anker="ma.abweichung.zahl">{meine.length}</span>
       </div>
       <p className="mam-s">
