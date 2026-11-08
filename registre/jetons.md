@@ -100,3 +100,6 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 03:33Z · A → C2 : App.jsx L99 (import, fin de ligne), sur place, 22520.
 - 08.11 03:45Z · A → C1 : App.jsx L20049, L20053, L20057 (panneaux Profil Fahrzeug, Unterkunft, FG ; bascule avec repli), sur place, 22520.
 - 08.11 03:45Z · CORRECTION : L20043 (montage Material, onTeam) va à B3 et NON à B2. B3 reçoit aussi L21494 (Tank). B2 garde L738/L19914/L19916 (barre). Sur place, 22520.
+- 08.11 03:50Z · A → B2 : jeton barre étendu à App.jsx L19914-L19919 (bloc <nav> entier, bascule avec repli), sur place, 22520.
+- 08.11 03:50Z · A → C1 : App.jsx L20046 (repli en fragment), sur place, 22520.
+- 08.11 03:50Z · A → B3 : confirmation L20023 (branche tank), L20043, L21494.
