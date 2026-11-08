@@ -16,6 +16,7 @@
 //   --frame-klicks '<json>' clics DANS l'iframe Team (team.html#ma) : ["[data-a=\"w-tab\"][data-v=\"todo\"]"]
 //   --maske chrome|aus|<css> --element <sél> (capture de cet élément seul : .tabbar, #sheet…)
 //   --viewport <LxH>        défaut 390x844 (bureau : 1440x900)
+//   --dsf <n>               échelle de la capture (défaut 1 ; 1.359 pour ecrans/team.png, 530 px pour 390)
 const path = require("path");
 const { chromium } = require("playwright");
 
@@ -23,7 +24,7 @@ const [, , quelle, png, ...rest] = process.argv;
 if (!png) { console.error("usage: <maquette.html> <sortie.png> [options]"); process.exit(2); }
 const opt = {};
 for (let i = 0; i < rest.length; i += 2) {
-  if (!["--tab", "--moment", "--hash", "--klicks", "--frame-klicks", "--maske", "--element", "--viewport"].includes(rest[i]) || rest[i + 1] === undefined) {
+  if (!["--tab", "--moment", "--hash", "--klicks", "--frame-klicks", "--maske", "--element", "--viewport", "--dsf"].includes(rest[i]) || rest[i + 1] === undefined) {
     console.error("option inconnue ou sans valeur : " + rest[i]); process.exit(2);
   }
   opt[rest[i].slice(2)] = rest[i + 1];
@@ -34,7 +35,7 @@ const maske = opt.maske === undefined || opt.maske === "chrome" ? CHROME : opt.m
 (async () => {
   const b = await chromium.launch();
   const [VB, VH] = (opt.viewport || "390x844").split("x").map(Number);
-  const p = await b.newPage({ viewport: { width: VB, height: VH }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: { width: VB, height: VH }, deviceScaleFactor: +(opt.dsf || 1) });
   const fehler = []; p.on("pageerror", (e) => fehler.push(e.message));
   await p.goto("file://" + path.resolve(quelle) + (opt.hash || ""), { waitUntil: "load" });
   await p.waitForTimeout(500);
