@@ -48,9 +48,18 @@ describe("cloche Unterweisung", () => {
     expect((await db.query("select count(*)::int n from public.notifications where quelle_id like 'tg:nor-%'")).rows[0].n).toBe(0);
   });
 
+  it("G-konto (C.aud-droits) : un membre actif du groupe au compte désactivé ne reçoit aucune cloche", async () => {
+    await db.query("update public.profiles set aktiv = false where id = $1", [id("anna")]);
+    try {
+      await senden("tom", "unt-000003", "Neu", true);
+      expect((await glocken("anna")).map((x) => x.quelle_id)).not.toContain(`tg:unt-000003:konto:${id("anna")}`);
+      expect((await glocken("eva")).map((x) => x.quelle_id)).toContain(`tg:unt-000003:konto:${id("eva")}`);
+    } finally { await db.query("update public.profiles set aktiv = true where id = $1", [id("anna")]); }
+  });
+
   it("③ la porte reste : un membre non Verwalter ne demande pas de Lesebestätigung", async () => {
     expect(await code(senden("anna", "unt-000002", "x", true))).toBe("42501");
-    expect(await glocken("eva")).toHaveLength(1);
+    expect((await glocken("eva")).map((x) => x.quelle_id).join()).not.toContain("unt-000002");
   });
 });
 
@@ -77,6 +86,11 @@ const mutant = async (alt, neu, nid, best, wer) => {
 describe("mutants (chacun tué)", () => {
   it("G1 sans le filtre d'archive : le membre sorti sonne", async () => {
     expect(await mutant(" and x.ausgetreten_am is null", "", "m-g1-0001", true, "ben")).toBe(1);
+  });
+  it("G3 sans la garde de compte : le compte désactivé sonne", async () => {
+    await db.query("update public.profiles set aktiv = false where id = $1", [id("anna")]);
+    try { expect(await mutant("\n                and public.team_gruppe_konto(x.profil) loop", " loop", "m-g3-0001", true, "anna")).toBe(1); }
+    finally { await db.query("update public.profiles set aktiv = true where id = $1", [id("anna")]); }
   });
   it("G2 sans la condition Lesebestätigung : une Nachricht ordinaire sonne", async () => {
     expect(await mutant("if coalesce(p_bestaetigung, false) then\n    for m", "if true then\n    for m", "m-g2-0001", false, "anna")).toBe(1);
