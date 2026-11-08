@@ -147,6 +147,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-heute-srv 250900 delta 4lt3 | 609e500405 | ACCEPTÉ, lyj7 levée | SQL : ordre du tableau seulement (mêmes ids) ; 61/61 ; L-lesbar (⑧) et L-aktiv (⑨) tués ; plus aucune condition ouverte chez C.aud-droits |
 | komm-design KOMM tête 5 u82m | a9d52981cd | ACCEPTÉ | Delta : ✅ dans REAKTIONEN et REAKTIONEN_SCHNELL (= CHECK 260700 au staging), CSS MJ-K2b ; aucun appel ni garde touchés ; 121/121 ; mutant sosie tué |
 | komm-design KOMM staging stdm | a5844b2180 | ACCEPTÉ tient | src KOMM identique à a9d52981cd, supabase = fcb152fd5a ; 181/181 dans l'arbre fusionné (⑤ k7-s compris, avec le vrai code KOMM) |
+| komm-design KOMM-8 tête 2 f3pk/dyxt | 4c6d83ca18 | SOUS CONDITION | Umfrage B12 : 4 RPC 240400, pas de contournement ; fin réservée à l'auteur côté serveur (banc l.100) ; sous nurLesen, les écritures n'ont qu'une garde d'écran : U-vote/U-ende/U-neu SURVIVENT (295/295). Condition (= rel-cets U2) : garde nurAnsicht dans l'enveloppe umfrage* + banc. U-eigene survit, équivalent (serveur). team-3css échoue déjà sur a5844 |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
