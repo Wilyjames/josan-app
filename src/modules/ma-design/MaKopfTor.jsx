@@ -14,6 +14,8 @@ import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
 import { kopfGruss, initialen, kopfTitel } from "./kopfLogik.js";
 import { kopfAlt } from "./heuteSchalter.js";
+import { josanUeberKnopf } from "./josanOeffnen.js";
+import { glockePalette } from "./paletteKopf.js";
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -30,6 +32,10 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
   useEffect(() => { if (alt) return undefined; let lebt = true; nichtStoerenLesen().then((x) => { if (lebt) setNs(x); }, () => {}); return () => { lebt = false; }; }, [alt]);
+  // Monde « palette » (DEV) : la cloche garde 5 non lues, comme les captures (vraies lectures, paletteKopf.js).
+  const glockeWer = (rechtsVon(altEl).find((k) => isValidElement(k) && k.props && k.props.who && k.props.who.art === "ma") || { props: {} }).props.who || null;
+  const werId = glockeWer ? glockeWer.id : null;
+  useEffect(() => { if (alt || !werId) return; glockePalette(glockeWer).catch(() => {}); }, [alt, werId]); // eslint-disable-line react-hooks/exhaustive-deps
   if (alt) return altEl;
   const jetzt = new Date();
   let phase;
@@ -63,6 +69,8 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
       <div className="mx-rows" data-anker="ma-kopf-gesten">
         {profil ? zeile(profil, "p") : null}
         {neben.map(zeile)}
+        <button type="button" className="mx-row" data-anker="ma-kopf-josan" onClick={() => { zu(); josanUeberKnopf(); }}>
+          <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button>
       </div>
     </Sheet> : null}</>);
 }

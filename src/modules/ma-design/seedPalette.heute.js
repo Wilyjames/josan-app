@@ -5,22 +5,60 @@
 export const reihenfolge = 90;
 
 const BS014 = "BS-014 · Nordring · Gleis 3";
-const z014 = { betra: "Betra 4711", sipla: "SiPla", artDerArbeit: "Schienenwechsel Gleis 3" };
+// Hinweise de la palette (heute-*.png « Gleis 4 bleibt befahren · Zufahrt Ladestraße », pastille 2).
+const z014 = { betra: "Betra 4711", sipla: "SiPla", artDerArbeit: "Schienenwechsel Gleis 3",
+  hinweise: [{ text: "Gleis 4 bleibt befahren", kategorie: "sicherheit", kritisch: true }, { text: "Zufahrt Ladestraße über Tor 2", kategorie: "organisation" }],
+  // L'appartenance de la mesure : sans elle, Checkliste et Leistungsnachweis attendent « Eigentum der Maßnahme ».
+  eigentum: { massnahme: "josan", personal: "josan", material: "josan", leistung: "josan" } };
+const z021 = { eigentum: z014.eigentum };
+
+// Material de BS-014 (heute-*.png « 6 Positionen · 3 davon bei dir », pastille 1) : six postes au plan (block.mat),
+// deux remis à MA-13, un troisième déposé au chantier à confirmer (Übergabe am Einsatzort, uebergabeArt « depot »).
+const MAT = [["pal-wlk", "Warnleuchten-Kiste", 2], ["pal-ww", "Warnweste", 3], ["pal-hl", "Handlampe", 2], ["pal-ab", "Absperrbake", 12], ["pal-fg", "Funkgerät", 2], ["pal-eh", "Erste-Hilfe-Tasche", 1]];
+const materialPalette = (bs) => {
+  const inventar = MAT.map(([id, name]) => ({ id, name, bestand: 20, einheit: "Stk", kategorie: "sicherung" }));
+  const aus = (id, artikelId, extra = {}) => ({ id, typ: "ausgabe", artikelId, menge: 1, baustelle: bs, empfaenger: "MA-13", empfaengerId: "ma-13", wer: "Lager", ts: "2026-11-06T07:00:00.000Z", ...extra });
+  return { inventar, bewegungen: [aus("pal-b1", "pal-ww"), aus("pal-b2", "pal-hl"), aus("pal-b3", "pal-wlk", { uebergabeArt: "depot", ts: "2026-11-08T16:00:00.000Z" })], rueckgaben: [] };
+};
+
+import { baueAnschlag } from "../anschlaege/logic.js";
 
 export default function heute(welt, h) {
+  // Aushänge (heute-vor.png : 1, « Sicherheitsunterweisung Winterbetrieb », Geschäftsführung, bis 31.12.2026) :
+  // versé à state:anschlaege par paletteVersen (2b), APRÈS seedeDemoAnschlaege. Si une autre fenêtre l'a posé, on le garde.
+  if (!welt.demoStates.anschlaege) h.beitrag({ anschlaege: { items: [{ ...baueAnschlag({ id: "an-palette-winter", titel: "Sicherheitsunterweisung Winterbetrieb",
+    text: "Ab 16.11. gilt der Winterbetrieb: Streugut an jedem Zugang, Handlampen geladen, Kälteschutz in der PSA. Bitte lesen und bestätigen.",
+    zielgruppe: "alle", von: "Geschäftsführung", vonRolle: "chefin", gueltigBis: "2026-12-31", ts: "2026-11-06T08:00:00.000Z" }), demo: true }] } });
   for (const [id, name] of [["ma-13", "MA-13"], ["ma-14", "MA-14"], ["ma-17", "MA-17"], ["ma-2", "MA-2"], ["ma-3", "MA-3"]]) h.person({ id, name });
   const kw45 = h.woche("2026-11-02");
   if (!kw45.blocks.length) {
-  h.block(kw45, "BS-021 · Südkreuz", { 0: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 1: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
+  h.block(kw45, "BS-021 · Südkreuz", { 0: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", z: z021, p: [["150 SA", "MA-13"]] }, 1: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
   h.block(kw45, BS014, { 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", z: z014, p: [["150 SA", "MA-13"]] } });
   }
   const kw46 = h.woche("2026-11-09");
-  if (kw46.blocks.length) return;
-  const team = [["150 SA", "MA-13"], ["100 SI", "MA-14"], ["200 HELFER", "MA-17"]];
-  h.block(kw46, BS014, {
-    0: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
-    1: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
-  });
-  h.block(kw46, "BS-021 · Südkreuz", { 2: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
-  h.block(kw46, "BS-040 · Hafen", { 5: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
+  if (!kw46.blocks.length) {
+    const team = [["100 SI", "MA-14"], ["150 SA", "MA-13"], ["200 HELFER", "MA-17"]];
+    h.block(kw46, BS014, {
+      0: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
+      1: { u: "07:00-16:00", k: "InfraGo", a: "A-2291", tp: "Parkplatz an der Ladestraße", ap: "Einsatzleitung MA-2", z: z014, p: team },
+    });
+    h.block(kw46, "BS-021 · Südkreuz", { 2: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
+    h.block(kw46, "BS-040 · Hafen", { 5: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
+  }
+  // Ce que Heute lit sur la cellule du lundi, posé AUSSI quand une autre fenêtre (Plan) a déjà dessiné KW 46 :
+  // Zusatz (Hinweise, Eigentum, Arbeit) complété sans rien écraser, et le Material du Kasten.
+  // Fahrgemeinschaft (heute-vor.png « MA-14 fährt ») : posée par le semis de la démo (demoWeltRest.js), qui fait
+  // conduire la PREMIÈRE personne de la cellule — d'où MA-14 en tête de l'équipe quand la cellule est la nôtre.
+  const b014 = kw46.blocks.find((b) => b && Array.isArray(b.titles) && String(b.titles[0] || "").startsWith("BS-014"));
+  if (!b014) return;
+  for (const d of [0, 1]) if (b014.days[d]) b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
+  if (!Array.isArray(b014.mat) || !b014.mat.length) b014.mat = MAT.map(([artikelId, name, menge]) => ({ tag: 0, name, menge: String(menge), einheit: "Stk", artikelId }));
+  if (!welt.demoStates.material) h.beitrag({ material: materialPalette(BS014) });
+  // Check-in (heute-waehrend.png « Vor Ort seit 06:52 · pünktlich ») : le monde dit ce qui s'est passé JUSQU'À
+  // MAINTENANT — posé seulement quand l'horloge a passé 06:52 le lundi (avant : « Ich bin vor Ort », heute-vor.png).
+  // Même forme que checkinBuchen (antraege/repository.js) ; référence = checkinRef(week, e, maId).
+  const ci = new Date("2026-11-09T06:52:00"); const bi = kw46.blocks.indexOf(b014);
+  if (Date.now() >= ci.getTime() && !welt.demoStates.sonstige_antraege) h.beitrag({ sonstige_antraege: { antraege: [], checkins: [{
+    id: "palette-ci-mo", zuweisungRef: `${kw46.tag}:${bi}:0:ma-13`, mitarbeiterId: "ma-13", am: ci.toISOString(),
+    startIso: new Date("2026-11-09T07:00:00").toISOString(), baustelle: BS014, minuten: -8, stufe: "puenktlich" }] } });
 }

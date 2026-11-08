@@ -7,6 +7,8 @@
 //   · mode neuf (défaut) : MaHeute (palette mx-) avec ces mêmes sources et ces mêmes portes ;
 //   · repli : localStorage « ma.heute » = « alt » → les deux éléments d'avant, inchangés.
 // ============================================================
+import { josanFeldOeffnen } from "./josanOeffnen.js";
+import { palettePastille } from "./paletteKopf.js";
 import { tt } from "../../i18n.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
@@ -47,9 +49,11 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
       onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
-      onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={oeffne('[data-anker="assistent.block"]', "textarea,input")}
+      onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josanFeldOeffnen}
       josanHinweis={josanHinweis} /></div>);
 }
 
 // L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.
 MaHeuteTor.Kopf = MaKopfTor;
+// Les pastilles de la barre dans le monde « palette » (DEV seulement ; en prod, rend la fonction reçue).
+MaHeuteTor.palettePastille = palettePastille;
