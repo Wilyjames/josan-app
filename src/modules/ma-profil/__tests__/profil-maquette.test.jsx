@@ -217,6 +217,44 @@ describe("MA-C1 · Profil de la palette", () => {
     expect(q).toEqual([expect.objectContaining({ maId: "m-1", name: "Sehtest G25", ablauf: "2027-09-04" })]);
   });
 
+  // cets (08.11) : les gardes de `speichern` (nurLesen) et de `addQuali` (nurLesen ; qualis non lu) éprouvées par appel DIRECT du geste,
+  // sans passer par l'attribut disabled. Mutant : sans la garde, l'écriture partirait.
+  it("⑥ garde de speichern : nurLesen → sperrHinweis, aucune écriture de Stammdaten", () => {
+    const p = props({ nurLesen: true });
+    const tree = Profil(p);
+    spy.ref.value = "Neuer Weg 9, 12345 Ort";
+    const [start] = knopf(tree, /^Speichern$/);
+    start.props.onClick();
+    expect(p.setStammdaten).not.toHaveBeenCalled();
+    expect(p.toast).toHaveBeenCalledWith(expect.any(String), "warn");
+    // mutant : sans nurLesen, le même appel écrit (la garde est donc bien ce qui retient)
+    const q = props();
+    const [start2] = knopf(Profil(q), /^Speichern$/);
+    spy.ref.value = "Neuer Weg 9, 12345 Ort"; start2.props.onClick();
+    expect(q.setStammdaten).toHaveBeenCalledTimes(1);
+  });
+  it("⑥ garde de addQuali : nurLesen → rien n'est écrit ; qualis non lu → avertissement, rien n'est écrit", async () => {
+    const eintragen = (p) => {
+      const tree = Profil(p);
+      alle(tree, (e) => e.type === "input" && e.props.id === "nwN")[0].props.onChange({ target: { value: "Sehtest G25" } });
+      return Profil(p);
+    };
+    const gesperrt = props({ nurLesen: true });
+    await knopf(eintragen(gesperrt), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
+    expect(gesperrt.setQualis).not.toHaveBeenCalled();
+    expect(gesperrt.toast).toHaveBeenCalledWith(expect.any(String), "warn");
+    H.vals = [];
+    const ungelesen = props({ qualis: undefined });
+    await knopf(eintragen(ungelesen), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
+    expect(ungelesen.setQualis).not.toHaveBeenCalled();
+    expect(ungelesen.toast).toHaveBeenCalledWith(expect.any(String), "warn");
+    // mutant : qualis lu et libre → l'écriture part
+    H.vals = [];
+    const frei = props();
+    await knopf(eintragen(frei), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
+    expect(frei.setQualis).toHaveBeenCalledTimes(1);
+  });
+
   it("⑤ classes : palette mx- seulement, chacune définie par la palette ou par le complément", () => {
     const src = readFileSync(new URL("../ProfilMaquette.jsx", import.meta.url), "utf8");
     const erg = readFileSync(new URL("../profilStil.js", import.meta.url), "utf8");
