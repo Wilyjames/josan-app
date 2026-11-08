@@ -8,7 +8,7 @@
   "empfaenger": 62,
   "kein_recht": 24,
   "standardliste": 29,
-  "zuordnung": 20
+  "zuordnung": 22
  },
  "stellen": [
   {
@@ -2306,6 +2306,24 @@
    "einordnung": "zuordnung",
    "recht": "—",
    "notiz": "Les Abteilungen proposées par « Zuweisen » dans le Team-Chat (v23, CHAT_ABTEILUNGEN) : des CIBLES d'une Aufgabe (à quelle Abteilung elle va), pas une autorisation. Qui peut zuweisen reste darfTeamAufgabeAnlegen (vue todosall, DISPO_ALLOW/role_permissions) et todoFehler (KOORD_ROLLEN)."
+  },
+  {
+   "sig": "src/modules/todo/teamAufgabenAnsicht.js#verwendung#TEAM_ABTEILUNGEN.includes(clean(t.besitzerRolle)#1",
+   "art": "verwendung",
+   "ort": "src/modules/todo/teamAufgabenAnsicht.js:31",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "Panneau « Aufgaben » de Team (KOMM-2) : TEAM_ABTEILUNGEN y dit si une tâche sans porteur est ADRESSÉE à une Abteilung (filtre « An Abteilungen », drapeau abteilung de la ligne) — la cible d une Aufgabe, pas une autorisation (même nature que la constante, teamAufgabe.js). Qui voit la liste : useMeineTodos/koordination ; qui übernimmt : fuerAbteilungUebernehmen puis todoFehler."
+  },
+  {
+   "sig": "src/modules/todo/teamAufgabenAnsicht.js#verwendung#TEAM_ABTEILUNGEN.includes(clean(t.besitzerRolle)#2",
+   "art": "verwendung",
+   "ort": "src/modules/todo/teamAufgabenAnsicht.js:43",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "Panneau « Aufgaben » de Team (KOMM-2) : TEAM_ABTEILUNGEN y dit si une tâche sans porteur est ADRESSÉE à une Abteilung (filtre « An Abteilungen », drapeau abteilung de la ligne) — la cible d une Aufgabe, pas une autorisation (même nature que la constante, teamAufgabe.js). Qui voit la liste : useMeineTodos/koordination ; qui übernimmt : fuerAbteilungUebernehmen puis todoFehler."
   },
   {
    "sig": "src/modules/dispoteam/logic.js#verwendung#AUFGABE_GEBER.includes(String(drole == null ? \"\" : drole)#1",

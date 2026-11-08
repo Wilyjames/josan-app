@@ -34,7 +34,9 @@ const lesen = (wer) => als(db, wer, async () => (await eins(db, "select public.d
 describe("Profil « Info » : le statut choisi d'un profil Dispo", () => {
   it("① Tom choisit « Verfügbar », puis « Auf der Baustelle » jusqu'à une heure ; Eva le lit", async () => {
     expect(await setzen("tom", "Verfügbar", "🟢")).toEqual({ text: "Verfügbar", emoji: "🟢", bis: null });
-    const bis = "2026-11-08T17:00:00+00:00";
+    // L'échéance est relative à l'horloge du banc : une date figée devient
+    // « expirée » à son heure, et le statut disparaît de la lecture (④ le veut).
+    const bis = new Date(Math.floor(Date.now() / 1000) * 1000 + 3_600_000).toISOString();
     const s = await setzen("tom", "Auf der Baustelle", "🚧", bis);
     expect(s).toMatchObject({ text: "Auf der Baustelle", emoji: "🚧" });
     expect(Date.parse(s.bis)).toBe(Date.parse(bis));

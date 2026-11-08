@@ -75,8 +75,9 @@ describe("Le chip sélectionné : contour au lieu d'aplat", () => {
     for (const [nom, v] of Object.entries(TOPIC)) {
       expect(kontrast(v, l.vorher.wert), `${nom} sur l'or plein`).toBeLessThan(AA_NON_TEXTE);
     }
-    // Le fond neuf est celui du repos : le charbon.
-    expect(l.nachher.wert).toBe("#1B222D");
+    // Le fond neuf est celui du repos : le charbon. La casse du littéral ne
+    // dit rien de la couleur (HEX-DIGUE l'écrit en minuscules dans son jeton).
+    expect(l.nachher.wert.toUpperCase()).toBe("#1B222D");
   });
 
   it("le contour SE VOIT dans les deux thèmes, et l'encre passe AA", async () => {

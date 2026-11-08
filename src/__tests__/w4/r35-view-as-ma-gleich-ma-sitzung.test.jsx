@@ -29,6 +29,11 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// 08.11.2026 · FIX-TEAM (ordre de A) : horloge FIGÉE au lundi 09.11.2026 07:00Z, avant le calcul de `montag`/`morgen`.
+// Sans elle, le banc dépendait du jour de la semaine : le dimanche, les Schichten (lun.–mer. de la semaine courante)
+// étaient passées, donc archivées, et ① rougissait sans défaut. Seule la date est simulée (les minuteries restent
+// réelles : PGlite) ; les assertions sont inchangées.
+vi.hoisted(() => { vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-09T07:00:00Z") }); });
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -171,7 +176,7 @@ beforeAll(async () => {
   DISPO = await welt(MASTER);
   EIGEN = await welt(MA1);
 }, 600000);
-afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (db) await db.close(); });
+afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.useRealTimers(); if (db) await db.close(); });
 
 describe("r35 A4/A8 · viewAsMa zeigt genau, was die MA-Sitzung zeigt", () => {
   it("die Dispo liest die Welt ganz, der MA nur seinen Teil (sonst wäre der Vergleich leer)", () => {

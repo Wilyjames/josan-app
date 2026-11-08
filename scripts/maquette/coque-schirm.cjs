@@ -2,7 +2,7 @@
 // La COQUE ENTIÈRE de l'app MA (en-tête + écran + barre du bas), comme les images de la palette :
 // l'app réelle en ?dev=ma&welt=palette (monde de démo palette, DEV), horloge figée, page entière.
 // Usage : node scripts/maquette/coque-schirm.cjs <sortie.png> <uhr ISO> [onglet=heute] [largeur=390] [port=5173] [échelle=1]
-// Les avis passagers (toasts) sont fermés avant la capture : les images n'en ont pas.
+// Les avis passagers (toasts, et la bannière « Neue Benachrichtigung » .nbell-ruf-x, 2c) sont fermés avant la capture : les images n'en ont pas.
 const { chromium } = require("playwright");
 const [, , png, uhr, tab = "heute", w = "390", port = "5173", echelle = "1"] = process.argv;
 (async () => {
@@ -20,7 +20,7 @@ const [, , png, uhr, tab = "heute", w = "390", port = "5173", echelle = "1"] = p
   if (await knopf.count()) await knopf.click();
   // la bannière « Neue Benachrichtigung » du harnais de dev reste ~5 s : on attend qu'elle parte (A, 04:24Z)
   await p.waitForTimeout(6500);
-  await p.evaluate(() => document.querySelectorAll('.toast button, .toasts button, [data-anker*="toast"] button').forEach((x) => { try { x.click(); } catch { /* rien */ } }));
+  await p.evaluate(() => document.querySelectorAll('.toast button, .toasts button, [data-anker*="toast"] button, .nbell-ruf-x').forEach((x) => { try { x.click(); } catch { /* rien */ } }));
   await p.waitForTimeout(600);
   const h = await p.evaluate(() => document.documentElement.scrollHeight);
   await p.setViewportSize({ width: +w, height: h }); await p.waitForTimeout(500);
