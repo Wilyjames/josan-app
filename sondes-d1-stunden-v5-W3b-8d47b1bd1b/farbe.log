@@ -1,0 +1,4 @@
+bertil-bornemann light ["−32:30 h rgb(142, 42, 42) k=8.35","Vertrag 40 h/Woche rgb(180, 35, 24) k=6.57","17 Tage rgb(42, 107, 69) k=6.39","1 rgb(180, 35, 24) k=6.57","Jetzt nachtragen › rgb(180, 35, 24) k=6.57"]
+bertil-bornemann dark ["−32:30 h color(srgb 0.800588 0.624118 0.624118) k=6.89","Vertrag 40 h/Woche rgb(180, 35, 24) k=2.43","17 Tage rgb(143, 209, 158) k=8.97","1 rgb(180, 35, 24) k=2.43","Jetzt nachtragen › rgb(180, 35, 24) k=2.43"]
+milan-alder light ["+0:00 h rgb(42, 107, 69) k=6.39","0 Tage rgb(122, 90, 18) k=6.37","0 rgb(28, 32, 39) k=16.34"]
+milan-alder dark ["+0:00 h rgb(143, 209, 158) k=8.97","0 Tage color(srgb 0.765294 0.708824 0.581765) k=7.88","0 rgb(228, 234, 242) k=13.21"]

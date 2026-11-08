@@ -1,0 +1,6 @@
+320x568 light {"r":[148,305,219,341],"innerH":568,"header":[0,110],"tabbar":[501,568],"hit":"BUTTON < s5-seg < s5-sec < mitarbeiter-stunden-verlauf < mitarbeiter-stunden"} clic réel: ok pressed: true null
+568x320 light {"r":[372,189,443,225],"innerH":320,"header":[0,60],"tabbar":[253,320],"hit":"BUTTON < s5-seg < s5-sec < mitarbeiter-stunden-verlauf < mitarbeiter-stunden"} clic réel: ok pressed: true null
+320x568 dark {"r":[148,305,219,341],"innerH":568,"header":[0,110],"tabbar":[501,568],"hit":"BUTTON < s5-seg < s5-sec < mitarbeiter-stunden-verlauf < mitarbeiter-stunden"} clic réel: ok pressed: true null
+568x320 dark {"r":[372,189,443,225],"innerH":320,"header":[0,60],"tabbar":[253,320],"hit":"BUTTON < s5-seg < s5-sec < mitarbeiter-stunden-verlauf < mitarbeiter-stunden"} clic réel: ok pressed: true null
+667x375 dark {"r":[421,176,492,212],"innerH":375,"header":[0,74],"tabbar":[316,375],"hit":"BUTTON < s5-seg < s5-sec < mitarbeiter-stunden-verlauf < mitarbeiter-stunden"} clic réel: ok pressed: true null
+896x414 dark {"r":[535,194,606,238],"innerH":414,"header":[0,74],"tabbar":[355,414],"hit":"BUTTON < s5-seg < s5-sec < mitarbeiter-stunden-verlauf < mitarbeiter-stunden"} clic réel: ok pressed: true null
