@@ -23,9 +23,11 @@ export default function BlasenMenue({ onZu, children }) {
       el.classList.add("km-menu-hoch");
     };
     setzen();
-    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;   // le fil change de taille (clavier, bandeau) : on replace
-    if (ro) ro.observe(feld);
-    return () => { if (ro) ro.disconnect(); };
+    // le fil change de taille (clavier, bandeau), ou le menu grandit (« Markieren » arrive après la lecture de l'état connu) : on replace
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
+    if (ro) { ro.observe(feld); ro.observe(el); }
+    feld.addEventListener("scroll", setzen, { passive: true });                // le fil défile (petit écran) : le menu reste dedans
+    return () => { if (ro) ro.disconnect(); feld.removeEventListener("scroll", setzen); };
   }, []);
   useEffect(() => {
     const taste = (e) => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); if (typeof onZu === "function") onZu(); };

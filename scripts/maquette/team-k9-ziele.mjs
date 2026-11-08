@@ -2,7 +2,7 @@
 // ① CIBLES : à 390×844, 768×1024 et 1440×900, bloc du haut montré, les puces de filtre, Einstellungen / Profil du rail et les
 //    réactions sous une bulle du fil ont une cible RÉELLE ≥ 44 × 44 : les 9 points d'un carré de 44 centré sur l'élément tombent
 //    sur lui (9 points du disque de 44, elementFromPoint — un ::after qui déborde compte, un voisin qui le recouvre ne compte pas).
-// ② MENU (MJ-B5a) : toucher (hasTouch) à 390×844 et 568×320, sans souris : un appui long (≥ 450 ms) sur une bulle ouvre le menu,
+// ② MENU (MJ-B5a) : toucher (hasTouch) à 390×844, 320×568, 667×375 et 568×320, sans souris : un appui long (≥ 450 ms) sur une bulle ouvre le menu,
 //    « Markieren » y est, il marque (toast), et ⌄ est visible avec une cible 44. MJ-B5b (souris, 1440×900) : le menu de la DERNIÈRE
 //    bulle reste entier dans #msgs (retourné vers le haut). Échap ferme le menu.
 // Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|menu] ; MUTANT=ziele | hoch (CSS) → le banc doit être rouge ;
@@ -85,7 +85,7 @@ try {
     await ctx.close();
   }
   if (!NUR || NUR === "menu") {
-    for (const [w, h] of [[390, 844], [568, 320]]) {
+    for (const [w, h] of [[390, 844], [320, 568], [667, 375], [568, 320]]) {
       const { ctx, pa } = await team(w, h, true);
       const g = `${w}x${h} toucher`;
       await klick(pa, "team.zeile.team"); await pa.waitForTimeout(900);

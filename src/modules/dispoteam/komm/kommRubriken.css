@@ -55,6 +55,9 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .dp.hot{color:colo
 [data-theme=dark] #komm-maquette.teamapp .km-rubrik .dp.hot{color:color-mix(in srgb,var(--akzent) 75%,var(--tinte))}
 /* Le portrait du Profil (initiales à 64 px = grand texte, seuil 3:1, tenu à 3,4) garde la couleur de la palette. */
 #komm-maquette.teamapp .km-rubrik .pf-foto{--km-av-0:initial}
+/* La ligne « DU » d'Einstellungen (.av.lg, initiales en texte NORMAL) : la règle des grands avatars de KOMM-10 (:is(.av.xl,.av.lg) → initial)
+   lui rendait la couleur de la palette (3,39:1) ; dans les rubriques, elle garde la teinte assombrie. */
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row .av.lg{--km-av-0:color-mix(in srgb,var(--tm-av-0) 78%,var(--tm-nacht))}
 /* Verdict k4 (A 11:45Z) · le pied Benachrichtigungen tenait 20–25 px de trop au téléphone : le lien « Neue Nachricht empfangen »
    prenait la cible tactile (44) en HAUTEUR DE LIGNE. La ligne garde la hauteur du texte (palette) ; la cible de 44 reste,
    portée par un ::after qui déborde sans pousser la mise en page. Au téléphone, la ligne au cran de la palette (12,5 = xs/sm). */

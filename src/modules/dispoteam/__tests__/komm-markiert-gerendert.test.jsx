@@ -31,6 +31,8 @@ describe("B5 · Einstellungen et liste, rendues", () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync("src/modules/dispoteam/komm/KommRubriken.jsx", "utf8");
     expect(src).toMatch(/function MarkiertListe\(\{ nurLesen = true,/);
+    // MJ4 : Einstellungen PASSE son nurLesen à la liste (ôté, la liste retomberait sur son défaut — et le banc doit le voir)
+    expect(src).toMatch(/<MarkiertListe nurLesen=\{nurLesen\} /);
     expect(src).toMatch(/await markiertEntfernen\(z\.quelle, z\.id, \{ nurLesen \}\)/);   // « Entfernen » : le chemin qui tient l'état connu
     expect(src).not.toMatch(/markiertServer\.entmarkieren/);
   });
