@@ -8,7 +8,7 @@
 //                   horloge figée lundi 09.11.2026 10:00 Berlin, police Inter vérifiée, page entière) ;
 //  · capture KOMM : scripts/maquette/team-palette-porte.mjs (?dev=dispo&welt=komm, 16 vues, triptyque image|app|diff) ;
 //  · mesure       : scripts/maquette/ecart-bandes.cjs, bandes 120 px recalées (fenêtre 60), --tolerance 3.
-// Horloge MA : celle de CHAQUE image (UHR de portes-geometrie.mjs, sources nommées) — AVANT : 10:00 pour toutes.
+// Horloge MA : celle de CHAQUE image, par écran ET par vue (uhrFuer de portes-geometrie.mjs, sources nommées) — AVANT : 10:00 pour toutes.
 // Règle MA brute : < 5 %, et DEUX captures doivent donner le même chiffre (sinon ROUGE « instable »).
 // Règle KOMM : les seuils de sa porte (team-palette-porte.mjs : < 6 % bureau, < 11 % téléphone), même mesure par bandes.
 // Viewports : 390 (dpr 530/390, l'échelle des images), bureau (FIX-TEAM, ordre de A 17:26Z : 1285 CSS × DPR = largeur de
@@ -28,7 +28,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
-import { UHR, bureauGeometrie } from "./maquette/portes-geometrie.mjs";   // FIX-TEAM : horloge par écran, bureau au protocole des images
+import { UHR, uhrFuer, bureauGeometrie } from "./maquette/portes-geometrie.mjs";   // FIX-TEAM : horloge par écran, bureau au protocole des images
 
 const ICI = fileURLToPath(new URL("..", import.meta.url));
 const args = process.argv.slice(2);
@@ -103,7 +103,7 @@ if (NUR !== "komm") {
     for (const [reiter, bild] of MA) for (const [vpName, w0, dpr0, thema, pre] of VP) {
       const ref = path.join(REF, "maquettes/palette/ecrans", (pre === "dk-" ? "dk-" + bild.replace("heute-waehrend", "heute") : bild) + ".png");
       const geo = pre === "dk-" ? bureauGeometrie(ref) : { w: +w0, dpr: +dpr0, h: 900 };
-      const w = String(geo.w), dpr = String(geo.dpr), uhr = UHR[reiter].iso;
+      const w = String(geo.w), dpr = String(geo.dpr), uhr = uhrFuer(reiter, vpName).iso;
       const nom = `ma-${reiter}-${vpName.replace(" ", "-")}`.toLowerCase();
       const pct = [];
       for (const n of [1, 2]) {
@@ -141,7 +141,7 @@ if (NUR !== "ma") {
 
 // ── le tableau ──────────────────────────────────────────────────────────────────────────────────
 const md = [`# Portes pixel MA + KOMM · arbre ${kopf} (${cible})`, "",
-  `build : ${build} · mesure : ecart-bandes 120/60 --tolerance 3 · horloge MA : celle de chaque image (${Object.entries(UHR).map(([k, v]) => `${k} ${v.berlin.replace(/^lun\. 09\.11 /, "")}`).join(", ")}, lun. 09.11, Berlin) · bureau : 1285 CSS × largeur dk/1285 · deux captures par case MA`, ""];
+  `build : ${build} · mesure : ecart-bandes 120/60 --tolerance 3 · horloge MA : celle de chaque image, téléphone / bureau (${Object.entries(UHR).map(([k, v]) => `${k} ${v["390"].berlin.slice(-5)}/${v.bureau.berlin.slice(-5)}`).join(", ")}, lun. 09.11, Berlin) · bureau : 1285 CSS × largeur dk/1285 · deux captures par case MA`, ""];
 for (const porte of ["MA", "KOMM"]) {
   const z = zellen.filter((c) => c.porte === porte); if (!z.length) continue;
   const vps = [...new Set(z.map((c) => c.vp))], ecrans = [...new Set(z.map((c) => c.ecran))];
