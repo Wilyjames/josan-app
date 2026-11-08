@@ -160,7 +160,8 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const vor = s0 && (() => { const m = /^(\d{1,2}):(\d{2})/.exec(s0.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : false; })();
   // Les sources de la liste à faire, données telles quelles à la liste ET à « Heute frei » (un seul calcul : useHeuteAufgaben).
   const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
-    jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge } : null;
+    jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
+    nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) } : null;
   const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
   const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
     ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";

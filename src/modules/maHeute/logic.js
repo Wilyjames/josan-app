@@ -196,10 +196,12 @@ export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, na
  *   · liste à faire : groupe Dringend (g 0 : überfällig, in der App, vor Beginn…) ou `heute` posé par la source ;
  *   · Für dich (cartes de fuerDichAnsicht, échéance du serveur) : überfällig, dringend (< 6 h) ou étiquette « heute HH:MM ».
  *  `fuerDich === null` = Für dich illisible (démo, hors ligne) : sans rien de daté côté liste, on rend null
- *  (« on ne sait pas »), jamais 0 — la page ne dit alors pas « Nichts mit Frist heute ». */
-export function fristHeuteZahl({ aufgaben = [], fuerDich = [] } = {}) {
+ *  (« on ne sait pas »), jamais 0 — la page ne dit alors pas « Nichts mit Frist heute ». Idem si `gelesen` est faux. */
+export function fristHeuteZahl({ aufgaben = [], fuerDich = [], gelesen = true } = {}) {
   const a = (Array.isArray(aufgaben) ? aufgaben : []).filter((z) => z && (z.g === 0 || z.heute === true)).length;
-  if (fuerDich === null) return a > 0 ? a : null;
+  // Une source pas encore lue (Für dich illisible ou en vue empruntée ; Mappe, LN, FG, Kraftstoff : `gelesen` faux)
+  // = on ne sait pas : n si du daté est déjà là, sinon null — jamais 0.
+  if (fuerDich === null || gelesen === false) return a > 0 ? a : null;
   const f = (Array.isArray(fuerDich) ? fuerDich : []).filter((k) => k && (k.ueberfaellig || k.dringend || /^heute\b/i.test(String(k.etikett || "")))).length;
   return a + f;
 }

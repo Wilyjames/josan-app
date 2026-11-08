@@ -5,7 +5,7 @@
 //  la lecture des cartes Für dich. Hooks seuls (pas de composant).
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { fgOffen, verfuegbarkeitOffen, schichtPhase } from "./logic.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
@@ -18,7 +18,7 @@ import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 
 /** Les lignes de la liste à faire, lues des sources de la maquette ; chaque `on…` est une porte de l'hôte.
  *  Un seul calcul, partagé par la liste (HeuteAufgabenQuellen) et par « Heute frei » (le compte des Fristen du jour). */
-export function useHeuteAufgaben({ basis = [], basisErledigt = 0, me, name, verf, psaq = {}, anwesen = {}, heute = [],
+export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen = false, me, name, verf, psaq = {}, anwesen = {}, heute = [],
   mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge }) {
   const zeit = jetzt || new Date();
   const kf = useKraftstoff(me);
@@ -26,6 +26,11 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, me, name, verf
   const aushaengeOffen = useAnschlaege(leser).ungelesen || 0;
   const zumBrett = onAushaenge || (() => { try { const el = document.querySelector('[data-anker="mitarbeiter-schwarzes-brett"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* rien */ } });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
+  // « Lu » = toutes les sources datées sont là : Mappe + LN (basisGelesen, la règle de tunLeer chez l'hôte),
+  // Fahrgemeinschaft et Kraftstoff réussis. L'état du Kraftstoff se lit au cache (même clé que useKraftstoff).
+  const qc = useQueryClient();
+  const kfStatus = qc.getQueryState(["kraftstoff", "uebersicht", (me && me.id) || "?"]);
+  const gelesen = !!basisGelesen && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success";
   const { liste, erledigt } = useMemo(() => {
     const L = [...basis]; let done = basisErledigt;
     const vorBeginn = (s) => { const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
@@ -61,18 +66,23 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, me, name, verf
     return { liste: L, erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [basis, basisErledigt, kf.anfragen, fgQ.data, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me]);
-  return { liste, erledigt };
+  return { liste, erledigt, gelesen };
 }
 
-/** Les cartes Für dich (ou null si illisible). */
-export function useFuerDichKarten(repo = anforderungenRepository) {
+/** Lit les cartes Für dich, ou rien. `aktiv` faux (vue empruntée : nurLesen = viewAs) → AUCUN appel :
+ *  team_fuer_dich_lesen lit auth.uid(), soit le compte connecté et non le MA regardé. Rend le nettoyage. */
+export function fuerDichLaden({ repo = anforderungenRepository, aktiv = true, setzen }) {
+  if (!aktiv) { setzen(null); return () => {}; }
+  let tot = false;
+  Promise.resolve().then(() => repo.fuerDich())
+    .then((l) => { if (!tot) setzen(fuerDichAnsicht(l).gruppen.flatMap((g) => g.karten)); })
+    .catch(() => { if (!tot) setzen(null); });
+  return () => { tot = true; };
+}
+
+/** Les cartes Für dich (ou null si illisible, ou en vue empruntée). */
+export function useFuerDichKarten(repo = anforderungenRepository, aktiv = true) {
   const [karten, setKarten] = useState(null);
-  useEffect(() => {
-    let tot = false;
-    Promise.resolve().then(() => repo.fuerDich())
-      .then((l) => { if (!tot) setKarten(fuerDichAnsicht(l).gruppen.flatMap((g) => g.karten)); })
-      .catch(() => { if (!tot) setKarten(null); });
-    return () => { tot = true; };
-  }, [repo]);
+  useEffect(() => fuerDichLaden({ repo, aktiv, setzen: setKarten }), [repo, aktiv]);
   return karten;
 }

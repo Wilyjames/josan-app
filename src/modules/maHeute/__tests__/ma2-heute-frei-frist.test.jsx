@@ -76,3 +76,63 @@ describe("Heute frei · câblage réel (HeuteFreiQuellen)", () => {
     expect(s).not.toContain(NICHTS);
   });
 });
+
+// ---------- 08.11 · relecture C.rel-k4 tête 2 (M1 viewAs, M2 sources pas lues) ----------
+describe("Heute frei · M2 : rien n'est dit « Nichts » tant qu'une source n'est pas lue", () => {
+  it("le compte : sources pas lues → null (ou n s'il y a déjà du daté), jamais 0", () => {
+    expect(fristHeuteZahl({ aufgaben: [], fuerDich: [], gelesen: false })).toBeNull();
+    expect(fristHeuteZahl({ aufgaben: [{ g: 0 }], fuerDich: [], gelesen: false })).toBe(1);
+    expect(fristHeuteZahl({ aufgaben: [], fuerDich: [], gelesen: true })).toBe(0);
+  });
+  it("useHeuteAufgaben dit `gelesen` : Mappe + LN (basisGelesen), Fahrgemeinschaft et Kraftstoff lus", async () => {
+    const { createElement: h } = await import("react");
+    const { prerenderToNodeStream } = await import("react-dom/static");
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const { useHeuteAufgaben } = await import("../aufgabenQuellen.js");
+    const ME = { id: "ma-1", name: "Erika Muster" };
+    const lies = async (quellen, vorab) => {
+      const qc = new QueryClient(); if (vorab) vorab(qc);
+      function Sonde() { const r = useHeuteAufgaben(quellen); return h("i", { "data-g": String(r.gelesen) }); }
+      const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: qc }, h(Sonde)));
+      let s = ""; for await (const t of prelude) s += t; return /data-g="(\w+)"/.exec(s)[1];
+    };
+    const geladen = (qc) => { qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []); qc.setQueryData(["kraftstoff", "uebersicht", "ma-1"], { anfragen: [] }); };
+    expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, geladen)).toBe("true");
+    expect(await lies({ me: ME, name: ME.name, basisGelesen: false }, geladen)).toBe("false");   // Mappe / LN pas lues
+    expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, null)).toBe("false");      // FG et Kraftstoff en chargement
+  });
+  it("l'hôte : basisGelesen = la règle de tunLeer (zurUnterschrift.gemessen && Array.isArray(lnFehlt)) ; HeuteFreiQuellen passe `gelesen`", () => {
+    const q = readFileSync(new URL("../../smart/components/LageMitarbeiter.jsx", import.meta.url), "utf8");
+    expect(q).toMatch(/basisGelesen: !!\(zurUnterschrift && zurUnterschrift\.gemessen && Array\.isArray\(lnFehlt\)\)/);
+    const f = readFileSync(new URL("../components/HeuteFreiQuellen.jsx", import.meta.url), "utf8");
+    expect(f).toMatch(/fristHeuteZahl\(\{ aufgaben: liste, fuerDich, gelesen \}\)/);
+  });
+});
+
+describe("Heute frei · M1 : en vue empruntée (nurLesen = viewAs), aucune lecture de Für dich", () => {
+  it("fuerDichLaden : inactif → aucun appel RPC, karten = null ; actif → un appel", async () => {
+    const { fuerDichLaden } = await import("../aufgabenQuellen.js");
+    const repo = { fuerDich: vi.fn(() => Promise.resolve({ offen: [] })) };
+    const gesetzt = [];
+    fuerDichLaden({ repo, aktiv: false, setzen: (x) => gesetzt.push(x) });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(repo.fuerDich).not.toHaveBeenCalled();
+    expect(gesetzt).toEqual([null]);
+    fuerDichLaden({ repo, aktiv: true, setzen: noop2 });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(repo.fuerDich).toHaveBeenCalledTimes(1);
+  });
+  it("HeuteFreiQuellen lit Für dich seulement hors nurLesen ; LageMitarbeiter donne nurLesen dans `quellen`", () => {
+    const f = readFileSync(new URL("../components/HeuteFreiQuellen.jsx", import.meta.url), "utf8");
+    expect(f).toMatch(/useFuerDichKarten\(repo, !quellen\.nurLesen\)/);
+    const q = readFileSync(new URL("../../smart/components/LageMitarbeiter.jsx", import.meta.url), "utf8");
+    expect(q).toMatch(/const quellen = q \? \{[^}]*nurLesen: !!q\.nurLesen/);
+  });
+  it("FuerDichPlatz (Für dich monté dans Heute, déjà en prod) : rien en nurLesen, MaFuerDich n'est pas monté", async () => {
+    const { default: FuerDichPlatz } = await import("../components/FuerDichPlatz.jsx");
+    expect(renderToStaticMarkup(<FuerDichPlatz nurLesen onZiel={() => {}} />)).toBe("");
+    const src = readFileSync(new URL("../components/FuerDichPlatz.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/if \(nurLesen\) return null;/);
+  });
+});
+const noop2 = () => {};
