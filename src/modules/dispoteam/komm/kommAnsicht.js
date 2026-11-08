@@ -14,8 +14,10 @@
  *  posées en C.teamAv0–11 et C.teamName0–11 (tokens.js) et lues ici par les jetons --tm-av-* / --tm-name-* (team-tokens.js) : aucun hex dans Team. */
 export const AVC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-av-${i})`));
 export const NAMEC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-name-${i})`));
-/** Les fonds des avatars de groupe (cav de la maquette). */
-export const GRP = Object.freeze({"alle": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "brett": "color-mix(in srgb,var(--flaeche) 5%,var(--lila))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)"});
+/** Les fonds des avatars de groupe (cav de la maquette). E20 (KOMM-DESIGN-9) : Alle, Eingänge et Brett sur des jetons FIXES
+ *  (--tm-name-0 = le bleu de la palette, violet = --tm-name-3 assombri) : --st-info, --lila et --flaeche basculent en sombre et
+ *  rendaient un fond pâle sous une icône blanche. */
+export const GRP = Object.freeze({"alle": "var(--tm-name-0)", "brett": "color-mix(in srgb,var(--tm-name-3) 70%,var(--tm-tinte2))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "var(--tm-name-0)", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)"});
 
 /** Les genres de message de la maquette (TY / ORDER) et leur nom réel (dispoteam `art`). */
 export const TY = Object.freeze({
@@ -138,7 +140,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     ts: k.letzte ? k.letzte.ts : "", tm: k.letzte ? zeileZeit(k.letzte.ts, jetzt) : "", wer: "", mein: !!(k.letzte && k.letzte.mein), stand: k.stand || null,
     pv: k.letzte ? (k.letzte.art ? k.letzte.art + ": " : "") + (k.letzte.inhalt || "") : "", u: k.ungelesen || 0, urg: !!k.dringend, pin: false }));
   // Les groupes team_gruppen (chat/gruppen.js) : une ligne par groupe, comme les autres fils.
-  // KOMM-DESIGN-6 · couleur des groupes comme cav de la palette (dispo #4E5D94, einsatz #2C5F9E, les autres #6b8fa3) :
+  // KOMM-DESIGN-6 · couleur des groupes comme cav de la palette (dispo = --tm-name-9, einsatz = --tm-name-0, les autres = GRP.gruppe) :
   // par rang STABLE dans la liste des groupes du serveur (les deux premiers non archivés), via les jetons --tm-name-9 / --tm-name-0.
   const grpFarben = ["var(--tm-name-9)", "var(--tm-name-0)"];
   let grpRang = 0;

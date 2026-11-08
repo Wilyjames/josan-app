@@ -39,20 +39,33 @@ export function mitteilungenFiltern(zeilen, f) {
 /** Les deux lettres d'une Abteilung (« LN », « KR »). */
 export const abteilungKuerzel = (label) => String(label || "").replace(/[^A-Za-zÄÖÜäöü]/g, "").slice(0, 2).toUpperCase() || "?";
 
+/** E4 (KOMM-DESIGN-9) · la couleur d'une Abteilung (ABTC de la palette), par jetons : einsatz bleu, LN indigo, Kraftstoff orange,
+ *  Qualitätsstelle et Lohn violet, Verwaltung bordeaux, Material et Unterkunft brun, Fuhrpark teal, Fahrgemeinschaft bleu clair,
+ *  Geschäftsführung ardoise ; une Abteilung inconnue prend l'ardoise des groupes. Le Posteingang des Mitarbeiter : la boîte, en or sombre. */
+export const ABT_FARBE = Object.freeze({
+  einsatzleitung: "var(--tm-name-0)", ln: "color-mix(in srgb,var(--tm-name-9),var(--tm-av-9))", kraftstoff: "var(--tm-name-1)",
+  qm: "var(--lila)", lohn: "var(--lila)", verwaltung: "var(--tm-bordeaux)", material: "color-mix(in srgb,var(--tm-name-8),var(--tm-blass))",
+  unterkunft: "color-mix(in srgb,var(--tm-name-8) 60%,var(--tm-tinte2))", fuhrpark: "var(--tm-name-5)", fahrgemeinschaft: "var(--tm-name-10)",
+  chefin: "var(--tm-tinte2)", posteingang: "color-mix(in srgb,var(--tm-gold-mitte) 70%,var(--tm-tinte2))",
+});
+export const abteilungFarbe = (id) => ABT_FARBE[id] || "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))";
+
 /** Un fil du Posteingang → une ligne de postPanel. */
 export function postZeile(f, jetzt = Date.now()) {
   const label = (f.abteilung && f.abteilung.label) || f.abteilungId || "Postfach";
-  return { id: f.konvId, titel: label, kuerzel: abteilungKuerzel(label), tm: f.letzteTs ? zeileZeit(f.letzteTs, jetzt) : "",
+  return { id: f.konvId, titel: label, kuerzel: abteilungKuerzel(label), farbe: abteilungFarbe(f.abteilungId), ikone: f.abteilungId === "posteingang" ? "inbox" : "",
+    tm: f.letzteTs ? zeileZeit(f.letzteTs, jetzt) : "",
     pv: f.letzterText ? (f.letzterVon ? f.letzterVon + ": " : "") + f.letzterText : "", u: Number(f.ungelesen) || 0, archiviert: !!f.archiviert };
 }
 
 /** Anträge : types de la maquette (ANTR_T) ↔ `typ` de state:antraege. */
 export const ANTRAG_TYP = Object.freeze({
   urlaub: { l: "Urlaub / Abwesenheit", i: "sun", c: "var(--tm-gold-mitte)" },
-  krank: { l: "Krankmeldung (AU)", i: "med", c: "var(--crit)" },
-  tausch: { l: "Schicht-Tausch", i: "swap", c: "var(--tm-tinte)" },
-  vorschuss: { l: "Vorschuss", i: "euro", c: "var(--tm-bordeaux)" },
-  gespraech: { l: "Mitarbeitergespräch", i: "talk", c: "var(--tm-bordeaux)" },
+  krank: { l: "Krankmeldung (AU)", i: "med", c: "var(--km-antr-krank,var(--crit))" },
+  // E5 (KOMM-DESIGN-9) : les couleurs d'ANTR_T — Tausch ardoise (--tm-name-7), Vorschuss violet (--lila), Gespräch lavande (--tm-av-11).
+  tausch: { l: "Schicht-Tausch", i: "swap", c: "var(--tm-name-7)" },
+  vorschuss: { l: "Vorschuss", i: "euro", c: "var(--km-antr-lila,var(--lila))" },
+  gespraech: { l: "Mitarbeitergespräch", i: "talk", c: "var(--tm-av-11)" },
   sonst: { l: "Sonstiger Antrag", i: "task", c: "var(--tm-nacht)" },
 });
 const AST = Object.freeze({ eingereicht: ["offen", "or"], in_pruefung: ["in Prüfung", "bl"], beantragt: ["beantragt", "or"], kollege: ["wartet auf Kollegen", "or"],
