@@ -1,0 +1,85 @@
+// ============================================================
+//  MA-DESIGN-2b · Fragment « Stunden » du monde palette (dev seulement,
+//  ?dev=ma&welt=palette ; assembleur : src/modules/ma-design/seedPalette.js,
+//  fenêtre MA-DESIGN-1b). DONNÉES seulement, aux formes que lisent les hooks
+//  de la prod :
+//   · weeks      : KW 40–45 (data.weeks, emptyBlock/leereZeile) ;
+//   · ist        : state:ist  { [e.id]: { von, bis, st, ts, plan, name } } ;
+//   · zeitbefunde : state:zeitbefunde (le sidecar du Lohn-Manager)
+//                  { [zeitbefundId]: { korrekturen: [{ art:"abrechnung", minuten, … }] } } ;
+//   · mitarbeiter : la fiche de MA-13 (stammdaten.mitarbeiter) ;
+//   · urlaubKonto : Verwaltung { [maId]: { jahr, anspruch, uebertrag, genommen } } ;
+//   · antraege    : state:antraege, un Urlaub accordé 19.–20.11.
+//  Contenu : ecrans/stunden.png et dk-stunden.png (Netto je Woche 39 · 41 ·
+//  32 · 40 · 37 · 32 ; KW 45 : Mo Ist, Di Ist fehlt, Do Ist, Fr abgerechnet).
+//  La semaine KW 46 (geplant) vient du fragment Plan (seedPalette.plan.js).
+// ============================================================
+import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
+import { leereZeile } from "../einsatzsteuerung/logic.js";
+import { weekTagFor } from "../../lib/dates.js";
+import { befundKarte } from "../zeitbefund/leser.js";
+import { PALETTE_ICH, PALETTE_MONTAG } from "./seedPalette.plan.js";
+
+export const PALETTE_MA_ID = "ma-13";
+
+/** Netto 8:00 (07:00–15:30, 30 min Pause) ; die anderen Längen ergeben die Balken. */
+const U = { h8: "07:00-15:30", h7: "07:00-14:30", h9: "07:00-16:45", h5: "07:00-12:00" };
+// KW 40 … 44 : Tage Mo–Fr (null = frei), Netto 39 · 41 · 32 · 40 · 37 h
+const ALT = [
+  ["h8", "h8", "h8", "h8", "h7"],
+  ["h8", "h8", "h9", "h8", "h8"],
+  ["h8", "h8", null, "h8", "h8"],
+  ["h8", "h8", "h8", "h8", "h8"],
+  ["h8", "h8", "h5", "h8", "h8"],
+];
+
+function woche(monday, tage) {
+  const b = (titel, addr) => { const x = emptyBlock(); x.addr = addr; x._t = titel; x._p = new Map(); return x; };
+  const bloecke = new Map();
+  for (const [d, t] of tage.entries()) {
+    if (!t) continue;
+    if (!bloecke.has(t.bs)) bloecke.set(t.bs, b(t.bs, ""));
+    const x = bloecke.get(t.bs);
+    x.titles[d] = t.bs;
+    Object.assign(x.days[d], { uhrzeit: t.u, kunde: "Auftraggeber A", anr: t.a || "", status: t.st || "Erfolgreich" });
+    if (!x._p.has(PALETTE_ICH)) { const r = leereZeile(); x._p.set(PALETTE_ICH, r); x.pers.push(r); }
+    x._p.get(PALETTE_ICH).perDay[d] = { funktion: t.f, gemeldet: PALETTE_ICH, abgerechnet: "", auto: "" };
+  }
+  const blocks = [...bloecke.values()].map(({ _t, _p, ...x }) => x);   // eslint-disable-line no-unused-vars
+  const mo = monday.toISOString();
+  return { tag: weekTagFor(mo), monday: mo, blocks };
+}
+
+/** { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege } — KW 40–45. */
+export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
+  const mon = (wochenZurueck) => { const m = new Date(montagKw46); m.setDate(m.getDate() - 7 * wochenZurueck); return m; };
+  const weeks = ALT.map((tage, i) => woche(mon(6 - i), tage.map((k) => (k ? { bs: "BS-014 · Nordring", u: U[k], f: "150 SA", a: "A-2291" } : null))));
+  // KW 45 (02.–08.11.) wie im Verlauf des Bildes
+  const kw45 = woche(mon(1), [
+    { bs: "BS-021 · Hafenblock", u: "07:00-15:30", f: "200 HELFER", a: "A-2304" },
+    { bs: "BS-021 · Hafenblock", u: "07:00-15:30", f: "150 SA", a: "A-2304" },
+    null,
+    { bs: "BS-040 · BÜ Lindenweg", u: "22:00-06:10", f: "325 BÜP", a: "A-2280" },
+    { bs: "BS-014 · Nordring", u: "07:00-15:30", f: "150 SA", a: "A-2291" },
+  ]);
+  weeks.push(kw45);
+  const e45 = weekEinsaetze(kw45).filter((e) => e.name === PALETTE_ICH);
+  const am = (tag) => e45.find((e) => e.tag === tag);
+  const ts = (tag) => { const d = new Date(mon(1)); d.setDate(d.getDate() + tag); d.setHours(18, 0, 0, 0); return d.toISOString(); };
+  const ist = {
+    [am(0).id]: { von: "06:55", bis: "15:40", st: "ok", ts: ts(0), plan: am(0).net, maId: PALETTE_MA_ID, name: PALETTE_ICH },
+    [am(3).id]: { von: "22:00", bis: "06:10", st: "ok", ts: ts(4), plan: am(3).net, maId: PALETTE_MA_ID, name: PALETTE_ICH },
+  };
+  const fr = am(4);
+  // l'id du Zeitbefund, telle que le lecteur de la prod la calcule (jamais recopiée à la main)
+  // (comme l'écran Stunden la lit : allEinsaetze porte `monday`, pas de `sid`)
+  const zbId = befundKarte({}).fuerEinsatz({ ...fr, monday: kw45.monday }).id;
+  const zeitbefunde = { [zbId]: { korrekturen: [
+    { id: "palette-abr-1", art: "abrechnung", minuten: 480, kategorie: "sonstiges", text: "laut Leistungsnachweis", von: "Lohn", ts: ts(6) },
+  ] } };
+  const mitarbeiter = { id: PALETTE_MA_ID, name: PALETTE_ICH, funktion: "150 SA", urlaubTage: 24 };
+  const urlaubKonto = { [PALETTE_MA_ID]: { jahr: 2026, anspruch: 24, uebertrag: 0, genommen: 13 } };
+  const antraege = [{ id: "palette-urlaub-1", typ: "urlaub", maId: PALETTE_MA_ID, name: PALETTE_ICH,
+    von: "2026-11-19", bis: "2026-11-20", st: "ok", ts: "2026-10-20T09:00:00.000Z" }];
+  return { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege };
+}
