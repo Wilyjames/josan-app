@@ -27,6 +27,11 @@ const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team
 import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
 const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
+// UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
+// sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
+const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
+const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css");
+
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
@@ -69,7 +74,7 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
         // Certains écrans portent leur propre <style> (AuthGate, fenêtres
         // d'impression) : la définition peut vivre dans le fichier lui-même.
         const re = new RegExp(`\\.${k}(?![a-z0-9-])`);
-        if (!re.test(STYLE) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
+        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
       }
     }
     expect([...new Set(fehlend)],

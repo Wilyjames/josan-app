@@ -1,0 +1,90 @@
+// ============================================================
+//  PROFIL · feuille propre à l'écran, posée en <style> par ProfilMaquette
+//  (même manière que PW_STIL, App.jsx:3535), lue par design.klassen-existieren.
+// ============================================================
+export const PROFIL_STIL = `
+/* ============================================================
+   PROFIL · les règles de mise en page que la palette n'a pas reprises.
+   Source : prototype Mitarbeiter-App, blocs « v19 · Profil » et « v20 · Profil »
+   (.pf-ac .pf-foto .pf-soc .pf-fr .pf-row .pf-add .pf-u .pf-fg .pf-fgh .pf-foot),
+   converties comme le reste de la palette (INTEGRATION.md) : classe « mx- »,
+   rattachées à .maapp, couleurs et tailles en jetons (table ma-app-tokens.json :
+   --muted → --tx-muted, --line → --linie, --line-s → --linie-weich ;
+   12,5 px → --fs-sm, 13 px → --fs-md, 14 px → --fs-lg). 0 hex, 0 rgba, 0 dégradé,
+   0 !important. Décidé par A (7y0p) : elles vivent dans ce module. La base
+   (boutons nus, svg.mx-i) vient de la palette d'A1, pas d'ici.
+   ============================================================ */
+.maapp .mx-prof-ac{display:flex;gap:var(--sp-2);margin-top:calc(var(--sp-1)*1.5);flex-wrap:wrap}
+.maapp .mx-prof-ac label{cursor:pointer}
+.maapp .mx-prof-foto{display:flex;align-items:center;gap:var(--r-m)}
+.maapp .mx-prof-soc{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+.maapp .mx-prof-soc .mx-btn{min-width:0;padding:0 calc(var(--sp-1)*1.5);font-size:var(--fs-md)}
+.maapp .mx-prof-fr{display:grid;grid-template-columns:1fr auto;gap:var(--sp-2);align-items:end}
+.maapp .mx-prof-fr>*{min-width:0}
+.maapp .mx-prof-row{display:flex;align-items:center;justify-content:space-between;gap:var(--r-s);flex-wrap:wrap;font-size:var(--fs-lg)}
+.maapp .mx-prof-add{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--r-s);border-radius:var(--sp-3);background:var(--linie-weich)}
+/* ex-styles en ligne de ProfilMaquette (08.11) : des classes, aucun style en ligne ne fixe plus de jeton. */
+.maapp .mx-prof-page .mx-tx>small.mx-prof-sm{display:block}
+.maapp .mx-prof-page .mx-tx>small.mx-prof-sm.mx-prof-sm-m{color:var(--tx-muted)}
+.maapp .mx-prof-page .mx-inp2.mx-prof-font{max-width:calc(var(--sp-7)*3 + var(--sp-5) + var(--sp-1)/2)}
+.maapp .mx-prof-page .mx-prof-end{height:calc(var(--sp-1)*1.5)}
+.maapp .mx-prof-u .mx-tx small+small{margin-top:calc(var(--sp-1)/2)}
+.maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie)}
+.maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-2);align-items:center}
+.maapp .mx-prof-fgh>:first-child{flex:1 1 calc(var(--sp-7)*3 + var(--sp-1)*1.5);min-width:0}
+.maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-prof-foot{display:flex;flex-direction:column;gap:var(--r-s);align-items:center;padding:var(--sp-3) var(--sp-4) var(--sp-4);font-size:var(--fs-md);color:var(--tx-muted)}
+
+/* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
+   sont jamais coupés — même geste que la palette pour .mx-sh-f>.mx-btn. */
+.maapp .mx-prof-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
+/* Verfügbarkeit (C.rel-css M1, fyz4) : 7 colonnes qui peuvent rétrécir sous leur contenu (minmax(0,1fr)),
+   et la taille suit la LARGEUR DE LA CARTE (container query), pas celle de l'écran : avec .mx-side,
+   la colonne du bureau entre 1024 et ~1150 px est aussi étroite qu'un téléphone. */
+.maapp .mx-prof-page .mx-vgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+/* La règle maison de cible tactile du bureau (:is(…,.maapp,…) :is(button…){min-width:var(--tap)}) tiendrait
+   chaque case à 44 px : 7 × 44 + 6 gaps > la carte entre 1024 et ~1150 px. Son :is() pèse (0,5,1) (input:not()…),
+   d où le poids (0,6,0) ici. La case garde sa hauteur ≥ 44 px. */
+.maapp.maapp .mx-prof-page .mx-vgrid > .mx-vd.mx-vd{min-width:0}
+.maapp .mx-prof-page .mx-pfs-b:has(> .mx-vgrid){container-type:inline-size}
+@container (max-width:340px){.maapp .mx-prof-page .mx-vgrid{gap:calc(var(--sp-1)*.75)}.maapp .mx-prof-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
+/* Sous 390 px (C.rel-css C1, décision B) : 7 colonnes de 44 px ne tiennent pas (carte de 256 px à 320 < 308). La semaine passe en 4 + 3 :
+   Mo Di Mi Do puis Fr Sa So, ordre des jours conservé, chaque case ≥ 44×44, écart par jeton. Chaque lundi (1re case d'une semaine) rouvre une ligne. */
+@media (max-width:389px){
+  .maapp .mx-prof-page .mx-vgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1)}
+  .maapp .mx-prof-page .mx-vgrid>.mx-vd:nth-child(7n+1){grid-column-start:1}
+}
+
+/* Cible tactile (C.rel-css C1) : « Schrift kleiner / größer » à 44×44 (jeton --mx-ziel), écart par jeton (ils se touchaient). */
+.maapp .mx-prof-page .mx-seg.mx-prof-segf{gap:var(--sp-1)}
+.maapp .mx-prof-page .mx-seg.mx-prof-segf button{min-width:var(--mx-ziel);min-height:var(--mx-ziel)}
+
+/* Charte premium (A l34o) : tout geste du Profil fait 44 px de haut au moins, à TOUTES les largeurs (au bureau, la règle maison de la palette
+   laissait .sm2 à 38 px, Hell/Dunkel à 31 px, les liens texte à 21 px). Le lien reste en ligne (inline-flex), centré. */
+.maapp .mx-prof-page :is(.mx-btn,.mx-seg button){min-height:var(--mx-ziel)}
+.maapp .mx-prof-page .mx-lnk{display:inline-flex;align-items:center;min-height:var(--mx-ziel)}
+
+/* États (charte premium, A l34o) : erreur, désactivé / nurLesen. Le focus existe déjà (palette : anneau --mx-gold sur .mx-fld input, outline --akzent
+   au clavier). Erreur = anneau --st-gefahr (aria-invalid posé par ProfilMaquette) ; désactivé = voilé et curseur « refusé » — la palette ne
+   dessinait aucun état désactivé pour .mx-btn / .mx-lnk / .mx-file / .mx-vd, un bouton gesperrt avait donc l'air actif. Le « 100 % » (désactivé
+   par nature, sans aria-label) reste net. */
+.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid="true"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
+.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
+.maapp .mx-prof-page :is(.mx-btn,.mx-lnk,.mx-file,.mx-vd):disabled,.maapp .mx-prof-page .mx-seg button[aria-label]:disabled{opacity:.45;cursor:not-allowed}
+.maapp .mx-prof-page .mx-fld :is(input,textarea):disabled{opacity:.6;cursor:not-allowed}
+.maapp .mx-prof-page .mx-fld .mx-prof-dat:has(input:disabled){opacity:.6;cursor:not-allowed}
+
+/* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
+   palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
+.maapp .mx-prof-page .mx-prof-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
+.maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
+.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .mx-prof-page .mx-prof-dat.leer .datum-anzeige{color:var(--tx-muted)}
+.maapp .mx-prof-page .mx-prof-fr .mx-prof-dat{flex:1;min-width:0}
+/* Ce que l'hôte rend après le Profil (« Meine Unterschriften ») : même colonne et même carte
+   que les blocs mx- du Profil, sans toucher App.jsx. */
+.maapp .mx-prof-page ~ .sec{margin:var(--r-m) var(--sp-4) 0;border:0;border-radius:var(--mx-r);box-shadow:var(--sh-2);background:var(--flaeche)}
+@media (min-width:1024px){.maapp .mx-prof-page ~ .sec{margin:var(--r-l) var(--sp-6) var(--sp-6)}}
+
+`;
