@@ -179,3 +179,10 @@ TESTS
   - Plan 1f32b8dd49 + Gesendet 51a77dea8 : fusionnés en local dans wt-hf (8cf07495e6), verts, pas encore poussés.
 - Stunden v5 renvoyé : rouge W3b (le vert en thème sombre).
 - Chez C : ma-cablage-2 346fb3a922, B.k5 d48e0813a8, B.k6, Termin t-4, aufgabe_geben 513833dcf0. Tausch UI à corriger.
+
+## 08.11 00:55Z
+- Prod : fa52d75a50 / index-DY89pHVT.js (paquet MA).
+- En local wt-hf, non poussé : k4 1d6df2129e (viewAs du segment Team Für dich) et kontrollen 676b73cdad. Ils attendent l ordre de Wilfrid, car le paquet contient aussi la pose de 200000 (Tausch).
+- KOMM-3 (session_016ocQJYn4392US7BLaye1jD) : Anträge reste, puis KOMM-2 (a).
+- B : la fuite viewAs de chat-plus (en prod) est en priorité absolue chez B.ma2 ; la part serveur team-app utilise la plage 240000.
+- Décisions attendues de Wilfrid : #14, #48, Bearbeiten.
