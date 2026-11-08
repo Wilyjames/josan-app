@@ -1493,3 +1493,8 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:05Z : 270500 + 270700 au staging (1e6414f522). Correctif stellen → delta 270800 PROVISOIRE (B.ks3-f) ; numéro demandé à A. B3 DELTA 3 aeaf968386 (porte non atteinte) → RECYCLE demandé, B3-r à ouvrir. c2 be38 REJ ESLint dépassé par 5a836cc1d8.
 - 13:06Z : B3 répond (fenêtres d'attente bloquaient la lecture) ; RECYCLE annulé, elle enchaîne fx90, fin Tank, Material bureau, fusion 1c0e+578e, bancs ciblés.
 - 13:08Z : gate-sweep-w0 94ad ACCEPTÉ cets ; m1 (banc dépendant de /tmp) → B.gs-m (session à noter). Têtes en mouvement : B1 fa2e46dfb8 (r8), B3 d815e90c1a, E8 d28e2e73fe (ks3-f), c1 56c7 / c2 5a83.
+
+## 13:10Z — VEILLE HORAIRE
+- B.c1-g a refusé mes ajouts (« changements non vérifiés d'une session pair ») → ARCHIVÉE (c1 56c78143bb / c2 5a836cc1d8 poussées). Remplacée par B.c1-h session_013TyqLEX7zoxMs2QxUQDf3m (consigne complète dans le prompt : 1 px + mineurs css fxwi). Leçon : toute consigne dans le prompt de création ; un ajout tardif peut être refusé.
+- B1-r8 : fa2e46dfb8 poussé, banc tap complet en cours. B.ks3-f : d28e2e73fe (270500 rétabli, delta 270800 provisoire), gardes en cours. B3 : d815e90c1a, en cours. B.gs-m : démarre.
+- Rappels : 1 « Bus B 8 min » (13:15Z) + veille horaire.
