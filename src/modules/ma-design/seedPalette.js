@@ -10,6 +10,9 @@
 //  (import.meta.glob) : aucune fenêtre n'a à toucher ce fichier. Un fragment exporte
 //    export default function (welt, h) { … }   // modifie `welt`, ne rend rien
 //    export const reihenfolge = 10;            // facultatif : l'ordre (petit d'abord)
+//  OU des fonctions nommées `…Palette()` (forme de MA-DESIGN-2b : planPalette, stundenPalette) qui
+//  rendent un objet : `week` / `weeks` (fusionnées par lundi), `mitarbeiter` (ajoutés), toute autre
+//  clé → demoStates[clé] (ex. conf2, ist, zeitbefunde, urlaubKonto, antraege).
 //  `h` donne les aides : woche(mondayIso) (crée la semaine), block(woche, titel, tage),
 //  person(maRecord). Les données sont celles des images de la palette : MA-13, BS-014,
 //  Mo. 09.11.2026, KW 46 — jamais montrées en production.
@@ -48,16 +51,32 @@ export function hilfen(welt) {
     const L = welt.stammdaten.mitarbeiter || (welt.stammdaten.mitarbeiter = []);
     if (!L.some((x) => x && x.id === ma.id)) L.push({ pin: "0000", setupOk: true, sprache: "de", tel: "", start: "", ...ma });
   };
-  return { woche, block, person };
+  /** Un apport sous forme d'objet (fonction `…Palette()`), posé dans le monde. */
+  const beitrag = (b) => {
+    if (!b || typeof b !== "object") return;
+    for (const w of [...(b.week ? [b.week] : []), ...(Array.isArray(b.weeks) ? b.weeks : [])]) {
+      const m = new Date(w.monday); const ziel = woche(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`);
+      ziel.blocks.push(...(w.blocks || []));
+    }
+    for (const m of (Array.isArray(b.mitarbeiter) ? b.mitarbeiter : [])) person(m);
+    for (const [k, v] of Object.entries(b)) if (!["week", "weeks", "mitarbeiter"].includes(k)) welt.demoStates[k] = v;
+  };
+  return { woche, block, person, beitrag };
 }
 
 /** Assemble le monde : la base de la démo (stammdaten), sans ses semaines, puis chaque fragment. */
 export function paletteWelt(basis, fragmente) {
   const welt = { ...basis, weeks: [], demoStates: {}, stammdaten: { ...(basis && basis.stammdaten), mitarbeiter: [] }, demoMsg: null, demoAntrag: null, paletteWelt: true };
   const h = hilfen(welt);
-  const liste = Object.entries(fragmente || {}).map(([pfad, m]) => ({ pfad, f: m && m.default, n: (m && m.reihenfolge) || 50 }))
-    .filter((x) => typeof x.f === "function").sort((a, b) => a.n - b.n || a.pfad.localeCompare(b.pfad));
-  for (const { f } of liste) f(welt, h);
+  const liste = [];
+  for (const [pfad, m] of Object.entries(fragmente || {})) {
+    if (!m) continue;
+    const n = m.reihenfolge || 50;
+    if (typeof m.default === "function") liste.push({ pfad, n, f: (w) => m.default(w, h) });
+    for (const [name, fn] of Object.entries(m)) if (name !== "default" && /Palette$/.test(name) && typeof fn === "function") liste.push({ pfad: pfad + "#" + name, n, f: () => h.beitrag(fn()) });
+  }
+  liste.sort((a, b) => a.n - b.n || a.pfad.localeCompare(b.pfad));
+  for (const { f } of liste) f(welt);
   return welt;
 }
 

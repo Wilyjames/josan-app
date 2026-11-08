@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MaHeute from "../MaHeute.jsx";
+import MaKopf from "../MaKopf.jsx";
 import { heuteSeed } from "./heuteSeed.js";
 
 export default function HeuteVorschau({ moment = null }) {
@@ -15,5 +16,5 @@ export default function HeuteVorschau({ moment = null }) {
     c.setQueryData(["fahrgemeinschaft", "bestaetigt"], []);
     return c;
   });
-  return <QueryClientProvider client={qc}><MaHeute {...seed.props} /></QueryClientProvider>;
+  return <QueryClientProvider client={qc}><MaKopf {...seed.kopf} /><MaHeute {...seed.props} /></QueryClientProvider>;
 }

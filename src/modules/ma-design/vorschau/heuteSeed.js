@@ -74,6 +74,7 @@ export function heuteSeed(moment = "vor") {
   const q = { data: null, me: { id: "ma13", name: "MA-13" }, nurLesen: false, toast: leer, mappe: frei ? null : mappe, istSakra: true,
     teamUngelesen: 3, onTab: leer, onChat: leer, onSchicht: leer, onProfil: leer, verf: {}, psaq: {}, anwesen: {} };
   return {
+    kopf: { name: "MA-13", jetzt: SEED_JETZT[moment], phase: frei ? null : moment, glockeZahl: 5, zusatz: frei ? "🌙 Nicht stören" : "" },
     props: { q, name: "MA-13", jetzt: SEED_JETZT[moment], zurUnterschrift: zu(!frei || true), kw: frei ? "KW 45" : "KW 46",
       naechste: frei ? { wochentag: "Mo.", von: "07:00", baustelle: "BS-014" } : null,
       onPlan: leer, onDokument: leer, onNichtErhalten: leer, onAushaenge: leer, onAbweichung: leer, onJosan: leer,

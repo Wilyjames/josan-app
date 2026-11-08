@@ -37,11 +37,12 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   const nw = hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && hMonat.nachweise.liste.length ? hMonat.nachweise.liste[0] : null;
   const josanHinweis = nw && nw.stueck ? { text: `${tt("Dein")} ${nw.stueck.name || tt("Nachweis")} ${nw.stueck.gueltigBis ? `${tt("läuft am")} ${nw.stueck.gueltigBis} ${tt("ab.")}` : tt("ist zu erneuern.")}`,
     onZiel: q && q.onProfil ? () => q.onProfil("ma-nachweise") : null } : null;
-  return (
+  // L'ancre « lage-ma.tor » reste : le Reiter « heute » EST l'accueil (hotfix 02.11), les bancs et les portes la cherchent.
+  return (<div data-anker="lage-ma.tor">
     <MaHeute q={q} name={L.name || S.name || ""} jetzt={jetzt} basis={basis}
       basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
       onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
       onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={oeffne('[data-anker="assistent.block"]', "textarea,input")}
-      josanHinweis={josanHinweis} />);
+      josanHinweis={josanHinweis} /></div>);
 }
