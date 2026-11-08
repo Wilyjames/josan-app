@@ -1011,3 +1011,10 @@
 - B.ma3 : mtfoto en pause, reds continue. B.design prévenu.
 - Gardés pour la reprise : asn6 (module + bascule de la ligne de montage avec repli) ; 684t (B3 Material 26e7af29ae puis Tank 88ffc4ed47 ; B2 barre 6551ac14f9 + jeton L738/L19914/L19916/L20043 ; B1 Team de zéro).
 - Le serveur continue : B.k5 (Heute = seule migration FG, numéro attendu), B.k7, B.ma2 (MJ-V4 urgent), B.dispo (W3b).
+
+## 02:25Z (pause maquettes en cours)
+- Toutes à l'arrêt, sha poussés : B1 d802d84e2c (outil étendu 274bbc21cd + Team reconverti à 0,00 %) ; B2 7e7bb50d10 ; B3 ce2474f2de.
+- Remonté à A : les 2 défauts de l'outil de A1 (ma-shell.css, police de repli) ; le doublon Material de B3 contre 26e7af29ae ; les questions G7 et U2.
+- B.k5 240000 : ACCEPTÉ sous condition (yk3t), cas de banc M2 à ajouter.
+- B.dispo : W3b 8d47b1bd1b et Nachweis bf32fbfa94 livrés, verdicts attendus.
+- B.ma3 : mtfoto b7fd597354 chez C.rel-dt ; reds en cours.
