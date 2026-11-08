@@ -11,3 +11,11 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
   - Les autres fragments (des fonctions) ne laissent aucune trace.
   - Le fragment est aussi présent sur claude/ma-design (coque) → propriétaire : coque / maTabbar (A1, B2).
   - Pour corriger : un objet littéral sans Object.freeze, une fonction, ou `/*#__PURE__*/` ; et ajouter « SEED_PALETTE_NAV » ou « rolle:`Sakra` » aux marques de seed-prod-banc.
+
+## Correctif bobe · claude/ma-design @ b2a76a1ed5 (A qy7b)
+- seedPalette.js : glob NON eager, chargé dans la seule branche `import.meta.env.DEV && paletteAktiv()`.
+- seed-prod-banc : 8 marques, citations normalisées. Tête : « SEED ABSENT » exit 0.
+- dist/assets/palette.demodata-*.js : 160 octets, `async function e(e){return "kein Palette-Monde"}` (le bouchon de prod, aucune donnée) → OK. 0 trace de MA-13, SEED_PALETTE, pal-kf, BS-014.
+- Mutant : glob eager remis → seed-prod-banc exit 1 (App-*.js : rolle:"Sakra") ; seed-palette ③④ ROUGES → TUÉ.
+- ma-design + maTabbar + maDesign2 : 94/94.
+→ MAJEUR bobe LEVÉ, pour la coque et pour les branches qui la fusionnent (2b).
