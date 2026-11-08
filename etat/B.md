@@ -969,3 +969,8 @@
 - viewAs 589a4bc02b → B.ma2 fusionne 06626b3822, puis C.rel-dt.
 - Tête 3 des rouges refaite sur 06626b3822 → B.ma3 : chat-anh-txt en version prod, audit-schirm-rendu + charte4b ajoutés, tout src/__tests__ vert.
 - team-app : B.k5 e327f0b1c4 (240100/240200/240300 chez C.aud-droits), puis 240000 ; B.k7 sur 240400. Nachweis (a) : feu vert à B.dispo → B.k5.
+
+## 01:36Z
+- PROD = d74040e7a : viewAs chat-plus 589a4bc02b fusionné par A (la fuite en prod est corrigée).
+- team-app serveur 240100/240200/240300 ACCEPTÉS (i5r1). Condition : B.k5 fusionne la prod (conflit manifest-abweichungen). 240400 de B.k7 (0f68c278f4) chez C.aud-droits. 240000 en préparation.
+- KOMM fdec110807 ACCEPTÉ par C.rel-k4 (fenêtre de A).
