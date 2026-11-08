@@ -2,7 +2,7 @@
 // ============================================================
 //  08.11.2026 · LAUF 4 · B2 — PORTE PIXELS de la navigation MA (palette de Wilfrid).
 //  Compare la navigation montée seule (scripts/ma-nav/nav-vorschau.jsx : feuille de
-//  la maison + jetons et composants de la palette, données de démo) avec les captures
+//  la maison, qui porte la palette MA de A1, et le seed de la palette) avec les captures
 //  de référence coord/uebergabe · maquettes/palette/ecrans :
 //    · téléphone : la bande de la barre du bas, au bas de <écran>.png (530 px de large
 //      = 390 px × 530/390 : la capture est prise à ce facteur, rien n'est rééchantillonné) ;
@@ -88,12 +88,6 @@ function vergleich(a, b, diffPfad) {
 
 (async () => {
   fs.mkdirSync(aus, { recursive: true });
-  // La palette telle que livrée ; seul l'import des jetons de la maison est rendu absolu.
-  const cache = path.join(WURZEL, "node_modules/.cache/ma-nav");
-  fs.mkdirSync(cache, { recursive: true });
-  fs.writeFileSync(path.join(cache, "ma-app-tokens.js"),
-    git("maquettes/palette/files/ma-app-tokens.js").toString().replace('from "./tokens.js"', 'from "/src/styles/tokens.js"'));
-  const palette = git("maquettes/palette/files/ma-app-komponenten.css").toString();
 
   const { createServer } = await import("vite");
   const server = await createServer({ root: WURZEL, logLevel: "error", server: { port: 0, hmr: false } });
@@ -112,8 +106,7 @@ function vergleich(a, b, diffPfad) {
       await p.setContent("<!doctype html><html lang=de><head><meta charset=utf-8></head><body></body></html>");
       await p.addScriptTag({ type: "module", content:
         `import {monte} from "${base}/scripts/ma-nav/nav-vorschau.jsx";` +
-        `import {MA_APP_TOKENS_CSS} from "${base}/node_modules/.cache/ma-nav/ma-app-tokens.js";` +
-        `await monte({palette:${JSON.stringify(palette)},tokens:MA_APP_TOKENS_CSS,tab:${JSON.stringify(tab)},breit:${breit}});window.__ok=1;` });
+        `await monte({tab:${JSON.stringify(tab)},breit:${breit}});window.__ok=1;` });
       await p.waitForFunction(() => window.__ok === 1, null, { timeout: 60000 });
       await p.evaluate(() => document.fonts.ready);
       const sel = breit ? ".mx-side" : ".mx-tabbar";

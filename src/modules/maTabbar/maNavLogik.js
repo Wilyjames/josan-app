@@ -2,6 +2,12 @@
 // onglets, teinte des pastilles, bureau ou téléphone, initiales du profil.
 import { useEffect, useState } from "react";
 
+/** La bascule de la ligne de montage (App.jsx L19914–L19919, diff dans
+ *  docs/AUTOPILOT/VT2609/LAUF-4/MA-DESIGN-B2/APP-L19914-19919.diff) :
+ *  true = la navigation de la palette (MaNav) ; false = REPLI sur l'ancienne
+ *  barre, rendue exactement comme avant (mêmes pastilles, même classe). */
+export const MA_NAV_NEU = true;
+
 /** Ordre et libellés de la maquette ; l'onglet Team garde son id « chat ». */
 export const MA_NAV_TABS = Object.freeze([
   ["heute", "Heute"], ["plan", "Plan"], ["stunden", "Stunden"],

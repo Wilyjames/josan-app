@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import MaNav from "../MaNav.jsx";
-import { MA_NAV_TABS, pastilleKlasse, profilKuerzel } from "../maNavLogik.js";
+import { MA_NAV_TABS, MA_NAV_NEU, pastilleKlasse, profilKuerzel } from "../maNavLogik.js";
 import { Pastille } from "../../maHeute/components/TabBadges.jsx";
 
 const ZAHLEN = { plan: 5, chat: 7, tank: 2, material: 4 };
@@ -46,6 +46,12 @@ describe("MaNav · bureau (≥ 1024 px) : le menu de gauche .mx-side", () => {
     expect(html).toContain('<span class="mx-av">13</span><span><b>MA-13</b><small>Profil · Sakra</small></span>');
     expect(html).not.toContain("<span>Team</span>");          // au bureau, le libellé est nu, comme la maquette
     expect(aufrufe).toEqual(MA_NAV_TABS.map(([id]) => id));
+  });
+});
+
+describe("bascule", () => {
+  it("MA_NAV_NEU est un booléen (true : la palette ; false : repli sur l'ancienne barre)", () => {
+    expect(typeof MA_NAV_NEU).toBe("boolean");
   });
 });
 

@@ -1,37 +1,23 @@
 /* ============================================================
-   LAUF 4 · B2 (08.11) — LA NAVIGATION MA DE LA PALETTE, ADAPTÉE À L'APP RÉELLE.
-   Tout le dessin (couleurs, graisses, tailles, pastilles) vient de la palette
-   de Wilfrid (coord/uebergabe · maquettes/palette/files/ma-app-komponenten.css,
-   intégrée une fois pour tous par A1 : .maapp .mx-tabbar, .mx-side, .mx-bdg).
-   Ce fichier ne fait QUE ce que INTEGRATION.md demande pour sortir du cadre
-   du téléphone : « .mx-tabbar … en absolute … Dans l'app réelle, passer en
-   position:fixed, avec les marges env(safe-area-inset-*) ». Aucune couleur,
-   aucune taille de police, aucun dégradé, aucun !important.
+   LAUF 4 · B2 (08.11) — LE PLACEMENT DE LA NAVIGATION MA DANS L'APP.
+   Le dessin, la barre fixe avec safe-area, la base des boutons et des icônes
+   viennent de la palette, intégrée une fois pour tous par A1
+   (src/styles/ma-app.js · MA_APP_CSS, claude/ma-design 6f72c5f69e / c716bb694a).
+   Reste ici ce que la palette ne peut pas savoir : où le menu de gauche se
+   pose dans l'app réelle. Dans le prototype, .mx-side était l'enfant d'une
+   rangée .mx-app ; dans l'app, la racine .maapp est une colonne — le menu se
+   fixe donc à gauche et la colonne lui laisse sa largeur.
+   Aucune couleur, aucune taille de police, aucun dégradé, aucun !important.
    ============================================================ */
-
-/* La base que le prototype posait en global (button{background:none;border:0},
-   svg.i{width:20px;height:20px}) et que la palette ne reprend pas (« aucun
-   sélecteur global ») : ici bornée à la navigation, sans couleur ni taille
-   de police — la palette garde la main sur tout le reste. */
-.maapp .mx-tabbar button,.maapp .mx-side button{border:0;background:none;cursor:pointer;font-family:inherit;text-align:inherit}
-.maapp .mx-side svg{width:20px;height:20px;flex:none}
-
-/* Téléphone et tablette : la barre est fixe en bas, au-dessus de l'encoche. */
-.maapp .mx-tabbar{
-  position:fixed;
-  padding-bottom:calc(26px + env(safe-area-inset-bottom, 0px));
-  padding-left:calc(6px + env(safe-area-inset-left, 0px));
-  padding-right:calc(6px + env(safe-area-inset-right, 0px));
-}
-.maapp:has(> .mx-tabbar){padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
-
-/* Bureau (≥ 1024 px) : le menu de gauche de la palette, sur toute la hauteur. */
 @media (min-width:1024px){
   .maapp .mx-side{
     position:fixed;top:0;bottom:0;left:0;z-index:8;overflow-y:auto;
-    padding-top:calc(22px + env(safe-area-inset-top, 0px));
-    padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px));
-    padding-left:calc(14px + env(safe-area-inset-left, 0px));
+    padding-top:max(22px, env(safe-area-inset-top));
+    padding-left:max(14px, env(safe-area-inset-left));
   }
   .maapp:has(> .mx-side){padding-left:calc(232px + env(safe-area-inset-left, 0px))}
+}
+/* Téléphone : la barre fixe ne recouvre pas la fin du contenu. */
+@media (max-width:1023px){
+  .maapp:has(> .mx-tabbar){padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
 }

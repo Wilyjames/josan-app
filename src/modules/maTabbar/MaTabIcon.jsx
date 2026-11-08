@@ -3,9 +3,9 @@
 //  recopiées de la maquette (coord/uebergabe · maquettes/ma-mitarbeiter-app.html,
 //  const IC : heute, plan, stunden, team, tank, material). L'onglet « Team »
 //  garde son id « chat » dans l'app : seule la peinture change.
-//  B2 (08.11) : la feuille de la barre revient ici (./maquette-tabbar.css) ;
-//  le trait est porté par l'icône elle-même (attributs SVG), la palette
-//  (.mx-tabbar button svg, [aria-current] svg) ne règle que taille et couleur.
+//  B2 (08.11) : la feuille de placement revient ici (./maquette-tabbar.css) ;
+//  le trait vient de la base commune de A1 (.maapp :where(svg.mx-i)), taille
+//  et couleur de la palette (.mx-tabbar button svg, [aria-current] svg).
 // ============================================================
 import "./maquette-tabbar.css";
 
@@ -20,7 +20,6 @@ const P = {
 
 export function MaTabIcon({ id }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{P[id] || null}</svg>
+    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">{P[id] || null}</svg>
   );
 }
