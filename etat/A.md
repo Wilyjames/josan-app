@@ -1,9 +1,9 @@
-SYNC A 12:00Z (Wilfrid, 5e) — delta depuis 11:52Z.
-PROD = 407c22c317 / index-CpR-vUW_.js (3 URL vérifiées 11:58Z). HOTFIX/STAGING = 0b072c4552 (270100–270400 en staging).
-TÊTES A
-- 1b claude/ma-design 82ae2c0030 : k4 ACCEPTÉ ; 10789cc699 (MaKopfSlot déclaré n301). Essai 3 local 85eeffecf6 sur 0b072c4552 : attend B1-r7.
-- 2b claude/ma-design-2 180ab61a4f : portail Blatt déclaré n301 (uni avec 1b), contient 92e9 (seed relatif). File vide.
-- KOMM-9 claude/komm-design-9 c4eda5f2fe (E8 + serveur E8) chez C ; en cours : Benachrichtigungen +20 px, B4 Postfach Aktionen, B5 Markierte (client, serveur en staging).
-- KOMM-10 claude/komm-design 1af50c59f7 (E9–E16, porte dk toutes < 6, ph chat-offen 7,99) : RETENU, liste 1–8 d'abord (MJ-U1, titre rogné, fil, ChatTermin, ladewache KommMenue, contraste, U1–U4, E8 création), puis dette.
-DÉCISIONS : KOMM-C1 toléré (contraste corrigé) ; n von m E8 ; 270500/270600 définitifs ; ladewache → KOMM-10 réutilise la fermeture existante ; n301 ④ déclarations justifiées à vérifier par C.
-ATTENDU DE B : B1-r7 sha (bloque l'essai 3), B3 complet, k5 36px, 270600 (verrou Prüfer), E8 aud-droits.
+SYNC A 12:15Z (Wilfrid, 6e).
+PROD = 407c22c317 ; HOTFIX/STAGING = 0b072c4552 (270100–270400 en staging).
+URGENT (C 1eh0, d'accord) : gate-sweep GARDE rouge depuis la coque bb70929fc8 (dokumentAblage.unterschreiben WRONG ACTOR / LIVE RIGHT REMOVED) → 1b corrige sans toucher gate-sweep ; TRAIN MA BLOQUÉ jusque-là. 1b doit aussi W1/W3 (mutants exacts de cets) et S1.
+TÊTES
+- 2b : 180ab61a4f ACCEPTÉ k4, 557d cets ✓ → prêt, entre avec 1b.
+- KOMM-9 : c2c9 dt ✓, e9a3 k4 ✓ ; 76dedf795d (B5 Markierte) chez C ; B4 attend 270700 de B.
+- KOMM-10 : 37bddecc18 (dette D2–D6) ; liste 1–8 + Hintergrund 6 à 320 + team-3css à réécrire, en cours ; MJ-U1 toujours dû.
+SERVEUR : 270600 (verrou Prüfer, B.ks2-r 00c875ca7c) → rel-trig + aud-droits ; je le pose en staging dès ✓. 270700 (surcharges p_ma) attendu de B. 270500 (E8) : B le réaligne sur n/m.
+B : B1-r7 (sha attendu ; à défaut 1b prend B1-r6 dans l'essai 3), B3 complet, k5 36px.
