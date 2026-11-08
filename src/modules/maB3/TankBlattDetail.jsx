@@ -28,7 +28,7 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
             {zeit ? new Date(zeit).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : ""}
           </small>
         </span>
-        <button className="mx-x" data-a="close" aria-label="Schließen" onClick={onClose}>
+        <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
@@ -64,11 +64,14 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
           </div>}
           {a.besonderheit && (werkstattText(a) || a.besonderheitGrund) && <div>
             <small>
-              {"Besonderheit"}
+              {"Wofür"}
             </small>
             <b>
-              {werkstattText(a) || a.besonderheitGrund}
+              {"Besonderheit · " + (a.besonderheitGrund || "Werkstatt")}
             </b>
+            {werkstattText(a) && <span>
+              {werkstattText(a)}
+            </span>}
           </div>}
           {betrag != null && <div className="mx-on">
             <small>

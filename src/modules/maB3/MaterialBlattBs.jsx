@@ -1,6 +1,6 @@
 import { matArtikelCode } from "../material/logic.js";
 
-const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) + "." : ""; };
+const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""; };
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « mtBs » (onglet material), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
@@ -28,7 +28,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
             {mein.length + " Positionen · " + gruppen.length + " Baustellen"}
           </small>
         </span>
-        <button className="mx-x" data-a="close" aria-label="Schließen" onClick={onClose}>
+        <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>

@@ -19,7 +19,7 @@ export default function MaterialBlattPr({ offen = [], entschieden = [], artikelV
             {"Die Materialwirtschaft prüft Foto und Zustand"}
           </small>
         </span>
-        <button className="mx-x" data-a="close" aria-label="Schließen" onClick={onClose}>
+        <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>

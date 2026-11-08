@@ -13,3 +13,7 @@
 /* M20 : zone de clic invisible --mx-ziel pour le lien « Kraftstoff » (le visuel ne bouge pas) */
 .maapp .mx-lead b[role=button]{position:relative;cursor:pointer}
 .maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+/* Schließen-Knopf der B3-Feuilles : Zielgröße --mx-ziel (44), nicht 34 */
+.maapp .mx-sh-h .mx-x.mxb3-x{width:var(--mx-ziel);height:var(--mx-ziel)}
+/* B3-2 : unter 360 px (Pille nimmt Platz) bricht der Titel der Anfrage-Karte um, statt « Beson… » — sonst bleibt es eine Zeile mit « … » (fx90) */
+@media (max-width:359px){.maapp .mx-tkc .mx-l1{align-items:flex-start}.maapp .mx-tkc .mx-l1 b{white-space:normal;text-overflow:clip;overflow-wrap:anywhere}}

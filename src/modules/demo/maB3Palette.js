@@ -94,6 +94,14 @@ export async function seedMaterial() {
   }
   await materialRepository.bewegungBuchen({ artikelId: bake.id, typ: "ausgabe", menge: 6, baustelle: "BS-014", wer: "Lager Süd · MA-5", empfaenger: NAME, empfaengerId: MA,
     uebergabeArt: "depot", zustand: "einsatzbereit", fotoId: "foto-ablage-lkw7", notiz: "Liegen auf LKW 7, Ladefläche hinten." });
+  { // Ids de position STABLES : l'id aléatoire (uuid) entre dans le lien profond du QR (matDeepLink(a.id, …)) — la matrice changeait à chaque chargement.
+    // Tout le magasin est réécrit d'un trait (inventaire, mouvements, rendus, audit) : une id ne reste nulle part dans l'ancienne forme.
+    const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");
+    const NEU = { [lampe.id]: "mat-palette-handlampe", [horn.id]: "mat-palette-signalhorn", [funk.id]: "mat-palette-funkgeraet", [gitter.id]: "mat-palette-absperrgitter", [kabel.id]: "mat-palette-kabeltrommel", [bake.id]: "mat-palette-absperrbake" };
+    let t = JSON.stringify(await lies(MATERIAL_KEY, null));
+    for (const [alt, neu] of Object.entries(NEU)) t = t.split(alt).join(neu);
+    await schreibe(MATERIAL_KEY, JSON.parse(t));
+  }
   return MA;
 }
 
