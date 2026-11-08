@@ -1306,6 +1306,10 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 @media (max-width:359px){.maapp .mx-hst.c3 button{padding-left:6px;padding-right:6px}.maapp .mx-hst.c3 b{font-size:var(--mx-fs-xl)}}
 .maapp .mx-mth .mx-hst small{overflow-wrap:anywhere;hyphens:auto}
 .maapp .mx-sec-h.mx-wrap h3{white-space:normal;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+/* fx90 (C.rel-css) : « Meine Anfragen » 320–480 px — le titre de la carte passait sous la pastille d'état et était coupé net.
+   Il passe à la ligne (la pastille reste en haut) ; il ne change pas là où il tenait déjà sur une ligne. */
+.maapp .mx-tkc .mx-l1{align-items:flex-start}
+.maapp .mx-tkc .mx-l1 b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 .maapp .mx-lead b[role=button]{position:relative;cursor:pointer}
 .maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 `;
