@@ -34,6 +34,13 @@ import { trifft } from "../teamHeld.js";   // ma-v22-k6 : héros + recherche
 import MaGesendet from "./MaGesendet.jsx";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
+// 07.11.2026 · B.ma2 t-1 : le statut personnel (ma_chat_status) — « Mein Status » en tête, la puce à côté du nom.
+import MeinStatus, { StatusPuce } from "./ChatStatus.jsx"; import { useFadenStatus } from "../useFadenStatus.js";
+// 07.11.2026 · B.ma2 t-2 : les Umfragen (ma_chat_umfragen) — la carte dans la bulle, le formulaire sous le fil.
+// 07.11.2026 · B.ma2 t-3 : les Sprachnachrichten (ma_chat_sprachnachrichten) — 🎤 dans la rangée d'envoi, le lecteur dans la bulle.
+import SpracheAufnahme, { SpracheBlase } from "./ChatSprache.jsx"; import { spracheRepository } from "../sprache/repository.js";
+import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS } from "../sprache/vertrag.js";
+import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -234,6 +241,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
         onPunkte={einreichen ? () => einreichen({ seg: "fd" }) : null} />
       <TeamSuche wert={suche} onAendern={setSuche} tt={tt} />
       {/* MJ-A2 : « Meine Anträge » (liste, statut, Stellungnahmen) garde une entrée VISIBLE ; E4 : en tête de Team. */}
+      <MeinStatus tt={tt} nurLesen={nurLesen} />
       <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
         onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null} />
       {/* 07.11 · T2-a étape 3 (Wilfrid v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
@@ -370,6 +378,17 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name });   // étape 4
+  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
+  // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
+  const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
+  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name,
+    onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
+  const [umfrageNeu, setUmfrageNeu] = useState(false);
+  const umfrageIdRef = useRef(null);   // une rédaction, une Umfrage : le rejeu après coupure retombe sur la même
+  // B.ma2 t-3 : pendant la prise, la saisie se cache ; une prise, un id (le rejeu retombe sur le même son).
+  const [sprachPhase, setSprachPhase] = useState("bereit");
+  const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(sprachPhase);
+  const spracheIdRef = useRef(null);
   // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
   const [txt, setTxt] = useState(() => aktiv.vorlage || "");
   // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
@@ -447,6 +466,9 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (!a || !a.ok) return;
     const r = await konv.zuruecknehmen(nachrichtId, a.text, { nurLesen });
     if (r && r.verboten) { sageRefus(r.verboten); return; }
+    // B.ma2 t-3 : une Sprachnachricht retirée vide aussi son son au serveur (la ligne reste, archivée).
+    if (nachricht && nachricht.sprache && nachricht.sprache.id)
+      spracheRepository.archivieren(nachricht.sprache.id).catch((e) => console.warn("[chat] sprache archivieren", e));
     setBearbeite(null); setHinweis(null);
   };
 
@@ -517,6 +539,43 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
       }
     } catch (e) { console.warn("[chat] senden", e); }
     setBusy(false);
+  };
+
+  // B.ma2 t-2 : poser l'Umfrage au serveur, puis la bulle qui la porte dans le fil (même clé d'envoi au rejeu).
+  const umfrageSenden = async (wert) => {
+    if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); return; }
+    if (!umfrageIdRef.current) umfrageIdRef.current = neueUmfrageId();
+    const id = umfrageIdRef.current;
+    await um.anlegen(id, wert);
+    const r = await konv.senden({ text: umfrageText(wert.frage), umfrageId: id,
+      baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
+      sendeSchluessel: "umfrage:" + id }, { nurLesen });
+    const verdikt = sendeGelungen(r);
+    if (!verdikt.gesendet) { sageRefus(verdikt.grund); return; }
+    umfrageIdRef.current = null; setUmfrageNeu(false); setUmfrageFehlerText("");
+  };
+
+  // B.ma2 t-3 : le son au serveur (porte du fil), puis la bulle qui le porte. Un rejet reste affiché par SpracheAufnahme.
+  const spracheSenden = async (e) => {
+    if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); throw new Error(archiviert ? "Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen)." : MA_ANSICHT_SPERRWORT); }
+    const dauerMs = Math.min(SPRACHE_MAX_MS, Math.round(Number(e && e.dauerMs) || 0));
+    const grund = spracheFehler({ mime: e && e.mime, dauerMs, groesse: e && e.blob && e.blob.size });
+    if (grund) throw new Error(grund);
+    if (!spracheIdRef.current) spracheIdRef.current = neueSpracheId();
+    const id = spracheIdRef.current;
+    const welle = welleNormieren(e.pegel);
+    try { await spracheRepository.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }
+    catch (err) {
+      throw new Error(err && err.code === "42501" ? "Dafür fehlt die Berechtigung."
+        : err && err.code === "54000" ? "Heute schon zu viele Sprachnachrichten — bitte morgen wieder."
+          : "Das hat nicht geklappt — bitte erneut versuchen.", { cause: err });
+    }
+    const r = await konv.senden({ text: spracheText(dauerMs), sprache: { id, dauerMs, welle },
+      baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
+      sendeSchluessel: "sprache:" + id }, { nurLesen });
+    const verdikt = sendeGelungen(r);
+    if (!verdikt.gesendet) { sageRefus(verdikt.grund); throw new Error("Das hat nicht geklappt — bitte erneut versuchen."); }
+    spracheIdRef.current = null;
   };
 
   const titel = art === "abteilung"
@@ -614,10 +673,10 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
           // pour que l'écran et le réseau refusent la même chose (Q30/A1).
           const korrigierbar = darfBearbeiten(m,
-            { michId, archiviert, nurLesen }).ok;
+            { michId, archiviert, nurLesen }).ok && !m.umfrageId && !m.sprache;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
           return (
             <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
-              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}</div>}
+              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
               <div className="bub-t">
                 {m.dateiId
                   ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
@@ -625,7 +684,13 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
                 {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
                     homme se souviendrait d'une consigne que plus personne ne
                     retrouve, et le doute retomberait sur lui. */}
-                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
+                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em>
+                  : m.sprache && m.sprache.id
+                    ? <SpracheBlase sprache={m.sprache} tt={tt} />
+                  : m.umfrageId && um.von(m.umfrageId)
+                    ? <UmfrageKarte um={um.von(m.umfrageId)} tt={tt} gesperrt={nurLesen || archiviert}
+                        onWaehlen={um.waehlen} onSchliessen={um.schliessen} />
+                    : m.text}
               </div>
               <div className="bub-m">
                 {fmtZeit(m.ts)}
@@ -686,14 +751,16 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
               ? tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")
               : tt(MA_ANSICHT_SPERRWORT)}
           </div>}
-          <textarea className="inp chat-ta" rows={3}
+          {umfrageNeu && <UmfrageErstellen tt={tt} onErstellen={umfrageSenden} onAbbrechen={() => { setUmfrageNeu(false); umfrageIdRef.current = null; }} />}
+          {umfrageFehlerText && <div className="chat-note" role="alert">{umfrageFehlerText}</div>}
+          {!nimmtAuf && <textarea className="inp chat-ta" rows={3}
             placeholder={art === "direkt"
               ? tt("Privatnachricht schreiben …")
               : art === "abteilung"
                 ? tt("Nachricht an die Abteilung …")
                 : tt("Nachricht an dein Schicht-Team …")}
             value={txt} onChange={(e) => setTxt(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />}
           {anhang && <div className="chat-anhang-chip">
             📎 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{anhang.name}</span>
             <button className="linkbtn" onClick={() => { setAnhang(null); anhangRef.current = null; }} aria-label={tt("Anhang entfernen")}>{tt("×")}</button>
@@ -703,15 +770,19 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
             <input ref={dateiRef} type="file" accept="image/*,application/pdf" capture="environment" style={{ display: "none" }}
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
             {/* 07.11.2026 · T2-a (v13-4) : dans un chat, le ＋ est un trombone « Anhängen » — fichiers seulement, jamais d'Antrag. */}
+            <SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />
+            {!nimmtAuf && <>
             <button className="btn-ghost sm" data-anker="ma-chat.anhaengen" title={tt("Foto / Datei anhängen")} aria-label={tt("Anhängen")} aria-expanded={anhMenu} onClick={() => setAnhMenu((o) => !o)}>📎 <span className="chat-anh-txt">{tt("Anhängen")}</span></button>
             {/* étape 3 (B 7z9i c) : 📷 ouvre directement l'appareil photo (capture="environment") ; la galerie reste dans 📎. */}
             <button type="button" className="btn-ghost sm" data-anker="ma-chat.anhaengen.kamera" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => anhWaehlen("kamera")}>📷</button>
             {anhMenu && <span className="chat-anh-menu" role="menu">
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.dokument" onClick={() => anhWaehlen("dokument")}>📄 {tt("Dokument")}</button>
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.galerie" onClick={() => anhWaehlen("galerie")}>🖼 {tt("Galerie")}</button>
+              <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.umfrage" onClick={() => { setAnhMenu(false); setUmfrageNeu(true); }}>📊 {tt("Umfrage")}</button>
             </span>}
             <span className="grow" />
-            <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button></div>
+            <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button>
+            </>}</div>
         </div>
       )}
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
