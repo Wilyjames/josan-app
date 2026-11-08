@@ -74,11 +74,11 @@ async function schliessen(p, v) {
   return !(await offenerDialog(p));
 }
 // les boutons de la vue, repérés par leur rang et leur texte
-const knoepfe = (p) => p.evaluate(() => [...document.querySelectorAll(".shell .main button, .shell .main [role=button]")].map((e, i) => {
+const knoepfe = (p) => p.evaluate(() => [...document.querySelectorAll(".shell .main button:not(.burger), .shell .main [role=button]:not(.burger)")].map((e, i) => {
   const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
   return { i, t: (e.getAttribute("aria-label") || e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40), ok: r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && !e.disabled };
-}).filter((k) => k.ok && !/abmelden|löschen|entfernen|storn|logout|drucken|export|pdf|csv|herunterladen|download|senden|speichern|bestätigen/i.test(k.t)));
-const druecke = (p, k) => p.evaluate(({ i, t }) => { const all = [...document.querySelectorAll(".shell .main button, .shell .main [role=button]")]; let e = all[i];
+}).filter((k) => k.ok && !/^(☰|menü|menu)$/i.test(k.t) && !/abmelden|löschen|entfernen|storn|logout|drucken|export|pdf|csv|herunterladen|download|senden|speichern|bestätigen/i.test(k.t)));
+const druecke = (p, k) => p.evaluate(({ i, t }) => { const all = [...document.querySelectorAll(".shell .main button:not(.burger), .shell .main [role=button]:not(.burger)")]; let e = all[i];
   const tt = (x) => (x.getAttribute("aria-label") || x.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
   if (!e || tt(e) !== t) e = all.find((x) => tt(x) === t); if (!e) return false; e.scrollIntoView({ block: "center", behavior: "instant" }); e.click(); return true; }, k);
 
