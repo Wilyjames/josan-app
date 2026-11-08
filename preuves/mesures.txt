@@ -1,0 +1,22 @@
+pb       Tests  2 passed (2)
+pf       Tests  2 passed (2)
+pb       Tests  2 passed (2)
+pf       Tests  2 passed (2)
+pb       Tests  2 passed (2)
+pf       Tests  2 passed (2)
+BASE
+[B1 tour 2 ⑥] 392 Ko · eigen_viele (MA) : médiane 74.2 ms (71, 72, 72, 73, 74, 74, 76, 78, 79)
+[B1 tour 3 b] 465 Ko, ist sur 26 semaines · eigen_viele (MA) : médiane 98.8 ms (95, 96, 96, 99, 99, 99, 100, 102, 114)
+[B1 tour 2 ⑥] 392 Ko · eigen_viele (MA) : médiane 71.5 ms (71, 71, 71, 71, 71, 72, 73, 74, 79)
+[B1 tour 3 b] 465 Ko, ist sur 26 semaines · eigen_viele (MA) : médiane 95.3 ms (94, 95, 95, 95, 95, 96, 97, 97, 98)
+[B1 tour 2 ⑥] 392 Ko · eigen_viele (MA) : médiane 71.6 ms (71, 71, 71, 71, 72, 72, 74, 75, 101)
+[B1 tour 3 b] 465 Ko, ist sur 26 semaines · eigen_viele (MA) : médiane 95.0 ms (94, 94, 94, 95, 95, 95, 96, 96, 97)
+TETE
+[B1 tour 2 ⑥] 392 Ko · eigen_viele (MA) : médiane 53.0 ms (51, 51, 52, 53, 53, 54, 54, 63, 63)
+[B1 tour 3 b] 465 Ko, ist sur 26 semaines · eigen_viele (MA) : médiane 78.9 ms (73, 76, 77, 78, 79, 81, 81, 87, 97)
+[B1 tour 2 ⑥] 392 Ko · eigen_viele (MA) : médiane 57.5 ms (52, 54, 55, 55, 58, 59, 59, 62, 79)
+[B1 tour 3 b] 465 Ko, ist sur 26 semaines · eigen_viele (MA) : médiane 77.0 ms (73, 74, 74, 77, 77, 79, 79, 80, 87)
+[B1 tour 2 ⑥] 392 Ko · eigen_viele (MA) : médiane 54.8 ms (52, 53, 54, 54, 55, 59, 62, 71, 91)
+[B1 tour 3 b] 465 Ko, ist sur 26 semaines · eigen_viele (MA) : médiane 75.5 ms (73, 75, 75, 75, 75, 76, 77, 87, 91)
+
+[exited with code 0]
