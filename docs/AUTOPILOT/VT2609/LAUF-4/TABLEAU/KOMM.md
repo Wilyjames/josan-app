@@ -172,3 +172,21 @@ Porte : scripts/maquette/team-palette-porte.mjs <palette-team> <sortie> (seuils 
 SIGNALÉ à A : les 401 !important de la palette font rougir p0/p1/p2/p3/charte4b (plafond 105) — gardés, décision B.
 Rouges hérités (déjà sur la tête avant la palette) : charte4b jeton, schrift-einheitlich, r3638, team-3css ①②③, gruppen-ui ⑦, v10 anywhere, wortlaut-444.
 Suite : seed welt=komm, rubriques dans Team (Mitteilungen, Postfach, Anträge, Einstellungen, Profil), câblage INTERACTIONS.
+
+## KOMM-DESIGN-2 — état (08.11, ~04:00Z) — RECYCLE, reprendre ICI
+Posé : palette (TEAM_CSS + jetons) · racine .teamapp · monde dev `?dev=dispo&welt=komm` (src/lib/demo/kommWelt.js, DEV seulement,
+banc kommWelt.test.js ; branché dans demoData(), dispoteam/gruppe.js, chat/gruppen.js, chat/teamRechte.js — fichiers PARTAGÉS, 1 ligne chacun) ·
+couleurs Team = jetons (AVC/NAMEC/GRP dans kommAnsicht.js, index d'annuaire via verzeichnisSetzen) · initiales MA-n (« M3 », « 10 ») ·
+collisions : src/styles/team-kollision.js (remise à zéro .teamapp :where(.field,.card,.row…), en dernier dans QUALITAET_CSS ; .badge/.c exclus après mesure)
++ kommRahmen.css (.av : piste de grille pleine).
+Porte (horloge fixée jeu. 12.11.2026 10:00 Berlin) : node scripts/maquette/team-palette-porte.mjs <palette-team> <sortie> [--nur …]
+Mesures : dk-chats 21,5 % · ph-chats 20,1 % · ph-chat-offen 25,1 % ; rubriques 14–56 % (panneaux pas encore dans Team) — KOMM-DESIGN/palette-porte-*.png, -resultats.json.
+CE QUI FAIT L'ÉCART, dans l'ordre du gain :
+1. Rubriques dans Team (aujourd'hui Mitteilungen/Postfach/Anträge → `go`, Einstellungen/Profil → konto) : panneaux settingsPanel / profilePanel /
+   bellPanel / postPanel de team-app.html (l. ~2270–2300) ; Mitteilungen = notifications Dispo ; Postfach = DispoPosteingang ; Anträge = state:antraege.
+2. Lignes D10 dans la liste : Schwarzes Brett (anschlaege, pin), Eingänge von Mitarbeitern (team_eingaenge, NO-06), fils de chantier BS-014 (DispoChatFaeden) ;
+   ligne « Archiviert » (.arch) en tête + panneau archived (Archiv Showroom D9 A, groupes archivés) ; « Unterweisung Gleisbereich » et MA-2 sont plus bas dans l'image.
+3. Pastilles du rail (10 · 3 · 1 · 6 · 4 rouge) ; préfixe « MA-1: » des lignes de groupe (team_gruppen_meine sans `wer`) ; non-lus des groupes (serveur : `offen` = confirmations).
+4. Fil Ganzes Team : Termin, épinglé, PDF absents (pas de serveur) — question posée à A (a : seed + affichage ; b : écart accepté) ; sans réponse = (b).
+5. Toast « Neue Benachrichtigung » de la démo d'app (seedeDemoNotifications, App.jsx L1481) à couper sous welt=komm (jeton A ou notifications/repository.js).
+Rouges : seulement les hérités + les 5 bancs !important signalés à A (B tranche). ESLint vert sur les fichiers touchés.

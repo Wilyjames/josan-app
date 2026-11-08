@@ -1,0 +1,13 @@
+// 08.11.2026 · KOMM-DESIGN-2 — la palette Team n'a pas de préfixe de classes (ordre de Wilfrid : on garde celles de
+// team-app). Le préfixe .teamapp empêche Team de déborder sur l'app, pas l'inverse : des règles globales de l'app
+// (styles.js et ses feuilles : .av, .field, .card, .chip, .badge, .btn, .modal…) portent les mêmes noms.
+// Cette remise à zéro, ajoutée en DERNIER à QUALITAET_CSS, ne touche que les éléments de Team qui portent ces noms :
+// spécificité (0,1,0), elle bat la règle globale de même poids (placée avant elle), jamais une règle de la palette
+// (.teamapp .x = 0,2,0 au moins). Liste relevée par recherche des sélecteurs globaux de même nom (08.11).
+// Exclus après mesure : .badge et .c (les pastilles comptent sur leur règle globale de forme).
+const NAMEN = ["av", "b", "bar", "bl", "btn", "bub", "card", "cbar", "chev", "chip", "chk", "dl", "dot", "empty", "f2", "field",
+  "grow", "inp", "k", "modal", "n", "no", "ok", "pf-foto", "r", "search", "seg", "seg2", "shell", "sm", "toast", "wm", "xs", "row"];
+export const TEAM_KOLLISION_NAMEN = Object.freeze(NAMEN);
+export const TEAM_KOLLISION_CSS = `
+.teamapp :where(${NAMEN.map((n) => "." + n).join(",")}){all:revert}
+`;

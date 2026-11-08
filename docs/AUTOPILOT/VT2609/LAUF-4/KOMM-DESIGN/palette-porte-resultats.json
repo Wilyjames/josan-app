@@ -1,0 +1,82 @@
+{
+ "dk-chats": {
+  "pct": 21.47,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-mitteilungen": {
+  "pct": 55.59,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-postfach": {
+  "pct": 55.5,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-aufgaben": {
+  "pct": 13.84,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-antraege": {
+  "pct": 35.94,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-anforderungen": {
+  "pct": 17.15,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-einstellungen": {
+  "pct": 21.42,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-profil": {
+  "pct": 19.03,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-cockpit": {
+  "pct": 31.86,
+  "seuil": 6,
+  "ok": false
+ },
+ "ph-chats": {
+  "pct": 18.49,
+  "seuil": 11,
+  "ok": false
+ },
+ "ph-chat-offen": {
+  "pct": 24.9,
+  "seuil": 11,
+  "ok": false
+ },
+ "ph-mitteilungen": {
+  "pct": 55.89,
+  "seuil": 11,
+  "ok": false
+ },
+ "ph-postfach": {
+  "pct": 55.3,
+  "seuil": 11,
+  "ok": false
+ },
+ "ph-aufgaben": {
+  "pct": 7.89,
+  "seuil": 11,
+  "ok": true
+ },
+ "ph-antraege": {
+  "pct": 26.42,
+  "seuil": 11,
+  "ok": false
+ },
+ "ph-anforderungen": {
+  "pct": 18.94,
+  "seuil": 11,
+  "ok": false
+ }
+}
