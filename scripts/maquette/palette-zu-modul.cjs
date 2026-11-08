@@ -282,11 +282,20 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 [data-theme="dark"] .maapp .mx-av.mx-av-f{color:var(--mx-nacht)}
 /* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
    posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-b),var(--mx-team-held-a));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
+/* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs ; pilule inactive grise ; « Einschalten » et
+   avatars info en bleu vif, pastille et « überfällig » en rouge vif (les jetons --st-info / --st-gefahr, sous .mx-team
+   seulement) ; heure non lue verte de l'image ; icônes d'avatar pleines. Le sombre garde ses jetons. Dégradé du héros :
+   held-a (foncé) en haut à gauche → held-b. */
+html:not([data-theme="dark"]) .maapp:has(.mx-team){--grund:var(--mx-team-seite)}
+html:not([data-theme="dark"]) .maapp .mx-team{--st-info:var(--mx-team-push);--st-gefahr:var(--mx-team-rot)}
+html:not([data-theme="dark"]) .maapp .mx-team .mx-tseg button:not([aria-pressed="true"]){background:var(--mx-team-pille)}
+html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--mx-team-zeit)}
+.maapp .mx-team .mx-cav svg{fill:currentColor;stroke:none}
 .maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}

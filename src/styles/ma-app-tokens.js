@@ -67,6 +67,13 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-aktion-a:#19BA88;
   --mx-team-aktion-b:#099274;
   --mx-team-pille-aktiv:#D7FED1;
+  /* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs, pilule inactive grise, « Einschalten » bleu vif,
+     pastille rouge vive, heure non lue. Lus par la coque sous .mx-team, en clair seulement. */
+  --mx-team-seite:${C.card};
+  --mx-team-pille:${C.teamPilleInaktiv};
+  --mx-team-push:${C.teamPush};
+  --mx-team-rot:${C.teamRot};
+  --mx-team-zeit:${C.teamZeit};
 }
 /* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
 html:not([data-theme="dark"]) .maapp{
