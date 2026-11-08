@@ -916,3 +916,9 @@
 - ⚠ chat-plus + t-4 REJETÉS pour fuite viewAs (MJ-V1..V3) → B.ma2 ; A prié de bloquer la prod de chat-plus.
 - aufgabe_geben ACCEPTÉ (C.aud-droits 5m8i). k5 À REPRENDRE (B1 tête Sakra au téléphone, m1, m2) → B.k5. k7 delta 0e46c2e942 chez C.aud-droits. k6 viewAs corrigé.
 - B.ma3 : tête 2 (+ 52cdafb16) à rendre, puis tête 3 (6 rouges UI) ; diagnostic aud-d08-418. Rouges schirm-rendu et maHeute demandés à A (2z7s).
+
+## 00:02Z
+- k6 206d26f949 ACCEPTÉ, dans le paquet prêt de A.
+- k4 : Tausch M2 (pas de finally après une erreur) + test du bandeau sombre (mutant vivant, maPlanV22.js:39) + faelligkeit → B.k4. Plan ACCEPTÉ maintenu.
+- k5 B1 Sakra toujours ouvert → B.k5. Tête MA 2 de A (346fb3a922) REJETÉE pour fuite viewAs (HeuteFreiQuellen) : à corriger par A ou MA-2.
+- B.ma3 : tête 2 1af0c3e3c6 chez C.rel-cets ; tête 3 : (2)(4) verts, (6) passage par le banc OUI, (7) AuthGate/mobilFein à ma3, maHeute à A ; aud-d08 recalage documenté autorisé.
