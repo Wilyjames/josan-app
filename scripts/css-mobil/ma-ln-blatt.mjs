@@ -5,6 +5,7 @@
 //   · datum   : un champ von/bis n'est pas le DatumFeld de la maison, ou < 44 de haut, ou montre « tt.mm.jjjj » ;
 //   · emoji   : une émoticône dans la feuille (📄 📎 → icônes au trait) ;
 //   · zeile   : « Datei wählen & hochladen » sur plus d'une ligne, ou coupé (texte plus large que son bouton) ;
+//   · kontrast: le bouton principal actif < 3:1 sur la feuille, ou son texte < 4,5:1 (C, css2 pdan : sombre) ;
 //   · fehler  : bis avant von ne montre pas l'erreur (aria-invalid, message, envoi désactivé avec motif) ;
 //   · offen   : la feuille ne s'ouvre pas.
 //  `--mutant` : le pied empilé retiré (classe mx-q-stapel ôtée) — la sonde DOIT voir rouge (libellé coupé ou replié).
@@ -35,6 +36,15 @@ function messen(sel) {
     const r = s.getBoundingClientRect(); const kr = k.getBoundingClientRect();
     if (r.height > lh * 1.5) R.push({ art: "zeile", h: r.height, lh });
     if (s.scrollWidth > s.clientWidth + 0.5 || r.right > kr.right + 0.5 || r.left < kr.left - 0.5) R.push({ art: "zeile", coupe: [s.scrollWidth, s.clientWidth, r.right, kr.right] });
+  }
+  // kontrast (C, css2 pdan) : le bouton principal ACTIF — fond ≥ 3:1 sur la feuille, texte ≥ 4,5:1 sur son fond
+  const rgb = (x) => (x.match(/[\d.]+/g) || []).map(Number);
+  const lum = (c) => { const [r, g, bb] = c.slice(0, 3).map((x) => x / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * bb; };
+  const kon = (p, q) => { const [x, y] = [lum(p), lum(q)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  if (k && !k.disabled) {
+    const kb = rgb(getComputedStyle(k).backgroundColor); const fb = rgb(getComputedStyle(b).backgroundColor);
+    const f = kon(kb, fb); const t = kon(rgb(getComputedStyle(k).color), kb);
+    if (f < 3 || t < 4.5) R.push({ art: "kontrast", fond: +f.toFixed(2), texte: +t.toFixed(2) });
   }
   return R;
 }
