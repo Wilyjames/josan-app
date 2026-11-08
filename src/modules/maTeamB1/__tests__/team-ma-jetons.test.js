@@ -27,7 +27,7 @@ describe("Team MA · palette seule, jetons MA", () => {
     // B1-r5 : + les échelles de la coque (--sp-N, --mx-fs-*, --tap, --mx-tabbar-h) et les --mx-team-* qu'elle pose (ma-app-tokens.js)
     const coque = readFileSync(join(M, "../../styles/ma-app-tokens.js"), "utf8");
     const imKoerper = (n) => /^--(sp-\d|mx-fs-[\w]+|tap|mx-tabbar-h)$/.test(n) || (/^--mx-(team|avatar)-/.test(n) && coque.includes(n + ":"))   // B1-r6 : + --mx-avatar-neu/see (coque, A : « pas de --lila »);
-    const fremd = [...zitiert].filter((n) => !ma[n] && !/^--(fs|fw)-/.test(n) && n !== "--c" && !imKoerper(n));
+    const fremd = [...zitiert].filter((n) => !ma[n] && !/^--(fs|fw)-/.test(n) && n !== "--c" && n !== "--av-bg" && !imKoerper(n));
     expect(fremd).toEqual([]);
     expect(zitiert.size).toBeGreaterThan(8);
   });

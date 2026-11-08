@@ -46,8 +46,16 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       return true; };
     // B1-r7 (C.rel-css) : pilules .mx-tseg (Chats | Für dich | Mitteilungen 20 ; Offen | Gesendet) — jamais coupées, jamais hors de leur rangée, rien n'y défile, et le centre de chacune reçoit le tap
     const pille = async (art) => {
-      const l = await p.evaluate(() => [...document.querySelectorAll("#b1-vue .mx-tseg")].flatMap((c) => { const cr = c.getBoundingClientRect(); return [...c.querySelectorAll("button")].map((bt) => { const r = bt.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        return { t: bt.textContent.trim().slice(0, 16), cut: bt.scrollWidth > bt.clientWidth + 1, raus: r.left < cr.left - 0.5 || r.right > cr.right + 0.5, scroll: c.scrollWidth > c.clientWidth + 1, frei: !!o && (o === bt || bt.contains(o)) }; }); }));
+      // pire cas MESURÉ sur une COPIE de chaque rangée (React ne la voit pas) : chaque pilule porte une pastille à deux chiffres (« Mitteilungen 20 ») ;
+      // le tap (frei) se mesure sur les vraies pilules
+      const l = await p.evaluate(() => [...document.querySelectorAll("#b1-vue .mx-tseg")].flatMap((c) => {
+        const k = c.cloneNode(true); c.after(k);
+        for (const bt of k.querySelectorAll("button")) { let i = bt.querySelector("i"); if (!i && !/·/.test(bt.textContent)) { i = document.createElement("i"); bt.append(i); } if (i) i.textContent = "20"; }
+        const cr = k.getBoundingClientRect(); const echt = [...c.querySelectorAll("button")];
+        const r = [...k.querySelectorAll("button")].map((bt, n) => { const b = bt.getBoundingClientRect(); const e = echt[n].getBoundingClientRect(); const o = document.elementFromPoint(e.left + e.width / 2, e.top + e.height / 2);
+          return { t: bt.textContent.trim().slice(0, 16), cut: bt.scrollWidth > bt.clientWidth + 1, raus: b.left < cr.left - 0.5 || b.right > cr.right + 0.5, scroll: k.scrollWidth > k.clientWidth + 1, frei: !!o && (o === echt[n] || echt[n].contains(o)) }; });
+        k.remove(); return r; }));
+      if (process.env.DBGP) console.log(art, w, JSON.stringify(l));
       if (!l.length) R.push({ art, was: "aucune pilule" });
       for (const x of l) if (x.cut || x.raus || x.scroll || !x.frei) R.push({ art, was: JSON.stringify(x) });
     };

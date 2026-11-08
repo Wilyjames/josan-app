@@ -19,8 +19,11 @@ const JETON = Object.freeze({
 });
 export const gruppenFarbe = (label) => `var(${JETON[label] || "--tx-muted"})`;
 // Le vrai fond de l'avatar (-bg de l'image) ; sans jeton -bg (LN, Lohn, Fuhrpark, Disposition) : rien, la règle .mx-cav.t teinte --c à 14 %.
-const BG = Object.freeze({ Verwaltung: "ve", Einsatzleitung: "ei", Kraftstoff: "kr", Materialwirtschaft: "ma", Qualitätsstelle: "qu" });
-export const gruppenBg = (label) => (BG[label] ? `var(--mx-team-abt-${BG[label]}-bg)` : undefined);
+const BG = Object.freeze({
+  Verwaltung: "var(--mx-team-abt-ve-bg)", Einsatzleitung: "var(--mx-team-abt-ei-bg)", Kraftstoff: "var(--mx-team-abt-kr-bg)",
+  Materialwirtschaft: "var(--mx-team-abt-ma-bg)", Qualitätsstelle: "var(--mx-team-abt-qu-bg)",
+});
+export const gruppenBg = (label) => BG[label];
 export const gruppenKurz = (label) => String(label || "").slice(0, 2).toUpperCase();
 
 /** Les envois du Mitarbeiter, groupés par destinataire, dans l'ordre de

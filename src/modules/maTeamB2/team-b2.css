@@ -18,3 +18,7 @@
 .maapp .mx-team .mx-b2-c-ich{--c:var(--mx-gold-tief)}
 .maapp .mx-team .mx-b2-c-info{--c:var(--st-info)}
 .maapp .mx-team .mx-b2-gefahr{color:var(--st-gefahr)}
+/* B1-r7 (C.rel-k4 rh9k) : Sakra-Kanal et Gruppe en chat. Téléphone : plein écran, en-tête (retour, titre, « Angeheftet ») fixe, seul le fil défile.
+   Bureau : le sous-écran s'ouvre dans le panneau de droite (TeamMaB1, rechts=) ; les bulles sont bornées par le jeton de colonne --mx-team-liste-b (pas de jeton « bulle » : à demander à A1). */
+@media (max-width:63.9375em){.maapp .mx-team-sakra,.maapp .mx-team-gruppe{position:fixed;inset:0;z-index:9;padding-bottom:env(safe-area-inset-bottom)}}
+.maapp .mx-team-sakra .mx-bm,.maapp .mx-team-gruppe .mx-bm{max-width:min(86%,var(--mx-team-liste-b))}

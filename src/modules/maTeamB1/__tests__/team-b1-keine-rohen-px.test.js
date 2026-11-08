@@ -22,7 +22,7 @@ export const rohePx = (css) => ohneKommentar(css).match(/(?<![\w.-])-?[1-9]\d*(?
 describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   it("① plus un seul px brut dans les règles", () => { expect(rohePx(lies("team-b1.css"))).toEqual([]); });
   it("② styles en ligne : seulement l'objet ENTIER { \"--c\": <teinte> } ou tic(…), dans TOUS les .jsx du module", () => {
-    const erlaubt = [/^\{\{ "--c": (g\.farbe|r\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe) \}\}$/, /^tic\([^()]*(\([^()]*\)[^()]*)*\)$/];
+    const erlaubt = [/^\{\{ "--c": (g\.farbe|r\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe) \}\}$/, /^\{\{ "--c": (g\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe), "--av-bg": (g\.bg|soft \? r\.bg : undefined) \}\}$/, /^tic\([^()]*(\([^()]*\)[^()]*)*\)$/];
     const dateien = readdirSync(M).filter((f) => f.endsWith(".jsx"));
     expect(dateien.length).toBeGreaterThan(8);
     const fautifs = [];
@@ -42,7 +42,11 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     }
     expect(c).toMatch(/::after\{content:"";position:absolute/);
     expect(c).toMatch(/width:max\(100%,var\(--tap\)\);height:max\(100%,var\(--tap\)\)/);
-    expect(c).toMatch(/\.mx-team-zurueck,[^{]*\{position:relative\}/);
+    // B1-r7 : position:relative est posé dans la règle propre de chacun des trois (la règle commune a été fusionnée : borne < 80 règles)
+    for (const sel of ["mx-team-zurueck", "mx-team-push .mx-btn", "mx-team-push .mx-ib0"]) {
+      const r = [...c.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => !m[1].includes("::after") && m[1].split(",").some((x) => x.trim().endsWith(sel)));
+      expect(r.some((m) => /(^|;)position:relative(;|$)/.test(m[2])), sel).toBe(true);
+    }
   });
   it("④ héros : pilules compactes à gauche (flex:none, largeur du contenu), « Ich bin da » blanche, « Chat » en contour, une rangée", () => {
     const c = ohneKommentar(lies("team-b1.css"));
@@ -71,7 +75,7 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   it("⑦ B1-r6 (A xdjr) : réserve propre ≈ 0 sous la liste, tête du bureau (titre et onglets plus hauts), libellés d'onglets à 14 px et pilules larges", () => {
     const c = ohneKommentar(lies("team-b1.css"));
     expect(c).toMatch(/\.mx-team\{position:relative;padding-bottom:calc\(var\(--sp-7\)\*2\);/);
-    expect(c).toMatch(/\.mx-tseg button\{font-size:var\(--mx-fs-md\);padding-inline:var\(--sp-3\);flex:0 1 auto;min-width:0;justify-content:center\}/);   // 320 à 430 : jamais coupées
+    expect(c).toMatch(/\.mx-tseg button\{font-size:clamp\(var\(--mx-fs-13\),4\.2vw,var\(--mx-fs-md\)\);padding-inline:clamp\(var\(--sp-2\),3vw,var\(--sp-3\)\);flex:0 1 auto;min-width:0;justify-content:center;white-space:nowrap\}/);   // 320 à 430 : jamais coupées
     expect(c).toMatch(/\.mx-top\[data-tab="chat"\]\{padding-top:calc\(var\(--sp-3\) \+ calc\(var\(--sp-1\)\/2\)\);padding-bottom:calc\(var\(--sp-1\)\/2\)\}/);
   });
   it("⑧ bureau (A sn0b) : la coque est bornée à la fenêtre, la zone de contenu ne défile pas, la liste de la palette (.mx-tl) défile ; plus de pile sticky ni de hauteur auto — preuve au vrai défilement : werkzeug/scroll-bureau.cjs", () => {
