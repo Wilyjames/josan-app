@@ -1309,3 +1309,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B.ma3 : lot clos (rien au-delà de b78 hors fusions et ⑤ remplacé) ; pas de reprise.
 - dispoteam-modern-browser ② instable → B.dispo (coord/dispoteam-browser-stabil).
 - 250700 ACCEPTÉ droits (03se) ; 250800 droits ACCEPTÉ (xp7z), C.rel-trig À CORRIGER en cours chez B.k5.
+
+## 08:01Z
+- B.perf RENDU 247abb614f (p95 100→75, identité octet 3 rôles, borne intouchée) porté à C.aud-droits + A. merge-tree 362843df9b propre. Attente verdict.
