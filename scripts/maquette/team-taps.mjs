@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -695,6 +695,36 @@ try {
       const te = await pa.evaluate(() => { const ev = [...document.querySelectorAll("#komm-maquette .bub .event")]; if (!ev.length) return null;
         return Math.max(...ev.map((e) => { const b = e.closest(".bub"), cs = getComputedStyle(b); return e.getBoundingClientRect().right - (b.getBoundingClientRect().right - parseFloat(cs.paddingRight)); })); });
       if (te === null) rot.push({ g: `${w}x${h}`, was: "termin", art: "fehlt" }); else if (te > 0.5) rot.push({ g: `${w}x${h}`, was: "termin", art: "deborde", px: [Math.round(te)] });
+    }
+    // KOMM-11 · inventaire 31 (390, 1440, clair) : chaque avatar de personne (--km-av-N) garde la TEINTE de la palette (--tm-av-N,
+    // écart OKLCH ≤ 8°, saturation ≥ 0,8 de la palette : l'ancien mélange vers la nuit l'éteignait à ~0,6) et reste AA sous ses initiales (≥ 4,5:1) — Chats, Mitteilungen, Anträge. Mutants avfarbe (mélange vers la nuit),
+    // avkontrast (teinte brute de la palette).
+    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      const MIX = { 1: 60, 3: 65, 6: 68, 9: 74 };
+      if (MUTANT === "avfarbe") await pa.addStyleTag({ content: Object.entries(MIX).map(([i, p]) => `#komm-maquette.teamapp,#komm-maquette.teamapp .km-rubrik{--km-av-${i}:color-mix(in srgb,var(--tm-av-${i}) ${p}%,var(--tm-nacht))!important}`).join("") });
+      if (MUTANT === "avkontrast") await pa.addStyleTag({ content: Object.keys(MIX).map((i) => `#komm-maquette.teamapp,#komm-maquette.teamapp .km-rubrik{--km-av-${i}:var(--tm-av-${i})!important}`).join("") });
+      let gesehen = 0;
+      for (const r of ["chats", "bell", "antr"]) {
+        await klick(pa, "team.rail." + r); await pa.waitForTimeout(400);
+        const av = await pa.evaluate(() => {
+          const cv = document.createElement("canvas").getContext("2d");
+          const px = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "rgba(0,0,0,0)"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+          const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+          const Y = (p) => 0.2126 * lin(p[0]) + 0.7152 * lin(p[1]) + 0.0722 * lin(p[2]);
+          const hue = (p) => { const [r, g, b] = p.map(lin); const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+            const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s; return [(Math.atan2(bb, a) * 180 / Math.PI + 360) % 360, Math.hypot(a, bb)]; };
+          return [...document.querySelectorAll("#komm-maquette .av")].filter((a) => a.getClientRects().length && a.textContent.trim()).map((a) => {
+            const n = /--km-av-(\d+)/.exec(a.getAttribute("style") || ""); if (!n) return null;
+            const bg = px(getComputedStyle(a).backgroundColor), fg = px(getComputedStyle(a).color), pal = px(getComputedStyle(a).getPropertyValue("--tm-av-" + n[1]).trim());
+            const y1 = Y(bg), y2 = Y(fg), k = (Math.max(y1, y2) + 0.05) / (Math.min(y1, y2) + 0.05);
+            const hb = hue(bg), hp = hue(pal); let d = Math.abs(hb[0] - hp[0]); if (d > 180) d = 360 - d;
+            return [a.textContent.trim(), n[1], Math.round(k * 100) / 100, Math.round(d * 10) / 10, Math.round(hb[1] / hp[1] * 100) / 100]; }).filter(Boolean); });
+        gesehen += av.length;
+        for (const [t, i, k, d, c] of av) { if (k < 4.5) rot.push({ g: `${w}x${h}`, was: "avatar " + r + " " + t, art: "contraste", px: [k] });
+          if (d > 8 || c < 0.8) rot.push({ g: `${w}x${h}`, was: "avatar " + r + " " + t + " (av-" + i + ")", art: "teinte", px: [d, c] }); }
+      }
+      if (!gesehen) rot.push({ g: `${w}x${h}`, was: "avatar", art: "fehlt" });
+      await klick(pa, "team.rail.chats");
     }
     await ctx.close();
     console.log(w + "x" + h, rot.filter((r) => r.g === `${w}x${h}`).map((r) => r.was + ":" + r.art + (r.sur ? "@" + r.sur : "") + (r.px ? "[" + r.px + "]" : "") + (r.box ? "[" + r.box + "]" : "")).join(" ") || "ok");
