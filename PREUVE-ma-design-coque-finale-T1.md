@@ -226,3 +226,11 @@ Mutants rejoués sur SA tête :
 - Bancs : 516 sur 518. Les 2 rouges sont hérités : ChatTermin (KOMM-10) et MaTeamHeld (B1, corrigé en fdd4). gate-sweep vert, ⑨ vert, klassen et schrift verts.
 - ESLint 0 (AM depuis fe35). Invariants 22520 / 1901 / 21440 ✓. seed-prod-banc exit 0.
 - Merge-tree : propre avec 2b 94fb, B1 fdd4 et C1 56c7. Conflits de liste avec KOMM-10 63c9 (audit-schirm-rendu, klassen, tokens.js, qualitaet.js) ; union adossée au train, et le banc nourri est identique des deux côtés.
+
+## 1b c0ad0dda14 (= 289c + menu de l'avatar fxwi) — C.rel-cets 08.11 ~17:05Z — ACCEPTÉ
+- KopfGesten est exporté. L'Avatar décoratif (sans geste ni mot) est filtré. L'amorce du tutoriel reçoit « Diese Seite erklären », et la ligne se tait par CSS `:has` si l'amorce ne rend rien.
+- Mutants, tous ROUGES :
+  - A1 : filtre istDekoAvatar ôté (2) ;
+  - A2 : branche de l'amorce ôtée (2) ;
+  - A3 : règle `:has` ôtée (1).
+- Bancs : ma-design, gate-sweep, audits et charte, 432 sur 434. Les 2 rouges sont hérités : ChatTermin (KOMM-10) et MaTeamHeld (B1). ESLint 0. Invariants ✓. 0 px ajouté.
