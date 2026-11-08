@@ -50,4 +50,16 @@ describe("MaterialMa", () => {
     expect(h).toContain("zurück bis Fr., 13.11.");
     expect(h).toContain("Abholung angefragt");
   });
+  it("n°310 ⑨ : avec photo, « Alles annehmen » est grisé tant que la photo n'a pas été ouverte ; sans photo, pas de bouton photo", () => {
+    const b = (fotoId) => ({ id: "b9", artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "BS-021", empfaenger: MANN, empfaengerId: "ma1", wer: "Lager", uebergabeArt: "depot", zustand: "einsatzbereit", ts, ...(fotoId ? { fotoId } : {}) });
+    MAT = { laedt: false, inventar: [lampe], rueckgaben: [], bewegungen: [b("f1")] };
+    const mit = html();
+    expect(mit).toContain("Foto des Ablageorts ansehen (zuerst öffnen)");
+    expect(mit).toMatch(/<button[^>]*disabled=""[^>]*data-v="b9\|all"|<button[^>]*data-v="b9\|all"[^>]*disabled=""/);
+    MAT = { laedt: false, inventar: [lampe], rueckgaben: [], bewegungen: [b(null)] };
+    const ohne = html();
+    expect(ohne).not.toContain("zuerst öffnen");
+    expect(ohne).toContain("Bestätige den Empfang erst danach.");
+    expect(ohne).not.toMatch(/data-v="b9\|all"[^>]*disabled=""/);
+  });
 });

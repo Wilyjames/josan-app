@@ -26,6 +26,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const mat = useMaterial();
   const buero = useBuero();
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr"
+  const [fotoGesehen, setFotoGesehen] = useState({});   // Übergabe-Id → true : n°310 ⑨ — « Foto zuerst öffnen », bevor die drei Issues freigegeben sind
   const [alt, setAlt] = useState(null);   // { id } : l'écran existant, ouvert sur un article éventuel
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
@@ -166,21 +167,21 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   </span>
                 </div>
                 <div className="mx-mtu-g">
-                  <button data-a="mtFoto" data-v={b.id} onClick={() => setAlt({ id: null })}>
+                  <button data-a="mtFoto" data-v={b.id} onClick={() => { if (b.fotoId) setFotoGesehen((x) => ({ ...x, [b.id]: true })); setAlt({ id: null }); }}>
                     <small>
                       {"Zustand bei Ausgabe"}
                     </small>
                     <b>
                       {grossAnfang(b.zustand || "einsatzbereit")}
                     </b>
-                    <span>
+                    {b.fotoId && <span>
                       <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="3" />
                         <circle cx="8.5" cy="8.5" r="1.8" />
                         <path d="m21 15-5-5L5 21" />
                       </svg>
                       {"Foto ansehen"}
-                    </span>
+                    </span>}
                   </button>
                   <button data-a="chatOpen" data-v="mat" onClick={() => onTeam && onTeam("mat")}>
                     <small>
@@ -198,7 +199,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                     </span>
                   </button>
                 </div>
-                <button className="mx-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => setAlt({ id: null })}>
+                {b.fotoId ? <button className="mx-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => { setFotoGesehen((x) => ({ ...x, [b.id]: true })); setAlt({ id: null }); }}>
                   <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <circle cx="8.5" cy="8.5" r="1.8" />
@@ -207,15 +208,17 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   <span>
                     {"Foto des Ablageorts ansehen (zuerst öffnen)"}
                   </span>
-                </button>
+                </button> : <div className="hint">
+                  {"Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach."}
+                </div>}
                 <div className="mx-mtu-a">
-                  <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                  <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={nurLesen || (!!b.fotoId && !fotoGesehen[b.id])} onClick={() => setAlt({ id: null })}>
                     {"✓ Alles annehmen"}
                   </button>
-                  <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                  <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={nurLesen || (!!b.fotoId && !fotoGesehen[b.id])} onClick={() => setAlt({ id: null })}>
                     {"◐ Nur teilweise …"}
                   </button>
-                  <button className="mx-btn line no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                  <button className="mx-btn line no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={nurLesen || (!!b.fotoId && !fotoGesehen[b.id])} onClick={() => setAlt({ id: null })}>
                     {"✗ Ablehnen"}
                   </button>
                 </div>
