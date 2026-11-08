@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -590,6 +590,37 @@ try {
       if (z.unter) rot.push({ g: gg, was: "bande", art: "sous-outils", px: [z.unter] });
       if (z.jd) rot.push({ g: gg, was: "jd", art: "couvre-saisie", px: [z.jd] });
       if (tx) await tx.fill("");
+    }
+    // KOMM-11 · inventaire 33 / 37 / 38 (390, 1440) : (33) en sombre la barre « ungelesen » reste un voile (alpha ≤ 0,12) ;
+    // (37) Postfach → Aktionen : boutons et champs des formulaires Check-in korrigieren / Schulung ≥ 44, texte à ≥ 8 px du bord ;
+    // (38) la date d'une Schulung se lit « Do., 12.11.2026 ». Mutants : voile | akte | iso.
+    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      const gg = `${w}x${h}`;
+      if (MUTANT === "voile") await pa.addStyleTag({ content: "[data-theme=dark] #komm-maquette.teamapp .unreadbar{background:color-mix(in srgb,var(--tm-auf-nacht) 35%,transparent)!important}" });
+      if (MUTANT === "akte") await pa.addStyleTag({ content: "#komm-maquette.teamapp :is(.km-akte-form,.ak-ck,.ak-acts) .btn{min-height:0!important;height:38px!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.alle"); await pa.waitForTimeout(600);
+      await pa.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await pa.waitForTimeout(200);
+      const ub = await pa.evaluate(() => { let u = document.querySelector("#komm-maquette #msgs .unreadbar"); const m = document.querySelector("#komm-maquette #msgs");   // déjà lu plus haut : une barre témoin, même classe
+        if (!u && m) { u = document.createElement("div"); u.className = "unreadbar"; u.innerHTML = "<span>1 ungelesene Nachricht</span>"; m.appendChild(u); } if (!u) return null;
+        const c = getComputedStyle(u).backgroundColor, a = /\/\s*([\d.]+)\)|rgba\([^)]*,\s*([\d.]+)\)/.exec(c); return a ? Number(a[1] || a[2]) : (/^rgb\(/.test(c) ? 1 : 0); });
+      await pa.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+      if (ub === null) rot.push({ g: gg, was: "voile", art: "fehlt" }); else if (ub > 0.12) rot.push({ g: gg, was: "voile", art: "trop-clair", px: [ub] });
+      await klick(pa, "team.kopf.umschalten.liste").catch(() => {});
+      await klick(pa, "team.rail.post"); await pa.waitForTimeout(500);
+      const ak = await pa.$('#komm-maquette [data-anker^="team.post.aktionen"]');
+      if (!ak) rot.push({ g: gg, was: "akte", art: "fehlt" });
+      else {
+        await ak.evaluate((e) => e.click()); await pa.waitForTimeout(900);
+        const iso = await pa.evaluate(() => [...document.querySelectorAll('#komm-maquette [data-anker^="team.akte.schul."] small')].map((e) => e.textContent));
+        if (MUTANT === "iso") iso.push("2026-11-12 · zugewiesen von Du");
+        for (const t of iso) if (/\b\d{4}-\d{2}-\d{2}\b/.test(t)) rot.push({ g: gg, was: "schul-datum", art: "iso-brut", sur: t });
+        const korr = await pa.$('#komm-maquette [data-anker^="team.akte.korr."]'); if (korr) { await korr.evaluate((e) => e.click()); await pa.waitForTimeout(400); }
+        await klick(pa, "team.akte.schulung"); await pa.waitForTimeout(400);
+        const f = await pa.evaluate(() => [...document.querySelectorAll("#komm-maquette .km-akte-form :is(.btn,.inp)")].filter((e) => e.getClientRects().length && !e.closest(".inp:not(:scope)")).map((e) => {
+          const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return [e.className.split(" ")[0] + (e.getAttribute("type") ? ":" + e.getAttribute("type") : ""), Math.round(b.height), parseFloat(cs.paddingLeft)]; }));
+        if (f.length < 6) rot.push({ g: gg, was: "akte-form", art: "fehlt", px: [f.length] });
+        for (const [k, hh, pl] of f) { if (hh < 44 - 0.5) rot.push({ g: gg, was: "akte-form " + k, art: "cible", px: [hh] }); if (k.startsWith("inp") && pl < 8) rot.push({ g: gg, was: "akte-form " + k, art: "colle-au-bord", px: [pl] }); }
+      }
     }
     await ctx.close();
     console.log(w + "x" + h, rot.filter((r) => r.g === `${w}x${h}`).map((r) => r.was + ":" + r.art + (r.sur ? "@" + r.sur : "") + (r.px ? "[" + r.px + "]" : "") + (r.box ? "[" + r.box + "]" : "")).join(" ") || "ok");

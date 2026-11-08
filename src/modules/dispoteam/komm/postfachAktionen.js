@@ -129,3 +129,12 @@ export function neuAm(z, hhmm) {
   return basis.toISOString();
 }
 export { uhrzeit as aktionUhr };
+
+/** KOMM-11 · inventaire 38 : la date d'une Schulung se lit « Do., 12.11.2026 » (comme DatumFeld), jamais en ISO brut.
+ *  ISO lue à midi local (pas de recul d'un jour à l'ouest) ; illisible → la valeur telle quelle. */
+export function schulDatum(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+  if (!m) return iso || "";
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+  return isNaN(d) ? iso : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
+}

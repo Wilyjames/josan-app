@@ -6,7 +6,7 @@ import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
-import { postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr } from "./postfachAktionen.js";
+import { postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr, schulDatum } from "./postfachAktionen.js";
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
 
@@ -74,7 +74,7 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
       {Array.isArray(schul) && !schul.length && <div className="none">{tt("Keine Schulung zugewiesen")}</div>}
       {Array.isArray(schul) && schul.map((s) => (
         <div key={s.id} className="ak-ck" data-anker={"team.akte.schul." + s.id}>
-          <span className="grow"><b>{s.thema}</b><small>{[s.datum, s.von_name && tt("zugewiesen von") + " " + s.von_name].filter(Boolean).join(" · ")}</small></span>
+          <span className="grow"><b>{s.thema}</b><small>{[schulDatum(s.datum), s.von_name && tt("zugewiesen von") + " " + s.von_name].filter(Boolean).join(" · ")}</small></span>
           <button type="button" className="btn" disabled={laeuft} onClick={() => tun(() => postfachAktionen.schulungArchivieren(s.id, o), "Schulung archiviert")} data-anker={"team.akte.archiv." + s.id}>{tt("Archivieren")}</button>
         </div>))}
       {!neuS && <div className="ak-acts"><button type="button" className="btn" disabled={laeuft} onClick={() => setNeuS({ thema: "", datum: "", notiz: "" })} data-anker="team.akte.schulung">{tt("＋ Schulung")}</button></div>}

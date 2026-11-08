@@ -392,3 +392,6 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
    mainbar (761–1020 : en-tête du fil rogné) et chevauchait de 6 à 12 px la barre Kommunikation (≤ 760). La marge suit le rembourrage. */
 @media (max-width:1020px){#komm-maquette.teamapp{margin-top:-16px}}
 @media (max-width:560px){#komm-maquette.teamapp{margin-top:-10px}}
+/* KOMM-11 · inventaire 33 : en sombre, la barre « n ungelesene Nachricht » traversait le fil en gris clair (--tm-auf-nacht à 35 %).
+   Séparateur discret : un voile à peine plus clair que le fond nuit ; la pastille centrale garde sa lecture. */
+[data-theme=dark] #komm-maquette.teamapp .unreadbar{background:color-mix(in srgb,var(--tm-auf-nacht) 7%,transparent)}
