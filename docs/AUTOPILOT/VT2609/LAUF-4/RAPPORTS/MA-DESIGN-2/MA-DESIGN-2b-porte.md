@@ -251,3 +251,19 @@ Verlauf 1200–1440 (12–14 %), le reste 2–11 %.
 6. Pastilles de la barre et cloche : fragment `seedPalette.maTabbar.js` (1b), pas le mien.
 7. Verlauf : la puce est celle de la palette (`.mx-mst`, nowrap) ; le retour à la ligne vient de la largeur
    (marges, 1b) et du nom complet de la Baustelle (DÉCIDÉ validé).
+
+### Bureau par colonne (DÉCIDÉ A 05:02Z) — `captures/spalten.py` + bandes 120 + tol3
+
+Colonnes lues au DOM (`.mx-col`, 1374 px) ; colonne de la référence cherchée à ±40 px.
+
+| Colonne | Écart | Décalage de la colonne de référence |
+|---|---|---|
+| Plan · liste (264–852) | 7,18 % | +24 px |
+| Plan · panneau (872–1342) | 5,48 % | +3 px |
+| Stunden · liste (278–850) | 6,89 % | +7 px |
+| Stunden · panneau (870–1328) | 8,59 % | +10 px |
+
+Lu sur les images : (a) la grille du bureau n'a pas les mêmes bords que la palette (liste du Plan 24 px plus à
+gauche ; Plan et Stunden diffèrent entre eux de 14 px à cause de maPremium.js:22) — coque/grille de 1b ;
+(b) barres « geleistet » et puce de légende plus claires que la palette : `.mx-wchart .mx-b{fill:var(--akzent)}`
+— valeur du jeton (1b) ; (c) prod : Stundenkonto/période, KW 46 « geplant » 17 au lieu de 40 (confirmées seules).
