@@ -6,16 +6,35 @@ import "./team-tokens.css";
 import "./team-maquette.css";
 import "./team-abteilungen.css";
 import "./team-app-schutz.css";
+import "./team-in-coque.css";
 import "./team-zustaende.css";
 
 const IKONE = {"bau": "M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z", "alle": "M18 11v2h4v-2h-4Zm-2 6.6c1 .7 2.2 1.6 3.2 2.4.4-.5.8-1.1 1.2-1.6-1-.8-2.3-1.7-3.2-2.4-.4.5-.8 1.1-1.2 1.6ZM20.4 5.6 19.2 4c-1 .8-2.3 1.7-3.2 2.4.4.5.8 1.1 1.2 1.6.9-.7 2.2-1.6 3.2-2.4ZM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4Zm11.5 3c0-1.3-.6-2.5-1.5-3.4v6.7c.9-.8 1.5-2 1.5-3.3Z", "gruppe": "M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13Zm8 0h-1c1.2.8 2 2 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5Z", "sakra": "M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4Zm-2 16-4-4 1.4-1.4 2.6 2.6 6.6-6.6L18 9l-8 8Z", "brett": "M16 9V4h1V2H7v2h1v5c0 1.7-1.3 3-3 3v2h6v7l1 1 1-1v-7h6v-2c-1.7 0-3-1.3-3-3Z"};
 const AB = {"bau": "var(--mx-team-flaeche-95)", "alle": "var(--mx-team-fest-120)", "gruppe": "var(--mx-team-fest-121)", "unterweisung": "var(--mx-team-fest-121)"};
 const HAKEN = "M17.4 6.6 16 5.2 8.6 12.6 10 14l7.4-7.4Zm4.2-1.4L10 16.8 5.4 12.2 4 13.6l6 6 13-13-1.4-1.4ZM.4 13.6l6 6 1.4-1.4-6-6-1.4 1.4Z";
+const WAEHLE = (
+  <div className="mx-team-wempty">
+    <span className="mx-team-sh-ic" style={{ "--c": "var(--mx-team-flaeche-98)" }}>
+      <svg className="mx-team-i" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21l3.9-1.6c1.2.4 2.5.6 3.9.6 5.5 0 10-3.9 10-8.7S17.5 3 12 3Zm0 15.4c-1.2 0-2.4-.2-3.5-.6l-.4-.2-2 .8.4-1.6-.5-.4C4.3 15.1 3.5 13.5 3.5 11.7 3.5 7.7 7.3 4.5 12 4.5s8.5 3.2 8.5 7.2-3.8 6.7-8.5 6.7Z" />
+      </svg>
+    </span>
+    <b>
+      {"Wähle einen Chat"}
+    </b>
+    <small>
+      {"Baustellen, Abteilungen und Kanäle. Mit ＋ Anträge & Belege gehen Anträge, Belege und Nachweise direkt an die richtige Abteilung."}
+    </small>
+  </div>
+);
 export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false,
-  onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {} }) {
+  onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {}, breit = false, rechts = null }) {
+  // bureau (B1-r2) : la vue large de team.html#ma (.mx-team-wide2 : liste | volet), même liste branchée ;
+  // le volet droit montre `rechts` (le fil ouvert) ou « Wähle einen Chat », à l'octet de brut/TeamChatsBreitBrut.jsx.
+  const rahmen = (liste) => (breit ? (<div className="mx-team-wide2"><div className="mx-team-wl mx-team-has-fab">{liste}</div><div className="mx-team-wr">{rechts || WAEHLE}</div></div>) : liste);
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
   return (
-    <div className="mx-team mx-team-embed">
+    <div className="mx-team mx-team-embed mx-team-coque">
       <div className="mx-team-shell">
         <header className="mx-team-host">
           <b>
@@ -60,7 +79,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
             <span className="mx-team-hw mx-team-v1" />
             <span className="mx-team-hw mx-team-v2" />
             <span className="mx-team-hw mx-team-p" />
-            <div className="mx-team-phone mx-team-has-fab" id="phone">
+            <div className={breit ? "mx-team-phone" : "mx-team-phone mx-team-has-fab"} id="phone">
               <div className="mx-team-ph-sb">
                 <b>
                   {"07:42"}
@@ -80,6 +99,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
                   </svg>
                 </span>
               </div>
+              {rahmen(<>
               <div className="mx-team-ph-top">
                 <b>
                   {"Team"}
@@ -261,6 +281,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
                   <path d="M19 3H5a2 2 0 0 0-2 2v16l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-2 8h-4v4h-2v-4H7V9h4V5h2v4h4v2Z" />
                 </svg>
               </button>
+              </>)}
             </div>
           </div>
         </div>

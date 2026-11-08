@@ -7,12 +7,13 @@ import "./team-tokens.css";
 import "./team-maquette.css";
 import "./team-abteilungen.css";
 import "./team-app-schutz.css";
+import "./team-in-coque.css";
 import "./team-zustaende.css";
 import { gesendetZahl } from "./gesendetGruppen.js";
 
 export default function TeamGesendet({ gruppen = [] }) {
   return (
-    <div className="mx-team mx-team-embed">
+    <div className="mx-team mx-team-embed mx-team-coque">
       <div className="mx-team-shell">
         <header className="mx-team-host">
           <b>

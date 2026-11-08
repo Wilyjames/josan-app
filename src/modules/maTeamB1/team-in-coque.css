@@ -1,0 +1,21 @@
+/* Team MA (B1) — écrit à la main, 08.11 (B1-r2) : la vue convertie DANS LA COQUE de l'app.
+   La feuille de team.html (mode embed) pose l'écran en calque fixe plein écran (.mx-team-phoneWrap
+   position:fixed;inset:0) et une liste à défilement interne (hauteur 100vh) : dans .maapp, ce calque
+   recouvrait l'en-tête de A1 et la liste était coupée au viewport. Sous la classe NOUVELLE
+   .mx-team-coque (posée par les vues branchées seulement : les classes que B2 importe ne changent pas),
+   l'écran coule dans .macontent entre l'en-tête et la barre du bas, et la page défile, comme
+   ecrans/team.png. Aucune couleur. */
+.maapp .mx-team.mx-team-embed.mx-team-coque{overflow:visible;background:transparent}
+.maapp .mx-team.mx-team-coque .mx-team-shell{height:auto}
+.maapp .mx-team.mx-team-coque .mx-team-phoneWrap{position:static;inset:auto;display:block;overflow:visible;background:transparent}
+.maapp .mx-team.mx-team-coque .mx-team-device,.maapp .mx-team.mx-team-coque .mx-team-device .mx-team-phone{height:auto!important;overflow:visible}
+.maapp .mx-team.mx-team-coque .mx-team-list{flex:none;overflow:visible}
+.maapp .mx-team.mx-team-coque .mx-team-plusw.mx-team-fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* l'écran Team va bord à bord, comme l'image (la marge de .macontent ne vaut que pour les autres onglets) */
+.maapp .macontent:has(.mx-team-coque){padding-left:0;padding-right:0;padding-top:0}
+/* bureau : la liste coule avec la page, le volet droit reste en vue (collant sous l'en-tête) */
+.maapp .mx-team.mx-team-coque .mx-team-wide2{align-items:start}
+.maapp .mx-team.mx-team-coque .mx-team-wl{overflow:visible}
+.maapp .mx-team.mx-team-coque .mx-team-wl .mx-team-list{overflow:visible}
+.maapp .mx-team.mx-team-coque .mx-team-wr{position:sticky;top:0;min-height:min(760px,calc(100vh - 160px));justify-content:center}
+.maapp .mx-team.mx-team-coque .mx-team-wl .mx-team-newfab{position:sticky;bottom:84px;align-self:flex-end;margin-right:16px}

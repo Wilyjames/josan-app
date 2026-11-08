@@ -7,7 +7,7 @@
 //  TeamGruppen D8/G7 ; MaFuerDich) — DÉCIDÉ : la forme maquette du fil ouvert reste à convertir,
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
@@ -24,6 +24,15 @@ function Zurueck({ onZurueck, tt }) {
   return <button type="button" className="btn-ghost" data-anker="ma-team-b1.zurueck" onClick={onZurueck}>‹ {tt("Zurück")}</button>;
 }
 
+// bureau (≥ 1024 px, comme la palette) : liste | volet ; le fil s'ouvre dans le volet droit
+const BREIT = "(min-width: 1024px)";
+function useBreit() {
+  const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BREIT) : null;
+  const [b, setB] = useState(() => !!(mq && mq.matches));
+  useEffect(() => { if (!mq) return undefined; const f = (e) => setB(e.matches); mq.addEventListener("change", f); return () => mq.removeEventListener("change", f); }, [mq]);
+  return b;
+}
+
 function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = false, einreichen = null, onDisposition = null, onMitteilungen = null, tt = (s) => s }) {
   const [ansicht, setAnsicht] = useState("list");   // list | todo | sent | fil | alle | gruppen
   const [aktiv, setAktiv] = useState(null);
@@ -33,6 +42,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke });
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
   const gesendet = useTeamMaGesendet(name);
+  const breit = useBreit();
   const zurueck = useCallback(() => { setAktiv(null); setAnsicht("list"); setMarke((m) => m + 1); }, []);
 
   const oeffne = useCallback(async (z) => {
@@ -59,10 +69,9 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
     setAnsicht("list");
   }, [onMitteilungen]);
 
-  if (ansicht === "fil" && aktiv) {
-    return <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
-      onZurueck={zurueck} onDirekt={() => {}} onEinreichen={einreichen ? (e) => einreichen(e) : null} />;
-  }
+  const fil = ansicht === "fil" && aktiv ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
+    onZurueck={zurueck} onDirekt={() => {}} onEinreichen={einreichen ? (e) => einreichen(e) : null} /> : null;
+  if (fil && !breit) return fil;
   if (ansicht === "alle") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
   if (ansicht === "gruppen") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
   if (ansicht === "sent") return <TeamGesendet gruppen={gesendet || []} />;
@@ -75,7 +84,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
     {fehler && <p className="ma-team-b1-fehler" role="alert">{fehler}</p>}
     <TeamChats zeilen={zeilen} zahlen={{ ...zahlen, fuerDich: offen.n, mitteilungen: 0 }} held={held} nurLesen={nurLesen}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={() => einreichen && einreichen({ seg: "neu" })}
-      onAntraege={() => einreichen && einreichen({ tab: "antraege" })} />
+      onAntraege={() => einreichen && einreichen({ tab: "antraege" })} breit={breit} rechts={fil} />
   </>);
 }
 
