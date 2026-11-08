@@ -1136,3 +1136,10 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B1-r2 recyclée → B1-r3 (session_013TyqLEzwa28Q2pdxHEPzVa), à repartir de 570b53b957. Verdict responsive de C.rel-css transmis.
 - B2 : viewAs accepté (e4338bfacb). Coque 0908ee339e diffusée.
 - URGENT : trou state:antraege → B.k5 250600.
+
+## 05:16Z (veille horaire)
+- 250600 (faille state:antraege confirmée par C.aud-droits 2po4 et appuyée par C hfis) : B.k5 en priorité 1, avec la liste de contrôle complète, y compris state:sonstige_antraege (fa7g). A est saisi pour une pose avec 260400 (5k7h).
+- Team MA : décision de A (zuax), couleurs aux jetons MA et mise en page selon team.png, transmise à B1-r3 (97ij). Y sont joints : la coque b4caf65a6e avec MaKopfSlot, md-i à remplacer par svg.mx-i, le banc M-quittung (C.aud-droits mkfv) et le 6q0z.
+- B2 : sous-écrans ACCEPTÉS (C.rel-k4 ftum/rpo8). Restent m1 (couleurs) et m2 (mx-sysm). Réserve de train : maTeamB1 doit être restauré depuis claude/ma-design-b1 (x2lz).
+- B3 : coque b4caf65a6e à fusionner à la place de 0908ee339e, référence bureau ramenée ×1/1,083 (s7qc).
+- Windows: B1-r3 and B3 running; B.ma2 rebuilding on a0914353a; B.k5 and B2 woken; B.k7-r waiting for A's pose; B.ma3 waiting for C.rel-cets.
