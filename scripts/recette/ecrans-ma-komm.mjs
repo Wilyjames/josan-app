@@ -177,10 +177,8 @@ async function maGestes(pa, ecran) {
     await versuche(g, "Urlaub beantragen ouvre", async () => { const b = await knopf(pa, /Urlaub beantragen/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
   } else if (ecran === "chat") {
     for (const t of ["Für dich", "Mitteilungen", "Chats"]) await versuche(g, `rubrique ${t}`, async () => { const b = await knopf(pa, new RegExp(`^\\s*${t}`)); if (!b) return false; await b.click(); await pa.waitForTimeout(600); });
-    await versuche(g, "fil BS-014 : envoyer", async () => {
-      const b = await knopf(pa, /BS-014 Nordring/); if (!b) return false; await b.click(); await pa.waitForTimeout(900);
-      return senden(pa, "body", "MA BS-014");
-    });
+    await versuche(g, "fil BS-014 : ouvrir", async () => { const b = await knopf(pa, /BS-014 Nordring/); if (!b) return false; await b.click(); await pa.waitForTimeout(900); });
+    if (g[g.length - 1].ok) await versucheSenden(g, "envoyer fil BS-014", pa, "body", "MA BS-014");
   } else if (ecran === "tank") {
     await versuche(g, "Neue Anfrage ouvre", async () => { const b = await knopf(pa, /Neue Anfrage/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
   } else if (ecran === "material") {
@@ -204,8 +202,9 @@ async function maOeffnen(pa, ecran) {
 
 // ---------- envoi (KOMM et fil MA) ----------
 async function senden(pa, scope, marque) {
-  const ta = pa.locator(`${scope} textarea#text, ${scope} textarea`).filter({ visible: true }).first();
-  const go = pa.locator(`${scope} #go`).first();
+  // KOMM : textarea#text + #go ; MA (Team) : <input aria-label="Nachricht"> + <button aria-label="Senden">.
+  const ta = pa.locator(`${scope} textarea#text, ${scope} textarea, ${scope} input[aria-label="Nachricht"], ${scope} input[placeholder^="Nachricht"]`).filter({ visible: true }).first();
+  const go = pa.locator(`${scope} #go, ${scope} button[aria-label="Senden"]`).filter({ visible: true }).first();
   const sperre = await pa.locator(scope).filter({ hasText: /Nur lesen|nur lesen|Nur-Ansicht|nicht lesbar/ }).count().catch(() => 0);
   const hatTa = (await ta.count()) > 0 && (await ta.isEnabled().catch(() => false));
   if (!hatTa) {
