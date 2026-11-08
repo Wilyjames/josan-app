@@ -1193,3 +1193,7 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 ## 06:12Z
 - kopfzeile-viewas badd364a9a ACCEPTÉ par C.aud-droits (lsqs), à condition que la ligne App.jsx:19795 soit posée ; jeton relancé chez A. C.rel-dt attendu.
 - B.k7-s : e, c, b verts ; RENDU à venir. B3 : bundle EXIT 0, vitest en cours. Jetons --mx-fs-* demandés à A/A1 (8x5o).
+
+## 06:16Z
+- B.k5 : 250500 et 250600 sur coord/ma-heute-srv-k5 @ 59cc603f18. RENDU chez C.aud-droits ; pose prévue dans cet ordre. Ensuite, la taille de uk-bedarf avant d écrire.
+- B3 : Verlauf de Material à 7 lignes, à trancher par A (ajv1) ; QR réel gardé.
