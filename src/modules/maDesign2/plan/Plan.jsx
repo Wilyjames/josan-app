@@ -35,7 +35,6 @@ import { avKlasse, mq2StilEinsetzen } from "../stil.js";
 // eslint-disable-next-line react-refresh/only-export-components
 export const MQ2_MANQUE_PLAN = Object.freeze([
   "Knopf « 📍 Ich bin vor Ort » (Check-in mit Zeitstempel, sonstige_antraege.checkins) : die Präsenz « vor Ort » schreibt state:anwesen + ma_checkin_status (D2) ; der Check-in-Zeitstempel bleibt bei Heute (checkinAusfuehren braucht den Antrags-Hook, A1)",
-  "Leere Woche, Knopf « Meine Verfügbarkeit » : führt in den Profil-Reiter (C1) — hier ohne Ziel, inert",
   "Avatare der Kollegen : Initialen, Farbe nach Reihenfolge (kein Profilbild am Plan)",
 ]);
 
@@ -170,9 +169,9 @@ export function Plan({ k }) {
     </div>
   );
 
-  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer /></div></div>;
+  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.onProfil || null} /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer /><div className="mx-q-luft" /></div></div>;
+    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer onProfil={k.onProfil || null} /><div className="mx-q-luft" /></div></div>;
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
@@ -277,12 +276,15 @@ export function Plan({ k }) {
   );
 }
 
-function Leer() {
+/** Semaine vide : « Meine Verfügbarkeit » ouvre la Verfügbarkeit du Profil, par le chemin de Heute (« Verfügbarkeit
+ *  pflegen » → onProfil("ma-verfuegbarkeit"), App.jsx) ; sans chemin (onProfil absent), le bouton n'est pas montré. */
+function Leer({ onProfil = null }) {
   return (
     <div className="mx-card mx-pl-empty">
       <span className="mx-tic mx-q-gold">{KAL}</span>
       <b>{tt("Diese Woche hast du keine Einsätze.")}</b>
       <small>{tt("Sobald die Einsatzplanung dir den Plan schickt, steht die Woche hier. Bis dahin: trag im Profil ein, wann du kannst.")}</small>
+      {onProfil && <button className="mx-btn line" data-anker="ma-plan-verfuegbarkeit" onClick={() => onProfil("ma-verfuegbarkeit")}>{KAL}{tt("Meine Verfügbarkeit")}</button>}
     </div>
   );
 }
