@@ -92,6 +92,25 @@ describe("② ma inconnu ou mal formé", () => {
   });
 });
 
+// doublon de mitarbeiter_id : un Testkonto PLUS ANCIEN et un profil non-MA plus ancien portent « anna-a » ;
+// le résolveur applique team_postfach_ma, c'est donc le vrai MA (Anna) qui est atteint (remarque F rel-trig xpq8, C 2jrv).
+async function doublons() {
+  const alt = "2020-01-01T00:00:00Z";
+  const t = "00000000-0000-4000-8000-00000000d0b1", v = "00000000-0000-4000-8000-00000000d0b2";
+  await db.query("insert into auth.users (id, email) values ($1, 'anna.alt@josan-test.invalid'), ($2, 'anna.buero@t2k.test')", [t, v]);
+  await db.query(`insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv, created_at) values
+    ($1, 'anna.alt@josan-test.invalid', 'mitarbeiter', 'anna-a', 'Testkonto', true, $3),
+    ($2, 'anna.buero@t2k.test', 'verwaltung', 'anna-a', 'Büro', true, $3)`, [t, v, alt]);
+}
+describe("②b doublon de mitarbeiter_id", () => {
+  it("Testkonto et profil non-MA plus anciens sur « anna-a » : c'est Anna (le vrai MA) qui est résolue", async () => {
+    const u = await rufen("tom", "select public.team_schulungen_lesen($1::uuid) r", [id("anna")]);
+    const m = await inTx(async () => { await doublons(); return rufen("tom", "select public.team_schulungen_lesen(p_ma => 'ma:anna-a') r"); });
+    expect(Array.isArray(u)).toBe(true);
+    expect(m).toEqual(u);
+  });
+});
+
 describe("③ droits", () => {
   it("surcharges : anon non, authenticated et service_role oui, SECURITY DEFINER, search_path '' ; elles appellent la fonction uuid", async () => {
     for (const [i, f] of POSTFACH_MA.RPC.entries()) {
@@ -139,5 +158,21 @@ describe("mutants", () => {
       select p.id from public.profiles p where p.mitarbeiter_id = substr(p_ma, 4) and public.team_postfach_ma(p.id) limit 1 $$`,
     () => rufen("anna", "select public.team_schulungen_lesen(p_ma => 'ma:niemand-x') r"));
     expect(Array.isArray(r)).toBe(true);
+  });
+  it("M4 filtre team_postfach_ma ôté du résolveur : le Testkonto plus ancien est pris, Kein Mitarbeiter (22023)", async () => {
+    const def = (await eins(db, "select pg_get_functiondef('public.team_postfach_ma_ref(text)'::regprocedure) d")).d;
+    const filtre = " and public.team_postfach_ma(p.id)";
+    expect(def).toContain(filtre);
+    const r = await mutant(def.replace(filtre, ""), async () => {
+      await doublons();
+      // savepoint : sans lui, le reset role d'als échoue (25P02) et masque le code
+      await db.exec("savepoint m4");
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: id("tom"), role: "authenticated" })]);
+      await db.exec("set local role authenticated");
+      const res = await db.query("select public.team_schulungen_lesen(p_ma => 'ma:anna-a') r").then((x) => x.rows[0].r, (e) => e.code);
+      await db.exec("rollback to savepoint m4");
+      return res;
+    });
+    expect(r).toBe("22023");
   });
 });

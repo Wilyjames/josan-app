@@ -76,5 +76,11 @@ team-gruppen, team-ma-dispo-k7, team-t2k, team-reaktionen, w4, w2/m02, wache1, m
   délégation à la fonction uuid (inconnu → nil uuid : 22023 pour qui a le droit, 42501 sinon). _vertrag POSTFACH_MA (ajout).
   Banc postfach-aktionen-ma 18/18 ; KS2_ROT=1 17/18 rouges ; mutants M1-M3 tués. vergleich EXIT 0. ESLint 0.
   Gardes sur 978d4e8968 : 2753/2754, seul r332 (banc de temps, 100 ms contre 96) rouge sous charge, rejoué seul EXIT 0.
-- REPRENDRE ICI : RENDU 270700 (978d4e8968 + TABLEAU) envoyé à B. Attendre les verdicts rel-trig / aud-droits sur 270600 et
+- (fait) RENDU 270700 (978d4e8968 + TABLEAU) envoyé à B. Attendre les verdicts rel-trig / aud-droits sur 270600 et
   270700 ; A pose au staging. Rien à coder d'ici là.
+
+- (fait) 08.11 B.ks2-f : remarque F rel-trig xpq8 (C 2jrv) — le filtre team_postfach_ma était DÉJÀ dans team_postfach_ma_ref
+  depuis 978d4e8968 : 270700 inchangé. Ajouté au banc postfach-aktionen-ma : ②b doublon de mitarbeiter_id (Testkonto plus
+  ancien + profil non-MA plus ancien sur « anna-a ») → Anna résolue ; M4 filtre ôté → 22023. Filtre ôté dans 270700 : 2 rouges.
+  Banc 20/20 ; KS2_ROT=1 19/20 rouges. vergleich EXIT 0. ESLint 0. Gardes EXIT 0 (77 fichiers, 880 tests).
+- REPRENDRE ICI : RENDU (banc doublon) envoyé à B. Attendre les verdicts ; A pose au staging. Rien à coder d'ici là.
