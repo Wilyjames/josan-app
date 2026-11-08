@@ -9,6 +9,7 @@ import { paletteTeam, paletteGruppenMeine } from "../paletteTeam.js";
 import { chatsZeilen } from "../chatsZeilen.js";
 import { versenPlan } from "../../maDesign2/paletteVersen.js";
 import { paletteWelt } from "../../ma-design/seedPalette.js";
+const TEAM_UHR = new Date("2026-11-09T05:30:00Z"), HEUTE_FREI_UHR = new Date("2026-11-08T08:00:00Z");
 const R = join(dirname(fileURLToPath(import.meta.url)), "../..");
 describe("Team MA · source palette gardée", () => {
   it("hors monde palette : null (la prod est inchangée)", () => { expect(paletteTeam(false)).toBe(null); expect(paletteGruppenMeine(false)).toBe(null); });
@@ -21,7 +22,7 @@ describe("Team MA · source palette gardée", () => {
     expect(s.zahlen).toEqual({ fuerDich: 14, mitteilungen: 20 });
   });
   it("team_gruppen_meine (monde palette) : l'Unterweisung de MA-13 { typ, offen > 0, frist ISO, thema }", () => {
-    const g = paletteGruppenMeine(true).gruppen.find((x) => x.typ === "unterweisung");
+    const g = paletteGruppenMeine(true, TEAM_UHR).gruppen.find((x) => x.typ === "unterweisung");
     expect(g).toMatchObject({ typ: "unterweisung", frist: "2026-11-10", thema: "Arbeiten im Gleisbereich" }); expect(g.offen).toBeGreaterThan(0);
   });
   it("gruppen.js : la source palette passe AVANT le magasin de démo, par import DYNAMIQUE (jamais statique : le seed ne va pas en prod)", () => {
@@ -44,5 +45,9 @@ describe("Team MA · source palette gardée", () => {
     expect(geaendert.every((z) => /^(chat:konv:|abteilungChat : )/.test(z))).toBe(true);
     // les clés qui portent « : » dans le monde : listées, aucune autre que chat:konv:
     expect(Object.keys(w.demoStates).filter((k) => k.includes(":")).every((k) => /^chat:konv:/.test(k))).toBe(true);
+  });
+  it("B1-r8 (A lw6p) : chaque écran à l'heure de son image — à l'heure de heute-frei aucun groupe g-unt dans Für dich ; à l'heure Team il est là", () => {
+    expect(paletteGruppenMeine(true, HEUTE_FREI_UHR).gruppen.filter((x) => x.typ === "unterweisung")).toEqual([]);
+    expect(paletteGruppenMeine(true, TEAM_UHR).gruppen.filter((x) => x.typ === "unterweisung")).toHaveLength(1);
   });
 });

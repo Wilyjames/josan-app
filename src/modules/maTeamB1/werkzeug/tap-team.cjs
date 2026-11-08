@@ -194,6 +194,15 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         if (ps.pos !== "fixed" || ps.y !== 0) R.push({ art: "b2-fix-" + art, was: `position ${ps.pos}, en-tête à y=${ps.y} après défilement` });
         await p.evaluate(() => { document.getElementById("b2-pos")?.remove(); });
       }
+      // B1-r8 (A q8vn) : la recherche Team (champ + croix) a une zone de touche ≥ 44 px
+      await p.evaluate(() => { document.getElementById("b2-host")?.remove(); });
+      await p.addScriptTag({ type: "module", content: `import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
+        const w = document.createElement("div"); w.id = "b2-host"; w.style.cssText = "position:fixed;top:140px;left:0;width:min(100vw,390px);z-index:99999;background:var(--grund,#fff)";
+        const d = document.createElement("div"); d.className = "maapp"; w.appendChild(d); document.body.appendChild(w);
+        await monteIn(d, "${BASIS}/src/modules/maTeamB1/__vorschau__/VTeamSuche.jsx?" + Date.now()); window.__sucheOk = 1;` });
+      await p.waitForFunction(() => window.__sucheOk === 1 && document.querySelector("#b2-host .mth-suche input"), null, { timeout: 30000 });
+      await zone("#b2-host .mth-suche input", "suche-input"); await zone("#b2-host .mth-suche button", "suche-leeren");
+      await p.evaluate(() => { document.getElementById("b2-host")?.remove(); });
       // B1-r5 : le bandeau push seul, au-dessus de tout (la zone de touche se prouve sans la coque autour)
       await p.addScriptTag({ type: "module", content: `import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
         const w = document.createElement("div"); w.style.cssText = "position:fixed;top:140px;left:0;width:min(100vw,390px);z-index:99999;background:var(--grund,#fff)";
