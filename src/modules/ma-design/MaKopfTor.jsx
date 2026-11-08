@@ -18,6 +18,7 @@ import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
+import { usePaletteSaatBereit } from "./paletteSaat.js";
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -67,6 +68,11 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   // « 🌙 Nicht stören » : la même lecture que KopfZeile (maHeute), dite dans la ligne de date de la palette.
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
+  // A 14:22Z (DÉCIDÉ) : la bannière de la cloche n'annonce que les avis arrivés APRÈS le premier chargement ; ceux déjà là
+  // se voient par la pastille. La cloche le fait déjà (ankunft.js : sa première lecture est la base). Dans le monde palette
+  // (DEV), le semis écrit encore ses avis après le montage (« Schicht erfasst », demoWeltRest, +3,7 s) : la cloche ne s'y
+  // monte qu'une fois le semis fini, pour que sa première lecture les trouve DÉJÀ LÀ. En production : toujours vrai.
+  const saatBereit = usePaletteSaatBereit();
   const jetzt = new Date();
   let phase, frei = false;
   try { const alle = daten ? heuteSchichten(daten, name, meId, jetzt) : null; frei = !!alle && !alle.length;
@@ -110,7 +116,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
           : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>}
       </span>
       <KopfSlotPlatz />
-      {nurTitel ? null : glocke}
+      {nurTitel || !saatBereit ? null : glocke}
       {nurTitel ? null : <button type="button" className="mx-avb no-print" data-anker="ma-kopf-menu" aria-haspopup="dialog" aria-expanded={menu}
         title={menuWort} aria-label={menuWort} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>}
     </header>
