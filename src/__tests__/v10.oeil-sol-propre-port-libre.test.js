@@ -92,7 +92,11 @@ let BAU_FEHLER = null;
 beforeAll(() => {
   if (existsSync(join(repo, "dist", "index.html"))) return;
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-  const b = spawnSync(npm, ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 280000, shell: process.platform === "win32" });
+  // NODE_ENV=production : vitest pose NODE_ENV=test, que l'enfant heriterait ; vite construit alors en
+  // mode test (268 fichiers dans assets/) et le plugin assetGrenze (scripts/lib/chunk-plan.mjs, MAX_ASSETS 140)
+  // refuse — 3 rouges seuls, sans collision de port (B.rouges / B.sondes, 08.11.2026). Le deploiement construit
+  // sans NODE_ENV=test : c'est cette construction-la que le banc doit servir. MAX_ASSETS n'est pas touche.
+  const b = spawnSync(npm, ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 280000, shell: process.platform === "win32", env: { ...process.env, NODE_ENV: "production" } });
   const fin = `${b.stdout || ""}\n${b.stderr || ""}`.slice(-1500);
   if (b.status !== 0) BAU_FEHLER = `dist/ absent et \`npm run build\` a echoue (statut ${b.status}${b.error ? ", " + b.error.message : ""}) :\n${fin}`;
   else if (!existsSync(join(repo, "dist", "index.html"))) BAU_FEHLER = `npm run build n'a pas produit dist/index.html :\n${fin}`;
