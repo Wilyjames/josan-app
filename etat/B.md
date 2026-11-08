@@ -1280,3 +1280,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B3 bancs ACCEPTÉS (y68q) ; HeuteBrut mort → A1 ; todoKarten:59 et eslint +1 → A.
 - B.k5 : charte schrift +2/klassen +6 de ma-v22-k5 à corriger (wyz8).
 - B1-r4 : jetons posés c73f71bfb1, jeton App L663/L20012 réactivé → 29 px, 4 styles, cibles, branchement, seed Gleisbereich (swxh).
+
+## 07:41Z
+- B1-r4 recyclée (304k), tête de0a05c0a7 poussée, archivée. B1-r5 ouverte (session_013TyqLJdCj5nq7KGbDqycxA, Sonnet) sur REPRENDRE ICI.
