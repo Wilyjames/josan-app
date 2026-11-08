@@ -8,7 +8,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 6 | 17 |
 | `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 53 | 529 |
-| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 125 | 579 |
+| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 124 | 577 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
 **au code de sortie nu**.
@@ -33,9 +33,9 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 3 310 |
+| `data-anker="…"` littéral | 3 317 |
 | dont au schéma K16 (`data-id` à côté) | 189 |
-| `data-anker={… + …}` **cuite** | 244 |
+| `data-anker={… + …}` **cuite** | 245 |
 | `data-testid={… + …}` **cuite** | 59 |
 
 La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
@@ -46,8 +46,8 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 184 |
-| noms distincts | 160 |
+| lignes dans les trois tables | 183 |
+| noms distincts | 159 |
 | dont cités dans plus d’un lot | 24 |
 | **ancres d’app à poser** | **41 noms, 238 citations** |
 | dont sur un écran que le Drehbuch ne déclare pas sans écran | **237** |
