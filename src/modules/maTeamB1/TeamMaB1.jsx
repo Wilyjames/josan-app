@@ -38,6 +38,9 @@ import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
 import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
+// FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
+import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
+import { blattZiel } from "./antraegeBlatt.js";
 
 function Zurueck({ onZurueck, tt }) {
   return <button type="button" className="btn-ghost" data-anker="ma-team-b1.zurueck" onClick={onZurueck}>‹ {tt("Zurück")}</button>;
@@ -65,6 +68,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const [unter, setUnter] = useState(null);   // (d) le sous-écran de B2 ouvert : { art, id }
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
+  const [blatt, setBlatt] = useState(false);   // FIX-TEAM n°5 : la feuille « Anträge & Belege »
   const michId = (me && me.id) || null;
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
@@ -99,7 +103,9 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   }, [zeilen, tt, nurLesen]);
 
   // B1-r3 : l'onglet Anträge de l'app s'appelle « antr » (App.jsx L20023) — « antraege » menait à un écran vide.
-  const antraege = useCallback(() => einreichen && einreichen({ tab: "antr" }), [einreichen]);
+  // FIX-TEAM n°5 : le geste de l'en-tête ouvre la feuille palette ; « Meine Anträge » (Gesendet) garde l'onglet antr.
+  const meineAntraege = useCallback(() => einreichen && einreichen({ tab: "antr" }), [einreichen]);
+  const antraege = useCallback(() => { if (!nurLesen) setBlatt(true); }, [nurLesen]);
   // DÉCIDÉ : « Neue Nachricht » ouvre le fil MA ↔ Disposition (sendDispo de prod) parce que App.jsx ignore { seg } (geste mort)
   // et que la feuille « destinataire » de la maquette n'existe pas encore — le plus réversible, sans écriture.
   const neu = useCallback(() => { if (nurLesen) return; setDispoThema("allgemein"); setAktiv(null); setAnsicht("dispo"); }, [nurLesen]);
@@ -120,6 +126,16 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
     setVoll(false); setAktiv({ art: "abteilung", konvId, abteilung: { id: abteilungId, label: (z && z.titel) || label }, vorlage: text || "" }); setAnsicht("fil");
   }, [zeilen, name, tt]);
+  // FIX-TEAM n°5 : une entrée de la feuille → le vrai formulaire (App.jsx), le fil Dispo, ou le fil de son Abteilung
+  const wahl = useCallback((e) => {
+    setBlatt(false);
+    const z = blattZiel(e, { nurLesen });
+    if (!z) return;
+    if (z.art === "dispo") { setDispoThema(z.topic); setAktiv(null); setAnsicht("dispo"); return; }
+    if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
+    zurAbteilung(z);
+  }, [nurLesen, einreichen, zurAbteilung]);
+  const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} /> : null;
   const fil = ansicht === "fil" && aktiv && !voll ? <TeamFil key={aktiv.konvId} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onVoll={() => setVoll(true)} /> : ansicht === "fil" && aktiv ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onDirekt={() => {}} onEinreichen={(e) => {
@@ -143,10 +159,10 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const fdZahl = fd.daten ? fd.daten.n : offen.n;
   const kopf = { zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
-  if (ansicht === "sent") return <TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} onOeffne={antraege} {...kopf} />;
+  if (ansicht === "sent") return <><TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />{blattEl}</>;
   if (ansicht === "todo") {
-    return <TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} {...kopf}
-      onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />;
+    return <><TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} {...kopf}
+      onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />{blattEl}</>;
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}
@@ -154,6 +170,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}
       onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} />
+    {blattEl}
   </>);
 }
 
