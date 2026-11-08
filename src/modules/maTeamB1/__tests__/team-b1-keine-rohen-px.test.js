@@ -49,7 +49,7 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     expect(c).toMatch(/\.mx-team \.mx-team-held \.mx-acts\{flex-wrap:nowrap;justify-content:flex-start[;}]/);
     expect(c).toMatch(/\.mx-acts>\.mx-btn\{[^}]*flex:none;width:auto;/);
     expect(c).toMatch(/\.mx-acts>\.mx-btn:first-child\{background:var\(--mx-auf-nacht\)/);
-    expect(c).toMatch(/\.mx-acts>\.mx-btn:last-child\{background:transparent;/);
+    expect(c).toMatch(/\.mx-acts>\.mx-btn:last-child\{background:color-mix\(in srgb,var\(--mx-auf-nacht\) 12%,transparent\);/);
   });
   it("⑤ héros (B1-r6, team.png) : surtitre en casse normale, pilules de 37 px, dégradé foncé→clair, compteur du pied en disque blanc, pastille « Wähle einen Chat » de 56 px", () => {
     const c = ohneKommentar(lies("team-b1.css"));

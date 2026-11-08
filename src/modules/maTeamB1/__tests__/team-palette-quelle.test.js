@@ -40,7 +40,8 @@ describe("Team MA · source palette gardée", () => {
     const geaendert = Object.keys(w.demoStates).map((k) => [k, (versenPlan({ paletteWelt: true, demoStates: { [k]: w.demoStates[k] } })[0] || [])[0]])
       .filter(([k, neu]) => neu && neu !== avant(k) && k !== "urlaubKonto").map(([k, neu]) => k + " : " + avant(k) + " → " + neu);
     expect(geaendert.length).toBeGreaterThan(0);   // la règle agit (au moins le fil Schicht-Chat BS-014)
-    expect(geaendert.every((z) => /^chat:konv:/.test(z))).toBe(true);
+    // B1-r6 : A (coque, paletteVersen) range aussi `abteilungChat` sous la clé de SON fil (chat:konv:a_<abt>_<ma>) : seule autre clé qui change, et c'est la sienne
+    expect(geaendert.every((z) => /^(chat:konv:|abteilungChat : )/.test(z))).toBe(true);
     // les clés qui portent « : » dans le monde : listées, aucune autre que chat:konv:
     expect(Object.keys(w.demoStates).filter((k) => k.includes(":")).every((k) => /^chat:konv:/.test(k))).toBe(true);
   });

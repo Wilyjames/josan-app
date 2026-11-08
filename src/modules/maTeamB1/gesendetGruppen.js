@@ -12,8 +12,10 @@ import { antragZiel } from "../antraege/logic.js";
 //  La teinte de l'avatar d'Abteilung : un JETON MA par destinataire (B1-r2, rejet C.rel-k4 M2 : plus de
 //  teinte inventée ; team-abteilungen.css retiré), indexé par le libellé que donne antragZiel.
 const JETON = Object.freeze({
-  Verwaltung: "--lila", Lohnbuchhaltung: "--st-warn", Einsatzleitung: "--st-info", "LN-Management": "--mx-gold-tief",
-  Kraftstoff: "--st-gefahr", Materialwirtschaft: "--mx-nacht3", Qualitätsstelle: "--lila", Fuhrpark: "--tx-body", Disposition: "--st-ok",
+  // B1-r6 (A cpl2, coque b5874232f3) : les cinq Abteilungen de team.png lisent les jetons --mx-team-abt-{kr,qu,ei,ma,ve}-fg (clair ET sombre, ≥ 4,5:1 avec leur -bg) ;
+  // le fond est le teinté de --c que pose la palette (.mx-cav.t, 14 %), à ≤ 7 niveaux du -bg de l'image : pas de règle de plus (borne « < 80 règles »).
+  Verwaltung: "--mx-team-abt-ve-fg", Lohnbuchhaltung: "--st-warn", Einsatzleitung: "--mx-team-abt-ei-fg", "LN-Management": "--mx-gold-tief",
+  Kraftstoff: "--mx-team-abt-kr-fg", Materialwirtschaft: "--mx-team-abt-ma-fg", Qualitätsstelle: "--mx-team-abt-qu-fg", Fuhrpark: "--tx-body", Disposition: "--st-ok",
 });
 export const gruppenFarbe = (label) => `var(${JETON[label] || "--tx-muted"})`;
 export const gruppenKurz = (label) => String(label || "").slice(0, 2).toUpperCase();
