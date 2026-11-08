@@ -105,7 +105,7 @@ describe("KONF2 · S37 ⓪ — le banc regarde vraiment quelque chose", () => {
     expect(APP.length).toBeGreaterThan(brut.length * 0.50);
     expect(APP.length).toBeGreaterThan(400000);
     expect(APP).toMatch(/const\[screen,setScreen\]=useState\("landing"\);/);      // haut du fichier
-    expect(APP).toMatch(/function MaAntraege\(\{antraege,name,setModal,/);        // bas du fichier
+    expect(APP).toMatch(/function MaAntraege\(\{onTeam,antraege,name,setModal,/);        // bas du fichier ; B3 (08.11.2026, jeton de A) : + onTeam en tête (montage Tank)
     expect(NAVI.length).toBeGreaterThan(2000);
     expect(COFFRE.length).toBeGreaterThan(2000);
     expect(KONTEN.length).toBeGreaterThan(2000);
@@ -245,7 +245,7 @@ describe("KONF2 · S37 ⑤ — ce que la vue empruntee confirme, et ce qu'elle n
     // partout ou `MaAntraege` se rend, vue empruntee comprise.
     expect(APP).toMatch(/<div className="antr-btns four antr-separated">/);
     // 07.11 T2-a v20 (recalage nommé) : le même montage sert l'onglet Tank (nur="kraftstoff").
-    expect(APP).toMatch(/\(tab==="antr"\|\|tab==="tank"\)&&<MaAntraege key=\{tab\} nur=\{tab==="tank"\?"kraftstoff":null\} antraege=\{antraege\}[\s\S]{0,260}?nurLesen=\{nurLesen\}/);
+    expect(APP).toMatch(/\(tab==="antr"\|\|tab==="tank"\)&&<MaAntraege onTeam=\{\(\)=>setTab\("chat"\)\} key=\{tab\} nur=\{tab==="tank"\?"kraftstoff":null\} antraege=\{antraege\}[\s\S]{0,260}?nurLesen=\{nurLesen\}/);
   });
 
   it("…mais l'ECRITURE y est fermee : la moitie « depot » de S37 ne peut pas s'y mesurer", () => {
