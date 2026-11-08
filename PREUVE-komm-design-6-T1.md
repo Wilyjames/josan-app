@@ -118,3 +118,12 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
   - K3 (règle CSS data-kopf="zu" neutralisée) reste vert dans vitest. C'est l'affaire des captures et de team-taps (k4, dt). Mineur.
 - Mineurs précédents levés : .km-antw .ib en jetons ; .km-umfrage désormais couvert (banc kmFehlend avec mutant) ; QUICK 7.
 - Verdict, pour ma part : ACCEPTÉ.
+
+## KOMM-9 · e9a3d8560c (za4z), contient KOMM-10 0b1a et la base 0b072c4552
+- Invariants OK. klassen 1 (.mc-frist, appartient à 1b) et schrift 34 (appartient à B1) : 0 nouveau. Le banc lit kommRubriken.css, qui ne contient aucun px.
+- ESLint 0. Build 0. dist sans kommWelt, komm-u1 ni Glatteis.
+- dispoteam + chat + notifications + gate-sweep + team-dispo-server-k7 + d1 : 1462 + 1 skip. **gate-sweep est VERT sur cette tête.** ChatTermin (rouge hérité de KOMM) est vert.
+- Mutants :
+  - E8 : ligne « Quelle · n von m » réduite au nom → rouge, tué ;
+  - P1 (::after du pied retiré) et P2 (zone à 100 % au lieu de --tap) → VERTS. La cible 44 du pied Benachrichtigungen n'est éprouvée par aucun banc statique. Mineur, à mesurer par css.
+- Verdict : ACCEPTÉ pour ma part.
