@@ -137,3 +137,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B3-r3 (OUVERTE 15:52Z, Sonnet) | session_013TyqLEA2k2AJocetT7J11v | semis Material/Fuhrpark, FINITIONS 8/9/15/17/21/22/28/42/46, p1 Material | claude/ma-design-b3 depuis 38c355cba4 | k4, css, css2, cets |
 | B.c1-h (ARCHIVÉE 15:53Z, RECYCLE c1 c19908d464 / c2 582da6f3af) | session_013TyqLEX7zoxMs2QxUQDf3m | Profil | | |
 | B.c1-i (OUVERTE 15:52Z, Opus) | session_013TyqLG3hYkApFMHKN6udfs | train-r35, mq2-urlaub, FINITIONS 13/14/18/25/35 | claude/ma-design-c1 et c2 depuis c199/582d | k4, css2, cets2, aud |
+- 16:05Z GEL : TOUTES les fenêtres B sont archivées (B1-r9, B3-r3, B.c1-i, B.hex-digue, B.droits, B.sondes, B.r33, B.reseau, B.fin16, B.rouges). Têtes finales : b1 98cb2ce3e2, b3 38c355cba4, c1 c19908d464, c2 582da6f3af, hex 03ba31735e, droits a0cc0052c8, sondes 88eef738c7, r33 696b304854, tableau 98432ff65a.
