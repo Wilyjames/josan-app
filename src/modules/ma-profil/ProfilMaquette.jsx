@@ -47,6 +47,7 @@ import { fgPlanGeaendert } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import { BUERO_SPALTEN } from "./spalten.js";
 import { PROFIL_STIL } from "./profilStil.js";
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -472,7 +473,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>
         <div className="mx-prof-row">
           <span>{tt("Schriftgröße")}</span>
-          <span className="mx-seg">
+          <span className="mx-seg mx-prof-segf">
             <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
             <button disabled title={tt("Schriftgröße")}>{fs + " %"}</button>
             <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>
@@ -684,11 +685,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </div>);
 
   const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg];
+  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, fuss };
   return (
     <>
       <style>{PROFIL_STIL}</style>
       {buero
-        ? <div className="mx-page mx-prof-page"><div className="mx-col">{A.slice(0, 6)}{B}</div><div className="mx-col">{A.slice(6)}{fuss}</div></div>
+        ? <div className="mx-page mx-prof-page">{BUERO_SPALTEN.map((ids, i) => <div className="mx-col" key={i}>{ids.map((id) => alle[id])}</div>)}</div>
         : <div className="mx-page mx-prof-page">{A}{B}{fuss}<div className="mx-prof-end" /></div>}
       {maVorschau && <DateiVorschau file={maVorschau} name={maVorschau.name} onClose={() => setMaVorschau(null)} />}
       {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}

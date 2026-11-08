@@ -29,7 +29,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-inp2.mx-prof-font{max-width:calc(var(--sp-7)*3 + var(--sp-5) + var(--sp-1)/2)}
 .maapp .mx-prof-page .mx-prof-end{height:calc(var(--sp-1)*1.5)}
 .maapp .mx-prof-u .mx-tx small+small{margin-top:calc(var(--sp-1)/2)}
-.maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 1px var(--linie)}
+.maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie)}
 .maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-2);align-items:center}
 .maapp .mx-prof-fgh>:first-child{flex:1 1 calc(var(--sp-7)*3 + var(--sp-1)*1.5);min-width:0}
 .maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
@@ -48,6 +48,16 @@ export const PROFIL_STIL = `
 .maapp.maapp .mx-prof-page .mx-vgrid > .mx-vd.mx-vd{min-width:0}
 .maapp .mx-prof-page .mx-pfs-b:has(> .mx-vgrid){container-type:inline-size}
 @container (max-width:340px){.maapp .mx-prof-page .mx-vgrid{gap:calc(var(--sp-1)*.75)}.maapp .mx-prof-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
+/* Sous 390 px (C.rel-css C1, décision B) : 7 colonnes de 44 px ne tiennent pas (carte de 256 px à 320 < 308). La semaine passe en 4 + 3 :
+   Mo Di Mi Do puis Fr Sa So, ordre des jours conservé, chaque case ≥ 44×44, écart par jeton. Chaque lundi (1re case d'une semaine) rouvre une ligne. */
+@media (max-width:389px){
+  .maapp .mx-prof-page .mx-vgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1)}
+  .maapp .mx-prof-page .mx-vgrid>.mx-vd:nth-child(7n+1){grid-column-start:1}
+}
+
+/* Cible tactile (C.rel-css C1) : « Schrift kleiner / größer » à 44×44 (jeton --mx-ziel), écart par jeton (ils se touchaient). */
+.maapp .mx-prof-page .mx-seg.mx-prof-segf{gap:var(--sp-1)}
+.maapp .mx-prof-page .mx-seg.mx-prof-segf button{min-width:var(--mx-ziel);min-height:var(--mx-ziel)}
 
 /* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
    palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
