@@ -161,7 +161,7 @@ export function Plan({ k }) {
     <div className="mx-wk">
       <button className="mx-ib" aria-label={tt("Vorherige Woche")} disabled={wi === 0} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
       {" "}
-      <span className="mx-wk-c">
+      <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
         <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
       </span>

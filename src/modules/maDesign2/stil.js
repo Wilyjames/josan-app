@@ -40,6 +40,7 @@ export const MQ2_CSS = `
 .maapp .mx-seg.mx-q-rechts{margin-left:auto}
 .maapp .mx-info.mx-q-klein{font-size:var(--mx-fs-sm)}
 .maapp .mx-mnav button.mx-q-ziel{width:${ZIEL};height:${ZIEL};padding:calc((${ZIEL} - var(--sp-6)) / 2);margin:calc((var(--sp-6) - ${ZIEL}) / 2);background-clip:content-box}
+.maapp .mx-wk-c.mx-q-wk b{line-height:1.2}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 
