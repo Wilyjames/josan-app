@@ -163,6 +163,8 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-serveur-2 270700 pxm0 | a9d592ece7 | ACCEPTÉ | 5 surcharges p_ma en délégation SQL pure vers la fonction uuid (gardes inchangées) ; résolveur service_role seul, nil pour un MA inconnu ; 210/210 ; R-filtre/grant/anon/null tués, R-postfach équivalent ; merge 1c0e propre ; 0 design |
 | komm-e8-bezug E8 n/m qoq4 (delta depuis e6a6) | a86030933e | ACCEPTÉ staging, CONDITION avant prod | n/m agrégés au panneau Dispo seul (m = team_ma_konto, n = erledigt ou unterwiesen) ; 212/212 ; N-m-retires, N-profil, N-m0, N-ma-nm, L-purge tués ; N-gruppe et N-retire-msg survivent → 2 bancs dus avant prod ; conflit manifeste seul (union) ; commits partagés = E8 fusionné dans KOMM-9 |
 | ma-design-b1 B1-r7 finale vznf | fdd44550ee | ACCEPTÉ | Contient b1-sous ; montage MaTeamUnterSchirm avec nurLesen aussi au panneau de droite ; 7 mutants B2-r rejoués et tués, 2 équivalents ; 139/139 ; aucun SQL |
+| komm-design KOMM-10 0t77 (fusion KOMM-9 8434, B4+B5) | b6117e0e70 | ACCEPTÉ | B4 postfachAktionen : 7 appels gardés nurAnsicht, défaut fermé, démo sans serveur ; B5 inchangé ; 313/314 ; 12 mutants tués, B-schulungen inatteignable ; remarque : PostfachPanel monté sans nurLesen → B4 inactif (à repasser à l'activation) |
+| komm-e8-bezug E8 condition 3wxy | 56f9ecb2c8 | CONDITION LEVÉE | 270500 = a860 ; N-gruppe et N-retire-msg tués (bancs G/Z) ; 223/223 ; merge 1c0e propre ; 270800 (d28e) à juger à son RENDU |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
