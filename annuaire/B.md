@@ -91,4 +91,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B2-fix | session_013TyqLHnM7weG4DtW1453CF | Sonnet | coord/ma-design-b2-fix | B.b2 | ad00a999b4 ACCEPTÉ (dqj5) | archivé |
 | B.tg | session_013TyqLJAKijKGkFaHNxXamH | Sonnet | coord/termin-garde | B.tg | garde ⑤ ma-chat-termin réécrite (r0yb) → RENDU C.rel-cets | archivé 07:52Z (3830480c17, ACCEPTÉ 9154 + delta prre) |
 | B.perf | session_013TyqLHc8xA7SXDRrwLv6pi | Opus | coord/perf-b1-kosten | B.perf | b1-kosten-perf ③(b) sans monter la borne, mig. prov. 251000 → RENDU C.aud-droits | actif | — ARCHIVÉE 09:00Z
-| B1-r5 | session_013TyqLJdCj5nq7KGbDqycxA | Sonnet | claude/ma-design-b1 (de0a05c0a7) | B.b1 | jetons c73f71bfb1, 29 px, styles, 44 px, branchement L663/L20012, seed Gleisbereich, porte brute → RENDU C.rel-k4/css/cets | actif |
+| B1-r5 | session_013TyqLJdCj5nq7KGbDqycxA | Sonnet | claude/ma-design-b1 (de0a05c0a7) | B.b1 | jetons c73f71bfb1, 29 px, styles, 44 px, branchement L663/L20012, seed Gleisbereich, porte brute → RENDU C.rel-k4/css/cets | actif | — ARCHIVÉE 09:02Z (recyclée)
+| B1-r6 | session_013TyqLG2zNjBPehzzMrTuzZ | ma-design-b1 Team porte < 5 % | tête 65143e8c32 | ouverte 09:01Z |
