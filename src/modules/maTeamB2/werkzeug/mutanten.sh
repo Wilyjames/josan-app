@@ -10,6 +10,7 @@ mut() { # nom fichier sed banc
 mut wache-ladeGruppe $D/useMaGruppe.js 's/if (nurLesen || !gruppeId) return null;/if (!gruppeId) return null;/' team-b2-wache-nurlesen.test.jsx
 mut wache-montage $D/MaTeamUnterSchirm.jsx 's/if (art === "gruppe" \&\& nurLesen) return <NichtInAnsicht onZurueck={onZurueck} \/>;//' team-b2-wache-nurlesen.test.jsx
 mut palette-lesen $D/useMaGruppe.js 's/if (palette \&\& import.meta.env.DEV) return/if (false) return/' team-b2-wache-nurlesen.test.jsx
+mut sakra-wache $D/MaTeamUnterSchirm.jsx 's/if (art === "sakra" \&\& nurLesen) return <NichtInAnsicht[^;]*;//' team-b2-wache-nurlesen.test.jsx
 mut brett-bouton $D/TeamBrett.jsx 's/k.knopf \&\& !nurLesen/k.knopf/' team-b2-wache-nurlesen.test.jsx
 mut px $D/team-b2.css 's/gap:var(--sp-1)/gap:5px/' team-b2-palette-rein.test.js
 mut hex $D/team-b2.css 's/color:var(--tx-muted);font-size/color:#5F656F;font-size/' team-b2-palette-rein.test.js

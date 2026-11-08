@@ -2,6 +2,9 @@
 //  viewAs : team_gruppe_lesen (auth.uid = compte réel) n'est JAMAIS appelé ; ni confirmation, ni « verlassen » ;
 //  l'action impossible est ABSENTE du DOM (pas seulement désactivée). welt=palette : le seed, 0 appel.
 //  Mutant : scripts du dossier werkzeug/wache-mutant.sh (garde ôtée → ce banc doit être ROUGE).
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import MaTeamUnterSchirm from "../MaTeamUnterSchirm.jsx";
@@ -50,6 +53,16 @@ describe("nurLesen : garde au montage", () => {
     const a = { karten: [{ id: "x", titel: "T", text: "t", wer: "D", rolle: "", farbe: "var(--lila)", fuer: "", gelesen: false, erneut: false, knopf: true }], hinweis: null };
     const h = renderToStaticMarkup(<TeamBrett ansicht={a} nurLesen />);
     expect(h).not.toMatch(/<button[^>]*mx-btn/);
+  });
+});
+
+describe("Sakra-Kanal en nurLesen", () => {
+  it("le canal ne se lit pas : le hook ne monte pas (0 appel), l'écran dit « nicht in Ansicht »", () => {
+    const h = renderToStaticMarkup(<MaTeamUnterSchirm art="sakra" nurLesen me={{ id: "ma-13", name: "MA-13" }} />);
+    expect(h).toContain(NICHT_IN_ANSICHT);
+    expect(h).toContain("Sakra-Kanal");
+    expect(h).not.toContain("mx-comp");
+    expect(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "MaTeamUnterSchirm.jsx"), "utf8")).toMatch(/art === "sakra" && nurLesen\) return <NichtInAnsicht/);
   });
 });
 
