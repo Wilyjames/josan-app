@@ -15,7 +15,7 @@
 //  Mutants (un par point) : un fragment qui remplace `msgs` ; un autre nom pour ma-13 ; un jour posé le 12.11 ;
 //  l'ancienne ligne L1442.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { paletteWelt } from "../../ma-design/seedPalette.js";
 import { VOM_LADER } from "../paletteVersen.js";
@@ -95,7 +95,10 @@ const regel = (zeile, d) => {
 const montag = (w) => { const m = new Date(w.monday); return `${m.getFullYear()}-${m.getMonth() + 1}-${m.getDate()}`; };
 
 describe("MA-DESIGN-2b · banc croisé des seeds MA (M26)", () => {
-  const welt = paletteWelt(BASIS, FRAGMENTE);
+  // une seule horloge pour tout le banc : les seeds datés relativement (chat) donnent les mêmes valeurs à chaque assemblage
+  beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT); });
+  afterAll(() => { vi.useRealTimers(); });
+  let welt; beforeAll(() => { welt = paletteWelt(BASIS, FRAGMENTE); });
   it("① tous les fragments chargés ensemble ne se contredisent pas", () => {
     expect(ordnung(FRAGMENTE).length).toBeGreaterThanOrEqual(5);           // 1b (Heute, Tabbar) + 2b (Plan, Stunden, Tank, Chat) au moins
     expect(widersprueche(FRAGMENTE)).toEqual([]);
