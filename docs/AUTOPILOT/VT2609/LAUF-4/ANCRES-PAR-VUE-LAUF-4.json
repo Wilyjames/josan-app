@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T05:13:55.419Z",
+ "erzeugtAm": "2026-11-08T05:21:20.423Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3245,
+  "ancresDansLeCode": 3246,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -3101,32 +3101,37 @@
    {
     "anker": "ma-kopf-datum",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 60
+    "zeile": 63
    },
    {
     "anker": "ma-kopf-gesten",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 69
+    "zeile": 73
    },
    {
     "anker": "ma-kopf-josan",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 72
+    "zeile": 76
    },
    {
     "anker": "ma-kopf-menu",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 65
+    "zeile": 69
    },
    {
     "anker": "ma-kopf-nicht-stoeren",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 60
+    "zeile": 63
+   },
+   {
+    "anker": "ma-kopf-slot",
+    "datei": "src/modules/ma-design/MaKopfSlot.jsx",
+    "zeile": 18
    },
    {
     "anker": "ma-kopf-titel",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 61
+    "zeile": 64
    },
    {
     "anker": "ma-profil.meine-unterschriften",
@@ -5898,32 +5903,37 @@
    {
     "anker": "ma-kopf-datum",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 60
+    "zeile": 63
    },
    {
     "anker": "ma-kopf-gesten",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 69
+    "zeile": 73
    },
    {
     "anker": "ma-kopf-josan",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 72
+    "zeile": 76
    },
    {
     "anker": "ma-kopf-menu",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 65
+    "zeile": 69
    },
    {
     "anker": "ma-kopf-nicht-stoeren",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 60
+    "zeile": 63
+   },
+   {
+    "anker": "ma-kopf-slot",
+    "datei": "src/modules/ma-design/MaKopfSlot.jsx",
+    "zeile": 18
    },
    {
     "anker": "ma-kopf-titel",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 61
+    "zeile": 64
    },
    {
     "anker": "ma-schlank",
