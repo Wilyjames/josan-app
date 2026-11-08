@@ -1,5 +1,5 @@
 -- 08.11.2026 · LAUF 4 · B.ks2-r — lot komm-serveur-2, DELTA (décidé C 9nou / C.rel-trig fnq1, dû avant la prod).
--- Numéro PROVISOIRE 20261108270600 : A donne le numéro définitif. 270100…270400 ne bougent pas.
+-- Numéro DÉFINITIF 20261108270600 (A 8g45). 270100…270400 (déjà en staging) ne bougent pas.
 --
 -- team_checkin_pruefung_entscheiden verrouille désormais la ligne public.ma_checkin_status
 -- (select … for update) AVANT de lire team_checkin_zeile, exactement comme team_checkin_korrigieren :

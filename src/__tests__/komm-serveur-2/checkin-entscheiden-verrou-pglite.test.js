@@ -1,6 +1,6 @@
 // ============================================================
 //  08.11.2026 · LAUF 4 · B.ks2-r — lot komm-serveur-2, DELTA (C 9nou / C.rel-trig fnq1) —
-//  20261108270600 (numéro PROVISOIRE, A donne le définitif) :
+//  20261108270600 (numéro DÉFINITIF, A 8g45) :
 //  team_checkin_pruefung_entscheiden verrouille la ligne ma_checkin_status (for update)
 //  AVANT team_checkin_zeile, comme team_checkin_korrigieren.
 //  ① le corps (pg_proc) : le verrou précède le premier appel à team_checkin_zeile
