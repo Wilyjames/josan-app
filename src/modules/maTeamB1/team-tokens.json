@@ -1,0 +1,2018 @@
+[
+ {
+  "name": "--mx-tm-flaeche-1",
+  "hell": "#f0f2f5",
+  "dunkel": "#353b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f0f2f5"
+ },
+ {
+  "name": "--mx-tm-flaeche-2",
+  "hell": "#ffffff",
+  "dunkel": "#1b222d",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#ffffff"
+ },
+ {
+  "name": "--mx-tm-flaeche-3",
+  "hell": "#f5f6f6",
+  "dunkel": "#353b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f5f6f6"
+ },
+ {
+  "name": "--mx-tm-linie-4",
+  "hell": "#e9edef",
+  "dunkel": "#454e59",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#e9edef"
+ },
+ {
+  "name": "--mx-tm-texte-5",
+  "hell": "#111b21",
+  "dunkel": "#dee8ee",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#111b21"
+ },
+ {
+  "name": "--mx-tm-texte-6",
+  "hell": "#667781",
+  "dunkel": "#85959e",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#667781"
+ },
+ {
+  "name": "--mx-tm-texte-7",
+  "hell": "#54656f",
+  "dunkel": "#90a1ab",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#54656f"
+ },
+ {
+  "name": "--mx-tm-texte-8",
+  "hell": "#8696a0",
+  "dunkel": "#84949f",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#8696a0"
+ },
+ {
+  "name": "--mx-tm-texte-9",
+  "hell": "#00a884",
+  "dunkel": "#57ffdb",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#00a884"
+ },
+ {
+  "name": "--mx-tm-texte-10",
+  "hell": "#008069",
+  "dunkel": "#7fffe8",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#008069"
+ },
+ {
+  "name": "--mx-tm-texte-11",
+  "hell": "#25d366",
+  "dunkel": "#3cdd78",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#25d366"
+ },
+ {
+  "name": "--mx-tm-texte-12",
+  "hell": "#e7fce3",
+  "dunkel": "#e7fce3",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#e7fce3"
+ },
+ {
+  "name": "--mx-tm-flaeche-13",
+  "hell": "#efeae2",
+  "dunkel": "#343a43",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#efeae2"
+ },
+ {
+  "name": "--mx-tm-flaeche-14",
+  "hell": "#d2f7c4",
+  "dunkel": "#313c3f",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#d2f7c4"
+ },
+ {
+  "name": "--mx-tm-texte-15",
+  "hell": "#53bdeb",
+  "dunkel": "#31b0e7",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#53bdeb"
+ },
+ {
+  "name": "--mx-tm-texte-16",
+  "hell": "#027eb5",
+  "dunkel": "#4ac6fd",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#027eb5"
+ },
+ {
+  "name": "--mx-tm-texte-17",
+  "hell": "#ea0038",
+  "dunkel": "#ff577f",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#ea0038"
+ },
+ {
+  "name": "--mx-tm-texte-18",
+  "hell": "#c27c0e",
+  "dunkel": "#f1ab3d",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#c27c0e"
+ },
+ {
+  "name": "--mx-tm-flaeche-19",
+  "hell": "#ffeecd",
+  "dunkel": "#363a40",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#ffeecd"
+ },
+ {
+  "name": "--mx-tm-schatten-20",
+  "hell": "rgba(11,20,26,0.13)",
+  "dunkel": "rgba(11,20,26,0.13)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.13)"
+ },
+ {
+  "name": "--mx-tm-schatten-21",
+  "hell": "rgba(11,20,26,0.26)",
+  "dunkel": "rgba(11,20,26,0.26)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.26)"
+ },
+ {
+  "name": "--mx-tm-schatten-22",
+  "hell": "rgba(11,20,26,0.16)",
+  "dunkel": "rgba(11,20,26,0.16)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.16)"
+ },
+ {
+  "name": "--mx-tm-flaeche-23",
+  "hell": "#d1d7db",
+  "dunkel": "#d1d7db",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#d1d7db"
+ },
+ {
+  "name": "--mx-tm-texte-24",
+  "hell": "#ffffff",
+  "dunkel": "#ffffff",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#fff"
+ },
+ {
+  "name": "--mx-tm-flaeche-25",
+  "hell": "rgba(11,20,26,0.06)",
+  "dunkel": "rgba(228,234,242,0.06)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.06)"
+ },
+ {
+  "name": "--mx-tm-flaeche-26",
+  "hell": "rgba(11,20,26,0.1)",
+  "dunkel": "rgba(228,234,242,0.1)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.1)"
+ },
+ {
+  "name": "--mx-tm-flaeche-27",
+  "hell": "#53bdeb",
+  "dunkel": "#53bdeb",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#53bdeb"
+ },
+ {
+  "name": "--mx-tm-flaeche-28",
+  "hell": "#e9edef",
+  "dunkel": "#343a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e9edef"
+ },
+ {
+  "name": "--mx-tm-flaeche-29",
+  "hell": "#dfe5e7",
+  "dunkel": "#333943",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#dfe5e7"
+ },
+ {
+  "name": "--mx-tm-schatten-30",
+  "hell": "#bfc8cc",
+  "dunkel": "#bfc8cc",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#bfc8cc"
+ },
+ {
+  "name": "--mx-tm-flaeche-31",
+  "hell": "rgba(255,255,255,0.35)",
+  "dunkel": "rgba(27,34,45,0.35)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.35)"
+ },
+ {
+  "name": "--mx-tm-flaeche-32",
+  "hell": "#cfe9fc",
+  "dunkel": "#313a46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#cfe9fc"
+ },
+ {
+  "name": "--mx-tm-flaeche-33",
+  "hell": "rgba(255,255,255,0.65)",
+  "dunkel": "rgba(27,34,45,0.65)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.65)"
+ },
+ {
+  "name": "--mx-tm-flaeche-34",
+  "hell": "rgba(11,20,26,0.05)",
+  "dunkel": "rgba(228,234,242,0.05)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.05)"
+ },
+ {
+  "name": "--mx-tm-linie-35",
+  "hell": "#ffffff",
+  "dunkel": "#48515c",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#fff"
+ },
+ {
+  "name": "--mx-tm-linie-36",
+  "hell": "rgba(11,20,26,0.08)",
+  "dunkel": "rgba(228,234,242,0.08)",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.08)"
+ },
+ {
+  "name": "--mx-tm-flaeche-37",
+  "hell": "rgba(11,20,26,0.03)",
+  "dunkel": "rgba(228,234,242,0.03)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.03)"
+ },
+ {
+  "name": "--mx-tm-flaeche-38",
+  "hell": "#e3483c",
+  "dunkel": "#e3483c",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e3483c"
+ },
+ {
+  "name": "--mx-tm-flaeche-39",
+  "hell": "#5f7ea0",
+  "dunkel": "#5f7ea0",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#5f7ea0"
+ },
+ {
+  "name": "--mx-tm-flaeche-40",
+  "hell": "#c9d3d6",
+  "dunkel": "#c9d3d6",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#c9d3d6"
+ },
+ {
+  "name": "--mx-tm-flaeche-41",
+  "hell": "#a9b9bd",
+  "dunkel": "#a9b9bd",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#a9b9bd"
+ },
+ {
+  "name": "--mx-tm-schatten-42",
+  "hell": "rgba(0,0,0,0.4)",
+  "dunkel": "rgba(0,0,0,0.4)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,0,0,.4)"
+ },
+ {
+  "name": "--mx-tm-flaeche-43",
+  "hell": "#b8c2c6",
+  "dunkel": "#b8c2c6",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#b8c2c6"
+ },
+ {
+  "name": "--mx-tm-flaeche-44",
+  "hell": "rgba(11,20,26,0.08)",
+  "dunkel": "rgba(228,234,242,0.08)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.08)"
+ },
+ {
+  "name": "--mx-tm-schatten-45",
+  "hell": "rgba(11,20,26,0.2)",
+  "dunkel": "rgba(11,20,26,0.2)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.2)"
+ },
+ {
+  "name": "--mx-tm-schatten-46",
+  "hell": "#b9eccc",
+  "dunkel": "#b9eccc",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#b9eccc"
+ },
+ {
+  "name": "--mx-tm-flaeche-47",
+  "hell": "#fde6ea",
+  "dunkel": "#363a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fde6ea"
+ },
+ {
+  "name": "--mx-tm-schatten-48",
+  "hell": "#f8b9c6",
+  "dunkel": "#f8b9c6",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#f8b9c6"
+ },
+ {
+  "name": "--mx-tm-texte-49",
+  "hell": "#b5651d",
+  "dunkel": "#e2924a",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#b5651d"
+ },
+ {
+  "name": "--mx-tm-schatten-50",
+  "hell": "rgba(11,20,26,0.06)",
+  "dunkel": "rgba(11,20,26,0.06)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.06)"
+ },
+ {
+  "name": "--mx-tm-flaeche-51",
+  "hell": "#c5cdd1",
+  "dunkel": "#c5cdd1",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#c5cdd1"
+ },
+ {
+  "name": "--mx-tm-schatten-52",
+  "hell": "rgba(11,20,26,0.1)",
+  "dunkel": "rgba(11,20,26,0.1)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.1)"
+ },
+ {
+  "name": "--mx-tm-flaeche-53",
+  "hell": "#3b4a54",
+  "dunkel": "#3b4a54",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#3b4a54"
+ },
+ {
+  "name": "--mx-tm-flaeche-54",
+  "hell": "rgba(255,255,255,0.75)",
+  "dunkel": "rgba(27,34,45,0.75)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.75)"
+ },
+ {
+  "name": "--mx-tm-schatten-55",
+  "hell": "rgba(11,20,26,0.19)",
+  "dunkel": "rgba(11,20,26,0.19)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.19)"
+ },
+ {
+  "name": "--mx-tm-schatten-56",
+  "hell": "rgba(11,20,26,0.24)",
+  "dunkel": "rgba(11,20,26,0.24)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.24)"
+ },
+ {
+  "name": "--mx-tm-flaeche-57",
+  "hell": "#0b3d36",
+  "dunkel": "#0b3d36",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#0b3d36"
+ },
+ {
+  "name": "--mx-tm-flaeche-58",
+  "hell": "#111b21",
+  "dunkel": "#111b21",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#111b21"
+ },
+ {
+  "name": "--mx-tm-flaeche-59",
+  "hell": "rgba(255,255,255,0.14)",
+  "dunkel": "rgba(27,34,45,0.14)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.14)"
+ },
+ {
+  "name": "--mx-tm-flaeche-60",
+  "hell": "#ea0038",
+  "dunkel": "#ea0038",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#ea0038"
+ },
+ {
+  "name": "--mx-tm-flaeche-61",
+  "hell": "rgba(255,255,255,0.95)",
+  "dunkel": "rgba(27,34,45,0.95)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.95)"
+ },
+ {
+  "name": "--mx-tm-texte-62",
+  "hell": "rgba(255,255,255,0.7)",
+  "dunkel": "rgba(255,255,255,0.7)",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.7)"
+ },
+ {
+  "name": "--mx-tm-flaeche-63",
+  "hell": "rgba(0,0,0,0.2)",
+  "dunkel": "rgba(228,234,242,0.2)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(0,0,0,.2)"
+ },
+ {
+  "name": "--mx-tm-linie-64",
+  "hell": "#111b21",
+  "dunkel": "#111b21",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#111b21"
+ },
+ {
+  "name": "--mx-tm-schatten-65",
+  "hell": "rgba(11,20,26,0.3)",
+  "dunkel": "rgba(11,20,26,0.3)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.3)"
+ },
+ {
+  "name": "--mx-tm-schatten-66",
+  "hell": "rgba(11,20,26,0.28)",
+  "dunkel": "rgba(11,20,26,0.28)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.28)"
+ },
+ {
+  "name": "--mx-tm-flaeche-67",
+  "hell": "rgba(11,20,26,0.42)",
+  "dunkel": "rgba(228,234,242,0.42)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.42)"
+ },
+ {
+  "name": "--mx-tm-linie-68",
+  "hell": "#d1d7db",
+  "dunkel": "#414b56",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#d1d7db"
+ },
+ {
+  "name": "--mx-tm-linie-69",
+  "hell": "#b8c2c8",
+  "dunkel": "#3e4854",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#b8c2c8"
+ },
+ {
+  "name": "--mx-tm-flaeche-70",
+  "hell": "rgba(255,255,255,0.55)",
+  "dunkel": "rgba(27,34,45,0.55)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.55)"
+ },
+ {
+  "name": "--mx-tm-flaeche-71",
+  "hell": "#d7f5e6",
+  "dunkel": "#323b43",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#d7f5e6"
+ },
+ {
+  "name": "--mx-tm-flaeche-72",
+  "hell": "#fff0c7",
+  "dunkel": "#363b3f",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fff0c7"
+ },
+ {
+  "name": "--mx-tm-texte-73",
+  "hell": "#8a5a00",
+  "dunkel": "#ffcf75",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#8a5a00"
+ },
+ {
+  "name": "--mx-tm-schatten-74",
+  "hell": "#b4e3c8",
+  "dunkel": "#b4e3c8",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#b4e3c8"
+ },
+ {
+  "name": "--mx-tm-flaeche-75",
+  "hell": "#f2f6fb",
+  "dunkel": "#353b46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f2f6fb"
+ },
+ {
+  "name": "--mx-tm-schatten-76",
+  "hell": "#1f7aec",
+  "dunkel": "#1f7aec",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#1f7aec"
+ },
+ {
+  "name": "--mx-tm-texte-77",
+  "hell": "#1f7aec",
+  "dunkel": "#5198f0",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#1f7aec"
+ },
+ {
+  "name": "--mx-tm-schatten-78",
+  "hell": "#aebac1",
+  "dunkel": "#aebac1",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#aebac1"
+ },
+ {
+  "name": "--mx-tm-flaeche-79",
+  "hell": "#eef6ff",
+  "dunkel": "#343b46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eef6ff"
+ },
+ {
+  "name": "--mx-tm-flaeche-80",
+  "hell": "#0a5c4d",
+  "dunkel": "#0a5c4d",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#0a5c4d"
+ },
+ {
+  "name": "--mx-tm-flaeche-81",
+  "hell": "#008069",
+  "dunkel": "#008069",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#008069"
+ },
+ {
+  "name": "--mx-tm-flaeche-82",
+  "hell": "#13a37f",
+  "dunkel": "#13a37f",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#13a37f"
+ },
+ {
+  "name": "--mx-tm-schatten-83",
+  "hell": "rgba(0,96,78,0.22)",
+  "dunkel": "rgba(0,96,78,0.22)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,96,78,.22)"
+ },
+ {
+  "name": "--mx-tm-flaeche-84",
+  "hell": "rgba(255,255,255,0.12)",
+  "dunkel": "rgba(27,34,45,0.12)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.12)"
+ },
+ {
+  "name": "--mx-tm-schatten-85",
+  "hell": "rgba(0,128,105,0.32)",
+  "dunkel": "rgba(0,128,105,0.32)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,128,105,.32)"
+ },
+ {
+  "name": "--mx-tm-schatten-86",
+  "hell": "rgba(11,20,26,0.12)",
+  "dunkel": "rgba(11,20,26,0.12)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.12)"
+ },
+ {
+  "name": "--mx-tm-texte-87",
+  "hell": "#c4ccd1",
+  "dunkel": "#84949f",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#c4ccd1"
+ },
+ {
+  "name": "--mx-tm-texte-88",
+  "hell": "#b6c2c8",
+  "dunkel": "#8296a1",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#b6c2c8"
+ },
+ {
+  "name": "--mx-tm-flaeche-89",
+  "hell": "#e2e7ea",
+  "dunkel": "#333a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e2e7ea"
+ },
+ {
+  "name": "--mx-tm-schatten-90",
+  "hell": "#d1d7db",
+  "dunkel": "#d1d7db",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#d1d7db"
+ },
+ {
+  "name": "--mx-tm-linie-91",
+  "hell": "#dfe3e6",
+  "dunkel": "#434d58",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#dfe3e6"
+ },
+ {
+  "name": "--mx-tm-flaeche-92",
+  "hell": "#fafbfb",
+  "dunkel": "#363c46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fafbfb"
+ },
+ {
+  "name": "--mx-tm-flaeche-93",
+  "hell": "rgba(255,255,255,0.92)",
+  "dunkel": "rgba(27,34,45,0.92)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.92)"
+ },
+ {
+  "name": "--mx-tm-linie-94",
+  "hell": "#0e1417",
+  "dunkel": "#0e1417",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#0e1417"
+ },
+ {
+  "name": "--mx-tm-schatten-95",
+  "hell": "#3a464d",
+  "dunkel": "#3a464d",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#3a464d"
+ },
+ {
+  "name": "--mx-tm-schatten-96",
+  "hell": "rgba(11,20,26,0.35)",
+  "dunkel": "rgba(11,20,26,0.35)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.35)"
+ },
+ {
+  "name": "--mx-tm-flaeche-97",
+  "hell": "rgba(255,255,255,0.22)",
+  "dunkel": "rgba(27,34,45,0.22)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.22)"
+ },
+ {
+  "name": "--mx-tm-flaeche-98",
+  "hell": "#06473c",
+  "dunkel": "#06473c",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#06473c"
+ },
+ {
+  "name": "--mx-tm-flaeche-99",
+  "hell": "#007a64",
+  "dunkel": "#007a64",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#007a64"
+ },
+ {
+  "name": "--mx-tm-flaeche-100",
+  "hell": "#10a47e",
+  "dunkel": "#10a47e",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#10a47e"
+ },
+ {
+  "name": "--mx-tm-schatten-101",
+  "hell": "rgba(0,96,78,0.45)",
+  "dunkel": "rgba(0,96,78,0.45)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,96,78,.45)"
+ },
+ {
+  "name": "--mx-tm-flaeche-102",
+  "hell": "rgba(0,0,0,0.12)",
+  "dunkel": "rgba(228,234,242,0.12)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(0,0,0,.12)"
+ },
+ {
+  "name": "--mx-tm-linie-103",
+  "hell": "rgba(255,255,255,0.12)",
+  "dunkel": "rgba(72,81,92,0.12)",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.12)"
+ },
+ {
+  "name": "--mx-tm-flaeche-104",
+  "hell": "rgba(255,255,255,0.96)",
+  "dunkel": "rgba(27,34,45,0.96)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.96)"
+ },
+ {
+  "name": "--mx-tm-flaeche-105",
+  "hell": "#21c48f",
+  "dunkel": "#21c48f",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#21c48f"
+ },
+ {
+  "name": "--mx-tm-schatten-106",
+  "hell": "rgba(0,128,105,0.55)",
+  "dunkel": "rgba(0,128,105,0.55)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,128,105,.55)"
+ },
+ {
+  "name": "--mx-tm-flaeche-107",
+  "hell": "rgba(255,255,255,0.78)",
+  "dunkel": "rgba(27,34,45,0.78)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.78)"
+ },
+ {
+  "name": "--mx-tm-schatten-108",
+  "hell": "#cfe9df",
+  "dunkel": "#cfe9df",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#cfe9df"
+ },
+ {
+  "name": "--mx-tm-flaeche-109",
+  "hell": "#f3fbf7",
+  "dunkel": "#353c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f3fbf7"
+ },
+ {
+  "name": "--mx-tm-schatten-110",
+  "hell": "#ffffff",
+  "dunkel": "#ffffff",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#fff"
+ },
+ {
+  "name": "--mx-tm-flaeche-111",
+  "hell": "rgba(255,255,255,0.6)",
+  "dunkel": "rgba(27,34,45,0.6)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.6)"
+ },
+ {
+  "name": "--mx-tm-flaeche-112",
+  "hell": "#f6f7f8",
+  "dunkel": "#353c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f6f7f8"
+ },
+ {
+  "name": "--mx-tm-schatten-113",
+  "hell": "#eceff1",
+  "dunkel": "#eceff1",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#eceff1"
+ },
+ {
+  "name": "--mx-tm-schatten-114",
+  "hell": "rgba(11,20,26,0.08)",
+  "dunkel": "rgba(11,20,26,0.08)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.08)"
+ },
+ {
+  "name": "--mx-tm-flaeche-115",
+  "hell": "#eef1f3",
+  "dunkel": "#343b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eef1f3"
+ },
+ {
+  "name": "--mx-tm-flaeche-116",
+  "hell": "#fff0d9",
+  "dunkel": "#363b42",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fff0d9"
+ },
+ {
+  "name": "--mx-tm-texte-117",
+  "hell": "#b45309",
+  "dunkel": "#f6954b",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#b45309"
+ },
+ {
+  "name": "--mx-tm-flaeche-118",
+  "hell": "#eaf6f0",
+  "dunkel": "#343b44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eaf6f0"
+ },
+ {
+  "name": "--mx-tm-flaeche-119",
+  "hell": "#ffdde3",
+  "dunkel": "#363843",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#ffdde3"
+ },
+ {
+  "name": "--mx-tm-texte-120",
+  "hell": "#b0002b",
+  "dunkel": "#ff5982",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#b0002b"
+ },
+ {
+  "name": "--mx-tm-schatten-121",
+  "hell": "#c3ccd1",
+  "dunkel": "#c3ccd1",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#c3ccd1"
+ },
+ {
+  "name": "--mx-tm-schatten-122",
+  "hell": "rgba(11,20,26,0.04)",
+  "dunkel": "rgba(11,20,26,0.04)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.04)"
+ },
+ {
+  "name": "--mx-tm-flaeche-123",
+  "hell": "#f4f7f6",
+  "dunkel": "#353c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f4f7f6"
+ },
+ {
+  "name": "--mx-tm-flaeche-124",
+  "hell": "#e3e9e8",
+  "dunkel": "#333a43",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e3e9e8"
+ },
+ {
+  "name": "--mx-tm-flaeche-125",
+  "hell": "#cfd7d9",
+  "dunkel": "#cfd7d9",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#cfd7d9"
+ },
+ {
+  "name": "--mx-tm-flaeche-126",
+  "hell": "#eef0f1",
+  "dunkel": "#343b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eef0f1"
+ },
+ {
+  "name": "--mx-tm-flaeche-127",
+  "hell": "#a3a9ad",
+  "dunkel": "#a3a9ad",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#a3a9ad"
+ },
+ {
+  "name": "--mx-tm-flaeche-128",
+  "hell": "#5f666a",
+  "dunkel": "#5f666a",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#5f666a"
+ },
+ {
+  "name": "--mx-tm-flaeche-129",
+  "hell": "#8f9599",
+  "dunkel": "#8f9599",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#8f9599"
+ },
+ {
+  "name": "--mx-tm-flaeche-130",
+  "hell": "#d3d6d8",
+  "dunkel": "#d3d6d8",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#d3d6d8"
+ },
+ {
+  "name": "--mx-tm-flaeche-131",
+  "hell": "#6a7074",
+  "dunkel": "#6a7074",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#6a7074"
+ },
+ {
+  "name": "--mx-tm-schatten-132",
+  "hell": "rgba(11,20,26,0.55)",
+  "dunkel": "rgba(11,20,26,0.55)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.55)"
+ },
+ {
+  "name": "--mx-tm-schatten-133",
+  "hell": "rgba(255,255,255,0.5)",
+  "dunkel": "rgba(255,255,255,0.5)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.5)"
+ },
+ {
+  "name": "--mx-tm-schatten-134",
+  "hell": "rgba(0,0,0,0.28)",
+  "dunkel": "rgba(0,0,0,0.28)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,0,0,.28)"
+ },
+ {
+  "name": "--mx-tm-flaeche-135",
+  "hell": "#04070a",
+  "dunkel": "#04070a",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#04070a"
+ },
+ {
+  "name": "--mx-tm-schatten-136",
+  "hell": "rgba(255,255,255,0.06)",
+  "dunkel": "rgba(255,255,255,0.06)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.06)"
+ },
+ {
+  "name": "--mx-tm-flaeche-137",
+  "hell": "rgba(255,255,255,0.07)",
+  "dunkel": "rgba(27,34,45,0.07)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.07)"
+ },
+ {
+  "name": "--mx-tm-flaeche-138",
+  "hell": "rgba(255,255,255,0)",
+  "dunkel": "rgba(27,34,45,0)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,0)"
+ },
+ {
+  "name": "--mx-tm-flaeche-139",
+  "hell": "#4d5357",
+  "dunkel": "#4d5357",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#4d5357"
+ },
+ {
+  "name": "--mx-tm-flaeche-140",
+  "hell": "#b4b9bc",
+  "dunkel": "#b4b9bc",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#b4b9bc"
+ },
+ {
+  "name": "--mx-tm-texte-141",
+  "hell": "#5b6a72",
+  "dunkel": "#8d9ca4",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#5b6a72"
+ },
+ {
+  "name": "--mx-tm-flaeche-142",
+  "hell": "rgba(255,255,255,0.72)",
+  "dunkel": "rgba(27,34,45,0.72)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.72)"
+ },
+ {
+  "name": "--mx-tm-flaeche-143",
+  "hell": "#e4e9ec",
+  "dunkel": "#333a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e4e9ec"
+ },
+ {
+  "name": "--mx-tm-schatten-144",
+  "hell": "#e3e8eb",
+  "dunkel": "#e3e8eb",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#e3e8eb"
+ },
+ {
+  "name": "--mx-tm-flaeche-145",
+  "hell": "#eaf7f1",
+  "dunkel": "#343c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eaf7f1"
+ },
+ {
+  "name": "--mx-tm-schatten-146",
+  "hell": "#c8ead9",
+  "dunkel": "#c8ead9",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#c8ead9"
+ },
+ {
+  "name": "--mx-tm-flaeche-147",
+  "hell": "#fdecef",
+  "dunkel": "#363a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fdecef"
+ },
+ {
+  "name": "--mx-tm-schatten-148",
+  "hell": "#f7c9d2",
+  "dunkel": "#f7c9d2",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#f7c9d2"
+ },
+ {
+  "name": "--mx-tm-schatten-149",
+  "hell": "#d6dde1",
+  "dunkel": "#d6dde1",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#d6dde1"
+ },
+ {
+  "name": "--mx-tm-linie-150",
+  "hell": "#e6eaec",
+  "dunkel": "#454e59",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#e6eaec"
+ },
+ {
+  "name": "--mx-tm-flaeche-151",
+  "hell": "#eef1f2",
+  "dunkel": "#343b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eef1f2"
+ },
+ {
+  "name": "--mx-tm-schatten-152",
+  "hell": "#dbe9fb",
+  "dunkel": "#dbe9fb",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#dbe9fb"
+ },
+ {
+  "name": "--mx-tm-schatten-153",
+  "hell": "rgba(31,122,236,0.18)",
+  "dunkel": "rgba(31,122,236,0.18)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(31,122,236,.18)"
+ },
+ {
+  "name": "--mx-tm-schatten-154",
+  "hell": "#e3e7ea",
+  "dunkel": "#e3e7ea",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#e3e7ea"
+ },
+ {
+  "name": "--mx-tm-flaeche-155",
+  "hell": "#e3e7ea",
+  "dunkel": "#333a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e3e7ea"
+ },
+ {
+  "name": "--mx-tm-schatten-156",
+  "hell": "#b9e6cf",
+  "dunkel": "#b9e6cf",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#b9e6cf"
+ },
+ {
+  "name": "--mx-tm-flaeche-157",
+  "hell": "#e7f6ef",
+  "dunkel": "#333b44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e7f6ef"
+ },
+ {
+  "name": "--mx-tm-flaeche-158",
+  "hell": "#fff3df",
+  "dunkel": "#363b42",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fff3df"
+ },
+ {
+  "name": "--mx-tm-texte-159",
+  "hell": "#9a5b00",
+  "dunkel": "#ffc065",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#9a5b00"
+ },
+ {
+  "name": "--mx-tm-flaeche-160",
+  "hell": "rgba(255,255,255,0.16)",
+  "dunkel": "rgba(27,34,45,0.16)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.16)"
+ },
+ {
+  "name": "--mx-tm-schatten-161",
+  "hell": "rgba(255,255,255,0.22)",
+  "dunkel": "rgba(255,255,255,0.22)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.22)"
+ },
+ {
+  "name": "--mx-tm-texte-162",
+  "hell": "#006e5a",
+  "dunkel": "#91ffeb",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#006e5a"
+ },
+ {
+  "name": "--mx-tm-schatten-163",
+  "hell": "rgba(0,0,0,0.12)",
+  "dunkel": "rgba(0,0,0,0.12)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,0,0,.12)"
+ },
+ {
+  "name": "--mx-tm-flaeche-164",
+  "hell": "rgba(255,255,255,0.2)",
+  "dunkel": "rgba(27,34,45,0.2)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.2)"
+ },
+ {
+  "name": "--mx-tm-schatten-165",
+  "hell": "rgba(11,20,26,0.05)",
+  "dunkel": "rgba(11,20,26,0.05)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.05)"
+ },
+ {
+  "name": "--mx-tm-schatten-166",
+  "hell": "#e9edef",
+  "dunkel": "#e9edef",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#e9edef"
+ },
+ {
+  "name": "--mx-tm-linie-167",
+  "hell": "#f0f2f3",
+  "dunkel": "#464f5a",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#f0f2f3"
+ },
+ {
+  "name": "--mx-tm-flaeche-168",
+  "hell": "#f7f8f9",
+  "dunkel": "#353c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f7f8f9"
+ },
+ {
+  "name": "--mx-tm-schatten-169",
+  "hell": "#e6eaed",
+  "dunkel": "#e6eaed",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#e6eaed"
+ },
+ {
+  "name": "--mx-tm-flaeche-170",
+  "hell": "#eef7f3",
+  "dunkel": "#343c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eef7f3"
+ },
+ {
+  "name": "--mx-tm-texte-171",
+  "hell": "#a45a00",
+  "dunkel": "#ffb55b",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#a45a00"
+ },
+ {
+  "name": "--mx-tm-flaeche-172",
+  "hell": "#e7f0fd",
+  "dunkel": "#333b46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e7f0fd"
+ },
+ {
+  "name": "--mx-tm-texte-173",
+  "hell": "#1f5fbf",
+  "dunkel": "#6397e6",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#1f5fbf"
+ },
+ {
+  "name": "--mx-tm-flaeche-174",
+  "hell": "#e4f6ec",
+  "dunkel": "#333b44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e4f6ec"
+ },
+ {
+  "name": "--mx-tm-flaeche-175",
+  "hell": "#e3e8eb",
+  "dunkel": "#333a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e3e8eb"
+ },
+ {
+  "name": "--mx-tm-flaeche-176",
+  "hell": "#b9c3c9",
+  "dunkel": "#b9c3c9",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#b9c3c9"
+ },
+ {
+  "name": "--mx-tm-flaeche-177",
+  "hell": "#1f7aec",
+  "dunkel": "#1f7aec",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#1f7aec"
+ },
+ {
+  "name": "--mx-tm-flaeche-178",
+  "hell": "#e68a00",
+  "dunkel": "#e68a00",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e68a00"
+ },
+ {
+  "name": "--mx-tm-schatten-179",
+  "hell": "#f3c2cc",
+  "dunkel": "#f3c2cc",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#f3c2cc"
+ },
+ {
+  "name": "--mx-tm-flaeche-180",
+  "hell": "rgba(11,20,26,0.55)",
+  "dunkel": "rgba(228,234,242,0.55)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.55)"
+ },
+ {
+  "name": "--mx-tm-linie-181",
+  "hell": "#c9d3d8",
+  "dunkel": "#404a56",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#c9d3d8"
+ },
+ {
+  "name": "--mx-tm-flaeche-182",
+  "hell": "#fbfcfc",
+  "dunkel": "#363c46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fbfcfc"
+ },
+ {
+  "name": "--mx-tm-flaeche-183",
+  "hell": "#f3fbf8",
+  "dunkel": "#353c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f3fbf8"
+ },
+ {
+  "name": "--mx-tm-schatten-184",
+  "hell": "#c9d3d8",
+  "dunkel": "#c9d3d8",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#c9d3d8"
+ },
+ {
+  "name": "--mx-tm-flaeche-185",
+  "hell": "#e2f2eb",
+  "dunkel": "#333b44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e2f2eb"
+ },
+ {
+  "name": "--mx-tm-flaeche-186",
+  "hell": "#cfd6da",
+  "dunkel": "#cfd6da",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#cfd6da"
+ },
+ {
+  "name": "--mx-tm-flaeche-187",
+  "hell": "#f7f8fa",
+  "dunkel": "#353c46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f7f8fa"
+ },
+ {
+  "name": "--mx-tm-flaeche-188",
+  "hell": "#d7f5e9",
+  "dunkel": "#323b44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#d7f5e9"
+ },
+ {
+  "name": "--mx-tm-texte-189",
+  "hell": "#007a60",
+  "dunkel": "#85ffe5",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#007a60"
+ },
+ {
+  "name": "--mx-tm-linie-190",
+  "hell": "#f7f8fa",
+  "dunkel": "#47505b",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#f7f8fa"
+ },
+ {
+  "name": "--mx-tm-flaeche-191",
+  "hell": "#00a884",
+  "dunkel": "#00a884",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#00a884"
+ },
+ {
+  "name": "--mx-tm-flaeche-192",
+  "hell": "#e1e6e9",
+  "dunkel": "#333a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e1e6e9"
+ },
+ {
+  "name": "--mx-tm-schatten-193",
+  "hell": "#d9dee2",
+  "dunkel": "#d9dee2",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#d9dee2"
+ },
+ {
+  "name": "--mx-tm-schatten-194",
+  "hell": "#00a884",
+  "dunkel": "#00a884",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#00a884"
+ },
+ {
+  "name": "--mx-tm-flaeche-195",
+  "hell": "#d9fdd3",
+  "dunkel": "#323c41",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#d9fdd3"
+ },
+ {
+  "name": "--mx-tm-schatten-196",
+  "hell": "rgba(0,128,105,0.6)",
+  "dunkel": "rgba(0,128,105,0.6)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,128,105,.6)"
+ },
+ {
+  "name": "--mx-tm-flaeche-197",
+  "hell": "rgba(255,255,255,0.18)",
+  "dunkel": "rgba(27,34,45,0.18)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(255,255,255,.18)"
+ },
+ {
+  "name": "--mx-tm-flaeche-198",
+  "hell": "#e7eaee",
+  "dunkel": "#333a44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e7eaee"
+ },
+ {
+  "name": "--mx-tm-texte-199",
+  "hell": "#0a6b55",
+  "dunkel": "#94f5df",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#0a6b55"
+ },
+ {
+  "name": "--mx-tm-flaeche-200",
+  "hell": "#f3f8ff",
+  "dunkel": "#353c46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f3f8ff"
+ },
+ {
+  "name": "--mx-tm-flaeche-201",
+  "hell": "#eaf3ff",
+  "dunkel": "#343b46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eaf3ff"
+ },
+ {
+  "name": "--mx-tm-schatten-202",
+  "hell": "#d8e7fb",
+  "dunkel": "#d8e7fb",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#d8e7fb"
+ },
+ {
+  "name": "--mx-tm-texte-203",
+  "hell": "#2b3a45",
+  "dunkel": "#bac9d4",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#2b3a45"
+ },
+ {
+  "name": "--mx-tm-texte-204",
+  "hell": "#7b8a94",
+  "dunkel": "#86949d",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#7b8a94"
+ },
+ {
+  "name": "--mx-tm-texte-205",
+  "hell": "#13273a",
+  "dunkel": "#c5d9ec",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#13273a"
+ },
+ {
+  "name": "--mx-tm-schatten-206",
+  "hell": "rgba(11,20,26,0.18)",
+  "dunkel": "rgba(11,20,26,0.18)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.18)"
+ },
+ {
+  "name": "--mx-tm-flaeche-207",
+  "hell": "#f1fbf6",
+  "dunkel": "#353c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f1fbf6"
+ },
+ {
+  "name": "--mx-tm-schatten-208",
+  "hell": "#aeb9bf",
+  "dunkel": "#aeb9bf",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#aeb9bf"
+ },
+ {
+  "name": "--mx-tm-flaeche-209",
+  "hell": "#fff6e5",
+  "dunkel": "#363b43",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fff6e5"
+ },
+ {
+  "name": "--mx-tm-schatten-210",
+  "hell": "#f0d29a",
+  "dunkel": "#f0d29a",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#f0d29a"
+ },
+ {
+  "name": "--mx-tm-flaeche-211",
+  "hell": "#e7f8ef",
+  "dunkel": "#333c44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e7f8ef"
+ },
+ {
+  "name": "--mx-tm-texte-212",
+  "hell": "#7a4f00",
+  "dunkel": "#ffd485",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#7a4f00"
+ },
+ {
+  "name": "--mx-tm-flaeche-213",
+  "hell": "#1daa61",
+  "dunkel": "#1daa61",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#1daa61"
+ },
+ {
+  "name": "--mx-tm-flaeche-214",
+  "hell": "#edf0f2",
+  "dunkel": "#343b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#edf0f2"
+ },
+ {
+  "name": "--mx-tm-flaeche-215",
+  "hell": "#f7f9fa",
+  "dunkel": "#353c46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f7f9fa"
+ },
+ {
+  "name": "--mx-tm-flaeche-216",
+  "hell": "#f0f3f5",
+  "dunkel": "#353b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f0f3f5"
+ },
+ {
+  "name": "--mx-tm-texte-217",
+  "hell": "#b3bec4",
+  "dunkel": "#84959f",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#b3bec4"
+ },
+ {
+  "name": "--mx-tm-schatten-218",
+  "hell": "rgba(11,20,26,0.15)",
+  "dunkel": "rgba(11,20,26,0.15)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.15)"
+ },
+ {
+  "name": "--mx-tm-schatten-219",
+  "hell": "#d9fdd3",
+  "dunkel": "#d9fdd3",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#d9fdd3"
+ },
+ {
+  "name": "--mx-tm-schatten-220",
+  "hell": "rgba(0,168,132,0.35)",
+  "dunkel": "rgba(0,168,132,0.35)",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "rgba(0,168,132,.35)"
+ },
+ {
+  "name": "--mx-tm-flaeche-221",
+  "hell": "rgba(11,20,26,0.18)",
+  "dunkel": "rgba(228,234,242,0.18)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(11,20,26,.18)"
+ },
+ {
+  "name": "--mx-tm-flaeche-222",
+  "hell": "#e7f5ee",
+  "dunkel": "#333b44",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#e7f5ee"
+ },
+ {
+  "name": "--mx-tm-linie-223",
+  "hell": "#edf0f2",
+  "dunkel": "#464f5a",
+  "rolle": "linie",
+  "palette": false,
+  "quelle": "#edf0f2"
+ },
+ {
+  "name": "--mx-tm-flaeche-224",
+  "hell": "#eef2f4",
+  "dunkel": "#343b45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#eef2f4"
+ },
+ {
+  "name": "--mx-tm-texte-225",
+  "hell": "#a3b0b7",
+  "dunkel": "#84959f",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#a3b0b7"
+ },
+ {
+  "name": "--mx-tm-schatten-226",
+  "hell": "#dfe5e8",
+  "dunkel": "#dfe5e8",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#dfe5e8"
+ },
+ {
+  "name": "--mx-tm-flaeche-227",
+  "hell": "rgba(247,248,249,0)",
+  "dunkel": "rgba(53,60,69,0)",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "rgba(247,248,249,0)"
+ },
+ {
+  "name": "--mx-tm-texte-228",
+  "hell": "#31598a",
+  "dunkel": "#759dce",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#31598A"
+ },
+ {
+  "name": "--mx-tm-flaeche-229",
+  "hell": "#31598a",
+  "dunkel": "#31598a",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#31598A"
+ },
+ {
+  "name": "--mx-tm-texte-230",
+  "hell": "#7b5cd6",
+  "dunkel": "#9f89e1",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#7b5cd6"
+ },
+ {
+  "name": "--mx-tm-flaeche-231",
+  "hell": "#f6f8f9",
+  "dunkel": "#353c45",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f6f8f9"
+ },
+ {
+  "name": "--mx-tm-flaeche-232",
+  "hell": "#f3f8fb",
+  "dunkel": "#353c46",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#f3f8fb"
+ },
+ {
+  "name": "--mx-tm-schatten-233",
+  "hell": "#3d7a9c",
+  "dunkel": "#3d7a9c",
+  "rolle": "schatten",
+  "palette": false,
+  "quelle": "#3d7a9c"
+ },
+ {
+  "name": "--mx-tm-texte-234",
+  "hell": "#1f6fd1",
+  "dunkel": "#5294e5",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#1f6fd1"
+ },
+ {
+  "name": "--mx-tm-texte-235",
+  "hell": "#b26a00",
+  "dunkel": "#ffb74d",
+  "rolle": "texte",
+  "palette": false,
+  "quelle": "#b26a00"
+ },
+ {
+  "name": "--mx-tm-flaeche-236",
+  "hell": "#fff7e6",
+  "dunkel": "#363c43",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#fff7e6"
+ },
+ {
+  "name": "--mx-tm-flaeche-237",
+  "hell": "#000000",
+  "dunkel": "#000000",
+  "rolle": "flaeche",
+  "palette": false,
+  "quelle": "#000"
+ },
+ {
+  "name": "--mx-tm-fest-238",
+  "hell": "#e68a00",
+  "dunkel": "#e68a00",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#e68a00"
+ },
+ {
+  "name": "--mx-tm-fest-239",
+  "hell": "#1f8fe0",
+  "dunkel": "#1f8fe0",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#1f8fe0"
+ },
+ {
+  "name": "--mx-tm-fest-240",
+  "hell": "#6b8fa3",
+  "dunkel": "#6b8fa3",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#6b8fa3"
+ },
+ {
+  "name": "--mx-tm-fest-241",
+  "hell": "#4f5bd5",
+  "dunkel": "#4f5bd5",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#4f5bd5"
+ },
+ {
+  "name": "--mx-tm-fest-242",
+  "hell": "#008069",
+  "dunkel": "#008069",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#008069"
+ },
+ {
+  "name": "--mx-tm-fest-243",
+  "hell": "#7b5cd6",
+  "dunkel": "#7b5cd6",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#7b5cd6"
+ },
+ {
+  "name": "--mx-tm-fest-244",
+  "hell": "#d9480f",
+  "dunkel": "#d9480f",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#d9480f"
+ },
+ {
+  "name": "--mx-tm-fest-245",
+  "hell": "#7b1fa2",
+  "dunkel": "#7b1fa2",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#7b1fa2"
+ },
+ {
+  "name": "--mx-tm-fest-246",
+  "hell": "#1f6fd1",
+  "dunkel": "#1f6fd1",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#1f6fd1"
+ },
+ {
+  "name": "--mx-tm-fest-247",
+  "hell": "#8d6e63",
+  "dunkel": "#8d6e63",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#8d6e63"
+ },
+ {
+  "name": "--mx-tm-fest-248",
+  "hell": "#c2185b",
+  "dunkel": "#c2185b",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#c2185b"
+ },
+ {
+  "name": "--mx-tm-fest-249",
+  "hell": "#1f7aec",
+  "dunkel": "#1f7aec",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#1f7aec"
+ },
+ {
+  "name": "--mx-tm-fest-250",
+  "hell": "#00a884",
+  "dunkel": "#00a884",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#00a884"
+ },
+ {
+  "name": "--mx-tm-fest-251",
+  "hell": "#3d7a9c",
+  "dunkel": "#3d7a9c",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#3d7a9c"
+ },
+ {
+  "name": "--mx-tm-fest-252",
+  "hell": "#b5651d",
+  "dunkel": "#b5651d",
+  "rolle": "fest",
+  "palette": false,
+  "quelle": "#b5651d"
+ }
+]
