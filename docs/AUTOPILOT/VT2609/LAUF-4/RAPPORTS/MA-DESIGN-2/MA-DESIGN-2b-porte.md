@@ -403,3 +403,34 @@ centrée + overflow hidden dans une piste étroite → « ⏳ Noch unsic » rogn
 mein Team » (sakraTeil, accepté). Panneau 0–240 : en-tête de coque et fond de `--mx-nacht` (1b).
 r3638 ③ : rouge depuis 2bbbc4ad4b (07.11 23:40, « MA v22 Plan P3 », jeton 7oz9, session 013TyqLJctdjGK7doHgHrUrw) —
 la classe `mc-auf/mc-zu` de MaPlan a changé ; pas à moi, non corrigé.
+
+## « TOUT CORRIGER » (Wilfrid 06:07Z, A 06:05Z) — porte BRUTE, bandes 120 + tol3, sans masque
+
+| Mesure | Écart brut |
+|---|---|
+| Stunden 390 | 4,70 % |
+| Stunden bureau · liste / panneau | 4,95 % / 3,96 % |
+| Plan 390 (KW 46) | 6,17 % |
+| Plan bureau · liste / panneau | 4,13 % / 4,19 % |
+
+Fait (A2) :
+- Stunden « geplant » = `geplanteSchicht` de la prod (confirmée OU en attente de réponse), comme l'en-tête du Plan
+  (« 5 Einsätze · 40:00 h ») ; geleistet / Konto : seulement ce qui compte (BestaetigungsTor inchangé).
+  DÉCIDÉ : plutôt que confirmer Mi/Fr/Sa dans le monde, parce que plan.png les montre « neu zu bestätigen » / « offen »
+  (les confirmer effaçait 3 rangées de réponse et le bandeau « 3 Schichten warten » du Plan).
+- Pause 8:15 : `stammdaten.pausenregelAb = "aus"` dans le monde palette (DEV) — la règle maison (dès 9 h → 45 min).
+  KW 46 = 40 h, KW 47 = 16:30 (barre 17), héros « geplant +56:30 h » comme l'image.
+- Krank avec AU le 04.11 (mercredi libre de KW 45) : « inkl. Gutschrift 16:00 h » comme l'image.
+- Verlauf : « BS-014 · Nordring » (numéro · nom), le tronçon reste dans le Tagesblatt.
+- Plan : ligne LN du jour seulement après la fin de Schicht (10:00, Schicht 07:00–16:00 → rien, comme plan.png) ;
+  « Zeiterfassung — mein Team » (sakraTeil) déplacée dans le Schichtblatt de la Schicht du jour où l'on est Sakra.
+
+Reste, avec propriétaire :
+- en-tête de coque : contenu 10–15 px plus bas que la palette (`.mx-top` jusqu'à 67 px + `.macontent` padding-top 16 px) — 1b ;
+- rangée Ablehnen / Noch unsicher / Bestätigen : `ma-app.js:1128–1129` (piste étroite, centré, overflow hidden) — 1b ;
+- `.acc` legacy non préfixé (`styles.js:848`) — 1b ;
+- Fr 06.11 « abgerechnet » + « Ist-Zeit fehlt 1 » : App.jsx L1446 `setZeitbefundeS(S.zeitbefunde||null)` — jeton demandé à A ;
+- héros « Gesamt Okt.–Nov.: 73:05 h » et Stundenkonto « +3:30 h » : contradictoires avec les barres de la même image
+  (39+41+32+40+37+32 h ≈ 221 h sur KW 40–45 ; Soll 6 × 40 h) ; la période est la règle de prod `maStundenZeitraum`
+  (12 semaines closes, « seit 17.08.26 ») — décision A.
+- « Für dich » frei : carte Heute (heute-frei.png), sans ligne FG — A1.
