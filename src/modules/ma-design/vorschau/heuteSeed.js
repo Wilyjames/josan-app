@@ -50,7 +50,7 @@ const zu = (mitLn014 = true) => ({ gemessen: true, liste: [
 ] });
 
 const mappe = { schichten: [{ einsatz: { id: "s5", baustelle: "BS-014", kunde: "Schienenwechsel Gleis 3", funktion: "Betra 4711 · SiPla", anr: "2291" },
-  kontakte: { liste: [{ name: "Einsatzleitung MA-2" }, { name: "Kollegen MA-14, MA-17" }] },
+  kontakte: { liste: [{ name: "MA-2", label: "Einsatzleitung" }, { name: "MA-14", label: "Kollege" }, { name: "MA-17", label: "Kollege" }] },
   hinweise: { liste: [{ text: "Gleis 4 bleibt befahren" }, { text: "Zufahrt Ladestraße" }] },
   dokumente: { liste: [{ id: "d1", wort: "Betra" }, { id: "d2", wort: "SiPla" }, { id: "cl014", wort: "Checkliste", fuerMich: [1], offen: 1 }, { id: "kb014", wort: "Kontrollbogen" }] },
   material: { erwartet: ["Warnleuchten-Kiste"] } }] };
