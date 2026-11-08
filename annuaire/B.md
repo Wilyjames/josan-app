@@ -119,3 +119,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 13:41Z : gate-sweep 8918 ✓ cets ; m2 en cours.
 - 13:50Z : C1 91ec ✓ ; C2 766f à refaire (1 ligne) ; B1 --mx-ziel dû.
 - 13:56Z : coque fa30a7d668 ; gate-sweep-w0 3bb2 clos ; B.gs-m2 archivée.
+- 14:03Z : B.rouges session_013TyqLJd5Hse7uQVabEYcNc ; règle « tous les rouges corrigés ».
