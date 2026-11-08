@@ -1524,3 +1524,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:56Z SYNC : coque fa30a7d668 (merge propre b1/b3/c1/c2) ; B.gs-m2 archivée (3bb2 ✓ cets) ; fenêtres B1-r8, B3-r2, c1-h. SYNC A/C.
 - 13:57Z : Profil têtes finales c1 366c / c2 ce62 (fa30) relayées ; c1-h ouverte jusqu'aux verdicts.
 - 13:58Z : B1 fd3645e706 (fa30) relayé ; css attendu.
+- 14:03Z : ORDRE DE WILFRID (A qwvt) : tous les rouges sont corrigés, il n'y a plus de « hérité toléré ». B.rouges session_013TyqLJd5Hse7uQVabEYcNc dresse le tableau frais (coord/b-rouges-tableau). c2 : rejets k4 kpcf → c1-h. cets : c1 e979 / c2 7d4f ✓ ; B3 28c3 charte levée ; B1 bd7e charte levée.
