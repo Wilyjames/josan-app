@@ -194,6 +194,7 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
               </button>);
           })}
         </div>)) : <p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p>}
+      {erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
     </section>);
 }
 
@@ -232,6 +233,14 @@ const AV_FARBE = [null, "var(--lila)", "var(--st-info)", "var(--st-ok)", "var(--
 const kontaktZeile = (L) => {
   const gr = []; for (const k of L) { const lab = k.label || ""; const g = gr.find((x) => x.lab === lab); if (g) g.n.push(k.name); else gr.push({ lab, n: [k.name] }); }
   return gr.map((g) => [g.lab ? tt(g.lab === "Kollege" && g.n.length > 1 ? "Kollegen" : g.lab) : "", g.n.filter(Boolean).join(", ")].filter(Boolean).join(" ")).join(" · ");
+};
+// Sous-titres de la palette : Arbeit & Sicherung = ce qui se fait et ses papiers (l'A-Nr. est déjà dans le héros) ;
+// Material = combien de postes, combien déjà chez toi.
+const massnahmeZeile = (e) => [e.kunde, e.funktion].filter(Boolean).join(" · ");
+const materialZeile = (m) => {
+  const n = Array.isArray(m.posten) ? m.posten.length : Array.isArray(m.erwartet) ? m.erwartet.length : 0;
+  const b = Array.isArray(m.beiMir) ? m.beiMir.length : 0;
+  return n ? [`${n} ${tt(n === 1 ? "Position" : "Positionen")}`, b ? `${b} ${tt("davon bei dir")}` : ""].filter(Boolean).join(" · ") : "";
 };
 const ZEILE_IC = { kontakte: "users", hinweise: "info", massnahme: "site", dokumente: "doc", material: "material", chat: "team" };
 function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "" }) {
@@ -304,7 +313,8 @@ export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, onChat = null, onD
             aria-haspopup={z.k === "chat" ? undefined : "dialog"}
             onClick={() => { if (z.k === "chat") { if (onChat) onChat(); } else setOffen(z.k); }}>
             <span className="mx-ri"><Ic n={ZEILE_IC[z.k] || "info"} /></span>
-            <span className="mx-tx"><b>{tt(z.t)}</b><small>{z.k === "kontakte" && kontakte.length ? kontaktZeile(kontakte) : z.s}</small></span>
+            <span className="mx-tx"><b>{tt(z.t)}</b><small>{(z.k === "kontakte" && kontakte.length ? kontaktZeile(kontakte) : z.k === "massnahme" ? massnahmeZeile(ms.einsatz || {})
+              : z.k === "material" ? materialZeile(ms.material || {}) : "") || z.s}</small></span>
             {z.k === "kontakte" && kontakte.length ? <span className="mx-avs" aria-hidden="true">{kontakte.slice(0, 3).map((k, i) => (
               <span key={i} className="mx-av sm" style={AV_FARBE[i] ? { background: AV_FARBE[i] } : undefined}>{initialen(k.name)}</span>))}</span>
             : z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
