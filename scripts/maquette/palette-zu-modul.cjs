@@ -273,13 +273,29 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 /* Sombre (A 09:46Z, C1) : les pastilles de la barre posent un fond clair en sombre (--st-gefahr, --mx-gold-tief = or clair) ;
    le chiffre blanc y tombait à 1,9–2,3:1. Il prend la nuit, ≥ 7:1. */
 [data-theme="dark"] .maapp .mx-bdg{color:var(--mx-nacht)}
+/* Sombre (A 09:55Z) : « Neue Benachrichtigung » (.nbell-ruf-k, styles.js:2475) lit --tx-gold (#6F5926, l'or de texte du
+   clair) : 2,6:1 sur le bandeau sombre. Dans la coque seulement, il prend l'or clair ; styles.js n'est pas touché. */
+[data-theme="dark"] .maapp .nbell-ruf-k{color:var(--ma-gold-hell)}
+/* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
+   ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
+.maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}
+[data-theme="dark"] .maapp .mx-av.mx-av-f{color:var(--mx-nacht)}
 /* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
    posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-b),var(--mx-team-held-a));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
+/* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs ; pilule inactive grise ; « Einschalten » et
+   avatars info en bleu vif, pastille et « überfällig » en rouge vif (les jetons --st-info / --st-gefahr, sous .mx-team
+   seulement) ; heure non lue verte de l'image ; icônes d'avatar pleines. Le sombre garde ses jetons. Dégradé du héros :
+   held-a (foncé) en haut à gauche → held-b. */
+html:not([data-theme="dark"]) .maapp:has(.mx-team){--grund:var(--mx-team-seite)}
+html:not([data-theme="dark"]) .maapp .mx-team{--st-info:var(--mx-team-push);--st-gefahr:var(--mx-team-rot)}
+html:not([data-theme="dark"]) .maapp .mx-team .mx-tseg button:not([aria-pressed="true"]){background:var(--mx-team-pille)}
+html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--mx-team-zeit)}
+.maapp .mx-team .mx-cav svg{fill:currentColor;stroke:none}
 .maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}

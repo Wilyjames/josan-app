@@ -7,7 +7,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 execSync("npx vite build --logLevel error", { stdio: "inherit" });
 const MARKEN = ["BS-014 · Nordring", "seedPalette.", "paletteWelt", "Südkreuz", "paletteVersen", "palette-fg-mi",   // + 08.11 MA-DESIGN-2b (A) : paletteVersen.js
-  "SEED_PALETTE_NAV", "rolle:\"Sakra\""];   // + 08.11 A (C.rel-cets bobe) : le fragment maTabbar sortait par le glob eager
+  "SEED_PALETTE_NAV", "rolle:\"Sakra\"",
+  "pal-chat-014"];   // + 08.11 C.rel-cets (fusion B1) : le seed des fils Team   // + 08.11 A (C.rel-cets bobe) : le fragment maTabbar sortait par le glob eager
 const dir = "dist/assets";
 const treffer = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".js"))) {

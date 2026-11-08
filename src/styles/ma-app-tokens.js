@@ -67,6 +67,13 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-aktion-a:#19BA88;
   --mx-team-aktion-b:#099274;
   --mx-team-pille-aktiv:#D7FED1;
+  /* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs, pilule inactive grise, « Einschalten » bleu vif,
+     pastille rouge vive, heure non lue. Lus par la coque sous .mx-team, en clair seulement. */
+  --mx-team-seite:${C.card};
+  --mx-team-pille:${C.teamPilleInaktiv};
+  --mx-team-push:${C.teamPush};
+  --mx-team-rot:${C.teamRot};
+  --mx-team-zeit:${C.teamZeit};
 }
 /* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
 html:not([data-theme="dark"]) .maapp{
@@ -96,10 +103,10 @@ html:not([data-theme="dark"]) .maapp{
   /* Team en sombre (A 09:46Z, C.rel-css jbnn) : les aplats verts de l'image portent du texte BLANC (compteurs, « Anträge &
      Belege », héros). Clairs, ils tombaient à 1,9–3,7:1 ; en sombre, la même teinte, assombrie, tient ≥ 5:1 sous le blanc.
      held-a (#045244, 9,2:1) et la pilule active (#D7FED1 sous held-a, 8,3:1) tiennent déjà. */
-  --mx-team-held-b:#087A60;
-  --mx-team-zahl:#15803D;
-  --mx-team-neu:#137A3A;
-  --mx-team-aktion-a:#0E7A5A;
-  --mx-team-aktion-b:#0B6B50;
+  --mx-team-held-b:${C.teamHeldBNacht};
+  --mx-team-zahl:${C.teamZahlNacht};
+  --mx-team-neu:${C.teamNeuNacht};
+  --mx-team-aktion-a:${C.teamAktionANacht};
+  --mx-team-aktion-b:${C.teamAktionBNacht};
 }
 `;

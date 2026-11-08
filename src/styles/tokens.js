@@ -27,7 +27,12 @@ export const C={
   teamMa14:"#576CD7", teamMa14Nacht:"#8998E3", teamMa16:"#CA7ED8", teamMa16Nacht:"#CA7ED8", teamMa18:"#917067", teamMa18Nacht:"#B29B95",
   // 08.11 (A 09:55Z) : MA-15 / MA-17 en sombre — les verts/bleus d'équipe de 1b sont réglés pour du BLANC ; l'initiale
   // de l'avatar est foncée en sombre : 6,02 / 5,87:1. Clair = jetons d'équipe (l'image), inchangé.
-  teamMa15Nacht:"#4CAEA5", teamMa17Nacht:"#7BA2B9"
+  teamMa15Nacht:"#4CAEA5", teamMa17Nacht:"#7BA2B9",
+  // 08.11.2026 · MA-DESIGN (A 09:46Z, C.rel-css jbnn) : les verts Team en SOMBRE, sous du texte blanc ≥ 5:1 (ma-app-tokens.js).
+  teamHeldBNacht:"#087A60", teamZahlNacht:"#15803D", teamNeuNacht:"#137A3A", teamAktionANacht:"#0E7A5A", teamAktionBNacht:"#0B6B50",
+  // 08.11.2026 · MA-DESIGN (A 10:03Z, C.rel-k4 c8ka) : Team en CLAIR, relevé sur ecrans/team.png (couleur la plus fréquente
+  // de chaque aplat ; l'heure : le cœur du trait) — pilule inactive, « Einschalten », pastille rouge, heure non lue.
+  teamPilleInaktiv:"#F1F2F6", teamPush:"#1F7AEC", teamRot:"#EB003A", teamZeit:"#2DB257"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
