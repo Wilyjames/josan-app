@@ -1,0 +1,546 @@
+{
+ "rot": 36,
+ "gemessen": 40,
+ "out": [
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.1.1FAzu ergänzen",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.2.1Personal / Funktionzu erg",
+   "top": 108,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.3.1Betrazu ergänzen",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.4Materialzu ergänzenzu ergän",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.1.1Tätigkeit / Leistungzu er",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.2.1Dispositionzu ergänzen",
+   "top": 108,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.3.1Betrazu ergänzen",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.4Materialzu ergänzenzu ergän",
+   "top": 108,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "100 SIDorian Hellmann26.10.07:",
+   "top": 88,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.1.1FAzu ergänzen",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.2.1Personal / Funktionzu erg",
+   "top": 108,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.3.1Betrazu ergänzen",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.4Materialzu ergänzenzu ergän",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.1.1Tätigkeit / Leistungzu er",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.2.1Dispositionzu ergänzen",
+   "top": 108,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.3.1Betrazu ergänzen",
+   "top": 107,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.4Materialzu ergänzenzu ergän",
+   "top": 108,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "100 SIDorian Hellmann26.10.07:",
+   "top": 88,
+   "bottom": 144,
+   "H": 144,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.1.1FAzu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.2.1Personal / Funktionzu erg",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.3.1Betrazu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "A.4Materialzu ergänzenzu ergän",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.1.1Tätigkeit / Leistungzu er",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.2.1Dispositionzu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.3.1Betrazu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "B.4Materialzu ergänzenzu ergän",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "hell",
+   "fall": "ligne",
+   "text": "100 SIDorian Hellmann26.10.07:",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.1.1FAzu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.2.1Personal / Funktionzu erg",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.3.1Betrazu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "A.4Materialzu ergänzenzu ergän",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.1.1Tätigkeit / Leistungzu er",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.2.1Dispositionzu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.3.1Betrazu ergänzen",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "B.4Materialzu ergänzenzu ergän",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "thema": "dunkel",
+   "fall": "ligne",
+   "text": "100 SIDorian Hellmann26.10.07:",
+   "top": 141,
+   "bottom": 176,
+   "H": 176,
+   "zu": [
+    "ckl-akt-btn",
+    "ckl-akt-btn",
+    "ckl-akt"
+   ]
+  }
+ ]
+}

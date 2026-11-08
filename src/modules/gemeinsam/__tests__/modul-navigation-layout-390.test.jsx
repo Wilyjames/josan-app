@@ -86,7 +86,9 @@ describe("ModulNavigation · Klassen und Struktur", () => {
   });
   it("die Feuille hält die Zeile unter 560 px zusammen und gibt Daumenhöhe", () => {
     expect(css).toMatch(/@media\(max-width:560px\)\{\s*\.fsearch-bar\{flex-wrap:nowrap\}\s*\.fsearch-bar input\{flex:1 1 auto;order:0;min-width:0\}/);
-    expect(css).toMatch(/@media\(max-width:820px\)\{\s*button,\[role=button\]/);
+    // A 08.11 : B.css-mobile (79f1dd2572) étend la même règle au téléphone COUCHÉ (pointeur grossier, moins de
+    // 500 px de haut) — la Daumenhöhe vaut sous 820 px ET couché ; la forme est citée exactement.
+    expect(css).toMatch(/@media\(max-width:820px\),\(pointer:coarse\) and \(max-height:500px\)\{\s*button,\[role=button\]/);
     expect(css).toMatch(/\.fsearch-facets\{display:flex/);
   });
   it("Leerzustand: Text, Grund und „Filter zurücksetzen“ nur, wenn etwas aktiv ist", () => {

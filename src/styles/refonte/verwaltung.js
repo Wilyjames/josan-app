@@ -132,8 +132,10 @@ fieldset.diagnose .kpi .kl{font-size:11.5px;font-weight:600;letter-spacing:.09em
 fieldset.diagnose .kpi .kv{font-size:28px;font-weight:700;letter-spacing:-.025em}
 fieldset.diagnose .dg-card{background:var(--flaeche);border-width:1px;border-radius:var(--r-l);box-shadow:var(--rf-vw-schatten);min-width:0}
 fieldset.diagnose .dg-card-top{padding:14px 18px;border-bottom:1px solid var(--linie-weich)}
-/* 08.11.2026 B.css-mobile : en sombre, le fond pale du feu (style en ligne, C.*Soft) restait creme sous un texte clair (1,2:1 a 2:1, System-Health). La surface sombre du theme le remplace ; le liseré coloré garde le feu. */
-[data-theme=dark] fieldset.diagnose .dg-card-top,[data-theme=dark] fieldset.diagnose .dg-gesamt{background:var(--flaeche-hoch)!important}
+/* 08.11.2026 B.css-mobile : en sombre, le fond pale du feu (C.*Soft) restait creme sous un texte clair (1,2:1 a 2:1, System-Health). La surface sombre du theme le remplace ; le liseré coloré garde le feu.
+   A 08.11 : le fond du feu n'est plus un style en ligne mais la variable --dg-soft (DiagnoseView.jsx), donc le sombre la remplace sans !important (plafond p2 à 99). */
+.dg-card-top,.dg-gesamt{background:var(--dg-soft)}
+[data-theme=dark] fieldset.diagnose .dg-card-top,[data-theme=dark] fieldset.diagnose .dg-gesamt{background:var(--flaeche-hoch)}
 fieldset.diagnose .dg-card-t{font-size:16px;font-weight:650;letter-spacing:0}
 fieldset.diagnose .dg-card-b{padding:12px 18px}
 fieldset.diagnose .dg-ampel{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--flaeche);font-size:12px;font-weight:600}

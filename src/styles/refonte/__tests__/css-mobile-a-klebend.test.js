@@ -41,6 +41,18 @@ describe("CSS-MOBILE-A · ce qui colle dans la page, au téléphone", () => {
   it("couché (pointeur grossier, hauteur ≤ 500 px), aucun en-tête d'écran ne colle", () => {
     expect(REFONTE_TELEFON_KLEBEND_CSS).toMatch(/@media \(pointer:coarse\) and \(max-height:500px\)\{\s*\.shell \.main \.schirm-kopf,[^{]*\{position:static\}/);
   });
+  it("③ couché, l'en-tête de la recherche de l'app ne colle plus (clavier sorti : 84 px sur 118)", () => {
+    expect(REFONTE_TELEFON_KLEBEND_CSS).toMatch(/@media \(pointer:coarse\) and \(max-height:500px\)\{[^}]*\}\s*\.modal-bg>\.suche-modal>\.modal-h\{position:static\}/);
+    const tel = R.rechnen([racine(), el("body", []), el("div", ["modal-bg"]), el("div", ["modal", "suche-modal"]), el("div", ["modal-h"])], { breite: 568, zeiger: "fein" });
+    expect(R.wert(tel, "position"), "pointeur fin : le bureau et la tablette gardent l'en-tête collé").toBe("sticky");
+  });
+  it("③ couché, en-tête et pied des feuilles de la phase C défilent avec elles (Checkliste : 6 px de contenu sur 144)", () => {
+    for (const sel of [".phc-voile>.phc-panel>.ckl>.ckl-kopf", ".phc-voile>.phc-panel>.ckl>.ckl-akt", ".phc-voile>.phc-panel>.akt>.akt-kopf", ".phc-voile>.phc-panel>.dka>.dka-kopf", ".phc-voile>.phc-panel>.kvb>.kvb-kopf"])
+      expect(REFONTE_TELEFON_KLEBEND_CSS.split("@media (pointer:coarse) and (max-height:500px)")[1]).toContain(sel);
+    expect(REFONTE_TELEFON_KLEBEND_CSS.split("@media (pointer:coarse) and (max-height:500px)")[1]).toContain(".phc-voile .ckl-tab-wrap{max-height:none}".replace(".phc-voile .ckl-tab-wrap", ".phc-voile .akt-tab-wrap,.phc-voile .dka-tab-wrap,.phc-voile .ckl-tab-wrap"));
+    const kette = [racine(), el("body", []), el("div", ["phc-voile"]), el("div", ["phc-panel"]), el("div", ["ckl"]), el("header", ["ckl-kopf"])];
+    expect(R.wert(R.rechnen(kette, { breite: 568 }), "position"), "pointeur fin : l'en-tête reste collé").toBe("sticky");
+  });
   it("aucune taille ni couleur en dur : seulement des jetons", () => {
     const corps = REFONTE_TELEFON_KLEBEND_CSS.replace(/@media[^{]*\{/g, "");
     expect(corps).not.toMatch(/\d+px/);

@@ -54,3 +54,18 @@
   #komm-maquette.teamapp .km-vorschau-btn{display:inline-flex;align-items:center;min-height:var(--tap);margin-top:-13px;margin-bottom:-13px;vertical-align:middle}
   #komm-maquette.teamapp .km-vorschau-btn::after{content:none}
 }
+/* KOMM-11 · recette APRÈS-A (A 19:00Z) : le ⌄ d'une bulle que le défilement de #msgs rogne (sous la saisie, sous l'en-tête) restait
+   « visible » avec une zone de toucher couverte par la saisie ou l'en-tête. Un ⌄ ne se montre que s'il est dans la partie visible du fil
+   sa boîte ENTIÈRE dans #msgs (au toucher elle fait 44 : les sondes à ±21 restent sur lui), 22 px sous le haut du fil (les cibles de
+   l en-tête y débordent) : animation liée au défilement (view-timeline), aucun JavaScript, rien à la frappe.
+   Banc : team-taps « chev-rogne » ; mutant chevsicht. */
+@keyframes km-chev-sicht{0%{visibility:hidden}0.001%{visibility:visible}99.999%{visibility:visible}100%{visibility:hidden}}
+@supports (animation-timeline:view()){
+  #komm-maquette.teamapp #msgs .chev{animation:km-chev-sicht linear both;animation-timeline:view(block 22px 0px);animation-range:contain 0% contain 100%}
+}
+/* KOMM-11 · recette finale APRÈS-A (A 19:58Z) : le menu de la ligne (⌄, .rowmenu, 24 de large) n'apparaît qu'au survol ; au toucher,
+   la ligne qu'on vient de toucher le montre à 24 × 44. Au téléphone il fait 44 de large pour de vrai ; la marge gauche de −20 lui garde
+   l'encombrement de 24 (la ligne ne bouge pas quand il apparaît). Banc : team-taps « rowmenu » ; mutant rowmenu. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .rowmenu{min-width:var(--tap);min-height:var(--tap);margin-left:-20px;position:relative}
+}

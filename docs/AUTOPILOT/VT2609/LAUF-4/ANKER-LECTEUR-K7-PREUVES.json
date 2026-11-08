@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-08T19:29:14.136Z",
+ "erzeugtAm": "2026-11-08T23:04:17.347Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7873,
- "releve": 3903,
+ "releve": 3908,
  "noms": 6,
  "citations": 17,
  "dossier": [
@@ -2105,6 +2105,7 @@
       "src/modules/dispoteam/komm/kommTeile.jsx",
       "src/modules/dispoteam/komm/KommRubriken.jsx",
       "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+      "src/modules/dispoteam/komm/KommVollbild.jsx",
       "src/modules/dispoteam/komm/KommMenue.jsx",
       "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
       "src/modules/kraftstoff/components/DateiLink.jsx",
@@ -5333,6 +5334,11 @@
       "team.umfrage.senden@src/modules/dispoteam/komm/KommMenue.jsx:55",
       "team.umfrage@src/modules/dispoteam/komm/KommTeam.jsx:264",
       "team.ungelesen@src/modules/dispoteam/komm/KommTeam.jsx:181",
+      "team.vollbild.an@src/modules/dispoteam/komm/KommVollbild.jsx:93[ausdruck]",
+      "team.vollbild.glocke@src/modules/dispoteam/komm/KommVollbild.jsx:97",
+      "team.vollbild.module@src/modules/dispoteam/komm/KommVollbild.jsx:98",
+      "team.vollbild.zurueck@src/modules/dispoteam/komm/KommVollbild.jsx:93[ausdruck]",
+      "team.vollbild@src/modules/dispoteam/komm/KommVollbild.jsx:92",
       "team.wand.@src/modules/dispoteam/komm/KommRubriken.jsx:197[ausdruck]",
       "team.zeile.@src/modules/dispoteam/komm/KommTeam.jsx:791[ausdruck]",
       "team.zeile.dringend@src/modules/dispoteam/komm/KommTeam.jsx:796[ausdruck]",

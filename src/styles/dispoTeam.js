@@ -382,6 +382,12 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 }
 @media (max-height:520px) and (max-width:1000px){
   .dt-push-hinweis{display:none}
+  /* KOMM-11 · K-1 (CSS-MOBILE-A) : écran bas, clavier sorti (Capacitor redimensionne : 568×144, 844×176, 360×352). Tant qu'un champ du
+     panneau a le focus (le clavier est là), la marge passe à 8 et l'en-tête se replie : la liste (ou le fil) prend toute la hauteur.
+     Clavier rentré : rien ne change. Banc : scripts/css-mobil/komm-dt-panel-tastatur.mjs (mutant dtkopf). */
+  .modal-bg:has(>.modal.dt-panel :is(input,textarea,[contenteditable=true]):focus){padding:8px}
+  .modal-bg .modal.dt-panel:has(:is(input,textarea,[contenteditable=true]):focus){height:calc(100dvh - 16px)}
+  .modal-bg .modal.dt-panel:has(:is(input,textarea,[contenteditable=true]):focus)>.modal-h.dt-panel-h{display:none}
   .dt-tab-h{padding:4px 12px;min-height:40px}
   .dt-g-kopf{min-height:40px;height:40px;padding:0 12px}
   .dt-g-kopf .dt-av,.dt-g-kopf .dt-gruppe-ic{width:32px;height:32px}

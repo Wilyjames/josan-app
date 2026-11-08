@@ -944,3 +944,22 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   31 (avatars oklch : teinte gardée, 4,6:1). Chaque point : section team-taps + mutant ROUGE. audit-knopf déjà vert.
   PORTE (ma tête = train-ecrans-1 + KOMM) : dk 2,80–5,93 · ph 2,81–8,48. team-taps complet VERT, team-k9-ziele VERT, modern-browser ① VERT.
   SIGNALÉ : le mutant k10av de team-taps était VERT déjà avant moi (banc sans dents) ; le banc avatar de KOMM-11 le remplace pour les avatars.
+- KOMM-11 · tête A+B (08.11, Wilfrid 19:26Z + recette finale) — fusion train-ecrans-1 (75132ff4d8 et suite) :
+  (B) team.zeile.menue : .rowmenu 44 × 44 au téléphone (encombrement 24 gardé) ; team-taps rowmenu + mutant ROUGE.
+  (A) Team plein écran automatique au bureau (≥ 761 × 600, KommVollbild.jsx, <html data-komm-voll>) : barre latérale, Kopfleiste (tablette
+  comprise) et bande masquées ; « Zurück » + pastilles cloche / autres modules en tête de la colonne de gauche ; Échap sort sauf menu, fenêtre ou
+  bloc du haut ouverts (bloc du haut : preventDefault) ; « Vollbild » revient ; sessionStorage ; téléphone inchangé. team-taps vollbild (1440,
+  1280, 768, 390) + mutant ROUGE. Porte : dk-cockpit mesuré dans l'état « Zurück » (l'image dessine la coque) 4,39 ; dk-profil 6,09 (5,93
+  avant : la sortie et ses pastilles ne sont pas sur la palette) — SIGNALÉ, borne non touchée.
+  Wilfrid (fil) : renommer un groupe — ⋮ du fil → « Gruppe umbenennen » (Verwalter, absent en lecture seule), fenêtre existante de TeamGruppen
+  (team_gruppe_umbenennen) ; team-taps umbenennen + mutant ROUGE.
+  SIGNALÉ : team-k9-ziele ② « Markieren » au toucher instable (rouge aussi sur eeac3fd701 rejoué, vert 2/2 ensuite).
+  Responsive (balayage 761×600 → 3440×1440, renommage 320×568 → 844×390) : sous 1280 la sortie prend sa rangée au-dessus du titre (761 :
+  titre écrasé à 11 px avant) ; ≤ 1020 la marge forcée de .content annulée (Team décalé de 16 avant). team-taps vollbild + 1024, contrôle
+  « responsive » (Team bord à bord, titre entier, pas de recouvrement) + mutant vollbildtitel ROUGE. team-taps 13 tailles VERT ; recette
+  master/qm/material 360/390/414/1440 : 168 cas, 0 rouge.
+- KOMM-11 · tête 88d20b05a6 (train 32ad29fb78 fusionné) : k9 CIBLE stabilisé (2 images ; réactions menu fermé ; cibles du menu ≥44, libres, dans
+  la fenêtre ; mutants ohnewarten / menuraus ROUGES ; 5/5 VERT). K-1 Dispo-Team au clavier : en-tête replié au focus, marge 8 (liste 126 px, 24
+  avant) ; banc css-mobil/komm-dt-panel-tastatur.mjs + mutant dtkopf ROUGE. dk-profil 5,98 (6,09) : Profil actif sans pastille, légende 2 lignes,
+  bouton photo 83 % (4,52:1), pastilles teintées ; team-taps profil + mutant ROUGE. Porte dk 2,92–5,98 · ph 2,79–8,48 ; team-taps 13 tailles VERT.
+  SIGNALÉ : css-mobil/team-v39-responsive.mjs ROUGE partout (« kein-team », .dt-tab-rahmen absent) — banc périmé, hors de ces commits.
