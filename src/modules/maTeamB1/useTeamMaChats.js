@@ -15,6 +15,9 @@ import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from 
 import { checkinAusfuehren } from "../maHeute/checkin.js";
 import { anforderungenRepository } from "../anforderungen/index.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
+import { useSakraKanal } from "../ln/hooks.js";
+import { istSakra } from "../ln/logic.js";
+import { useAnschlaege } from "../anschlaege/hooks.js";
 import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
 
 const letzteVon = (list) => {
@@ -32,15 +35,21 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
   const abtFaeden = useMeineAbteilungsFaeden(name, michId, marke);
   const alle = useQuery({ queryKey: ["team-alle", "b1", marke], queryFn: () => teamServer.alleLesen(null).catch(() => null) });
   const gruppen = useQuery({ queryKey: ["team-gruppen-meine", "b1", marke], queryFn: () => gruppenServer.meine().catch(() => null) });
+  // B1-r2 : Sakra-Kanal (membre Sakra seulement, comme MaChatSchichten/SakraKanal) et Schwarzes Brett (MaAnschlaege)
+  const sakraJa = useMemo(() => istSakra(data, name), [data, name]);
+  const kanal = useSakraKanal(data, me || {});
+  const leser = useMemo(() => ({ istDispo: false, istSakra: sakraJa, id: michId, name: (me && me.name) || name || "" }), [sakraJa, michId, me, name]);
+  const brett = useAnschlaege(leser);
   const stand = faeden.map((q) => q.dataUpdatedAt).join(",");
   return useMemo(() => {
     const letzte = Object.fromEntries(konvIds.map((id, i) => [id, letzteVon(faeden[i] && faeden[i].data)]));
     const zeilen = chatsZeilen({ baustellen, unread, letzte, alle: alle.data || null, gruppen: (gruppen.data && gruppen.data.gruppen) || [],
-      abtFaeden, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date() });
+      abtFaeden, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date(),
+      sakra: sakraJa ? { nachrichten: kanal.nachrichten, bilanz: kanal.bilanz } : null, brett: { liste: brett.liste, ungelesen: brett.ungelesen } });
     return { zeilen, zahlen: chatsZahlen(zeilen) };
     // faeden : relu par `stand` (le tableau de useQueries change à chaque rendu)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [baustellen, unread, stand, alle.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds]);
+  }, [baustellen, unread, stand, alle.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen]);
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */

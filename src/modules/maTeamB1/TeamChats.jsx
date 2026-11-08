@@ -10,7 +10,7 @@ import "./team-in-coque.css";
 import "./team-zustaende.css";
 
 const IKONE = {"bau": "M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z", "alle": "M18 11v2h4v-2h-4Zm-2 6.6c1 .7 2.2 1.6 3.2 2.4.4-.5.8-1.1 1.2-1.6-1-.8-2.3-1.7-3.2-2.4-.4.5-.8 1.1-1.2 1.6ZM20.4 5.6 19.2 4c-1 .8-2.3 1.7-3.2 2.4.4.5.8 1.1 1.2 1.6.9-.7 2.2-1.6 3.2-2.4ZM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4Zm11.5 3c0-1.3-.6-2.5-1.5-3.4v6.7c.9-.8 1.5-2 1.5-3.3Z", "gruppe": "M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13Zm8 0h-1c1.2.8 2 2 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5Z", "sakra": "M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4Zm-2 16-4-4 1.4-1.4 2.6 2.6 6.6-6.6L18 9l-8 8Z", "brett": "M16 9V4h1V2H7v2h1v5c0 1.7-1.3 3-3 3v2h6v7l1 1 1-1v-7h6v-2c-1.7 0-3-1.3-3-3Z"};
-const AB = {"bau": "var(--mx-team-flaeche-95)", "alle": "var(--mx-team-fest-120)", "gruppe": "var(--mx-team-fest-121)", "unterweisung": "var(--mx-team-fest-121)"};
+const AB = {"bau": "var(--mx-team-flaeche-95)", "alle": "var(--mx-team-fest-120)", "gruppe": "var(--mx-team-fest-121)", "unterweisung": "var(--mx-team-fest-121)", "sakra": "var(--mx-team-fest-123)", "brett": "var(--mx-team-fest-123)"};
 const HAKEN = "M17.4 6.6 16 5.2 8.6 12.6 10 14l7.4-7.4Zm4.2-1.4L10 16.8 5.4 12.2 4 13.6l6 6 13-13-1.4-1.4ZM.4 13.6l6 6 1.4-1.4-6-6-1.4 1.4Z";
 const WAEHLE = (
   <div className="mx-team-wempty">

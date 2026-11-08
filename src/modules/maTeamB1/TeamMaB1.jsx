@@ -15,6 +15,10 @@ import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
 import TeamGruppen from "../chat/components/TeamGruppen.jsx";
 import MaFuerDich from "../anforderungen/components/MaFuerDich.jsx";
+import SakraKanal from "../ln/components/SakraKanal.jsx";
+import MaAnschlaege from "../anschlaege/components/MaAnschlaege.jsx";
+import { BrettAlsKanal } from "../anschlaege/brettKanal.js";
+import { istSakra } from "../ln/logic.js";
 import TeamChats from "./TeamChats.jsx";
 import TeamGesendet from "./TeamGesendet.jsx";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
@@ -34,7 +38,7 @@ function useBreit() {
 }
 
 function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = false, einreichen = null, onDisposition = null, onMitteilungen = null, tt = (s) => s }) {
-  const [ansicht, setAnsicht] = useState("list");   // list | todo | sent | fil | alle | gruppen
+  const [ansicht, setAnsicht] = useState("list");   // list | todo | sent | fil | alle | gruppen | sakra | brett
   const [aktiv, setAktiv] = useState(null);
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
@@ -50,6 +54,8 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
     if (z.art === "alle") return setAnsicht("alle");
     if (z.art === "gruppe" || z.art === "unterweisung") return setAnsicht("gruppen");
     if (z.art === "dispo") return onDisposition && onDisposition();
+    if (z.art === "sakra") return setAnsicht("sakra");
+    if (z.art === "brett") return setAnsicht("brett");
     if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: !!z.archiviert }); return setAnsicht("fil"); }
     if (z.art === "bau") {
       // R7 : le fil d'une Baustelle s'ouvre par schichtKonvId (en mode tables, l'id logique ne désigne aucune conversation)
@@ -74,6 +80,8 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
   if (fil && !breit) return fil;
   if (ansicht === "alle") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
   if (ansicht === "gruppen") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
+  if (ansicht === "sakra") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
+  if (ansicht === "brett") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={!nurLesen} /></BrettAlsKanal></div>;
   if (ansicht === "sent") return <TeamGesendet gruppen={gesendet || []} />;
   if (ansicht === "todo") {
     return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} />
