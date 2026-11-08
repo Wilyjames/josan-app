@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T18:04:21.655Z",
+ "erzeugtAm": "2026-11-08T18:40:44.283Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -766,7 +766,7 @@
       "src/modules/maB3/Blatt.jsx",
       "src/modules/maB3/MaterialBlattBs.jsx",
       "src/modules/maB3/MaterialBlattPr.jsx",
-      "src/modules/maB3/MaterialBlattTeil.jsx",
+      "src/modules/maB3/MaterialBlattUebergabe.jsx",
       "src/components/QrCode.jsx",
       "src/components/ZahlFeld.jsx",
       "src/components/SignaturPad.jsx",
@@ -2130,7 +2130,7 @@
       "src/modules/maB3/Blatt.jsx",
       "src/modules/maB3/MaterialBlattBs.jsx",
       "src/modules/maB3/MaterialBlattPr.jsx",
-      "src/modules/maB3/MaterialBlattTeil.jsx",
+      "src/modules/maB3/MaterialBlattUebergabe.jsx",
       "src/components/ZeitFeld.jsx",
       "src/modules/chat/components/MaTeamHeld.jsx",
       "src/modules/chat/components/ChatStatus.jsx",

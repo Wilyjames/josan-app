@@ -130,6 +130,9 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-sh-f.mx-q-stapel{flex-direction:column-reverse}
 .maapp .mx-sh-f.mx-q-stapel .mx-btn{flex:none;width:100%}
 .maapp .mx-q-fehler{margin:0;color:var(--st-gefahr);font-size:var(--fs-md);font-weight:500}
+/* A 08.11 (porte bureau, dk-stunden.png, protocole 1285 × 1,069) : au bureau seulement, le chiffre du héros Stunden
+   reprend la taille de l'image (« 31:55 » ≈ 108 px CSS de large, contre 80) ; le téléphone et les autres écrans ne changent pas. */
+.maapp:has(.mx-side) .mx-q-stunden .mx-hero h2{font-size:calc(var(--mx-fs-5xl) * 4 / 3)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,

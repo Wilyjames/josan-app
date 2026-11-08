@@ -285,7 +285,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   );
   return (
     <div className="mq2-schirm" data-anker="mitarbeiter-stunden">
-      <div className="mx-page">
+      <div className="mx-page mx-q-stunden">
         {breit ? (
           <>
             <div className="mx-col">{held}{verlauf}</div>
