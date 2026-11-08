@@ -35,6 +35,10 @@ ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;
 ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
 ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
 ersetze("var(--bc))", "var(--bc)");
+// Charte 4b : un jeton de texte ne peint que « color ». Les étiquettes SVG du graphique (Stunden)
+// prennent donc la couleur du texte par color et la passent au tracé par currentColor — même rendu.
+ersetze(".mx-ax{font-size:var(--fs-3xs);fill:var(--tx-muted);", ".mx-ax{font-size:var(--fs-3xs);color:var(--tx-muted);fill:currentColor;");
+ersetze(".mx-vl{font-size:var(--fs-3xs);fill:var(--tx-body);", ".mx-vl{font-size:var(--fs-3xs);color:var(--tx-body);fill:currentColor;");
 // Verlauf (Stunden) : « 09.11. » en graisse 800 mesure 46,8 px (Inter 15 px, chiffres tabulaires) ; 44 px le cassait (A, 08.11 04:08Z).
 ersetze(".maapp .mx-sdt{width:44px;", ".maapp .mx-sdt{width:50px;");
 ersetze(".maapp .mx-sdt b{font-size:var(--fs-lg);", ".maapp .mx-sdt b{white-space:nowrap;font-size:var(--fs-lg);");
@@ -87,8 +91,10 @@ css = basis + css + `
 /* ---------- Collision « .sm » de styles.js (voir l'en-tête du générateur) ---------- */
 ${smFix.join("\n")}
 /* ---------- Coque MA (DÉCIDÉ A 08.11 04:22Z), tout réversible par les replis ma.heute / ma.kopf ---------- */
-/* les marges de la palette au téléphone : .macontent pose déjà 16 px, .mx-page n'en rajoute pas */
-@media (max-width:1023px){.maapp .macontent .mx-page{padding-left:0;padding-right:0}}
+/* UNE seule marge, celle de la palette (A 04:38Z) : quand .macontent porte un écran palette (.mx-page),
+   il ne pose plus de marge latérale ni de largeur maximale — .mx-page donne 16 px (téléphone) / 32 px (bureau). */
+.maapp .macontent:has(.mx-page){padding-left:0;padding-right:0}
+@media (min-width:1024px){.maapp .macontent:has(.mx-page){max-width:none}}
 /* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */

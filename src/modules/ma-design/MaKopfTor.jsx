@@ -12,7 +12,7 @@ import { Ic, Sheet } from "./MaHeute.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
-import { kopfGruss, initialen } from "./kopfLogik.js";
+import { kopfGruss, initialen, kopfTitel } from "./kopfLogik.js";
 import { kopfAlt } from "./heuteSchalter.js";
 
 const rechtsVon = (el) => {
@@ -25,7 +25,7 @@ const rechtsVon = (el) => {
 // ouvert par l'avatar rond : MÊMES onClick, rien de supprimé.
 const istHaupt = (k) => isValidElement(k) && k.props && (k.props["data-anker"] === "ma-avatar" || (k.props.who && k.props.who.art === "ma"));
 
-export default function MaKopfTor({ altEl = null, name = "", daten = null, meId = "", alt = kopfAlt() }) {
+export default function MaKopfTor({ altEl = null, name = "", daten = null, meId = "", tab = "heute", alt = kopfAlt() }) {
   // « 🌙 Nicht stören » : la même lecture que KopfZeile (maHeute), dite dans la ligne de date de la palette.
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
@@ -52,7 +52,8 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
     <header className="mx-top" data-anker="ma-kopf">
       <span className="mx-hi">
         <small data-anker="ma-kopf-datum">{kopfDatum(jetzt)}{ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>
-        <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>
+        {kopfTitel(tab) ? <b data-anker="ma-kopf-titel">{tt(kopfTitel(tab))}</b>
+          : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>}
       </span>
       {glocke}
       <button type="button" className="mx-avb no-print" data-anker="ma-kopf-menu" aria-haspopup="dialog" aria-expanded={menu}

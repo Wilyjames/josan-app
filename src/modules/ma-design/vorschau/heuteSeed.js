@@ -73,8 +73,11 @@ export function heuteSeed(moment = "vor") {
       : moment === "nach" ? [Z.zu3, Z.praes, Z.ln, Z.tank0, Z.psaO, Z.unt, Z.fg, Z.best]
         : [Z.tank0, { ...Z.ln, g: 0 }, Z.verf];
   const erledigt = moment === "vor" ? 0 : moment === "frei" ? 0 : 1;
+  // Une Übergabe am Einsatzort à confirmer (heute-vor.png : pastille Material « 1 », rouge).
+  const UEBERGABE = [{ id: "bw-1", typ: "ausgabe", uebergabeArt: "depot", artikelId: "art-warnleuchte", menge: 4,
+    baustelle: "BS-014", empfaengerId: "ma13", empfaenger: "MA-13", ts: "2026-11-08T16:00:00Z" }];
   const q = { data: null, me: { id: "ma13", name: "MA-13" }, nurLesen: false, toast: leer, mappe: frei ? null : mappe(moment === "laeuft" || moment === "nach"), istSakra: true,
-    teamUngelesen: 3, onTab: leer, onChat: leer, onSchicht: leer, onProfil: leer, verf: {}, psaq: {}, anwesen: {} };
+    teamUngelesen: 3, materialBewegungen: UEBERGABE, onTab: leer, onChat: leer, onSchicht: leer, onProfil: leer, verf: {}, psaq: {}, anwesen: {} };
   return {
     kopf: { name: "MA-13", jetzt: SEED_JETZT[moment], phase: frei ? null : moment, glockeZahl: 5, zusatz: frei ? "🌙 Nicht stören" : "" },
     props: { q, name: "MA-13", jetzt: SEED_JETZT[moment], zurUnterschrift: zu(true, moment !== "vor"), kw: frei ? "KW 45" : "KW 46",

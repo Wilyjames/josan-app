@@ -70,6 +70,8 @@ describe("MA-DESIGN · Heute (palette)", () => {
     for (const a of ["sakra-mappe-zur-unterschrift", "sakra-mappe-zu-oeffnen", "sakra-mappe-zu-wartet", "heute.alles-zur-schicht", "start.ma.woche", "sakra-mappe-aushaenge"])
       expect(h).toContain(`data-anker="${a}"`);
     expect(h).toContain("Geschäftsführung · gültig bis 31.12.2026");
+    // Material : la pastille compte les gestes (1 Übergabe à confirmer), pas les 6 postes
+    expect(h).toMatch(/data-k="material".*?6 Positionen · 3 davon bei dir · Übergabe bestätigen.*?<span class="mx-cnt u">1<\/span>/);
   });
   it("④ chaque classe mx- existe dans la palette ; ni md-, ni couleur en dur", () => {
     const def = new Set([...MA_APP_CSS.matchAll(/\.mx-([A-Za-z0-9_-]+)/g)].map((m) => "mx-" + m[1]));
@@ -119,5 +121,13 @@ describe("MA-DESIGN · les portes (Heute, en-tête)", () => {
     expect(neu).not.toContain('data-anker="ma-tutorial"'); expect(neu).not.toContain('class="ma-aus"');
     expect(neu).not.toContain("mahead");
     expect(renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" alt />)).toBe(renderToStaticMarkup(alt));
+  });
+  it("⑧ en-tête hors Heute : « date · KW » + titre de l'écran, pas de salut", () => {
+    const alt = (<header className="mahead"><div className="mahead-l">L</div><div className="mahead-r"><button data-anker="ma-avatar" title="Profil" onClick={() => {}}>MN</button></div></header>);
+    const plan = renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" tab="plan" alt={false} />);
+    expect(plan).toContain('<b data-anker="ma-kopf-titel">Plan</b>');
+    expect(plan).not.toContain('data-anker="ma-gruss"');
+    expect(plan).toContain('data-anker="ma-kopf-datum"');
+    expect(renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" tab="heute" alt={false} />)).toContain('data-anker="ma-gruss"');
   });
 });

@@ -424,9 +424,9 @@ export const MA_APP_CSS = `
 .maapp .mx-wchart .mx-cur{fill:var(--mx-gold-tief)}
 .maapp .mx-wchart .mx-pl{fill:var(--akzent-weich);stroke:var(--ma-gold-hell);stroke-dasharray:3 3}
 .maapp .mx-wchart .mx-soll{stroke:var(--st-gefahr);stroke-dasharray:4 4;stroke-width:1;opacity:.6}
-.maapp .mx-wchart .mx-ax{font-size:var(--fs-3xs);fill:var(--tx-muted);font-family:var(--jf)}
+.maapp .mx-wchart .mx-ax{font-size:var(--fs-3xs);color:var(--tx-muted);fill:currentColor;font-family:var(--jf)}
 .maapp .mx-wchart .mx-ax.c{fill:var(--tinte);font-weight:var(--fw-stark)}
-.maapp .mx-wchart .mx-vl{font-size:var(--fs-3xs);fill:var(--tx-body);font-weight:var(--fw-text);font-family:var(--jf)}
+.maapp .mx-wchart .mx-vl{font-size:var(--fs-3xs);color:var(--tx-body);fill:currentColor;font-weight:var(--fw-text);font-family:var(--jf)}
 .maapp .mx-wleg{display:flex;gap:14px;font-size:var(--fs-xs);color:var(--tx-muted);margin-top:6px}
 .maapp .mx-wleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--akzent)}
 .maapp .mx-wleg i.mx-pl{background:var(--akzent-weich);box-shadow:inset 0 0 0 1px var(--ma-gold-hell)}
@@ -1098,8 +1098,10 @@ export const MA_APP_CSS = `
 .maapp .mx-nk-g.sm{padding:0}
 .maapp .mx-seg.sm{font-size:inherit}
 /* ---------- Coque MA (DÉCIDÉ A 08.11 04:22Z), tout réversible par les replis ma.heute / ma.kopf ---------- */
-/* les marges de la palette au téléphone : .macontent pose déjà 16 px, .mx-page n'en rajoute pas */
-@media (max-width:1023px){.maapp .macontent .mx-page{padding-left:0;padding-right:0}}
+/* UNE seule marge, celle de la palette (A 04:38Z) : quand .macontent porte un écran palette (.mx-page),
+   il ne pose plus de marge latérale ni de largeur maximale — .mx-page donne 16 px (téléphone) / 32 px (bureau). */
+.maapp .macontent:has(.mx-page){padding-left:0;padding-right:0}
+@media (min-width:1024px){.maapp .macontent:has(.mx-page){max-width:none}}
 /* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */

@@ -19,7 +19,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
-import { initialen } from "./kopfLogik.js";
+import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART } from "../../lib/sakra-mappe.js";
@@ -238,10 +238,10 @@ const kontaktZeile = (L) => {
 // Sous-titres de la palette : Arbeit & Sicherung = ce qui se fait et ses papiers (l'A-Nr. est déjà dans le héros) ;
 // Material = combien de postes, combien déjà chez toi.
 const massnahmeZeile = (e) => [e.kunde, e.funktion].filter(Boolean).join(" · ");
-const materialZeile = (m) => {
+const materialZeile = (m, ueb = 0) => {
   const n = Array.isArray(m.posten) ? m.posten.length : Array.isArray(m.erwartet) ? m.erwartet.length : 0;
   const b = Array.isArray(m.beiMir) ? m.beiMir.length : 0;
-  return n ? [`${n} ${tt(n === 1 ? "Position" : "Positionen")}`, b ? `${b} ${tt("davon bei dir")}` : ""].filter(Boolean).join(" · ") : "";
+  return n ? [`${n} ${tt(n === 1 ? "Position" : "Positionen")}`, b ? `${b} ${tt("davon bei dir")}` : "", ueb ? tt("Übergabe bestätigen") : ""].filter(Boolean).join(" · ") : "";
 };
 const ZEILE_IC = { kontakte: "users", hinweise: "info", massnahme: "site", dokumente: "doc", material: "material", chat: "team" };
 function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "" }) {
@@ -299,9 +299,10 @@ export function Sheet({ titel, unter = "", onZu, children }) {
     </div></>);
 }
 
-export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, onChat = null, onDokument = null, onNichtErhalten = null, name = "" }) {
+export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, uebergaben = 0, onChat = null, onDokument = null, onNichtErhalten = null, name = "" }) {
   const [offen, setOffen] = useState(null);
-  const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen });
+  // Material : la pastille compte les gestes (Übergaben à confirmer), pas les postes (palette « 1 », rouge).
+  const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen }).map((z) => (z.k === "material" ? { ...z, n: uebergaben, dringend: uebergaben > 0 } : z));
   const kontakte = (ms && ms.kontakte && Array.isArray(ms.kontakte.liste) ? ms.kontakte.liste : []).filter((k) => k && k.name);
   if (!zeilen.length) return null;
   const z0 = offen ? zeilen.find((z) => z.k === offen) : null;
@@ -315,7 +316,7 @@ export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, onChat = null, onD
             onClick={() => { if (z.k === "chat") { if (onChat) onChat(); } else setOffen(z.k); }}>
             <span className="mx-ri"><Ic n={ZEILE_IC[z.k] || "info"} /></span>
             <span className="mx-tx"><b>{tt(z.t)}</b><small>{(z.k === "kontakte" && kontakte.length ? kontaktZeile(kontakte) : z.k === "massnahme" ? massnahmeZeile(ms.einsatz || {})
-              : z.k === "material" ? materialZeile(ms.material || {}) : "") || z.s}</small></span>
+              : z.k === "material" ? materialZeile(ms.material || {}, uebergaben) : "") || z.s}</small></span>
             {z.k === "kontakte" && kontakte.length ? <span className="mx-avs" aria-hidden="true">{kontakte.slice(0, 3).map((k, i) => (
               <span key={i} className="mx-av sm" style={AV_FARBE[i] ? { background: AV_FARBE[i] } : undefined}>{initialen(k.name)}</span>))}</span>
             : z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
@@ -404,7 +405,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
-  const alles = ms ? <AllesZurSchichtKarte ms={ms} chatUngelesen={q.teamUngelesen || 0} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
+  const alles = ms ? <AllesZurSchichtKarte ms={ms} chatUngelesen={q.teamUngelesen || 0} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
   const woche = q ? <WocheKarte tage={V.woche || wocheMoSo(q.data, name, zeit)} kw={kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
   const abwBlatt = abwOffen && q && q.me ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
