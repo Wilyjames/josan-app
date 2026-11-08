@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();for(const th of ['light','dark'])for(const [w,h] of [[320,568],[390,844],[1440,900]]){const t=w<1024;const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:t,hasTouch:t,locale:'de-DE',timezoneId:'Europe/Berlin'});
+if(th==='dark')await ctx.addInitScript(()=>{const f=()=>{if(document.documentElement.getAttribute('data-theme')!=='dark')document.documentElement.setAttribute('data-theme','dark')};const go=()=>{f();new MutationObserver(f).observe(document.documentElement,{attributes:true})};document.documentElement?go():document.addEventListener('readystatechange',go,{once:true})});
+const p=await ctx.newPage();const tap=async l=>{await l.evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(200);const bb=await l.boundingBox();t?await p.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height/2):await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(900)};
+await p.goto('http://localhost:5246/ma/heute?dev=ma&welt=palette&mid=ma-13');await p.waitForSelector('.maapp');await p.waitForTimeout(2000);await p.evaluate(()=>document.documentElement.style.scrollBehavior='auto');try{await p.waitForSelector('.nbell-ruf',{timeout:4000});await tap(p.locator('.nbell-ruf-x').first())}catch(e){}
+await tap(p.locator('.mx-tabbar button:has-text("Plan"), .mx-side nav button:has-text("Plan")').filter({visible:true}).first());
+let out='';const ln=p.locator('[data-anker="mitarbeiter-ln"]').filter({visible:true});
+if(!await ln.count()){// déplier une carte
+ const c=p.locator('.maapp .mx-pd .mx-pc, .maapp .mx-pd [role=button]').filter({visible:true}).first();if(await c.count())await tap(c)}
+if(await ln.count()){await tap(ln.first());out=await p.evaluate(()=>{const s=[...document.querySelectorAll('.mx-sheet,[role=dialog]')].find(e=>e.getBoundingClientRect().height>40&&/Leistungsnachweis/.test(e.textContent));if(!s)return 'feuille LN ∅';return [...s.querySelectorAll('input,select')].map(i=>{const q=i.getBoundingClientRect();return (i.type||i.tagName)+' '+Math.round(q.width)+'x'+Math.round(q.height)+' app:'+getComputedStyle(i).appearance+' «'+i.value+'»'}).join(' | ')});await p.screenshot({path:`${process.env.S}/ln-${th}-${w}.png`})}else out='bouton LN introuvable';
+console.log(th,w,out);await ctx.close()}await b.close()})();
