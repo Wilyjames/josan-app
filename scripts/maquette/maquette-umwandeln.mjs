@@ -22,6 +22,7 @@
 //  Konfig (JSON, chemin relatif à la racine du dépôt) :
 //    { "quelle": { "ref": "origin/coord/uebergabe", "pfad": "maquettes/team.html" },
 //      "hash": "#ma", "viewport": [390, 844], "wurzel": "#phoneWrap",
+//      "warte": ".ph-nav",             // facultatif : attendu avant les clics (défaut : wurzel)
 //      "huelle": ["shell"],            // classes des ancêtres à recréer autour de wurzel
 //      "praefix": ".mtb1", "ziel": "src/modules/maTeamB1", "css": "team-ma.css",
 //      "vues": [ { "name": "chats", "komponente": "TeamChatsRoh", "klicks": [] }, … ] }
@@ -184,7 +185,7 @@ async function main() {
       const fehler = [];
       p.on("pageerror", (e) => fehler.push(e.message));
       await p.goto("file://" + pfad + (K.hash || ""));
-      await p.waitForSelector(K.wurzel);
+      await p.waitForSelector(K.warte || K.wurzel);
       for (const k of v.klicks) { await p.click(k); await p.waitForTimeout(150); }
       await p.evaluate(() => document.fonts.ready);
       if (fehler.length) throw new Error(`Vue ${v.name} : erreur JS de la maquette : ${fehler[0]}`);
