@@ -21400,9 +21400,9 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    telephone, ou le tiroir du bas garde sa pleine largeur (regle 459,
    left:0;right:0, intacte). Aucune couleur, rien de force.
    ============================================================ */
-@media(max-width:560px){
+@media (max-width:560px), (hover:none) and (pointer:coarse){
  .jw-zeile{min-height:44px}
-}@media (hover:none) and (pointer:coarse){.jw-zeile{min-height:44px}}
+}
 /* ---- fin WORTLAUT 512 ---- */
 
 /* ============================================================

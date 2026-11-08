@@ -60,13 +60,15 @@ describe("② ③ ④ le geste, avec des espions", () => {
     expect(statusMeldenSpion).toHaveBeenCalledTimes(1);
     expect(statusMeldenSpion.mock.calls[0][0]).toMatchObject({ ref: "KW46:1:1:ma-1", status: "vorort" });
   });
-  it("③ lecture seule : bouton désarmé et AUCUN appel", async () => {
+  it("③ lecture seule : AUCUN bouton (absent, pas grisé — A 16:11Z, FIX-HEUTE) et AUCUN appel", async () => {
     const el = HeuteCheckin({ me: ME, schicht: { ...schicht(), dd: new Date() }, nurLesen: true, toast: () => {} });
-    expect(el.props.disabled).toBe(true);
-    await el.props.onClick();
+    expect(el).toBeNull();
     expect(SA.checkinBuchen).not.toHaveBeenCalled();
     expect(statusMeldenSpion).not.toHaveBeenCalled();
-    expect(renderToStaticMarkup(el)).toContain("disabled");
+    // le geste lui-même refuse aussi la lecture seule (deuxième garde, checkin.js)
+    const r = await checkinAusfuehren({ sa: SA, me: ME, schicht: schicht(), nurLesen: true, statusMelden: statusMeldenSpion });
+    expect(r.ok).toBe(false);
+    expect(SA.checkinBuchen).not.toHaveBeenCalled();
   });
   it("③ hors du jour de la Schicht : aucun appel", async () => {
     const r = await checkinAusfuehren({ sa: SA, me: ME, schicht: schicht(), tagFehler: "nur heute", statusMelden: statusMeldenSpion });

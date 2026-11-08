@@ -189,6 +189,8 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       "nachrichten", "nichtkonformitaet", "nichtkonformitaet_massnahme",
       "nichtkonformitaet_melden", "qm_freigabe",
     ]);
+    expect(SCHREIB_BEREICHE.chat_gruppen.standard.slice().sort(), "décision 07.11 : chat_gruppen = 4 rôles")
+      .toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
 
     // PAS DE DROIT GAGNE HORS DE L'ORDRE : chaque vue donnee ne gagne QUE le
     // profil que Wilfrid a nomme, et n'en perd aucun.
