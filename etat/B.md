@@ -1441,3 +1441,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B3 relancée pour RENDU complet.
 - SYNC à A (+C).
 - 11:41Z : A jd6e (essai de train coord/essai-train-ma 140a246be8, 7 lots, 0). k4 usk7 : C1/C2 ACCEPTÉS + beauté → B.c1 DÉSARCHIVÉE (colonnes C1 1440, DatumFeld/flèche/voile C2).
+- 11:43Z : E8 e6a6778f52 ACCEPTÉ rel-trig (merge 7898 propre) ; attend aud-droits. ks2 condition rel-trig remplie. rel-trig revoit 270600 au RENDU de B.ks2-r.
