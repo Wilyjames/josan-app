@@ -448,3 +448,9 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 @media (max-width:1279px){
   #komm-maquette.teamapp .km-voll{position:static;flex:none;padding:var(--sp-2) var(--sp-3) 0}
 }
+/* KOMM-11 · team-v39-responsive (A 23:27Z, « tout autre élément coupé = rouge ») : à 320–360, le titre du fil n'a que ~67 px entre l'avatar
+   et les boutons (44 chacun) ; l'avatar de l'en-tête s'efface et le titre passe à la ligne au lieu d'être coupé (team.js le coupait net). */
+@media (max-width:360px){
+  #komm-maquette.teamapp .chead .who .km-min0>b{white-space:normal;overflow:visible;overflow-wrap:break-word;hyphens:manual;line-height:1.15}
+  #komm-maquette.teamapp .chead .who>.av{display:none}   /* ~48 px rendus au titre : il tient sur une ou deux lignes, sans césure */
+}

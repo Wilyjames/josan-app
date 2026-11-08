@@ -39,6 +39,10 @@ function messen({ einspaltig, faden }) {
     const imRahmen = rangee && (() => { const ar = rangee.getBoundingClientRect(); return ar.right <= W + 1 && ar.left >= -1; })();
     if (!imRahmen && (r.right > W + 1 || r.left < -1)) { R.push({ art: "hors-ecran", wo: name(e), was: `${Math.round(r.left)}..${Math.round(r.right)}/${W}` }); if (R.length > 30) break; }
     const cs = getComputedStyle(e);
+    // KOMM-11 (A 23:27Z, « l'image prime ») : liste FERMÉE des éléments que la palette Team de Wilfrid (maquettes/palette-team,
+    // dk-chats / ph-chats / dk-cockpit) dessine coupés sur une ligne : l'aperçu d'une ligne (.pv), le nom d'une ligne (.nm), les membres
+    // sous le titre du fil (.chead .who small). Tout autre élément coupé reste rouge.
+    if (e.matches("#komm-maquette .row .pv, #komm-maquette .row .nm, #komm-maquette .chead .who small")) continue;
     if (cs.textOverflow === "ellipsis" || cs.overflowX === "hidden" || cs.overflowX === "clip") {
       const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
       for (let t = w.nextNode(); t; t = w.nextNode()) { if (!t.textContent.trim() || inRangee(t, e)) continue; const rg = document.createRange(); rg.selectNodeContents(t); const tr = rg.getBoundingClientRect(); if (tr.width && (tr.right > r.right + 1 || tr.left < r.left - 1)) { R.push({ art: "coupe", wo: name(e), was: t.textContent.trim().slice(0, 40) }); break; } }
@@ -47,7 +51,9 @@ function messen({ einspaltig, faden }) {
   const seite = tab.querySelector("#left");
   if (einspaltig && !faden && !vis(seite)) R.push({ art: "liste", was: "liste des chats cachée" });
   if (H <= 520) {
-    const k = tab.querySelector(".chead"); if (faden && vis(k) && k.getBoundingClientRect().height > 41) R.push({ art: "kopf", was: Math.round(k.getBoundingClientRect().height) + " px" });
+    // KOMM-11 (A 23:27Z) : l'en-tête du fil de KommTeam en écran bas = une cible tactile (44, décidée) + sa bordure (1) : ≤ 45.
+    // Le plafond de 40 de l'ancien Dispo-Team (.dt-g-kopf) obligerait ici à des boutons < 44 ; il reste valable pour l'ancien onglet.
+    const k = tab.querySelector(".chead"); if (faden && vis(k) && k.getBoundingClientRect().height > 45 + 0.01) R.push({ art: "kopf", was: Math.round(k.getBoundingClientRect().height) + " px" });
     const h = document.querySelector('#komm-maquette [data-anker="team.push"]'); if (vis(h)) R.push({ art: "hinweis", was: "bandeau visible" });
   }
   const mb = document.querySelector(".mobbar");
@@ -71,6 +77,9 @@ for (const [w, h] of GROESSEN) {
   if (!(await p.locator("#komm-maquette.teamapp").count())) await p.evaluate(() => { const go = window.__josanGo; if (go) go("showroom"); });
   await p.evaluate(() => { const t = document.querySelector('[data-anker="zentrale.kommunikation.team.showroom"]'); if (t && !document.querySelector("#komm-maquette.teamapp")) t.click(); });
   await p.waitForSelector("#komm-maquette.teamapp", { state: "attached", timeout: 30000 }).catch(() => {}); await p.waitForTimeout(800);
+  // Mutants : MUTANT=coupe (un élément hors de la liste fermée coupé en « … » → ROUGE) ; MUTANT=kopf46 (en-tête du fil à 46 → ROUGE).
+  if (process.env.MUTANT === "coupe") await p.addStyleTag({ content: "#komm-maquette .rail .rb .lb, #komm-maquette #left>.lh h1{display:block!important;max-width:24px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}" });
+  if (process.env.MUTANT === "kopf46") await p.addStyleTag({ content: "#komm-maquette .chead{min-height:46px!important;height:46px!important;box-sizing:border-box!important}" });
   const e = EINSPALTIG(w, h);
   const m1 = await p.evaluate(messen, { einspaltig: e, faden: false });
   if (BILDER) await p.screenshot({ path: `${BILDER}/team-${w}x${h}-liste.png` });
