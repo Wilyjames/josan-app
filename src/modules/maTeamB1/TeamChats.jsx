@@ -12,6 +12,7 @@ import AntraegeKnopf from "./AntraegeKnopf.jsx";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
+const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: "var(--tx-muted)", unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: "var(--lila)" };
 
 const WAEHLE = (
@@ -41,7 +42,7 @@ function Zeile({ r, onOeffne }) {
   );
 }
 
-export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
+export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
   breit = false, rechts = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
@@ -58,6 +59,19 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
         ))}
       </div>
       <div className="mx-tl-body">
+        {tab === "bell" ? (mitteilungen.length
+          ? mitteilungen.map((m) => (
+            <div key={m.id} className={m.ungelesen ? "mx-trow mx-team-unread" : "mx-trow"} data-anker="ma-team-b1.mitteilung">
+              <span className="mx-cav mx-team-c-info"><I d={P.glocke} /></span>
+              <span className="mx-tx"><span className="mx-l1"><b>{m.titel}</b><small className={m.ungelesen ? "mx-team-neu" : undefined}>{m.zeit}</small></span><span className="mx-l2"><span>{m.vorschau}</span></span></span>
+            </div>))
+          : <div className="mx-tempty"><I d={P.glocke} /><b>{"Keine Mitteilungen"}</b></div>)
+        : tab === "archive" ? (<>
+          <button type="button" className="mx-trow arch" data-a="w-tab" data-v="list" data-anker="ma-team-b1.archiv-zurueck" onClick={() => onTab("list")}>
+            <I d={ZURUECK} /><span className="mx-tx"><b>{"Archiviert"}</b></span><small>{z.archiviert}</small>
+          </button>
+          {zeilen.filter((r) => r.archiviert).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        </>) : (<>
         {pushAus && (
           <div className="mx-team-push" role="status">
             <span className="mx-team-push-ic"><I d={P.glocke} /></span>
@@ -94,6 +108,7 @@ export default function TeamChats({ zeilen = [], zahlen = {}, held = null, pushA
           </button>
         )}
         {zeilen.filter((r) => !r.archiviert).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        </>)}
       </div>
       <button type="button" className="mx-team-fab" data-a="w-sheet" data-v="neu" onClick={onNeu} disabled={nurLesen} aria-label="Neue Nachricht" title="Neue Nachricht"><I d={P.neu} /></button>
     </div>
