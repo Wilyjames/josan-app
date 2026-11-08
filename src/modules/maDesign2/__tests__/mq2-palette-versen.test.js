@@ -44,4 +44,10 @@ describe("MA-DESIGN-2b · paletteVersen", () => {
     expect(z[0]).toContain("seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);if(import.meta.env.DEV&&d.paletteWelt)import(\"../modules/maDesign2/paletteVersen.js\")");
     expect(app.split("\n").length).toBe(22521);
   });
+  it("state:fahrgemeinschaften : fusion par id — la Fahrt déjà posée (lundi, 1b) reste à côté de celle du mercredi", async () => {
+    const mag = { "state:fahrgemeinschaften": { fahrgemeinschaften: [{ id: "fg-mo", fahrer: { name: "MA-14" } }] } };
+    await paletteVersen(welt(), { lies: async (k, fb) => (k in mag ? mag[k] : fb), schreib: async (k, v) => { mag[k] = v; } });
+    expect(mag["state:fahrgemeinschaften"].fahrgemeinschaften.map((x) => x.id).sort()).toEqual(["fg-mo", "palette-fg-mi"]);
+    expect(mag["state:fahrgemeinschaft"]).toBeUndefined();
+  });
 });
