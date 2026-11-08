@@ -102,6 +102,9 @@ try {
     const vw = tel ? 390 : 1440, vh = tel ? 844 : Math.round(ref.height * 1440 / ref.width);
     const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: ref.width / vw, timezoneId: "Europe/Berlin", locale: "de-DE" });
     const pa = await ctx.newPage();
+    // KOMM-11 (Wilfrid 19:26Z) : au bureau Team s'ouvre en plein écran ; l'image cockpit dessine Team DANS la coque (barre latérale,
+    // Kopfleiste) = l'état « Zurück » (menu rétabli). Elle est mesurée dans cet état ; les autres vues montrent Team seul.
+    if (vue === "dk-cockpit") await pa.addInitScript(() => { try { sessionStorage.setItem("komm.team.vollbild", "aus"); } catch { /* sans stockage */ } });
     await teamOeffnen(pa);
     if (vue !== "dk-cockpit") {
       await pa.addStyleTag({ content: "#komm-maquette.teamapp{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;margin:0!important;z-index:2147483000!important}" });

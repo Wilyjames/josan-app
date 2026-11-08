@@ -8,7 +8,7 @@
 // ③ COMMANDES (dt svvg) : à 320×568 et 844×390 au toucher et à 1440, les onglets du rail et les boutons de l'en-tête du fil ≥ 44 × 44 ;
 //    la saisie vide, à 320 comme ailleurs : le texte indicatif sur UNE ligne (scrollHeight ≤ clientHeight).
 // ④ h5cg (KOMM-11) : cibles des rubriques au toucher, rond ⌃ entier.
-// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu|h5cg] ; MUTANT=ziele | hoch | breit | h5cg | rond (CSS) → le banc doit être rouge ;
+// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu|h5cg|chev] ; MUTANT=ziele | hoch | breit | h5cg | rond | chevsicht (CSS) → le banc doit être rouge ;
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
 import { chromium } from "playwright";
@@ -25,6 +25,7 @@ const MUT_CSS = {
   ziele: "#komm-maquette.teamapp .chip::after,#komm-maquette.teamapp .rail .rb.sm::after,#komm-maquette.teamapp .reacts button::after{content:none!important}#komm-maquette.teamapp .reacts button,#komm-maquette.teamapp .rail .rb.sm{min-width:0!important;min-height:0!important}",
   h5cg: "#komm-maquette.teamapp :is(.km-vorschau-btn,.pf-akte,.rolesel,.ib)::after{content:none!important}#komm-maquette.teamapp :is(.tgl,.rq-all,.btn,#text,#lq,.pinbar,input.inp){min-height:0!important;height:32px!important}",
   rond: "#komm-maquette.teamapp .chead .ib[aria-expanded=true]{background:#ddd!important}",
+  chevsicht: "#komm-maquette.teamapp #msgs .chev{animation:none!important}",
   hoch: "#komm-maquette.teamapp .km-menu.km-menu-hoch{top:auto!important;bottom:auto!important}#komm-maquette.teamapp .km-menu{max-height:none!important}",
 };
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
@@ -76,9 +77,11 @@ const appuiLong = async (cdp, x, y, ms) => {
 const menuDa = (pa) => pa.evaluate(() => { const m = document.querySelector('#komm-maquette [data-anker="team.blase.menu"]'); if (!m || !m.getClientRects().length) return null;
   const r = m.getBoundingClientRect(), f = m.closest(".msgs").getBoundingClientRect(); return { t: r.top, u: r.bottom, ft: f.top, fu: f.bottom, mark: !!m.querySelector('[data-anker="team.markieren"]') }; });
 // Une bulle d'un AUTRE (le menu y a « Markieren »), visible dans le fil ; la dernière si derniere.
-const blase = (pa, derniere) => pa.evaluate((d) => { const l = [...document.querySelectorAll("#komm-maquette .msgs .m:not(.me)")].filter((e) => e.querySelector(".react-btn, .chev") && e.querySelector(".bub .txt"));
+// KOMM-11 : on mesure une image RENDUE — après le défilement, deux images (le ⌄ suit le défilement par view-timeline, mis à jour à l'image suivante).
+const blase = (pa, derniere) => pa.evaluate(async (d) => { const l = [...document.querySelectorAll("#komm-maquette .msgs .m:not(.me)")].filter((e) => e.querySelector(".react-btn, .chev") && e.querySelector(".bub .txt"));
   const e = d ? l[l.length - 1] : l[Math.floor(l.length / 2)]; if (!e) return null;
   e.querySelector(".bub .txt").scrollIntoView({ block: d ? "end" : "center", behavior: "instant" });
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const t = e.querySelector(".bub .txt").getBoundingClientRect(); return { x: Math.round(t.left + Math.min(20, t.width / 2)), y: Math.round(t.top + t.height / 2), id: e.getAttribute("data-m") }; }, derniere);
 
 try {
@@ -151,6 +154,30 @@ try {
     if (!rd || rd.offen !== "true") rot.push({ g, was: "rond ⌃", art: "fehlt" });
     else if (rd.flaeche || !rd.radius || rd.radius > 20 || rd.frei < 1) rot.push({ g, was: "rond ⌃", art: "rabote", sur: JSON.stringify(rd) });
     console.log(`④ ${g} : ${n + f.length} cibles des rubriques et du fil ; rond ⌃ ${rd ? (rd.radius || "?") + " px de rayon, " + Math.round(rd.frei) + " px libre" : "?"}`);
+    await ctx.close();
+  }
+  // ⑤ KOMM-11 · recette APRÈS-A (A 19:00Z) : au toucher (390×844, 414×896), fil ouvert tel quel, chaque ⌄ AFFICHÉ a ses 8 sondes à ±21
+  // sur lui — un ⌄ que le défilement de #msgs rogne (sous la saisie, sous l'en-tête) n'est pas affiché. Ganzes Team, Alle, Dispo. Mutant chevsicht.
+  if (!NUR || NUR === "chev") for (const [w, h] of [[390, 844], [414, 896]]) {
+    const { ctx, pa } = await team(w, h, true);
+    const g = `${w}x${h} toucher`;
+    let n = 0;
+    for (const z of ["team", "alle", "g:komm-dispo"]) {
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile." + z); await pa.waitForTimeout(800);
+      const c = await pa.evaluate(() => { const aus = []; let n = 0;
+        for (const e of document.querySelectorAll('#komm-maquette #msgs [aria-label="Nachrichtenmenü"]')) {
+          if (!e.getClientRects().length || getComputedStyle(e).visibility === "hidden") continue;
+          const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; n++;
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          for (const [dx, dy] of [[-21, -21], [0, -21], [21, -21], [-21, 0], [21, 0], [-21, 21], [0, 21], [21, 21]]) {
+            const p = document.elementFromPoint(cx + dx, cy + dy);
+            if (!p || !(p === e || e.contains(p))) { aus.push([Math.round(r.top), dx, dy, p ? (p.getAttribute("data-anker") || p.getAttribute("aria-label") || p.tagName) : "rien"]); break; } } }
+        return { n, aus }; });
+      n += c.n;
+      for (const a of c.aus) rot.push({ g, was: "⌄ " + z, art: "zone-couverte", sur: JSON.stringify(a) });
+    }
+    if (!n) rot.push({ g, was: "⌄", art: "fehlt" });
+    console.log(`⑤ ${g} : ${n} ⌄ affichés dans les fils, ${rot.filter((r) => r.g === g && r.was.startsWith("⌄")).length} couverts`);
     await ctx.close();
   }
   if (!NUR || NUR === "menu") {

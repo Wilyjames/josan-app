@@ -20,6 +20,9 @@
 //    marges --sp-2, la hauteur de .mainbar au téléphone) ; ceux qui font plus d'un quart d'écran
 //    (Wirtschaft, Entscheidungen, Meine Aufgaben, Unterkunft, Stundenlöhne : 122 à 349 px) ne collent
 //    plus : ils défilent avec la page. Couché, aucun en-tête d'écran ne colle (320 à 390 px de haut).
+//  ③ BLATT (sonde --nur blatt --sofort) : la recherche de toute l'app (.suche-modal), téléphone couché et clavier
+//    sorti (568×144) : la boîte fait 118 px, son en-tête collé en garde 84 ; le champ finit sous le bord et
+//    les résultats défilent sous l'en-tête. Couché, l'en-tête de la recherche défile avec elle.
 // Le bureau ne change pas. Aucune couleur, aucune taille écrite en dur : des jetons.
 const TELEFON = "@media (max-width:820px)";   // debout ; couché, le bloc QUER ci-dessous (deux blocs : une liste « , » de media ne se lit pas partout)
 const QUER = "@media (pointer:coarse) and (max-height:500px)";
@@ -39,5 +42,6 @@ ${TELEFON}{
 }
 ${QUER}{
  .shell .main .schirm-kopf,${GROSS}{position:static}
+ .modal-bg>.suche-modal>.modal-h{position:static}
 }
 `;
