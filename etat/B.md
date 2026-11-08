@@ -1300,3 +1300,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:55Z
 - B.k7-s RENDU-delta 0167b28ad0 → C.aud-droits (nsnf) : 9p9o + remarques + 260970 + ⑤ KOMM gardé + contrat _vertrag.js ; ordre 260500→260600→260950 avant KOMM. wache1 rouge (8 tables) : B demande si hérité.
+
+## 07:57Z
+- wache1 rouge sur base nue (8 tables, hérité) ; correctif coord/wache1-klassen 0c4d2b30fd ACCEPTÉ mais pas dans la base → DEMANDE A (j4nh). (203000 = T2-k, A s6g1 ; attribution B.dispo de B.k7-s corrigée par lui.)
