@@ -62,7 +62,7 @@ describe("T2-a · écran Team MA", () => {
     expect(z[20038]).toContain('{tab==="antr"&&<MaStellungnahme');
     expect(z[21384]).toContain("einreichen=null,viewAs,nurLesen=false}){");
     // E2 : « disposition » ouvre le segment Disposition de MaChat, avec son topic
-    expect(z[21431]).toContain('einreichen={(z)=>{if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>');
+    expect(z[21431]).toContain('einreichen={(z)=>{if(z&&z.seg==="fd"){setSeg("fd");return;}if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>');
     expect(z[21466]).toContain("zurSchicht,nur=null,nurLesen=false}){");
     expect(z[21473]).toContain("const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b);");
     const { MA_ADRESS_TABS, maAdresseLesen } = await import("../../../lib/navigation/adresse.js");

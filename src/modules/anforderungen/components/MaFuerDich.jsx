@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { anforderungenRepository } from "../index.js";
 import { fuerDichAnsicht } from "../fuerDichAnsicht.js";
+import { tauschRepository, tauschFuerDich } from "../tauschRepository.js";
+import { tauschKarten } from "../tauschAnsicht.js";
 
 const STIL_ID = "ma-fuer-dich-stil";
 const CSS = `
@@ -31,6 +33,9 @@ const CSS = `
 .maapp .fd-punkt{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--tap);overflow-wrap:anywhere}
 .maapp .fd-punkt input{width:20px;height:20px;flex:0 0 auto}
 .maapp .fd-senden{align-self:flex-start;min-height:var(--tap)}
+.maapp .fd-tausch{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--linie-weich);min-width:0}
+.maapp .fd-tausch-a{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.maapp .fd-tausch-a .btn{min-height:var(--tap);flex:1 1 120px}
 @media (max-width:380px){.maapp .fd-karte{flex-wrap:wrap}.maapp .fd-frist{margin-left:auto}}
 `;
 
@@ -42,7 +47,8 @@ function stilEinsetzen() {
   document.head.appendChild(st);
 }
 
-export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anforderungenRepository }) {
+export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anforderungenRepository, tauschRepo = tauschRepository }) {
+  const [tausch, setTausch] = useState([]);
   const [ansicht, setAnsicht] = useState(null);
   const [offen, setOffen] = useState(null);      // id der Checkliste, die gerade aufgeklappt ist
   const [haken, setHaken] = useState({});
@@ -55,10 +61,22 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
     repo.fuerDich()
       .then((l) => { if (!tot) setAnsicht(fuerDichAnsicht(l)); })
       .catch(() => { if (!tot) setAnsicht(null); });   // Demo / ohne Netz : kein Block, nichts erfunden
+    Promise.resolve().then(() => tauschRepo.lesen())
+      .then((l) => { if (!tot) setTausch(tauschKarten(tauschFuerDich(l))); })
+      .catch(() => { if (!tot) setTausch([]); });
     return () => { tot = true; };
-  }, [repo, nachlauf]);
+  }, [repo, tauschRepo, nachlauf]);
 
-  if (!ansicht || ansicht.offen === 0) return null;
+  const offenAnf = ansicht ? ansicht.offen : 0;
+  if (offenAnf === 0 && tausch.length === 0) return null;
+
+  const antwort = async (t, ja) => {
+    try {
+      await tauschRepo.antworten(t.id, ja);
+      toast && toast(ja ? tt("Tausch angenommen · wartet auf die Disposition") : tt("Tausch abgelehnt"));
+      setNachlauf((n) => n + 1);
+    } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
 
   const tippen = (k) => {
     if (k.punkte.length) { setOffen(offen === k.id ? null : k.id); setHaken((h) => (h[k.id] ? h : { ...h, [k.id]: new Set(k.erledigtePunkte) })); return; }
@@ -77,8 +95,17 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
 
   return (
     <section className="fd" data-anker="heute.fuer-dich" aria-label={tt("Für dich")}>
-      <div className="fd-kopf"><h3>{tt("Für dich")}</h3><small>{ansicht.offen} {tt("offen")}</small></div>
-      {ansicht.gruppen.map((g) => (
+      <div className="fd-kopf"><h3>{tt("Für dich")}</h3><small>{offenAnf + tausch.length} {tt("offen")}</small></div>
+      {tausch.map((t) => (
+        <div key={t.id} className="fd-tausch" data-anker="fuer-dich-tausch">
+          <span className="fd-text"><b>{tt(t.titel)}</b><small>{t.von}{t.schicht ? " · " + t.schicht : ""}{t.grund ? " · " + t.grund : ""}</small></span>
+          <div className="fd-tausch-a">
+            <button type="button" className="btn" disabled={nurLesen} onClick={() => antwort(t, true)}>{tt("Annehmen")}</button>
+            <button type="button" className="btn line" disabled={nurLesen} onClick={() => antwort(t, false)}>{tt("Ablehnen")}</button>
+          </div>
+        </div>
+      ))}
+      {(ansicht ? ansicht.gruppen : []).map((g) => (
         <div key={g.gruppe} data-gruppe={g.gruppe}>
           <div className={"fd-gruppe " + g.gruppe}>{tt(g.label)}</div>
           {g.karten.map((k) => (

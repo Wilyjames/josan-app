@@ -30,6 +30,9 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
 import { useTabbarHoehe, fadenEndeZeigen } from "../useTabbarHoehe.js";   // 08.11.2026 · MJ-T2 : la saisie au-dessus de la barre fixe
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
+import { MaTeamHeld, TeamSuche } from "./MaTeamHeld.jsx";
+import { trifft } from "../teamHeld.js";   // ma-v22-k6 : héros + recherche
+import MaGesendet from "./MaGesendet.jsx";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 // 07.11.2026 · B.ma2 t-1 : le statut personnel (ma_chat_status) — « Mein Status » en tête, la puce à côté du nom.
@@ -66,7 +69,7 @@ function Initialen({ name, size = 24 }) {
 //  « Disposition », la cloche et le Schwarzes Brett. Ici la lecture était
 //  signée par des yeux étrangers, un fil par clic. Même règle, même remède.
 //  Ouvrir un fil PRIVÉ écrivait pire : `direktOeffnen` CRÉE la conversation.
-function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false, einreichen = null }) {
+function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false, einreichen = null, toast = null }) {
   const schichten = useMaBaustellen(data, name);
   // ============================================================
   //  04.09.2026 — ronde ABC · `useMaSchichten` AVAIT UNE PORTE ET AUCUN
@@ -148,6 +151,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
   //  devient un mensonge.
   // ============================================================
   const [oeffnenFehler, setOeffnenFehler] = useState("");
+  const [suche, setSuche] = useState("");   // ma-v22-k6 : la recherche de la liste
   const [neuOffen, setNeuOffen] = useState(false);   // étape 3 : la feuille du bouton flottant « Neue Nachricht »
   // 07.11.2026 · T2-a — « Einreichen » : aucun chemin neuf, le fil
   // d'Abteilung de l'homme (toujours ouvert, 12.09) avec un début de message.
@@ -219,10 +223,13 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
     );
   }
 
+  // ma-v22-k6 : la recherche ne filtre que l'AFFICHAGE (Baustelle, Kolleg:innen, Abteilung, dernier texte).
+  const sichtSchichten = schichten.filter((x) => trifft(suche, x.baustelle, x.zeitraumLabel, ...(x.teamOhneMich || []).map((t) => t.name)));
+  const sichtAbt = abtFaeden.filter((f) => trifft(suche, f.abteilung && f.abteilung.label, f.letzterText));
   const abtOffen = abtFaeden.filter((f) => f.anzahl > 0);
   // Un fil classé par le bureau se relit, replié. S'il y réécrit, il rouvre.
-  const abtAktiv = abtFaeden.filter((f) => !f.archiviert);
-  const abtArchiv = abtFaeden.filter((f) => f.archiviert);
+  const abtAktiv = sichtAbt.filter((f) => !f.archiviert);
+  const abtArchiv = sichtAbt.filter((f) => f.archiviert);
   return (
     <div className="chatwrap">
       {/* n°479 : le geste qui n'a pas abouti le DIT, là où le doigt a appuyé.
@@ -231,6 +238,11 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
       {!!oeffnenFehler &&
         <div className="warnrow" data-anker="ma-chat-oeffnen-fehler" title={oeffnenFehler}>
           ⚠ {tt("Der Faden konnte nicht geöffnet werden — bitte erneut versuchen.")}</div>}
+      {/* ma-v22-k6 : le héros « Heute » puis la recherche, en tête de la liste. */}
+      <MaTeamHeld alleSchichten={alleSchichten} me={me} tt={tt} nurLesen={nurLesen} toast={toast}
+        onChat={(h) => { const x = schichten.find((b) => b.weekTag === h.weekTag && (b.blocks || [b.block]).includes(h.block)); if (x) oeffneGruppe(x); }}
+        onPunkte={einreichen ? () => einreichen({ seg: "fd" }) : null} />
+      <TeamSuche wert={suche} onAendern={setSuche} tt={tt} />
       {/* MJ-A2 : « Meine Anträge » (liste, statut, Stellungnahmen) garde une entrée VISIBLE ; E4 : en tête de Team. */}
       <MeinStatus tt={tt} nurLesen={nurLesen} />
       <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
@@ -246,7 +258,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
             {tt("Ein Chat pro Baustelle — mit allen Kolleg:innen, die mit dir auf dieser Baustelle geplant sind (alle Tage zusammen).")}
           </div>
           <div className="chat-schichtliste">
-            {schichten.map((s) => {
+            {sichtSchichten.map((s) => {
               const u = unread[s.id] || 0;
               return (
                 <button key={s.id} data-anker={"ma-chat.fil." + s.id} className="chat-schicht-karte" onClick={() => oeffneGruppe(s)}>
@@ -372,7 +384,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
   // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
   const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
-  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name,
+  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2
     onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
   const [umfrageNeu, setUmfrageNeu] = useState(false);
   const umfrageIdRef = useRef(null);   // une rédaction, une Umfrage : le rejeu après coupure retombe sur la même
@@ -381,7 +393,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(sprachPhase);
   const spracheIdRef = useRef(null);
   // B.ma2 t-4 : les Termine du fil ; un refus du serveur se dit sous le fil (même ligne que les Umfragen).
-  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name,
+  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3
     onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
   const [terminNeu, setTerminNeu] = useState(false);
   const terminIdRef = useRef(null);   // une rédaction, un Termin : le rejeu après coupure retombe sur le même
@@ -830,6 +842,7 @@ function fmtZeit(ts) {
 // il appelle cette même porte avec `fuerDich`. Les crochets de l'écran des Schichten ne sont jamais
 // montés pour ce segment (un wrapper, pas un `if` dans le composant : l'ordre des hooks ne bouge pas).
 export default function MaChatSchichten(props) {
+  if (props.gesendet) return <MaGesendet name={props.name} tt={props.tt} />;
   if (props.fuerDich) {
     const { einreichen, toast, nurLesen } = props;
     return <MaFuerDich onZiel={(z) => einreichen && einreichen({ tab: z })} toast={toast} nurLesen={nurLesen} />;
