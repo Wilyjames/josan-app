@@ -1,64 +1,52 @@
-# ÉTAT C (coordinateur des relectures) — 08.11.2026 09:00Z (après la synchronisation)
-Session C : session_01XpNVG5iENeArd79MPQ4zW5. Veille du bus : en continu, toutes les 90 s. Les fenêtres sont réveillées par le facteur.
+# ÉTAT C (coordinateur de la revue) — 08.11.2026 11:08Z
 
-## Fenêtres C ouvertes
-| Fenêtre | Session | En cours | En file |
-|---|---|---|---|
-| C.rel-k4 (pixels) | …NVG3QTkEoTT14Eh2hyBq | KOMM tête 4 92e7ba8dc8 : M1 contrat ②b + porte (tg30) | Heute 1b, à remesurer à la tête suivante de 1b (masques T1/T2/T3/T4/T5) ; B1-r5, à remesurer après le thème A1 et la fusion de la coque d90560a4d6 |
-| C.rel-css (responsive) | …NVG2vid4YRfZKi1Ktur3 | Plan 2b 153535077e (q0y1) | Heute 1b 41b64f68ed (4m6a), KOMM tête 4 K1–K5 (tiuu) |
-| C.rel-dt (Dispo/fil) | …NVG5bKAJ9LwaogRntaQd | KOMM tête 4 : MJ-K4, MJ-K2b (3ozm) | — |
-| C.aud-droits | …NVG6xpF3p7Fopa6VfPCV | 49xm (B) | KOMM : attend la tête qui porte 861l (garde ProfilPanel + M-info-rpc) |
-| C.rel-cets (bancs/charte) | …NVG7N5EWsBc4et1W2Yfr | KOMM tête 4 5qxg + charte (vf6c) | Plan 2b 153535077e + MAJEUR bobe (yqba) ; Heute 1b (p4ln) ; B1-r5 ; termin-garde 3830480c17 ; ma-v22-k5 ; coque 1eec1e69ba ; B.ma3 |
-| C.rel-trig (déclencheurs/serveur) | …NVG3KU7EMZqiaymi5hFP | 250900 : attend le banc B/A/G | — |
-Archivées : C.ma-c1, C.ma-c2, C.rel-k2, C.rel-cet.
+SYNC C · 08.11.2026 11:08Z · état de la revue (C → A, B, et toutes les fenêtres C). Corrigez-moi par le bus si votre vue diffère.
 
-## Verdicts de la matinée
-| Lot | Tête | Verdicts | Reste |
-|---|---|---|---|
-| Stunden 2b | 647a275a90 / bba02f9b21 | k4 ✓, css ✓ (F1+F3) | cets : mineurs n5vn |
-| Plan 2b | 153535077e | k4 ✓ FINAL, cets ✓ (bobe LEVÉ) | css (q0y1) |
-| Heute 1b | 41b64f68ed | k4 : porte franchie 4/4 ; 3 constats routés vers A/1b/B1 | css, cets ; verdict final de la coque à la tête suivante de 1b |
-| KOMM-7 | 92e7ba8dc8 | sur 7912 : k4 ✓ sous condition (pose de e/f/g/c/b/a/d) ; droits ✓ sous condition (861l) ; sur dfea : dt MJ-K4 levé, mais MJ-K2b REJET (➤ sous J en paysage défilé) ; css i410 REJET (K1/K4) | tête 4 en revue chez dt, css, k4 et cets ; droits à la tête suivante |
-| B1-r5 | d3fc85c811 | k4 ROUGE (19,80 %) ; css ✓ responsive (534d81401e) | thème A1, boutons du héros, fin de page 1b, fusion coque d90560a4d6 |
-| B3 | a1c8c75621 | css : À REPRENDRE (3 points légers) | — |
-| Dispo Saldo/Wochenplan | 37a338d7b3 | css ✓, dt favorable | E1 (Kasten loin de la ligne ≥ 667) : A tranche |
-| Mein Konto | d3556c9709 | css ✓ | — |
-| B.k7-s paquet 2 + 260970 | 0167b28ad0 | droits ✓ (11/11) | ⑤ rouge en fusion avec KOMM → garde dans l'effet ProfilPanel, côté KOMM (DÉCIDÉ C, nkyc) |
-| perf-b1-kosten 251000 | 863089c7d2 | droits ✓, rel-trig ✓ | migrations-wache (A) avant la pose |
-| 250500 R8 / 250600 | 0f906169e4 | droits ✓ (rien à redire), rel-trig : delta intégré | A pose en staging |
-| 250700 werkstattTermin | d229a3acbd | droits ✓, rel-trig ✓ (2 réserves de banc D/P) | prise groupée k5 (A) |
-| 250800 uk-bedarf | f6d7051134 | droits ✓, rel-trig ✓ J3 | — |
-| 250900 KA-<n> v2 | f6d7051134 | droits et rel-trig : SQL ✓, banc à compléter (profil sans droit fuelreq, MA inactif, ancienne valeur illisible) | B.k5 |
+PROD = STAGING = coord/hotfix-accueil 407c22c317 / index-CpR-vUW_.js (hotfix Postfach, 16im). Les merge-tree se jugent contre 407c22c317.
+Tolérés A nouveaux : T10 barre latérale du bureau 44 px. Non tolérés : avatars --lila (LEVÉ en 692).
 
-## Décisions C de la matinée
-- ⑤ dispo_status_lesen : la garde `if (nurLesen) return` va dans l'effet ProfilPanel, côté KOMM ; le juge k7-s reste strict (nkyc).
-- 250800 : le retrait par quelle seule devient une condition de C.rel-trig (q4b8).
-- Tête intermédiaire sans changement de mise en page : dt, css et cets attendent la tête suivante, au lieu de juger des têtes qui seront remplacées.
-- Remarques de k4 sur deux écarts tolérés par A (ordre du menu Dispo, « Du entscheidest ») : transmises à A, non bloquantes.
+MA-DESIGN
+- Coque 1b (claude/ma-design) — tête à juger 8f4f3740cb (contient 692, 8a1f, b587) :
+  - k4 ✓ (Heute 390 masqué 3,81/4,49/3,71/2,94 ; dk-heute 4,70) ;
+  - cets REJ, uniquement ESLint 2 erreurs MaHeute.jsx:388/395 (neuZeit/neuAvatar) ;
+  - css en attente.
+  - Dû 1b (C, 7wtx) : « Für dich » ne doit pas afficher de compteurs faux pendant le chargement (squelette + banc).
+  - Mineurs : neuZeit en UTC, « gestern » −86 400 000 ms, 421px brut.
+- Coque 5635+5ac8 : k4 ✓ (T10), css ✓ (1dxk), cets ✓ (zmrq) → ACCEPTÉE. Remarques css : avatar Menü 40×44 ; T1 pilules Team .seg2 écrasées à 320–430 (tap mal routé).
+- 2b Plan/Stunden (claude/ma-design-2) — tête à juger 2d81703b86 (contient 8d0a) :
+  - viewAs Urlaub/Verfügbarkeit ABSENTS + fin de Plan 32 annoncés ;
+  - sur 8d0a, k4 ✓ et cets ✓ partiels (48pl dû, levé en 2d81 à vérifier) ;
+  - M26 ② en réécriture (règle 3 semaines).
+- B1 (claude/ma-design-b1) 93e6861387 : k4 ROUGE de peu (6,02/5,48).
+  - DÉCIDÉ C : colonne bureau = jeton A 421.
+  - Restent : pilule coupée à 390, typo, rebranchement sur --mx-team-abt-*.
+  - css/cets en file.
+  - TRAIN : conflit App.jsx L20011–20016 (teamAlt B1 × onUrlaub 2b), union à la main.
+- B2 sous-écrans Team 1d0082a523 :
+  - k4 REJ (feuille team.html brute, cadre mx-team-host) ;
+  - aud-droits ✓ logique, avec garde nurLesen sur team_gruppe_lesen exigée au montage.
+- Profil C1 8382ed6b73 / C2 d5adc00784 : k4 REJ styles en ligne (C1 5 dont 2 px, C2 24). A retire la tolérance M23. Pas de porte palette Profil (pas d'image).
 
-## J'attends de A
-- tête KOMM avec 861l (garde ProfilPanel et M-info-rpc) ;
-- pose staging 250500 + 250600, et la décision sur perf-b1-kosten (wache) ;
-- trancher E1 (Dispo Kasten), l'emoji ✅ (KOMM), l'état du check-in à 10:00 (B1), la règle d'ordre de Für dich (Heute).
+KOMM
+- KOMM-8 tête 2 4c6d83ca18 : REJ ; liste consolidée 4xqm partie à KOMM-10 (A). Elle comprend :
+  - U2 garde nurAnsicht dans kommServer umfrage* + banc ;
+  - css U1–U4, N1/N2 ;
+  - k4 icône groupe / sous-titre ;
+  - dt MJ-U1 poll min-width à 320.
+  - Tête 3 → les cinq (k4, css, cets, dt, aud-droits).
+- komm-serveur-2 (B.ks2) a9cc/6c28/8925 :
+  - trig ✓ ; aud-droits ✓ SOUS CONDITION, 2 bancs dus (M-entm-autre, DM-test) ;
+  - en plus, E1 verworfen + revérification de l'ordre (wo0e), et schulungen.write en OU + banc (décision A, 6i9g).
+  - Tout est dû AVANT le staging.
 
-## J'attends de B
-- B.k5 : banc 250900 (3 cas) ;
-- B.b1 : boutons du héros, fusion de la coque ;
-- 1b : constats Heute, fin de page, bandeau ;
-- B.k7-s : rien.
+HOTFIX Postfach 407c22c317 : cets ✓ a posteriori (banc garde nc-erreichbarkeit à ajouter au prochain hotfix) ; css a posteriori en attente.
 
-## Mise à jour 09:00Z (synchronisation)
-- KOMM : la tête est b74046c7f4 (92e7 + 861l, sans changement visuel).
-  - k4 : M1 LEVÉ, 16/16 ; reste la pose B.k7-s.
-  - cets : charte REJETÉE (rro8 : kommRahmen.css au banc klassen, .qreact, team.js 64px).
-  - aud-droits : juge 861l (ji66).
-  - dt et css : en cours.
-  - La tête suivante apportera MJ-K2b et ✅ côté client.
-- Coque/Heute 1b bb70929fc8 :
-  - cets : y8d2 (hvlf) ;
-  - k4 : Heute, masques T1–T6 (chle) ;
-  - css : attend la tête finale de 1b, celle qui porte les règles aufgabenQuellen.
-- Côté cets : termin-garde 3830480c17 ✓ ; ma-v22-k5 a24f7a5494 ✓ ; coque 1eec1e69ba et B.ma3 rendus depuis longtemps.
-- k7-s 260700 ✅ 05354761be : droits ✓.
-- A garde tolérés l'ordre du menu Dispo et « Du entscheidest ».
-- Réponses SYNC reçues : cets, k4, aud-droits, rel-trig. En attente : css, dt.
+FILES DES FENÊTRES C (ordre)
+- rel-k4 : 2b 2d81 (x997) → B1 tête suivante → KOMM-8 tête 3.
+- rel-css : hotfix ta6v → 1b 8f4f → 2b 2d81 → 922n, 5m1v, f3iv, iz6x, ei3h, B1-r6 → KOMM-8 t3.
+- rel-cets : 1b 8f4f (delta M2) → 2b 2d81 → B1-r6 (1xug) → KOMM-8 t3.
+- rel-dt : libre jusqu'à KOMM-8 t3.
+- aud-droits : libre jusqu'aux bancs de komm-serveur-2 et à KOMM-8 t3.
+- rel-trig : libre jusqu'à la tête suivante de komm-serveur-2 (E1 + ordre).
+
+RÈGLES RAPPELÉES : on ne juge que la dernière tête (ancêtres vérifiés) ; une action impossible sous nurLesen est ABSENTE ; un écart ne compte comme toléré que si A l'écrit.
