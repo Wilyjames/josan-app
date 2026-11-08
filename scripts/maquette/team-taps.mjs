@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -304,6 +304,15 @@ try {
     await tapAuf(pa, "#komm-maquette #go", w, h, "senden");
     // la flèche n'existe qu'en une colonne (ansicht « thread ») : masquée (display:none) en deux colonnes, rien à taper
     if (await pa.$eval("#komm-maquette .chead .back", (e) => e.getClientRects().length > 0).catch(() => false)) await tapAuf(pa, "#komm-maquette .chead .back", w, h, "zurueck");
+    // dt 9bqz : à 320, les pastilles de fond (Einstellungen) tiennent dans la liste, cibles ≥ 44. Mutant wand (6 colonnes rendues).
+    if (w === 320 && h === 568) {
+      if (MUTANT === "wand") await pa.addStyleTag({ content: "#komm-maquette.teamapp .wsw{grid-template-columns:repeat(6,1fr)!important}" });
+      await klick(pa, "team.rail.set");
+      const ws = await pa.evaluate(() => { const l = document.querySelector("#komm-maquette #left").getBoundingClientRect();
+        return [...document.querySelectorAll("#komm-maquette .wsw button")].map((b) => b.getBoundingClientRect()).filter((r) => r.right > l.right + 0.5 || r.width < 44).length; });
+      if (ws) rot.push({ g: `${w}x${h}`, was: "hintergrund", art: "abgeschnitten", px: [ws] });
+      await klick(pa, "team.rail.chats");
+    }
     // MJ-U1 (C.rel-dt) : à 320×568, le fil Dispo et son Umfrage tiennent dans la largeur (pas de défilement latéral), compteurs dans la bulle. Mutant u1.
     if (w === 320 && h === 568) {
       if (MUTANT === "u1") await pa.addStyleTag({ content: "#komm-maquette.teamapp .poll{min-width:290px!important}" });

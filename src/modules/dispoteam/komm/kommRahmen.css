@@ -285,3 +285,6 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in sr
 /* Les grands avatars (portrait du Profil, en-tête Info : initiales en GRAND texte, seuil 3:1) gardent la couleur de la palette, comme
    KOMM-9 (.km-rubrik .pf-foto) : la variable assombrie est annulée sur l'élément lui-même. */
 #komm-maquette.teamapp :is(.av.xl,.av.lg){--km-av-0:initial;--km-av-1:initial;--km-av-2:initial;--km-av-3:initial;--km-av-4:initial;--km-av-5:initial;--km-av-6:initial;--km-av-7:initial;--km-av-8:initial;--km-av-9:initial;--km-av-10:initial;--km-av-11:initial}
+/* KOMM-10 · verdict dt 9bqz : à 320, la 6e pastille de fond (Chat-Hintergrund) sortait de la liste — six colonnes de 44 px ne tiennent pas.
+   Les pastilles gardent la cible de 44 et passent à la ligne quand la place manque. */
+#komm-maquette.teamapp .wsw{grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr))}
