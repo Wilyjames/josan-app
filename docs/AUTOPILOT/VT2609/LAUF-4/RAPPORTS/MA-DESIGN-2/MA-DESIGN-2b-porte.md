@@ -370,3 +370,17 @@ ouvrant, Stunden dans l'ordre du téléphone), 1200 (deux colonnes), sombre 1100
    confirmées comptent : Mi/Fr/Sa absents, KW 46 = 17 h ; pause légale 8:30 contre 8:15 sur la maquette), puis
    Urlaub & Stundenkonto décalé de ~150 px par ce Verlauf plus court. Tous des écarts acceptés (règles de prod, A) ;
    plus aucune cause de style repérée. Les casses de palette (.mx-sc-a, .mx-mst, .mx-num) sont levées depuis b4caf65a6e.
+
+## C.rel-k4 Stunden (A 05:57Z) — (a) Genommen, (b) vide sous Urlaub
+
+(a) « Genommen / 2026 » : libellé sur 2 lignes à gauche, « 13 Tage » + pastille « gebucht 14 · −1 verdrängt » à
+droite sur la même rangée (`flex-wrap:nowrap` en ligne sur la rangée ; la coque, ma-app.js:1131, met `.mx-ur` en
+flex-wrap). Style en ligne : jetons seulement (0 hex, 0 rgba, 0 !important).
+(b) Vide sous la carte « Urlaub & Stundenkonto » (390, DOM) : 140 px jusqu'à la barre =
+- 20 px à moi : un `div` de 6 px en bas de `.mx-page` + son gap de 14 px → retiré ;
+- 120 px de la coque : `src/styles/maPremium.js:41`, sélecteur
+  `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"])` → `padding-bottom:calc(120px + env(safe-area-inset-bottom))`
+  (il l'emporte sur `.maapp .macontent` max-width:620px `padding-bottom:calc(65px + env(…))`). Non touché.
+  En plus, `.maapp` padding-bottom 84 px (place de la barre fixe, couverte par elle).
+Stunden 390 coque entière, bandes 120 + tol3 : 9,83 % (9,57 avant ; la rangée est conforme à l'œil, le reste =
+écarts de données acceptés + 120 px de coque).

@@ -29,6 +29,7 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · MA-DESIGN-2b · contrôle sombre 390/1440 + clair 768/1024 (casses = palette 1b : .mx-sc-a, .mx-mst, .mx-num) ; lignes App.jsx : L376, L1458, L20005, L20011, L20494, L20784, L21217.
 - 08.11 · MA-DESIGN-2b · 410d2a6bc3 · coque f34eb327dd fusionnée ; useBreit (breit.js) 1024 → 1200 px : une colonne de 1024 à 1199, deux dès 1200 ; sombre 1100/1440 vérifié. Bancs 59/59, ESLint 0, App.jsx 22520.
 - 08.11 · MA-DESIGN-2b · titres KPI Stunden : césure douce + solde à l'échelle (plus rien de rogné de 320 à 1440). Stunden 390 coque 9,57 % (écarts acceptés seulement).
+- 08.11 · MA-DESIGN-2b · Genommen/2026 sur une rangée (palette) ; vide sous Urlaub : 20 px à moi retirés, 120 px = maPremium.js:41 (coque, non touché). Stunden 390 : 9,83 %.
 
 ## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
 1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et
