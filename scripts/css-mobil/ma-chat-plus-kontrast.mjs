@@ -3,12 +3,14 @@
 //  App réelle en dev LOCAL (?demo=ma), le vrai balisage (ma-chat-plus-markup.mjs) posé dans les bulles d'un fil
 //  ouvert, clair et sombre. Pour chaque texte des cartes (Termin, Umfrage, vocal, statut) : couleur calculée
 //  contre le premier fond opaque des ancêtres ; rouge sous 4.5:1.
+//  08.11.2026 · MJ-S2 (C.rel-dt nlb8) : chaque bulle du balisage est mesurée DEUX fois, chez autrui (.bub) et
+//  chez l'auteur (.bub.me, fond doré en clair) ; + « Sprachnachricht abgelaufen » et « Gelöscht ».
 //  Usage : node scripts/css-mobil/ma-chat-plus-kontrast.mjs <url> <markup.json> <sortie.json>
 // ============================================================
 import { createRequire } from "node:module"; import { readFileSync, writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const BASIS = process.argv[2] || "http://localhost:5201"; const M = JSON.parse(readFileSync(process.argv[3], "utf8")); const AUS = process.argv[4] || "ma-chat-plus-kontrast.json";
-const SEL = [".ter-text small", ".ter-titel", ".ter-abgesagt", ".umf-hinweis", ".umf-zahl", ".umf-fuss", ".spr-dauer", ".cst-puce"];
+const SEL = [".ter-text small", ".ter-titel", ".ter-abgesagt", ".umf-hinweis", ".umf-zahl", ".umf-fuss", ".spr-dauer", ".cst-puce", ".spr-abgelaufen", ".bub-t > em"];
 const b = await chromium.launch(); const out = []; let rot = 0;
 for (const thema of ["hell", "dunkel"]) {
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: thema === "dunkel" ? "dark" : "light" })).newPage();
@@ -17,7 +19,8 @@ for (const thema of ["hell", "dunkel"]) {
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
   await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
   const R = await p.evaluate(({ M, SEL }) => {
-    const bb = document.querySelector(".chatwrap .bubbles"); const z = document.createElement("div"); z.style.display = "contents"; z.innerHTML = M.blasen; bb.appendChild(z);
+    const bb = document.querySelector(".chatwrap .bubbles"); const z = document.createElement("div"); z.style.display = "contents";
+    z.innerHTML = M.blasen + M.blasen.replace(/class="bub"/g, 'class="bub me"'); bb.appendChild(z);
     // rgb(a, b, c[, α]) en 0…255 ; color(srgb a b c [/ α]) (sortie de color-mix) en 0…1 : les deux ramenés à 0…255.
     const rgb = (s) => { const m = s.match(/[\d.]+/g); if (!m) return [0, 0, 0, 0]; const n = m.map(Number);
       if (/^color\(srgb/.test(s)) return [n[0] * 255, n[1] * 255, n[2] * 255, n.length > 3 ? n[3] : 1]; return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1]; };
@@ -27,7 +30,7 @@ for (const thema of ["hell", "dunkel"]) {
     for (const s of SEL) for (const e of z.querySelectorAll(s)) {
       const v = rgb(getComputedStyle(e).color), h = fond(e); const L1 = lum(v), L2 = lum(h);
       const k = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-      R.push({ sel: s, k: Math.round(k * 100) / 100 });
+      R.push({ sel: s + (e.closest(".bub.me") ? " (auteur)" : " (autrui)"), k: Math.round(k * 100) / 100 });
     }
     return R; }, { M, SEL });
   const min = {}; for (const r of R) min[r.sel] = Math.min(min[r.sel] ?? 99, r.k);

@@ -219,4 +219,10 @@ export const BAUSTELLEN_CHAT_CSS = `
 /* MJ-T3 (C.rel-dt scsy) : si la saisie ne tient pas au-dessus du bouton flottant Josan, elle lui laisse sa
    largeur à droite (--ma-josan-platz, posée par josanPlatzSetzen ; 0 sinon). */
 .ma-chat-eingabe{padding-right:var(--ma-josan-platz,0px)}
+/* 08.11.2026 · B.ma2 · MJ-S2 (C.rel-dt nlb8) : .fns (gris) tombait à 3.12:1 sur le doré de la bulle de l'auteur (.bub.me, clair).
+   « Sprachnachricht abgelaufen » et « Gelöscht » prennent la couleur de la bulle, en italique ; l'indication et le pied
+   de l'Umfrage passent à --tinte dans la bulle de l'auteur. Mesuré : ma-chat-plus-kontrast.mjs, auteur et autrui. */
+.spr-abgelaufen{color:inherit;font-style:italic;font-size:var(--fs-xs)}
+.chat-geloescht{color:inherit;font-style:italic}
+.bub.me .umf-hinweis,.bub.me .umf-fuss{color:var(--tinte)}
 `;

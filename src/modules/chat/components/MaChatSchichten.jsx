@@ -713,7 +713,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
                 {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
                     homme se souviendrait d'une consigne que plus personne ne
                     retrouve, et le doute retomberait sur lui. */}
-                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em>
+                {m.zurueckgezogen ? <em className="chat-geloescht">{tt("Gelöscht")}</em>
                   : m.sprache && m.sprache.id
                     ? <SpracheBlase sprache={m.sprache} tt={tt} abgelaufen={spracheAbgelaufen(m.ts)} />
                   : m.terminId && ter.von(m.terminId)
