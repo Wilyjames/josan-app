@@ -24,10 +24,10 @@ export async function seedTank() {
   const T = (id, anfrageId, betrag, gesendetAm) => ({ id, anfrageId, maId: MA, betrag, gesendetAm, createdAt: gesendetAm });
   await sSet(FUELREQ_KEY, {
     anfragen,
-    transaktionen: [T("t-121", "ka-121", 42, "2026-11-04T09:00:00Z"), T("t-118", "ka-118", 68.4, "2026-10-31T09:00:00Z"), T("t-109", "ka-109", 55.1, "2026-10-28T09:00:00Z"), T("t-102", "ka-102", 18.6, "2026-10-23T09:00:00Z")],
+    transaktionen: [T("t-121", "ka-121", 42, "2026-11-04T09:00:00Z"), T("t-118", "ka-118", 68.4, "2026-11-02T05:00:00Z"), T("t-109", "ka-109", 55.1, "2026-10-28T09:00:00Z"), T("t-102", "ka-102", 18.6, "2026-10-23T09:00:00Z")],
     belege: [
       { id: "b-121", transaktionId: "t-121", status: "fehlt", betragGesendet: 42, verbuchtDifferenz: 0, createdAt: "2026-11-04T09:00:00Z" },
-      { id: "b-118", transaktionId: "t-118", status: "fehlt", betragGesendet: 68.4, verbuchtDifferenz: 0, createdAt: "2026-10-31T09:00:00Z" },
+      { id: "b-118", transaktionId: "t-118", status: "fehlt", betragGesendet: 68.4, verbuchtDifferenz: 0, createdAt: "2026-11-02T05:00:00Z" },
       { id: "b-109", transaktionId: "t-109", status: "eingereicht", dateiId: "d-109", dateien: ["d-109"], belegBetrag: 51.9, betragGesendet: 55.1, verbuchtDifferenz: -3.2, createdAt: "2026-10-29T09:00:00Z" },
       { id: "b-102", transaktionId: "t-102", status: "geprueft", dateiId: "d-102", dateien: ["d-102"], belegBetrag: 18.6, betragGesendet: 18.6, verbuchtDifferenz: 0, createdAt: "2026-10-24T09:00:00Z" },
     ],
