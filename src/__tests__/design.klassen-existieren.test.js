@@ -38,7 +38,9 @@ const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
 const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
-const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css");
+// A 08.11 : + la feuille B3 (maB3/ma-b3.css), importée par son module (TankMa.jsx:22, MaterialMa.jsx:22) comme les feuilles Team —
+// Vite la pose au chargement du module, donc absente de `css`. Une classe qu elle ne définit pas reste rouge.
+const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css") + lesen("src/modules/maB3/ma-b3.css");
 
 
 function jsx(dir) {

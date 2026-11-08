@@ -1312,7 +1312,7 @@ export default function DiagnoseView(props) {
       {/* (e) Zusammenfassung Fehler-Journal (event_log) */}
       <Sec n="📋" t="ZUSAMMENFASSUNG FEHLER-JOURNAL" sub={`Kompakte Übersicht des Ereignis-Journals (max. ${DIAG_MAX} Einträge).`}>
         <div className="kpis">
-          <Kpi l="Einträge gesamt" v={zus.gesamt} c={C.ink} />
+          <Kpi l="Einträge gesamt" v={zus.gesamt} c="var(--tinte)" />
           <Kpi l="Fehler" v={zus.fehler} c={zus.fehler > 0 ? C.red : C.green} />
           <Kpi l="Warnungen" v={zus.warnungen} c={zus.warnungen > 0 ? C.amber : C.green} />
           <Kpi l="Letztes Ereignis" v={tsOderStrich(zus.letzterTs)} c={C.slate} />
@@ -1519,10 +1519,14 @@ function Sec({ n, t, sub, children, actions, anker }) {
     </section>
   );
 }
+// 08.11.2026 B.css-mobile : en sombre, le chiffre gardait l encre du feu (C.red/C.amber/C.slate) sur la carte
+// sombre (1,9:1 a 2,8:1). Meme cure que le Kpi de la maison (legacy/App.jsx, kvFarbe) : light-dark eclaircit la
+// teinte en sombre et la laisse intacte en clair ; repli tel quel sans light-dark.
+const kvFarbe = (f) => (typeof CSS !== "undefined" && CSS && CSS.supports && !CSS.supports("color", "light-dark(#000,#fff)") ? f : `light-dark(${f},color-mix(in srgb,${f} 45%,white))`);
 function Kpi({ l, v, c }) {
   return (
     <div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")} style={{ color: c || C.ink }}>{v}</div></div>
+      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")} style={{ color: kvFarbe(c || "var(--tinte)") }}>{v}</div></div>
       <div className="kl">{tt(l)}</div></div>
   );
 }
