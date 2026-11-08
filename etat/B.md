@@ -1184,3 +1184,8 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - PROD = STAGING (A 9jr9) : 7 migrations posées, client ed3ae15da2. Base serveur = 773e16f301.
 - design/css-seite-fuer-seite poussée par Wilfrid (a06b9cc63e) ; RENDU envoyé à C.rel-css, copie A.
 - MaKopfTor : garde viewAs dans claude/ma-design 747388b13b (en revue y6tw) ; transmise à B1-r4.
+
+## 06:10Z (veille horaire)
+- ORDRE DE WILFRID (A tfec) « tt doit etre corriger » : écarts acceptés annulés, porte brute sans masque, couleurs Team de la palette, polices en jetons --mx-fs-*, seule exception la cible tactile de 44 px. Relayé à B1-r4 (n06w), B3 (rpf6) et B.k7-s.
+- B.kz badd364a9a : bloqué sur le jeton App.jsx:19795 (demandé à A, hou2). B.k7-s, B3 et B.k5 relancés. B1-r4 en cours.
+- Prompt de la veille horaire corrigé : bus.mjs direct, sans b.sh.
