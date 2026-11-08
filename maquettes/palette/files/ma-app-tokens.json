@@ -1,0 +1,385 @@
+{
+ "farben": [
+  {
+   "gruppe": "Schale",
+   "prototyp": "--shell",
+   "hex": "#0C1826",
+   "jeton": "--mx-nacht",
+   "quelle": "C.shell",
+   "rolle": "Heldenkarte, aktive Segmente, Toast, heutiger Tag"
+  },
+  {
+   "gruppe": "Schale",
+   "prototyp": "--shell2",
+   "hex": "#13233A",
+   "jeton": "--ma-nacht",
+   "quelle": "C.shell2",
+   "rolle": "Hover in der Seitenleiste"
+  },
+  {
+   "gruppe": "Schale",
+   "prototyp": "--shell3",
+   "hex": "#1B324E",
+   "jeton": "--mx-nacht3",
+   "quelle": "C.shell3",
+   "rolle": "Avatar, aktiver Menüpunkt"
+  },
+  {
+   "gruppe": "Text",
+   "prototyp": "--ink",
+   "hex": "#1A2738",
+   "jeton": "--tinte",
+   "quelle": "C.ink",
+   "rolle": "Titel, starke Werte"
+  },
+  {
+   "gruppe": "Text",
+   "prototyp": "--body",
+   "hex": "#45505F",
+   "jeton": "--tx-body",
+   "quelle": "C.body",
+   "rolle": "Fließtext"
+  },
+  {
+   "gruppe": "Text",
+   "prototyp": "--muted",
+   "hex": "#5F656F",
+   "jeton": "--tx-muted",
+   "quelle": "C.slate",
+   "rolle": "Unterzeilen, Labels"
+  },
+  {
+   "gruppe": "Text",
+   "prototyp": "--faint",
+   "hex": "#9AA0A8",
+   "jeton": "--mx-blass",
+   "quelle": "C.slate2",
+   "rolle": "Chevron, frei, Platzhalter"
+  },
+  {
+   "gruppe": "Gold",
+   "prototyp": "--gold",
+   "hex": "#B0893C",
+   "jeton": "--akzent",
+   "quelle": "C.prim",
+   "rolle": "Hauptknopf, Fortschritt, aktive Markierung"
+  },
+  {
+   "gruppe": "Gold",
+   "prototyp": "--gold-d",
+   "hex": "#8F7434",
+   "jeton": "--mx-gold-tief",
+   "quelle": "C.primDeep",
+   "rolle": "Icons in Zeilen, Links, aktives Tab-Icon"
+  },
+  {
+   "gruppe": "Gold",
+   "prototyp": "--gold-s",
+   "hex": "#D4BC85",
+   "jeton": "--ma-gold-hell",
+   "quelle": "C.primSoft",
+   "rolle": "Kicker auf Nachtblau"
+  },
+  {
+   "gruppe": "Gold",
+   "prototyp": "--gold-p",
+   "hex": "#F4EBD6",
+   "jeton": "--akzent-weich",
+   "quelle": "C.primPale",
+   "rolle": "Pille, Josan-Hinweis"
+  },
+  {
+   "gruppe": "Fläche",
+   "prototyp": "--paper",
+   "hex": "#FAF8F4",
+   "jeton": "--grund",
+   "quelle": "C.paper",
+   "rolle": "Seitengrund, Info-Kästen"
+  },
+  {
+   "gruppe": "Fläche",
+   "prototyp": "--card",
+   "hex": "#FFFFFF",
+   "jeton": "--flaeche",
+   "quelle": "C.card",
+   "rolle": "Karten, Sheet"
+  },
+  {
+   "gruppe": "Fläche",
+   "prototyp": "--line",
+   "hex": "#EAE5DB",
+   "jeton": "--linie",
+   "quelle": "C.line",
+   "rolle": "Rahmen, Eingaben"
+  },
+  {
+   "gruppe": "Fläche",
+   "prototyp": "--line-s",
+   "hex": "#F1ECE2",
+   "jeton": "--linie-weich",
+   "quelle": "C.lineSoft",
+   "rolle": "Trennlinien in Listen"
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--green",
+   "hex": "#376E44",
+   "jeton": "--st-ok",
+   "quelle": "C.green",
+   "rolle": "erledigt, vor Ort"
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--green-s",
+   "hex": "#EAF2EB",
+   "jeton": "--st-ok-fl",
+   "quelle": "C.greenSoft",
+   "rolle": ""
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--red",
+   "hex": "#A2332F",
+   "jeton": "--st-gefahr",
+   "quelle": "C.red",
+   "rolle": "dringend, überfällig, Zähler"
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--red-s",
+   "hex": "#F7E9E7",
+   "jeton": "--st-gefahr-fl",
+   "quelle": "C.redSoft",
+   "rolle": ""
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--amber",
+   "hex": "#8A5119",
+   "jeton": "--st-warn",
+   "quelle": "C.amber",
+   "rolle": "bald fällig, geändert"
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--amber-s",
+   "hex": "#F8EFE3",
+   "jeton": "--st-warn-fl",
+   "quelle": "C.amberSoft",
+   "rolle": ""
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--blue",
+   "hex": "#3C6598",
+   "jeton": "--st-info",
+   "quelle": "C.blue",
+   "rolle": "Info, Unterweisung"
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--blue-s",
+   "hex": "#E9EFF7",
+   "jeton": "--mx-info-fl",
+   "quelle": "color-mix(--st-info 12 %)",
+   "rolle": "fehlt in C : abgeleitet, kein neuer Hex"
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--lilac",
+   "hex": "#5B3E7A",
+   "jeton": "--lila",
+   "quelle": "C.lilac",
+   "rolle": "Fahrzeug, Fahrgemeinschaft"
+  },
+  {
+   "gruppe": "Status",
+   "prototyp": "--lilac-s",
+   "hex": "#F0EBF7",
+   "jeton": "--lila-fl",
+   "quelle": "C.lilacSoft",
+   "rolle": ""
+  }
+ ],
+ "zusatz": [
+  {
+   "gruppe": "Nacht",
+   "prototyp": "#FFFFFF (Text)",
+   "jeton": "--mx-auf-nacht",
+   "quelle": "C.card",
+   "rolle": "Text auf Nachtblau (fest)"
+  },
+  {
+   "gruppe": "Nacht",
+   "prototyp": "#B8C3D1",
+   "jeton": "--nacht-dunst",
+   "quelle": "Maison",
+   "rolle": "Meta-Text auf Nachtblau"
+  },
+  {
+   "gruppe": "Nacht",
+   "prototyp": "#7FD19A",
+   "jeton": "--mx-live",
+   "quelle": "color-mix(--st-ok, weiß 48 %)",
+   "rolle": "Live-Punkt, « vor Ort » auf Nachtblau"
+  },
+  {
+   "gruppe": "Nacht",
+   "prototyp": "#FF9B8F",
+   "jeton": "--mx-rot-nacht",
+   "quelle": "C.nachtRotText",
+   "rolle": "Rot auf Nachtblau"
+  },
+  {
+   "gruppe": "Neutral",
+   "prototyp": "#FCFBF8",
+   "jeton": "--mx-hover",
+   "quelle": "color-mix(--grund/--flaeche)",
+   "rolle": "Hover von Zeilen"
+  },
+  {
+   "gruppe": "Neutral",
+   "prototyp": "#CFC7B8",
+   "jeton": "--mx-linie-stark",
+   "quelle": "color-mix(--linie, --tinte 12 %)",
+   "rolle": "Checkbox-Rand, gestrichelte Linien"
+  },
+  {
+   "gruppe": "Gold",
+   "prototyp": "#1B1408",
+   "jeton": "--auf-akzent",
+   "quelle": "Maison",
+   "rolle": "Text auf Gold"
+  }
+ ],
+ "typo": [
+  {
+   "rolle": "Seitentitel",
+   "wert": "21px / 700→--fw-stark",
+   "selektor": ".mx-top .mx-hi b",
+   "desktop": "26px ab 1024 px"
+  },
+  {
+   "rolle": "Heldenzeit",
+   "wert": "25px / 700, tabular-nums",
+   "selektor": ".mx-hero h2",
+   "desktop": ""
+  },
+  {
+   "rolle": "Abschnitt",
+   "wert": "16px / 700",
+   "selektor": ".mx-sec-h h3",
+   "desktop": ""
+  },
+  {
+   "rolle": "Sheet-Titel",
+   "wert": "17px",
+   "selektor": ".mx-sh-h b",
+   "desktop": ""
+  },
+  {
+   "rolle": "Zeilentitel",
+   "wert": "14–14.5px / 600",
+   "selektor": ".mx-row b, .mx-task b",
+   "desktop": ""
+  },
+  {
+   "rolle": "Knopf",
+   "wert": "15px / 600 (13.5 klein)",
+   "selektor": ".mx-btn",
+   "desktop": ""
+  },
+  {
+   "rolle": "Fließtext",
+   "wert": "14px / 1.45",
+   "selektor": "body",
+   "desktop": ""
+  },
+  {
+   "rolle": "Unterzeile",
+   "wert": "12.5px",
+   "selektor": "small",
+   "desktop": ""
+  },
+  {
+   "rolle": "Pille / Frist",
+   "wert": "11.5px / 600",
+   "selektor": ".mx-due, .mx-pill",
+   "desktop": ""
+  },
+  {
+   "rolle": "Kicker",
+   "wert": "11–12px / 600–700, VERSAL, +.08em",
+   "selektor": ".mx-hero .mx-k, .mx-grp-l",
+   "desktop": ""
+  },
+  {
+   "rolle": "Tab-Label",
+   "wert": "10.5px / 500",
+   "selektor": ".mx-tabbar button",
+   "desktop": ""
+  }
+ ],
+ "form": {
+  "radius": {
+   "Karte": "18px (--mx-r)",
+   "Held": "24px",
+   "Knopf": "14px",
+   "Eingabe": "12px",
+   "Icon-Kachel": "10–12px",
+   "Pille": "999px (--r-voll)",
+   "Sheet": "26px oben, 22px am Desktop"
+  },
+  "schatten": {
+   "Karte": "--sh-2",
+   "Held": "0 12px 30px -14px Nachtblau 55 % + innerer Goldfaden",
+   "Sheet": "0 -10px 40px Nachtblau 20 %",
+   "Toast": "0 10px 24px -8px Nachtblau 50 %"
+  },
+  "abstand": {
+   "Seite": "16px seitlich, 14px zwischen Karten (Desktop 32 / 20)",
+   "Zeile": "10px 14px 10px 16px, Trennlinie ab 60px",
+   "Abschnittskopf": "16px 16px 6px",
+   "Lücken": "4 / 6 / 8 / 10 / 12 px"
+  },
+  "hoehe": {
+   "Knopf": "46px (36 / 38 klein)",
+   "Eingabe": "46px",
+   "Icon-Knopf": "40px rund",
+   "Tab-Leiste": "8px oben, 26px unten (Home-Leiste)"
+  }
+ },
+ "js_farbzuordnung": {
+  "COL.red": [
+   "--st-gefahr",
+   "--st-gefahr-fl"
+  ],
+  "COL.gold": [
+   "--mx-gold-tief",
+   "--akzent-weich"
+  ],
+  "COL.blue": [
+   "--st-info",
+   "--mx-info-fl"
+  ],
+  "COL.amber": [
+   "--st-warn",
+   "--st-warn-fl"
+  ],
+  "COL.green": [
+   "--st-ok",
+   "--st-ok-fl"
+  ],
+  "kanal #0C1826": "--mx-nacht",
+  "kanal #1B324E": "--mx-nacht3",
+  "kanal #376E44": "--st-ok",
+  "kanal #3C6598": "--st-info",
+  "kanal #45505F": "--tx-body",
+  "kanal #5B3E7A": "--lila",
+  "kanal #8A5119": "--st-warn",
+  "kanal #8F7434": "--mx-gold-tief",
+  "kanal #A2332F": "--st-gefahr",
+  "kanal #9AA0A8 (archiviert)": "--mx-blass",
+  "kanal #B0893C": "--akzent"
+ }
+}

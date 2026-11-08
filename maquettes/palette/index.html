@@ -1,0 +1,174 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mitarbeiter-App Palette</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : Referenzbogen der Maison « Atelier » — Telefone zuerst, dann Farben, Schrift, Form, Dateien. Bewusst nur hell, wie die App. */
+:root{
+  --shell:#0C1826;--shell3:#1B324E;--ink:#1A2738;--body:#45505F;--muted:#5F656F;--faint:#9AA0A8;
+  --gold:#B0893C;--gold-d:#8F7434;--gold-s:#D4BC85;--gold-p:#F4EBD6;
+  --paper:#FAF8F4;--card:#FFFFFF;--line:#EAE5DB;--line-s:#F1ECE2;--ground:#E9E4DA;--on-shell:#FFFFFF;--dunst:#B9C2D0;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --sh:0 1px 2px rgba(26,39,56,.05),0 4px 16px rgba(26,39,56,.06);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:14px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--shell)}
+header.hd{background:var(--shell);color:var(--on-shell)}
+.hd .wrap{padding-block:28px 22px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.hd .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-s)}
+.hd h1{margin:6px 0 4px;font-size:28px;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.hd p{margin:0;color:var(--dunst);max-width:62ch}
+nav.tn{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(250,248,244,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+nav.tn .wrap{padding-block:8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tn a{flex:none;padding:7px 14px;border-radius:999px;color:var(--body);font-weight:500;text-decoration:none;font-size:13.5px}
+nav.tn a:hover{background:var(--card);color:var(--ink)}
+nav.tn a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+section{padding-top:40px;scroll-margin-top:56px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
+.sh h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.sh p{margin:0;color:var(--muted);font-size:13.5px;max-width:70ch}
+/* Telefone */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;align-items:start}
+.ph{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ph-open{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:40px}
+.ph img{display:block;width:100%;height:auto;max-width:100%}
+.ph figcaption{display:flex;gap:8px;align-items:baseline;padding-inline:8px}
+.ph figcaption b{font-weight:600}
+.ph figcaption span{color:var(--muted);font-size:13px}
+.note{margin-top:18px;padding:12px 16px;border-radius:14px;background:var(--gold-p);color:#5d4a1f;font-size:13.5px;max-width:80ch}
+.note b{color:var(--ink)}
+/* Farben */
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:20px}
+.sg+.sg{margin-top:22px}
+.sg h3,.fo h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.sw-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sw{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:14px;background:var(--paper);min-width:0}
+.sw i{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:inset 0 0 0 1px rgba(26,39,56,.08)}
+.sw-t{display:flex;flex-direction:column;min-width:0;gap:1px}
+.tok{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--ink);background:none}
+.hex,.proto{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.role{font-size:12px;color:var(--body);margin-top:3px}
+.tbl{overflow-x:auto;margin-top:6px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line-s);vertical-align:middle}
+th{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12px;color:var(--body)}
+.dot{display:inline-block;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(26,39,56,.1)}
+.spec{color:var(--ink);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+.fos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.fo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13.5px}
+.fo dt{color:var(--muted)}.fo dd{margin:0;color:var(--ink);font-weight:500}
+/* Dateien */
+.files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.f{background:var(--card);border-radius:16px;box-shadow:var(--sh);min-width:0}
+.f-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 16px}
+.f-h code{font-family:var(--mono);font-weight:500;font-size:13.5px}
+.f-h span{color:var(--muted);font-size:13px;flex:1;min-width:200px}
+.f-a{display:flex;gap:8px}
+.b{height:36px;padding:0 14px;border-radius:12px;border:0;font:600 13px var(--f);color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.b-g{background:var(--shell);color:var(--on-shell);box-shadow:none}
+.f pre{margin:0;max-height:520px;overflow:auto;padding:14px 16px;border-top:1px solid var(--line-s);background:var(--paper);font:12px/1.55 var(--mono);color:var(--body);border-radius:0 0 16px 16px;white-space:pre}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:80ch;color:var(--body)}
+.steps b{color:var(--ink)}
+.steps code{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+/* Großansicht */
+.lb{position:fixed;inset:0;z-index:20;background:rgba(12,24,38,.82);display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.lb-bar{position:sticky;top:0;display:flex;gap:12px;align-items:center;justify-content:space-between;width:min(100%,600px);padding:8px 0 12px;color:var(--on-shell)}
+.lb-bar b{font-weight:600}
+.lb img{width:min(100%,600px);height:auto;border-radius:40px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--shell);color:var(--on-shell);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:500;z-index:30;box-shadow:0 10px 24px -8px rgba(12,24,38,.5)}
+@media (max-width:560px){.hd h1{font-size:23px}.phones{grid-template-columns:1fr 1fr;gap:18px 12px}.ph figcaption{flex-direction:column;gap:0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<header class="hd"><div class="wrap">
+  <div>
+    <div class="k">Josan · Palette « Atelier »</div>
+    <h1>Mitarbeiter-App · Palette zum Einbauen</h1>
+    <p>Das ganze Telefon, Bildschirm für Bildschirm, dazu die Jetons der Maison und die fertigen Dateien für den Agenten. Die Bedienleiste der Maquette (Moment, Netz, Ansicht) gehört nicht zur App und ist hier nicht enthalten.</p>
+  </div>
+</div></header>
+<nav class="tn" aria-label="Abschnitte"><div class="wrap">
+  <a href="#telefon">Telefon komplett</a><a href="#farben">Farben</a><a href="#schrift">Schrift &amp; Form</a><a href="#js">Farben im Code</a><a href="#dateien">Dateien für den Agenten</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="telefon">
+    <div class="sh"><h2>Telefon komplett</h2><p>Neun Bildschirme, jeder von oben bis unten. Heute in allen vier Momenten. Antippen öffnet die Großansicht.</p></div>
+    <div class="phones"><figure class="ph"><button type="button" class="ph-open" data-src="img/heute-vor.jpg" data-cap="Heute · Vor der Schicht" aria-label="Heute · Vor der Schicht groß öffnen"><img src="img/heute-vor.jpg" width="600" height="4476" alt="Mitarbeiter-App, Reiter Heute, Vor der Schicht, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Heute</b><span>Vor der Schicht</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/heute-waehrend.jpg" data-cap="Heute · Während der Schicht" aria-label="Heute · Während der Schicht groß öffnen"><img src="img/heute-waehrend.jpg" width="600" height="4361" alt="Mitarbeiter-App, Reiter Heute, Während der Schicht, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Heute</b><span>Während der Schicht</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/heute-nach.jpg" data-cap="Heute · Nach der Schicht" aria-label="Heute · Nach der Schicht groß öffnen"><img src="img/heute-nach.jpg" width="600" height="4173" alt="Mitarbeiter-App, Reiter Heute, Nach der Schicht, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Heute</b><span>Nach der Schicht</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/heute-frei.jpg" data-cap="Heute · Freier Tag" aria-label="Heute · Freier Tag groß öffnen"><img src="img/heute-frei.jpg" width="600" height="2837" alt="Mitarbeiter-App, Reiter Heute, Freier Tag, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Heute</b><span>Freier Tag</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/plan.jpg" data-cap="Plan · Woche" aria-label="Plan · Woche groß öffnen"><img src="img/plan.jpg" width="600" height="2830" alt="Mitarbeiter-App, Reiter Plan, Woche, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Plan</b><span>Woche</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/stunden.jpg" data-cap="Stunden · Monat" aria-label="Stunden · Monat groß öffnen"><img src="img/stunden.jpg" width="600" height="3210" alt="Mitarbeiter-App, Reiter Stunden, Monat, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Stunden</b><span>Monat</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/team.jpg" data-cap="Team · Chats" aria-label="Team · Chats groß öffnen"><img src="img/team.jpg" width="600" height="2419" alt="Mitarbeiter-App, Reiter Team, Chats, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Team</b><span>Chats</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/tank.jpg" data-cap="Tank · Anfragen" aria-label="Tank · Anfragen groß öffnen"><img src="img/tank.jpg" width="600" height="3266" alt="Mitarbeiter-App, Reiter Tank, Anfragen, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Tank</b><span>Anfragen</span></figcaption></figure><figure class="ph"><button type="button" class="ph-open" data-src="img/material.jpg" data-cap="Material · Übergabe" aria-label="Material · Übergabe groß öffnen"><img src="img/material.jpg" width="600" height="3254" alt="Mitarbeiter-App, Reiter Material, Übergabe, ganzer Bildschirm" loading="lazy"></button><figcaption><b>Material</b><span>Übergabe</span></figcaption></figure></div>
+    <p class="note"><b>Nur Beispieldaten</b> (MA-13, BS-014 …). Statusleiste und Gerätrahmen gehören zur Maquette und werden nicht eingebaut. Team ist ein eigenes Modul mit eigener Feuille, das Bild zeigt den erwarteten Stand.</p>
+  </section>
+
+  <section id="farben">
+    <div class="sh"><h2>Farben</h2><p>Jede Farbe des Prototyps mit dem Jeton der Maison, der sie trägt. Kein neuer Hex-Wert : was fehlt, wird aus <code class="tok">C</code> genommen oder per color-mix abgeleitet.</p></div>
+    <div class="card"><div class="sg"><h3>Schale</h3><div class="sw-row"><div class="sw"><i style="background:#0C1826"></i><div class="sw-t"><code class="tok">--mx-nacht</code><span class="hex">#0C1826 · C.shell</span><span class="proto">Prototyp --shell</span><span class="role">Heldenkarte, aktive Segmente, Toast, heutiger Tag</span></div></div><div class="sw"><i style="background:#13233A"></i><div class="sw-t"><code class="tok">--ma-nacht</code><span class="hex">#13233A · C.shell2</span><span class="proto">Prototyp --shell2</span><span class="role">Hover in der Seitenleiste</span></div></div><div class="sw"><i style="background:#1B324E"></i><div class="sw-t"><code class="tok">--mx-nacht3</code><span class="hex">#1B324E · C.shell3</span><span class="proto">Prototyp --shell3</span><span class="role">Avatar, aktiver Menüpunkt</span></div></div></div></div><div class="sg"><h3>Text</h3><div class="sw-row"><div class="sw"><i style="background:#1A2738"></i><div class="sw-t"><code class="tok">--tinte</code><span class="hex">#1A2738 · C.ink</span><span class="proto">Prototyp --ink</span><span class="role">Titel, starke Werte</span></div></div><div class="sw"><i style="background:#45505F"></i><div class="sw-t"><code class="tok">--tx-body</code><span class="hex">#45505F · C.body</span><span class="proto">Prototyp --body</span><span class="role">Fließtext</span></div></div><div class="sw"><i style="background:#5F656F"></i><div class="sw-t"><code class="tok">--tx-muted</code><span class="hex">#5F656F · C.slate</span><span class="proto">Prototyp --muted</span><span class="role">Unterzeilen, Labels</span></div></div><div class="sw"><i style="background:#9AA0A8"></i><div class="sw-t"><code class="tok">--mx-blass</code><span class="hex">#9AA0A8 · C.slate2</span><span class="proto">Prototyp --faint</span><span class="role">Chevron, frei, Platzhalter</span></div></div></div></div><div class="sg"><h3>Gold</h3><div class="sw-row"><div class="sw"><i style="background:#B0893C"></i><div class="sw-t"><code class="tok">--akzent</code><span class="hex">#B0893C · C.prim</span><span class="proto">Prototyp --gold</span><span class="role">Hauptknopf, Fortschritt, aktive Markierung</span></div></div><div class="sw"><i style="background:#8F7434"></i><div class="sw-t"><code class="tok">--mx-gold-tief</code><span class="hex">#8F7434 · C.primDeep</span><span class="proto">Prototyp --gold-d</span><span class="role">Icons in Zeilen, Links, aktives Tab-Icon</span></div></div><div class="sw"><i style="background:#D4BC85"></i><div class="sw-t"><code class="tok">--ma-gold-hell</code><span class="hex">#D4BC85 · C.primSoft</span><span class="proto">Prototyp --gold-s</span><span class="role">Kicker auf Nachtblau</span></div></div><div class="sw"><i style="background:#F4EBD6"></i><div class="sw-t"><code class="tok">--akzent-weich</code><span class="hex">#F4EBD6 · C.primPale</span><span class="proto">Prototyp --gold-p</span><span class="role">Pille, Josan-Hinweis</span></div></div></div></div><div class="sg"><h3>Fläche</h3><div class="sw-row"><div class="sw"><i style="background:#FAF8F4"></i><div class="sw-t"><code class="tok">--grund</code><span class="hex">#FAF8F4 · C.paper</span><span class="proto">Prototyp --paper</span><span class="role">Seitengrund, Info-Kästen</span></div></div><div class="sw"><i style="background:#FFFFFF"></i><div class="sw-t"><code class="tok">--flaeche</code><span class="hex">#FFFFFF · C.card</span><span class="proto">Prototyp --card</span><span class="role">Karten, Sheet</span></div></div><div class="sw"><i style="background:#EAE5DB"></i><div class="sw-t"><code class="tok">--linie</code><span class="hex">#EAE5DB · C.line</span><span class="proto">Prototyp --line</span><span class="role">Rahmen, Eingaben</span></div></div><div class="sw"><i style="background:#F1ECE2"></i><div class="sw-t"><code class="tok">--linie-weich</code><span class="hex">#F1ECE2 · C.lineSoft</span><span class="proto">Prototyp --line-s</span><span class="role">Trennlinien in Listen</span></div></div></div></div><div class="sg"><h3>Status</h3><div class="sw-row"><div class="sw"><i style="background:#376E44"></i><div class="sw-t"><code class="tok">--st-ok</code><span class="hex">#376E44 · C.green</span><span class="proto">Prototyp --green</span><span class="role">erledigt, vor Ort</span></div></div><div class="sw"><i style="background:#EAF2EB"></i><div class="sw-t"><code class="tok">--st-ok-fl</code><span class="hex">#EAF2EB · C.greenSoft</span><span class="proto">Prototyp --green-s</span></div></div><div class="sw"><i style="background:#A2332F"></i><div class="sw-t"><code class="tok">--st-gefahr</code><span class="hex">#A2332F · C.red</span><span class="proto">Prototyp --red</span><span class="role">dringend, überfällig, Zähler</span></div></div><div class="sw"><i style="background:#F7E9E7"></i><div class="sw-t"><code class="tok">--st-gefahr-fl</code><span class="hex">#F7E9E7 · C.redSoft</span><span class="proto">Prototyp --red-s</span></div></div><div class="sw"><i style="background:#8A5119"></i><div class="sw-t"><code class="tok">--st-warn</code><span class="hex">#8A5119 · C.amber</span><span class="proto">Prototyp --amber</span><span class="role">bald fällig, geändert</span></div></div><div class="sw"><i style="background:#F8EFE3"></i><div class="sw-t"><code class="tok">--st-warn-fl</code><span class="hex">#F8EFE3 · C.amberSoft</span><span class="proto">Prototyp --amber-s</span></div></div><div class="sw"><i style="background:#3C6598"></i><div class="sw-t"><code class="tok">--st-info</code><span class="hex">#3C6598 · C.blue</span><span class="proto">Prototyp --blue</span><span class="role">Info, Unterweisung</span></div></div><div class="sw"><i style="background:#E9EFF7"></i><div class="sw-t"><code class="tok">--mx-info-fl</code><span class="hex">#E9EFF7 · color-mix(--st-info 12 %)</span><span class="proto">Prototyp --blue-s</span><span class="role">fehlt in C : abgeleitet, kein neuer Hex</span></div></div><div class="sw"><i style="background:#5B3E7A"></i><div class="sw-t"><code class="tok">--lila</code><span class="hex">#5B3E7A · C.lilac</span><span class="proto">Prototyp --lilac</span><span class="role">Fahrzeug, Fahrgemeinschaft</span></div></div><div class="sw"><i style="background:#F0EBF7"></i><div class="sw-t"><code class="tok">--lila-fl</code><span class="hex">#F0EBF7 · C.lilacSoft</span><span class="proto">Prototyp --lilac-s</span></div></div></div></div></div>
+    <div class="card" style="margin-top:18px">
+      <div class="sg"><h3>Zusätzliche Rollen</h3></div>
+      <div class="tbl"><table><thead><tr><th></th><th>Jeton</th><th>Quelle</th><th>Rolle</th><th>Im Prototyp</th></tr></thead><tbody><tr><td><i class="dot" style="background:#FFFFFF"></i></td><td><code class="tok">--mx-auf-nacht</code></td><td>C.card</td><td>Text auf Nachtblau (fest)</td><td class="mono">#FFFFFF (Text)</td></tr><tr><td><i class="dot" style="background:#B8C3D1"></i></td><td><code class="tok">--nacht-dunst</code></td><td>Maison</td><td>Meta-Text auf Nachtblau</td><td class="mono">#B8C3D1</td></tr><tr><td><i class="dot" style="background:#7FD19A"></i></td><td><code class="tok">--mx-live</code></td><td>color-mix(--st-ok, weiß 48 %)</td><td>Live-Punkt, « vor Ort » auf Nachtblau</td><td class="mono">#7FD19A</td></tr><tr><td><i class="dot" style="background:#FF9B8F"></i></td><td><code class="tok">--mx-rot-nacht</code></td><td>C.nachtRotText</td><td>Rot auf Nachtblau</td><td class="mono">#FF9B8F</td></tr><tr><td><i class="dot" style="background:#FCFBF8"></i></td><td><code class="tok">--mx-hover</code></td><td>color-mix(--grund/--flaeche)</td><td>Hover von Zeilen</td><td class="mono">#FCFBF8</td></tr><tr><td><i class="dot" style="background:#CFC7B8"></i></td><td><code class="tok">--mx-linie-stark</code></td><td>color-mix(--linie, --tinte 12 %)</td><td>Checkbox-Rand, gestrichelte Linien</td><td class="mono">#CFC7B8</td></tr><tr><td><i class="dot" style="background:#1B1408"></i></td><td><code class="tok">--auf-akzent</code></td><td>Maison</td><td>Text auf Gold</td><td class="mono">#1B1408</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="schrift">
+    <div class="sh"><h2>Schrift &amp; Form</h2><p>Inter, 400 bis 700. In der Maison wird 700 zu <code class="tok">--fw-stark</code>, 600 zu <code class="tok">--fw-text</code>, jede Größe zur nächsten Stufe von FS_SKALA (<code class="tok">--fs-*</code>). Die Werte unten sind die des Prototyps.</p></div>
+    <div class="card"><div class="tbl"><table><thead><tr><th>Rolle</th><th>Muster</th><th>Wert</th><th>Selektor</th></tr></thead><tbody><tr><td>Seitentitel</td><td class="spec" style="font-size:21px;font-weight:700">Guten Morgen, MA-13</td><td class="mono">21px / 700→--fw-stark</td><td class="mono">.mx-top .mx-hi b</td></tr><tr><td>Heldenzeit</td><td class="spec" style="font-size:25px;font-weight:700">Guten Morgen, MA-13</td><td class="mono">25px / 700, tabular-nums</td><td class="mono">.mx-hero h2</td></tr><tr><td>Abschnitt</td><td class="spec" style="font-size:16px;font-weight:700">Guten Morgen, MA-13</td><td class="mono">16px / 700</td><td class="mono">.mx-sec-h h3</td></tr><tr><td>Sheet-Titel</td><td class="spec" style="font-size:17px;font-weight:400">Guten Morgen, MA-13</td><td class="mono">17px</td><td class="mono">.mx-sh-h b</td></tr><tr><td>Zeilentitel</td><td class="spec" style="font-size:14.5px;font-weight:600">Guten Morgen, MA-13</td><td class="mono">14–14.5px / 600</td><td class="mono">.mx-row b, .mx-task b</td></tr><tr><td>Knopf</td><td class="spec" style="font-size:15px;font-weight:600">Guten Morgen, MA-13</td><td class="mono">15px / 600 (13.5 klein)</td><td class="mono">.mx-btn</td></tr><tr><td>Fließtext</td><td class="spec" style="font-size:14px;font-weight:400">Guten Morgen, MA-13</td><td class="mono">14px / 1.45</td><td class="mono">body</td></tr><tr><td>Unterzeile</td><td class="spec" style="font-size:12.5px;font-weight:400">Guten Morgen, MA-13</td><td class="mono">12.5px</td><td class="mono">small</td></tr><tr><td>Pille / Frist</td><td class="spec" style="font-size:11.5px;font-weight:600">Guten Morgen, MA-13</td><td class="mono">11.5px / 600</td><td class="mono">.mx-due, .mx-pill</td></tr><tr><td>Kicker</td><td class="spec" style="font-size:12px;font-weight:700">Guten Morgen, MA-13</td><td class="mono">11–12px / 600–700, VERSAL, +.08em</td><td class="mono">.mx-hero .mx-k, .mx-grp-l</td></tr><tr><td>Tab-Label</td><td class="spec" style="font-size:10.5px;font-weight:500">Guten Morgen, MA-13</td><td class="mono">10.5px / 500</td><td class="mono">.mx-tabbar button</td></tr></tbody></table></div></div>
+    <div class="card fos" style="margin-top:18px"><div class="fo"><h3>Radien</h3><dl><dt>Karte</dt><dd>18px (--mx-r)</dd><dt>Held</dt><dd>24px</dd><dt>Knopf</dt><dd>14px</dd><dt>Eingabe</dt><dd>12px</dd><dt>Icon-Kachel</dt><dd>10–12px</dd><dt>Pille</dt><dd>999px (--r-voll)</dd><dt>Sheet</dt><dd>26px oben, 22px am Desktop</dd></dl></div><div class="fo"><h3>Schatten</h3><dl><dt>Karte</dt><dd>--sh-2</dd><dt>Held</dt><dd>0 12px 30px -14px Nachtblau 55 % + innerer Goldfaden</dd><dt>Sheet</dt><dd>0 -10px 40px Nachtblau 20 %</dd><dt>Toast</dt><dd>0 10px 24px -8px Nachtblau 50 %</dd></dl></div><div class="fo"><h3>Höhen</h3><dl><dt>Knopf</dt><dd>46px (36 / 38 klein)</dd><dt>Eingabe</dt><dd>46px</dd><dt>Icon-Knopf</dt><dd>40px rund</dd><dt>Tab-Leiste</dt><dd>8px oben, 26px unten (Home-Leiste)</dd></dl></div><div class="fo"><h3>Abstände</h3><dl><dt>Seite</dt><dd>16px seitlich, 14px zwischen Karten (Desktop 32 / 20)</dd><dt>Zeile</dt><dd>10px 14px 10px 16px, Trennlinie ab 60px</dd><dt>Abschnittskopf</dt><dd>16px 16px 6px</dd><dt>Lücken</dt><dd>4 / 6 / 8 / 10 / 12 px</dd></dl></div></div>
+  </section>
+
+  <section id="js">
+    <div class="sh"><h2>Farben im Code</h2><p>Der Prototyp setzt einige Farben im JavaScript (Tabelle COL, Kanalfarben im Team). Im JSX stehen dafür nur diese Jetons, kein Hex.</p></div>
+    <div class="card"><div class="tbl"><table><thead><tr><th>Im Prototyp</th><th>Jeton</th></tr></thead><tbody><tr><td class="mono">COL.red</td><td><code class=tok>--st-gefahr</code> · <code class=tok>--st-gefahr-fl</code></td></tr><tr><td class="mono">COL.gold</td><td><code class=tok>--mx-gold-tief</code> · <code class=tok>--akzent-weich</code></td></tr><tr><td class="mono">COL.blue</td><td><code class=tok>--st-info</code> · <code class=tok>--mx-info-fl</code></td></tr><tr><td class="mono">COL.amber</td><td><code class=tok>--st-warn</code> · <code class=tok>--st-warn-fl</code></td></tr><tr><td class="mono">COL.green</td><td><code class=tok>--st-ok</code> · <code class=tok>--st-ok-fl</code></td></tr><tr><td class="mono">kanal #0C1826</td><td><code class=tok>--mx-nacht</code></td></tr><tr><td class="mono">kanal #1B324E</td><td><code class=tok>--mx-nacht3</code></td></tr><tr><td class="mono">kanal #376E44</td><td><code class=tok>--st-ok</code></td></tr><tr><td class="mono">kanal #3C6598</td><td><code class=tok>--st-info</code></td></tr><tr><td class="mono">kanal #45505F</td><td><code class=tok>--tx-body</code></td></tr><tr><td class="mono">kanal #5B3E7A</td><td><code class=tok>--lila</code></td></tr><tr><td class="mono">kanal #8A5119</td><td><code class=tok>--st-warn</code></td></tr><tr><td class="mono">kanal #8F7434</td><td><code class=tok>--mx-gold-tief</code></td></tr><tr><td class="mono">kanal #A2332F</td><td><code class=tok>--st-gefahr</code></td></tr><tr><td class="mono">kanal #9AA0A8 (archiviert)</td><td><code class=tok>--mx-blass</code></td></tr><tr><td class="mono">kanal #B0893C</td><td><code class=tok>--akzent</code></td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="dateien">
+    <div class="sh"><h2>Dateien für den Agenten</h2><p>Geprüft : 0 Farbe in einer Regel, 0 neuer Verlauf, 0 !important, keine Graisse 700/900, alle Schriftgrößen auf FS_SKALA, alles unter <code class="tok">.maapp</code> mit Präfix <code class="tok">mx-</code>. Gegen den Prototyp gerendert (vor dem Wechsel auf FS_SKALA) : 1 bis 4 % Pixelabweichung.</p></div>
+    <ol class="steps">
+      <li><b>INTEGRATION.md</b> zuerst lesen.</li>
+      <li><code>ma-app-tokens.js</code> nach <code>src/styles/</code>, die Komponenten als <code>MA_APP_CSS</code> in <code>src/styles/ma-app.js</code>.</li>
+      <li>Beide in <code>src/styles/qualitaet.js</code> anhängen, wie <code>MA_START_CSS</code>.</li>
+      <li>Leiste, Sheet, Scrim und Toast auf <code>position:fixed</code> mit Safe-Area-Rändern.</li>
+      <li>Optional-Datei nur nach Freigabe durch B.</li>
+    </ol>
+    <ul class="files" style="margin-top:18px"><li class="f"><div class="f-h"><code>INTEGRATION.md</code><span>Anleitung für den Agenten : wohin, wie einbinden, Regeln, offene Punkte</span><div class="f-a"><button type="button" class="b" data-show="files/INTEGRATION.md">Anzeigen</button><button type="button" class="b b-g" data-copy="files/INTEGRATION.md">Kopieren</button></div></div><pre hidden></pre></li><li class="f"><div class="f-h"><code>ma-app-tokens.js</code><span>Fehlende Jetons, alle aus C (tokens.js) — kein neuer Hex</span><div class="f-a"><button type="button" class="b" data-show="files/ma-app-tokens.js">Anzeigen</button><button type="button" class="b b-g" data-copy="files/ma-app-tokens.js">Kopieren</button></div></div><pre hidden></pre></li><li class="f"><div class="f-h"><code>ma-app-komponenten.css</code><span>Alle Komponenten, .maapp + mx-, mobil zuerst, Desktop ab 1024 px</span><div class="f-a"><button type="button" class="b" data-show="files/ma-app-komponenten.css">Anzeigen</button><button type="button" class="b b-g" data-copy="files/ma-app-komponenten.css">Kopieren</button></div></div><pre hidden></pre></li><li class="f"><div class="f-h"><code>ma-app-komponenten-druck.css</code><span>Papier des Leistungsnachweises und PDF-Vorschau</span><div class="f-a"><button type="button" class="b" data-show="files/ma-app-komponenten-druck.css">Anzeigen</button><button type="button" class="b b-g" data-copy="files/ma-app-komponenten-druck.css">Kopieren</button></div></div><pre hidden></pre></li><li class="f"><div class="f-h"><code>ma-app-komponenten-optional.css</code><span>4 funktionale Verläufe — nur mit Freigabe von B</span><div class="f-a"><button type="button" class="b" data-show="files/ma-app-komponenten-optional.css">Anzeigen</button><button type="button" class="b b-g" data-copy="files/ma-app-komponenten-optional.css">Kopieren</button></div></div><pre hidden></pre></li><li class="f"><div class="f-h"><code>ma-app-tokens.json</code><span>Tabelle Prototyp → Jeton der Maison</span><div class="f-a"><button type="button" class="b" data-show="files/ma-app-tokens.json">Anzeigen</button><button type="button" class="b b-g" data-copy="files/ma-app-tokens.json">Kopieren</button></div></div><pre hidden></pre></li></ul>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Großansicht">
+  <div class="lb-bar"><b id="lb-cap"></b><button type="button" class="b" id="lb-x">Schließen</button></div>
+  <img id="lb-img" alt="">
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  document.querySelectorAll('.ph-open').forEach(function(b){b.addEventListener('click',function(){img.src=b.dataset.src;img.alt=b.dataset.cap;cap.textContent=b.dataset.cap;lb.hidden=false;lb.scrollTop=0;document.getElementById('lb-x').focus()})});
+  function close(){lb.hidden=true}
+  document.getElementById('lb-x').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var cache={};
+  function load(p){return cache[p]?Promise.resolve(cache[p]):fetch(p).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){cache[p]=t;return t})}
+  var toast=document.getElementById('toast'),tt;
+  function say(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true},2200)}
+  document.querySelectorAll('[data-show]').forEach(function(b){b.addEventListener('click',function(){
+    var pre=b.closest('.f').querySelector('pre');
+    if(!pre.hidden){pre.hidden=true;b.textContent='Anzeigen';return}
+    load(b.dataset.show).then(function(t){pre.textContent=t;pre.hidden=false;b.textContent='Ausblenden'}).catch(function(){say('Datei konnte nicht geladen werden. Seite neu laden.')});
+  })});
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var p=b.dataset.copy,pre=b.closest('.f').querySelector('pre');
+    var txt=cache[p];
+    if(!txt){load(p).then(function(t){pre.textContent=t;pre.hidden=false;say('Geladen. Noch einmal auf Kopieren tippen.')});return}
+    navigator.clipboard.writeText(txt).then(function(){say(p.split('/').pop()+' kopiert')},function(){pre.textContent=txt;pre.hidden=false;var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Text markiert. Mit Strg+C kopieren.')});
+  })});
+})();
+</script>
+
+</body></html>
