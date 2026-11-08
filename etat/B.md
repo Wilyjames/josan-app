@@ -987,3 +987,13 @@
 - KOMM-2 ACCEPTÉ en droits (99sv) → info A (toast r===false).
 - mtfoto 62c1178498 REJETÉ MJ-F1 (uhly) → B.ma3 (5zfw).
 - B.dispo : W3b corrigé en local d50b656b2 ; fusion à refaire sur d74040e7a0 (corrigé par B).
+
+## 01:57Z
+- RÉPARTITION FINALE de Wilfrid (A : p5n2, 0s2g, 4ct9, wtgq). B tient 3 fenêtres ÉCRANS, maquette → React par CONVERSION AUTOMATIQUE, sans SQL :
+  - B1 = 013TyqLFWa (Team MA) ;
+  - B2 = 013TyqLGJg (barre du bas + sous-écrans Team) ;
+  - B3 = 013TyqLFqg, NOUVELLE (Tank + Material).
+- Serveur Heute (anneau, FG, vor Ort) → B.k5 après 240000. La plage de migrations est demandée à A (proposée : 250000-250999).
+- Sha transmis à A pour la pose : k5 43f74928ae, k7 48c4cdc3a7 (240400 ACCEPTÉ c17k).
+- B.design : écrans Dispo seulement (mtkl).
+- Questions ouvertes : Ist ±15 min (Wilfrid), trou des relances Tank (C.rel-trig, y75j).
