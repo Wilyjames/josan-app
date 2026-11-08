@@ -24,20 +24,20 @@ const STIL_ID = "ma-team-held-css";
 const CSS = `
 .maapp .mth{margin:0 0 var(--sp-3);border-radius:20px;background:linear-gradient(145deg,#06473c,#007a64 52%,#10a47e);color:#fff;overflow:hidden;box-shadow:0 10px 28px -8px rgba(0,96,78,.45)}
 .maapp .mth-kopf{display:block;width:100%;text-align:left;padding:16px 18px 10px;color:#fff;background:none;border:0;min-height:44px}
-.maapp .mth-kopf small{display:block;font-size:12.5px;opacity:.85;letter-spacing:.02em}
-.maapp .mth-kopf b{display:block;font-size:21px;font-weight:700;margin:3px 0 2px;overflow-wrap:anywhere}
+.maapp .mth-kopf small{display:block;font-size:var(--mx-fs-12-5);opacity:.85;letter-spacing:.02em}
+.maapp .mth-kopf b{display:block;font-size:var(--mx-fs-21);font-weight:700;margin:3px 0 2px;overflow-wrap:anywhere}
 .maapp .mth-gesten{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
-.maapp .mth-gesten button,.maapp .mth-da{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.28);white-space:nowrap}
+.maapp .mth-gesten button,.maapp .mth-da{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:var(--mx-fs-14);font-weight:600;border:1px solid rgba(255,255,255,.28);white-space:nowrap}
 .maapp .mth-gesten .mth-go{background:#fff;color:#006e5a;border-color:#fff}
 .maapp .mth-gesten button:disabled{opacity:.6}
-.maapp .mth-punkte{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 18px;background:rgba(0,0,0,.14);border:0;border-top:1px solid rgba(255,255,255,.14);color:#fff;font-size:14.5px;font-weight:500;text-align:left}
-.maapp .mth-punkte span{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#fff;color:#006e5a;font-weight:700;font-size:13px;display:grid;place-items:center}
-.maapp .mth-punkte i{font-style:normal;margin-left:auto;font-size:20px;opacity:.8}
-.maapp .mth-punkte .mth-ue{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:999px;background:#ffdde3;color:#b0002b;font-size:12px;font-weight:700;opacity:1}
+.maapp .mth-punkte{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 18px;background:rgba(0,0,0,.14);border:0;border-top:1px solid rgba(255,255,255,.14);color:#fff;font-size:var(--mx-fs-14-5);font-weight:500;text-align:left}
+.maapp .mth-punkte span{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#fff;color:#006e5a;font-weight:700;font-size:var(--mx-fs-13);display:grid;place-items:center}
+.maapp .mth-punkte i{font-style:normal;margin-left:auto;font-size:var(--mx-fs-20);opacity:.8}
+.maapp .mth-punkte .mth-ue{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:999px;background:#ffdde3;color:#b0002b;font-size:var(--mx-fs-12);font-weight:700;opacity:1}
 .maapp .mth-suche{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp-3);min-height:44px;padding:0 var(--sp-3);border-radius:12px;background:var(--flaeche-tief,#eef1f0);border:1px solid var(--linie-weich,transparent)}
 .maapp .mth-suche:focus-within{box-shadow:var(--ring,0 0 0 2px #008069)}
-.maapp .mth-suche input{flex:1 1 auto;min-width:0;border:0;outline:0;background:none;color:inherit;font-size:16px;min-height:42px}
-.maapp .mth-suche button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:18px}
+.maapp .mth-suche input{flex:1 1 auto;min-width:0;border:0;outline:0;background:none;color:inherit;font-size:var(--mx-fs-16);min-height:var(--mx-ziel)}
+.maapp .mth-suche button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:var(--mx-fs-18)}
 `;
 function stilEinsetzen() {
   if (typeof document === "undefined" || !document.head || document.getElementById(STIL_ID)) return;

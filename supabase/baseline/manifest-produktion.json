@@ -699,8 +699,10 @@
   "20261108270200",
   "20261108270300",
   "20261108270400",
+  "20261108270500",
   "20261108270600",
-  "20261108270700"
+  "20261108270700",
+  "20261108270800"
  ],
  "schema": {
   "constraint": {
@@ -3351,9 +3353,11 @@
    "team_alle_zurueckziehen(p_id text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_anforderung_antworten(p_id text, p_antwort jsonb)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_anforderung_auto_erinnern()": "f definer=true config=search_path=\"\" exec=service_role public=false",
+   "team_anforderung_details_lesbar(p_details jsonb, p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_anforderung_details_rein(p_typ text, p_details jsonb)": "f definer=false config=search_path=\"\" exec=service_role public=false",
    "team_anforderung_erinnern(p_ids text[])": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_anforderung_fluss(p_typ text)": "f definer=false config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_anforderung_quelle(p_bezug jsonb, p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_anforderung_stellen(p_id text, p_typ text, p_frist timestamp with time zone, p_an text[], p_details jsonb)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_anforderung_titel(p_typ text)": "f definer=false config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_anforderung_zurueckziehen(p_id text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
@@ -5691,13 +5695,15 @@
    "team_alle_zurueckziehen(p_id text)": "40cc777c1cc434eb6dd537c6e4c537bc",
    "team_anforderung_antworten(p_id text, p_antwort jsonb)": "4bc4f97f23ed63875ee163e4e5427919",
    "team_anforderung_auto_erinnern()": "5ffbc607ceab96c8b73b0047c9a1019c",
+   "team_anforderung_details_lesbar(p_details jsonb, p_profil uuid)": "e6ae816ee371a747ac3d00d594f860f8",
    "team_anforderung_details_rein(p_typ text, p_details jsonb)": "5504db2f5a2e8e7f4fb70b6050666d80",
    "team_anforderung_erinnern(p_ids text[])": "5c2f86c9d304ac353dc1f2edfe6434f7",
    "team_anforderung_fluss(p_typ text)": "5e61cb6ae734e1962535da3c4355fb9e",
-   "team_anforderung_stellen(p_id text, p_typ text, p_frist timestamp with time zone, p_an text[], p_details jsonb)": "e921beb2d2f56a8ca1d451f472be2c70",
+   "team_anforderung_quelle(p_bezug jsonb, p_profil uuid)": "0222f502fea242fb378487f8cb24219f",
+   "team_anforderung_stellen(p_id text, p_typ text, p_frist timestamp with time zone, p_an text[], p_details jsonb)": "a5025de0df4c750387a7ae594be1380b",
    "team_anforderung_titel(p_typ text)": "757688e8769f27c6c82461784a65131d",
    "team_anforderung_zurueckziehen(p_id text)": "1b1cf3817e4d82396d1cbf4d56f9bb70",
-   "team_anforderungen_lesen(p_mit_zurueckgezogenen boolean)": "45d1373133cbfe8e90e075325776699b",
+   "team_anforderungen_lesen(p_mit_zurueckgezogenen boolean)": "3279b4902acf09fd3cdcd5f892ef8d89",
    "team_anzeige_name(p_name text, p_email text)": "bddbf35499419d151999c7fe458ddcbf",
    "team_checkin_korrigieren(p_id text, p_ma text, p_ref text, p_feld text, p_neu timestamp with time zone, p_grund text)": "ee40b721bf5533c93223ae288f2ccc93",
    "team_checkin_korrigieren(p_id text, p_profil uuid, p_ref text, p_feld text, p_neu timestamp with time zone, p_grund text)": "04ef22283010f3db8e8b0be176ac6a58",
@@ -5714,7 +5720,7 @@
    "team_faden_runde(p_konv text)": "fcac7793cb22d3f0fd83cbccff9e8aa2",
    "team_faelligkeit(p_frist timestamp with time zone, p_jetzt timestamp with time zone)": "048fc2fac303381551ffe50d40e0c4e6",
    "team_frist_text(p_frist timestamp with time zone)": "debe179c3ec384e64c0a81078e7aac5c",
-   "team_fuer_dich_lesen()": "67e53ea0089a2d6c1beb8811942b2c95",
+   "team_fuer_dich_lesen()": "7ea43ad88159dd2a8d48e1f7400abb4d",
    "team_gruppe_anlegen(p_name text, p_typ text, p_mitglieder uuid[])": "9c71a8a7088e8010cb4a609807e48da7",
    "team_gruppe_bestaetigen(p_nachricht text)": "a96376ad82d1e9aa39f4e1e1dd7b6bf4",
    "team_gruppe_bild_setzen(p_gruppe uuid, p_bild text)": "960042db12b30c6a5eb548520f9713f4",
@@ -12479,5 +12485,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-08T13:16:57.316Z"
+ "gelesen_am": "2026-11-08T14:02:40.254Z"
 }

@@ -1,0 +1,280 @@
+{
+ "mutant": false,
+ "tailles": {
+  "320x568": [
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "SAP-Nr. kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "Share-ID kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "A-Nr. kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-seg.mx-q-rechts button",
+    "was": "Tag",
+    "gr": [
+     42,
+     44
+    ],
+    "punkt": [
+     22,
+     0
+    ],
+    "trifft": "BUTTON"
+   }
+  ],
+  "360x740": [
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "SAP-Nr. kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "Share-ID kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "A-Nr. kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-seg.mx-q-rechts button",
+    "was": "Tag",
+    "gr": [
+     42,
+     44
+    ],
+    "punkt": [
+     22,
+     0
+    ],
+    "trifft": "BUTTON"
+   }
+  ],
+  "390x844": [
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "SAP-Nr. kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "Share-ID kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "SMALL"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "A-Nr. kopieren",
+    "gr": [
+     26,
+     44
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "B"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-seg.mx-q-rechts button",
+    "was": "Tag",
+    "gr": [
+     42,
+     44
+    ],
+    "punkt": [
+     22,
+     0
+    ],
+    "trifft": "BUTTON"
+   }
+  ],
+  "1269x900": [
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-pl-foot button",
+    "was": "⏰ Wecker laden (.ics)",
+    "gr": [
+     171,
+     42
+    ],
+    "punkt": [
+     0,
+     22
+    ],
+    "trifft": "mx-col"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-pl-foot button",
+    "was": "🔕 Push aufs Handy",
+    "gr": [
+     171,
+     42
+    ],
+    "punkt": [
+     0,
+     22
+    ],
+    "trifft": "mx-col"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-pl-foot button",
+    "was": "Notfall",
+    "gr": [
+     171,
+     42
+    ],
+    "punkt": [
+     0,
+     22
+    ],
+    "trifft": "mx-col"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-cpy",
+    "was": "SAP-Nr. kopieren",
+    "gr": [
+     26,
+     26
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "SMALL"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-seg.mx-q-rechts button",
+    "was": "Tag",
+    "gr": [
+     41,
+     25
+    ],
+    "punkt": [
+     -21,
+     0
+    ],
+    "trifft": "mx-seg sm mx-q-rechts"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-seg.mx-q-rechts button",
+    "was": "Woche",
+    "gr": [
+     59,
+     25
+    ],
+    "punkt": [
+     0,
+     -21
+    ],
+    "trifft": "mx-sec-h"
+   },
+   {
+    "art": "daneben",
+    "sel": ".maapp .mx-seg.mx-q-rechts button",
+    "was": "Monat",
+    "gr": [
+     56,
+     25
+    ],
+    "punkt": [
+     0,
+     -21
+    ],
+    "trifft": "mx-sec-h"
+   }
+  ]
+ },
+ "rot": 19
+}

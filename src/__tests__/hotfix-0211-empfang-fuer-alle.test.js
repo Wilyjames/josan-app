@@ -70,7 +70,10 @@ describe("HOTFIX 02.11. · der Empfang für alle", () => {
 
   it("④ der Reiter « heute » IST der Empfang : LageMitarbeiter steht dort", () => {
     expect(APP).toContain('data-anker="lage-ma.tor"');
-    expect(APP).toContain('tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter');
+    // 08.11 MA-DESIGN (jeton A) : l'accueil passe par la porte MaHeuteTor (Heute sur la palette) ;
+    // LageMitarbeiter reste l'élément de repli (localStorage ma.heute=alt), et la porte garde l'ancre lage-ma.tor.
+    expect(APP).toContain('tab==="heute"&&!maDokId&&<MaHeuteTor');
+    expect(APP).toContain('lageEl={<div data-anker="lage-ma.tor"><LageMitarbeiter');
     expect(APP).toContain("useState(MA_START_TAB)");
   });
 });

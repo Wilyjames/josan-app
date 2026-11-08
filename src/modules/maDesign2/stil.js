@@ -1,0 +1,101 @@
+// ============================================================
+//  08.11.2026 · MA-DESIGN-2b — LA FEUILLE DE PLAN ET STUNDEN (A, verdict C.rel-cets / C.rel-k4).
+//
+//  Plus aucun style en ligne dans Plan.jsx / Stunden.jsx / Blatt.jsx (seules restent les largeurs
+//  CALCULÉES des barres Urlaub : ce sont des données). Classes `mx-q-*`, sous la portée `.maapp`,
+//  JETONS seulement : couleurs (--st-*, --tx-*, --mx-*), tailles (--mx-fs-*, posées par 1b à la racine
+//  .maapp, ma-app.js), espaces (--sp-*). Aucun px brut, aucun hex.
+//  Posée une fois dans <head> par `mq2StilEinsetzen` (appelée par Plan, Stunden, Blatt), comme
+//  maHeute/stil.js : la feuille de la coque (ma-app.js, 1b) n'est pas touchée.
+// ============================================================
+
+import { C } from "../../styles/tokens.js";
+
+/** La cible tactile de 44 px (règle de la maison), en jetons : 48 − 4. */
+const ZIEL = "calc(var(--sp-7) - var(--sp-1))";
+
+export const MQ2_CSS = `
+.maapp{--mx-team-ma14:${C.teamMa14};--mx-team-ma16:${C.teamMa16};--mx-team-ma18:${C.teamMa18};--mx-av-ma15:var(--mx-team-held-b);--mx-av-ma17:var(--mx-team-unterweisung)}
+html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:${C.teamMa16Nacht};--mx-team-ma18:${C.teamMa18Nacht};--mx-av-ma15:${C.teamMa15Nacht};--mx-av-ma17:${C.teamMa17Nacht}}
+.maapp .mq2-schirm{min-width:0}
+.maapp .mx-q-luft2{height:var(--sp-2)}
+.maapp .mx-tic.mx-q-gold{--c:var(--mx-gold-tief);--c-s:var(--akzent-weich)}
+.maapp .mx-tic.mx-q-rot{--c:var(--st-gefahr);--c-s:var(--st-gefahr-fl)}
+.maapp .mx-tic.mx-q-ok{--c:var(--st-ok);--c-s:var(--st-ok-fl)}
+.maapp .mx-tic.mx-q-blau{--c:var(--st-info);--c-s:var(--mx-info-fl)}
+.maapp .mx-tic.mx-q-amber{--c:var(--st-warn);--c-s:var(--st-warn-fl)}
+.maapp .mx-av.mx-q-av{color:var(--flaeche);padding:0}
+.maapp .mx-av.mx-q-av0{background:var(--mx-av-ma15)}
+.maapp .mx-av.mx-q-av1{background:var(--mx-team-ma16)}
+.maapp .mx-av.mx-q-av2{background:var(--mx-av-ma17)}
+.maapp .mx-av.mx-q-av3{background:var(--mx-team-ma18)}
+.maapp .mx-av.mx-q-av4{background:var(--mx-team-ma14)}
+.maapp .mx-av.mx-q-ich{background:var(--mx-nacht3);padding:0}
+.maapp .mx-q-leise{color:var(--tx-muted)}
+.maapp .mx-q-voll{grid-column:1 / -1;align-items:center}
+.maapp .mx-q-pb0{padding-bottom:0}
+.maapp .mx-q-fill{flex:1}
+.maapp details.mx-q-stretch{align-items:stretch}
+/* 9nzm ② (C.rel-css) : la rangée « PSA & Sicherheit » (summary du détail, 20–23 px) → cible --mx-ziel par la zone
+   invisible centrée de M20 (::after, au moins --mx-ziel de haut, toute la largeur) : le dessin de la maquette ne bouge
+   pas (une vraie hauteur de 44 poussait le bas du panneau : dk-plan 4,23 → 5,02 %), le titre se replie librement et
+   rien n'est rogné (aucune hauteur fixe, leçon ti4p). */
+/* N112 (C.rel-css, bloquant sécurité) : dans les feuilles de 2b (.mx-q-blatt), un bouton du corps (.mx-sh-b, colonne
+   qui défile) gardait le flex:1 de .mx-btn.gold → base 0 → « 112 » écrasé à 19 px. Il garde sa hauteur (flex:none)
+   et au moins --mx-ziel. La croix « Schließen » (.mx-x, 34) : zone invisible centrée --mx-ziel (M20). */
+.maapp .mx-q-blatt .mx-sh-b > .mx-btn{flex:none;min-height:var(--mx-ziel)}
+.maapp .mx-q-blatt .mx-sh-h .mx-x{position:relative}
+.maapp .mx-q-blatt .mx-sh-h .mx-x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+.maapp details.mx-q-stretch > summary{position:relative}
+.maapp details.mx-q-stretch > summary::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--mx-ziel));transform:translateY(-50%)}
+.maapp .mx-q-leer{padding:var(--sp-2) var(--sp-4)}
+.maapp .mx-kpi.mx-kpi.mx-kpi small.mx-q-titel{white-space:normal;overflow:visible;text-overflow:clip;hyphens:manual}
+.maapp .mx-kpi.mx-kpi b.mx-q-saldo{white-space:nowrap;font-size:var(--mx-fs-2xl)}
+.maapp .mx-kpi.mx-kpi b.mx-q-neg,.maapp .mx-ur b.mx-q-neg{color:var(--st-gefahr)}
+.maapp .mx-seg.mx-q-rechts{margin-left:auto}
+.maapp .mx-info.mx-q-klein{font-size:var(--mx-fs-sm)}
+.maapp .mx-mnav button.mx-q-ziel{width:${ZIEL};height:${ZIEL};padding:calc((${ZIEL} - var(--sp-6)) / 2);margin:calc((var(--sp-6) - ${ZIEL}) / 2);background-clip:content-box}
+.maapp .mx-wk-c.mx-q-wk b{line-height:1.2}
+.maapp .mx-sd-links.mx-q-links{align-items:stretch}
+.maapp .mx-sd-links.mx-q-links button{height:auto;min-height:calc(var(--sp-6) + var(--sp-2));padding:var(--sp-2);text-align:center;line-height:1.25;min-width:0;overflow-wrap:break-word;hyphens:manual}
+.maapp .mx-sd-links.mx-q-links button svg{flex:none}
+/* 44 px de cible (règle de la maison) sans bouger la page ni le rond de 40 : bord transparent de 2, fond au padding-box,
+   marge négative (40 − 44) / 2. */
+.maapp .mx-wk .mx-ib.mx-q-wkziel{width:${ZIEL};height:${ZIEL};border:calc((${ZIEL} - var(--sp-6) - var(--sp-2)) / 2) solid transparent;background-clip:padding-box;margin:calc((var(--sp-6) + var(--sp-2) - ${ZIEL}) / 2)}
+/* « Auftraggeber A · A-2291 » : repli plutôt que coupe (320) ; le numéro reste entier. */
+.maapp .mx-sc-k.mx-q-kunde{flex-wrap:wrap;white-space:normal;row-gap:var(--sp-1)}
+.maapp .mx-sc-k.mx-q-kunde .mx-q-anr,.maapp .mx-sc-k.mx-q-kunde .mx-fnc{white-space:nowrap}
+.maapp .mx-pl-empty .mx-btn.mx-q-verf{min-height:${ZIEL};margin-top:var(--sp-2);align-self:center}
+/* M20 (A, inventaire MA) : cible 44 px dans Plan et Stunden, par le jeton --mx-ziel de la coque (1b) et la même zone
+   invisible centrée (::after) : pied du Plan « Wecker laden / Push aufs Handy / Notfall » (42 au bureau), liens du
+   panneau de la Schicht, « … kopieren » (.mx-cpy, 26 × 26, déjà en position absolue), « Tag / Woche / Monat » (25 au
+   bureau). Les segments se touchent : la zone d'un segment mordrait sur son voisin → largeur vraie --mx-ziel + --sp-1 (à 44 juste, le
+   point du bord tombe chez le voisin à l'arrondi). */
+.maapp :is(.mx-pl-foot button,.mx-sd-links button,.mx-seg.mx-q-rechts button){position:relative}
+.maapp :is(.mx-pl-foot button,.mx-sd-links button,.mx-cpy,.mx-seg.mx-q-rechts button)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+.maapp .mx-seg.mx-q-rechts button{min-width:calc(var(--mx-ziel) + var(--sp-1))}
+/* M16 (A, inventaire MA) : « 150 SA » (.mx-fnc.v) et « vorbei » de la KW (.mx-wk-c b i), petits libellés or sur
+   --akzent-weich : en clair 3,75:1 (--mx-gold-tief) → 4,91:1 par le jeton C.maGoldText ; en sombre ils restent sur
+   --mx-gold-tief (= --ma-gold-hell, 8,54:1 sur le fond sombre). */
+html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGoldText}}
+.maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
+`;
+
+/** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
+ *  sinon somme de contrôle ; cinq jetons de la palette (MA-14 bleu, 15 vert, 16 violet, 17 vert, 18 brun). */
+export const avKlasse = (n) => {
+  const s = String(n || "");
+  const z = s.match(/(\d+)\s*$/);
+  const k = z ? +z[1] : [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return `mx-q-av mx-q-av${k % 5}`;
+};
+
+export function mq2StilEinsetzen(doc = typeof document !== "undefined" ? document : null) {
+  if (!doc || !doc.head || !doc.createElement) return false;
+  if (doc.getElementById && doc.getElementById("mq2-stil")) return false;
+  const st = doc.createElement("style");
+  st.id = "mq2-stil";
+  st.textContent = MQ2_CSS;
+  doc.head.appendChild(st);
+  return true;
+}
