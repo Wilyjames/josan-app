@@ -5,5 +5,5 @@ TÊTES
 - 2b : 180ab61a4f ACCEPTÉ k4, 557d cets ✓ → prêt, entre avec 1b.
 - KOMM-9 : c2c9 dt ✓, e9a3 k4 ✓ ; 76dedf795d (B5 Markierte) chez C ; B4 attend 270700 de B.
 - KOMM-10 : 37bddecc18 (dette D2–D6) ; liste 1–8 + Hintergrund 6 à 320 + team-3css à réécrire, en cours ; MJ-U1 toujours dû.
-SERVEUR : PROD complet. TRAIN écrans : 1b correctif Team (dégradés en jeton) ; 2b zvorab ; KOMM-9 liste h5cg ; KOMM-10 844×390 ; B1-r8, B3-r2, hex-digue (hex + dégradés), B.rouges.
+- 15:20Z A : arbre unique coord/train-ecrans-1 b407e4ae23 (chaîne 0, portes 0/0, banc 195/195, build 0) ; suite complète en tranches ; inventaire premium par agent ; synchro toutes fenêtres faite.
 B : B1-r7 (sha attendu ; à défaut 1b prend B1-r6 dans l'essai 3), B3 complet, k5 36px.
