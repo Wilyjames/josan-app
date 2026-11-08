@@ -717,3 +717,20 @@ ACT = « CLICK sel | HOVER sel | FILL sel=>texte | JS », séparés par |||, Q =
 Ne pas éditer src pendant un banc : le vite du banc recharge à chaud (faux rouges).
 BANCS : team-taps (MUTANT=k1…css5|t1|t3|t6|t7) ; vitest dispoteam+demo+todo+chat+team-dispo-server-k7 --exclude modern-browser (1030) ;
 eslint dispoteam+demo ; banc klassen : rouge seulement sur .mc-frist (maHeute, pas KOMM).
+ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la tête 3) — ILS PASSENT AVANT la file ci-dessus :
+ 1) MASQUAGE DU BLOC DU HAUT (Wilfrid, message A 10:25:53Z, remplace la barre repliable) : un bouton chevron haut/bas toujours visible
+    (ligne de titre « Chats » à côté de nouveau chat et ⋮, ET en-tête d'une conversation ouverte) masque/démasque tout le bloc du haut de
+    Team : rail (Chats, cloche, Postfach, Aufgaben, Dokumente, Gesendet, soleil, avatar), bandeau Push, recherche, filtres, ligne Archiviert.
+    Masqué par défaut ; localStorage try/catch ; pastille de somme des compteurs cachés (rouge si dringend) ; aria-expanded + aria-controls,
+    44 px, Entrée/Espace, Échap masque ; animation courte (prefers-reduced-motion) ; jetons. 390 et bureau ; 320/375 sans débordement (N1).
+    Banc team-taps : masqué par défaut, clic visible, clic masqué, la zone chat gagne la hauteur du bloc, somme exacte, mutant « toujours
+    visible » → rouge. Mesures : brut + masqué sur la bande. RENDU avec captures masqué/démasqué 390 et 1440, liste ET fil ouvert.
+ 2) N2 (C.rel-css irar) : .row dépasse de 8 px à 320 (8..328) — critère team-taps « .row ≤ largeur » + mutant.
+    N1 (rail non défilable à 320/360/375) : réglé par 1) ou critère « dernier onglet du rail atteignable par glisser » + mutant.
+ 3) QUICK de kommAnsicht.js:34 à 7 avec ✅ (comme REAKTIONEN).
+ 4) B11 TRANCHÉ : remettre B11_SEED = true (kommWelt.js) ; dk-profil 6,47 TOLÉRÉ par A (capture qui coupe MA-7) — l'inscrire au TABLEAU.
+    B10 TRANCHÉ : Alle sans rouge en dev, TOLÉRÉ ; nom contrat `dringend_ungelesen` (nombre) donné à B. .mc-frist : confié à 1b, pas KOMM.
+ Une seule tête pour 1)+2)+3) (+4), RENDU à A. Ensuite : E9, E10, E12 (mesurer), E13–E16, D2, D3, D4, D6, D7.
+ KOMM-9 (claude/komm-design-9, depuis 4c6d83ca18) prend E2–E8, E11, E17, E18, E20, D1, D5 et KommRubriken.jsx — NE PAS toucher
+ KommRubriken.jsx sans prévenir A. ATTENTION : la tête 3 (8186283488) a déjà modifié KommRubriken.jsx pour E2 (lead du Postfach) :
+ conflit possible à la fusion de komm-design-9 → A décide (garder E2 de la tête 3 ou celui de KOMM-9).
