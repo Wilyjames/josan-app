@@ -1,0 +1,46 @@
+{
+ "mutant": false,
+ "tailles": {
+  "390": {
+   "kw0": 46,
+   "fehler": [],
+   "kwNach": 47,
+   "kwZurueck": 46,
+   "namen": [
+    "Vorherige Woche",
+    "Nächste Woche"
+   ],
+   "groesse": [
+    [
+     44,
+     44
+    ],
+    [
+     44,
+     44
+    ]
+   ]
+  },
+  "1440": {
+   "kw0": 46,
+   "fehler": [],
+   "kwNach": 47,
+   "kwZurueck": 46,
+   "namen": [
+    "Vorherige Woche",
+    "Nächste Woche"
+   ],
+   "groesse": [
+    [
+     44,
+     44
+    ],
+    [
+     44,
+     44
+    ]
+   ]
+  }
+ },
+ "rot": 0
+}
