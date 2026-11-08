@@ -96,10 +96,14 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   const rechts = rechtsVon(altEl);
   const glocke = rechts.filter((k) => istHaupt(k) && k.props["data-anker"] !== "ma-avatar");
   const zu = () => setMenu(false);
+  // r35 (essai 4) : l'en-tête d'avant nommait la personne en entier ; le menu de l'avatar la nomme encore (« Anna Muster ·
+  // Menü »), pour l'écran comme pour le lecteur d'écran — le salut, lui, ne dit que le prénom.
+  const menuWort = [String(name || "").trim(), tt("Menü")].filter(Boolean).join(" · ");
+  const kopfWort = [tt("Kopfzeile"), String(name || "").trim()].filter(Boolean).join(" · ");
   // Hors Heute : le titre de l'écran (date sans KW) ; Team : le titre seul et son geste à droite (team.png).
   const titel = kopfTitel(tab), nurTitel = kopfNurTitel(tab);
   return (<>
-    <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined}>
+    <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined} aria-label={kopfWort}>
       <span className="mx-hi">
         {nurTitel ? null : <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>}
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
@@ -108,7 +112,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
       <KopfSlotPlatz />
       {nurTitel ? null : glocke}
       {nurTitel ? null : <button type="button" className="mx-avb no-print" data-anker="ma-kopf-menu" aria-haspopup="dialog" aria-expanded={menu}
-        title={tt("Menü")} aria-label={tt("Menü")} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>}
+        title={menuWort} aria-label={menuWort} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>}
     </header>
     {menu ? <Sheet titel={name || tt("Menü")} onZu={zu}>
       <KopfGesten altEl={altEl} zu={zu} />
