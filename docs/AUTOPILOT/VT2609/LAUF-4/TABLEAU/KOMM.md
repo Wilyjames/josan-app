@@ -717,3 +717,23 @@ ACT = « CLICK sel | HOVER sel | FILL sel=>texte | JS », séparés par |||, Q =
 Ne pas éditer src pendant un banc : le vite du banc recharge à chaud (faux rouges).
 BANCS : team-taps (MUTANT=k1…css5|t1|t3|t6|t7) ; vitest dispoteam+demo+todo+chat+team-dispo-server-k7 --exclude modern-browser (1030) ;
 eslint dispoteam+demo ; banc klassen : rouge seulement sur .mc-frist (maHeute, pas KOMM).
+
+## KOMM-DESIGN-9 · têtes 1–2 (08.11) — E3–E7, E11, E17 (vérifié), E18, E20, D1, D5, T5 ; E8 en question à A
+Brut (porte stricte, seuil 24) avant → après : dk-postfach 6,68 → 6,58 · dk-antraege 9,20 → 6,92 · dk-mitteilungen 6,72 → 6,63 ·
+dk-profil 5,71 → 5,65 · dk-einstellungen 4,42 = · ph-postfach 17,16 → 16,56 · ph-mitteilungen 10,89 → 10,73 · ph-aufgaben 6,26 → 4,64 ·
+ph-anforderungen 19,84 → 15,98 · ph-antraege 17,55 → 21,28 (la ligne « Schicht-Tausch » tolérée par A manque à l'en-tête : tout le bas
+glisse d'une ligne ; règles et en-tête désormais à la taille de l'image). Sombre : banc T5, pas d'image.
+- E3 (jeton A, KommTeam.jsx:752 prop mitarbeiter) : « Funktion · N ungelesen » (postPanel) ; MA-13 funktion Sakra dans le seed.
+- E4 : couleurs d'Abteilung (ABT_FARBE, jetons), icône boîte du Posteingang, 4 Abteilungen vides sous Fuhrpark. Pastilles 1/1/1 gardées :
+  le rail Postfach (3) en dépend (palette contradictoire, comme E19).
+- E5 Tausch --tm-name-7, Vorschuss --lila, Gespräch --tm-av-11 · E6 « in Prüfung » bleu · E7 rq-lead 13 au téléphone, règles plus petites.
+- E11 : 08:12 lue (N14 sous le bord garde la cloche à 10) ; « Vorschau: Neue Nachricht empfangen » = aperçu local, sans serveur.
+- E18 : h4 14, nom 16, bouton 14, aide 12,5 (milieux de jetons). E17 : rien à faire (pastilles et coche conformes).
+- E20 : Alle/Eingänge/Brett sur jetons fixes ; badges Krank/Vorschuss foncés ; avatars sombres assombris ; Postfach soft lisible.
+- D1 : KommRubriken.jsx sans style en ligne hors --ab/--h/--c → kommRubriken.css (lue par le banc klassen). D5 : hex du commentaire retirés.
+- T5 : scripts/maquette/team-palette-1920-sombre.mjs — 1920 : colonne gauche = 1440 (0,00 %), sans défilement ; contraste WCAG sombre
+  390/1440/1920 + clair 1920. Mes rubriques : 0 texte sous le seuil en sombre. Restent (pas à moi) : compteurs du rail 3,44, fil ouvert
+  (sender 4,23, NOV 2,25), pastilles non-lues de la liste 2,05. En CLAIR la palette elle-même est sous 4,5 (initiales blanches, heures
+  dorées 3,56, « offen ») → question à A.
+- E8 : aucun champ (la création ne pose pas details.bezug.konv) → question à A/B.
+Bancs : vitest dispoteam+demo+todo+chat+klassen 949/950 (rouge hérité .mc-frist) ; eslint 0 ; build vert ; App.jsx 22520, roles.js 1901.

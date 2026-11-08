@@ -245,7 +245,8 @@ function bauen(jetzt) {
   const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4", dringend_ungelesen: 1 }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
   return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
-    verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
+    // E3 (KOMM-DESIGN-9) : la fonction de MA-13 (« Sakra », comme dans son fil), lue par l'en-tête du Postfach.
+    verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => (name === "MA-13" ? { name, funktion: "Sakra" } : { name })) };
 }
 
 let stand = null;

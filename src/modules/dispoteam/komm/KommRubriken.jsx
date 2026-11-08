@@ -14,6 +14,7 @@ import { statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf } from ".
 import { dispoRpc } from "../nachrichtenRepository.js";
 import { kommServer } from "../kommServer.js";
 import { Ic, Av } from "./kommTeile.jsx";
+import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css";
 import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
@@ -62,7 +63,10 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
   </>;
 }
 
-export function PostfachPanel({ faeden, drole, jetzt, onOeffnen }) {
+export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [] }) {
+  // E3 (KOMM-DESIGN-9) : sous le nom, la fonction de l'homme (Stammdaten : funktion / zweitfunktion), puis ses non-lus (postPanel).
+  const funktionVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer)));
+    return m ? funktionAnzeige(m.funktion, m.zweitfunktion) : ""; };
   const meine = chatAbteilungenFuer(drole).map((a) => a.label);
   const gruppen = useMemo(() => posteingangNachMitarbeiter(faeden || []), [faeden]);
   const rolle = DROLE_LABEL[drole] || drole || "";
@@ -75,7 +79,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen }) {
     <p className="rq-lead">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</p>
     <div className="list">{gruppen.map((g) => <div key={g.id}>
       <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : "?"}</span>
-        <span className="grow"><b>{g.wer}</b><small>{g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""}</small></span></div>
+        <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span></div>
       {g.faeden.map((f) => { const z = postZeile(f, jetzt); return (
         <button key={z.id} className={"row pf-t " + (z.u ? "unread" : "")} onClick={() => onOeffnen(f)} data-anker={"team.post." + z.id}>
           <span className="av soft sm" style={{ "--h": z.farbe }}>{z.ikone ? <Ic n={z.ikone} /> : z.kuerzel}</span>
