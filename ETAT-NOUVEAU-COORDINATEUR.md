@@ -226,3 +226,23 @@ TESTS
   - Profil C1 f06b67c5cb ACCEPTÉ (montré). Barre B2 cf24edc4bc ACCEPTÉ. Einreichen C2 en cours (T1). Team MA B1-r2 : REJETÉ 4 Majeurs, jeton suspendu. Tank/Material B3 en cours.
 - KOMM : KOMM-DESIGN-4 session_016ocQJXpiVV2fN7zvy3Aysb (palette Team, porte rouge 7–28 %).
 - Fenêtres A : MA-DESIGN-1b session_016ocQJXfnjAiFHTAGUfzv1Y, MA-DESIGN-2b session_016ocQJYjP3XRH3ybaqJXdDg, KOMM-DESIGN-4.
+
+## Point 05:58Z (08.11) — A
+- PROD = coord/hotfix-accueil 01538b559b / index-Dd-rRb8z.js : les 9 migrations sont posées vers 05:38Z, sur la phrase de Wilfrid.
+- STAGING = ed3ae15da2 / index-CRq2VG6e.js. Il contient 9d16524786 et MJ-S2 58c97240ed.
+  - 7 migrations sont posées en staging mais pas encore en prod : 240500, 250100, 250200, 260100, 260200, 260300, 260400. La 260400 corrige la fuite dispo_gruppe_lesen.
+  - Elles attendent la phrase de Wilfrid : « pose les 7 migrations en prod et déploie ».
+- ARCHIVAGE (ordre de Wilfrid « coordone tout tes fenetres et les autres comptes… ») :
+  - A a archivé MA-2, A.sante, A.t24 et K3.
+  - B a archivé B2, B.k7-r, B1-r3 (→ B1-r4), B.ma2 et B.css-w. Les 16 commits de B.css-w (design/css-seite-fuer-seite, a06b9cc63e) sont sur le PC de Wilfrid et ne sont pas poussés.
+  - La réponse de C est attendue (ibkh).
+- Fenêtres actives :
+  - A : MA-DESIGN-1b, MA-DESIGN-2b, KOMM-DESIGN-4 ;
+  - B : B1-r4, B3, B.k5, B.k7-s, B.dispo, B.ma3.
+- Revues :
+  - coque 1b f34eb327dd À REPRENDRE (C.rel-k4 7t4n/psfi) : viewAs MaKopfTor, Chat sur sa ligne, seed, cloche ronde. Consignes données à 1b.
+  - 2b 410d2a6bc3 : passage complet annoncé (yos8).
+  - KOMM b696dcdf02 (seuil 389 px) : en revue (yos8).
+  - B2 eb4c056640, MJ-V4 et B2 T5 : ACCEPTÉS.
+- Correctif prod KopfZeile viewAs confié à B (r37p), branche depuis ed3ae15da2.
+- Jeton B.dispo Saldo/Wochenplan accordé.
