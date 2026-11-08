@@ -105,3 +105,16 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
   - `.km-antw .ib{width:24px;height:24px}` : px bruts ;
   - merge-tree contre la coque 3e901ea7a0 : conflits dans design.klassen-existieren.test.js (les deux ajoutent une feuille à STYLE), qualitaet.js et tokens.js. Il faut une union, et A tranche l'ordre de la cascade.
 - Verdict : REJETÉ (Majeur U2). rro8 est levé.
+
+## KOMM-10 · 0b1a9b660a (t68x)
+- Invariants 22520/1901/21440. klassen 1 (.mc-frist, base) et schrift 34 (base) : 0 nouveau. ESLint 0 (dispoteam, kommWelt). Build 0. dist sans Glatteis, komm-u1 ni kommWelt.
+- vitest dispoteam + chat : 718 + 1 skip.
+- **U2 LEVÉ** : kommServer.umfrageAnlegen/Abstimmen/Schliessen portent nurAnsicht(o), et KommTeam passe { nurLesen }.
+  - U2a (garde serveur de umfrageAbstimmen retirée) : rouge, tué ;
+  - U2c ({ nurLesen } non passé) : rouge, tué ;
+  - U2b (garde d'écran seule retirée) reste vert, mais la garde serveur éprouvée prend le relais : acceptable.
+- Masquage du bloc du haut, mutants :
+  - tués : K1 (ouvert par défaut), K2 (Archiviert non compté), K4 (data-kopf figé) ;
+  - K3 (règle CSS data-kopf="zu" neutralisée) reste vert dans vitest. C'est l'affaire des captures et de team-taps (k4, dt). Mineur.
+- Mineurs précédents levés : .km-antw .ib en jetons ; .km-umfrage désormais couvert (banc kmFehlend avec mutant) ; QUICK 7.
+- Verdict, pour ma part : ACCEPTÉ.
