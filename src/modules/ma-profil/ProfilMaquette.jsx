@@ -427,7 +427,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </label>
           <label className="mx-fld">
             {tt("Ablaufdatum")}
-            <DatumFeld id="nwD" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
+            <DatumFeld id="nwD" className="mx-prof-dat" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
           </label>
           <button className={"mx-file" + (qf ? " ok" : "")} {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); if (refDatei.current) refDatei.current.click(); }}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -497,7 +497,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Geburtstag")}
-            <DatumFeld id="pfGeb" value={gebV == null ? (me.geburtstag || "") : gebV} onChange={(e) => setGebV(e.target.value)} {...nurLesenFeld} />
+            <DatumFeld id="pfGeb" className="mx-prof-dat" value={gebV == null ? (me.geburtstag || "") : gebV} onChange={(e) => setGebV(e.target.value)} {...nurLesenFeld} />
           </label>
           <button className="mx-btn line sm2" {...gesperrt} onClick={saveGeb}>{tt("Speichern")}</button>
         </div>

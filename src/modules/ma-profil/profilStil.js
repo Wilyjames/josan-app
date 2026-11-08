@@ -25,7 +25,8 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-add{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--linie-weich)}
 .maapp .mx-prof-u .mx-tx small+small{margin-top:2px}
 .maapp .mx-prof-fg{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--linie)}
-.maapp .mx-prof-fgh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;align-items:center}
+.maapp .mx-prof-fgh>:first-child{flex:1 1 150px;min-width:0}
 .maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
 .maapp .mx-prof-foot{display:flex;flex-direction:column;gap:10px;align-items:center;padding:12px 16px 16px;font-size:var(--fs-md);color:var(--tx-muted)}
 
@@ -34,4 +35,17 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
 /* 320 px : 7 cases sur ~33 px — la date passe au palier inférieur pour tenir. */
 @media (max-width:359px){.maapp .mx-prof-page .mx-vgrid{gap:3px}.maapp .mx-prof-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
+
+/* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
+   palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
+.maapp .mx-prof-page .mx-prof-dat{width:100%;height:46px;box-sizing:border-box;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 12px;box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
+.maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 2px var(--akzent)}
+.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .mx-prof-page .mx-prof-dat.leer .datum-anzeige{color:var(--tx-muted)}
+.maapp .mx-prof-page .mx-prof-fr .mx-prof-dat{flex:1;min-width:0}
+/* Ce que l'hôte rend après le Profil (« Meine Unterschriften ») : même colonne et même carte
+   que les blocs mx- du Profil, sans toucher App.jsx. */
+.maapp .mx-prof-page ~ .sec{margin:14px 16px 0;border:0;border-radius:var(--mx-r);box-shadow:var(--sh-2);background:var(--flaeche)}
+@media (min-width:1024px){.maapp .mx-prof-page ~ .sec{margin:20px 32px 32px}}
 `;
