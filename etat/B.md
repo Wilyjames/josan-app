@@ -1401,3 +1401,7 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - PROD posée (A vg8w, go Wilfrid) : 15 migrations 221000…260970, bundle index-iIjtqJfB.js, manifeste ca77b2a1fa ; ausstehend = 030100. → B.ks2 fusionne ca77b2a1fa. KOMM-8 verdicts aud-droits (r7bg/fz16) = lot A, notés.
 - 10:45Z B3 retire c7374d0bbd (preuve vide) → 387bc4d86a ; ordre imposé : fusion 8af7+bb8e+B1, M20/M12/M25, une seule série. C.rel-css prévenu.
 - 10:53Z komm-serveur-2 : rel-trig ACCEPTÉ, aud-droits SOUS CONDITION (2 bancs) + C : E1 + ordre à uebernommen → B.ks2. B1-r6 : cets ACCEPTÉ, k4 6,02/5,48 → colonne 419 (coque b5874232f3), avatars, pilule, typo, icône. B.c1 : k4 rejette styles en ligne C1(5)/C2(24) → classes ; harnais 1440. A : schulungen.write ? M2 ?
+
+## 11:02Z
+- PROD = 407c22c317 / index-CpR-vUW_.js (hotfix Postfach) → base diffusée aux 5 fenêtres.
+- A tranche : schulungen.write OUI (OU) → B.ks2 ; C2 classes OK ; M2 (c) par 1b. cets REJETTE M22 C1/C2 (jetons --mx-px façade) → B.c1 vers --sp/--r/calc + mineurs. B3 : M17 marge fin Material, coque 8a1f5106f9.
