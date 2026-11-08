@@ -345,3 +345,12 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Coque : fa30 acceptée ×3. a2ab est rejetée par k4 (Team 5,86 : dégradés aplatis). 4879 apporte la bannière seulement pour les nouvelles arrivées et la pastille or. Le correctif Team (dégradés en jeton) est attendu chez 1b.
 - KOMM : tête unique chez KOMM-9 (5ae5 → suivante), liste consolidée h5cg ; KOMM-10 fournit la partie 844×390 et les mineurs Anforderungen.
 - C a ouvert une 2e fenêtre cets (goulot vitest).
+
+## 15:58Z (A) — état court
+- Prod = hotfix 1dcb21f581 (serveur complet ; index CpR-vUW_ identique prod/www/staging). Écrans PAS déployés.
+- Arbre d'intégration unique : coord/train-ecrans-1 b407e4ae23 (chaîne 0, portes 0/0, banc 195/195, build 0).
+- Suite complète en 12 tranches sur 6 machines : A 00 (12 rouges routés), SUITE-W 01, SUITE-Z 02, SUITE-X 03-05, C 06-08, SUITE-Y 09-11 (1 rouge d2-aufgabe-panel ④). Les machines de suite corrigent les orphelins sur coord/fix-suite-<lettre>.
+- FINITIONS-PREMIUM.md (46 défauts, 9 bloquants) + routage : docs/AUTOPILOT/VT2609/LAUF-4/FINITIONS-PREMIUM.md.
+- Fenêtres : 1b (coque), 2c session_016ocQJYAkkLYAEfvMUmabzR (Plan/Stunden), KOMM-10, KOMM-11 session_016ocQJYNFYxT4gzKnx8CE2X (tête KOMM unique), B (B1-r9, B3-r2, c1-h, B.r33, B.sondes 270900, hex-digue), C.
+- Décisions du jour : l'image prime sur L3 (dû non fait reste dû) ; LN BS-021 FWD dans le semis palette seulement ; ZeitFeld = modèle DatumFeld ; 556 → 175 ; R3.3 geste lohn sur lohnmonat (jeton L691/L5878).
+- Prochain : collecter la suite, reconstruire l'arbre avec les nouvelles têtes, portes pixel, staging, puis « go prod » de Wilfrid.
