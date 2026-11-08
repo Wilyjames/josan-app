@@ -1550,3 +1550,10 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 15:03Z : 3 « ? » attribués. audit-knopf → B1-r8 (6), c1-h (11), B3-r2 (6) ; 2b, 1b et KOMM-9 → A. wortlaut-532 → B.sondes (nouvelle migration, numéro demandé à A). flex-zeilen → KOMM-9. klassen-existieren (const lesen ×2, union c1 + c2) → c1-h.
 - 15:05Z : B3 7c3954f7e7 (audit-knopf B3) relayé.
 - 15:06Z : c2 145417742a (audit-knopf) relayé ; klassen-existieren non reproduit → question à B.rouges.
+
+## Passe 15:08Z
+- Charte premium (A l34o / behy) relayée à B1-r8, B3-r2 et B.c1-h. Aucune fenêtre inventaire-premium : c'est A qui centralise l'inventaire.
+- Coque 25e3 : À REPRENDRE (ry41). C'est le travail de 1b, remis à A.
+- B2 1d0082 : commit ancien ; M1, M2, R1 et R2 sont déjà corrigés dans B1 e6dbf370cc (3q0m).
+- B.sondes : ③ et ④ sont poussés (b0a9619077) ; RENDU attendu.
+- Attendus : RENDUS de B1-r8, B.droits, hex-digue et B.rouges ; numéro de migration de A pour wortlaut-532.
