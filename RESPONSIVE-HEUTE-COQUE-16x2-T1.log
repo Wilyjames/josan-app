@@ -1,0 +1,152 @@
+light tactile onglet au chargement de /ma/heute : plan
+light 320x568 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Sicherheitsunt(-)","Leistungsnachw(-)","Fahrgemeinscha(-)"],"n":22,"nb":0,"bad":[]}
+light 320x568 MENU {"titre":"MA-13","sheet":[0,80,320,568],"w":320,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 320x568 menu fermé:true
+light 320x568 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,80,320,568],"w":320,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 320x568 clavier abw {"champ":"BUTTON#","box":[375,419],"vh":312,"vis":false,"envoyer":null}
+light 360x640 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Sicherheitsunt(-)","Fahrgemeinscha(-)"],"n":22,"nb":0,"bad":[]}
+light 360x640 MENU {"titre":"MA-13","sheet":[0,141,360,640],"w":360,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 360x640 menu fermé:true
+light 360x640 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,90,360,640],"w":360,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 360x640 clavier abw {"champ":"BUTTON#","box":[447,491],"vh":352,"vis":false,"envoyer":null}
+light 375x667 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Fahrgemeinscha(-)"],"n":22,"nb":0,"bad":[]}
+light 375x667 MENU {"titre":"MA-13","sheet":[0,168,375,667],"w":375,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 375x667 menu fermé:true
+light 375x667 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,102,375,667],"w":375,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 375x667 clavier abw {"champ":"BUTTON#","box":[474,518],"vh":367,"vis":false,"envoyer":null}
+light 390x844 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+light 390x844 MENU {"titre":"MA-13","sheet":[0,345,390,844],"w":390,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 390x844 menu fermé:true
+light 390x844 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,297,390,844],"w":390,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 390x844 clavier abw {"champ":"BUTTON#","box":[651,695],"vh":464,"vis":false,"envoyer":null}
+light 412x915 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+light 412x915 MENU {"titre":"MA-13","sheet":[0,416,412,915],"w":412,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 412x915 menu fermé:true
+light 412x915 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,387,412,915],"w":412,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 412x915 clavier abw {"champ":"BUTTON#","box":[722,766],"vh":503,"vis":false,"envoyer":null}
+light 430x932 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+light 430x932 MENU {"titre":"MA-13","sheet":[0,433,430,932],"w":430,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 430x932 menu fermé:true
+light 430x932 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,423,430,932],"w":430,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 430x932 clavier abw {"champ":"BUTTON#","box":[739,783],"vh":513,"vis":false,"envoyer":null}
+light 568x320 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 568x320 MENU {"titre":"MA-13","sheet":[0,45,568,320],"w":568,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 568x320 menu fermé:true
+light 568x320 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,45,568,320],"w":568,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 568x320 clavier abw {"champ":"BUTTON#","box":[138,182],"vh":176,"vis":false,"envoyer":null}
+light 667x375 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 667x375 MENU {"titre":"MA-13","sheet":[0,53,667,375],"w":667,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 667x375 menu fermé:true
+light 667x375 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,53,667,375],"w":667,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 667x375 clavier abw {"champ":"BUTTON#","box":[166,210],"vh":206,"vis":false,"envoyer":null}
+light 844x390 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 844x390 MENU {"titre":"MA-13","sheet":[0,55,844,390],"w":844,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 844x390 menu fermé:true
+light 844x390 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,55,844,390],"w":844,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 844x390 clavier abw {"champ":"BUTTON#","box":[173,217],"vh":215,"vis":false,"envoyer":null}
+light 768x1024 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 768x1024 MENU {"titre":"MA-13","sheet":[0,525,768,1024],"w":768,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 768x1024 menu fermé:true
+light 768x1024 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,605,768,1024],"w":768,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 768x1024 clavier abw {"champ":"BUTTON#","box":[766,810],"vh":563,"vis":false,"envoyer":null}
+light souris onglet au chargement de /ma/heute : plan
+light 1024x768 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":["mx-day off+11"],"cut":["Nordring(-)"],"n":22,"nb":0,"bad":[]}
+light 1024x768 MENU {"titre":"MA-13","sheet":[252,138,772,630],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 1024x768 menu fermé:true
+light 1024x768 ABWEICHUNG {"titre":"Abweichung melden","sheet":[252,133,772,635],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 1100x800 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 1100x800 MENU {"titre":"MA-13","sheet":[290,154,810,646],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 1100x800 menu fermé:true
+light 1100x800 ABWEICHUNG {"titre":"Abweichung melden","sheet":[290,179,810,621],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 1150x800 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+light 1150x800 MENU {"titre":"MA-13","sheet":[315,154,835,646],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 1150x800 menu fermé:true
+light 1150x800 ABWEICHUNG {"titre":"Abweichung melden","sheet":[315,179,835,621],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 1280x800 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 1280x800 MENU {"titre":"MA-13","sheet":[380,154,900,646],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 1280x800 menu fermé:true
+light 1280x800 ABWEICHUNG {"titre":"Abweichung melden","sheet":[380,179,900,621],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 1440x900 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 1440x900 MENU {"titre":"MA-13","sheet":[460,204,980,696],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 1440x900 menu fermé:true
+light 1440x900 ABWEICHUNG {"titre":"Abweichung melden","sheet":[460,229,980,671],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+light 1920x1080 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+light 1920x1080 MENU {"titre":"MA-13","sheet":[700,294,1220,786],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+light 1920x1080 menu fermé:true
+light 1920x1080 ABWEICHUNG {"titre":"Abweichung melden","sheet":[700,319,1220,761],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark tactile onglet au chargement de /ma/heute : plan
+dark 320x568 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Sicherheitsunt(-)","Leistungsnachw(-)","Fahrgemeinscha(-)"],"n":22,"nb":0,"bad":[]}
+dark 320x568 MENU {"titre":"MA-13","sheet":[0,80,320,568],"w":320,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 320x568 menu fermé:true
+dark 320x568 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,80,320,568],"w":320,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 320x568 clavier abw {"champ":"BUTTON#","box":[375,419],"vh":312,"vis":false,"envoyer":null}
+dark 360x640 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Sicherheitsunt(-)","Fahrgemeinscha(-)"],"n":22,"nb":0,"bad":[]}
+dark 360x640 MENU {"titre":"MA-13","sheet":[0,141,360,640],"w":360,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 360x640 menu fermé:true
+dark 360x640 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,90,360,640],"w":360,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 360x640 clavier abw {"champ":"BUTTON#","box":[447,491],"vh":352,"vis":false,"envoyer":null}
+dark 375x667 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Fahrgemeinscha(-)"],"n":22,"nb":0,"bad":[]}
+dark 375x667 MENU {"titre":"MA-13","sheet":[0,168,375,667],"w":375,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 375x667 menu fermé:true
+dark 375x667 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,102,375,667],"w":375,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 375x667 clavier abw {"champ":"BUTTON#","box":[474,518],"vh":367,"vis":false,"envoyer":null}
+dark 390x844 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+dark 390x844 MENU {"titre":"MA-13","sheet":[0,345,390,844],"w":390,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 390x844 menu fermé:true
+dark 390x844 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,297,390,844],"w":390,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 390x844 clavier abw {"champ":"BUTTON#","box":[651,695],"vh":464,"vis":false,"envoyer":null}
+dark 412x915 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+dark 412x915 MENU {"titre":"MA-13","sheet":[0,416,412,915],"w":412,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 412x915 menu fermé:true
+dark 412x915 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,387,412,915],"w":412,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 412x915 clavier abw {"champ":"BUTTON#","box":[722,766],"vh":503,"vis":false,"envoyer":null}
+dark 430x932 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+dark 430x932 MENU {"titre":"MA-13","sheet":[0,433,430,932],"w":430,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 430x932 menu fermé:true
+dark 430x932 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,423,430,932],"w":430,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 430x932 clavier abw {"champ":"BUTTON#","box":[739,783],"vh":513,"vis":false,"envoyer":null}
+dark 568x320 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 568x320 MENU {"titre":"MA-13","sheet":[0,45,568,320],"w":568,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 568x320 menu fermé:true
+dark 568x320 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,45,568,320],"w":568,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 568x320 clavier abw {"champ":"BUTTON#","box":[138,182],"vh":176,"vis":false,"envoyer":null}
+dark 667x375 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 667x375 MENU {"titre":"MA-13","sheet":[0,53,667,375],"w":667,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 667x375 menu fermé:true
+dark 667x375 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,53,667,375],"w":667,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 667x375 clavier abw {"champ":"BUTTON#","box":[166,210],"vh":206,"vis":false,"envoyer":null}
+dark 844x390 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 844x390 MENU {"titre":"MA-13","sheet":[0,55,844,390],"w":844,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 844x390 menu fermé:true
+dark 844x390 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,55,844,390],"w":844,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 844x390 clavier abw {"champ":"BUTTON#","box":[173,217],"vh":215,"vis":false,"envoyer":null}
+dark 768x1024 HEUTE {"tab":"heute","hs":"","side":false,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 768x1024 MENU {"titre":"MA-13","sheet":[0,525,768,1024],"w":768,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 768x1024 menu fermé:true
+dark 768x1024 ABWEICHUNG {"titre":"Abweichung melden","sheet":[0,605,768,1024],"w":768,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 768x1024 clavier abw {"champ":"BUTTON#","box":[766,810],"vh":563,"vis":false,"envoyer":null}
+dark souris onglet au chargement de /ma/heute : plan
+dark 1024x768 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":["mx-day off+11"],"cut":["Nordring(-)"],"n":22,"nb":0,"bad":[]}
+dark 1024x768 MENU {"titre":"MA-13","sheet":[252,138,772,630],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 1024x768 menu fermé:true
+dark 1024x768 ABWEICHUNG {"titre":"Abweichung melden","sheet":[252,133,772,635],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 1100x800 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 1100x800 MENU {"titre":"MA-13","sheet":[290,154,810,646],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 1100x800 menu fermé:true
+dark 1100x800 ABWEICHUNG {"titre":"Abweichung melden","sheet":[290,179,810,621],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 1150x800 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":["Hafenblock(-)"],"n":22,"nb":0,"bad":[]}
+dark 1150x800 MENU {"titre":"MA-13","sheet":[315,154,835,646],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 1150x800 menu fermé:true
+dark 1150x800 ABWEICHUNG {"titre":"Abweichung melden","sheet":[315,179,835,621],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 1280x800 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 1280x800 MENU {"titre":"MA-13","sheet":[380,154,900,646],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 1280x800 menu fermé:true
+dark 1280x800 ABWEICHUNG {"titre":"Abweichung melden","sheet":[380,179,900,621],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 1440x900 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 1440x900 MENU {"titre":"MA-13","sheet":[460,204,980,696],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 1440x900 menu fermé:true
+dark 1440x900 ABWEICHUNG {"titre":"Abweichung melden","sheet":[460,229,980,671],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
+dark 1920x1080 HEUTE {"tab":"heute","hs":"","side":true,"J":"masqué","deb":[],"cut":[],"n":22,"nb":0,"bad":[]}
+dark 1920x1080 MENU {"titre":"MA-13","sheet":[700,294,1220,786],"w":520,"cx":0,"pos":"fixed","hs":"","n":7,"nb":0,"bad":[],"cut":[]}
+dark 1920x1080 menu fermé:true
+dark 1920x1080 ABWEICHUNG {"titre":"Abweichung melden","sheet":[700,319,1220,761],"w":520,"cx":0,"pos":"fixed","hs":"","n":2,"nb":0,"bad":[],"cut":[]}
