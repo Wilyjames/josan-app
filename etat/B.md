@@ -1418,3 +1418,6 @@ Base 789859abbb (407c + banc) ; coque 8f4f3740cb. Ouvertes : B.ks2 69fa42ad6e (R
 - 11:20Z B.ks2 RENDU 6c7bfa72ae relayé rel-trig/aud-droits/A (gardes en cours, complément à suivre).
 - 11:21Z cets ACCEPTE B1-r6 aedec79603 (vabq) ; C mhlz : B3 css juge 66ac, k4+cets sur tête complète. komm-serveur-2 remote 5e47f00c73 = 6c7b + docs.
 - 11:22Z B3 étape : 5 rouges hérités prouvés sur base → A/C (propriétaire ?) ; porte Tank 3,2/3,4, Material 4,3/5,7 (bureau ROUGE) ; KA branché ; vitest en cours.
+
+## 11:25Z — SYNCHRONISATION (Wilfrid)
+Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-r6 aedec79603 (cets ✓), B2-r 6b6d15249a (+Sakra), B3 fb132094f0 (Material dk 5,7, fin Tank, vitest), B.dispo (E2/E3 imminent), B.c1 4987c99a20/8191d7e2af, B.ks3 (E8), B.k5-r NOUVELLE (18px). Synchro envoyée A et C ; C dqii concordant.
