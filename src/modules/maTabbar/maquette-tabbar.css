@@ -1,0 +1,31 @@
+/* ============================================================
+   LAUF 4 · B2 (08.11) — LE PLACEMENT DE LA NAVIGATION MA DANS L'APP.
+   Le dessin, la barre fixe avec safe-area, la base des boutons et des icônes
+   viennent de la palette, intégrée une fois pour tous par A1
+   (src/styles/ma-app.js · MA_APP_CSS, claude/ma-design 6f72c5f69e / c716bb694a).
+   Reste ici ce que la palette ne peut pas savoir : où le menu de gauche se
+   pose dans l'app réelle. Dans le prototype, .mx-side était l'enfant d'une
+   rangée .mx-app ; dans l'app, la racine .maapp est une colonne — le menu se
+   fixe donc à gauche et la colonne lui laisse sa largeur.
+   Aucune couleur, aucune taille de police, aucun dégradé, aucun !important.
+   ============================================================ */
+@media (min-width:1024px){
+  .maapp .mx-side{
+    position:fixed;top:0;bottom:0;left:0;z-index:8;overflow-y:auto;
+    padding-top:max(22px, env(safe-area-inset-top));
+    padding-left:max(14px, env(safe-area-inset-left));
+  }
+  .maapp:has(> .mx-side){padding-left:calc(232px + env(safe-area-inset-left, 0px))}
+}
+/* Téléphone : la barre fixe ne recouvre pas la fin du contenu. */
+@media (max-width:1023px){
+  .maapp:has(> .mx-tabbar){padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+}
+/* 08.11 (C.rel-css B1/M1, décision B) : la barre ne se laisse recouvrir par aucun bouton flottant.
+   --mx-tabbar-h = hauteur de la barre de la palette hors encoche (8 + 49 + 26 px, mesurée 83 px à 390/768/844).
+   Le bouton Josan (.jd-knopf) se pose au-dessus ; « Neue Nachricht » (.chat-fab) reste empilé au-dessus de lui,
+   comme dans styles/maPremium.js (48 px de J + l'écart). Seule la position change : leurs modules ne sont pas touchés.
+   Spécificité : (0,3,0) bat .maapp .jd-knopf (0,2,0) ; (0,5,0) bat ${S} .chat-fab (0,4,0) de maPremium.js. */
+.maapp{--mx-tabbar-h:83px}
+.maapp:has(> .mx-tabbar) .jd-knopf{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px)}
+.maapp:has(> .mx-tabbar) .macontent .chat-fab.chat-fab{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px + 48px + 12px)}
