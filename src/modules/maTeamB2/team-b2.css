@@ -12,9 +12,3 @@
 .maapp .mx-team .mx-b2-ort svg{width:15px;height:15px}
 /* le motif d'un geste refusé (viewAs, « verlassen »), sous le fil ou dans la fiche */
 .maapp .mx-team .mx-b2-grund{font-size:var(--fs-sm);color:var(--tx-muted);text-align:center}
-/* A (zuax, 08.11) : avatars PLEINS et ronds, couleur pleine par catégorie (jetons) ; initiales sur fond pâle, rond.
-   Modificateurs de .mx-cav de la palette, en attente du même modificateur chez B1-r3 (nom proposé : .voll / .rund). */
-.maapp .mx-team .mx-cav.voll{border-radius:50%;background:var(--c);color:var(--mx-auf-nacht)}
-.maapp .mx-team .mx-cav.rund{border-radius:50%}
-.maapp .mx-team .mx-sub .mx-cav.rund{width:44px;height:44px}
-.maapp .mx-team .mx-sub:has(> .mx-cav.rund){align-items:center}
