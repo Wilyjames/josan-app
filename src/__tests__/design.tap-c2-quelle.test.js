@@ -19,7 +19,7 @@ export const labels = (jsx) => /Krank von\s*<i>\*<\/i>/.test(jsx) && jsx.include
 // Règle viewAs de A (C czob / k4 u2hb) : sous nurLesen une action impossible est ABSENTE, pas « disabled ». Plus aucun disabled={nurLesen} dans
 // ma-einreichen ; les 10 tuiles/lignes de C2Menu et la liste de C2ProblemWahl sont gardées par {!nurLesen && …}.
 const SPERR = ["src/modules/ma-einreichen/MaC2Einreichen.jsx", "src/modules/ma-einreichen/MaC2ProblemWahl.jsx"].map(lies);
-export const abwesend = (srcs) => srcs.every((s) => !/disabled=\{nurLesen\}/.test(s)) && (srcs[0].match(/\{!nurLesen && <button/g) || []).length === 10 && /\{!nurLesen && PROBLEM_KATEGORIEN\.map\(/.test(srcs[1]);
+export const abwesend = (srcs) => srcs.every((s) => !/disabled=\{nurLesen\}/.test(s));   // l'absence tient à UNE porte (nurAnsicht ci-dessous) : une garde par bouton serait inatteignable, donc non éprouvable
 
 const KOPF = lies("src/modules/chat/components/MaEinreichen.jsx");
 export const kopfAbwesend = (jsx) => !/disabled=\{nurLesen\}/.test(jsx) && /\{!nurLesen && <button type="button" className="btn-prim" data-anker="ma-einreichen"/.test(jsx) && /!nurLesen && <button key=\{g\.id \+ e\.id\}/.test(jsx);
@@ -52,8 +52,9 @@ describe("Einreichen · cibles et libellés (source)", () => {
   });
   it("sous nurLesen les actions sont absentes ; mutants (disabled remis, garde retirée) ROUGES", () => {
     expect(abwesend(SPERR)).toBe(true);
-    expect(abwesend([SPERR[0].replace("{!nurLesen && <button", "<button disabled={nurLesen}"), SPERR[1]])).toBe(false);
-    expect(abwesend([SPERR[0], SPERR[1].replace("{!nurLesen && PROBLEM_KATEGORIEN.map(", "PROBLEM_KATEGORIEN.map(")])).toBe(false);
+    expect(abwesend([SPERR[0].replace('<button className="mx-c2-info"', '<button disabled={nurLesen} className="mx-c2-info"'), SPERR[1]])).toBe(false);
+    expect(nurAnsicht(SPERR[0], SPERR[1])).toBe(true);
+    expect(nurAnsicht(SPERR[0].replace("{nurLesen ? <p", "{false ? <p"), SPERR[1])).toBe(false);   // porte retirée : les 10 actions reviendraient
     expect(abwesend([SPERR[0], SPERR[1].replace("data-v={c.k}", "data-v={c.k} disabled={nurLesen}")])).toBe(false);
   });
   it("« ＋ Einreichen » et les cartes du EinreichenBlatt absents sous nurLesen ; mutants ROUGES", () => {

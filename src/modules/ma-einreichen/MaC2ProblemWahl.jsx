@@ -27,7 +27,7 @@ export function C2ProblemWahl({ onAktion, nurLesen = false }) {
         </div>
         {nurLesen ? <p className="mx-lead" data-anker="ma-einreichen.nur-ansicht">{NUR_ANSICHT_EINREICHEN}</p> : (<>
         <div className="mx-card mx-rows">
-          {!nurLesen && PROBLEM_KATEGORIEN.map((c) => (
+          {PROBLEM_KATEGORIEN.map((c) => (
             <button key={c.k} className="mx-row" onClick={(e) => tippe(e, onAktion)} data-a="w-problem" data-v={c.k}>
               <span className="mx-ri"><svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={WARN} /></svg></span>
               <span className="mx-tx"><b>{c.t}</b><small>{c.s}</small></span>
