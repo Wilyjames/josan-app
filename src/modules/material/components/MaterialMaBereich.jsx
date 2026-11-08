@@ -196,14 +196,14 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
     <div className="ln-mgmt mat-verf ma-mat-shell">
       <section className="ma-mat-hero">
         <div className="ma-mat-hero-copy">
-          <span className="ma-mat-eyebrow">📦 {tt("Mein Material")}</span>
+          <span className="ma-mat-eyebrow">{secIkone("📦")} {tt("Mein Material")}</span>
           <h2>{tt("Alles im Blick. Alles sauber zurück.")}</h2>
           <p>{tt("Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.")}</p>
         </div>
         <button className="ma-mat-scan no-print" disabled={nurLesen} data-anker="ma-material-scan"
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setScan(true); }}>
-          <span>📷</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Mitnehmen oder zurückbringen")}</small>
+          <span>{secIkone("📷")}</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Mitnehmen oder zurückbringen")}</small>
         </button>
         <div className="ma-mat-stats">
           <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
@@ -222,7 +222,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               nombre que la porte plafonne : rien à plafonner en silence. */}
           <div className="ma-mat-grid">{uebergaben.map((b)=>{const a=inventar.find((x)=>x.id===b.artikelId);
             const draussen=uebergabeUnterwegsMenge(b, bewegungen);return <article className="ma-mat-card" key={b.id}>
-            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">📦</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}</strong></div>
+            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{secIkone("📦")}</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}</strong></div>
             <div className="ma-mat-handover-info">
               <b>{tt("Vom Lager übermittelt")}</b>
               <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(b.zustand || "einsatzbereit")}</strong></span>

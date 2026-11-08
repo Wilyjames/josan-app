@@ -6,7 +6,7 @@
 //  dont `faelligkeit` est posée). Aucune règle d'échéance recopiée, aucun SQL.
 //  Le Mitarbeiter ne lit JAMAIS « Aufgabe » (v23) : le titre est `ma`.
 // ============================================================
-import { ANFORDERUNG_TYP, fuerDichGruppiert } from "./index.js";
+import { ANFORDERUNG_TYP, fuerDichGruppiert } from "./anforderungen.js";
 
 /** Où mène chaque flux existant (onglet de l'app MA). `null` = répondre sur place. */
 export const FLUSS_ZIEL = Object.freeze({

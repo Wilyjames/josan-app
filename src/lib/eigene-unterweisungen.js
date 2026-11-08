@@ -34,7 +34,7 @@
 //  pour la mesure et le motif. La table reste un complement, sans doublon.
 // ============================================================
 import { supabase } from "../supabase.js";
-import { sGet } from "./storage.js";
+import { sGet } from "./storage.js"; import { demoWeltOhneNetz } from "./demoWeltNetz.js";
 // Le calcul d'echeance vit seul, sans client : un banc doit le lire sans DOM.
 import { unterweisungStand } from "./unterweisung-stand.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage, tabellenZeilenErgaenzen } from "./unterweisung-zeilen.js";
@@ -49,7 +49,7 @@ export async function eigeneUnterweisungen(maId) {
   try { ablage = await sGet(UNTERWEISUNG_QUELLE, null); }
   catch { ablage = null; }
   const r = unterweisungenAusAblage(ablage, maId);
-  if (!r.ok || !supabase) return r;
+  if (!r.ok || !supabase || demoWeltOhneNetz()) return r;   // FIX-TANK 08.11 : monde palette (DEV) — le magasin seul, jamais la table
   // Complement : les lignes que la politique schulungen_eigene_select rend a
   // l'appelant. Un refus ici ne fait pas mentir le magasin, deja lu.
   try {

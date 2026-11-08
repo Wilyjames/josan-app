@@ -7,13 +7,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { fgOffen, verfuegbarkeitOffen, schichtPhase } from "./logic.js";
+import { fgOffen, verfuegbarkeitOffen } from "./logic.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
 import { isoDay } from "../../lib/dates.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
-import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/index.js";
+import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/anforderungen.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
@@ -118,7 +118,9 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
         tuer: () => { try { const el = document.querySelector('[data-anker="sakra-mappe-einweisung-stand"],[data-anker="sakra-mappe"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } } });
     }
     for (const s of heute) {
-      if (schichtPhase(s, zeit).phase === "nach") continue;   // une Schicht finie ne demande plus de PSA ni de Präsenz
+      // A 15:43Z (DÉCIDÉ, remplace L3 36b808c3a5) : c'est l'image qui fait foi (heute-nach.png). Une PSA ou une Präsenz
+      // jamais confirmée reste DUE après la fin de la Schicht — sinon l'app cache une obligation non remplie. Ce qui
+      // disparaît, c'est ce qui a été FAIT (psaq / anwesen), à toute heure.
       if (psaq && psaq[s.id]) done++;
       else {
         // « 8 Punkte · 150 SA » : les pièces de PSA que la fonction demande (psaFuer, comme le volet PSA de la Schicht).
@@ -142,9 +144,10 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     else if (aushaengeOffen > 0) L.push({ id: "unterweisung", g: 1, ic: "brett", ton: "info", verb: "Unterweisung lesen und bestätigen", zahl: aushaengeOffen > 1 ? aushaengeOffen : null,
       sub: tt("Schwarzes Brett"), due: "offen", tuer: zumBrett });
     const fg = fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) });
-    // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ.
+    // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ (fixé, sinon recommandé —
+    // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
-      sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? `${fg[0].fahrer.name} ${tt("fährt")}` : null, fg[0].abfahrtZeit ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit}` : null].filter(Boolean).join(" · "),
+      sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? `${fg[0].fahrer.name} ${tt("fährt")}` : null, (fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen) ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen}` : null].filter(Boolean).join(" · "),
       due: "bis heute Abend", heute: true, tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
     L.push(...hinten.filter((z) => (z.g ?? 1) === 0));
     const tank = tankUebersicht({ anfragen: kf.anfragen, jetzt: zeit });

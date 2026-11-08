@@ -6,7 +6,10 @@
 //  Jouée AVANT « dokumente » : elle pose les trois documents de heute-*.png, et le semis général, qui ne sème
 //  que dans une ablage vide, n'y ajoute rien.
 //   · Leistungsnachweis BS-021 (KW 45, Mo–Di), libéré à la signature comme le semis général (lnwVorbereiten
-//     → entwurfAnlegen → freigeben) ;
+//     → entwurfAnlegen → freigeben) ; FIX-HEUTE ⑤ (DÉCIDÉ A) : au modèle FWD (5 zones = 2 du bloc + 3 lignes de
+//     Mitarbeiter, MA-14 et MA-17 posés sur une COPIE de la semaine), en Version 2 (versionAnlegen → freigeben), les
+//     lignes de MA-14 et MA-17 signées par la porte. « Entwurf » n'est pas un refus : le zustand d'un LN libéré reste
+//     « Entwurf », la libération est une décision (entscheidungen « freigabe », freigabeStand) — le LN INFRAGO aussi ;
 //   · Checkliste BS-014 (KW 46), par l'Akte consolidée (aktenRepository.konsolidieren → checklisteEntwurf) ;
 //   · Baustellenkontrolle BS-014, lundi 09.11 (kontrolleVorbereiten, comme kontrolle.demodata.js), Vorlage libérée par la QM ;
 //   · Leistungsnachweis BS-014 (KW 46, Mo–Di), au brouillon : il attend « bis Uhrzeit Di., 10.11. ».
@@ -18,7 +21,9 @@ import { dokumentAblage } from "../dokument/ablage.js";
 import { zuErgaenzenEintrag } from "../dokument/objekt.js";
 import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten } from "../checkliste.js";
 import { lnwVorbereiten } from "../lnw.js";
-import { kundeEntscheidung } from "../kunden.js";
+import { zeilenZonen } from "../dokument/unterschrift.js";
+import { gabaritFuerDokument } from "../dokument/gabarite.js";
+import { kundeEntscheidung, LNW_FWD } from "../kunden.js";
 import { dokumentEmpfaenger } from "../dokument/teilen.js";
 import { isoDay } from "../dates.js";
 import { sGet, sSet } from "../storage.js";
@@ -26,8 +31,10 @@ import { VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { kontrolleVorbereiten, UMFANG_SCHICHT, KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import { weekEinsaetze } from "../woche.js";
 import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/projekte/qmFreigabe.js";
-import { andereUnterschreiben } from "./paletteUnterschriften.demoData.js";
+import { andereUnterschreiben, version2Freigeben } from "./paletteUnterschriften.demoData.js";
 import { paletteSaatFertig } from "../../modules/ma-design/paletteSaat.js";
+import { verlaufAkteur } from "../verlauf.js";
+import { SAAT_AKTEUR } from "./saatSitzung.js";
 
 const AKTEUR = "Demo";
 const PALETTE_KUNDE = "InfraGo";
@@ -40,9 +47,26 @@ const wocheAb = (l, montag) => ((l.data && Array.isArray(l.data.weeks)) ? l.data
   .find((w) => w && w.monday && new Date(w.monday).toDateString() === montag.toDateString()) || null;
 const gruppeVon = (weeks, bs) => checklisteGrappen({ weeks }).find((g) => String(g.baustelle || "").startsWith(bs)) || null;
 
+// La semaine telle que le LN la lit, avec les Mitarbeiter `dazu` ([tag, funktion, name]) posés sur la Baustelle `bs` —
+// une COPIE : le plan du monde n'est pas touché.
+export function mitDazu(week, bs, dazu) {
+  if (!week || !dazu.length) return week;
+  const w = JSON.parse(JSON.stringify(week));
+  const b = (w.blocks || []).find((x) => (x.titles || []).some((t) => String(t || "").startsWith(bs)));
+  if (!b) return w;
+  for (const [tag, funktion, name] of dazu) {
+    const vorlage = (b.pers || []).find((r) => r && r.perDay && r.perDay[tag]);
+    if (!vorlage) continue;
+    const row = JSON.parse(JSON.stringify(vorlage));
+    row.perDay = row.perDay.map((x, i) => (i === tag ? { ...x, funktion, gemeldet: name, abgerechnet: "", auto: "" } : null));
+    b.pers.push(row);
+  }
+  return w;
+}
+
 // Un Leistungsnachweis de la palette : la Baustelle `bs` dans la semaine du `iso`, libéré à la signature.
-async function lnPalette(l, sd, montag, bs, offen = null) {
-  const weeks = [wocheAb(l, montag)].filter(Boolean);
+async function lnPalette(l, sd, montag, bs, offen = null, { typ = null, dazu = [], version2 = false, signiert = [] } = {}) {
+  const weeks = [mitDazu(wocheAb(l, montag), bs, dazu)].filter(Boolean);
   const gruppe = gruppeVon(weeks, bs);
   if (!gruppe) return `kein LN: ${bs} fehlt`;
   // Monde palette : la semaine peut venir d'une autre fenêtre (Plan, 2b) qui nomme le client « Auftraggeber A » — un
@@ -56,7 +80,8 @@ async function lnPalette(l, sd, montag, bs, offen = null) {
   if (!bund || !kaesten.length) return "kein LN: kein Kasten";
   const einsaetze = (bund.einsaetze || []).map((e) => ({ ...e, datum: e && e.datum instanceof Date ? isoDay(e.datum) : String((e && e.datum) || "") }));
   const empfaenger = dokumentEmpfaenger(einsaetze, sd);
-  const r = lnwVorbereiten({ kunde: k.kunde, einsaetze, baustelleKey: kaesten[0].kasten.key, kopf: { auftraggeber: gruppe.kunde || "", baustelle: gruppe.baustelle || "" } });
+  const kunde = typ ? { ...k.kunde, lnwTyp: typ } : k.kunde;
+  const r = lnwVorbereiten({ kunde, einsaetze, baustelleKey: kaesten[0].kasten.key, kopf: { auftraggeber: gruppe.kunde || "", baustelle: gruppe.baustelle || "" } });
   const v = r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen[0] : null;
   if (!v || !v.entwurf) return `kein LN ${bs}: ${(r && r.refus && r.refus.code) || "nicht vorbereitet"}`;
   const zuErgaenzen = [...((v.entwurf && v.entwurf.zuErgaenzen) || []), ...(offen ? [offen] : [])];
@@ -67,7 +92,16 @@ async function lnPalette(l, sd, montag, bs, offen = null) {
   if (offen) return `LN ${bs} angelegt, wartet: ${offen.label}`;
   const f = await dokumentAblage.freigeben(a.dokument.id, { von: AKTEUR, grund: "Demo: vom LN-Manager zur Unterschrift freigegeben",
     gabarit: v.gabarit, einsaetze, empfaenger, profile: null });
-  return f && f.refus ? `LN ${bs} angelegt, Freigabe verweigert: ${f.refus.code}` : `LN ${bs} freigegeben`;
+  if (f && f.refus) return `LN ${bs} angelegt, Freigabe verweigert: ${f.refus.code}`;
+  if (!version2) return `LN ${bs} freigegeben`;
+  const v2 = await version2Freigeben(a.dokument.id, { von: AKTEUR, grund: "Demo: Stunden nach Rückfrage des Auftraggebers korrigiert",
+    freigabeGrund: "Demo: Version 2 zur Unterschrift freigegeben", gabarit: v.gabarit, einsaetze, empfaenger });
+  if (v2.refus) return `LN ${bs} v1 freigegeben, Version 2: ${v2.refus}`;
+  // Les lignes des collègues (zones « zeile:<table>:<n> », une par Mitarbeiter, Wortlaut 510), trouvées par leur nom.
+  const zonen = zeilenZonen(gabaritFuerDokument(v2.dokument), v2.dokument);
+  const paare = signiert.map(([name, maId]) => { const z = zonen.find((x) => x.zeile && x.zeile.name === name); return z ? [z.id, { name, maId }] : null; }).filter(Boolean);
+  const u = paare.length ? await andereUnterschreiben(v2.dokument.id, paare) : "";
+  return `LN ${bs} Version 2 freigegeben${u ? ` (${u})` : ""}`;
 }
 
 async function checkliste014(l) {
@@ -141,15 +175,22 @@ export async function seede(l) {
   if (!import.meta.env.DEV || !(l && l.data && l.data.paletteWelt)) return "kein Palette-Monde";
   // A 13:44Z : « Für dich » ne dit son compte qu'une fois ces documents posés ET relus (paletteSaat.js) — le premier
   // compte est le compte final. Quoi qu'il arrive (erreur comprise), le monde se déclare prêt à la fin.
-  try { return await seedeDokumente(l); } finally {
-    try {
-      const { queryClient } = await import("../../data/queryClient.js"); await queryClient.invalidateQueries();
-      // Une lecture peut repartir sous une clé neuve juste après (la signature du plan de la Mappe) : on attend que
-      // plus rien ne lise, deux fois de suite, 3 s au plus.
-      for (let calme = 0, t = 0; calme < 2 && t < 30; t++) { await new Promise((r) => setTimeout(r, 100)); calme = queryClient.isFetching() ? 0 : calme + 1; }
-    } catch { /* relecture au mieux */ }
-    paletteSaatFertig();
-  }
+  try { return await seedeDokumente(l); } finally { nachDerSaat(); }   // sans await : la chaîne attend ce semis
+}
+
+// C (À REPRENDRE, A 15:20Z) : sur l'arbre d'intégration, les semis qui suivent celui-ci dans la chaîne Oktober (Material,
+// Fahrzeug…) écrivent encore des avis APRÈS lui — la cloche les prenait pour des arrivées (bannière sur Tank au
+// chargement). Le monde n'est donc prêt qu'à la fin de la CHAÎNE entière : elle tourne sous l'acteur « Demo-Saat »
+// (saatSitzung.js) et le rend en sortant. Puis tout est relu, et l'on attend que plus rien ne lise. 20 s au plus.
+async function nachDerSaat() {
+  try {
+    for (let t = 0; t < 200 && verlaufAkteur() === SAAT_AKTEUR; t++) await new Promise((r) => setTimeout(r, 100));
+    const { queryClient } = await import("../../data/queryClient.js"); await queryClient.invalidateQueries();
+    // Une lecture peut repartir sous une clé neuve juste après (la signature du plan de la Mappe) : on attend que
+    // plus rien ne lise, deux fois de suite, 3 s au plus.
+    for (let calme = 0, t = 0; calme < 2 && t < 30; t++) { await new Promise((r) => setTimeout(r, 100)); calme = queryClient.isFetching() ? 0 : calme + 1; }
+  } catch { /* relecture au mieux */ }
+  paletteSaatFertig();
 }
 async function seedeDokumente(l) {
   const fs = await fuehrerscheinPalette().catch((e) => `Führerschein: ${(e && e.message) || e}`);
@@ -159,6 +200,6 @@ async function seedeDokumente(l) {
   const sd = l.data.stammdaten || null;
   // Les quatre documents de heute-*.png : LN BS-021 (KW 45), Checkliste et Kontrolle BS-014, LN BS-014 (KW 46, Mo–Di,
   // qui attend « bis Uhrzeit Di. »).
-  return [fs, await lnPalette(l, sd, KW45, "BS-021"), await checkliste014(l), await kontrolle014(l, sd),
+  return [fs, await lnPalette(l, sd, KW45, "BS-021", null, { typ: LNW_FWD, dazu: [[0, "100 SI", "MA-14"], [0, "100 SI", "MA-17"]], version2: true, signiert: [["MA-14", "ma-14"], ["MA-17", "ma-17"]] }), await checkliste014(l), await kontrolle014(l, sd),
     await lnPalette(l, sd, KW46, "BS-014", zuErgaenzenEintrag({ feld: "bis_di", label: "bis Uhrzeit Di., 10.11.", pflicht: true }))].join(" · ");
 }

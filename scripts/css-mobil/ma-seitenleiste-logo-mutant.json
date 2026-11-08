@@ -1,0 +1,71 @@
+{
+ "mutant": true,
+ "dpr": 1.069260700389105,
+ "themen": {
+  "hell": {
+   "heute": 172.2,
+   "pas": 47,
+   "logo": {
+    "top": 24,
+    "bottom": 123,
+    "hoehe": 99,
+    "breite": 180
+   },
+   "heuteTop": 149,
+   "rechts": true,
+   "schrift": [
+    {
+     "t": "JOSAN",
+     "sw": 66,
+     "cw": 66,
+     "right": 87.8125
+    },
+    {
+     "t": "COCKPIT",
+     "sw": 62,
+     "cw": 62,
+     "right": 157.984375
+    }
+   ],
+   "fehler": [
+    {
+     "art": "heute",
+     "y": 172.2
+    }
+   ]
+  },
+  "dunkel": {
+   "heute": 172.2,
+   "pas": 47,
+   "logo": {
+    "top": 24,
+    "bottom": 123,
+    "hoehe": 99,
+    "breite": 180
+   },
+   "heuteTop": 149,
+   "rechts": true,
+   "schrift": [
+    {
+     "t": "JOSAN",
+     "sw": 66,
+     "cw": 66,
+     "right": 87.8125
+    },
+    {
+     "t": "COCKPIT",
+     "sw": 62,
+     "cw": 62,
+     "right": 157.984375
+    }
+   ],
+   "fehler": [
+    {
+     "art": "heute",
+     "y": 172.2
+    }
+   ]
+  }
+ },
+ "rot": 2
+}

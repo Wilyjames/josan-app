@@ -59,6 +59,21 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-seg.mx-prof-segf{gap:var(--sp-1)}
 .maapp .mx-prof-page .mx-seg.mx-prof-segf button{min-width:var(--mx-ziel);min-height:var(--mx-ziel)}
 
+/* Charte premium (A l34o) : tout geste du Profil fait 44 px de haut au moins, à TOUTES les largeurs (au bureau, la règle maison de la palette
+   laissait .sm2 à 38 px, Hell/Dunkel à 31 px, les liens texte à 21 px). Le lien reste en ligne (inline-flex), centré. */
+.maapp .mx-prof-page :is(.mx-btn,.mx-seg button){min-height:var(--mx-ziel)}
+.maapp .mx-prof-page .mx-lnk{display:inline-flex;align-items:center;min-height:var(--mx-ziel)}
+
+/* États (charte premium, A l34o) : erreur, désactivé / nurLesen. Le focus existe déjà (palette : anneau --mx-gold sur .mx-fld input, outline --akzent
+   au clavier). Erreur = anneau --st-gefahr (aria-invalid posé par ProfilMaquette) ; désactivé = voilé et curseur « refusé » — la palette ne
+   dessinait aucun état désactivé pour .mx-btn / .mx-lnk / .mx-file / .mx-vd, un bouton gesperrt avait donc l'air actif. Le « 100 % » (désactivé
+   par nature, sans aria-label) reste net. */
+.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid="true"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
+.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
+.maapp .mx-prof-page :is(.mx-btn,.mx-lnk,.mx-file,.mx-vd):disabled,.maapp .mx-prof-page .mx-seg button[aria-label]:disabled{opacity:.45;cursor:not-allowed}
+.maapp .mx-prof-page .mx-fld :is(input,textarea):disabled{opacity:.6;cursor:not-allowed}
+.maapp .mx-prof-page .mx-fld .mx-prof-dat:has(input:disabled){opacity:.6;cursor:not-allowed}
+
 /* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
    palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
 .maapp .mx-prof-page .mx-prof-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
@@ -71,5 +86,22 @@ export const PROFIL_STIL = `
    que les blocs mx- du Profil, sans toucher App.jsx. */
 .maapp .mx-prof-page ~ .sec{margin:var(--r-m) var(--sp-4) 0;border:0;border-radius:var(--mx-r);box-shadow:var(--sh-2);background:var(--flaeche)}
 @media (min-width:1024px){.maapp .mx-prof-page ~ .sec{margin:var(--r-l) var(--sp-6) var(--sp-6)}}
+/* FIX-TANK 08.11 (n°26) : « Meine Unterschriften » (modules/ma/MeineUnterschriften.jsx, montée par App.jsx) prend la carte de section
+   du Profil (.mx-card .mx-pfs, en-tête .mx-pfs-h, pastille au trait) au lieu de .sec / .sec-h ✍ / citations à filet gauche */
+.maapp .macontent.macontent .mx-prof-unters>.sec{margin:0;background:var(--flaeche);border-radius:var(--mx-r);box-shadow:var(--sh-2);padding:calc(var(--sp-3) + var(--sp-1) / 2) var(--sp-4);display:flex;flex-direction:column;gap:calc(var(--sp-2) + var(--sp-1) / 2);border:0}
+.maapp .macontent.macontent .mx-prof-unters>.sec>.sec-h{display:flex;gap:calc(var(--sp-2) + var(--sp-1) / 2);align-items:center;padding:0;margin:0;border:0;box-shadow:none;background:none}
+.maapp .macontent.macontent .mx-prof-unters .sec-h::after{display:none}
+.maapp .macontent.macontent .mx-prof-unters .sec-h .sec-n{line-height:0;overflow:hidden;flex:none;justify-content:center;align-items:center;width:calc(var(--sp-6) - var(--sp-1) / 2);height:calc(var(--sp-6) - var(--sp-1) / 2);border-radius:calc(var(--sp-2) + var(--sp-1) / 4);display:flex;background:var(--akzent-weich);font-size:0;color:transparent}
+.maapp .macontent.macontent .mx-prof-unters .sec-n::before{content:"";width:var(--mx-ic-m,1.125em);height:var(--mx-ic-m,1.125em);background:var(--mx-gold-tief);-webkit-mask:var(--pf-feder) center/contain no-repeat;mask:var(--pf-feder) center/contain no-repeat;--pf-feder:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4M14 20h6'/%3E%3C/svg%3E")}
+.maapp .macontent.macontent .mx-prof-unters .sec-t{font-size:var(--mx-fs-sm);letter-spacing:.06em;font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .macontent.macontent .mx-prof-unters .sec-b{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:0}
+.maapp .macontent.macontent .mx-prof-unters .hint{margin:0;padding:0;border:0;background:none;font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.4}
+.maapp .macontent.macontent .mx-prof-unters .drow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);padding:calc(var(--sp-2) + var(--sp-1) / 2) var(--sp-3);border-radius:var(--sp-3);background:var(--grund);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie-weich)}
+.maapp .macontent.macontent .mx-prof-unters .drow .b{flex:1 1 100%;min-width:0;width:auto;font-weight:600;color:var(--tinte)}
+.maapp .macontent.macontent .mx-prof-unters .drow .mono{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .macontent.macontent .mx-prof-unters .drow .fns{flex:1 1 100%;margin:0;padding:0;border:0;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .macontent.macontent .mx-prof-unters .drow .linkbtn{color:var(--mx-gold-tief);font-weight:var(--fw-text);margin-left:auto}
+/* FIX-TANK 08.11 (n°35) : « Datum wählen » (DatumFeld vide) droit comme les autres placeholders du Profil, plus en italique ; le natif reste */
+.maapp .mx-prof-page .datum-feld.leer .datum-anzeige{font-style:normal;color:var(--tx-muted)}
 
 `;

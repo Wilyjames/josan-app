@@ -4,7 +4,9 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
-import { postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr } from "./postfachAktionen.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
+import { postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr, schulDatum } from "./postfachAktionen.js";
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
 
@@ -54,8 +56,8 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
           <button type="button" className="btn" disabled={laeuft} onClick={() => setKorr({ ref: r.ref, feld: "vor_ort", zeit: aktionUhr(z.vorOrtAm), grund: "" })} data-anker={"team.akte.korr." + r.ref}>{tt("↩ Check-in korrigieren")}</button>
         </div>); })}
       {korr && <form className="km-akte-form" onSubmit={(e) => { e.preventDefault(); korrSenden(); }} data-anker="team.akte.korr.form">
-        <label className="rq-f"><small>{tt("Feld")}</small><select className="inp" value={korr.feld} onChange={(e) => setKorr({ ...korr, feld: e.target.value })}>{KORREKTUR_FELDER.map(([f, l]) => <option key={f} value={f}>{tt(l)}</option>)}</select></label>
-        <label className="rq-f"><small>{tt("Richtige Uhrzeit")}</small><input className="inp" type="time" value={korr.zeit} onChange={(e) => setKorr({ ...korr, zeit: e.target.value })} required /></label>
+        <label className="rq-f"><small>{tt("Feld")}</small><JosanWahl className="inp" value={korr.feld} onChange={(e) => setKorr({ ...korr, feld: e.target.value })}>{KORREKTUR_FELDER.map(([f, l]) => <option key={f} value={f}>{tt(l)}</option>)}</JosanWahl></label>
+        <label className="rq-f"><small>{tt("Richtige Uhrzeit")}</small><ZeitFeld className="inp" value={korr.zeit} onChange={(e) => setKorr({ ...korr, zeit: e.target.value })} required /></label>
         <label className="rq-f"><small>{tt("Grund (Pflicht)")}</small><textarea className="inp" rows={2} value={korr.grund} onChange={(e) => setKorr({ ...korr, grund: e.target.value })} placeholder={tt("z. B. Handy ohne Netz, Ankunft laut Sakra 07:02")} required /></label>
         <p className="rq-hint">{tt("Vier Augen: die Korrektur gilt erst, wenn ein anderer Prüfer sie übernimmt. Die alte Zeit bleibt im Verlauf.")}</p>
         <div className="ak-acts"><button type="button" className="btn" onClick={() => setKorr(null)}>{tt("Abbrechen")}</button><button type="submit" className="btn pri" disabled={laeuft || !korr.grund.trim()}>{tt("Zur Prüfung senden")}</button></div>
@@ -72,13 +74,13 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
       {Array.isArray(schul) && !schul.length && <div className="none">{tt("Keine Schulung zugewiesen")}</div>}
       {Array.isArray(schul) && schul.map((s) => (
         <div key={s.id} className="ak-ck" data-anker={"team.akte.schul." + s.id}>
-          <span className="grow"><b>{s.thema}</b><small>{[s.datum, s.von_name && tt("zugewiesen von") + " " + s.von_name].filter(Boolean).join(" · ")}</small></span>
+          <span className="grow"><b>{s.thema}</b><small>{[schulDatum(s.datum), s.von_name && tt("zugewiesen von") + " " + s.von_name].filter(Boolean).join(" · ")}</small></span>
           <button type="button" className="btn" disabled={laeuft} onClick={() => tun(() => postfachAktionen.schulungArchivieren(s.id, o), "Schulung archiviert")} data-anker={"team.akte.archiv." + s.id}>{tt("Archivieren")}</button>
         </div>))}
       {!neuS && <div className="ak-acts"><button type="button" className="btn" disabled={laeuft} onClick={() => setNeuS({ thema: "", datum: "", notiz: "" })} data-anker="team.akte.schulung">{tt("＋ Schulung")}</button></div>}
       {neuS && <form className="km-akte-form" onSubmit={(e) => { e.preventDefault(); schulSenden(); }} data-anker="team.akte.schul.form">
         <label className="rq-f"><small>{tt("Thema")}</small><input className="inp" value={neuS.thema} onChange={(e) => setNeuS({ ...neuS, thema: e.target.value })} placeholder={tt("z. B. Unterweisung Arbeiten im Gleisbereich")} required /></label>
-        <label className="rq-f"><small>{tt("Datum")}</small><input className="inp" type="date" value={neuS.datum} onChange={(e) => setNeuS({ ...neuS, datum: e.target.value })} /></label>
+        <label className="rq-f"><small>{tt("Datum")}</small><DatumFeld className="inp" value={neuS.datum} onChange={(e) => setNeuS({ ...neuS, datum: e.target.value })} /></label>
         <label className="rq-f"><small>{tt("Notiz (optional)")}</small><input className="inp" value={neuS.notiz} onChange={(e) => setNeuS({ ...neuS, notiz: e.target.value })} /></label>
         <div className="ak-acts"><button type="button" className="btn" onClick={() => setNeuS(null)}>{tt("Abbrechen")}</button><button type="submit" className="btn pri" disabled={laeuft || !neuS.thema.trim()}>{tt("Zuweisen")}</button></div>
       </form>}

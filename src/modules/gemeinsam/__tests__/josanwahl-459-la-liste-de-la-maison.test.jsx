@@ -124,7 +124,7 @@ describe("KETTE · l'appel converti, et la feuille qui l'habille", () => {
   });
 
   it("chaque ligne a la hauteur du pouce (depuis 512 : au telephone, dans le bloc 512 ; 36 px au bureau, a la souris)", () => {
-    expect(css).toMatch(/@media\(max-width:560px\)\{\s*\.jw-zeile\{min-height:44px\}/);
+    expect(css).toMatch(/@media \(max-width:560px\), \(hover:none\) and \(pointer:coarse\)\{\s*\.jw-zeile\{min-height:44px\}/);   // B1-r8 (66aa47c0bc, jeton A qh7r) : 44 px aussi au pointeur grossier
     expect(css).toMatch(/\.jw-knopf\{[^}]*min-height:44px/);
   });
 

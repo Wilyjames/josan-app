@@ -73,6 +73,11 @@
 //  seuls, aucune couleur en dur, aucun !important.
 // ============================================================
 export const MOBIL_FEIN_CSS = `
+/* 08.11.2026 B.css-mobile (décision B) : SOUS 360 px, la loupe se replie aussi. À 320 px il restait 104 px au titre ;
+   cinq titres d un seul mot (« Leistungsnachweise » 139 px, « Lohnabrechnungen » 134 px…) étaient coupés net, et la
+   césure reste interdite (clause 270 ③). La recherche vit déjà dans le tiroir ☰ (son champ en tête de menu) : le
+   titre regagne 52 px, le plus long tient. Banc : scripts/css-mobil/bureau-titel-320.mjs. */
+@media screen and (max-width:359px){.shell .main>.mainbar .mainbar-tools>.nbell-wrap+.mbt{display:none}}
 @media screen and (max-width:620px){
  .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>.mbt:last-child{display:none}
  .shell .main>.mainbar>.mainbar-t{/* défensif, voir ⑨ */hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}

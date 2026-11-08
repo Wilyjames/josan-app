@@ -7,7 +7,7 @@
 //  En Nur-Ansicht (viewAs, nurLesen), AUCUN appel ne part : chaque lecture rend null
 //  (pas de chiffre, pas de Gruppen, pas d'Alle) — jamais les données du Dispo comme celles du MA.
 // ============================================================
-import { anforderungenRepository } from "../anforderungen/index.js";
+import { anforderungenRepository } from "../anforderungen/anforderungen.js";
 import { gruppenServer } from "../chat/gruppen.js";
 import { teamServer } from "../chat/teamRechte.js";
 import { tauschRepository } from "../anforderungen/tauschRepository.js";

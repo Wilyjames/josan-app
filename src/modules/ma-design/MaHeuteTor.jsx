@@ -16,10 +16,17 @@ import MaKopfTor from "./MaKopfTor.jsx";
 import { heuteBasis } from "./heuteBasis.js";
 import { heuteAlt } from "./heuteSchalter.js";
 import { useNeuInTeamDaten } from "./neuInTeamDaten.js";
+import { usePaletteSaatBereit } from "./paletteSaat.js";
 
 /** MaHeute avec « Neu in Team » (A 10:06Z : MaHeuteTor ne le passait pas, la carte de dk-heute.png ne montait jamais). */
+// Recette APRÈS-A (A 17:20Z, « two children with the same key », Heute au bureau) : des semis du monde palette (B3,
+// maB3Palette.js mitUhr) remplacent `globalThis.Date` le temps de leurs écritures. Rendue pendant ce temps, la page lit
+// une horloge qui recule (02.11, 03.11…) : « Diese Woche » gardait des jours d'une autre semaine. Heute attend donc la
+// fin des semis, comme la cloche de l'en-tête (usePaletteSaatBereit). Hors monde palette (prod) : prêt d'emblée.
 function MaHeuteMitTeam(props) {
+  const bereit = usePaletteSaatBereit();
   const neuInTeam = useNeuInTeamDaten(props.q, props.name);
+  if (!bereit) return <div className="mx-page" data-anker="ma-heute.saat" aria-busy="true"><div className="mx-skel" aria-label={tt("Wird geladen")}><i /><i /><i /></div></div>;
   return <MaHeute {...props} neuInTeam={neuInTeam} />;
 }
 

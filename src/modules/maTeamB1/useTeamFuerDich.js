@@ -6,7 +6,7 @@
 //  TS-02 (Antrag TS-1 « kollege ») → tauschKollegeAntwort, un refus exige son motif (n°220 : frage pflicht).
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
-import { anforderungenRepository } from "../anforderungen/index.js";
+import { anforderungenRepository } from "../anforderungen/anforderungen.js";
 import { tauschRepository } from "../anforderungen/tauschRepository.js";
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
 import { frage } from "../../lib/frage.js";

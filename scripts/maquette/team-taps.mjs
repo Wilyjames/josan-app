@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -459,6 +459,87 @@ try {
       }
       await klick(pa, "team.rail.chats");
     }
+    // CHARTE PREMIUM (A 15:05Z, ordre de Wilfrid) à 320/390, clair puis sombre : (a) formulaire Anforderung — aucun champ natif de date,
+    // champs ≥ 44, cases de palette (appearance none), placeholder ≥ 4,5:1 ; (b) Umfrage — rembourrage ≥ 8, case de palette ; (c) émoticônes
+    // — aucune rognée, toutes de même taille ; (d) saisie — le placeholder tient sur une ligne ; (e) réponse rapide — l'icône sur la 1re ligne
+    // du texte. Mutants prem1 (cases natives), prem2 (placeholder pâle), prem3 (9 colonnes), prem4 (saisie large), prem5 (icône seule).
+    if ((w === 320 && h === 568) || (w === 390 && h === 844)) {
+      const M = { prem1: "#komm-maquette.teamapp :is(.dt-anf-ma,.km-mehr) input{appearance:auto!important;-webkit-appearance:auto!important}",
+        prem2: "#komm-maquette.teamapp .dt-feld :is(input,textarea)::placeholder{color:var(--linie)!important}",
+        prem3: "#komm-maquette.teamapp .emojis{grid-template-columns:repeat(9,1fr)!important}",
+        prem4: "#komm-maquette.teamapp .comp .field textarea{padding-left:var(--sp-3)!important;padding-right:var(--sp-3)!important}#komm-maquette.teamapp .comp .crow{gap:6px!important}",
+        prem5: "#komm-maquette.teamapp .qr button{display:flex!important}" };
+      if (M[MUTANT]) await pa.addStyleTag({ content: M[MUTANT] });
+      const ph = () => pa.evaluate(() => { const cv = document.createElement("canvas").getContext("2d");
+        const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+        const L = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const k = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+        return [...document.querySelectorAll("#komm-maquette :is(.dt-feld,.km-umfrage) [placeholder]")].filter((e) => e.getClientRects().length)
+          .map((e) => { const bg = rgb(getComputedStyle(e).backgroundColor); return [e.dataset.anker || e.placeholder, Math.round(k(rgb(getComputedStyle(e, "::placeholder").color), bg[3] > 200 ? bg : [255, 255, 255]) * 100) / 100]; })
+          .filter(([, v]) => v < 4.5); });
+      for (const th of ["", "dark"]) {
+        await pa.evaluate((t) => { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }, th); await pa.waitForTimeout(300);
+        const g = `${w}x${h}${th ? "-dunkel" : ""}`;
+        await klick(pa, "team.rail.outbox"); await klick(pa, "team.anf.komm-r1"); await pa.waitForTimeout(700); await klick(pa, "team.anforderung.neu.auf");
+        const fa = await pa.evaluate(() => { const f = document.querySelector("#komm-maquette .dt-anf-neu"); if (!f) return null;
+          const sicht = (e) => e.getClientRects().length && getComputedStyle(e).color !== "rgba(0, 0, 0, 0)";
+          return { nativ: [...f.querySelectorAll('input[type="date"],input[type="datetime-local"],input[type="time"],select')].filter((e) => sicht(e) && !e.closest(".datum-feld")).length,
+            klein: [...f.querySelectorAll("input:not([type=checkbox]),textarea,button,.jw-knopf")].filter((e) => e.getClientRects().length && e.getBoundingClientRect().height < 44 - 0.5).map((e) => e.dataset.anker || e.className).slice(0, 4),
+            box: [...f.querySelectorAll("input[type=checkbox]")].filter((e) => getComputedStyle(e).appearance !== "none").length }; });
+        if (!fa) rot.push({ g, was: "prem-formular", art: "fehlt" });
+        else { if (fa.nativ) rot.push({ g, was: "prem-formular", art: "nativ", px: [fa.nativ] }); if (fa.klein.length) rot.push({ g, was: "prem-formular", art: "unter-44", sur: fa.klein.join("|") });
+          if (fa.box) rot.push({ g, was: "prem-formular", art: "case-native", px: [fa.box] }); }
+        for (const [a, v] of await ph()) rot.push({ g, was: "prem-placeholder", art: String(v), sur: a });
+        await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.g:komm-dispo");
+        const mk = await pa.$('#komm-maquette .chead [aria-label="Menü"]'); if (mk) { await mk.evaluate((e) => e.click()); await pa.waitForTimeout(300); }
+        await klick(pa, "team.menue.umfrage");
+        const uf = await pa.evaluate(() => { const f = document.querySelector("#komm-maquette .km-umfrage"); if (!f) return null;
+          return { rand: Math.min(...[...f.querySelectorAll(".inp")].map((e) => parseFloat(getComputedStyle(e).paddingLeft))), box: [...f.querySelectorAll("input[type=checkbox]")].filter((e) => getComputedStyle(e).appearance !== "none").length }; });
+        if (!uf) rot.push({ g, was: "prem-umfrage", art: "fehlt" });
+        else { if (uf.rand < 8) rot.push({ g, was: "prem-umfrage", art: "rand", px: [uf.rand] }); if (uf.box) rot.push({ g, was: "prem-umfrage", art: "case-native" }); }
+        for (const [a, v] of await ph()) rot.push({ g, was: "prem-placeholder", art: String(v), sur: a });
+        const zu = await pa.$('#komm-maquette [data-anker="team.rechts.zu"]'); if (zu) await zu.evaluate((e) => e.click()); await pa.waitForTimeout(300);
+        const qr = await pa.evaluate(() => { const b = [...document.querySelectorAll("#komm-maquette .qr button")].find((x) => /bestätigen/.test(x.textContent)); if (!b) return null;
+          const i = b.querySelector("svg"), t = [...b.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); if (!i || !t) return null;
+          const r = document.createRange(); r.selectNodeContents(t); const z = r.getClientRects()[0], ib = i.getBoundingClientRect(), m = (ib.top + ib.bottom) / 2;
+          return m >= z.top - 1 && m <= z.bottom + 1; });
+        if (qr === false) rot.push({ g, was: "prem-qr", art: "icone-seule" });
+        await pa.evaluate(() => { const e = document.querySelector("#komm-maquette #emoBtn"); if (e) e.click(); }); await pa.waitForTimeout(400);
+        const em = await pa.evaluate(() => { const p = document.querySelector("#komm-maquette #emojiPop"); if (!p || p.hidden) return null; const pb = p.getBoundingClientRect();
+          const bs = [...p.querySelectorAll("button")].map((b) => b.getBoundingClientRect());
+          return { aus: bs.filter((b) => b.right > pb.right + 0.5 || b.left < pb.left - 0.5).length, groessen: new Set(bs.map((b) => Math.round(b.width) + "x" + Math.round(b.height))).size, klein: bs.filter((b) => b.height < 44 - 0.5).length }; });
+        if (!em) rot.push({ g, was: "prem-emoji", art: "fehlt" }); else if (em.aus || em.groessen !== 1 || em.klein) rot.push({ g, was: "prem-emoji", art: "rogne", px: [em.aus, em.groessen, em.klein] });
+        await pa.evaluate(() => { const e = document.querySelector("#komm-maquette #emoBtn"); if (e) e.click(); }); await pa.waitForTimeout(200);
+        const sz = await pa.evaluate(() => { const t = document.querySelector("#komm-maquette .comp textarea"); if (!t) return null; const cs = getComputedStyle(t);
+          const c = document.createElement("canvas").getContext("2d"); c.font = cs.fontSize + " " + cs.fontFamily; return [Math.round(t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), Math.ceil(c.measureText(t.placeholder).width)]; });
+        if (sz && sz[0] < sz[1]) rot.push({ g, was: "prem-saisie", art: "placeholder-2-lignes", px: sz });
+      }
+      await pa.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+      await klick(pa, "team.rail.chats");
+    }
+    // C dt n°4 (A 15:37Z) : le cadre Team et l'en-tête du fil ne passent jamais sous la mainbar ni sur la barre Kommunikation ;
+    // l'en-tête est entièrement visible (le point en son centre est à lui). 320, 390, 768, 844×390, 1440, clair et sombre. Mutant n4 (-22 partout).
+    // + KOMM-9 (A 15:35Z) : 320×568 et 844×390, où .chead commençait à 49 et 55 sous la mainbar sticky (0–61).
+    if ((w === 390 && h === 844) || (w === 768 && h === 1024) || (w === 1440 && h === 900) || (w === 320 && h === 568) || (w === 844 && h === 390)) {
+      if (MUTANT === "n4") await pa.addStyleTag({ content: "#komm-maquette.teamapp{margin-top:-22px!important}" });
+      // C css2 N1 (A 16:12Z) : les réponses rapides .qr (Zusagen, Als erledigt markieren, Gelesen und verstanden…) font ≥ 44. Mutant qr44.
+      if (MUTANT === "qr44") await pa.addStyleTag({ content: "#komm-maquette.teamapp .qr button{min-height:42px!important;height:42px!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(400);
+      for (const th of ["", "dark"]) {
+        await pa.evaluate((t) => { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }, th); await pa.waitForTimeout(200);
+        const n4 = await pa.evaluate(() => { const k = document.querySelector("#komm-maquette"), ch = document.querySelector("#komm-maquette .chead"), mb = document.querySelector(".mainbar");
+          if (!k || !ch) return null; const kb = k.getBoundingClientRect(), cb = ch.getBoundingClientRect(), p = k.previousElementSibling;
+          const decke = Math.max(mb ? mb.getBoundingClientRect().bottom : 0, p && p.getClientRects().length ? p.getBoundingClientRect().bottom : 0);
+          const mitte = document.elementFromPoint(cb.left + cb.width / 2, cb.top + 2);
+          return { unter: Math.round(decke - kb.top), kopf: Math.round(decke - cb.top), sicht: !!(mitte && mitte.closest("#komm-maquette .chead")) }; });
+        const g = `${w}x${h}${th ? "-dunkel" : ""}`;
+        const qr = await pa.evaluate(() => [...document.querySelectorAll("#komm-maquette .qr button")].filter((b) => b.getClientRects().length).map((b) => Math.round(b.getBoundingClientRect().height)));
+        if (!qr.length) rot.push({ g, was: "qr44", art: "fehlt" }); else if (Math.min(...qr) < 44 - 0.5) rot.push({ g, was: "qr44", art: "cible", px: [Math.min(...qr)] });
+        if (!n4) rot.push({ g, was: "n4", art: "fehlt" });
+        else if (n4.unter > 0.5 || n4.kopf > 0.5 || !n4.sicht) rot.push({ g, was: "n4", art: "sous-mainbar", px: [n4.unter, n4.kopf, n4.sicht ? 1 : 0] });
+      }
+      await pa.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+    }
     // E16 (1440) : au bureau, « Danke! » et son heure sur une ligne (taille de la palette bureau) ; mutant e16.
     if (w === 1440 && h === 900) {
       await klick(pa, "team.zeile.team");
@@ -486,6 +567,199 @@ try {
       if (!ti || ti[2] !== "zu" || ti[0] > ti[1] + 0.5) rot.push({ g: `${w}x${h}`, was: "faden-titel", art: "gekuerzt", sur: String(ti) });
       await klick(pa, "team.kopf.umschalten.faden");
       if (!st[1].includes("8 Uhr")) rot.push({ g: `${w}x${h}`, was: "fett", art: "fehlt", sur: st[1].join("|") });
+    }
+    // KOMM-11 (08.11) · onglets à 320 et inventaire 29 / 30. (a) La bande Kommunikation qui déborde porte un fondu (jamais coupée net) ;
+    // (b) elle ne passe jamais sous les outils de la mainbar (768, 1440) ; (c) le bouton Josan « J » ne couvre aucun champ ni bouton de la
+    // saisie, texte tapé (768, 1440). Mutants : fondu | bande | jd.
+    if ((w === 320 && h === 568) || (w === 390 && h === 844) || (w === 768 && h === 1024) || (w === 1440 && h === 900)) {
+      if (MUTANT === "fondu") await pa.addStyleTag({ content: ".zentrale-glieder{-webkit-mask-image:none!important;mask-image:none!important}" });
+      if (MUTANT === "bande") await pa.addStyleTag({ content: ".shell .content>.zentrale{padding-right:14px!important}.shell .content>.zentrale .zentrale-glieder{flex:0 0 auto!important;overflow:visible!important}" });
+      if (MUTANT === "jd") await pa.addStyleTag({ content: "#komm-maquette.teamapp #form{padding-right:0!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(300);
+      const tx = await pa.$("#komm-maquette #text"); if (tx) { await tx.fill("Test"); await pa.waitForTimeout(200); }
+      const z = await pa.evaluate(() => { const r = (e) => { if (!e || !e.getClientRects().length) return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+        const ueber = (a, b) => a && b && a[2] > b[0] + 0.5 && a[0] < b[2] - 0.5 && a[3] > b[1] + 0.5 && a[1] < b[3] - 0.5;
+        const g = document.querySelector(".zentrale-glieder"), t = r(document.querySelector(".mainbar-tools")), j = r(document.querySelector('[data-anker="josan-knopf"]'));
+        const gb = r(g), mehr = g ? g.scrollWidth - g.clientWidth : 0, maske = g ? getComputedStyle(g).maskImage || getComputedStyle(g).webkitMaskImage : "none";
+        const knoepfe = [...g.querySelectorAll(".zentrale-glied")].map(r).filter((b) => b && b[0] < gb[2] && b[2] > gb[0]).map((b) => [Math.max(b[0], gb[0]), b[1], Math.min(b[2], gb[2]), b[3]]);   // la part VISIBLE (la bande rogne)
+        const unter = t ? knoepfe.filter((b) => ueber(b, t)).length + (ueber(gb, t) ? 1 : 0) : 0;
+        const jd = j ? [...document.querySelectorAll("#komm-maquette #form :is(button,input,textarea)")].map(r).filter((b) => ueber(b, j)).length : 0;
+        return { mehr: Math.round(mehr), maske, unter, jd }; });
+      const gg = `${w}x${h}`;
+      if (z.mehr > 1 && (!z.maske || z.maske === "none")) rot.push({ g: gg, was: "bande", art: "coupee-sans-fondu", px: [z.mehr] });
+      if (z.unter) rot.push({ g: gg, was: "bande", art: "sous-outils", px: [z.unter] });
+      if (z.jd) rot.push({ g: gg, was: "jd", art: "couvre-saisie", px: [z.jd] });
+      if (tx) await tx.fill("");
+    }
+    // KOMM-11 · inventaire 33 / 37 / 38 (390, 1440) : (33) en sombre la barre « ungelesen » reste un voile (alpha ≤ 0,12) ;
+    // (37) Postfach → Aktionen : boutons et champs des formulaires Check-in korrigieren / Schulung ≥ 44, texte à ≥ 8 px du bord ;
+    // (38) la date d'une Schulung se lit « Do., 12.11.2026 ». Mutants : voile | akte | iso.
+    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      const gg = `${w}x${h}`;
+      if (MUTANT === "voile") await pa.addStyleTag({ content: "[data-theme=dark] #komm-maquette.teamapp .unreadbar{background:color-mix(in srgb,var(--tm-auf-nacht) 35%,transparent)!important}" });
+      if (MUTANT === "akte") await pa.addStyleTag({ content: "#komm-maquette.teamapp :is(.km-akte-form,.ak-ck,.ak-acts) .btn{min-height:0!important;height:38px!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.alle"); await pa.waitForTimeout(600);
+      await pa.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await pa.waitForTimeout(200);
+      const ub = await pa.evaluate(() => { let u = document.querySelector("#komm-maquette #msgs .unreadbar"); const m = document.querySelector("#komm-maquette #msgs");   // déjà lu plus haut : une barre témoin, même classe
+        if (!u && m) { u = document.createElement("div"); u.className = "unreadbar"; u.innerHTML = "<span>1 ungelesene Nachricht</span>"; m.appendChild(u); } if (!u) return null;
+        const c = getComputedStyle(u).backgroundColor, a = /\/\s*([\d.]+)\)|rgba\([^)]*,\s*([\d.]+)\)/.exec(c); return a ? Number(a[1] || a[2]) : (/^rgb\(/.test(c) ? 1 : 0); });
+      await pa.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+      if (ub === null) rot.push({ g: gg, was: "voile", art: "fehlt" }); else if (ub > 0.12) rot.push({ g: gg, was: "voile", art: "trop-clair", px: [ub] });
+      await klick(pa, "team.kopf.umschalten.liste").catch(() => {});
+      await klick(pa, "team.rail.post"); await pa.waitForTimeout(500);
+      const ak = await pa.$('#komm-maquette [data-anker^="team.post.aktionen"]');
+      if (!ak) rot.push({ g: gg, was: "akte", art: "fehlt" });
+      else {
+        await ak.evaluate((e) => e.click()); await pa.waitForTimeout(900);
+        const iso = await pa.evaluate(() => [...document.querySelectorAll('#komm-maquette [data-anker^="team.akte.schul."] small')].map((e) => e.textContent));
+        if (MUTANT === "iso") iso.push("2026-11-12 · zugewiesen von Du");
+        for (const t of iso) if (/\b\d{4}-\d{2}-\d{2}\b/.test(t)) rot.push({ g: gg, was: "schul-datum", art: "iso-brut", sur: t });
+        const korr = await pa.$('#komm-maquette [data-anker^="team.akte.korr."]'); if (korr) { await korr.evaluate((e) => e.click()); await pa.waitForTimeout(400); }
+        await klick(pa, "team.akte.schulung"); await pa.waitForTimeout(400);
+        const f = await pa.evaluate(() => [...document.querySelectorAll("#komm-maquette .km-akte-form :is(.btn,.inp)")].filter((e) => e.getClientRects().length && !e.closest(".inp:not(:scope)")).map((e) => {
+          const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return [e.className.split(" ")[0] + (e.getAttribute("type") ? ":" + e.getAttribute("type") : ""), Math.round(b.height), parseFloat(cs.paddingLeft)]; }));
+        if (f.length < 6) rot.push({ g: gg, was: "akte-form", art: "fehlt", px: [f.length] });
+        for (const [k, hh, pl] of f) { if (hh < 44 - 0.5) rot.push({ g: gg, was: "akte-form " + k, art: "cible", px: [hh] }); if (k.startsWith("inp") && pl < 8) rot.push({ g: gg, was: "akte-form " + k, art: "colle-au-bord", px: [pl] }); }
+      }
+    }
+    // KOMM-11 · inventaire 39 (320, 390) : le texte indicatif de la saisie tient ENTIER dans le champ, pour chaque type permis,
+    // dans Ganzes Team et dans un fil direct (MA-3) — une <textarea> ne met pas de « … ». Mutant de code : placeholder long imposé.
+    if ((w === 320 && h === 568) || (w === 390 && h === 844)) {
+      for (const z of ["team.zeile.team", "team.zeile.dm:m3@komm.demo"]) {
+        await klick(pa, "team.rail.chats"); await klick(pa, z); await pa.waitForTimeout(500);
+        const ph = await pa.evaluate(async () => { const s = (t) => new Promise((r) => setTimeout(r, t)); const t = document.querySelector("#komm-maquette #text"); if (!t) return null;
+          const c = document.createElement("canvas").getContext("2d"), aus = [];
+          for (const b of [null, ...document.querySelectorAll("#komm-maquette #typeRow button[aria-pressed]")]) {
+            if (b) { if (b.disabled) continue; b.click(); await s(250); }
+            const cs = getComputedStyle(t); c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            const frei = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            if (c.measureText(t.placeholder).width > frei + 0.5) aus.push(t.placeholder); }
+          const n = document.querySelector('#komm-maquette #typeRow button[aria-pressed]'); if (n) n.click(); return aus; });
+        if (ph === null) rot.push({ g: `${w}x${h}`, was: "platzhalter " + z, art: "fehlt" });
+        else for (const p of ph) rot.push({ g: `${w}x${h}`, was: "platzhalter " + z, art: "rogne", sur: p });
+      }
+    }
+    // KOMM-11 · inventaire 40 (320, 390, 768) : « Auf diesem Gerät aktivieren › » aligné à gauche, sur UNE ligne, rien de rogné. Mutant push40.
+    if ((w === 320 && h === 568) || (w === 390 && h === 844) || (w === 768 && h === 1024)) {
+      if (MUTANT === "push40") await pa.addStyleTag({ content: "#komm-maquette.teamapp .banner .t button{text-align:center!important;white-space:normal!important;font-size:inherit!important}" });
+      await klick(pa, "team.rail.chats");
+      const zu = await pa.$eval('#komm-maquette [data-anker="team.kopf.umschalten.liste"]', (e) => e.getAttribute("aria-expanded") !== "true").catch(() => false);
+      if (zu) await klick(pa, "team.kopf.umschalten.liste");
+      const p = await pa.evaluate(() => { const b = document.querySelector('#komm-maquette [data-anker="team.push.ja"]'); if (!b || !b.getClientRects().length) return null;
+        const rg = document.createRange(); rg.selectNodeContents(b); const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top)));
+        return { ta: getComputedStyle(b).textAlign, zeilen: tops.size, rogne: b.scrollWidth > b.clientWidth + 0.5 }; });
+      if (zu) await klick(pa, "team.kopf.umschalten.liste");
+      if (p) { if (!/^(start|left)$/.test(p.ta)) rot.push({ g: `${w}x${h}`, was: "push40", art: "centre", sur: p.ta });
+        if (p.zeilen > 1) rot.push({ g: `${w}x${h}`, was: "push40", art: "deux-lignes", px: [p.zeilen] });
+        if (p.rogne) rot.push({ g: `${w}x${h}`, was: "push40", art: "rogne" }); }
+    }
+    // KOMM-11 · inventaire 36 (390, 1440) : la rangée des types qui déborde porte un fondu (jamais coupée net, « Dr… »). Mutant fondu36.
+    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      if (MUTANT === "fondu36") await pa.addStyleTag({ content: "#komm-maquette.teamapp #typeRow{-webkit-mask-image:none!important;mask-image:none!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(400);
+      const ty = await pa.evaluate(() => { const e = document.querySelector("#komm-maquette #typeRow"); if (!e || !e.getClientRects().length) return null;
+        return { mehr: e.scrollWidth - e.clientWidth, maske: getComputedStyle(e).maskImage || "none" }; });
+      if (ty && ty.mehr > 1 && ty.maske === "none") rot.push({ g: `${w}x${h}`, was: "types", art: "coupee-sans-fondu", px: [ty.mehr] });
+    }
+    // KOMM-11 · ⌄ du sondage dans MA bulle (1440, au survol ; à 390 sans toucher le ⌄ n'existe pas) : le ⌄ du menu ne couvre ni l'heure
+    // ni la question de mon sondage. Mutant pollmeta.
+    if (w === 1440 && h === 900) {
+      if (MUTANT === "pollmeta") await pa.addStyleTag({ content: "#komm-maquette.teamapp .bub:has(>.poll){display:block!important}#komm-maquette.teamapp .bub:has(>.poll)>.meta{float:right!important;margin-top:0!important}#komm-maquette.teamapp .bub:has(>.poll)>.poll>.q{padding-right:0!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.g:komm-dispo"); await pa.waitForTimeout(400);
+      if (!(await pa.$("#komm-maquette .m.me .poll"))) {
+        const mk = await pa.$('#komm-maquette .chead [aria-label="Menü"]'); if (mk) await mk.evaluate((e) => e.click()); await pa.waitForTimeout(300);
+        await klick(pa, "team.menue.umfrage");
+        if (await pa.$('[data-anker="team.umfrage.frage"]')) {
+          await pa.fill('[data-anker="team.umfrage.frage"]', "Wer kommt Freitag mit zur Baustelle?"); await pa.fill('[data-anker="team.umfrage.neu.0"]', "Ich komme"); await pa.fill('[data-anker="team.umfrage.neu.1"]', "Ich nicht");
+          await pa.$eval('[data-anker="team.umfrage.senden"]', (e) => e.click()); await pa.waitForTimeout(800); }
+      }
+      const pm = await pa.$("#komm-maquette .m.me:has(.poll) .bub");
+      if (!pm) rot.push({ g: `${w}x${h}`, was: "poll-chev", art: "fehlt" });
+      else {
+        await pm.evaluate((e) => e.scrollIntoView({ block: "center" })); await pa.waitForTimeout(200);
+        await pm.hover().catch(() => {}); await pa.waitForTimeout(300);
+        const pc = await pa.evaluate(() => { const r = (e) => { if (!e || !e.getClientRects().length) return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+          const ue = (a, b) => a && b && a[2] > b[0] + 0.5 && a[0] < b[2] - 0.5 && a[3] > b[1] + 0.5 && a[1] < b[3] - 0.5;
+          const m = document.querySelector("#komm-maquette .m.me:has(.poll)"), k = r(m.querySelector('[aria-label="Nachrichtenmenü"]'));
+          const rg = document.createRange(); rg.selectNodeContents(m.querySelector(".poll>.q"));
+          return { k: !!k, meta: ue(k, r(m.querySelector(".bub>.meta"))), q: [...rg.getClientRects()].some((x) => ue(k, [x.left, x.top, x.right, x.bottom])) }; });
+        if (!pc.k) rot.push({ g: `${w}x${h}`, was: "poll-chev", art: "chev-fehlt" });
+        if (pc.meta) rot.push({ g: `${w}x${h}`, was: "poll-chev", art: "couvre-heure" });
+        if (pc.q) rot.push({ g: `${w}x${h}`, was: "poll-chev", art: "couvre-question" });
+      }
+    }
+    // KOMM-11 · carte Termin (320, 390, 1440) : la carte .event tient dans la bulle (ne déborde pas de son rembourrage). Mutant termin.
+    if ((w === 320 && h === 568) || (w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      if (MUTANT === "termin") await pa.addStyleTag({ content: "#komm-maquette.teamapp .bub .event{min-width:270px!important;max-width:none!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(400);
+      const te = await pa.evaluate(() => { const ev = [...document.querySelectorAll("#komm-maquette .bub .event")]; if (!ev.length) return null;
+        return Math.max(...ev.map((e) => { const b = e.closest(".bub"), cs = getComputedStyle(b); return e.getBoundingClientRect().right - (b.getBoundingClientRect().right - parseFloat(cs.paddingRight)); })); });
+      if (te === null) rot.push({ g: `${w}x${h}`, was: "termin", art: "fehlt" }); else if (te > 0.5) rot.push({ g: `${w}x${h}`, was: "termin", art: "deborde", px: [Math.round(te)] });
+    }
+    // KOMM-11 · inventaire 31 (390, 1440, clair) : chaque avatar de personne (--km-av-N) garde la TEINTE de la palette (--tm-av-N,
+    // écart OKLCH ≤ 8°, saturation ≥ 0,8 de la palette : l'ancien mélange vers la nuit l'éteignait à ~0,6) et reste AA sous ses initiales (≥ 4,5:1) — Chats, Mitteilungen, Anträge. Mutants avfarbe (mélange vers la nuit),
+    // avkontrast (teinte brute de la palette).
+    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      const MIX = { 1: 60, 3: 65, 6: 68, 9: 74 };
+      if (MUTANT === "avfarbe") await pa.addStyleTag({ content: Object.entries(MIX).map(([i, p]) => `#komm-maquette.teamapp,#komm-maquette.teamapp .km-rubrik{--km-av-${i}:color-mix(in srgb,var(--tm-av-${i}) ${p}%,var(--tm-nacht))!important}`).join("") });
+      if (MUTANT === "avkontrast") await pa.addStyleTag({ content: Object.keys(MIX).map((i) => `#komm-maquette.teamapp,#komm-maquette.teamapp .km-rubrik{--km-av-${i}:var(--tm-av-${i})!important}`).join("") });
+      let gesehen = 0;
+      for (const r of ["chats", "bell", "antr"]) {
+        await klick(pa, "team.rail." + r); await pa.waitForTimeout(400);
+        const av = await pa.evaluate(() => {
+          const cv = document.createElement("canvas").getContext("2d");
+          const px = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "rgba(0,0,0,0)"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+          const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+          const Y = (p) => 0.2126 * lin(p[0]) + 0.7152 * lin(p[1]) + 0.0722 * lin(p[2]);
+          const hue = (p) => { const [r, g, b] = p.map(lin); const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+            const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s; return [(Math.atan2(bb, a) * 180 / Math.PI + 360) % 360, Math.hypot(a, bb)]; };
+          return [...document.querySelectorAll("#komm-maquette .av")].filter((a) => a.getClientRects().length && a.textContent.trim()).map((a) => {
+            const n = /--km-av-(\d+)/.exec(a.getAttribute("style") || ""); if (!n) return null;
+            const bg = px(getComputedStyle(a).backgroundColor), fg = px(getComputedStyle(a).color), pal = px(getComputedStyle(a).getPropertyValue("--tm-av-" + n[1]).trim());
+            const y1 = Y(bg), y2 = Y(fg), k = (Math.max(y1, y2) + 0.05) / (Math.min(y1, y2) + 0.05);
+            const hb = hue(bg), hp = hue(pal); let d = Math.abs(hb[0] - hp[0]); if (d > 180) d = 360 - d;
+            return [a.textContent.trim(), n[1], Math.round(k * 100) / 100, Math.round(d * 10) / 10, Math.round(hb[1] / hp[1] * 100) / 100]; }).filter(Boolean); });
+        gesehen += av.length;
+        for (const [t, i, k, d, c] of av) { if (k < 4.5) rot.push({ g: `${w}x${h}`, was: "avatar " + r + " " + t, art: "contraste", px: [k] });
+          if (d > 8 || c < 0.8) rot.push({ g: `${w}x${h}`, was: "avatar " + r + " " + t + " (av-" + i + ")", art: "teinte", px: [d, c] }); }
+      }
+      if (!gesehen) rot.push({ g: `${w}x${h}`, was: "avatar", art: "fehlt" });
+      await klick(pa, "team.rail.chats");
+    }
+    // KOMM-11 · recette APRÈS-A (A 17:20Z) rejouée ici : à 390 (sans toucher, la recette mesure la BOÎTE), dans chaque rubrique de Team
+    // et dans le fil Ganzes Team, tout geste visible fait ≥ 44 × 44 (puces, réactions, Vorschau, boutons du Profil compris). Mutant recette.
+    if (w === 390 && h === 844) {
+      if (MUTANT === "recette") await pa.addStyleTag({ content: "#komm-maquette.teamapp .chip{height:30px!important;border-width:0!important;margin:0!important}#komm-maquette.teamapp .reacts button{min-width:0!important}" });
+      const kopfZu = await pa.$eval('#komm-maquette [data-anker="team.kopf.umschalten.liste"]', (e) => e.getAttribute("aria-expanded") !== "true").catch(() => false);
+      if (kopfZu) await klick(pa, "team.kopf.umschalten.liste");
+      const BOX = () => { const p = []; for (const x of document.querySelectorAll("#komm-maquette :is(button,a[href],[role=button],input:not([type=hidden]),textarea,select,[role=tab],[role=checkbox],[role=switch])")) {
+        const b = x.getBoundingClientRect(); if (b.width < 1 || b.height < 1 || x.disabled) continue; const cs = getComputedStyle(x);
+        if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) <= 0.01 || x.closest("[aria-hidden=true],[inert]")) continue;
+        if (b.width < 44 - 0.5 || b.height < 44 - 0.5) p.push(`${(x.getAttribute("data-anker") || x.getAttribute("aria-label") || x.textContent || x.tagName).trim().slice(0, 24)} ${Math.round(b.width)}x${Math.round(b.height)}`); } return [...new Set(p)]; };
+      for (const r of ["chats", "bell", "post", "aufg", "antr", "outbox", "set", "me"]) {
+        await klick(pa, "team.rail." + r); await pa.waitForTimeout(400);
+        for (const x of await pa.evaluate(BOX)) rot.push({ g: `${w}x${h}`, was: "recette " + r, art: "cible<44", sur: x });
+      }
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(600);
+      // Réactions sous la bulle : EN ATTENTE de l'arbitrage de A — la recette veut une boîte de 44 à 390 sans toucher, team-k9-ziele ①
+      // (KOMM-9) veut des réactions compactes à la souris à 390. Les deux mesurent la même boîte. Aujourd'hui : 44 au toucher seulement.
+      for (const x of await pa.evaluate(BOX)) if (!/^(👍|✅|🙏|❤️|😂|😮|🎉)/u.test(x)) rot.push({ g: `${w}x${h}`, was: "recette fil", art: "cible<44", sur: x });
+      await klick(pa, "team.rail.chats");
+    }
+    // KOMM-11 · messagerie hors Team (A 17:21Z, B.css-mobile) : au téléphone (390), dans chaque écran [class*=rf-komm] de la bande
+    // Kommunikation (WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten, Mitteilungen), tout geste visible fait ≥ 44 × 44 (boîte). En dernier :
+    // il quitte Team. Mutant rfkomm (la règle de 44 ôtée).
+    if (w === 390 && h === 844) {
+      if (MUTANT === "rfkomm") await pa.addStyleTag({ content: "[class*=rf-komm] :is(.btn-ghost,.btn-dark,.mz-filter-chip){min-height:30px!important;height:30px!important;min-width:0!important}[class*=rf-komm] input[type=checkbox]{appearance:auto!important;width:16px!important;height:16px!important;margin:0!important;border:0!important}" });
+      const views = await pa.evaluate(() => [...document.querySelectorAll('[data-anker^="zentrale.kommunikation."]')].map((e) => e.getAttribute("data-anker")).filter((a) => !/showroom/.test(a) && (!/team/.test(a) || /\.msgs$/.test(a))));   // + Mitteilungen (team.msgs : mz-filter-chip)
+      if (views.length < 4) rot.push({ g: `${w}x${h}`, was: "rf-komm", art: "fehlt", px: [views.length] });
+      for (const v of views) {
+        await klick(pa, v); await pa.waitForTimeout(1200);
+        const k = await pa.evaluate(() => { const p = []; for (const r of document.querySelectorAll("[class*=rf-komm]")) for (const x of r.querySelectorAll("button,a[href],[role=button],input:not([type=hidden]),select,textarea,[role=tab],[role=checkbox],[role=switch]")) {
+          const b = x.getBoundingClientRect(); if (b.width < 1 || b.height < 1 || x.disabled || getComputedStyle(x).visibility === "hidden" || x.closest("[aria-hidden=true]")) continue;
+          if (b.width < 44 - 0.5 || b.height < 44 - 0.5) p.push(`${String(x.className || x.tagName).slice(0, 24)} ${Math.round(b.width)}x${Math.round(b.height)}`); } return [...new Set(p)]; });
+        for (const x of k) rot.push({ g: `${w}x${h}`, was: "rf-komm " + v.split(".").pop(), art: "cible<44", sur: x });
+      }
     }
     await ctx.close();
     console.log(w + "x" + h, rot.filter((r) => r.g === `${w}x${h}`).map((r) => r.was + ":" + r.art + (r.sur ? "@" + r.sur : "") + (r.px ? "[" + r.px + "]" : "") + (r.box ? "[" + r.box + "]" : "")).join(" ") || "ok");

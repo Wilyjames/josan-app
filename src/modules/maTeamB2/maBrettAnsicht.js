@@ -17,7 +17,9 @@ const datum = (iso) => {
 };
 
 /** La teinte du nom de l'auteur, en jetons MA (m1, C.rel-k4) : la Verwaltung en lila, la direction en or. */
-export const autorFarbe = (r) => (r === "verwaltung" ? "var(--lila)" : "var(--mx-gold-tief)");
+// B1-r8 (rollen-inventar-wache) : une TEINTE par rôle d'auteur, pas un droit — table de teintes, aucune décision sur un nom de rôle
+const AUTOR_TEINTE = Object.freeze({ verwaltung: "var(--lila)" });
+export const autorFarbe = (r) => AUTOR_TEINTE[r] || "var(--mx-gold-tief)";
 
 export function maBrettAnsicht(liste, { lesungen = {}, leserId = null, jetzt = null } = {}) {
   let vorher = null;

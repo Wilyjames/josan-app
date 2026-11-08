@@ -84,7 +84,11 @@ export const MA_CABLAGE_CSS = `
 .maapp .mc-ns{font-size:var(--mx-fs-12);color:var(--tx-muted);display:inline-flex;align-items:center;gap:var(--sp-1)}
 .maapp .mc-frise{list-style:none;margin:var(--sp-2) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1);font-size:var(--mx-fs-11);color:var(--tx-muted)}
 .maapp .mc-frise.nein{grid-template-columns:repeat(2,minmax(0,1fr))}
-.maapp .mc-frise li{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.maapp .mc-frise{container-type:inline-size}
+/* FIX-HEUTE ④ (n°23) : « abgeschlossen » se cassait en « abgeschlosse / n » (colonne de 78 px à 390, le mot gras en
+   demande 80,7). Le mot reste entier : la taille suit la colonne, au plus --mx-fs-11 (7,4 em = le mot le plus long, gras). */
+.maapp .mc-frise li{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;overflow-wrap:normal;line-height:1.2;font-size:min(var(--mx-fs-11), calc((100cqi - 3 * var(--sp-1)) / 4 / 7.4))}
+.maapp .mc-frise.nein li{font-size:inherit}
 .maapp .mc-frise li i{display:block;height:var(--sp-1);border-radius:calc(var(--sp-1) / 2);background:var(--linie)}
 .maapp .mc-frise li.on{color:var(--tinte);font-weight:600}
 .maapp .mc-frise li.on i{background:var(--akzent)}

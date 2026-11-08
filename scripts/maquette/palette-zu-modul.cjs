@@ -145,6 +145,8 @@ ${smFix.join("\n")}
    de la barre partout (heute-vor.png : 46 px d'image / 1,359). Seul un onglet qui porte le bouton flottant du chat
    (.chat-fab, posé au-dessus de la barre) garde la réserve de maPremium, sinon le bouton couvrirait la dernière ligne. */
 .maapp:has(> .mx-tabbar) .macontent.macontent.macontent:not(:has(.chat-fab)){padding-bottom:var(--sp-6)}
+/* FIX-TEAM inv. 20 : le fil Disposition de Team (DispoFaden) remplit .macontent jusqu\'à la barre d\'onglets — saisie collée en bas. (0,7,0) > la ligne ci-dessus. */
+.maapp:has(> .mx-tabbar) .macontent.macontent.macontent.macontent:has(> .mx-team-dispo){display:flex;flex-direction:column;padding-bottom:0}
 /* T1 (A 12:28Z, css 9nzm) : les pilules de Team (.seg2.wide de MaChat) étaient écrasées de 320 à 430 — « Gesendet »
    mordait sur « Für dich » (22 px chacun à 320). La grille (grid-auto-flow:column de .maapp .seg2) passe à la ligne au lieu de rétrécir sous le mot ; un mot qui
    ne tient même pas seul sur sa ligne finit par « … ». */
@@ -154,6 +156,14 @@ ${smFix.join("\n")}
    rien (bascule fermée), et « Kapitel gesehen » ne se dit que sous un compte « 0 / 1 ». */
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss)){display:none}
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss-stand:not(.tut-anstoss-fortsetzen))) .mx-tx small{display:none}
+/* M1b-1 (A 15:36Z, css1 ic-320.png) : dans la tuile de 32 px, l'amorce empilait 🎓 et « 0 / 1 » sur 3 lignes (48 px dans
+   32). Le bouton de l'amorce couvre désormais TOUTE la ligne (sa cible ≥ 44 px, y compris sous la règle tablette R35) ;
+   son icône se pose sur la tuile vide (16 px de marge de ligne + la moitié de 32 − 17), et le compte se range au bout de
+   la ligne, sur une ligne, comme les compteurs des autres lignes (.mx-cnt). Rien ne déborde de la tuile. */
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;gap:0;width:auto;height:auto;min-width:0;min-height:0;padding:0 0 0 calc(16px + (32px - 17px) / 2);border:0;border-radius:0;background:transparent;color:var(--mx-gold-tief);box-shadow:none}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss:focus-visible{box-shadow:var(--ring)}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss-stand{position:absolute;top:50%;right:var(--sp-3);bottom:auto;left:auto;transform:translateY(-50%);min-width:0;padding:0;background:none;box-shadow:none;white-space:nowrap;font-size:var(--mx-fs-sm);font-weight:var(--fw-text);line-height:1.2;color:var(--tx-muted)}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"]:has(.tut-anstoss-stand){padding-right:calc(var(--sp-3) + 4em)}
 /* C ebhm (A 13:30Z) : « Neue Benachrichtigung » (.nbell-ruf de NotificationBell, position fixed au téléphone, absolute au
    bureau) recouvrait le héros à 10:00. Dans l'en-tête de la palette elle entre DANS LE FLUX : une ligne pleine sous le
    salut, qui pousse le contenu, rien de masqué (320 / 390 / 1440). L'enveloppe de la cloche s'efface (display:contents)
@@ -161,6 +171,10 @@ ${smFix.join("\n")}
 .maapp .mx-top:has(.nbell-ruf){flex-wrap:wrap}
 .maapp .mx-top .nbell-wrap:has(> .nbell-ruf){display:contents}
 .maapp .mx-top .nbell-ruf{position:static;order:99;flex:1 0 100%;width:auto;max-width:none;margin:var(--sp-2) 0 0;box-shadow:none}
+/* P1 (C coque 8728, A 16:12Z) : dans l'en-tête (.mx-top), la remise à zéro « .maapp :where([class*="mx-"] button,…) »
+   (0,1,0, plus tardive) effaçait la marge intérieure du corps de la bannière (.nbell-ruf-b, styles.js) : texte à 3 px du
+   bord. La palette la rend, en jetons. */
+.maapp .mx-top .nbell-ruf-b{padding:var(--sp-2) var(--sp-3)}
 /* A 14:22Z (DÉCIDÉ) : elle se retire seule, sans bloquer — entrée puis repli en douceur, calés sur les 9 s de la cloche
    (RUF_MS, NotificationBell.jsx) : à 9 s elle est déjà repliée quand React la retire. Sans mouvement si l'appareil le demande. */
 @keyframes mx-ruf{0%{opacity:0;max-height:0;margin-top:0}6%,88%{opacity:1;max-height:calc(var(--sp-7) * 3);margin-top:var(--sp-2)}100%{opacity:0;max-height:0;margin-top:0}}
@@ -212,17 +226,19 @@ ${smFix.join("\n")}
    de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
 .maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
 .maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
-.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:calc(-1 * var(--sp-1));right:calc(-1 * var(--sp-1));top:50%;height:var(--mx-ziel);transform:translateY(-50%)}
 .maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
-.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-hero .mx-meta .mx-hm{min-height:var(--mx-ziel);margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
+/* FIX-HEUTE ④ (n°10) : la marge négative suppose une boîte de --mx-ziel ; au bureau le bouton n'en faisait que 24,4 px
+   (pas de min-height ≥ 1024) et sa ligne tombait à 0 px de flux, collée à la ligne d'avant. La boîte prend la cible partout. */
 /* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
-.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
 /* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
    téléphone ; au bureau (dk-plan.png), dans le flux (2b, A 07:59Z). */
-@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}}
+@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}}
 /* Plan (plan.png, barre du bas à 36 %) : une feuille FERMÉE (sous l'écran, translateY) n'a pas d'ombre — la sienne
    (0 -10px 40px) remontait sur la barre du bas et la grisait. */
 .maapp .mx-sheet:not(.on){box-shadow:none}
@@ -328,9 +344,30 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    recouvrait l'écart) et l'avis de notification (carte qui rogne) passent à --mx-ziel ; la rangée de pilules défile
    (overflow-x : elle rogne la zone) → 2 px de marge intérieure de chaque côté, repris par la marge : le dessin ne bouge pas. */
 .maapp .mx-side nav button{min-height:var(--mx-ziel)}
+/* 2c (A 16:37Z) : barre latérale à la taille de dk-plan.png — libellé 14 (maquette ≈ 14), aucun écart entre rangées :
+   le pas tombe de 46 à 44 (maquette ≈ 42 ; la cible --mx-ziel reste le plancher). Sonde ma-seitenleiste. */
+.maapp .mx-side nav{gap:0}
+.maapp .mx-side nav button{font-size:var(--mx-fs-14)}
+/* 2c (Wilfrid 08.11, « je garde josan cockpit » 18:07Z) : en haut de la barre, le logo au trait blanc et or (LinienLogo
+   weissgold) et « JOSAN COCKPIT » — COMPACT : il tient dans l'en-tête de l'image (zone T-LOGO, écart décidé), la liste
+   commence où dk-*.png la met (Heute au centre ≈ 101 px image = 94,5 CSS ; sonde ma-seitenleiste-logo). */
+.maapp .mx-side{padding-top:calc(var(--sp-3) - var(--sp-1) / 4)}
+.maapp .mx-brand{padding:0 var(--sp-2) var(--sp-1);letter-spacing:0}
+.maapp .mx-brand .linien-schrift b{color:var(--mx-auf-nacht);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-14);letter-spacing:.24em}
+.maapp .mx-brand .linien-schrift i{width:auto;height:auto;display:inline;background:none;border-radius:0;color:var(--ma-gold-hell);font-style:normal;font-weight:var(--mx-fw-stark);font-size:calc(var(--mx-fs-12) * .75);letter-spacing:.32em}
 .maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}
 .maapp .nbell-ruf-x{min-width:var(--mx-ziel)}
-.maapp .mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}
+/* FIX-TEAM (refus de C, pilules ≥ 44 ; option (b) de A 16:42Z, (a) écartée : défilée, la rangée en z 6 couvrait l\'en-tête) :
+   margin-top -2px → 0, la rangée ne passe plus sous l\'en-tête collant qui prenait le haut de la zone 44 des onglets à 390 ;
+   margin-bottom 8 → 6 : ce qui suit ne bouge pas, seules les pilules descendent de 2 px. Sonde maTeamB1/werkzeug/pillen-44.cjs. */
+.maapp .mx-tseg{padding-block:2px;margin-top:0;margin-bottom:6px}
+/* FIX-TEAM (pilules ≥ 44, bureau) : « Anträge & Belege » (.mx-einr, dans l\'en-tête) a sa zone 44 centrée qui finit pile au
+   bord bas de l\'en-tête ; au bureau, la colonne .mx-tl prend la dernière demi-ligne (cible réelle ≈ 43 px). La zone monte de
+   2 px (--sp-1/2), entière dans l\'en-tête ; le bouton visible ne bouge pas. (0,3,1) > zone commune (0,2,3). */
+@media (min-width:1024px){.maapp .mx-top .mx-einr::after{transform:translate(-50%,calc(-50% - var(--sp-1)/2))}}   /* au téléphone le bouton fait déjà 44 */
+/* FIX-TEAM (porte MA Team bureau, dk-team.png à 1285 × 1373/1285) : les rangées de la liste Team au pas de l\'image
+   (79 px d\'image = 74 CSS ; la palette en donnait 76 : 13 px de bord haut et bas → 12). */
+@media (min-width:1024px){.maapp .mx-team-dk .mx-trow{padding-block:var(--sp-3)}.maapp .mx-team-dk .mx-team-push{padding-block:calc(var(--sp-2) + var(--sp-1)/4)}}
 /* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
    ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
 .maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}
@@ -341,7 +378,7 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 /* La lueur dorée du héros (::before) n'est pas celle de Team : avant, son background: effaçait le radial ; le ::before
    ne s'efface pas avec lui (k4 ki34, Team 390 5,23 → 6,50 %). */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero::before,.maapp .mx-team .mx-hero::before{content:none}
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);border-radius:var(--sp-7);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
@@ -403,11 +440,33 @@ css = css.split("var(--fs-").join("var(--mx-fs-").split("var(--fw-stark)").join(
 // débord ≤ 359 px), et les croix « Schließen » des feuilles (.mx-x 34 · .mx-ib0 38) en zone --mx-ziel. Remplacements EXACTS de la sortie ;
 // si la palette change une de ces règles, le générateur s'arrête (banc : scripts/maquette → mq2-generator-regen).
 const ZWEI_B = [[".maapp .mx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:4px 14px 16px}", ".maapp .mx-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;--mxw-r:calc((var(--sp-3) + var(--sp-4)) / 2);--mxw-h:calc((var(--sp-1) + var(--sp-2)) / 4);--mxw-e:max(var(--mxw-h), calc((7 * var(--mx-ziel) + 2 * var(--mxw-r) - 100%) / 2));padding:var(--sp-1) max(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e))) var(--sp-4);margin-inline:min(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e)))} /* 9nzm ① (jeton A 12:58Z, 2b) : la cellule entière est la cible, ≥ --mx-ziel ; gap 0, la pastille garde sa taille (bord transparent : un demi-écart, ou au téléphone ce qu'il faut pour garder la pastille d'avant, (100vw − 2·--sp-7)/7 ; là où 7 cellules tiennent, dessin et positions identiques à la maquette) ; ≤ 359 px la rangée prend 7 × --mx-ziel en débordant de la marge de la carte, sans défilement de la page. */"],
-  [".maapp .mx-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;background:var(--grund);font-size:var(--mx-fs-xs);color:var(--tx-muted)}", ".maapp .mx-day{--mxd-b:max(var(--mxw-h), calc((var(--mx-ziel) - min((100vw - 2 * var(--sp-7)) / 7, 100vw - 2 * var(--sp-4) - 6 * var(--mx-ziel))) / 2));min-width:var(--mx-ziel);min-height:var(--mx-ziel);border:solid transparent;border-width:0 var(--mxd-b);display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:calc(13px + var(--mxd-b)) / 13px;background-color:var(--grund);background-clip:padding-box;font-size:var(--mx-fs-xs);color:var(--tx-muted)}"],
+  [".maapp .mx-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;background:var(--grund);font-size:var(--mx-fs-xs);color:var(--tx-muted)}", ".maapp .mx-day{--mxd-b:max(var(--mxw-h), calc((var(--mx-ziel) - min((100vw - 2 * var(--sp-7)) / 7, 100vw - 2 * var(--sp-4) - 6 * var(--mx-ziel))) / 2));min-width:var(--mx-ziel);min-height:var(--mx-ziel);border:solid transparent;border-width:0 var(--mxd-b);display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:calc(var(--r-knopf) + var(--mxd-b)) / var(--r-knopf);background-color:var(--grund);background-clip:padding-box;font-size:var(--mx-fs-xs);color:var(--tx-muted)}"],
   [".maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none}", ".maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none;position:relative}.maapp .mx-sh-h .mx-x::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles (34) en zone --mx-ziel (M20) */"],
   [".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none}", ".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */"],
   [".maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}", ".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}"]];
 for (const [alt, neu] of ZWEI_B) { if (css.split(alt).length !== 2) throw new Error("2b · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
+// FIX-TEAM (refus de C, inventaire 19) : la barre d'écriture de la palette. Le placeholder coupé finit en « … » ; le bouton
+// d'envoi prend la cible --mx-ziel (42 → 44) et, en sombre, s'inverse (Nachtblau sur fond nuit : 1,02:1).
+// Banc : src/modules/maTeamB1/werkzeug/komponist-team.cjs (390, clair + sombre, mutants rouges).
+// FIX-HEUTE (n°19, A 16:11Z) : le champ d'écriture prend lui aussi la cible --mx-ziel (42 → 44), rayon = demi-hauteur.
+const FIX_TEAM = [[".maapp .mx-comp input{flex:1;min-width:0;height:42px;border-radius:21px;", ".maapp .mx-comp input{flex:1;min-width:0;height:var(--mx-ziel);text-overflow:ellipsis;border-radius:calc(var(--mx-ziel) / 2);"],
+  [".maapp .mx-sendb{width:42px;height:42px;", ".maapp .mx-sendb{width:var(--mx-ziel);height:var(--mx-ziel);"],
+  [".maapp .mx-sendb svg{width:18px;height:18px}", ".maapp .mx-sendb svg{width:18px;height:18px}\n/* FIX-TEAM (refus de C) : en sombre, le Nachtblau du bouton se fondait dans le fond (1,02:1) ; il s'inverse. */\n[data-theme=\"dark\"] .maapp .mx-sendb{background:var(--mx-auf-nacht);color:var(--mx-nacht)}"]];
+for (const [alt, neu] of FIX_TEAM) { if (css.split(alt).length !== 2) throw new Error("FIX-TEAM · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
+// FIX-HEUTE ③ (inventaire n°41, A 16:11Z) : le chevron des tuiles « Meine Woche » (Tank) en jetons — taille --mx-ic-xs
+// (13 px, ma-app-tokens.js), position sur la marge intérieure de la tuile (--sp-3) au lieu de 11 / 10 px bruts.
+const FIX_HEUTE = [
+  // Recette APRÈS-A (A 17:20Z) : le bouton Menü (.mx-avb) prend une BOÎTE de --mx-ziel × --mx-ziel (il épousait l'avatar
+  // de 40 px : 40 × 44 au toucher) ; l'avatar reste centré, au même endroit (marge de −(44 − 40) / 2 de chaque côté).
+  [".maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer}",
+    ".maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer;display:inline-grid;place-items:center;flex:none;width:var(--mx-ziel);height:var(--mx-ziel);margin-inline:calc((var(--sp-6) + var(--sp-2) - var(--mx-ziel)) / 2)}"],
+  // n°41 : le libellé ne passe plus sous le chevron (tank.png : un espace entre les deux).
+  [".maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}",
+    ".maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text);padding-right:calc(var(--mx-ic-xs) + var(--sp-1))}"],
+  // n°11 (≤ 359 px) : une pastille en mots (« 2 zu unterschreiben ») passe sous le titre au lieu de l'écraser à 47 px.
+  ["@media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}", "@media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}\n@media (max-width:359px){.maapp .mx-row:has(> .mx-cnt-w){flex-wrap:wrap}.maapp .mx-row > .mx-cnt-w{order:1;flex-basis:100%;padding-left:calc(var(--sp-6) + var(--sp-3))}}"],
+  [".maapp .mx-tkwk .mx-i{position:absolute;top:11px;right:10px;width:13px;height:13px;", ".maapp .mx-tkwk .mx-i{position:absolute;top:var(--sp-3);right:var(--sp-3);width:var(--mx-ic-xs);height:var(--mx-ic-xs);"]];
+for (const [alt, neu] of FIX_HEUTE) { if (css.split(alt).length !== 2) throw new Error("FIX-HEUTE · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
 css = `/* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
 .maapp{${Object.entries(MX_FS).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")};--mx-fw-stark:${MX_FW_STARK}}
 @media (min-width:1024px){.maapp{${Object.entries(MX_FS_BUREAU).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")}}}

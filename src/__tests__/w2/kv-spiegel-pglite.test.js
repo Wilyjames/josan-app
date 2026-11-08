@@ -316,7 +316,8 @@ describe("Plan KV · étapes 7, 9, 11, 12", () => {
 describe("Plan KV · le chemin chaud", () => {
   it("UNE paire de déclencheurs, et sa clause WHEN n'est faite que de constantes", async () => {
     const t = await q(`select tgname, pg_get_triggerdef(oid) d from pg_trigger
-                        where tgrelid = 'public.app_state'::regclass and tgname like 'trg_95_%' order by 1`);
+                        where tgrelid = 'public.app_state'::regclass and left(tgname, 7) = 'trg_95_' order by 1`);
+    // préfixe littéral : dans LIKE, « _ » est un joker et 'trg_95_%' prenait aussi trg_95k_… (kraftstoff)
     expect(t.map((x) => x.tgname)).toEqual(["trg_95_kv_spiegel", "trg_95_kv_spiegel_weg"]);
     const when = t[0].d.slice(t[0].d.indexOf("WHEN"));
     expect(when).toContain("'state:dokumente'");

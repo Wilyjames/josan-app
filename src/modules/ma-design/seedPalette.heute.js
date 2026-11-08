@@ -29,6 +29,26 @@ const materialPalette = (bs) => {
 };
 
 import { baueAnschlag } from "../anschlaege/logic.js";
+import { sKey, wKey, schnappschuss, fingerprint } from "../bestaetigung/logic.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+
+const SAMSTAG_ABEND = "2026-11-07T17:00:00.000Z";   // sa. 07.11, 18:00 Berlin (comme le Plan de 2c)
+/** Confirme, au samedi soir, les Schichten de MA-13 dans les semaines `montage` (ISO du lundi) : ajoutées au conf2. */
+export function samstagBestaetigt(welt, montage) {
+  const conf2 = welt.demoStates.conf2 || (welt.demoStates.conf2 = {});
+  for (const w of welt.weeks || []) {
+    const m = new Date(w.monday); const iso = `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`;
+    if (!montage.includes(iso)) continue;
+    const k = wKey(w.tag, "MA-13"); const alt = conf2[k] || {};
+    const schichten = { ...(alt.schichten || {}) };
+    for (const e of weekEinsaetze(w).filter((x) => x.name === "MA-13")) {
+      if (schichten[sKey(e)] && schichten[sKey(e)].st === "bestaetigt") continue;
+      const snap = schnappschuss(e, w.monday);
+      schichten[sKey(e)] = { st: "bestaetigt", ts: SAMSTAG_ABEND, quelle: "app", v: fingerprint(snap), snap };
+    }
+    conf2[k] = { ...alt, ts: alt.ts || SAMSTAG_ABEND, schichten };
+  }
+}
 
 export default function heute(welt, h) {
   // Aushänge (heute-vor.png : 1, « Sicherheitsunterweisung Winterbetrieb », Geschäftsführung, bis 31.12.2026) :
@@ -56,6 +76,11 @@ export default function heute(welt, h) {
   // (DÉCIDÉ A 06:48Z, Josan-Hinweis de l'image). KW 46/47 du Plan ne bougent pas.
   const kw49 = h.woche("2026-11-30");
   if (!kw49.blocks.length) h.block(kw49, "BS-040 · BÜ Lindenweg", { 1: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
+  // heute-frei.png (dim. 08.11) : rien à confirmer. Même récit que le Plan de 2c avant lundi (« la semaine entière
+  // confirmée le samedi soir ») : samedi 18:00, MA-13 a confirmé AUSSI ce qui l'attendait plus loin (KW 47, KW 49).
+  // À partir de lundi, le monde reste celui de 2c (KW 47 Di. ouverte, KW 49 Di. ouverte : « 5 offen », décision (c)).
+  // La règle (lage.bestaetigen) n'est pas touchée ; on fusionne Schicht par Schicht, sans rien écraser.
+  if (Date.now() < new Date(2026, 10, 9).getTime()) samstagBestaetigt(welt, ["2026-11-16", "2026-11-30"]);
   // Ce que Heute lit sur la cellule du lundi, posé AUSSI quand une autre fenêtre (Plan) a déjà dessiné KW 46 :
   // Zusatz (Hinweise, Eigentum, Arbeit) complété sans rien écraser, et le Material du Kasten.
   // Fahrgemeinschaft (heute-vor.png « MA-14 fährt ») : posée par le semis de la démo (demoWeltRest.js), qui fait

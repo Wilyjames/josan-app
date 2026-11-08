@@ -15,6 +15,7 @@ import { MaTabIcon } from "./MaTabIcon.jsx";
 import { MA_NAV_TABS, pastilleKlasse, profilKuerzel, useMaNavBreit } from "./maNavLogik.js";
 import { PastilleKlasseKontext } from "./pastilleKontext.js";
 import { kopfMenuOeffnen } from "../ma-design/kopfMenu.js";
+import LinienLogo from "../../components/LinienLogo.jsx";   // 08.11 2c (Wilfrid) : le logo au trait blanc et or, « JOSAN COCKPIT », comme la barre de l'admin
 
 export default function MaNav({ tab, setTab, pastille = () => null, name = "", rolle = "", onProfil = null, breit: breitVorgabe = null }) {
   const breitMedia = useMaNavBreit();
@@ -28,7 +29,7 @@ export default function MaNav({ tab, setTab, pastille = () => null, name = "", r
   if (breit) {
     return (
       <aside className="mx-side" data-anker="ma-tabbar">
-        <div className="mx-brand"><i>J</i>JOSAN</div>
+        <div className="mx-brand"><LinienLogo farbe="weissgold" breite={96} mitSchrift style={{ gap: 4 }} /></div>
         <nav>{MA_NAV_TABS.map(([id, l]) => knopf(id, l, true))}</nav>
         <button type="button" className="mx-me" data-anker="ma-tab-profil" aria-current={tab === "profil" ? "page" : undefined}
           onClick={() => (kopfMenuOeffnen() || (onProfil ? onProfil() : setTab && setTab("profil")))}>

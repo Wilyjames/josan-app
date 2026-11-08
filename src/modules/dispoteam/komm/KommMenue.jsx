@@ -52,7 +52,7 @@ function UmfrageNeu({ onZu, onUmfrageNeu, busy }) {
       <input className="inp" value={frage} maxLength={200} placeholder={tt("Frage stellen")} aria-label={tt("Frage")} onChange={(e) => setFrage(e.target.value)} data-anker="team.umfrage.frage" />
       {opts.map((o, i) => <input key={i} className="inp thin" value={o} maxLength={80} placeholder={tt("+ Option hinzufügen")} aria-label={tt("Option") + " " + (i + 1)} onChange={(e) => setzen(i, e.target.value)} data-anker={"team.umfrage.neu." + i} />)}
       <label className="km-mehr"><input type="checkbox" checked={mehr} onChange={(e) => setMehr(e.target.checked)} />{tt("Mehrere Antworten erlauben")}</label>
-      <button type="submit" className="btn pri" disabled={busy || !gueltig} data-anker="team.umfrage.senden"><Ic n="send" />{tt("Senden")}</button>
+      <button type="submit" className="btn pri" disabled={busy || !gueltig} title={busy ? tt("Wird gesendet …") : !gueltig ? tt("Frage und mindestens zwei verschiedene Antworten eingeben") : ""} data-anker="team.umfrage.senden"><Ic n="send" />{tt("Senden")}</button>
     </form></>);
 }
 

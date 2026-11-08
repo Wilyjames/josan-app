@@ -87,6 +87,8 @@ export const MA_APP_TOKENS_CSS = `
   /* Taille d'icône moyenne (A 11:12Z, ma-v22-k5 : .brk-ic / .mtk-ic de B, 18 px sur l'image) ; la palette n'a pas de
      taille d'icône 18 → jeton de rôle ; clair = sombre (défini ici seulement). */
   --mx-ic-m:18px;
+  /* Petite icône (FIX-HEUTE ③, n°41) : le chevron des tuiles « Meine Woche » de Tank, 13 px sur tank.png ; clair = sombre. */
+  --mx-ic-xs:13px;
   /* Avatars de Heute (A 10:45Z) : Neu in Team et Kontakte. */
   --mx-avatar-neu:${C.avatarNeu};
   --mx-avatar-see:${C.avatarSee};
@@ -112,6 +114,7 @@ html:not([data-theme="dark"]) .maapp{
   --grund:#FAF8F4;
   --tinte:#1A2738;
   --tx-muted:#5F656F;
+  --mx-blass:#5F656F; /* A 08.11 : même valeur que --tx-muted de ce bloc, en littéral (charte4b : un jeton de texte ne peint que du texte, et --mx-blass peint aussi un fond, team-b1.css:75) — C ehs4 (A 16:12Z) : « frei » (Woche, Plan) et les autres textes pâles à 2,48:1 sur --grund → 5,6:1 */
   --linie:#EAE5DB;
   --linie-weich:#F1ECE2;
   --akzent:#B0893C;

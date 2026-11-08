@@ -26,7 +26,7 @@ describe("MA-C2 · beauté (k4 c1q)", () => {
     expect(KRANK).toMatch(/<DatumFeld id="wf-bis"/);
   });
   it("① mutant : un <input type=\"date\"> remis → ROUGE", () => {
-    expect(nativDatum(KRANK.replace('<DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" />', '<input id="wf-von" type="date" defaultValue="" />'))).toHaveLength(1);
+    expect(nativDatum(KRANK.replace(/<DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" [^/]*\/>/, '<input id="wf-von" type="date" defaultValue="" />'))).toHaveLength(1);
   });
   it("② plus de flèche orpheline entre « Krank von » et « Bis »", () => {
     expect(waise(KRANK)).toEqual([]);

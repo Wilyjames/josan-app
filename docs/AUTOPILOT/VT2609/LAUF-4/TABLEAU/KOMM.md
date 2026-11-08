@@ -910,3 +910,37 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
 - MJ3 : gruppen-ui ⑦ suit la bande dans KommTeam « Neuer Chat » (bande retirée → rouge). 270800 : 22023 affiché (banc).
 - Taps mutants : k10, k10u1, k10u3, k10av, e8l, source-L194 → ROUGE. Portes 0/0 ; rouges hérités ①⑦ ⑬ .mc-frist.
 - Tête 12 : réserve dt (844×390) — au toucher, les boutons du menu de la bulle font 44 (réactions rapides 44 × 44 en rangée qui passe à la ligne, Anheften/Markieren 44 de haut) ; team-k9-ziele mesure l'étendue réelle pixel par pixel (au lieu de 9 points, trop indulgents de 2 px), 844×390 au toucher dans ① et ②, boutons du menu et réactions contrôlés au toucher ; mutant (tailles du menu ôtées) ROUGE (40 défauts). Fusion claude/komm-design @ 88b7690e47 (KOMM-10 aligné), liens relancés.
+- Tête 13 (en cours, 817f0bfa31) — listes A 14:22Z → 15:08Z :
+  FAIT : k4 ti4p (réactions compactes à la souris, 44 au toucher) ; B4 Schulungen durci (filtre archivées, p_ma, garde ; 3 mutants rouges) ; rollen-inventar (plus de nom de profil dans KommRubriken/kommRubriken : ordre ALLE_PROFILE, « bei dir » par abteilungEmpfaenger ; mutant rouge) ; W4 (repli Aushänge = catalogue ; schreiben.chat_anheften au registre SERVER du banc, Saat 240000 ; mutant rouge) ; wortlaut-459 vert (PostfachAktionen → JosanWahl ; KommTeam par KOMM-10, 38f6e29885 fusionnée) ; datumfeld ③ (DatumFeld dans ChatTermin et PostfachAktionen) ; flex-zeilen (plancher .ter-form-zeit .cst-label) ; audit-knopf : motifs sur ChatTermin ×2 et KommRubriken ×4 ; banc de temps ① à la règle C (5 passes, médiane des p90, zeitbaenke, mutant ?bremse=30 — PAS ENCORE JOUÉ).
+  ÉCRIT, PAS ENCORE JOUÉ : dt svvg — en-tête du fil et onglets du rail à 44 (::after), texte indicatif sur une ligne (kommZiele.css) ; banc team-k9-ziele ③.
+  RESTE : h5cg cibles (Neuer Chat, links.menue, bell.alle, Ich Foto/OK, 844×390 : set.push, Archivierte, set.markiert, anf.erinnern, post.aktionen, saisie ; push.vorschau à 390) ; ⌄ sur l'heure dans MA bulle de sondage ; carte Termin +15 px à 320 ; charte premium (A 15:05Z) ; liste du vitest complet.
+  PAS À MOI (signalé) : audit-knopf KommMenue:55, KommTeam:266/269 (KOMM-10), HeuteHeld:57/58 (1b) ; rollen-inventar todo/teamAufgabenAnsicht.js:31/43 (komm-2, entrée coordinatrice) ; familie17 « 57 domaines » (chat_gruppen, ma-gruppen-nachweis).
+- Tête 14 (RECYCLE, 675bf5a1bf + ce commit) — passation pour la fenêtre suivante :
+  FAIT et VERT : banc de temps ① (règle C : 5 passes, médiane des p90 2,3–2,6 ms sur 7 runs, max isolé 16,0 ; mutant ?bremse=30 → 30,0 ROUGE comme voulu ; une passe qui chevauche la minute — le fil se repeint à la minute, ⑥ — est refaite) ; zeitbaenke dans vite.config.js. team-k9-ziele ① (réactions compactes à la souris 19 de large, ≥ 44 au toucher) et ② (menu au toucher à 5 tailles) VERTS ; ③ placeholder sur une ligne VERT (320 : 44/44, 844×390 : 36/36, 1440 : 42/42) ; rail ≥ 44 aux 3 tailles VERT.
+  ROUGE ③ (cause trouvée, pas encore corrigée) : l'en-tête du fil est RECOUVERT par la barre de l'app — header.mainbar sticky 0–61 px, z 40 ; .chead 49–102 à 320×568 (12 px dessous), 55–100 à 844×390 (6 px dessous ; la barre « angeheftet » team.pin 100–129 juste dessous). Étendue des boutons 44×36 (320) et 44×38 (844×390). Le bon correctif est la position du cadre Team sous la barre (kommRahmen.css / cadre, voir avec KOMM-10), pas la taille des boutons. Sonde : scratchpad geo.mjs (rects de mainbar / chead / pin / back).
+  RESTE : h5cg (Neuer Chat, team.links.menue, team.bell.alle, Ich « Foto hochladen » et « OK », à 844×390 set.push, Archivierte, set.markiert, anf.erinnern, post.aktionen, saisie ; push.vorschau 18 à 390) — étendre ③ de team-k9-ziele ; ⌄ sur l'heure dans MA bulle de sondage (.m.me .bub .poll) ; carte Termin +15 px à 320 ; charte premium (A 15:05Z) ; portes KOMM sur coord/train-ecrans-1 @ b407e4ae23 ; rouges du vitest complet (A les envoie depuis l'arbre d'intégration).
+  AJOUTS A 15:37Z (reçus après le RECYCLE, pour la fenêtre suivante) :
+  1) créer src/components/ZeitFeld.jsx sur le modèle EXACT de src/components/DatumFeld.jsx : il RECOUVRE l'input natif type="time" (value/onChange inchangés), affichage palette « 14:30 Uhr », 44 de haut, jetons, focus/erreur/désactivé, clair et sombre ; l'utiliser dans PostfachAktionen (type="time" de la correction) et ChatTermin (Uhrzeit, L76) ; banc + mutant (un input time nu → rouge), comme agenten-datumfeld ③.
+  2) en-tête du fil sous la mainbar (kommRahmen.css:6) : corrigé par KOMM-10 → fusionner sa tête (dccd… puis la suivante), puis rejouer team-k9-ziele ③.
+  3) bandes d'onglets à 320 sans « … » ni fondu : débordement avec fondu ou défilement visible, comme la palette (à KOMM-9).
+
+## KOMM-11 · tête 1 (08.11) — reprise de KOMM-9 (ef0dfec714) ; tête KOMM unique du train
+- Fusion claude/komm-design dccd293274 puis ca054d44b0 (cadre Team sous la mainbar, .qr 44, backticks team-sombre).
+- ZeitFeld (src/components/ZeitFeld.jsx + zeitFeld.css) : calque de DatumFeld sur l'input time natif (value/onChange inchangés), « 14:30 Uhr »,
+  « Uhrzeit wählen » à vide, 44, focus, erreur (fehler/aria-invalid), éteint, horloge palette visible en sombre. Branché : PostfachAktionen
+  (Richtige Uhrzeit), ChatTermin (Uhrzeit), DispoTeamPanel ×2. Import sur la ligne de DatumFeld (ancres inchangées). Banc komm-zeitfeld ①–④ ;
+  mutants (input time nu, horloge sombre ôtée) ROUGES. Inventaire premium 1–3 fermés (JosanWahl, DatumFeld, ZeitFeld).
+- qualitaet.js : TEAM_KOLLISION_CSS avant BREITE_FEIN_CSS ; KommRubriken : repli schreiben.anschlaege = SCHREIB_BEREICHE.anschlaege.standard.
+  Banc komm-11 ; mutant (ordre ancien) ROUGE.
+- Porte officielle (bandes 120/60, tol 3) sur ZeitFeld : dk 2,69–5,72 · ph 2,89–8,28, tout sous 6/11.
+- dispoteam-modern-browser ① : VERT seul sur ma tête ET sur b407+ma tête (worktree) — à rejouer chez A.
+- vitest dispoteam+chat 1072/1073 : komm-aller-retour ⑥ attend MA-DESIGN-B1 (vert sur l'arbre d'intégration, KOMM-10).
+- RESTE : onglets 320, h5cg, ⌄ sondage MA, Termin 320, inventaire 29–40.
+- KOMM-11 · têtes 2–8 (GEL levé, accès complet) — dernière 160f4e5528 :
+  FAIT : W4 (littéral = catalogue, komm-11 ② + mutant) ; fusions fix-suite-w faa82f275e et train-ecrans-1 (jusqu'à c32ee43143+) ; Plan.jsx → DatumFeld ;
+  onglets 320 (fondu de la bande, gemeinsam/ueberlauf.js) ; inv. 29 (couloir du J), 30 (bande avant les outils à 768) ; R3/h5cg au toucher
+  (team-k9-ziele ④) ; rond ⌃ entier ; 33 (voile sombre) ; 37 (Aktionen à 44) ; 38 (schulDatum) ; Q32 = B10 tenu par banc ; 39 (usePlatzhalter) ;
+  40 (Push sur une ligne) ; 36 (fondu des types ; les types grisés = arten, pas un droit) ; ⌄ de mon sondage (heure sous le sondage) ; Termin à 320 ;
+  31 (avatars oklch : teinte gardée, 4,6:1). Chaque point : section team-taps + mutant ROUGE. audit-knopf déjà vert.
+  PORTE (ma tête = train-ecrans-1 + KOMM) : dk 2,80–5,93 · ph 2,81–8,48. team-taps complet VERT, team-k9-ziele VERT, modern-browser ① VERT.
+  SIGNALÉ : le mutant k10av de team-taps était VERT déjà avant moi (banc sans dents) ; le banc avatar de KOMM-11 le remplace pour les avatars.

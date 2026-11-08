@@ -12,11 +12,15 @@ const tag = (iso) => iso;
 const A = (id, nummer, extra) => ({ id, nummer, maId: MA, name: "MA-13", hinRueck: true, ...extra });
 
 /** Tank : 6 Anfragen, 2 Belege manquants (7 j et 3 j), Konto −3,20 €. */
+// FIX-HEUTE (DÉCIDÉ A 17:17Z) : KA-118 versé le So. 01.11 07:45 (Berlin) — l'heure de 2b (seedPalette.tank.js) —
+// pour que heute-frei (dim. 08.11) dise « Tankbeleg seit einer Woche offen · seit 7 Tagen » en DRINGEND comme l'image ;
+// l'Anfrage, posée la veille (31.10, comme chez 2b). Aux autres moments, l'écart d'un jour est le T5 du TABLEAU.
+export const KA118_VERSANDT = "2026-11-01T06:45:00Z";
 export async function seedTank() {
   const anfragen = [
     A("ka-124", "KA-124", { status: "eingereicht", besonderheit: false, createdAt: "2026-11-06T07:12:00Z", schichtInfo: { baustelle: "BS-014 · Nordring", datum: "06.11.2026", uhrzeit: "07:00 – 16:00" }, kmBerechnet: 80, betragVorschlag: 14.77 }),
     A("ka-121", "KA-121", { status: "angenommen", besonderheit: true, besonderheitGrund: "Werkstatt", motiv: "werkstatt", werkstattTermin: { art: "inspektion", fahrzeugId: "FZ-07", zeitpunkt: "nach_schichtende" }, createdAt: "2026-11-06T07:10:00Z", kmBerechnet: 228, betragVorschlag: 42, betragFreigegeben: 42 }),
-    A("ka-118", "KA-118", { status: "angenommen", besonderheit: false, createdAt: "2026-11-02T05:58:00Z", schichtInfo: { baustelle: "BS-021 · Hafenblock", datum: "02.11.2026", uhrzeit: "07:00 – 15:30" }, kmBerechnet: 352, betragVorschlag: 64.97, betragFreigegeben: 68.4 }),
+    A("ka-118", "KA-118", { status: "angenommen", besonderheit: false, createdAt: "2026-10-31T15:10:00Z", schichtInfo: { baustelle: "BS-021 · Hafenblock", datum: "02.11.2026", uhrzeit: "07:00 – 15:30" }, kmBerechnet: 352, betragVorschlag: 64.97, betragFreigegeben: 68.4 }),
     A("ka-109", "KA-109", { status: "beleg_erhalten", besonderheit: false, createdAt: "2026-10-27T06:02:00Z", schichtInfo: { baustelle: "BS-021 · Hafenblock", datum: "27.10.2026", uhrzeit: "07:00 – 15:30" }, kmBerechnet: 298, betragVorschlag: 55.04, betragFreigegeben: 55.1 }),
     A("ka-102", "KA-102", { status: "abgeschlossen", besonderheit: true, besonderheitGrund: "Materialabholung", createdAt: "2026-10-22T06:45:00Z", kmBerechnet: 101, betragVorschlag: 18.13, betragFreigegeben: 18.6 }),
     A("ka-097", "KA-097", { status: "abgelehnt", besonderheit: true, besonderheitGrund: "Fahrt für das Büro", createdAt: "2026-10-19T07:00:00Z", kmBerechnet: 122, betragVorschlag: 22.4, ablehnungsgrund: "Die Fahrt wurde schon mit KA-095 abgerechnet." }),
@@ -24,10 +28,10 @@ export async function seedTank() {
   const T = (id, anfrageId, betrag, gesendetAm) => ({ id, anfrageId, maId: MA, betrag, gesendetAm, createdAt: gesendetAm });
   await sSet(FUELREQ_KEY, {
     anfragen,
-    transaktionen: [T("t-121", "ka-121", 42, "2026-11-04T09:00:00Z"), T("t-118", "ka-118", 68.4, "2026-11-02T05:00:00Z"), T("t-109", "ka-109", 55.1, "2026-10-28T09:00:00Z"), T("t-102", "ka-102", 18.6, "2026-10-23T09:00:00Z")],
+    transaktionen: [T("t-121", "ka-121", 42, "2026-11-04T09:00:00Z"), T("t-118", "ka-118", 68.4, KA118_VERSANDT), T("t-109", "ka-109", 55.1, "2026-10-28T09:00:00Z"), T("t-102", "ka-102", 18.6, "2026-10-23T09:00:00Z")],
     belege: [
       { id: "b-121", transaktionId: "t-121", status: "fehlt", betragGesendet: 42, verbuchtDifferenz: 0, createdAt: "2026-11-04T09:00:00Z" },
-      { id: "b-118", transaktionId: "t-118", status: "fehlt", betragGesendet: 68.4, verbuchtDifferenz: 0, createdAt: "2026-11-02T05:00:00Z" },
+      { id: "b-118", transaktionId: "t-118", status: "fehlt", betragGesendet: 68.4, verbuchtDifferenz: 0, createdAt: KA118_VERSANDT },
       { id: "b-109", transaktionId: "t-109", status: "eingereicht", dateiId: "d-109", dateien: ["d-109"], belegBetrag: 51.9, betragGesendet: 55.1, verbuchtDifferenz: -3.2, createdAt: "2026-10-29T09:00:00Z" },
       { id: "b-102", transaktionId: "t-102", status: "geprueft", dateiId: "d-102", dateien: ["d-102"], belegBetrag: 18.6, betragGesendet: 18.6, verbuchtDifferenz: 0, createdAt: "2026-10-24T09:00:00Z" },
     ],
@@ -42,12 +46,40 @@ export async function seedTank() {
   return tag(MA);
 }
 
-/** Die Uhr der Demo steht auf dem Zeitpunkt der Bildvorlage, solange `fn` läuft (die Dépôts stempeln `new Date()`). */
-async function mitUhr(iso, fn) {
-  const Echt = globalThis.Date; const fest = new Echt(iso).getTime();
-  class Fest extends Echt { constructor(...a) { if (a.length) super(...a); else super(fest); } static now() { return fest; } }
-  globalThis.Date = Fest;
-  try { return await fn(); } finally { globalThis.Date = Echt; }
+// FIX-TANK 08.11 (source du « same key » trouvé par FIX-HEUTE 5b12) : le semis remplaçait globalThis.Date pendant ses
+// écritures, et un écran qui rendait à ce moment-là lisait une fausse date (Heute « Ab morgen », 13 cases). Plus AUCUNE
+// substitution globale : les dépôts écrivent avec l'horloge du monde, puis le magasin Material est ré-horodaté. Un horodatage
+// (chaîne ISO ou nombre en ms) prend l'heure de l'image s'il tombe dans [t0, t1] ET s'il est NÉ pendant l'écriture : absent
+// ou différent avant (comparaison par id dans les listes). Ainsi, sous une horloge figée (Playwright), ce qui existait avant
+// garde son heure. Même résultat qu'avant dans state:material. Le journal (state:eventlog_*) garde l'heure réelle du semis :
+// aucun écran MA ne le lit. Banc : src/__tests__/fix-tank/saat-uhr-lokal.test.js.
+const ISO_Z = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+const stempelZeit = (w) => (typeof w === "string" && ISO_Z.test(w) ? Date.parse(w) : typeof w === "number" && w >= 1e12 ? w : null);
+/** `nach` avec l'heure `ziel` sur chaque horodatage né entre `vor` et `nach` dans [t0, t1] (même forme : chaîne ISO ou nombre). */
+export function umstempeln(nach, vor, t0, t1, ziel) {
+  const t = stempelZeit(nach);
+  if (t != null) return t >= t0 && t <= t1 && nach !== vor ? (typeof nach === "number" ? ziel : new Date(ziel).toISOString()) : nach;
+  if (Array.isArray(nach)) {
+    const alt = Array.isArray(vor) ? vor : [];
+    const perId = new Map(alt.filter((x) => x && typeof x === "object" && x.id != null).map((x) => [x.id, x]));
+    return nach.map((x, i) => umstempeln(x, x && typeof x === "object" && x.id != null ? perId.get(x.id) : alt[i], t0, t1, ziel));
+  }
+  if (nach && typeof nach === "object") {
+    const alt = vor && typeof vor === "object" && !Array.isArray(vor) ? vor : {};
+    const o = {}; for (const [k, v] of Object.entries(nach)) o[k] = umstempeln(v, alt[k], t0, t1, ziel); return o;
+  }
+  return nach;
+}
+/** Les écritures de `fn` portent l'heure de l'image `iso` dans state:material, sans toucher à l'horloge globale. */
+async function mitStempel(iso, fn) {
+  const { MATERIAL_KEY } = await import("../material/repository.js");
+  const vor = await sGet(MATERIAL_KEY, null);
+  const t0 = Date.now();
+  const r = await fn();
+  const t1 = Date.now();
+  const M = await sGet(MATERIAL_KEY, null);
+  if (M) await sSet(MATERIAL_KEY, umstempeln(M, vor, t0, t1, Date.parse(iso)));
+  return r;
 }
 
 /** Material : 4 Positionen bei dir (8 Teile, 2 Baustellen), 1 Übergabe am Einsatzort, Verlauf (mitgenommen / Rückgabe akzeptiert / abgelehnt). */
@@ -65,19 +97,19 @@ export async function seedMaterial() {
     await schreibe(MATERIAL_KEY, { ...M, inventar: (M.inventar || []).map((a) => (FIX[a.id] ? { ...a, qrKennung: FIX[a.id] } : a)) });
   }
   // Daten wie auf material.png : Handlampe / Signalhorn Mo. 02.11. 06:20, Funkgerät Fr. 06.11. 06:40, Absperrgitter seit 28.10. mit Rückgabe bis Fr. 13.11.
-  await mitUhr("2026-11-02T05:20:00Z", async () => { await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); });
-  await mitUhr("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014", { einheitNr: 7 }))   // « M-2R8T5Z-007 » : Einzel-QR Nr. 7;
-  await mitUhr("2026-10-28T08:00:00Z", () => raus(gitter, 4, "BS-007", { rueckgabeBis: "2026-11-13T12:00:00Z" }));
+  await mitStempel("2026-11-02T05:20:00Z", async () => { await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); });
+  await mitStempel("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014", { einheitNr: 7 }))   // « M-2R8T5Z-007 » : Einzel-QR Nr. 7;
+  await mitStempel("2026-10-28T08:00:00Z", () => raus(gitter, 4, "BS-007", { rueckgabeBis: "2026-11-13T12:00:00Z" }));
   for (const [ok, grund] of [[true, "neues Foto"], [false, "Foto unscharf, bitte erneut senden"]]) {
     const wann = ok ? "2026-11-05T08:10:00Z" : "2026-11-04T14:40:00Z";   // Do. 05.11. 09:10 / Mi. 04.11. 15:40 (Berlin)
-    await mitUhr(wann, async () => {
+    await mitStempel(wann, async () => {
       await raus(kabel, 1, "BS-021");
       const rg = await materialRepository.rueckgabeEinreichen({ artikelId: kabel.id, baustelle: "BS-021", menge: 1, maId: MA, maName: NAME, fotoId: "foto-" + grund.length, fotoName: "r.jpg" });
       await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: ok ? "akzeptiert" : "abgelehnt", wer: "MA-5", notiz: grund, rolle: "material" });
     });
   }
   // material.png : « Absperrgitter · 8 Stück — Do., 03.11. 16:10 · BS-021 · Prüfer: MA-5 · Rückgabe akzeptiert » (eine andere Position als die 4 Stück auf BS-007)
-  await mitUhr("2026-11-03T14:10:00Z", async () => {
+  await mitStempel("2026-11-03T14:10:00Z", async () => {
     await raus(gitter, 8, "BS-021");
     const rg = await materialRepository.rueckgabeEinreichen({ artikelId: gitter.id, baustelle: "BS-021", menge: 8, maId: MA, maName: NAME, fotoId: "foto-gitter8", fotoName: "g.jpg" });
     await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: "akzeptiert", wer: "MA-5", notiz: "", rolle: "material" });
@@ -148,7 +180,7 @@ export const BAU_PALETTE = "Hafenblock 3, 67059 Ludwigshafen";
 export const MA_PALETTE = MA;
 
 /** Alles, was das Fragment nach dem Hochfahren der App sät (die App schaltet den Demo-Modus erst bei ihrem ersten Render, und setDemo löscht, was die Demo vorher schrieb). */
-export async function seedAlles() {
+export async function seedAlles(paare = null) {
   setDemo(true);
   { // Le fragment Heute (ma-design) pose AUSSI state:material (6 postes, 1 Übergabe) : un seul magasin pour deux images différentes.
     // L'écran Material doit montrer SON image (4 positions, 8 pièces, 2 chantiers, Absperrbake 6) : on repart d'un magasin vide.
@@ -159,8 +191,10 @@ export async function seedAlles() {
   await seedTank(); await seedMaterial();
   const { matrixSchreiben, MATRIX_ART } = await import("../einsatzsteuerung/logic.js");
   const { DISTANZ_KEY } = await import("../einsatzsteuerung/repository.js");
-  // La Fahrt de la semaine (Mi. 11.11., BS-021, plan.png « Du fährst ») : la paire du MONDE (départ de MA-13 → adresse du chantier du plan), 76 km aller.
-  await sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: WELT_START, nach: WELT_BAU }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) });
+  // Les Fahrten du plan du MONDE (départ de MA-13 → adresse du chantier), 76 km aller : la paire se LIT dans le monde (fragment), jamais en dur
+  // (l'arbre d'intégration porte une autre adresse que la coque) ; sans paires données, celles de la coque.
+  const PAARE = paare && paare.length ? paare : [{ von: WELT_START, nach: WELT_BAU }];
+  await sSet(DISTANZ_KEY, { eintraege: PAARE.reduce((m, p) => matrixSchreiben(m, { art: MATRIX_ART.MA_BAU, von: p.von, nach: p.nach }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }), {}) });
   const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
   const { FUHRPARK_KEY } = await import("../fuhrpark/repository.js");
   const fz = await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" });

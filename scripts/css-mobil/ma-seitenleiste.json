@@ -1,0 +1,100 @@
+{
+ "mutant": false,
+ "themen": {
+  "hell": {
+   "zeilen": [
+    {
+     "text": "Heute",
+     "top": 73,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Plan5",
+     "top": 117,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Stunden",
+     "top": 161,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Team7",
+     "top": 205,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Tank2",
+     "top": 249,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Material4",
+     "top": 293,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    }
+   ],
+   "fehler": []
+  },
+  "dunkel": {
+   "zeilen": [
+    {
+     "text": "Heute",
+     "top": 73,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Plan5",
+     "top": 117,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Stunden",
+     "top": 161,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Team7",
+     "top": 205,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Tank2",
+     "top": 249,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    },
+    {
+     "text": "Material4",
+     "top": 293,
+     "h": 44,
+     "fs": 14,
+     "rogne": false
+    }
+   ],
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

@@ -157,10 +157,15 @@ describe("R26 · la restauration, ses blobs et ses index", () => {
   });
 
   it("⑥ SAIN — coupée N'IMPORTE OÙ, la restauration ne laisse aucune référence morte", async () => {
-    // On rejoue la restauration une fois par point de coupure possible : à
-    // chaque tour, le magasin repart de la même ruine et l'on s'arrête un
-    // cran plus loin. Après CHAQUE arrêt, la porte de lecture de l'app
-    // (`getFile`) doit trouver tout ce que l'index annonce.
+    // UNE restauration, et l'on photographie le magasin APRÈS CHAQUE écriture :
+    // l'observateur d'écriture est appelé juste après `MEM[key] = val`
+    // (storage.js, sSet), et en démo `MEM` EST le magasin. Chaque photo est
+    // donc l'état exact d'une restauration coupée à cet endroit — l'état réel,
+    // et non plus reconstruit en rejouant tout puis en effaçant les clés
+    // écrites ensuite (244 restaurations complètes : ~10 s seul, et le banc
+    // passait les 20 s du testTimeout sous la charge d'une tranche).
+    // Après CHAQUE arrêt, la porte de lecture de l'app (`getFile`) doit
+    // trouver tout ce que l'index annonce.
     const photo = await sammleBackup();
     const vide = async () => {
       for (const k of Object.keys(MEM)) delete MEM[k];
@@ -168,20 +173,14 @@ describe("R26 · la restauration, ses blobs et ses index", () => {
       await sSet("state:chatindex", []);
     };
     await vide();
-    const ordre = [];
-    setzeSchreibBeobachter((k) => ordre.push(k));
-    await backupWiederherstellen(photo, { rolle: "master" });
-    setzeSchreibBeobachter(null);
+    const coupures = [];
+    setzeSchreibBeobachter(() => { coupures.push(structuredClone(MEM)); });
+    try { await backupWiederherstellen(photo, { rolle: "master" }); } finally { setzeSchreibBeobachter(null); }
+    expect(coupures.length).toBeGreaterThan(0);
 
-    for (let n = 1; n <= ordre.length; n++) {
-      await vide();
-      let ecrites = 0;
-      setzeSchreibBeobachter(() => { ecrites++; });
-      try { await backupWiederherstellen(photo, { rolle: "master" }); } finally { setzeSchreibBeobachter(null); }
-      // Le magasin porte maintenant TOUT ; on rejoue l'arrêt en retirant ce
-      // que les écritures suivantes auraient posé.
-      for (const k of ordre.slice(n)) await sSet(k, null);
-      expect(ecrites).toBeGreaterThan(0);
+    for (let n = 1; n <= coupures.length; n++) {
+      for (const k of Object.keys(MEM)) delete MEM[k];
+      Object.assign(MEM, structuredClone(coupures[n - 1]));
       for (const id of (await sGet("state:fileindex", [])) || []) {
         expect(await getFile(id), "coupure après " + n + " écritures — blob manquant : " + id).toBeTruthy();
       }

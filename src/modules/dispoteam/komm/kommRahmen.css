@@ -75,7 +75,15 @@
   .main:has(#komm-maquette.teamapp)>.mainbar :is(.mbt,.nbell){background:transparent;border-color:color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-elfenbein)}
   .main:has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 var(--sp-3);border-radius:var(--sp-7);border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
   .content:has(#komm-maquette.teamapp)>.zentrale{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+  /* KOMM-11 · inventaire 30 : à 768 « Abwesenheiten » passait SOUS la recherche, la cloche et la sortie (la barre est posée en absolu,
+     ~164 px à droite). La bande réserve cette place et défile avec fondu (ZentraleBand, data-ueberlauf) ; à 1440 rien ne bouge. */
+  .content:has(#komm-maquette.teamapp)>.zentrale{padding-right:180px}
+  .content:has(#komm-maquette.teamapp)>.zentrale{flex-wrap:nowrap}
+  .content:has(#komm-maquette.teamapp)>.zentrale .zentrale-glieder{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   #komm-maquette.teamapp{height:calc(100dvh - 57px)}
+  /* KOMM-11 · inventaire 29 : le bouton Josan « J » (fixe, 56 px, à 16 px du bord) couvrait le micro et la dernière puce de la saisie
+     (768 et 1440). La saisie lui laisse son couloir à droite, seulement quand il est là. */
+  body:has([data-anker="josan-knopf"]) #komm-maquette.teamapp #form{padding-right:60px;box-sizing:border-box}
 }
 
 /* 08.11 KOMM-DESIGN-7 · MJ-K4 (C.rel-dt 6zrh, DÉCIDÉ de A) : sous 430 px de haut (paysage bas : 568×320, 667×375, 844×390, 896×414),
@@ -246,7 +254,7 @@
 #komm-maquette.teamapp .km-pop-schirm{position:fixed;inset:0;z-index:var(--km-schirm-z);background:transparent}
 /* KOMM-10 · contraste ≥ 4,5:1 en clair (A, liste prioritaire 6) — LISTE, RAIL et FIL, comme KOMM-9 dans les rubriques : la teinte de la
    palette assombrie vers la nuit juste assez, jamais une autre couleur. Mêmes valeurs --km-av-* que kommRubriken.css (.km-rubrik). */
-html:not([data-theme=dark]) #komm-maquette.teamapp{--km-av-0:color-mix(in srgb,var(--tm-av-0) 78%,var(--tm-nacht));--km-av-1:color-mix(in srgb,var(--tm-av-1) 60%,var(--tm-nacht));--km-av-2:color-mix(in srgb,var(--tm-av-2) 81%,var(--tm-nacht));--km-av-3:color-mix(in srgb,var(--tm-av-3) 65%,var(--tm-nacht));--km-av-4:color-mix(in srgb,var(--tm-av-4) 56%,var(--tm-nacht));--km-av-5:color-mix(in srgb,var(--tm-av-5) 72%,var(--tm-nacht));--km-av-6:color-mix(in srgb,var(--tm-av-6) 68%,var(--tm-nacht));--km-av-7:color-mix(in srgb,var(--tm-av-7) 72%,var(--tm-nacht));--km-av-8:color-mix(in srgb,var(--tm-av-8) 78%,var(--tm-nacht));--km-av-9:color-mix(in srgb,var(--tm-av-9) 74%,var(--tm-nacht));--km-av-10:color-mix(in srgb,var(--tm-av-10) 67%,var(--tm-nacht));--km-av-11:color-mix(in srgb,var(--tm-av-11) 82%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp{--km-av-0:oklch(from var(--tm-av-0) 0.562 c h);--km-av-1:oklch(from var(--tm-av-1) 0.578 c h);--km-av-2:oklch(from var(--tm-av-2) 0.565 c h);--km-av-3:oklch(from var(--tm-av-3) 0.576 c h);--km-av-4:oklch(from var(--tm-av-4) 0.565 c h);--km-av-5:oklch(from var(--tm-av-5) 0.542 c h);--km-av-6:oklch(from var(--tm-av-6) 0.586 c h);--km-av-7:oklch(from var(--tm-av-7) 0.555 c h);--km-av-8:oklch(from var(--tm-av-8) 0.568 c h);--km-av-9:oklch(from var(--tm-av-9) 0.569 c h);--km-av-10:oklch(from var(--tm-av-10) 0.552 c h);--km-av-11:oklch(from var(--tm-av-11) 0.572 c h)}
 html:not([data-theme=dark]) #komm-maquette.teamapp .row.unread .tm{color:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
 html:not([data-theme=dark]) #komm-maquette.teamapp .badge:not(.dot):not(.urg){background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
 html:not([data-theme=dark]) #komm-maquette.teamapp .bub .due{color:color-mix(in srgb,var(--badge) 75%,var(--tm-nacht))}
@@ -325,3 +333,88 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 #komm-maquette.teamapp #typeRow .typanh{min-height:var(--tap)}
 #komm-maquette.teamapp .km-pop>button[role="menuitem"]{height:auto;min-height:var(--tap)}
 #komm-maquette.teamapp .km-pop{max-height:calc(100dvh - 2 * var(--sp-2));overflow-y:auto}
+
+/* KOMM-10 · Wortlaut 459 (A 15:00Z) : dans la pastille .sel de la barre de mode (Fällig, Baustelle), la liste de la maison remplace le
+   <select> natif ; la pastille porte déjà le cadre — le bouton de la liste s'y fond (pas de double contour). */
+#komm-maquette.teamapp .sel .jw-knopf{border:0;background:transparent;box-shadow:none;padding-left:0;min-height:var(--tap)}
+#komm-maquette.teamapp .dt-feld .jw-knopf{padding:0 var(--sp-3);min-height:var(--tap)}
+
+/* KOMM-10 · charte premium (A 15:05Z, ordre de Wilfrid) : le formulaire « Anforderung an Mitarbeiter » prend le champ de la palette
+   (team-komponenten.css .fld : 46 de haut, rayon 12, liseré --linie-stark, fond --flaeche, focus vert), jamais l'aspect natif ; les cases
+   à cocher sont celles de la palette (.pk : carrées, vert coché, coche dessinée). */
+#komm-maquette.teamapp .dt-anf-neu{gap:var(--sp-3)}
+#komm-maquette.teamapp .dt-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;border:0;margin:0;padding:0}
+#komm-maquette.teamapp .dt-feld>span,#komm-maquette.teamapp .dt-feld>legend{font-size:var(--fs-sm);font-weight:var(--fw-stark,600);color:var(--tx-muted);padding:0}
+#komm-maquette.teamapp .dt-feld :is(input[type=search],textarea),#komm-maquette.teamapp .dt-feld .jw-knopf,#komm-maquette.teamapp .dt-frist .datum-feld{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--ink);font:inherit;font-size:var(--fs-lg);padding:0 var(--sp-3);box-sizing:border-box}
+#komm-maquette.teamapp .dt-feld textarea{padding:var(--sp-2) var(--sp-3);resize:vertical;line-height:1.4}
+#komm-maquette.teamapp .dt-feld :is(input,textarea)::placeholder{color:var(--tx-muted);opacity:1}
+#komm-maquette.teamapp .dt-feld :is(input[type=search],textarea):focus,#komm-maquette.teamapp .dt-feld .jw-knopf:focus-visible,#komm-maquette.teamapp .dt-frist .datum-feld:focus-within{outline:2px solid var(--green);outline-offset:-1px;border-color:transparent}
+#komm-maquette.teamapp .dt-feld .jw{width:100%}
+#komm-maquette.teamapp .dt-frist{display:grid;grid-template-columns:minmax(0,1fr) minmax(7.5rem,auto);gap:var(--sp-2)}
+#komm-maquette.teamapp .dt-feld .jw-knopf:disabled{opacity:.5;cursor:not-allowed}
+#komm-maquette.teamapp .dt-anf-ma{gap:var(--sp-3);padding:0 var(--sp-1);border-radius:var(--sp-2);cursor:pointer}
+#komm-maquette.teamapp .dt-anf-ma:hover{background:var(--hover)}
+#komm-maquette.teamapp .dt-anf-ma input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;margin:0;border-radius:4px;border:2px solid var(--faint);background:var(--flaeche);display:grid;place-items:center;cursor:pointer}
+#komm-maquette.teamapp .dt-anf-ma input:checked{background:var(--green);border-color:var(--green)}
+#komm-maquette.teamapp .dt-anf-ma input:checked::after{content:"";width:5px;height:10px;border:solid var(--flaeche);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#komm-maquette.teamapp .dt-anf-ma input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#komm-maquette.teamapp .dt-anf-fehler{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-2);background:color-mix(in srgb,var(--st-gefahr) 10%,var(--flaeche));color:color-mix(in srgb,var(--st-gefahr) 80%,var(--ink));font-size:var(--fs-sm)}
+#komm-maquette.teamapp .dt-anf-aktionen .btn{min-height:var(--tap);padding:0 var(--sp-4)}
+#komm-maquette.teamapp .dt-frist .datum-feld.leer .datum-anzeige{color:var(--tx-muted)}
+/* … même champ de palette pour l'Umfrage (Frage, Optionen) : rembourrage --sp, rayon 12, 46 de haut, focus vert ; « Mehrere Antworten » en
+   case de palette ; le bouton or aligne son icône sur son texte. */
+#komm-maquette.teamapp .km-umfrage .inp{min-height:46px;height:auto;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--ink);padding:0 var(--sp-3);font-size:var(--fs-lg)}
+#komm-maquette.teamapp .km-umfrage .inp::placeholder{color:var(--tx-muted);opacity:1}
+#komm-maquette.teamapp .km-umfrage .inp:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:transparent}
+#komm-maquette.teamapp .km-mehr{min-height:var(--tap);cursor:pointer}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;margin:0;border-radius:4px;border:2px solid var(--faint);background:var(--flaeche);display:grid;place-items:center;cursor:pointer}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid var(--flaeche);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#komm-maquette.teamapp .btn:has(>svg){display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+#komm-maquette.teamapp .btn>svg{width:18px;height:18px;flex:none}
+/* KOMM-10 · charte premium · émoticônes : neuf colonnes de 44 ne tiennent pas sous 420 — la 9e était rognée (390 : 8 coupées, 320 : 12).
+   La grille passe à la ligne (cases de 44, même taille, même centrage), la feuille reste dans l'écran et défile au-delà. */
+#komm-maquette.teamapp .emojis{grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr));max-height:min(320px,calc(100dvh - 160px));overflow-y:auto;box-sizing:border-box}
+#komm-maquette.teamapp .emojis button{display:grid;place-items:center;line-height:1;padding:0;min-width:0}
+/* KOMM-10 · charte premium · saisie : à 320, « Nachricht eingeben » passait sur deux lignes et sa 2e ligne était rognée (texte 141 px
+   pour 126 de place). Sous 360 px, la rangée resserre ses marges (jetons) : le placeholder tient sur une ligne. */
+@media (max-width:360px){
+  #komm-maquette.teamapp .comp .crow{gap:var(--sp-1);padding-left:var(--sp-1);padding-right:var(--sp-1)}
+  #komm-maquette.teamapp .comp .field textarea{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+}
+/* … et la réponse rapide d'une bulle (« Gelesen und verstanden — bestätigen ») : sur deux lignes, l'icône restait seule à gauche.
+   Icône et texte forment une seule ligne centrée qui passe à la ligne ensemble. */
+#komm-maquette.teamapp .qr button{display:block;height:auto;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);text-align:center;line-height:1.35}
+#komm-maquette.teamapp .qr button>svg{display:inline-block;vertical-align:-0.2em;margin-right:var(--sp-2)}
+/* KOMM-10 · C dt n°4 (A 15:37Z) : la marge haute du cadre (l.6, -22px) n'annulait le rembourrage de .content qu'au-dessus de 1020 px.
+   Mesuré : .content a 22 en haut au-dessus de 1020, 16 de 561 à 1020, 10 jusqu'à 560 — avec -22 partout, le cadre glissait de 6 px SOUS la
+   mainbar (761–1020 : en-tête du fil rogné) et chevauchait de 6 à 12 px la barre Kommunikation (≤ 760). La marge suit le rembourrage. */
+@media (max-width:1020px){#komm-maquette.teamapp{margin-top:-16px}}
+@media (max-width:560px){#komm-maquette.teamapp{margin-top:-10px}}
+/* KOMM-11 · inventaire 33 : en sombre, la barre « n ungelesene Nachricht » traversait le fil en gris clair (--tm-auf-nacht à 35 %).
+   Séparateur discret : un voile à peine plus clair que le fond nuit ; la pastille centrale garde sa lecture. */
+[data-theme=dark] #komm-maquette.teamapp .unreadbar{background:color-mix(in srgb,var(--tm-auf-nacht) 7%,transparent)}
+/* KOMM-11 · inventaire 40 : « Auf diesem Gerät aktivieren › » était centré, chevron renvoyé à la ligne (320, 768 : colonne de 176 px).
+   Aligné à gauche et sur UNE ligne comme à 390 et 1440 ; dans une colonne trop étroite, le corps suit sa largeur (cqi), sans rogner. */
+#komm-maquette.teamapp .banner .t{container-type:inline-size;min-width:0}
+#komm-maquette.teamapp .banner .t button{display:block;text-align:start;white-space:nowrap;font-size:min(1em,6.9cqi);max-width:100%}
+/* KOMM-11 · inventaire 36 : la rangée des types (Nachricht … Erinnerung, Dringend, Anhang) coupée à droite (« Dr… ») sans indice :
+   fondu du côté qui continue, comme .xs.ovf de la palette (data-ueberlauf posé par gemeinsam/ueberlauf.js). */
+#komm-maquette.teamapp #typeRow[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+#komm-maquette.teamapp #typeRow[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+#komm-maquette.teamapp #typeRow[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+/* KOMM-11 · ⌄ du sondage dans MA bulle : l'heure (.meta, flottante, AVANT le sondage dans le DOM) montait en haut à droite, sous le ⌄
+   du menu de la bulle. Dans une bulle de sondage, l'heure se range sous le sondage, à droite, comme dans les autres bulles. */
+#komm-maquette.teamapp .bub:has(>.poll){display:flex;flex-direction:column}
+#komm-maquette.teamapp .bub:has(>.poll)>.poll{order:1}
+#komm-maquette.teamapp .bub:has(>.chev):has(>.poll)>.poll>.q{padding-right:var(--sp-6,28px)}
+#komm-maquette.teamapp .bub:has(>.poll)>.meta{order:2;float:none;align-self:flex-end;margin-top:var(--sp-1)}
+#komm-maquette.teamapp .bub:has(>.poll)>.qr{order:3}
+/* KOMM-11 · carte Termin à 320 : .event de la palette a min-width 270 ; dans une bulle de 262 (320 px) elle débordait de 24 px
+   (« Halle 1 » collé au bord, « 1 » seul à la ligne). Elle prend au plus la largeur de la bulle ; le texte passe à la ligne entre les mots. */
+#komm-maquette.teamapp .bub .event{min-width:min(270px,100%);max-width:100%;box-sizing:border-box}
+#komm-maquette.teamapp .bub .event>.t{min-width:0;overflow-wrap:break-word}
+/* KOMM-11 · inventaire 31 : les avatars étaient mélangés vers la nuit (color-mix --tm-nacht) — la teinte tournait (saumon → terre cuite,
+   lavande → violet foncé). Désormais la teinte et la saturation de la palette sont GARDÉES (oklch relatif) ; seule la luminosité descend,
+   juste assez pour 4,6:1 sous le blanc (AA). Valeurs L calculées une fois par teinte (--tm-av-0…11), mêmes dans kommRubriken.css. */

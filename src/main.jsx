@@ -159,12 +159,13 @@ import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-ver
 // 16.10.2026 (ordre de Wilfrid) : la main qui travaille retient le
 // rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
 aktivitaetBewachen();
-// 05.11.2026 · Lot E5 — « app complète » : le retour de la mise à jour, et le
-// geste « ziehen zum Aktualisieren » de l'app installée (modules/pwa/).
+// 05.11.2026 · Lot E5 — « app complète » : le retour de la mise à jour (modules/pwa/).
+// 08.11.2026 · Wilfrid : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
+// « ziehen zum Aktualisieren » n'est plus posé, nulle part ; le geste natif reste coupé
+// (overscroll-behavior-y:none sur html/body, styles.js). Banc e5-app-komplett.
 import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js";
-import { ziehenZumAktualisierenInstallieren } from "./modules/pwa/ziehenZumAktualisieren.js";
 if (typeof window !== "undefined") {
-  const e5Start = () => { updateHinweisZeigen(); ziehenZumAktualisierenInstallieren(); };
+  const e5Start = () => { updateHinweisZeigen(); };
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", e5Start, { once: true }); else e5Start();
 }
 

@@ -44,6 +44,10 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
    qui défile) gardait le flex:1 de .mx-btn.gold → base 0 → « 112 » écrasé à 19 px. Il garde sa hauteur (flex:none)
    et au moins --mx-ziel. La croix « Schließen » (.mx-x, 34) : zone invisible centrée --mx-ziel (M20). */
 .maapp .mx-q-blatt .mx-sh-b > .mx-btn{flex:none;min-height:var(--mx-ziel)}
+/* 2c (C, css2 pdan) : EN SOMBRE, le bouton principal des feuilles de 2b (.mx-btn.pri = --mx-nacht) se fondait dans la
+   feuille (1,12:1). Il prend l'or de la palette (comme « Urlaub beantragen ») : fond ≥ 3:1 sur la
+   feuille, texte ≥ 4,5:1 sur le fond (sonde ma-ln-blatt, état « kontrast »). En clair : inchangé. */
+html[data-theme="dark"] .maapp .mx-q-blatt .mx-sh-f .mx-btn.pri{background:var(--akzent);color:var(--auf-akzent)}
 .maapp .mx-q-blatt .mx-sh-h .mx-x{position:relative}
 .maapp .mx-q-blatt .mx-sh-h .mx-x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 .maapp details.mx-q-stretch > summary{position:relative}
@@ -57,7 +61,7 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-mnav button.mx-q-ziel{width:${ZIEL};height:${ZIEL};padding:calc((${ZIEL} - var(--sp-6)) / 2);margin:calc((var(--sp-6) - ${ZIEL}) / 2);background-clip:content-box}
 .maapp .mx-wk-c.mx-q-wk b{line-height:1.2}
 .maapp .mx-sd-links.mx-q-links{align-items:stretch}
-.maapp .mx-sd-links.mx-q-links button{height:auto;min-height:calc(var(--sp-6) + var(--sp-2));padding:var(--sp-2);text-align:center;line-height:1.25;min-width:0;overflow-wrap:break-word;hyphens:manual}
+.maapp .mx-sd-links.mx-q-links button{height:auto;min-height:calc(var(--sp-6) + var(--sp-2));padding:var(--sp-2);text-align:start;line-height:1.25;min-width:0;overflow-wrap:break-word;hyphens:manual}
 .maapp .mx-sd-links.mx-q-links button svg{flex:none}
 /* 44 px de cible (règle de la maison) sans bouger la page ni le rond de 40 : bord transparent de 2, fond au padding-box,
    marge négative (40 − 44) / 2. */
@@ -79,6 +83,56 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
    --mx-gold-tief (= --ma-gold-hell, 8,54:1 sur le fond sombre). */
 html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGoldText}}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
+/* MA-DESIGN-2c (CHARTE PREMIUM) : l'émoticône de la palette (Emo.jsx) — même boîte partout (--mx-ic-m, glyphe aux 5/6),
+   police d'émoticône nommée (aucun carré vide), centrée sur la ligne (middle), jamais rétrécie dans un flex. */
+.maapp .mx-emo{display:inline-flex;align-items:center;justify-content:center;width:var(--mx-ic-m);height:var(--mx-ic-m);font-size:calc(var(--mx-ic-m) * 5 / 6);flex:none;line-height:1;vertical-align:middle;font-style:normal;font-weight:400;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* Variante texte (Emo text) : un signe que la maquette dessine en GLYPHE noir (⚠ de « Problem … melden », dk-plan.png). */
+.maapp .mx-emo.mx-emo-t{font-family:inherit;font-size:inherit;color:currentColor}
+/* MA-DESIGN-2c (CHARTE PREMIUM) : les champs de la palette (.mx-fld) — les champs de date et d'heure de la maison (DatumFeld,
+   ZeitFeld de KOMM-11) prennent la forme de l'input de la palette (46 de haut = cible + 2, rayon 12 = (r-s + r-m) / 2, liseré --linie, fond --flaeche, texte --tinte) ; l'input natif
+   remplit le cadre, sans liseré propre. États, en clair comme en sombre (jetons seulement) : focus → --akzent ;
+   erreur (aria-invalid) → --st-gefahr ; désactivé → fond --grund, texte --tx-muted ; lecture seule → liseré pointillé. */
+.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit){display:flex;width:100%;height:calc(var(--mx-ziel) + var(--sp-1) / 2);min-height:var(--mx-ziel);border-radius:calc((var(--r-s) + var(--r-m)) / 2);box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--linie);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-lg);font-weight:400}
+.maapp .mx-fld :is(.mx-q-datum input[type=date],.mx-q-zeit input[type=time]){position:absolute;inset:0;width:100%;height:100%;min-height:var(--mx-ziel);padding:0 var(--sp-3);border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
+.maapp .mx-fld :is(.mx-q-datum input[type=date],.mx-q-zeit input[type=time]):focus{background:transparent;color:var(--tinte);box-shadow:none}   /* transparent : l'anneau du cadre (focus, erreur) reste visible */
+.maapp .mx-fld :is(.mx-q-datum .datum-anzeige,.mx-q-zeit .zeit-anzeige){color:var(--tinte);font-size:var(--fs-lg)}
+.maapp .mx-fld :is(.mx-q-datum.leer .datum-anzeige,.mx-q-zeit.leer .zeit-anzeige){color:var(--tx-muted)}
+.maapp .mx-fld :is(.mx-q-datum .datum-icon,.mx-q-zeit .zeit-icon){color:var(--tx-muted);opacity:1;display:inline-flex}
+.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):focus-within{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--akzent)}
+.maapp .mx-fld :is(input,textarea)[aria-invalid="true"],.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--st-gefahr)}
+.maapp .mx-fld :is(input,textarea):disabled,.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit).aus{background:var(--grund);color:var(--tx-muted);opacity:1;cursor:not-allowed}
+.maapp .mx-fld :is(input,textarea):read-only:not([type=date]):not(:disabled){box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--linie);background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
+.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[readonly]){background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
+/* 2c (inventaire n°24) : « Datei wählen & hochladen » tient sur une ligne à 390 (le libellé ne se replie pas)… */
+.maapp .mx-q-einzeilig{white-space:nowrap}
+/* 2c (A 17:41Z, porte bureau du Plan 7,43 % → < 5) : le Plan au bureau comme dk-plan.png. « .maapp:has(.mx-side) » = le bureau
+   (la barre latérale n'existe qu'à ≥ 1024 px) ; le téléphone ne bouge pas.
+   · colonnes 1,3 : 1 (dk-plan : 547 / 421 CSS ; la coque partagée garde 1,25 : 1 pour les autres écrans) ;
+   · Ablehnen / Noch unsicher / Bestätigen : la grille 1 : 1 : 1,35 de la maquette (la rangée flexible de 2b reste au téléphone) ;
+   · la colonne détail : 14 de marge comme la carte de la maquette (au lieu des 22 latéraux des feuilles), le pied y colle ;
+   · PSA : icône et marge plus serrées, les libellés tiennent sur trois lignes comme l'image. */
+.maapp:has(.mx-side) .mx-page.mx-q-plan{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sc-a{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:calc(var(--sp-1) * 1.5);padding:0 calc(var(--sp-2) + var(--sp-1) / 2) calc(var(--sp-2) + var(--sp-1) / 2) var(--sp-4)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sc-a .mx-sa{min-width:0;padding:0 calc(var(--sp-1) * 1.5);gap:calc(var(--sp-1) * 1.5);font-size:var(--mx-fs-md)}
+.maapp:has(.mx-side) .mx-q-plan .mx-card>.mx-sd-in{padding:calc(var(--sp-3) + var(--sp-1) / 2) calc(var(--sp-3) + var(--sp-1) / 2) var(--sp-1)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button{padding:calc(var(--sp-1) * 1.5);gap:var(--sp-1)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button svg{width:calc(var(--sp-3) + var(--sp-1) / 2);height:calc(var(--sp-3) + var(--sp-1) / 2)}
+/* « Route » est un lien (a.mx-mini) : l'encre du bouton, jamais le bleu du navigateur (dk-plan.png). */
+.maapp a.mx-mini{color:var(--tinte);text-decoration:none}
+/* 2c (recette APRÈS-A) : le nom d'un bouton-icône aussi en TEXTE, masqué à l'œil (flèches de semaine du Plan) — la
+   recette et les lecteurs le trouvent ; le dessin ne bouge pas. */
+.maapp .mx-q-sr{position:absolute;inline-size:0;block-size:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 2c : Unterkunft du Plan — le numéro de la maison en lien tel: à l'encre du texte, souligné au liseré (pas le bleu du navigateur). */
+.maapp .mx-q-uk .mx-kv2 a{color:inherit;text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:calc(var(--sp-1) / 2)}
+.maapp .mx-q-uk .mx-kv2 a:focus-visible{outline:calc(var(--sp-1) / 2) solid var(--akzent);outline-offset:calc(var(--sp-1) / 2);border-radius:calc(var(--sp-1) / 2)}
+/* … et pour qu'elle tienne entière (rien de rogné, 320 compris), le pied de la feuille LN empile ses deux boutons,
+   l'action principale au-dessus, chacun sur toute la largeur. */
+.maapp .mx-sh-f.mx-q-stapel{flex-direction:column-reverse}
+.maapp .mx-sh-f.mx-q-stapel .mx-btn{flex:none;width:100%}
+.maapp .mx-q-fehler{margin:0;color:var(--st-gefahr);font-size:var(--fs-md);font-weight:500}
+/* A 08.11 (porte bureau, dk-stunden.png, protocole 1285 × 1,069) : au bureau seulement, le chiffre du héros Stunden
+   reprend la taille de l'image (« 31:55 » ≈ 108 px CSS de large, contre 80) ; le téléphone et les autres écrans ne changent pas. */
+.maapp:has(.mx-side) .mx-q-stunden .mx-hero h2{font-size:calc(var(--mx-fs-5xl) * 4 / 3)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,

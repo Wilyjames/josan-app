@@ -7,7 +7,7 @@
 //  filtrer, nommer et bâtir la demande de « stellen » ; le serveur juge tout
 //  (droit Dispo, type, Frist obligatoire, destinataires avec compte).
 // ============================================================
-import { ANFORDERUNG_TYP, neueAnforderungId } from "./index.js";
+import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js";
 
 /** Les filtres du panneau (maquette : Alle · Überfällig · Heute & morgen). */
 export const ANFORDERUNG_FILTER = Object.freeze([
@@ -109,3 +109,6 @@ export function anforderungEntwurf({ typ, fristLokal, maIds, text = "", punkte =
   if (bezug && typeof bezug.konv === "string" && bezug.konv) details.bezug = { konv: bezug.konv, ...(bezug.nachricht ? { nachricht: String(bezug.nachricht) } : {}) };
   return { fehler, anfrage: fehler.length ? null : { id, typ, frist, an, details } };
 }
+
+/** Charte 15:05Z (KOMM-10) : les heures proposées pour la Frist (liste de la maison, plus de datetime-local natif) — 06:00 → 20:00, par demi-heure. */
+export const FRIST_ZEITEN = Object.freeze(Array.from({ length: 29 }, (_, i) => String(6 + Math.floor(i / 2)).padStart(2, "0") + (i % 2 ? ":30" : ":00")));
