@@ -26,7 +26,10 @@ try {
     if (await pa.$(".pw-tile")) await pa.$eval(".pw-tile", (e) => e.click());
     await pa.waitForSelector('[data-view="showroom"]', { state: "attached", timeout: 60000 });
     await pa.$eval('[data-view="showroom"]', (e) => e.click());
-    await pa.waitForSelector("#komm-maquette.teamapp", { timeout: 30000 });
+    await pa.waitForTimeout(600);
+    for (const a of ["zentrale.kommunikation.showroom", "zentrale.kommunikation.team.showroom"]) await klick(pa, a);
+    await pa.waitForSelector("#komm-maquette.teamapp", { state: "attached", timeout: 30000 });
+    await pa.$eval("#komm-maquette", (e) => e.scrollIntoView());
     await pa.waitForTimeout(1500);
     for (const [vue, rail] of [["chats", null], ["mitteilungen", "bell"], ["antraege", "antr"]]) {
       if (rail) await klick(pa, "team.rail." + rail); else await klick(pa, "team.zeile.team");

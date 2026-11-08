@@ -229,3 +229,19 @@ DÉCIDÉ :
 - BS-014 (fil de chantier) pas encore dans la liste Team : wochenFaeden(week) n'est pas dans les props de Team — à faire (jeton L6139 suffit : passer `week`).
 Porte (horloge 12.11.2026 10:00) : voir RENDU ; rouges restants surtout ph-chat-offen, dk-cockpit, BS-014, tailles de la conversation.
 Outil 768/1024 clair/sombre : scripts/maquette/team-breiten.mjs <sortie>.
+
+## KOMM-DESIGN-3 → KOMM-DESIGN-4 — RECYCLE (08.11, ~05:55Z), reprendre ICI
+Porte (strict team-palette-porte.mjs | tolérant ecart.cjs --tolerance 3 de b937a3e4f9, ordre de A ; seuils sur le tolérant) :
+dk-chats 15,72 | 12,76 · dk-mitteilungen 14,51 | 11,57 · dk-postfach 13,01 | 9,13 · dk-aufgaben 10,77 | 8,50 · dk-antraege 15,04 | 12,30 ·
+dk-anforderungen 14,28 | 11,27 · dk-einstellungen 10,67 | 8,33 · dk-profil 13,11 | 11,06 · dk-cockpit 30,16 | 26,82 ·
+ph-chats 19,88 | 18,21 · ph-chat-offen 31,12 | 28,13 · ph-mitteilungen 12,94 | 7,27 ok · ph-postfach 16,11 | 13,21 · ph-aufgaben 7,02 | 5,95 ok ·
+ph-antraege 22,72 | 20,36 · ph-anforderungen 18,82 | 16,15. Images : KOMM-DESIGN/palette-porte-3-*.png, breiten-768-1024.png.
+Mesure tolérante : découper l'image porte (maquette | app | diff, tiers) puis ecart.cjs <ref> <app> <diff> <seuil> 24 --tolerance 3.
+À FAIRE, dans l'ordre du gain :
+1. La cloche du monde dev compte 72 (rail + Kopfleiste) : state:notifv2 du harnais n'est pas kw.mitteilungen (seedeDemoNotifications passe
+   par demoSeed patché, mais une autre source remplit la clé) — trouver qui sSet KV_NOTIF_V2_KEY sous ?dev=dispo. Toast « Neue Benachrichtigung » :
+   App.jsx ~L1481 (seedeDemoNotifications) → jeton A, ou couper l'arrivée sous welt=komm dans notifications/.
+2. ph-chat-offen / ph-chats : la vue téléphone (mobnav de la maquette absent : Chats · Postfach · Mitteilungen · Profil en bas ; data-view thread).
+3. Ligne BS-014 Nordring (fil de chantier) : passer `week` par L6139 (jeton déjà à moi) → wochenFaeden(week) dans chatZeilen.
+4. Tailles de la conversation (bulles, en-tête) ; dk-cockpit = Team monté dans la coque (hauteur, Kopfleiste).
+5. Sombre : le thème de l'app est un interrupteur, pas prefers-color-scheme → team-breiten.mjs doit l'activer (chercher la clé du thème).
