@@ -5,7 +5,7 @@
 //  Das Muster der Maison : `.modal-bg` / `.modal` (Tastenblatt, Datencenter).
 // ============================================================
 import { memo, Profiler, useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; // même ligne : les ancres du relevé citent des numéros de ligne
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "../../chat/components/ChatAnhang.jsx";
@@ -166,7 +166,7 @@ function VerweisKarte({ v, quellen, onOeffnen }) {
   const r = verweisAufloesen(v, quellen);
   const weg = r.da === false;
   return (
-    <button type="button" className={"dt-verweis" + (weg ? " dt-weg" : "")} disabled={weg || !r.ziel} onClick={() => onOeffnen(r.ziel)}
+    <button type="button" className={"dt-verweis" + (weg ? " dt-weg" : "")} disabled={weg || !r.ziel} title={weg ? tt("Nicht mehr vorhanden") : !r.ziel ? tt("Kein Ziel zum Öffnen") : undefined} onClick={() => onOeffnen(r.ziel)}
       data-anker={"dispoteam.verweis." + v.typ}>
       <span className="dt-verweis-ic" aria-hidden="true"><DtIcon name={"v-" + v.typ} groesse={18} /></span>
       <span className="dt-verweis-text"><span className="dt-verweis-typ">{tt(VERWEIS_WORT[v.typ] || v.typ)}</span><b>{v.label}</b>
@@ -238,7 +238,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
         {empf && <div className="dt-empf-kopf"><span className="dt-empf-marke"><DtIcon name="empfehlung" groesse={13} />{tt("Empfehlung")}</span>{m.titel && <b className="dt-empf-t">{m.titel}</b>}</div>}
         {art === "aufgabe" && <div className="dt-aufgabe-karte"><b className="dt-empf-t">{m.titel}</b>
           {m.faellig && <span className="dt-faellig">{tt("fällig")} {datumZeit(m.faellig)}</span>}</div>}
-        {art === "audio" && <div className="dt-audio"><AudioBlase audio={m.audio} tt={tt} /></div>}
+        {art === "audio" && <div><AudioBlase audio={m.audio} tt={tt} /></div>}
         {m.text && art !== "audio" && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className={"dt-text" + (gross ? " dt-text-gross" : "")}>{gross ? m.text : <TextMitFormat text={m.text} />}</div>}
         {art === "frage" && <div className="dt-frage" role="group" aria-label={tt("Antworten")}>
           {mein
@@ -246,7 +246,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
               : <span className="dt-antwort-wartet">{tt("Noch keine Antwort")}</span>)
             : (m.antworten || []).map((a) => (
               <button key={a} type="button" className={"dt-antwort" + (m.antwort && m.antwort.wert === a ? " an" : "")} aria-pressed={!!(m.antwort && m.antwort.wert === a)}
-                disabled={busy || !!(m.antwort && m.antwort.gesehen)} onClick={() => onAntwort(m, a)}>{a}</button>))}
+                disabled={busy || !!(m.antwort && m.antwort.gesehen)} title={m.antwort && m.antwort.gesehen ? tt("Schon beantwortet") : undefined} onClick={() => onAntwort(m, a)}>{a}</button>))}
           {!mein && m.antwort && <span className="dt-art-zeit">{m.antwort.gesehen ? tt("gesehen") : tt("änderbar, bis es gesehen wird")}</span>}
         </div>}
         {m.verweis && <VerweisKarte v={m.verweis} quellen={quellen} onOeffnen={onVerweis} />}
@@ -556,7 +556,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
         </div>
         {(art === "empfehlung" || art === "aufgabe") && <input className="inp dt-titel" maxLength={TITEL_MAX} placeholder={tt(art === "aufgabe" ? "Titel der Aufgabe" : "Titel der Empfehlung")} value={titel} onChange={(e) => setTitel(e.target.value)} />}
         {art === "empfehlung" && bezug && bezug.view && <label className="dt-bezug-wahl"><input type="checkbox" checked={mitBezug} onChange={(e) => setMitBezug(e.target.checked)} /><span>{tt("Bezug auf diesen Bildschirm")}: <b>{tt(bezug.titel || bezug.view)}</b></span></label>}
-        {art === "aufgabe" && <div className="dt-felder"><label>{tt("Fällig am")}<input type="date" className="inp" value={faelligTag} onChange={(e) => setFaelligTag(e.target.value)} /></label>
+        {art === "aufgabe" && <div className="dt-felder"><label>{tt("Fällig am")}<DatumFeld className="inp" value={faelligTag} onChange={(e) => setFaelligTag(e.target.value)} /></label>
           <label>{tt("Uhrzeit")}<input type="time" className="inp" value={faelligZeit} disabled={!faelligTag} onChange={(e) => setFaelligZeit(e.target.value)} /></label></div>}
         {art === "frage" && <div className="dt-antworten-edit" data-anker="dispoteam.frage.antworten">
           {antworten.map((a, i) => <input key={i} className="inp" maxLength={40} value={a} aria-label={tt("Antwort") + " " + (i + 1)}
@@ -564,7 +564,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           {antworten.length < ANTWORTEN_MAX && <button type="button" className="dt-art" onClick={() => setAntworten([...antworten, ""])}><DtIcon name="plus" groesse={14} />{tt("Antwort")}</button>}
           {antworten.length > 2 && <button type="button" className="dt-art" onClick={() => setAntworten(antworten.slice(0, -1))}>−</button>}
         </div>}
-        {art === "erinnerung" && <div className="dt-felder"><label>{tt("Am")}<input type="date" className="inp" value={erinTag} onChange={(e) => setErinTag(e.target.value)} /></label>
+        {art === "erinnerung" && <div className="dt-felder"><label>{tt("Am")}<DatumFeld className="inp" value={erinTag} onChange={(e) => setErinTag(e.target.value)} /></label>
           <label>{tt("Um")}<input type="time" className="inp" value={erinZeit} onChange={(e) => setErinZeit(e.target.value)} /></label>
           <div className="dt-fuer" role="radiogroup" aria-label={tt("Für wen")}>
             <button type="button" role="radio" aria-checked={!fuerMich} className={"dt-art" + (!fuerMich ? " an" : "")} onClick={() => setFuerMich(false)}>{tt("Für")} {name}</button>

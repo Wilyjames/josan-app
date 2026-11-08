@@ -224,4 +224,54 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   ${V} .btn-prim,${V} .btn-ghost,${W}>.lnw-akte-fehlt .btn-prim{min-height:var(--tap)}
   ${V} ${ANK("lnw.pflicht-offen")}>.lnwv-warn-zeile,${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li{padding:10px 14px}
 }
+
+/* == ANKER-css-seite-ln-navigation == 08.11.2026, CSS page par page avec le propriétaire (« corrige juste les défauts
+   de navigation, va à l'écran Leistungsnachweis »). Les cinq Bereiche (Eingang & Prüfung … Qualität & Archiv) :
+   la phrase de chaque Bereich s'enroulait sur cinq lignes dans une colonne de 92 px, coincée entre l'icône et le
+   compteur posé en absolu ; la tuile montait à 151 px. Désormais une tête d'une ligne (icône, titre, compteur à
+   droite), la phrase dessous sur toute la largeur de la tuile, entière (plus de rognage à deux lignes).
+   Au téléphone la phrase était retirée (display:none) : elle revient, une tuile par ligne.
+   L'état « an » (navy) de la maison ne change pas. Ni position collante, ni z-index, ni transform. */
+.shell ${LN} .ln-bereiche>.ln-bereich{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"ic t z" "u u u";align-items:center;column-gap:10px;row-gap:6px;min-height:0;padding:12px 14px}
+.shell ${LN} .ln-bereiche>.ln-bereich>.mod-bereich-text{display:contents}
+.shell ${LN} .ln-bereiche>.ln-bereich .mod-bereich-ic{grid-area:ic;width:32px;height:32px;border-radius:10px}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-card-t{grid-area:t;padding:0;min-width:0}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-zahl{grid-area:z;position:static;align-self:center}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-unter{grid-area:u;display:block;-webkit-line-clamp:unset;overflow:visible}
+@media (max-width:560px){
+.shell ${LN} .ln-bereiche{grid-template-columns:1fr}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-unter{display:block}
+}
+/* ---- fin ANKER-css-seite-ln-navigation ---- */
+
+/* == ANKER-css-seite-ln-ordnung == 08.11.2026, le propriétaire : « dans tout Leistungsnachweis tout a l'air touffu
+   et désordonné ». Rien n'est retiré ni caché, l'ordre se fait par le poids :
+   ① les tuiles de chiffres (.kpis) ne s'empilent plus en pavés : une seule bande calme, chiffres séparés par un filet ;
+   ② la tête (.ln-kopf) se resserre : moins de vide, anneau plus petit, même contenu ;
+   ③ dans une rangée de gestes, UN seul geste plein, à l'encre (le geste vert « faire ») ; les autres sur la surface
+      avec leur filet ; « LN selbst hochladen » prend la même forme que ses voisins au lieu d'un lien flottant ;
+   ④ « Details & Aktionen » cesse d'être un aplat d'or à chaque ligne : filet d'or, encre d'or. */
+.shell ${LN} .kpis{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
+.shell ${LN} .kpis>.kpi{flex:1 1 160px;min-width:0;margin:0;padding:12px 18px;border:0;border-left:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none;gap:2px}
+.shell ${LN} .kpis>.kpi:first-child{border-left:0}
+.shell ${LN} .kpis>.kpi.klickbar:hover{background:var(--flaeche-tief);box-shadow:none}
+.shell ${LN} .kpis>.kpi .kv{font-size:var(--t-display);line-height:var(--lh-eng)}
+.shell ${LN} .kpis>.kpi .kl{font-size:var(--t-mikro)}
+.shell ${LN} .ln-kopf{padding:var(--sp-5);min-height:0}
+.shell ${LN} .ln-kopf .ln-kopf-titel{font-size:var(--t-display)}
+.shell ${LN} .ln-kopf .ln-kopf-ring{width:84px;height:84px;grid-template-columns:68px;padding:6px}
+.shell ${LN} .rowbtns{gap:var(--sp-2);align-items:center}
+.shell ${LN} .rowbtns>.btn-mini:not(.green):not(.red):not(.danger):not(.amber){background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie-stark);box-shadow:none}
+.shell ${LN} .rowbtns>.btn-mini:not(.green):not(.red):not(.danger):not(.amber):hover{border-color:var(--akzent);background:var(--flaeche)}
+.shell ${LN} .rowbtns>.btn-mini.green,.shell ${LN} .btn-mini.green{background:var(--tinte);color:var(--flaeche);border:1px solid var(--tinte)}
+.shell ${LN} .rowbtns>.linkbtn{display:inline-flex;align-items:center;padding:7px 13px;border:1px solid var(--linie-stark);border-radius:var(--r-voll);background:var(--flaeche);color:var(--tinte);text-decoration:none;line-height:var(--lh-eng)}
+.shell ${LN} .rowbtns>.linkbtn:hover{border-color:var(--akzent)}
+.shell ${LN} .btn-mini.rf-ln-aktion{background:var(--flaeche);border-color:var(--akzent);color:var(--akzent-tx)}
+.shell ${LN} .btn-mini.rf-ln-aktion:hover{background:var(--akzent-weich)}
+@media (max-width:620px){
+.shell ${LN} .kpis>.kpi{flex:1 1 50%;border-left:0;border-top:1px solid var(--linie-weich)}
+.shell ${LN} .kpis>.kpi:nth-child(-n+2){border-top:0}
+.shell ${LN} .kpis>.kpi:nth-child(2n){border-left:1px solid var(--linie-weich)}
+}
+/* ---- fin ANKER-css-seite-ln-ordnung ---- */
 `;

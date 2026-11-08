@@ -91,11 +91,12 @@ function demoStart() {
         mitglieder: [{ id: ICH, verwalter: true }, { id: "demo-tim", verwalter: false }, { id: "demo-cem", verwalter: false }] },
     ],
     nachrichten: [
+      { id: "demo-n0", gruppe: "demo-g1", von: "demo-eva", text: "Neue Absperrregel am Bahnübergang Süd: Schranke nur mit zweitem Posten öffnen. Bitte bestätigen.", bestaetigung: true, am: t(70), zurueckgezogen: false },
       { id: "demo-n1", gruppe: "demo-g1", von: ICH, text: "Ab Montag gilt in Halle 3 Helmpflicht auch im Lagerbereich. Bitte lesen und bestätigen.", bestaetigung: true, am: t(20), zurueckgezogen: false },
       { id: "demo-n2", gruppe: "demo-g1", von: "demo-anna", text: "Verstanden, Helme liegen am Eingang.", bestaetigung: false, am: t(18), zurueckgezogen: false },
       { id: "demo-n3", gruppe: "demo-g2", von: "demo-tim", text: "Gerüst steht, Abnahme morgen 7:30 Uhr.", bestaetigung: false, am: t(3), zurueckgezogen: false },
     ],
-    bestaetigungen: [{ nachricht: "demo-n1", profil: "demo-anna", am: t(17) }],
+    bestaetigungen: [{ nachricht: "demo-n1", profil: "demo-anna", am: t(17) }, { nachricht: "demo-n0", profil: ICH, am: t(66) }],
   };
 }
 const st = () => (demoStand || (demoStand = demoStart()));

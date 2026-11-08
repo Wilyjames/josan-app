@@ -636,7 +636,7 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));
 const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
-const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx"));
+const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx")); const MaTeamKanaele=faul(()=>import("../modules/chat/maKanaele/MaTeamKanaele.jsx")); const MaGruppenNachweise=faul(()=>import("../modules/chat/components/TeamGruppen.jsx").then(m=>({default:m.GruppenNachweise}))); import { BrettAlsKanal } from "../modules/anschlaege/brettKanal.js";   // ma-v22-k5 J1 (jeton fyqo) : Team MA — Gruppen, Sakra-Kanal, Brett als Kanal, Nachweise
 // Wortlaut 526 ③ : les LN zugeordnet au pied de chaque Kasten du Wochenplan.
 const KastenLeistungsnachweise=faul(()=>import("../modules/ln/components/LnNachweisListe.jsx").then((m)=>({default:m.KastenLeistungsnachweise})));
 // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — l'hôte du document chez le
@@ -19792,7 +19792,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
         <div>{(()=>{const h=new Date().getHours();
           return <div className="ma-gruss md-hi" data-anker="ma-gruss"><b>{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}{name?", "+String(name).split(" ")[0]:""}</b></div>;})()}
-          <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div><MaCab.KopfZeile/></div></div>
+          <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div><MaCab.KopfZeile nurLesen={nurLesen}/></div></div>
       <div className="mahead-r">{/* 07.11 T2-a v20 : le Profil passe sur l avatar de l en-tête (jeton A J2) */}<button type="button" className="iconbtn ma-avatar no-print" data-anker="ma-avatar" title={tt("Profil")} aria-label={tt("Profil")} aria-pressed={tab==="profil"} onClick={()=>setTab("profil")}>{String(name||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?"}</button>
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>
@@ -21427,7 +21427,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
         ne monte pas le bouton quand `quittiert` est faux, et `quittiert` est
         faux exactement sous `viewAs`. Rien à ajouter : la garde existante EST
         la bonne, et la redoubler ferait deux règles pour un seul fait. */}
-    <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/>{seg==="team"&&<AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast}/>}
+    <BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/></BrettAlsKanal>{seg==="team"&&<MaTeamKanaele data={data} name={name} me={me} toast={toast} nurLesen={nurLesen}/>}{seg==="team"&&<AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast}/>}
     {seg==="team"?(
       <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.seg==="fd"){setSeg("fd");return;}if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
     ):seg==="fd"?(<MaChatSchichten fuerDich data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):seg==="gs"?(<MaChatSchichten gesendet data={data} name={name} me={me} msgs={msgs} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):(<>
@@ -21786,7 +21786,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
             {z.stand==="laeuft_ab"&&<span className="wchip amber">{tt("noch")} {z.tage} {tt("Tage")}</span>}
             {z.notiz&&<span className="fns">{z.notiz}</span>}
           </div>))}
-    </Sec>
+    {!viewAs&&<MaGruppenNachweise tt={tt}/>}</Sec>{/* ma-v22-k5 J3 (jeton fyqo) : les Lesebestätigungen du Team-Chat comme Nachweis ; jamais sous viewAs : la RPC lit le compte connecté */}
     {/* ============================================================
         24.09.2026, ordre de Wilfrid : « la barre d en haut doit etre enlevee,
         ou on einstellen la police etc., et tous ces Einstellungen doivent

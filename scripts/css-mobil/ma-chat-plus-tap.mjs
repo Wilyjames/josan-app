@@ -7,6 +7,7 @@
 //   klammer-schnitt  le 📎 sort de la rangée (bord gauche ou droit) ou son contenu déborde de sa boîte
 //   klammer-verdeckt l'élément au centre du 📎 n'est pas le 📎
 //   quer             défilement horizontal de la page
+//   unter-tabbar     même page défilée au maximum, le 🎤 reste sous la barre d'onglets fixe (inatteignable)
 //  Usage : node scripts/css-mobil/ma-chat-plus-tap.mjs [url] [sortie.json]
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
@@ -25,7 +26,10 @@ for (const thema of ["hell", "dunkel"]) for (const [w, h] of G) {
   await p.evaluate(() => { for (const x of document.querySelectorAll(".nbell-ruf")) x.remove(); });
   const mik = p.locator('[data-anker="ma-chat.sprache"]').first();
   if (!(await mik.count())) { out.push({ thema, w, h, R: [{ art: "kein-mikro" }] }); rot++; await ctx.close(); continue; }
-  await mik.scrollIntoViewIfNeeded();
+  // comme un pouce : le 🎤 amené au milieu de l'écran (instantané). scrollIntoViewIfNeeded le croyait visible
+  // alors qu'il était sous la barre d'onglets FIXE (1280×800 après la prod 680bd30511) : la page défile, elle le libère.
+  await p.evaluate(() => document.querySelector('[data-anker="ma-chat.sprache"]').scrollIntoView({ block: "center", behavior: "instant" }));
+  await p.waitForTimeout(300);
   const m = await p.evaluate(() => {
     const R = []; const W = innerWidth;
     if (document.documentElement.scrollWidth > W + 1) R.push({ art: "quer", was: document.documentElement.scrollWidth });
@@ -38,6 +42,8 @@ for (const thema of ["hell", "dunkel"]) for (const [w, h] of G) {
     if (kl.scrollWidth > kl.clientWidth + 1) R.push({ art: "klammer-schnitt", was: `inhalt ${kl.scrollWidth} > ${kl.clientWidth}` });
     const ok = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2);
     if (!ok || !(ok === kl || kl.contains(ok))) R.push({ art: "klammer-verdeckt", was: ok ? String(ok.className || ok.tagName) : "rien" });
+    const tb = document.querySelector('[data-anker="ma-tabbar"]');
+    if (tb && getComputedStyle(tb).position === "fixed") { const t = tb.getBoundingClientRect(); if (r.bottom > t.top + 1 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) R.push({ art: "unter-tabbar", was: `${Math.round(r.bottom)} > ${Math.round(t.top)}` }); }
     return { R, mitte: [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)], mikro: Math.round(r.width), klammer: Math.round(k.width) };
   });
   R.push(...m.R);

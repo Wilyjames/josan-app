@@ -78,7 +78,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-zeile.an{background:var(--flaeche);border-color:color-mix(in srgb,var(--akzent) 50%,transparent);box-shadow:0 8px 20px -16px color-mix(in srgb,var(--tinte) 45%,transparent)}
 .dt-zeile.dt-aus .dt-av{background:var(--flaeche-tief);color:var(--tx-muted)}
 .dt-zeile-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
-.dt-zeile-name{font-size:var(--fs-md);font-weight:650;line-height:1.3;color:var(--tinte);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-zeile-name{font-size:var(--fs-md);font-weight:650;line-height:1.3;color:var(--tinte);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-zeile-profil{font-size:var(--fs-xs);line-height:1.35;color:var(--tx-muted);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 .dt-zeile-rechts{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 auto;min-height:40px}
 .dt-zeile-zeit{font-size:var(--fs-xxs);line-height:1.3;color:var(--tx-body);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -91,7 +91,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-suche-feld{flex:1 1 auto;min-width:0;height:38px;padding:0;font:inherit;font-size:var(--fs-sm);color:var(--tinte);background:transparent;border:none;outline:none}
 .dt-zahl-mobil{display:none;padding:0 12px 8px;font-size:var(--fs-xs);color:var(--tx-muted);font-variant-numeric:tabular-nums}
 .dt-gruppe{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
-.dt-profil-t{padding:8px 12px 2px;font-size:var(--fs-xxs);font-weight:650;color:var(--tx-body);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-profil-t{padding:8px 12px 2px;font-size:var(--fs-xxs);font-weight:650;color:var(--tx-body);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-vorschau.dt-neu{color:var(--tinte);font-weight:600}
 .dt-keine{margin:0;padding:4px 12px 8px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
 .dt-zeile:disabled{cursor:default;opacity:.75}
@@ -101,9 +101,9 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-composer .dt-arten{display:flex;align-self:stretch;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;flex-wrap:nowrap;border-radius:16px}
 .dt-composer .dt-arten::-webkit-scrollbar{display:none}
 .dt-composer .dt-arten .dt-art{flex:0 0 auto}
-.dt-blase.dt-dringend{border-color:color-mix(in srgb,var(--st-err,#b3261e) 55%,transparent);box-shadow:inset 3px 0 0 var(--st-err,#b3261e),0 6px 16px -14px color-mix(in srgb,var(--tinte) 55%,transparent)}
-.dt-dringend-marke{align-self:flex-start;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--st-err,#b3261e);background:color-mix(in srgb,var(--st-err,#b3261e) 10%,transparent)}
-.dt-zeile-dringend{border-color:color-mix(in srgb,var(--st-err,#b3261e) 35%,transparent)}
+.dt-blase.dt-dringend{border-color:color-mix(in srgb,var(--st-gefahr) 55%,transparent);box-shadow:inset 3px 0 0 var(--st-gefahr),0 6px 16px -14px color-mix(in srgb,var(--tinte) 55%,transparent)}
+.dt-dringend-marke{align-self:flex-start;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--st-gefahr);background:color-mix(in srgb,var(--st-gefahr) 10%,transparent)}
+.dt-zeile-dringend{border-color:color-mix(in srgb,var(--st-gefahr) 35%,transparent)}
 .dt-blase.dt-geplant{border-style:dashed;opacity:.85}
 .dt-art-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-gold)}
 .dt-art-zeit{font-size:var(--fs-3xs);font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}
@@ -121,16 +121,16 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-verweis.dt-weg{cursor:default;opacity:.75}
 .dt-verweis-ic{flex:0 0 auto;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;color:var(--akzent-tx);background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche))}
 .dt-verweis-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
-.dt-verweis-text b{font-size:var(--fs-sm);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-verweis-text b{font-size:var(--fs-sm);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-verweis-typ{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
-.dt-verweis-weg{font-size:var(--fs-xs);color:var(--st-err,#b3261e)}
+.dt-verweis-weg{font-size:var(--fs-xs);color:var(--st-gefahr)}
 .dt-verweis-wahl{display:flex;flex-direction:column;gap:6px}
 .dt-verweis-treffer{display:flex;flex-direction:column;gap:2px;max-height:160px;overflow-y:auto}
 .dt-verweis-option{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;font:inherit;font-size:var(--fs-sm);text-align:left;color:var(--tinte);background:transparent;border:1px solid transparent;cursor:pointer;min-width:0}
-.dt-verweis-option span:last-child{white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-verweis-option span:last-child{white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-verweis-option:hover{background:var(--flaeche-tief)}
 .dt-verweis-gewaehlt{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:12px;background:var(--flaeche-tief);border:1px solid var(--linie);min-width:0}
-.dt-verweis-gewaehlt b{flex:1 1 auto;min-width:0;font-size:var(--fs-sm);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-verweis-gewaehlt b{flex:1 1 auto;min-width:0;font-size:var(--fs-sm);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-felder{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
 .dt-felder label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-3xs);font-weight:650;color:var(--tx-muted)}
 .dt-felder .inp{margin:0;height:40px;min-width:0}
@@ -167,7 +167,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-zurueck{display:none;flex:0 0 auto;place-items:center;width:40px;height:40px;margin-left:-8px;padding:0;color:var(--akzent-tx);background:transparent;border:none;border-radius:12px;cursor:pointer}
 .dt-zurueck:hover{background:color-mix(in srgb,var(--akzent) 10%,transparent)}
 .dt-g-wer{display:flex;flex-direction:column;gap:4px;min-width:0}
-.dt-g-name{font-size:var(--fs-lg);font-weight:700;letter-spacing:-.012em;line-height:1.25;color:var(--tinte);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-g-name{font-size:var(--fs-lg);font-weight:700;letter-spacing:-.012em;line-height:1.25;color:var(--tinte);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-g-status{font-size:var(--fs-xs);line-height:1.4;color:var(--tx-muted)}
 .dt-an-text{color:var(--st-ok);font-weight:650}
 .dt-faden{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:24px;background:color-mix(in srgb,var(--flaeche-tief) 50%,var(--flaeche))}
@@ -214,7 +214,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-bezug-wahl b{color:var(--tinte);font-weight:650}
 .dt-datei-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;box-sizing:border-box;min-height:36px;padding:0 4px 0 12px;font-size:var(--fs-xs);font-weight:600;color:var(--tinte);background:color-mix(in srgb,var(--akzent) 8%,var(--flaeche));border:1px solid color-mix(in srgb,var(--akzent) 32%,transparent);border-radius:12px}
 .dt-datei-chip>.dt-ic{color:var(--akzent-tx)}
-.dt-datei-name{min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-datei-name{min-width:0;white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-datei-weg{flex:0 0 auto;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;font:inherit;font-size:var(--fs-lg);line-height:1;color:var(--tx-muted);background:transparent;border:none;border-radius:8px;cursor:pointer}
 .dt-datei-weg:hover{color:var(--st-gefahr);background:var(--st-gefahr-fl)}
 .dt-datei-feld{display:none}
@@ -285,7 +285,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-punkte i:nth-child(2){animation-delay:.2s}.dt-punkte i:nth-child(3){animation-delay:.4s}
 @keyframes dt-tipp{0%,80%,100%{opacity:.25}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.dt-punkte i{animation:none;opacity:.7}}
-.dt-status{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto;font-size:var(--fs-3xs);line-height:1.4;color:var(--tx-body)}
+.dt-status{display:block;min-width:0;white-space:normal;overflow-wrap:break-word;hyphens:auto;font-size:var(--fs-3xs);line-height:1.4;color:var(--tx-body)}
 .dt-g-statustext{font-size:var(--fs-xs)}
 .dt-mein-status{display:flex;flex-direction:column;gap:8px;padding:0 8px 8px}
 .dt-mein-status-k{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--tinte) 22%,transparent);background:transparent;color:var(--tx-body);font:inherit;font-size:var(--fs-xs);text-align:left;cursor:pointer}
@@ -326,7 +326,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-tag{align-self:center;display:flex;justify-content:center}
 .dt-tag span{padding:4px 12px;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie);font-size:var(--fs-3xs);font-weight:650;color:var(--tx-muted)}
 .dt-zitat{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border-radius:10px;border:none;border-left:3px solid var(--akzent);background:color-mix(in srgb,var(--tinte) 6%,transparent);font:inherit;font-size:var(--fs-xs);text-align:left;color:var(--tx-body);cursor:pointer;max-width:100%}
-.dt-zitat span,.dt-zitat-band-t span{white-space:normal;overflow-wrap:anywhere;hyphens:auto;color:var(--tx-muted)}
+.dt-zitat span,.dt-zitat-band-t span{white-space:normal;overflow-wrap:break-word;hyphens:auto;color:var(--tx-muted)}
 .dt-zitat-band{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border-left:3px solid var(--akzent);background:var(--flaeche-tief);color:var(--akzent-tx)}
 .dt-zitat-band-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;font-size:var(--fs-xs);color:var(--tx-body)}
 .dt-msg.dt-blitz .dt-blase{outline:2px solid var(--akzent);outline-offset:2px}
@@ -370,7 +370,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-tab-rahmen>.alle-kanal .alle-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:var(--fs-md)}
 .dt-tab-rahmen>.alle-kanal .alle-kopf .fns{font-size:var(--fs-xs);color:var(--tx-muted)}
 .dt-tab-rahmen>.alle-kanal .bubbles{max-height:min(320px,50dvh);overflow-y:auto}
-.dt-tab-rahmen>.alle-kanal .bub-t{overflow-wrap:anywhere;hyphens:auto}
+.dt-tab-rahmen>.alle-kanal .bub-t{overflow-wrap:break-word;hyphens:auto}
 .dt-tab-rahmen>.alle-kanal .chat-input{display:flex;gap:8px;align-items:flex-end;min-width:0}
 .dt-tab-rahmen>.alle-kanal .chat-ta{flex:1 1 auto;min-width:0}
 .dt-tab-rahmen>.alle-kanal .linkbtn.del{display:inline-flex;align-items:center;min-height:32px;padding:0 8px;margin-left:4px}

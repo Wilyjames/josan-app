@@ -31,7 +31,13 @@ describe("AUD-D08-418 — cartes LN par période", () => {
     const s = lies("modules/ln/components/SakraLnBereich.jsx");
     expect(s).toContain("{sakraLnGruppen(eintraege).map((g) =>");
     expect(s).toContain('data-anker="ln-sakra.periode"');
-    expect(s.split("\n").length).toBe(269);
+    // 07.11.2026 · recalage documenté 269 → 282 (13 lignes) : da9eb8459d « ln-nur-bestaetigt » (décision de
+    // Wilfrid, B w1zj, 07.11 11:52) ajoute la section « Nicht möglich » — les Schichten sans LN se DISENT avec
+    // leur raison. L'ancre de longueur reste : le fichier ne bouge pas en silence.
+    expect(s).toContain('data-anker="ln-sakra.nicht-moeglich"');
+    expect(s).toContain('data-anker={"ln-sakra.nicht-moeglich." + n.grund}');
+    expect(s).toContain("{tt(n.text)}");
+    expect(s.split("\n").length).toBe(282);
   });
 });
 
