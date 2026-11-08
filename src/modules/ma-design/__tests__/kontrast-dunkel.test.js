@@ -3,10 +3,11 @@
 //  ① l'or tief bascule sur l'or clair (« Zum Plan », codes de la bande semaine, « Im Profil ansehen », « 150 SA »,
 //     « vorbei », liens or de B3) : sur la carte sombre (--card) ET sur la nuit (--mx-nacht) ;
 //  ② les pastilles de la barre (.mx-bdg, fond --st-gefahr ou or) écrivent en nuit ;
-//  ③ Team : chaque aplat vert qui porte du blanc (compteurs, « Anträge & Belege », héros) tient ≥ 4,5:1.
+//  ③ Team : chaque aplat vert qui porte du blanc (compteurs, « Anträge & Belege », héros) tient ≥ 4,5:1 ;
+//  ④ (A 09:55Z) « Neue Benachrichtigung » (.nbell-ruf-k) : or clair dans la coque en sombre, 2,6 → 9,3:1 à l'écran.
 //  Mesuré à l'écran (sonde de contraste, 390 px, Heute 06:40 et Plan) : 3,1–3,6 → ≈ 9:1.
 //  Mutants tués : la bascule sombre de --mx-gold-tief retirée (①) ; .mx-bdg sans couleur sombre (②) ; un vert clair
-//  de l'image remis en sombre, p. ex. --mx-team-zahl:#1FD66A (③).
+//  de l'image remis en sombre, p. ex. --mx-team-zahl:#1FD66A (③) ; la règle sombre de .nbell-ruf-k retirée (④).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -47,5 +48,10 @@ describe("Contraste en sombre, lu des jetons", () => {
       expect(kontrast(v, "#FFFFFF"), n).toBeGreaterThanOrEqual(4.5);
     }
     expect(kontrast(wert(team, "--mx-team-pille-aktiv"), wert(team, "--mx-team-held-a"))).toBeGreaterThanOrEqual(4.5);
+  });
+  it("④ « Neue Benachrichtigung » en sombre : l'or clair, ≥ 4,5:1 sur la carte sombre et sur la nuit", () => {
+    expect(MA_APP_CSS).toContain('[data-theme="dark"] .maapp .nbell-ruf-k{color:var(--ma-gold-hell)}');
+    expect(kontrast(C.primSoft, KARTE)).toBeGreaterThanOrEqual(4.5);
+    expect(kontrast(C.primSoft, NACHT)).toBeGreaterThanOrEqual(4.5);
   });
 });
