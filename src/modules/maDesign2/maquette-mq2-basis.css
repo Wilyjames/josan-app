@@ -1,0 +1,63 @@
+/* ============================================================
+   MA-DESIGN-2 · Basis der Maquette (maquettes/ma-mitarbeiter-app.html, :root,
+   body, button, svg.i) — Werte 1:1, nur auf den Behälter .mq2 begrenzt, damit
+   kein gemeinsamer Stil berührt wird (der gehört MA-DESIGN).
+   Die Maquette ist « bewusst nur hell » ; der dunkle Block legt dieselben
+   Namen auf die Jetons des Hauses ([data-theme=dark], src/styles.js).
+   ============================================================ */
+.mq2{
+  --shell:#0C1826;--shell2:#13233A;--shell3:#1B324E;
+  --ink:#1A2738;--body:#45505F;--muted:#5F656F;--faint:#9AA0A8;
+  --gold:#B0893C;--gold-d:#8F7434;--gold-s:#D4BC85;--gold-p:#F4EBD6;
+  --paper:#FAF8F4;--card:#FFFFFF;--line:#EAE5DB;--line-s:#F1ECE2;
+  --green:#376E44;--green-s:#EAF2EB;--red:#A2332F;--red-s:#F7E9E7;--amber:#8A5119;--amber-s:#F8EFE3;--blue:#3C6598;--blue-s:#E9EFF7;--lilac:#5B3E7A;--lilac-s:#F0EBF7;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px;--sh:0 1px 2px rgba(26,39,56,.05),0 4px 16px rgba(26,39,56,.06);
+  --mq-weiss:#fff;--mq-griff:#d9d3c7;
+  color:var(--ink)!important;font:14px/1.45 var(--f)!important;-webkit-font-smoothing:antialiased;text-align:left!important;
+}
+/* Die App trägt dieselben Klassennamen (.card, .kpis, .sec-h, .seg …) mit
+   eigenen, teils !important-Regeln. Im Behälter fällt darum jedes Element
+   zuerst auf den Browser zurück (all:revert, Spezifität 0) ; die Regeln der
+   Maquette kommen danach mit !important, unverändert in ihren Werten.
+   SVG bleibt außen vor : Geometrie und Pfade sind dort CSS-Eigenschaften ;
+   ebenso .mq2-alt : dort stehen Werkzeuge des Hauses mit ihrem eigenen Stil. */
+:where(.mq2) :where(:not(svg,svg *,.mq2-alt,.mq2-alt *)),:where(.mq2) :where(:not(svg,svg *,.mq2-alt,.mq2-alt *))::before,:where(.mq2) :where(:not(svg,svg *,.mq2-alt,.mq2-alt *))::after{all:revert!important}
+/* Die style-Attribute der Maquette (style="…") werden darum zu Klassen
+   (.mq-*) oder Jetons (--w) — Werte unverändert. */
+.mq2 .mq-ml-auto{margin-left:auto!important}
+.mq2 .mq-fs13{font-size:13px!important}
+.mq2 .mq-fs125m{font-size:12.5px!important;color:var(--muted)!important}
+.mq2 .mq-pad816{padding:8px 16px!important}
+.mq2 .mq-h6{height:6px!important}.mq2 .mq-h8{height:8px!important}
+.mq2 .mq-flex1{flex:1!important}
+.mq2 .mq-w{width:var(--w)!important}
+.mq2 .mq-rot{color:var(--red)!important}
+.mq2 .mq-pb12{padding-bottom:12px!important}
+.mq2 .mq2-alt{display:flex;flex-direction:column;gap:10px}
+/* Inhalt länger als in der Maquette : im scrollenden Blattkörper schrumpft nichts. */
+.mq2 .sh-b>*{flex-shrink:0!important}
+.mq2 *{box-sizing:border-box!important}
+.mq2 button,.mq2 input,.mq2 textarea,.mq2 select{font:inherit!important;color:inherit!important}
+.mq2 button{cursor:pointer!important;background:none!important;border:0!important;padding:0!important;text-align:inherit!important;min-height:0!important;animation:none!important}
+.mq2 :focus-visible{outline:2px solid var(--gold)!important;outline-offset:2px!important;border-radius:8px!important}
+.mq2 svg.i{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;flex:none!important}
+/* Der Schirm liegt in .macontent (Rand 16px 14px) ; die Maquette rechnet
+   ab dem Fensterrand mit .page{padding:6px 16px} auf --paper. */
+.mq2.mq2-schirm{margin:-16px -14px 0!important;background:var(--paper)!important;padding-bottom:8px!important}
+/* Die Maquette legt das Blatt in das Telefon (position:absolute im .screen) ;
+   in der App liegt es über dem Fenster. */
+.mq2.mq2-blatt{position:fixed;inset:0;z-index:1200;pointer-events:none}
+.mq2.mq2-blatt .scrim,.mq2.mq2-blatt .sheet{position:fixed!important}
+.mq2.mq2-blatt .sheet{max-width:640px!important;margin:0 auto!important}
+
+[data-theme=dark] .mq2{
+  --ink:var(--tinte,#E4EAF2);--body:#B9C2D0;--muted:#9AA4B2;--faint:#6B7584;
+  --gold-d:var(--akzent-tx,#D4BC85);--gold-p:var(--akzent-weich,#26221A);
+  --paper:var(--grund,#141922);--card:var(--flaeche,#1B222D);--line:var(--linie,#28323F);--line-s:var(--linie-weich,#242E3B);
+  --green:var(--st-ok,#8FD19E);--green-s:var(--st-ok-fl,#16261A);--red:var(--st-gefahr,#E39A96);--red-s:var(--st-gefahr-fl,#2A1614);
+  --amber:var(--st-warn,#D9A05B);--amber-s:var(--st-warn-fl,#2E2213);--blue:var(--st-info,#9CC0EA);--blue-s:var(--st-info-fl,#16212E);
+  --lilac:#C9B3E6;--lilac-s:#241C2F;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  --mq-weiss:var(--flaeche-hoch,#232C39);--mq-griff:#3A4656;
+}
