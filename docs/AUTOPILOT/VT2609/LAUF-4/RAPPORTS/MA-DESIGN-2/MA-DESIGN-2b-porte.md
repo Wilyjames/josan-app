@@ -164,3 +164,14 @@ Coque entière, téléphone (app-uhr.cjs, bandes 120 + tol3, image entière) : P
 « Du fährst diese Woche » absent (`me.start` non lu par la coque) ; Stunden : Gutschrift des
 zeitbefunde non relue (App.jsx lit ZEITBEFUND_KEY au démarrage seulement → « Ist-Zeit fehlt 2 »).
 Bureau : la coque de l'app n'a pas encore le menu latéral .mx-side (1b) — non comparable.
+
+## Mise à jour 08.11 (A 04:27Z : bureau Plan)
+
+- Le cadre suit la sélection : la carte ouverte à droite porte `.mx-sc.sel` (palette) ; « today » reste
+  (cadre sombre du lundi, présent aussi sur dk-plan.png).
+- « 200 HELFER · Helfer », « 100 SI · Sicherungsposten » (`mitFunktionsName`, catalogue `funktionsName`) ;
+  Sakra : « MA-15 ⭐ » / « 150 SA · Sakra ».
+- Bouton « Chat » sur la ligne Sakra : rendu seulement si l'hôte passe `k.onChat` (le harnais le passe).
+  DÉCIDÉ : pas de bouton en prod tant qu'App.jsx ne passe pas `onChat` (ouvrir l'onglet Team/Chat =
+  `setTab("chat")`, absent de MaPlan) — un bouton sans geste serait faux ; demande de jeton à A.
+- Porte (harnais isolé, bandes 120 + tol3) : Plan 1440 9,37 % (9,72 avant), Plan 390 6,58 %.

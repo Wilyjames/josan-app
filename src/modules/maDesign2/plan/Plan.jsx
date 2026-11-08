@@ -17,7 +17,7 @@ import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
 import { sakraOf, geplanteSchicht, isAbsent, buildICS } from "../../../lib/woche.js";
 import { downloadText } from "../../../lib/files.js";
-import { funktionAnzeige } from "../../../lib/funktionen.js";
+import { funktionAnzeige, funktionsName, funktionsCode } from "../../../lib/funktionen.js";
 import { psaFuer, safeFuer } from "../../../lib/psa.js";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { treffpunktTeile, treffpunktRoute } from "../../../lib/treffpunkt.js";
@@ -232,7 +232,7 @@ export function Plan({ k }) {
                 {kopfTag}
                 <div className="mx-pd-c">
                   {liste.map((e) => (
-                    <Karte key={e.id} e={e} d={d} heute={heute} vorbei={!!(iso && iso < heuteIso)} k={k}
+                    <Karte key={e.id} e={e} d={d} heute={heute} vorbei={!!(iso && iso < heuteIso)} sel={!!(rechts && rechts.id === e.id)} k={k}
                       bst={bstVon(e)} m={sm(e)} abw={abwesend(e)} neu={neuIds.has(e.id)} gesperrt={gesperrt}
                       onOpen={() => setOffen(e.id)} antworte={antworte} />
                   ))}
@@ -294,7 +294,14 @@ function Avatare({ m, name }) {
   );
 }
 
-function Karte({ e, d, heute, vorbei, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) {
+/** « 200 HELFER · Helfer » : la qualification, puis le nom de la fonction (catalogue), comme dk-plan.png. */
+// eslint-disable-next-line react-refresh/only-export-components
+export const mitFunktionsName = (fn, zweit) => {
+  const a = funktionAnzeige(fn, zweit); const n = zweit ? "" : funktionsName(funktionsCode(fn));
+  return n && !a.includes("·") ? `${a} · ${n}` : a;
+};
+
+function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) {
   const { week, data, all, name, ist, lnState } = k;
   const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
@@ -306,7 +313,7 @@ function Karte({ e, d, heute, vorbei, k, bst, m, abw, neu, gesperrt, onOpen, ant
   const istRec = ist[e.id];
   const fz = m.fahrzeug || {};
   return (
-    <div id={`mcard-${e.block}-${e.tag}`} className={`mx-sc st-${kl}${heute && !storno ? " today" : ""}`}>
+    <div id={`mcard-${e.block}-${e.tag}`} className={`mx-sc st-${kl}${heute && !storno ? " today" : ""}${sel ? " sel" : ""}`}>
       <button className="mx-sc-m" data-anker="ma-plan-karte" onClick={onOpen}>
         <span className="mx-sc-t">
           {storno ? <span className="mx-fnc">{e.funktion}</span> : <b>{zeit(e.uhrzeit)}</b>}
@@ -372,6 +379,7 @@ function Karte({ e, d, heute, vorbei, k, bst, m, abw, neu, gesperrt, onOpen, ant
 
 /** « Meine Fahrgemeinschaft » der Palette (.mx-fg) : dieselben Daten (fgDerSchicht) und Portes wie
  *  maHeute/SchichtFahrgemeinschaft ; wer fährt, bestätigt seine eigene Fahrt nicht. */
+const CHAT_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" /><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" /></svg>;
 const FG_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" /><path d="M3.5 12h17" /></svg>;
 function useFg({ me, name, datum, baustelle }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -455,7 +463,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           <small>{tageS}</small>
           <b>{zeit(e.uhrzeit)}</b>
           <span>{e.baustelle}</span>
-          <span className="mx-fnc hero">{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? ` · ${tt("du bist Sakra")}` : ""}</span>
+          <span className="mx-fnc hero">{mitFunktionsName(e.funktion, e.zweitfunktion)}{binSakra ? ` · ${tt("du bist Sakra")}` : ""}</span>
           {bst.st === "geaendert" && <em>{tt("Geändert — bitte neu bestätigen")}</em>}
         </div>
         {bst.st === "geaendert" && (bst.aenderungen || []).length > 0 && (
@@ -490,7 +498,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           )}
           {sak && (
             <div className="mx-sd-r">{LEUTE}<span><small>{tt("Sakra")}</small><b>{binSakra ? tt("Du") : `${sak.name} ⭐`}</b></span>
-              {!binSakra && m.sakra && m.sakra.tel ? <a className="mx-mini" href={"tel:+" + m.sakra.tel}>{tt("Anrufen")}</a> : null}</div>
+              {!binSakra && m.sakra && m.sakra.tel ? <a className="mx-mini" href={"tel:+" + m.sakra.tel}>{tt("Anrufen")}</a> : null}
+              {!binSakra && k.onChat ? <button className="mx-mini" data-anker="ma-plan-sakra-chat" onClick={() => k.onChat(e)}>{CHAT_I}{tt("Chat")}</button> : null}</div>
           )}
         </div>
         {(m.team || []).length > 0 && (
@@ -500,7 +509,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
               <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? " · Sakra ⭐" : ""}{fz.du ? " · 🚗" : ""}</small></span></div>
             {m.team.map((p) => (
               <div key={p.name} className="mx-tm"><span className="mx-av sm" style={{ background: avFarbe(p.name), color: "var(--flaeche)", padding: 0 }}>{kuerzel(p.name)}</span>
-                <span><b>{p.name}{p.auto ? " 🚗" : ""}</b><small>{funktionAnzeige(p.funktion, p.zweitfunktion)}{p.sakra ? " · Sakra ⭐" : ""}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
+                <span><b>{p.name}{p.sakra ? " ⭐" : ""}{p.auto ? " 🚗" : ""}</b><small>{p.sakra ? funktionAnzeige(p.funktion, p.zweitfunktion) + " · Sakra" : mitFunktionsName(p.funktion, p.zweitfunktion)}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
             ))}
           </div>
         )}

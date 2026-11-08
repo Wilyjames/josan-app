@@ -33,6 +33,6 @@ export default function PlanVorschau() {
     karten: eins, antworte: nichts, wocheOk: nichts, total: eins.filter((e) => e.wirk.zaehlt || e.unbestaetigt).reduce((s, e) => s + e.net, 0),
     notif: "inaktiv", askNotif: nichts, zuWoche: nichts, ist: {}, saveIst: nichts, anwesen: {}, mutiereAnwesen: async () => {}, psaq: {}, setPsaq: nichts,
     lnState: {}, setLnState: nichts, lnForm: null, setLnForm: nichts, lnFileRef: { current: null }, upLn: nichts, lnMonatZu: {},
-    prob: null, setProb: nichts, ptxt: "", setPtxt: nichts, sendProblem: nichts, setMsgs: nichts, slots: {} };
+    prob: null, setProb: nichts, ptxt: "", setPtxt: nichts, sendProblem: nichts, setMsgs: nichts, onChat: nichts, slots: {} };
   return <QueryClientProvider client={qc}><Plan k={k} /></QueryClientProvider>;
 }

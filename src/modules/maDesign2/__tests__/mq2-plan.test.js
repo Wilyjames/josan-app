@@ -4,12 +4,13 @@
 // liest kein Konto.
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { kartenStatus, kuerzel, avFarbe, zeit, spanne, MQ2_MANQUE_PLAN } from "../plan/Plan.jsx";
+import { kartenStatus, kuerzel, avFarbe, zeit, spanne, mitFunktionsName, MQ2_MANQUE_PLAN } from "../plan/Plan.jsx";
 import { MQ2 } from "../index.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const mx = (src) => new Set([...src.matchAll(/\bmx-[a-z0-9-]+/g)].map((m) => m[0]));
 const PALETTE = new URL("../../../styles/ma-app.js", import.meta.url);
+const funktionLeer = () => "";
 const e = (x = {}) => ({ id: "s1", tag: 0, block: 0, baustelle: "BS-014", wirk: { zaehlt: true, label: "" }, ...x });
 
 describe("MA-DESIGN-2b · Plan", () => {
@@ -43,6 +44,16 @@ describe("MA-DESIGN-2b · Plan", () => {
       .toEqual(["var(--st-info)", "var(--st-ok)", "var(--lila)", "var(--st-ok)", "var(--st-warn)"]);
     expect(avFarbe("Marek Nowak")).toBe(avFarbe("Marek Nowak"));
     expect(avFarbe("Marek Nowak")).toMatch(/^var\(--[a-z-]+\)$/);
+  });
+  it("Funktion mit Namen wie dk-plan.png : « 200 HELFER · Helfer », « 100 SI · Sicherungsposten »", () => {
+    expect(mitFunktionsName("200 HELFER")).toBe("200 HELFER · Helfer");
+    expect(mitFunktionsName("100 SI")).toBe("100 SI · Sicherungsposten");
+    expect(mitFunktionsName("")).toBe(funktionLeer());
+  });
+  it("Bureau : le cadre suit la sélection (sel = la Schicht ouverte à droite) ; Chat du Sakra seulement si l'hôte le donne", () => {
+    const s = lies("../plan/Plan.jsx");
+    expect(s).toContain("sel={!!(rechts && rechts.id === e.id)}");
+    expect(s).toMatch(/!binSakra && k\.onChat \?/);
   });
   it("Schreibweise der Palette : « 07:00 – 16:00 », « 09. – 15. Nov. 2026 »", () => {
     expect(zeit("07:00-16:00")).toBe("07:00 – 16:00");
