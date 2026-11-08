@@ -38,7 +38,9 @@ export const PROFIL_GLOCKEN = Object.freeze([
 ]);
 
 /** Stammdaten du MA (champs que le Profil lit et écrit). */
-export const PROFIL_STAMM = Object.freeze({ start: "Musterweg 1, 00000 Musterstadt", tel: "+490000000013", geburtstag: "", notfallName: "", notfallTel: "" });
+// 08.11 MA-DESIGN-2c : le Fahrzeug-Start de MA-13 est celui de plan.png (« Du fährst diese Woche 1× · Fahrzeug-Start:
+//   Depot Nord, Halle 2 ») — le Plan le lit dans ces Stammdaten ; « Musterweg 1 » s'y affichait à la place.
+export const PROFIL_STAMM = Object.freeze({ start: "Depot Nord, Halle 2", tel: "+490000000013", geburtstag: "", notfallName: "", notfallTel: "" });
 
 /** Forme de l'assembleur (fonction `…Palette()`) : `mitarbeiter` ajoutés, toute autre clé →
  *  demoStates[clé]. L'hôte de la démo lit aujourd'hui `qualis` et `verf` ; `lohn` et

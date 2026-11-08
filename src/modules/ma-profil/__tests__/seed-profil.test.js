@@ -7,5 +7,5 @@ it("profilPalette : Nachweise, Verfügbarkeit et Stammdaten de MA-13 arrivent da
   const w = paletteWelt({ stammdaten: {} }, { "../ma-profil/seedPalette.profil.js": profil });
   expect(w.demoStates.qualis).toHaveLength(4);
   expect(w.demoStates.verf["ma-13"]["2026-11-18"]).toBe("plus");
-  expect(w.stammdaten.mitarbeiter.find((m) => m.id === "ma-13").start).toMatch(/Musterweg/);
+  expect(w.stammdaten.mitarbeiter.find((m) => m.id === "ma-13").start).toBe("Depot Nord, Halle 2");   // 2c : le Fahrzeug-Start de plan.png
 });
