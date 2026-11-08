@@ -15,12 +15,13 @@
 //  TeamPushHinweis — visible seulement tant que les notifications sont désactivées
 //  (règle de Wilfrid, 07.11), sans « Später » enregistré, aucune clé écrite.
 // ============================================================
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, em } from "../logic.js";
 import TeamPushHinweis from "./TeamPushHinweis.jsx";
+import { TEAM_RAIL } from "../teamRail.js";
 //  07.11.2026 · étape 5 : les groupes (team_gruppen, 20261108203200) — la bande au-dessus de la messagerie ; le serveur juge.
 const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
 //  Comme dans DispoTeamKopf : la messagerie se charge à l'ouverture de l'onglet, pas avec App.jsx.
@@ -30,6 +31,8 @@ const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 //  nurLesen : la vue Dispo ne se rend que sans viewAsMa (App.jsx:3284) ; le montage le passe quand même
 //  explicitement (remarque C.aud-droits ur7u : le défaut false du composant ne doit pas décider seul).
 const AlleMitarbeiterKanal = lazy(() => import("../../chat/components/AlleMitarbeiterKanal.jsx"));
+//  08.11.2026 · KOMM-2 (a) — le rail de Team (teamRail.js). Le rail vit dans Team : aucune ligne d'App.jsx.
+const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
 
 export default function TeamChat({ nurLesen = false, account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, setDispoProfiles = null, start = "" }) {
   const email = em(account && account.email);
@@ -37,9 +40,18 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
     [email, ichName, drole, account]);
   const praesenz = useDispoPraesenz();
+  const [rail, setRail] = useState("chats");
+  const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : [];
   return (
-    <div className="dt-tab-rahmen">
+    <div className="dt-tab-rahmen" data-rail={rail}>
     <TeamPushHinweis toast={toast} />
+    <nav className="dt-rail" aria-label={tt("Team")} data-anker="team.rail">
+      {TEAM_RAIL.map((r) => <button key={r.k} type="button" className="dt-rail-k" aria-pressed={rail === r.k} onClick={() => setRail(r.k)} data-anker={"team.rail." + r.k}>{tt(r.label)}</button>)}
+    </nav>
+    {rail === "anforderungen" && <Suspense fallback={<section className="dt-anforderungen" aria-busy="true" />}>
+      <DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} />
+    </Suspense>}
+    {/* Les chats restent montés (fil ouvert, brouillon) : cachés par CSS (data-rail), pas démontés. */}
     <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense>
     <Suspense fallback={<section className="dt-panel dt-tab" aria-label={tt("Team")} aria-busy="true" data-anker="team.chat.laedt" />}>
     <DispoTeamPanel modus="tab" ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={start}
