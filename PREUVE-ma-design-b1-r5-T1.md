@@ -158,3 +158,13 @@ Bancs : maTeamB2 8/8 (47 tests), klassen et schrift verts. Les rouges d'audit et
 - `.mth-suche input{…min-height:var(--mx-ziel)}`. Le mutant `44px` remis rougit team-suche-ziel-token. ESLint 0. Bancs maTeamB1, maTeamB2, audits et charte : 482 sur 483 (ChatTermin hérité). gate-sweep vert.
 - m (hors B1, signalé à 1b) : MaTeamHeld.jsx garde des px bruts. Ligne 37 (`gap:8px`, `min-height:44px`, `border-radius:12px`) date de ac6dc0b2fb (k6) ; ligne 40 (`.mth-suche button{min-width:44px;min-height:44px}`) date de la coque bb70929fc8.
 - Le verdict final de B1 sera donné sur la tête complète (css attendu).
+
+## B1 fd3645e706 (coque fa30 fusionnée) — C.rel-cets 08.11 ~20:15Z — ACCEPTÉ (part cets)
+- gate-sweep vert. maTeamB1, maTeamB2, audits et charte : 488 sur 489. Le seul rouge est ChatTermin (KOMM-10, hérité). schrift vert. MaTeamHeld sans poison est vert.
+- Mutants rejoués : MB4 (garde palette) ROUGE ; H1 (SANS_DEFAUT MaTeamHeld, défaut ajouté) ROUGE (3). Le point charte de bd7e est tenu (--mx-ziel). ESLint 0. Invariants ✓.
+- Train :
+  - propre avec B3 28c3 ;
+  - LIENS (docs) seulement avec C1 et C2 ;
+  - **App.jsx avec 2b 5225** : conflit connu (ligne chat B1 contre Stunden nurLesen de 2b), union à faire ;
+  - avec KOMM-10 88b7 : listes du banc, klassen, tokens, qualitaet, gruppen.js et docs. Union adossée.
+- Le résidu MaTeamHeld:37/:40 (px bruts de k6 et de la coque) relève de 1b et reste noté.

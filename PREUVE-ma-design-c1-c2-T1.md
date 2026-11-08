@@ -91,3 +91,9 @@ C2 : bancs ma-einreichen, ma-suche, px-brut-c2host, c2-schoenheit et chat, 428/4
 - C1 : design.tap-profil-quelle.test.js est le contrôle de source demandé. C1g (cible Schrift ôtée) et C1h (grille 4+3 ôtée) sont ROUGES ; mon m1 est levé. ESLint 0.
 - C2 : px-brut-c2host vise `0 0 0 calc(var(--sp-1)/4) color-mix`. Le banc passe à 27/27 ; le mutant C2j (`1px`) est ROUGE (2). ESLint 0. **Le rejet de 766f est levé.**
 - Les deux : gate-sweep hérité de 1b (refusion 578e/c771 due avant le train).
+
+## Têtes finales C1 366c7bf19f / C2 ce62b49ea4 (refusion de 1b fa30) — C.rel-cets 08.11 ~20:15Z — ACCEPTÉES
+- Les deux contiennent fa30. Leur delta propre n'est que la fusion de 1b. **gate-sweep VERT.**
+- C1 : 379 sur 381 ; C2 : 366 sur 368. Les rouges sont les 2 hérités, ChatTermin et MaTeamHeld.
+- Mutants rejoués : C1g (cible Schrift) ROUGE ; C2j (anneau `1px`) ROUGE (2).
+- ESLint 0. Invariants ✓. Merge-tree C1×C2 propre.
