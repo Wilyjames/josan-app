@@ -16,7 +16,8 @@ import { kommServer } from "../kommServer.js";
 import { Ic, Av } from "./kommTeile.jsx";
 import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css";
-import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
+import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
+import { markiertServer, markiertZeile } from "./markiert.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
 import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
@@ -150,7 +151,36 @@ export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null,
   </>;
 }
 
-export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand }) {
+/** B5 (KOMM-DESIGN-9) · « Markierte Nachrichten » (team_markierte_lesen, 270200) : la liste, et « Entfernen » (team_nachricht_entmarkieren).
+ *  Sous Nur-Ansicht : rien n'est lu (markiertServer), la liste le dit. Marquer se fait dans le menu d'un message. */
+function MarkiertListe({ nurLesen, onZurueck, toast = null }) {
+  const [liste, setListe] = useState(undefined);
+  const [neu, setNeu] = useState(0);
+  const [laeuft, setLaeuft] = useState(false);
+  useEffect(() => { let weg = false; markiertServer.lesen({ nurLesen }).then((r) => { if (!weg) setListe(r); }, () => { if (!weg) setListe(null); }); return () => { weg = true; }; }, [neu, nurLesen]);
+  const entfernen = async (z) => {
+    setLaeuft(true);
+    try { await markiertServer.entmarkieren(z.quelle, z.id, { nurLesen }); setNeu((x) => x + 1); if (toast) toast(tt("Markierung entfernt")); }
+    catch (e) { if (toast) toast(tt((e && e.message) || "Nicht gespeichert"), "err"); } finally { setLaeuft(false); }
+  };
+  return <>
+    <div className="lh sub"><button type="button" className="ib" onClick={onZurueck} aria-label={tt("Zurück")} data-anker="team.markiert.zurueck"><Ic n="back" /></button><h1>{tt("Markierte Nachrichten")}</h1></div>
+    <div className="list km-rubrik km-flaeche" data-anker="team.markiert">
+      {liste === undefined && <div className="empty-l" aria-busy="true">{tt("Wird geladen …")}</div>}
+      {liste === null && <div className="empty-l">{tt(nurLesen ? "In der Nur-Ansicht nicht verfügbar" : "Markierte Nachrichten gerade nicht lesbar")}</div>}
+      {Array.isArray(liste) && !liste.length && <div className="empty-l"><Ic n="star" /><br />{tt("Halte wichtige Nachrichten fest: im Nachrichtenmenü auf „Markieren“ klicken.")}</div>}
+      {Array.isArray(liste) && liste.map((z) => { const r = markiertZeile(z, (t) => tt(zeileZeit(t))); return (
+        <div key={r.key} className="sres km-markiert" data-anker={"team.markiert." + r.key}>
+          <span className="km-fuell"><small>{r.kopf}</small><span className={r.weg ? "km-leise" : undefined}>{tt(r.text)}</span></span>
+          {!nurLesen && <button type="button" className="ib" disabled={laeuft} onClick={() => entfernen(z)} aria-label={tt("Markierung entfernen")} title={tt("Markierung entfernen")} data-anker={"team.markiert.entfernen." + r.key}><Ic n="star" /></button>}
+        </div>); })}
+    </div>
+  </>;
+}
+
+export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, nurLesen = true, toast = null }) {
+  const [markiert, setMarkiert] = useState(false);
+  if (markiert) return <MarkiertListe nurLesen={nurLesen} onZurueck={() => setMarkiert(false)} toast={toast} />;
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>
     <div className="list km-rubrik km-flaeche">
@@ -160,7 +190,7 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null,
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
           <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div></div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>
-        <button type="button" className="tgl" disabled title={tt("Bald verfügbar")}><Ic n="star" /><span className="grow">{tt("Markierte Nachrichten")}</span></button>
+        <button type="button" className="tgl" onClick={() => setMarkiert(true)} data-anker="team.set.markiert"><Ic n="star" /><span className="grow">{tt("Markierte Nachrichten")}</span></button>
       </div></div>
   </>;
 }

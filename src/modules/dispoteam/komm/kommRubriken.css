@@ -61,3 +61,6 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .dp.hot{color:colo
 #komm-maquette.teamapp .km-vorschau-btn{position:relative;min-height:0;min-width:0;line-height:inherit}
 #komm-maquette.teamapp .km-vorschau-btn::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
 @media (max-width:40em){#komm-maquette.teamapp .km-vorschau{font-size:calc((var(--fs-xs) + var(--fs-sm)) / 2)}}
+/* B5 · une ligne de « Markierte Nachrichten » (sres de la palette) avec son « Entfernen » */
+#komm-maquette.teamapp .km-markiert{display:flex;align-items:center;gap:var(--sp-3)}
+#komm-maquette.teamapp .km-markiert .ib{flex:none;color:var(--green)}

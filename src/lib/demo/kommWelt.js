@@ -248,7 +248,15 @@ function bauen(jetzt) {
     gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
   // KOMM-DESIGN-6 · API f de B.k7-s (team_gruppen_meine : letzte.wer/mein + ungelesen) : ce que le serveur ajoutera, pour les images.
   const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4", dringend_ungelesen: 1 }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
-  return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
+  // B5 (KOMM-DESIGN-9) · Markierte Nachrichten (team_markierte_lesen, 270200) : la forme du serveur, les plus récentes d'abord ;
+  // un message retiré garde sa marque, sans texte (verfuegbar false).
+  const markierte = [
+    { quelle: "gruppe", id: "komm-gu1", am: um(1, "16:10", jetzt), verfuegbar: true,
+      nachricht: { wer: "Du", ts: um(1, "16:05", jetzt), text: "Unterweisung: Arbeiten im Gleisbereich. Bitte lesen und bestätigen.", ort: { gruppe: "komm-unt", name: "Unterweisung Gleisbereich" } } },
+    { quelle: "alle", id: "komm-a2", am: um(2, "07:05", jetzt), verfuegbar: true,
+      nachricht: { wer: "MA-1", ts: um(2, "07:00", jetzt), text: "Sicherheitsschuhe und Helm sind auf allen Baustellen Pflicht. Kontrolle ab Mittwoch.", ort: null } },
+  ];
+  return { aufgaben, antragRechte, markierte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
     // E3 (KOMM-DESIGN-9) : la fonction de MA-13 (« Sakra », comme dans son fil), lue par l'en-tête du Postfach.
     verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => (name === "MA-13" ? { name, funktion: "Sakra" } : { name })) };
