@@ -407,15 +407,15 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-anf-kopf{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:52px;padding:var(--sp-2) var(--sp-3);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
 .dt-anf-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px;border-radius:var(--sp-3)}
 .dt-anf-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.dt-anf-text b,.dt-anf-text small{overflow-wrap:anywhere}
+.dt-anf-text b,.dt-anf-text small{overflow-wrap:break-word}
 .dt-anf-text small{color:var(--tx-muted);font-size:var(--fs-sm)}
 .dt-anf-frist{flex:0 0 auto;padding:2px 10px;border-radius:999px;background:var(--flaeche);color:var(--tx-muted);font-size:var(--fs-sm);font-weight:600;white-space:nowrap}
 .dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 12%,transparent);color:var(--st-gefahr)}
 .dt-anf-detail{display:flex;flex-direction:column;gap:var(--sp-2);padding:0 var(--sp-3) var(--sp-3)}
-.dt-anf-notiz{margin:0;overflow-wrap:anywhere}
+.dt-anf-notiz{margin:0;overflow-wrap:break-word}
 .dt-anf-lead{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.4}
 .dt-anf-empf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
-.dt-anf-empf li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-3);overflow-wrap:anywhere}
+.dt-anf-empf li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-3);overflow-wrap:break-word}
 .dt-anf-empf li small{color:var(--tx-muted)}
 .dt-anf-empf li[data-status=ueberfaellig] small{color:var(--st-gefahr)}
 .dt-anf-empf li[data-status=erledigt] small{color:var(--st-ok)}
@@ -426,7 +426,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-feld>span,.dt-feld>legend{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);padding:0}
 .dt-feld select,.dt-feld input,.dt-feld textarea{min-height:44px;max-width:100%;min-width:0;font:inherit}
 .dt-anf-kand{display:flex;flex-direction:column;max-height:240px;overflow-y:auto;margin-top:6px}
-.dt-anf-ma{display:flex;align-items:center;gap:10px;min-height:var(--tap);overflow-wrap:anywhere}
+.dt-anf-ma{display:flex;align-items:center;gap:10px;min-height:var(--tap);overflow-wrap:break-word}
 .dt-anf-ma input{width:20px;height:20px;min-height:0;flex:0 0 auto}
 .dt-anf-fehler{margin:0;color:var(--st-gefahr);font-weight:600}
 .dt-anf-erledigt summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
