@@ -217,3 +217,10 @@ La tête a été construite avant le verdict 2jox. Rien de MJ1 à MJ3 n'est touc
 
 ## KOMM-9 0701234290 (= 307b + hotfix 98f6, 270800) — C.rel-cets 08.11 ~18:55Z — part client inchangée
 - Contre 307b, le seul changement sous src/ est `__tests__/komm-e8-bezug/anforderung-bezug-pglite.test.js` (+68, banc serveur E8 de la base). Le code client est identique : le verdict 307b (e8a9dc3) vaut. La part serveur 270800 revient à aud-droits et trig.
+
+## KOMM-10 88b7690e47 (liste A 13:12Z/13:25Z, D7 TeamAppRoh retiré, hotfix 98f6) — C.rel-cets 08.11 ~19:10Z — part KOMM-10 ACCEPTÉE ; MJ4 hérité, à lever par la refusion de KOMM-9 ≥ be84
+- MJ2 : LEVÉ. TeamAppRoh.jsx et le dossier roh/ sont retirés de src/. komm-rubriken ⑦ (D7) interdit leur retour. gesten ① et ② sont verts.
+- MJ3 : LEVÉ. team-gruppen/gruppen-ui ⑦ est vert. D7 garde le nombre de lignes de TeamChat au-dessus de L44.
+- MJ1 : toujours tenu. P1 (FuerDichPlatz null) est ROUGE sur komm-schirm-nourri.
+- Bancs dispoteam, audits, gate-sweep, team-3css, team-gruppen et charte : 672 sur 674. Les 2 rouges, klassen 1 (.mc-frist) et schrift 34 (MaTeamHeld), sont identiques à fe35, soit 0 nouveau, et levés côté 1b et B1. ESLint 0. Invariants ✓.
+- **MJ4 (hérité de KOMM-9 8434) toujours présent** : `MarkiertListe({ nurLesen, … })` n'a pas de défaut, et la prop ôtée laisse le banc VERT (302 tests). Le correctif existe sur KOMM-9 be84+ (0701), et le merge-tree KOMM-10 × 0701 n'est en conflit que sur les docs (LIENS, KOMM.md). La refusion de KOMM-9 0701 est due avant le train ; elle lève MJ4.
