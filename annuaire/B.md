@@ -143,3 +143,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 16:38Z : B.apres ARCHIVÉE (finale : 270900 6d9656ff10, portes 9099850f2e, texte 92dc2c6228). Seule active : B.css-mobile session_013TyqLFzy6T2UfVTPbS5phi (coord/css-mobile-b, rien poussé).
 - 16:59Z : css-mobile-b @ 79f1dd2572 (RENDU 1) ; décision B loupe→☰ <360. A x4nn : apres+r33 fusionnés, sondes/droits exclues.
 - 17:22Z : B.css-mobile ARCHIVÉE (finale d1743d00aa). AUCUNE fenêtre B active.
+- 19:28Z : B.team-vollbild session_013TyqLFBJfrU1CJvzrvfPNm (Sonnet) sur coord/b-team-vollbild — Team plein écran auto (ordre Wilfrid).
