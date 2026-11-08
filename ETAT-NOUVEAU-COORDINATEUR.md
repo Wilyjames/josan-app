@@ -237,7 +237,7 @@ TESTS
   - B a archivé B2, B.k7-r, B1-r3 (→ B1-r4), B.ma2 et B.css-w. Les 16 commits de B.css-w (design/css-seite-fuer-seite, a06b9cc63e) sont sur le PC de Wilfrid et ne sont pas poussés.
   - La réponse de C est attendue (ibkh).
 - Fenêtres actives :
-  - A : MA-DESIGN-1b, MA-DESIGN-2b, KOMM-DESIGN-6 session_016ocQJbLNn5pMLfvCbLNeSv (KOMM-5 recyclée 06:34Z) ;
+  - A : MA-DESIGN-1b, MA-DESIGN-2b, KOMM-DESIGN-7 session_016ocQJcGzQWcyRcBYUqsEKj (KOMM-6 recyclée 07:29Z) ;
   - B : B1-r4, B3, B.k5, B.k7-s, B.dispo, B.ma3.
 - Revues :
   - coque 1b f34eb327dd À REPRENDRE (C.rel-k4 7t4n/psfi) : viewAs MaKopfTor, Chat sur sa ligne, seed, cloche ronde. Consignes données à 1b.
@@ -275,3 +275,5 @@ TESTS
   - KopfZeile 6f13c44ce5 en revue.
   - 250700 Inspektion, 250800 uk-bedarf et 250900 KA-Nummer chez B.k5.
 - Retenu : rouges-t4, à cause du banc ⑤ de ma-chat-termin.
+
+## 07:31Z : STAGING 162c6977e6 / index-BO9UaAms.js (+250500/250600 SQL staging). KOMM-7 session_016ocQJcGzQWcyRcBYUqsEKj. Stunden presque accepté (bba02f9b21). B2-fix ad00a999b4 ACCEPTÉ.
