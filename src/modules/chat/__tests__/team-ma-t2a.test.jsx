@@ -135,7 +135,7 @@ describe("T2-a · écran Team MA", () => {
   it("⑤ lecture seule : « Einreichen » est désarmé", () => {
     const html = renderToStaticMarkup(<MaEinreichen nurLesen offenAnfang onWahl={() => {}} />);
     expect(html).toMatch(/data-anker="ma-einreichen"[^>]*disabled=""/);
-    expect(html).toMatch(/data-v="krank"[^>]*disabled=""/);
+    expect(html).not.toMatch(/data-v="krank"/);   // règle viewAs de A (08.11) : sous nurLesen, l'action est ABSENTE de la feuille
   });
 
   it("⑦ v20 : les demandes ouvrent le formulaire actuel quand App.jsx le confie", () => {

@@ -39,7 +39,9 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     expect(blatt).toContain("mx-sheet on");
     expect(blatt).not.toMatch(/class="(?:[^"]* )?(c2|md)-/);                      // m3 : la feuille aussi
     const lecture = renderToStaticMarkup(<MaC2EinreichenBlatt nurLesen onWahl={() => {}} />);
-    expect((lecture.match(/data-a="w-form"[^>]*disabled=""/g) || []).length).toBe(10); // m3 : lecture seule, les 10 entrées
+    // règle viewAs de A (08.11) : une action impossible sous nurLesen est ABSENTE (plus de bouton « disabled »)
+    expect((lecture.match(/data-a="w-form"/g) || []).length).toBe(0);
+    expect((blatt.match(/data-a="w-form"/g) || []).length).toBe(10);
     expect((blatt.match(/data-a="w-form"[^>]*disabled=""/g) || []).length).toBe(0);
     for (const t of C2_ANTRAG_TYPEN) {
       const h = renderToStaticMarkup(<MaC2Antrag typ={t} onClose={() => {}} onSubmit={() => {}} />);
@@ -72,7 +74,8 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     expect(c2ProblemZiel("x", EINREICHEN)).toBeNull();
     const h = renderToStaticMarkup(<C2ProblemWahl onAktion={() => {}} nurLesen />);
     expect(h).toContain("mx-sheet on");
-    expect((h.match(/data-a="w-problem"[^>]*disabled=""/g) || []).length).toBe(5);
+    expect((h.match(/data-a="w-problem"/g) || []).length).toBe(0);   // lecture seule : les 5 catégories sont absentes
+    expect((renderToStaticMarkup(<C2ProblemWahl onAktion={() => {}} />).match(/data-a="w-problem"/g) || []).length).toBe(5);
   });
   it("⑧ NO-06 aller-retour : un dépôt accepté s'annonce à team_eingang_melden, un refus ne s'annonce pas", () => {
     const app = lies(join(ICI, "../../../legacy/App.jsx"));
