@@ -1416,3 +1416,4 @@ Base 789859abbb (407c + banc) ; coque 8f4f3740cb. Ouvertes : B.ks2 69fa42ad6e (R
 - 11:17Z B3 RENDU 66ac4d3908 (M17, fusions, 64 cas) relayé css + A ; reste preuve rouges hérités, vitest complet, porte brute, KA, 7898.
 - 11:20Z ORDRE WILFRID (30wv) : urgence diffusée aux 6 fenêtres ; B.ks3 ouverte (E8) ; klassen-mx : B3 garde, c2 renomme (ubn3).
 - 11:20Z B.ks2 RENDU 6c7bfa72ae relayé rel-trig/aud-droits/A (gardes en cours, complément à suivre).
+- 11:21Z cets ACCEPTE B1-r6 aedec79603 (vabq) ; C mhlz : B3 css juge 66ac, k4+cets sur tête complète. komm-serveur-2 remote 5e47f00c73 = 6c7b + docs.
