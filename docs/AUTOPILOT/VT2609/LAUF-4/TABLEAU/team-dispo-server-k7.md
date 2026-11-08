@@ -37,6 +37,7 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 | a | 260800 | team_drole_label (copie de DROLE_LABEL) ; team_alle_lesen + rolle (Dispo) / funktion (1re de la fiche Stammdaten, MA) | team-dispo-server-k7/alle-rolle-pglite 8/8, 3 mutants | 8 rouges sans 260800 |
 | d | 260900 | team_alle_lesen + leser (nombre de lecteurs de MES messages, l'auteur exclu, jamais qui) | team-dispo-server-k7/alle-leser-pglite 5/5, 2 mutants | 5 rouges sans 260900 |
 | f | 260950 | team_gruppen_meine : letzte.wer/mein + ungelesen ; table team_gruppen_gelesen (repère « lu jusqu'à », classe betrieb) + team_gruppe_gelesen_setzen | team-dispo-server-k7/gruppen-liste-pglite 8/8, 3 mutants | 8 rouges sans 260950 |
+| g | 260960 | dispo_status_lesen() : la LECTURE du statut choisi (écriture = dispo_status_setzen 150050, existante) pour les membres actifs de la Dispo ; expiré caché ; jamais d'e-mail | team-dispo-server-k7/dispo-info-status-garde-pglite 8/8, 4 mutants | 4 rouges sans 260960 |
 
 ## Décidé (pas demandé)
 - f : un repère « lu jusqu'à » par membre et groupe (avance seulement, pas de DELETE, pas de cascade) ; ungelesen part de mon entrée (m.seit) ; offen reste les confirmations.
@@ -52,7 +53,7 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 - 08.11 : c vert (260600) ; t2i vert (une Nachricht garde ses 8 clés).
 - 08.11 : bases coord/hotfix-accueil ed3ae15da2 puis 773e16f301 fusionnées (ordres de B) ; manifeste = ausstehend de la base + 260500/600/700 ; m02 vert.
 - 08.11 : RENDU paquet 1 (e, c, b) à C.aud-droits. Bancs-gardes verts sauf wache1 = les 8 tables team_* de la base ; eslint . = 200.
-- g : DÉCIDÉ aucune migration — dispo_status_setzen (150050) pose déjà le statut choisi dans state:dispoprofiles ; banc-garde seul (ordre de B).
+- g : d'abord « aucune migration » (l'écriture 150050 existe), puis le banc a montré que la LECTURE manque (state:dispoprofiles fermée à teamleiter/einsatzleiter, dispo_team_konten sans statut) → 260960 dispo_status_lesen, signalé à B. Mutant « sans rôle disposition » sur setzen survit : la matrice d'écriture de state:dispoprofiles arrête aussi le MA (deux gardes) ; retiré du banc.
 - 08.11 : a vert (260800) ; t2i aligné (+ rolle) ; m02 vert.
 - 08.11 : d vert (260900) ; m02 vert.
 - 08.11 : f vert (260950) ; m02 vert ; wache1 = les 8 tables de la base.

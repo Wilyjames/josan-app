@@ -82,6 +82,12 @@
       "spalte:team_gruppen_gelesen.gruppe",
       "spalte:team_gruppen_gelesen.profil",
       "tabelle:team_gruppen_gelesen"
+    ],
+    "20261108260960": [
+      "funktion:dispo_status_bis_vorbei(p_bis text)",
+      "funktion:dispo_status_lesen()",
+      "koerper:dispo_status_bis_vorbei(p_bis text)",
+      "koerper:dispo_status_lesen()"
     ]
   }
 }
