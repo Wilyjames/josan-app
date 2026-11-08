@@ -84,3 +84,14 @@ Correctif demandé, en un banc :
 - Mineur perf : useNeuInTeamDaten tourne aussi à 390, alors que la carte n'est rendue que si `breit`. Cela fait jusqu'à 6 lectures de fils de Baustelle et les Abteilungen sur le téléphone, pour rien. Remède : passer `enabled: breit` aux requêtes, ou monter le hook seulement au bureau.
 - Note : la branche a avancé à 8184e3f569 (M21, ma-maquette.css retiré). Non jugée ici.
 - Verdict : ACCEPTÉ.
+
+## 5635f4d2a8 (bnr6) · M20, cibles de 44 px (sur 8184e3f569)
+- Invariants OK. Bancs ma-design + maHeute + maDesign2 + klassen + schrift : 186/186.
+- Mutants, 4 tués sur 5 :
+  - tués : Z1 (.mx-tkv retiré), Z2 (zone ramenée à 100 %), Z4 (--mx-ziel à 40px), Z5 (position:relative retiré) ;
+  - **Z3 (.mx-hm retiré de la liste) SURVIT.** La liste du banc ② ne contient pas .mx-hm, que le commentaire annonce pourtant (le lien du héros, 24 px). Mineur.
+- Spécificité : `:is()` prend celle de `.mx-side nav button`, la règle vaut donc (0,2,2). J'ai cherché un élément visé qui serait en absolute, fixed ou sticky : aucun (le FAB B1 est .mx-team-fab, sans .mx-btn). Le ::after de B1 sur .mx-team-push .mx-btn est compatible.
+- Mineurs :
+  - `.mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}` : px bruts, le banc ③ fige ces valeurs ;
+  - les zones invisibles se recouvrent entre boutons voisins (TeamFuerDich ja/nein, .mx-btn sm), et la sonde elementFromPoint n'a tourné qu'à 1374 px. C'est à C.rel-css de vérifier à 390.
+- Verdict : ACCEPTÉ.
