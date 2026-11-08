@@ -83,3 +83,25 @@ describe("MaterialFotoAnhang", () => {
     expect(bloc).not.toMatch(/#[0-9a-fA-F]{3,8}\b|!important/);
   });
 });
+
+describe("MJ-F1 (C.rel-dt) · un nom de fichier LONG ne fait pas déborder la carte", () => {
+  const NAMEN = ["Scan_Lieferschein_Karlsruhe_Gbf_LKW7.pdf", "Scan_Lieferschein_Karlsruhe_Gbf_LKW7_Baustelle_Zweibruecken_Hbf_Nachtschicht.pdf"];
+  const css = () => lies("../../../styles/maPremium.js");
+  const regel = (sel) => { const i = css().indexOf(sel + "{"); return i < 0 ? "" : css().slice(i, css().indexOf("}", i)); };
+  it("40 et 72 caractères sans espace : le nom entier est rendu (jamais coupé « …LKW7.pd »)", () => {
+    for (const name of NAMEN) {
+      expect(name.length).toBeGreaterThanOrEqual(40);
+      const h = renderToStaticMarkup(<MaterialFotoAnhang foto={{ name, type: "application/pdf", data: "data:application/pdf;base64,AAAA" }} />);
+      expect(h).toContain("<b>" + name + "</b>");
+    }
+    expect(NAMEN[1].length).toBeGreaterThanOrEqual(72);
+  });
+  it("le bouton peut rétrécir (min-width:0, max-width:100%) et le texte aussi ; le nom se replie (break-word)", () => {
+    expect(regel(".ma-mat-foto-btn")).toMatch(/min-width:0;max-width:100%/);
+    expect(regel(".ma-mat-foto-tx")).toMatch(/min-width:0/);
+    expect(regel(".ma-mat-foto-tx b")).toContain("overflow-wrap:break-word");
+  });
+  it("m-F2 : l'état « bereit » a aussi le fond vert doux de la maquette (jeton, pas de hex)", () => {
+    expect(regel(".ma-mat-foto-btn.ok")).toContain("background:var(--st-ok-fl)");
+  });
+});

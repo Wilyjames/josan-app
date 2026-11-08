@@ -92,8 +92,8 @@ ${S} .chat-anh-menu{display:inline-flex;gap:4px;flex-wrap:wrap}
 /* MA v22 · mtTFoto — « 📷 Foto oder Dokument » de la carte Übergabe : le vrai input est transparent sur tout le bouton
    (clavier + sélecteur natif), cible 44 px, état « bereit » en vert, aperçu et retrait. Jetons seulement. */
 .ma-mat-foto{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ma-mat-foto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px dashed var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);cursor:pointer;box-sizing:border-box}
-.ma-mat-foto-btn.ok{border-style:solid;border-color:var(--st-ok)}
+.ma-mat-foto-btn{position:relative;display:inline-flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0;max-width:100%;min-height:44px;padding:8px 12px;border:1px dashed var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);cursor:pointer;box-sizing:border-box}
+.ma-mat-foto-btn.ok{border-style:solid;border-color:var(--st-ok);background:var(--st-ok-fl)}
 .ma-mat-foto-btn:focus-within{outline:2px solid var(--akzent);outline-offset:2px}
 .ma-mat-foto-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:var(--fs-md)}
 .ma-mat-foto-ic{flex:0 0 auto;font-size:var(--fs-xl)}
