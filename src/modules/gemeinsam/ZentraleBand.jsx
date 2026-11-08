@@ -9,7 +9,7 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js";
-import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css";
+import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js";
 
 // REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
 // peint par la feuille (refonte/szene.js, attribut data-kurz) : aucun texte ajoute au DOM.
@@ -31,20 +31,7 @@ const zeigeAktiv = (el) => { const n = el && el.parentElement; if (!n || !el.get
 
 // KOMM-11 (08.11) : à 320 la bande coupait « Durch… » net. Comme la palette (.xs.ovf de team.js) : l'état de
 // débordement est posé sur la bande (data-ueberlauf = start | mitte | ende), le fondu se met du côté qui déborde
-// (zentraleBand.css). Rien n'est posé quand tout tient. Ref à nettoyage (React 19).
-const ueberlauf = (n) => {
-  if (!n) return undefined;
-  const setzen = () => {
-    const mehr = n.scrollWidth - n.clientWidth;
-    const z = mehr <= 1 ? "" : n.scrollLeft <= 1 ? "start" : n.scrollLeft >= mehr - 1 ? "ende" : "mitte";
-    if ((n.dataset.ueberlauf || "") !== z) { if (z) n.dataset.ueberlauf = z; else delete n.dataset.ueberlauf; }
-  };
-  setzen();
-  n.addEventListener("scroll", setzen, { passive: true });
-  const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
-  if (ro) ro.observe(n);
-  return () => { n.removeEventListener("scroll", setzen); if (ro) ro.disconnect(); };
-};
+// (zentraleBand.css). Rien n'est posé quand tout tient (gemeinsam/ueberlauf.js).
 
 export default function ZentraleBand({ view, nav, go, konto = null }) {
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.

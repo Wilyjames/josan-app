@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { Ic, Ro, Av, Tick } from "./kommTeile.jsx";
 import { Menue, RechtsPanel } from "./KommMenue.jsx";
-import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben } from "./kommAnsicht.js";
+import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, verweisKandidaten } from "../logic.js";
@@ -98,7 +98,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
     return () => { if (ro) ro.disconnect(); };
   }, [zeile.id, !!sperre]);   // eslint-disable-line react-hooks/exhaustive-deps -- la saisie renaît avec le fil ou le verrou
   const msgsRef = useRef(null);
-  const taRef = useRef(null);
+  const taRef = useRef(null); const platzhalter = usePlatzhalter(taRef, tt(typ !== "msg" ? TY[typ].ph : "Nachricht eingeben"), tt(typ !== "msg" ? TY[typ].kurz || TY[typ].ph : "Nachricht"));   // inventaire 39 : entier ou court, jamais rogné
   const dateiRef = useRef(null);
   const [unten, setUnten] = useState(true);
   const anzahl = eintraege.length;
@@ -184,7 +184,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
       <button className="down" id="down" ref={downRef} aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
       {sperre ? <form className="comp" id="form" ref={formRef} autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
         : <form className="comp" id="form" ref={formRef} autoComplete="off" data-typen={typenAuf ? "auf" : undefined} onSubmit={(e) => { e.preventDefault(); senden(); }}>
-        <div className="types" id="typeRow" ref={typeRef} role="group" aria-label={tt("Art der Nachricht")}>
+        <div className="types" id="typeRow" ref={ueberlaufRef(typeRef)} role="group" aria-label={tt("Art der Nachricht")}>
           {ORDER.map((k) => {
             const erlaubt = arten.includes(TY[k].art);
             return <button key={k} type="button" aria-pressed={typ === k} disabled={!erlaubt} title={erlaubt ? undefined : tt("In diesem Chat nicht möglich")}
@@ -211,7 +211,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
           <button type="button" className="ib" id="attBtn" aria-expanded={!!attMenue} aria-haspopup={onAnforderung ? "menu" : undefined} aria-label={tt("Anhängen")} title={tt("Anhängen")}
             onClick={(e) => { if (!onAnforderung) { anhaengen(); return; } const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="plus" /></button>
           <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
-          <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={tt(typ !== "msg" ? TY[typ].ph : "Nachricht eingeben")} aria-label={tt("Nachricht")} value={text}
+          <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={platzhalter} aria-label={tt("Nachricht")} value={text}
             onChange={(e) => { setText(e.target.value); grow(); }}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} /></div>
           <button type="button" className="ib go" id="go" aria-label={tt(hat ? "Senden" : "Sprachnachricht aufnehmen")} disabled={busy || !hat} title={busy ? tt("Wird gesendet …") : !hat ? tt("Erst eine Nachricht eingeben") : ""} onClick={senden}><Ic n={hat ? "send" : "mic"} /></button>
