@@ -1206,6 +1206,13 @@ export const MA_APP_CSS = `
 .maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
+/* B3 (C.rel-css, 16 tailles × 2 thèmes) : héros Material en 2×2 sous 390 px, titre de Übergabe qui passe à la ligne,
+   « Kraftstoff » (lien dans le texte) avec une vraie cible de 44 px — marges négatives : le visuel ne bouge pas. */
+@media (max-width:389px){.maapp .mx-mth .mx-hst.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:359px){.maapp .mx-hst.c3 button{padding-left:6px;padding-right:6px}.maapp .mx-hst.c3 b{font-size:var(--mx-fs-xl)}}
+.maapp .mx-mth .mx-hst small{overflow-wrap:anywhere;hyphens:auto}
+.maapp .mx-sec-h.mx-wrap h3{white-space:normal;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.maapp .mx-lead b[role=button]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-14px 0;cursor:pointer}
 `;
 
 // Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).
@@ -1309,10 +1316,4 @@ export const MA_APP_DRUCK_CSS = `
 .maapp .mx-pf-fgh{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .maapp .mx-pf-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
 .maapp .mx-pf-soc .mx-btn{min-width:0;padding:0 6px;font-size:var(--fs-md)}
-/* B3 (C.rel-css, 16 tailles × 2 thèmes) : héros Material en 2×2 sous 390 px, titre de Übergabe qui passe à la ligne,
-   « Kraftstoff » (lien dans le texte) avec une vraie cible de 44 px — marges négatives : le visuel ne bouge pas. */
-@media (max-width:389px){.maapp .mx-mth .mx-hst.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.maapp .mx-mth .mx-hst small{overflow-wrap:anywhere;hyphens:auto}
-.maapp .mx-sec-h.mx-wrap h3{white-space:normal;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-.maapp .mx-lead b[role=button]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-14px 0;cursor:pointer}
 `;
