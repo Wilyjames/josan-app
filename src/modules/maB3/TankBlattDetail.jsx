@@ -13,7 +13,7 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
   const fehlt = belegFehlt(a);
   const zeit = anfrageZeitpunkt(a);
   return (
-    <div>
+    <>
       <div className="mx-sh-h">
         <span className="mx-tic" style={{ "--c": "var(--st-warn)", "--c-s": "var(--st-warn-fl)" }}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -111,6 +111,6 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
           {"Beleg senden"}
         </button>
       </div>
-    </div>
+    </>
   );
 }

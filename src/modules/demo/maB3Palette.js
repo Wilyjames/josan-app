@@ -148,7 +148,7 @@ export const BAU_PALETTE = "Hafenblock 3, 67059 Ludwigshafen";
 export const MA_PALETTE = MA;
 
 /** Alles, was das Fragment nach dem Hochfahren der App sät (die App schaltet den Demo-Modus erst bei ihrem ersten Render, und setDemo löscht, was die Demo vorher schrieb). */
-export async function seedAlles() {
+export async function seedAlles(paare = null) {
   setDemo(true);
   { // Le fragment Heute (ma-design) pose AUSSI state:material (6 postes, 1 Übergabe) : un seul magasin pour deux images différentes.
     // L'écran Material doit montrer SON image (4 positions, 8 pièces, 2 chantiers, Absperrbake 6) : on repart d'un magasin vide.
@@ -159,8 +159,10 @@ export async function seedAlles() {
   await seedTank(); await seedMaterial();
   const { matrixSchreiben, MATRIX_ART } = await import("../einsatzsteuerung/logic.js");
   const { DISTANZ_KEY } = await import("../einsatzsteuerung/repository.js");
-  // La Fahrt de la semaine (Mi. 11.11., BS-021, plan.png « Du fährst ») : la paire du MONDE (départ de MA-13 → adresse du chantier du plan), 76 km aller.
-  await sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: WELT_START, nach: WELT_BAU }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) });
+  // Les Fahrten du plan du MONDE (départ de MA-13 → adresse du chantier), 76 km aller : la paire se LIT dans le monde (fragment), jamais en dur
+  // (l'arbre d'intégration porte une autre adresse que la coque) ; sans paires données, celles de la coque.
+  const PAARE = paare && paare.length ? paare : [{ von: WELT_START, nach: WELT_BAU }];
+  await sSet(DISTANZ_KEY, { eintraege: PAARE.reduce((m, p) => matrixSchreiben(m, { art: MATRIX_ART.MA_BAU, von: p.von, nach: p.nach }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }), {}) });
   const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
   const { FUHRPARK_KEY } = await import("../fuhrpark/repository.js");
   const fz = await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" });

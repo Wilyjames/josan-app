@@ -12,7 +12,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
     g.items.push(m);
   }
   return (
-    <div>
+    <>
       <div className="mx-sh-h">
         <span className="mx-tic" style={{ "--c": "var(--mx-gold-tief)", "--c-s": "var(--akzent-weich)" }}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -81,6 +81,6 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
           {"QR-Code scannen"}
         </button>
       </div>
-    </div>
+    </>
   );
 }

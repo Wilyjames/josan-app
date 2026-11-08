@@ -69,12 +69,12 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach schickst du den Beleg in Team."}
           </p>
-          <button className="mx-btn gold mx-hcta" data-a="tkNew" disabled={nurLesen} onClick={() => setAnsicht("neu")}>
+          {!nurLesen && <button className="mx-btn gold mx-hcta" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
             {"Neue Anfrage"}
-          </button>
+          </button>}
           <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>
               <b>
@@ -146,9 +146,9 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                     {stufe.tage >= 14 ? "seit zwei Wochen offen" : stufe.tage >= 7 ? "seit einer Woche offen" : stufe.titel}
                   </span>
                 </span>
-                <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
+                {!nurLesen && <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
                   {"Senden"}
-                </button>
+                </button>}
               </div>
             ))}
           </div>
