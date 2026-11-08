@@ -42,10 +42,12 @@ export const PROFIL_GLOCKEN = Object.freeze([
 //   Depot Nord, Halle 2 ») — le Plan le lit dans ces Stammdaten ; « Musterweg 1 » s'y affichait à la place.
 export const PROFIL_STAMM = Object.freeze({ start: "Depot Nord, Halle 2", tel: "+490000000013", geburtstag: "", notfallName: "", notfallTel: "" });
 
+// 08.11 MA-DESIGN-2c (A 17:01Z) : le séjour commence en KW48 (lun. 23.11) — aucune image palette ne montre d'Unterkunft
+//   dans les semaines qu'elles affichent (KW45/KW46) ; banc mq2-unterkunft-semis.
 /** state:unterkunft — une Unterkunft avec la Belegung de MA-13 (pseudonymes seulement ; sert à mesurer les rangées 📆 📍 ☎ 🏗 du Profil, charte B 15:25Z). */
 export const PROFIL_UNTERKUNFT = Object.freeze([
   { id: "uk-test-1", name: "Pension Musterstadt (Test)", adresse: "Musterweg 5, 00000 Musterstadt", kontakt: "+490000000099", baustelle: "BS-014 Nordring",
-    belegungen: [{ id: "ub-test-1", maId: "ma-13", name: "MA-13", von: "2026-11-02", bis: "2026-12-20" }] },
+    belegungen: [{ id: "ub-test-1", maId: "ma-13", name: "MA-13", von: "2026-11-23", bis: "2026-12-20" }] },
 ]);
 
 /** Forme de l'assembleur (fonction `…Palette()`) : `mitarbeiter` ajoutés, toute autre clé →

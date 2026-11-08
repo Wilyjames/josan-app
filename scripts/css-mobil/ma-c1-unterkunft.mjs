@@ -15,7 +15,8 @@ const b = await chromium.launch(); let rot = 0;
 for (const thema of ["hell", "dunkel"]) for (const w of [320, 390, 1440]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, colorScheme: thema === "dunkel" ? "dark" : "light", timezoneId: "Europe/Berlin" });
   const p = await ctx.newPage(); const R = [];
-  await p.clock.setFixedTime(new Date("2026-11-09T07:30:00+01:00"));
+  // 08.11 MA-DESIGN-2c : le séjour du semis commence en KW48 (lun. 23.11, décision A 17:01Z) — l'horloge s'y cale, les rangées restent mesurées.
+  await p.clock.setFixedTime(new Date("2026-11-23T07:30:00+01:00"));
   await p.goto(BASIS + "/ma/heute?dev=ma&welt=palette&mid=ma-13", { waitUntil: "domcontentloaded" }); await p.waitForSelector(".maapp", { timeout: 90000 }); await p.waitForTimeout(2000);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   const av = p.locator(".mx-avb");
