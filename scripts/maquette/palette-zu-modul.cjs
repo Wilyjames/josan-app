@@ -192,7 +192,6 @@ ${smFix.join("\n")}
 /* Zur Unterschrift : « Öffnen und unterschreiben » visible à 33 px comme l'image ; la cible de 44 px est gardée par
    une zone de tap transparente (::after), hors du flux. */
 .maapp .mx-zu-i .mx-mini{min-height:33px;height:33px;position:relative}
-.maapp .mx-zu-i .mx-mini::after{content:"";position:absolute;left:0;right:0;top:-5.5px;bottom:-5.5px}
 @media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
@@ -276,6 +275,21 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 /* Sombre (A 09:55Z) : « Neue Benachrichtigung » (.nbell-ruf-k, styles.js:2475) lit --tx-gold (#6F5926, l'or de texte du
    clair) : 2,6:1 sur le bandeau sombre. Dans la coque seulement, il prend l'or clair ; styles.js n'est pas touché. */
 [data-theme="dark"] .maapp .nbell-ruf-k{color:var(--ma-gold-hell)}
+/* M20 (A, inventaire MA, verdict 6s0s) : CIBLE 44 PX PARTOUT, à la souris comme au doigt, sans rien changer au dessin.
+   Chaque geste plus bas que --mx-ziel reçoit une zone de clic invisible centrée (::after), au moins --mx-ziel de haut et de
+   large : barre latérale (40), pilules Team (40), « Anträge & Belege » (40), boutons .mx-btn (37–40 : héros Team, Material),
+   « Senden » (.mx-mini / .mc-mini, 32), « Verlauf ansehen » (.mx-tkv, 19), photo du dépôt (.mx-mtu-f, 39), l'avis de
+   notification (34) ; et dans Heute / Plan : « Zum Plan », « Team öffnen » (.mx-r, 19), le lien du héros (.mx-hm, 24),
+   Vorherige / Nächste Woche (.mx-ib, 40 ; M18). La zone de .mx-zu-i .mx-mini (33) est désormais celle-ci. */
+.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib){position:relative}
+.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+/* Là où la zone invisible ne suffit pas, la cible devient vraie : la barre latérale (voisins serrés : la zone du suivant
+   recouvrait l'écart) et l'avis de notification (carte qui rogne) passent à --mx-ziel ; la rangée de pilules défile
+   (overflow-x : elle rogne la zone) → 2 px de marge intérieure de chaque côté, repris par la marge : le dessin ne bouge pas. */
+.maapp .mx-side nav button{min-height:var(--mx-ziel)}
+.maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}
+.maapp .nbell-ruf-x{min-width:var(--mx-ziel)}
+.maapp .mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}
 /* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
    ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
 .maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}

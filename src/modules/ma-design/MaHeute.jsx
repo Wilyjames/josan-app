@@ -1,7 +1,7 @@
 // ============================================================
 //  08.11.2026 · MA-DESIGN — HEUTE, d'après la palette MA (coord/uebergabe maquettes/palette).
 //
-//  Structure : celle de la maquette convertie (brut/HeuteBrut.jsx), classes mx- de la palette
+//  Structure : celle de la maquette convertie (brut/HeuteBrut.jsx, retiré le 08.11), classes mx- de la palette
 //  (src/styles/ma-app.js), sous la racine .maapp. Aucun CSS ici, aucune couleur en dur : les
 //  seules variables posées en ligne sont celles que la palette prévoit (--c/--c-s des tuiles,
 //  --p de l'anneau).
