@@ -963,3 +963,9 @@
 ## 01:08Z
 - A (kvcf) : droit neuf chat_anheften OUI. Ordre de pose : 210000 → 240100/240200 → 240300 → 240400 → 240000, chaque migration acceptée avant la suivante. viewAs 589a4bc02b déployé par A dès que C.rel-dt l'accepte. mtTFoto : écart accepté.
 - team-app serveur : B.k5 a écrit 240100, 240200 et 240300 (verts) et corrige les points a/b/c de B.k7. B.k7 prend 240400.
+
+## 01:17Z
+- PROD = 06626b3822 (index-DhyVhP9w.js) : k4 1d6df2129e + kontrollen 676b73cdad + Tausch 200000 déployés sur ordre de Wilfrid. B.k4 ARCHIVÉE.
+- viewAs 589a4bc02b → B.ma2 fusionne 06626b3822, puis C.rel-dt.
+- Tête 3 des rouges refaite sur 06626b3822 → B.ma3 : chat-anh-txt en version prod, audit-schirm-rendu + charte4b ajoutés, tout src/__tests__ vert.
+- team-app : B.k5 e327f0b1c4 (240100/240200/240300 chez C.aud-droits), puis 240000 ; B.k7 sur 240400. Nachweis (a) : feu vert à B.dispo → B.k5.
