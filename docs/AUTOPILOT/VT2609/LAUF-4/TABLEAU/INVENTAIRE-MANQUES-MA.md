@@ -3,7 +3,7 @@
 Fenêtre INVENTAIRE-MA (LAUF 4). Lecture seule : rien n'est corrigé ici. Suite de `maquettes/INVENTAIRE-MA.md` (A, prod 6683a75aa),
 remis à jour contre la **palette** (`maquettes/palette/`, coord/uebergabe) et l'**état futur assemblé**.
 
-**ÉTAT : EN COURS** — la sonde de clics de Tank, Material et Team tourne encore. Le reste est mesuré. Info de A : Plan ACCEPTÉ FINAL (bc90757f45) ; Heute + coque acceptés par k4 et css (69ae164319).
+**ÉTAT : COMPLET** (sondes de clics finies sur les 6 onglets). Info de A : Plan ACCEPTÉ FINAL (bc90757f45) ; Heute + coque acceptés par k4 et css (69ae164319).
 
 ## Base mesurée
 
@@ -55,6 +55,8 @@ Lot : 1b coque/Heute (claude/ma-design) · 2b Plan/Stunden · B1 Team · B3 Mate
 | M11 | B | Team bureau | La **page entière défile** (1702 px) alors que dk-team.png tient en 894 px : la liste doit défiler dans sa colonne, et la conversation à droite reste fixe. La porte C mesure une vue de 1285×894 et ne voit donc pas ce défaut. | dk-team-1440.jpg | B1 / 1b (coque bureau) |
 | M12 | B | Material | Contenu « Noch bei mir » différent de l'image : ordre (image : Handlampe, Signalhorn, Funkgerät, Absperrgitter ; app : Absperrgitter en tête), catégories (Beleuchtung / Warnmittel / Kommunikation contre Werkzeug & Geräte / Signalmittel / Sonstiges), BS-007 au lieu de BS-014, pastille « zurück bis Fr., 13.11. » absente, kicker « MEIN MATERIAL » absent du héros. Le seed se corrige ; le Verlauf de 7 lignes est toléré. | material-390.jpg | B3 |
 | M13 | B | Heute nach | « Noch offen » 5 au lieu de 8 : outre T1 (toléré), la ligne Unterweisung affiche « Schwarzes Brett · offen » au lieu de « Arbeiten im Gleisbereich · bis Di., 10.11. ». Le groupe SPÄTER manque (voir M2). | heute-nach-390.jpg ; verdict 9txm | 1b (aufgabenQuellen), B1 (Unterweisung) |
+| M27 | B | Team | Le segment **« Mitteilungen 20 » est mort** : le clic ne change rien (DOM identique, vérifié deux fois). L'image montre 3 segments actifs. | sonde : MORT ; contre-essai t2 « INCHANGÉ » | B1 |
+| M28 | B | Team | La ligne **« Archiviert 2 » est morte** : le clic ne change rien, alors que l'image en fait une entrée vers les chats archivés. | sonde : MORT ; contre-essai « INCHANGÉ » | B1 |
 | M14 | B | Serveur | Migrations présentes mais **pas encore posées en prod** (manifest `ausstehend`) : 250500 ks-beleg-mahnung, 250600 antraege-garde, 250700 werkstattTermin, 250800 uk-bedarf, 251000 perf-b1, 260500 dispo_gruppe_senden, 260600 team_alle_erledigt, 260700 team_reaktionen, 260800 et 260900 team_alle_lesen, 260950 team_gruppen_gelesen, 260960 dispo_status_lesen, 260970 dispo_gruppe_erledigt (et 20261105030100 verlauf). Sans elles, Team (réactions, rôle, Erledigt, non-lus des groupes) et la relance des Tankbelege n'ont pas de données réelles. | supabase/baseline/manifest-abweichungen.json | A (poses), srv B |
 | M15 | B | Serveur | 250900 `kraftstoff_anfrage_nummer` (numéros KA-<n>) n'est que sur `coord/ma-heute-srv-k5` f0ea33e2f5 : elle n'est ni dans l'assemblage ni dans le manifeste de base. Les libellés « KA-118 » de Heute et Tank l'attendent. | git ls-tree | srv B.k5 → A |
 | M16 | Bt | Sombre MA | Petits textes sous 4,5:1. Heute : « Zum Plan » 3,2, codes de la bande semaine 3,5, « Im Profil ansehen » 3,1. Plan : « 150 SA » et « vorbei » 3,1. Team : compteurs des onglets 1,9, « Einschalten » 1,9, « HEUTE · 07:00 » 2,0, « Sakra · Gleis 3 » 3,7. B3 : liens or 3,2 (Verlauf ansehen, Foto ansehen, Antworten in Team, Ins Lager zurück). | verdicts C.rel-css hcj5, jbnn | A1 (jetons sombres), B1 |
@@ -69,7 +71,7 @@ Lot : 1b coque/Heute (claude/ma-design) · 2b Plan/Stunden · B1 Team · B3 Mate
 | M25 | D | Bancs | Les gestes B3 n'ont pas de banc de clic (logique pure couverte) : aucun test ne cite `data-a` chatOpen, mtScan, mtUeb, mtFoto, tkNew, tkKonto, tkBeleg, tkDet, tkWk. Les libellés « Frag Josan », « Im Profil ansehen », « Antworten in Team » et « Verlauf ansehen » n'apparaissent dans aucun banc. | grep __tests__ | B3, 1b |
 | M26 | D | Bancs | Aucun banc ne croise les seeds de lots différents (M2) ni la semaine d'ouverture du Plan à la date du jour (M1) : les deux défauts passent tous les bancs verts. | — | A (banc d'assemblage) |
 
-**Compte : 15 bloquants · 5 beauté · 6 dette = 26.**
+**Compte : 17 bloquants · 5 beauté · 6 dette = 28.**
 
 ## Contrôles verts sur l'assemblage
 
@@ -78,6 +80,9 @@ Lot : 1b coque/Heute (claude/ma-design) · 2b Plan/Stunden · B1 Team · B3 Mate
 - Toutes les RPC appelées par les modules MA existent dans `supabase/migrations` (aucune RPC absente).
 - Sonde de clics, Heute : 38/38 boutons vivants. Plan : 12 vivants ; ‹ › semaine couverts par l'avis passager (réserve de mesure).
   Stunden : vivants, sauf « Urlaub beantragen » (M4) et un « Tag » sans Schicht sans action (normal).
+  Tank : 23/23 vivants. Material : 22 vivants ; « Alles annehmen / Nur teilweise / Ablehnen » sont grisés tant que la photo
+  n'est pas ouverte (règle n°310 ⑨, voulue, banc existant). Team : 21 vivants ; « Chats » est le segment déjà actif (normal) ;
+  « Mitteilungen » et « Archiviert » sont morts (M27, M28).
 - Ancien inventaire (6683a75aa) maintenant livré dans l'assemblage : check-in Heute, Route / Chat du héros, liste groupée Dringend / Heute & morgen / Später avec anneau, semaine lun.–dim., en-tête date/KW + « Nicht stören », pastilles de la barre (Plan, Team, Tank, Material), segments Team Chats / Für dich / Mitteilungen, Sakra, groupes, Unterweisung, Stunden (tuiles, flèches de mois, barres), Tank (héros, Neue Anfrage, compteurs, « Tankbeleg fehlt » et relances, lien Zurück corrigé et banc ④).
 
 ## Écarts tolérés par A (cités à part, ce ne sont pas des manques)
