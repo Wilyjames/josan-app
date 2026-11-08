@@ -1562,3 +1562,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 15:14Z : B1-r8 3fda045920 partiel (m1–m3) → css, A ; L21403, 25e3, 0q2c et audit-knopf redemandés.
 - 15:15Z : RENDU B.droits 7e3ee10379 → cets, aud-droits, A ; réserve « 1 échec attendu » à nommer.
 - 15:19Z SYNC : arbre b407 relayé aux 7 fenêtres ; coque 8b4b (Team levé, Tank → 1b) ; B3 czob ×5 ; c2 viewAs ; B.droits finale (attend les verdicts).
+- 15:21Z : hex-digue 894485104b RENDU → cets/k4/A (candidate finale) ; c1 930c0e49bd premium → css2/k4 ; c2 viewAs + lesen dus ; question 556 à A.
