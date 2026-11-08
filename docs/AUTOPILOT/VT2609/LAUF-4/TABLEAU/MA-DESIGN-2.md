@@ -11,3 +11,26 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · 88ffc4ed47 · Tank fait avant la réduction de périmètre, NON monté — à transmettre à B (ma-design-b1).
 - 08.11 · 2d9a55cf28 · Stunden : conversion brute.
 - 08.11 · 8606ce0923 · Stunden branché, monté derrière MQ2.stunden. RENDU envoyé. Suite : Plan.
+- 08.11 · 4ec9074c45 · Plan : conversion brute (7 états : semaine en cours / passée / vide ; panneau Schicht heute / à confirmer / passée / Ausfall).
+
+## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
+1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et
+   fonctions (antworte, wocheOk, saveIst, upLn, sendProblem, askNotif, best = useBestaetigung, lnForm, prob/ptxt,
+   istOpen, mcAuf, sakraHeute + Zeiterfassung…). Seul son rendu bascule :
+   - L20784 `  return(<>` → `  return MQ2.plan?<Plan k={{…état et fonctions de MaPlan…}}/>:(<>`
+   - L21217 `  </>);` → `  </>));`
+   - L376 : ajouter `Plan` à l'import `{ MQ2, Stunden }` de ../modules/maDesign2/index.js.
+   L'appel L20005–L20010 n'a PAS besoin de changer. Jeton demandé à A pour L20784 + L21217 (L376 déjà accordé).
+2. `src/modules/maDesign2/plan/Plan.jsx` (à créer) : partir de PlanBrut.jsx — structure et classes de la conversion,
+   valeurs → données de MaPlan (`k`), répétitions → map(), boutons → fonctions de MaPlan. Aucun nouveau branchement
+   (A : « visuel seulement jusqu'à la carte des interactions »). Ce que la maquette montre sans source → case vide +
+   `MQ2_MANQUE_PLAN`. Inventaire A (maquettes/INVENTAIRE-MA.md) : Fahrgemeinschaft dans la Schicht = vit dans Profil,
+   bouton Verfügbarkeit de la semaine vide = nouveau branchement → inertes, listés.
+3. Panneau : `Blatt.jsx` (.scrim/.sheet en portail). CSS : `maquette-ruecksetzung.css` AVANT, `plan/maquette-plan.css`
+   (AUTO, ne pas éditer), `maquette-anpassung.css` APRÈS. Dark : jetons dans anpassung.
+4. Banc à calquer : `__tests__/mq2-stunden.test.js` (aucune classe md- hors de la conversion ; repli MaPlan dans App.jsx ;
+   pas d'auth). Bancs Plan existants : src/__tests__/r3637-ma-plan-schirm.test.jsx, r3638-ma-plan-blick.test.jsx,
+   hotfix-0311-ma-woche.test.jsx, design-0311/ma-plan-design.test.jsx, lib/__tests__/n303-…, n320-…
+5. Captures : `scripts/maquette/captures/` (app, maquette, viewAs, côte à côte) ; vite : `npx vite --port 5179`.
+   Résultats dans docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/MA-DESIGN-2/.
+6. Rouge préexistant sur la base : src/__tests__/r355-ma-schlank-einstieg.test.js ② (signalé à A).
