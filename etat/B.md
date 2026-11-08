@@ -946,3 +946,9 @@
 - ⚠ fuite viewAs de chat-plus EN PROD → B.ma2 priorité absolue (base prod).
 - kontrollen ①⑦ faits (676b73cdad) ; tête 3 des rouges ACCEPTÉE ; décisions de A sur AuthGate et mobilFein (EINZELSTUECKE), dt-zeile-profil remis à KOMM, r355 → B.ma3.
 - k4 1d6df2129e à poser (Für dich viewAs + Tausch). Toutes les têtes partent de la prod.
+
+## 00:51Z
+- viewAs chat-plus d683528fc7 ACCEPTÉ par C.aud-droits (correctif de la fuite en prod) ; j'attends C.rel-dt. MJ-V3 et MJ-T2 sur ma-chat-termin (B.ma2).
+- kontrollen 676b73cdad ACCEPTÉ. KOMM 4235f3dd25 : REJETÉ par C.rel-k4 (Team ≠ chat pleine page) et À REPRENDRE par C.rel-css (onglets coupés ≤ 430 px). Ce sont des verdicts sur la fenêtre de A.
+- Part serveur team-app (A ubiu) → B.k5, plage 240000-240999 : points 1, 3, 4, 5, 6, 7. Points 2 et 8 attendent Wilfrid.
+- Session CSS de Wilfrid (session_013TyqLG3bMEJm14SVCmaycX) : message refusé (appareil non autorisé) ; consignes remises à Wilfrid pour qu'il les colle.
