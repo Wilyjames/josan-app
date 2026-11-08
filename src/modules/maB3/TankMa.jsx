@@ -25,7 +25,7 @@ const tagKurz = (a) => {
 };
 const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
 
-export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam }) {
+export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id }
@@ -161,7 +161,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <div className="mx-tkwk">
             {kacheln.map((k) => (
-              <button key={k.key} className={k.key === "rest" ? "mx-on" : ""} data-a="tkWk" data-v={k.key}>
+              <button key={k.key} className={k.key === "rest" ? "mx-on" : ""} data-a="tkWk" data-v={k.key} onClick={() => setAnsicht("liste")}>
                 <small>
                   {k.label}
                 </small>
@@ -292,7 +292,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {"Tank"}
           </b>
         </span>
-        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen" onClick={() => onGlocke && onGlocke()}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
@@ -301,7 +301,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {"5"}
           </i>
         </button>
-        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil" onClick={() => onProfil && onProfil()}>
           <span className="mx-av">
             {"13"}
           </span>

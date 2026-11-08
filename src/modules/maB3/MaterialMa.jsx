@@ -25,7 +25,7 @@ const kurz = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN
 const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).slice(1) : "");
 const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
-export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false }) {
+export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false, onGlocke, onProfil }) {
   const mat = useMaterial();
   const buero = useBuero();
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr"
@@ -336,7 +336,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {"Material"}
           </b>
         </span>
-        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen" onClick={() => onGlocke && onGlocke()}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
@@ -345,7 +345,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {"5"}
           </i>
         </button>
-        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil" onClick={() => onProfil && onProfil()}>
           <span className="mx-av">
             {"13"}
           </span>
