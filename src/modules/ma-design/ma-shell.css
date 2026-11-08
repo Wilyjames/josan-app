@@ -202,3 +202,8 @@ body:has(.maapp) .frage-bg .m-actions .btn-prim{border:0;background:var(--akzent
 body:has(.maapp) .frage-bg .m-actions .btn-prim[style*="background"]{background:var(--st-gefahr) !important;color:var(--flaeche)}
 body:has(.maapp) .frage-bg .m-actions .btn-prim:disabled{opacity:.45}
 @media (min-width:1024px){body:has(.maapp) .frage-bg{align-items:center}body:has(.maapp) .frage-bg .frage-box{width:calc(var(--sp-7) * 10.8);border-radius:var(--sp-5)}}
+
+/* FIX-TANK 08.11 (inventaire n°17) — les toasts (.app-bg>.toasts, hors de .maapp) tombaient SUR la barre d'onglets palette : la règle
+   EXT-11 ne connaît que .maapp>.tabbar, la barre palette est .maapp>.mx-tabbar (fixe, 60 px). Au-dessus d'elle, comme EXT-11 ;
+   ≥ 1024 px la barre est cachée (colonne latérale) et la règle ne s'applique pas. Banc : src/__tests__/fix-tank/material-n17.test.js. */
+@media (max-width:1023px){.app-bg:has(.maapp>.mx-tabbar):not(:has(.modal))>.toasts{bottom:calc(60px + var(--sp-3) + env(safe-area-inset-bottom))}}
