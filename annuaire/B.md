@@ -99,4 +99,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.ks3 (DÉSARCHIVÉE 11:47Z : n/m A 8g45 ; avant ARCHIVÉE 11:35Z, E8 e6a6778f52 ✓ rel-trig) | session_013TyqLGRsHgyykCXAobjz6H | KOMM E8 bezug.konv (coord/komm-e8-bezug, 270500 DÉFINITIF) | depuis 789859abbb | ouverte 11:19Z |
 | B.k5-r (DÉSARCHIVÉE 11:47Z : 36px → jetons ; avant ARCHIVÉE 11:36Z, 90bf09cc52 ✓ k4) | session_013TyqLHtkbUCdfjW4USSY2t | ma-v22-k5 icônes 18 px --mx-ic-m + mesures | coque e3280666c5 | ouverte 11:23Z |
 | B1-r7 | session_013TyqLF93yex7H1defK77X1 | ma-design-b1 tête finale : b1-sous, MaTeamHeld+schrift 34, avatars, pilules, porte 390 | claude/ma-design-b1 depuis 1b596b978f | ouverte 11:27Z |
-| B.ks2-r | session_013TyqLJHjTj1jvqNiFrF9Rm | komm-serveur-2 verrou for update ma_checkin_status (delta 270600 DÉFINITIF + 270700 surcharges p_ma) | coord/komm-serveur-2 depuis 5e47f00c73 | ouverte 11:37Z |
+| B.ks2-r (ARCHIVÉE 12:14Z, a9d592ece7) | session_013TyqLJHjTj1jvqNiFrF9Rm | komm-serveur-2 verrou for update ma_checkin_status (delta 270600 DÉFINITIF + 270700 surcharges p_ma) | coord/komm-serveur-2 depuis 5e47f00c73 | ouverte 11:37Z |
