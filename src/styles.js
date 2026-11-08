@@ -78,7 +78,7 @@ export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QU
 //
 
 export const css=`
-:root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
+:root{--hd-nacht-1:#1b222d;--hd-nacht-2:#28323f;--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
  --jf:${FONT_STACK};--jf-mono:${FONT_MONO};
  ${Object.entries(FS_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")};
  ${Object.entries(SEITE_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")}}
@@ -742,7 +742,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .k2-tblist li .lnp-akt{margin-top:7px}
 .k2-tb-ma{font-weight:800;color:${C.ink}}
 .k2-tb-note{color:var(--tx-body)}
-[data-theme=dark] .k2-tblist li{background:#161C26;border-color:#28323F;border-left-color:${C.amber}}
+[data-theme=dark] .k2-tblist li{background:#161C26;border-color:var(--hd-nacht-2);border-left-color:${C.amber}}
 .bcard.k2{scroll-margin-top:12px}
 
 /* ---------- Matrix ---------- */
@@ -1253,7 +1253,7 @@ html{scroll-behavior:smooth}
 .lbl{font-size:var(--fs-xxs);letter-spacing:.6px}
 /* — Tabellen — */
 .tbl th{font-size:var(--fs-3xs);letter-spacing:.8px;border-bottom:2px solid rgba(194,154,75,.35)}
-[data-theme=dark] .table-scroll thead th{background:#1B222D;box-shadow:inset 0 -2px 0 rgba(194,154,75,.4)}
+[data-theme=dark] .table-scroll thead th{background:var(--hd-nacht-1);box-shadow:inset 0 -2px 0 rgba(194,154,75,.4)}
 .tbl td{padding:9px 10px}
 .tbl tbody tr{transition:background .12s}
 .tbl tbody tr:hover td{background:rgba(194,154,75,.05)}
@@ -1358,16 +1358,16 @@ html{scroll-behavior:smooth}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 /* — Dark-Mode-Anpassungen V15 — */
 [data-theme=dark] .app-bg{background:linear-gradient(180deg,#10141B,#141922)}
-[data-theme=dark] .sec{border-color:#28323F}
-[data-theme=dark] .kpi{background:linear-gradient(180deg,#1B222D,#171E28)}
+[data-theme=dark] .sec{border-color:var(--hd-nacht-2)}
+[data-theme=dark] .kpi{background:linear-gradient(180deg,var(--hd-nacht-1),#171E28)}
 [data-theme=dark] .mainbar{background:rgba(16,20,27,.82)}
 [data-theme=dark] .btn-ghost{background:rgba(27,34,45,.85)}
 [data-theme=dark] .inp{background:rgba(21,27,36,.95)}
 [data-theme=dark] .tabbar{background:rgba(16,21,29,.88)}
 [data-theme=dark] .lg-form{background:linear-gradient(180deg,rgba(18,23,31,.97),rgba(15,19,26,.97))}
 [data-theme=dark] .lg-card{background:rgba(24,30,40,.94);border-color:#2A3442}
-[data-theme=dark] .modal{background:#1B222D}
-[data-theme=dark] .modal>.m-actions{background:linear-gradient(180deg,rgba(22,28,38,.6),rgba(18,23,31,.9));border-color:#28323F}
+[data-theme=dark] .modal{background:var(--hd-nacht-1)}
+[data-theme=dark] .modal>.m-actions{background:linear-gradient(180deg,rgba(22,28,38,.6),rgba(18,23,31,.9));border-color:var(--hd-nacht-2)}
 [data-theme=dark] .tbl tbody tr:hover td{background:rgba(194,154,75,.07)}
 
 /* ===== V13 ===== */
@@ -1497,11 +1497,11 @@ html{scroll-behavior:smooth}
 .fl-cta:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(194,154,75,.45)}
 .fl-skip{display:block;margin:14px auto 0;background:none;border:none;color:var(--tx-muted);font-size:var(--fs-xs);font-weight:700;text-decoration:underline}
 .fl-skip:hover{color:${C.ink}}
-[data-theme=dark] .fl-card{background:#1B222D}
+[data-theme=dark] .fl-card{background:var(--hd-nacht-1)}
 [data-theme=dark] .fl-body .fl-h{color:#E4EAF2}
 [data-theme=dark] .fl-lang{background:#161C26}
 [data-theme=dark] .fl-lang.on{background:#252118}
-[data-theme=dark] .tchip{background:#1B222D;border-color:#303C4C;color:#96A2B2}
+[data-theme=dark] .tchip{background:var(--hd-nacht-1);border-color:#303C4C;color:#96A2B2}
 /* 12.10.2026 · ET LA REGLE DU CONTOUR VIT APRES CELLE-CI, PAS AVANT. Mesure
    faite en la posant plus haut : [data-theme=dark] .tchip a la MEME
    specificite que .tchip.on (deux classes), donc l ORDRE tranchait, et le
@@ -1517,9 +1517,9 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .thread-head{background:#161C26;border-color:#232D3A}
 [data-theme=dark] .th-name{color:#E4EAF2}
 [data-theme=dark] .th-meta{color:#9AA6B4}
-[data-theme=dark] .bst-card{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .bst-card{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .frei-strip{background:#182219;border-color:#2A3D2C}
-[data-theme=dark] .fs-day{background:#1B222D;border-color:#2A3D2C;color:#C4CEDA}
+[data-theme=dark] .fs-day{background:var(--hd-nacht-1);border-color:#2A3D2C;color:#C4CEDA}
 [data-theme=dark] .msearch{background:#151B24}
 
 /* ===== V12 ===== */
@@ -1558,7 +1558,7 @@ html{scroll-behavior:smooth}
 .vlf-korr-akt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
 .vlf-ref{margin-top:2px;word-break:break-word}
 [data-theme=dark] .vlf-e{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
-[data-theme=dark] .vlf-dom{background:#1B222D;border-color:#303C4C;color:#96A2B2}
+[data-theme=dark] .vlf-dom{background:var(--hd-nacht-1);border-color:#303C4C;color:#96A2B2}
 [data-theme=dark] .vlf-akt{color:#E7EDF5}
 [data-theme=dark] .vlf-grund{color:#B6C0CC}
 /* n°93 (2e vague) : le Verlauf en téléphone — les filtres pleine largeur,
@@ -1592,8 +1592,8 @@ html{scroll-behavior:smooth}
   margin-top:10px;padding-top:10px;border-top:1px solid ${C.line}}
 [data-theme=dark] .pkx-card{background:#151B24;border-color:#2A3442;box-shadow:none}
 [data-theme=dark] .pkx-h>b{color:#E7EDF5}
-[data-theme=dark] .pkx-tag{background:#1B222D;border-color:#303C4C;color:#96A2B2}
-[data-theme=dark] .pkx-bilanz{background:#1B222D;border-color:#2A3442}
+[data-theme=dark] .pkx-tag{background:var(--hd-nacht-1);border-color:#303C4C;color:#96A2B2}
+[data-theme=dark] .pkx-bilanz{background:var(--hd-nacht-1);border-color:#2A3442}
 [data-theme=dark] .pkx-bilanz b{color:#9CC3F5}
 [data-theme=dark] .pkx-row{border-top-color:#2A3442}
 [data-theme=dark] .pkx-actions{border-top-color:#2A3442}
@@ -1666,10 +1666,10 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .content{color:#D8DFE9}
 [data-theme=dark] .mainbar{background:#141922;border-bottom-color:#232C39}
 [data-theme=dark] .mainbar-t{color:#E4EAF2}
-[data-theme=dark] .sec,[data-theme=dark] .kpi,[data-theme=dark] .mcard,[data-theme=dark] .modal,[data-theme=dark] .konto,[data-theme=dark] .wa-card{background:#1B222D;border-color:#28323F;color:#D8DFE9}
-[data-theme=dark] .empty{background:#1B222D;border-color:#2E3947;color:#8D99A8}
+[data-theme=dark] .sec,[data-theme=dark] .kpi,[data-theme=dark] .mcard,[data-theme=dark] .modal,[data-theme=dark] .konto,[data-theme=dark] .wa-card{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);color:#D8DFE9}
+[data-theme=dark] .empty{background:var(--hd-nacht-1);border-color:#2E3947;color:#8D99A8}
 [data-theme=dark] .sec-b .b,[data-theme=dark] .kpi .kl{color:#96A2B2}
-[data-theme=dark] th{background:#161C26!important;color:#8D99A8!important;border-color:#28323F!important}
+[data-theme=dark] th{background:#161C26!important;color:#8D99A8!important;border-color:var(--hd-nacht-2)!important}
 [data-theme=dark] td{border-color:#242E3B!important;color:#CDD6E2}
 [data-theme=dark] tr:hover td{background:#1F2835}
 [data-theme=dark] .inp,[data-theme=dark] select.inp,[data-theme=dark] textarea.inp{background:#151B24;border-color:#303C4C;color:#E0E6EF}
@@ -1679,7 +1679,7 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .fns,[data-theme=dark] .muted,[data-theme=dark] .mc-k,[data-theme=dark] .mc-kollegen{color:#8D99A8}
 [data-theme=dark] .btn-ghost{background:#1F2835;border-color:#303C4C;color:#C4CEDA}
 [data-theme=dark] .mc-ln{background:#161C26;border-color:#2A3442}
-[data-theme=dark] .anw{background:#1B222D;border-color:#303C4C;color:#96A2B2}
+[data-theme=dark] .anw{background:var(--hd-nacht-1);border-color:#303C4C;color:#96A2B2}
 [data-theme=dark] .mahead{background:#10151D;border-bottom-color:#232C39}
 [data-theme=dark] .ma-name{color:#E4EAF2}
 [data-theme=dark] .maapp,[data-theme=dark] .macontent{background:#141922;color:#D8DFE9}
@@ -2091,15 +2091,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 
 /* ================= DARK-MODE : composants premium récents ================= */
 /* — Cockpit — */
-[data-theme=dark] .cock-head{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .cock-head{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .cock-date{color:#E4EAF2}
 [data-theme=dark] .warnrow{background:#161C26;color:#CDD6E2}
 [data-theme=dark] .time-pill{background:rgba(194,154,75,.16);color:#E7D9B6}
 /* — Sélecteur de semaine + pastilles jour MA — */
-[data-theme=dark] .wp select,[data-theme=dark] .wp button{background:#1B222D;border-color:#303C4C;color:#D8DFE9}
-[data-theme=dark] .mday-date{background:#1B222D;border-color:#303C4C}
+[data-theme=dark] .wp select,[data-theme=dark] .wp button{background:var(--hd-nacht-1);border-color:#303C4C;color:#D8DFE9}
+[data-theme=dark] .mday-date{background:var(--hd-nacht-1);border-color:#303C4C}
 /* — Recherche Baustelle (barre + facettes) — */
-[data-theme=dark] .fsearch-bar,[data-theme=dark] .fsearch-facets{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .fsearch-bar,[data-theme=dark] .fsearch-facets{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .fsearch-bar input{color:#E0E6EF}
 [data-theme=dark] .fsearch-bar input::placeholder{color:#7E8B9C}
 [data-theme=dark] .fsearch-facets select{background:#151B24;border-color:#303C4C;color:#E0E6EF}
@@ -2108,19 +2108,19 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* — Wochen-Mosaik (colonnes + cartes + en-têtes) — */
 [data-theme=dark] .wm-kw{color:var(--nacht-creme)}
 [data-theme=dark] .wm-range{color:#9AA6B4}
-[data-theme=dark] .wm-col{background:#161C26;border-color:#28323F}
+[data-theme=dark] .wm-col{background:#161C26;border-color:var(--hd-nacht-2)}
 [data-theme=dark] .wm-col.we{background:#12171F;border-color:#242E3B}
-[data-theme=dark] .wm-dh{border-bottom-color:#28323F}
-[data-theme=dark] .wm-card,[data-theme=dark] .wm-slot{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .wm-dh{border-bottom-color:var(--hd-nacht-2)}
+[data-theme=dark] .wm-card,[data-theme=dark] .wm-slot{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .wm-nm{color:#C4CEDA}
 [data-theme=dark] .wm-meta{color:#9AA6B4}
 [data-theme=dark] .wm-more,[data-theme=dark] .wm-dh .wm-n,[data-theme=dark] .frei{color:#9AA6B4}
-[data-theme=dark] .wm-foot{border-top-color:#28323F}
+[data-theme=dark] .wm-foot{border-top-color:var(--hd-nacht-2)}
 [data-theme=dark] .wm-fl{background:#161C26;color:#8D99A8}
 [data-theme=dark] .wm-add{border-color:#303C4C;color:#9AA6B4}
 [data-theme=dark] .wm-slot-ic{background:rgba(194,154,75,.14);border-color:rgba(194,154,75,.4);color:#E7D9B6}
 /* — Kasten dessiné (carte + strips + inputs + pied) — */
-[data-theme=dark] .bcard{background:#1B222D;border-color:#28323F;color:#D8DFE9}
+[data-theme=dark] .bcard{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);color:#D8DFE9}
 [data-theme=dark] .k2-strip{background:#231F16;border-bottom-color:#3A3320}
 [data-theme=dark] .k2-ic{color:#E7D9B6}
 [data-theme=dark] .k2-in{background:#151B24;border-color:#303C4C;color:#E0E6EF}
@@ -2129,19 +2129,19 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .k2-dn,[data-theme=dark] .k2-day{color:#E4EAF2}
 [data-theme=dark] .k2-days,[data-theme=dark] .k2-day{border-bottom-color:#242E3B}
 [data-theme=dark] .k2-team td{border-bottom-color:#242E3B}
-[data-theme=dark] .k2-foot{background:#161C26;border-top-color:#28323F}
-[data-theme=dark] .k2-chk{background:#1B222D;border-color:#303C4C;color:#C4CEDA}
+[data-theme=dark] .k2-foot{background:#161C26;border-top-color:var(--hd-nacht-2)}
+[data-theme=dark] .k2-chk{background:var(--hd-nacht-1);border-color:#303C4C;color:#C4CEDA}
 [data-theme=dark] .k2-close{background:rgba(194,154,75,.14);border-color:rgba(194,154,75,.4);color:#E7D9B6}
-[data-theme=dark] .k2-ph,[data-theme=dark] .k2-empty{background:#1B222D;border-color:#2E3947;color:#8D99A8}
+[data-theme=dark] .k2-ph,[data-theme=dark] .k2-empty{background:var(--hd-nacht-1);border-color:#2E3947;color:#8D99A8}
 [data-theme=dark] .daychip{background:#161C26;border-color:#303C4C;color:#9AA6B4}
 /* — Stunden-Matrix — */
-[data-theme=dark] .matrix-scroll{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .matrix-scroll{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .matrix .mcell.tot,[data-theme=dark] .matrix .sumcol{background:#161C26;color:#96A2B2}
 /* — WhatsApp : châssis assombri, aperçu de chat volontairement conservé (look WhatsApp) — */
-[data-theme=dark] .wax-detail{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .wax-detail{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .wax-dhead{border-bottom-color:#242E3B}
 [data-theme=dark] .wax-dname,[data-theme=dark] .wax-prog b{color:#E4EAF2}
-[data-theme=dark] .wax-row{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .wax-row{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .wax-row.on{background:rgba(194,154,75,.14);border-color:${C.prim}}
 [data-theme=dark] .wax-rn{color:#E4EAF2}
 [data-theme=dark] .wax-rc{background:#232D3A;color:#9AA6B4}
@@ -2207,10 +2207,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .sec-t{color:#EAF0F6}
 /* KPI : surfaces tièdes */
 .kpi{background:linear-gradient(180deg,#FFFFFF,#FCFAF5);border-color:#ECE6DA}
-[data-theme=dark] .kpi{background:linear-gradient(180deg,#1B2430,#17202B);border-color:#28323F}
+[data-theme=dark] .kpi{background:linear-gradient(180deg,#1B2430,#17202B);border-color:var(--hd-nacht-2)}
 /* Cartes & hero : bords tièdes */
 .sec,.cock-head,.bcard,.wa-card,.msgs-list,.msg-thread{border-color:#ECE6DA}
-[data-theme=dark] .sec,[data-theme=dark] .cock-head,[data-theme=dark] .bcard{border-color:#28323F}
+[data-theme=dark] .sec,[data-theme=dark] .cock-head,[data-theme=dark] .bcard{border-color:var(--hd-nacht-2)}
 /* Boutons : ghost tiède */
 .btn-ghost{border-color:#E2D9C8;background:#FFFEFC}
 [data-theme=dark] .btn-ghost{background:#1F2835;border-color:#303C4C}
@@ -2320,7 +2320,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 
 /* — Dark « Atelier » du board — */
 [data-theme=dark] .wm-col{background:transparent}
-[data-theme=dark] .wm-card.st-g,[data-theme=dark] .wm-card.st-b,[data-theme=dark] .wm-card.st-a,[data-theme=dark] .wm-card.st-r,[data-theme=dark] .wm-card.st-x{border-left-color:#28323F}
+[data-theme=dark] .wm-card.st-g,[data-theme=dark] .wm-card.st-b,[data-theme=dark] .wm-card.st-a,[data-theme=dark] .wm-card.st-r,[data-theme=dark] .wm-card.st-x{border-left-color:var(--hd-nacht-2)}
 [data-theme=dark] .wm-kw{color:#EAF0F6}
 [data-theme=dark] .wm-range{color:#8B96A4}
 [data-theme=dark] .wm-dh{border-bottom-color:#26313F}
@@ -2336,7 +2336,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
    avec la meme hierarchie qu en clair. */
 [data-theme=dark] .wm-today,[data-theme=dark] .wm-col.today .wm-dh .wm-n{color:#E4C98D}
 [data-theme=dark] .wm-col.today .wm-dh:after{background:linear-gradient(90deg,#D8B978,#4A3D22)}
-[data-theme=dark] .wm-card{background:#161F2C;border-color:#28323F;box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.32)}
+[data-theme=dark] .wm-card{background:#161F2C;border-color:var(--hd-nacht-2);box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.32)}
 [data-theme=dark] .wm-card:hover{border-color:#33404F;box-shadow:0 4px 14px rgba(0,0,0,.4),0 20px 44px rgba(0,0,0,.5)}
 [data-theme=dark] .wm-name{color:#EAF0F6}
 [data-theme=dark] .wm-meta{color:#AAB6C4}
@@ -2398,7 +2398,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Bandeau stats du Wochenplan : navy → strip clair raffiné */
 .geld-banner{background:linear-gradient(180deg,#FFFFFF,#FBF7EF);color:#45505F;border:1px solid #EBE4D7;box-shadow:var(--sh)}
 .geld-banner b{color:#1A2738}
-[data-theme=dark] .geld-banner{background:linear-gradient(180deg,#1B2430,#161F2C);color:#AAB6C4;border-color:#28323F}
+[data-theme=dark] .geld-banner{background:linear-gradient(180deg,#1B2430,#161F2C);color:#AAB6C4;border-color:var(--hd-nacht-2)}
 [data-theme=dark] .geld-banner b{color:#EAF0F6}
 
 /* ===== V26 · Finitions Atelier — derniers gaps froids & dark-mode (audit multi-agents) ===== */
@@ -2427,7 +2427,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Cartes bilan (.bst-card) : dégradé bleuté froid → blanc chaud */
 .bst-card{background:linear-gradient(180deg,#FFFFFF,#FCFAF5)}
 /* Stunden-Matrix : bordures internes de cellules, pendant dark manquant */
-[data-theme=dark] .matrix th,[data-theme=dark] .matrix td{border-color:#28323F}
+[data-theme=dark] .matrix th,[data-theme=dark] .matrix td{border-color:var(--hd-nacht-2)}
 /* Matrix : sous-libellé KW froid → or discret (fond navy inchangé) */
 .kwcol small{color:rgba(212,188,133,.7)}
 /* App Mitarbeiter : pendants dark manquants (accordéon, encarts, bandeau auto, bouton problème) */
@@ -2567,14 +2567,14 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .nbell-panel,[data-theme=dark] .nbell-ruf{background:#151B24;border-color:#2A3442}
 [data-theme=dark] .nc-head b,[data-theme=dark] .nbell-ruf-b{color:#E8EDF3}
 [data-theme=dark] .nc-head,[data-theme=dark] .nc-filter{border-bottom-color:#232C39}
-[data-theme=dark] .nc-filter button{background:#1B222D;border-color:#2A3442;color:#93A0AF}
+[data-theme=dark] .nc-filter button{background:var(--hd-nacht-1);border-color:#2A3442;color:#93A0AF}
 [data-theme=dark] .nc-filter button.on{background:${C.primSoft};border-color:${C.primSoft};color:#221A08}
 [data-theme=dark] .nc-item:hover,[data-theme=dark] .nc-item:focus-visible{background:#1B2430}
 [data-theme=dark] .nc-item.p-info{border-left-color:#2A3442}
 [data-theme=dark] .nc-dot{box-shadow:0 0 0 3px #232C39}
 [data-theme=dark] .nc-t{color:#E8EDF3}
 [data-theme=dark] .nc-x{color:#A7B2BF}
-[data-theme=dark] .nc-akt{background:#1B222D;border-color:#2A3442;color:#C4CEDA}
+[data-theme=dark] .nc-akt{background:var(--hd-nacht-1);border-color:#2A3442;color:#C4CEDA}
 [data-theme=dark] .nc-akt-bestaetigen{color:${C.primSoft};border-color:rgba(194,154,75,.4)}
 [data-theme=dark] .nc-akt-bestaetigen.prim{color:#221A08}
 [data-theme=dark] .nc-akt-nav.prim{color:#fff}
@@ -2625,15 +2625,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-ci b.bst-nm-gruen{color:${C.green}}
 .wm-ci b.bst-nm-orange{color:${C.amber}}
 .wm-ci b.bst-nm-rot{color:${C.red}}
-[data-theme=dark] .bst{border-top-color:#28323F}
+[data-theme=dark] .bst{border-top-color:var(--hd-nacht-2)}
 [data-theme=dark] .bst-pill.gruen{background:#16281C;color:#7FC08B}
 [data-theme=dark] .bst-pill.orange{background:#2E2213;color:#D9A05B}
 [data-theme=dark] .bst-pill.rot{background:#2E1717;color:#D98080}
 [data-theme=dark] .bst-band,[data-theme=dark] .bst-woche{background:#2E2213;border-color:#4A3A1E;color:#E3C089}
 [data-theme=dark] .bst-band b,[data-theme=dark] .bst-diff b,[data-theme=dark] .bst-woche span{color:#E3C089}
-[data-theme=dark] .bst-nein,[data-theme=dark] .bst-later{background:#1B222D}
+[data-theme=dark] .bst-nein,[data-theme=dark] .bst-later{background:var(--hd-nacht-1)}
 [data-theme=dark] .cbar{background:linear-gradient(transparent,#141922 30%)}
-[data-theme=dark] .cbar-hint{background:#1B222D;border-color:#4A3A1E;color:#D9A05B}
+[data-theme=dark] .cbar-hint{background:var(--hd-nacht-1);border-color:#4A3A1E;color:#D9A05B}
 [data-theme=dark] .cbar-hint.rot{border-color:#4A2222;color:#D98080}
 [data-theme=dark] .wm-ci b.bst-nm-gruen{color:#7FC08B}
 [data-theme=dark] .wm-ci b.bst-nm-orange{color:#D9A05B}
@@ -2680,10 +2680,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .ub-chip.rot2{background:transparent;border-color:#4A2222;color:#D98080}
 [data-theme=dark] .ub-chip.orange{background:#2E2213;color:#D9A05B}
 [data-theme=dark] .ub-chip.blau{background:#1B2432;border-color:#2C3A4E;color:#8FB2DE}
-[data-theme=dark] .ub-stufe{background:#1B222D;color:#93A0AF}
+[data-theme=dark] .ub-stufe{background:var(--hd-nacht-1);color:#93A0AF}
 [data-theme=dark] .ub-stufe.s2{background:#2E2213;color:#D9A05B}
 [data-theme=dark] .ub-stufe.s3{background:#2E1717;color:#D98080}
-[data-theme=dark] .ub-erf{border-top-color:#28323F}
+[data-theme=dark] .ub-erf{border-top-color:var(--hd-nacht-2)}
 [data-theme=dark] .ub-konflikt{background:#2E2213;border-color:#4A3A1E;color:#E3C089}
 
 /* ---------- P3 · Kraftstoff-Anfrage MA (Stepper 5 étapes + Meine Anfragen) ---------- */
@@ -2865,17 +2865,17 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-belegok{font-size:var(--fs-sm);color:var(--tx-body)}
 [data-theme=dark] .kfs-head,[data-theme=dark] .kfs-body,[data-theme=dark] .kf-item,
 [data-theme=dark] .kf-saldo,[data-theme=dark] .kf-bew{background:#151B24;border-color:#232C39}
-[data-theme=dark] .kfs-opt,[data-theme=dark] .kfs-schicht{background:#1B222D;border-color:#2E3947}
+[data-theme=dark] .kfs-opt,[data-theme=dark] .kfs-schicht{background:var(--hd-nacht-1);border-color:#2E3947}
 [data-theme=dark] .kfs-opt b,[data-theme=dark] .kfs-sm b,[data-theme=dark] .kfs-sd b,[data-theme=dark] .kf-v,[data-theme=dark] .kf-pt,[data-theme=dark] .kfs-upok{color:#D8DFE9}
 [data-theme=dark] .kfs-opt.on,[data-theme=dark] .kfs-schicht.on{background:#26221A;border-color:${C.prim}}
-[data-theme=dark] .kfs-recap{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .kfs-recap{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .kf-vorschlag{background:#26221A;border-color:#4A3A1E}
 [data-theme=dark] .kf-vv{color:#EAD9AC}
 [data-theme=dark] .kf-beleg{background:#2E2213;border-color:#4A3A1E}
 [data-theme=dark] .kf-beleg-h{color:#E3C089}
-[data-theme=dark] .kf-chip.grau{background:#1B222D;color:#93A0AF}
+[data-theme=dark] .kf-chip.grau{background:var(--hd-nacht-1);color:#93A0AF}
 [data-theme=dark] .kf-entry{background:#26221A!important;border-color:#4A3A1E!important}
-[data-theme=dark] .kfs-dot i{background:#1B222D;color:#93A0AF}
+[data-theme=dark] .kfs-dot i{background:var(--hd-nacht-1);color:#93A0AF}
 [data-theme=dark] .kfs-bar{background:#232C39}
 
 /* ---------- P4 · LN-Management (file ohne LN/RE, Prüfung, Ansprechpartner, Re-Zuordnung, Verlauf) ---------- */
@@ -2920,7 +2920,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
  .seg2.wrap.ln-reiter>button{flex:none}
 }
 [data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}@media(max-width:430px){.seg2.mat-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;max-width:100%}.seg2.mat-reiter>button{flex:none}}/* 11-K2 : les sept onglets Material défilent comme ln-reiter, bloc à part */
-[data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
+[data-theme=dark] .ln-panel{background:var(--hd-nacht-1);border-color:#2E3947}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
 [data-theme=dark] .ln-vrow{border-color:#232C39}
 
@@ -3117,7 +3117,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   .ki-wirkt,.ki-betrag{grid-column:1/-1;justify-content:space-between}
 }
 [data-theme=dark] .ki-tabelle{background:#151B24;border-color:#232C39}
-[data-theme=dark] .ki-kopf{background:#1B222D;border-bottom-color:#232C39}
+[data-theme=dark] .ki-kopf{background:var(--hd-nacht-1);border-bottom-color:#232C39}
 [data-theme=dark] .ki-zeile{border-top-color:#232C39}
 /* 06.09.2026 — LE THEME SOMBRE, POUR LES DEUX. La colonne de l argent est neuve :
    sans son pendant elle serait restee en encre claire (#1A2738) sur le fond
@@ -3139,7 +3139,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .kf-pruef-box,[data-theme=dark] .kf-txmsg,[data-theme=dark] .kf-saldozeile{background:#151B24;border-color:#232C39}
 [data-theme=dark] .kf-txmsg.ma{background:#26221A;border-color:#4A3A1E}
 [data-theme=dark] .kf-pruef-vs.weicht .kf-pruef-box{background:#2E1717;border-color:#7A2E2E}
-[data-theme=dark] .kf-datei-bild{border-color:#28323F}
+[data-theme=dark] .kf-datei-bild{border-color:var(--hd-nacht-2)}
 
 /* ---------- P3 · Fuhrpark embryonnaire (véhicules, TÜV-Ampel, Zuordnung, Einstellungen Verbrauch) ---------- */
 .fp-einst{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
@@ -3158,7 +3158,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .fp-hist-z{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body);background:${C.skyPale};border:1px solid ${C.lineSoft};border-radius:10px;padding:6px 10px}
 .fp-hist-z b{color:${C.ink}}
 .fp-hist-z span{color:var(--tx-muted)}
-[data-theme=dark] .fp-hist-z{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .fp-hist-z{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .fp-hist-z b{color:#D8DFE9}
 /* 29.09.2026 — cette regle sombre ne posait QUE le fond : la couleur
    restait celle du theme clair. Tant que c etait l or de la marque, cela
@@ -3194,7 +3194,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .kf-fahrt{background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 12px;box-shadow:var(--sh)}
 [data-theme=dark] .kf-recap-z,[data-theme=dark] .kf-fahrt{background:#151B24;border-color:#232C39}
 [data-theme=dark] .kf-per-lbl,[data-theme=dark] .kf-recap-n,[data-theme=dark] .kf-recap-sum b{color:#D8DFE9}
-[data-theme=dark] .kf-ber-z:hover td{background:#1B222D}
+[data-theme=dark] .kf-ber-z:hover td{background:var(--hd-nacht-1)}
 [data-theme=dark] .kf-ber-z.on td{background:#26221A}
 
 /* ---- P5 : coin todo (calendrier, segments, organisation, messages) ---- */
@@ -3269,12 +3269,12 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-msg-in{display:flex;gap:7px}
 .td-msg-in .inp{flex:1}
 [data-theme=dark] .td-cal,[data-theme=dark] .td-seg button,[data-theme=dark] .td-cal-d{background:#151B24;border-color:#232C39;color:#D8DFE9}
-[data-theme=dark] .td-cal-h,[data-theme=dark] .td-cal-wd{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .td-cal-h,[data-theme=dark] .td-cal-wd{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .td-cal-h b,[data-theme=dark] .td-cal-n{color:#D8DFE9}
 [data-theme=dark] .td-cal-d.aus{background:#12171F}
-[data-theme=dark] .td-cal-d:hover{background:#1B222D}
+[data-theme=dark] .td-cal-d:hover{background:var(--hd-nacht-1)}
 [data-theme=dark] .td-cal-d.sel{background:#26221A}
-[data-theme=dark] .td-org{background:#1B222D}
+[data-theme=dark] .td-org{background:var(--hd-nacht-1)}
 [data-theme=dark] .td-seg button.on{background:var(--akzent);color:var(--auf-akzent)}
 
 /* ---- P5 : Notation & Stellungnahme ---- */
@@ -3322,8 +3322,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .dg-err-meta{font-size:var(--fs-xs);margin-top:3px}
 .dg-kats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .dg-kat{background:${C.lineSoft};border-radius:20px;padding:5px 12px;font-size:var(--fs-sm);color:var(--tx-body)}
-[data-theme=dark] .dg-card{background:#1B222D;border-color:#28323F}
-[data-theme=dark] .dg-mini{background:#151B24;border-color:#28323F}
+[data-theme=dark] .dg-card{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
+[data-theme=dark] .dg-mini{background:#151B24;border-color:var(--hd-nacht-2)}
 [data-theme=dark] .dg-err{background:#2E1616;border-color:#5A2A2A}
 [data-theme=dark] .dg-err-m{color:#EAD3D3}
 [data-theme=dark] .dg-kat{background:#232C39;color:#C7D0DC}
@@ -3376,11 +3376,11 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .st-verdict.warn{background:${C.lineSoft};border:1px solid ${C.line};color:${C.ink}}
 .stk .st-verdict .st-basis{margin-left:auto;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:700}
 .stk table.tbl tbody tr.st-neg td{background:${C.redSoft}}
-[data-theme=dark] .stk .btn{background:#151B24;border-color:#28323F;color:#E6ECF3}
+[data-theme=dark] .stk .btn{background:#151B24;border-color:var(--hd-nacht-2);color:#E6ECF3}
 [data-theme=dark] .stk .btn.ghost{background:transparent;color:#93A0AF}
-[data-theme=dark] .stk .st-nav button{background:#151B24;border-color:#28323F;color:#E6ECF3}
+[data-theme=dark] .stk .st-nav button{background:#151B24;border-color:var(--hd-nacht-2);color:#E6ECF3}
 [data-theme=dark] .stk table.st-rent tbody tr.st-neg td,[data-theme=dark] .stk table.tbl tbody tr.st-neg td{background:#2E1616}
-[data-theme=dark] .stk table.st-rent tfoot .st-sum td{background:#1B222D}
+[data-theme=dark] .stk table.st-rent tfoot .st-sum td{background:var(--hd-nacht-1)}
 [data-theme=dark] .stk .st-pausch{background:#20182E;border-color:#3A2C50;color:#D9CFE9}
 [data-theme=dark] .stk .st-verdict.neg{background:#2E1616;border-color:#5A2A2A}
 [data-theme=dark] .stk .st-verdict.pos{background:#14261A;border-color:#2C4A34}
@@ -3997,7 +3997,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* ---------- Dark mode des blocs matériel (aucune règle n'existait) ---------- */
 [data-theme=dark] .mat-pruef-details,[data-theme=dark] .ma-mat-handover-info,[data-theme=dark] .antrag-upload-pruefung{background:#1B222D;border-color:#28323F;color:#C7D0DB}
 [data-theme=dark] .mat-qr-settings{background:#171D26;border-color:#4A3A1E}
-[data-theme=dark] .mat-qr-switch{background:#1B222D;border-color:#28323F;color:#C7D0DB}
+[data-theme=dark] .mat-qr-switch{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);color:#C7D0DB}
 [data-theme=dark] .mat-qr-switch.on{background:#3A2F16;border-color:#8E7135;color:#E4C98D}
 [data-theme=dark] .mat-engpass{background:#241315;border-color:#5A2A2A;box-shadow:var(--sh-2)}
 [data-theme=dark] .mat-engpass-card{background:rgba(255,255,255,.05);border-color:#5A2A2A}
@@ -4031,7 +4031,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .mat-verf .seg2 button:hover{border-color:#D4BC85;transform:translateY(-1px)}
 .mat-verf .seg2 button.on{background:linear-gradient(135deg,#B0893C,#D2B66E);border-color:#B0893C;color:#171207;
   box-shadow:0 6px 16px rgba(176,137,60,.28)}
-[data-theme=dark] .mat-verf .seg2 button{background:#1B222D;border-color:#28323F;color:#C7D0DB}
+[data-theme=dark] .mat-verf .seg2 button{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);color:#C7D0DB}
 [data-theme=dark] .mat-verf .seg2 button.on{background:linear-gradient(135deg,#B0893C,#D2B66E);color:#171207}
 /* ---- CTA Scanner (Dispo) : même prestige que le bouton MA ---- */
 .mat-verf .plan-toolbar .btn-prim{width:auto;padding:10px 18px;border-radius:14px;
@@ -4105,8 +4105,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .modal [role=listbox] [role=option]>span:first-child{display:flex;align-items:center;justify-content:center;
   width:38px;height:38px;border-radius:12px;background:#F2E7CC;flex:0 0 auto}
 .modal [role=listbox] [role=option] b{font-weight:600;font-size:var(--fs-md)}
-[data-theme=dark] .modal [role=listbox] [role=option]{background:#1B222D;border-color:#28323F}
-[data-theme=dark] .modal [role=listbox] [role=option][aria-selected="true"]{background:linear-gradient(180deg,#241E10,#1B222D);border-color:#8E7135}
+[data-theme=dark] .modal [role=listbox] [role=option]{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
+[data-theme=dark] .modal [role=listbox] [role=option][aria-selected="true"]{background:linear-gradient(180deg,#241E10,var(--hd-nacht-1));border-color:#8E7135}
 [data-theme=dark] .modal [role=listbox] [role=option]>span:first-child{background:#2E2412}
 /* ---- Aperçu fichiers : en-tête éditorial ---- */
 .datei-vorschau-h b{font-weight:600;font-size:var(--fs-lg);letter-spacing:.005em}
@@ -4351,7 +4351,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
     border-radius:0 0 2px 2px;background:${C.prim}}
   .tabbar button.on svg{opacity:1}
   [data-theme=dark] .tabbar button:hover{background:#1A212C;color:#E7EDF5}
-  [data-theme=dark] .tabbar button.on{color:#E8D5A8;background:linear-gradient(180deg,#232A36,#1B222D);
+  [data-theme=dark] .tabbar button.on{color:#E8D5A8;background:linear-gradient(180deg,#232A36,var(--hd-nacht-1));
     box-shadow:inset 0 0 0 1px rgba(194,154,75,.30)}
 }
 /* Très grands écrans : on borne la zone cliquable pour qu'elle reste groupée. */
@@ -4370,7 +4370,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid ${C.line};color:${C.ink};padding:9px 13px;border-radius:11px;font-weight:800;font-size:var(--fs-sm);cursor:pointer;transition:border-color .13s,transform .13s,background .13s}
 .btn:hover{border-color:${C.slate2};transform:translateY(-1px)}
 .btn:disabled{opacity:.45;transform:none;cursor:default}
-[data-theme=dark] .btn{background:#151B24;border-color:#28323F;color:#E6ECF3}
+[data-theme=dark] .btn{background:#151B24;border-color:var(--hd-nacht-2);color:#E6ECF3}
 
 /* -- Tableaux : zébrage discret + la ligne s'éclaire sous le curseur —
       la lecture d'une longue liste devient traçable à l'œil. -- */
@@ -4404,7 +4404,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .abw-pille.vorbei{background:${C.lineSoft};color:var(--tx-muted)}
 [data-theme=dark] .abw-pille.aktiv{background:rgba(162,51,47,.22);color:#F0A9A5}
 [data-theme=dark] .abw-pille.kommend{background:rgba(176,106,34,.2);color:#EFC08A}
-[data-theme=dark] .abw-pille.vorbei{background:#1B222D;color:#93A0AF}
+[data-theme=dark] .abw-pille.vorbei{background:var(--hd-nacht-1);color:#93A0AF}
 /* -- le bandeau « Heute abwesend » : chips nominatives qui se replient. -- */
 .abw-heute{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;font-size:var(--fs-md)}
 .abw-chip{display:inline-flex;align-items:center;gap:5px;background:${C.redSoft};color:${C.red};
@@ -4477,7 +4477,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .uk-akt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 [data-theme=dark] .uk-karte{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
 [data-theme=dark] .uk-name{color:#E7EDF5}
-[data-theme=dark] .uk-fakten>span{background:#1B222D;border-color:#303C4C;color:#B6C0CC}
+[data-theme=dark] .uk-fakten>span{background:var(--hd-nacht-1);border-color:#303C4C;color:#B6C0CC}
 
 /* -- LOHN-KLÄRUNG (Bloc 13) : le dialogue vit AU cas — trois voix. -- */
 .klr-zeit{font-size:var(--fs-xs);font-weight:700;color:${C.slate2};font-variant-numeric:tabular-nums}
@@ -4500,7 +4500,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .pj-fuell.warnung{background:linear-gradient(90deg,${C.amberSoft},${C.amber})}
 .pj-fuell.ueber{background:linear-gradient(90deg,${C.redSoft},${C.red})}
 .pj-balken-t{position:relative;z-index:1;font-size:var(--fs-xs);font-weight:800;line-height:22px;padding:0 10px;color:${C.ink};display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* F6 */
-[data-theme=dark] .pj-balken{background:#1B222D}
+[data-theme=dark] .pj-balken{background:var(--hd-nacht-1)}
 [data-theme=dark] .pj-balken-t{color:#E7EDF5}
 .pj-tabs{display:flex;gap:4px;padding:0 10px}
 /* Meme oubli que .abw-tgl : ces onglets vivent dans un en-tete de section
@@ -4841,13 +4841,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* 04.09.2026 (00 h 40), session — R07 (K-1843) : la colonne des noms de la matrice des documents reste lisible quand la grille est poussee (sticky, fond opaque, les deux themes). */
 .table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
-[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
+[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:var(--hd-nacht-1)}
 /* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
 /* 05.09 (kommunikation) : la seconde moitie du selecteur avait perdu son
    prefixe de theme — en theme CLAIR, une notification qui prend le focus au
    clavier rendait de l encre sur du charbon (#1A2738 sur #1B222D, environ
    1,05:1). Le prefixe revient ; le survol sombre ne change pas. */
-[data-theme=dark] .nc-item:hover,[data-theme=dark] .nc-item:focus-visible{background:#1B222D}
+[data-theme=dark] .nc-item:hover,[data-theme=dark] .nc-item:focus-visible{background:var(--hd-nacht-1)}
 /* 04.09.2026 (03 h), session — LA LOI DU POUCE, UNE FOIS POUR TOUTES AU TELEPHONE. Le couloir A de la
    ronde 5 a mesure huit ecrans avec des cibles de 15 a 42 px (cloche, Mitteilungen, LN, Material-QR,
    System-Health, Abwesenheiten, Dokumente, Durchführung). Plutot que huit rustines : toute cible
@@ -5062,7 +5062,7 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .datum-feld.aus{opacity:.55;cursor:not-allowed}
 .datum-feld.aus input[type=date]{cursor:not-allowed}
 input[type=date],input[type=datetime-local],input[type=month],input[type=time]{font-variant-numeric:tabular-nums;min-height:44px}
-[data-theme=dark] .datum-feld input[type=date]:focus{background:#1B222D}
+[data-theme=dark] .datum-feld input[type=date]:focus{background:var(--hd-nacht-1)}
 [data-theme=dark] .datum-anzeige{color:#EEF1F5}
 [data-theme=dark] .datum-feld.leer .datum-anzeige{color:#7B8593}
 @media(max-width:820px){.nc-close{width:44px;height:44px}.edp-del{min-width:44px;min-height:44px} /* K-1947 : la croix × des Mitteilungen est un .edp-del hors .pause-row */.bub-akt .linkbtn,.chat-anhang-chip .linkbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn-ghost.sm{min-width:44px}}
@@ -5103,7 +5103,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .kpi-sub{display:block;margin-top:7px;font-size:var(--fs-xs);line-height:1.45;overflow-wrap:break-word}
 .drow .grow{overflow-wrap:break-word}
 .drow .mono{flex:0 0 auto;text-align:right}
-[data-theme=dark] .wchip.slate{background:#1B222D;color:#93A0AF}
+[data-theme=dark] .wchip.slate{background:var(--hd-nacht-1);color:#93A0AF}
 /* Verwaltung KOSTEN : recap a trois etages, table avec pied, ligne Verpflegung en flex */
 .kos-akt{margin:0 12px}
 .kos-summen .lbl{margin:0}
@@ -5133,7 +5133,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
    on cite un selecteur SANS accent grave inverse. */
 .tbl tfoot tr.kos-sum td{border-top:2px solid ${C.prim};border-bottom:none;background:${C.skyPale}}
 .tbl tfoot tr.kos-sum td.fns{font-weight:400}
-[data-theme=dark] .tbl tfoot tr.kos-sum td{background:#1B222D}
+[data-theme=dark] .tbl tfoot tr.kos-sum td{background:var(--hd-nacht-1)}
 /* Verlauf — wer hat was getan : filtres etiquetes en rangee, horodatage en colonne fixe, acteur en puce, jours groupes */
 .vlf-filter{align-items:flex-end}
 .vlf-filter .vlf-f{display:flex;flex-direction:column;flex:1 1 170px;min-width:0}
@@ -5261,7 +5261,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:620px){.tbl.tbl-karten td .inp,.tbl.tbl-karten td .datum-feld,.tbl.tbl-karten td select.inp{width:100%;max-width:100%;min-height:44px}}
 @media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}.tbl.tbl-karten tbody td[data-lbl]:last-child,.tbl.tbl-karten tbody td[data-label]:last-child{justify-content:space-between}}
 @media(max-width:620px){.tbl.tbl-karten td .konto-st{gap:10px}.tbl.tbl-karten td .konto-st .linkbtn{min-height:44px;display:inline-flex;align-items:center}}
-[data-theme=dark] .tbl.tbl-karten tbody tr{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .tbl.tbl-karten tbody tr{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 /* les largeurs nommees qui remplacent les px du JSX */
 .row2.row2-eng{max-width:380px;margin:0 auto}
 @media(max-width:560px){.row2.row2-eng{max-width:100%}}
@@ -5343,7 +5343,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .tbl.tbl-karten tbody td.r{text-align:right}
  .table-scroll:has(>.tbl.tbl-karten){max-height:none;overflow:visible}
 }
-[data-theme=dark] .tbl.tbl-karten tbody td:first-child{color:#E7EDF5;border-bottom-color:#28323F}
+[data-theme=dark] .tbl.tbl-karten tbody td:first-child{color:#E7EDF5;border-bottom-color:var(--hd-nacht-2)}
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid .f2{grid-column:1/-1}}
 @media(max-width:640px){.uk-akt button,.uk-akt .inp{min-height:44px}}
 .uk-akt select.inp{width:auto;max-width:100%}
@@ -5404,7 +5404,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .pf-foto-akt{justify-content:flex-start;text-align:left}
 .pf-fotos{align-items:flex-start;gap:12px}
 .pf-fotos>div{display:flex;flex-direction:column;gap:2px;width:120px;max-width:100%}
-[data-theme=dark] .pf-foto>span:first-child{background:#1B222D}
+[data-theme=dark] .pf-foto>span:first-child{background:var(--hd-nacht-1)}
 @media(max-width:390px){.pf-foto,.pf-fotos>div{width:calc(50% - 6px)}.pf-foto>span:first-child{height:76px}}
 .mat-sheet-kopf{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .mat-sheet-kopf>div{flex:1 1 160px;min-width:0}
@@ -5516,8 +5516,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
     background-size:34px 100%,34px 100%,13px 100%,13px 100%;
     background-attachment:local,local,scroll,scroll}
   [data-theme=dark] .table-scroll,[data-theme=dark] .tbl-wrap{
-    background-image:linear-gradient(90deg,#1B222D 34%,rgba(27,34,45,0)),
-      linear-gradient(90deg,rgba(27,34,45,0),#1B222D 66%),
+    background-image:linear-gradient(90deg,var(--hd-nacht-1) 34%,rgba(27,34,45,0)),
+      linear-gradient(90deg,rgba(27,34,45,0),var(--hd-nacht-1) 66%),
       radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.5),rgba(0,0,0,0)),
       radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),rgba(0,0,0,0))}
 
@@ -5671,9 +5671,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
  --sh-1:0 1px 2px rgba(0,0,0,.28);
  --sh-2:0 1px 2px rgba(0,0,0,.30),0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);
  --sh-3:0 2px 6px rgba(0,0,0,.35),0 24px 52px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.06);
- --bd:1px solid #28323F;--bd-soft:1px solid #242E3B;--bd-strong:1px solid #3A4656;
+ --bd:1px solid var(--hd-nacht-2);--bd-soft:1px solid #242E3B;--bd-strong:1px solid #3A4656;
  --ring:0 0 0 3px rgba(212,188,133,.26);
- --card:#1B222D;--green:#8FD19E;
+ --card:var(--hd-nacht-1);--green:#8FD19E;
  /* Texte secondaire du theme sombre. Mesure contre #1B222D, le fond le
     plus clair du theme : 5,84:1 pour le courant, 6,34:1 pour le
     libelle. Ils restent un cran SOUS le texte principal (#D8DFE9,
@@ -5762,7 +5762,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      theme sombre : aucune regle ne les reprenait. Une surface sans pendant
      sombre n est pas un oubli, c est un defaut — elle rend creme sur du
      charbon. — */
-[data-theme=dark] .wfakt{background:#161C26;border-color:#28323F}
+[data-theme=dark] .wfakt{background:#161C26;border-color:var(--hd-nacht-2)}
 [data-theme=dark] .wfakt .k,[data-theme=dark] .wfakt .r{color:#9AA6B4}
 [data-theme=dark] .wfakt .v{color:#CDD6E2}
 [data-theme=dark] .wfakt.gut{background:#16261A;border-color:#2A4230}
@@ -5774,7 +5774,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .befund-sek{background:#161C26;border-left-color:#5A6675}
 [data-theme=dark] .befund-kopf,[data-theme=dark] .befund-zeile{color:#9AA6B4}
 [data-theme=dark] .befund-zeile b{color:#E4EAF2}
-[data-theme=dark] .befund-kopf .n{background:#1B222D;border-color:#2E3947;color:#9AA6B4}
+[data-theme=dark] .befund-kopf .n{background:var(--hd-nacht-1);border-color:#2E3947;color:#9AA6B4}
 [data-theme=dark] .befund-sek.verboten{background:#2A1614;border-left-color:#E39A96}
 [data-theme=dark] .befund-sek.verboten .befund-kopf{color:#E39A96}
 [data-theme=dark] .befund-sek.warnung{background:#2E2213;border-left-color:#D9A05B}
@@ -5883,9 +5883,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .btn-problem:active:not(:disabled),.sa-typ button:active:not(:disabled){transform:translateY(0) scale(.985)}
 .btn-ics:disabled,.btn-notif:disabled,.btn-problem:disabled,
 .sa-typ button:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
-[data-theme=dark] .btn-notif{background:#1B222D;border-color:#303C4C;color:#D8DFE9}
+[data-theme=dark] .btn-notif{background:var(--hd-nacht-1);border-color:#303C4C;color:#D8DFE9}
 [data-theme=dark] .btn-notif.on{border-color:#4F8760;color:#8FD19E}
-[data-theme=dark] .sa-typ button{background:#1B222D;border-color:#303C4C;color:#AEB9C6}
+[data-theme=dark] .sa-typ button{background:var(--hd-nacht-1);border-color:#303C4C;color:#AEB9C6}
 /* 6 · LES DEMANDES — huit tuiles, une liste, une pastille d etat. Aucune
    d elles n avait de pendant sombre : blanc creme sur charbon. */
 .antr-btns button{border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);
@@ -5900,7 +5900,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .antr-item b{font-weight:700}
 .antr-detail{line-height:1.5;overflow-wrap:break-word}
 .st-chip{border-radius:999px;line-height:1.4}
-[data-theme=dark] .antr-btns>button{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .antr-btns>button{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .antr-btns span{color:#D8DFE9}
 [data-theme=dark] .antr-list{background:#151B24;border-color:#232C39}
 [data-theme=dark] .antr-item{border-bottom-color:#232C39}
@@ -5977,7 +5977,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    Reference : docs/AUTOPILOT/V10/DESIGN-PREMIUM-2026-09-05.md */
 .uk-bereich .uk-karte,.fg-bereich .uk-karte{border:var(--bd);border-left:4px solid ${C.prim};border-radius:var(--r-m);padding:var(--sp-3) var(--sp-4);margin-top:var(--sp-3);min-width:0;background:linear-gradient(180deg,#FFFFFF,#FCFAF5);box-shadow:var(--sh-2);transition:box-shadow var(--tr),border-color var(--tr)}
 .uk-bereich .uk-karte:hover,.fg-bereich .uk-karte:hover{border:var(--bd-strong);border-left:4px solid ${C.prim};box-shadow:0 2px 5px rgba(26,39,56,.05),0 14px 36px rgba(26,39,56,.10)}
-[data-theme=dark] .uk-bereich .uk-karte,[data-theme=dark] .fg-bereich .uk-karte{background:linear-gradient(180deg,#1B222D,#171E28);border-color:#28323F;border-left-color:${C.prim}}
+[data-theme=dark] .uk-bereich .uk-karte,[data-theme=dark] .fg-bereich .uk-karte{background:linear-gradient(180deg,var(--hd-nacht-1),#171E28);border-color:var(--hd-nacht-2);border-left-color:${C.prim}}
 [data-theme=dark] .uk-bereich .uk-karte:hover,[data-theme=dark] .fg-bereich .uk-karte:hover{box-shadow:var(--sh-2)}
 .uk-bereich .uk-karte.uk-karte-dim{opacity:.65;border-left-color:${C.slate2}}
 .uk-bereich .uk-name,.fg-bereich .uk-name{font-weight:700;line-height:1.25;overflow-wrap:break-word}
@@ -5992,14 +5992,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .uk-bereich .uk-beendete{border:var(--bd);border-radius:var(--r-m);background:${C.card};padding:var(--sp-2) var(--sp-3);margin-top:var(--sp-4);box-shadow:var(--sh-1)}
 .uk-bereich .uk-beendete>summary{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);font-weight:700;border-radius:var(--r-s)}
 .uk-bereich .uk-beendete>summary:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
-[data-theme=dark] .uk-bereich .uk-beendete{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .uk-bereich .uk-beendete{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 .fg-bereich details.hint>summary{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);font-weight:700;cursor:pointer;border-radius:var(--r-s)}
 .fg-bereich details.hint>summary:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .uk-empty,.fg-empty{margin-top:var(--sp-3)}
 .uk-zplan-akt{white-space:nowrap}
 @media(max-width:620px){
  .uk-bereich .uk-karte .tbl.tbl-karten tbody tr,.uk-bereich .uk-beendete .tbl.tbl-karten tbody tr{background:${C.card};border:var(--bd);border-left:4px solid ${C.prim};border-radius:var(--r-s);padding:var(--sp-3);margin-bottom:var(--sp-2);box-shadow:var(--sh-1)}
- [data-theme=dark] .uk-bereich .uk-karte .tbl.tbl-karten tbody tr,[data-theme=dark] .uk-bereich .uk-beendete .tbl.tbl-karten tbody tr{background:#1B222D;border-color:#28323F;border-left-color:${C.prim}}
+ [data-theme=dark] .uk-bereich .uk-karte .tbl.tbl-karten tbody tr,[data-theme=dark] .uk-bereich .uk-beendete .tbl.tbl-karten tbody tr{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);border-left-color:${C.prim}}
  .uk-bereich .tbl.tbl-karten td>.datum-feld.inp{width:auto;max-width:none;min-width:0;flex:1 1 0}
  .uk-bereich .tbl.tbl-karten td>.datum-feld.inp input[type=date]{min-width:0}
  .uk-bereich .uk-karte .tbl.tbl-karten td:last-child,.uk-bereich .uk-beendete .tbl.tbl-karten td:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:var(--sp-2);white-space:normal;padding-top:var(--sp-2)}
@@ -6301,7 +6301,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .st-regel-chk{margin-left:var(--sp-2)}
 .st-erledigt-sum{padding:var(--sp-1) 0}
 .st-erledigt>summary::before{color:var(--tx-muted)}
-[data-theme=dark] .noten-posten{border-top-color:#28323F}
+[data-theme=dark] .noten-posten{border-top-color:var(--hd-nacht-2)}
 [data-theme=dark] .noten-posten-z{border-bottom-color:#242E3B}
 [data-theme=dark] .st-erledigt>summary::before{color:#9AA6B4}
 
@@ -6549,7 +6549,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .vw-korb>.hint,.vw-archiv>.hint{margin-top:var(--sp-2)}
 .vw-korb .kf-liste,.vw-archiv .kf-liste{gap:var(--sp-3)}
 @media(max-width:820px){.vw-korb>summary,.vw-archiv>summary{min-height:var(--tap);padding:var(--sp-3) 0}}
-[data-theme=dark] .vw-korb{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .vw-korb{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .vw-korb:hover{border-color:#3A4656}
 [data-theme=dark] .vw-archiv{border-top-color:#242E3B}
 [data-theme=dark] .vw-korb[open]>summary,[data-theme=dark] .vw-archiv[open]>summary{color:#EAF0F6}
@@ -6579,7 +6579,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .tbl.tbl-karten.vw-tbl tbody td[data-lbl]:before{font-weight:800;color:var(--tx-muted)}
  .tbl.tbl-karten.vw-tbl tbody td.r{text-align:right;font-variant-numeric:tabular-nums}
  .tbl.tbl-karten.vw-tbl tbody td.no-print{flex-wrap:wrap;justify-content:flex-end;gap:var(--sp-2);padding-top:var(--sp-2)}
- [data-theme=dark] .tbl.tbl-karten.vw-tbl tbody tr{background:#1B222D;border-color:#28323F;border-left-color:${C.prim}}
+ [data-theme=dark] .tbl.tbl-karten.vw-tbl tbody tr{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);border-left-color:${C.prim}}
  [data-theme=dark] .tbl.tbl-karten.vw-tbl tbody td:first-child{border-bottom-color:#242E3B}
 }
 
@@ -6592,7 +6592,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .tbl.tbl-karten.vw-tbl tfoot tr.kos-sum td{border:none;padding:var(--sp-1) 0;text-align:left;background:transparent}
  .tbl.tbl-karten.vw-tbl tfoot tr.kos-sum td:empty{display:none}
  .tbl.tbl-karten.vw-tbl tfoot tr.kos-sum td.r{text-align:right;font-size:var(--fs-lg)}
- [data-theme=dark] .tbl.tbl-karten.vw-tbl tfoot tr.kos-sum{background:#1B222D;border-color:#28323F}
+ [data-theme=dark] .tbl.tbl-karten.vw-tbl tfoot tr.kos-sum{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 }
 
 /* — LE RECAP DES COUTS : trois roles, trois formes. L etiquette large en
@@ -6814,7 +6814,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .pkx-unbesetzt>summary:focus-visible{outline:2px solid ${C.prim};outline-offset:-2px}
 .pkx-unbesetzt-liste{display:grid;gap:var(--sp-1);max-height:280px;overflow:auto;padding:var(--sp-2) var(--sp-3) var(--sp-3);border-top:var(--bd-soft)}
 .pkx-unbesetzt-z{padding:var(--sp-2);border:var(--bd-soft);border-radius:var(--r-s);background:${C.card};line-height:1.45;overflow-wrap:break-word}
-[data-theme=dark] .pkx-unbesetzt-z{background:#1B222D;border-color:#2A3442}
+[data-theme=dark] .pkx-unbesetzt-z{background:var(--hd-nacht-1);border-color:#2A3442}
 .anw{border-width:1px;transition:background var(--tr),border-color var(--tr),color var(--tr),transform var(--tr)}
 .anw:active{transform:scale(.97)}
 .ln-panel{border:var(--bd-soft);border-left:3px solid ${C.slate2};
@@ -6926,7 +6926,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .nc-sec i{background:#2E1717;color:#E39A96}
 [data-theme=dark] .nc-frist{background:#2E2213;color:#D9A05B}
 [data-theme=dark] .nc-frist.ueber{background:#2E1717;color:#E39A96}
-[data-theme=dark] .nc-naechste{background:linear-gradient(180deg,#26221A,#1B222D);
+[data-theme=dark] .nc-naechste{background:linear-gradient(180deg,#26221A,var(--hd-nacht-1));
  border-color:rgba(194,154,75,.34)}
 [data-theme=dark] .nc-naechste b{color:${C.primSoft}}
 [data-theme=dark] .nc-naechste span{color:#E8EDF3}
@@ -6951,7 +6951,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .ub-late{color:#E39A96}
 [data-theme=dark] .ub-erf{border-top-color:#2A3442}
 [data-theme=dark] .ub-chip.rot{background:#2E1717;color:#E39A96}
-[data-theme=dark] .ub-chip.rot2{background:#1B222D;border-color:#4A2B27;color:#E39A96}
+[data-theme=dark] .ub-chip.rot2{background:var(--hd-nacht-1);border-color:#4A2B27;color:#E39A96}
 [data-theme=dark] .ub-chip.orange{background:#2E2213;color:#D9A05B}
 [data-theme=dark] .ub-chip.blau{background:#182434;border-color:#2A3442;color:#9CC3F5}
 [data-theme=dark] .ub-stufe{background:#232C39;color:#9AA6B4}
@@ -6969,8 +6969,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .antrag-tl-schritt{border-color:#2A3442;color:#9AA6B4}
 [data-theme=dark] .antrag-tl-schritt.tl-erledigt{background:#16261A;border-color:#2A4230;color:#8FD19E}
 [data-theme=dark] .antrag-kollege-antwort{border-left-color:#2A3442}
-[data-theme=dark] .antrag-archiv{border-top-color:#28323F}
-[data-theme=dark] .antrag-btns .no{background:#1B222D;border-color:#4A2B27;color:#E39A96}
+[data-theme=dark] .antrag-archiv{border-top-color:var(--hd-nacht-2)}
+[data-theme=dark] .antrag-btns .no{background:var(--hd-nacht-1);border-color:#4A2B27;color:#E39A96}
 [data-theme=dark] .team-pill{background:#1B222D;border-color:#28323F;color:#D8DFE9}
 [data-theme=dark] .bub-n{color:${C.primSoft}}
 [data-theme=dark] .bubbles .dayname{color:${C.primSoft};border-bottom-color:#242E3B}
@@ -7041,7 +7041,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .wp button,[data-theme=dark] .wp select{border-color:#303C4C}
 .plan-toolbar .conf-pill{border:var(--bd);border-radius:999px;box-shadow:var(--sh-1);
  color:#8F6E2C;font-variant-numeric:tabular-nums}
-[data-theme=dark] .plan-toolbar .conf-pill{background:#1B222D;border-color:#28323F;color:#E4C98D}
+[data-theme=dark] .plan-toolbar .conf-pill{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);color:#E4C98D}
 .addweek .inp{font-variant-numeric:tabular-nums}
 .wm-range,.wm-dh .wm-n,.wm-meta b,.wm-conf,.wm-found{font-variant-numeric:tabular-nums}
 .wm-found{border-radius:999px;padding:3px 10px}
@@ -7082,12 +7082,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .k2-mini:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .k2-ph{border-radius:var(--r-l)}
 .k2-empty{line-height:1.55}
-[data-theme=dark] .k2-foot{background:#161C26;border-top-color:#28323F}
+[data-theme=dark] .k2-foot{background:#161C26;border-top-color:var(--hd-nacht-2)}
 [data-theme=dark] .k2-fuelsum{background:#221D12;border-color:#4A3D22;color:#E9EEF4}
 [data-theme=dark] .k2-fuelsum b{color:#E4C98D}
 [data-theme=dark] .k2-fuelsum-l,[data-theme=dark] .k2-fuelsum-sep,
 [data-theme=dark] .k2-subh{color:#9AA6B4}
-[data-theme=dark] .k2-tblist li{background:#1B222D;border-color:#28323F;color:#C4CEDA}
+[data-theme=dark] .k2-tblist li{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);color:#C4CEDA}
 [data-theme=dark] .k2-ph-ic,[data-theme=dark] .k2-empty-ic{background:#221D12;border-color:#4A3D22}
 .dist-korr-b{border:var(--bd);border-radius:var(--r-m);max-height:min(60vh,340px)}
 .dist-korr-z{border-bottom:var(--bd-soft)}
@@ -7101,7 +7101,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .gb-fokus.gb-rot{border-left-color:${C.red}}
 .gb-fokus.gb-saat{border-style:dashed;border-left-style:solid}
 .gb-note{color:var(--tx-muted);line-height:1.55}
-[data-theme=dark] .gb-fokus{border-color:#28323F}
+[data-theme=dark] .gb-fokus{border-color:var(--hd-nacht-2)}
 [data-theme=dark] .gb-fokus.gb-blau{border-left-color:#7BA3D4}
 [data-theme=dark] .gb-fokus.gb-gold{border-left-color:#D8B978}
 [data-theme=dark] .gb-fokus.gb-rot{border-left-color:#D97C77}
@@ -7299,7 +7299,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ca-mail{background:${C.lineSoft};color:${C.ink};border-color:${C.line}}
 [data-theme=dark] .contact-actions .ca-name{color:#9AA6B4}
 [data-theme=dark] .ca-tel{background:#2E2412;color:#E7C98C;border-color:#5A4423}
-[data-theme=dark] .ca-mail{background:#242E3B;color:#E4EAF2;border-color:#28323F}
+[data-theme=dark] .ca-mail{background:#242E3B;color:#E4EAF2;border-color:var(--hd-nacht-2)}
 @media(hover:none){.ca-btn:hover{transform:none}}
 @media(max-width:820px){.ca-btn{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}}
 
@@ -7417,7 +7417,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  gap:var(--sp-2);box-shadow:none}
 .kfs-upl{gap:var(--sp-2)}
 .kfs-upok{border-radius:999px;padding:var(--sp-2) var(--sp-3)}
-[data-theme=dark] .kfs-upok{background:#1B222D;color:#CDD6E2}
+[data-theme=dark] .kfs-upok{background:var(--hd-nacht-1);color:#CDD6E2}
 /* 3 · LE CHIFFRE PROPOSE — le seul heros de l ecran de demande. */
 .kf-vorschlag{border-radius:var(--r-l);padding:var(--sp-5) var(--sp-4);gap:var(--sp-1);
  box-shadow:var(--sh-1)}
@@ -7502,7 +7502,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-4);box-shadow:var(--sh-2)}
 .kf-laden-t{font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);
  line-height:1.55;margin-bottom:var(--sp-1)}
-[data-theme=dark] .kf-laden{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .kf-laden{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
 [data-theme=dark] .kf-laden-t{color:#9AA6B4}
 /* 11 · LE FUHRPARK — reglages, formulaire de vehicule, historique. */
 .fp-einst{gap:var(--sp-3)}
@@ -7783,7 +7783,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3)}
  .mat-verf .tbl-karten .tbl td{padding:var(--sp-1) 0;gap:var(--sp-3)}
  .mat-verf .tbl-karten .tbl td:before{color:var(--tx-muted);font-weight:800}
- [data-theme=dark] .mat-verf .tbl-karten .tbl tr{border-color:#28323F;
+ [data-theme=dark] .mat-verf .tbl-karten .tbl tr{border-color:var(--hd-nacht-2);
   border-left-color:${C.prim};box-shadow:var(--sh-2)}
  .mat-verf .kf-lt-akt>.lbl,.mat-verf .kf-item-z .lbl{flex:1 1 100%}
  .mat-verf .kf-lt-akt>.lbl>.inp,.mat-verf .kf-item-z .lbl>.inp,
@@ -7850,7 +7850,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .stk .btn.ok:hover:not(:disabled){box-shadow:0 2px 5px rgba(26,39,56,.07),0 14px 30px rgba(176,137,60,.30),inset 0 1px 0 rgba(255,255,255,.4)}
 .stk .btn.ghost{box-shadow:none}
 .stk .btn.ghost:hover:not(:disabled){background:${C.lineSoft}}
-[data-theme=dark] .stk .btn.ghost:hover:not(:disabled){background:#1B222D}
+[data-theme=dark] .stk .btn.ghost:hover:not(:disabled){background:var(--hd-nacht-1)}
 
 /* — 2 · LA LOI DU POUCE (langue §9.3). Sous 820 px, chaque cible du
      territoire fait 44 px de haut : les cinq exports, les decisions de la
@@ -7920,7 +7920,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  [data-theme=dark] .stk .tbl-wrap.ts-karten table.st-rent thead th:first-child,
  [data-theme=dark] .stk .tbl-wrap.ts-karten table.st-rent tbody td:first-child{background:#141B26}
  [data-theme=dark] .stk .tbl-wrap.ts-karten table.st-rent tbody tr.st-neg td:first-child{background:#2E1616}
- [data-theme=dark] .stk .tbl-wrap.ts-karten table.st-rent tfoot .st-sum td:first-child{background:#1B222D}
+ [data-theme=dark] .stk .tbl-wrap.ts-karten table.st-rent tfoot .st-sum td:first-child{background:var(--hd-nacht-1)}
 }
 /* Sous 620 px la meme table devient des cartes NOMMEES — la grammaire de
    la maison (etiquette data-lbl a gauche, chiffre a droite, la Baustelle
@@ -7948,9 +7948,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .stk table.st-rent tbody tr.st-neg td,.stk table.st-rent tbody tr:hover td{background:transparent}
  .stk table.st-rent tfoot tr.st-sum{background:${C.skyPale}}
  .stk table.st-rent tfoot .st-sum td{border-top:0;background:transparent}
- [data-theme=dark] .stk table.st-rent tbody tr{background:#1B222D;border-color:#28323F}
- [data-theme=dark] .stk table.st-rent tfoot tr.st-sum{background:#1B222D;border-color:#28323F}
- [data-theme=dark] .stk table.st-rent td:first-child{color:#E7EDF5;border-bottom-color:#28323F}
+ [data-theme=dark] .stk table.st-rent tbody tr{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
+ [data-theme=dark] .stk table.st-rent tfoot tr.st-sum{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2)}
+ [data-theme=dark] .stk table.st-rent td:first-child{color:#E7EDF5;border-bottom-color:var(--hd-nacht-2)}
  [data-theme=dark] .stk table.st-rent tbody tr.st-neg td{background:transparent}
 }
 
@@ -7967,7 +7967,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .stk button.ki-reset{border-radius:999px;transition:background var(--tr),color var(--tr)}
 .stk button.ki-reset:hover:not(:disabled){background:${C.primPale}}
 .stk button.ki-reset:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
-[data-theme=dark] .stk .ki-tabelle .ki-zeile:hover{background:#1B222D}
+[data-theme=dark] .stk .ki-tabelle .ki-zeile:hover{background:var(--hd-nacht-1)}
 @media(max-width:620px){
  .stk .ki-tabelle .ki-zeile{grid-template-columns:1fr;gap:var(--sp-2)}
  .stk .ki-status,.stk .ki-summe{grid-column:1/-1}
@@ -8009,7 +8009,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      territoire n avait aucun pendant sombre : il rendait creme sur du
      charbon. — */
 .stk .empty{margin-top:var(--sp-3)}
-[data-theme=dark] .stk .empty{background:#1B222D;border-color:#28323F;color:#9AA6B4}
+[data-theme=dark] .stk .empty{background:var(--hd-nacht-1);border-color:var(--hd-nacht-2);color:#9AA6B4}
 .stk .skel-karte{margin-top:var(--sp-3)}
 
 /* — 12 · AUCUN DEFILEMENT HORIZONTAL DE LA PAGE (langue §9.1). Ce qui est
@@ -8058,7 +8058,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .hint.lohn-leer{background:${C.card};border:1.5px dashed ${C.line};
  border-radius:var(--r-m);padding:var(--sp-5) var(--sp-4);
  text-align:center;color:var(--tx-muted);line-height:1.55}
-[data-theme=dark] .hint.lohn-leer{background:#1B222D;border-color:#2E3947;color:#9AA6B4}
+[data-theme=dark] .hint.lohn-leer{background:var(--hd-nacht-1);border-color:#2E3947;color:#9AA6B4}
 
 /* — LES CHIFFRES DU LOHN. Deux montants l un sous l autre doivent
      s aligner, sinon on les compare a l oeil et on se trompe. — */
@@ -8177,7 +8177,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  font-variant-numeric:tabular-nums;color:var(--tx-muted);background:${C.lineSoft};
  border:var(--bd-soft);border-radius:var(--r-s);padding:2px var(--sp-2);white-space:nowrap}
 .lohn-klr .klr-monat{font-size:var(--fs-sm);color:var(--tx-muted);font-variant-numeric:tabular-nums}
-[data-theme=dark] .lohn-klr .klr-nr{background:#1B222D;border-color:#303C4C;color:#B6C0CC}
+[data-theme=dark] .lohn-klr .klr-nr{background:var(--hd-nacht-1);border-color:#303C4C;color:#B6C0CC}
 [data-theme=dark] .lohn-klr .klr-monat{color:#9AA6B4}
 
 /* — LES FAITS, dans la langue de la carte Vorschlag (.mv-fakten / .mv-fakt). — */
@@ -8206,7 +8206,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    alerte, c est un fait reste au dossier. */
 .lohn-klr .klr-storno{background:${C.lineSoft};border-left:3px solid ${C.slate2}}
 [data-theme=dark] .lohn-klr .klr-msg-t{color:#B6C0CC}
-[data-theme=dark] .lohn-klr .klr-storno{background:#1B222D;border-left-color:#4A5666}
+[data-theme=dark] .lohn-klr .klr-storno{background:var(--hd-nacht-1);border-left-color:#4A5666}
 
 /* — CE QU ON ATTEND, ET DE QUI : une ligne a part, pas un bouton grise. — */
 .lohn-klr .klr-warte{margin-top:var(--sp-3)}
@@ -9472,11 +9472,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
     d information lisible sur du charbon (le bleu clair #E7EEF6 de la
     pastille restait une tache creme au milieu d un ecran sombre). */
  --grund:#141922;
- --flaeche:#1B222D;
+ --flaeche:var(--hd-nacht-1);
  --flaeche-hoch:#232C39;
  --flaeche-tief:#161C26;
  --tinte:#E4EAF2;
- --linie:#28323F;
+ --linie:var(--hd-nacht-2);
  --linie-weich:#242E3B;
  --linie-stark:#3A4656;--schleier:rgba(4,8,14,.62);
  --akzent:${C.primSoft};
