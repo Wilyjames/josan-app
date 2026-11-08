@@ -26,6 +26,11 @@ export const zustaende = (sheet) => { const e = eng(sheet);
     && /\.mx-fld:is\(input,textarea\):disabled\{opacity:\.6;cursor:not-allowed\}/.test(e); };
 export const markiert = (jsx) => ["nwN", "pw1", "pw2", "untTx"].every((id) => jsx.includes(`markBad("${id}")`) && jsx.includes(`klar("${id}")`) && new RegExp(`id="${id}"[^>]*aria-invalid=\\{bad\\.${id}`).test(jsx));
 
+// Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE — ni {...gesperrt}, ni disabled={nurLesen} ; les cases de Verfügbarkeit
+// restent visibles en <div role="img"> sans onClick (calendrier lisible en vue empruntée).
+export const absent = (jsx) => !/\{\.\.\.gesperrt\}|disabled=\{nurLesen\}|const gesperrt/.test(jsx) && (jsx.match(/\{!nurLesen && /g) || []).length >= 10
+  && /nurLesen\s*\? <div key=\{iso\} className=\{"mx-vd " \+ c\} role="img"/.test(jsx) && !/<div key=\{iso\}[^>]*(onClick|tabIndex)/.test(jsx);
+
 const JSX = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ma-profil/ProfilMaquette.jsx"), "utf8");
 
 describe("Profil · cibles tactiles (source)", () => {
@@ -64,5 +69,12 @@ describe("Profil · cibles tactiles (source)", () => {
     expect(zustaende(PROFIL_STIL.replace("{opacity:.6;cursor:not-allowed}\n.maapp .mx-prof-page .mx-fld .mx-prof-dat", "{cursor:not-allowed}\n.maapp .mx-prof-page .mx-fld .mx-prof-dat"))).toBe(false);
     expect(markiert(JSX.replace('markBad("nwN")', "void 0"))).toBe(false);
     expect(markiert(JSX.replace('aria-invalid={bad.pw2 ? "true" : undefined}', ""))).toBe(false);
+  });
+  it("viewAs : actions absentes, calendrier en affichage seul ; mutants (disabled remis, onClick sur la case) ROUGES", () => {
+    expect(absent(JSX)).toBe(true);
+    expect(absent(JSX.replace("{!nurLesen && <button className=\"mx-btn line sm2\" onClick={saveStart}>", "<button className=\"mx-btn line sm2\" disabled={nurLesen} onClick={saveStart}>"))).toBe(false);
+    expect(absent(JSX + "\n<button {...gesperrt} />")).toBe(false);
+    expect(absent(JSX.replace('role="img" aria-label', 'onClick={() => cycVerf(iso)} role="img" aria-label'))).toBe(false);
+    expect(absent(JSX.replace(/nurLesen\s*\? <div key=\{iso\}/, "false ? <div key={iso}"))).toBe(false);
   });
 });

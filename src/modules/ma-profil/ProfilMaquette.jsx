@@ -79,7 +79,8 @@ const Kopf = ({ n, t, sub }) => (
 
 export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} }) {
   const ui = uiRoh || {};
-  const gesperrt = nurLesen ? { disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
+  // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
+  // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
   const nurLesenFeld = nurLesen ? { readOnly: true, disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
   // États d'erreur des champs (charte premium) : un champ obligatoire refusé reçoit aria-invalid (anneau --st-gefahr, profilStil.js) en plus du toast ;
   // il s'efface dès qu'on le retape.
@@ -335,15 +336,15 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           {foto ? <span className="mx-av xl img"><img src={foto} alt={"Profilfoto " + (me.name || "")} /></span> : <span className="mx-av xl">{initials(me.name || "")}</span>}
           <div>
             <div className="mx-prof-ac">
-              <label className="mx-btn line sm2" title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}>
+              {!nurLesen && <label className="mx-btn line sm2">
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
                   <circle cx="12" cy="13" r="3.5" />
                 </svg>
                 {tt("Foto ändern")}
-                <input type="file" accept="image/*" id="pfFoto" hidden disabled={nurLesen} onChange={upFoto} />
-              </label>
-              {foto && <button className="mx-btn line sm2" {...gesperrt} onClick={fotoWeg}>{tt("🗑 Foto entfernen")}</button>}
+                <input type="file" accept="image/*" id="pfFoto" hidden onChange={upFoto} />
+              </label>}
+              {foto && !nurLesen && <button className="mx-btn line sm2" onClick={fotoWeg}>{tt("🗑 Foto entfernen")}</button>}
             </div>
             <p className="mx-hint2">{tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}</p>
           </div>
@@ -390,14 +391,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {tt("Startpunkt / Adresse")}
             <input id="pdA" ref={refA} defaultValue={me.start || ""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld} />
           </label>
-          <button className="mx-btn line sm2" {...gesperrt} onClick={saveStart}>{tt("Speichern")}</button>
+          {!nurLesen && <button className="mx-btn line sm2" onClick={saveStart}>{tt("Speichern")}</button>}
         </div>
         <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Telefon")}
             <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
           </label>
-          <button className="mx-btn line sm2" {...gesperrt} onClick={saveTel}>{tt("Speichern")}</button>
+          {!nurLesen && <button className="mx-btn line sm2" onClick={saveTel}>{tt("Speichern")}</button>}
         </div>
       </div>
     </section>);
@@ -435,7 +436,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {tt("Ablaufdatum")}
             <DatumFeld id="nwD" className="mx-prof-dat" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
           </label>
-          <button className={"mx-file" + (qf ? " ok" : "")} {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); if (refDatei.current) refDatei.current.click(); }}>
+          {!nurLesen && <button className={"mx-file" + (qf ? " ok" : "")} onClick={() => { if (refDatei.current) refDatei.current.click(); }}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 15.5V3.5M7 8l5-5 5 5M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15" />
             </svg>
@@ -443,9 +444,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <b>{qf ? qf.name : tt("Datei (optional)")}</b>
               <small className="mx-prof-sm mx-prof-sm-m">{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
             </span>
-          </button>
-          <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} disabled={nurLesen} onChange={(e) => setQf(e.target.files?.[0] || null)} />
-          <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button>
+          </button>}
+          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => setQf(e.target.files?.[0] || null)} />}
+          {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>
       </div>
     </section>);
@@ -505,7 +506,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {tt("Geburtstag")}
             <DatumFeld id="pfGeb" className="mx-prof-dat" value={gebV == null ? (me.geburtstag || "") : gebV} onChange={(e) => setGebV(e.target.value)} {...nurLesenFeld} />
           </label>
-          <button className="mx-btn line sm2" {...gesperrt} onClick={saveGeb}>{tt("Speichern")}</button>
+          {!nurLesen && <button className="mx-btn line sm2" onClick={saveGeb}>{tt("Speichern")}</button>}
         </div>
         <label className="mx-fld">
           {tt("Notfallkontakt — Name")}
@@ -515,7 +516,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           {tt("Notfallkontakt — Telefon")}
           <input id="nfT" ref={refNfT} defaultValue={me.notfallTel || ""} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
         </label>
-        <button className="mx-btn line full" {...gesperrt} onClick={saveNotfall}>{tt("Speichern")}</button>
+        {!nurLesen && <button className="mx-btn line full" onClick={saveNotfall}>{tt("Speichern")}</button>}
         <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
       </div>
     </section>);
@@ -526,11 +527,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         <div className="mx-vgrid" data-anker="ma-verfuegbarkeit">
           {tage.map((d) => {
             const iso = isoDay(d), st = meineVerf[iso] || "frei", [sy, txt, c] = VST[st] || VST.frei, wd = WT[(d.getDay() + 6) % 7], k = d.getDate() + "." + (d.getMonth() + 1) + ".";
-            return <button key={iso} className={"mx-vd " + c} aria-label={`${wd} ${k}: ${txt}`} {...gesperrt} onClick={() => cycVerf(iso)}>
+            const zelle = (<>
               <small>{wd}</small>
               <b>{k}</b>
               <i>{sy}</i>
-            </button>;
+            </>);
+            return nurLesen
+              ? <div key={iso} className={"mx-vd " + c} role="img" aria-label={`${wd} ${k}: ${txt}`}>{zelle}</div>
+              : <button key={iso} className={"mx-vd " + c} aria-label={`${wd} ${k}: ${txt}`} onClick={() => cycVerf(iso)}>{zelle}</button>;
           })}
         </div>
         <div className="mx-vleg">
@@ -594,8 +598,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>
             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
             <div className="mx-fg-a">
-              <button className="mx-btn line" {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); setSheetFz(meins); }}>📝 {tt("Rückgabe / Protokoll")}</button>
-              <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" {...gesperrt} onClick={() => panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
+              {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}>📝 {tt("Rückgabe / Protokoll")}</button>}
+              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}>⚠ {tt("Panne melden")}</button>}
             </div>
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
@@ -618,7 +622,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <button className="mx-btn line" disabled={anfrage.busy} onClick={() => setAnfrage((x) => (x && x.busy ? x : null))}>{tt("Abbrechen")}</button>
             <button className="mx-btn pri" disabled={anfrage.busy || !anfrage.grund.trim()} title={anfrage.grund.trim() ? undefined : tt("Bitte das Pflichtfeld ausfüllen")} onClick={anfrageSenden}>{anfrage.busy ? tt("Wird gesendet …") : tt("Anfrage senden")}</button>
           </div>
-        </div> : <button className="mx-btn line full" data-anker="fuhrpark-anfrage-ma" {...gesperrt} onClick={fahrzeugAnfragen}>{tt("Fahrzeug anfragen")}</button>}
+        </div> : (!nurLesen && <button className="mx-btn line full" data-anker="fuhrpark-anfrage-ma" onClick={fahrzeugAnfragen}>{tt("Fahrzeug anfragen")}</button>)}
         <p className="mx-hint2">{tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}</p>
       </div>
     </section>);
@@ -641,7 +645,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           ⚠ Problem in der Unterkunft melden
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
-        <button className="mx-btn line full" data-anker="ma-unterkunft-problem" {...gesperrt} disabled={ukSendet || !!gesperrt.disabled} title={ukSendet ? tt("Wird gesendet …") : (gesperrt.title || undefined)} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>
+        {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
       </div>
     </section>);
   const sFg = (
@@ -672,12 +676,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
             {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
             {!binFahrer && <div className="mx-fg-a">
-              {!empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" {...gesperrt} onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
-              {empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" {...gesperrt} onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}
-              {!empfangen && !eigeneAbsage && <button className="mx-btn line sm2" {...gesperrt} onClick={() => fgAbsagen(f)}>✗ {tt("Kann nicht mitfahren")}</button>}
-              <button className="mx-lnk" {...gesperrt} onClick={() => fgMelden(f)}>{tt("Problem melden")}</button>
+              {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
+              {!nurLesen && empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}
+              {!nurLesen && !empfangen && !eigeneAbsage && <button className="mx-btn line sm2" onClick={() => fgAbsagen(f)}>✗ {tt("Kann nicht mitfahren")}</button>}
+              {!nurLesen && <button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button>}
             </div>}
-            {binFahrer && <div className="mx-fg-a"><button className="mx-lnk" {...gesperrt} onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
+            {binFahrer && !nurLesen && <div className="mx-fg-a"><button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
           </div>;
         }) : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
       </div>

@@ -106,16 +106,20 @@ describe("MA-C1 · Profil de la palette", () => {
   it("③ nurLesen : chaque geste d'écriture est fermé, un clic forcé n'écrit rien", async () => {
     const p = props({ viewAs: "Anna Muster", nurLesen: true });
     const tree = Profil(p);
-    const speichern = knopf(tree, /^Speichern$/);
-    expect(speichern.length).toBe(5);
-    for (const k of speichern) { expect(k.props.disabled).toBe(true); expect(k.props.title).toMatch(/Nur-Ansicht/); }
+    // règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE — plus de « Speichern » désarmé (normal : 5)
+    expect(knopf(tree, /^Speichern$/).length).toBe(0);
+    expect(knopf(Profil(props()), /^Speichern$/).length).toBe(5);
+    for (const re of [/Foto ändern|Foto entfernen/, /Rückgabe|Panne melden|Fahrzeug anfragen/, /Problem melden|Melden$/, /Ich komme|Kann nicht mitfahren|Doch nicht mitfahren/]) expect(knopf(tree, re).length, String(re)).toBe(0);
+    // les 21 cases de Verfügbarkeit restent VISIBLES, en affichage seul : ni <button>, ni onClick, ni tabIndex
+    expect(alle(tree, (e) => e.type === "button" && /^mx-vd/.test(e.props.className || "")).length).toBe(0);
+    const zellen = alle(tree, (e) => e.type === "div" && /^mx-vd/.test(e.props.className || ""));
+    expect(zellen.length).toBe(21);
+    for (const z of zellen) { expect(z.props.onClick).toBeUndefined(); expect(z.props.tabIndex).toBeUndefined(); expect(z.props["aria-label"]).toMatch(/\d+\.\d+\.: /); }
     for (const id of ["pdA", "pdT", "pfGeb", "nfN", "nfT", "untTx"]) {
       const [f] = alle(tree, (e) => (e.type === "input" || e.type === "textarea" || typeof e.type === "function") && e.props.id === id);
       expect(f.props.readOnly).toBe(true);
     }
     spy.ref.value = "Neuer Weg 9";
-    for (const k of speichern) await k.props.onClick();
-    for (const k of alle(tree, (e) => e.type === "button" && /^mx-vd/.test(e.props.className || ""))) k.props.onClick();
     expect(p.setStammdaten).not.toHaveBeenCalled();
     expect(p.setVerf).not.toHaveBeenCalled();
     expect(p.setQualis).not.toHaveBeenCalled();
@@ -223,11 +227,9 @@ describe("MA-C1 · Profil de la palette", () => {
     const p = props({ nurLesen: true });
     const tree = Profil(p);
     spy.ref.value = "Neuer Weg 9, 12345 Ort";
-    const [start] = knopf(tree, /^Speichern$/);
-    start.props.onClick();
+    expect(knopf(tree, /^Speichern$/).length).toBe(0);   // règle viewAs de A : le bouton est ABSENT, aucun geste n'atteint saveStart
     expect(p.setStammdaten).not.toHaveBeenCalled();
-    expect(p.toast).toHaveBeenCalledWith(expect.any(String), "warn");
-    // mutant : sans nurLesen, le même appel écrit (la garde est donc bien ce qui retient)
+    // mutant : sans nurLesen, le même appel écrit (le bouton absent est donc bien ce qui retient)
     const q = props();
     const [start2] = knopf(Profil(q), /^Speichern$/);
     spy.ref.value = "Neuer Weg 9, 12345 Ort"; start2.props.onClick();
@@ -240,9 +242,8 @@ describe("MA-C1 · Profil de la palette", () => {
       return Profil(p);
     };
     const gesperrt = props({ nurLesen: true });
-    await knopf(eintragen(gesperrt), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
+    expect(knopf(eintragen(gesperrt), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise")).toBeUndefined();   // règle viewAs de A : absent
     expect(gesperrt.setQualis).not.toHaveBeenCalled();
-    expect(gesperrt.toast).toHaveBeenCalledWith(expect.any(String), "warn");
     H.vals = [];
     const ungelesen = props({ qualis: undefined });
     await knopf(eintragen(ungelesen), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
