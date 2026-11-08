@@ -41,8 +41,9 @@ const CSS = `
    Mitglieder & Kontakt » remontait sous l'en-tête de la fenêtre, hors d'atteinte du doigt.
    Ici : .sec ne défile plus (clip), .sec-b non plus ; seule la liste .kanal-msgs défile.
    Le titre et l'intro de section redisent l'en-tête et le cadenas : masqués dans la fenêtre. */
-.mtk-fenster .sec{overflow:clip;margin-bottom:0}
-.mtk-fenster .sec-b{max-height:none;overflow:visible;overflow-x:clip}
+/* Spécificité 0,5,0 : bat « .macontent:not([data-ma-tab=…]):not(…) .sec » (0,4,0) sans !important. */
+.mtk-fenster.mtk-fenster.mtk-fenster .sec.sec{overflow:clip;flex:none;max-height:none;margin-bottom:0}
+.mtk-fenster.mtk-fenster.mtk-fenster .sec-b.sec-b{flex:none;max-height:none;overflow:visible;overflow-x:clip}
 .mtk-fenster .sec-h,.mtk-fenster .sec-sub{display:none}
 .mtk-fenster .kanal-msgs{max-height:min(40vh,420px)}
 /* m2 : « + Neue Gruppe » et « Gruppe verwalten » à 44 px côté MA (styles.js et SakraKanal.jsx intacts). */
