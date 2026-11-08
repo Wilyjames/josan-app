@@ -61,3 +61,24 @@ Relecteur : C.rel-cets · 08.11.
 - Invariants 22520/1901/21440 OK. klassen vert.
 - Bancs maTeamB1+B2+ma-design+klassen+schrift : 171/172 ; seul rouge schrift=33, 0 nouveau vs base fe359b50aa (MaTeamHeld 9 + maHeute/stil.js 24) → hérité, résolu par fusion coque bb70929fc8.
 - Verdict : réserve zcfk (dist) LEVÉE. ACCEPTÉ delta 4. Porte brute : k4.
+
+## B1-r6 · e52ce1643f (ltd1)
+- Contient fcb152fd5a, 24c65d2151 et b2a76a1ed5. Merge-tree contre fcb152fd5a : propre. Contre la coque 69ae164319 : seul LIENS-LAUF-4.json est en conflit (artefact).
+- Invariants 22520/1901/21440. ESLint maTeamB1 : 0. Build : 0. seed-prod-banc (11 marques) : exit 0.
+- Charte :
+  - klassen 0 ; le banc lit team-b1.css (témoin), et .mx-team-tabik est défini ;
+  - schrift 33, avec 0 nouveau contre fe359b50aa (hérité, résolu par la coque) ;
+  - aucun px ni hex brut dans team-b1.css.
+- Bancs maTeamB1 + ma-design + maDesign2 : 171/171.
+- Mutants, 5/5 tués :
+  - M1 : sans la règle sombre « Einschalten », kontrast-dunkel EXIT 1 (1,88) ; la tête est à EXIT 0 (9,14).
+  - M2 : icônes d'onglets visibles au téléphone → ⑥ rouge.
+  - M3 : TeamKopf sans icône → ⑥ rouge.
+  - M4 : dégradé inversé → ⑤ rouge.
+  - M5 : colonne liste retirée → ⑥ rouge.
+- Mineurs :
+  - `font-weight:normal` ×3 au lieu de var(--fw-text) ;
+  - `calc(var(--mx-fs-4xl) - var(--sp-1)*.3125)` mêle un jeton d'espace et une taille de police ;
+  - kontrast-dunkel attend des délais fixes (2,5 s et 5 s) ;
+  - compteurs d'onglets à 1,93:1 en sombre (A1, --mx-team-zahl), listés mais non jugés.
+- Verdict, pour ma part : ACCEPTÉ. La porte (7,06 %) et la réserve de 124 px relèvent de C.rel-k4.
