@@ -26,24 +26,11 @@ import { VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { kontrolleVorbereiten, UMFANG_SCHICHT, KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import { weekEinsaetze } from "../woche.js";
 import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/projekte/qmFreigabe.js";
-import { gabaritFuerDokument } from "../dokument/gabarite.js";
+import { andereUnterschreiben } from "./paletteUnterschriften.demoData.js";
 
 const AKTEUR = "Demo";
 const PALETTE_KUNDE = "InfraGo";
-// Le trait d'une signature de démo (1 px) : la signature des AUTRES personnes de l'image, posée par la porte
-// (dokumentAblage.unterschreiben), jamais écrite à la main dans le document.
-const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
-async function andereUnterschreiben(dokId, paare) {
-  const d = (await dokumentAblage.liste() || []).find((x) => x && x.id === dokId);
-  const g = d ? gabaritFuerDokument(d) : null;
-  if (!g) return "ohne Gabarit";
-  const aus = [];
-  for (const [zone, person] of paare) {
-    const r = await dokumentAblage.unterschreiben(dokId, g, { zone, bild: STRICH, person, einsaetze: [] });
-    aus.push(r && r.refus ? `${zone}: ${r.refus.code || "refus"}` : zone);
-  }
-  return aus.join(", ");
-}
+// Les signatures des AUTRES personnes : paletteUnterschriften.demoData.js (par la porte, voir son en-tête).
 // Les semaines du monde palette se prennent PAR LEUR DATE (KW 45 = 02.11., KW 46 = 09.11.) : une autre fenêtre
 // (Plan) sème KW 40–47, et w0/w1 de la démo seraient alors KW 40/41.
 // Le monde palette est figé (KW 45 = Mo. 02.11.2026, KW 46 = Mo. 09.11.2026) : ses lundis, en nombres (Wortlaut 484).
