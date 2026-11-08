@@ -439,3 +439,14 @@ elles REMPLACENT les questions 1 et 2 ci-dessus :
   Corriger seulement le panneau Team, et la barre de titre « Team » si elle a des icônes en trop par rapport à l'image.
 - Mineur C.rel-cets : `.dta-block,.dta-start{display:block}` (dispoteam/audio), définition neutre pour le banc klassen → choisir :
   un vrai style, ou retirer les classes de AudioAufnahme.jsx.
+
+## KOMM-DESIGN-6 (08.11, depuis 1f07745bac)
+- Avatars : C.teamAv0–11 / C.teamName0–11 (tokens.js, hex de la palette) → --tm-av-* / --tm-name-* (team-tokens.js) ; AVC / NAMEC de
+  kommAnsicht.js = var(--tm-av-i) / var(--tm-name-i). Avant (KOMM-5) → après : dk-profil 8,69 → 6,84 ; ph-antraege 7,33 → 5,78 ;
+  ph-mitteilungen 6,31 → 4,34 ; ph-chat-offen 23,39 → 9,87.
+- Kopfleiste UNE rangée sur Kommunikation seul (kommRahmen.css, :has(#komm-maquette.teamapp), ≥ 761 px de large ET ≥ 600 px de haut ;
+  couché < 600 px : le bouton Josan couvrait l'envoi, team-taps rouge → exclu) : mainbar hors flux, sans fond, à droite de la bande
+  bleu nuit ; restent recherche (pastille, à gauche de la cloche), cloche, sortie ; titre, Tutorial, Dispo-Team, Hell/Dunkel, Passwort
+  masqués SUR CET ÉCRAN seulement. dk-cockpit 16,00 → 5,77. Écart à proposer à A : la pastille « ☰ Alle Schirme » de l'image (texte)
+  = bouton de recherche de la coque (App.jsx / mainbar, hors de mes jetons) : icône seule.
+- Bancs : team-taps VERT (MUTANT k1/k2/k3 rouges) ; vitest dispoteam 266 verts.

@@ -10,10 +10,10 @@
 //  DispoTeamPanel / DispoGruppe / AlleMitarbeiterKanal (passation KOMM-3).
 // ============================================================
 
-/** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom), en JETONS de la maison
- *  (palette Team de Wilfrid, team-tokens.json → js_farbzuordnung) : aucun hex dans Team. */
-export const AVC = Object.freeze(["color-mix(in srgb,var(--st-info) 70%,var(--lila-fl))", "color-mix(in srgb,var(--akzent) 50%,var(--st-gefahr))", "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "color-mix(in srgb,var(--lila) 70%,var(--lila-fl))", "var(--akzent)", "color-mix(in srgb,var(--st-ok) 75%,var(--st-info-fl))", "color-mix(in srgb,var(--st-gefahr) 75%,var(--tm-bordeaux-fl))", "color-mix(in srgb,var(--st-ok) 45%,var(--nacht-dunst))", "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "color-mix(in srgb,var(--lila) 70%,var(--lila-fl))", "color-mix(in srgb,var(--st-info) 75%,var(--st-info-fl))", "color-mix(in srgb,var(--lila) 70%,var(--lila-fl))"]);
-export const NAMEC = Object.freeze(["color-mix(in srgb,var(--st-info) 80%,var(--lila))", "color-mix(in srgb,var(--akzent) 45%,var(--st-gefahr))", "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "var(--lila)", "var(--akzent)", "color-mix(in srgb,var(--st-ok) 75%,var(--st-info-fl))", "var(--st-gefahr)", "color-mix(in srgb,var(--akzent) 15%,var(--st-info))", "color-mix(in srgb,var(--akzent) 60%,var(--tm-bordeaux))", "color-mix(in srgb,var(--st-info) 60%,var(--lila))", "color-mix(in srgb,var(--st-info) 90%,var(--lila-fl))", "var(--lila)"]);
+/** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom) : les 12 couleurs de la palette Team de Wilfrid,
+ *  posées en C.teamAv0–11 et C.teamName0–11 (tokens.js) et lues ici par les jetons --tm-av-* / --tm-name-* (team-tokens.js) : aucun hex dans Team. */
+export const AVC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-av-${i})`));
+export const NAMEC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-name-${i})`));
 /** Les fonds des avatars de groupe (cav de la maquette). */
 export const GRP = Object.freeze({"alle": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "brett": "color-mix(in srgb,var(--flaeche) 5%,var(--lila))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)"});
 

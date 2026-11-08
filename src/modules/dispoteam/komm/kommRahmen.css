@@ -50,3 +50,21 @@
 @media (max-height:520px) and (max-width:1000px){
   #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
 }
+
+/* 08.11 KOMM-DESIGN-6 · DÉCIDÉ de A : la Kopfleiste en UNE rangée, comme la palette (dk-cockpit), SUR L'ÉCRAN KOMMUNIKATION SEUL
+   (:has(#komm-maquette.teamapp) ; les autres écrans du Dispo n'y touchent pas). La barre du haut sort du flux et se pose, sans fond,
+   à droite de la bande d'onglets bleu nuit, qui monte en tête : une seule rangée. À droite restent la recherche (pastille), la cloche
+   et la sortie, comme l'image ; le titre de page doublait l'onglet actif. Les autres boutons de la barre restent sur tous les autres
+   écrans. Bureau seul : au téléphone (≤ 760 px de large, ou couché, < 600 px de haut : le bouton Josan couvrirait l'envoi, banc team-taps) la coque ne change pas. */
+@media (min-width:761px) and (min-height:600px){
+  .main:has(#komm-maquette.teamapp){position:relative}
+  .main:has(#komm-maquette.teamapp)>.mainbar{position:absolute;top:0;right:0;left:auto;z-index:22;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;height:57px;padding-top:0;padding-bottom:0;box-sizing:border-box;box-shadow:none}
+  .main:has(#komm-maquette.teamapp)>.mainbar>.mainbar-t{display:none}
+  .main:has(#komm-maquette.teamapp)>.mainbar .tut-anstoss,
+  .main:has(#komm-maquette.teamapp)>.mainbar .dt-kopf,
+  .main:has(#komm-maquette.teamapp)>.mainbar .m-dup{display:none!important}
+  .main:has(#komm-maquette.teamapp)>.mainbar :is(.mbt,.nbell){background:transparent;border-color:color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-elfenbein)}
+  .main:has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 14px;border-radius:999px;border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
+  .content:has(#komm-maquette.teamapp)>.zentrale{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+  #komm-maquette.teamapp{height:calc(100dvh - 57px)}
+}

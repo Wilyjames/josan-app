@@ -39,5 +39,30 @@ export const TEAM_TOKENS_CSS = `
   /* Bordeaux (dringend, kritisch) */
   --tm-bordeaux:${C.bordeaux};
   --tm-bordeaux-fl:${C.bordeauxPale};
+  /* Avatare (Hintergrund) und Namen, Palette Team (AVC / NAMEC) */
+  --tm-av-0:${C.teamAv0};
+  --tm-av-1:${C.teamAv1};
+  --tm-av-2:${C.teamAv2};
+  --tm-av-3:${C.teamAv3};
+  --tm-av-4:${C.teamAv4};
+  --tm-av-5:${C.teamAv5};
+  --tm-av-6:${C.teamAv6};
+  --tm-av-7:${C.teamAv7};
+  --tm-av-8:${C.teamAv8};
+  --tm-av-9:${C.teamAv9};
+  --tm-av-10:${C.teamAv10};
+  --tm-av-11:${C.teamAv11};
+  --tm-name-0:${C.teamName0};
+  --tm-name-1:${C.teamName1};
+  --tm-name-2:${C.teamName2};
+  --tm-name-3:${C.teamName3};
+  --tm-name-4:${C.teamName4};
+  --tm-name-5:${C.teamName5};
+  --tm-name-6:${C.teamName6};
+  --tm-name-7:${C.teamName7};
+  --tm-name-8:${C.teamName8};
+  --tm-name-9:${C.teamName9};
+  --tm-name-10:${C.teamName10};
+  --tm-name-11:${C.teamName11};
 }
 `;

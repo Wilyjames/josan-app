@@ -21,7 +21,11 @@ export const C={
   // « BEREIT ») et 4,50:1 tout juste sur greenSoft — mesuré par a9-r01 à P5.
   // Un ton plus sombre, même vert : ≥ 4,9:1 sur les deux fonds.
   green:"#2A6B45", greenSoft:"#E6F1EA", red:"#8E2A2A", redSoft:"#F5E5E3",
-  amber:"#7A5A12", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFD8", blue:"#2E5C8A", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
+  amber:"#7A5A12", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFD8", blue:"#2E5C8A", lilac:"#5B3E7A", lilacSoft:"#F0EBF7",
+  /* 08.11.2026, KOMM-DESIGN-6 (décision de A) : les 12 couleurs d'avatar / de nom de la palette Team de Wilfrid
+     (maquettes/palette-team, AVC / NAMEC), lues par team-tokens.js (--tm-av-*, --tm-name-*). */
+  teamAv0:"#5B8FC7", teamAv1:"#ff8f6b", teamAv2:"#A8822F", teamAv3:"#a791f6", teamAv4:"#D9AE54", teamAv5:"#02a698", teamAv6:"#fd6c96", teamAv7:"#5f9ea0", teamAv8:"#B7832F", teamAv9:"#7b8cde", teamAv10:"#00a5f4", teamAv11:"#9A7BB0",
+  teamName0:"#2C5F9E", teamName1:"#d35400", teamName2:"#A8822F", teamName3:"#8e44ad", teamName4:"#c8901c", teamName5:"#029d8f", teamName6:"#e91e63", teamName7:"#3E6680", teamName8:"#b5651d", teamName9:"#4E5D94", teamName10:"#0288d1", teamName11:"#a854b5"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
