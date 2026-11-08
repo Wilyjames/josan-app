@@ -15,8 +15,8 @@ Porte commune : membre actif de la Disposition (`dispo_gruppe_mitglied` : actif,
 | 240100 `team_dispo_dm_stumm` | 6 · sourdine des DM (P2-9) | écrite, verte (banc 8/8 + mutant) |
 | 240200 `team_dispo_status` | 4 · Status 24 h (P2-6) | écrite, verte (banc 8/8 + mutant) |
 | 240300 `team_dispo_senden_inhalt` | 3, 7 · Weitergeleitet, Kontakt, Erwähnung (P2-7, P2-11) | écrite, verte (banc 6/6 + mutant) |
-| 240400 `team_dispo_umfragen_termine` | 5 · Umfrage et Termin en DM et dans le groupe Dispo | à faire, après 220100 et 220300 (B.ma2) |
-| 240000 `team_dispo_anheften` | 1 · épingler | à faire, attend la réponse de A (droit neuf `schreiben.chat_anheften`) |
+| 240400 `team_dispo_umfragen_termine` | 5 · Umfrage et Termin en DM et dans le groupe Dispo | **B.k7**, après 220300/220400 ; suit ce contrat |
+| 240000 `team_dispo_anheften` | 1 · épingler | écrite, verte (banc 8/8 + mutant) ; posée en DERNIER (ordre A kvcf) |
 
 Points 2 (Bearbeiten) et 8 (types Frage/Aufgabe/Erinnerung/Dringend) : NON faits, en attente de Wilfrid.
 
@@ -79,8 +79,24 @@ Nouvelles RPC, avec leur porte de conversation (`_dispo_chat_faden_mitglied`), q
 - `dispo_chat_umfrage_anlegen(p_faden, p_id, p_frage, p_optionen text[], p_mehrfach bool)`, `…_abstimmen(p_id, int[])`, `…_schliessen(p_id)`, `dispo_chat_umfragen_lesen(p_faden)` : mêmes formes que `ma_chat_umfrage_*`.
 - `dispo_chat_termin_anlegen(p_faden, p_id, p_titel, p_beginn, p_ort)`, `…_zusagen(p_id, bool)`, `…_absagen(p_id)`, `dispo_chat_termine_lesen(p_faden)` : mêmes formes que `ma_chat_termin_*`.
 
-## 240000 · Anheften (prévu, attend A)
+## 240000 · Anheften
 
-- `dispo_nachricht_anheften(p_id text, p_an bool)`, `dispo_gruppe_anheften(p_id text, p_an bool) → {id, angeheftet: {am, von} | null}`.
-- Droit neuf `schreiben.chat_anheften` (master, chefin, teamleiter selon la maquette), à confirmer.
-- 3 messages épinglés au plus par conversation ; un message retiré ne s'épingle pas.
+Ordre de pose (A, kvcf) : 210000, puis 240100/240200, puis 240300, puis 240400, puis 240000. Chaque migration doit être ACCEPTÉE avant la suivante.
+
+- **Droit neuf** `schreiben.chat_anheften` (validé par A, kvcf ; relu par C.aud-droits).
+  - Catalogue : art `schreiben`, groupe Kommunikation, standard `master chefin teamleiter`, unentziehbar `master`.
+  - Semis au premier passage seulement : administrator, geschaeftsfuehrung, teamleiter.
+- `dispo_nachricht_anheften(p_id text, p_an bool)` pour un DM ; `dispo_gruppe_anheften(p_id text, p_an bool)` pour le groupe Dispo.
+  - Retour : `{id, angeheftet: {am, von: <Vorname>} | null}`.
+  - Porte : membre actif de la Disposition ET le droit, sinon 42501.
+  - Le message doit exister et l'appelant doit le lire (DM : beteiligt ; groupe : membre). Un message absent ou d'autrui reçoit la même réponse, 42501.
+  - Message retiré → 22023. `p_an` null ou id vide → 22023.
+  - 3 épingles vivantes au plus par conversation → 22023. Une épingle sur un message retiré ne compte plus.
+  - Conversation d'un DM = l'ensemble de ses participants (un `to` sans `toIds` compte pareil).
+  - Épingler l'épinglé ou loslösen le non-épinglé : sans effet. Loslösen garde la ligne (pas de DELETE).
+- `dispo_chat_angeheftet_lesen() → [{quelle: 'dm'|'gruppe', id, am, von}]`
+  - Tout membre actif de la Disposition, avec ou sans le droit, plus récentes d'abord.
+  - Seulement les conversations où l'on est, sans les messages retirés, jamais un e-mail.
+  - Le client range les épingles par id de message ; la barre « Angeheftet » montre la plus récente.
+- Aucune cloche, aucun rappel.
+- Côté client (KOMM) : `darf('pin')` doit lire `schreiben.chat_anheften` (liste fixe = repli). Le serveur fait foi.
