@@ -159,3 +159,14 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - Les mutants de psa-summary et ziel-44 ont été resserrés sur la règle M20 elle-même, parce que la zone existe désormais deux fois. C'est légitime : ils restent rouges.
 - Bancs maDesign2, n301 et charte : 158 sur 161. Les 3 rouges sont gate-sweep : **2b n'a toujours pas refusionné 578e** (avec 1b c0ad, le merge-tree est propre). ESLint 0.
 - m : la sonde « doigt réel » est lue depuis des JSON commités (même remarque que 1dd5 et 94fb). La vérification au doigt revient à dt.
+
+## 2b 52253842e5 (refusion 578e + générateur jours/croix 44 + state:ln semé avant la 1re lecture) — C.rel-cets 08.11 ~19:25Z — ACCEPTÉ
+- **gate-sweep VERT** (578e refusionné), donc la réserve de 1dd5, 94fb et 949e est levée. Bancs maDesign2, ma-design, charte, n301 et audit-schirm-rendu : 533 sur 535. Les 2 rouges sont hérités : ChatTermin et MaTeamHeld.
+- seedPalette.zvorab.js : DEV et `?dev=ma&welt=palette` seulement, passé en dernier (99). seed-prod-banc exit 0, et aucune trace de zvorab dans dist.
+- Mutants, tous ROUGES :
+  - V1 : garde `aktiv` ôtée ;
+  - V2 : reihenfolge 99 → 10 ;
+  - Z2 : zone `.mx-ib0::after` ôtée dans ma-app.js (2).
+  - Z1 (générateur) n'a pas porté (motif) ; le banc mq2-generator-regen arrête le générateur si une règle de palette change (remplacement exact, `split(alt).length !== 2`).
+- ESLint 0.
+- À signaler à css et dt : contrairement à 949e (limité à .mx-q-blatt), le jeton A 13:27Z modifie des règles GLOBALES de la coque. `.mx-sh-h .mx-x` (toutes les feuilles, y compris celles de 1b) et `.mx-ib0` (toutes les icônes de 38 px, en-têtes compris) reçoivent une zone ::after de 44. Deux icônes .mx-ib0 voisines espacées de moins de 6 px auront des zones qui se chevauchent. À vérifier au doigt : aucun tap volé.
