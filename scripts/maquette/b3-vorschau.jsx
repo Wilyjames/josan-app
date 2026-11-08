@@ -10,7 +10,7 @@ import { MA_APP_CSS } from "../../src/styles/ma-app.js";
 import { setDemo } from "../../src/lib/storage.js";
 import TankMa from "../../src/modules/maB3/TankMa.jsx";
 import MaterialMa from "../../src/modules/maB3/MaterialMa.jsx";
-import { seedTank, seedMaterial, seedWoche, DEMO_START, DEMO_PREIS } from "../../src/modules/maB3/demoDaten.js";
+import { seedTank, seedMaterial, seedWoche, DEMO_START, DEMO_PREIS } from "../../src/modules/maB3/seedPalette.maB3.js";
 
 const st = document.createElement("style");
 // BASE que la palette ne livre pas (reprise de la tête du prototype : reset des boutons, icônes svg.i, police) — à confirmer par A1.

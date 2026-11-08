@@ -28,9 +28,9 @@ export async function seedTank() {
       { id: "b-102", transaktionId: "t-102", status: "geprueft", dateiId: "d-102", dateien: ["d-102"], belegBetrag: 18.6, betragGesendet: 18.6, verbuchtDifferenz: 0, createdAt: "2026-10-24T09:00:00Z" },
     ],
     bewegungen: [
-      { id: "bw-1", maId: MA, betrag: -3.2, typ: "belegdifferenz", createdAt: "2026-10-29T09:00:00Z" },
-      { id: "bw-2", maId: MA, betrag: -4.5, typ: "belegdifferenz", createdAt: "2026-09-30T09:00:00Z" },
-      { id: "bw-3", maId: MA, betrag: 4.5, typ: "lohnabzug", createdAt: "2026-09-30T10:00:00Z" },
+      { id: "bw-1", maId: MA, betrag: -3.2, grund: "tankbeleg_differenz", createdAt: "2026-10-29T09:00:00Z" },
+      { id: "bw-2", maId: MA, betrag: -4.5, grund: "tankbeleg_differenz", createdAt: "2026-09-30T09:00:00Z" },
+      { id: "bw-3", maId: MA, betrag: 4.5, grund: "lohnabzug", createdAt: "2026-09-30T10:00:00Z" },
     ],
     konten: {}, chats: [], rueckzahlungen: [], lohnabzuege: [],
   });

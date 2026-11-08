@@ -1,0 +1,194 @@
+/* LA COQUE MA DE LA MAQUETTE, posée sur l'écran existant (App.jsx · .maapp).
+   Valeurs reprises de ma-maquette.css (.top, .ib, .av) : l'en-tête
+   clair « date · KW / Guten Morgen, Prénom », cloche et avatar ronds. Rien n'est inventé : chaque valeur vient d'une
+   règle de la maquette, nommée en commentaire. */
+
+/* Les jetons de la maquette (:root de ma-maquette.css) valent pour tout l'écran MA. */
+.maapp,.mad{--shell:#0C1826;--shell2:#13233A;--shell3:#1B324E;
+  --ink:#1A2738;--body:#45505F;--muted:#5F656F;--faint:#9AA0A8;
+  --gold:#B0893C;--gold-d:#8F7434;--gold-s:#D4BC85;--gold-p:#F4EBD6;
+  --paper:#FAF8F4;--card:#FFFFFF;--line:#EAE5DB;--line-s:#F1ECE2;
+  --green:#376E44;--green-s:#EAF2EB;--red:#A2332F;--red-s:#F7E9E7;--amber:#8A5119;--amber-s:#F8EFE3;--blue:#3C6598;--blue-s:#E9EFF7;--lilac:#5B3E7A;--lilac-s:#F0EBF7;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px;--sh:0 1px 2px rgba(26,39,56,.05),0 4px 16px rgba(26,39,56,.06)}
+.maapp.maapp{background:var(--paper);color:var(--ink);min-height:100vh;min-height:100dvh}
+/* La police reste celle que le salarié a choisie (Profil · Anzeige). */
+.maapp.maapp .mad{background:transparent;font-family:inherit}
+
+/* .top */
+.maapp.maapp .mahead{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;background:var(--paper);color:var(--ink);
+  position:sticky;top:0;z-index:5;box-shadow:none;border:0;min-height:0;height:auto}
+.maapp.maapp .mahead-l{flex:1;min-width:0;display:block;gap:0}
+.maapp.maapp .mahead-l .logo-chip,.maapp.maapp .mahead .ma-name,.maapp.maapp .mahead .ma-sub{display:none}
+.maapp.maapp .mahead .ma-gruss{display:block;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:0;opacity:1}
+.maapp.maapp .mahead .md-hi small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
+.maapp.maapp .mahead .md-hi b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp.maapp .mahead-r{display:flex;align-items:center;gap:12px}
+/* Ce que la maquette n'a pas dans l'en-tête : il vit ailleurs (Profil) ou reste
+   pour la vue empruntée, dont c'est la seule sortie. */
+.maapp.maapp .mahead-r>.iconbtn,.maapp.maapp .mahead-r>.ma-lang,.maapp.maapp .mahead-r>.lang-sel{display:none}
+.maapp.maapp:has(.ma-nurlesen) .mahead-r>.iconbtn.ma-aus{display:grid}
+.maapp.maapp .mahead .tut-anstoss,.maapp.maapp .mahead [data-anker^="tutorial"]{display:none}
+
+/* .ib + .dot */
+.maapp.maapp .mahead .nbell-wrap .nbell{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);position:relative;
+  background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border:0;padding:0}
+.maapp.maapp .mahead .nbell-wrap .nbell svg{width:20px;height:20px;color:var(--ink);stroke:currentColor}
+.maapp.maapp .mahead .nbell-badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper);font-style:normal;line-height:1}
+
+/* .avb > .av : l'avatar de l'en-tête de la prod (ma-avatar, initiales → Profil). */
+.maapp.maapp .mahead-r>.iconbtn.ma-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;padding:0;border:0;
+  background:var(--shell3);color:#fff;font-weight:600;font-size:13px;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--gold-s)}
+.maapp.maapp .mahead-r>.av,.maapp.maapp .mahead-r>.av-img{display:none}
+.maapp.maapp .mahead-r>.iconbtn.ma-avatar{order:9}.maapp.maapp .mahead-r>.ma-aus{order:10}
+
+/* La date et la KW (KopfZeile de la prod) au-dessus de la salutation, comme .top .hi small. */
+.maapp.maapp .mahead-l>svg,.maapp.maapp .mahead-l>.linien-logo{display:none!important} /* style en ligne du logo */
+.maapp.maapp .mahead-l>div{display:flex;flex-direction:column}
+.maapp.maapp .mahead .mc-kw{order:-1;display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+
+/* La barre du bas appartient à MA-DESIGN-3 (jeton L738/L19914/L19916). */
+
+.mad .md-page .md-unterwegs:empty{display:none}
+.mad .md-hero a.md-btn{text-decoration:none}
+
+/* Mode sombre : la maquette est « bewusst nur hell » ; ses jetons sont repris
+   ici dans la palette sombre de l'app, sans toucher au héros (déjà nuit). */
+[data-theme=dark] .maapp,[data-theme=dark] .mad{
+  --ink:#E6ECF3;--body:#B8C3D1;--muted:#93A0B1;--faint:#6B7684;
+  --paper:#0F141B;--card:#161D27;--line:#263040;--line-s:#1E2733;
+  --gold-p:#2A2416;--green-s:#16261A;--red-s:#2E1717;--amber-s:#2E2213;--blue-s:#152131;--lilac-s:#221A2E;
+}
+[data-theme=dark] .mad .md-ring b,[data-theme=dark] .mad .md-quiet button,[data-theme=dark] .mad .md-mini,
+[data-theme=dark] .mad .md-btn.md-line,[data-theme=dark] .mad .md-zu-i.md-unterschreiben,[data-theme=dark] .mad .md-sheet{background:var(--card)}
+[data-theme=dark] .mad .md-row:hover,[data-theme=dark] .mad .md-task:hover{background:var(--line-s)}
+[data-theme=dark] .mad .md-josan{color:#D4BC85}
+/* Le panneau du bas couvre l'écran réel, pas un cadre de démonstration. */
+.mad .md-scrim{position:fixed;z-index:60}
+.mad .md-sheet{position:fixed;z-index:61;max-width:520px;margin:0 auto}
+/* offBand() de la maquette : la bande « unterwegs » ne se montre que si une
+   saisie attend, ou si l'écran ne lit pas le serveur en direct. */
+.mad .md-unterwegs:has(.uw[data-quelle="live"]):not(:has([data-anker="ln-unterwegs-offen"])){display:none}
+[data-theme=dark] .mad .md-hero{box-shadow:inset 0 0 0 1px #263040,0 12px 30px -14px rgba(0,0,0,.6)}
+/* Les icônes de la maquette hors de .mad (barre du bas, en-tête). */
+.maapp.maapp svg.md-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ============================================================
+   HEUTE DE LA PROD (modules/maHeute · classes mc-*) HABILLÉ COMME LA MAQUETTE.
+   Aucun branchement touché : chaque règle reprend une règle de la maquette,
+   nommée en commentaire (.hero, .btn, .card, .sec-h, .task, .due, .ring,
+   .week/.day, .msg, .mini, .sheet).
+   ============================================================ */
+/* l'en-tête de la Lage répète celui de l'écran : la maquette ne l'a pas */
+.maapp.maapp .sx-kopf-ma{display:none}
+/* .page */
+.maapp.maapp .macontent{background:var(--paper)}
+/* .hero */
+.maapp.maapp .mc-held{border-radius:24px;background:var(--shell);color:#fff;padding:18px 18px 16px;position:relative;overflow:hidden;border:0;
+  box-shadow:0 12px 30px -14px rgba(12,24,38,.55);margin:0 0 14px}
+.maapp.maapp .mc-held:after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,188,133,.28),transparent);pointer-events:none}
+.maapp.maapp .mc-held .mc-k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-s)}
+.maapp.maapp .mc-held h2{margin:8px 0 2px;font-size:25px;font-weight:700;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:#fff}
+.maapp.maapp .mc-held .mc-site{font-size:15.5px;font-weight:600;color:#fff}
+.maapp.maapp .mc-held .mc-meta{flex-direction:row;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;color:#b8c3d1;font-size:13px}
+.maapp.maapp .mc-held .mc-meta>*{display:inline-flex;align-items:center;gap:5px}
+.maapp.maapp .mc-held .mc-hp{color:#b8c3d1}
+.maapp.maapp .mc-held .mc-bar{margin:14px 0 0;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.maapp.maapp .mc-held .mc-bar>i{border-radius:3px;background:linear-gradient(90deg,var(--gold-s),var(--gold))}
+.maapp.maapp .mc-held .mc-acts{flex-wrap:nowrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.maapp.maapp .mc-held .mc-acts>*{flex:none}
+.maapp.maapp .mc-held .mc-acts>.gold,.maapp.maapp .mc-held .mc-acts>.here{flex:1}
+/* .btn / .btn.gold / .btn.glass / .btn.here */
+.maapp.maapp .mc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;min-height:46px;padding:0 18px;border-radius:14px;
+  font-weight:600;font-size:15px;white-space:nowrap;border:0;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none}
+.maapp.maapp .mc-btn.gold{background:linear-gradient(180deg,#C29A4B,var(--gold));color:#1b1408;box-shadow:0 6px 16px -6px rgba(176,137,60,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.maapp.maapp .mc-held .mc-btn:not(.gold):not(.here){background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:0 14px}
+.maapp.maapp .mc-btn.here{background:rgba(127,209,154,.14);color:#c9f0d5;box-shadow:inset 0 0 0 1px rgba(127,209,154,.3)}
+/* le chat et la Fahrgemeinschaft : bouton d'icône, comme le bouton chat de la maquette (le nom reste lu) */
+.maapp.maapp .mc-held .mc-acts>.mc-btn[data-anker="heute.schicht-chat"]:not(.gold),.maapp.maapp .mc-held .mc-acts>.mc-btn[data-anker="heute.fahrgemeinschaft"]:not(.gold){box-sizing:border-box;width:46px;padding:0 0 0 13px;justify-content:flex-start;overflow:hidden;font-size:0;color:transparent;white-space:nowrap}
+/* .card + .sec-h */
+.maapp.maapp .mc-karte{background:var(--card);border:0;border-radius:var(--r);box-shadow:var(--sh);padding:6px 16px 10px;margin:0 0 14px}
+.maapp.maapp .mc-sec{align-items:baseline;flex-wrap:nowrap;gap:8px;padding:10px 0 6px;margin:0}
+.maapp.maapp .mc-sec h3{flex:0 1 auto;font-size:16px;font-weight:700;letter-spacing:-.005em;text-transform:none;color:var(--ink)}
+.maapp.maapp .mc-sec small{color:var(--muted);font-size:12.5px}
+.maapp.maapp .mc-sec .mc-r{margin-left:auto;font-size:13px;color:var(--gold-d);font-weight:600;text-decoration:none;min-height:0}
+.maapp.maapp .mc-lead{margin:0 0 4px;font-size:12.5px;color:var(--muted);line-height:1.45}
+/* .grp-l */
+.maapp.maapp .mc-grp{padding:10px 0 4px;margin:0;font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--muted);display:flex;align-items:center;gap:6px}
+.maapp.maapp .mc-grp.u{color:var(--red)}
+.maapp.maapp .mc-grp.u:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+/* .task / .row */
+.maapp.maapp .mc-zeile{gap:12px;padding:11px 0;min-height:0;border-top:1px solid var(--line-s);color:var(--ink)}
+.maapp.maapp .mc-zeile .mc-tx b{font-weight:600;font-size:14.5px;line-height:1.3}
+.maapp.maapp .mc-zeile .mc-tx small{color:var(--muted);font-size:12.5px}
+.maapp.maapp .mc-zeile .mc-ic{width:38px;height:38px;border-radius:12px;background:var(--gold-p);color:var(--gold-d);font-size:18px}
+.maapp.maapp .mc-zeile .mc-ic.u{background:var(--red-s);color:var(--red)}
+.maapp.maapp .mc-zeile .mc-ic.o{background:var(--amber-s);color:var(--amber)}
+.maapp.maapp .mc-zeile .mc-ic.i{background:var(--blue-s);color:var(--blue)}
+/* .due */
+.maapp.maapp .mc-due{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--line-s);color:var(--body);white-space:nowrap;max-width:none}
+.maapp.maapp .mc-due.u{background:var(--red-s);color:var(--red)}
+/* .row .cnt */
+.maapp.maapp .mc-cnt{font-size:12px;font-weight:600;padding:0;background:none;color:var(--muted)}
+.maapp.maapp .mc-cnt.u{background:none;color:var(--red)}
+.maapp.maapp .mc-chip{background:var(--gold-p);color:var(--gold-d);font-weight:600;font-size:11.5px;padding:3px 10px}
+/* .ring */
+.maapp.maapp .mc-ring{width:34px;height:34px;margin-left:auto;align-self:center;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),var(--line-s) 0)}
+.maapp.maapp .mc-ring b{width:26px;height:26px;background:var(--card);font-size:11px;font-weight:700;color:var(--ink)}
+.maapp.maapp .mc-ok{color:var(--green)}
+/* .mini */
+.maapp.maapp .mc-mini{height:32px;min-height:32px;padding:0 11px;border-radius:10px;border:0;background:var(--shell);color:#fff;font-weight:600;font-size:12.5px}
+/* .week / .day */
+.maapp.maapp .mc-woche{gap:6px;padding:4px 0 6px}
+.maapp.maapp .mc-tag{gap:4px;min-height:0;padding:9px 0 8px;border-radius:13px;border:0;background:var(--paper);font-size:11px;color:var(--muted)}
+.maapp.maapp .mc-tag b{font-size:16px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.maapp.maapp .mc-tag i{font-size:10px;font-weight:600;color:var(--gold-d);height:13px}
+.maapp.maapp .mc-tag.frei{opacity:1}.maapp.maapp .mc-tag.frei i{color:var(--faint)}
+.maapp.maapp .mc-tag.heute{background:var(--shell);color:#b8c3d1}.maapp.maapp .mc-tag.heute b{color:#fff}.maapp.maapp .mc-tag.heute i{color:var(--gold-s)}
+/* .msg */
+.maapp.maapp .mc-msg{padding:10px 0;border-top:1px solid var(--line-s)}
+.maapp.maapp .mc-msg .mc-av{width:30px;height:30px;background:var(--shell3);color:#fff;font-size:11px;font-weight:600}
+.maapp.maapp .mc-msg .mc-tx b{font-size:13.5px;font-weight:600}
+.maapp.maapp .mc-msg .mc-tx p{color:var(--body);font-size:13.5px;line-height:1.4}
+/* .sheet */
+.maapp.maapp .mc-sheet-grund{background:rgba(12,24,38,.38)}
+.maapp.maapp .mc-sheet{background:var(--card);border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(12,24,38,.2);padding:8px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.maapp.maapp .mc-sheet:before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#d9d3c7;margin:0 auto 8px}
+.maapp.maapp .mc-dl dt{color:var(--muted)}.maapp.maapp .mc-dl dd{color:var(--ink);font-weight:600}
+/* Avec la Fahrgemeinschaft en plus (absente de la ligne de la maquette), la Route
+   passe aussi en bouton d'icône pour que la rangée tienne sur une ligne à 320–390 px. */
+.maapp.maapp .mc-held .mc-acts:has([data-anker="heute.fahrgemeinschaft"])>.mc-btn[data-anker="heute.route"]{box-sizing:border-box;width:46px;padding:0 0 0 13px;justify-content:flex-start;overflow:hidden;font-size:0;color:transparent;white-space:nowrap}
+.maapp.maapp .mc-held .mc-acts>.gold,.maapp.maapp .mc-held .mc-acts>.here{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* Les boutons d icône de la rangée : les icônes de la maquette (route, car, team), le nom reste lu. */
+.maapp.maapp .mc-held .mc-acts>.mc-btn[data-anker="heute.route"]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%2011%2021%203l-8%2017.5-2-7.5z%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:center;background-size:19px 19px}
+.maapp.maapp .mc-held .mc-acts>.mc-btn[data-anker="heute.fahrgemeinschaft"]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2017h14M5%2017a2%202%200%201%200%204%200M15%2017a2%202%200%201%200%204%200M3.5%2017V12l2-5h13l2%205v5%22%2F%3E%3Cpath%20d%3D%22M3.5%2012h17%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:center;background-size:19px 19px}
+.maapp.maapp .mc-held .mc-acts>.mc-btn[data-anker="heute.schicht-chat"]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.5%2011.5a8.4%208.4%200%200%201-12.3%207.5L3.5%2020.5l1.5-4.4a8.4%208.4%200%201%201%2015.5-4.6z%22%2F%3E%3Cpath%20d%3D%22M8.5%2011.5h.01M12%2011.5h.01M15.5%2011.5h.01%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:center;background-size:19px 19px}
+.maapp.maapp .mc-held .mc-acts:not(:has([data-anker="heute.fahrgemeinschaft"]))>.mc-btn[data-anker="heute.route"]{background-image:none}
+
+/* LA MAPPE DÉTAILLÉE SOUS LE HEUTE (components/SakraMappe.jsx · classes sm-*), aux couleurs de la maquette. */
+/* offBand() : la bande « unterwegs » seulement si une saisie attend ou si l'écran ne lit pas en direct */
+.maapp.maapp .sm-unterwegs:has(.uw[data-quelle="live"]):not(:has([data-anker="ln-unterwegs-offen"])){display:none}
+/* .card */
+.maapp.maapp .sm-mappe .card,.maapp.maapp .sm-mappe .sm-abs{background:var(--card);border:0;border-radius:var(--r);box-shadow:var(--sh)}
+.maapp.maapp .sm-mappe .sm-raster .sm-abs{box-shadow:inset 0 0 0 1px var(--line-s)}
+.maapp.maapp .sm-mappe .sm-kopf{display:none} /* « Heute · date · nom » : déjà dans l'en-tête */
+/* .sec-h h3 */
+.maapp.maapp .sm-zu-t,.maapp.maapp .sm-abs-h{font-size:16px;font-weight:700;letter-spacing:-.005em;text-transform:none;color:var(--ink)}
+.maapp.maapp .sm-s-titel{font-size:16px;font-weight:700;color:var(--ink);text-transform:none;letter-spacing:-.005em}
+.maapp.maapp .sm-chip{background:var(--gold-p);color:var(--gold-d);font-weight:600}
+/* .zu-i */
+.maapp.maapp .sm-zu .sm-liste>li{background:var(--paper);border:0;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line-s);padding:12px;margin:0 0 8px}
+.maapp.maapp .sm-zu-hinweis{color:var(--amber);font-size:12px}
+.maapp.maapp .sm-sub{color:var(--muted)}
+/* .mini (gold = navy) / .mini.line */
+.maapp.maapp .sm-mappe .btn-prim,.maapp.maapp .sm-mappe .btn-ghost{width:auto;height:32px;min-height:32px;padding:0 11px;border-radius:10px;font-weight:600;font-size:12.5px;border:0}
+.maapp.maapp .sm-mappe .btn-prim{background:var(--shell);color:#fff}
+.maapp.maapp .sm-mappe .btn-ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.maapp.maapp .sm-fakten dt{color:var(--muted)}.maapp.maapp .sm-fakten dd{color:var(--ink);font-weight:600}
+.maapp.maapp .sm-kopfpunkte,.maapp.maapp .sm-stumm{border-color:var(--gold-s)}
+.maapp.maapp .mc-sec h3{white-space:nowrap}
+[data-theme=dark] .maapp.maapp .mc-held{box-shadow:inset 0 0 0 1px #263040,0 12px 30px -14px rgba(0,0,0,.6)}
+[data-theme=dark] .maapp.maapp .mc-tag.heute{box-shadow:inset 0 0 0 1.5px var(--gold)}
