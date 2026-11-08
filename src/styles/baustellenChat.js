@@ -64,7 +64,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-neu,.tg-knopf{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--akzent) 45%,transparent);background:var(--flaeche);color:var(--akzent-tx);font:inherit;font-size:var(--fs-sm);font-weight:650;cursor:pointer;white-space:nowrap}
 .tg-reihe{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;min-width:0}
 .tg-chip{flex:0 0 auto;display:flex;align-items:center;gap:10px;max-width:min(300px,80vw);min-height:52px;padding:8px 12px;border-radius:14px;border:1px solid var(--linie);background:var(--flaeche-tief);color:var(--tinte);font:inherit;text-align:left;cursor:pointer}
-.tg-chip-t{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto;line-height:1.3}
+.tg-chip-t{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:normal;overflow-wrap:break-word;hyphens:auto;line-height:1.3}
 .tg-chip-t b{font-size:var(--fs-sm)}
 .tg-chip-u{font-size:var(--fs-xs);color:var(--tx-muted)}
 .tg-offen,.tg-marke{flex:0 0 auto;padding:2px 8px;border-radius:999px;font-size:var(--fs-xxs);font-weight:700;color:var(--tinte);background:color-mix(in srgb,var(--gold) 28%,var(--flaeche))}
@@ -75,9 +75,9 @@ export const BAUSTELLEN_CHAT_CSS = `
 .modal.tg-fenster{display:flex;flex-direction:column;width:min(640px,100%);max-height:calc(100dvh - 32px);min-width:0}
 .modal.tg-form{overflow-y:auto}
 .modal.tg-form>*{flex-shrink:0}
-.tg-fenster-t{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.tg-fenster-t{min-width:0;white-space:normal;overflow-wrap:break-word}
 .tg-kopf{display:flex;align-items:center;gap:10px;min-width:0}
-.tg-kopf-t{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.tg-kopf-t{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:break-word;hyphens:auto}
 .tg-aktionen{display:flex;justify-content:flex-end;padding:8px 22px 0}
 .tg-faden{flex:1 1 auto;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px 22px}
 .tg-msg{align-self:flex-start;display:flex;flex-direction:column;gap:6px;max-width:88%;min-width:0;padding:10px 14px;border-radius:16px 16px 16px 6px;background:var(--flaeche-tief);border:1px solid var(--linie)}
@@ -85,10 +85,10 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-pflicht{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 .tg-msg-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:var(--fs-xs);color:var(--tx-muted)}
 .tg-msg-k b{color:var(--tinte)}
-.tg-msg-t{font-size:var(--fs-sm);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;hyphens:auto}
+.tg-msg-t{font-size:var(--fs-sm);line-height:1.5;white-space:pre-wrap;overflow-wrap:break-word;hyphens:auto}
 .tg-bestaetigen{align-self:flex-start;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--st-ok) 45%,transparent);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:650;cursor:pointer;white-space:normal;text-align:left}
 .tg-ok{font-size:var(--fs-xs);font-weight:650;color:var(--st-ok)}
-.tg-wer-best{font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:anywhere}
+.tg-wer-best{font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:break-word}
 .tg-zurueck{align-self:flex-start;min-height:32px}
 .tg-fenster .linkbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 8px}
 .tg-eingabe{display:flex;flex-direction:column;gap:8px;padding:12px 22px 16px;border-top:1px solid var(--linie)}
@@ -97,7 +97,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-check{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:var(--fs-sm);cursor:pointer}
 .tg-senden{min-height:44px}
 .tg-typen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin:0 22px}
-.tg-typ{display:flex;flex-direction:column;gap:4px;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}
+.tg-typ{display:flex;flex-direction:column;gap:4px;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;overflow-wrap:break-word;hyphens:auto}
 .tg-typ span{font-size:var(--fs-xs);color:var(--tx-muted)}
 .tg-typ.an{border-color:var(--akzent);background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche))}
 .tg-typ:disabled:not(.an){opacity:.45;cursor:default}
@@ -105,13 +105,13 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-datei input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tg-leute{list-style:none;margin:0 22px;padding:0;display:flex;flex-direction:column;gap:4px;max-height:min(260px,40dvh);overflow-y:auto}
 .tg-leute li{flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px;padding:4px 8px;border-radius:10px;background:var(--flaeche-tief)}
-.tg-leute-n{flex:1 1 140px;min-width:0;font-size:var(--fs-sm);overflow-wrap:anywhere}
+.tg-leute-n{flex:1 1 140px;min-width:0;font-size:var(--fs-sm);overflow-wrap:break-word}
 .tg-weg .tg-leute-n{text-decoration:line-through;color:var(--tx-muted)}
 .tg-seite{font-size:var(--fs-xs);color:var(--tx-muted)}
 .tg-nachweise{display:flex;flex-direction:column;gap:8px}
 .tg-nachweise ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tg-nachweise li{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:var(--flaeche-tief)}
-.tg-nw-t{font-size:var(--fs-sm);overflow-wrap:anywhere}
+.tg-nw-t{font-size:var(--fs-sm);overflow-wrap:break-word}
 .tg-neu:focus-visible,.tg-knopf:focus-visible,.tg-chip:focus-visible,.tg-typ:focus-visible,.tg-bestaetigen:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media (max-width:560px){.tg-aktionen,.tg-faden,.tg-eingabe{padding-left:12px;padding-right:12px}.tg-typen,.tg-leute,.tg-bild-zeile{margin-left:12px;margin-right:12px}}
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){.modal.tg-fenster{max-height:calc(100dvh - 16px)}.tg-band{padding:8px 12px}}
