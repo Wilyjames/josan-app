@@ -51,3 +51,12 @@ M17 : Material sans remplisseur de fin (6 px + 14 px d'écart) : 52 → 32 px so
 - Brut remesuré (strict · tol3 · bandes+tol3) : Tank 390 = 15,9 · 11,4 · 3,2 ; bureau 9,5 · 6,6 · 3,4. Material 390 = 18,1 · 13,0 · 4,3 ; bureau 10,8 · 7,5 · 5,7. Porte brute < 5 % NON atteinte (strict). Images : rendu-*.
 - KA-n : anfrageNummernLesen → RPC kraftstoff_anfrage_nummern_lesen({p_ids}), lecture seule, aucun appel en démo/palette ; banc ka-nummer (5 tests dont le mutant du garde-démo).
 - eslint . : 203 problèmes (182 erreurs) — 0 dans maB3 / demo / repository.js (ajout) ; au-dessus du plafond 200, hérité (r34-checkliste, breiteFein…).
+
+## DELTA 4 (tête = dernier commit de claude/ma-design-b3) — coque 50680e65f6, base coord/hotfix-accueil 1e6414f522, B1 93e6861387
+0 entrée ajoutée à une liste d'exclusion/tolérance, aucune borne montée.
+- fx90 : titre des cartes Meine Anfragen = une ligne + « … » (banc tank-titel-umbruch + mutant ; contre-preuve à 320 : 6 titres coupés nus sans la règle, 0 avec).
+- Fin de Tank = « Mein Kraftstoff-Konto » avec le signe − (U+2212), sous-ligne de carte comme la palette ; formulaire de Beleg / km-Stand derrière le geste tkNew (aucune fonction retirée) ; bancs dans tank-ma + mutant.
+- Material bureau 5,7 → 4,9 % (Verlauf comme l'image, cartes sur une ligne ≥ 1024) ; banc material-bureau-karte + mutant.
+- Brut (bandes 120 + tol3) : Tank 390 = 3,3 ; bureau 3,4 ; Material 390 = 3,7 ; bureau 4,9. Reste visible : Verlauf 7 lignes (la 7e = sortie Absperrgitter 4 Stück 28.10., dont dépend la position), QR réels.
+- Série responsive de fin (7 tailles × 2 thèmes × Tank/Material, page non vide, data-theme) : 28 cas, 0 mauvais — preuve-7x2-fin.txt ; la série 16×2 antérieure (preuve-16x2-63ef35973f.txt) + contre-preuve a1c8c75621 (8/8 rouges) restent valables.
+- Bancs ciblés (maB3, ma-design, maHeute, gesten, schirm-rendu, klassen-existieren, schrift-einheitlich) : EXIT 1, 2 rouges / 536 = audit-schirm-rendu ChatTermin et MaTeamHeld (rouges sur la base sans ma branche).
