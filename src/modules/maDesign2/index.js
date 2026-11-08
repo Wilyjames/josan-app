@@ -6,6 +6,7 @@
 //  liest : an = Maquette, aus = der bisherige Schirm (unverändert, als
 //  Rückfall). Eine Zeile, um zurückzukehren.
 // ============================================================
-export const MQ2 = Object.freeze({ stunden: true, tank: true });   // tank : an Fenster B abgegeben, in App.jsx nicht angeschlossen
+export const MQ2 = Object.freeze({ stunden: true, plan: true, tank: true });   // tank : an Fenster B abgegeben, in App.jsx nicht angeschlossen
 export { TankMaquette, MQ2_MANQUE_TANK } from "./tank/TankMaquette.jsx";
 export { Stunden, MQ2_MANQUE_STUNDEN } from "./stunden/Stunden.jsx";
+export { Plan, MQ2_MANQUE_PLAN } from "./plan/Plan.jsx";

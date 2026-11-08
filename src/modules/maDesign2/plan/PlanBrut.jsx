@@ -3,16 +3,16 @@
 
 export function PlanSeiteBrut() {
   return (
-    <div className="mad">
-    <div className="md-page">
-      <div className="md-wk">
-        <button className="md-ib" data-a="wk" data-v="-1" aria-label="Vorherige Woche">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+    <div className="maapp">
+    <div className="mx-page">
+      <div className="mx-wk">
+        <button className="mx-ib" data-a="wk" data-v="-1" aria-label="Vorherige Woche">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
         {" "}
-        <span className="md-wk-c">
+        <span className="mx-wk-c">
           <b>
             KW 46{" "}
             <i>
@@ -24,14 +24,14 @@ export function PlanSeiteBrut() {
           </small>
         </span>
         {" "}
-        <button className="md-ib" data-a="wk" data-v="1" aria-label="Nächste Woche">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-ib" data-a="wk" data-v="1" aria-label="Nächste Woche">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
       </div>
-      <div className="md-wk-b">
-        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+      <div className="mx-wk-b">
+        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9.5" />
           <path d="M12 11v5.5M12 7.5h.01" />
         </svg>
@@ -43,17 +43,17 @@ export function PlanSeiteBrut() {
             Die Einsatzleitung sieht deine Antwort sofort.
           </small>
         </span>
-        <button className="md-btn md-pri" data-a="confirmAll">
+        <button className="mx-btn pri" data-a="confirmAll">
           ✓✓ Ganze Woche bestätigen
         </button>
       </div>
-      <div className="md-nub">
-        <button className="md-lnk" data-a="nurUnb">
+      <div className="mx-nub">
+        <button className="mx-lnk" data-a="nurUnb">
           Nur unbestätigte zeigen
         </button>
       </div>
-      <div className="md-car-b">
-        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+      <div className="mx-car-b">
+        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
           <path d="M3.5 12h17" />
         </svg>
@@ -68,9 +68,9 @@ export function PlanSeiteBrut() {
           </b>
         </span>
       </div>
-      <div className="md-pl-days">
-        <div className="md-pd">
-          <span className="md-pd-d md-td">
+      <div className="mx-pl-days">
+        <div className="mx-pd">
+          <span className="mx-pd-d td">
             <small>
               Mo
             </small>
@@ -78,24 +78,24 @@ export function PlanSeiteBrut() {
               09
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-g md-today">
-              <button className="md-sc-m" data-a="shift" data-v="s5">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-g today">
+              <button className="mx-sc-m" data-a="shift" data-v="s5">
+                <span className="mx-sc-t">
                   <b>
                     07:00 – 16:00
                   </b>
-                  <span className="md-stc md-g">
+                  <span className="mx-stc g">
                     heute · bestätigt
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-014 · Nordring · Gleis 3
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc md-v">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc v">
                     150 SA
                   </span>
                   <span>
@@ -103,8 +103,8 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -116,17 +116,17 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#5b6bd6" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-info)" }}>
                       14
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#3d7a9c" }}>
+                    <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
                       17
                     </span>
                   </span>
-                  <span className="md-sc-tp">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-sc-tp">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
                       <circle cx="12" cy="9.7" r="2.5" />
                     </svg>
@@ -137,8 +137,8 @@ export function PlanSeiteBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Di
             </small>
@@ -146,24 +146,24 @@ export function PlanSeiteBrut() {
               10
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-g">
-              <button className="md-sc-m" data-a="shift" data-v="s6">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-g">
+              <button className="mx-sc-m" data-a="shift" data-v="s6">
+                <span className="mx-sc-t">
                   <b>
                     07:00 – 16:00
                   </b>
-                  <span className="md-stc md-g">
+                  <span className="mx-stc g">
                     bestätigt
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-014 · Nordring · Gleis 3
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc md-v">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc v">
                     150 SA
                   </span>
                   <span>
@@ -171,7 +171,7 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-ch md-uhr">
+                <span className="mx-sc-ch uhr">
                   🕒 Uhrzeit geändert:{" "}
                   <s>
                     06:30 – 15:30
@@ -179,8 +179,8 @@ export function PlanSeiteBrut() {
                   {" "}→ 07:00 – 16:00 · Bestätigung bleibt gültig
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -192,17 +192,17 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#5b6bd6" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-info)" }}>
                       14
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#3d7a9c" }}>
+                    <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
                       17
                     </span>
                   </span>
-                  <span className="md-sc-tp">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-sc-tp">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
                       <circle cx="12" cy="9.7" r="2.5" />
                     </svg>
@@ -213,8 +213,8 @@ export function PlanSeiteBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Mi
             </small>
@@ -222,24 +222,24 @@ export function PlanSeiteBrut() {
               11
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-b">
-              <button className="md-sc-m" data-a="shift" data-v="s7">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-b">
+              <button className="mx-sc-m" data-a="shift" data-v="s7">
+                <span className="mx-sc-t">
                   <b>
                     07:00 – 15:30
                   </b>
-                  <span className="md-stc md-b">
+                  <span className="mx-stc b">
                     neu zu bestätigen
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-021 · Hafenblock · Weiche 12
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc">
                     200 HELFER
                   </span>
                   <span>
@@ -247,12 +247,12 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-ch">
+                <span className="mx-sc-ch">
                   Geändert: Treffpunkt — bitte neu bestätigen
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -263,17 +263,17 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#00897b" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-ok)" }}>
                       15
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#c87fd5" }}>
+                    <span className="mx-av sm" style={{ background: "var(--lila)" }}>
                       16
                     </span>
                   </span>
-                  <span className="md-sc-tp">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-sc-tp">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
                       <circle cx="12" cy="9.7" r="2.5" />
                     </svg>
@@ -282,15 +282,15 @@ export function PlanSeiteBrut() {
                 </span>
               </button>
               {" "}
-              <div className="md-sc-a">
-                <button className="md-sa md-no" data-a="abl" data-v="s7">
+              <div className="mx-sc-a">
+                <button className="mx-sa no" data-a="abl" data-v="s7">
                   ✕ Ablehnen
                 </button>
-                <button className="md-sa md-q" data-a="unsure" data-v="s7">
+                <button className="mx-sa q" data-a="unsure" data-v="s7">
                   ⏳ Noch unsicher
                 </button>
-                <button className="md-sa md-ok" data-a="confirm" data-v="s7">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <button className="mx-sa ok" data-a="confirm" data-v="s7">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
                   Bestätigen
@@ -299,8 +299,8 @@ export function PlanSeiteBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Do
             </small>
@@ -308,29 +308,29 @@ export function PlanSeiteBrut() {
               12
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-x">
-              <button className="md-sc-m" data-a="shift" data-v="s13">
-                <span className="md-sc-t">
-                  <span className="md-fnc">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-x">
+              <button className="mx-sc-m" data-a="shift" data-v="s13">
+                <span className="mx-sc-t">
+                  <span className="mx-fnc">
                     200 HELFER
                   </span>
-                  <span className="md-stc md-r">
+                  <span className="mx-stc r">
                     Storniert
                   </span>
                 </span>
-                <span className="md-sc-s md-x">
+                <span className="mx-sc-s x">
                   BS-033 · Stellwerk Süd
                 </span>
-                <span className="md-sc-ch" style={{ color: "var(--muted)" }}>
+                <span className="mx-sc-ch" style={{ color: "var(--tx-muted)" }}>
                   Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig
                 </span>
               </button>
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Fr
             </small>
@@ -338,24 +338,24 @@ export function PlanSeiteBrut() {
               13
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-o">
-              <button className="md-sc-m" data-a="shift" data-v="s8">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-o">
+              <button className="mx-sc-m" data-a="shift" data-v="s8">
+                <span className="mx-sc-t">
                   <b>
                     07:00 – 15:30
                   </b>
-                  <span className="md-stc md-o">
+                  <span className="mx-stc o">
                     offen
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-021 · Hafenblock · Weiche 12
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc">
                     200 HELFER
                   </span>
                   <span>
@@ -363,8 +363,8 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -376,17 +376,17 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#00897b" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-ok)" }}>
                       15
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#c87fd5" }}>
+                    <span className="mx-av sm" style={{ background: "var(--lila)" }}>
                       16
                     </span>
                   </span>
-                  <span className="md-sc-tp">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-sc-tp">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
                       <circle cx="12" cy="9.7" r="2.5" />
                     </svg>
@@ -395,15 +395,15 @@ export function PlanSeiteBrut() {
                 </span>
               </button>
               {" "}
-              <div className="md-sc-a">
-                <button className="md-sa md-no" data-a="abl" data-v="s8">
+              <div className="mx-sc-a">
+                <button className="mx-sa no" data-a="abl" data-v="s8">
                   ✕ Ablehnen
                 </button>
-                <button className="md-sa md-q" data-a="unsure" data-v="s8">
+                <button className="mx-sa q" data-a="unsure" data-v="s8">
                   ⏳ Noch unsicher
                 </button>
-                <button className="md-sa md-ok" data-a="confirm" data-v="s8">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <button className="mx-sa ok" data-a="confirm" data-v="s8">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
                   Bestätigen
@@ -412,8 +412,8 @@ export function PlanSeiteBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Sa
             </small>
@@ -421,34 +421,34 @@ export function PlanSeiteBrut() {
               14
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-o">
-              <button className="md-sc-m" data-a="shift" data-v="s9">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-o">
+              <button className="mx-sc-m" data-a="shift" data-v="s9">
+                <span className="mx-sc-t">
                   <b>
                     21:00 – 05:00
                   </b>
-                  <i className="md-nt">
+                  <i className="mx-nt">
                     Nacht
                   </i>
-                  <i className="md-kr">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <i className="mx-kr">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                       <path d="M12 9.5v4M12 17h.01" />
                     </svg>
                     kritisch
                   </i>
-                  <span className="md-stc md-o">
+                  <span className="mx-stc o">
                     offen
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-040 · BÜ Lindenweg
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc md-v">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc v">
                     325 BÜP
                   </span>
                   <span>
@@ -456,12 +456,12 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-ch">
+                <span className="mx-sc-ch">
                   Diese Schicht kam NACH deiner Bestätigung dazu
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -473,17 +473,17 @@ export function PlanSeiteBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#5b6bd6" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-info)" }}>
                       14
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#8d6e63" }}>
+                    <span className="mx-av sm" style={{ background: "var(--st-warn)" }}>
                       18
                     </span>
                   </span>
-                  <span className="md-sc-tp">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-sc-tp">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
                       <circle cx="12" cy="9.7" r="2.5" />
                     </svg>
@@ -492,15 +492,15 @@ export function PlanSeiteBrut() {
                 </span>
               </button>
               {" "}
-              <div className="md-sc-a">
-                <button className="md-sa md-no" data-a="abl" data-v="s9">
+              <div className="mx-sc-a">
+                <button className="mx-sa no" data-a="abl" data-v="s9">
                   ✕ Ablehnen
                 </button>
-                <button className="md-sa md-q" data-a="unsure" data-v="s9">
+                <button className="mx-sa q" data-a="unsure" data-v="s9">
                   ⏳ Noch unsicher
                 </button>
-                <button className="md-sa md-ok" data-a="confirm" data-v="s9">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <button className="mx-sa ok" data-a="confirm" data-v="s9">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
                   Bestätigen
@@ -509,8 +509,8 @@ export function PlanSeiteBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd md-free">
-          <span className="md-pd-d">
+        <div className="mx-pd free">
+          <span className="mx-pd-d">
             <small>
               So
             </small>
@@ -518,31 +518,31 @@ export function PlanSeiteBrut() {
               15
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-pd-free">
+          <div className="mx-pd-c">
+            <div className="mx-pd-free">
               frei
             </div>
           </div>
         </div>
       </div>
       {" "}
-      <div className="md-pl-foot">
+      <div className="mx-pl-foot">
         <button data-a="ics">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2.5" />
             <path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" />
           </svg>
           ⏰ Wecker laden (.ics)
         </button>
         <button data-a="push" aria-pressed="false">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
           🔕 Push aufs Handy
         </button>
         <button data-a="open" data-v="notfall">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.8 4 2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7.7 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 1.9z" />
           </svg>
           Notfall
@@ -556,16 +556,16 @@ export function PlanSeiteBrut() {
 
 export function PlanSeiteVorbeiBrut() {
   return (
-    <div className="mad">
-    <div className="md-page">
-      <div className="md-wk">
-        <button className="md-ib" data-a="wk" data-v="-1" disabled aria-label="Vorherige Woche">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+    <div className="maapp">
+    <div className="mx-page">
+      <div className="mx-wk">
+        <button className="mx-ib" data-a="wk" data-v="-1" disabled aria-label="Vorherige Woche">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
         {" "}
-        <span className="md-wk-c">
+        <span className="mx-wk-c">
           <b>
             KW 45{" "}
             <i>
@@ -577,14 +577,14 @@ export function PlanSeiteVorbeiBrut() {
           </small>
         </span>
         {" "}
-        <button className="md-ib" data-a="wk" data-v="1" aria-label="Nächste Woche">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-ib" data-a="wk" data-v="1" aria-label="Nächste Woche">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
       </div>
-      <div className="md-car-b">
-        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+      <div className="mx-car-b">
+        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
           <path d="M3.5 12h17" />
         </svg>
@@ -599,9 +599,9 @@ export function PlanSeiteVorbeiBrut() {
           </b>
         </span>
       </div>
-      <div className="md-pl-days">
-        <div className="md-pd">
-          <span className="md-pd-d">
+      <div className="mx-pl-days">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Mo
             </small>
@@ -609,24 +609,24 @@ export function PlanSeiteVorbeiBrut() {
               02
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-p">
-              <button className="md-sc-m" data-a="shift" data-v="s1">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-p">
+              <button className="mx-sc-m" data-a="shift" data-v="s1">
+                <span className="mx-sc-t">
                   <b>
                     07:00 – 15:30
                   </b>
-                  <span className="md-stc md-p">
+                  <span className="mx-stc p">
                     vorbei
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-021 · Hafenblock · Weiche 12
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc">
                     200 HELFER
                   </span>
                   <span>
@@ -634,8 +634,8 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -647,17 +647,17 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#00897b" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-ok)" }}>
                       15
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#3d7a9c" }}>
+                    <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
                       17
                     </span>
                   </span>
-                  <span className="md-pc md-g">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-pc g">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
@@ -668,8 +668,8 @@ export function PlanSeiteVorbeiBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Di
             </small>
@@ -677,24 +677,24 @@ export function PlanSeiteVorbeiBrut() {
               03
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-p">
-              <button className="md-sc-m" data-a="shift" data-v="s2">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-p">
+              <button className="mx-sc-m" data-a="shift" data-v="s2">
+                <span className="mx-sc-t">
                   <b>
                     07:00 – 15:30
                   </b>
-                  <span className="md-stc md-p">
+                  <span className="mx-stc p">
                     vorbei
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-021 · Hafenblock · Weiche 12
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc md-v">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc v">
                     150 SA
                   </span>
                   <span>
@@ -702,8 +702,8 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -715,24 +715,24 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#00897b" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-ok)" }}>
                       15
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#3d7a9c" }}>
+                    <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
                       17
                     </span>
                   </span>
-                  <span className="md-pc md-o">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-pc o">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
                     Ist-Zeit fehlt
                   </span>
-                  <span className="md-pc md-r">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-pc r">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
                       <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
                     </svg>
@@ -743,8 +743,8 @@ export function PlanSeiteVorbeiBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Mi
             </small>
@@ -752,26 +752,26 @@ export function PlanSeiteVorbeiBrut() {
               04
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-x">
-              <button className="md-sc-m" data-a="shift" data-v="s14">
-                <span className="md-sc-t">
-                  <span className="md-fnc">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-x">
+              <button className="mx-sc-m" data-a="shift" data-v="s14">
+                <span className="mx-sc-t">
+                  <span className="mx-fnc">
                     200 HELFER
                   </span>
-                  <span className="md-stc md-o">
+                  <span className="mx-stc o">
                     Ausfallschicht bezahlt
                   </span>
                 </span>
-                <span className="md-sc-s md-x">
+                <span className="mx-sc-s x">
                   BS-021 · Hafenblock · Weiche 12
                 </span>
-                <span className="md-sc-ch" style={{ color: "var(--muted)" }}>
+                <span className="mx-sc-ch" style={{ color: "var(--tx-muted)" }}>
                   Kein Einsatz an diesem Tag. · Leistungsnachweis trotzdem Pflicht
                 </span>
-                <span className="md-sc-f">
-                  <span className="md-pc md-r">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-sc-f">
+                  <span className="mx-pc r">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
                       <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
                     </svg>
@@ -782,8 +782,8 @@ export function PlanSeiteVorbeiBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Do
             </small>
@@ -791,27 +791,27 @@ export function PlanSeiteVorbeiBrut() {
               05
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-p">
-              <button className="md-sc-m" data-a="shift" data-v="s3">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-p">
+              <button className="mx-sc-m" data-a="shift" data-v="s3">
+                <span className="mx-sc-t">
                   <b>
                     22:00 – 06:00
                   </b>
-                  <i className="md-nt">
+                  <i className="mx-nt">
                     Nacht
                   </i>
-                  <span className="md-stc md-p">
+                  <span className="mx-stc p">
                     vorbei
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-040 · BÜ Lindenweg
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc md-v">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc v">
                     325 BÜP
                   </span>
                   <span>
@@ -819,8 +819,8 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -832,21 +832,21 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#5b6bd6" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-info)" }}>
                       14
                     </span>
                   </span>
-                  <span className="md-pc md-g">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-pc g">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
                     Ist 22:00 – 06:10
                   </span>
-                  <span className="md-pc md-g">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-pc g">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
                       <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
                     </svg>
@@ -857,8 +857,8 @@ export function PlanSeiteVorbeiBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd">
-          <span className="md-pd-d">
+        <div className="mx-pd">
+          <span className="mx-pd-d">
             <small>
               Fr
             </small>
@@ -866,24 +866,24 @@ export function PlanSeiteVorbeiBrut() {
               06
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-sc md-st-p">
-              <button className="md-sc-m" data-a="shift" data-v="s4">
-                <span className="md-sc-t">
+          <div className="mx-pd-c">
+            <div className="mx-sc st-p">
+              <button className="mx-sc-m" data-a="shift" data-v="s4">
+                <span className="mx-sc-t">
                   <b>
                     07:00 – 16:00
                   </b>
-                  <span className="md-stc md-p">
+                  <span className="mx-stc p">
                     vorbei
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-s">
+                <span className="mx-sc-s">
                   BS-014 · Nordring · Gleis 3
                 </span>
                 {" "}
-                <span className="md-sc-k">
-                  <span className="md-fnc md-v">
+                <span className="mx-sc-k">
+                  <span className="mx-fnc v">
                     150 SA
                   </span>
                   <span>
@@ -891,8 +891,8 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-car">
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                <span className="mx-car">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
                     <path d="M3.5 12h17" />
                   </svg>
@@ -903,24 +903,24 @@ export function PlanSeiteVorbeiBrut() {
                   </span>
                 </span>
                 {" "}
-                <span className="md-sc-f">
-                  <span className="md-avs">
-                    <span className="md-av md-sm" style={{ background: "#5b6bd6" }}>
+                <span className="mx-sc-f">
+                  <span className="mx-avs">
+                    <span className="mx-av sm" style={{ background: "var(--st-info)" }}>
                       14
                     </span>
-                    <span className="md-av md-sm" style={{ background: "#3d7a9c" }}>
+                    <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
                       17
                     </span>
                   </span>
-                  <span className="md-pc md-g">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-pc g">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
                     Ist 07:00 – 16:00
                   </span>
-                  <span className="md-pc md-r">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <span className="mx-pc r">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
                       <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
                     </svg>
@@ -931,8 +931,8 @@ export function PlanSeiteVorbeiBrut() {
             </div>
           </div>
         </div>
-        <div className="md-pd md-free">
-          <span className="md-pd-d">
+        <div className="mx-pd free">
+          <span className="mx-pd-d">
             <small>
               Sa
             </small>
@@ -940,14 +940,14 @@ export function PlanSeiteVorbeiBrut() {
               07
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-pd-free">
+          <div className="mx-pd-c">
+            <div className="mx-pd-free">
               frei
             </div>
           </div>
         </div>
-        <div className="md-pd md-free">
-          <span className="md-pd-d">
+        <div className="mx-pd free">
+          <span className="mx-pd-d">
             <small>
               So
             </small>
@@ -955,31 +955,31 @@ export function PlanSeiteVorbeiBrut() {
               08
             </b>
           </span>
-          <div className="md-pd-c">
-            <div className="md-pd-free">
+          <div className="mx-pd-c">
+            <div className="mx-pd-free">
               frei
             </div>
           </div>
         </div>
       </div>
       {" "}
-      <div className="md-pl-foot">
+      <div className="mx-pl-foot">
         <button data-a="ics">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2.5" />
             <path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" />
           </svg>
           ⏰ Wecker laden (.ics)
         </button>
         <button data-a="push" aria-pressed="false">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
           🔕 Push aufs Handy
         </button>
         <button data-a="open" data-v="notfall">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.8 4 2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7.7 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 1.9z" />
           </svg>
           Notfall
@@ -993,16 +993,16 @@ export function PlanSeiteVorbeiBrut() {
 
 export function PlanSeiteLeerBrut() {
   return (
-    <div className="mad">
-    <div className="md-page">
-      <div className="md-wk">
-        <button className="md-ib" data-a="wk" data-v="-1" aria-label="Vorherige Woche">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+    <div className="maapp">
+    <div className="mx-page">
+      <div className="mx-wk">
+        <button className="mx-ib" data-a="wk" data-v="-1" aria-label="Vorherige Woche">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
         {" "}
-        <span className="md-wk-c">
+        <span className="mx-wk-c">
           <b>
             KW 48
           </b>
@@ -1011,15 +1011,15 @@ export function PlanSeiteLeerBrut() {
           </small>
         </span>
         {" "}
-        <button className="md-ib" data-a="wk" data-v="1" disabled aria-label="Nächste Woche">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-ib" data-a="wk" data-v="1" disabled aria-label="Nächste Woche">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
       </div>
-      <div className="md-card md-pl-empty">
-        <span className="md-tic" style={{ "--c": "var(--gold-d)", "--c-s": "var(--gold-p)" }}>
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+      <div className="mx-card mx-pl-empty">
+        <span className="mx-tic" style={{ "--c": "var(--mx-gold-tief)", "--c-s": "var(--akzent-weich)" }}>
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2.5" />
             <path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" />
           </svg>
@@ -1030,8 +1030,8 @@ export function PlanSeiteLeerBrut() {
         <small>
           Sobald die Einsatzplanung dir den Plan schickt, steht die Woche hier. Bis dahin: trag im Profil ein, wann du kannst.
         </small>
-        <button className="md-btn md-line" data-a="pfGo" data-v="verf">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-btn line" data-a="pfGo" data-v="verf">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M22 12.5h-6l-2 3h-4l-2-3H2" />
             <path d="M5.5 5h13l3.5 7.5v5.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.5z" />
           </svg>
@@ -1046,19 +1046,19 @@ export function PlanSeiteLeerBrut() {
 
 export function PlanBlattHeuteBrut() {
   return (
-    <div className="mad">
-      <div className="md-sheet md-on" role="dialog" aria-modal="true">
-      <div className="md-sh-h" style={{ paddingBottom: "0" }}>
+    <div className="maapp">
+      <div className="mx-sheet on" role="dialog" aria-modal="true">
+      <div className="mx-sh-h" style={{ paddingBottom: "0" }}>
         <span style={{ flex: "1" }} />
-        <button className="md-x" data-a="close" aria-label="Schließen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-x" data-a="close" aria-label="Schließen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div className="md-sh-b md-sd-in">
-        <div className="md-sd-hero md-st-g">
-          <span className="md-stc md-g">
+      <div className="mx-sh-b mx-sd-in">
+        <div className="mx-sd-hero st-g">
+          <span className="mx-stc g">
             bestätigt
           </span>
           <small>
@@ -1070,23 +1070,23 @@ export function PlanBlattHeuteBrut() {
           <span>
             BS-014 · Nordring · Gleis 3
           </span>
-          <span className="md-fnc md-hero">
+          <span className="mx-fnc hero">
             150 SA · Sakra · du bist Sakra
           </span>
         </div>
         {" "}
-        <div className="md-sd-sec md-fg">
+        <div className="mx-sd-sec mx-fg">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
               <path d="M3.5 12h17" />
             </svg>
             Meine Fahrgemeinschaft
           </h4>
-          <p className="md-hint2">
+          <p className="mx-hint2">
             Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.
           </p>
-          <div className="md-kv2">
+          <div className="mx-kv2">
             <span>
               Rolle
             </span>
@@ -1112,57 +1112,57 @@ export function PlanBlattHeuteBrut() {
               MA-14
             </b>
           </div>
-          <div className="md-fg-s md-g">
+          <div className="mx-fg-s g">
             ✓ Bestätigt — gute Fahrt!
           </div>
-          <div className="md-fg-a">
-            <button className="md-btn md-line" data-a="fgNo" data-v="s5|zurueck">
+          <div className="mx-fg-a">
+            <button className="mx-btn line" data-a="fgNo" data-v="s5|zurueck">
               ↩ Doch nicht mitfahren
             </button>
           </div>
-          <button className="md-lnk" data-a="fgNo" data-v="s5|problem">
+          <button className="mx-lnk" data-a="fgNo" data-v="s5|problem">
             Problem melden
           </button>
         </div>
         {" "}
-        <div className="md-nums">
-          <div className="md-num">
+        <div className="mx-nums">
+          <div className="mx-num">
             <small>
               SAP-Nr.
             </small>
             <b>
               4500120017
             </b>
-            <button className="md-cpy" data-a="copy" data-v="4500120017" aria-label="SAP-Nr. kopieren">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-cpy" data-a="copy" data-v="4500120017" aria-label="SAP-Nr. kopieren">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2.5" />
                 <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
               </svg>
             </button>
           </div>
-          <div className="md-num">
+          <div className="mx-num">
             <small>
               Share-ID
             </small>
             <b>
               SH-4M9D
             </b>
-            <button className="md-cpy" data-a="copy" data-v="SH-4M9D" aria-label="Share-ID kopieren">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-cpy" data-a="copy" data-v="SH-4M9D" aria-label="Share-ID kopieren">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2.5" />
                 <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
               </svg>
             </button>
           </div>
-          <div className="md-num">
+          <div className="mx-num">
             <small>
               A-Nr.
             </small>
             <b>
               A-2291
             </b>
-            <button className="md-cpy" data-a="copy" data-v="A-2291" aria-label="A-Nr. kopieren">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-cpy" data-a="copy" data-v="A-2291" aria-label="A-Nr. kopieren">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2.5" />
                 <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
               </svg>
@@ -1170,9 +1170,9 @@ export function PlanBlattHeuteBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-rows">
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mx-sd-rows">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
               <circle cx="12" cy="9.7" r="2.5" />
             </svg>
@@ -1184,16 +1184,16 @@ export function PlanBlattHeuteBrut() {
                 Parkplatz an der Ladestraße, Bf Nordring
               </b>
             </span>
-            <button className="md-mini" data-a="route" data-v="s5">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-mini" data-a="route" data-v="s5">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3.5 11 21 3l-8 17.5-2-7.5z" />
               </svg>
               Route
             </button>
           </div>
           {" "}
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
               <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
             </svg>
@@ -1207,8 +1207,8 @@ export function PlanBlattHeuteBrut() {
             </span>
           </div>
           {" "}
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" />
               <circle cx="9" cy="7.5" r="3.8" />
               <path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" />
@@ -1224,9 +1224,9 @@ export function PlanBlattHeuteBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" />
               <circle cx="9" cy="7.5" r="3.8" />
               <path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" />
@@ -1237,8 +1237,8 @@ export function PlanBlattHeuteBrut() {
             </small>
           </h4>
           {" "}
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "var(--shell3)" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
               13
             </span>
             <span>
@@ -1251,8 +1251,8 @@ export function PlanBlattHeuteBrut() {
             </span>
           </div>
           {" "}
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "#5b6bd6" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--st-info)" }}>
               14
             </span>
             <span>
@@ -1264,8 +1264,8 @@ export function PlanBlattHeuteBrut() {
               </small>
             </span>
           </div>
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "#3d7a9c" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
               17
             </span>
             <span>
@@ -1279,9 +1279,9 @@ export function PlanBlattHeuteBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
               <path d="M3 8l9 5 9-5M12 13v8" />
             </svg>
@@ -1290,7 +1290,7 @@ export function PlanBlattHeuteBrut() {
               3
             </small>
           </h4>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 ATWS
@@ -1299,11 +1299,11 @@ export function PlanBlattHeuteBrut() {
                 1 Anlage · 4 Box · LKW 7
               </small>
             </span>
-            <span className="md-mst">
+            <span className="mx-mst">
               Aufbau
             </span>
           </div>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Warnweste
@@ -1313,7 +1313,7 @@ export function PlanBlattHeuteBrut() {
               </small>
             </span>
           </div>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Handlampe
@@ -1322,21 +1322,21 @@ export function PlanBlattHeuteBrut() {
                 2 Stück · bei dir
               </small>
             </span>
-            <span className="md-mst">
+            <span className="mx-mst">
               Vorhaltung
             </span>
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
               <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
             </svg>
             Arbeit & Sicherung
           </h4>
-          <div className="md-kv2">
+          <div className="mx-kv2">
             <span>
               Art der Arbeit
             </span>
@@ -1364,14 +1364,14 @@ export function PlanBlattHeuteBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.8 4 2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7.7 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 1.9z" />
             </svg>
             Kontakte & Einweisung
           </h4>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Ansprechpartner
@@ -1381,7 +1381,7 @@ export function PlanBlattHeuteBrut() {
               </small>
             </span>
           </div>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Bauüberwacher
@@ -1391,7 +1391,7 @@ export function PlanBlattHeuteBrut() {
               </small>
             </span>
           </div>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Einweisung SAS
@@ -1402,7 +1402,7 @@ export function PlanBlattHeuteBrut() {
             </span>
           </div>
           {" "}
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Einweisung
@@ -1411,21 +1411,21 @@ export function PlanBlattHeuteBrut() {
                 06:45 · Pflicht
               </small>
             </span>
-            <span className="md-mst md-o">
+            <span className="mx-mst o">
               geplant
             </span>
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4.5 21.5V4M4.5 4h12.5l-2.2 4.2L17 12.5H4.5" />
             </svg>
             Hinweise
           </h4>
-          <div className="md-sd-warn md-sm">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-warn sm">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
               <path d="M12 9.5v4M12 17h.01" />
             </svg>
@@ -1433,14 +1433,14 @@ export function PlanBlattHeuteBrut() {
               Gleis 4 bleibt befahren. Sicherungsposten ständig besetzt.
             </span>
           </div>
-          <div className="md-info" style={{ fontSize: "13px" }}>
+          <div className="mx-info" style={{ fontSize: "13px" }}>
             📝 Zufahrt über die Ladestraße, Schrankencode bei MA-2.
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
               <circle cx="12" cy="9.7" r="2.5" />
             </svg>
@@ -1450,7 +1450,7 @@ export function PlanBlattHeuteBrut() {
             </small>
           </h4>
           {" "}
-          <div className="md-pres" role="group" aria-label="Dein Status">
+          <div className="mx-pres" role="group" aria-label="Dein Status">
             <button data-a="pres" data-v="unterwegs" aria-pressed="false">
               🚗 unterwegs
             </button>
@@ -1462,12 +1462,12 @@ export function PlanBlattHeuteBrut() {
             </button>
           </div>
           {" "}
-          <button className="md-btn md-gold md-full" data-a="checkin">
+          <button className="mx-btn gold full" data-a="checkin">
             📍 Ich bin vor Ort
           </button>
           {" "}
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" />
               <circle cx="9" cy="7.5" r="3.8" />
               <path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" />
@@ -1480,15 +1480,15 @@ export function PlanBlattHeuteBrut() {
                 Präsenz noch offen · 0 von 2
               </b>
             </span>
-            <button className="md-mini md-gold" data-a="open" data-v="zeTeam">
+            <button className="mx-mini gold" data-a="open" data-v="zeTeam">
               Öffnen
             </button>
           </div>
         </div>
-        <details className="md-sd-sec md-acc">
+        <details className="mx-sd-sec acc">
           <summary>
             <h4>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
               </svg>
               PSA & Sicherheit{" "}
@@ -1497,110 +1497,110 @@ export function PlanBlattHeuteBrut() {
               </small>
             </h4>
           </summary>
-          <ul className="md-psa-l">
+          <ul className="mx-psa-l">
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Warnkleidung EN ISO 20471 Kl. 3
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               S3-Sicherheitsschuhe
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Ausweis / Qualifikationsnachweis
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Wasser & geladenes Telefon
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Schutzhelm
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Funkgerät
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Sicherungsplan (aktuell)
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Dokumentationsunterlagen
             </li>
           </ul>
-          <button className="md-chk md-pri" data-a="psaOk" data-v="s5" aria-pressed="false">
+          <button className="mx-chk pri" data-a="psaOk" data-v="s5" aria-pressed="false">
             <i>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
             </i>
             PSA vollständig — hiermit bestätigt
           </button>
           {" "}
-          <div className="md-safe">
+          <div className="mx-safe">
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Sicherungsplan vor Schichtbeginn prüfen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Einweisung aller Kräfte dokumentieren
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Kommunikationskette testen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Sicherheit geht vor Pünktlichkeit — im Zweifel Arbeit einstellen und melden
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               0,0 ‰ — kein Alkohol, keine Drogen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Ausgeruht zur Schicht erscheinen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
@@ -1608,51 +1608,51 @@ export function PlanBlattHeuteBrut() {
             </div>
           </div>
           {" "}
-          <div className="md-safe">
+          <div className="mx-safe">
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Sicherungsplan vor Schichtbeginn prüfen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Einweisung aller Kräfte dokumentieren
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Kommunikationskette testen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Sicherheit geht vor Pünktlichkeit — im Zweifel Arbeit einstellen und melden
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               0,0 ‰ — kein Alkohol, keine Drogen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Ausgeruht zur Schicht erscheinen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
@@ -1661,21 +1661,21 @@ export function PlanBlattHeuteBrut() {
           </div>
         </details>
         {" "}
-        <div className="md-sd-links">
+        <div className="mx-sd-links">
           <button data-a="problem" data-v="s5">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4.5 21.5V4M4.5 4h12.5l-2.2 4.2L17 12.5H4.5" />
             </svg>
             ⚠ Problem auf dieser Baustelle melden
           </button>
           <button data-a="cant" data-v="s5">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
             ✋ Kann nicht — Einsatzleitung informieren
           </button>
           <button data-a="open" data-v="notfall">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.8 4 2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7.7 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 1.9z" />
             </svg>
             Notfall
@@ -1689,19 +1689,19 @@ export function PlanBlattHeuteBrut() {
 
 export function PlanBlattOffenBrut() {
   return (
-    <div className="mad">
-      <div className="md-sheet md-on" role="dialog" aria-modal="true">
-      <div className="md-sh-h" style={{ paddingBottom: "0" }}>
+    <div className="maapp">
+      <div className="mx-sheet on" role="dialog" aria-modal="true">
+      <div className="mx-sh-h" style={{ paddingBottom: "0" }}>
         <span style={{ flex: "1" }} />
-        <button className="md-x" data-a="close" aria-label="Schließen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-x" data-a="close" aria-label="Schließen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div className="md-sh-b md-sd-in">
-        <div className="md-sd-hero md-st-b">
-          <span className="md-stc md-b">
+      <div className="mx-sh-b mx-sd-in">
+        <div className="mx-sd-hero st-b">
+          <span className="mx-stc b">
             neu zu bestätigen
           </span>
           <small>
@@ -1713,14 +1713,14 @@ export function PlanBlattOffenBrut() {
           <span>
             BS-021 · Hafenblock · Weiche 12
           </span>
-          <span className="md-fnc md-hero">
+          <span className="mx-fnc hero">
             200 HELFER · Helfer
           </span>
           <em>
             Geändert — bitte neu bestätigen
           </em>
         </div>
-        <div className="md-sd-diff">
+        <div className="mx-sd-diff">
           <div>
             <small>
               Treffpunkt
@@ -1737,18 +1737,18 @@ export function PlanBlattOffenBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec md-fg">
+        <div className="mx-sd-sec mx-fg">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
               <path d="M3.5 12h17" />
             </svg>
             Meine Fahrgemeinschaft
           </h4>
-          <p className="md-hint2">
+          <p className="mx-hint2">
             Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.
           </p>
-          <div className="md-kv2">
+          <div className="mx-kv2">
             <span>
               Rolle
             </span>
@@ -1774,27 +1774,27 @@ export function PlanBlattOffenBrut() {
               niemand eingetragen
             </b>
           </div>
-          <button className="md-lnk" data-a="fgNo" data-v="s7|problem">
+          <button className="mx-lnk" data-a="fgNo" data-v="s7|problem">
             Problem melden
           </button>
         </div>
         {" "}
-        <div className="md-nums">
-          <div className="md-num">
+        <div className="mx-nums">
+          <div className="mx-num">
             <small>
               SAP-Nr.
             </small>
             <b>
               4500118842
             </b>
-            <button className="md-cpy" data-a="copy" data-v="4500118842" aria-label="SAP-Nr. kopieren">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-cpy" data-a="copy" data-v="4500118842" aria-label="SAP-Nr. kopieren">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2.5" />
                 <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
               </svg>
             </button>
           </div>
-          <div className="md-num">
+          <div className="mx-num">
             <small>
               Share-ID
             </small>
@@ -1804,9 +1804,9 @@ export function PlanBlattOffenBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-rows">
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mx-sd-rows">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
               <circle cx="12" cy="9.7" r="2.5" />
             </svg>
@@ -1818,16 +1818,16 @@ export function PlanBlattOffenBrut() {
                 Tor 2, Zufahrt Kaimauer
               </b>
             </span>
-            <button className="md-mini" data-a="route" data-v="s7">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-mini" data-a="route" data-v="s7">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3.5 11 21 3l-8 17.5-2-7.5z" />
               </svg>
               Route
             </button>
           </div>
           {" "}
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" />
               <circle cx="9" cy="7.5" r="3.8" />
               <path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" />
@@ -1840,8 +1840,8 @@ export function PlanBlattOffenBrut() {
                 MA-15 ⭐
               </b>
             </span>
-            <button className="md-mini" data-a="chatOpen" data-v="bs021">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-mini" data-a="chatOpen" data-v="bs021">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" />
                 <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
               </svg>
@@ -1850,9 +1850,9 @@ export function PlanBlattOffenBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" />
               <circle cx="9" cy="7.5" r="3.8" />
               <path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" />
@@ -1863,8 +1863,8 @@ export function PlanBlattOffenBrut() {
             </small>
           </h4>
           {" "}
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "var(--shell3)" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
               13
             </span>
             <span>
@@ -1877,8 +1877,8 @@ export function PlanBlattOffenBrut() {
             </span>
           </div>
           {" "}
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "#00897b" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--st-ok)" }}>
               15
             </span>
             <span>
@@ -1890,8 +1890,8 @@ export function PlanBlattOffenBrut() {
               </small>
             </span>
           </div>
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "#c87fd5" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--lila)" }}>
               16
             </span>
             <span>
@@ -1905,9 +1905,9 @@ export function PlanBlattOffenBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
               <path d="M3 8l9 5 9-5M12 13v8" />
             </svg>
@@ -1916,7 +1916,7 @@ export function PlanBlattOffenBrut() {
               2
             </small>
           </h4>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Warnweste
@@ -1926,7 +1926,7 @@ export function PlanBlattOffenBrut() {
               </small>
             </span>
           </div>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Absperrbake
@@ -1935,14 +1935,14 @@ export function PlanBlattOffenBrut() {
                 6 Stück · LKW 3
               </small>
             </span>
-            <span className="md-mst">
+            <span className="mx-mst">
               Aufbau und Abbau
             </span>
           </div>
         </div>
         {" "}
-        <div className="md-sd-note">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mx-sd-note">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9.5" />
             <path d="M12 11v5.5M12 7.5h.01" />
           </svg>
@@ -1951,10 +1951,10 @@ export function PlanBlattOffenBrut() {
           </span>
         </div>
         {" "}
-        <details className="md-sd-sec md-acc">
+        <details className="mx-sd-sec acc">
           <summary>
             <h4>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
               </svg>
               PSA & Sicherheit{" "}
@@ -1963,97 +1963,97 @@ export function PlanBlattOffenBrut() {
               </small>
             </h4>
           </summary>
-          <ul className="md-psa-l">
+          <ul className="mx-psa-l">
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Warnkleidung EN ISO 20471 Kl. 3
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               S3-Sicherheitsschuhe
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Ausweis / Qualifikationsnachweis
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Wasser & geladenes Telefon
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Schutzhelm
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Schutzhandschuhe
             </li>
             <li>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Gehörschutz
             </li>
           </ul>
-          <button className="md-chk md-pri" data-a="psaOk" data-v="s7" aria-pressed="false">
+          <button className="mx-chk pri" data-a="psaOk" data-v="s7" aria-pressed="false">
             <i>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
             </i>
             PSA vollständig — hiermit bestätigt
           </button>
           {" "}
-          <div className="md-safe">
+          <div className="mx-safe">
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Nur im gesicherten Bereich arbeiten
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Werkzeuge sichern
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Sicherheit geht vor Pünktlichkeit — im Zweifel Arbeit einstellen und melden
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               0,0 ‰ — kein Alkohol, keine Drogen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Ausgeruht zur Schicht erscheinen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
@@ -2061,44 +2061,44 @@ export function PlanBlattOffenBrut() {
             </div>
           </div>
           {" "}
-          <div className="md-safe">
+          <div className="mx-safe">
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Nur im gesicherten Bereich arbeiten
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Werkzeuge sichern
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Sicherheit geht vor Pünktlichkeit — im Zweifel Arbeit einstellen und melden
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               0,0 ‰ — kein Alkohol, keine Drogen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
               Ausgeruht zur Schicht erscheinen
             </div>
             <div>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
                 <path d="M12 9.5v4M12 17h.01" />
               </svg>
@@ -2107,36 +2107,36 @@ export function PlanBlattOffenBrut() {
           </div>
         </details>
         {" "}
-        <div className="md-sd-links">
+        <div className="mx-sd-links">
           <button data-a="problem" data-v="s7">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4.5 21.5V4M4.5 4h12.5l-2.2 4.2L17 12.5H4.5" />
             </svg>
             ⚠ Problem auf dieser Baustelle melden
           </button>
           <button data-a="cant" data-v="s7">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
             ✋ Kann nicht — Einsatzleitung informieren
           </button>
           <button data-a="open" data-v="notfall">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.8 4 2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7.7 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 1.9z" />
             </svg>
             Notfall
           </button>
         </div>
       </div>
-      <div className="md-sh-f">
-        <button className="md-btn md-line" data-a="abl" data-v="s7">
+      <div className="mx-sh-f">
+        <button className="mx-btn line" data-a="abl" data-v="s7">
           ✕ Ablehnen
         </button>
-        <button className="md-btn md-line" data-a="unsure" data-v="s7">
+        <button className="mx-btn line" data-a="unsure" data-v="s7">
           ⏳ Noch unsicher
         </button>
-        <button className="md-btn md-pri" data-a="confirm" data-v="s7">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-btn pri" data-a="confirm" data-v="s7">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 6 9 17l-5-5" />
           </svg>
           Neu bestätigen
@@ -2149,19 +2149,19 @@ export function PlanBlattOffenBrut() {
 
 export function PlanBlattVorbeiBrut() {
   return (
-    <div className="mad">
-      <div className="md-sheet md-on" role="dialog" aria-modal="true">
-      <div className="md-sh-h" style={{ paddingBottom: "0" }}>
+    <div className="maapp">
+      <div className="mx-sheet on" role="dialog" aria-modal="true">
+      <div className="mx-sh-h" style={{ paddingBottom: "0" }}>
         <span style={{ flex: "1" }} />
-        <button className="md-x" data-a="close" aria-label="Schließen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-x" data-a="close" aria-label="Schließen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div className="md-sh-b md-sd-in">
-        <div className="md-sd-hero md-st-p">
-          <span className="md-stc md-p">
+      <div className="mx-sh-b mx-sd-in">
+        <div className="mx-sd-hero st-p">
+          <span className="mx-stc p">
             vorbei
           </span>
           <small>
@@ -2173,13 +2173,13 @@ export function PlanBlattVorbeiBrut() {
           <span>
             BS-021 · Hafenblock · Weiche 12
           </span>
-          <span className="md-fnc md-hero">
+          <span className="mx-fnc hero">
             200 HELFER · Helfer
           </span>
         </div>
         {" "}
-        <div className="md-car md-big">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mx-car big">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" />
             <path d="M3.5 12h17" />
           </svg>
@@ -2191,30 +2191,30 @@ export function PlanBlattVorbeiBrut() {
           </span>
         </div>
         {" "}
-        <div className="md-nums">
-          <div className="md-num">
+        <div className="mx-nums">
+          <div className="mx-num">
             <small>
               SAP-Nr.
             </small>
             <b>
               4500118842
             </b>
-            <button className="md-cpy" data-a="copy" data-v="4500118842" aria-label="SAP-Nr. kopieren">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-cpy" data-a="copy" data-v="4500118842" aria-label="SAP-Nr. kopieren">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2.5" />
                 <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
               </svg>
             </button>
           </div>
-          <div className="md-num">
+          <div className="mx-num">
             <small>
               Share-ID
             </small>
             <b>
               SH-2K7Q
             </b>
-            <button className="md-cpy" data-a="copy" data-v="SH-2K7Q" aria-label="Share-ID kopieren">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-cpy" data-a="copy" data-v="SH-2K7Q" aria-label="Share-ID kopieren">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2.5" />
                 <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
               </svg>
@@ -2222,9 +2222,9 @@ export function PlanBlattVorbeiBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-rows">
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mx-sd-rows">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" />
               <circle cx="12" cy="9.7" r="2.5" />
             </svg>
@@ -2236,16 +2236,16 @@ export function PlanBlattVorbeiBrut() {
                 Container am Tor 4, Hafenstraße
               </b>
             </span>
-            <button className="md-mini" data-a="route" data-v="s1">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-mini" data-a="route" data-v="s1">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3.5 11 21 3l-8 17.5-2-7.5z" />
               </svg>
               Route
             </button>
           </div>
           {" "}
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" />
               <circle cx="9" cy="7.5" r="3.8" />
               <path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" />
@@ -2258,8 +2258,8 @@ export function PlanBlattVorbeiBrut() {
                 MA-15 ⭐
               </b>
             </span>
-            <button className="md-mini" data-a="chatOpen" data-v="bs021">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-mini" data-a="chatOpen" data-v="bs021">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" />
                 <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
               </svg>
@@ -2268,9 +2268,9 @@ export function PlanBlattVorbeiBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" />
               <circle cx="9" cy="7.5" r="3.8" />
               <path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" />
@@ -2281,8 +2281,8 @@ export function PlanBlattVorbeiBrut() {
             </small>
           </h4>
           {" "}
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "var(--shell3)" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
               13
             </span>
             <span>
@@ -2295,8 +2295,8 @@ export function PlanBlattVorbeiBrut() {
             </span>
           </div>
           {" "}
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "#00897b" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--st-ok)" }}>
               15
             </span>
             <span>
@@ -2308,8 +2308,8 @@ export function PlanBlattVorbeiBrut() {
               </small>
             </span>
           </div>
-          <div className="md-tm">
-            <span className="md-av md-sm" style={{ background: "#3d7a9c" }}>
+          <div className="mx-tm">
+            <span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>
               17
             </span>
             <span>
@@ -2323,9 +2323,9 @@ export function PlanBlattVorbeiBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
               <path d="M3 8l9 5 9-5M12 13v8" />
             </svg>
@@ -2334,7 +2334,7 @@ export function PlanBlattVorbeiBrut() {
               1
             </small>
           </h4>
-          <div className="md-mrow">
+          <div className="mx-mrow">
             <span>
               <b>
                 Warnweste
@@ -2346,8 +2346,8 @@ export function PlanBlattVorbeiBrut() {
           </div>
         </div>
         {" "}
-        <div className="md-sd-note">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mx-sd-note">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9.5" />
             <path d="M12 11v5.5M12 7.5h.01" />
           </svg>
@@ -2356,13 +2356,13 @@ export function PlanBlattVorbeiBrut() {
           </span>
         </div>
         {" "}
-        <div className="md-sd-sec">
+        <div className="mx-sd-sec">
           <h4>
             Nach der Schicht
           </h4>
           {" "}
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="9.5" />
               <path d="M12 6.5V12l3.5 2" />
             </svg>
@@ -2374,13 +2374,13 @@ export function PlanBlattVorbeiBrut() {
                 06:55 – 15:40
               </b>
             </span>
-            <span className="md-pc md-g">
+            <span className="mx-pc g">
               ✓ bestätigt
             </span>
           </div>
           {" "}
-          <div className="md-sd-r">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-sd-r">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
               <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
             </svg>
@@ -2402,19 +2402,19 @@ export function PlanBlattVorbeiBrut() {
 
 export function PlanBlattAusfallBrut() {
   return (
-    <div className="mad">
-      <div className="md-sheet md-on" role="dialog" aria-modal="true">
-      <div className="md-sh-h" style={{ paddingBottom: "0" }}>
+    <div className="maapp">
+      <div className="mx-sheet on" role="dialog" aria-modal="true">
+      <div className="mx-sh-h" style={{ paddingBottom: "0" }}>
         <span style={{ flex: "1" }} />
-        <button className="md-x" data-a="close" aria-label="Schließen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-x" data-a="close" aria-label="Schließen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div className="md-sh-b md-sd-in">
-        <div className="md-sd-hero md-st-p">
-          <span className="md-stc md-o">
+      <div className="mx-sh-b mx-sd-in">
+        <div className="mx-sd-hero st-p">
+          <span className="mx-stc o">
             Ausfallschicht bezahlt
           </span>
           <small>
@@ -2427,11 +2427,11 @@ export function PlanBlattAusfallBrut() {
             200 HELFER · Helfer
           </span>
         </div>
-        <div className="md-info">
+        <div className="mx-info">
           An diesem Tag findet kein Einsatz statt. Du musst nichts vorbereiten. Die Schicht wird trotzdem bezahlt.
         </div>
-        <div className="md-sd-r">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mx-sd-r">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
             <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
           </svg>
@@ -2443,7 +2443,7 @@ export function PlanBlattAusfallBrut() {
               fehlt · bitte hochladen
             </b>
           </span>
-          <button className="md-mini md-gold" data-a="lnShift" data-v="s14">
+          <button className="mx-mini gold" data-a="lnShift" data-v="s14">
             📤 hochladen
           </button>
         </div>
