@@ -237,7 +237,7 @@ TESTS
   - B a archivé B2, B.k7-r, B1-r3 (→ B1-r4), B.ma2 et B.css-w. Les 16 commits de B.css-w (design/css-seite-fuer-seite, a06b9cc63e) sont sur le PC de Wilfrid et ne sont pas poussés.
   - La réponse de C est attendue (ibkh).
 - Fenêtres actives :
-  - A : MA-DESIGN-1b, MA-DESIGN-2b, KOMM-DESIGN-5 session_016ocQJZktcHatXoTt18iBuE (KOMM-4 recyclée 05:54Z, archivée) ;
+  - A : MA-DESIGN-1b, MA-DESIGN-2b, KOMM-DESIGN-6 session_016ocQJbLNn5pMLfvCbLNeSv (KOMM-5 recyclée 06:34Z) ;
   - B : B1-r4, B3, B.k5, B.k7-s, B.dispo, B.ma3.
 - Revues :
   - coque 1b f34eb327dd À REPRENDRE (C.rel-k4 7t4n/psfi) : viewAs MaKopfTor, Chat sur sa ligne, seed, cloche ronde. Consignes données à 1b.
@@ -257,3 +257,5 @@ TESTS
 - La liste des « écarts acceptés » est ANNULÉE. Voir docs/CONSIGNE-TOUT-CORRIGER.md.
 - Porte : mesure brute, sans masque.
 - Une seule exception : les cibles tactiles de 44 px.
+
+## 06:37Z — staging 9f5a2c069c / index-CVzVdbxl.js (design-css). rouges-t4 retenu (⑤ ma-chat-termin). KOMM-6 session_016ocQJbLNn5pMLfvCbLNeSv.
