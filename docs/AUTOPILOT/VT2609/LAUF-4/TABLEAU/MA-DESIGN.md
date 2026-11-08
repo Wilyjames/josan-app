@@ -154,3 +154,29 @@ RESTE :
 - materialZeile 5 → 3 (MaHeute.jsx ~268) ; banc ④ réécrit (l'image prime sur L3, mutant).
 - LN BS-021 en FWD dans le semis palette (palette.demodata.js lnPalette) ; heute-nach/frei < 5 % (pm5 : frei 7,75 %).
 - cloche 1 px à 1440 ; inventaire 10, 11, 12, 23, 26, 41, 43.
+
+## Passation 2 — 08.11.2026 (après la levée du gel, accès complet) — tête bc… → cb68c64643
+FAIT (banc + mutant chacun, mesuré sur train-ecrans-1) :
+- n°6 / n°34 ef8552a99a : feuille Abweichung en palette (mx-btn line/pri, titre ×1, croix .mx-x à droite) — banc abweichung-palette.
+- P1 9d8c6e2bf2 : marge intérieure de .nbell-ruf-b dans l'en-tête (texte x15 au lieu de x3) — banc bannier-innenabstand.
+- P4 : croix du menu = .mx-x (34 visible, zone 44) — banc abweichung-palette ③. P6 86366aa7f2 : Tutorial → learn, Suchen → search — banc kopf-menu-ikonen.
+- C ehs4 7868544d18 : « frei » 2,48 → 5,53:1 en clair (--mx-blass = --tx-muted), sombre 6,68 — banc kontrast-blass.
+- praefixliste : ma.team (B1), komm.team.wand / komm.team.ungelesen-markiert (KOMM) ajoutées (réglages d'affichage, sans contenu).
+- materialZeile bc9a1991a8 : « 5 davon bei dir » → 3 (postes attendus seulement) — banc material-davon-bei-dir.
+- banc ④ cb68c64643 : REMPLACE L3 — PSA / Präsenz non faites restent dues après la Schicht — banc heute-nach-faellig-bleibt.
+- hex-digue 006c42e32e + train-ecrans-1 fusionnés : p0.design-premium et wortlaut-444 verts.
+CONSTATS (pas à moi) : r35 ① « Bert » absent de Team = rouge déjà sur train-ecrans-1 (Team/KOMM) ; mq2-woche-urlaub-app ② (App.jsx L20011) rouge sur la base.
+RESTE :
+- LN BS-021 en FWD (palette seule) : ESSAYÉ ET RETIRÉ. Passer `{ ...k.kunde, lnwTyp: LNW_FWD }` à lnwVorbereiten dans lnPalette
+  (palette.demodata.js, paramètre `typ`, appel KW45 BS-021) crée bien un LNW-FWD, mais il reste « Entwurf » (la libération
+  ne passe pas, cause à lire dans le retour de lnPalette) et la feuille ne porte que MA-13 : les 5 zones de heute-*.png
+  demandent 3 lignes de Mitarbeiter (zeilenZonen) — donc le semis Plan de BS-021 KW45 (2c) doit en porter 3, et une
+  Version 2 avec 2 signatures posées. heute-frei reste à 7,75 % (pm5).
+- cloche 1 px à 1440 pendant la bannière ; inventaire 10, 11, 12, 23, 26, 41, 43 (FINITIONS-PREMIUM.md, coord/uebergabe).
+AJOUTS d'A (16:11Z, pour la relève) :
+- viewAs sur Heute : en lecture seule les boutons sont ABSENTS (pas grisés « In dieser Ansicht nicht verfügbar », MaHeute.jsx / HeuteHeld.jsx) — même règle que Team et Profil ; banc + mutant (bouton présent → rouge).
+- n°19 : .mx-comp input à 42 px (ma-app.js ~566) → ≥ 44.
+- px bruts : n°10 (calc(… - 44px), .mx-hero .mx-meta .mx-hm) et n°41 (.mx-tkwk .mx-i top:11px / right:10px / 13px) → jetons.
+- Krank/frei (--mx-blass) : déjà FAIT (7868544d18, jeton clair) — L247/L250 lisent le jeton, Plan compris.
+- n°26 (MeineUnterschriften) part chez FIX-TANK : plus à MA-DESIGN.
+- 2c (82e5e0fba2, claude/ma-design-2) : ma-app.js L142, rayon .mx-day en var(--r-knopf) ; à garder si on régénère (générateur ZWEI_B déjà aligné chez 2c).
