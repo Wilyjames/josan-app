@@ -38,10 +38,10 @@ const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "u
 const ersetze = (alt, neu) => { if (!css.includes(alt)) throw new Error("introuvable : " + alt); css = css.split(alt).join(neu); };
 css = css.split("\n").filter((l) => !/\.mx-status\b|\.mx-device\b/.test(l)).join("\n");
 ersetze(".maapp .mx-app{height:100%;", ".maapp .mx-app{height:100dvh;");
-// Barre du bas de l'image : 10 px dessus, 49 px de boutons, 2 px dessous (61 px en tout) ; la zone du geste
+// Barre du bas de l'image : 10 px dessus, 49 px de boutons, 1 px dessous (60 px en tout, plan.png / heute-*.png) ; la zone du geste
 // d'accueil (safe-area) reste réservée sur un vrai téléphone.
 ersetze(".maapp .mx-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 6px 26px;",
-  ".maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:10px max(6px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));");
+  ".maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:10px max(6px,env(safe-area-inset-right)) max(1px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));");
 // Barre du bas mesurée sur heute-*.png : les icônes 2 px plus bas, 2 px de moins dessous ; le trait or reste au bord.
 ersetze('.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-8px;', '.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-10px;');
 ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;");
@@ -171,8 +171,12 @@ ${smFix.join("\n")}
 .maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
 /* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
 .maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
-/* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux. */
-.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}
+/* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
+   téléphone ; au bureau (dk-plan.png), dans le flux (2b, A 07:59Z). */
+@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}}
+/* Plan (plan.png, barre du bas à 36 %) : une feuille FERMÉE (sous l'écran, translateY) n'a pas d'ombre — la sienne
+   (0 -10px 40px) remontait sur la barre du bas et la grisait. */
+.maapp .mx-sheet:not(.on){box-shadow:none}
 /* Zur Unterschrift : « Öffnen und unterschreiben » visible à 33 px comme l'image ; la cible de 44 px est gardée par
    une zone de tap transparente (::after), hors du flux. */
 .maapp .mx-zu-i .mx-mini{min-height:33px;height:33px;position:relative}
