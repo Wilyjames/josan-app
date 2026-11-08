@@ -36,7 +36,14 @@ Client : câblé par KOMM-7 chez A ; contrat dans `src/__tests__/team-dispo-serv
 ## droits-fuites
 droits-fuites : objets touchés = team_checkin_korrekturen, team_schulungen, team_markierungen (neuves) ; team_gruppen_nachrichten (+ colonne) ;
 team_anforderung (CHECK) ; team_anforderung_titel / _fluss / _details_rein, team_gruppen_meine, team_gruppe_lesen (recopiées + une clé) ;
-state:antraege (écrit par team_abwesenheit_erfassen, sous la garde trg_17 existante) ; 11 RPC neuves + 3 aides internes ; bancs-gardes = voir État.
+state:antraege (écrit par team_abwesenheit_erfassen, sous la garde trg_17 existante) ; 11 RPC neuves + 3 aides internes ; bancs-gardes = EXIT 0 (droits-fuites, kv-droits, rechte, rechte-niemand, team-chat-t2, team-dispo-server-k7 dont vertrag,
+team-gruppen, team-ma-dispo-k7, team-t2k, team-reaktionen, w4, w2/m02, wache1, ma-heute-srv, modules/anforderungen, komm-serveur-2 :
+179 fichiers, 2647 tests).
 
 ## État
 - 08.11 : livré, 3 commits (B4, B5, B10). Bancs du lot : 29/29, 14/14, 11/11 ; contre-preuves KS2_ROT=1 rouges (27/29, 14/14, 11/11).
+- 08.11 : décisions B 09:38Z / A wjga intégrées (file « zu prüfen » à quatre yeux + cloche Prüfer ; droits d'heures existants ;
+  event_log de l'absence sans le type ; team_schulung_zuweisen + team_schulungen_verwaltung_lesen ; GF = chefin/master, couverte).
+  Écarts VALIDÉS par B : quelle buero + kanal team_postfach ; GF couverte. Base 8af76ac805 fusionnée (conflit manifeste : union).
+  Bancs : 40/40, 14/14, 11/11 ; KS2_ROT=1 : 38/40, 14/14, 11/11 rouges. Manifeste vergleich EXIT 0. ESLint 0. Bancs-gardes EXIT 0.
+  RENDU à B.
