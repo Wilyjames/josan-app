@@ -1,0 +1,29 @@
+light 320x568 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5965,"sh":5965,"resize":0,"quer":false,"ouvert":false}}
+light 568x320 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5681,"sh":5681,"resize":0,"quer":false,"ouvert":false}}
+light 360x640 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5902,"sh":5902,"resize":0,"quer":false,"ouvert":false}}
+light 375x667 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5881,"sh":5881,"resize":0,"quer":false,"ouvert":false}}
+light 667x375 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":5419,"sh":5419,"resize":0,"quer":false,"ouvert":false}}
+light 390x844 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5881,"sh":5881,"resize":0,"quer":false,"ouvert":false}}
+light 844x390 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+light 414x896 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5852,"sh":5852,"resize":0,"quer":false,"ouvert":false}}
+light 896x414 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+light 768x1024 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+light 1024x768 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+light 1280x800 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4855,"sh":4855,"resize":0,"quer":false,"ouvert":false}}
+light 1440x900 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4707,"sh":4707,"resize":0,"quer":false,"ouvert":false}}
+light 1920x1080 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(42, 107, 69)","fond":"rgb(255, 255, 255)","k":6.39,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4510,"sh":4510,"resize":0,"quer":false,"ouvert":false}}
+dark 320x568 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5965,"sh":5965,"resize":0,"quer":false,"ouvert":false}}
+dark 568x320 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5681,"sh":5681,"resize":0,"quer":false,"ouvert":false}}
+dark 360x640 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5902,"sh":5902,"resize":0,"quer":false,"ouvert":false}}
+dark 375x667 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5881,"sh":5881,"resize":0,"quer":false,"ouvert":false}}
+dark 667x375 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":5419,"sh":5419,"resize":0,"quer":false,"ouvert":false}}
+dark 390x844 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5881,"sh":5881,"resize":0,"quer":false,"ouvert":false}}
+dark 844x390 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+dark 414x896 vert {"saldo":null,"r":{"inline":null,"maxH":"none","h":5852,"sh":5852,"resize":0,"quer":false,"ouvert":false}}
+dark 896x414 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+dark 768x1024 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+dark 1024x768 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4879,"sh":4879,"resize":0,"quer":false,"ouvert":false}}
+dark 1280x800 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4855,"sh":4855,"resize":0,"quer":false,"ouvert":false}}
+dark 1440x900 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4707,"sh":4707,"resize":0,"quer":false,"ouvert":false}}
+dark 1920x1080 vert {"saldo":{"t":"10.937,95 €","farbe":"rgb(143, 209, 158)","fond":"rgb(27, 34, 45)","k":8.97,"style":"color: var(--st-ok);"},"r":{"inline":null,"maxH":"none","h":4510,"sh":4510,"resize":0,"quer":false,"ouvert":false}}
+ROUGES 0
