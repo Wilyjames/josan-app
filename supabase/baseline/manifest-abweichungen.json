@@ -101,6 +101,22 @@
       "funktion:dispo_status_lesen()",
       "koerper:dispo_status_bis_vorbei(p_bis text)",
       "koerper:dispo_status_lesen()"
+    ],
+    "20261108260970": [
+      "constraint:dispo_gruppe_erledigt.dispo_gruppe_erledigt_nachricht_id_fkey",
+      "constraint:dispo_gruppe_erledigt.dispo_gruppe_erledigt_pkey",
+      "constraint:dispo_gruppe_erledigt.dispo_gruppe_erledigt_profil_fkey",
+      "funktion:dispo_gruppe_erledigt_setzen(p_id text)",
+      "index:dispo_gruppe_erledigt_pkey",
+      "koerper:dispo_gruppe_erledigt_setzen(p_id text)",
+      "koerper:dispo_gruppe_lesen(p_seit timestamp with time zone)",
+      "recht:dispo_gruppe_erledigt anon",
+      "recht:dispo_gruppe_erledigt authenticated",
+      "recht:dispo_gruppe_erledigt service_role",
+      "spalte:dispo_gruppe_erledigt.erledigt_am",
+      "spalte:dispo_gruppe_erledigt.nachricht_id",
+      "spalte:dispo_gruppe_erledigt.profil",
+      "tabelle:dispo_gruppe_erledigt"
     ]
   }
 }
