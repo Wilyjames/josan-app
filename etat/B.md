@@ -1405,3 +1405,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 ## 11:02Z
 - PROD = 407c22c317 / index-CpR-vUW_.js (hotfix Postfach) → base diffusée aux 5 fenêtres.
 - A tranche : schulungen.write OUI (OU) → B.ks2 ; C2 classes OK ; M2 (c) par 1b. cets REJETTE M22 C1/C2 (jetons --mx-px façade) → B.c1 vers --sp/--r/calc + mineurs. B3 : M17 marge fin Material, coque 8a1f5106f9.
+- 11:06Z B3 delta d95d1d984d relayé C.rel-css + A ; reste 407c, M17, porte brute, vitest complet, preuve des 5 rouges hérités, numéro KA.
