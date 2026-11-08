@@ -41,8 +41,19 @@ const KEINE_PROFILE = [KEIN_PROFIL, "controlling", " unterkunft", "toString", "c
 // ------------------------------------------------------------
 //  A1 · LES DROITS DU LIEU — LA MATRICE ENTIERE, LES QUATRE VERBES
 // ------------------------------------------------------------
-// 27.10.2026 R3.3 Inhaber-Entscheid — écarts « droit sans écran » NOMMÉS (voir l it.fails « R3.3 · offen »).
-const OFFEN_TUER = new Set(["lohnkosten_ablage|lohn"]);
+// 27.10.2026 R3.3 Inhaber-Entscheid — écarts « droit sans écran » NOMMÉS (voir l it « R3.3 · geschlossen »).
+// 08.11.2026 B.r33 (A 3pms, option a) : « lohnkosten_ablage|lohn » FERMÉ — le Lohn-Monat monte le dépôt
+// (LohnkostenAblage.jsx). La liste reste, vide : un prochain écart s y nomme au lieu de se taire.
+const OFFEN_TUER = new Set([]);
+const R33_APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const R33_KOMP = readFileSync(new URL("../../modules/statistik/components/LohnkostenAblage.jsx", import.meta.url), "utf8");
+/** La ligne de la vue lohnmonat monte-t-elle le dépôt ? */
+const R33_MONTIERT = (app) => app.split("\n").some((l) => l.includes('view==="lohnmonat"') && /<LohnkostenAblage\b[^>]*\/>/.test(l))
+  && /const LohnkostenAblage=faul\(\(\)=>import\("\.\.\/modules\/statistik\/components\/LohnkostenAblage\.jsx"\)\)/.test(app);
+/** Le composant réutilise le calcul et la garde de la Statistik, et son bouton est ABSENT sous nurLesen. */
+const R33_GESTE = (k) => /useRentabilitaet\(\{/.test(k) && /from "\.\/StatistikBereich\.jsx"/.test(k)
+  && /darfSchreiben\("lohnkosten_ablage"/.test(k) && /\{!nurLesen && \(\s*<button[^>]*data-anker="lohn\.lohnkosten-ablegen"/.test(k)
+  && !/disabled=\{nurLesen/.test(k);
 
 describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () => {
   it("aucune table du lieu n oublie un profil — un profil oublie tombe dans un repli que personne n a voulu", () => {
@@ -109,12 +120,21 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     expect(droleListe({ drole: "master" })).toEqual(["master"]);
   });
 
-  // 27.10.2026 R3.3 Inhaber-Entscheid (schreiben.lohnkosten_ablage) — ÉCART OUVERT, MESURÉ : la rôle lohn
-  // a le droit de déposer l agregat, mais aucun de ses écrans ne le dépose (le dépôt vit dans la
-  // Statistik). Il faut une geste de dépôt côté Lohn (module lohn) — signalé au rapport R3.3.
-  it.fails("R3.3 · offen : lohn sieht einen Schirm, der das Lohnkosten-Aggregat ablegt", () => {
+  // 27.10.2026 R3.3 Inhaber-Entscheid (schreiben.lohnkosten_ablage) — l écart était OUVERT (it.fails) : la rôle
+  // lohn avait le droit de déposer l agregat, aucun de ses écrans ne le déposait (le dépôt vivait dans la
+  // Statistik, qu elle ne voit pas). 08.11.2026 B.r33 (A 3pms, option a) : le Lohn-Monat monte le MÊME dépôt
+  // (LohnkostenAblage.jsx : useRentabilitaet + lohnkostenAblegen), sans droit ajouté ni retiré.
+  it("R3.3 · geschlossen : lohn sieht einen Schirm, der das Lohnkosten-Aggregat ablegt (Lohn-Monat)", () => {
     const vues = ansichtenVon("lohn");
-    expect(["rentab", "statzuord", "statkosten", "defizit"].some((v) => vues.includes(v))).toBe(true);
+    // l ancienne mesure garde sa vérité : aucun écran Statistik n est donné à lohn (aucun droit ajouté)
+    expect(["rentab", "statzuord", "statkosten", "defizit"].some((v) => vues.includes(v))).toBe(false);
+    expect(vues).toContain("lohnmonat");
+    expect(R33_MONTIERT(R33_APP), "App.jsx : la vue lohnmonat monte <LohnkostenAblage").toBe(true);
+    expect(R33_GESTE(R33_KOMP), "LohnkostenAblage : même calcul, même dépôt, absent sous nurLesen").toBe(true);
+    // MUTANT (B.r33) : le geste retiré de l écran → ROUGE ; le dépôt sans {!nurLesen && …} → ROUGE.
+    expect(R33_MONTIERT(R33_APP.replace(/<LohnkostenAblage\b[^>]*\/>/g, ""))).toBe(false);
+    expect(R33_GESTE(R33_KOMP.replace("{!nurLesen && (", "{(") )).toBe(false);
+    expect(R33_GESTE(R33_KOMP.replace("useRentabilitaet({", "useEigeneRechnung({"))).toBe(false);
   });
 
   it("ce que la porte accepte, l ecran le montre : nul ne peut ECRIRE un domaine sans en VOIR l ecran (n155, a l envers)", () => {
@@ -127,9 +147,9 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       unterkunft: ["unterkunft"], fahrgemeinschaft: ["fahrgemeinschaft"],
       kosten: ["statzuord", "kosten"], erloes_zuordnung: ["defizit", "ln"],   // 30.10.2026 QCM A1 (K1-ERLOES) : G1 vit dans Statistik › Wirtschaft et LN › Rechnungen
       // 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt de l agregat state:lohnkosten se fait à l ouverture
-      // de la Statistik (useRentabilitaet) — ses quatre écrans. La rôle `lohn` porte le droit SANS
-      // voir aucun d eux : écart OUVERT, nommé ci-dessous (OFFEN_TUER + it.fails), pas effacé.
-      lohnkosten_ablage: ["rentab", "statzuord", "statkosten", "defizit"],
+      // de la Statistik (useRentabilitaet) — ses quatre écrans. La rôle `lohn` portait le droit SANS
+      // voir aucun d eux. 08.11.2026 B.r33 : + « lohnmonat » (LohnkostenAblage.jsx) — écart FERMÉ.
+      lohnkosten_ablage: ["rentab", "statzuord", "statkosten", "defizit", "lohnmonat"],
       entscheidung: ["koord", "ueberwachung", "gfcockpit", "datencenter"],
       // 03.09.2026, R21 (defaut ④) — LE QUINZIEME DOMAINE. `SCHREIB_BEREICHE`
       // n'avait aucun domaine fichiers/Postfach : `darfSchreiben("dateien", …)`
@@ -326,7 +346,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
       for (const p of SCHREIB_BEREICHE[b].standard) {
-        if (OFFEN_TUER.has(`${b}|${p}`)) continue;   // 27.10.2026 R3.3 — écart nommé, prouvé par l it.fails qui suit
+        if (OFFEN_TUER.has(`${b}|${p}`)) continue;   // 27.10.2026 R3.3 — écart nommé ; 08.11.2026 B.r33 : « lohnkosten_ablage|lohn » fermé, OFFEN_TUER vide — lohn passe ici par « lohnmonat »
         const vues = ansichtenVon(p);
         expect(TUER[b].some((v) => vues.includes(v)), `${p} ecrit « ${b} » sans voir ${TUER[b].join("/")}`).toBe(true);
       }
