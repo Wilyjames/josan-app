@@ -81,10 +81,17 @@ describe("team-gruppen · démonstration et montage", () => {
     const neu = await s.anlegen("Neu", "allgemein", ["demo-anna"]);
     expect((await s.lesen(neu)).mitglieder.map((x) => [x.name, x.verwalter])).toEqual([["Ich", true], ["Anna Arndt", false]]);
   });
-  it("⑦ TeamChat monte la bande une fois, au-dessus de la messagerie ; la fenêtre est celle de la maison (.modal-bg), aucun z-index ni position fixe ajoutés", () => {
+  it("⑦ l'écran Team monte la bande une fois, dans « Neuer Chat » au-dessus des personnes ; la fenêtre est celle de la maison (.modal-bg), aucun z-index ni position fixe ajoutés", () => {
+    // 08.11.2026 · KOMM-10 (MJ3, A 13:12Z) : TeamChat ne porte plus la messagerie — il monte KommTeam (la maquette de Wilfrid), et la
+    // bande des groupes y vit dans le panneau « Neuer Chat » (komm/KommTeam.jsx). Même exigence : une fois, avant la liste des personnes.
     const tc = lies("src/modules/dispoteam/components/TeamChat.jsx");
-    expect((tc.match(/<TeamGruppen\b/g) || []).length).toBe(1);
-    expect(tc.indexOf("<TeamGruppen")).toBeLessThan(tc.indexOf("<DispoTeamPanel"));
+    expect(tc).toMatch(/<KommTeam\b/);
+    expect(tc).not.toMatch(/<TeamGruppen\b/);
+    const kt = lies("src/modules/dispoteam/komm/KommTeam.jsx");
+    expect((kt.match(/<TeamGruppen\b/g) || []).length).toBe(1);
+    const neu = kt.slice(kt.indexOf('panel === "new"'));
+    expect(neu.indexOf("<TeamGruppen")).toBeGreaterThan(-1);
+    expect(neu.indexOf("<TeamGruppen")).toBeLessThan(neu.indexOf("personen.filter"));
     const ui = lies("src/modules/chat/components/TeamGruppen.jsx");
     expect(ui).toContain('className="modal-bg"');
     expect(ui).not.toMatch(/notificationsRepository|localStorage/);

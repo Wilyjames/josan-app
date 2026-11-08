@@ -100,7 +100,8 @@ function vergleich(a, b, diffPfad) {
     for (const [name, refPfad, tab, breit] of FAELLE) {
       const ref = PNG.sync.read(git(refPfad));
       const dunkel = breit ? dunkleSpalte(ref, 60) : null;            // [x0, x1] de la colonne du menu
-      const dpr = breit ? (dunkel[1] - dunkel[0] + 1) / 232 : ref.width / 390;
+      // NAV_PORTE_DK_DPR (08.11, B) : facteur du bureau imposé (ex. 1.083) au lieu du facteur mesuré sur la colonne.
+      const dpr = breit ? (+process.env.NAV_PORTE_DK_DPR || (dunkel[1] - dunkel[0] + 1) / 232) : ref.width / 390;
       const vp = breit ? { width: 1280, height: 820 } : { width: 390, height: 844 };
       // 08.11 (B) : horloge Playwright figée, fuseau de Berlin — la capture ne dépend plus de l'heure du banc.
       const p = await b.newPage({ viewport: vp, deviceScaleFactor: dpr, timezoneId: "Europe/Berlin" });

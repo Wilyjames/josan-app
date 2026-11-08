@@ -138,12 +138,12 @@ export const MA_APP_CSS = `
 .maapp .mx-avs .mx-av:first-child{margin-left:0}
 
 /* Woche */
-.maapp .mx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:4px 14px 16px}
-.maapp .mx-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;background:var(--grund);font-size:var(--mx-fs-xs);color:var(--tx-muted)}
+.maapp .mx-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;--mxw-r:calc((var(--sp-3) + var(--sp-4)) / 2);--mxw-h:calc((var(--sp-1) + var(--sp-2)) / 4);--mxw-e:max(var(--mxw-h), calc((7 * var(--mx-ziel) + 2 * var(--mxw-r) - 100%) / 2));padding:var(--sp-1) max(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e))) var(--sp-4);margin-inline:min(calc(0 * var(--sp-1)), calc(var(--mxw-r) - var(--mxw-e)))} /* 9nzm ① (jeton A 12:58Z, 2b) : la cellule entière est la cible, ≥ --mx-ziel ; gap 0, la pastille garde sa taille (bord transparent : un demi-écart, ou au téléphone ce qu'il faut pour garder la pastille d'avant, (100vw − 2·--sp-7)/7 ; là où 7 cellules tiennent, dessin et positions identiques à la maquette) ; ≤ 359 px la rangée prend 7 × --mx-ziel en débordant de la marge de la carte, sans défilement de la page. */
+.maapp .mx-day{--mxd-b:max(var(--mxw-h), calc((var(--mx-ziel) - min((100vw - 2 * var(--sp-7)) / 7, 100vw - 2 * var(--sp-4) - 6 * var(--mx-ziel))) / 2));min-width:var(--mx-ziel);min-height:var(--mx-ziel);border:solid transparent;border-width:0 var(--mxd-b);display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:calc(13px + var(--mxd-b)) / 13px;background-color:var(--grund);background-clip:padding-box;font-size:var(--mx-fs-xs);color:var(--tx-muted)}
 .maapp .mx-day b{font-size:var(--mx-fs-lg);color:var(--tinte);font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
 .maapp .mx-day i{font-style:normal;font-size:var(--mx-fs-xxs);font-weight:var(--fw-text);color:var(--mx-gold-tief);height:13px}
 .maapp .mx-day.off i{color:var(--mx-blass)}
-.maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}
+.maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}
 .maapp .mx-day.today b{color:var(--mx-auf-nacht)}
 .maapp .mx-day.today i{color:var(--ma-gold-hell)}
 
@@ -181,7 +181,7 @@ export const MA_APP_CSS = `
 .maapp .mx-sh-h .mx-tic{width:42px;height:42px}
 .maapp .mx-sh-h b{display:block;font-size:var(--mx-fs-xl)}
 .maapp .mx-sh-h small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-md)}
-.maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none}
+.maapp .mx-sh-h .mx-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--grund);display:grid;place-items:center;flex:none;position:relative}.maapp .mx-sh-h .mx-x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles (34) en zone --mx-ziel (M20) */
 .maapp .mx-sh-b{padding:4px 18px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:var(--mx-fs-lg);color:var(--tx-body)}
 .maapp .mx-sh-f{padding:10px 18px 28px;display:flex;gap:8px;flex:none}
 .maapp .mx-sh-f .mx-btn{flex:1}
@@ -528,7 +528,7 @@ export const MA_APP_CSS = `
 .maapp .mx-ch-h .mx-tx{flex:1;min-width:0}
 .maapp .mx-ch-h b{display:block;font-size:var(--mx-fs-lg)}
 .maapp .mx-ch-h small{display:block;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
-.maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none}
+.maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */
 .maapp .mx-ib0:hover{background:color-mix(in srgb,var(--tinte) 6%,transparent)}
 .maapp .mx-cbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--mx-nacht);color:var(--mx-linie-stark);font-size:var(--mx-fs-sm);flex:none}
 .maapp .mx-cbar svg{width:15px;height:15px;color:var(--ma-gold-hell)}

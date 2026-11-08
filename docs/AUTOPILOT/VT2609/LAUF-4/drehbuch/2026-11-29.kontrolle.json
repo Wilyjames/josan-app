@@ -97,7 +97,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit la signature de ce lecteur et rend l'état tel quel : une seule entrée, la date du premier clic reste",
-     "quelle": "src/modules/anschlaege/repository.js:420"
+     "quelle": "src/modules/anschlaege/repository.js:421"
     },
     {
      "porte": "anschlaegeRepository.alsGelesen",
@@ -274,7 +274,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlag_lesungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/anschlaege/repository.js:433"
+      "clefQuelle": "src/modules/anschlaege/repository.js:434"
      },
      {
       "was": "état final",
@@ -311,7 +311,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:anschlag_lesungen",
-      "clefQuelle": "src/modules/anschlaege/repository.js:433"
+      "clefQuelle": "src/modules/anschlaege/repository.js:434"
      },
      "endzustand": "les signatures de m03 et de m04 sont toutes deux dans state:anschlag_lesungen (la seconde, rejouée sur l'état frais, s'ajoute) ; rien de perdu"
     }
@@ -26125,7 +26125,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Änderung möglich",
-    "quelle": "src/modules/anschlaege/repository.js:299"
+    "quelle": "src/modules/anschlaege/repository.js:300"
    },
    "lesen": [
     {
@@ -26147,7 +26147,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Änderung möglich",
-     "quelle": "src/modules/anschlaege/repository.js:299"
+     "quelle": "src/modules/anschlaege/repository.js:300"
     }
    ],
    "deckt": [
@@ -26265,7 +26265,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diesen Leser ist keine Lesebestätigung vorhanden",
-      "quelle": "src/modules/anschlaege/repository.js:303"
+      "quelle": "src/modules/anschlaege/repository.js:304"
      },
      "gelesen": "une seule signature retirée, une seule ligne lesung_zurueckgenommen ; le second clic ne trouve plus de signature et est refusé"
     },
@@ -26277,7 +26277,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une signature déjà retirée, la porte refuse (« Für diesen Leser ist keine Lesebestätigung vorhanden ») : aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/anschlaege/repository.js:300"
+     "quelle": "src/modules/anschlaege/repository.js:301"
     },
     {
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
@@ -26287,7 +26287,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lesung_zurueckgenommen",
-     "quelle": "src/modules/anschlaege/repository.js:305"
+     "quelle": "src/modules/anschlaege/repository.js:306"
     },
     {
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
@@ -26474,13 +26474,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für diesen Leser ist keine Lesebestätigung vorhanden",
-    "quelle": "src/modules/anschlaege/repository.js:303",
+    "quelle": "src/modules/anschlaege/repository.js:304",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlag_lesungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/anschlaege/repository.js:306"
+      "clefQuelle": "src/modules/anschlaege/repository.js:307"
      },
      {
       "was": "état final",
@@ -26514,12 +26514,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diesen Leser ist keine Lesebestätigung vorhanden",
-     "quelle": "src/modules/anschlaege/repository.js:303",
+     "quelle": "src/modules/anschlaege/repository.js:304",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:anschlag_lesungen",
-      "clefQuelle": "src/modules/anschlaege/repository.js:306"
+      "clefQuelle": "src/modules/anschlaege/repository.js:307"
      },
      "endzustand": "la signature de m03 est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et est refusée ; une seule ligne lesung_zurueckgenommen"
     }

@@ -26,7 +26,7 @@ import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./not
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
-import { clean } from "../../lib/format.js"; import { zielFehler } from "./absender.js";   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
+import { clean } from "../../lib/format.js"; import { zielFehler } from "./absender.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   /* 08.11 KOMM-DESIGN-3 : monde « komm » (DEV) */   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
 import { maByName } from "../../lib/lohn.js";
@@ -91,7 +91,9 @@ export const notifKey = (who) => {
 // ============================================================
 let demoStore = null;
 
+const kommGlocke = (n) => String((n && n.id) || "").startsWith("komm-");   // 08.11 KOMM-DESIGN-4 : un avis du monde « komm » (DEV, kommWelt.js)
 export function demoSeed(now = new Date()) {
+  { const kw = kommWelt(); if (kw) return kw.mitteilungen.map((n) => ({ ...n })); }   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV)
   const t = now.getTime();
   const vor = (h) => new Date(t - h * 3600000).toISOString();
   const in_ = (h) => new Date(t + h * 3600000).toISOString();
@@ -216,7 +218,7 @@ const demo = {
   // A5 : livraison stricte (wirdGeliefert) — le tronc commun an:'dispo' n'atteint
   // que les profils qui peuvent ouvrir sa cible ; les notifs de domaine restent
   // ciblées. Aucune notif ne mène donc à un clic mort.
-  async list(who) { return demoListe().filter((n) => wirdGeliefert(n, who) && !nochGeplant(n)); },
+  async list(who) { return demoListe().filter((n) => wirdGeliefert(n, who) && !nochGeplant(n) && (!kommWelt() || kommGlocke(n))); },   // KOMM-DESIGN-4 : monde « komm » (DEV)
   async markGelesen(who, id) {
     const jetzt = new Date().toISOString();
     demoStore = demoListe().map((n) =>
@@ -475,6 +477,7 @@ const kv = {
     // le tronc commun dont la cible n'est pas ouvrable par ce profil (pas de clic mort).
     const eigene = wendeStatusAn((v2 || []).filter((n) => wirdGeliefert(n, who) && !nochGeplant(n)), status);
     if (!who || who.art !== "dispo") return eigene; // MA : seulement le sidecar v2
+    if (kommWelt()) return eigene.filter(kommGlocke);   // 08.11 KOMM-DESIGN-3/4 : monde « komm » (DEV) — la cloche des images seule : ni Hinweise v1, ni les avis que les sentinelles du plan de démo posent au démarrage
     // Baustellen-Hinweise v1 = domaine Planung — seuls les profils qui voient
     // le Plan les reçoivent, pas tous.
     if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T05:58:15.645Z",
+ "erzeugtAm": "2026-11-08T15:11:22.634Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 5082,
+  "liens": 5083,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7873,
   "gestesPorteurs": 5843,
-  "liensOuverts": 5082,
+  "liensOuverts": 5083,
   "liensFermes": 918,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -17712,6 +17712,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -17920,6 +17921,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -18143,6 +18145,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -18335,6 +18338,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -18581,6 +18585,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -22247,6 +22252,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -23911,6 +23917,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:rechnreg",
     "backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+    "backup.dashboardsZuruecksetzen>kv:state:showroom",
     "backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
     "backup.dashboardsZuruecksetzen>kv:state:statistik",
     "backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -84765,6 +84772,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -89099,6 +89107,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:rechnreg",
     "backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+    "backup.dashboardsZuruecksetzen>kv:state:showroom",
     "backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
     "backup.dashboardsZuruecksetzen>kv:state:statistik",
     "backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -117945,6 +117954,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
       "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:showroom",
       "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
       "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -118242,6 +118252,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:rechnreg",
     "backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+    "backup.dashboardsZuruecksetzen>kv:state:showroom",
     "backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
     "backup.dashboardsZuruecksetzen>kv:state:statistik",
     "backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
@@ -119773,9 +119784,9 @@
    ],
    "gestesCompte": 5,
    "definiEn": [
-    "src/modules/chat/repository.js:598",
-    "src/modules/chat/repository.js:894",
-    "src/modules/chat/repository.js:1461"
+    "src/modules/chat/repository.js:599",
+    "src/modules/chat/repository.js:895",
+    "src/modules/chat/repository.js:1463"
    ],
    "appelleRpc": [
     "direkt_konversation_oeffnen"
@@ -122769,9 +122780,9 @@
    ],
    "gestesCompte": 6,
    "definiEn": [
-    "src/modules/notifications/repository.js:317",
-    "src/modules/notifications/repository.js:1652",
-    "src/modules/notifications/repository.js:2068"
+    "src/modules/notifications/repository.js:319",
+    "src/modules/notifications/repository.js:1655",
+    "src/modules/notifications/repository.js:2071"
    ],
    "appelleRpc": [
     "push_geraet_austragen"
@@ -125336,9 +125347,9 @@
    ],
    "gestesCompte": 6,
    "definiEn": [
-    "src/modules/notifications/repository.js:321",
-    "src/modules/notifications/repository.js:1634",
-    "src/modules/notifications/repository.js:2070"
+    "src/modules/notifications/repository.js:323",
+    "src/modules/notifications/repository.js:1637",
+    "src/modules/notifications/repository.js:2073"
    ],
    "appelleRpc": [
     "push_geraet_eintragen"
@@ -127865,9 +127876,9 @@
    ],
    "gestesCompte": 6,
    "definiEn": [
-    "src/modules/notifications/repository.js:328",
-    "src/modules/notifications/repository.js:1680",
-    "src/modules/notifications/repository.js:2072"
+    "src/modules/notifications/repository.js:330",
+    "src/modules/notifications/repository.js:1683",
+    "src/modules/notifications/repository.js:2075"
    ],
    "appelleRpc": [
     "push_probe_anfordern"
@@ -128142,7 +128153,7 @@
    ],
    "gestesCompte": 5,
    "definiEn": [
-    "src/modules/notifications/repository.js:2025"
+    "src/modules/notifications/repository.js:2028"
    ],
    "parCeQuElleAppelle": [
     "hinfaelligeMeldungIds"
@@ -128162,9 +128173,9 @@
    ],
    "gestesCompte": 9,
    "definiEn": [
-    "src/modules/notifications/repository.js:314",
-    "src/modules/notifications/repository.js:1644",
-    "src/modules/notifications/repository.js:2067"
+    "src/modules/notifications/repository.js:316",
+    "src/modules/notifications/repository.js:1647",
+    "src/modules/notifications/repository.js:2070"
    ],
    "appelleRpc": [
     "glocke_lesestand"

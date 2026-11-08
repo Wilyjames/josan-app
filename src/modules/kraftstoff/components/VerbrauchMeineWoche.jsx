@@ -38,7 +38,10 @@ function nachKw(tags) {
     .map((x) => x.t);
 }
 
-export default function VerbrauchMeineWoche({ me, name, sd = null }) {
+//  B3 (08.11.2026) : la LECTURE de « Meine Woche » descend dans ce hook, partagé par
+//  ce composant ET par TankMa (maquette v22) — une seule lecture, un seul calcul.
+// eslint-disable-next-line react-refresh/only-export-components -- hook partagé (B3) ; les bancs S149 lisent ce fichier tel quel
+export function useMeineWoche({ me, name, sd = null }) {
   const maId = (me && me.id) || "";
   // BUGS-947 S149-5 / S149-8 : la clef ne portait pas de date. Un onglet
   // laisse ouvert par-dessus un changement de semaine gardait la semaine
@@ -71,9 +74,14 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
   const preisEurL = +((sd && sd.preis) || 0) || null;
   const { wochen, laedt, fehler } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL,
     anfragen: kraftstoff.laedt ? null : kraftstoff.anfragen, enabled: !!weeksQ.data && !kraftstoff.laedt });
-  if (weeksQ.isLoading) return null;
   const w = wochen && wochen[0];
   const z = w ? zeileDesMitarbeiters(w, { maId, name }) : null;
+  return { weeksQ, wochen, laedt, fehler, w, z };
+}
+
+export default function VerbrauchMeineWoche({ me, name, sd = null }) {
+  const { weeksQ, laedt, fehler, w, z } = useMeineWoche({ me, name, sd });
+  if (weeksQ.isLoading) return null;
   return (
     <section className="sec kfv kfv-mein" data-anker="kraftstoff.meine-woche">
       <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>

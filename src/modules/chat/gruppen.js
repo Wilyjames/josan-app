@@ -7,6 +7,8 @@
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
+import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
+import { kommWelt } from "../../lib/demo/kommWelt.js";
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -53,7 +55,8 @@ const rpc = async (name, args) => {
   return data;
 };
 const server = {
-  meine: () => rpc("team_gruppen_meine", {}),
+  // B1-r6 (M13, M24) : monde palette (DEV, ?dev=ma&welt=palette, DEMO faux) : la ligne de team.png, AUCUN appel serveur ; ailleurs le RPC
+  meine: async () => { const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); return pal || rpc("team_gruppen_meine", {}); },
   lesen: (g) => rpc("team_gruppe_lesen", { p_gruppe: g }),
   kandidaten: (g = null) => rpc("team_gruppe_kandidaten", { p_gruppe: g }),
   anlegen: (name, typ, mitglieder) => rpc("team_gruppe_anlegen", { p_name: name, p_typ: typ, p_mitglieder: mitglieder }),
@@ -79,9 +82,12 @@ const LEUTE = [
   { id: "demo-ben", name: "Ben Bauer", seite: "baustelle" },
   { id: "demo-cem", name: "Cem Cakir", seite: "baustelle" },
 ];
-const nameVon = (id) => (LEUTE.find((p) => p.id === id) || { name: "Kollege" }).name;
+const leute = () => { const kw = kommWelt(); return kw ? kw.gruppen.leute : LEUTE; };   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
+const nameVon = (id) => (leute().find((p) => p.id === id) || { name: "Kollege" }).name;
 let demoStand = null;
 function demoStart() {
+  const kw = kommWelt();
+  if (kw) return JSON.parse(JSON.stringify({ gruppen: kw.gruppen.gruppen, nachrichten: kw.gruppen.nachrichten, bestaetigungen: kw.gruppen.bestaetigungen }));
   const t = (h) => new Date(Date.now() - h * 3600e3).toISOString();
   return {
     gruppen: [
@@ -106,6 +112,7 @@ const verwalter = (g, p = ICH) => g.mitglieder.some((m) => m.id === p && m.verwa
 const gruppe = (id) => { const g = st().gruppen.find((x) => x.id === id); if (!g || !mitglied(g)) throw verweigert(); return g; };
 const demo = {
   async meine() {
+    const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); if (pal) return pal;   // B1-r5 : monde palette seulement (DEV, ?welt=palette) — team.png ligne pour ligne
     const s = st();
     return { darf_anlegen: true, gruppen: s.gruppen.filter((g) => mitglied(g)).map((g) => {
       const ns = s.nachrichten.filter((n) => n.gruppe === g.id);
@@ -128,7 +135,7 @@ const demo = {
   },
   async kandidaten(id = null) {
     const g = id ? gruppe(id) : null; if (g && !verwalter(g)) throw verweigert();
-    return LEUTE.filter((p) => p.id !== ICH && !(g && mitglied(g, p.id))).map(({ id: pid, name, seite }) => ({ id: pid, name, seite }));
+    return leute().filter((p) => p.id !== ICH && !(g && mitglied(g, p.id))).map(({ id: pid, name, seite }) => ({ id: pid, name, seite }));
   },
   async anlegen(name, typ, mitglieder = []) {
     const id = "demo-g" + (st().gruppen.length + 1) + "-" + Date.now().toString(36);
