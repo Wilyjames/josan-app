@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();for(const [w,h] of [[390,844],[844,390]]){const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,locale:'de-DE'});const p=await ctx.newPage();
+ await p.goto('http://localhost:5242/?dev=dispo&welt=komm',{waitUntil:'domcontentloaded'});await p.waitForSelector('.pw-tile, .side-grp-items',{timeout:120000});
+ if(await p.$('.pw-tile'))await p.$eval('.pw-tile',e=>e.click());await p.waitForSelector('[data-view="showroom"]',{state:'attached'});await p.$eval('[data-view="showroom"]',e=>e.click());await p.waitForTimeout(600);
+ for(const a of ['zentrale.kommunikation.showroom','zentrale.kommunikation.team.showroom']){const x=await p.$(`[data-anker="${a}"]`);if(x){await x.evaluate(e=>e.click());await p.waitForTimeout(500)}}
+ await p.waitForSelector('#komm-maquette.teamapp');await p.waitForTimeout(1200);for(const x of await p.locator('.nbell-ruf-x').all())await x.click().catch(()=>0);
+ for(const r of ['bell','outbox','post']){await p.locator(`[data-anker="team.rail.${r}"]`).first().evaluate(e=>e.click());await p.waitForTimeout(800);
+  const res=await p.evaluate(()=>{const o=[];for(const e of document.querySelectorAll('#komm-maquette :is(button,[role=button],[role=tab])')){if(!e.getClientRects().length)continue;const q=e.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight||q.height>=44)continue;const c=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!(c&&(c===e||e.contains(c))))continue;let ok=0;for(const dy of [-21,0,21]){const hh=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2+dy);if(hh&&(hh===e||e.contains(hh)))ok++}o.push((e.getAttribute('data-anker')||e.textContent.trim()).slice(0,22)+' '+Math.round(q.width)+'x'+Math.round(q.height)+' v'+ok+'/3')}return o.slice(0,10).join(' | ')});
+  console.log(w+'x'+h,r,res)}await ctx.close()}await b.close()})();

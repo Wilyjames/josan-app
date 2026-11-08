@@ -1,0 +1,4 @@
+C.rel-css2 · KOMM unie claude/komm-design-9 @ 5ae53de06c (0701234290 et 88b7690e47 ancêtres). vite dev 5242, ?dev=dispo&welt=komm, taps touchscreen aux coordonnées.
+k10.cjs/k10c.cjs : sondage dans MA bulle + bulle REÇUE (copie injectée dans kommWelt en mémoire, eigene:false), largeurs rendues .opt, contrastes (color() corrigé), heure ∩ ⌄.
+chev.cjs : ⌄ zone 44 (::after) et menu (réactions 44×44, lignes 44). ct/ct2 : contrastes composés sur toutes les rubriques.
+cib2.cjs / chips.cjs : cibles < 44 (centre visible, 9 points ; v/3 = ±21 vertical). saisie.cjs : placeholder de la saisie. react.cjs : réactions.
