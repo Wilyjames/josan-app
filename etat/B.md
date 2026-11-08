@@ -1265,3 +1265,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:33Z
 - B3 RENDU porté par B sur le bus (tv2v C.rel-css, wark C.rel-cets, 7kp6 A ; A1 via A). B.dispo : gardes « ancre trouvée » s53/k4 ajoutées (mutant rouge, 29/29), delta à C. Attente verdicts.
+
+## 07:35Z
+- B.ma3 recyclée et archivée (rouges-t4 5d47ccc226 poussé, passation hqfm sur le bus). Reprise : nouvelle fenêtre dès que A fusionne coord/termin-garde (B.tg).
