@@ -128,3 +128,11 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - Seed chat relatif (b4b0) : `chatPalette(jetzt)`, avec `vor` et `gestern`. C1 (date absolue remise) : ROUGE.
 - Bancs : 28 fichiers sur 29 verts (n301, maDesign2, klassen, schrift). Le rouge est gate-sweep (GARDE ×3, dokumentAblage.unterschreiben), hérité de 1b. ESLint 0 sur Blatt et le seed. Invariants ✓.
 - Héritage 1b 10789 (REJETÉ, x5in) : ⑨ ×3 non adossés et gate-sweep. 2b entre au train AVEC la prochaine tête 1b, qu'il devra refusionner.
+
+## 2b 1dd57cfb72 (PSA cible 44 par ::after --mx-ziel) — C.rel-cets 08.11 ~15:50Z — part 2b ACCEPTÉE
+
+- Zone `::after`, d'une hauteur de max(100 %, --mx-ziel = 44 px), centrée, sur toute la largeur. Le summary devient position:relative, sans hauteur fixe. Charte : jeton seul, 0 px.
+- Bancs : maDesign2, n301, klassen et schrift, 152 sur 155. Les 3 rouges sont gate-sweep, hérité de 1b : 2b n'a pas encore 578e, et la refusion est due avant le train. ESLint 0.
+- Mutants : Q1 (zone ôtée) ROUGE ; Q2 (`44px` brut au lieu de --mx-ziel) ROUGE (3). Les mutants internes « 100 % » et « hauteur fixe » sont relus.
+- m1 : le 2e test lit des JSON de sonde COMMITÉS (scripts/css-mobil/ma-plan-psa-summary*.json). C'est une mesure enregistrée, pas rejouée par vitest ; elle peut vieillir. Les mutants de source, eux, sont vivants.
+- Question pour css et dt : la zone déborde d'environ 11 px au-dessus et au-dessous de la rangée de 22 px. Elle est positionnée, donc peinte au-dessus des voisins en flux. Vérifier au doigt qu'elle ne vole pas un tap au contrôle voisin (dernier bouton du bloc précédent, première ligne du détail ouvert).
