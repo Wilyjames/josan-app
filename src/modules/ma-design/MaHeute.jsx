@@ -37,6 +37,7 @@ import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
 import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
+import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -187,7 +188,13 @@ function useAushaengeOffen(leser) {
     return { ...o, autor: a.von ? autorAnzeige(a.von, a.vonRolle) : "", gueltigBis: a.gueltigBis ? berlinDatum(a.gueltigBis) : "" }; }) : roh;
 }
 
-export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt" }) {
+export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true }) {
+  // C 11:06Z : tant qu'une source n'est pas lue, aucun compte (« 4 offen · 0/4 » était faux sous charge) : un squelette.
+  if (!bereit) return (
+    <section className="mx-card" data-anker="start.ma.heute" aria-busy="true">
+      <div className="mx-sec-h"><h3>{tt(titel)}</h3></div>
+      <div className="mx-skel" data-anker="heute.aufgaben.laedt" aria-label={tt("Wird geladen")}><i /><i /><i /></div>
+    </section>);
   const r = aufgabenRing(liste.length, erledigt);
   return (
     <section className="mx-card" data-anker="start.ma.heute">
@@ -384,15 +391,6 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
 // Neu in Team (dk-heute.png) : l'heure aujourd'hui, « gestern » la veille, sinon la date courte (jour de Berlin) ;
 // la Baustelle par son code seul (« MA-14 · BS-014 ») ; l'avatar dit la personne (« 2 », « 14 ») ou « D » (Disposition),
 // en nachtblau pour l'Abteilung, en indigo (--mx-avatar-neu, A 10:45Z) pour la Dispo et les fils de Schicht.
-const berlinTagIso = (d) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
-export function neuZeit(ts, jetzt = new Date()) {
-  const d = ts ? new Date(ts) : null; if (!d || isNaN(d)) return "";
-  const g = new Date(jetzt.getTime() - 86400000);
-  if (berlinTagIso(d) === berlinTagIso(jetzt)) return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
-  if (berlinTagIso(d) === berlinTagIso(g)) return tt("gestern");
-  return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" });
-}
-export const neuAvatar = (m) => (m.art === "dispo" ? "D" : initialen(m.wer) || "•");
 export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, jetzt = null }) {
   const j = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   return (
@@ -465,7 +463,10 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
   const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
-  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel}
+  // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
+  // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
+  const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
+  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
