@@ -1,5 +1,6 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
+import DatumFeld from "../../components/DatumFeld.jsx";
 import { tippe } from "./ma-c2-verdrahtung.js";
 
 export function C2Menu({ onAktion, nurLesen = false }) {
@@ -207,17 +208,12 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
                   Krank von
                   <i>*</i>
                 </span>
-                <input id="wf-von" type="date" defaultValue="" />
+                <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" />
                 <small data-for="wf-von" />
               </label>
-              <span>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11Z" />
-                </svg>
-              </span>
               <label className="mx-fld">
                 <span>Bis (voraussichtlich)</span>
-                <input id="wf-bis" type="date" defaultValue="" />
+                <DatumFeld id="wf-bis" className="mx-c2-dat" defaultValue="" />
                 <small data-for="wf-bis" />
               </label>
             </div>
