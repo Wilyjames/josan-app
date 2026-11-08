@@ -1123,3 +1123,9 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B.ma2 : MJ-S2 sur une branche neuve sans ma-design.
 - Palette 5b66e3a595 (voile coupé) : B2 et B3 fusionnent. feaaf2d474 et 4bead8495b ACCEPTÉS.
 - Règle : aucune branche serveur ou hotfix ne fusionne claude/ma-design* ni komm-design.
+
+## 04:53Z
+- STAGING 01538b559b = 3b406fa50c + 250300 (cherry-pick). PROD refusée par le classifieur : elle attend Wilfrid.
+- Coque MA complète : claude/ma-design 70a027a442 (marges, titre, menu avatar, nav B2, .mx-side). Diffusée à B1-r2, B2, B3.
+- B2 : nav ACCEPTÉE (reprise dans la coque). Sous-écrans REJETÉS, en refonte (palette, viewAs).
+- B.k5 : EI-10 en 250600, EI-03 en 250610.
