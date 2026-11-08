@@ -15,7 +15,7 @@ const JETON = Object.freeze({
   Verwaltung: "verwaltung", Lohnbuchhaltung: "lohn", Einsatzleitung: "einsatz", "LN-Management": "ln",
   Kraftstoff: "kraftstoff", Materialwirtschaft: "material", Qualitätsstelle: "qm", Fuhrpark: "fuhrpark", Disposition: "dispo",
 });
-export const gruppenFarbe = (label) => `var(--mx-tm-abt-${JETON[label] || "sonst"})`;
+export const gruppenFarbe = (label) => `var(--mx-team-abt-${JETON[label] || "sonst"})`;
 export const gruppenKurz = (label) => String(label || "").slice(0, 2).toUpperCase();
 
 /** Les envois du Mitarbeiter, groupés par destinataire, dans l'ordre de

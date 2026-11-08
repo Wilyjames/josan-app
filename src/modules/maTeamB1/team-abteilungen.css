@@ -1,4 +1,4 @@
 /* Team MA (B1) — teintes d'avatar des Abteilungen, reprises de team.html (table ABTC), en jetons.
    Fixes dans les deux modes (texte blanc posé dessus, comme les teintes d'avatar de la maquette).
    Hors palette : à valider par A / Wilfrid (liste « jetons Team ajoutés » du RENDU). */
-.maapp .mx-tm{--mx-tm-abt-verwaltung:#c2185b;--mx-tm-abt-lohn:#7b5cd6;--mx-tm-abt-einsatz:#1f6fd1;--mx-tm-abt-ln:#4f5bd5;--mx-tm-abt-kraftstoff:#d9480f;--mx-tm-abt-material:#8d6e63;--mx-tm-abt-qm:#7b1fa2;--mx-tm-abt-fuhrpark:#00897b;--mx-tm-abt-dispo:#5b6bd6;--mx-tm-abt-sonst:#5f7ea0}
+.maapp .mx-team{--mx-team-abt-verwaltung:#c2185b;--mx-team-abt-lohn:#7b5cd6;--mx-team-abt-einsatz:#1f6fd1;--mx-team-abt-ln:#4f5bd5;--mx-team-abt-kraftstoff:#d9480f;--mx-team-abt-material:#8d6e63;--mx-team-abt-qm:#7b1fa2;--mx-team-abt-fuhrpark:#00897b;--mx-team-abt-dispo:#5b6bd6;--mx-team-abt-sonst:#5f7ea0}
