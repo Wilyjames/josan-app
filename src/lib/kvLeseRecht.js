@@ -101,13 +101,6 @@ export function quelleFehltGeteilt(liste, rollen) {
   return { lesefehler, eingeschraenkt };
 }
 
-/** AUDIT-FONCTIONS 09.11.2026 (« Chat, Chat, … » ×60 au téléphone de l'Administrator) : une source
- *  se dit UNE fois dans le bandeau — les textes identiques (60 fils chat:konv:* → « Chat ») sont
- *  fondus, dans l'ordre de leur première apparition. */
-export function quelleTexte(liste, textVon) {
-  return [...new Set((Array.isArray(liste) ? liste : []).map((k) => textVon(k)).filter(Boolean))];
-}
-
 /** Ein Zähler, der bei jedem Wechsel der Rechte oder des Akteurs springt. */
 export function useRechteStand() {
   const [stand, setStand] = useState(0);

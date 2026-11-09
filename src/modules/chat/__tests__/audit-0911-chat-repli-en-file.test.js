@@ -34,24 +34,3 @@ describe("audit 09.11 · un lot de chat tombé repart en file", () => {
     expect(storage.EINZELN_PARALLEL).toBe(6);
   });
 });
-
-// ② LE BANDEAU DIT « Chat » UNE FOIS : 60 fils tombés ne font plus « Chat, Chat, … ».
-//    Mutant : OfflineLeiste sans quelleTexte (map nu) → ROUGE (lecture de la source).
-describe("audit 09.11 · le bandeau « Quelle fehlt » dit chaque source une fois", () => {
-  it("60 fils chat:konv:* tombés → un seul texte ; les autres sources gardent leur ordre", async () => {
-    const { quelleTexte } = await import("../../../lib/kvLeseRecht.js");
-    const { schluesselText } = await import("../../../lib/kollisionsText.js");
-    const liste = [...Array.from({ length: 60 }, (_, i) => `chat:konv:f_muster_${i}`), "state:material", "chat:konv:b_x"];
-    const texte = quelleTexte(liste, (k) => schluesselText(k).text);
-    expect(texte).toHaveLength(2);
-    expect(texte[0]).toBe(schluesselText("chat:konv:f_muster_0").text);
-    expect(texte[1]).toBe(schluesselText("state:material").text);
-  });
-  it("OfflineLeiste passe par quelleTexte pour les deux bandeaux", async () => {
-    const fs = await import("node:fs");
-    const src = fs.readFileSync(new URL("../../../components/OfflineLeiste.jsx", import.meta.url), "utf8");
-    expect(src).toMatch(/quelleTexte\(fehltGeteilt\.lesefehler,/);
-    expect(src).toMatch(/quelleTexte\(fehltGeteilt\.eingeschraenkt,/);
-    expect(src).not.toMatch(/fehltGeteilt\.(lesefehler|eingeschraenkt)\.map\(/);
-  });
-});
