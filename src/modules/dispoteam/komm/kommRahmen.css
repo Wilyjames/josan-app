@@ -482,3 +482,37 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 #komm-maquette.teamapp button.refcard{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;width:100%}
 #komm-maquette.teamapp .km-verweis-link{display:inline-flex;align-items:center;gap:var(--sp-1);border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 #komm-maquette.teamapp :is(button.refcard,.km-verweis-link):disabled{cursor:default;opacity:.7}
+
+/* ============================================================
+   09.11 · KOMM-11 — « BIEN PLUS PREMIUM, COLORÉ » (ordre de Wilfrid ~00:20Z, relayé par A : prime sur la porte palette,
+   écart consigné « voulu »). Accents sur les non-lus, couleur du service, typographie fine, fonds de cartes subtils —
+   bureau et téléphone, clair et sombre. Aucune règle de mise en page : seulement couleur, graisse, fond, ombre.
+   ============================================================ */
+#komm-maquette.teamapp{--km-akz:var(--akzent);--km-akz-fl:color-mix(in srgb,var(--akzent) 9%,var(--flaeche));--km-karte:color-mix(in srgb,var(--akzent) 3%,var(--flaeche));--km-tinte:var(--tm-nacht);--km-leise:color-mix(in srgb,var(--tm-nacht) 74%,var(--flaeche))}
+[data-theme=dark] #komm-maquette.teamapp{--km-akz-fl:color-mix(in srgb,var(--akzent) 16%,var(--flaeche));--km-karte:color-mix(in srgb,var(--akzent) 5%,var(--flaeche));--km-tinte:var(--tm-auf-nacht);--km-leise:color-mix(in srgb,var(--tm-auf-nacht) 78%,var(--flaeche))}
+/* titres à l'encre, serrés ; sous-titres légers */
+#komm-maquette.teamapp :is(.lh h1,.lh.sub h1){color:var(--km-tinte);font-weight:var(--fw-stark,700);letter-spacing:-.012em}
+#komm-maquette.teamapp .row .nm{color:var(--km-tinte);letter-spacing:-.005em}
+#komm-maquette.teamapp .row .pv{color:var(--km-leise)}
+#komm-maquette.teamapp :is(.row .tm,.km-antr-dienst>small,.c,.km-kopfzahl){font-variant-numeric:tabular-nums}
+#komm-maquette.teamapp .chead .who small{color:var(--km-leise);font-weight:400}
+/* non lus : un liseré d'accent, un fond à peine doré, le nom et l'aperçu à l'encre */
+#komm-maquette.teamapp .row.unread{background:var(--km-akz-fl);box-shadow:inset 3px 0 0 var(--km-akz)}
+#komm-maquette.teamapp .row.unread .nm{font-weight:var(--fw-stark,700)}
+#komm-maquette.teamapp .row.unread .pv{color:var(--km-tinte)}
+#komm-maquette.teamapp .row.unread .tm{color:color-mix(in srgb,var(--km-akz) 58%,var(--tm-nacht));font-weight:600}
+[data-theme=dark] #komm-maquette.teamapp .row.unread .tm{color:color-mix(in srgb,var(--km-akz) 70%,var(--tm-auf-nacht))}
+/* la couleur du service : liseré de la ligne Postfach, intertitre des Anträge */
+#komm-maquette.teamapp .row.km-dienst{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 70%,transparent)}
+#komm-maquette.teamapp .row.km-dienst.unread{background:color-mix(in srgb,var(--c) 8%,var(--flaeche));box-shadow:inset 4px 0 0 var(--c)}
+#komm-maquette.teamapp .km-antr-dienst{color:color-mix(in srgb,var(--c,var(--tm-nacht)) 82%,var(--km-tinte));border-bottom:1px solid color-mix(in srgb,var(--c,var(--line)) 28%,transparent);text-transform:none;letter-spacing:.01em}
+[data-theme=dark] #komm-maquette.teamapp .km-antr-dienst{color:color-mix(in srgb,var(--c,var(--tm-auf-nacht)) 45%,var(--tm-auf-nacht))}
+#komm-maquette.teamapp .av.km-abt{box-shadow:0 1px 2px color-mix(in srgb,var(--tm-nacht) 22%,transparent),inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent)}
+/* cartes des rubriques : fond subtil, coins doux, une ombre fine au survol */
+#komm-maquette.teamapp .km-rubrik .row{background:var(--km-karte);border-radius:var(--sp-3)}
+#komm-maquette.teamapp .km-rubrik .row.unread{background:var(--km-akz-fl)}
+@media (hover:hover){#komm-maquette.teamapp .km-rubrik .row:hover{box-shadow:0 2px 10px color-mix(in srgb,var(--tm-nacht) 10%,transparent)}}
+/* bulles : la mienne garde l'encre, celles des autres prennent un fond de carte */
+#komm-maquette.teamapp .m:not(.me) .bub{box-shadow:0 1px 1px color-mix(in srgb,var(--tm-nacht) 7%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .av.km-abt{background:color-mix(in srgb,var(--ab) 82%,var(--tm-nacht))}   /* le service garde sa couleur la nuit (pictogramme blanc ≥ 4,5:1 : plus sombre que la couleur de la table) */
+html:not([data-theme=dark]) #komm-maquette.teamapp .row.unread .tm{color:color-mix(in srgb,var(--badge) 68%,var(--tm-nacht))}   /* sur le fond doré des non-lus : ≥ 4,5:1 */
