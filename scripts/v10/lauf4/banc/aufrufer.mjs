@@ -1616,7 +1616,7 @@ async function vertragDerPhrase(phrase, schonId) {
 /** 05.11.2026 — les constructeurs qui résolvent eux-mêmes les phrases d'id
  *  de leur geste (voir `argumenteBauen`, la garde des phrases ouvertes). */
 const SELBST_AUFLOESEND = new Set(["fuhrparkRepository.panneStatusSetzen", "unterkunftRepository.belegungWiederOeffnen",
-  "kraftstoffRepository.ablehnen", "kraftstoffRepository.erinnern",
+  "kraftstoffRepository.ablehnen", "kraftstoffRepository.erinnern", "projekteRepository.nachtragStatus",
   "unterkunftZahlungRepository.planErzeugen", "unterkunftZahlungRepository.klaerung",
   "unterkunftEntscheidungRepository.schrittSetzen", "unterkunftEntscheidungRepository.rueckblickSetzen", "unterkunftEntscheidungRepository.kandidatEntfernen"]);
 export const AUFRUFER = {
@@ -1957,6 +1957,32 @@ export const AUFRUFER = {
   "projekteRepository.nachtragErfassen": datenTor(["projektId", "ref", "typ", "betreff",
     "menge", "einheit", "betrag", "begruendung", "dateien"],
   { sache: "Nachträge", pflicht: ["projektId", "betreff"] }),
+  // 09.11.2026 (A tlca) : `nachtragStatus(id, status, akteur, notiz, { istGf })` est POSITIONNELLE ; jouée en
+  // « objet », elle recevait l'eingabe en `id` et `status` vide → « Unbekannter Status » (10 FAIL de la course).
+  "projekteRepository.nachtragStatus": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (e.id == null || e.id === "") return { unspielbar: "Nachträge : le geste ne nomme aucun « id », que la porte exige en première position" };
+    if (!e.status) return { unspielbar: "Nachträge : le geste ne nomme aucun « status », que la porte exige en deuxième position" };
+    const optionen = e.optionen && typeof e.optionen === "object" ? e.optionen : {};
+    // La phrase (« <id du Nachtrag N-001 du projet …> ») se résout dans la liste des NACHTRÄGE
+    // (projekteRepository.nachtraege), pas dans celle des projets que la porte tient par défaut.
+    let id = e.id; let aufgeloest = "le geste nomme son Nachtrag et son statut";
+    // la phrase BRUTE du geste : le résolveur général l'a déjà remplacée par l'id d'un PROJET (sa liste par défaut)
+    const satz = beschreibungVon(((ctx && ctx.geste && ctx.geste.eingabe) || {}).id) || beschreibungVon(e.id);
+    if (satz) {
+      const { projekteRepository } = await import("../../../../src/modules/projekte/repository.js");
+      const alle = [].concat(await projekteRepository.nachtraege() || []).filter((n) => n && n.id);
+      const nr = (satz.match(/\bN-\d+\b/) || [])[0] || null;
+      const projekte = [].concat(await projekteRepository.liste() || []).filter((p) => p && p.id && p.name);
+      const projekt = projekte.filter((p) => satz.includes(String(p.name))).sort((x, y) => String(y.name).length - String(x.name).length)[0] || null;
+      const treffer = alle.filter((n) => (!nr || n.nr === nr) && (!projekt || n.projektId === projekt.id));
+      if (!treffer.length) return { monde: `Nachträge : aucun Nachtrag ${nr || ""} au monde (${alle.length} au registre) pour « ${satz} »` };
+      id = treffer[treffer.length - 1].id;
+      aufgeloest = `« ${satz} » → le dernier Nachtrag ${nr || ""}${projekt ? " du projet « " + projekt.name + " »" : ""} (${id})`;
+    }
+    return { args: [id, e.status, e.akteur || (ctx.akteur && ctx.akteur.name) || null, e.notiz || "", optionen],
+      objekt: { id: typeof id === "string" ? id : undefined, status: e.status }, aufgeloest };
+  },
   "projekteRepository.varianteSpeichern": registerTor("projektId",
     ["option", "grund", "ergebnis", "anfrage"],
     { sache: "Projekte", sitzung: {}, akteur: true, huelle: "felder" }),
