@@ -17,7 +17,7 @@ import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
-import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js";
+import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -53,7 +53,7 @@ function LnErfassen({ los, onSpeichern }) {
       <div className="fgrid no-print pj-abstand">
         <label className="f2"><span className="lbl">{tt("LN")}</span><input className="inp" value={ln} onChange={(e) => setLn(e.target.value)} placeholder="LN 5" /></label>
         <label className="f2"><span className="lbl">{tt("Rechnungs-Nr.")}</span><input className="inp" value={nr} onChange={(e) => setNr(e.target.value)} /></label>
-        <label className="f2"><span className="lbl">{tt("Datum")}</span><input className="inp" type="date" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
+        <label className="f2"><span className="lbl">{tt("Datum")}</span><DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
       </div>
       <div style={{ overflowX: "auto" }}>
         <table className="tbl"><tbody>
@@ -67,7 +67,7 @@ function LnErfassen({ los, onSpeichern }) {
           ))}
         </tbody></table>
       </div>
-      <button type="button" className="btn-dark" disabled={!clean(ln) || !summe} style={{ minHeight: 44 }}
+      <button type="button" className="btn-dark" disabled={!clean(ln) || !summe} title={!clean(ln) ? tt("LN-Nummer fehlt") : !summe ? tt("Keine Menge erfasst") : ""} style={{ minHeight: 44 }}
         onClick={() => {
           const m = {};
           Object.entries(mengen).forEach(([k, v]) => { const z = +String(v).replace(",", "."); if (z) m[k] = z; });

@@ -80,7 +80,7 @@ function blattLesen(ws, name) {
 /** Workbook SheetJS → { vertrag, lose[], fehler[] }. */
 export function lvAusWorkbook(wb) {
   const fehler = [], lose = [];
-  (wb.SheetNames || []).forEach((n) => {
+  (Array.isArray(wb && wb.SheetNames) ? wb.SheetNames : []).forEach((n) => {   // SheetJS : SheetNames est posé par la bibliothèque
     const b = blattLesen(wb.Sheets[n], n);
     if (!b) { fehler.push({ blatt: n, grund: "kein_lv_kopf" }); return; }
     if (!b.positionen.length) { fehler.push({ blatt: n, grund: "keine_positionen" }); return; }

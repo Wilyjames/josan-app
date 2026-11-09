@@ -5,7 +5,7 @@
 //  lohn.zuschlaege_bearbeiten (`darf`) : nur lesen. Eigene Datei : LohnBereich.jsx wird mit Zeilennummern zitiert.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { feiertageJahr, feiertagHinzufuegen, feiertagEntfernen, feiertagJahrZuruecksetzen } from "../../../lib/feiertagListe.js";
 
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -51,9 +51,9 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
               </li>))}
           </ul>
           <div className="st-form" style={{ marginTop: 10 }}>
-            <label>{tt("Datum")}<input className="inp" type="date" value={datum} data-testid="lohn-feiertag-datum" onChange={(e) => setDatum(e.target.value)} /></label>
+            <label>{tt("Datum")}<DatumFeld className="inp" value={datum} data-testid="lohn-feiertag-datum" onChange={(e) => setDatum(e.target.value)} /></label>
             <label>{tt("Name")}<input className="inp" value={name} maxLength={60} placeholder={tt("z. B. Betriebsfeiertag")} data-testid="lohn-feiertag-name" onChange={(e) => setName(e.target.value)} /></label>
-            <button type="button" className="btn sm ok" style={{ alignSelf: "end" }} disabled={!datum} data-testid="lohn-feiertag-hinzu" onClick={hinzu}>{tt("Hinzufügen")}</button>
+            <button type="button" className="btn sm ok" style={{ alignSelf: "end" }} disabled={!datum} title={!datum ? tt("Datum fehlt") : ""} data-testid="lohn-feiertag-hinzu" onClick={hinzu}>{tt("Hinzufügen")}</button>
           </div>
           {fehler ? <div className="hint orange" role="alert" data-testid="lohn-feiertage-fehler" style={{ marginTop: 6 }}>{fehler}</div> : null}
         </fieldset>

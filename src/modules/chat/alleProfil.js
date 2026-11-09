@@ -4,7 +4,7 @@
 //  sonder.betriebsregeln. Tant que la migration n'est pas posée : la lecture rend null → le nom d'avant, aucune photo,
 //  et le geste n'est proposé à personne (darfVerwalten faux). Démo : un magasin local, tout le monde peut l'ouvrir.
 // ============================================================
-import { DEMO, sGet, sSet } from "../../lib/storage.js";
+import { DEMO, sGet, sSet } from "../../lib/storage.js"; import { queryClient } from "../../data/queryClient.js";   // 09.11.2026 train 12 : invalidation ciblée de « alle-profil » (n°39)
 
 export const ALLE_ANZEIGE = "Alle Mitarbeiter";
 const DEMO_KEY = "demo:alleprofil";
@@ -45,9 +45,9 @@ export const alleProfilRepository = {
       const g = { name: name == null ? alt.name || ALLE_ANZEIGE : String(name).trim().slice(0, 80) || alt.name || ALLE_ANZEIGE,
         beschreibung: beschreibung == null ? alt.beschreibung || null : String(beschreibung).trim().slice(0, 500) || null,
         bild: bildSetzen ? bild || null : alt.bild || null };
-      await sSet(DEMO_KEY, g);
+      await sSet(DEMO_KEY, g); queryClient.invalidateQueries({ queryKey: ["alle-profil"] });
       return alleProfil({ ...g, darf_verwalten: true });
     }
-    return alleProfil(await rpc("alle_kanal_profil_setzen", { p_name: name, p_beschreibung: beschreibung, p_bild: bild, p_bild_setzen: !!bildSetzen }));
+    const neu = alleProfil(await rpc("alle_kanal_profil_setzen", { p_name: name, p_beschreibung: beschreibung, p_bild: bild, p_bild_setzen: !!bildSetzen })); queryClient.invalidateQueries({ queryKey: ["alle-profil"] }); return neu;
   },
 };
