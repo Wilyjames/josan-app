@@ -165,7 +165,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
-  zeilen.push({ id: FIX.alle, art: "grp", titel: (alleProfil && alleProfil.name) || "Alle Mitarbeiter", bild: (alleProfil && alleProfil.bild) || null, farbe: GRP.alle,   /* KOMM-12 : nom et photo du serveur (20261109120000) */
+  zeilen.push({ id: FIX.alle, art: "grp", titel: (alleProfil && alleProfil.name) || "Alle Mitarbeiter", bild: (alleProfil && alleProfil.bild) || null, farbe: GRP.alle,   /* KOMM-12 : nom et photo du serveur (20261109110700) */
     ikone: "mega", pin: true, ts: la ? la.ts : "",
     tm: la ? zeileZeit(la.ts, jetzt) : "", wer: la && !la.mein ? (la.wer || "") + ": " : "", pv: la ? (la.zurueckgezogen ? "Nachricht zurückgezogen" : la.text || "") : (alle && alle.fehlt ? "gerade nicht lesbar" : ""),
     mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: !!(alle && alle.dringendU), leer: !alle || !alle.mitglied });
