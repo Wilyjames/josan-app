@@ -215,4 +215,21 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 }
 /* TÉLÉPHONE AU DOIGT : les modules de la bande et les gestes de la tête de module font 40 px. */
 @media (max-width:620px) and (pointer:coarse){${ZK} .zentrale-glied{min-height:40px;height:40px}${ZK}>.zentrale-kopf{height:40px}${MK} .mod-kopf-aktionen>button{min-height:40px}}
+/* 09.11.2026 (Wilfrid : « corrige tt ces pb de css ») — TÉLÉPHONE : un sous-menu d'écran n'est jamais une grille
+   de boutons. Lohn (seg2 à 8), Abweichungen (nk-filter), Stammdaten (sprungleiste), Postfach (seg), Datencenter,
+   Assistent, Entscheidungen : UNE ligne d'onglets soulignés qui
+   défile, même grammaire que les Bereiche (MB) et les onglets LN. Un choix binaire (seg2 à 2 ou 3) reste segmenté.
+   La bande d'un module seul (« Kraftstoff | Kraftstoff ») ne répète pas son titre ; une bande à plusieurs défile d'un bloc
+   (titre + pastilles), la pastille active centrée : plus de pastille dorée délavée par le fondu.
+   Même loi sur TABLETTE (pointeur tactile, iPad / Android, portrait et paysage) : jamais de bande ni de sous-menu
+   sur deux lignes. À la souris (bureau) rien ne change : une rangée qui défile sans barre y serait introuvable. */
+@media (max-width:640px),(pointer:coarse){
+.shell .content :is(.seg2:not(.mat-reiter):has(>button:nth-child(4)),.seg:has(>button:nth-child(4)),.nk-filter,.stamm-kopf>.rowbtns,.dz-leiste,.ja-reiter,.ef-filter){display:flex;flex-wrap:nowrap;align-items:stretch;gap:18px;grid-template-columns:none;width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 0 12px;padding:0 4px;background:transparent;border:0;border-bottom:1px solid var(--linie);border-radius:0;box-shadow:none}
+.shell .content :is(.seg2:not(.mat-reiter):has(>button:nth-child(4)),.seg:has(>button:nth-child(4)),.nk-filter,.stamm-kopf>.rowbtns,.dz-leiste,.ja-reiter,.ef-filter)>button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;width:auto;min-width:0;height:auto;min-height:44px;margin:0 0 -1px;padding:0 1px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;white-space:nowrap;color:var(--tx-muted);font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+.shell .content :is(.seg2:not(.mat-reiter):has(>button:nth-child(4)),.seg:has(>button:nth-child(4)),.nk-filter,.stamm-kopf>.rowbtns,.dz-leiste,.ja-reiter,.ef-filter)>button:is(.on,.nk-f-an,.ja-reit-an,.fp-typ-on,[aria-pressed=true],[aria-selected=true],[aria-current=page]){background:transparent;border-bottom-color:var(--akzent);color:var(--tinte);box-shadow:none}
+.shell .content .nk-filter>.nk-f>.nk-f-z{min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--tinte) 7%,transparent)}
+.shell .content .zentrale:not(:has(.zentrale-glied+.zentrale-glied)) .zentrale-glieder{display:none}
+.shell .content .zentrale:has(.zentrale-glied+.zentrale-glied){overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.shell .content .zentrale:has(.zentrale-glied+.zentrale-glied) .zentrale-glieder{flex:0 0 auto;flex-wrap:nowrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+}
 `;

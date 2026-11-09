@@ -1,5 +1,5 @@
 /* KOMM-11 (08.11) — la bande des modules qui déborde (téléphone, 320) : fondu du côté qui continue,
    comme la palette (.teamapp .xs.ovf). Posé par ZentraleBand.jsx (data-ueberlauf), rien quand tout tient. */
-.shell .zentrale .zentrale-glieder[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
-.shell .zentrale .zentrale-glieder[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
-.shell .zentrale .zentrale-glieder[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.shell .zentrale .zentrale-glieder[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+.shell .zentrale .zentrale-glieder[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.shell .zentrale .zentrale-glieder[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px);mask-image:linear-gradient(90deg,transparent,#000 20px)}

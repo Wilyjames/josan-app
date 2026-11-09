@@ -17,7 +17,7 @@ export default function StammKopf({ darf, tt = (s) => s }) {
   return (
     <nav className="stamm-kopf" data-stamm="sprungleiste" aria-label={tt("Abschnitte der Stammdaten")}
       style={{ order: STAMM_ORDNUNG.sprungleiste, marginBottom: 12 }}>
-      <div className="rowbtns" style={{ flexWrap: "wrap", gap: 6 }}>
+      <div className="rowbtns">
         {STAMM_SPRUENGE.filter((s) => da.includes(s.sprung)).map((s) => (
           <button key={s.sprung} type="button" className="btn-ghost" data-sprung={s.sprung} onClick={() => springe(s.sprung)}>
             {tt(s.label)}
