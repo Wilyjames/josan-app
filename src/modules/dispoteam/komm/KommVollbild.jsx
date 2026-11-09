@@ -10,7 +10,8 @@
 //    d'impasse : le menu revient, et « ⤢ Vollbild » ramène le plein écran.
 //  · La cloche (son compte) et les non-lus des autres modules restent visibles en pastilles à côté de la
 //    sortie : lus dans la Kopfleiste et la barre latérale, qui restent montées (masquées seulement).
-//  · Téléphone : rien ne change (le composant ne rend rien, aucun attribut posé).
+//  · Téléphone (KOMM-12, ordre de Wilfrid 09.11) : plein écran AUSSI — l'en-tête (☰ Team, cloches) et la bande
+//    Kommunikation se masquent ; la barre du bas reste (sortie, Mehr). Le composant ne rend pas la barre « Zurück ».
 //  · Le choix de sortir vaut pour la session de l'onglet (sessionStorage), pas au-delà.
 // ============================================================
 import { useEffect, useLayoutEffect, useState } from "react";
@@ -46,7 +47,10 @@ function useKommVollbild() {
   const [voll, setVoll] = useState(lesen);
   const [bureau, setBureau] = useState(() => { const m = mq(); return !!(m && m.matches); });
   useEffect(() => { const m = mq(); if (!m) return undefined; const f = () => setBureau(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
-  const an = voll && bureau;
+  // KOMM-12 (Wilfrid, 09.11 : « enlève dans la version mobile l'entête… la version mobile doit être par défaut en
+  // vollmodus ») : le plein écran vaut AUSSI au téléphone. La barre « ⤡ Zurück » reste un geste de bureau ; au
+  // téléphone la barre du bas (Team · Unterkunft · Mehr) reste visible et sert de sortie.
+  const an = voll;
   useLayoutEffect(() => {
     if (!an || typeof document === "undefined") return undefined;
     document.documentElement.setAttribute(ATTR, "");
