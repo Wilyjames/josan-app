@@ -25,7 +25,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
 import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
-import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
+import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js"; import { bueroAussendienstDazu, bueroAussendienstDatev } from "./bueroAussendienst.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag · 09.11.2026 LN-OPTIMIERUNG ⑦b : VMA Außendienst Büro
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -950,7 +950,7 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa
     je[maId].betrag = Math.round((+k.fixgehalt) * anteil * 100) / 100;
     je[maId].fix = true;
   }
-  return kategorienJeMa ? bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) : je;
+  return bueroAussendienstDazu(kategorienJeMa ? bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) : je, eintraege, sd, monat, aus);   // 09.11.2026 · LN-OPTIMIERUNG ⑦b : der VMA Außendienst neben dem Bürolohn (nur markierte Tage)
 }
 
 // ============================================================
@@ -1102,7 +1102,7 @@ export function bueroDatevZeilen(lohn, sd, monat) {
       betrag: Math.round(((+k.betrag || 0) - ausgleich) * 100) / 100,
     });
   }
-  return zeilen.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+  return bueroAussendienstDatev(zeilen, lohn, sd, monat).sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));   // 09.11.2026 · LN-OPTIMIERUNG ⑦b
 }
 
 // ============================================================

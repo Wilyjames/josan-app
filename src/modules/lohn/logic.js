@@ -28,7 +28,7 @@
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
-import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
+import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
@@ -387,7 +387,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       // paie qu'UN VMA. Ici on cumule ; le jugement tombe une fois par jour, plus bas (`vmaJeTag`).
       const tk = e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10);
       const jeTag = vmaJeTag.get(A) || new Map(); vmaJeTag.set(A, jeTag);
-      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += +L.netMin || 0; jeTag.set(tk, t);
+      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += +L.netMin || 0; jeTag.set(tk, t); const ad = vmaAussendienstSatz(sd, (lohnStamm(sd, e.name) || {}).ma, e, tk); if (ad > (t.aussendienst || 0)) t.aussendienst = ad;   // LN-OPTIMIERUNG ⑦ : ein Außendienst-Tag (Code 999, markiert) zahlt seinen Satz statt der 8 €
     }
     A.rows.push({ ...e, L });
   }
@@ -467,7 +467,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
     A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0) + (A.azkAuszahlung || 0) + (A.ausgleich || 0));   /* B-13 : + das AZK-Geld (nur ab Stichtag gesetzt) · LN-ABGLEICH : + der Ausgleich des Vormonats */ if (A.brutto < 0 && A.ausgleich < 0) { const off = geldLinie(Math.min(-A.ausgleich, -A.brutto)); A.ausgleichOffen = off; A.ausgleich = geldLinie(A.ausgleich + off); A.ausgleichNachberechnung = geldLinie(A.ausgleich + (A.ausgleichAzkEuro || 0)); A.brutto = geldLinie(A.brutto + off); } if (A.brutto < 0 && A.azkAufbauEuro > 0) { const vor = A.azkAufbauEuro, kap = geldLinie(Math.min(vor, -A.brutto)); A.azkAufbauEuro = geldLinie(vor - kap); A.azkAufbauStunden = rund2((A.azkAufbauStunden || 0) * (A.azkAufbauEuro / vor)); A.azkAuszahlung = geldLinie(A.azkAuszahlung + kap); A.azkEinbehaltGekappt = kap; A.brutto = geldLinie(A.brutto + kap); }   // LN-ABGLEICH · BRUTTO NIE < 0 : ein negativer Ausgleich wird höchstens bis zum Brutto verrechnet (der Rest bleibt OFFEN, `ausgleichOffen`, sichtbar) ; der AZK-Einbehalt ist schon im Nachweis gedeckelt (azkFolgemonat.js ③) — dies ist nur das Netz, falls die beiden Rechnungen auseinanderliefen
     // BEFUND LNS-005 : la ligne VMA — steuerfrei, elle ne monte pas le Brutto.
-    for (const t of (vmaJeTag.get(A) || new Map()).values()) { const vmaSatz = vmaTagesSatz(t.min, t.regel); if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
+    for (const t of (vmaJeTag.get(A) || new Map()).values()) { const vmaSatz = t.aussendienst || vmaTagesSatz(t.min, t.regel); if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
     A.vma = geldLinie(A.vmaExakt);
     if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
   }

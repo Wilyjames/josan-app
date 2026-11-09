@@ -23,7 +23,7 @@ import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azk
 import { azkKorrekturRepository, azkKorrekturenFuer } from "../azk.js"; import { azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarSchirm, azkKetteSchirm } from "../azkAuszahlungMonat.js"; import { azkVormonatGrundFragen, azkVormonatVerlaufGrund, AZK_VORMONAT_GRUND_FEHLT } from "../azkVormonatGrund.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
-import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx";   // 15-M4 (W2-e)
+import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx"; import AussendienstKnopf from "./nachweis/AussendienstKnopf.jsx";   // 15-M4 (W2-e)
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -400,7 +400,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     <td className="r tnum b" data-lbl={tt("Std.")}>{fh(z.std)}</td>
                     <td className="r tnum" data-lbl={tt("ÜZ")}>{fh(z.uez)}</td><td className="r tnum" data-lbl={tt("NZ")}>{fh(z.nz)}</td>
                     <td className="r tnum" data-lbl={tt("SZ")}>{fh(z.sz)}</td><td className="r tnum" data-lbl={tt("FZ")}>{fh(z.fz)}</td>
-                    <td data-lbl={tt("Baustelle")}>{z.baustelle}</td><td className="r tnum" data-lbl={tt("VMA")}>{z.vma ? euro(z.vma) : "—"}</td>
+                    <td data-lbl={tt("Baustelle")}>{z.baustelle}</td><td className="r tnum" data-lbl={tt("VMA")}>{z.vma ? euro(z.vma) : "—"}<AussendienstKnopf sd={sd} ma={ma} z={z} toast={toast} /></td>
                   </tr>))}
                 {!n.zeilen.length && <tr><td colSpan={13} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}
               </tbody></table>

@@ -1881,6 +1881,7 @@
      "pi": 0
     },
     "minuten": 360,
+    "mindestGrund": "",
     "kategorie": "schicht_vor_ort_geaendert",
     "text": "Schicht vor Ort um 30 Minuten verlängert, nicht im System erfasst",
     "grund": "",
@@ -1971,6 +1972,7 @@
      "pi": 0
     },
     "minuten": 360,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "schicht_vor_ort_geaendert",
     "text": "Schicht vor Ort um 30 Minuten verlängert, nicht im System erfasst",
     "grund": "Fehler erst nach dem Monatsabschluss vom Fahrer gemeldet",
@@ -2145,6 +2147,7 @@
      "pi": 0
     },
     "minuten": 360,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "schicht_vor_ort_geaendert",
     "text": "Schicht vor Ort um 30 Minuten verlängert, nicht im System erfasst",
     "grund": "Fehler erst nach dem Monatsabschluss vom Fahrer gemeldet",
@@ -7997,6 +8000,7 @@
      "pi": 0
     },
     "minuten": 360,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "schicht_vor_ort_geaendert",
     "text": "Schicht vor Ort um 30 Minuten verlängert, nicht im System erfasst",
     "grund": "Fehler erst nach dem Monatsabschluss vom Fahrer gemeldet",
@@ -8097,6 +8101,7 @@
      "pi": 0
     },
     "minuten": 330,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "einsatz_nicht_erfasst",
     "text": "Einsatz am 26.11 vollständig erfasst, Vorschlag entspricht den Ist-Zeiten",
     "beleg": null,
@@ -25878,6 +25883,7 @@
      "pi": 0
     },
     "minuten": 360,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "schicht_vor_ort_geaendert",
     "text": "Schicht vor Ort um 30 Minuten verlängert",
     "grund": "Nachtrag nach Abschluss, Fahrer meldete sich verspätet",

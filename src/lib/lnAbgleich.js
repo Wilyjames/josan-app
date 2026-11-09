@@ -127,8 +127,35 @@ export function bereitsAusgezahltAltMonate(sd) {
 export function sdOhneAbgleich(sdRoh) {
   const aus = { lnAbgleichAb: "aus", lnAbgleichRegeln: "aus" };
   for (const f of LN_ABGLEICH_FELDER) aus[f] = "aus";
+  for (const f of LN_OPT_FELDER) aus[f] = "aus";   // 09.11.2026 · LN-OPTIMIERUNG : die alte Rechnung kennt sie nicht
   // die eingespielten Versionen (falls schon gespeichert) gehören nicht zur alten Rechnung
   const z = sdRoh && sdRoh.zuschlaege;
   const regeln = z && Array.isArray(z.regeln) ? z.regeln.filter((r) => !(r && r.herkunft === "ln-abgleich")) : undefined;
   return { ...(sdRoh || {}), ...aus, ...(z ? { zuschlaege: { ...z, ...(regeln ? { regeln } : {}) } } : {}) };
+}
+
+// ============================================================
+//  09.11.2026 · LN-OPTIMIERUNG — DER STICHTAG DER SIEBEN VORSCHLÄGE VON A (lib/lnOptimierung.js).
+//
+//  Eigener Standard 01.12.2026 (die Monate bis November sind bezahlt oder in Arbeit : sie bleiben auf das Byte).
+//  Eigenes Feld → « aus » wenn der Abgleich ausgeschaltet ist (sd.lnAbgleichAb « aus », Prüfwelten mit
+//  setLnAbgleichStandard / setLnKonformitaetStandard « aus ») → 01.12.2026. NICHT in LN_ABGLEICH_FELDER :
+//  der gemeinsame `sd.lnAbgleichAb` zieht sie nicht auf den 01.09.2026 vor.
+//    azkVortragenAb           — ① Aufbau bleibt im Konto (Vorschlag « vortragen »)
+//    minijobDeckelAb          — ② Minijob : Brutto an der Grenze, Rest ins AZK
+//    pauseSchichtmodellAb     — ③ Pause des Schichtmodells / des Plans
+//    nachtDeckelAb            — ④ NZ höchstens 6 h, Pause nur über Mitternacht
+//    feiertagGanzeSchichtAb   — ⑤ FZ auf die ganze am Feiertag beginnende Schicht
+//    werkstudentOhneZulagenAb — ⑥ Werkstudent ohne Zuschläge / VMA
+//    vmaAussendienstAb        — ⑦ VMA Außendienst (8 €, Wilfrid) auf Code 999
+// ============================================================
+export const LN_OPT_AB = "2026-12-01";
+export const LN_OPT_FELDER = Object.freeze(["azkVortragenAb", "minijobDeckelAb", "pauseSchichtmodellAb", "nachtDeckelAb",
+  "feiertagGanzeSchichtAb", "werkstudentOhneZulagenAb", "vmaAussendienstAb"]);
+/** Der Stichtag eines Vorschlags : eigenes Feld → « aus » (Abgleich aus) → 01.12.2026. */
+export function lnOptAb(sd, feld) {
+  const eigen = lesbar(sd && feld ? sd[feld] : "");
+  if (eigen) return eigen;
+  if (STANDARD === LN_AUS || KONFORMITAET_STANDARD === LN_AUS || lesbar(sd && sd.lnAbgleichAb) === LN_AUS) return LN_AUS;
+  return LN_OPT_AB;
 }
