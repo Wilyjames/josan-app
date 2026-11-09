@@ -1472,14 +1472,14 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 /* 09.11.2026 · PREMIUM DES FILS DE TEAM (Wilfrid : « le chat doit être premium comme les autres… bien plus premium, avec les
    couleurs »). Chantier, Abteilung, Disposition, Alle Mitarbeiter, Sakra : en-tête nuit dégradé, fond chaud, bulles relevées,
    MES bulles en nuit, saisie flottante en pilule, envoi au dégradé de Team. Jetons MA seulement. */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{background:linear-gradient(135deg,var(--mx-nacht) 0%,color-mix(in srgb,var(--mx-nacht) 80%,var(--c,var(--mx-gold))) 100%);color:var(--mx-auf-nacht);border-radius:0 0 var(--sp-5) var(--sp-5);padding:var(--sp-3) var(--sp-4);box-shadow:0 14px 28px -20px color-mix(in srgb,var(--mx-nacht) 90%,transparent);position:relative;z-index:1}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{background:color-mix(in srgb,var(--mx-nacht) 88%,var(--c,var(--mx-gold)));color:var(--mx-auf-nacht);border-radius:0 0 var(--sp-5) var(--sp-5);padding:var(--sp-3) var(--sp-4);box-shadow:0 14px 28px -20px color-mix(in srgb,var(--mx-nacht) 90%,transparent);position:relative;z-index:1}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h b{color:var(--mx-auf-nacht);letter-spacing:.005em}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h small{color:color-mix(in srgb,var(--mx-auf-nacht) 72%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-ib0{color:var(--mx-auf-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-cav{box-shadow:0 0 0 2px color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent),0 8px 18px -8px var(--c,var(--mx-gold))}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background:linear-gradient(180deg,color-mix(in srgb,var(--mx-gold) 9%,var(--grund)) 0%,var(--grund) 260px);padding-top:var(--sp-4);gap:var(--sp-1)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background:color-mix(in srgb,var(--mx-gold) 6%,var(--grund));padding-top:var(--sp-4);gap:var(--sp-1)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:var(--sp-5);border-top-left-radius:var(--sp-1);border:1px solid color-mix(in srgb,var(--tinte) 7%,transparent);box-shadow:0 10px 22px -16px color-mix(in srgb,var(--tinte) 50%,transparent);padding:var(--sp-2) var(--sp-3) var(--sp-1)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:linear-gradient(135deg,var(--mx-nacht) 0%,color-mix(in srgb,var(--mx-nacht) 78%,var(--mx-team-alle)) 100%);border-color:transparent;border-top-left-radius:var(--sp-5);border-top-right-radius:var(--sp-1);box-shadow:0 12px 24px -16px var(--mx-nacht)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:color-mix(in srgb,var(--mx-nacht) 88%,var(--mx-team-alle));border-color:transparent;border-top-left-radius:var(--sp-5);border-top-right-radius:var(--sp-1);box-shadow:0 12px 24px -16px var(--mx-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 66%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-mini{background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);border-color:transparent}
@@ -1488,27 +1488,27 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp{margin:0 var(--sp-3) var(--sp-3);padding:var(--sp-1);gap:var(--sp-1);border-radius:999px;background:var(--flaeche);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 9%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp:focus-within{box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 2px var(--mx-gold)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp input{background:transparent;box-shadow:none}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-team-aktion-b)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-team-aktion-b)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb:disabled{opacity:.45;box-shadow:none}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{align-self:center;margin:var(--sp-3) 0 var(--sp-1);padding:var(--sp-1) var(--sp-3);border-radius:999px;background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));color:var(--mx-gold-tief);font-size:var(--mx-fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .maapp .mx-team-dispo>.mx-sysm[data-anker="ma-team-b1.dispo-frist"]{background:transparent;box-shadow:none;margin:0 var(--sp-4) var(--sp-1);padding:0;font-size:var(--mx-fs-xs);color:var(--tx-muted);text-align:center}
 .maapp .mx-team-dispo>.mx-comp .mx-team-thema{flex:none;max-width:42%}
-[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:linear-gradient(135deg,color-mix(in srgb,var(--mx-team-alle) 38%,var(--flaeche)) 0%,color-mix(in srgb,var(--mx-team-alle) 22%,var(--flaeche)) 100%)}
+[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:color-mix(in srgb,var(--mx-team-alle) 30%,var(--flaeche))}
 [data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--tinte)}
 [data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:var(--tx-muted)}
 /* 09.11.2026 · PLAN PREMIUM (Wilfrid : « ça doit être bien plus premium, avec les couleurs »). La semaine en carte nuit
    dégradée (KW, « diese Woche » en or, flèches en verre), la semaine vide en carte chaude et bouton or, les jours libres en
    pastilles (point vert, week-end doré, aujourd'hui cerclé de nuit), les Einsätze relevés et teintés par leur état. */
-.maapp .mx-q-plan .mx-wk{position:relative;overflow:hidden;padding:14px 12px;border-radius:22px;background:linear-gradient(135deg,var(--mx-nacht) 0%,color-mix(in srgb,var(--mx-nacht) 70%,var(--mx-team-alle)) 100%);color:var(--mx-auf-nacht);box-shadow:0 18px 36px -22px var(--mx-nacht)}
-.maapp .mx-q-plan .mx-wk::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mx-gold) 42%,transparent) 0%,transparent 70%);pointer-events:none}
+.maapp .mx-q-plan .mx-wk{position:relative;overflow:hidden;padding:14px 12px;border-radius:22px;background:color-mix(in srgb,var(--mx-nacht) 84%,var(--mx-team-alle));color:var(--mx-auf-nacht);box-shadow:0 18px 36px -22px var(--mx-nacht)}
+.maapp .mx-q-plan .mx-wk::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:color-mix(in srgb,var(--mx-gold) 22%,transparent);filter:blur(28px);pointer-events:none}
 .maapp .mx-q-plan .mx-wk .mx-ib{position:relative;z-index:1;background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);color:var(--mx-auf-nacht);border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 22%,transparent)}
 .maapp .mx-q-plan .mx-wk-c{position:relative;z-index:1}
 .maapp .mx-q-plan .mx-wk-c b{color:var(--mx-auf-nacht);font-size:var(--mx-fs-2xl);letter-spacing:.01em}
 .maapp .mx-q-plan .mx-wk-c b i{background:var(--mx-gold);color:var(--mx-nacht);box-shadow:0 4px 10px -4px var(--mx-gold)}
 .maapp .mx-q-plan .mx-wk-c small{color:color-mix(in srgb,var(--mx-auf-nacht) 78%,transparent)}
-.maapp .mx-q-plan .mx-q-leer{background:linear-gradient(135deg,color-mix(in srgb,var(--mx-gold) 18%,var(--flaeche)) 0%,var(--flaeche) 72%);border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);box-shadow:0 16px 34px -24px color-mix(in srgb,var(--mx-gold-tief) 80%,transparent);border-radius:20px}
-.maapp .mx-q-plan .mx-q-leer .mx-tic{background:linear-gradient(135deg,var(--mx-gold),var(--mx-gold-tief));color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-gold-tief)}
-.maapp .mx-q-plan .mx-q-verf{background:linear-gradient(135deg,var(--mx-gold),var(--mx-gold-tief));color:var(--mx-auf-nacht);border:0;box-shadow:0 10px 20px -10px var(--mx-gold-tief);font-weight:var(--mx-fw-stark)}
+.maapp .mx-q-plan .mx-q-leer{background:color-mix(in srgb,var(--mx-gold) 10%,var(--flaeche));border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);box-shadow:0 16px 34px -24px color-mix(in srgb,var(--mx-gold-tief) 80%,transparent);border-radius:20px}
+.maapp .mx-q-plan .mx-q-leer .mx-tic{background:var(--mx-gold-tief);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-gold-tief)}
+.maapp .mx-q-plan .mx-q-verf{background:var(--mx-gold-tief);color:var(--mx-auf-nacht);border:0;box-shadow:0 10px 20px -10px var(--mx-gold-tief);font-weight:var(--mx-fw-stark)}
 .maapp .mx-q-plan .mx-pl-days{gap:8px}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-free{height:46px;margin-top:0;gap:10px;padding:0 14px;border:0;border-radius:16px;background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:0 8px 18px -16px color-mix(in srgb,var(--tinte) 60%,transparent),inset 0 0 0 1px var(--linie)}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-free::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--st-ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-ok) 18%,transparent)}
@@ -1517,9 +1517,17 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp .mx-q-plan .mx-pd.free .mx-pd-d{padding-top:6px}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-d.td+.mx-pd-c .mx-pd-free{box-shadow:0 10px 22px -16px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
 .maapp .mx-q-plan .mx-pd-d.td b{box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-gold) 55%,transparent)}
-.maapp .mx-q-plan .mx-sc{border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--bc,var(--mx-gold)) 9%,var(--flaeche)) 0%,var(--flaeche) 58%);box-shadow:0 16px 32px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
+.maapp .mx-q-plan .mx-sc{border-radius:20px;background:color-mix(in srgb,var(--bc,var(--mx-gold)) 5%,var(--flaeche));box-shadow:0 16px 32px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
 .maapp .mx-q-plan .mx-sc.today{box-shadow:0 18px 34px -22px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
 .maapp .mx-q-plan .mx-sc.sel{box-shadow:0 18px 34px -22px var(--mx-gold-tief),inset 0 0 0 2px var(--mx-gold)}
+.maapp .mx-q-plan .mx-pl-foot{display:flex;flex-direction:column;gap:0;border-radius:18px;background:var(--flaeche);box-shadow:0 12px 28px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px var(--linie);overflow:hidden}
+.maapp .mx-q-plan .mx-pl-foot button{flex:none;justify-content:flex-start;height:52px;padding:0 16px;gap:12px;border-radius:0;background:transparent;box-shadow:none;font-size:var(--mx-fs-md);font-weight:600;letter-spacing:.005em;color:var(--tinte);text-align:left}
+.maapp .mx-q-plan .mx-pl-foot button+button{box-shadow:inset 0 1px 0 var(--linie)}
+.maapp .mx-q-plan .mx-pl-foot button:hover{background:var(--mx-hover)}
+.maapp .mx-q-plan .mx-pl-foot button>.mx-emo,.maapp .mx-q-plan .mx-pl-foot button>svg{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;font-size:var(--mx-fs-sm);line-height:1;background:transparent;box-shadow:inset 0 0 0 1px var(--linie);filter:saturate(.7)}
+.maapp .mx-q-plan .mx-pl-foot button>svg{padding:7px;box-sizing:border-box;filter:none;color:var(--st-gefahr)}
+.maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]{color:var(--st-ok)}
+.maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]>.mx-emo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-ok) 55%,transparent);filter:none}
 `;
 
 // Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).
