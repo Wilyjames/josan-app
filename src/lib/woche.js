@@ -832,7 +832,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
         // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
         zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
-        net:(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d)):0,
+        net:(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d),D.uhrzeit):0,   // LN-OPTIMIERUNG ③ : die Pause des Plans (« … P45 »)
         // même garde qu'au-dessus : un bloc peut porter des jours SANS titres
         // (le titre se saisit après l'horaire) — le chantier s'appelle alors « — ».
         baustelle:((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"),

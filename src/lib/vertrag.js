@@ -1,4 +1,4 @@
-import { lnAbgleichGilt } from "./lnAbgleich.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag)
+import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥
 // ============================================================
 //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
 //
@@ -137,14 +137,14 @@ const vertragId = (ma) => String((ma && ma.vertrag) || "");
 const ohneZulagenVertrag = (ma) => /^(geringfuegig|teilzeit)/.test(vertragId(ma));
 export function zuschlagVertragGesperrt(ma, sd, datum) {
   ma = maVertragAm(ma, datum);   // L-M9
-  return !!vertragVon(ma) && ohneZulagenVertrag(ma) && lnAbgleichGilt(sd, "zuschlagVertragAb", datum);
+  return !!vertragVon(ma) && ((ohneZulagenVertrag(ma) && lnAbgleichGilt(sd, "zuschlagVertragAb", datum)) || werkstudentOhneZulagen(ma, sd, datum, vertragsart));   // LN-OPTIMIERUNG ⑥ : Werkstudent ab 01.12.2026
 }
 /** Bekommt dieser Vertrag an diesem Tag VMA ? Nur Vollzeit und Werkstudent (ab dem Stichtag). */
 export function vmaVertragErlaubt(ma, sd, datum) {
   ma = maVertragAm(ma, datum);   // L-M9
   if (!vertragVon(ma) || datum == null || datum === "") return true;
-  if (!lnAbgleichGilt(sd, "vmaVertragAb", datum)) return true;
-  return /^(vollzeit|werkstudent)/.test(vertragId(ma));
+  if (!lnAbgleichGilt(sd, "vmaVertragAb", datum)) return !werkstudentOhneZulagen(ma, sd, datum, vertragsart);
+  return /^(vollzeit|werkstudent)/.test(vertragId(ma)) && !werkstudentOhneZulagen(ma, sd, datum, vertragsart);   // LN-OPTIMIERUNG ⑥
 }
 
 // ---------- Überzeit — UNE seule règle, plus aucun réglage ----------
@@ -286,3 +286,7 @@ export function azkKette(monate = [], startSaldo = 0) {
     return r;
   });
 }
+
+// 09.11.2026 · LN-OPTIMIERUNG ⑥ — ab 01.12.2026 rechnet ein Werkstudent ohne Zuschläge und ohne VMA (Nachweise : 11 von 15) ;
+// diese Vertragsart gibt sie ihm zurück (Feld `mitZulagen`). Am Ende angehängt : die Zeilen oben werden mit Nummer zitiert.
+VERTRAGSARTEN.push({ ...VERTRAG_WERKSTUDENT_MIT_ZULAGEN });
