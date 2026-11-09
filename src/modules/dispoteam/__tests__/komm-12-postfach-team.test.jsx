@@ -59,7 +59,7 @@ describe("KOMM-12 · Postfach et Baustelle dans Team", () => {
     expect(chatBilanz({ messages }, "uuid-konto").ungelesen).toBe(2);
     // mode tables : le Postfach lit le miroir KV — la quittance s'y pose aussi
     const R = readFileSync("src/modules/chat/repository.js", "utf8");
-    expect(R).toMatch(/if \(error\) throw new Error\("alsGelesen: " \+ error\.message\);\n[^\n]*\n    await kv\.alsGelesen\(konvId, michId\)\.catch/);
+    expect(R).toMatch(/if \(error\) throw new Error\("alsGelesen: " \+ error\.message\);\n[^\n]*\n {4}await kv\.alsGelesen\(konvId, michId\)\.catch/);
   });
   it("⑦ capture de Wilfrid (Josan Gmbh Buro) : la miniature de l'en-tête garde le cadrage de la photo (cover), malgré le dégradé raccourci", () => {
     expect(CSS).toContain("#komm-maquette.teamapp #chead .who>.av{background:linear-gradient(");
