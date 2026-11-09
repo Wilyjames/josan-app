@@ -9,7 +9,7 @@
 //  nurLesen (Nur-Ansicht) : on lit, on n'écrit, ne confirme ni ne verwaltet rien.
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
-import { compressImage } from "../../../lib/files.js";
+import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer, fond blanc
 import { GRUPPEN_TYPEN, gruppenTypLabel, gruppenName, gruppenText, gruppenKuerzel, neueGruppenNachrichtId,
   bestaetigungZustand, darfBestaetigungVerlangen, bildGueltig, gruppenServer } from "../gruppen.js";
 
@@ -163,10 +163,13 @@ export function GruppeBearbeiten({ server, tt, toast, gruppe = null, onZu }) {
       onZu();
     } catch (e) { if (toast) toast(e && e.code === "22023" ? tt(e.message || "Eingabe prüfen") : fehlerText(e, tt), "err"); } finally { setLaeuft(false); }
   };
-  const bild = async (f) => {
-    if (!f || !gruppe) return;
+  // KOMM-12 (Wilfrid, 09.11 : « bien cropper la photo avant de la mettre… pourquoi ça la noircit ? ») : le fichier
+  // choisi passe d'abord par le recadrage (gemeinsam/BildZuschnitt), qui rend un JPEG 256 px sur FOND BLANC.
+  const [zuschnitt, setZuschnitt] = useState(null);
+  const bild = (f) => { if (f && gruppe) setZuschnitt(f); };
+  const zugeschnitten = async (d) => {
+    setZuschnitt(null);
     try {
-      const d = await compressImage(f, 256, 0.85);
       if (!bildGueltig(d)) { if (toast) toast(tt("Bitte ein Foto (PNG, JPEG oder WebP) wählen."), "warn"); return; }
       await server.bildSetzen(gruppe.id, d); onZu();
     } catch (e) { if (toast) toast(fehlerText(e, tt), "err"); }
@@ -183,7 +186,8 @@ export function GruppeBearbeiten({ server, tt, toast, gruppe = null, onZu }) {
             <b>{tt(t.label)}</b><span>{tt(t.hinweis)}</span></button>))}
       </div>
       {gruppe && <div className="tg-bild-zeile"><GruppenBild g={gruppe} groesse={48} />
-        <label className="tg-knopf tg-datei">{tt("Gruppenbild wählen")}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => bild(e.target.files && e.target.files[0])} /></label>
+        <label className="tg-knopf tg-datei">{tt("Gruppenbild wählen")}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => { bild(e.target.files && e.target.files[0]); e.target.value = ""; }} /></label>
+        {zuschnitt && <BildZuschnitt datei={zuschnitt} tt={tt} onFertig={zugeschnitten} onAbbrechen={(m) => { setZuschnitt(null); if (m && toast) toast(m, "err"); }} />}
         {gruppe.bild && <button type="button" className="linkbtn" onClick={async () => { try { await server.bildSetzen(gruppe.id, null); onZu(); } catch (e) { if (toast) toast(fehlerText(e, tt), "err"); } }}>{tt("Bild entfernen")}</button>}</div>}
       {gruppe && <><span className="lbl">{tt("Mitglieder")}</span>
         <ul className="tg-leute" data-anker="team.gruppe.mitglieder">{gruppe.mitglieder.map((m) => (

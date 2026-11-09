@@ -132,7 +132,10 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   }, [data, name, nurLesen, tt, aktiv]);
 
   // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
-  const standardOffen = useRef(false);
+  const standardOffen = useRef(!!(startAbteilung && startAbteilung.direkt));   // KOMM-12 : venu du Plan pour un chat privé, pas le chantier d'office
+  // KOMM-12 (Wilfrid) : Plan → un nom planifié → SON chat privé ici (planChatZiel.js) ; consommé une fois, même chemin que « Privat schreiben »
+  const startDirekt = useRef(startAbteilung && startAbteilung.direkt ? startAbteilung.direkt : null);
+  useEffect(() => { const d = startDirekt.current; if (!d) return; startDirekt.current = null; oeffneDirekt(d.schicht, d.partner); }, [oeffneDirekt]);
   useEffect(() => {
     const z = standardFaden(held, breit, zeilen);
     if (!z || standardOffen.current || ansicht !== "list" || aktiv) return;

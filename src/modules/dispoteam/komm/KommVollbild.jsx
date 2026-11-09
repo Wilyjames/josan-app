@@ -11,7 +11,7 @@
 //  · La cloche (son compte) et les non-lus des autres modules restent visibles en pastilles à côté de la
 //    sortie : lus dans la Kopfleiste et la barre latérale, qui restent montées (masquées seulement).
 //  · Téléphone (KOMM-12, ordre de Wilfrid 09.11) : plein écran AUSSI — l'en-tête (☰ Team, cloches) et la bande
-//    Kommunikation se masquent ; la barre du bas reste (sortie, Mehr). Le composant ne rend pas la barre « Zurück ».
+//    Kommunikation se masquent ; la barre du bas reste (Mehr). La sortie « ⤡ Zurück » est rendue aussi (compacte).
 //  · Le choix de sortir vaut pour la session de l'onglet (sessionStorage), pas au-delà.
 // ============================================================
 import { useEffect, useLayoutEffect, useState } from "react";
@@ -67,6 +67,13 @@ function useKommVollbild() {
     window.addEventListener("keydown", taste);
     return () => { window.removeEventListener("keydown", vorher, true); window.removeEventListener("keydown", taste); };
   }, [an]);
+  // KOMM-12 (Wilfrid, 09.11 : « quand on active et désactive le Vollbild, à un moment ça donne ça » — tout poussé à gauche) :
+  // un conteneur de la coque gardait un défilement HORIZONTAL d'avant la bascule. Chaque bascule le remet à zéro.
+  useLayoutEffect(() => {
+    if (typeof document === "undefined") return;
+    for (const e of document.querySelectorAll(".shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app")) if (e.scrollLeft) e.scrollLeft = 0;
+    if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
+  }, [an]);
   const setzen = (x) => { schreiben(x); setVoll(x); };
   return { an, bureau, voll, setzen };
 }
@@ -91,14 +98,15 @@ export default function VollbildLeiste() {
     for (const q of [".side", ".mainbar"]) { const e = document.querySelector(q); if (e) mo.observe(e, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"] }); }
     return () => mo.disconnect();
   }, [bureau]);
-  if (!bureau) return null;
+  // KOMM-12 (Wilfrid, 09.11 : « il n'y a pas un bouton Zurück pour sortir du Vollbild sur le tel ») : la sortie
+  // existe AUSSI au téléphone, compacte, en tête de la liste ; « Vollbild » l'y ramène. La cloche reste au bureau.
   return (
-    <div className="km-voll" data-anker="team.vollbild" ref={breite}>
+    <div className="km-voll" data-anker="team.vollbild" data-telefon={bureau ? undefined : ""} ref={breite}>
       <button type="button" className="km-voll-knopf" onClick={() => setzen(!an)} data-anker={an ? "team.vollbild.zurueck" : "team.vollbild.an"}
         aria-label={an ? tt("Zurück zum Menü (Vollbild verlassen)") : tt("Team im Vollbild")} title={an ? tt("Zurück zum Menü · Esc") : tt("Team im Vollbild")}>
         <Ic n={an ? "back" : "plus"} /><span>{an ? tt("Zurück") : tt("Vollbild")}</span>
       </button>
-      {an && z.glocke > 0 && <span className="km-voll-pille" title={tt("Benachrichtigungen")} aria-label={tt("Benachrichtigungen") + ": " + z.glocke} data-anker="team.vollbild.glocke"><Ic n="bell" />{z.glocke}</span>}
+      {bureau && an && z.glocke > 0 && <span className="km-voll-pille" title={tt("Benachrichtigungen")} aria-label={tt("Benachrichtigungen") + ": " + z.glocke} data-anker="team.vollbild.glocke"><Ic n="bell" />{z.glocke}</span>}
       {/* 09.11 · Vollbild ③ (capture de prod de Wilfrid) : un seul compteur clair — la cloche ; la somme brute des autres modules (192/1180) est retirée. */}
     </div>
   );

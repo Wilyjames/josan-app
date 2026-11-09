@@ -29,7 +29,7 @@ import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, 
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
-import { avKlasse, mq2StilEinsetzen } from "../stil.js";
+import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
 import ZeitFeld from "../../../components/ZeitFeld.jsx";
 
@@ -481,6 +481,12 @@ function useFg({ me, name, datum, baustelle }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   return fgDerSchicht(fgQ.data, { maId: (me && me.id) || "", name, datum, baustelle });
 }
+/** KOMM-12 : une personne du « Team » de la Schicht — bouton vers son chat privé (Team) quand c'est permis, sinon la ligne d'avant. */
+function TeamPerson({ an, onClick, name, children }) {
+  if (!an) return <div className="mx-tm">{children}</div>;
+  return <button type="button" className="mx-tm k12-tm-chat" data-anker="ma-plan-team-chat" aria-label={tt("Chat mit") + " " + name} onClick={onClick}>{children}{CHAT_I}</button>;
+}
+
 function FgSektion({ f, me, name, toast, nurLesen }) {
   if (!f) return null;
   const sperre = () => toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
@@ -595,7 +601,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           {sak && (
             <div className="mx-sd-r">{LEUTE}<span><small>{tt("Sakra")}</small><b>{binSakra ? tt("Du") : <>{sak.name} <Emo z="⭐" /></>}</b></span>
               {!binSakra && m.sakra && m.sakra.tel ? <a className="mx-mini" href={"tel:+" + m.sakra.tel}>{tt("Anrufen")}</a> : null}
-              {!binSakra && k.onChat ? <button className="mx-mini" data-anker="ma-plan-sakra-chat" onClick={() => k.onChat(e)}>{CHAT_I}{tt("Chat")}</button> : null}</div>
+              {!binSakra && k.onChat ? <button className="mx-mini" data-anker="ma-plan-sakra-chat" onClick={() => k.onChat(e, planChatZiel(week, e, sak.name))}>{CHAT_I}{tt("Chat")}</button> : null}</div>
           )}
         </div>
         {(m.team || []).length > 0 && (
@@ -604,8 +610,10 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             <div className="mx-tm"><span className="mx-av sm mx-q-ich">{kuerzel(name)}</span>
               <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? <>{" · Sakra "}<Emo z="⭐" /></> : ""}{fz.du ? <>{" · "}<Emo z="🚗" /></> : ""}</small></span></div>
             {m.team.map((p) => (
-              <div key={p.name} className="mx-tm"><span className={"mx-av sm " + avKlasse(p.name)}>{kuerzel(p.name)}</span>
-                <span><b>{p.name}{p.sakra ? <>{" "}<Emo z="⭐" /></> : ""}{p.auto ? <>{" "}<Emo z="🚗" /></> : ""}</b><small>{p.sakra ? funktionAnzeige(p.funktion, p.zweitfunktion) + " · Sakra" : mitFunktionsName(p.funktion, p.zweitfunktion)}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
+              // KOMM-12 (Wilfrid) : un nom planifié ouvre le chat privé avec lui dans Team (planChatZiel) ; en Nur-Ansicht, la ligne reste muette
+              <TeamPerson key={p.name} an={!!k.onChat && !nurLesen} onClick={() => k.onChat(e, planChatZiel(week, e, p.name))} name={p.name}>
+                <span className={"mx-av sm " + avKlasse(p.name)}>{kuerzel(p.name)}</span>
+                <span><b>{p.name}{p.sakra ? <>{" "}<Emo z="⭐" /></> : ""}{p.auto ? <>{" "}<Emo z="🚗" /></> : ""}</b><small>{p.sakra ? funktionAnzeige(p.funktion, p.zweitfunktion) + " · Sakra" : mitFunktionsName(p.funktion, p.zweitfunktion)}{p.tel ? ` · ${p.tel}` : ""}</small></span></TeamPerson>
             ))}
           </div>
         )}

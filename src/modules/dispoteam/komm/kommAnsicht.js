@@ -213,7 +213,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   for (const b of Array.isArray(baustellen) ? baustellen : []) {
     const f = b && b.faden; if (!f || !f.id) continue;
     const l = b.letzte || null;
-    dms.push({ id: "bs:" + f.id, konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : GRP.site, ikone: "site",
+    dms.push({ id: "bs:" + f.id, konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : avatarFarbe(f.baustelle || f.id), ikone: "site",   // KOMM-12 (Wilfrid : « pourquoi les couleurs ne sont pas là ? ») : chaque chantier SA couleur
       ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: l && l.wer ? l.wer + ": " : "", mein: false,
       pv: l ? (l.zurueckgezogen ? "Nachricht zurückgezogen" : String(l.text || (l.dateiName ? "📎 " + l.dateiName : ""))) : (f.zeitraumLabel || ""),
       u: Number(b.u) || 0, urg: false, pin: false, archiviert: !!f.archiviert });
