@@ -147,11 +147,11 @@ export function sdOhneAbgleich(sdRoh) {
 //    nachtDeckelAb            — ④ NZ höchstens 6 h, Pause nur über Mitternacht
 //    feiertagGanzeSchichtAb   — ⑤ FZ auf die ganze am Feiertag beginnende Schicht
 //    werkstudentOhneZulagenAb — ⑥ Werkstudent ohne Zuschläge / VMA
-//    vmaAussendienstAb        — ⑦ VMA Außendienst 25 € auf Code 999
+//    vmaAussendienstAb        — ⑦ VMA Außendienst (8 €, Wilfrid) auf Code 999
 // ============================================================
 export const LN_OPT_AB = "2026-12-01";
 export const LN_OPT_FELDER = Object.freeze(["azkVortragenAb", "minijobDeckelAb", "pauseSchichtmodellAb", "nachtDeckelAb",
-  "feiertagGanzeSchichtAb", "werkstudentOhneZulagenAb", "vmaAussendienstAb"]);
+  "feiertagGanzeSchichtAb", "werkstudentOhneZulagenAb", "vmaAussendienstAb", "mindestGrundAb"]);   // 09.11.2026 abends : ⑨ mindestGrundAb (Grund unter 8 h)
 /** Der Stichtag eines Vorschlags : eigenes Feld → « aus » (Abgleich aus) → 01.12.2026. */
 export function lnOptAb(sd, feld) {
   const eigen = lesbar(sd && feld ? sd[feld] : "");

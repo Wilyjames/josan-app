@@ -240,7 +240,7 @@ export function azkEntscheidUebersicht({ monat, sd, einsaetze = [], kategorienJe
     if (!a.folgemonat) continue;
     const geld = (x) => (x && x.auszahlung && x.auszahlung.art === "folgemonat" ? x.auszahlung : { betrag: 0, aufbauEuro: 0, abbauEuro: 0, vormonatEuro: 0 });
     const ga = geld(a), gb = geld(b);
-    const imKontoFolge = azkImKontoGilt(sd, folgemonat);   // LN-OPTIMIERUNG ① : ab 12.2026 « vortragen »
+    const imKontoFolge = azkImKontoGilt(sd, folgemonat, ma);   // LN-OPTIMIERUNG ① : ab 12.2026 « vortragen »
     const einbehalten = R2(a.einbehalten != null ? a.einbehalten : a.aufbau);
     out.push({ maId: ma.id, name: ma.name, grundlohn: +a.grundlohn || 0, soll: R2(a.soll), ist: R2(a.ist), nichtGefuehrt: !!a.nichtGefuehrt,
       saldoVor: R2((+a.vormonat || 0) + (+a.korrektur || 0)), neu: R2(a.neu), neuVorschlag: R2(b.neu),

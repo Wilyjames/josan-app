@@ -28,9 +28,9 @@
 //                                Schicht vom Vorabend nicht. (SZ bleibt anteilig am Sonntag.)
 //   ⑥ WERKSTUDENT_OHNE_ZULAGEN — Q6 : Werkstudent ohne Zuschläge und ohne VMA ; die Vertragsart
 //                                « werkstudent_80_mz » (Feld `mitZulagen`) schaltet sie wieder ein.
-//   ⑦ VMA_AUSSENDIENST_EUR     — Q7 : 25 € je Tag mit Code 999, der als Außendienst markiert ist
+//   ⑦ VMA_AUSSENDIENST_EUR     — Q7 : 8 € (Wilfrid ; `sd.vmaAussendienstEur`) je Tag mit Code 999, als Außendienst markiert
 //                                (`e.aussendienst === true` oder `sd.aussendienst[maId]` = Liste « YYYY-MM-DD »
-//                                bzw. « immer ») ; statt der 8 € — nie doppelt. 0 = aus.
+//                                bzw. « immer ») ; statt des Baustellen-VMA — nie doppelt, auch unter 8 h. 0 = aus.
 //
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
@@ -39,14 +39,18 @@ import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js";
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
-// ---------- Die Schalter (Vorschlag von A) ----------
+// ---------- Die Schalter ----------
+//  09.11.2026 (abends) · ANTWORTEN WILFRIDS AUF DAS QCM : ① A + je Mitarbeiter einstellbar ; ② A ; ③ B (die Pause der
+//  App bleibt — PAUSE_AUS_SCHICHTMODELL aus, der Code bleibt) ; ④ B (NZ 23–06 ohne Deckel — NZ_MAX_6H aus) ; ⑤ A ;
+//  ⑥ Werkstudent A ; ⑦ VMA Außendienst 8 € (nicht 25), global einstellbar (`sd.vmaAussendienstEur`).
 export const AZK_STANDARD_VORTRAGEN = true;
+export const AZK_MODUS_JE_MA = true;
 export const MINIJOB_REST_INS_AZK = true;
-export const PAUSE_AUS_SCHICHTMODELL = true;
-export const NZ_MAX_6H = true;
+export const PAUSE_AUS_SCHICHTMODELL = false;
+export const NZ_MAX_6H = false;
 export const FZ_GANZE_SCHICHT = true;
 export const WERKSTUDENT_OHNE_ZULAGEN = true;
-export const VMA_AUSSENDIENST_EUR = 25;
+export const VMA_AUSSENDIENST_EUR = 8;
 
 // ---------- Die Zahlen dazu ----------
 export const MINIJOB_GRENZE_EUR = 603;
@@ -65,12 +69,35 @@ export function lnOptGilt(sd, feld, datum) {
 }
 
 // ---------- ① AZK ----------
+export const AZK_MODI = Object.freeze(["vortragen", "auszahlen"]);
+/** Der AZK-Modus EINES Mitarbeiters (Wilfrid, 09.11.2026 : « réglable par Mitarbeiter, défaut vortragen ») :
+ *  `sd.azkModus[maId]` (der Schirm Lohn › AZK schreibt dort), sonst `ma.azkModus` ; "" = Standard. */
+export function azkModusVon(sd, ma) {
+  const karte = sd && sd.azkModus && typeof sd.azkModus === "object" ? sd.azkModus : null;
+  const roh = (karte && ma && ma.id != null ? karte[ma.id] : null) ?? (ma ? ma.azkModus : null);
+  const m = clean(roh == null ? "" : roh).toLowerCase();
+  return AZK_MODI.includes(m) ? m : "";
+}
 /** Bleibt der Aufbau des Vormonats in diesem Monat im Konto (Vorschlag 0 statt « alles auszahlen ») ?
- *  `sd.azkImKontoAb` (Stammdaten, gesetzt) entscheidet allein ; sonst ab dem 01.12.2026 « vortragen ». */
-export function azkImKontoGilt(sd, monat) {
-  if (lnAbgleichGilt(sd, "azkImKontoAb", monat)) return true;
+ *  Vor dem 01.12.2026 : wie bisher. Ab dann : der Modus des Mitarbeiters ; ohne ihn `sd.azkImKontoAb`
+ *  (gesetzt) ; sonst « vortragen ». */
+export function azkImKontoGilt(sd, monat, ma = null) {
+  const alt = lnAbgleichGilt(sd, "azkImKontoAb", monat);
+  if (!lnOptGilt(sd, "azkVortragenAb", monat)) return alt;
+  const modus = AZK_MODUS_JE_MA ? azkModusVon(sd, ma) : "";
+  if (modus) return modus === "vortragen";
+  if (alt) return true;
   if (sd && clean(sd.azkImKontoAb == null ? "" : sd.azkImKontoAb) !== "") return false;
-  return AZK_STANDARD_VORTRAGEN && lnOptGilt(sd, "azkVortragenAb", monat);
+  return AZK_STANDARD_VORTRAGEN;
+}
+/** Der Schreiber des Schirms : `sd.azkModus[maId]` setzen ("" = zurück zum Standard). Rend die neuen Stammdaten. */
+export function azkModusSetzen(sd, maId, modus) {
+  const m = AZK_MODI.includes(modus) ? modus : "";
+  const karte = { ...((sd && sd.azkModus) || {}) };
+  if (m) karte[maId] = m; else delete karte[maId];
+  const neu = { ...(sd || {}) };
+  if (Object.keys(karte).length) neu.azkModus = karte; else delete neu.azkModus;
+  return neu;
 }
 
 // ---------- ② Minijob ----------
@@ -175,9 +202,25 @@ export function werkstudentOhneZulagen(ma, sd, datum, vertragsartVon = null) {
 }
 
 // ---------- ⑦ VMA Außendienst ----------
+/** Der Tagessatz Außendienst : `sd.vmaAussendienstEur` (Lohn › Konditionen), sonst VMA_AUSSENDIENST_EUR (8 €). 0 = aus. */
+export function vmaAussendienstEur(sd) {
+  const roh = sd ? sd.vmaAussendienstEur : null;
+  if (roh != null && roh !== "") { const n = Number(String(roh).replace(",", ".")); if (Number.isFinite(n) && n >= 0 && n <= 100) return Math.round(n * 100) / 100; }
+  return VMA_AUSSENDIENST_EUR;
+}
+export function vmaAussendienstEurSetzen(sd, wert) {
+  const neu = { ...(sd || {}) };
+  const s = String(wert == null ? "" : wert).trim().replace(",", ".");
+  if (s === "") { delete neu.vmaAussendienstEur; return neu; }
+  const n = Number(s);
+  if (!Number.isFinite(n) || n < 0 || n > 100) return null;
+  neu.vmaAussendienstEur = Math.round(n * 100) / 100;
+  return neu;
+}
 export const istAussendienstCode = (fn) => { const s = String(fn == null ? "" : fn).trim(); return s.slice(0, 3) === VMA_AUSSENDIENST_CODE && !/^\d{4}/.test(s); };
 /** Ist dieser Tag als Außendienst markiert ? Das Einsatz-Feld, sonst die Stammdaten-Karte `sd.aussendienst`. */
 export function aussendienstMarkiert(sd, ma, e, tagIso) {
+  if (!AUSSENDIENST_MARKIERUNG) return false;
   if (e && e.aussendienst === true) return true;
   const karte = sd && sd.aussendienst;
   if (!karte || typeof karte !== "object" || !ma || ma.id == null) return false;
@@ -187,22 +230,24 @@ export function aussendienstMarkiert(sd, ma, e, tagIso) {
 }
 /** Der VMA-Satz des Tages für einen Außendienst-Einsatz (Code 999, markiert, ab Stichtag), sonst 0. */
 export function vmaAussendienstSatz(sd, ma, e, tagIso, funktion = null) {
-  if (!(VMA_AUSSENDIENST_EUR > 0)) return 0;
+  const satz = vmaAussendienstEur(sd);
+  if (!(satz > 0)) return 0;
   if (!istAussendienstCode(funktion != null ? funktion : e && e.funktion)) return 0;
   if (!aussendienstMarkiert(sd, ma, e, tagIso) || !lnOptGilt(sd, "vmaAussendienstAb", tagIso)) return 0;
-  return VMA_AUSSENDIENST_EUR;
+  return satz;
 }
 /** Der Nachweis : die Tageszeilen eines markierten 999-Tages tragen den Außendienst-VMA (die erste Zeile des
  *  Tages, die übrigen 0), statt der 8 €. `erlaubt(tag)` : der Vertrag ; `zahlt(tag)` : Regime « auszahlung ». */
 export function vmaAussendienstZeilen(zeilen, { sd, ma, erlaubt = () => true, zahlt = () => true } = {}) {
-  if (!(VMA_AUSSENDIENST_EUR > 0) || !Array.isArray(zeilen)) return 0;
+  const tagesSatz = vmaAussendienstEur(sd);
+  if (!(tagesSatz > 0) || !Array.isArray(zeilen)) return 0;
   const tage = new Map();
   for (const z of zeilen) if (z && z.art === "einsatz") { const l = tage.get(z.datum) || []; l.push(z); tage.set(z.datum, l); }
   let n = 0;
   for (const [tag, l] of tage) {
     const ad = l.some((z) => vmaAussendienstSatz(sd, ma, { aussendienst: z.aussendienst === true }, tag, z.buero === true ? VMA_AUSSENDIENST_CODE : z.code) > 0);   // `buero` : die Zeile des Codes 999 (mindestZeileIstBuero)
     if (!ad) continue;
-    const satz = erlaubt(tag) ? VMA_AUSSENDIENST_EUR : 0;
+    const satz = erlaubt(tag) ? tagesSatz : 0;
     l.forEach((z, i) => { z.vma = i === 0 ? satz : 0; z.vmaZahlt = i === 0 && satz > 0 && !!zahlt(tag); z.vmaAussendienst = true; });
     n++;
   }
@@ -213,4 +258,50 @@ export function vmaAussendienstZeilen(zeilen, { sd, ma, erlaubt = () => true, za
 export function vmaAussendienstSumme(zeilen, nurGezahlt = false) {
   if (!Array.isArray(zeilen) || !zeilen.some((z) => z && z.vmaAussendienst)) return null;
   return rund2(zeilen.reduce((s, z) => s + (z && z.vma && (!nurGezahlt || z.vmaZahlt) ? +z.vma : 0), 0));
+}
+
+// ---------- ⑦b Der Außendienst-Knopf (Wilfrid, Korrektur 09.11.2026) ----------
+//  « un BOUTON pour marquer un jour Außendienst » : der Knopf in der Tageszeile des Nachweises (Baustelle UND Büro)
+//  schreibt `sd.aussendienst[maId]` (Liste « YYYY-MM-DD »). AUSSENDIENST_MARKIERUNG = false : keine Markierung zählt
+//  mehr (der VMA Außendienst fällt weg, die Tage rechnen wie bisher).
+export const AUSSENDIENST_MARKIERUNG = true;
+/** Die markierten Tage eines Mitarbeiters (Liste) ; « immer » / true = null (jeder Tag). */
+export function aussendienstTage(sd, maId) {
+  const x = sd && sd.aussendienst && typeof sd.aussendienst === "object" ? sd.aussendienst[maId] : null;
+  if (x === true || (typeof x === "string" && clean(x).toLowerCase() === "immer")) return null;
+  return Array.isArray(x) ? x.map((t) => String(t == null ? "" : t).slice(0, 10)).filter((t) => /^\d{4}-\d{2}-\d{2}$/.test(t)) : [];
+}
+/** Kann der Knopf an dieser Zeile stehen ? Ein 999-Tag (Baustelle : `buero` / Code 999) oder ein Büro-Tag, ab Stichtag. */
+export function aussendienstKnopfZeile(sd, z) {
+  if (!AUSSENDIENST_MARKIERUNG || !z || !z.datum) return false;
+  const ok = (z.art === "einsatz" && (z.buero === true || istAussendienstCode(z.code))) || (z.art === "kategorie" && z.kategorie === "buero");
+  return ok && lnOptGilt(sd, "vmaAussendienstAb", z.datum);
+}
+/** Schaltet den Tag um ; gibt die neuen Stammdaten zurück, oder null (« immer » : nichts umzuschalten). */
+export function aussendienstUmschalten(sd, maId, tagIso) {
+  const t = String(tagIso == null ? "" : tagIso).slice(0, 10);
+  if (maId == null || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return null;
+  const alt = aussendienstTage(sd, maId); if (alt == null) return null;
+  const liste = alt.includes(t) ? alt.filter((x) => x !== t) : [...alt, t].sort();
+  const karte = { ...((sd && sd.aussendienst && typeof sd.aussendienst === "object") ? sd.aussendienst : {}) };
+  if (liste.length) karte[maId] = liste; else delete karte[maId];
+  const neu = { ...(sd || {}) };
+  if (Object.keys(karte).length) neu.aussendienst = karte; else delete neu.aussendienst;
+  return neu;
+}
+/** Der Büro-Nachweis : die Büro-Zeile eines markierten Tages trägt den VMA Außendienst (eine je Tag) — ausser der
+ *  Tag trägt ihn schon an einer Baustellen-Zeile (nie doppelt). */
+export function vmaAussendienstBueroZeilen(zeilen, { sd, ma, erlaubt = () => true, zahlt = () => true } = {}) {
+  const tagesSatz = vmaAussendienstEur(sd);
+  if (!(tagesSatz > 0) || !Array.isArray(zeilen)) return 0;
+  const gesehen = new Set(zeilen.filter((z) => z && z.art === "einsatz" && z.vmaAussendienst).map((z) => z.datum));
+  let n = 0;
+  for (const z of zeilen) {
+    if (!z || z.art !== "kategorie" || z.kategorie !== "buero" || gesehen.has(z.datum)) continue;
+    if (!(vmaAussendienstSatz(sd, ma, { aussendienst: z.aussendienst === true }, z.datum, VMA_AUSSENDIENST_CODE) > 0)) continue;
+    gesehen.add(z.datum);
+    const satz = erlaubt(z.datum) ? tagesSatz : 0;
+    z.vma = satz; z.vmaZahlt = satz > 0 && !!zahlt(z.datum); z.vmaAussendienst = true; n++;
+  }
+  return n;
 }
