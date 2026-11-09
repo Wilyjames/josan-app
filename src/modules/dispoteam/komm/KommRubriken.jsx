@@ -5,7 +5,7 @@
 //  Les décisions (Anträge), le fil d'un Postfach et la cible d'une Mitteilung
 //  restent sur leurs écrans de prod (`go`) : mêmes droits, mêmes portes.
 // ============================================================
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, DISPO_ALLOW } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
@@ -18,7 +18,7 @@ import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css"; import "./kommZiele.css";
 import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
-import PostfachAktionen from "./PostfachAktionen.jsx";
+import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
 import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, antraegeNachDienst, aufgabeZeile, profilRechteSatz, anforderungUnterzeile, eigeneAbteilungen } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
@@ -65,7 +65,7 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
   </>;
 }
 
-export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [], nurLesen = true, toast = null }) {
+export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [], nurLesen = true, toast = null, onSchreiben = null, go = null, ansichten = null }) {
   // B4 (KOMM-DESIGN-9) : « ⋮ Aktionen » d'une personne (postfachAktionen.js, 270100 + 270700) ; absent sous Nur-Ansicht (défaut fermé).
   const [akte, setAkte] = useState(null);
   // E3 (KOMM-DESIGN-9) : sous le nom, la fonction de l'homme (Stammdaten : funktion / zweitfunktion), puis ses non-lus (postPanel).
@@ -78,7 +78,9 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   const lead = !meine.length ? "Dein Profil " + rolle + " hat kein Abteilungs-Postfach."
     : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (eigene.length ? " (bei dir: " + eigene.join(", ") + ")." : ".")   // E2 : le texte de postPanel
       : "Dein Profil " + rolle + " bekommt die Post an: " + meine.join(", ") + ".";
-  if (akte) return <PostfachAktionen maId={akte.id} wer={akte.wer || akte.id} funktion={funktionVon(akte)} nurLesen={nurLesen} toast={toast} onZurueck={() => setAkte(null)} />;
+  const telVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer))); return m && m.tel ? anrufHref(m.tel) : ""; };
+  if (akte) return <PostfachAktionen maId={akte.id} wer={akte.wer || akte.id} funktion={funktionVon(akte)} nurLesen={nurLesen} toast={toast} onZurueck={() => setAkte(null)}
+    onSchreiben={onSchreiben && akte.id ? () => onSchreiben(akte.id) : null} tel={telVon(akte)} go={go} ansichten={ansichten} />;
   return <>
     <div className="lh"><h1>{tt("Postfach")}</h1></div>
     <div className="pf-role"><span className="sel rolesel"><Ic n="person" /><span>{tt(rolle)}</span></span><small>{tt("Angemeldet als")}</small></div>
@@ -184,8 +186,9 @@ function MarkiertListe({ nurLesen = true, onZurueck, toast = null }) {
   </>;
 }
 
-export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, nurLesen = true, toast = null }) {
+export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, fadenWand = {}, setFadenWand = null, chats = [], nurLesen = true, toast = null }) {
   const [markiert, setMarkiert] = useState(false);
+  const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (Wilfrid) : le fond d'UNE conversation se choisit ICI, pas dans le fil
   if (markiert) return <MarkiertListe nurLesen={nurLesen} onZurueck={() => setMarkiert(false)} toast={toast} />;
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>
@@ -194,7 +197,12 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null,
       <div className="km-einst">
         <button type="button" role="switch" aria-checked={pushStatus === "aktiv"} className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} title={pushStatus === "aktiv" && !onPushAus ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" aria-hidden="true" data-an={pushStatus === "aktiv" ? "1" : undefined} /></button>
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
-          <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div></div>
+          <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div>
+          {setFadenWand && chats.length > 0 && <div className="km-einst-faden" data-anker="team.set.faden-wand">
+            <label className="sel"><Ic n="chats" /><JosanWahl aria-label={tt("Chat wählen")} value={fadenId} onChange={(e) => setFadenId(e.target.value)} data-anker="team.set.faden-wand.chat">
+              <option value="">{tt("Hintergrund für einen Chat …")}</option>{chats.map((c) => <option key={c.id} value={c.id}>{c.titel}{fadenWand[c.id] ? " ●" : ""}</option>)}</JosanWahl></label>
+            {fadenId && <div className="wsw">{[["", "Standard"], ...WALLS.map((w, i) => [w, tt("Hintergrund") + " " + (i + 1)])].map(([w, l]) => <button key={w || "std"} type="button" className={w ? undefined : "km-wsw-std"} style={w ? { "--c": w } : undefined} aria-pressed={(fadenWand[fadenId] || "") === w} aria-label={tt(l)} title={tt(l)} onClick={() => setFadenWand(fadenId, w)} data-anker={"team.set.faden-wand." + (w ? WALLS.indexOf(w) : "std")} />)}</div>}
+          </div>}</div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>
         {!nurLesen && <button type="button" className="tgl" onClick={() => setMarkiert(true)} data-anker="team.set.markiert"><Ic n="star" /><span className="grow">{tt("Markierte Nachrichten")}</span></button>}
       </div></div>

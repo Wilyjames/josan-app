@@ -68,7 +68,7 @@ function Zeile({ r, onOeffne, heute = false }) {
   return (
     <button type="button" className={r.ungelesen > 0 ? "mx-trow mx-team-unread" : "mx-trow"} data-a="w-open" data-v={r.id} data-heute={heute ? "" : undefined} onClick={() => onOeffne(r)} style={{ "--c": c, "--c2": c2 }}>
       <span className="mx-cav" data-ikone={soft ? r.motiv : undefined} style={{ "--c": c, "--c2": c2 }}>
-        <I d={soft && r.ikone ? r.ikone : IKONE[r.art] || IKONE.gruppe} />
+        {r.bild ? <img className="mx-cav-bild" src={r.bild} alt="" /> : <I d={soft && r.ikone ? r.ikone : IKONE[r.art] || IKONE.gruppe} />}
       </span>
       <span className="mx-tx">
         <span className="mx-l1"><b>{r.titel}{heute && <em className="mx-team-heute" data-anker="ma-team-b1.heute">{"Heute"}</em>}</b><small className={r.ungelesen > 0 ? "mx-team-neu" : undefined}>{r.zeit}</small></span>

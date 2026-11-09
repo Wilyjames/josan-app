@@ -74,6 +74,20 @@ function useKommVollbild() {
     for (const e of document.querySelectorAll(".shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app")) if (e.scrollLeft) e.scrollLeft = 0;
     if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
   }, [an]);
+  // 09.11 · KOMM-12 (Wilfrid : « quand on met le Vollbild, à un moment ça bugue » — la page glisse à gauche, la liste coupée) :
+  // un focus ou un scrollIntoView faisait défiler EN TRAVERS un cadre qui ne doit jamais l'être. Tant que le plein écran est là,
+  // tout défilement horizontal de ces cadres est rendu à 0 au moment même (les bandes faites pour glisser — rail, puces — gardent le leur).
+  useEffect(() => {
+    if (!an || typeof document === "undefined") return undefined;
+    const CADRES = "html, body, .shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app, #komm-maquette #left, #komm-maquette #chat, #komm-maquette #right";
+    const f = (e) => {
+      const t = e.target === document ? document.scrollingElement : e.target;
+      if (t && t.scrollLeft && t.matches && t.matches(CADRES)) t.scrollLeft = 0;
+      if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
+    };
+    document.addEventListener("scroll", f, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", f, { capture: true });
+  }, [an]);
   const setzen = (x) => { schreiben(x); setVoll(x); };
   return { an, bureau, voll, setzen };
 }

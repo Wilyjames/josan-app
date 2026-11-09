@@ -138,3 +138,9 @@ export function schulDatum(iso) {
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
   return isNaN(d) ? iso : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
 }
+
+// 09.11 · KOMM-12 : les écrans de prod d'un Mitarbeiter proposés dans « Aktionen » (PostfachAktionen.jsx), si le profil y a accès.
+export const SCHNELL = Object.freeze([
+  ["plan", "cal", "Einsätze im Plan"], ["abwesenheiten", "sun", "Abwesenheiten"], ["stamm", "person", "Stammdaten"],
+  ["ln", "doc", "Leistungsnachweise"], ["dokumente", "clip", "Dokumente"], ["schulungen", "shield", "Schulungen"],
+]);

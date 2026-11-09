@@ -22,30 +22,17 @@
 //  und jede Entscheidung dort frischt diese Schlange von selbst auf.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { queryClient } from "../../../data/queryClient.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { chatRepository } from "../../chat/repository.js";
 import { DispoFaden } from "../../chat/components/DispoChatFaeden.jsx";
-import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
-import { kraftstoffRepository } from "../../kraftstoff/repository.js";
-import { kraftstoffAusgabeRueckgabe } from "../../kraftstoff/ausgabeRueckgabe.js";
-import { materialRepository } from "../../material/repository.js";
-import { materialAusgabeRueckgabe } from "../../material/ausgabeRueckgabe.js";
-import { lnAusgabeRueckgabe } from "../../ln/ausgabeRueckgabe.js";
-import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
-import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository } from "../../unterkunft/repository.js";
-import { neueAnfragen } from "../../unterkunft/ukBedarf.js";
-import { REGELN_STANDARD } from "../../unterkunft/logic.js";
-import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
-import { notationRepository } from "../../notation/repository.js";
 import {
   ARTEN, anfragenWarteschlange, filtereWarteschlange, warteschlangeZahlen,
   gruppiereWarteschlange, wartetSeitText, warteKurz, initialen,
 } from "../warteschlange.js";
-import { BEREICH_SPEICHER, leseBereich, mzBereichMelden } from "../bereichSignal.js";   // AUD-D05-G2-006 : le Chat se lit à l'ouverture des Nachrichten
+import { BEREICH_SPEICHER, leseBereich, mzBereichMelden } from "../bereichSignal.js"; import { useQuellen } from "../useAnfragen.js";   // AUD-D05-G2-006 : le Chat se lit à l'ouverture des Nachrichten
 
 export const MZ_BEREICHE = [
   { id: "anfragen", icon: "inbox", titel: "Anfragen der Mitarbeiter", unter: "Was ein Mitarbeiter von dir erwartet — nach Dringlichkeit, mit einem Klick erledigt.", segs: ["anfragen"] },
@@ -56,52 +43,7 @@ const REITER_LABEL = { anfragen: "Eine Schlange für alles", nachrichten: "Chat 
 
 const merkeBereich = (v) => { try { globalThis.localStorage && globalThis.localStorage.setItem(BEREICH_SPEICHER, v); } catch { /* gerätelokal */ } };
 
-/** `undefined` solange nicht gelesen (n°450 : nie « nichts offen » vortäuschen). */
-const gelesen = (q, f) => (q.isSuccess && q.data != null ? f(q.data) : undefined);
-
-function useQuellen({ arten, drole, michId, marke, data, msgs, antraege, lnState }) {
-  const an = (a) => arten.includes(a);
-  const weeks = (data && data.weeks) || null;
-  const sd = (data && data.stammdaten) || null;
-  const qPost = useQuery({ queryKey: ["chat-abt-buero", drole || "?", michId || "?", marke],
-    queryFn: () => chatRepository.abteilungPosteingang({ drole, michId }), enabled: an("nachricht") && !!drole });
-  const qSonst = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"],
-    queryFn: () => sonstigeAntraegeRepository.uebersicht(), enabled: an("antrag") });
-  const qKf = useQuery({ queryKey: ["kraftstoff", "leitstand"], queryFn: () => kraftstoffRepository.leitstand(), enabled: an("kraftstoff") });
-  const qMat = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: an("material") });
-  const qDok = useQuery({ ...dokumenteListeAbfrage(), enabled: an("ln") });
-  const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: an("unterkunft") });
-  const qUkR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen(), enabled: an("unterkunft") });
-  const qNot = useQuery({ queryKey: ["notation", "uebersicht"], queryFn: () => notationRepository.uebersicht(), enabled: an("stellungnahme") });
-
-  const material = useMemo(() => gelesen(qMat, (d) => {
-    const ar = materialAusgabeRueckgabe({ inventar: d.inventar || [], bewegungen: d.bewegungen, rueckgaben: d.rueckgaben || [], weeks: weeks || [], now: new Date() });
-    return ar ? ar.maAnfragen : undefined;
-  }), [qMat.isSuccess, qMat.data, weeks]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const kraftstoff = useMemo(() => gelesen(qKf, (d) => {
-    const ar = kraftstoffAusgabeRueckgabe(d.anfragen);
-    return ar ? ar.maAnfragen : undefined;
-  }), [qKf.isSuccess, qKf.data]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const ln = useMemo(() => {
-    if (!an("ln") || !weeks || !qDok.isSuccess) return undefined;
-    const ar = lnAusgabeRueckgabe(weeks, lnState || {}, sd, qDok.data || null);
-    return ar ? ar.maAnfragen : undefined;
-  }, [arten, weeks, lnState, sd, qDok.isSuccess, qDok.data]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const unterkunft = useMemo(() => {
-    if (!an("unterkunft") || !weeks || !qUk.isSuccess) return undefined;
-    return neueAnfragen({ weeks, unterkuenfte: qUk.data || [], mitarbeiter: baustellenPersonal((sd && sd.mitarbeiter) || []),
-      baustellenAdr: (sd && sd.baustellenAdr) || {}, regeln: qUkR.data || REGELN_STANDARD, wochen: 4 });
-  }, [arten, weeks, sd, qUk.isSuccess, qUk.data, qUkR.data]);   // eslint-disable-line react-hooks/exhaustive-deps
-
-  return {
-    posteingang: gelesen(qPost, (d) => d),
-    mitteilungen: Array.isArray(msgs) ? msgs : undefined,
-    antraege: Array.isArray(antraege) ? antraege : undefined,
-    sonstige: gelesen(qSonst, (d) => d.antraege || []),
-    kraftstoff, material, ln, unterkunft,
-    stellungnahmen: gelesen(qNot, (d) => d.stellungnahmen || []),
-  };
-}
+// 09.11 · KOMM-12 : les lectures de la file (useQuellen) vivent dans ../useAnfragen.js — Team › Anfragen les lit aussi, sans cet écran.
 
 function kopfSatz(zahlen) {
   if (!zahlen.gesamt) return tt("Alles beantwortet — niemand wartet.");

@@ -6,11 +6,16 @@ import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
-import { postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr, schulDatum } from "./postfachAktionen.js";
+import { SCHNELL, postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr, schulDatum } from "./postfachAktionen.js";
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
 
-export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = true, toast = null, onZurueck }) {
+// 09.11 · KOMM-12 (Wilfrid : « les actions sur un Mitarbeiter sont très restreintes, ce n'est que Schulung ») : en tête, les gestes
+// rapides — écrire (son fil dans Team), appeler, et ses écrans de prod (Plan, Abwesenheiten, Stammdaten, LN, Dokumente, Schulungen).
+// Un écran n'est proposé que si le profil y a DÉJÀ accès (`ansichten` = allow de l'hôte) : aucun droit neuf, `go` garde sa porte.
+
+
+export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = true, toast = null, onZurueck, onSchreiben = null, tel = "", go = null, ansichten = null }) {
   const o = { nurLesen };
   const [prot, setProt] = useState(undefined);
   const [pruef, setPruef] = useState([]);
@@ -46,6 +51,13 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
     <div className="lh sub"><button type="button" className="ib" onClick={onZurueck} aria-label={tt("Zurück")} data-anker="team.akte.zurueck"><Ic n="back" /></button><h1>{wer} · {tt("Aktionen")}</h1></div>
     <div className="list km-rubrik km-flaeche ak-db km-akte" data-anker="team.akte">
       {funktion && <p className="rq-lead">{tt(funktion)}</p>}
+      <div className="ak-h">{tt("SCHNELLAKTIONEN")}</div>
+      <div className="km-akte-schnell" data-anker="team.akte.schnell">
+        {onSchreiben && <button type="button" className="km-as" onClick={onSchreiben} data-anker="team.akte.schreiben"><Ic n="chats" /><span>{tt("Nachricht schreiben")}</span></button>}
+        {tel && <a className="km-as" href={tel} data-anker="team.akte.anrufen"><Ic n="phone" /><span>{tt("Anrufen")}</span></a>}
+        {typeof go === "function" && SCHNELL.filter(([v]) => Array.isArray(ansichten) && ansichten.includes(v)).map(([v, i, l]) => (
+          <button key={v} type="button" className="km-as" onClick={() => go(v)} data-anker={"team.akte.geh." + v}><Ic n={i} /><span>{tt(l)}</span></button>))}
+      </div>
       <div className="ak-h">{tt("CHECK-IN-PROTOKOLL")}</div>
       {prot === undefined && <div className="empty-l" aria-busy="true">{tt("Wird geladen …")}</div>}
       {prot === null && <div className="empty-l">{tt("Check-in-Protokoll gerade nicht lesbar")}</div>}

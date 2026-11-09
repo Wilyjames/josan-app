@@ -16,7 +16,7 @@ const navFuer = (allow) => [["KOMMUNIKATION", NAV_PROD[0][1].filter(([v]) => all
 
 // ORDRE DE WILFRID 08.11 23:52Z : « Mitteilungen löschen partout… Team le remplace ». Mitteilungen n'est plus ni carte, ni onglet de
 // Team, ni entrée du menu. Audit de parité (A, 09.11) : rien ne se perd — la file des Anfragen, le Baustellen-Chat, le Posteingang des
-// Abteilungen, les Nachrichten MA↔Dispo (MsgsView) et le Schwarzes Brett vivent dans Team › Anfragen (portail d'App), et toute cible
+// Abteilungen, les Nachrichten MA↔Dispo (MsgsView) et le Schwarzes Brett vivent dans Team (09.11 : rendus par Team lui-même, plus de portail d'App), et toute cible
 // {view:"msgs"} ouvre Team › Anfragen. Les bancs ci-dessous gardent ce qu'ils protégeaient : 6 cartes, Team en tête, Anträge à sa place.
 describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () => {
   it("la bande montre 6 cartes, Team en tête, Anträge à sa place de prod, sans Mitteilungen", () => {
@@ -45,10 +45,14 @@ describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () =
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toContain('["msgs","Mitteilungen"');
     expect(app).toMatch(/if\(sitzung\.ansicht==="msgs"&&allow\.includes\("showroom"\)\)\{setView\("showroom"\);setAnfrAuf\(n=>n\+1\);\}/);
-    expect(app).toMatch(/view==="showroom"&&anfrZiel&&createPortal\(<div className="mz-mod"/);
     const team = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
+    // 09.11 (Wilfrid : « dans Team tout l'ancien système doit disparaître… tout ce qui est communication ne doit plus utiliser l'ancien
+    //  système ») : Team › Anfragen n'accueille PLUS le portail de la MitteilungenZentrale ; la file est rendue par Team lui-même.
+    expect(team).not.toMatch(/ref=\{anfr\}/);
+    expect(team).toMatch(/panel === "anfr"\) links = <Suspense fallback=\{null\}><AnfragenRubrik /);
+    expect(team).toMatch(/panel === "anfr" \? <Suspense fallback=\{null\}><AnfrageDetail z=\{anfWahl\}/);
+    expect(team).toMatch(/if \(anfrAuf && anfr\) \{ setPanel\("anfr"\)/);
     expect(team).toContain('{rb("anfr", "Anfragen")}');
-    expect(team).toMatch(/panel === "anfr" && anfr && \(anfrVoll \|\| !mobil\) \? <section className="km-postfach-voll" data-anker="team\.anfragen\.voll"/);
     expect(team).toMatch(/panel === "post" && postFaden \? <section className="km-postfach-voll" data-anker="team\.postfach\.faden"/);
     for (const v of ["showroom", "antr", "wa", "unbest", "durchfuehrung", "abwesenheiten"]) expect(app.includes(`view==="${v}"&&`), v).toBe(true);
   });

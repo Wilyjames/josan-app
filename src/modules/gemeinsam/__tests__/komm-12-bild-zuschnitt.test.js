@@ -54,4 +54,11 @@ describe("KOMM-12 · recadrer la photo de groupe, sans noircir", () => {
       expect(s, f).not.toMatch(/compressImage\(f, 256, 0\.85\)/);
     }
   });
+  it("Wilfrid (« trop petit ») : le carré de recadrage suit l'écran, de 240 à 440 px (plus 260 figé)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../BildZuschnitt.jsx", import.meta.url), "utf8");
+    expect(src).toContain("Math.max(240, Math.min(440, window.innerWidth - 64, window.innerHeight - 300))");
+    expect(src).not.toMatch(/const V = 260/);
+    expect(src).toContain("style={{ ...S.feld, width: V, height: V }}");
+  });
 });

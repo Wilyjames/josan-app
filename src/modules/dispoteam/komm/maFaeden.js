@@ -1,0 +1,57 @@
+// ============================================================
+//  09.11.2026 · KOMM-12 — Wilfrid : « on doit avoir la liste de tous les Mitarbeiter dans Team côté Dispo, on doit pouvoir
+//  écrire à n'importe quel Mitarbeiter ; Neue Nachricht doit montrer n'importe quel Mitarbeiter ».
+//  Pur. Le fil Dispo ↔ Mitarbeiter est CELUI de l'ancien écran « Nachrichten » (MsgsView, App.jsx) : les `msgs` de l'app
+//  ({ maId, from: "dispo"|"ma", topic, text, ts, rd, rm }), lus par le Mitarbeiter dans Team › « Disposition ».
+//  Mêmes portes : un profil ne voit et n'écrit que SES thèmes (ROLE_TOPICS / themenVon, passés en `themen`) — aucun droit neuf.
+// ============================================================
+import { TOPICS, msgTopic } from "../../../lib/roles.js";
+
+/** L'id de ligne Team d'un Mitarbeiter, et l'inverse. */
+export const maZeilenId = (maId) => "ma:" + String(maId || "");
+export const maIdAus = (id) => (String(id || "").startsWith("ma:") ? String(id).slice(3) : "");
+
+/** Les thèmes permis : `[]` = aucun (≠ « tous ») ; non-tableau = tous (même règle que MsgsView). */
+export const erlaubteThemen = (themen) => (Array.isArray(themen) ? themen : Object.keys(TOPICS));
+
+/** Le fil d'un Mitarbeiter, trié, limité aux thèmes permis. */
+export function maFaden(msgs, maId, themen) {
+  const t = erlaubteThemen(themen);
+  return (Array.isArray(msgs) ? msgs : []).filter((m) => m && m.maId === maId && t.includes(msgTopic(m)))
+    .slice().sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
+}
+
+/** Les lignes Team : un Mitarbeiter par fil qui a au moins un message visible. → [{ ma, letzte, u }] */
+export function maFaedenListe(mitarbeiter, msgs, themen) {
+  const t = erlaubteThemen(themen);
+  const je = new Map();
+  for (const m of Array.isArray(msgs) ? msgs : []) {
+    if (!m || !m.maId || !t.includes(msgTopic(m))) continue;
+    const e = je.get(m.maId) || { letzte: null, u: 0 };
+    if (!e.letzte || String(m.ts || "") > String(e.letzte.ts || "")) e.letzte = m;
+    if (m.from === "ma" && !m.rd) e.u += 1;
+    je.set(m.maId, e);
+  }
+  const mas = Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  return [...je.entries()].map(([id, e]) => ({ ma: mas.find((x) => x && x.id === id) || { id, name: (e.letzte && e.letzte.name) || id }, ...e }));
+}
+
+/** Le message Dispo → Mitarbeiter, à la forme exacte de MsgsView. */
+export function maNachricht({ ma, text, topic, von, id, jetzt = new Date() }) {
+  return { id, maId: ma.id, name: ma.name || "", from: "dispo", von: von || "Disposition", topic: topic || "allgemein", text, ts: jetzt.toISOString(), rd: true, rm: false };
+}
+
+/** Lire le fil : les messages du Mitarbeiter (thèmes permis) passent à rd:true. Rend la même liste si rien ne change. */
+export function maGelesen(msgs, maId, themen) {
+  const t = erlaubteThemen(themen);
+  const offen = (m) => m && m.maId === maId && m.from === "ma" && !m.rd && t.includes(msgTopic(m));
+  const liste = Array.isArray(msgs) ? msgs : [];
+  return liste.some(offen) ? liste.map((m) => (offen(m) ? { ...m, rd: true } : m)) : liste;
+}
+
+/** Recherche dans l'annuaire des Mitarbeiter (Neuer Chat). */
+export function maSuche(mitarbeiter, q) {
+  const s = String(q || "").trim().toLowerCase();
+  return (Array.isArray(mitarbeiter) ? mitarbeiter : []).filter((m) => m && m.id && m.name && (!s || String(m.name).toLowerCase().includes(s)))
+    .slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+}

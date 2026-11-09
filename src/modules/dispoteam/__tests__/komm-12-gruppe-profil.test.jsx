@@ -76,7 +76,9 @@ describe("KOMM-12 · le profil d'un groupe", () => {
     // la lecture seule ferme les deux d'un coup
     expect(KT).toMatch(/const gruppeVerwalten = nurLesen \? null/);
     expect((KT.match(/createPortal\(/g) || []).length).toBe(1);
-    expect(KT).toMatch(/\(gVerw \|\| dgVerw\) && !nurLesen && createPortal\(/);
+    // 09.11 (Wilfrid : « changer la photo de ce groupe et le renommer », Alle Mitarbeiter) : une TROISIÈME fenêtre, même portail unique
+    expect(KT).toMatch(/\(gVerw \|\| dgVerw \|\| alleVerw\) && !nurLesen && createPortal\(/);
+    expect(KT).toMatch(/cur === FIX\.alle && alleProf && alleProf\.darfVerwalten \? \(\) => setAlleVerw\(true\)/);
   });
 
   it("l'écriture passe par les chemins du serveur, jamais par une table en direct", () => {

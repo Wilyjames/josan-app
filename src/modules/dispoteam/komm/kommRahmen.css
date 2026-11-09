@@ -930,3 +930,130 @@ html:not([data-komm-voll]) #komm-maquette.teamapp #rail .rb{flex:none}
 @media (min-width:1600px){
   #komm-maquette.teamapp #msgs,#komm-maquette.teamapp .comp{padding-inline:max(var(--sp-4),(100% - 1240px) / 2)}
 }
+
+/* ---- §25 · KOMM-12 (Wilfrid, 09.11) : le fond d'UNE conversation se choisit dans les Einstellungen (rien dans le fil) ---- */
+#komm-maquette.teamapp .km-einst-faden{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+#komm-maquette.teamapp .km-einst-faden .sel{display:flex;align-items:center;gap:var(--sp-2)}
+#komm-maquette.teamapp .km-einst-faden .wsw button.km-wsw-std{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tm-nacht) 6%,var(--flaeche)) 0 6px,var(--flaeche) 6px 12px)}
+[data-theme=dark] #komm-maquette.teamapp .km-einst-faden .wsw button.km-wsw-std{background:repeating-linear-gradient(135deg,color-mix(in srgb,#fff 8%,var(--flaeche)) 0 6px,var(--flaeche) 6px 12px)}
+#komm-maquette.teamapp .km-einst-faden .wsw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent)}
+
+/* ---- §26 · KOMM-12 (Wilfrid, 09.11) : « Neuer Chat » montre TOUS les Mitarbeiter ; leur fil vit dans Team ---- */
+#komm-maquette.teamapp .km-neu-ma{display:grid;gap:var(--sp-2);margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid color-mix(in srgb,var(--tm-nacht) 7%,transparent)}
+#komm-maquette.teamapp .km-neu-ma-kopf{display:flex;align-items:baseline;gap:var(--sp-2);padding:0 var(--sp-3)}
+#komm-maquette.teamapp .km-neu-ma-kopf b{font-size:var(--fs-md,1rem);font-weight:700}
+#komm-maquette.teamapp .km-neu-ma-kopf small{min-width:22px;padding:1px 8px;border-radius:999px;text-align:center;font-size:var(--fs-xs,.72rem);font-weight:700;
+  background:color-mix(in srgb,var(--tm-name-3) 10%,transparent);color:color-mix(in srgb,var(--tm-name-3) 80%,var(--tm-nacht))}
+#komm-maquette.teamapp .km-neu-ma .search{margin:0 var(--sp-3)}
+#komm-maquette.teamapp .km-neu-ma-liste{display:grid}
+#komm-maquette.teamapp .km-ma-themen{display:flex;gap:var(--sp-2);align-items:center}
+#komm-maquette.teamapp .bub .km-ma-thema{font-size:var(--fs-xs,.72rem);font-weight:650;letter-spacing:.02em;opacity:.7}
+[data-theme=dark] #komm-maquette.teamapp .km-neu-ma{border-top-color:color-mix(in srgb,#fff 8%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .km-neu-ma-kopf small{color:color-mix(in srgb,var(--tm-name-3) 45%,#fff);background:color-mix(in srgb,var(--tm-name-3) 22%,transparent)}
+#komm-maquette.teamapp .m.me .bub .km-ma-thema{color:inherit;opacity:.72}
+
+/* ---- §27 · KOMM-12 (Wilfrid : « bien plus que Schulung ») : les gestes rapides d'un Mitarbeiter, en tuiles multicolores très légères ---- */
+#komm-maquette.teamapp .km-akte-schnell{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-2);margin:var(--sp-1) 0 var(--sp-3)}
+#komm-maquette.teamapp .km-akte-schnell .km-as{--k:var(--tm-name-3);display:flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:var(--sp-2) var(--sp-3);border:0;border-radius:14px;
+  font:inherit;font-size:var(--fs-sm,.85rem);font-weight:600;color:inherit;text-decoration:none;text-align:left;cursor:pointer;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--k) 5%,var(--flaeche)),var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 16%,transparent);transition:background .18s ease,box-shadow .18s ease}
+#komm-maquette.teamapp .km-akte-schnell .km-as svg{flex:none;width:18px;height:18px;color:color-mix(in srgb,var(--k) 80%,var(--tm-nacht))}
+#komm-maquette.teamapp .km-akte-schnell .km-as span{min-width:0;overflow-wrap:break-word}
+#komm-maquette.teamapp .km-akte-schnell .km-as:hover,#komm-maquette.teamapp .km-akte-schnell .km-as:focus-visible{background:color-mix(in srgb,var(--k) 9%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 30%,transparent)}
+#komm-maquette.teamapp .km-akte-schnell .km-as:nth-child(7n+2){--k:var(--st-ok)}
+#komm-maquette.teamapp .km-akte-schnell .km-as:nth-child(7n+3){--k:var(--tm-name-5)}
+#komm-maquette.teamapp .km-akte-schnell .km-as:nth-child(7n+4){--k:var(--tm-name-7)}
+#komm-maquette.teamapp .km-akte-schnell .km-as:nth-child(7n+5){--k:var(--tm-name-9)}
+#komm-maquette.teamapp .km-akte-schnell .km-as:nth-child(7n+6){--k:var(--tm-bordeaux)}
+#komm-maquette.teamapp .km-akte-schnell .km-as:nth-child(7n+7){--k:var(--akzent)}
+[data-theme=dark] #komm-maquette.teamapp .km-akte-schnell .km-as{background:linear-gradient(140deg,color-mix(in srgb,var(--k) 12%,var(--flaeche)),var(--flaeche))}
+[data-theme=dark] #komm-maquette.teamapp .km-akte-schnell .km-as svg{color:color-mix(in srgb,var(--k) 55%,#fff)}
+
+/* ---- §28 · KOMM-12 (captures de Wilfrid : « problèmes de CSS ») ----
+   ① le fil Baustelle / Postfach (DispoFaden) ouvert DANS Team : pleine hauteur, plus de petite carte centrée ; bulles et saisie au rendu Team */
+#komm-maquette.teamapp .km-postfach-voll>.sec.dispo-chat,#komm-maquette.teamapp .km-postfach-voll .sec.dispo-chat{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h{flex:none;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4);border-bottom:1px solid color-mix(in srgb,var(--tm-nacht) 7%,transparent);
+  background:linear-gradient(110deg,color-mix(in srgb,var(--tm-name-3) 4%,var(--flaeche)),color-mix(in srgb,var(--tm-name-5) 3%,var(--flaeche)) 60%,color-mix(in srgb,var(--akzent) 3%,var(--flaeche)))}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-b{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;padding:0}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .bubbles{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4) max(var(--sp-4),(100% - 860px) / 2);overscroll-behavior:contain}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .dayname{align-self:center;margin:var(--sp-2) 0;padding:3px 12px;border-radius:999px;font-size:var(--fs-xs,.72rem);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--tm-nacht);background:var(--flaeche);box-shadow:0 1px 0 color-mix(in srgb,var(--tm-nacht) 6%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--tm-nacht) 8%,transparent)}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .bub{align-self:flex-start;max-width:min(78%,560px);padding:var(--sp-2) var(--sp-3);border-radius:18px 18px 18px 6px;background:var(--flaeche);
+  box-shadow:0 6px 16px -12px rgba(0,0,0,.35),inset 0 0 0 1px color-mix(in srgb,var(--tm-name-3) 12%,transparent)}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .bub.me{align-self:flex-end;border-radius:18px 18px 6px 18px;color:#fff;background:linear-gradient(150deg,var(--tm-nacht),color-mix(in srgb,var(--tm-name-3) 30%,var(--tm-nacht)))}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .bub .bub-m{opacity:.6;font-size:var(--fs-xs,.72rem);text-align:right}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input{flex:none;display:flex;align-items:flex-end;gap:var(--sp-2);margin:0;padding:var(--sp-2) max(var(--sp-3),(100% - 860px) / 2) var(--sp-3);border-top:1px solid color-mix(in srgb,var(--tm-nacht) 6%,transparent);background:var(--flaeche)}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-ta{flex:1;min-height:46px;max-height:140px;resize:none;padding:12px 16px;border:0;border-radius:24px;font:inherit;line-height:1.35;
+  background:color-mix(in srgb,var(--tm-nacht) 4%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tm-nacht) 10%,transparent)}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-ta:focus{outline:0;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--akzent) 60%,transparent)}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-send-row{display:contents}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-send-row>.grow{display:none}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .sendbtn{flex:none;width:46px;height:46px;min-width:46px;padding:0;border:0;border-radius:50%;font-size:1.1rem;color:#fff;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--akzent) 86%,#fff),var(--akzent));box-shadow:0 8px 18px -10px color-mix(in srgb,var(--akzent) 90%,transparent)}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .sendbtn:disabled{opacity:.45;box-shadow:none}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .hint{margin:var(--sp-3) var(--sp-4);border-radius:14px}
+[data-theme=dark] #komm-maquette.teamapp .km-postfach-voll .dispo-chat .bub:not(.me){background:color-mix(in srgb,#fff 5%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 8%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .km-postfach-voll .dispo-chat .bub.me{background:linear-gradient(150deg,color-mix(in srgb,var(--tm-name-3) 45%,#1b2537),#1b2537)}
+[data-theme=dark] #komm-maquette.teamapp .km-postfach-voll .dispo-chat .dayname{color:#eef1f6;box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 10%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-ta{background:color-mix(in srgb,#fff 5%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 10%,transparent);color:inherit}
+[data-theme=dark] #komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h{background:color-mix(in srgb,var(--tm-name-3) 8%,var(--flaeche));border-bottom-color:color-mix(in srgb,#fff 8%,transparent)}
+/* ② les puces des rubriques (Aufgaben, Anträge, Mitteilungen) passent à la ligne au lieu d'être coupées au bord (« Alle · 7 ») */
+#komm-maquette.teamapp :not(#km-kopf)>.chips{flex-wrap:wrap;overflow:visible}
+/* ③ Anträge : le nom et la sorte d'Antrag ne sont plus coupés (« … · Urlaub ») — deux lignes au plus */
+#komm-maquette.teamapp .an-row .l:first-child .nm{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;line-height:1.25}
+#komm-maquette.teamapp .an-row .l:first-child{align-items:flex-start}
+/* ④ Postfach : « Aktionen » à droite de la personne, pas collé à son nom */
+#komm-maquette.teamapp .pf-h{display:flex;align-items:center;gap:var(--sp-2)}
+#komm-maquette.teamapp .pf-h>.grow{flex:1 1 auto;min-width:0}
+#komm-maquette.teamapp .pf-h>.pf-akte{flex:none;margin-left:auto}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input.big{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input .chat-note{flex:1 0 100%}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input .chat-ta{width:auto;min-width:0}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h{flex-wrap:nowrap}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h>.sec-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h>.sec-n:not(:has(>.km-abt-kopf)){display:none}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h>.btn-ghost{flex:none;border-radius:999px}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h>.kf-chip{flex:none}
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-sub{flex:none;padding:var(--sp-2) var(--sp-4);font-size:var(--fs-sm,.82rem);opacity:.8}
+
+/* ---- §29 · KOMM-12 (Wilfrid : « quand on met le Vollbild, à un moment ça bugue ») : en plein écran, rien ne défile en travers ---- */
+html[data-komm-voll],html[data-komm-voll] body,html[data-komm-voll] .shell,html[data-komm-voll] .shell>.main,html[data-komm-voll] .content:has(>#komm-maquette.teamapp){overflow-x:clip}
+html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.teamapp .app{overflow-x:clip}
+
+/* ---- §30 · KOMM-12 (Wilfrid : « Anfragen doit être une partie intégrante de Team ») : la file au dessin de Team ---- */
+#komm-maquette.teamapp .km-anf-dringend{margin-left:auto;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs,.72rem);font-weight:700;
+  color:color-mix(in srgb,var(--tm-bordeaux) 85%,var(--tm-nacht));background:color-mix(in srgb,var(--tm-bordeaux) 10%,transparent)}
+#komm-maquette.teamapp .km-anf-chips .chip{--kc:var(--akzent);border-radius:999px}
+#komm-maquette.teamapp .km-anf-chips .chip:not([aria-pressed="true"]){background:color-mix(in srgb,var(--kc) 5%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc) 22%,transparent)}
+#komm-maquette.teamapp .km-anf-chips .chip[aria-pressed="true"]{color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--kc) 86%,#fff),var(--kc))}
+#komm-maquette.teamapp .km-anf-liste{padding-bottom:var(--sp-4)}
+#komm-maquette.teamapp .km-anf-band{display:flex;align-items:baseline;gap:var(--sp-2);padding:var(--sp-3) var(--sp-3) var(--sp-1);font-size:var(--fs-sm,.82rem)}
+#komm-maquette.teamapp .km-anf-band b{font-weight:750;letter-spacing:.04em;text-transform:uppercase;font-size:var(--fs-xs,.72rem)}
+#komm-maquette.teamapp .km-anf-band small{padding:0 7px;border-radius:999px;font-weight:700;background:color-mix(in srgb,var(--tm-nacht) 6%,transparent)}
+#komm-maquette.teamapp .km-anf-band span{opacity:.6;font-size:var(--fs-xs,.72rem)}
+#komm-maquette.teamapp .km-anf-band.dringend b{color:var(--tm-bordeaux)}
+#komm-maquette.teamapp .km-anf-row .pv{display:flex;align-items:center;gap:6px;min-width:0}
+#komm-maquette.teamapp .km-anf-art{flex:none;font-style:normal;padding:1px 8px;border-radius:999px;font-size:var(--fs-xs,.7rem);font-weight:700;letter-spacing:.02em;
+  color:color-mix(in srgb,var(--c,var(--akzent)) 85%,var(--tm-nacht));background:color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent)}
+#komm-maquette.teamapp .km-anf-row[data-prio="3"] .tm{color:var(--tm-bordeaux);font-weight:700}
+#komm-maquette.teamapp .km-anf-detail{overflow:auto}
+#komm-maquette.teamapp .km-anf-karte{margin:var(--sp-4) max(var(--sp-4),(100% - 720px) / 2);padding:var(--sp-4) var(--sp-5);border-radius:22px;display:grid;gap:var(--sp-3);
+  background:linear-gradient(140deg,color-mix(in srgb,var(--c,var(--akzent)) 5%,var(--flaeche)),color-mix(in srgb,var(--tm-name-5) 3%,var(--flaeche)) 60%,color-mix(in srgb,var(--akzent) 3%,var(--flaeche)));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 16%,transparent),0 18px 40px -30px rgba(0,0,0,.4)}
+#komm-maquette.teamapp .km-anf-karte h2{margin:0;font-size:var(--fs-xl,1.25rem);font-weight:750;overflow-wrap:break-word}
+#komm-maquette.teamapp .km-anf-karte p{margin:0;line-height:1.5;overflow-wrap:break-word}
+#komm-maquette.teamapp .km-anf-art.gross{justify-self:start;padding:3px 12px}
+#komm-maquette.teamapp .km-anf-karte dl{display:grid;grid-template-columns:auto 1fr;gap:4px var(--sp-3);margin:0;font-size:var(--fs-sm,.85rem)}
+#komm-maquette.teamapp .km-anf-karte dt{opacity:.6}
+#komm-maquette.teamapp .km-anf-karte dd{margin:0;font-weight:600}
+#komm-maquette.teamapp .km-anf-acts{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-1)}
+#komm-maquette.teamapp .km-anf-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:0;border-radius:999px;font:inherit;font-weight:650;cursor:pointer;color:inherit;
+  background:color-mix(in srgb,var(--tm-nacht) 6%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tm-nacht) 10%,transparent)}
+#komm-maquette.teamapp .km-anf-btn.pri{color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 80%,#fff),var(--c,var(--akzent)));box-shadow:0 10px 22px -14px var(--c,var(--akzent))}
+#komm-maquette.teamapp .km-anf-btn:disabled{opacity:.5}
+#komm-maquette.teamapp .km-anf-hinweis{font-size:var(--fs-sm,.82rem);opacity:.65}
+[data-theme=dark] #komm-maquette.teamapp .km-anf-karte{background:linear-gradient(140deg,color-mix(in srgb,var(--c,var(--akzent)) 12%,var(--flaeche)),var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 9%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .km-anf-art{color:color-mix(in srgb,var(--c,var(--akzent)) 45%,#fff);background:color-mix(in srgb,var(--c,var(--akzent)) 22%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .km-anf-btn:not(.pri){background:color-mix(in srgb,#fff 7%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 12%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .km-anf-band small{background:color-mix(in srgb,#fff 8%,transparent)}
+#komm-maquette.teamapp .km-anf-detail .chead .av{color:#fff;background:var(--ab)}

@@ -161,11 +161,12 @@ export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen
 /** B10 : Alle Mitarbeiter — un message Dringend (team_alle_lesen, 260600) que je n'ai pas lu et pas écrit. */
 export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
 
-export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, abteilungName = () => "" } = {}) {
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "" } = {}) {
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
-  zeilen.push({ id: FIX.alle, art: "grp", titel: "Alle Mitarbeiter", farbe: GRP.alle, ikone: "mega", pin: true, ts: la ? la.ts : "",
+  zeilen.push({ id: FIX.alle, art: "grp", titel: (alleProfil && alleProfil.name) || "Alle Mitarbeiter", bild: (alleProfil && alleProfil.bild) || null, farbe: GRP.alle,   /* KOMM-12 : nom et photo du serveur (20261109120000) */
+    ikone: "mega", pin: true, ts: la ? la.ts : "",
     tm: la ? zeileZeit(la.ts, jetzt) : "", wer: la && !la.mein ? (la.wer || "") + ": " : "", pv: la ? (la.zurueckgezogen ? "Nachricht zurückgezogen" : la.text || "") : (alle && alle.fehlt ? "gerade nicht lesbar" : ""),
     mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: !!(alle && alle.dringendU), leer: !alle || !alle.mitglied });
   // Schwarzes Brett (state:anschlaege) : le dernier Aushang, épinglé (D10).
@@ -218,6 +219,14 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
       pv: l ? (l.zurueckgezogen ? "Nachricht zurückgezogen" : String(l.text || (l.dateiName ? "📎 " + l.dateiName : ""))) : (f.zeitraumLabel || ""),
       u: Number(b.u) || 0, urg: false, pin: false, archiviert: !!f.archiviert });
   }
+  // 09.11 · KOMM-12 (Wilfrid) : les fils Dispo ↔ Mitarbeiter (l'ancien écran « Nachrichten ») sont DANS Team — maFaeden.js
+  for (const f of Array.isArray(maFaeden) ? maFaeden : []) {
+    const ma = f && f.ma; if (!ma || !ma.id) continue;
+    const l = f.letzte || null;
+    dms.push({ id: "ma:" + ma.id, maId: ma.id, art: "ma", titel: ma.name || ma.id, farbe: avatarFarbe(ma.id), ini: initialen(ma.name || ""),
+      ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: "", mein: !!(l && l.from === "dispo"), pv: l ? String(l.text || "") : "",
+      u: Number(f.u) || 0, urg: false, pin: false });
+  }
   dms.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
   zeilen.push(...dms);
   const sr = Array.isArray(showroom) ? showroom : [];
@@ -231,7 +240,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     if (archiv !== null && !!z.archiviert !== archiv) return false;
     if (q && !(z.titel + " " + z.pv).toLowerCase().includes(q)) return false;
     if (filter === "ungelesen") return z.u > 0;
-    if (filter === "gruppen") return z.art !== "dm";
+    if (filter === "gruppen") return z.art !== "dm" && z.art !== "ma";
     if (filter === "aufgaben") return !!z.aufgabe;
     return true;
   });
