@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T07:46:05.848Z",
+ "erzeugtAm": "2026-11-09T10:29:43.792Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3485,
+  "ancresDansLeCode": 3494,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -3511,7 +3511,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 383
+    "zeile": 391
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -5001,6 +5001,31 @@
     "zeile": 786
    },
    {
+    "anker": "bild.zuschnitt",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "bild.zuschnitt.abbrechen",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "bild.zuschnitt.feld",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "bild.zuschnitt.ok",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 109
+   },
+   {
+    "anker": "bild.zuschnitt.zoom",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 101
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -6393,7 +6418,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 383
+    "zeile": 391
    },
    {
     "anker": "mitarbeiter-kraftstoff-anfrage",
@@ -6453,7 +6478,7 @@
    {
     "anker": "profil.gruppen-nachweise",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 215
+    "zeile": 219
    },
    {
     "anker": "pw-eigene-akte",
@@ -6993,7 +7018,7 @@
    {
     "anker": "team.gruppe.bearbeiten",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 175
+    "zeile": 178
    },
    {
     "anker": "team.gruppe.bestaetigen",
@@ -7018,7 +7043,7 @@
    {
     "anker": "team.gruppe.kandidaten",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 195
+    "zeile": 199
    },
    {
     "anker": "team.gruppe.mitbest",
@@ -7028,7 +7053,7 @@
    {
     "anker": "team.gruppe.mitglieder",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 189
+    "zeile": 193
    },
    {
     "anker": "team.gruppe.nachricht",
@@ -7038,7 +7063,7 @@
    {
     "anker": "team.gruppe.name",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 177
+    "zeile": 180
    },
    {
     "anker": "team.gruppe.offen",
@@ -7053,7 +7078,7 @@
    {
     "anker": "team.gruppe.speichern",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 200
+    "zeile": 204
    },
    {
     "anker": "team.gruppe.text",
@@ -7063,7 +7088,7 @@
    {
     "anker": "team.gruppe.typ.",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 182
+    "zeile": 185
    },
    {
     "anker": "team.gruppe.verwalten",
@@ -20170,7 +20195,7 @@
    {
     "anker": "profil.gruppen-nachweise",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 215
+    "zeile": 219
    },
    {
     "anker": "teamleiter-praesenz-kontrolle",
@@ -22010,6 +22035,31 @@
     "zeile": 94
    },
    {
+    "anker": "bild.zuschnitt",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "bild.zuschnitt.abbrechen",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "bild.zuschnitt.feld",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "bild.zuschnitt.ok",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 109
+   },
+   {
+    "anker": "bild.zuschnitt.zoom",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 101
+   },
+   {
     "anker": "chat.reaktion.chip",
     "datei": "src/modules/chat/components/Reaktionen.jsx",
     "zeile": 31
@@ -22487,7 +22537,7 @@
    {
     "anker": "ma-team-b1.abteilungen",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 169
+    "zeile": 175
    },
    {
     "anker": "ma-team-b1.antraege",
@@ -22502,7 +22552,7 @@
    {
     "anker": "ma-team-b1.archiv-zurueck",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 116
+    "zeile": 122
    },
    {
     "anker": "ma-team-b1.dispo",
@@ -22537,7 +22587,7 @@
    {
     "anker": "ma-team-b1.dk",
     "datei": "src/modules/maTeamB1/TeamMaB1.jsx",
-    "zeile": 216
+    "zeile": 219
    },
    {
     "anker": "ma-team-b1.fil",
@@ -22562,7 +22612,12 @@
    {
     "anker": "ma-team-b1.held-fuss",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 138
+    "zeile": 144
+   },
+   {
+    "anker": "ma-team-b1.heute",
+    "datei": "src/modules/maTeamB1/TeamChats.jsx",
+    "zeile": 74
    },
    {
     "anker": "ma-team-b1.hinweise",
@@ -22582,7 +22637,7 @@
    {
     "anker": "ma-team-b1.mitteilung",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 110
+    "zeile": 116
    },
    {
     "anker": "ma-team-b1.nachricht.",
@@ -22602,12 +22657,12 @@
    {
     "anker": "ma-team-b1.suche",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 160
+    "zeile": 166
    },
    {
     "anker": "ma-team-b1.suche-leer",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 167
+    "zeile": 173
    },
    {
     "anker": "ma-team-b1.tausch",
@@ -22622,7 +22677,7 @@
    {
     "anker": "ma-team-b1.unterweisung-bestaetigt",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 70
+    "zeile": 76
    },
    {
     "anker": "ma-team-b1.willkommen",
@@ -22762,7 +22817,7 @@
    {
     "anker": "profil.gruppen-nachweise",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 215
+    "zeile": 219
    },
    {
     "anker": "tank-beleg-akte",
@@ -22792,7 +22847,7 @@
    {
     "anker": "team.gruppe.bearbeiten",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 175
+    "zeile": 178
    },
    {
     "anker": "team.gruppe.bestaetigen",
@@ -22817,7 +22872,7 @@
    {
     "anker": "team.gruppe.kandidaten",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 195
+    "zeile": 199
    },
    {
     "anker": "team.gruppe.mitbest",
@@ -22827,7 +22882,7 @@
    {
     "anker": "team.gruppe.mitglieder",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 189
+    "zeile": 193
    },
    {
     "anker": "team.gruppe.nachricht",
@@ -22837,7 +22892,7 @@
    {
     "anker": "team.gruppe.name",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 177
+    "zeile": 180
    },
    {
     "anker": "team.gruppe.offen",
@@ -22852,7 +22907,7 @@
    {
     "anker": "team.gruppe.speichern",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 200
+    "zeile": 204
    },
    {
     "anker": "team.gruppe.text",
@@ -22862,7 +22917,7 @@
    {
     "anker": "team.gruppe.typ.",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 182
+    "zeile": 185
    },
    {
     "anker": "team.gruppe.verwalten",
@@ -25303,7 +25358,7 @@
    {
     "anker": "ma-plan-fahrgemeinschaft",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 493
+    "zeile": 499
    },
    {
     "anker": "ma-plan-fahrzeug",
@@ -25313,17 +25368,17 @@
    {
     "anker": "ma-plan-fg-absage",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 509
+    "zeile": 515
    },
    {
     "anker": "ma-plan-fg-komme",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 508
+    "zeile": 514
    },
    {
     "anker": "ma-plan-fg-problem",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 512
+    "zeile": 518
    },
    {
     "anker": "ma-plan-freie-tage",
@@ -25368,12 +25423,17 @@
    {
     "anker": "ma-plan-sakra-chat",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 598
+    "zeile": 604
    },
    {
     "anker": "ma-plan-schicht",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 556
+    "zeile": 562
+   },
+   {
+    "anker": "ma-plan-team-chat",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 487
    },
    {
     "anker": "ma-plan-treffpunkt",
@@ -33795,6 +33855,31 @@
   ],
   "showroom": [
    {
+    "anker": "bild.zuschnitt",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "bild.zuschnitt.abbrechen",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "bild.zuschnitt.feld",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "bild.zuschnitt.ok",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 109
+   },
+   {
+    "anker": "bild.zuschnitt.zoom",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 101
+   },
+   {
     "anker": "chat.reaktion.chip",
     "datei": "src/modules/chat/components/Reaktionen.jsx",
     "zeile": 31
@@ -34092,17 +34177,17 @@
    {
     "anker": "team.anfragen.lead",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 811
+    "zeile": 815
    },
    {
     "anker": "team.anfragen.voll",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 875
+    "zeile": 885
    },
    {
     "anker": "team.anfragen.zurueck",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 875
+    "zeile": 885
    },
    {
     "anker": "team.anhang",
@@ -34152,12 +34237,12 @@
    {
     "anker": "team.audio",
     "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
-    "zeile": 14
+    "zeile": 19
    },
    {
     "anker": "team.audio.blase",
     "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
-    "zeile": 21
+    "zeile": 56
    },
    {
     "anker": "team.aufgabe.",
@@ -34197,32 +34282,32 @@
    {
     "anker": "team.dispogruppe.beschreibung",
     "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 56
+    "zeile": 55
    },
    {
     "anker": "team.dispogruppe.bild",
     "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 63
+    "zeile": 62
    },
    {
     "anker": "team.dispogruppe.bild.weg",
     "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 65
+    "zeile": 64
    },
    {
     "anker": "team.dispogruppe.fenster",
     "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 48
+    "zeile": 47
    },
    {
     "anker": "team.dispogruppe.name",
     "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 53
+    "zeile": 52
    },
    {
     "anker": "team.dispogruppe.speichern",
     "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 71
+    "zeile": 72
    },
    {
     "anker": "team.erinnerung.erledigt",
@@ -34252,7 +34337,7 @@
    {
     "anker": "team.gruppe.bearbeiten",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 175
+    "zeile": 178
    },
    {
     "anker": "team.gruppe.bestaetigen",
@@ -34277,7 +34362,7 @@
    {
     "anker": "team.gruppe.kandidaten",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 195
+    "zeile": 199
    },
    {
     "anker": "team.gruppe.mitbest",
@@ -34287,7 +34372,7 @@
    {
     "anker": "team.gruppe.mitglieder",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 189
+    "zeile": 193
    },
    {
     "anker": "team.gruppe.nachricht",
@@ -34297,7 +34382,7 @@
    {
     "anker": "team.gruppe.name",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 177
+    "zeile": 180
    },
    {
     "anker": "team.gruppe.offen",
@@ -34312,7 +34397,7 @@
    {
     "anker": "team.gruppe.speichern",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 200
+    "zeile": 204
    },
    {
     "anker": "team.gruppe.text",
@@ -34322,7 +34407,7 @@
    {
     "anker": "team.gruppe.typ.",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 182
+    "zeile": 185
    },
    {
     "anker": "team.gruppe.verwalten",
@@ -34367,7 +34452,7 @@
    {
     "anker": "team.links.menue",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 827
+    "zeile": 831
    },
    {
     "anker": "team.markieren",
@@ -34430,6 +34515,16 @@
     "zeile": 200
    },
    {
+    "anker": "team.online",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 842
+   },
+   {
+    "anker": "team.online.person",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 845
+   },
+   {
     "anker": "team.pin",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
     "zeile": 173
@@ -34457,7 +34552,7 @@
    {
     "anker": "team.postfach.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 875
+    "zeile": 885
    },
    {
     "anker": "team.push",
@@ -34492,17 +34587,17 @@
    {
     "anker": "team.rail.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 855
+    "zeile": 865
    },
    {
     "anker": "team.rail.me",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 871
+    "zeile": 881
    },
    {
     "anker": "team.rail.set",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 870
+    "zeile": 880
    },
    {
     "anker": "team.rechts.gruppe.bearbeiten",
@@ -34592,12 +34687,12 @@
    {
     "anker": "team.vollbild",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 96
+    "zeile": 104
    },
    {
     "anker": "team.vollbild.glocke",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 101
+    "zeile": 109
    },
    {
     "anker": "team.wand.",
@@ -34607,12 +34702,12 @@
    {
     "anker": "team.zeile.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 791
+    "zeile": 795
    },
    {
     "anker": "team.zeile.menue.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 797
+    "zeile": 801
    },
    {
     "anker": "team.zitat",
@@ -42431,7 +42526,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 196,
+    "ancresDeLaVue": 202,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -42502,7 +42597,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 196,
+    "ancresDeLaVue": 202,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -42594,12 +42689,12 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 141,
+    "ancresDeLaVue": 142,
     "candidates": [
      {
       "anker": "ma-plan-schicht",
       "datei": "src/modules/maDesign2/plan/Plan.jsx",
-      "zeile": 556
+      "zeile": 562
      },
      {
       "anker": "ma-schicht-adresse",
