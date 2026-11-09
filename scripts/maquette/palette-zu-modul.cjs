@@ -548,7 +548,7 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp .mx-q-plan .mx-pl-foot button{flex:none;justify-content:flex-start;height:52px;padding:0 16px;gap:12px;border-radius:0;background:transparent;box-shadow:none;font-size:var(--mx-fs-md);font-weight:600;letter-spacing:.005em;color:var(--tinte);text-align:left}
 .maapp .mx-q-plan .mx-pl-foot button+button{box-shadow:inset 0 1px 0 var(--linie)}
 .maapp .mx-q-plan .mx-pl-foot button:hover{background:var(--mx-hover)}
-.maapp .mx-q-plan .mx-pl-foot button>.mx-emo,.maapp .mx-q-plan .mx-pl-foot button>svg{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;font-size:13px;line-height:1;background:transparent;box-shadow:inset 0 0 0 1px var(--linie);filter:saturate(.7)}
+.maapp .mx-q-plan .mx-pl-foot button>.mx-emo,.maapp .mx-q-plan .mx-pl-foot button>svg{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;font-size:var(--fs-md);line-height:1;background:transparent;box-shadow:inset 0 0 0 1px var(--linie);filter:saturate(.7)}
 .maapp .mx-q-plan .mx-pl-foot button>svg{padding:7px;box-sizing:border-box;filter:none;color:var(--st-gefahr)}
 .maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]{color:var(--st-ok)}
 .maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]>.mx-emo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-ok) 55%,transparent);filter:none}
