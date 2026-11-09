@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-09T06:56:49.723Z",
+  "erzeugt": "2026-11-09T07:46:08.740Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {

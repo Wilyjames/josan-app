@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-09T06:56:45.025Z",
+ "erzeugtAm": "2026-11-09T07:46:02.696Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1311,
+   "fonctions": 1312,
    "triggers": 462
   },
   "regles": [
@@ -25124,7 +25124,7 @@
   "dispoGruppeRepository.reagieren": {
    "modul": "dispoteam",
    "datei": "src/modules/dispoteam/gruppe.js",
-   "zeile": 225,
+   "zeile": 263,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -25151,20 +25151,20 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:236",
+      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:274",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:915",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:236"
+      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:274"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:236",
+      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:274",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -25172,7 +25172,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:236"
+      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:274"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -25180,7 +25180,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:236"
+      "notificationsRepository.sende@src/modules/dispoteam/gruppe.js:274"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"

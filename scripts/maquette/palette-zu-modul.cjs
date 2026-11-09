@@ -636,7 +636,7 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
   .maapp .mx-ch-h>.mx-team-voll:hover{background:color-mix(in srgb,var(--mx-auf-nacht) 24%,transparent)}
 }
 /* ---------- ② l'air du fil : largeur de lecture, interligne, bulles vraies ---------- */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt{line-height:1.6;overflow-wrap:anywhere;hyphens:none}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt{line-height:1.6;overflow-wrap:break-word;hyphens:none}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt :is(b,strong){font-weight:var(--mx-fw-stark)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt code{font-family:var(--jf-mono);font-size:.92em;padding:0 .3em;border-radius:5px;background:color-mix(in srgb,var(--tinte) 7%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -763,7 +763,7 @@ html[data-ma-team-voll] .maapp:has(.mx-team-dk){background:var(--mx-mix-team-vol
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background-color:var(--mx-mix-team-faden)}
 [data-theme="dark"] /* ---------- le rendu « WhatsApp » : lien court, carte en pastille, pli des longs messages ---------- */
-.maapp .mx-team-link{color:var(--mx-gold-tief);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+.maapp .mx-team-link{color:var(--mx-gold-tief);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:break-word}
 .maapp .mx-team-link[data-karte]{display:inline-flex;align-items:center;gap:5px;padding:1px 10px 1px 8px;border-radius:999px;text-decoration:none;color:var(--mx-nacht);background:color-mix(in srgb,var(--mx-gold) 36%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-gold-tief) 34%,transparent)}
 .maapp .mx-team-link[data-karte]::before{content:"➤";font-size:.78em;line-height:1}
 .maapp .mx-bm.me .mx-team-link{color:var(--mx-auf-nacht)}
