@@ -21,7 +21,7 @@ import { createElement, lazy, Suspense, useCallback, useEffect, useLayoutEffect,
 import "./kommRahmen.css"; import { createPortal } from "react-dom";   // la fenêtre « Gruppe umbenennen » hors du cadre (container-type : fixed y serait pris)
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { Ic, Ro, Av, Tick, FadenKopfAv, DokAnhang, Ruecknahme } from "./kommTeile.jsx";
+import { Ic, Ro, Av, Tick, FadenKopfAv, DokAnhang, Ruecknahme, VerweisKnopf } from "./kommTeile.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { Menue, RechtsPanel } from "./KommMenue.jsx";
 import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben, mitgliederZeile } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
@@ -63,13 +63,13 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
 
 /** La conversation : en-tête (chead), épinglé, messages, saisie (comp) — le gabarit de renderChat. */
-function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, onRuecknahme = null, onAlsAufgabe = null }) {
+function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false }) {
   const [kopfMenue, setKopfMenue] = useState(null);
   const [attMenue, setAttMenue] = useState(null);   // E8 : le ＋ de la saisie (attachMenu de la palette) — Dokument · Anforderung an Mitarbeiter   // B7 : l'ancre du ⋮ de l'en-tête (headMenu de la palette)
   const [typ, setTyp] = useState("msg");
   const [text, setText] = useState("");
   const [dringend, setDringend] = useState(false); const [best, setBest] = useState(false); const [zitat, setZitat] = useState(null);   // audit de parité (A 09.11) : « Mit Lesebestätigung » (ancien TeamGruppen)
-  const [due, setDue] = useState("Heute");
+  const [due, setDue] = useState("Heute"); const [zeit, setZeit] = useState(""); const [fuerMich, setFuerMich] = useState(false);   // GÊNES (A 09.11) : heure choisie ; Erinnerung « für mich »
   const [ref, setRef] = useState("");
   const [antw, setAntw] = useState(() => [...FRAGE_STANDARD]);   // B13 : les réponses d'une Frage, 2 à 4 (logic.js antwortenNorm, ANTWORTEN_MAX)
   const [pop, setPop] = useState("");   // "emoji" | "attach" | ""
@@ -141,11 +141,11 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   const grow = () => { const t = taRef.current; if (!t) return; t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
   const kandidaten = useMemo(() => (typ === "ver" ? verweisKandidaten(quellen || {}, "", 60).filter((k) => k.typ === "baustelle") : []), [typ, quellen]);
   const hat = !!(text.trim() || datei || (typ === "ver" && ref));
-  const zuruecksetzen = () => { setTyp("msg"); setDringend(false); setBest(false); setZitat(null); setRef(""); setDue("Heute"); setAntw([...FRAGE_STANDARD]); };
+  const zuruecksetzen = () => { setTyp("msg"); setDringend(false); setBest(false); setZitat(null); setRef(""); setDue("Heute"); setZeit(""); setFuerMich(false); setAntw([...FRAGE_STANDARD]); };
   const senden = async () => {
     if (!kannSchreiben || busy) return;
     if (typ === "q" && antw.map((a) => a.trim()).filter(Boolean).length < 2) { if (toast) toast(tt("Zwei bis vier Antworten"), "warn"); return; }
-    const ok = await onSenden({ typ, text: text.trim(), dringend: dringend && dringendOk, due, verweis: ref ? kandidaten.find((k) => k.id === ref) || null : null, datei, antworten: typ === "q" ? antw : null, best: !!best && !!bestOk, zitat: zitatOk ? zitat : null });
+    const ok = await onSenden({ typ, text: text.trim(), dringend: dringend && dringendOk, due, verweis: ref ? kandidaten.find((k) => k.id === ref) || null : null, datei, antworten: typ === "q" ? antw : null, best: !!best && !!bestOk, zitat: zitatOk ? zitat : null, zeit, fuerMich: !!fuerMichOk && fuerMich && typ === "rem" });
     if (ok) { setText(""); setDatei(null); zuruecksetzen(); setPop(""); if (taRef.current) taRef.current.style.height = "auto"; }
   };
   const extra = typ !== "msg" || dringend || ref;
@@ -179,7 +179,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         {eintraege.map((e, i) => e.tag
           ? <div key={"t" + i} className="daypill">{tt(e.tag)}</div>
           : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} nurLesen={!kannSchreiben} toast={toast} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id} onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde}
-              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} onZitieren={zitatOk && kannSchreiben ? (roh) => { setZitat(zitatBauen(roh)); if (taRef.current) taRef.current.focus(); } : null} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} />])}
+              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} onZitieren={zitatOk && kannSchreiben ? (roh) => { setZitat(zitatBauen(roh)); if (taRef.current) taRef.current.focus(); } : null} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} quellen={quellen} />])}
       </div>
       <button className="down" id="down" ref={downRef} aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
       {sperre ? <form className="comp" id="form" ref={formRef} autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
@@ -197,7 +197,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{datei.name}</b></span>
           <button type="button" className="ib" aria-label={tt("Anhang entfernen")} onClick={() => setDatei(null)}><Ic n="x" /></button></>}</div>
         <div className="cbar mode" id="modeBar" hidden={!modeAn}>
-          {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><JosanWahl aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)} data-anker="team.modus.faellig">{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</JosanWahl></label>}
+          {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><JosanWahl aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)} data-anker="team.modus.faellig">{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</JosanWahl></label>}{(typ === "task" || typ === "rem") && <label className="sel km-zeit"><Ic n="clockt" /><ZeitFeld value={zeit} onChange={(e) => setZeit(e.target.value)} aria-label={tt("Uhrzeit")} title={tt(typ === "task" ? "Uhrzeit (sonst 23:59)" : "Uhrzeit (sonst 08:00)")} data-anker="team.modus.zeit" /></label>}{typ === "rem" && fuerMichOk && <button type="button" className="km-fuermich" aria-pressed={fuerMich} onClick={() => setFuerMich((x) => !x)} data-anker="team.modus.fuermich"><Ic n="person" />{tt("Für mich")}</button>}
           {typ === "q" && <><span className="mt"><Ic n="q" />{tt("Antworten")}</span>
             {antw.map((a, i) => <label key={i} className="sel km-antw"><input value={a} maxLength={40} placeholder={tt("Antwort") + " " + (i + 1)} aria-label={tt("Antwort") + " " + (i + 1)} onChange={(e) => antwSetzen(i, e.target.value)} data-anker={"team.frage.antwort." + i} />
               {antw.length > 2 && <button type="button" className="ib" aria-label={tt("Antwort entfernen")} onClick={() => setAntw((l) => l.filter((_, j) => j !== i))} data-anker={"team.frage.weg." + i}><Ic n="x" /></button>}</label>)}
@@ -231,7 +231,7 @@ function Reich({ text }) {
 }
 
 /** Une bulle : le gabarit de msgHtml (sender, label, txt, subl, meta, qr, reacts). */
-function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null, onZitieren = null, onRuecknahme = null, onAlsAufgabe = null }) {
+function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null, onZitieren = null, onRuecknahme = null, onAlsAufgabe = null, quellen = null }) {
   const { m, mein, first } = e;
   const ty = m.verweis && m.text ? "msg" : tyVonArt(m.art);
   const reacts = m.reacts || [];
@@ -249,11 +249,11 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
         {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
         {m.roh && m.roh.zitat && <div className="km-zitat" data-anker="team.zitat"><b>{m.roh.zitat.name}</b><span>{m.roh.zitat.text}</span></div>}{m.datei && <DokAnhang datei={m.datei} />}{m.roh && m.roh.art === "audio" && m.roh.audio && <div className="km-audio" data-anker="team.audio.abspielen"><Suspense fallback={null}><AudioBlase audio={m.roh.audio} tt={tt} /></Suspense></div>}
         {m.event && <div className="event"><span className="cal"><b>{m.event.monat}</b><span>{m.event.tag}</span></span><span className="t"><b>{m.event.titel}</b><small>{m.event.zeile}</small><br /><small>{m.event.zusagen}</small></span></div>}
-        {m.verweis && !m.text && <span className="refcard"><Ic n="site" /><span><b>{m.verweis.label}</b><small>{tt("Baustelle · in der Disposition öffnen")}</small></span><Ic n="back" /></span>}
+        {m.verweis && !m.text && <VerweisKnopf v={m.verweis} quellen={quellen} />}
         {ty === "task" && !mein
           ? <label className={"todo " + (m.erledigt ? "done" : "")}><input type="checkbox" checked={!!m.erledigt} disabled={busy || m.erledigt || !m.aufgabeId} aria-label={tt("Erledigt")} onChange={() => onErledigt(m.roh)} /><span className="txt">{m.text}</span></label>
           : m.text ? <span className="txt"><Reich text={m.text} /></span> : null}
-        {m.verweis && m.text && <div className="subl"><span><Ic n="site" />{m.verweis.label}</span></div>}
+        {m.verweis && m.text && <VerweisKnopf v={m.verweis} quellen={quellen} mitText />}
         {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span className="km-ok"><Ic n="check" />{tt("Erledigt")}</span>}</div>}
         {ty === "q" && m.antwort && <div className="answers"><div><b>{tt("Antwort")}:</b> {m.antwort}</div></div>}
         <span className="meta">{uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>
@@ -507,7 +507,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, filter, q]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
-  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg) });
+  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg), railFest: !mobil && typeof window !== "undefined" && window.innerWidth >= 1024 });   // A (a) 09.11 : le rail reste au bureau
   // Une personne choisie dans « Neuer Chat » sans fil encore : sa ligne n'existe pas dans la liste.
   const kollege = cur.startsWith("dm:") ? personen.find((k) => k.email === cur.slice(3)) || null : null;
   const zeile = zeilenAlle.find((z) => z.id === cur) || (kollege ? { id: cur, art: "dm", titel: wer(kollege), farbe: avatarFarbe(kollege.email), ini: initialen(wer(kollege)) } : null);
@@ -635,7 +635,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   };
   const gruppeId = useRef({ id: null, schluessel: null });
   const alleId = useRef(null);
-  const onSenden = async ({ typ, text, dringend, due, verweis, datei, antworten = null, best = false, zitat = null }) => {
+  const onSenden = async ({ typ, text, dringend, due, verweis, datei, antworten = null, best = false, zitat = null, zeit = "", fuerMich = false }) => {
     const art = TY[typ].art;
     if (art === "verweis" && !verweis) { if (toast) toast(tt("Verweis wählen"), "warn"); return false; }
     if (!text && !datei && art !== "verweis") { if (toast) toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return false; }
@@ -663,14 +663,14 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     }
     if (!kollege) return false;
     const eingabe = {
-      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: [{ email: kollege.email, id: kollege.id }],
+      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }],
       text: art === "aufgabe" || art === "empfehlung" ? rest.join("\n").trim() : text, art,
       titel: art === "aufgabe" || art === "empfehlung" ? titel : "", zitat: zitat || null, bezug: null,
       antworten: art === "frage" ? (Array.isArray(antworten) ? antworten : [...FRAGE_STANDARD]) : null,   // B13 : normalisées par nachrichtBauen (antwortenNorm)
-      faellig: art === "aufgabe" ? faelligAus(due, jetzt) + "T23:59" : "",
+      faellig: art === "aufgabe" ? faelligAus(due, jetzt) + "T" + (zeit || "23:59") : "",
       verweis: art === "verweis" ? verweis : null,
-      sichtbarAb: art === "erinnerung" ? faelligAus(due, jetzt) + "T08:00" : "",
-      dringend, kontext: "",
+      sichtbarAb: art === "erinnerung" ? faelligAus(due, jetzt) + "T" + (zeit || "08:00") : "",
+      dringend, kontext: art === "erinnerung" && fuerMich ? kollege.email : "",
       ...(art === "aufgabe" ? { aufgabeFuer: { drole: kollege.drole, name: wer(kollege), vonDrole: ich.drole || null, dispoProfiles } } : {}),
     };
     return mit(async () => {
@@ -867,7 +867,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
             {panel === "anfr" && anfr && (anfrVoll || !mobil) ? <section className="km-postfach-voll" data-anker="team.anfragen.voll" aria-label={tt("Anfragen")}><div className="lh sub">{mobil && <button type="button" className="ib" aria-label={tt("Zurück")} onClick={() => { setAnfrVoll(false); setAnsicht("list"); }} data-anker="team.anfragen.zurueck"><Ic n="back" /></button>}<h1>{tt("Anfragen")}</h1></div><div className="km-postfach-inhalt" ref={anfr} /></section> : panel === "post" && postFaden ? <section className="km-postfach-voll" data-anker="team.postfach.faden" aria-label={tt(postFaden.abteilung ? postFaden.abteilung.label : "Postfach")}><FadenKopfAv ik={dienstIkone(postFaden.abteilungId, postFaden.abteilung ? postFaden.abteilung.label : "")} wurzel='[data-anker="team.postfach.faden"]' /><Suspense fallback={null}><DispoFaden faden={{ id: postFaden.konvId, baustelle: (postFaden.abteilung ? tt(postFaden.abteilung.label) + " · " : "") + (postFaden.wer || ""), team: postFaden.wer ? [{ name: postFaden.wer, id: postFaden.maId || null }] : [], archiviert: !!postFaden.archiviert, abteilungId: postFaden.abteilungId }} data={data} me={{ id: (postIch && postIch.id) || ich.kontoId || null, name: (postIch && postIch.name) || ich.name || "" }} tt={tt} toast={toast} drole={ich.drole} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} nurLesen={!!nurLesen} onZurueck={() => { setPostFaden(null); setAnsicht("list"); }} /></Suspense></section> : zeile ? <Gespraech key={zeile.id} zeile={zeile} eintraege={ansichtE} untertitel={untertitel} sys={sys} istGruppe={istGruppe} kannSchreiben={kannSchreiben} sperre={sperre}
                 arten={arten} onSenden={onSenden} onAudio={onAudio} onAntwort={onAntwort} onErledigt={onErledigt} onZurueck={() => setAnsicht("list")} quellen={quellen} busy={busy}
                 pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
-                dringendOk={cur !== FIX.alle || alleTyp} zitatOk={!nurLesen && (cur === FIX.team || !!kollege)} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
+                dringendOk={cur !== FIX.alle || alleTyp} zitatOk={!nurLesen && (cur === FIX.team || !!kollege)} fuerMichOk={!!kollege} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
                 onRechts={setRechts} onSchliessen={() => { setRechts(""); setCur(""); setAnsicht("list"); }} mobil={mobil}
                 onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gId && gOffen && gOffen.id === gId && gOffen.verwalter && !nurLesen ? () => setGVerw(true) : null} />
               : <div className="welcome"><Ic n="chats" /><b>{tt("Team")}</b><span>{tt("Wähle einen Chat aus.")}</span></div>}

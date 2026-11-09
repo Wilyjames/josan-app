@@ -40,10 +40,11 @@ export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "�
 /** KOMM-DESIGN-10 · masquage du bloc du haut (demande de Wilfrid) : la pastille du bouton = la somme des compteurs que le bloc
  *  masqué cache — rail (Chats, Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) et ligne « Archiviert ». La puce
  *  « Ungelesen N » répète Chats : comptée une fois. Rouge si une pastille cachée est rouge (Dringend non lu, Anforderung en retard). */
-export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false } = {}) {
+export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false, railFest = false } = {}) {
   const n = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
-  const summe = n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox) + n(archivU);
-  return { summe, rot: summe > 0 && (!!dringend || n(zahl.outbox) > 0) };
+  // 09.11 · A (a) : au bureau (≥ 1024) le rail reste visible — la pastille ne compte que ce que le bouton cache (« Archiviert »).
+  const summe = (railFest ? 0 : n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox)) + n(archivU);
+  return { summe, rot: summe > 0 && (!!dringend || (!railFest && n(zahl.outbox) > 0)) };
 }
 export const KOPF_KEY = "komm.team.kopf";
 /** Masqué par défaut ; « auf » seul le montre (localStorage indisponible : masqué). */

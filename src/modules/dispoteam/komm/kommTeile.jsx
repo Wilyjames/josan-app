@@ -1,5 +1,5 @@
 // 08.11.2026 · KOMM-DESIGN-3 — les petites pièces de la maquette partagées par KommTeam et ses rubriques.
-import { createElement, useEffect, useState } from "react"; import { createPortal } from "react-dom"; import { tt } from "../../../i18n.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { getFile } from "../../../lib/files.js";
+import { createElement, useEffect, useState } from "react"; import { createPortal } from "react-dom"; import { tt } from "../../../i18n.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { getFile } from "../../../lib/files.js"; import { verweisAufloesen, verweisOeffnen } from "../logic.js";
 import { IC, RIC } from "./kommIcons.js";
 
 /** `ic(n, c)` de la maquette. */
@@ -36,7 +36,7 @@ export function DokAnhang({ datei }) {
   const auf = async () => { if (!datei.id) { setFehlt(true); return; } try { const f = await getFile(datei.id); if (f && f.data) setOffen({ ...f, name: f.name || datei.name }); else setFehlt(true); } catch { setFehlt(true); } };
   return <><button type="button" className="doc" onClick={auf} data-anker="team.anhang.oeffnen" aria-label={tt("Anhang öffnen") + ": " + datei.name} title={fehlt ? tt("Datei nicht gefunden") : tt("Anhang öffnen")}>
     <span className="fi">{datei.ext}</span><span><b>{datei.name}</b><small>{fehlt ? tt("Datei nicht gefunden") : datei.ext}</small></span><span className="dl"><Ic n="dl" /></span></button>
-    {offen && <DateiVorschau file={offen} name={offen.name} onClose={() => setOffen(null)} />}</>;   {/* DateiVorschau pose lui-même son voile sur document.body (n°301) */}
+    {offen && <DateiVorschau file={offen} name={offen.name} onClose={() => setOffen(null)} />}</>;   // DateiVorschau pose lui-même son voile sur document.body (n°301)
 }
 /** Audit de parité (A 09.11) : « Zurücknehmen » d'un message à moi, AVEC un motif (dispoNachrichtenRepository.zuruecknehmen, comme
  *  l'ancien DispoTeamPanel : sans motif, le serveur refuse). Dans le menu du message. */
@@ -46,6 +46,14 @@ export function Ruecknahme({ busy = false, onOk }) {
   return <form className="km-ruecknahme" onSubmit={(e) => { e.preventDefault(); if (grund.trim()) onOk(grund.trim()); }}>
     <input value={grund} onChange={(e) => setGrund(e.target.value)} placeholder={tt("Grund der Rücknahme")} aria-label={tt("Grund der Rücknahme")} data-anker="team.zuruecknehmen.grund" autoFocus />
     <button type="submit" className="mi" disabled={busy || !grund.trim()} title={!grund.trim() ? tt("Grund der Rücknahme fehlt") : ""}>{tt("Zurücknehmen")}</button></form>;
+}
+/** Audit de parité (A 09.11, « Verweis ouvrable ») : la carte d'un Verweis OUVRE sa cible, comme l'ancien VerweisKarte
+ *  (verweisAufloesen → verweisOeffnen, la même adresse que Retour) ; une cible disparue le dit. */
+export function VerweisKnopf({ v, quellen = null, mitText = false }) {
+  const r = verweisAufloesen(v, quellen || {}) || {}; const weg = r.da === false; const auf = () => { if (r.ziel) verweisOeffnen(r.ziel); };
+  const titel = weg ? tt("Nicht mehr vorhanden") : !r.ziel ? tt("Kein Ziel zum Öffnen") : tt("Öffnen");
+  if (mitText) return <div className="subl"><button type="button" className="km-verweis-link" onClick={auf} disabled={!r.ziel} title={titel} data-anker="team.verweis.oeffnen"><Ic n="site" />{v.label}</button></div>;
+  return <button type="button" className="refcard" onClick={auf} disabled={!r.ziel} title={titel} data-anker="team.verweis.oeffnen"><Ic n="site" /><span><b>{v.label}</b><small>{weg ? tt("Nicht mehr vorhanden") : tt("Baustelle · in der Disposition öffnen")}</small></span><Ic n="back" /></button>;
 }
 /** `tick(st)` de la maquette : gesendet ✓ · zugestellt ✓✓ · gelesen ✓✓ (couleur). */
 export function Tick({ stand }) {

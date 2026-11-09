@@ -284,15 +284,6 @@
      ]
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-12-12|k10-master-msgs#deckung"
-     ]
-    },
-    {
      "view": "antr",
      "label": "Anträge",
      "gruppe": "KOMMUNIKATION",
@@ -1592,15 +1583,6 @@
      ]
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [
-      "DREHBUCH-14-TAGE.json#2026-11-27/gf/4"
-     ],
-     "deckung": []
-    },
-    {
      "view": "antr",
      "label": "Anträge",
      "gruppe": "KOMMUNIKATION",
@@ -2718,15 +2700,6 @@
      ]
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-11-26|k10-teamleiter-msgs#deckung"
-     ]
-    },
-    {
      "view": "antr",
      "label": "Anträge",
      "gruppe": "KOMMUNIKATION",
@@ -3564,15 +3537,6 @@
       "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/25"
      ],
      "deckung": []
-    },
-    {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-11-30|k10-einsatzleiter-msgs#deckung"
-     ]
     },
     {
      "view": "antr",
@@ -5580,45 +5544,6 @@
      "v3": []
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (+ SchwarzesBrett)",
-     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-     "renderZeile": "src/legacy/App.jsx:5748, src/legacy/App.jsx:5757, src/legacy/App.jsx:5762",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [
-      {
-       "tor": "notificationsRepository.sendeAlle",
-       "was": "Mitteilung à un Mitarbeiter (une cloche mitteilung) ou « An ALLE »: seulement avec les thèmes de son profil (MsgsView, App.jsx:13199-13221)"
-      },
-      {
-       "tor": "anschlaegeRepository.alsGelesen",
-       "was": "Schwarzes Brett: marquer « gelesen und verstanden » (lesequittung, hooks.js:157)"
-      },
-      {
-       "tor": "anschlaegeRepository.lesungZuruecknehmen",
-       "was": "Schwarzes Brett: reprendre sa lecture avec motif (hooks.js:194)"
-      },
-      {
-       "tor": "chatRepository.archivieren",
-       "was": "Posteingang der Mitarbeiter: archiver une conversation (DispoPosteingang.jsx:82)"
-      },
-      {
-       "tor": "chatRepository.reaktivieren",
-       "was": "Posteingang der Mitarbeiter: rouvrir une conversation (DispoPosteingang.jsx:89)"
-      },
-      {
-       "tor": "chatRepository.alsGelesen",
-       "was": "Marquer un fil lu à l'ouverture (DispoChatFaeden.jsx:246)"
-      }
-     ],
-     "nurLesen": "Trois blocs superposés: les fils des Baustellen de la semaine (lecture seule, « Nur Lesen, für das Schreiben im Baustellen-Chat fehlt dir das Recht », DispoChatFaeden.jsx:113-117), l'Posteingang der Mitarbeiter de l'Abteilung Lohnbuchhaltung (DispoPosteingang.jsx:37), puis Mitteilungen avec thèmes lohn (ROLE_TOPICS, roles.js:1028) et le Schwarzes Brett (App.jsx:13268-13281).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
      "view": "antr",
      "label": "Anträge",
      "gruppe": "KOMMUNIKATION",
@@ -7113,15 +7038,6 @@
      ]
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-12-06|k10-verwaltung-msgs#deckung"
-     ]
-    },
-    {
      "view": "antr",
      "label": "Anträge",
      "gruppe": "KOMMUNIKATION",
@@ -8305,64 +8221,6 @@
      "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
      "verweigert": [],
      "v3": []
-    },
-    {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (avec SchwarzesBrett)",
-     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-     "renderZeile": "src/legacy/App.jsx:5748",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [
-      {
-       "tor": "chatRepository.senden",
-       "was": "Répondre dans un fil du courrier de l'Abteilung Materialwirtschaft (src/modules/chat/components/DispoPosteingang.jsx:37, fil DispoFaden ; chat/logic.js:427-438)"
-      },
-      {
-       "tor": "chatRepository.archivieren",
-       "was": "Fil de l'Abteilung archiver (src/modules/chat/components/DispoPosteingang.jsx:82)"
-      },
-      {
-       "tor": "chatRepository.reaktivieren",
-       "was": "Fil archivé réactiver (src/modules/chat/components/DispoPosteingang.jsx:89)"
-      },
-      {
-       "tor": "chatRepository.alsGelesen",
-       "was": "Marquer un fil comme lu (src/modules/chat/components/DispoChatFaeden.jsx:246)"
-      },
-      {
-       "tor": "notificationsRepository.sendeAlle",
-       "was": "Cloche « Neue Mitteilung » aux Mitarbeiter après un message ou un broadcast (src/legacy/App.jsx:13198-13200, mitteilungNotif)"
-      },
-      {
-       "tor": "anschlaegeRepository.alsGelesen",
-       "was": "Aushang lire et confirmer « gelesen & verstanden » (SchwarzesBrett.jsx, src/modules/anschlaege/hooks.js:157)"
-      },
-      {
-       "tor": "chatRepository.senden",
-       "was": "Écrire dans le fil d'un chantier (Baustellen-Chat) : darfDispoChatSchreiben vrai via le domaine material (chat/logic.js:301-307 ; src/modules/chat/components/DispoChatFaeden.jsx:341)"
-      },
-      {
-       "tor": "anschlaegeRepository.erstellen",
-       "was": "Aushang publier (src/modules/anschlaege/components/SchwarzesBrett.jsx:248, src/modules/anschlaege/hooks.js:119) : darfSchreiben anschlaege vrai pour material"
-      },
-      {
-       "tor": "anschlaegeRepository.aendern",
-       "was": "Aushang modifier (src/modules/anschlaege/components/SchwarzesBrett.jsx:321, src/modules/anschlaege/hooks.js:170)"
-      },
-      {
-       "tor": "anschlaegeRepository.loeschen",
-       "was": "Aushang supprimer avec motif (src/modules/anschlaege/components/SchwarzesBrett.jsx:323, src/modules/anschlaege/hooks.js:149)"
-      }
-     ],
-     "nurLesen": "Trois blocs : fils de chantier de la semaine (Baustellen-Chat, écriture permise), courrier de l'Abteilung Materialwirtschaft, Schwarzes Brett et fils Mitarbeiter limités aux thèmes Material (ROLE_TOPICS, src/lib/roles.js:1028-1030 ; src/legacy/App.jsx:4279). Écrit aussi sans porte tore.json : messages vers les Mitarbeiter par setMsgs (src/legacy/App.jsx:13198, 13213 ; state msgs) et message du jour aux équipes (MatTeamMsg, hors de cet écran).",
-     "verweigert": [],
-     "v3": [
-      "DREHBUCH-14-TAGE.json#2026-11-29/material/3",
-      "DREHBUCH-14-TAGE.json#2026-11-30/material/3"
-     ]
     },
     {
      "view": "todos",
@@ -9563,45 +9421,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (avec SchwarzesBrett)",
-     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-     "renderZeile": "src/legacy/App.jsx:5748",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [
-      {
-       "tor": "chatRepository.senden",
-       "was": "Répondre dans un fil du courrier de l'Abteilung Fuhrpark (src/modules/chat/components/DispoPosteingang.jsx:37, fil DispoFaden ; chat/logic.js:427-438)"
-      },
-      {
-       "tor": "chatRepository.archivieren",
-       "was": "Fil de l'Abteilung archiver (src/modules/chat/components/DispoPosteingang.jsx:82)"
-      },
-      {
-       "tor": "chatRepository.reaktivieren",
-       "was": "Fil archivé réactiver (src/modules/chat/components/DispoPosteingang.jsx:89)"
-      },
-      {
-       "tor": "chatRepository.alsGelesen",
-       "was": "Marquer un fil comme lu (src/modules/chat/components/DispoChatFaeden.jsx:246)"
-      },
-      {
-       "tor": "notificationsRepository.sendeAlle",
-       "was": "Cloche « Neue Mitteilung » aux Mitarbeiter après un message ou un broadcast (src/legacy/App.jsx:13198-13200, mitteilungNotif)"
-      },
-      {
-       "tor": "anschlaegeRepository.alsGelesen",
-       "was": "Aushang lire et confirmer « gelesen & verstanden » (SchwarzesBrett.jsx, src/modules/anschlaege/hooks.js:157)"
-      }
-     ],
-     "nurLesen": "Trois blocs : fils de chantier de la semaine (Baustellen-Chat, lecture seule : darfDispoChatSchreiben faux, bandeau « Nur Lesen, für das Schreiben im Baustellen-Chat fehlt dir das Recht » src/modules/chat/components/DispoChatFaeden.jsx:303, chat/logic.js:301-307), courrier de l'Abteilung Fuhrpark, Schwarzes Brett et fils Mitarbeiter limités aux thèmes Allgemein et Problem (ROLE_TOPICS, src/lib/roles.js:1028-1030 ; src/legacy/App.jsx:4279). Écrit aussi sans porte tore.json : messages vers les Mitarbeiter par setMsgs (src/legacy/App.jsx:13198, 13213 ; state msgs) et message du jour aux équipes (MatTeamMsg, hors de cet écran).",
      "verweigert": [],
      "v3": []
     },
@@ -11338,45 +11157,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (avec SchwarzesBrett)",
-     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-     "renderZeile": "src/legacy/App.jsx:5748",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [
-      {
-       "tor": "chatRepository.senden",
-       "was": "Répondre dans un fil du courrier de l'Abteilung Kraftstoff (src/modules/chat/components/DispoPosteingang.jsx:37, fil DispoFaden ; chat/logic.js:427-438)"
-      },
-      {
-       "tor": "chatRepository.archivieren",
-       "was": "Fil de l'Abteilung archiver (src/modules/chat/components/DispoPosteingang.jsx:82)"
-      },
-      {
-       "tor": "chatRepository.reaktivieren",
-       "was": "Fil archivé réactiver (src/modules/chat/components/DispoPosteingang.jsx:89)"
-      },
-      {
-       "tor": "chatRepository.alsGelesen",
-       "was": "Marquer un fil comme lu (src/modules/chat/components/DispoChatFaeden.jsx:246)"
-      },
-      {
-       "tor": "notificationsRepository.sendeAlle",
-       "was": "Cloche « Neue Mitteilung » aux Mitarbeiter après un message ou un broadcast (src/legacy/App.jsx:13198-13200, mitteilungNotif)"
-      },
-      {
-       "tor": "anschlaegeRepository.alsGelesen",
-       "was": "Aushang lire et confirmer « gelesen & verstanden » (SchwarzesBrett.jsx, src/modules/anschlaege/hooks.js:157)"
-      }
-     ],
-     "nurLesen": "Trois blocs : fils de chantier de la semaine (Baustellen-Chat, lecture seule : darfDispoChatSchreiben faux, bandeau « Nur Lesen, für das Schreiben im Baustellen-Chat fehlt dir das Recht » src/modules/chat/components/DispoChatFaeden.jsx:303, chat/logic.js:301-307), courrier de l'Abteilung Kraftstoff, Schwarzes Brett et fils Mitarbeiter limités aux thèmes Kraftstoff (ROLE_TOPICS, src/lib/roles.js:1028-1030 ; src/legacy/App.jsx:4279). Écrit aussi sans porte tore.json : messages vers les Mitarbeiter par setMsgs (src/legacy/App.jsx:13198, 13213 ; state msgs) et message du jour aux équipes (MatTeamMsg, hors de cet écran).",
      "verweigert": [],
      "v3": []
     },
@@ -16202,15 +15982,6 @@
      ]
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-12-08|k10-unterkunft-msgs#deckung"
-     ]
-    },
-    {
      "view": "abwesenheiten",
      "label": "Abwesenheiten",
      "gruppe": "KOMMUNIKATION",
@@ -16926,15 +16697,6 @@
      ]
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-12-03|k10-fahrgemeinschaft-msgs#deckung"
-     ]
-    },
-    {
      "view": "abwesenheiten",
      "label": "Abwesenheiten",
      "gruppe": "KOMMUNIKATION",
@@ -17540,15 +17302,6 @@
      "v3": [],
      "deckung": [
       "2026-12-09|k10-statistiker-showroom#deckung"
-     ]
-    },
-    {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-12-03|k10-statistiker-msgs#deckung"
      ]
     },
     {
@@ -18240,16 +17993,6 @@
      "v3": [],
      "deckung": [
       "2026-12-03|k10-lnb-showroom#deckung"
-     ],
-     "verweigert": []
-    },
-    {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-11-27|k10-lnb-msgs#deckung"
      ],
      "verweigert": []
     },
@@ -19108,15 +18851,6 @@
      ]
     },
     {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-12-13|k10-projektmanager-msgs#deckung"
-     ]
-    },
-    {
      "view": "todos",
      "label": "Meine Aufgaben",
      "gruppe": "MEINE AUFGABEN",
@@ -19778,15 +19512,6 @@
      "v3": [],
      "deckung": [
       "2026-12-12|k10-qm-durchfuehrung#deckung"
-     ]
-    },
-    {
-     "view": "msgs",
-     "label": "Mitteilungen",
-     "gruppe": "KOMMUNIKATION",
-     "v3": [],
-     "deckung": [
-      "2026-12-13|k10-qm-msgs#deckung"
      ]
     },
     {
