@@ -9,6 +9,7 @@
 import "./team-b1.css";
 import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
+import { verzeichnisZeilen } from "./chatsZeilen.js";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
@@ -46,6 +47,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
   breit = false, rechts = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
+  const verzeichnis = verzeichnisZeilen(zeilen);
   const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
   const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (
@@ -109,6 +111,19 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
           </button>
         )}
         {zeilen.filter((r) => !r.archiviert && !r.leer).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        {/* FIX-TEAM 09.11 (ordre de Wilfrid) : ENSUITE l annuaire des services qu il peut contacter, meme sans message — une carte soignee, pas des fils vides */}
+        {verzeichnis.length > 0 && (<section className="mx-team-verzeichnis" data-anker="ma-team-b1.abteilungen">
+          <div className="mx-sec-h"><h3>{"Abteilungen"}</h3></div>
+          <div className="mx-card mx-rows">
+            {verzeichnis.map((r) => (
+              <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)}>
+                <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
+                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
+                {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}
+              </button>
+            ))}
+          </div>
+        </section>)}
         </>)}
       </div>
       {!nurLesen && <button type="button" className="mx-team-fab" data-a="w-sheet" data-v="neu" onClick={onNeu} aria-label="Neue Nachricht" title="Neue Nachricht"><I d={P.neu} /></button>}

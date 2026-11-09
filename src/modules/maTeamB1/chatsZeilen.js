@@ -114,7 +114,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const ns = dispo.msgs.filter((m) => m && m.maId === dispo.maId).sort((x, y) => String(x.ts).localeCompare(String(y.ts)));
     const l = ns[ns.length - 1] || null;
     stellen.push({ id: "dispo", art: "dispo", schluessel: "disposition", titel: "Disposition", kurz: "DI", ...ikonFelder("disposition", "Disposition"),
-      vorschau: l ? String(l.text || "") : "", ts: l ? l.ts : null, ungelesen: ns.filter((m) => m.from === "dispo" && !m.rm).length, archiviert: false });
+      vorschau: l ? String(l.text || "") : "", ts: l ? l.ts : null, ungelesen: ns.filter((m) => m.from === "dispo" && !m.rm).length, archiviert: false, leer: !l });
   }
   if (sakra && Array.isArray(sakra.nachrichten)) {
     const l = sakra.nachrichten.filter(Boolean).slice().sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || ""))).pop() || null;
@@ -126,10 +126,21 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     stellen.push({ id: "brett", art: "brett", schluessel: "brett", titel: "Schwarzes Brett", vorschau: l ? mitVon(l.von, "Aushang: " + String(l.titel || "")) : "",
       ts: l ? l.ts : null, ungelesen: Number(brett.ungelesen) || 0, archiviert: false });
   }
-  team.sort((x, y) => zeit(y.ts) - zeit(x.ts));
-  const rang = (z) => { const i = STELLEN_REIHE.indexOf(z.schluessel); return i < 0 ? STELLEN_REIHE.length : i; };
-  stellen.sort((x, y) => rang(x) - rang(y) || x.titel.localeCompare(y.titel));
-  return [...team, ...stellen].map((z) => ({ ...z, dringend: !!z.dringend, zeit: zeitWort(z.ts, jetzt) }));
+  // FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:12Z) : d'abord le CHAT DE SON CHANTIER (fils Baustelle, le plus récent en tête),
+  // puis SES autres conversations qui ont des messages (Dispo, Alle, Gruppen, Sakra, Brett, Abteilungen écrites), par dernier message ;
+  // les fils sans message (`leer`) ne sont pas des conversations : l'annuaire « Abteilungen » (verzeichnisZeilen) les porte.
+  const neu = (x, y) => zeit(y.ts) - zeit(x.ts);
+  const bau = team.filter((z) => z.art === "bau").sort(neu);
+  const rest = [...team.filter((z) => z.art !== "bau"), ...stellen].sort((x, y) => neu(x, y) || rangVon(x) - rangVon(y) || x.titel.localeCompare(y.titel));
+  return [...bau, ...rest].map((z) => ({ ...z, dringend: !!z.dringend, zeit: zeitWort(z.ts, jetzt) }));
+}
+
+const rangVon = (z) => { const i = STELLEN_REIHE.indexOf(z.schluessel); return i < 0 ? STELLEN_REIHE.length : i; };
+/** L'annuaire « Abteilungen » (ordre de Wilfrid) : la Disposition puis TOUTES les Abteilungen qu'il peut contacter, même sans message,
+ *  dans l'ordre des services (STELLEN_REIHE). Pur : une sélection des lignes de chatsZeilen. */
+export function verzeichnisZeilen(zeilen = []) {
+  const v = (zeilen || []).filter((z) => z && !z.archiviert && (z.art === "abt" || z.art === "dispo"));
+  return v.sort((x, y) => (x.art === "dispo" ? -1 : y.art === "dispo" ? 1 : rangVon(x) - rangVon(y) || x.titel.localeCompare(y.titel)));
 }
 
 /** Les compteurs de l'en-tête : Chats = lignes non lues (non archivées), Archiviert = lignes archivées. */

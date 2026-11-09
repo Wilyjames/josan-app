@@ -28,7 +28,7 @@ describe("Team MA · lignes vides et Neue Nachricht", () => {
   });
   it("② la liste tait les lignes vides", () => {
     const h = renderToStaticMarkup(<TeamChats zeilen={zeilen} />);
-    const v = [...h.matchAll(/data-a="w-open" data-v="([^"]+)"/g)].map((m) => m[1]);
+    const v = [...h.matchAll(/class="mx-trow[^"]*" data-a="w-open" data-v="([^"]+)"/g)].map((m) => m[1]);   // les conversations (l annuaire est a part)
     expect(v).not.toContain("abt:ln");
     expect(v).toEqual(expect.arrayContaining(["abt:kraftstoff", "abt:lohn"]));
   });
