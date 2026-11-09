@@ -1,6 +1,7 @@
 // 09.11.2026 · SUCHE-MODULE L1 — banc des sources de recherche de Personal (lire / champs / ouvrir + garde santé).
 import { describe, it, expect } from "vitest";
-import { personalSucheQuellen, PERSONAL_SUCHE_KATEGORIEN } from "../sucheQuellen.js";
+import { modulSuchen } from "../../gemeinsam/modulSuche.js";
+import { personalSucheEintraege as personalSucheQuellen, personalSuchQuellen, PERSONAL_SUCHE_KATEGORIEN } from "../sucheQuellen.js";
 
 const mitarbeiter = [{ id: "dorian-hellmann", name: "Dorian Hellmann" }, { id: "fabian-nack", name: "Fabian Nack" }];
 const vw = {
@@ -59,5 +60,20 @@ describe("SUCHE-MODULE L1 · sources Personal", () => {
   });
   it("vide : sans données, des sources vides et aucune exception", () => {
     expect(personalSucheQuellen({}).every((x) => Array.isArray(x.eintraege) && x.eintraege.length === 0)).toBe(true);
+  });
+  it("forme <ModulSuche> : la recherche partagée trouve, groupe et ouvre", () => {
+    const geoeffnet = [];
+    const quellen = personalSuchQuellen({ vw, mitarbeiter, oeffnen: (z, k) => geoeffnet.push([z.view, k, z.personId || null]) });
+    const g = modulSuchen(quellen, "hellm");
+    expect(g.map((x) => x.id)).toEqual(["mitarbeiter", "dokument", "schulung", "urlaub"]);
+    expect(g[1].treffer[0]).toMatchObject({ titel: "SiPO-Schein (Sicherungsposten)", art: "Schein", schluessel: "dokument:md-1" });
+    g[1].treffer[0].quelle.oeffnen(g[1].treffer[0].objekt);
+    expect(geoeffnet).toEqual([["dokumente", "dokument:md-1", "dorian-hellmann"]]);
+    expect(modulSuchen(quellen, "g25")).toEqual([]);
+  });
+  it("droits : seules les catégories dont l'écran est au menu du profil", () => {
+    expect(personalSuchQuellen({ vw, mitarbeiter, menu: ["urlaubverw", "konto"] }).map((q) => q.id)).toEqual(["urlaub"]);
+    expect(personalSuchQuellen({ vw, mitarbeiter, menu: ["dokumente", "schulungen", "psakleidung"] }).map((q) => q.id)).toEqual(["mitarbeiter", "dokument", "schulung", "psa"]);
+    expect(personalSuchQuellen({ vw, mitarbeiter, menu: [] })).toEqual([]);
   });
 });

@@ -10,6 +10,15 @@ const M = [
   { modul: "Personal · corbeille", datei: "src/modules/verwaltung/sucheQuellen.js",
     alt: "const lebt = (o) => !!o && !o.deletedAt;", neu: "const lebt = (o) => !!o;",
     banc: "src/modules/verwaltung/__tests__/suche-quellen-personal.test.js" },
+  { modul: "Personal · droits du menu", datei: "src/modules/verwaltung/sucheQuellen.js",
+    alt: "const offen = (q) => !Array.isArray(menu) ||", neu: "const offen = (q) => true ||",
+    banc: "src/modules/verwaltung/__tests__/suche-quellen-personal.test.js" },
+  { modul: "Commun · cible à usage unique", datei: "src/modules/suche/ziel.js",
+    alt: "  wartend = null;\n  return jetzt", neu: "  return jetzt",
+    banc: "src/modules/suche/__tests__/ziel.test.js" },
+  { modul: "Commun · cellule → ligne", datei: "src/modules/suche/ziel.js",
+    alt: '(treffer.tagName === "TD" && treffer.closest && treffer.closest("tr")) || treffer', neu: "treffer",
+    banc: "src/modules/suche/__tests__/ziel.test.js" },
 ];
 let gruen = 0;
 for (const m of M) {

@@ -22,6 +22,9 @@ import {
   kostenKategorieLabel, psaStatusLabel,
 } from "./logic.js";
 
+/** Les sept écrans de Personal & Kosten, où la recherche se montre. */
+export const PERSONAL_VIEWS = Object.freeze(["dokumente", "schulungen", "urlaubverw", "bestaetigungen", "kosten", "psakleidung", "medizinisch"]);
+
 export const PERSONAL_SUCHE_KATEGORIEN = Object.freeze([
   { key: "mitarbeiter", label: "Mitarbeiter", view: "dokumente" },
   { key: "dokument", label: "Dokumente & Befähigungen", view: "dokumente" },
@@ -38,10 +41,10 @@ const sensibel = (kat) => !kat || !DOKUMENT_KATEGORIEN.includes(kat) || istMediz
 const felder = (...w) => w.map(s).filter(Boolean);
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 
-function eintrag(kategorie, id, titel, untertitel, suchFelder, objekt) {
+function eintrag(kategorie, id, titel, untertitel, suchFelder, objekt, art = "") {
   const k = PERSONAL_SUCHE_KATEGORIEN.find((x) => x.key === kategorie);
   return {
-    id: `${kategorie}:${id}`, kategorie, titel: s(titel), untertitel: s(untertitel),
+    id: `${kategorie}:${id}`, kategorie, titel: s(titel), untertitel: s(untertitel), art: s(art),
     felder: felder(titel, untertitel, ...suchFelder),
     ziel: { view: k.view, objektId: s(id), ...objekt },
   };
@@ -53,7 +56,7 @@ function eintrag(kategorie, id, titel, untertitel, suchFelder, objekt) {
  *   `mitarbeiter` = `stammdaten.mitarbeiter` (ce que l'hôte passe déjà à VerwaltungBereich).
  * @returns {Array<{ key, label, eintraege: Array }>} une source par catégorie, dans l'ordre du menu.
  */
-export function personalSucheQuellen({ vw, mitarbeiter } = {}) {
+export function personalSucheEintraege({ vw, mitarbeiter } = {}) {
   const v = vw || {};
   const maName = new Map(liste(mitarbeiter).filter(Boolean).map((m) => [s(m.id), s(m.name)]));
   const name = (id) => maName.get(s(id)) || "";
@@ -68,7 +71,7 @@ export function personalSucheQuellen({ vw, mitarbeiter } = {}) {
       const t = typ.get(s(d.typId));
       if (!t || sensibel(t.kategorie)) return [];
       return [eintrag("dokument", d.id, t.name, [name(d.mitarbeiterId), d.ablaufAm ? "bis " + tagDe(d.ablaufAm) : ""].filter(Boolean).join(" · "),
-        [kategorieLabel(t.kategorie), d.notiz, d.fname], { personId: s(d.mitarbeiterId) })];
+        [kategorieLabel(t.kategorie), d.notiz, d.fname], { personId: s(d.mitarbeiterId) }, kategorieLabel(t.kategorie))];
     }),
 
     schulung: liste(v.schulungen).filter(lebt).map((x) =>
@@ -86,12 +89,31 @@ export function personalSucheQuellen({ vw, mitarbeiter } = {}) {
 
     psa: [
       ...liste(v.psaArtikel).filter(lebt).map((a) =>
-        eintrag("psa", a.id, a.name, [a.groesse, a.einheit].filter(Boolean).join(" · "), [], { art: "artikel" })),
+        eintrag("psa", a.id, a.name, [a.groesse, a.einheit].filter(Boolean).join(" · "), [], { art: "artikel" }, "Artikel")),
       ...liste(v.psaBestellungen).filter(lebt).map((b) =>
         eintrag("psa", b.id, b.artikelName, [psaStatusLabel(b.status), b.lieferant, tagDe(b.datum)].filter(Boolean).join(" · "),
-          [b.notiz], { art: "bestellung" })),
+          [b.notiz], { art: "bestellung" }, "Bestellung")),
     ],
   };
 
   return PERSONAL_SUCHE_KATEGORIEN.map((k) => ({ key: k.key, label: k.label, eintraege: quellen[k.key] }));
+}
+
+/**
+ * Les mêmes sources, à la forme de <ModulSuche> (gemeinsam/modulSuche.js).
+ * @param menu    les écrans du profil ; null = pas de filtre (bancs)
+ * @param oeffnen (ziel, schluessel) => void — `ziel` = { view, objektId, personId?, art? },
+ *   `schluessel` = la valeur de `data-such-key` de la ligne à l'écran.
+ */
+export function personalSuchQuellen({ vw, mitarbeiter, oeffnen, menu = null } = {}) {
+  // `menu` = les écrans du profil (`ansichtenVon`) : une catégorie dont l'écran n'y est pas ne se montre pas.
+  const offen = (q) => !Array.isArray(menu) || menu.includes(PERSONAL_SUCHE_KATEGORIEN.find((k) => k.key === q.key).view);
+  return personalSucheEintraege({ vw, mitarbeiter }).filter(offen).map((q) => ({
+    id: q.key, titel: q.label,
+    lesen: () => q.eintraege,
+    felder: (e) => e.felder,
+    zeile: (e) => ({ titel: e.titel, art: e.art, bezug: e.untertitel }),
+    schluessel: (e) => e.id,
+    oeffnen: (e) => { if (oeffnen) oeffnen(e.ziel, e.id); },
+  }));
 }

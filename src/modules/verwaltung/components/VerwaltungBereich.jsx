@@ -67,7 +67,7 @@ import {
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
 } from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
 // `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
@@ -215,7 +215,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // 01.10.2026 · S2 : les deux sources que cet écran n'a pas, et le geste
   // d'ouverture qui appartient à l'hôte. Voir la signature de
   // `VerwaltungBereich` pour le détail.
-  weeks = null, qualis = null, onVorschauAktion = null }) {
+  weeks = null, qualis = null, onVorschauAktion = null, suchPerson = null }) {
   // ------------------------------------------------------------
   //  01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU SE CALCULE ICI, COMME LES
   //  DEUX AUTRES RADARS DE CET ÉCRAN.
@@ -280,7 +280,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   //  tant qu'il n'est pas fait, il n'y a personne a ecrire. Rien n'est
   //  retire — seulement la preselection silencieuse.
   // ============================================================
-  const [maId, setMaId] = useState("");
+  const [maId, setMaId] = useState(""); const [suchT, setSuchT] = useState(null); if (suchPerson && suchPerson.t !== suchT) { setSuchT(suchPerson.t); if (mitarbeiter.some((m) => m && m.id === suchPerson.id)) setMaId(suchPerson.id); }   // SUCHE-MODULE L1 : un résultat de recherche nomme UNE personne (clic explicite, comme la ligne de l'Übersicht) ; ajusté pendant le rendu, au changement de `t`
   const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
   const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now);
 
@@ -622,7 +622,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
                 entrées (clic, Entrée, Espace) ; l'Espace ne fait plus défiler la
                 page quand la ligne a le focus. */}
             {zeilen.map(({ ma, jeTyp, angefragt }) => (
-              <tr key={ma.id} data-anker="verwaltung.uebersicht.zeile" className={"vw-ma-zeile" + (ma.id === maId ? " on" : "")}
+              <tr key={ma.id} data-such-key={"mitarbeiter:" + ma.id} data-anker="verwaltung.uebersicht.zeile" className={"vw-ma-zeile" + (ma.id === maId ? " on" : "")}
                 role="button" tabIndex={0}
                 onClick={() => setMaId(ma.id)}
                 onKeyDown={(e) => {
@@ -1355,7 +1355,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       <EingereichteNachweise qualis={qualis} maId={maId} toast={toast} gesperrt={!!wacheFehler} />{!docs.length && <div className="empty vw-leer"><span className="empty-ic">📄</span>{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div>}
       <div className="kf-liste">
         {docs.map((d) => (
-          <div key={d.id} data-anker="verwaltung.dokument" className={"kf-item " + statusInfo(d.status).farbe}>
+          <div key={d.id} data-such-key={"dokument:" + d.id} data-anker="verwaltung.dokument" className={"kf-item " + statusInfo(d.status).farbe}>
             <div className="kf-item-h">
               <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}{d.fuehrerschein && d.fuehrerschein.nummer ? ` · ${tt("Klasse")} ${d.fuehrerschein.klasse || "B"} · ${d.fuehrerschein.nummer}` : ""}</b>
               {/* 11.09.2026 — LA PASTILLE DIT POUR QUOI. Un homme peut porter
@@ -1666,7 +1666,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   : heute > String(bis).slice(0, 10) ? tt("vorbei")
                   : tt("läuft — MA nicht planbar");
                 return (
-                <tr key={s.id} data-anker="verwaltung-schulung-anlegen" data-id={s.id}>
+                <tr key={s.id} data-such-key={"schulung:" + s.id} data-anker="verwaltung-schulung-anlegen" data-id={s.id}>
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
                   <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
@@ -2083,7 +2083,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 const uebGueltig = uebertragGueltig(k, now);
                 const inEdit = edit === m.id;
                 return (
-                  <tr key={m.id}>
+                  <tr key={m.id} data-such-key={"urlaub:" + m.id}>
                     <td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name}</td>
                     {inEdit ? <>
                       {/* 04.09.2026, audit des champs (R8) — quatre largeurs
@@ -2393,7 +2393,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
                       la colonne du montant garde son gras. */}
                   <td data-lbl={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   {/* n°218 : le rameau MA suit la même règle que le rameau Baustelle. */}
-                  <td className="kos-zuord" data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
+                  <td className="kos-zuord" data-such-key={"kosten:" + p.id} data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
                   <td className="fns" data-lbl={tt("Verteilung")}>{tt(verteilungLabel(p.verteilungsregel))}</td>
                   <td className="kos-datum" data-lbl={tt("Datum")}>{tag(p.datum)}</td>
                   <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
@@ -2825,7 +2825,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                   const m = a.mindest == null || a.mindest === "" ? null : +a.mindest;
                   const unter = m != null && (+a.bestand || 0) < m;
                   return (
-                    <tr key={a.id} data-verwaltung-key={a.id}>
+                    <tr key={a.id} data-verwaltung-key={a.id} data-such-key={"psa:" + a.id}>
                       <td className="b" data-lbl={tt("Artikel")}>🦺 {a.name}{unter && <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("nachbestellen")}</span>}</td>
                       <td className="fns" data-lbl={tt("Größe")}>{a.groesse || "—"}</td>
                       <td data-lbl={tt("Bestand")} className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
@@ -2905,7 +2905,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                   const st = psaStatusInfo(b.status);
                   const name = b.artikelName || (artById.get(b.artikelId) || {}).name || "—";
                   return (
-                    <tr key={b.id} data-verwaltung-key={b.id}>
+                    <tr key={b.id} data-verwaltung-key={b.id} data-such-key={"psa:" + b.id}>
                       <td className="b" data-lbl={tt("Artikel")}>🛒 {name}</td>
                       <td className="r mono" data-lbl={tt("Menge")}>{b.menge}</td>
                       <td data-lbl={tt("Lieferant")}>{b.lieferant || "—"}</td>
@@ -3044,7 +3044,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   const rolle = clean(drole) || clean((verlaufAkteur() || {}).rolle) || "";
   const darfRueckweg = rechtOderStandard("sonder.verwaltung_rueckweg", rolle, VERWALTUNG_RUECKWEG_ROLLEN);   // K3-FIX-BEISEITE 29.10 : dasselbe Recht wie die Tür (verwaltung/repository.js:281)
   // 04.09.2026 — le Mitarbeiter ouvert de l'onglet « Bestätigungen ».
-  const [akteMaId, setAkteMaId] = useState("");
+  const [akteMaId, setAkteMaId] = useState(""); const [suchPerson, setSuchPerson] = useState(null);   /* SUCHE-MODULE L1 : la personne dont un résultat ouvre le tiroir */
   // N3 : la cible vient de la coque (loupe, adresse, Retour). Un id vide
   // referme le tiroir ; un id inconnu ne choisit personne à la place. Ajusté
   // PENDANT le rendu, au changement de `t` (et non dans un effet, qui
@@ -3096,7 +3096,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   //  (la classe `.jt-tor` de la maison, `styles.js:20207`, comme
   //  `App.jsx:6174` le fait déjà) : aucune boîte produite, aucun pixel
   //  déplacé, et aucun style en ligne — la maison nomme ses graphies en CSS.
-  switch (view) {
+  const suchKopf = <PersonalSuche vw={medizinSicht(vw, rolle)} mitarbeiter={ma} view={view} rolle={rolle} beimZiel={(z) => { const pid = z && z.extra && z.extra.personId; if (pid) { setSuchPerson({ id: pid, t: Date.now() }); setAkteMaId(pid); } }} />;const schirm = (() => { switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "urlaubverw":   return <div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
     case "kosten":       return <div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
@@ -3107,7 +3107,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     // ici ; c'est le menu qui décide qui atteint la Personalakte.
     case "bestaetigungen": return <div className="jt-tor rf-personal-root rf-personal-best" data-anker="bestaetigungen"><BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} weeks={weeks} /></div>;
     case "dokumente":
-    default:             return <div className="jt-tor rf-personal-root rf-personal-dok" data-anker="dokumente"><DokumenteTab vw={medizinSicht(vw, rolle)} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
+    default:             return <div className="jt-tor rf-personal-root rf-personal-dok" data-anker="dokumente"><DokumenteTab vw={medizinSicht(vw, rolle)} suchPerson={suchPerson} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
       unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /><PapierkorbAnsicht drole={rolle} toast={toast} /></div>;
-  }
+  } })(); return <>{suchKopf}{schirm}</>;
 }
