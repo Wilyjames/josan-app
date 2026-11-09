@@ -476,7 +476,8 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);border-radius:var(--sp-7);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 /* FIX-TEAM 09.11 (ordre de Wilfrid, point 5) : Team porte date, cloche ET avatar comme Plan ; au téléphone le geste
    « Anträge & Belege » de l\'en-tête devient un rond ＋ de 44 (le mot reste son nom accessible) pour que la date tienne sur une ligne. */
-@media (max-width:599px){.maapp .mx-top .mx-einr{width:var(--mx-ziel);height:var(--mx-ziel);padding:0;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.maapp .mx-einr .mx-einr-kurz{display:none}
+@media (max-width:599px){.maapp .mx-top .mx-einr{min-width:var(--mx-ziel);height:var(--mx-ziel);padding:0 16px 0 12px;gap:5px;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.maapp .mx-top .mx-einr .mx-einr-kurz{display:inline;white-space:nowrap}}   /* 09.11 Wilfrid : « on ne voit plus qu'on peut faire les entrées » — le mot court reste ÉCRIT au téléphone */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
@@ -492,6 +493,57 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
+/* 09.11.2026 · PREMIUM DES FILS DE TEAM (Wilfrid : « le chat doit être premium comme les autres… bien plus premium, avec les
+   couleurs »). Chantier, Abteilung, Disposition, Alle Mitarbeiter, Sakra : en-tête nuit dégradé, fond chaud, bulles relevées,
+   MES bulles en nuit, saisie flottante en pilule, envoi au dégradé de Team. Jetons MA seulement. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{background:linear-gradient(135deg,var(--mx-nacht) 0%,color-mix(in srgb,var(--mx-nacht) 80%,var(--c,var(--mx-gold))) 100%);color:var(--mx-auf-nacht);border-radius:0 0 var(--sp-5) var(--sp-5);padding:var(--sp-3) var(--sp-4);box-shadow:0 14px 28px -20px color-mix(in srgb,var(--mx-nacht) 90%,transparent);position:relative;z-index:1}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h b{color:var(--mx-auf-nacht);letter-spacing:.005em}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h small{color:color-mix(in srgb,var(--mx-auf-nacht) 72%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-ib0{color:var(--mx-auf-nacht)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-cav{box-shadow:0 0 0 2px color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent),0 8px 18px -8px var(--c,var(--mx-gold))}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background:linear-gradient(180deg,color-mix(in srgb,var(--mx-gold) 9%,var(--grund)) 0%,var(--grund) 260px);padding-top:var(--sp-4);gap:var(--sp-1)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:var(--sp-5);border-top-left-radius:var(--sp-1);border:1px solid color-mix(in srgb,var(--tinte) 7%,transparent);box-shadow:0 10px 22px -16px color-mix(in srgb,var(--tinte) 50%,transparent);padding:var(--sp-2) var(--sp-3) var(--sp-1)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:linear-gradient(135deg,var(--mx-nacht) 0%,color-mix(in srgb,var(--mx-nacht) 78%,var(--mx-team-alle)) 100%);border-color:transparent;border-top-left-radius:var(--sp-5);border-top-right-radius:var(--sp-1);box-shadow:0 12px 24px -16px var(--mx-nacht)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 66%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-mini{background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);border-color:transparent}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{font-weight:800;letter-spacing:.01em;margin-top:var(--sp-2)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{display:flex;align-items:center;gap:var(--sp-2);justify-content:flex-end}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp{margin:0 var(--sp-3) var(--sp-3);padding:var(--sp-1);gap:var(--sp-1);border-radius:999px;background:var(--flaeche);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 9%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp:focus-within{box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 2px var(--mx-gold)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp input{background:transparent;box-shadow:none}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-team-aktion-b)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb:disabled{opacity:.45;box-shadow:none}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{align-self:center;margin:var(--sp-3) 0 var(--sp-1);padding:var(--sp-1) var(--sp-3);border-radius:999px;background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));color:var(--mx-gold-tief);font-size:var(--mx-fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.maapp .mx-team-dispo>.mx-sysm[data-anker="ma-team-b1.dispo-frist"]{background:transparent;box-shadow:none;margin:0 var(--sp-4) var(--sp-1);padding:0;font-size:var(--mx-fs-xs);color:var(--tx-muted);text-align:center}
+.maapp .mx-team-dispo>.mx-comp .mx-team-thema{flex:none;max-width:42%}
+[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:linear-gradient(135deg,color-mix(in srgb,var(--mx-team-alle) 38%,var(--flaeche)) 0%,color-mix(in srgb,var(--mx-team-alle) 22%,var(--flaeche)) 100%)}
+[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--tinte)}
+[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:var(--tx-muted)}
+/* 09.11.2026 · PLAN PREMIUM (Wilfrid : « ça doit être bien plus premium, avec les couleurs »). La semaine en carte nuit
+   dégradée (KW, « diese Woche » en or, flèches en verre), la semaine vide en carte chaude et bouton or, les jours libres en
+   pastilles (point vert, week-end doré, aujourd'hui cerclé de nuit), les Einsätze relevés et teintés par leur état. */
+.maapp .mx-q-plan .mx-wk{position:relative;overflow:hidden;padding:14px 12px;border-radius:22px;background:linear-gradient(135deg,var(--mx-nacht) 0%,color-mix(in srgb,var(--mx-nacht) 70%,var(--mx-team-alle)) 100%);color:var(--mx-auf-nacht);box-shadow:0 18px 36px -22px var(--mx-nacht)}
+.maapp .mx-q-plan .mx-wk::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mx-gold) 42%,transparent) 0%,transparent 70%);pointer-events:none}
+.maapp .mx-q-plan .mx-wk .mx-ib{position:relative;z-index:1;background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);color:var(--mx-auf-nacht);border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 22%,transparent)}
+.maapp .mx-q-plan .mx-wk-c{position:relative;z-index:1}
+.maapp .mx-q-plan .mx-wk-c b{color:var(--mx-auf-nacht);font-size:var(--mx-fs-2xl);letter-spacing:.01em}
+.maapp .mx-q-plan .mx-wk-c b i{background:var(--mx-gold);color:var(--mx-nacht);box-shadow:0 4px 10px -4px var(--mx-gold)}
+.maapp .mx-q-plan .mx-wk-c small{color:color-mix(in srgb,var(--mx-auf-nacht) 78%,transparent)}
+.maapp .mx-q-plan .mx-q-leer{background:linear-gradient(135deg,color-mix(in srgb,var(--mx-gold) 18%,var(--flaeche)) 0%,var(--flaeche) 72%);border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);box-shadow:0 16px 34px -24px color-mix(in srgb,var(--mx-gold-tief) 80%,transparent);border-radius:20px}
+.maapp .mx-q-plan .mx-q-leer .mx-tic{background:linear-gradient(135deg,var(--mx-gold),var(--mx-gold-tief));color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-gold-tief)}
+.maapp .mx-q-plan .mx-q-verf{background:linear-gradient(135deg,var(--mx-gold),var(--mx-gold-tief));color:var(--mx-auf-nacht);border:0;box-shadow:0 10px 20px -10px var(--mx-gold-tief);font-weight:var(--mx-fw-stark)}
+.maapp .mx-q-plan .mx-pl-days{gap:8px}
+.maapp .mx-q-plan .mx-pd.free .mx-pd-free{height:46px;margin-top:0;gap:10px;padding:0 14px;border:0;border-radius:16px;background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:0 8px 18px -16px color-mix(in srgb,var(--tinte) 60%,transparent),inset 0 0 0 1px var(--linie)}
+.maapp .mx-q-plan .mx-pd.free .mx-pd-free::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--st-ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-ok) 18%,transparent)}
+.maapp .mx-q-plan .mx-pl-days>.mx-pd.free:nth-child(n+6) .mx-pd-free{background:color-mix(in srgb,var(--mx-gold) 11%,var(--flaeche))}
+.maapp .mx-q-plan .mx-pl-days>.mx-pd.free:nth-child(n+6) .mx-pd-free::before{background:var(--mx-gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--mx-gold) 22%,transparent)}
+.maapp .mx-q-plan .mx-pd.free .mx-pd-d{padding-top:6px}
+.maapp .mx-q-plan .mx-pd.free .mx-pd-d.td+.mx-pd-c .mx-pd-free{box-shadow:0 10px 22px -16px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
+.maapp .mx-q-plan .mx-pd-d.td b{box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-gold) 55%,transparent)}
+.maapp .mx-q-plan .mx-sc{border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--bc,var(--mx-gold)) 9%,var(--flaeche)) 0%,var(--flaeche) 58%);box-shadow:0 16px 32px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
+.maapp .mx-q-plan .mx-sc.today{box-shadow:0 18px 34px -22px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
+.maapp .mx-q-plan .mx-sc.sel{box-shadow:0 18px 34px -22px var(--mx-gold-tief),inset 0 0 0 2px var(--mx-gold)}
 `;
 console.log("collision .sm :", smFix.join(" ") || "aucune");
 for (const t of [css, druck]) if (/[`\\]|\$\{/.test(t)) throw new Error("caractère à échapper dans la palette");

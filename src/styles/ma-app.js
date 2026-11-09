@@ -477,7 +477,7 @@ export const MA_APP_CSS = `
 .maapp .mx-tl-head{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
 .maapp .mx-tl-head b{flex:1;font-size:var(--mx-fs-xl)}
 .maapp .mx-einr{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:12px;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-md);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-gold) 70%,transparent)}
-.maapp .mx-einr svg{width:17px;height:17px;stroke-width:2.4}.maapp .mx-einr .mx-einr-kurz{display:none}
+.maapp .mx-einr svg{width:17px;height:17px;stroke-width:2.4}
 .maapp .mx-top .mx-einr{height:40px}
 .maapp .mx-tseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 16px 10px;padding:4px;border-radius:14px;background:var(--linie-weich)}
 .maapp .mx-tseg button{height:34px;border-radius:10px;font-weight:var(--fw-text);font-size:var(--mx-fs-md);color:var(--tx-muted);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -1452,6 +1452,7 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);border-radius:var(--sp-7);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 /* FIX-TEAM 09.11 (ordre de Wilfrid, point 5) : Team porte date, cloche ET avatar comme Plan ; au téléphone le geste
    « Anträge & Belege » de l'en-tête devient un rond ＋ de 44 (le mot reste son nom accessible) pour que la date tienne sur une ligne. */
+.maapp .mx-einr .mx-einr-kurz{display:none}
 @media (max-width:599px){.maapp .mx-top .mx-einr{min-width:var(--mx-ziel);height:var(--mx-ziel);padding:0 16px 0 12px;gap:5px;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.maapp .mx-top .mx-einr .mx-einr-kurz{display:inline;white-space:nowrap}}   /* 09.11 Wilfrid : « on ne voit plus qu'on peut faire les entrées » — le mot court reste ÉCRIT au téléphone */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
