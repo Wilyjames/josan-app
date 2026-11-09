@@ -362,3 +362,10 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Fenêtres : 1b (coque), 2c session_016ocQJYAkkLYAEfvMUmabzR (Plan/Stunden), KOMM-10, KOMM-11 session_016ocQJYNFYxT4gzKnx8CE2X (tête KOMM unique), B (B1-r9, B3-r2, c1-h, B.r33, B.sondes 270900, hex-digue), C.
 - Décisions du jour : l'image prime sur L3 (dû non fait reste dû) ; LN BS-021 FWD dans le semis palette seulement ; ZeitFeld = modèle DatumFeld ; 556 → 175 ; R3.3 geste lohn sur lohnmonat (jeton L691/L5878).
 - Prochain : collecter la suite, reconstruire l'arbre avec les nouvelles têtes, portes pixel, staging, puis « go prod » de Wilfrid.
+
+## Veille 09.11 22:46Z (A)
+- Prod/www/staging : index XRzg0vht (hotfix 3, 4ae035038e). Train 12 en banc complet sur tr8 @0049d9dc7d : cs4n L2 1bc20e3d92, lv-lose 76c5bcfe8b, paie a/lohn-optimierung-0911 9204dd2f50 (QCM Wilfrid, ⑨ dès 09.11), KOMM-12 335164d9eb (menu, bulles, 3 sections, couleurs, Neue Gruppe, sourdine, Für alle löschen). Chaîne, portes, build à 0.
+- Rouges de la suite corrigés (déjà en prod) : gs0-d2 ④ 296, m4 28.11 559 (fiches alleProfil, train 7), n447 (KOMM-12), alle-profil invalidation, DatumFeld/title/SheetNames (lv-lose, paie).
+- 20261109112000 (komm12_chat_archiv) : staging + PROD (phrase de Wilfrid 22:34Z). Fichier c8116a334f au train 13 avec b6eb3acbb3 ; réécrire le manifest au train 13.
+- Numéros réservés KOMM-12 : 112100 (lu par), 112200 (modifier), 112300 (épingler/Favoriten).
+- MA-13 archivée (but atteint). C sans usage. B : appel entre profils en attente du choix de Wilfrid (options de B).
