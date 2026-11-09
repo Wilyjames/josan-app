@@ -147,7 +147,7 @@ function Zeile({ z, onAktion, busy }) {
 }
 
 export default function MitteilungenZentrale({ data = null, drole = null, ansichten = [], msgs, topics = null, antraege, lnState = null,
-  go = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false }) {
+  go = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false, imTeam = false }) {   // imTeam : rendu dans Team › Anfragen (KOMM-11, audit de parité A 09.11) — sans le tableau « N warten »
   const [bereich, setBereichS] = useState(leseBereich);
   const setBereich = (v) => { setBereichS(v); merkeBereich(v); };
   const [art, setArt] = useState("alle");
@@ -205,9 +205,9 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
   const chips = [{ id: "alle", label: "Alle", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))];
 
   return (
-    <section className="mz-zentrale rf-komm rf-komm-msgs" data-mz-bereich={bereich} data-anker="mitteilungen.zentrale" aria-label={tt("Mitteilungen")}>
-      <ModulKopf anker="mitteilungen" ueber={tt("Kommunikation")} titel="Mitteilungen" satz={satz}
-        kennzahl={{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? "wartet" : "warten" }} />
+    <section className="mz-zentrale rf-komm rf-komm-msgs" data-mz-bereich={bereich} data-anker="mitteilungen.zentrale" aria-label={tt(imTeam ? "Anfragen" : "Mitteilungen")}>
+      {!imTeam && <ModulKopf anker="mitteilungen" ueber={tt("Kommunikation")} titel="Mitteilungen" satz={satz}
+        kennzahl={{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? "wartet" : "warten" }} />}
       <ModulBereiche anker="mitteilungen" bereiche={MZ_BEREICHE} aktiv={bereich} reiterLabel={REITER_LABEL}
         zahlen={{ anfragen: zahlen.anfragen, nachrichten: zahlen.ungeleseneNachrichten }} onWahl={setBereich} />
 

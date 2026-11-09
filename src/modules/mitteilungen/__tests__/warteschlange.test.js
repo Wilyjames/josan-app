@@ -214,8 +214,8 @@ describe("Filter, Suche, Zahlen, leere Zustände", () => {
 describe("Montage : App.jsx bleibt zeilengleich, die drei Bausteine bleiben unverändert", () => {
   const app = readFileSync("src/legacy/App.jsx", "utf8");
   it("der Rahmen umschließt die drei Bausteine, die Zentrale steht als erstes Kind", () => {
-    expect(app).toMatch(/\{view==="msgs"&&<div className="mz-mod"[^>]*><MitteilungenZentrale [^]*?\{view==="msgs"&&<DispoChatFaeden/);
-    expect(app).toMatch(/\{view==="msgs"&&<MsgsView [^\n]*\/>\}<\/div>\}/);
+    // KOMM-11 (ordre de Wilfrid 08.11 23:52Z + audit de parité A 09.11) : le cadre vit dans Team › Anfragen (portail) ; mêmes blocs, même ordre.
+    expect(app).toMatch(/\{view==="showroom"&&anfrZiel&&createPortal\(<div className="mz-mod"[^>]*>\{week&&<WeekPicker [^\n]*?\/>\}<MitteilungenZentrale imTeam [^]*?\{<DispoChatFaeden [^]*?\{<DispoPosteingang [^]*?\{<MsgsView [^\n]*\/>\}<\/div>,anfrZiel\)\}/);
     expect((app.match(/\n/g) || []).length).toBe(22520);   // wie wc -l
   });
   it("die Feuille blendet im Bereich « Anfragen » nur aus (Geschwister), nichts wird abgebaut", async () => {

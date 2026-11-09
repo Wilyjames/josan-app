@@ -24,6 +24,9 @@ describe("MA-DESIGN-2c · Heute : pas de bannière « Schicht erfasst » à l'ou
     expect(APP).toContain(KETTE);
     expect(KOPF).toContain("const saatBereit = useGlockeSaatBereit();");
     expect(KOPF).toContain("{!saatBereit ? null : glocke}");
+    // mutant (A 01:31Z) : l'attente retirée de la cloche → rouge
+    expect(KOPF.replace("{!saatBereit ? null : glocke}", "{glocke}")).not.toContain("{!saatBereit ? null : glocke}");
+    expect(KOPF.replace("const saatBereit = useGlockeSaatBereit();", "const saatBereit = true;")).not.toContain("const saatBereit = useGlockeSaatBereit();");
     expect(lies()).toBe("let demoFertig = !demoSaatAktiv();");
   });
   it("② l'attente se règle avec la chaîne (et rend la promesse)", async () => {

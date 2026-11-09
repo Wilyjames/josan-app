@@ -1,0 +1,8 @@
+/* 09.11.2026 · APRÈS-A — Sprachnachricht dans KOMM Team (KommAudio.jsx). Portée .teamapp ; aucune règle de KommTeam modifiée. */   /* 09.11 KOMM-11 : data-km-audio → data-kaudio (komm-design-10 lit « km-* » comme une classe) */
+.teamapp .crow:has([data-kaudio]:not([data-kaudio="bereit"]):not([data-kaudio="fehler"])){position:relative}
+.teamapp [data-kaudio]{display:inline-flex;align-items:center;flex:0 0 auto}
+.teamapp [data-kaudio] .dta-start{display:inline-flex;align-items:center}
+.teamapp [data-kaudio] .dta-knopf{width:44px;height:44px}
+.teamapp [data-kaudio] .dta-start .dta-fehler{position:absolute;right:8px;bottom:100%;margin:0 0 6px;max-width:min(320px,80vw)}
+.teamapp [data-kaudio]:not([data-kaudio="bereit"]):not([data-kaudio="fehler"]){position:absolute;inset:0;z-index:3;display:flex;align-items:center;padding:0 8px;background:var(--flaeche, #fff)}
+.teamapp [data-kaudio-blase]{margin:18px 0 2px;max-width:100%}   /* sous le chevron du menu de la bulle */
