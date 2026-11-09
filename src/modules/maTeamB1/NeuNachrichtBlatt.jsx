@@ -1,11 +1,13 @@
 // 09.11.2026 · FIX-TEAM (Wilfrid, prod) — « Neue Nachricht » (team.html#ma, feuille 'neu') : à qui écrire, en un geste.
 // Même cadre que « Anträge & Belege » (ma-einreichen : .ma-c2-hote, .mx-sheet, en-tête collé) ; un choix ouvre le fil par
 // `onWahl(zeile)` (TeamMaB1.oeffne : Baustelle, Disposition, Abteilung, Gruppe). Rien n'est écrit ici.
+import { ABTEILUNG_IKONE_LEER } from "../../lib/abteilungIkonen.js";
 import I from "./Ikon.jsx";
 import { IKONE } from "./teamIkonen.js";
 import { neuEmpfaenger } from "./neuEmpfaenger.js";
 
-const AB = { bau: "var(--mx-team-bau)", gruppe: "var(--tx-muted)" };
+// FIX-TEAM 09.11 (passe sombre) : groupe et Brett lisent la table partagée — --tx-muted / --mx-avatar-neu devenaient pâles en sombre (2,5 / 2,1:1)
+const AB = { bau: "var(--mx-team-bau)", gruppe: ABTEILUNG_IKONE_LEER.farbe };
 import "../ma-einreichen/ma-c2-host.css";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";

@@ -8,6 +8,7 @@
 // ============================================================
 import { useState } from "react";
 import "./team-b1.css";
+import { ABTEILUNG_IKONEN, ABTEILUNG_IKONE_LEER } from "../../lib/abteilungIkonen.js";
 import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
 import { verzeichnisZeilen, sucheTrifft } from "./chatsZeilen.js";
@@ -17,7 +18,8 @@ import { P, IKONE, HAKEN } from "./teamIkonen.js";
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
 const SUCHE = "M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z";
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
-const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: "var(--tx-muted)", unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: "var(--mx-avatar-neu)" };
+// FIX-TEAM 09.11 (passe sombre) : groupe et Brett lisent la table partagée — --tx-muted / --mx-avatar-neu devenaient pâles en sombre (2,5 / 2,1:1)
+const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: ABTEILUNG_IKONE_LEER.farbe, unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: ABTEILUNG_IKONEN.brett.farbe };
 
 const WAEHLE = (
   <div className="mx-tempty">
