@@ -167,6 +167,7 @@ export function monatsSpanne(von, bis) {
 
 // 09.11.2026 (A tlca, audit fonctions) : la lecture de useStatistik, exportée telle quelle, pour que le
 // banc lise la MÊME file de Kosten-Zuordnung que l'écran (statzuord), sans recopier un seul collecteur.
+// (Lignes neutres : le corps garde ses numéros, que le registre des liens cite.)
 export async function statistikDatenLaden() {
   // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
   // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
@@ -226,12 +227,7 @@ export async function statistikDatenLaden() {
     alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet],
   };
 }
-
-export function useStatistik() {
-  const q = useQuery({
-    queryKey: ["statistik", "uebersicht"],
-    queryFn: statistikDatenLaden,
-  });
+export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "uebersicht"], queryFn: statistikDatenLaden });
   const daten = q.data || LEER;
 
   return useMemo(() => {

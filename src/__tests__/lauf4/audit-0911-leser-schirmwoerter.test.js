@@ -64,7 +64,7 @@ describe("A tlca · le lecteur parle la langue de l'écran", () => {
   it("⑤ statzuord lit la lecture de l'écran : useStatistik passe par statistikDatenLaden", () => {
     const h = readFileSync(new URL("../../modules/statistik/hooks.js", import.meta.url), "utf8");
     expect(h).toMatch(/export async function statistikDatenLaden\(\)/);
-    expect(h).toMatch(/queryFn: statistikDatenLaden,/);
+    expect(h).toMatch(/queryFn: statistikDatenLaden \}\)/);
     const lsr = readFileSync(new URL("../../../scripts/v10/lauf4/banc/leser.mjs", import.meta.url), "utf8");
     expect(lsr).toMatch(/kostenZuordnungListe\(\{ kostenPositionen: unterkunftBelegungenAufloesen\(st\.alleKosten, einsaetze\)/);
   });
