@@ -7,7 +7,7 @@
 //  TeamGruppen D8/G7). B1-r3 : Für dich est sur la palette (TeamFuerDich, TS-02) — DÉCIDÉ : la forme maquette du fil ouvert reste à convertir,
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
@@ -35,6 +35,7 @@ import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
 import { mitteilungsZeilen } from "./chatsZeilen.js";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
+import { standardFaden } from "./heldImmer.js";
 import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
@@ -105,6 +106,14 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
       setAnsicht("fil");
     }
   }, [zeilen, tt, nurLesen]);
+
+  // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
+  const standardOffen = useRef(false);
+  useEffect(() => {
+    const z = standardFaden(held, breit, zeilen);
+    if (!z || standardOffen.current || ansicht !== "list" || aktiv) return;
+    standardOffen.current = true; oeffne(z);
+  }, [held, breit, zeilen, ansicht, aktiv, oeffne]);
 
   // B1-r3 : l'onglet Anträge de l'app s'appelle « antr » (App.jsx L20023) — « antraege » menait à un écran vide.
   // FIX-TEAM n°5 : le geste de l'en-tête ouvre la feuille palette ; « Meine Anträge » (Gesendet) garde l'onglet antr.

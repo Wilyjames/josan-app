@@ -313,6 +313,20 @@ ${smFix.join("\n")}
   .maapp .mx-tdk{grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}
   .maapp .mx-top[data-tab="chat"]{max-width:var(--mx-team-liste-b);box-sizing:border-box;border-right:1px solid var(--linie)}
 }
+/* FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau le volet droit monte jusqu\'en haut, à côté de l\'en-tête
+   (avant : une bande vide au-dessus du fil, l\'en-tête ne couvrant que la liste). La coque devient une grille liste | volet ;
+   contenu et .mx-team-dk la reprennent en sous-grille : la liste sous l\'en-tête, le volet sur les deux rangées.
+   contain:layout empêcherait la sous-grille : le bouton flottant (position fixe) garde son bloc conteneur par transform. */
+@media (min-width:1024px){
+  .maapp:has(.mx-team-dk){display:grid;grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .maapp:has(.mx-team-dk)>:not(.mx-top,.mx-side,.macontent){grid-column:1/-1}
+  .maapp:has(.mx-team-dk)>.mx-top{grid-column:1;grid-row:2;position:relative;z-index:6}
+  .maapp:has(.mx-team-dk)>.macontent{grid-column:1/-1;grid-row:2/4;height:auto;min-height:0;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid}
+  .maapp .macontent>.mx-team-dk{grid-column:1/-1;grid-row:1/3;height:auto;min-height:0;contain:none;transform:translateZ(0);grid-template-columns:subgrid;grid-template-rows:subgrid}
+  .maapp .mx-team-dk>.mx-tl{grid-column:1;grid-row:2}
+  .maapp .mx-team-dk>.mx-tc{grid-column:2;grid-row:1/3}
+  .maapp:has(.mx-team-dk) .macontent>.jd-band-ende{display:none}
+}
 /* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
    « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
    Plus petit palier (--fs-3xs, 11 px), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */

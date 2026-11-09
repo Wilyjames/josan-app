@@ -27,3 +27,12 @@ export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0 } = {}
   if (antraegeOffen > 0) return { zahl: antraegeOffen, text: antraegeOffen === 1 ? "Antrag wartet auf Antwort" : "Anträge warten auf Antwort", ueberfaellig: 0 };
   return { zahl: 0, text: "Keine offenen Punkte", ueberfaellig: 0 };
 }
+
+// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau le volet droit ne reste pas vide — il ouvre UNE fois,
+// à l'arrivée, le fil du chantier du jour ; sans Einsatz, il garde l'accueil (qui reprend la carte : jour + prochain Einsatz).
+/** Le fil à ouvrir d'office au bureau, ou null (téléphone, pas de héros, pas de chantier aujourd'hui, ligne pas encore lue). */
+export function standardFaden(held, breit, zeilen = []) {
+  if (!breit || !held || held.keinEinsatz || !held.konvId) return null;
+  const z = (zeilen || []).find((x) => x && x.art === "bau" && x.konvId === held.konvId);
+  return z ? { art: "bau", konvId: held.konvId, titel: z.titel } : null;
+}

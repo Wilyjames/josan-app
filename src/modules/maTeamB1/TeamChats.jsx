@@ -25,6 +25,20 @@ const WAEHLE = (
   </div>
 );
 
+// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau, sans chantier aujourd'hui, le volet droit est un
+// accueil qui reprend la carte verte (le jour, le prochain Einsatz) et mène au Chat de la Disposition ; sinon « Wähle einen Chat ».
+function Willkommen({ held, onOeffne }) {
+  if (!held || !held.keinEinsatz) return WAEHLE;
+  return (
+    <div className="mx-tempty" data-anker="ma-team-b1.willkommen">
+      <I d={P.chat} />
+      <b>{`${held.datum ? held.datum + " · " : ""}${held.titel}`}</b>
+      <small>{held.ort}</small>
+      <button type="button" className="mx-einr" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
+    </div>
+  );
+}
+
 function Zeile({ r, onOeffne }) {
   const soft = r.art === "abt" || r.art === "dispo";
   return (
@@ -88,7 +102,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
                 title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
                 <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
               </button>}
-              {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}><I d={P.chat} />{"Chat Disposition"}</button>
+              {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
                 : <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>}
             </div>
             {/* FIX-TEAM 09.11 (ordre de Wilfrid, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
@@ -135,5 +149,5 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
     </div>
   );
   if (!breit) return liste;
-  return <div className="mx-tdk mx-team-dk"><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || WAEHLE}</div></div>;
+  return <div className="mx-tdk mx-team-dk"><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || <Willkommen held={held} onOeffne={onOeffne} />}</div></div>;
 }
