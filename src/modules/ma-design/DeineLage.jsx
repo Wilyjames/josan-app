@@ -1,0 +1,59 @@
+// ============================================================
+//  09.11.2026 · FIX-TEAM — PARITÉ HEUTE (b), lot repris à 2c (A 01:46Z) : le panneau « Deine Lage » de l'ancien accueil
+//  (smart/components/LageMitarbeiter.jsx l.262-290 : trois horizons Heute / 7 / 30 Tage, sept dimensions cliquables) avait
+//  disparu de Heute palette. Rétabli sous les cartes, au dessin palette. NE CALCULE RIEN : `lage` vient de lageMitarbeiter
+//  (même prop que l'ancien composant), la table des dimensions (mot, signe, phrase) de l'hôte ; mêmes règles qu'avant :
+//  horizon non lu → « nicht gemessen », vide → « Nichts offen » ; une dimension SANS SOURCE MA ne se montre pas ; une
+//  dimension mesurée s'ouvre par onDimension (comme avant).
+// ============================================================
+import { tt } from "../../i18n.js";
+import { LAGE_STAND, OHNE_QUELLE } from "../../lib/smart/lageMitarbeiter.js";
+
+function Horizont({ h }) {
+  const offen = h.stand === LAGE_STAND.OFFEN;
+  const n = offen ? (h.offen ?? (h.kompass && h.kompass.gelesen ? h.kompass.punkte.length : 0)) : 0;
+  const nw = offen && h.nachweise && h.nachweise.gelesen ? h.nachweise.liste.length : 0;
+  return (
+    <div className={"mx-lage-h" + (offen && (n || nw) ? " mx-lage-auf" : "")} data-anker="heute.lage.horizont" data-horizont={h.id}>
+      <small>{tt(h.wort)}</small>
+      {h.stand === LAGE_STAND.NICHT_GELESEN ? <em>{tt("nicht gemessen")}</em>
+        : h.stand === LAGE_STAND.LEER ? <b className="mx-lage-ruhig">{tt("Nichts offen")}</b>
+          : (<>
+            <b>{h.schichten} <span>{tt(h.schichten === 1 ? "Schicht" : "Schichten")}</span></b>
+            {n ? <span className="mx-lage-z" data-anker="heute.lage.offen">{n} {tt("offen")}</span> : null}
+            {nw ? <span className="mx-lage-z" data-anker="heute.lage.nachweise">{nw} {tt(nw === 1 ? "Nachweis läuft ab" : "Nachweise laufen ab")}</span> : null}
+          </>)}
+    </div>
+  );
+}
+
+export default function DeineLageKarte({ lage = null, dimensionen = [], onDimension = null }) {
+  if (!lage) {
+    return (<section className="mx-card mx-lage" data-anker="heute.lage">
+      <div className="mx-sec-h"><h3>{tt("Deine Lage")}</h3></div>
+      <p className="mx-lage-leer" data-anker="heute.lage.stumm">{tt("nicht gemessen")}</p></section>);
+  }
+  const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
+  const dims = (lage.dimensionen || []).filter((d) => d && (d.gemessen || d.grund !== OHNE_QUELLE));
+  return (
+    <section className="mx-card mx-lage" data-anker="heute.lage">
+      <div className="mx-sec-h"><h3>{tt("Deine Lage")}</h3><small>{tt("Heute, 7 und 30 Tage")}</small></div>
+      <div className="mx-lage-hz">{(lage.horizonte || []).map((h) => <Horizont key={h.id} h={h} />)}</div>
+      {dims.length ? (
+        <div className="mx-lage-dims" aria-label={tt("Deine Lage")}>
+          {dims.map((d) => {
+            const t = tabelle.get(d.id) || null;
+            const inhalt = (<>
+              <span aria-hidden="true">{(t && t.ic) || "•"}</span>
+              <span>{t && t.wort ? tt(t.wort) : d.id}</span>
+              {d.gemessen ? <b>{d.anzahl}</b> : <em>{tt("nicht gemessen")}</em>}
+            </>);
+            const titel = d.gemessen ? (t && t.satz ? tt(t.satz) : "") : tt(d.grund || "");
+            return typeof onDimension === "function" && d.gemessen
+              ? <button type="button" key={d.id} className="mx-lage-d" data-anker="heute.lage.dimension" data-dimension={d.id} title={titel} onClick={() => onDimension(d.id)}>{inhalt}</button>
+              : <span key={d.id} className="mx-lage-d mx-lage-stumm" data-anker="heute.lage.dimension" data-dimension={d.id} title={titel}>{inhalt}</span>;
+          })}
+        </div>) : null}
+    </section>
+  );
+}

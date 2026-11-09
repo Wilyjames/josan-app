@@ -38,6 +38,7 @@ import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
 import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
+import DeineLageKarte from "./DeineLage.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 
 export function Ic({ n, k = "mx-i" }) {
@@ -415,7 +416,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, j
 /** `q` : les mêmes sources que LageMitarbeiter (heuteQuellen, App.jsx) ; `basis` : les lignes déjà lues
  *  (Schicht bestätigen, unterschreiben, LN, Kompass, Nachweise), calculées par l'hôte. */
 export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisGelesen = false, naechste = null, zurUnterschrift = null,
-  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null }) {
+  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null, lage = undefined, dimensionen = [], onDimension = null }) {
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
   // liste et Aushänge déjà faits, pour mesurer l'écart contre les images sans réseau ni base.
   const V = vorgabe || {};
@@ -483,9 +484,13 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
   const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
   const naechsteWoche = !s0 && zeit.getDay() === 0;
-  const woche = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
+  const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
     kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
+  // FIX-TEAM 09.11 (parité Heute b) : « Deine Lage » (horizons Heute/7/30, dimensions cliquables — ancien LageMitarbeiter)
+  // sous la semaine, dans la même case `woche` : l'ordre des cartes de 2c ne bouge pas. `lage` absent (aperçus, seed) : rien.
+  const lageKarte = lage === undefined ? null : <DeineLageKarte lage={lage} dimensionen={dimensionen} onDimension={onDimension} />;
+  const woche = <>{wocheKarte}{lageKarte}</>;
   const abwBlatt = abwOffen && q && q.me && !nurLesen ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
     <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} palette onZu={() => setAbwOffen(false)} /></div>
   </Sheet> : null;

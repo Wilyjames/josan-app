@@ -76,6 +76,8 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
       onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josanFeldOeffnen}
       josanHinweis={josanHinweis}
+      // Parité Heute b (FIX-TEAM 09.11) : « Deine Lage » — les props mêmes que l'ancien LageMitarbeiter recevait
+      lage={lage} dimensionen={L.dimensionen || []} onDimension={L.onDimension || null}
       // Audit de parité (A 09.11 00:35Z) : la bande Unterwegs est la SEULE à lancer la file hors ligne (montage, `online`,
       // « Jetzt übertragen »). Sans elle, une signature prise sans réseau ne repartait plus. Habit palette, muette en ligne.
       unterwegs={sakraEl ? <UnterwegsLeiste unterwegs={S.unterwegs || null} mappe={S.mappe || null} name={S.name || ""} maId={S.maId || null}

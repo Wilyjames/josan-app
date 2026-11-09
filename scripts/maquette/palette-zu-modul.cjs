@@ -344,6 +344,22 @@ ${smFix.join("\n")}
 .maapp .mx-ws-fakten dt{color:var(--tx-muted)}
 .maapp .mx-ws-fakten dd{margin:0;color:var(--tinte)}
 .maapp .mx-ws-s .mx-cnt.u{color:var(--st-gefahr);font-weight:var(--fw-text)}
+/* FIX-TEAM 09.11 (parité Heute b, A 01:46Z) : « Deine Lage » — trois horizons en tuiles, les dimensions en pastilles qui s'ouvrent. */
+.maapp .mx-lage-hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);padding:0 var(--sp-4) var(--sp-3)}
+.maapp .mx-lage-h{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-3);background:var(--linie-weich);min-width:0}
+.maapp .mx-lage-h.mx-lage-auf{background:color-mix(in srgb,var(--st-warn) 14%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-warn) 35%,transparent)}
+.maapp .mx-lage-h>small{font-size:var(--mx-fs-xs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.04em;font-weight:var(--fw-text)}
+.maapp .mx-lage-h>b{font-size:var(--mx-fs-xl);color:var(--tinte);font-weight:var(--mx-fw-stark)}
+.maapp .mx-lage-h>b>span{font-size:var(--mx-fs-sm);font-weight:500;color:var(--tx-muted)}
+.maapp .mx-lage-h>b.mx-lage-ruhig{font-size:var(--mx-fs-md);color:var(--st-ok)}
+.maapp .mx-lage-h>em,.maapp .mx-lage-leer{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .mx-lage-leer{margin:0;padding:0 var(--sp-4) var(--sp-3)}
+.maapp .mx-lage-z{font-size:var(--mx-fs-xs);color:var(--tinte)}
+.maapp .mx-lage-dims{display:flex;flex-wrap:wrap;gap:var(--sp-2);padding:0 var(--sp-4) var(--sp-4)}
+.maapp .mx-lage-d{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--mx-ziel);padding:0 var(--sp-3);border-radius:999px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-size:var(--mx-fs-sm);color:var(--tinte)}
+.maapp .mx-lage-d>b{font-weight:var(--mx-fw-stark)}
+.maapp .mx-lage-d.mx-lage-stumm{color:var(--tx-muted);background:none}
+.maapp .mx-lage-d.mx-lage-stumm>em{font-size:var(--mx-fs-xs)}
 /* FIX-TEAM 09.11 (audit G2) : la recherche de l'ancien chat, en champ de la palette au-dessus des fils. */
 .maapp .mx-team-suche{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) var(--sp-4);padding:0 var(--sp-3);height:var(--mx-ziel);border-radius:var(--sp-3);background:var(--linie-weich);color:var(--tx-muted)}
 .maapp .mx-team-suche:focus-within{box-shadow:inset 0 0 0 2px var(--akzent)}
