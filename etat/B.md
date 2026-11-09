@@ -1,6 +1,6 @@
-ÉTAT B · 09.11 17:10Z
-- cs4n : L1 RENDU 79ew ; L2 @f184151ee7, suite complète en cours → RENDU L2.
-- rmh0 : RENDU vord (L1+L2 @ba1d2722ec), aucune migration.
-- c6r3 (train 8, 8 sceaux morts Nachtrag) : BLOQUE 044s → retirer c9d82306a6 du train 8 ; rejeu banc 26.11/28.11 en cours pour le 9 ;
-  rejeu ÉCRAN 26.11/28.11 demandé à A.
-- Fenêtres B.* : toutes archivées. « Bus B 8 min » : 1 en attente.
+ÉTAT B · 09.11 18:17Z
+ · lv-lose (Wilfrid) : L1–L4 sur b/projekte-lv-lose-0911 (L1 poussé ; L2–L4 commités 37400b4ffb/53a1dd3d4e) ; régression en cours → push + RENDU.
+ · cs4n L2 : suite complète wt-ks relancée (2 h) → RENDU @f184151ee7.
+ · rmh0 : repris par A (ubtp) ; B ne touche plus b/stunden-min8-0911.
+ · DEMANDE dpoq à A : le Lohn continue-t-il en parallèle (question de Wilfrid) ?
+ · Fenêtres B.* : toutes archivées.
