@@ -866,7 +866,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #left .row:is(.unread,.km-dienst,[aria-current="true"]):not(.rq-row){position:relative;border-radius:14px}
 #komm-maquette.teamapp #left .row.km-dienst:not(.rq-row){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent)}
 #komm-maquette.teamapp #left .row.unread:not(.rq-row){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 16%,transparent),0 6px 18px -12px color-mix(in srgb,var(--c,var(--akzent)) 45%,transparent)}
-#komm-maquette.teamapp #left .row[aria-current="true"]:not(.rq-row){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c,var(--akzent)) 34%,transparent),0 10px 24px -16px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)!important}
+#komm-maquette.teamapp #left .row[aria-current="true"]:not(.rq-row){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c,var(--akzent)) 34%,transparent),0 10px 24px -16px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)}
 #komm-maquette.teamapp #left .row.unread:not(.rq-row)::before,
 #komm-maquette.teamapp #clist .row.unread::before{content:"";position:absolute;left:3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--c,var(--akzent)) 55%,#fff),var(--c,var(--akzent)) 70%);
@@ -881,3 +881,40 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]{position:relative;box-shadow:var(--kp-o1),0 12px 26px -20px color-mix(in srgb,var(--c) 55%,transparent);padding-left:calc(var(--sp-3) + 4px)}
 #komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]::before{content:"";display:block;position:absolute;left:6px;right:auto;top:9px;bottom:9px;width:3px;height:auto;border:0;border-radius:3px;box-shadow:none;transform:none;pointer-events:none;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 80%,var(--tm-nacht)))}
+
+/* ---- 23 · 09.11.2026 · KOMM-12 — QUI EST ONLINE (Wilfrid : « on doit également voir qui est online dans le Team Dispo » ;
+   puis « design ça encore mieux ») : une carte de verre presque blanche (voile multicolore ≤ 5 %), un en-tête vivant
+   (point qui respire + nombre en pastille), des avatars cerclés de LEUR couleur (anneau dégradé) avec la pastille verte ;
+   la même pastille sur l'avatar de chaque chat direct de qui est là. Source : la présence (praesenzSpeicher.js). ---- */
+#komm-maquette.teamapp #left>.km-online{flex:none}
+#komm-maquette.teamapp .km-online{position:relative;display:flex;flex-direction:column;gap:8px;margin:2px var(--sp-3) var(--sp-2);padding:10px 12px 8px;border-radius:18px;
+  background-color:color-mix(in srgb,var(--flaeche) 86%,transparent);
+  background-image:linear-gradient(120deg,color-mix(in srgb,var(--st-ok,#2e8b57) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 4%,transparent) 45%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 4%,transparent) 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tm-nacht) 6%,transparent),0 10px 24px -20px color-mix(in srgb,var(--tm-name-5,#7a4fb5) 60%,transparent)}
+#komm-maquette.teamapp .km-online-t{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:650;letter-spacing:-.002em;color:var(--tm-nacht)}
+#komm-maquette.teamapp .km-on-punkt{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--st-ok,#2e8b57)}
+#komm-maquette.teamapp .km-on-punkt::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:color-mix(in srgb,var(--st-ok,#2e8b57) 35%,transparent);animation:km-atmen 2.4s ease-out infinite}
+@keyframes km-atmen{0%{transform:scale(.4);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#komm-maquette.teamapp .km-on-punkt::after{animation:none;opacity:.5}}
+#komm-maquette.teamapp .km-online-t b{margin-left:auto;min-width:22px;height:20px;padding:0 7px;border-radius:999px;display:inline-grid;place-items:center;font-size:.72rem;font-variant-numeric:tabular-nums;color:#fff;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--st-ok,#2e8b57) 80%,#fff),var(--st-ok,#2e8b57));box-shadow:0 4px 10px -6px color-mix(in srgb,var(--st-ok,#2e8b57) 80%,transparent)}
+#komm-maquette.teamapp .km-online-t span{color:color-mix(in srgb,var(--tm-nacht) 55%,transparent);font-weight:500}
+#komm-maquette.teamapp .km-online-av{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 2px;margin:0 -4px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent)}
+#komm-maquette.teamapp .km-online-av::-webkit-scrollbar{display:none}
+#komm-maquette.teamapp .km-on-p{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:58px;min-height:var(--tap,44px);padding:4px 0 2px;border:0;background:none;border-radius:14px;cursor:pointer;color:var(--tm-nacht);transition:background .18s ease,transform .18s ease}
+#komm-maquette.teamapp .km-on-p:hover{background:color-mix(in srgb,var(--ab,var(--st-ok,#2e8b57)) 7%,transparent);transform:translateY(-1px)}
+#komm-maquette.teamapp .km-on-p:focus-visible{outline:2px solid var(--st-ok,#2e8b57);outline-offset:1px}
+#komm-maquette.teamapp .km-on-p .av{position:relative;width:42px;height:42px;font-size:.8rem;font-weight:700;color:#fff;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 74%,#fff),var(--ab,var(--akzent)) 70%,color-mix(in srgb,var(--ab,var(--akzent)) 82%,var(--tm-nacht)));
+  box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px color-mix(in srgb,var(--ab,var(--akzent)) 45%,transparent),0 8px 16px -10px color-mix(in srgb,var(--ab,var(--akzent)) 80%,transparent)}
+#komm-maquette.teamapp .km-on-n{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;font-weight:550;color:color-mix(in srgb,var(--tm-nacht) 78%,transparent)}
+#komm-maquette.teamapp :is(.km-on-p,.row[data-online]) .av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--st-ok,#2e8b57) 55%,#fff),var(--st-ok,#2e8b57) 70%);box-shadow:0 0 0 2.5px var(--flaeche),0 0 6px color-mix(in srgb,var(--st-ok,#2e8b57) 60%,transparent)}
+#komm-maquette.teamapp .row[data-online] .av{position:relative;overflow:visible}
+#komm-maquette.teamapp .km-online:not(:has(.km-online-av)){padding-block:8px}
+[data-theme=dark] #komm-maquette.teamapp .km-online{background-color:color-mix(in srgb,var(--flaeche) 70%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 7%,transparent),0 10px 24px -20px #000}
+[data-theme=dark] #komm-maquette.teamapp .km-online-t{color:var(--tm-auf-nacht,#fff)}
+[data-theme=dark] #komm-maquette.teamapp .km-online-t span{color:color-mix(in srgb,var(--tm-auf-nacht,#fff) 55%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp :is(.km-on-p,.km-on-n){color:color-mix(in srgb,var(--tm-auf-nacht,#fff) 82%,transparent)}
+[data-theme=dark] #komm-maquette.teamapp .km-online-t b{color:var(--tm-nacht,#1b2537)}
