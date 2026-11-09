@@ -1291,6 +1291,10 @@ export const MA_APP_CSS = `
 /* FIX-TEAM 09.11 (audit B3) : « Mein Status » de l'ancien chat, en carte de la palette en tête de Für dich. */
 .maapp .mx-team-status{margin:0 var(--sp-4) var(--sp-3)}
 .maapp .mx-team-status:empty{display:none}
+/* FIX-TEAM 09.11 (audit G1) : dans le fil Dispo, ✎ / 🗑 sous ses messages de moins de 30 min ; l'édition en place. */
+.maapp .mx-team-dispo .mx-bb>.mx-acts{display:flex;gap:var(--sp-2);margin-top:var(--sp-1)}
+.maapp .mx-team-dispo .mx-txt[data-anker="ma-team-b1.dispo-ed"]{display:flex;gap:var(--sp-1);align-items:center}
+.maapp .mx-team-dispo .mx-txt[data-anker="ma-team-b1.dispo-ed"]>input{flex:1;min-width:0;height:var(--mx-ziel);padding:0 var(--sp-2);border-radius:var(--sp-2);border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit}
 .maapp .mx-team-status>.cst-karte{margin:0;border-radius:var(--r-karte,16px);background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie-weich)}
 /* Pastilles de non-lus : vert de statut. */
 .maapp .mx-ub{background:var(--st-ok)}
