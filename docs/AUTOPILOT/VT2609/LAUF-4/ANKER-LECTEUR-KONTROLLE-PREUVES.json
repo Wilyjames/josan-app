@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-11-09T00:13:24.527Z",
+ "erzeugtAm": "2026-11-09T00:18:22.601Z",
  "lots": [
   "kontrolle"
  ],
  "gesten": 7873,
- "releve": 3909,
+ "releve": 3911,
  "noms": 53,
  "citations": 529,
  "dossier": [
@@ -23499,9 +23499,9 @@
       "ma-stunden-gesamt@src/legacy/App.jsx:21261",
       "ma-stunden-kopf@src/legacy/App.jsx:21259",
       "ma-stunden-tag-geplant@src/legacy/App.jsx:21268",
-      "ma-stunden-tag-lesen@src/modules/maDesign2/stunden/Stunden.jsx:312",
+      "ma-stunden-tag-lesen@src/modules/maDesign2/stunden/Stunden.jsx:314",
       "ma-stunden-tag-zeile@src/legacy/App.jsx:21269",
-      "ma-stunden-urlaub@src/modules/maDesign2/stunden/Stunden.jsx:282",
+      "ma-stunden-urlaub@src/modules/maDesign2/stunden/Stunden.jsx:284",
       "ma-suche-treffer@src/modules/ma-suche/MaC2Suche.jsx:43",
       "ma-suche@src/modules/ma-suche/MaC2Suche.jsx:85",
       "ma-tab-@src/legacy/App.jsx:19918[ausdruck]",
@@ -23512,8 +23512,10 @@
       "ma-team-b1.dispo-abteilung@src/modules/maTeamB1/DispoFaden.jsx:54",
       "ma-team-b1.dispo@src/modules/maTeamB1/DispoFaden.jsx:39",
       "ma-team-b1.eigene@src/modules/maTeamB1/TeamChats.jsx:37[ausdruck]",
+      "ma-team-b1.fil-leer@src/modules/maTeamB1/TeamFil.jsx:106",
       "ma-team-b1.fil@src/modules/maTeamB1/TeamFil.jsx:82",
       "ma-team-b1.fuer-dich@src/modules/maTeamB1/TeamFuerDich.jsx:37",
+      "ma-team-b1.hinweise@src/modules/maTeamB1/TeamFuerDich.jsx:101",
       "ma-team-b1.mitteilung@src/modules/maTeamB1/TeamChats.jsx:64",
       "ma-team-b1.nachricht.@src/modules/maTeamB1/TeamFil.jsx:94[ausdruck]",
       "ma-team-b1.neu-blatt@src/modules/maTeamB1/NeuNachrichtBlatt.jsx:14",

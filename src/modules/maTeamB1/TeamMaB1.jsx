@@ -114,7 +114,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const [neuBlatt, setNeuBlatt] = useState(false);
   const neu = useCallback(() => { if (!nurLesen) setNeuBlatt(true); }, [nurLesen]);
   const tab = useCallback((v) => {
-    if (v === "bell") return onMitteilungen ? onMitteilungen() : setAnsicht("bell");   // M27 : sans cloche de l'app (démo, palette), le segment montre SES lignes
+    if (v === "bell") return setAnsicht("todo");   // FIX-TEAM 09.11 (Wilfrid) : plus de Mitteilungen — toute cible « bell » mène à Für dich, où vivent les Hinweise
     if (v === "archive") return setAnsicht("archiv");   // M28 : « Archiviert » mène aux chats archivés
     if (v === "todo") return setAnsicht("todo");
     if (v === "sent") return setAnsicht("sent");
@@ -166,7 +166,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
   if (ansicht === "sent") return <><TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />{blattEl}</>;
   if (ansicht === "todo") {
-    return <><TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} {...kopf}
+    return <><TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
       onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />{blattEl}</>;
   }
   return (<>

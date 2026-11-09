@@ -102,7 +102,9 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
               <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
             </div>
           );
-        }) : <div className="mx-sysm">{tt("Noch keine Nachrichten.")}</div>}
+        }) : /* FIX-TEAM 09.11 (Wilfrid : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
+          <div className="mx-tempty" data-anker="ma-team-b1.fil-leer"><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /><b>{tt("Noch keine Nachrichten")}</b>
+            {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + "."}</small>}</div>}
         <span ref={endRef} />
       </div>
       {archiviert ? <div className="mx-ro">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>

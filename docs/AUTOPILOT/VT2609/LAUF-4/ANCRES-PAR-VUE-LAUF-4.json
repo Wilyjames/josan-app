@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T00:13:14.416Z",
+ "erzeugtAm": "2026-11-09T00:18:12.503Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3401,
+  "ancresDansLeCode": 3403,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -22100,9 +22100,19 @@
     "zeile": 82
    },
    {
+    "anker": "ma-team-b1.fil-leer",
+    "datei": "src/modules/maTeamB1/TeamFil.jsx",
+    "zeile": 106
+   },
+   {
     "anker": "ma-team-b1.fuer-dich",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
     "zeile": 37
+   },
+   {
+    "anker": "ma-team-b1.hinweise",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 101
    },
    {
     "anker": "ma-team-b1.mitteilung",
@@ -25387,12 +25397,12 @@
    {
     "anker": "ma-stunden-tag-lesen",
     "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
-    "zeile": 312
+    "zeile": 314
    },
    {
     "anker": "ma-stunden-urlaub",
     "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
-    "zeile": 282
+    "zeile": 284
    },
    {
     "anker": "mitarbeiter-stunden",
@@ -41648,7 +41658,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 122,
+    "ancresDeLaVue": 124,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -41736,7 +41746,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 122,
+    "ancresDeLaVue": 124,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
