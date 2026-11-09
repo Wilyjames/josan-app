@@ -27,7 +27,7 @@ function zumAbschnitt(knopf, titel) {
 }
 
 // Au telephone la bande defile en largeur : le module ouvert est ramene dans la bande (sa seule barre, jamais la page).
-const zeigeAktiv = (el) => { const n = el && el.parentElement; if (!n || !el.getBoundingClientRect) return; const r = el.getBoundingClientRect(), b = n.getBoundingClientRect(); if (r.right > b.right || r.left < b.left) n.scrollLeft += r.left - b.left - 16; };
+const zeigeAktiv = (el) => { let n = el && el.parentElement; if (!n || !el.getBoundingClientRect) return; while (n.parentElement && n.scrollWidth <= n.clientWidth + 1 && !n.classList.contains("zentrale")) n = n.parentElement; const r = el.getBoundingClientRect(), b = n.getBoundingClientRect(); if (r.right > b.right - 12 || r.left < b.left + 12) n.scrollLeft += (r.left + r.right - b.left - b.right) / 2; };
 
 // KOMM-11 (08.11) : à 320 la bande coupait « Durch… » net. Comme la palette (.xs.ovf de team.js) : l'état de
 // débordement est posé sur la bande (data-ueberlauf = start | mitte | ende), le fondu se met du côté qui déborde

@@ -281,6 +281,8 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
    reste dans la liste (seg offen/zeitraum) : aucun geste perdu. */
 @media (max-width:640px){
 .shell ${LN}>.ln-kopf,.shell ${LN}>.kpis{display:none}
+.shell ${LN} .plan-toolbar>.seg2.ln-reiter{grid-column:1 / -1;width:100%;max-width:100%;display:flex;flex-wrap:nowrap;gap:18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 4px;border-bottom:1px solid var(--linie)}
+.shell ${LN} .plan-toolbar>.seg2.ln-reiter>button{flex:0 0 auto;white-space:nowrap;margin-bottom:-1px;padding:10px 1px 11px}
 .shell ${LN} .ln-bereiche{display:flex;flex-wrap:nowrap;align-items:stretch;gap:20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin:0;padding:0 4px;border-bottom:1px solid var(--linie)}
 .shell ${LN} .ln-bereiche>.ln-bereich{flex:0 0 auto;display:inline-flex;flex-direction:row;align-items:center;gap:7px;min-height:44px;margin:0 0 -1px;padding:0 1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;background-image:none;box-shadow:none;color:var(--tx-muted)}
 .shell ${LN} .ln-bereiche>.ln-bereich::before,.shell ${LN} .ln-bereiche>.ln-bereich::after{content:none;display:none}
