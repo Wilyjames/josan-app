@@ -175,8 +175,12 @@ const kv = {
       return { ok: true, unveraendert: true, rueckfrage: false, verdikt: null, konflikt: null,
         antrag: a, antraege: frisch, fehlt: false };
     const stempel = jetzt || new Date().toISOString();
+    // 09.11.2026 · FIX-TEAM (défaut APRÈS-A, circuit Antrag MA → Dispo → MA) : le motif de la DÉCISION a aussi son champ à lui
+    // (`entscheidGrund`, que lit Für dich › Gesendet) ; et le texte que le MA avait mis dans `grund` (Sonstige : son anliegen)
+    // n'est plus perdu quand le motif l'écrase — il passe dans `antragGrund`. `grund` garde son sens d'avant pour ses lecteurs.
     const liste = frisch.map((x) => (x && x.id === id
-      ? { ...x, status, ...(grund ? { grund } : {}), entschieden: stempel }
+      ? { ...x, status, ...(grund ? { grund, entscheidGrund: grund,
+          ...(x.grund && x.grund !== grund && !x.antragGrund ? { antragGrund: x.grund } : {}) } : {}), entschieden: stempel }
       : x));
     return { ok: await durchSchreiber(schreibe, liste), rueckfrage: false,
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };

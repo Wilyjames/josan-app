@@ -35,8 +35,10 @@ export function gesendetKarte(a) {
     schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Erledigt"],
     st,
     abgelehnt: res === ANTRAG_TIMELINE_WORT.abgelehnt,
-    // le motif d'un refus, tel que le serveur l'a gardé (Dispo : bearbeitungNotiz ; collègue d'un tausch : kollegeGrund)
-    grund: res === ANTRAG_TIMELINE_WORT.abgelehnt ? (String(a.bearbeitungNotiz || a.kollegeGrund || "").trim() || null) : null,
+    // le motif d'un refus, tel que le serveur l'a gardé (Dispo : bearbeitungNotiz ; collègue d'un tausch : kollegeGrund ;
+    // Urlaub/Krank/Sonstige/Gespräch : entscheidGrund, posé par abwesenheitTor.entscheiden — FIX-TEAM 09.11, défaut APRÈS-A).
+    // Jamais `grund` : pour Sonstige il porte au dépôt le texte du MA, qui se lirait comme un motif.
+    grund: res === ANTRAG_TIMELINE_WORT.abgelehnt ? (String(a.bearbeitungNotiz || a.kollegeGrund || a.entscheidGrund || "").trim() || null) : null,
     am: datum(a.erstellt || a.ts),
   };
 }
