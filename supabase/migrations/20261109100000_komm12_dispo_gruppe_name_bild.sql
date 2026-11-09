@@ -73,6 +73,16 @@ alter table public.dispo_gruppe_profil_verlauf enable row level security;
 revoke all on public.dispo_gruppe_profil, public.dispo_gruppe_profil_verlauf
   from public, anon, authenticated;
 
+-- leur classe (garde ① wache1 : toute table neuve la porte, dans la migration qui la crée ; rejouable)
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('dispo_gruppe_profil', 'betrieb',
+   'KOMM-12 (09.11.2026) : nom, description et photo du groupe « Ganzes Team » (une seule ligne). Donnée d''exploitation, se garde.',
+   null, 2),
+  ('dispo_gruppe_profil_verlauf', 'betrieb',
+   'KOMM-12 (09.11.2026) : archive des versions remplacées du profil du groupe (jamais effacée, on archive).',
+   null, 2)
+on conflict (tabelle) do nothing;
+
 -- ------------------------------------------------------------
 -- 2 · l'écriture : nom, description, photo.
 -- ------------------------------------------------------------

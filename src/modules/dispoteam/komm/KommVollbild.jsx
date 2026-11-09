@@ -67,6 +67,13 @@ function useKommVollbild() {
     window.addEventListener("keydown", taste);
     return () => { window.removeEventListener("keydown", vorher, true); window.removeEventListener("keydown", taste); };
   }, [an]);
+  // KOMM-12 (Wilfrid, 09.11 : « quand on active et désactive le Vollbild, à un moment ça donne ça » — tout poussé à gauche) :
+  // un conteneur de la coque gardait un défilement HORIZONTAL d'avant la bascule. Chaque bascule le remet à zéro.
+  useLayoutEffect(() => {
+    if (typeof document === "undefined") return;
+    for (const e of document.querySelectorAll(".shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app")) if (e.scrollLeft) e.scrollLeft = 0;
+    if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
+  }, [an]);
   const setzen = (x) => { schreiben(x); setVoll(x); };
   return { an, bureau, voll, setzen };
 }

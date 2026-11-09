@@ -918,3 +918,15 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 [data-theme=dark] #komm-maquette.teamapp .km-online-t span{color:color-mix(in srgb,var(--tm-auf-nacht,#fff) 55%,transparent)}
 [data-theme=dark] #komm-maquette.teamapp :is(.km-on-p,.km-on-n){color:color-mix(in srgb,var(--tm-auf-nacht,#fff) 82%,transparent)}
 [data-theme=dark] #komm-maquette.teamapp .km-online-t b{color:var(--tm-nacht,#1b2537)}
+
+/* ---- 24 · 09.11.2026 · KOMM-12 — BUREAU HORS VOLLBILD (captures de prod 2000 px de Wilfrid) :
+   ① le rail tient dans la colonne de gauche (556 px de rubriques pour 458) : il était COUPÉ net à droite → il défile,
+      fondu au bord, sans barre de défilement ;
+   ② sur très grand écran, le fil et la saisie s'étalaient sur 1 400 px : même colonne de lecture qu'en Vollbild (§3). ---- */
+html:not([data-komm-voll]) #komm-maquette.teamapp #rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent)}
+html:not([data-komm-voll]) #komm-maquette.teamapp #rail::-webkit-scrollbar{display:none}
+html:not([data-komm-voll]) #komm-maquette.teamapp #rail .rb{flex:none}
+@media (min-width:1600px){
+  #komm-maquette.teamapp #msgs,#komm-maquette.teamapp .comp{padding-inline:max(var(--sp-4),(100% - 1240px) / 2)}
+}
