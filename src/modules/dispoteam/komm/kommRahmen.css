@@ -516,3 +516,5 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 #komm-maquette.teamapp .m:not(.me) .bub{box-shadow:0 1px 1px color-mix(in srgb,var(--tm-nacht) 7%,transparent)}
 [data-theme=dark] #komm-maquette.teamapp .av.km-abt{background:color-mix(in srgb,var(--ab) 82%,var(--tm-nacht))}   /* le service garde sa couleur la nuit (pictogramme blanc ≥ 4,5:1 : plus sombre que la couleur de la table) */
 html:not([data-theme=dark]) #komm-maquette.teamapp .row.unread .tm{color:color-mix(in srgb,var(--badge) 68%,var(--tm-nacht))}   /* sur le fond doré des non-lus : ≥ 4,5:1 */
+/* 09.11 · KOMM-11 (A 02:31Z) : le bilan du planFolger (« Aus dem Wochenplan abgeleitet … ») ne surgit pas dans Team — bruit hors sujet. */
+body:has(#komm-maquette.teamapp) .toasts>.toast[data-typ="plan"]{display:none}
