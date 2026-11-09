@@ -15,6 +15,7 @@
 // ============================================================
 import { gruppenFarbe, gruppenBg, gruppenKurz } from "./gesendetGruppen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
+import { trifft } from "../chat/teamHeld.js";
 
 export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
   "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
@@ -188,3 +189,7 @@ export function mitteilungsZeilen(list = [], jetzt = new Date()) {
       zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
   });
 }
+
+/** FIX-TEAM 09.11 (audit G2) : une ligne de Team répond à la recherche de l'ancien MaChat (trifft : minuscules, sans accents) —
+ *  titre, aperçu et collègues de la Baustelle. Vide : tout passe. */
+export const sucheTrifft = (suche, r) => trifft(suche, r && r.titel, r && r.vorschau, ...((r && r.team) || []));

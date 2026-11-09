@@ -315,6 +315,12 @@ ${smFix.join("\n")}
 /* FIX-TEAM 09.11 (audit B3) : « Mein Status » de l'ancien chat, en carte de la palette en tête de Für dich. */
 .maapp .mx-team-status{margin:0 var(--sp-4) var(--sp-3)}
 .maapp .mx-team-status:empty{display:none}
+/* FIX-TEAM 09.11 (audit G2) : la recherche de l'ancien chat, en champ de la palette au-dessus des fils. */
+.maapp .mx-team-suche{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) var(--sp-4);padding:0 var(--sp-3);height:var(--mx-ziel);border-radius:var(--sp-3);background:var(--linie-weich);color:var(--tx-muted)}
+.maapp .mx-team-suche:focus-within{box-shadow:inset 0 0 0 2px var(--akzent)}
+.maapp .mx-team-suche>input::-webkit-search-cancel-button{display:none}
+.maapp .mx-team-suche>svg{width:18px;height:18px;flex:none;fill:currentColor}
+.maapp .mx-team-suche>input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:var(--mx-fs-md);color:var(--tinte);outline:none}
 /* FIX-TEAM 09.11 (audit G1) : dans le fil Dispo, ✎ / 🗑 sous ses messages de moins de 30 min ; l'édition en place. */
 .maapp .mx-team-dispo .mx-bb>.mx-acts{display:flex;gap:var(--sp-2);margin-top:var(--sp-1)}
 .maapp .mx-team-dispo .mx-txt[data-anker="ma-team-b1.dispo-ed"]{display:flex;gap:var(--sp-1);align-items:center}

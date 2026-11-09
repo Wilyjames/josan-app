@@ -6,14 +6,16 @@
 //  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
 //  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
 // ============================================================
+import { useState } from "react";
 import "./team-b1.css";
 import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
-import { verzeichnisZeilen } from "./chatsZeilen.js";
+import { verzeichnisZeilen, sucheTrifft } from "./chatsZeilen.js";
 import { heldFuss } from "./heldImmer.js";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
+const SUCHE = "M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z";
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: "var(--tx-muted)", unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: "var(--mx-avatar-neu)" };
 
@@ -62,7 +64,10 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
   breit = false, rechts = null, antraegeOffen = 0 }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
-  const verzeichnis = verzeichnisZeilen(zeilen);
+  // FIX-TEAM 09.11 · AUDIT DE PARITÉ G2 (A 00:35Z) : la recherche de l'ancien MaChat (TeamSuche + teamHeld.trifft) —
+  // Baustelle, Kolleg:in ou Abteilung ; elle filtre les fils ET l'annuaire, l'état vide le dit.
+  const [suche, setSuche] = useState("");
+  const verzeichnis = verzeichnisZeilen(zeilen).filter((r) => sucheTrifft(suche, r));
   const fuss = held ? heldFuss({ offen: held.offen, ueberfaellig: held.ueberfaellig, antraegeOffen }) : null;
   const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
   const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
@@ -129,7 +134,14 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             <I d={P.archiv} /><span className="mx-tx"><b>{"Archiviert"}</b></span><small>{z.archiviert}</small>
           </button>
         )}
-        {zeilen.filter((r) => !r.archiviert && !r.leer).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        <label className="mx-team-suche" data-anker="ma-team-b1.suche">
+          <I d={SUCHE} />
+          <input type="search" value={suche} placeholder={"Baustelle, Kolleg:in oder Abteilung suchen"} aria-label={"Suchen"} onChange={(e) => setSuche(e.target.value)} />
+          {suche && <button type="button" className="mx-ib0" data-a="w-suche-leer" aria-label={"Suche leeren"} onClick={() => setSuche("")}><I d={P.x} /></button>}
+        </label>
+        {zeilen.filter((r) => !r.archiviert && !r.leer && sucheTrifft(suche, r)).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        {suche && !zeilen.some((r) => !r.archiviert && !r.leer && sucheTrifft(suche, r)) && !verzeichnis.length && (
+          <div className="mx-sysm" data-anker="ma-team-b1.suche-leer">{`Nichts gefunden für „${suche.trim()}“.`}</div>)}
         {/* FIX-TEAM 09.11 (ordre de Wilfrid) : ENSUITE l annuaire des services qu il peut contacter, meme sans message — une carte soignee, pas des fils vides */}
         {verzeichnis.length > 0 && (<section data-anker="ma-team-b1.abteilungen">
           <div className="mx-sec-h"><h3>{"Abteilungen"}</h3></div>
