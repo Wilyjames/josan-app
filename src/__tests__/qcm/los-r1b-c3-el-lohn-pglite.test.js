@@ -82,28 +82,22 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("QCM LOS-R1B · C3 b · die EL ohne Lohn je Person", () => {
-  it("① die EL liest keine Lohnbeträge pro Person (Fixgehalt, Büro-Photo)", async () => {
-    const k = await liest("einsatzleiter", "state:buerokonfig");
-    expect(k.wie, "nur als Part").toBe("part");
-    expect(JSON.stringify(k.wert)).not.toMatch(EUROS);
-    const a = await liest("einsatzleiter", "state:bueroabschluss");
-    expect(a.wie, "nur als Part").toBe("part");
-    for (const j of a.wert["2026-10"].schnappschuss.lohn.jeMitarbeiter) {
-      expect(j, j.maId).not.toHaveProperty("betrag");
-      expect(j, j.maId).not.toHaveProperty("brutto");
+  // 09.11.2026 · G40 (Wilfrid, migration 20261109110000) REMPLACE C3 b pour l'Einsatzleitung :
+  // « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle n'a plus lohn.select :
+  // elle ne lit plus RIEN des clés de paie — ni la part sans euros (C3 b), ni les sommes.
+  it("① G40 : die EL liest keine Lohnschlüssel mehr — weder Zeile noch Part", async () => {
+    for (const key of ["state:buerokonfig", "state:bueroabschluss", "state:lohnkosten", "state:buero"]) {
+      const k = await liest("einsatzleiter", key);
+      expect(k.wie, "G40 · " + key).toBe("nichts");
+      expect(JSON.stringify(k.wert ?? null)).not.toMatch(EUROS);
     }
   }, 120000);
 
-  it("② die EL liest weiter Stunden und Summen je Baustelle", async () => {
+  it("② G40 : die EL sieht auch keine Summe je Baustelle (Euro) mehr", async () => {
     const lk = await liest("einsatzleiter", "state:lohnkosten");
-    expect(lk.wert, "die Summe je Baustelle").toEqual(LOHNKOSTEN);
-    expect((await liest("einsatzleiter", "state:buero")).wert, "Büro-Stunden").toEqual(BUERO);
-    const k = (await liest("einsatzleiter", "state:buerokonfig")).wert;
-    expect(k["m-erika"]).toMatchObject({ modus: "fix", stundenMonat: 160 });
-    expect(k["m-otto"]).toMatchObject({ modus: "stunden", stundenTag: 8 });
-    const l = (await liest("einsatzleiter", "state:bueroabschluss")).wert["2026-10"].schnappschuss.lohn;
-    expect(l).toMatchObject({ mitarbeiter: 2, stunden: 312, betrag: 5170.5 });
-    expect(l.jeMitarbeiter.map((j) => [j.name, j.stunden])).toEqual([["Erika Probe", 160], ["Otto Test", 152]]);
+    expect(lk.wert, "G40 : keine Lohnkosten je Baustelle").toBeNull();
+    // Die Lohnrollen lesen die Summe weiter.
+    expect((await liest("lohn", "state:lohnkosten")).wert).toEqual(LOHNKOSTEN);
   }, 120000);
 
   it("③ die Tabellen mit Euro je Person : die EL sieht keine Zeile, der Lohn alle", async () => {
@@ -126,8 +120,8 @@ describe("QCM LOS-R1B · C3 b · die EL ohne Lohn je Person", () => {
     }
   }, 120000);
 
-  it("⑤ Projektion, kein Entzug : die EL behält lohn.select, bekommt kein lohn.betraege_lesen", async () => {
-    expect(await hat("einsatzleiter", "lohn.select"), "C3 b : Projektion statt Entzug").toBe(true);
+  it("⑤ G40 : die EL verliert lohn.select (Entscheid Wilfrid 09.11), bekommt kein lohn.betraege_lesen", async () => {
+    expect(await hat("einsatzleiter", "lohn.select"), "G40 : retiré sur décision explicite").toBe(false);
     expect(await hat("einsatzleiter", "lohn.betraege_lesen")).toBe(false);
     const halter = (await q("select string_agg(rolle::text, ',' order by rolle::text) r from public.role_permissions where permission = 'lohn.betraege_lesen'"))[0].r;
     expect(halter).toBe("administrator,geschaeftsfuehrung,lohn");

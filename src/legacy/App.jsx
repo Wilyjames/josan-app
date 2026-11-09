@@ -11168,7 +11168,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     {/* Wortlaut 474 : au telephone, la bande « Josan denkt mit » descend de la
         coque dans la rangee ; au bureau la coque la garde en tete d ecran. */}
     {telefon&&josanBand?<DispoFalte k="josan" telefon titel={tt("Josan denkt mit")} zahl={josanBandZahl}>{josanBand}</DispoFalte>:null}
-    {rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin","einsatzleiter"])&&(()=>{
+    {rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]/* G40 Wilfrid 09.11 : EL sans salaires */)&&(()=>{
       // CORRECTION 08.08 (S001, navigateur) : ce bandeau annonce des heures
       // « GEPLANT » et un Lohn ESTIME — deux chiffres de PLANIFICATION. Le
       // filtre `wirk.zaehlt` y faisait entrer la porte de confirmation : un

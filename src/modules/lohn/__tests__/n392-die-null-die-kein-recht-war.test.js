@@ -61,7 +61,8 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
   it("① le fait qui a causé le défaut est toujours vrai : lohnauto sans les taux", () => {
     // Si un jour ce rôle reçoit les taux, ce test tombe — et c'est voulu :
     // il faudra alors relire le correctif, pas le contourner.
-    expect(DISPO_ALLOW.einsatzleiter).toContain("lohnauto");
+    // G40 (Wilfrid 09.11) : l Einsatzleitung n a même plus la vue lohnauto — le correctif reste vrai pour un profil qui verrait le suivi sans les taux.
+    expect(DISPO_ALLOW.einsatzleiter).not.toContain("lohnauto");
     expect(darfLohnsaetze("einsatzleiter")).toBe(false);
     // Les trois rôles qui règlent la paie les lisent, eux.
     for (const r of ["master", "chefin", "lohn"]) expect(darfLohnsaetze(r)).toBe(true);

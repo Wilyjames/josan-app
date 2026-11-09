@@ -82,6 +82,8 @@ const EL_AVANT = ["cockpit","lage","plan","quartal","bilanz","monat","postfach",
   "fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac",
   "fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr",
   "abwesenheiten","lohnauto","notation","todos","konto","showroom"];
+// 09.11.2026 · G40 (Wilfrid) : la seule vue d avant RETIRÉE à l Einsatzleitung, sur décision explicite — elle ne voit en aucun cas les salaires.
+const EL_ENTZOGEN_G40 = ["lohnauto"];
 
 beforeEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
 afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
@@ -134,7 +136,8 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     const qm = ansichtenVon("qm");
     for (const v of QM_AVANT) expect(qm, `QM gardait « ${v} »`).toContain(v);
     const el = ansichtenVon("einsatzleiter");
-    for (const v of EL_AVANT) expect(el, `l'Einsatzleiter gardait « ${v} »`).toContain(v);
+    for (const v of EL_AVANT.filter((x) => !EL_ENTZOGEN_G40.includes(x))) expect(el, `l'Einsatzleiter gardait « ${v} »`).toContain(v);
+    for (const v of EL_ENTZOGEN_G40) expect(el, `G40 : l'Einsatzleiter ne voit plus « ${v} »`).not.toContain(v);
   });
 
   it("⑨ jamais une seconde liste : les entrees vivent deja dans les tables de menu d'App.jsx", () => {

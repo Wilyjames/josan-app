@@ -91,7 +91,8 @@ describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
     // Bloc 15 : elle recoit `lohnauto` en LECTURE, et l'ecran ne lui rend que
     // le suivi Buero (`nurSuivi`). Elle garde sa vue, elle n'entre pas dans
     // les deux domaines — c'est le releve, pas une decision de ce jour.
-    expect(ansichtenVon("einsatzleiter"), "sa vue de suivi reste").toContain(LOHN_SCHIRM);
+    // G40 (Wilfrid 09.11, remplace le Bloc 15 / Q23) : « l Einsatzleitung ne voit EN AUCUN CAS les salaires » — la vue est RETIRÉE.
+    expect(ansichtenVon("einsatzleiter"), "G40 : plus de vue de paie").not.toContain(LOHN_SCHIRM);
     for (const b of NEU) expect(darfSchreiben(b, "einsatzleiter"), b).toBe(false);
   });
 
@@ -108,7 +109,8 @@ describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
     // 144 € calcules au lieu de 152 € quand un taux a change de date d effet).
     // Il LIT : aucun domaine d ecriture de la paie ne le nomme, et le bloc 04
     // de la Bilanz, le seul en euros de cet ecran, lui reste ferme.
-    expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
+    // G40 (Wilfrid 09.11) : l Einsatzleitung n y est plus.
+    expect(sehen.sort()).toEqual(["chefin", "lohn", "master", "qm"]);
   });
 });
 
