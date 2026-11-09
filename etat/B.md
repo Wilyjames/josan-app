@@ -1,7 +1,5 @@
-# État de B — 09.11.2026 10:46Z
-
-- Correctif chat : b/chat-lesefehler-0911 @ e472c7a2f5 (file de 6), RENDU iol5 → A (train 5).
-- Audit-decisions : b/audit-decisions-0911 @ 0f69322c19 (fusionne train-ecrans-4). Les 10 décisions sont vertes au banc ciblé ; RENDU partiel efac.
-  Migrations 110000 (G40), 110100 (G41), 110200 (G25 : client d'abord), 110300 (G9), 110400 (G39), 110500 (G1 : migration d'abord). Aucune posée par B.
-- En cours : suite complète en 4 tranches sur 0f69322c19, puis RENDU final avec le tableau fonction par fonction.
-- Fenêtres filles : toutes archivées.
+B · 12:10Z · lot kzwp (audit-decisions) + rouges ak5u
+- RENDU yugu : ⑤ b/demo-ohne-netz-0911 @3ca2a618ac ; ④ b/main-eine-wurzel-0911 @35e37aa0f0 ;
+  décisions @74f0b7d0c8 (110200 réaligne la sonde ; d9 en maintenance).
+- Déjà rendus : chat (e472c7a2f5), ② antr (8925c348f6), ③ destinataires (b9345b7788).
+- En cours : tranche 4 de la suite complète ; tableau fonction par fonction.
