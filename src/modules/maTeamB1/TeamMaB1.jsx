@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
+import MeinStatus from "../chat/components/ChatStatus.jsx";
 import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
@@ -191,6 +192,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   if (ansicht === "sent") return <><TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />{blattEl}</>;
   if (ansicht === "todo") {
     return <><TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
+      status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
       onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />{blattEl}</>;
   }
   return (<>

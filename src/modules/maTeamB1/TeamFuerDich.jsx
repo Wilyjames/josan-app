@@ -26,7 +26,7 @@ function Antwort({ id, ja, nein, sendet, nurLesen, jaText = "Annehmen", neinText
   );
 }
 
-export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, gesendet = null, nurLesen = false, hinweise = [],
+export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, gesendet = null, nurLesen = false, hinweise = [], status = null,
   onZurueck = () => {}, onTab = () => {}, onSeg = () => {}, onAntraege = () => {}, onZiel = () => {},
   onTausch = () => {}, onTs1 = () => {}, onCheckliste = () => {} }) {
   const [auf, setAuf] = useState(null);
@@ -47,6 +47,9 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
     <div className="mx-tph mx-team" data-anker="ma-team-b1.fuer-dich">
       {kopf}
       <div className="mx-tl-body">
+        {/* FIX-TEAM 09.11 · AUDIT B3 (A 00:35Z) : « Mein Status » de l'ancien MaChat (ChatStatus.MeinStatus → statusRepository.setzen),
+            en tête de Für dich — le coin personnel du MA. Le composant se tait seul en Nur-Ansicht et sans compte MA. */}
+        {status && <div className="mx-team-status" data-anker="ma-team-b1.status">{status}</div>}
         {daten.n === 0 && (
           <div className="mx-allok"><span className="mx-tic"><I d={HAKEN} /></span><span><b>{"Alles erledigt"}</b><small>{"Nichts offen für dich."}</small></span></div>
         )}

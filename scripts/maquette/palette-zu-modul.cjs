@@ -312,6 +312,10 @@ ${smFix.join("\n")}
 /* FIX-TEAM 09.11 (audit B1) : sous l'en-tête d'un fil Baustelle, les collègues en pastilles « Privat schreiben » (ancien MaChat). */
 .maapp .mx-team-fil>.mx-team-kollegen{flex:none;padding:var(--sp-2) var(--sp-4);gap:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
 .maapp .mx-team-fil>.mx-team-kollegen button{gap:var(--sp-1)}
+/* FIX-TEAM 09.11 (audit B3) : « Mein Status » de l'ancien chat, en carte de la palette en tête de Für dich. */
+.maapp .mx-team-status{margin:0 var(--sp-4) var(--sp-3)}
+.maapp .mx-team-status:empty{display:none}
+.maapp .mx-team-status>.cst-karte{margin:0;border-radius:var(--r-karte,16px);background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie-weich)}
 /* Pastilles de non-lus : vert de statut. */
 .maapp .mx-ub{background:var(--st-ok)}
 /* Chats / Für dich / Mitteilungen : trois pilules séparées, compteur dans la pilule (pas un segmenté). */
