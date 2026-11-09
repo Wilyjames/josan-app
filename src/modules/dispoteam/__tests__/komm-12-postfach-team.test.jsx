@@ -41,4 +41,7 @@ describe("KOMM-12 · Postfach et Baustelle dans Team", () => {
     expect(KR).toMatch(/data-anker="team\.post\.erklaerung">\{tt\(erklAuf \? "Weniger" : "Wer liest mit\?"\)\}/);
     expect(KR).toMatch(/\{erklAuf && <span className="rq-hint km-block">\{tt\(lead\)\} \{tt\("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema\."\)\}/);
   });
+  it("⑤ capture de prod de Wilfrid (téléphone) : en vue liste, .app est un bloc — la carte suit toute la liste, plus de chats sous la carte", () => {
+    expect(CSS).toContain('@media (max-width:720px),(max-height:520px) and (max-width:1000px){\n  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]{display:block}\n}');
+  });
 });
