@@ -75,6 +75,10 @@ fieldset.diagnose .sec>.sec-sub,
 .stamm-schirm .sec-b .hint{border-radius:var(--r-s)}
 @media(min-width:621px){
  .stamm-schirm .stamm-mitarbeiter tbody tr:hover>td{background:var(--rf-vw-hell)}
+ /* 09.11.2026 (CSS bureau Dispo) : les largeurs suivent les colonnes reelles (5 Eintritt, 6 E-Mail) ; l E-Mail n est plus un carre de 45 px */
+ .stamm-schirm .stamm-mitarbeiter td:nth-child(1)>.inp{min-width:22ch}
+ .stamm-schirm .stamm-mitarbeiter td:nth-child(5)>.datum-feld.inp{min-width:calc(16ch + 36px)}
+ .stamm-schirm .stamm-mitarbeiter td:nth-child(6)>.inp{min-width:22ch}
 }
 @media(max-width:620px){
  .stamm-schirm .stamm-kopf>.rowbtns>.btn-ghost{min-height:40px}

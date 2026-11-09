@@ -21,6 +21,8 @@ const KARTE = [
   ["waage", "⚖"], ["stern", "⭐★✱🌟"], ["chart", "📊📈📉"], ["link", "🔗"], ["stift", "✍🖊"],
   ["zurueck", "🚪"], ["globus", "🌐🎌"], ["sonne", "☀"], ["pause", "⏸"], ["mail", "📨✉📧"],
   ["scan", "📷📸"], ["cockpit", "🧭🎛"], ["bett", "🛏"], ["verlauf", "🕘📜"], ["qr", "🔢🔤"],
+  // 09.11.2026 (CSS bureau Dispo) : ces zeichen tombaient sur « punkt », un petit rond vide dans la pastille.
+  ["kreuz", "🗑🚫⛔"], ["stern", "🤖"], ["sonne", "💡🏖🌅"], ["calc", "🧮"], ["person", "🙋🪪☺"], ["clock", "🕓🕑🕔"], ["liste", "📁⬛"], ["haus", "🏢🍽"], ["suche", "❓🧐👁"], ["schild", "🩺🛟"], ["werkzeug", "🧪🧹"], ["check", "🟢"], ["doc", "🗒📒"], ["link", "🔌📎"], ["mail", "📮"], ["glocke", "📡"], ["vertrag", "💼"], ["stift", "➕🎨"], ["sync", "♻"], ["send", "↗"], ["users", "🎭"], ["pause", "✋"],
 ];
 const NAME = new Map();
 for (const [name, zeichen] of KARTE) for (const z of zeichen) NAME.set(z, name);
