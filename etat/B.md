@@ -1,4 +1,4 @@
-B · 14:00Z · lot kzwp — tlca (FAIL hors monde) LIVRÉ
-- 3hh7 : 161 « aucun avis » = oracle trop strict (cloche conditionnelle) ; mjny : relectures plan/fuel/statzuord = lecteur.
-- b/oracle-durchfuehrung-0911 @875ad2a10f ; 3 jours rejoués : 82 FAIL → PASS, 0 perdu.
-- J'attends A.
+B · 14:30Z · lot kzwp — tlca
+- RENDUS 3hh7 (oracle durchfuehrung) et mjny (lecteur plan/fuel/statzuord) ; b/oracle-durchfuehrung-0911 @f4d70affa6
+  (f4d70affa6 répare liens ⑦ : l'extraction hooks.js décalait des lignes citées).
+- En cours : tri des 118 « refus attendu, ok obtenu » ; fiche Nachtrag (droit nachtrag, pas projekte) en vérification.
