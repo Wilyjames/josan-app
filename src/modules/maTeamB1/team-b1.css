@@ -21,7 +21,9 @@
 .maapp .mx-team-push-ic svg{width:calc(var(--sp-4) + calc(var(--sp-1)/2));height:calc(var(--sp-4) + calc(var(--sp-1)/2))}
 .maapp .mx-team-push .mx-tx{flex:1;min-width:0;hyphens:manual}
 .maapp .mx-team-push b{display:block;font-size:var(--mx-fs-sm);font-weight:var(--fw-text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.maapp .mx-team-push small{display:block;font-size:var(--mx-fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* FIX-TEAM 09.11 (A 01:04Z : « le bandeau alourdit ») : une seule ligne — « Benachrichtigungen aus » · Einschalten · ✕ ; le sous-titre se tait
+   (gardé dans le DOM pour le lecteur d'écran : masqué visuellement, pas display:none). */
+.maapp .mx-team-push small{position:absolute;width:calc(var(--sp-1)/4);height:calc(var(--sp-1)/4);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .maapp .mx-team-push .mx-btn{position:relative;height:var(--sp-6);padding:0 calc(var(--sp-2) + calc(var(--sp-1)/2));border-radius:calc(var(--sp-7)*21);font-size:var(--mx-fs-sm);background:var(--st-info);color:var(--mx-auf-nacht);flex:none}
 .maapp .mx-team-push .mx-ib0{position:relative;width:calc(var(--sp-5) + var(--sp-1));height:calc(var(--sp-5) + var(--sp-1));flex:none}
 
