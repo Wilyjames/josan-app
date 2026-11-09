@@ -17,6 +17,8 @@ import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
 import { unterSchirmZiel } from "./teamUnterSchirm.js";
+// MA-13 : le plein écran de Team au bureau (ordre de Wilfrid : « il faut également le vollbild modus »)
+import { useTeamVollbild } from "./TeamVollbild.jsx";
 
 // B1-r4 (consigne 5) : les sous-écrans de B2 (claude/ma-design-b2 eb4c056640, ACCEPTÉ) par import STATIQUE.
 import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";
@@ -88,6 +90,8 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id });   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
   const breit = useBreit();
+  // MA-13 : UN SEUL état de plein écran pour l'écran Team ; la liste et le fil portent chacun son geste
+  const vb = useTeamVollbild();
   const qc = useQueryClient();
   // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
   const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]);
@@ -185,14 +189,14 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : au bureau, Für dich / Gesendet gardent le fil ouvert dans le volet droit
   const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));
   const fil = filOffen && !voll ? <TeamFil key={aktiv.konvId} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
-    onZurueck={zurueck} onVoll={() => setVoll(true)} onDirekt={oeffneDirekt} /> : filOffen ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
+    onZurueck={zurueck} onVoll={() => setVoll(true)} onDirekt={oeffneDirekt} vb={vb} /> : filOffen ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onDirekt={oeffneDirekt} onEinreichen={(e) => {
       // comme MaChat de prod : « an die Disposition » ouvre le fil Dispo sur son sujet
       if (e && e.faden === "disposition") { setDispoThema(e.topic || "allgemein"); setAktiv(null); setAnsicht("dispo"); return; }
       if (einreichen) einreichen(e);
     }} /> : null;
   const dispo = ansicht === "dispo" ? <DispoFaden me={me} name={name} msgs={msgs} setMsgs={setMsgs} toast={toast || (() => {})} tt={tt} nurLesen={nurLesen}
-    quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} /> : null;
+    quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} vb={vb} /> : null;
   if (fil && !breit) return fil;
   if (dispo && !breit) return dispo;
   // B1-r7 (C.rel-k4 rh9k b) : au bureau le sous-écran de B2 s'ouvre dans le panneau de DROITE, la liste reste à gauche
@@ -205,7 +209,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   const fdZahl = fd.daten ? fd.daten.n : offen.n;
-  const kopf = { zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
+  const kopf = { vb, zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : Für dich et Gesendet restent dans la colonne liste, le volet droit garde le fil
   // ouvert (le chantier du jour d'office), sinon un mot sur ce qu'on trouve à gauche — plus de page pleine largeur.
@@ -222,7 +226,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}
     <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
-      onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}
+      onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu} vb={vb}
       onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
     {blattEl}{neuEl}
   </>);

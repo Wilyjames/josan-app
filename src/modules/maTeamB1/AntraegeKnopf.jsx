@@ -5,7 +5,7 @@ import MaKopfSlot from "../ma-design/MaKopfSlot.jsx";
 import I from "./Ikon.jsx";
 import { P } from "./teamIkonen.js";
 
-export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false }) {
+export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false, inline = false }) {
   // B1-r8 (règle viewAs de A) : en Nur-Ansicht une action impossible est ABSENTE, jamais grisée
   if (nurLesen) return null;
   const knopf = (
@@ -14,5 +14,7 @@ export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false 
       <I d={P.plus} /><span className="mx-einr-wort">{"Anträge & Belege"}</span><span className="mx-einr-kurz" aria-hidden="true">{"Anträge"}</span>
     </button>
   );
+  // MA-13 : en plein écran l'en-tête de page MA est masqué — le geste reste visible, rendu ICI (jamais d'impasse)
+  if (inline) return <div className="mx-tl-head mx-team-ersatz" data-anker="ma-team-b1.antraege-voll">{knopf}</div>;
   return <MaKopfSlot ersatz={<div className="mx-tl-head mx-team-ersatz">{knopf}</div>}>{knopf}</MaKopfSlot>;
 }
