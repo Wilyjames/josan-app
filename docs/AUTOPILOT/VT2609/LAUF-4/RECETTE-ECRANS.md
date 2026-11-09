@@ -24,6 +24,8 @@ Options :
 - `--tailles 390x844` : les tailles, par défaut `390x844,1440x900` ;
 - `--port 5233` : le port du vite lancé par le kit ;
 - `--base http://127.0.0.1:5173` : un `npm run dev` déjà lancé.
+- `--ma-welt palette|reel|vide` : le monde du Mitarbeiter. `palette` (défaut) = `welt=palette&mid=ma-13` ; `reel` = monde démo de `dorian-hellmann` (9 Einsätze) ; `vide` = monde démo de `milan-alder` (aucun Einsatz). Valeurs fermées, aucune chaîne libre dans l'URL ;
+- `--dispo-welt komm|demo` : le monde Dispo. `komm` (défaut) = `welt=komm` ; `demo` = le monde démo sans `welt`. Il n'existe pas de monde Dispo vide.
 
 Durée : environ 2 à 3 minutes par profil et par taille, soit à peu près 80 minutes pour 16 profils × 2 tailles.
 
