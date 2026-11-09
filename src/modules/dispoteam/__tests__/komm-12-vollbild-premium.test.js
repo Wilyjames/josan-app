@@ -65,6 +65,19 @@ describe("KOMM-12 · plein écran au TÉLÉPHONE aussi", () => {
   });
 });
 
+describe("KOMM-12 · plus rien de figé dans la liste", () => {
+  it("« je ne veux plus que quelque chose reste figé. Tout doit défiler » : au téléphone toute la vue liste défile", () => {
+    // un SEUL défileur, la vue entière (.app) : rubriques, titre, recherche, filtres partent avec les chats
+    expect(BLOC).toMatch(/\.app\[data-view="list"\]\{overflow-y:auto/);
+    expect(BLOC).toMatch(/\.app\[data-view="list"\]>#left>#clist\{flex:none;min-height:auto;max-height:none;overflow:visible\}/);
+    expect(BLOC).toMatch(/\.app\[data-view="list"\]>#left\{height:auto;min-height:0;max-height:none;overflow:visible\}/);
+  });
+  it("au bureau, la colonne des chats défile d'un bloc (titre, recherche, filtres compris)", () => {
+    expect(BLOC).toMatch(/@media \(min-width:721px\) and \(min-height:521px\)\{\s*#komm-maquette\.teamapp:not\(\[data-fluid\]\) #left\{overflow-y:auto/);
+    expect(BLOC).toMatch(/#left>#clist\{flex:none;min-height:auto;overflow:visible\}/);
+  });
+});
+
 describe("KOMM-12 · la couleur voulue par Wilfrid", () => {
   // les LAVIS de surface du bloc : color-mix(<teinte d'identité> N%,transparent) dans une déclaration
   // de fond. Hors du compte : les pilules PLEINES (un état choisi garde son contraste — filtre, sorte
