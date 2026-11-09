@@ -1481,12 +1481,22 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
    rendu par une ombre intérieure floue — pas par un dégradé de plus. */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{padding-top:var(--sp-4);gap:var(--sp-1)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:18px;border-top-left-radius:6px;padding:var(--sp-2) var(--sp-3) var(--sp-1);line-height:1.52;letter-spacing:.002em}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--mx-nacht);box-shadow:0 10px 22px -16px color-mix(in srgb,var(--tinte) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--mx-gold) 16%,transparent)}
+/* La bulle REÇUE, comme sur la capture du Team Dispo (Wilfrid : « l'intérieur des messages doit être
+   premium et dégradé comme sur le screenshot 2 ») : un bord de la couleur du fil à gauche, et la couleur
+   qui se FOND dans la carte depuis ce bord. Le fondu est une OMBRE INTÉRIEURE FLOUE, pas un dégradé :
+   un dégradé par élément devrait s'écrire ici, et la coque n'en écrit aucun (banc coque-ohne-verlauf) ;
+   un jeton ne peut pas le porter non plus (déclaré sur .maapp, son var(--c) s'y résout à vide). L'ombre
+   intérieure, elle, lit --c sur la bulle même — et donne le même fondu. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--mx-nacht);border-left:calc(var(--sp-1)*.75) solid var(--c,var(--mx-gold));border-top-left-radius:calc(var(--sp-1)/2);box-shadow:inset calc(var(--sp-7)*1.6) 0 calc(var(--sp-7)*1.6) calc(-1*var(--sp-7)*1.6) color-mix(in srgb,var(--c,var(--mx-gold)) 42%,transparent),inset 0 calc(var(--sp-7)*1.1) calc(var(--sp-7)*1.1) calc(-1*var(--sp-7)*1.1) color-mix(in srgb,var(--c,var(--mx-gold)) 14%,transparent),0 12px 26px -18px color-mix(in srgb,var(--tinte) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--mx-gold) 16%,transparent)}
+/* le nom de l'expéditeur prend la couleur de son fil, comme dans la référence */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{color:var(--c,var(--mx-gold-tief));font-weight:700;letter-spacing:.01em}
+/* MA bulle : la nuit dégradée se referme sur un liseré d'or et se relève davantage */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{box-shadow:inset 0 calc(var(--sp-7)*1.1) calc(var(--sp-7)*1.1) calc(-1*var(--sp-7)*1.1) color-mix(in srgb,var(--mx-auf-nacht) 10%,transparent),0 16px 32px -20px var(--mx-nacht),0 0 0 1px color-mix(in srgb,var(--mx-gold) 32%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:var(--mx-grad-team-bulle);border-top-left-radius:18px;border-top-right-radius:6px;box-shadow:0 14px 28px -18px var(--mx-nacht),0 0 0 1px color-mix(in srgb,var(--mx-gold) 30%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 66%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-mini{background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);border-color:transparent}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{font-weight:600;letter-spacing:.01em;margin-top:var(--sp-2)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{margin-top:var(--sp-2)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{display:flex;align-items:center;gap:var(--sp-2);justify-content:flex-end;font-variant-numeric:tabular-nums;letter-spacing:.022em}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-team-allegelesen{color:var(--mx-gold)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp{margin:0 var(--sp-3) var(--sp-3);padding:var(--sp-1);gap:var(--sp-1);border-radius:999px;background:var(--flaeche);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 9%,transparent)}
@@ -1596,7 +1606,7 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
 /* ---------- ② l'air du fil : largeur de lecture, interligne, bulles vraies ---------- */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt{line-height:1.6;overflow-wrap:anywhere;hyphens:none}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt :is(b,strong){font-weight:var(--mx-fw-stark)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;padding:0 .3em;border-radius:5px;background:color-mix(in srgb,var(--tinte) 7%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt code{font-family:var(--jf-mono);font-size:.92em;padding:0 .3em;border-radius:5px;background:color-mix(in srgb,var(--tinte) 7%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{font-size:var(--mx-fs-xs);letter-spacing:.05em;text-transform:uppercase;opacity:.9}
 /* LA LARGEUR DE LECTURE, SANS BORNE DE LARGEUR (Wilfrid, 09.11 : « l'app Mitarbeiter doit être
@@ -1660,25 +1670,26 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
 /* le séparateur de jour : une pastille dorée en dégradé, comme la capture de Wilfrid */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));box-shadow:0 6px 16px -10px var(--mx-gold-tief)}
 /* le fond du fil : un lavis de la teinte du fil, pas un blanc nu */
-[data-theme="dark"] /* ---------- ⑦ LE DÉGRADÉ ULTRA PREMIUM, TRANSLUCIDE ET FROID (Wilfrid, 09.11 : « utilise le gradient
+/* ---------- ⑦ LE DÉGRADÉ ULTRA PREMIUM, TRANSLUCIDE ET FROID (Wilfrid, 09.11 : « utilise le gradient
    dégradé… bien translucide… pas de couleur rouge, c'est à côté du vert c'est très brutal… il doit y
    avoir du bleu turquoise, vert usw… crée un dégradé ultra premium et translucide »).
    Un dégradé d'UNE teinte vers le transparent reste plat. Ici chaque fil porte DEUX teintes voisines de
    la roue froide (fadenFarbe.js : --c et --c2) et le voile VOYAGE de l'une à l'autre avant de s'éteindre
-   — du verre teinté, pas un aplat. Et il est PRESQUE TRANSPARENT (Wilfrid, trois fois de suite) : 5 à 9 %
-   de teinte, pas plus ; on doit sentir la couleur sans jamais la voir peser. --c2 a une valeur de repli calculée ici, de sorte qu'un fil qui n'en
+   — du verre teinté, pas un aplat. Et il est PRESQUE TRANSPARENT (Wilfrid, 09.11, quatre fois de suite,
+   le dernier mot chiffré : « ici le dégradé doit être à 95% transparent ») : 5 % de teinte au repos, 7 % sous
+   le pointeur, pas plus ; on doit sentir la couleur sans jamais la voir peser. --c2 a une valeur de repli calculée ici, de sorte qu'un fil qui n'en
    pose qu'une (un fil ouvert : --c seul) a quand même son voyage, vers le turquoise de la maison. */
 .maapp .mx-team,.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra){--c2:color-mix(in srgb,var(--c,var(--mx-gold)) 55%,var(--mx-team-aktion-a))}
 .maapp .mx-team :is(.mx-trow,.mx-rows .mx-row){position:relative;background:var(--mx-mix-team-zeile)}
-.maapp .mx-team .mx-trow.mx-team-unread{background:color-mix(in srgb,var(--c,var(--mx-gold)) 7%,transparent)}
-.maapp .mx-team :is(.mx-trow,.mx-rows .mx-row):hover{background:color-mix(in srgb,var(--c,var(--mx-gold)) 9%,transparent)}
+.maapp .mx-team .mx-trow.mx-team-unread{background:color-mix(in srgb,var(--c,var(--mx-gold)) 5%,transparent)}
+.maapp .mx-team :is(.mx-trow,.mx-rows .mx-row):hover{background:color-mix(in srgb,var(--c,var(--mx-gold)) 7%,transparent)}
 .maapp .mx-team :is(.mx-trow,.mx-rows .mx-row)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--sp-1)*.75);background:var(--c,var(--mx-gold))}
 .maapp .mx-team .mx-cav,.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-cav{background:var(--c,var(--mx-gold))}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{background-color:var(--mx-mix-team-kopf)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background-image:none;background-color:var(--mx-mix-team-faden)}
 @media (max-width:63.9375em){
   .maapp .mx-team :is(.mx-trow,.mx-rows .mx-row){position:relative;background:var(--mx-mix-team-zeile)}
-.maapp .mx-team .mx-trow.mx-team-unread{background:color-mix(in srgb,var(--c,var(--mx-gold)) 7%,transparent)}
+.maapp .mx-team .mx-trow.mx-team-unread{background:color-mix(in srgb,var(--c,var(--mx-gold)) 5%,transparent)}
   }
 /* le lavis de la page en plein écran : la même famille froide, encore plus voilée */
 html[data-ma-team-voll] .maapp:has(.mx-team-dk){background:var(--mx-mix-team-voll)}

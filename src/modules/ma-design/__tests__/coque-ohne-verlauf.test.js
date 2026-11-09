@@ -54,7 +54,7 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     //  · l'en-tête du fil porte 8 % de la teinte du fil (« ça doit être à 92 % transparent ») ;
     //  · le fond du fil et la page en plein écran restent NEUTRES : un soupçon d'or, jamais une teinte de fil.
     expect(tok).toContain("--mx-mix-team-zeile:transparent;");
-    expect(tok).toMatch(/--mx-mix-team-kopf:color-mix\(in srgb,var\(--c,var\(--mx-gold\)\) 8%,var\(--flaeche\)\);/);
+    expect(tok).toMatch(/--mx-mix-team-kopf:color-mix\(in srgb,var\(--c,var\(--mx-gold\)\) 5%,var\(--flaeche\)\);/);
     expect(tok).toMatch(/--mx-mix-team-faden:color-mix\(in srgb,var\(--mx-gold\) 4%,var\(--grund\)\);/);
     expect(tok).toContain("--mx-mix-team-voll:var(--grund);");
     for (const n of ["faden", "kopf", "zeile", "voll"]) expect(tok, n).not.toContain("--mx-grad-team-" + n);

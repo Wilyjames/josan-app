@@ -87,7 +87,7 @@ export const MA_APP_TOKENS_CSS = `
      couleur. Déclarés ici, UNE fois chacun, et lus par leurs seuls usages nommés (banc coque-ohne-verlauf) :
      la coque src/styles/ma-app.js, elle, n'écrit toujours aucun dégradé. */
   --mx-mix-team-faden:color-mix(in srgb,var(--mx-gold) 4%,var(--grund));
-  --mx-mix-team-kopf:color-mix(in srgb,var(--c,var(--mx-gold)) 8%,var(--flaeche));
+  --mx-mix-team-kopf:color-mix(in srgb,var(--c,var(--mx-gold)) 5%,var(--flaeche));
   --mx-mix-team-zeile:transparent;
   --mx-grad-team-bulle:linear-gradient(158deg,var(--mx-nacht3) 0%,color-mix(in srgb,var(--mx-nacht3) 52%,var(--mx-nacht)) 46%,var(--mx-nacht) 100%);
   --mx-mix-team-voll:var(--grund);
