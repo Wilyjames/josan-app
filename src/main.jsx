@@ -51,7 +51,7 @@ if (IST_STAGING && typeof document !== "undefined") {
   else document.addEventListener("DOMContentLoaded", poser);
   document.title = `[TEST] ${document.title}`;
 }
-import { createRoot } from "react-dom/client";
+import { eineWurzel } from "./lib/eineWurzel.js";   // ④ 09.11 : une seule racine, même si le HMR rejoue ce fichier
 import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
@@ -103,7 +103,7 @@ startseiteBeimStart();   /* 05.11.2026 (Inhaber) : jeder Start der Seite beginnt
 // qu'allemand (la clé EST le texte), le rendu part tout de suite.
 // QueryClientProvider (PLAN-V2 §4.1) : inoffensif tant que rien n'appelle useQuery —
 // prépare le data layer v2 (repositories + broadcast → invalidateQueries).
-createRoot(document.getElementById("root")).render(
+eineWurzel(document.getElementById("root"), undefined, import.meta.hot ? () => location.reload() : null).render(
   <QueryClientProvider client={queryClient}>
     <AppRouter legacy={tree} />
   </QueryClientProvider>

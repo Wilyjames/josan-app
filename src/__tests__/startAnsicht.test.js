@@ -152,11 +152,13 @@ describe("startAnsicht · ANTI-BOUCLE (chargements et montages successifs)", () 
 });
 
 describe("startAnsicht · branchements (le texte des portes)", () => {
-  const lire = (p) => readFileSync(resolve(__dirname, "..", p), "utf8");
+  const lire = (p) => readFileSync(resolve(new URL(".", import.meta.url).pathname, "..", p), "utf8");
   it("main.jsx : le démarrage passe par la garde, avant le premier rendu", () => {
     const m = lire("main.jsx");
     expect(m).toMatch(/import \{ startseiteBeimStart \} from "\.\/lib\/startAnsicht\.js"/);
-    expect(m.indexOf("startseiteBeimStart();")).toBeLessThan(m.indexOf("createRoot(document"));
+    // ④ (A ak5u, 09.11.2026) : le premier rendu passe par eineWurzel (une seule racine, même sous HMR)
+    expect(m.indexOf("eineWurzel(document")).toBeGreaterThan(-1);
+    expect(m.indexOf("startseiteBeimStart();")).toBeLessThan(m.indexOf("eineWurzel(document"));
   });
   it("AuthGate : une connexion avant le montage de l'app, trois sorties", () => {
     const a = lire("AuthGate.jsx");
