@@ -18,7 +18,7 @@ import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
-import { usePaletteSaatBereit } from "./paletteSaat.js";
+import { useGlockeSaatBereit } from "./paletteSaat.js";
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -76,7 +76,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   // se voient par la pastille. La cloche le fait déjà (ankunft.js : sa première lecture est la base). Dans le monde palette
   // (DEV), le semis écrit encore ses avis après le montage (« Schicht erfasst », demoWeltRest, +3,7 s) : la cloche ne s'y
   // monte qu'une fois le semis fini, pour que sa première lecture les trouve DÉJÀ LÀ. En production : toujours vrai.
-  const saatBereit = usePaletteSaatBereit();
+  const saatBereit = useGlockeSaatBereit();   // 09.11 2c : et le semis démo (paletteSaat.js, demoSaatKette)
   const jetzt = new Date();
   let phase, frei = false;
   try { const alle = daten ? heuteSchichten(daten, name, meId, jetzt) : null; frei = !!alle && !alle.length;

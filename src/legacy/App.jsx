@@ -1481,7 +1481,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
     // 11.09.2026 (23 h 50), ordre de Wilfrid « la démo adaptée à toute l app » : le semis du reste (Lohnsätze, Fahrgemeinschaften,
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
-    import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
+    MaHeuteTor.demoSaatKette(import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
       // 07.10.2026 : CE RETOUR ETAIT JETE. `seedeDemoOktober` nomme le semis
       // qui echoue dans `fehler` ; le `.catch` seul n attrapait rien, parce que
@@ -1491,7 +1491,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
         if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
       .catch((e)=>{console.warn("[demo] Oktober",e);
-        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
+        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");}));   // 09.11 2c : la cloche attend cette chaîne (MaHeuteTor.demoSaatKette)
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
@@ -19570,7 +19570,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
   // descend dans TOUS les enfants qui écrivent ; l'affichage, lui, ne
   // change nulle part.
-  const nurLesen=!maAnsichtSchreibrecht(viewAs).darfSchreiben;const maBand=(kompakt)=><JosanBand kompakt={kompakt} beifahrer={beifahrerMitarbeiterBand({data:{antraege},person:maPerson,welt:maWelt,vorschau:maVorschau,tab})} onGehZu={(a)=>{if(a&&a.view)setTab(a.view);if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>;   // r363.7 · MA-PLAN : dieselbe Bande, auf dem Plan-Reiter eingeklappt (kompakt) UNTER der Schichtkarte
+  const nurLesen=!maAnsichtSchreibrecht(viewAs).darfSchreiben;const maBand=(kompakt)=><JosanBand kompakt={kompakt} beifahrer={beifahrerMitarbeiterBand({data:{antraege},person:maPerson,welt:maWelt,vorschau:maVorschau,tab,ohneAntrag:true})} onGehZu={(a)=>{if(a&&a.view)setTab(a.view);if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>;   // r363.7 · MA-PLAN : dieselbe Bande, auf dem Plan-Reiter eingeklappt (kompakt) UNTER der Schichtkarte
   // Le mot qui dit pourquoi, quand un contrôle inerte est quand même
   // sollicité (clavier, lecteur d'écran, chemin détourné).
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
@@ -20002,7 +20002,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}/>}
-      {tab==="plan"&&<MaPlan verf={verf} lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("tank");}}/>} onProfil={(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}} onChat={()=>setTab("chat")}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
+      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("tank");}}/>} verf={verf} onProfil={(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}} onChat={()=>setTab("chat")}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
         wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}

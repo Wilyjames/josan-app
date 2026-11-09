@@ -414,7 +414,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, j
 /** `q` : les mêmes sources que LageMitarbeiter (heuteQuellen, App.jsx) ; `basis` : les lignes déjà lues
  *  (Schicht bestätigen, unterschreiben, LN, Kompass, Nachweise), calculées par l'hôte. */
 export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisGelesen = false, naechste = null, zurUnterschrift = null,
-  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null }) {
+  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null }) {
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
   // liste et Aushänge déjà faits, pour mesurer l'écart contre les images sans réseau ni base.
   const V = vorgabe || {};
@@ -494,9 +494,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   return (
     <div className="mx-page" data-anker="ma-heute" data-moment={s0 ? ph.phase : "frei"}>
       {breit ? (<>
-        <div className="mx-col">{held}{aushaenge}{aufgaben}{leise}{josan}</div>
+        <div className="mx-col">{held}{unterwegs}{aushaenge}{aufgaben}{leise}{josan}</div>
         <div className="mx-col">{zu}{alles}{woche}{neu}</div>
-      </>) : (<>{held}{aushaenge}{aufgaben}{zu}{alles}{woche}{leise}{josan}</>)}
+      </>) : (<>{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{woche}{leise}{josan}</>)}
       {abwBlatt}
     </div>);
 }

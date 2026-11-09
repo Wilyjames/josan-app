@@ -180,8 +180,12 @@ export function beifahrerMitarbeiter({
  *  dit est déjà dans la liste (c'est la règle de `beifahrerMitarbeiter`), et une
  *  bande « nicht gelesen » par-dessus la dirait deux fois.
  */
+// 09.11 MA-DESIGN-2c (A 00:11Z, recette APRÈS-A) : sur les écrans MA (palette), la pilule « Ein Antrag von dir wartet
+// noch auf eine Antwort » flottait seule sous la 1re carte (« une carte puis un grand vide »), s'étirait au bureau et
+// passait sur la liste de Team. Le suivi d'un Antrag vit dans Team > Für dich > Gesendet : `ohneAntrag` l'écarte de la
+// bande. Les autres phrases (Unterlagen, lectures tombées) restent.
 export function beifahrerMitarbeiterBand(p = {}) {
-  const liste = beifahrerMitarbeiter(p);
+  const liste = beifahrerMitarbeiter(p).filter((s) => !(p && p.ohneAntrag && s.text === BEIFAHRER_TEXT.ANTRAG_OFFEN));
   const saetze = liste.map((s, i) => ({
     id: `ma|${txt(s.dimension)}|${txt(s.text)}|${s.namen.join("|")}|${i}`,
     regel: "",
