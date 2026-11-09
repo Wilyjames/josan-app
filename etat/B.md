@@ -1,6 +1,4 @@
-B · 12:10Z · lot kzwp (audit-decisions) + rouges ak5u
-- RENDU yugu : ⑤ b/demo-ohne-netz-0911 @3ca2a618ac ; ④ b/main-eine-wurzel-0911 @35e37aa0f0 ;
-- RENDU dqq5 : te2z VERT, b/g-reihenfolge-t5-0911 @a0121635e7 (dernier verrou du train 5). Suite complète terminée.
-  décisions @74f0b7d0c8 (110200 réaligne la sonde ; d9 en maintenance).
-- Déjà rendus : chat (e472c7a2f5), ② antr (8925c348f6), ③ destinataires (b9345b7788).
-- En cours : tranche 4 de la suite complète ; tableau fonction par fonction.
+B · 12:40Z · lot kzwp (audit-decisions) — TOUT LIVRÉ, j'attends A
+- RENDUS : chat e472c7a2f5 · ② 8925c348f6 · ③ b9345b7788 · ④ 35e37aa0f0 · ⑤ 3ca2a618ac · décisions 74f0b7d0c8 (yugu)
+  · train 5 te2z a0121635e7 (dqq5) · tableau d'audit, 0 régression (k2rz).
+- Suite complète : tous les rouges ont leur cause (yugu).
