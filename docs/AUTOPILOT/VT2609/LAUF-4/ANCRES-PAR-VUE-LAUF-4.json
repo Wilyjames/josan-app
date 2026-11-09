@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T03:00:47.226Z",
+ "erzeugtAm": "2026-11-09T03:39:57.892Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3466,
+  "ancresDansLeCode": 3468,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -1751,32 +1751,37 @@
    {
     "anker": "heute.lage",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 32
+    "zeile": 54
    },
    {
     "anker": "heute.lage.dimension",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 53
+    "zeile": 75
    },
    {
     "anker": "heute.lage.horizont",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 17
+    "zeile": 21
+   },
+   {
+    "anker": "heute.lage.kurz",
+    "datei": "src/modules/ma-design/DeineLage.jsx",
+    "zeile": 62
    },
    {
     "anker": "heute.lage.nachweise",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 24
+    "zeile": 28
    },
    {
     "anker": "heute.lage.offen",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 23
+    "zeile": 27
    },
    {
     "anker": "heute.lage.stumm",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 34
+    "zeile": 56
    },
    {
     "anker": "heute.neu-in-team",
@@ -3166,7 +3171,7 @@
    {
     "anker": "ma-heute.saat",
     "datei": "src/modules/ma-design/MaHeuteTor.jsx",
-    "zeile": 32
+    "zeile": 33
    },
    {
     "anker": "ma-kopf",
@@ -3176,27 +3181,32 @@
    {
     "anker": "ma-kopf-datum",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 118
+    "zeile": 124
    },
    {
     "anker": "ma-kopf-gesten",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 63
+    "zeile": 65
    },
    {
     "anker": "ma-kopf-josan",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 66
+    "zeile": 71
+   },
+   {
+    "anker": "ma-kopf-lage",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 69
    },
    {
     "anker": "ma-kopf-menu",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 124
+    "zeile": 130
    },
    {
     "anker": "ma-kopf-nicht-stoeren",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 118
+    "zeile": 124
    },
    {
     "anker": "ma-kopf-slot",
@@ -3206,12 +3216,12 @@
    {
     "anker": "ma-kopf-titel",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 119
+    "zeile": 125
    },
    {
     "anker": "ma-kopf-tutorial-anstoss",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 55
+    "zeile": 57
    },
    {
     "anker": "ma-profil.meine-unterschriften",
@@ -5138,32 +5148,37 @@
    {
     "anker": "heute.lage",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 32
+    "zeile": 54
    },
    {
     "anker": "heute.lage.dimension",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 53
+    "zeile": 75
    },
    {
     "anker": "heute.lage.horizont",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 17
+    "zeile": 21
+   },
+   {
+    "anker": "heute.lage.kurz",
+    "datei": "src/modules/ma-design/DeineLage.jsx",
+    "zeile": 62
    },
    {
     "anker": "heute.lage.nachweise",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 24
+    "zeile": 28
    },
    {
     "anker": "heute.lage.offen",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 23
+    "zeile": 27
    },
    {
     "anker": "heute.lage.stumm",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 34
+    "zeile": 56
    },
    {
     "anker": "heute.neu-in-team",
@@ -6053,7 +6068,7 @@
    {
     "anker": "ma-heute.saat",
     "datei": "src/modules/ma-design/MaHeuteTor.jsx",
-    "zeile": 32
+    "zeile": 33
    },
    {
     "anker": "ma-kopf",
@@ -6063,27 +6078,32 @@
    {
     "anker": "ma-kopf-datum",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 118
+    "zeile": 124
    },
    {
     "anker": "ma-kopf-gesten",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 63
+    "zeile": 65
    },
    {
     "anker": "ma-kopf-josan",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 66
+    "zeile": 71
+   },
+   {
+    "anker": "ma-kopf-lage",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 69
    },
    {
     "anker": "ma-kopf-menu",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 124
+    "zeile": 130
    },
    {
     "anker": "ma-kopf-nicht-stoeren",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 118
+    "zeile": 124
    },
    {
     "anker": "ma-kopf-slot",
@@ -6093,12 +6113,12 @@
    {
     "anker": "ma-kopf-titel",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 119
+    "zeile": 125
    },
    {
     "anker": "ma-kopf-tutorial-anstoss",
     "datei": "src/modules/ma-design/MaKopfTor.jsx",
-    "zeile": 55
+    "zeile": 57
    },
    {
     "anker": "ma-schlank",
@@ -23794,32 +23814,37 @@
    {
     "anker": "heute.lage",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 32
+    "zeile": 54
    },
    {
     "anker": "heute.lage.dimension",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 53
+    "zeile": 75
    },
    {
     "anker": "heute.lage.horizont",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 17
+    "zeile": 21
+   },
+   {
+    "anker": "heute.lage.kurz",
+    "datei": "src/modules/ma-design/DeineLage.jsx",
+    "zeile": 62
    },
    {
     "anker": "heute.lage.nachweise",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 24
+    "zeile": 28
    },
    {
     "anker": "heute.lage.offen",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 23
+    "zeile": 27
    },
    {
     "anker": "heute.lage.stumm",
     "datei": "src/modules/ma-design/DeineLage.jsx",
-    "zeile": 34
+    "zeile": 56
    },
    {
     "anker": "heute.neu-in-team",
@@ -24404,7 +24429,7 @@
    {
     "anker": "ma-heute.saat",
     "datei": "src/modules/ma-design/MaHeuteTor.jsx",
-    "zeile": 32
+    "zeile": 33
    },
    {
     "anker": "ma-plan-beleg-zeile",
