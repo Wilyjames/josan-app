@@ -57,7 +57,7 @@ if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(welt.url, welt.key, { global: { fetch: ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)) } }); import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js";   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
+export const supabase = createClient(welt.url, welt.key, { global: { fetch: ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)) } }); import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js"; import { netzGesperrt } from "./lib/demoWeltNetz.js"; if (netzGesperrt()) supabase.realtime.connect = () => {};   // AUDIT 09.11 ⑤ : dans le harnais DEV, le temps réel n'ouvre aucun WebSocket (les canaux restent muets)   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
 // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
 // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
 // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
@@ -1077,7 +1077,7 @@ import("./lib/liesZeile.js").then((m) => { liesZeileModul = m; if (typeof SUPABA
 // ============================================================
 SUPABASE_SPEICHER.stillSeit = function stillSeit(key, ab) {
   if (!echtzeitKanal || !Number.isFinite(ab)) return false;
-  let z = null; try { z = kanalZustand("app_state_rt"); } catch { return false; }
+  let z; try { z = kanalZustand("app_state_rt"); } catch { return false; }
   if (!z || z.status !== "SUBSCRIBED" || !z.seit || !(Date.parse(z.seit) <= ab)) return false;
   const zuletzt = echtzeitZuletzt.get(key);
   return !(zuletzt >= ab);
@@ -1128,7 +1128,7 @@ async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, e
   if (error) throw mitStatus(error, status);
   if (data && data.length) return { version: data[0].version };
   // 0 ligne : version relue de nouveau égale → la RLS a refusé (T6-S) ; sinon un autre est passé : la collision, nommée par `set`
-  let jetztV = null; try { const r = await sb.from("app_state").select("version").eq("key", key).maybeSingle(); jetztV = r && !r.error && r.data ? r.data : null; } catch { jetztV = null; }
+  let jetztV; try { const r = await sb.from("app_state").select("version").eq("key", key).maybeSingle(); jetztV = r && !r.error && r.data ? r.data : null; } catch { jetztV = null; }
   if (v != null && nullZeilenIstRefus(jetztV, { da: true, v })) throw nurLesenRefus(key);
   const kol = await kollisionsFehler(key); throw kol;
 }

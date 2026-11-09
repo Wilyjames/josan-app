@@ -34,6 +34,11 @@ export function harnischOhneNetz(dev = !!(import.meta.env && import.meta.env.DEV
  *  dans le harnais DEV et dans le monde palette. Prod, staging et comptes réels : false, rien ne change. */
 export function demoOhneNetz(demo = false) { return !!demo || demoWeltOhneNetz() || harnischOhneNetz(); }
 
+/** AUDIT FONCTIONS 09.11 ⑤ (B, ordre de A ak5u) : « en démo, aucune requête réseau sortante ». Le harnais DEV
+ *  (?dev=…/?demo=…, TOUT monde : palette MA, komm Dispo…) se tait comme le monde palette — fetch du client,
+ *  temps réel (supabase.js) et services de carte (lib/geo.js). Prod, staging, bancs sans ?dev : false. */
+export function netzGesperrt() { return demoWeltOhneNetz() || harnischOhneNetz(); }
+
 let retenues = 0;
 /** Banc : combien de requêtes la garde a retenues. */
 export function demoWeltZaehler() { return retenues; }
@@ -44,8 +49,8 @@ export function demoWeltAntwort(url) {
   return new Response(body, { status: 400, statusText: "Demo-Welt", headers: { "Content-Type": "application/json" } });
 }
 
-/** Enveloppe un fetch : en monde palette, il refuse localement, sans rien envoyer. `aktiv` est relu à chaque appel. */
-export function demoWeltFetch(f, aktiv = demoWeltOhneNetz) {
+/** Enveloppe un fetch : en monde palette ET dans le harnais DEV (⑤ 09.11), il refuse localement, sans rien envoyer. `aktiv` est relu à chaque appel. */
+export function demoWeltFetch(f, aktiv = netzGesperrt) {
   return function demoWeltWache(input, init) {
     if (aktiv()) {
       retenues += 1;
