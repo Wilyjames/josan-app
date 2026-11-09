@@ -963,3 +963,12 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   avant) ; banc css-mobil/komm-dt-panel-tastatur.mjs + mutant dtkopf ROUGE. dk-profil 5,98 (6,09) : Profil actif sans pastille, légende 2 lignes,
   bouton photo 83 % (4,52:1), pastilles teintées ; team-taps profil + mutant ROUGE. Porte dk 2,92–5,98 · ph 2,79–8,48 ; team-taps 13 tailles VERT.
   SIGNALÉ : css-mobil/team-v39-responsive.mjs ROUGE partout (« kein-team », .dt-tab-rahmen absent) — banc périmé, hors de ces commits.
+- KOMM-11 · Mitteilungen → Team (ORDRE DE WILFRID 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace ») :
+  menu (NAVG msgs retirée), Zentrale (carte/onglet msgs retirés, textes « Mitteilungen » ôtés), accueil (KPI + lien « Neue Mitteilungen »
+  retirés) ; toute cible {view:"msgs"} (go, cloche, avis, recherche, liens, URL, écran mémorisé) → Team › Postfach (App : setView pendant
+  le rendu, ligne `const view=sitzung.ansicht;` intacte) ; l'ancien contenu (semaine, MitteilungenZentrale « Team · Postfach », DispoChatFaeden,
+  DispoPosteingang, MsgsView) rendu par portail dans la colonne du milieu de Team ; non-lu porté par l'entrée Team (altZaehler.showroom).
+  Aucun droit retiré (allow intact ; tout profil msgs a showroom, vérifié au banc), aucune donnée touchée ; App.jsx 22520.
+  Banc scripts/maquette/komm-mitteilungen-team.mjs (1440/1024/390) VERT ; mutants eintrag / ohneteam ROUGES. Bancs mis à jour (raison citée) :
+  komm-team-ersetzt, warteschlange (montage), bauD (KPI), zentralen-g1, c5 (socle : msgs retirée + doit rester absente), dispoteam-schirme.
+  Défaut trouvé en route : DispoChatFaeden restait sous view==="msgs" (aurait disparu) — corrigé, le banc de montage l'exige.

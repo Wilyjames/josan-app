@@ -214,8 +214,10 @@ describe("Filter, Suche, Zahlen, leere Zustände", () => {
 describe("Montage : App.jsx bleibt zeilengleich, die drei Bausteine bleiben unverändert", () => {
   const app = readFileSync("src/legacy/App.jsx", "utf8");
   it("der Rahmen umschließt die drei Bausteine, die Zentrale steht als erstes Kind", () => {
-    expect(app).toMatch(/\{view==="msgs"&&<div className="mz-mod"[^>]*><MitteilungenZentrale [^]*?\{view==="msgs"&&<DispoChatFaeden/);
-    expect(app).toMatch(/\{view==="msgs"&&<MsgsView [^\n]*\/>\}<\/div>\}/);
+    // Ordre de Wilfrid 08.11 23:52Z (« Mitteilungen löschen partout… Team le remplace ») : le cadre ne vit plus sous view==="msgs" mais
+    // dans Team › Postfach (portail dans .km-postfach-inhalt) ; les mêmes blocs, dans le même ordre, sans condition de vue entre eux.
+    expect(app).toMatch(/\{view==="showroom"&&postfachZiel&&createPortal\(<div className="mz-mod"[^>]*>\{week&&<WeekPicker [^\n]*?\/>\}<MitteilungenZentrale [^]*?\{<DispoChatFaeden [^]*?\{<DispoPosteingang [^]*?\{<MsgsView [^\n]*\/>\}<\/div>,postfachZiel\)\}/);
+    expect(app).not.toMatch(/view==="msgs"&&</);   // aucun bloc ne reste suspendu à l'ancienne vue
     expect((app.match(/\n/g) || []).length).toBe(22520);   // wie wc -l
   });
   it("die Feuille blendet im Bereich « Anfragen » nur aus (Geschwister), nichts wird abgebaut", async () => {

@@ -11,7 +11,7 @@ import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CO
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
-import React from "react";
+import React from "react"; import { createPortal } from "react-dom";   // Mitteilungen → Team › Postfach (ordre de Wilfrid 08.11 23:52Z)
 import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben, anzeigeAnwenderMelden } from "../lib/ui-schrift.js";
 // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
@@ -3456,7 +3456,7 @@ const NAVG=[
  // profil (concept version 4). En tete du menu : c est a lui qu on parle d abord.
  // 07.10.2026 · SMART v2, lot B — le groupe ASSISTENT (clause 325) est absorbé par le groupe SMART en tête.
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],["MATERIAL",[["material","Material",I.box],["matverfolgung","Material-QR",I.qr]]],["KRAFTSTOFF",[["fuel","Kraftstoff",I.fuel]]],
- ["KOMMUNIKATION",[["showroom","Team",I.chat],["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
+ ["KOMMUNIKATION",[["showroom","Team",I.chat],["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
  // P5 (Wortlaut 18.07 §2.7) : le coin todo de CHAQUE profil — vue calendrier,
@@ -4121,7 +4121,7 @@ function Dispo(props){
   const[lnZiel,setLnZiel]=useState(null);
   // 04.09.2026 (20 h 05) — deep-link cloche → LE fil de chantier visé, pas la
   // liste des Mitteilungen (`ziel:{view:"msgs",konvId}`, chatNachrichtNotifs).
-  const[chatZiel,setChatZiel]=useState(null);
+  const[chatZiel,setChatZiel]=useState(null);const[postfachZiel,setPostfachZiel]=useState(null);const[postfachAuf,setPostfachAuf]=useState(0);if(sitzung.ansicht==="msgs"&&allow.includes("showroom")){setView("showroom");setPostfachAuf(n=>n+1);}   /* Wilfrid 08.11 23:52Z : toute cible {view:"msgs"} (cloche, avis, recherche, liens, URL) ouvre Team › Postfach ; droits inchangés */
   // ============================================================
   //  05.09.2026 · S08 (KONF2) — LA PORTE MENAIT A L'ECRAN, PAS A L'HOMME.
   //
@@ -4621,7 +4621,7 @@ function Dispo(props){
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
   // elle parle, et ceux-ci gardent les vues qu'aucune de ses quinze règles ne
   // vise (Anträge, Mitteilungen, Postfach, Stammdaten).
-  const altZaehler=useMemo(()=>({antr:openA,msgs:unread,ln:lnOffen,unbest:ubBadge,
+  const altZaehler=useMemo(()=>({antr:openA,msgs:unread,showroom:unread,ln:lnOffen,unbest:ubBadge,   /* showroom : Team porte le non-lu de l'ex-Mitteilungen (Wilfrid 08.11 23:52Z) */
     fuel:kfBadge,postfach:dokOffen,stamm:kundenOffen}),
     [openA,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
   /** Le compteur d'une entrée : `{zahl, quelle, vollstaendig}`. */
@@ -5807,7 +5807,7 @@ function Dispo(props){
             `dispoIch` (modules/chat/logic.js) rend l'identité de l'accès
             connecté — clé `dpAvatarId`, nom du profil, jamais un libellé de
             rôle. ============================================================ */}
-        {view==="msgs"&&<div className="mz-mod" data-anker="mitteilungen"><MitteilungenZentrale data={data} drole={drole} ansichten={allow} msgs={msgs} topics={topics} antraege={antraege} lnState={props.lnState} go={go} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={props.toast}/>{view==="msgs"&&<DispoChatFaeden data={data} week={week} drole={drole}
+        {view==="showroom"&&postfachZiel&&createPortal(<div className="mz-mod" data-anker="mitteilungen">{week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}<MitteilungenZentrale imTeam data={data} drole={drole} ansichten={allow} msgs={msgs} topics={topics} antraege={antraege} lnState={props.lnState} go={go} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={props.toast}/>{<DispoChatFaeden data={data} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           me={dispoIch(props.account?.email,props.dispoProfiles)} tt={tt} toast={props.toast}
           fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)} imZentrum/>}   {/* AUD-D05-G2-006 (04.11.2026) : sous la Zentrale, les badges se lisent à l ouverture des Nachrichten */}
@@ -5816,12 +5816,12 @@ function Dispo(props){
             de la Disposition » (Wilfrid). Seules les Abteilungen qui ont un
             lien direct avec les hommes y paraissent ; la Geschäftsführung et
             l'Administrator les voient toutes. */}
-        {view==="msgs"&&<DispoPosteingang data={data} drole={drole}
+        {<DispoPosteingang data={data} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null}
           michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}
           toast={props.toast} onFaden={setPultFaden}/>}
-        {view==="msgs"&&<MsgsView {...props} topics={topics} pultFaden={pultFaden} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}/>}</div>}
+        {<MsgsView {...props} topics={topics} pultFaden={pultFaden} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}/>}</div>,postfachZiel)}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
               (Verwaltung, Einsatzplanung, Lohn) » — le Lohn voit désormais
@@ -6136,7 +6136,7 @@ function Dispo(props){
         {view==="showroom"&&<TeamChat account={props.account} drole={drole} toast={props.toast} showroom={props.showroom}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen}
-          go={go} data={data} glockeWer={glockeWer} antraege={props.antraege} week={week} ziel={oeffneZiel}/>}
+          go={go} data={data} glockeWer={glockeWer} antraege={props.antraege} week={week} ziel={oeffneZiel} postfach={setPostfachZiel} postfachAuf={postfachAuf}/>}
       <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer} frisch={beifahrerJetzt} onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)} onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}} onLage={()=>go("lage")} onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div></div>
     </main>
     {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN, fixe sur chaque écran
@@ -6267,7 +6267,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
   const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
-  const unread=msgs.filter(m=>m.from==="ma"&&!m.rd).length;
+  /* « unread » (Neue Mitteilungen) retiré de l'accueil — ordre de Wilfrid 08.11 23:52Z ; le non-lu est compté sur l'entrée Team (altZaehler.showroom) */
   const warns=[];
   // 04.09.2026, règle (2) — C-1 : ces quatre-là nomment une Schicht qui vit dans
   // le Wochenplan. Chacune part avec son écran, comme les six familles plus bas.
@@ -6354,7 +6354,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
       {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
           pas une invention, c'est le même geste posé sur la tuile qui l'annonce. */}
       <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox} onOpen={()=>goto("antr")}/>
-      <Kpi l="Neue Mitteilungen" v={unread} c={unread?C.amber:C.slate} ic={I.mail} onOpen={()=>goto("msgs")}/>
+      {/* « Neue Mitteilungen » retiré — ordre de Wilfrid 08.11 23:52Z : Team remplace Mitteilungen (pastilles du rail Team) */}
       <Kpi l="Unbestätigt" v={week?confGesamt-confN:0} c={(week&&confGesamt-confN)?C.amber:C.slate} onOpen={week?()=>goto("plan",twi):undefined}/>
       <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert} onOpen={week?()=>goto("plan",twi):undefined}/>
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green}/>
@@ -6382,7 +6382,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
             onKeyDown={(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();oeffneWarnung(w);}}}>{w.t}</div>)
           :<div className="okrow">{I.check}<span>{tt("Keine Konflikte — sauber geplant.")}</span></div>}
         {openA.length>0&&<button className="linkbtn mt" onClick={()=>goto("antr")}>{openA.length} {tt("offene Anträge ansehen →")}</button>}
-        {unread>0&&<button className="linkbtn mt" onClick={()=>goto("msgs")}>{unread} {tt("neue Mitteilungen lesen →")}</button>}
+        {/* lien « neue Mitteilungen lesen » retiré — ordre de Wilfrid 08.11 23:52Z */}
       </Sec>
     </div>
     {week&&S&&rechtOderStandard("sonder.wochenabschluss_sehen",drole||"",["master","chefin","einsatzleiter"])&&(()=>{

@@ -218,9 +218,10 @@ describe("règle (2) — les tuiles du Cockpit s'ouvrent", () => {
       .toContain(':{className:"kpi"}');
   });
 
-  it("« Offene Anträge » et « Neue Mitteilungen » mènent enfin à leurs écrans", () => {
+  it("« Offene Anträge » mène à son écran ; « Neue Mitteilungen » retiré (ordre de Wilfrid 08.11 23:52Z : Team remplace Mitteilungen)", () => {
     expect(APP).toMatch(/Kpi l="Offene Anträge"[^/]*onOpen=\{\(\)=>goto\("antr"\)\}/);
-    expect(APP).toMatch(/Kpi l="Neue Mitteilungen"[^/]*onOpen=\{\(\)=>goto\("msgs"\)\}/);
+    expect(APP).not.toMatch(/Kpi l="Neue Mitteilungen"/);
+    expect(APP).not.toMatch(/goto\("msgs"\)/);   // aucune tuile ne mène plus à l'ancien écran : Team › Postfach le porte
   });
 
   it("chaque ligne de WARNUNGEN & KONFLIKTE est cliquable et porte son écran", () => {
