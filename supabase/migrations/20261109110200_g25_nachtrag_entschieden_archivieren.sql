@@ -86,3 +86,13 @@ create trigger trg_18b_app_state_nachtrag_archiv
   for each row
   when (new.key in ('state:nachtraege', 'demo:state:nachtraege'))
   execute function public.app_state_nachtrag_archiv();
+
+-- La sonde des Dokumente rejoue les gardes BEFORE UPDATE de app_state : on la réaligne
+-- (trg_18b ici, et trg_05 de G41 / 110100, posée sans ce geste).
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;
