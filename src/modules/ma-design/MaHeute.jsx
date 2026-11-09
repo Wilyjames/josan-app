@@ -37,6 +37,7 @@ import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
 import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
+import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 
 export function Ic({ n, k = "mx-i" }) {
@@ -474,7 +475,11 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} />;
-  const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
+  const allesSchicht = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
+  // FIX-TEAM 09.11 (parité Heute a) : les autres Schichten de la Mappe Sakra, repliables (ancien SakraMappe l.251-275),
+  // juste après « Alles zur Schicht » — dans la même case `alles`, l'ordre des cartes de 2c ne bouge pas
+  const weitere = <WeitereSchichtenKarte liste={weitereSchichten(q && q.mappe, ms)} />;
+  const alles = <>{allesSchicht}{weitere}</>;
   // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
   const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
   const naechsteWoche = !s0 && zeit.getDay() === 0;
