@@ -33,7 +33,7 @@ describe("rmh0 · l'écran Stunden", () => {
     expect(QUELLE).toContain('data-testid="ma-stunden-boden"');
   });
   it("le MÊME juge que la paie, et pas dans l'Arbeitszeitkonto", () => {
-    expect(QUELLE).toContain("const boden = maTagesBoden(rows.filter((r) => !r.geplant), { name, sd });");
+    expect(QUELLE).toContain("const boden = maTagesBoden(rows.filter((r) => !r.geplant), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) });");
     expect(QUELLE).toContain("const kontoNet = teil.konto.reduce((s, e) => s + e.sp.echt, 0);");
     expect(readFileSync(new URL("../../zeitbefund/maTagesBoden.js", import.meta.url), "utf8")).toContain('import { mindestJeTag } from "../lohn/logic.js";');
   });
@@ -43,5 +43,12 @@ describe("rmh0 L2 · le MA voit la valeur du Lohn-Manager", () => {
   it("un jour décompté (sp.abrechnung) : pas de +8-h-Minimum", () => {
     expect(maTagesBoden([z(e("g", 10, 360, { sp: { echt: 360, istZeit: true, abrechnung: { label: "LN", minuten: 360 } } }))]).size).toBe(0);
     expect(maTagesBoden([z(e("h", 10, 360))]).get("h")).toBe(120);
+  });
+});
+
+describe("rmh0 · un jour pas encore clos n'annonce rien", () => {
+  it("une Schicht encore planifiée le même jour : pas de +8-h-Minimum ; le lendemain clos : oui", () => {
+    expect(maTagesBoden([z(e("i", 10, 450))], { offeneTage: [new Date(2026, 10, 10, 19)] }).size).toBe(0);
+    expect(maTagesBoden([z(e("j", 10, 450))], { offeneTage: [new Date(2026, 10, 11)] }).get("j")).toBe(30);
   });
 });

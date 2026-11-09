@@ -13,8 +13,11 @@
 import { mindestJeTag } from "../lohn/logic.js";
 import { isoDay } from "../../lib/dates.js";
 
-export function maTagesBoden(zeilen, { name = "", sd = null } = {}) {
-  const liste = (zeilen || []).filter((r) => r && r.e && r.e.date);
+export function maTagesBoden(zeilen, { name = "", sd = null, offeneTage = null } = {}) {
+  // Un jour qui porte encore une Schicht planifiée (en cours, à venir) n'est pas
+  // clos : la paie le jugera sur toutes ses lignes — l'écran n'annonce rien d'avance.
+  const offen = new Set([...(offeneTage || [])].map((d) => (d instanceof Date ? isoDay(d) : String(d).slice(0, 10))));
+  const liste = (zeilen || []).filter((r) => r && r.e && r.e.date && !offen.has(isoDay(r.e.date)));
   // Le taux ne sert qu'à l'argent : 1 ici, seules les MINUTES sont lues.
   const m = mindestJeTag(liste.map((r) => ({ date: r.e.date, status: r.e.status, L: { netMin: +r.net || 0, rate: 1, lmEntschieden: !!(r.e.sp && r.e.sp.abrechnung) } })), { name, sd });
   const jeTag = new Map(m.tage.map((t) => [t.tag, t.minuten]));

@@ -165,7 +165,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
 
-  const boden = maTagesBoden(rows.filter((r) => !r.geplant), { name, sd }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
+  const boden = maTagesBoden(rows.filter((r) => !r.geplant), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
   const planned = rows.filter((r) => r.geplant && monthKey(r.e.date) === mon);
   const mBoden = done.reduce((s, r) => s + r.boden, 0); const mNet = done.reduce((s, r) => s + r.net + r.boden, 0), mPlan = planned.reduce((s, r) => s + r.net, 0);
   const qNet = teil.imZeitraum.reduce((s, e) => s + e.sp.echt, 0);
