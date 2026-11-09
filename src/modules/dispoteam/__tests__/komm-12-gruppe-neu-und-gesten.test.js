@@ -10,6 +10,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { gruppeKandidaten, neueGruppeFehler } from "../komm/neueGruppe.js";
 import { _gruppenDemo, _demoZuruecksetzen, _gruppenRpc, GRUPPE_NAME_MAX } from "../../chat/gruppen.js";
+import { _stummDemo, _stummRpc, dmStumm } from "../komm/dmStumm.js";
+import { sSet } from "../../../lib/storage.js";
 
 const K = readFileSync(new URL("../komm/KommTeam.jsx", import.meta.url), "utf8");
 const G = readFileSync(new URL("../gruppe.js", import.meta.url), "utf8");
@@ -52,8 +54,20 @@ describe("KOMM-12 ③ · Neue Gruppe et gestes de messagerie", () => {
     expect(K).toContain("await teamServer.alleZurueckziehen(m.id)");
     expect(K).toContain("await gruppenServer.zurueckziehen(m.id)");
     expect(K).toContain('{onLoeschen && mein && m.roh && !m.zurueckgezogen && <button');
-    expect(K).toContain("kopfMehr={kopfMehr} onLoeschen={onLoeschen}");
+    expect(K).toContain("kopfMehr={[...kopfMehr, archivPunkt(zeile)].filter(Boolean)} onLoeschen={onLoeschen}");
     expect(G).toContain('zurueckziehen: (_ich, id) => rpc("dispo_gruppe_zurueckziehen", { p_id: id })');
     expect(K).not.toMatch(/Anruf starten|Videoanruf/);
+  });
+  it("④ sourdine d'une conversation privée : RPC de prod, démo réversible, icône dans la liste", async () => {
+    await sSet("demo:dispo-dm-stumm", []);
+    await _stummDemo.setzen("u-1", true); await _stummDemo.setzen("u-1", true);
+    expect(await _stummDemo.lesen()).toEqual([{ partner: "u-1", stumm: true }]);
+    await _stummDemo.setzen("u-1", false);
+    expect(await _stummDemo.lesen()).toEqual([]);
+    await expect(dmStumm.setzen(null, true)).rejects.toThrow(/ohne Konto/);
+    expect(String(_stummRpc.setzen)).toMatch(/"dispo_dm_stumm_setzen",\s*\{\s*p_partner: partner,\s*p_stumm: !!an\s*\}/);
+    expect(String(_stummRpc.lesen)).toMatch(/"dispo_dm_stumm_lesen"/);
+    expect(K).toContain("await dmStumm.setzen(kollege.id, !stummDm.has(String(kollege.id)));");
+    expect(K).toContain('{stummZeilen.has(z.id) && <span className="km-stumm"');
   });
 });

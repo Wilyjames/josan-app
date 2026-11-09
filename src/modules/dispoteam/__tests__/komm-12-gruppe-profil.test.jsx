@@ -77,7 +77,7 @@ describe("KOMM-12 · le profil d'un groupe", () => {
     expect(KT).toMatch(/const gruppeVerwalten = nurLesen \? null/);
     expect((KT.match(/createPortal\(/g) || []).length).toBe(1);
     // 09.11 (Wilfrid : « changer la photo de ce groupe et le renommer », Alle Mitarbeiter) : une TROISIÈME fenêtre, même portail unique
-    expect(KT).toMatch(/\(gVerw \|\| dgVerw \|\| alleVerw\) && !nurLesen && createPortal\(/);
+    expect(KT).toMatch(/\(gVerw \|\| dgVerw \|\| alleVerw( \|\| weiter)?( \|\| info)?\) && !nurLesen && createPortal\(/);   // KOMM-12 ④ : « Weiterleiten » rejoint le même portail
     expect(KT).toMatch(/cur === FIX\.alle && alleProf && alleProf\.darfVerwalten \? \(\) => setAlleVerw\(true\)/);
   });
 

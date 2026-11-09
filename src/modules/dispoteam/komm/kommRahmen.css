@@ -542,8 +542,8 @@ body:has(#komm-maquette.teamapp) .toasts>.toast[data-typ="plan"]{display:none}
 [data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background:color-mix(in srgb,var(--c,var(--akzent)) 20%,var(--flaeche))!important}
 [data-theme=dark] #komm-maquette.teamapp #chead{background:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 34%,var(--flaeche)) 0%,color-mix(in srgb,var(--c,var(--akzent)) 8%,var(--flaeche)) 55%,var(--flaeche) 100%)}
 [data-theme=dark] #komm-maquette.teamapp #rail .rb .rpill,[data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"] .nm{color:color-mix(in srgb,var(--c,var(--akzent)) 55%,#fff)}
-#komm-maquette.teamapp #clist .row:is([aria-current="true"],:hover) .tm{color:color-mix(in srgb,var(--tm-nacht) 88%,var(--c,var(--akzent)))!important}
-[data-theme=dark] #komm-maquette.teamapp #clist .row:is([aria-current="true"],:hover) .tm{color:color-mix(in srgb,var(--tm-auf-nacht) 92%,var(--c,var(--akzent)))!important}
+#komm-maquette.teamapp #clist .row:is([aria-current="true"],:hover) .tm{color:color-mix(in srgb,var(--tm-nacht) 88%,var(--c,var(--akzent)))}
+[data-theme=dark] #komm-maquette.teamapp #clist .row:is([aria-current="true"],:hover) .tm{color:color-mix(in srgb,var(--tm-auf-nacht) 92%,var(--c,var(--akzent)))}
 [data-theme=dark] #komm-maquette.teamapp .daypill{color:color-mix(in srgb,var(--akzent) 35%,var(--tm-auf-nacht));background:color-mix(in srgb,var(--akzent) 16%,var(--flaeche))}
 
 /* ============================================================
@@ -667,14 +667,14 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #clist .row .tm{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #komm-maquette.teamapp #clist .row .av{background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 78%,#fff),var(--ab,var(--akzent)));box-shadow:0 2px 6px -2px color-mix(in srgb,var(--ab,var(--tm-nacht)) 75%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 34%,transparent)}
 #komm-maquette.teamapp #clist .row:not([aria-current="true"]):hover{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 70%)}
-#komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%)!important;box-shadow:inset 4px 0 0 var(--c,var(--akzent)),0 3px 12px -4px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)}
+#komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%);box-shadow:inset 4px 0 0 var(--c,var(--akzent)),0 3px 12px -4px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)}
 #komm-maquette.teamapp #clist .row[aria-current="true"] .nm{font-weight:var(--fw-stark,700);color:var(--kp-tinte)}
 #komm-maquette.teamapp #clist .row[aria-current="true"] .av{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px color-mix(in srgb,var(--c,var(--akzent)) 62%,transparent),0 4px 12px -3px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
 #komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 16%,transparent),0 6px 18px -12px color-mix(in srgb,var(--c,var(--akzent)) 45%,transparent)}
 #komm-maquette.teamapp #clist .row .c{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 74%,var(--tm-nacht)),color-mix(in srgb,var(--c,var(--akzent)) 58%,var(--tm-nacht)));color:#fff;font-weight:var(--fw-stark,700);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px -2px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
 #komm-maquette.teamapp #clist .row .c[data-r="1"]{background:linear-gradient(150deg,color-mix(in srgb,var(--tm-bordeaux) 86%,#fff),var(--tm-bordeaux));color:#fff}
 [data-theme=dark] #komm-maquette.teamapp #clist .row{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,transparent 52%)}
-[data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%)!important}
+[data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%)}
 [data-theme=dark] #komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%)}
 
 /* ---- 8 · l'EN-TÊTE DU FIL : quatre temps — la couleur du fil, puis violet, sarcelle, or ---- */
@@ -1230,3 +1230,272 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette.teamapp .km-ng-los{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);border:0;border-radius:999px;background:var(--wa-knopf);color:#fff;font-weight:var(--fw-stark);cursor:pointer}
 #komm-maquette.teamapp .km-ng-los:disabled{opacity:.6;cursor:default}
 #komm-maquette.teamapp .km-ng-start .km-ng-bild{--ab:var(--wa-knopf)}
+#komm-maquette.teamapp #clist .row .ics .km-stumm{display:inline-flex;color:var(--wa-meta)}
+#komm-maquette.teamapp #clist .row .ics .km-stumm svg{width:16px;height:16px}
+
+/* §36 · KOMM-12 ④ — « Weitergeleitet » (étiquette dans la bulle) et la fenêtre « Weiterleiten an … » (hors du cadre, sous body). */
+#komm-maquette.teamapp #msgs .bub .km-weiter-marke{display:flex;align-items:center;gap:4px;margin:0 0 2px;font-size:var(--fs-xs);font-style:italic;color:var(--wa-meta)}
+#komm-maquette.teamapp #msgs .bub .km-weiter-marke svg{width:14px;height:14px}
+.km-weiter-fenster .km-weiter-vorschau,.km-info-fenster .km-weiter-vorschau{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3);border-left:4px solid var(--akzent);border-radius:6px;background:color-mix(in srgb,var(--akzent) 8%,transparent);white-space:pre-wrap;max-height:120px;overflow:auto}
+.km-weiter-fenster .km-weiter-liste{display:flex;flex-direction:column;max-height:min(50vh,360px);overflow:auto;margin:var(--sp-2) 0}
+.km-weiter-fenster .km-weiter-ziel{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-1);cursor:pointer}
+.km-weiter-fenster .km-weiter-ziel input{width:20px;height:20px;accent-color:#00a884}
+.km-weiter-fenster .km-weiter-zahl{margin-right:auto;align-self:center;font-size:var(--fs-sm);opacity:.7}
+
+/* §37 · KOMM-12 ⑤ — « Nachrichteninfo » : une PAGE comme celle de la messagerie (capture de Wilfrid). Sous body : ses propres jetons. */
+.km-ni{--ni-grund:#fff;--ni-tx:#111b21;--ni-meta:#667781;--ni-titel:#008069;--ni-linie:#e9edef;--ni-fond:#ece5dd;--ni-blase:#dcf8c6;--ni-lu:#53bdeb;--ni-kopf:#fff;
+  position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--ni-grund);color:var(--ni-tx);font-family:inherit}
+[data-theme=dark] .km-ni{--ni-grund:#0b141a;--ni-tx:#e9edef;--ni-meta:#8696a0;--ni-titel:#00a884;--ni-linie:#222d34;--ni-fond:#0b141a;--ni-blase:#005c4b;--ni-kopf:#0b141a}
+@media (min-width:900px){.km-ni{left:auto;width:min(460px,100vw);box-shadow:-8px 0 32px rgb(0 0 0 / .18)}}
+.km-ni-kopf{display:flex;align-items:center;gap:var(--sp-4);min-height:64px;padding:0 var(--sp-3);background:var(--ni-kopf);border-bottom:1px solid var(--ni-linie)}
+.km-ni-kopf h2{margin:0;font-size:1.35rem;font-weight:500}
+.km-ni-zurueck{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.km-ni-zurueck:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.km-ni-zurueck svg{width:24px;height:24px}
+.km-ni-inhalt{flex:1 1 auto;overflow:auto}
+.km-ni-fond{display:flex;justify-content:flex-end;padding:var(--sp-4) var(--sp-4) var(--sp-5);background-color:var(--ni-fond);background-image:radial-gradient(color-mix(in srgb,var(--ni-meta) 18%,transparent) 1px,transparent 1.5px);background-size:22px 22px}
+.km-ni-blase{max-width:85%;padding:6px 9px 8px;border-radius:7.5px;background:var(--ni-blase);box-shadow:0 1px .5px rgb(11 20 26 / .13);white-space:pre-wrap;line-height:1.38}
+.km-ni-text{overflow-wrap:anywhere}
+.km-ni-meta{float:right;display:inline-flex;align-items:center;gap:3px;position:relative;top:5px;margin:0 0 0 10px;font-size:11px;color:var(--ni-meta)}
+.km-ni-meta svg{width:16px;height:16px}
+.km-ni svg{fill:currentColor}
+.km-ni svg.blau{color:var(--ni-lu)}
+.km-ni svg.grau{color:var(--ni-meta)}
+.km-ni-abschnitt h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--sp-4) var(--sp-4) var(--sp-3);border-bottom:1px solid var(--ni-linie);font-size:1.05rem;font-weight:500;color:var(--ni-titel)}
+.km-ni-abschnitt h3 svg{width:24px;height:24px}
+.km-ni-abschnitt ul{list-style:none;margin:0;padding:0}
+.km-ni-person{display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-4)}
+.km-ni-av{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ab);color:#fff;font-weight:600;font-size:.95rem}
+.km-ni-wer{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding:var(--sp-3) 0;border-bottom:1px solid var(--ni-linie)}
+.km-ni-person:last-child .km-ni-wer{border-bottom:0}
+.km-ni-wer b{font-weight:500;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.km-ni-wer small{color:var(--ni-meta);font-size:.9rem}
+.km-ni-rest,.km-ni-leer{margin:0;padding:var(--sp-3) var(--sp-4);color:var(--ni-meta)}
+
+/* §38 · KOMM-12 ⑥ — LES DIMENSIONS D'UNE MESSAGERIE (capture de référence de Wilfrid, 1832 px à 125 % : « voici comment doit être
+   le chat en termes de dimension… enlève les couleurs qu'on a mises, elles doivent être à 98 % transparentes… respecte bien les
+   espaces… là ça donne mal aux yeux »). Tout ce qui portait un dégradé ou un voile de couleur (rail, liste, en-têtes, lignes,
+   saisie) passe à UN voile plat à 2 % ; les lignes de la liste sont plates (72 px, avatar 49, nom 16, aperçu 14, heure 12),
+   les panneaux bord à bord (liste 43 %), l'en-tête du fil à 60, les bulles à 14.2/19, la saisie = UNE pilule blanche. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp{--km-flach:color-mix(in srgb,var(--akzent) 2%,var(--flaeche));--km-linie:color-mix(in srgb,#111b21 10%,transparent);--km-hover:color-mix(in srgb,#111b21 4%,transparent);--km-gewaehlt:color-mix(in srgb,#111b21 7%,transparent);--km-feld:color-mix(in srgb,#111b21 5%,var(--flaeche));--km-an:#d9fdd3;--km-an-tx:#0a5c44;--km-an-linie:color-mix(in srgb,#00a884 45%,transparent)}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-linie:color-mix(in srgb,#e9edef 11%,transparent);--km-hover:color-mix(in srgb,#e9edef 5%,transparent);--km-gewaehlt:color-mix(in srgb,#e9edef 10%,transparent);--km-feld:color-mix(in srgb,#e9edef 7%,var(--flaeche));--km-an:#0a332c;--km-an-tx:#d9fdd3;--km-an-linie:color-mix(in srgb,#00a884 55%,transparent)}
+/* — un seul voile plat, à 2 % — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#rail,#left,#left>.lh,#chead,#right){background-color:var(--km-flach);background-image:none;box-shadow:none}
+/* — bureau : deux panneaux bord à bord, séparés par un trait — */
+@media (min-width:901px) and (min-height:521px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;gap:0;padding:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{margin:0;border:0;border-bottom:1px solid var(--km-linie);border-radius:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #left{border:0;border-right:1px solid var(--km-linie);border-radius:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #chat{border:0;border-radius:0;box-shadow:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #right{border:0;border-left:1px solid var(--km-linie);border-radius:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs,#komm-maquette#komm-maquette#komm-maquette.teamapp .comp{padding-inline:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs{padding:12px max(16px,min(63px,6%)) 8px}
+}
+/* — la liste — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh{min-height:60px;border:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh h1{font-size:22px;font-weight:600;letter-spacing:0;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .search{height:40px;margin:2px 12px 6px;padding:0 14px;border:0;border-radius:999px;box-shadow:none;background-color:var(--km-feld);background-image:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .search input{font-size:15px;background:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .chips{padding:4px 12px 8px;gap:8px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .chips .chip{height:32px;padding:0 12px;border:1px solid var(--km-linie);border-radius:999px;background:transparent;background-image:none;box-shadow:none;font-size:14px;font-weight:400;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .chips .chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .banner{margin:0 12px 8px;border:0;border-radius:12px;box-shadow:none;background-color:color-mix(in srgb,#00a884 7%,var(--flaeche));background-image:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .km-online{margin:0 12px 2px;padding:0 8px;border:0;background:none;box-shadow:none;font-size:13px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .arch{margin:0 8px;border:0;border-radius:12px;background:none;background-image:none;box-shadow:none;font-size:16px;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .arch:hover{background-color:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .km-seite{margin:10px 20px 2px;font-size:12px;letter-spacing:.06em;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread::before{content:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row:hover{background-color:var(--km-hover)}
+/* la ligne ouverte : le fond passe par une ombre intérieure pleine (la couleur de fond de cette ligne est tenue transparente plus haut, §« vieux fond crème ») */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row:is(.on,.sel,[aria-current="true"]){background-image:none;box-shadow:inset 0 0 0 100vmax var(--km-gewaehlt)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .av{width:49px;height:49px;flex:0 0 49px;font-size:17px;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .body{min-height:72px;gap:3px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .nm{font-size:16px;font-weight:400;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread .nm{font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv{font-size:14px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .tm{font-size:12px;font-weight:400;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread .tm{color:var(--wa-knopf);font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .badge{min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:600;background:var(--wa-knopf);color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .badge.urg{background:var(--st-gefahr,#c0392b)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .ics>svg{color:var(--wa-meta)}
+/* — l'en-tête du fil, la barre épinglée — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #chead{min-height:60px;padding:0 12px 0 16px;border:0;border-bottom:1px solid var(--km-linie)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #chead .who .av{width:40px;height:40px;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #chead .who b{font-size:16px;font-weight:500;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #chead .who small{font-size:13px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #pinned .pinbar{min-height:40px;border:0;border-bottom:1px solid var(--km-linie);background-color:var(--km-flach);background-image:none;box-shadow:none;font-size:14px;color:var(--wa-meta)}
+/* — le fil — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .m .bub{font-size:14.2px;line-height:19px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .m .bub .txt{font-size:14.2px;line-height:19px}
+/* — la saisie : UNE pilule blanche posée sur le fond du fil (trombone, émoji, texte, micro ou flèche) — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form{padding:0 12px 12px;border:0;background-color:var(--wa-grund);background-image:radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px),radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px);background-size:26px 26px;background-position:0 0,13px 13px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types{padding:4px 2px 6px;background:none;border:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button{height:28px;font-size:13px;border:0;background:var(--wa-feld);background-image:none;box-shadow:var(--wa-schatten);color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button[aria-pressed="true"]{background:var(--km-an);color:var(--km-an-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow{min-height:52px;align-items:center;gap:2px;padding:4px 6px;border-radius:26px;background:var(--wa-feld);box-shadow:var(--wa-schatten)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.typtog{order:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#attBtn{order:1;margin:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#emoBtn{order:2;margin:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.field{order:3;margin:0;padding:0 6px;border-radius:0;background:none;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.field textarea{font-size:15px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#go,#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>[data-kaudio] .dta-start .dta-knopf{width:40px;height:40px;min-width:40px;box-shadow:none}
+/* — la barre des rubriques : plate, la rubrique ouverte en pastille douce, les compteurs d'UNE couleur (rouge = urgent) — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb[aria-current="true"]{background:var(--km-an);background-image:none;box-shadow:none;color:var(--km-an-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb[aria-current="true"] :is(.lb,.rpill){color:var(--km-an-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c{background:var(--wa-knopf);background-image:none;box-shadow:none;color:#fff;border-color:var(--km-flach)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb[aria-current="true"] .c{background:var(--wa-knopf);color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c[data-r="1"]{background:var(--st-gefahr,#c0392b);background-image:none;color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .rpill{color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row:is([aria-current="true"],:hover):not(.unread) .tm{color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread:is([aria-current="true"],:hover) .tm{color:var(--wa-knopf)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .ics{min-height:20px;align-items:center}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .rowmenu{width:24px;height:20px;min-width:0;min-height:0;margin:0;padding:0;color:var(--wa-meta)}
+/* — le HAUT (Wilfrid : « redesign en haut, rends tout plus premium, inspire-toi de la messagerie ») : un titre net, des boutons ronds
+   sans fond (icône grise), UN bouton vert « nouveau chat » ; la sortie du plein écran reste lisible, sans pastille grise. — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead,#rail) .ib{width:40px;height:40px;min-width:40px;border:0;border-radius:50%;background:none;background-image:none;box-shadow:none;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead,#rail) .ib:hover{background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead) .ib svg{width:24px;height:24px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh{gap:4px;padding-right:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh .km-neu-knopf{border-radius:14px;background:var(--wa-knopf);color:#fff;margin:0 2px 0 4px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh .km-neu-knopf:hover{background:color-mix(in srgb,var(--wa-knopf) 88%,#000)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-voll-knopf{min-height:36px;padding:0 10px 0 6px;border:0;background:none;box-shadow:none;color:var(--wa-meta);font-size:14px;font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-voll-knopf:hover{background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail{height:48px;gap:2px;padding:0 12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb{height:36px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead) .ib.km-kopfknopf{width:auto;padding:0 8px;border-radius:20px;gap:4px}
+
+/* §39 · KOMM-12 ⑦ — LE MENU DU HAUT (Wilfrid : « regarde les menus d'en haut, trouve une solution… vraiment c'est trop moche ») :
+   avant, seule la rubrique ouverte disait son nom, les autres n'étaient qu'une icône et un chiffre. Maintenant CHAQUE rubrique
+   est un onglet : son icône, son NOM dessous, son compteur accroché à l'icône ; la rubrique ouverte porte une pastille douce
+   derrière l'icône (comme la barre d'onglets d'une messagerie). Et toutes les rubriques de la colonne de gauche prennent les
+   lignes plates de la liste des chats (plus de cartes bordées).
+   Wilfrid, 10.11 : « les espaces entre les icônes ne sont pas stables » — chaque onglet a la MÊME largeur (124 px, le nom le plus
+   long y tient) : les icônes tombent à pas régulier, quel que soit le nom dessous. Puis (capture de nuit) « je ne suis pas satisfait
+   de ça » : la barre était pâle et menue — elle prend la tenue d'une barre d'onglets de messagerie : icônes de 24 dans une pastille
+   de 64×32, noms en TEXTE PLEIN (plus de gris), onglet ouvert en pastille verte et nom gras, compteur net sur l'icône. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail{height:76px;gap:0;padding:0 12px;align-items:center}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm){position:relative;flex:0 1 124px;width:124px;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:68px;padding:0 2px;border-radius:16px;background:none;background-image:none;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm):hover{background:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill{display:grid;place-items:center;width:64px;height:32px;border-radius:16px;background:none;box-shadow:none;color:var(--wa-tx);transition:background-color .18s ease}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm):hover .rpill{background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill svg{width:24px;height:24px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .lb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"]{background:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .rpill{background:var(--km-an);color:var(--km-an-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .lb{display:block;font-size:12px;font-weight:700;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .c{position:absolute;top:2px;left:calc(50% + 6px);right:auto;min-width:20px;height:20px;padding:0 5px;border:2px solid var(--km-flach);border-radius:999px;font-size:11.5px;line-height:16px;font-weight:700}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rsep{height:28px;margin:0 6px;background:var(--km-linie)}
+/* — toutes les rubriques : les mêmes lignes plates — */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row::before{content:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row:hover{background-color:var(--km-hover);box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row:is(.on,.sel,[aria-current="true"]){background-image:none;box-shadow:inset 0 0 0 100vmax var(--km-gewaehlt)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row>.av{width:49px;height:49px;flex:0 0 49px;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .nm{font-size:16px;font-weight:400;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row.unread .nm{font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .pv{font-size:14px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .tm{font-size:12px;font-weight:400;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row.unread .tm{color:var(--wa-knopf);font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .badge{min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:600;background:var(--wa-knopf);color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .badge.urg{background:var(--st-gefahr,#c0392b)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .lh.sub{min-height:60px;background-color:var(--km-flach);background-image:none;border:0;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .lh.sub h1{font-size:22px;font-weight:600;letter-spacing:0;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .chip{height:32px;padding:0 12px;border:1px solid var(--km-linie);border-radius:999px;background:transparent;background-image:none;box-shadow:none;font-size:14px;font-weight:400;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .badge:empty{min-width:10px;width:10px;height:10px;padding:0}
+
+/* §40 · KOMM-12 ⑧ — « ANFORDERUNGEN › verwalten » (Wilfrid, 10.11, capture : « arrange ceci… chaque écran doit être premium ») :
+   l'écran gardait les cartes beiges bordées de rouge, un bouton brun et un bandeau or. Il prend la langue de la liste des chats :
+   lignes plates de 72 px (titre 16, sous-titre 14, délai en pastille), le retard se dit par la pastille seule — plus de liseré ;
+   UN bouton vert « Neue Anforderung », des filtres en pastilles fines, le rappel groupé en bande douce ; la ligne ouverte se pose
+   sur un voile, ses boutons sont des pastilles ; le formulaire prend les champs sans cadre de la recherche. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen{gap:8px;padding:4px 0 16px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>:is(.dt-anf-leiste,.dt-chips,.btn,.dt-keine,.dt-anf-neu,.dt-anf-erledigt){margin-left:12px;margin-right:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn{min-height:40px;height:40px;padding:0 18px;border:1px solid var(--km-linie);border-radius:20px;background:transparent;background-image:none;box-shadow:none;font-size:14.5px;font-weight:500;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn:hover:not(:disabled){background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri{border-color:transparent;background:var(--km-prim);color:var(--km-prim-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri:hover:not(:disabled){background:color-mix(in srgb,var(--km-prim) 88%,#000)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>.btn{height:auto;min-height:40px;border:0;border-radius:12px;background:color-mix(in srgb,var(--st-gefahr) 8%,transparent);color:color-mix(in srgb,var(--st-gefahr) 82%,var(--wa-tx));font-size:14px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>.btn:hover:not(:disabled){background:color-mix(in srgb,var(--st-gefahr) 13%,transparent)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chips{gap:8px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip{min-height:32px;height:32px;padding:0 12px;border:1px solid var(--km-linie);background:transparent;font-size:14px;font-weight:400;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-liste{gap:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf{margin:0 8px;border:0;border-radius:12px;background:transparent}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf:hover{background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf:has(>.dt-anf-detail){background:var(--km-gewaehlt)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-kopf{min-height:72px;padding:0 12px;gap:12px;border-radius:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text{gap:3px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text b{font-size:16px;line-height:21px;font-weight:400;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf.u .dt-anf-text b{font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small{font-size:14px;line-height:20px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist{padding:2px 10px;background:var(--km-feld);font-size:12px;font-weight:500;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 10%,transparent);color:color-mix(in srgb,var(--st-gefahr) 82%,var(--wa-tx))}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-detail{gap:10px;padding:0 12px 14px;font-size:14.2px;line-height:19px;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-empf{gap:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-empf li{align-items:center;min-height:36px;border-top:1px solid var(--km-linie)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-empf li small{font-size:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-aktionen .btn{min-height:36px;height:36px;padding:0 16px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-neu{gap:12px;padding:16px;border:0;border-radius:16px;background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-neu h3{font-size:17px;font-weight:600;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld>span,#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld>legend{font-size:13px;font-weight:500;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld :is(input[type=search],textarea),#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld .jw-knopf,#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-frist .datum-feld{min-height:44px;border-color:transparent;border-radius:10px;background:var(--wa-feld);font-size:15px;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-ma input:checked{background:var(--wa-knopf);border-color:var(--wa-knopf)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-erledigt summary{font-size:14px;font-weight:500;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .dt-keine{padding:12px 0;font-size:14px;color:var(--wa-meta)}
+@media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip{height:auto;min-height:var(--tap)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn{height:auto;min-height:var(--tap)}}
+
+/* §41 · KOMM-12 ⑨ — LES RESTES BRUNS ET OR (Wilfrid : « chaque écran doit être premium ») : dans Team, le bouton principal est
+   VERT partout (« Foto hochladen », « Senden », « Neue Anforderung »…) — un vert assez profond pour porter du texte blanc
+   (#008069, 4,9:1 ; la nuit : #00a884 sous un texte sombre, 6:1) ; le fond d'écran choisi et la coche du statut passent au vert ;
+   le bloc photo du Profil se pose sur le voile, sans bande grise. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp{--km-prim:#008069;--km-prim-tx:#fff}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-prim:#00a884;--km-prim-tx:#111b21}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .btn.pri:not(:disabled){border-color:transparent;background:var(--km-prim);background-image:none;box-shadow:none;color:var(--km-prim-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .btn.pri:hover:not(:disabled){background:color-mix(in srgb,var(--km-prim) 88%,#000)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .pf-foto{background:transparent}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .pf-fa .btn{min-height:40px;padding:0 18px;border-radius:20px;font-size:14.5px;font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .wsw button{border-radius:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .wsw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px var(--km-prim)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-haken{color:var(--km-prim)}
+@media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .pf-fa .btn{min-height:var(--tap)}}
+/* la nuit, les compteurs du menu portent un chiffre sombre sur pastille claire (lisible : 6:1), le rouge compris */
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c{color:var(--km-prim-tx)}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c[data-r="1"]{background:#f15c6d;color:var(--km-prim-tx)}
+
+/* §42 · KOMM-12 ⑩ — LE MENU À GAUCHE, COMME LA MESSAGERIE (Wilfrid, 10.11 : « je ne suis pas satisfait de ça », puis son choix :
+   « à gauche, comme WhatsApp ») : au bureau (≥ 1024), la barre du haut disparaît — le menu devient une colonne étroite de 64 px,
+   icônes rondes de 40 l'une sous l'autre (pas régulier), compteur vert sur l'icône, rubrique ouverte sur un rond doux ; réglages
+   et profil tout en bas ; le NOM de la rubrique paraît au survol et au clavier (bulle sombre à droite — plus de title natif).
+   Le chat et la liste gagnent toute la hauteur. Sous 1024 px, la barre du haut (§39) reste. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb{position:relative}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:calc(100% + 8px);right:0;z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
+@media (min-width:1024px) and (min-height:521px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:64px clamp(340px,43%,630px) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{position:relative;z-index:5;grid-column:1;grid-row:1;flex-direction:column;align-items:center;width:64px;height:auto;min-height:0;gap:6px;padding:12px 0;border:0;border-right:1px solid var(--km-linie);overflow:visible}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #left{grid-column:2;grid-row:1}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #chat{grid-column:3;grid-row:1}
+  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp #right{grid-column:4;grid-row:1}}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)){flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;gap:0;border-radius:50%;background:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm .rpill{width:40px;height:40px;border-radius:50%;color:var(--wa-meta)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill svg,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm .rpill svg{width:24px;height:24px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):hover .rpill{background:var(--km-hover)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm))[aria-current="true"] .rpill{background:var(--km-gewaehlt);color:var(--wa-tx)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .lb,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .lb{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .c{top:-3px;left:auto;right:-7px;min-width:19px;height:19px;padding:0 4px;font-size:11px;line-height:15px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rsep{display:block;flex:none;width:32px;height:1px;margin:4px 0;background:var(--km-linie)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .sp{display:block;flex:1 1 auto;min-height:8px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:50%;right:auto;left:calc(100% + 14px);transform:translateY(-50%);z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
+  /* « cette barre verticale doit pouvoir se masquer » (Wilfrid) : le bouton ⌃ « Bereiche ausblenden » de la ligne « Chats » et de
+     l'en-tête du fil masque AUSSI la colonne — la liste reprend sa place au bord ; le même bouton (avec le total des compteurs) la rend. */
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;padding-top:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #left{grid-column:1}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #chat{grid-column:2}
+  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #right{grid-column:3}}
+  @media (prefers-reduced-motion:no-preference){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="auf"] #rail{animation:km-rail-ein var(--km-kopf-zeit) ease-out}}
+}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{background:#e9edef;color:#111b21}
+@keyframes km-rail-ein{from{opacity:0;transform:translateX(calc(-1 * var(--sp-2)))}to{opacity:1;transform:none}}
