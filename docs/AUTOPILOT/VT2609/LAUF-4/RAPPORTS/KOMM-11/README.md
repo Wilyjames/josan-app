@@ -18,3 +18,11 @@ fonds de cartes subtils dans les rubriques. Contrastes ≥ 4,5:1 (team-taps VERT
 
 Porte palette (mesure officielle, bandes 120/60, tol. 3) après : dk-mitteilungen 6,13 % (seuil 6) → ROUGE consigné
 « écart voulu, ordre de Wilfrid 09.11 ~00:20Z » (sans borne montée, sans masque) ; dk-profil 5,99 % ; téléphone ≤ 9,74 % (seuil 11).
+
+## Kopf au bureau (A 09.11 02:31Z)
+
+Au bureau (≥ 1024), sans choix gardé, le bloc du haut est montré à l'ouverture : recherche et puces Alle / Ungelesen / Gruppen /
+Aufgaben, comme la maquette. Le bouton le masque, et le choix est gardé par appareil. Au téléphone, il reste masqué. Le toast du
+planFolger (« Aus dem Wochenplan abgeleitet … ») n'est pas rendu dans Team.
+Captures : `premium/kopf-1440-hell-standard.png`, `premium/kopf-1440-dunkel-standard.png`. team-taps 1440/1024/390 VERT,
+mutant kopfbureau ROUGE ; vitest dispoteam 404 VERT après fusion du train.
