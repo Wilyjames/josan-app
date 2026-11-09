@@ -202,6 +202,9 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-ws-f dt{color:var(--tx-muted)}
 .maapp .mx-q-ws-f dd{margin:0;color:var(--tinte);overflow-wrap:anywhere}
 .maapp .mx-q-ws-f em{font-style:normal;color:var(--tx-muted)}
+/* 09.11 MA-DESIGN-2c (feuille démo, monde réel) — Heute « Diese Woche » : un nom de Baustelle sans code (« Kaiserslautern
+   Hbf ») débordait de la tuile du jour. Il tient sur une ligne, coupé par « … » ; le nom entier reste au survol (title). */
+.maapp .mx-week .mx-day i{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
