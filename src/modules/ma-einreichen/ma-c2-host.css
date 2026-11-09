@@ -74,6 +74,20 @@
 /* FIX-TEAM 09.11 (Wilfrid, prod 390 : « l'en-tête est coupé en haut », « c'est ça ma maquette ? ») — team.html#ma (sh-h, sh-quick, qt) :
    ① la feuille défile tout entière (contenu ≈ 1040 px pour ≈ 570 visibles) : l'en-tête « Anträge & Belege » + × reste COLLÉ en haut (sticky, comme .sh-h de la
    maquette), il ne part plus sous le bord ; ② les tuiles « Häufig » sont les cartes teintées de la maquette (dégradé de leur couleur, icône pleine 44, texte à gauche). */
-.maapp .ma-c2-hote .mx-sh-b>.mx-sh-h{position:sticky;top:calc(var(--sp-1)*-1);z-index:1;background:inherit}
+.maapp .ma-c2-hote .mx-sh-b>.mx-sh-h{position:sticky;top:calc(var(--sp-1)*-1);z-index:1;background:inherit;padding-top:var(--sp-1)}
 .maapp .ma-c2-hote .mx-qt button{align-items:flex-start;justify-content:space-between;text-align:left;gap:var(--sp-3);padding:var(--sp-3) calc(var(--sp-3) + var(--sp-1)/2);border-radius:calc(var(--sp-4) + var(--sp-1));min-height:calc(var(--sp-7)*2 + var(--sp-4) + var(--sp-1)*1.5);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 15%,var(--flaeche)),color-mix(in srgb,var(--c) 5%,var(--flaeche)))}
 .maapp .ma-c2-hote .mx-qt .mx-tic{width:calc(var(--sp-7) - var(--sp-1));height:calc(var(--sp-7) - var(--sp-1));border-radius:calc(var(--sp-3) + var(--sp-1)/2);background:var(--c);color:var(--flaeche)}
+/* FIX-TEAM 09.11 (A, mesure contre team-app.html#ma à 412 : « chaque icône a SA couleur », « titres en encre foncée », en-tête serré) —
+   ③ les lignes « Schicht & Baustelle / Weitere Anträge » : la boîte d'icône prend la couleur de SON type (--c de mx-c2-*), teinte
+   dégradée + pictogramme coloré, comme .ar .ai de la maquette (plus l'or uniforme de .mx-ri) ; ④ l'en-tête : la poignée puis le
+   titre (20, encre), sans la case vide de la conversion ; ⑤ les tuiles : titre 16 encre, destinataire plus léger ; ⑥ la feuille à 90 %. */
+.maapp .ma-c2-hote .mx-rows .mx-row .mx-ri{width:calc(var(--sp-7) - var(--sp-1)*1.5);height:calc(var(--sp-7) - var(--sp-1)*1.5);border-radius:calc(var(--sp-3) + var(--sp-1)/4);color:var(--c);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 18%,var(--flaeche)),color-mix(in srgb,var(--c) 8%,var(--flaeche)));box-shadow:inset 0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--c) 20%,transparent)}
+.maapp .ma-c2-hote .mx-rows .mx-row .mx-ri svg{width:calc(var(--sp-5) - var(--sp-1)/2);height:calc(var(--sp-5) - var(--sp-1)/2)}
+.maapp .ma-c2-hote .mx-sh-b>div:first-child:empty{display:none}
+.maapp .ma-c2-hote .mx-sh-h b{font-size:calc(var(--sp-4) + var(--sp-1));font-weight:700;color:var(--tinte);letter-spacing:-.01em}
+.maapp .ma-c2-hote .mx-qt button b{font-size:var(--sp-4);font-weight:600;color:var(--tinte);letter-spacing:-.01em}
+.maapp .ma-c2-hote .mx-qt button small{font-size:var(--sp-3);font-weight:500;color:var(--tx-muted)}
+.maapp .ma-c2-hote .mx-sheet{max-height:90%}
+/* ⑦ un seul retrait latéral (celui de la feuille), comme la maquette : l'en-tête, l'intro et les intitulés ne rajoutent pas le leur. */
+.maapp .ma-c2-hote .mx-sh-b>.mx-sh-h,.maapp .ma-c2-hote .mx-sh-b>.mx-eg-h,.maapp .ma-c2-hote .mx-sh-b>div>.mx-eg-h{padding-left:0;padding-right:0}
+.maapp .ma-c2-hote .mx-sh-b>.mx-lead{margin-left:0;margin-right:0}

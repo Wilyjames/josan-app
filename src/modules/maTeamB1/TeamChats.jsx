@@ -112,7 +112,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
         )}
         {zeilen.filter((r) => !r.archiviert && !r.leer).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
         {/* FIX-TEAM 09.11 (ordre de Wilfrid) : ENSUITE l annuaire des services qu il peut contacter, meme sans message — une carte soignee, pas des fils vides */}
-        {verzeichnis.length > 0 && (<section className="mx-team-verzeichnis" data-anker="ma-team-b1.abteilungen">
+        {verzeichnis.length > 0 && (<section data-anker="ma-team-b1.abteilungen">
           <div className="mx-sec-h"><h3>{"Abteilungen"}</h3></div>
           <div className="mx-card mx-rows">
             {verzeichnis.map((r) => (
