@@ -1,7 +1,7 @@
 import { clean, slug } from "./format.js";
 import { sGet, sGetViele, sSet, istKollision, istVerweigert } from "./storage.js";
 import { verlaufAkteur } from "./verlauf.js";
-import { istProfil } from "./roles.js";
+import { istProfil } from "./roles.js"; import { netzGesperrt } from "./demoWeltNetz.js";   // AUDIT 09.11 ⑤ : le harnais DEV ne joint ni nominatim, ni photon, ni OSRM
 
 // 24.09.2026 — L'ÉCRITURE D'UN CACHE NE LÈVE JAMAIS SUR LA PAGE. Mesuré sur
 // le staging (Diagnose › Fehler-Journal) : « Kollision: geo:04fe93c3… »,
@@ -181,7 +181,7 @@ function geoOffline(){
 
 /** Une interrogation : le point trouve, ou le motif pour lequel il manque. */
 async function geoFrage(url,lesen){
-  if(geoOffline())return{punkt:null,grund:"offline"};
+  if(geoOffline()||netzGesperrt())return{punkt:null,grund:"offline"};
   let r;
   try{r=await fetch(url);}catch{return{punkt:null,grund:"netz"};}
   const grund=geoGrundVonAntwort(r);
@@ -397,7 +397,7 @@ export async function routeKm(a,b){
   if(GEO[key]!==undefined)return GEO[key];
   const st=await sGet(key,undefined);
   if(st!==undefined&&st!==null){GEO[key]=st;return st;}
-  let km=null;
+  if(netzGesperrt())return Math.round(hav(a,b)*1.3*10)/10; let km=null;
   try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
     const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch{}
   if(km==null)km=Math.round(hav(a,b)*1.3*10)/10;
