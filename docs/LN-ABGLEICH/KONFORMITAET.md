@@ -423,3 +423,21 @@ und die alte Rechnung (`sdOhneAbgleich`) kennen sie nicht.
 | ⑦ | `VMA_AUSSENDIENST_EUR` (25) | `vmaAussendienstAb` | 25 € je Tag mit Code 999, markiert als Außendienst (`e.aussendienst === true` oder `sd.aussendienst[maId]` = Liste « YYYY-MM-DD » / « immer ») ; statt der 8 €. Die Büro-Einträge (`state:buero`, eigene Büro-Paie) sind NICHT angebunden. |
 
 Bänke : `src/modules/lohn/__tests__/ln-optimierung-0911.test.js` (P0–P7), Mutanten : `node scripts/ln-optimierung-mutanten.mjs`.
+
+### 09.11.2026 (abends) · ENTSCHIEDEN — die Antworten Wilfrids (QCM + Korrektur zu ⑤/⑦)
+
+| # | Antwort | Konstante / Feld | Wo der Lohn-Manager es einstellt |
+|---|---|---|---|
+| ① | A (vortragen) **und je Mitarbeiter einstellbar** | `AZK_STANDARD_VORTRAGEN = true`, `AZK_MODUS_JE_MA = true` ; `sd.azkModus[maId]` = « vortragen » / « auszahlen » | Lohn › AZK-Einstellungen › « AZK-Aufbau je Mitarbeiter » (`AzkModusJeMa.jsx`). Der Monatsentscheid geht vor. |
+| ② | Minijob : unverändert (603 €, Rest ins AZK) | `MINIJOB_REST_INS_AZK = true` | — |
+| ③ | **B** : die Pause der App bleibt | `PAUSE_AUS_SCHICHTMODELL = false` (Code bleibt) | — |
+| ④ | **B** : NZ 23–06 ohne Deckel | `NZ_MAX_6H = false` (Code bleibt) | — |
+| ⑤ | FZ ganze Schicht : unverändert ; **Feiertage einstellbar** (kein Fronleichnam „fest“) | `FZ_GANZE_SCHICHT = true` ; `FEIERTAG_LISTE_EINSTELLBAR = true` (`src/lib/feiertagListe.js`) ; Liste `sd.zuschlaege.feiertage`, Namen `sd.feiertagNamen` | Lohn › Konditionen › « Feiertage (Grundlage des FZ) » (`FeiertageListe.jsx`) : je Jahr hinzufügen / entfernen, mit Datum und Name ; Startliste = Kalender der App (Hessen) ; die erste Änderung schreibt das Jahr in die Liste ; « Zurück zum Kalender ». Keine SQL-Migration. |
+| ⑥ | Werkstudent : unverändert | `WERKSTUDENT_OHNE_ZULAGEN = true` | Vertragsart `werkstudent_80_mz` |
+| ⑦ | **8 €** (nicht 25), global einstellbar, **Knopf « Außendienst »** | `VMA_AUSSENDIENST_EUR = 8` ; `sd.vmaAussendienstEur` ; `AUSSENDIENST_MARKIERUNG = true` ; `sd.aussendienst[maId]` | Satz : Lohn › Konditionen (`VmaAussendienstFeld.jsx`). Knopf : Tageszeile des Nachweises (Baustelle : Code-999-Zeilen ; Büro : Büro-Zeilen), ab 01.12.2026. **Büro-Einträge (`state:buero`) angebunden** : `bueroLohnMonat` legt `vmaAussendienst` NEBEN den Bürolohn (der Betrag bleibt), `bueroDatevZeilen` schreibt eine VMA-Zeile (`src/modules/lohn/bueroAussendienst.js`) ; der Büro-Nachweis zeigt die 8 € in der Zeile. |
+| 8-h | Minimum nur Baustelle, nicht Büro | `MINDEST_NUR_BAUSTELLE = true` (logic.js, schon da) | — |
+| ⑨ | Decompte des LM unter 8 h gewinnt, **mit Rappel und Pflicht-Grund** | `MINDEST_GRUND_PFLICHT = true` (`src/modules/lohn/mindestGrund.js`) ; Stichtag `mindestGrundAb` (01.12.2026) | Zeiterfassung › Stunden abrechnen : Hinweis « Unter dem 8-h-Minimum — Grund angeben » + Feld « Grund (unter 8 h) » ; ohne Grund bleibt « Abrechnen » gesperrt, die Porte (`abrechnungSetzen` / `abrechnungNachtragen`) verweigert ebenso. Der Grund steht in der Abrechnung (`mindestGrund`) und im Verlauf. |
+
+Bänke : `ln-optimierung-0911.test.js` (P0–P8, P10, P11) und `src/modules/zeitbefund/__tests__/ln-opt-mindest-grund-0911.test.js` (P9) ;
+13 Mutanten (`node scripts/ln-optimierung-mutanten.mjs`) : ③ und ④ schalten ihre Konstante EIN, die übrigen AUS.
+Bildschirm (Monde démo, 412 / 1440, hell / dunkel) : `docs/AUTOPILOT/VT2609/LAUF-4/LOHN-OPT/`.
