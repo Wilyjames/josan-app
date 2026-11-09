@@ -267,6 +267,17 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           <div className="mx-q-luft2" />
         </section>
   );
+  // 09.11 MA-DESIGN-2c (A 00:17Z, recette APRÈS-A) : un MA sans aucune heure (ni geleistet ni geplant) voyait un
+  // graphique à zéros et un « Verlauf » presque vide (page de 1578 px pour « 0:00 h »). À la place : une seule carte
+  // vide, compacte. Dès qu'une heure existe (n'importe quel mois), la page d'avant revient telle quelle.
+  const ganzLeer = !teil.geleistet.length && !teil.geplant.length;
+  const leerKarte = (
+        <section className="mx-card mx-q-std-leer" data-anker="ma-stunden-leer">
+          <span className="mx-q-std-leer-i" aria-hidden="true">{UHR}</span>
+          <span className="mx-q-std-leer-t"><b>{tt("Noch keine Stunden")}</b>
+            <small>{tt("Sobald du eingeplant bist, stehen hier deine Stunden je Woche und jeder Einsatz — so, wie die Lohnabrechnung sie zählt.")}</small></span>
+        </section>
+  );
   const urlaub = (
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
@@ -290,11 +301,11 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
       <div className="mx-page mx-q-stunden">
         {breit ? (
           <>
-            <div className="mx-col">{held}{verlauf}</div>
-            <div className="mx-col">{kpis}{balken}{urlaub}</div>
+            <div className="mx-col">{held}{ganzLeer ? leerKarte : verlauf}</div>
+            <div className="mx-col">{kpis}{ganzLeer ? null : balken}{urlaub}</div>
           </>
         ) : (
-          <>{held}{kpis}{balken}{verlauf}{urlaub}</>
+          <>{held}{kpis}{ganzLeer ? leerKarte : <>{balken}{verlauf}</>}{urlaub}</>
         )}
       </div>
       <Blatt offen={!!offen} onClose={() => setTagId(null)} label={tt("Tag")}>

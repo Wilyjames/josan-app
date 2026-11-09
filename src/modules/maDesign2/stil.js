@@ -147,6 +147,24 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 /* A 08.11 (porte bureau, dk-stunden.png, protocole 1285 × 1,069) : au bureau seulement, le chiffre du héros Stunden
    reprend la taille de l'image (« 31:55 » ≈ 108 px CSS de large, contre 80) ; le téléphone et les autres écrans ne changent pas. */
 .maapp:has(.mx-side) .mx-q-stunden .mx-hero h2{font-size:calc(var(--mx-fs-5xl) * 4 / 3)}
+/* 09.11 MA-DESIGN-2c (A, audit de parité) — la bande Unterwegs (file hors ligne) remonte dans Heute : habit palette. */
+.maapp .mx-q-uw{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4)}
+.maapp .mx-q-uw .sm-abs-h{display:flex;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-q-uw .sm-chip{display:inline-grid;place-items:center;min-width:calc(var(--sp-5) + var(--sp-1));padding:0 var(--sp-2);border-radius:var(--sp-4);background:var(--mx-hover);color:var(--mx-gold-tief);font-size:var(--mx-fs-xs)}
+.maapp .mx-q-uw p{margin:0;font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.45}
+.maapp .mx-q-uw .sm-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.maapp .mx-q-uw .sm-liste>li{padding:var(--sp-3);border-radius:var(--sp-3);background:var(--grund);font-size:var(--mx-fs-sm)}
+.maapp .mx-q-uw button{min-height:var(--mx-ziel)}
+.maapp .mx-q-uw .btn-ghost{padding:0 var(--sp-4);border:0;border-radius:var(--sp-5);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte);font-weight:var(--mx-fw-stark)}
+.maapp .mx-q-uw .btn-ghost:disabled{color:var(--tx-muted);box-shadow:none;background:var(--grund)}
+.maapp .mx-q-uw .sm-akt{display:flex;justify-content:flex-end;margin:0}
+/* 09.11 MA-DESIGN-2c (A 00:17Z) — Stunden, MA sans aucune heure : une carte vide compacte (tuile, phrase), pas de zéros. */
+.maapp .mx-q-std-leer{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4)}
+.maapp .mx-q-std-leer-i{flex:none;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
+.maapp .mx-q-std-leer-i svg{width:var(--sp-5);height:var(--sp-5)}
+.maapp .mx-q-std-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
+.maapp .mx-q-std-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-q-std-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.45}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,

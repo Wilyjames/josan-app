@@ -25,7 +25,7 @@ const ok = (src) => { const z = leerZweig(src); return z.includes(WOCHE) && z.in
 describe("MA-DESIGN-2c · la semaine vide reste une semaine", () => {
   it("① source : résumé + 7 jours + Verfügbarkeit ; App passe verf", () => {
     expect(ok(PLAN)).toBe(true);
-    expect(APP).toContain('{tab==="plan"&&<MaPlan verf={verf} lnZeile=');
+    expect(APP).toContain('onBeleg={()=>{setTab("tank");}}/>} verf={verf} onProfil=');   // après lnZeile : r3637 ② lit « <MaPlan lnZeile= »
     expect(APP).toContain("function MaPlan({verf=null,onProfil=null,");
     expect(APP).toContain("MQ2.plan?<Plan k={{onChat,onProfil,data,name,me,verf,");
     expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
