@@ -111,4 +111,13 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(E).toContain(P + " #right .hero .acts button{border-radius:12px;box-shadow:inset 0 0 0 1px var(--km-linie);background:transparent;color:var(--km-prim);");
     expect(E).not.toMatch(/!important/);
   });
+  it("⑩ à la souris, le menu est masqué et ne paraît qu'au survol du bord gauche (et au clavier) ; au toucher la colonne reste", () => {
+    const H = D.slice(D.indexOf("/* §44 · KOMM-12 ⑫"));
+    expect(H).toContain("@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){");
+    expect(H).toContain("{position:relative;grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto}");   // la liste reprend le bord
+    expect(H).toContain("{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:40;background-color:var(--flaeche);transform:translateX(-100%);");
+    expect(H).toContain(P + " .app #rail::before{content:\"\";position:absolute;top:0;bottom:0;left:100%;width:10px}");   // la bande de survol
+    expect(H).toContain(P + " .app #rail:is(:hover,:has(:focus-visible)){transform:none;");   // un clic ne la retient pas, Tab oui
+    expect(H).not.toMatch(/!important/);
+  });
 });

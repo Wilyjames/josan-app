@@ -1519,3 +1519,24 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button{border-radius:12px;box-shadow:inset 0 0 0 1px var(--km-linie);background:transparent;color:var(--km-prim);font-size:13px;font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:hover{background:var(--km-hover)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button span,#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:is(div,small){color:var(--wa-tx)}
+
+/* §44 · KOMM-12 ⑫ — LE MENU MASQUÉ, QUI PARAÎT AU PASSAGE DE LA SOURIS (Wilfrid, 10.11 : « tu ne mets plus les menus en vertical
+   mais ausgeblendet ; ça s'einblendet que lorsqu'on y passe la souris »). Au bureau, à la souris : la colonne du menu sort de la
+   grille (la liste reprend le bord gauche) et se range hors de l'écran ; une bande invisible de 10 px au bord gauche la fait
+   glisser par-dessus la liste au survol — et au clavier (Tab, :focus-visible ; un clic de souris ne la retient pas), pour qu'on n'en soit jamais privé. Au toucher (tablette sans
+   souris), la colonne visible de §42 reste : on ne peut pas survoler avec le doigt. */
+@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app,
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{position:relative;grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #left{grid-column:1}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #chat{grid-column:2}
+  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app #right{grid-column:3}}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail,
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:40;background-color:var(--flaeche);transform:translateX(-100%);box-shadow:none;transition:transform .2s ease,box-shadow .2s ease;animation:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail::before{content:"";position:absolute;top:0;bottom:0;left:100%;width:10px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible)){transform:none;box-shadow:6px 0 24px rgba(11,20,26,.16)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible))::before{content:none}
+}
+@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail{transition:none}
+}
