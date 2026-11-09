@@ -32,6 +32,16 @@ export function FadenKopfAv({ ik, wurzel }) {
   }, [wurzel]);
   return ziel ? createPortal(<AbtAv ik={ik} cls="sm km-abt-kopf" />, ziel) : null;
 }
+/** 09.11 KOMM-12 (Wilfrid : « même le Postfach doit être mieux intégré… l'ancien système doit disparaître de Team ») : l'en-tête
+ *  d'un fil Postfach ou Baustelle est CELUI de Team (.chead : retour, avatar, nom, gestes à droite) ; celui de DispoFaden est masqué. */
+export function TeamFadenKopf({ anker, av, titel, unter = "", archiviert = false, onZurueck, children = null }) {
+  return <header className="chead km-fk" data-anker={anker}>
+    <button className="ib back" type="button" aria-label={tt("Zurück")} onClick={onZurueck}><Ic n="back" /></button>
+    <span className="who">{av}<span className="km-min0"><b>{titel}</b>{unter ? <small>{unter}</small> : null}</span></span>
+    {archiviert && <span className="km-fk-chip">{tt("archiviert")}</span>}
+    {children}
+  </header>;
+}
 /** Audit de parité (A 09.11) : « Zurücknehmen » d'un message à moi, AVEC un motif (dispoNachrichtenRepository.zuruecknehmen, comme
  *  l'ancien DispoTeamPanel : sans motif, le serveur refuse). Dans le menu du message. */
 export function Ruecknahme({ busy = false, onOk }) {
