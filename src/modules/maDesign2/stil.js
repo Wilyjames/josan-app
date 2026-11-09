@@ -158,6 +158,13 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-uw .btn-ghost{padding:0 var(--sp-4);border:0;border-radius:var(--sp-5);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte);font-weight:var(--mx-fw-stark)}
 .maapp .mx-q-uw .btn-ghost:disabled{color:var(--tx-muted);box-shadow:none;background:var(--grund)}
 .maapp .mx-q-uw .sm-akt{display:flex;justify-content:flex-end;margin:0}
+/* 09.11 MA-DESIGN-2c (A 00:17Z) — Stunden, MA sans aucune heure : une carte vide compacte (tuile, phrase), pas de zéros. */
+.maapp .mx-q-std-leer{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4)}
+.maapp .mx-q-std-leer-i{flex:none;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
+.maapp .mx-q-std-leer-i svg{width:var(--sp-5);height:var(--sp-5)}
+.maapp .mx-q-std-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
+.maapp .mx-q-std-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-q-std-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.45}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,

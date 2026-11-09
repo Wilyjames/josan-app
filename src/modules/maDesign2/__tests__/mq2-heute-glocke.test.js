@@ -23,7 +23,7 @@ describe("MA-DESIGN-2c · Heute : pas de bannière « Schicht erfasst » à l'ou
   it("① la chaîne s'inscrit, la cloche attend", () => {
     expect(APP).toContain(KETTE);
     expect(KOPF).toContain("const saatBereit = useGlockeSaatBereit();");
-    expect(KOPF).toContain("{nurTitel || !saatBereit ? null : glocke}");
+    expect(KOPF).toContain("{!saatBereit ? null : glocke}");
     expect(lies()).toBe("let demoFertig = !demoSaatAktiv();");
   });
   it("② l'attente se règle avec la chaîne (et rend la promesse)", async () => {
