@@ -992,3 +992,11 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   PROFILE-LAUF-4 sans l'entrée msgs (profile.test ② VERT) ; Sprachnachricht/Anhang : composants d'APRÈS-A montés, doublons retirés ;
   Vollbild ⑤ : Ganzes Team relu à l'ouverture et à l'arrivée de l'annuaire. Captures côte à côte maquette | app (412, 1440, monde réel
   et komm) : RAPPORTS/KOMM-11. team-taps 1440/1024/412/390 VERT.
+- 09.11 ~02:45Z · KOMM-11 · PREMIUM (ordre de Wilfrid ~00:20Z, relayé par A 02:12Z) : non-lus avec liseré et fond teinté, heure accentuée ;
+  lignes Postfach et intertitres Anträge colorés par service (--c) ; titres encre, sous-titres légers ; cartes de rubrique et bulles
+  ombrées ; bureau et téléphone, clair et sombre. team-taps 4 tailles VERT, team-v39 14 tailles VERT, bancs komm VERT. Porte palette :
+  dk-mitteilungen 6,13 % ROUGE « écart voulu, ordre de Wilfrid 09.11 ~00:20Z » (aucune borne montée), dk-profil 5,99 %, téléphone ≤ 9,74 %.
+  Captures avant | après : RAPPORTS/KOMM-11/premium.
+- 09.11 ~02:50Z · KOMM-11 · A 02:31Z : au bureau (≥ 1024), sans choix gardé, le bloc du haut est MONTRÉ (recherche + puces comme la maquette),
+  téléphone masqué, choix gardé par appareil prioritaire ; le bilan planFolger « Aus dem Wochenplan abgeleitet … » (data-typ="plan") n'est
+  pas rendu dans Team. team-taps 1440/1024/390 VERT, mutant kopfbureau ROUGE ; komm-kopf-bureau.test VERT (①②③).

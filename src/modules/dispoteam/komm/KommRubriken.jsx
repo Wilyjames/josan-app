@@ -88,7 +88,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
         <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span>
         {!nurLesen && g.id && <button type="button" className="pf-akte" onClick={() => setAkte(g)} data-anker={"team.post.aktionen." + g.id}><Ic n="dots" />{tt("Aktionen")}</button>}</div>
       {g.faeden.map((f) => { const z = postZeile(f, jetzt); return (
-        <button key={z.id} className={"row pf-t " + (z.u ? "unread" : "")} onClick={() => onOeffnen(f)} data-anker={"team.post." + z.id}>
+        <button key={z.id} className={"row pf-t km-dienst " + (z.u ? "unread" : "")} style={{ "--c": z.abt.farbe }} onClick={() => onOeffnen(f)} data-anker={"team.post." + z.id}>
           {z.ikone ? <span className="av soft sm" style={{ "--h": z.farbe }}><Ic n={z.ikone} /></span> : <AbtAv ik={z.abt} cls="sm" />}
           <span className="body"><span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
             <span className="l"><span className="pv">{z.pv}</span>{z.u > 0 && <span className="badge">{z.u}</span>}</span></span></button>); })}
@@ -113,7 +113,7 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
       {regeln.regeln.length > 0 && <span className="rq-hint km-block km-regeln" data-auf={regelnAuf ? "ja" : undefined}>{regeln.regeln.join(" · ")}</span>}
       {regeln.regeln.length > 0 && <button type="button" className="km-regeln-btn" aria-expanded={regelnAuf} onClick={() => setRegelnAuf((x) => !x)} data-anker="team.antr.regeln">{tt(regelnAuf ? "Weniger" : "Wer entscheidet was?")}</button>}</p>
     <Chips liste={ANTRAG_FILTER} wert={f} setWert={setF} zahl={(k) => alle.filter((a) => antragPasst(a, k)).length} />
-    <div className="list km-rubrik">{gruppen.map((g) => <Fragment key={g.id}>{gruppen.length > 1 && <div className="km-antr-dienst" data-anker={"team.antr.dienst." + g.id}><AbtAv ik={g.ik} cls="xs" /><b>{tt(g.label)}</b><small>{g.zeilen.length}</small></div>}{g.zeilen.map((z) => (
+    <div className="list km-rubrik">{gruppen.map((g) => <Fragment key={g.id}>{gruppen.length > 1 && <div className="km-antr-dienst" style={{ "--c": g.ik.farbe }} data-anker={"team.antr.dienst." + g.id}><AbtAv ik={g.ik} cls="xs" /><b>{tt(g.label)}</b><small>{g.zeilen.length}</small></div>}{g.zeilen.map((z) => (
       <button key={z.id} className="row an-row" onClick={() => onOeffnen(z)} data-anker={"team.antr." + z.id}>
         <span className="an-av"><span className="av" style={{ "--ab": avatarFarbe(z.name) }}>{z.ini}</span><span className="an-t" style={{ "--c": z.typ.c }}><Ic n={z.typ.i} /></span></span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>

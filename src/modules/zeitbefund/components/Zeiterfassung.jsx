@@ -41,7 +41,7 @@ import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage }
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
 // 30.09.2026 : le jour d'un Kasten se lit « 30.09.2026 » (berlinDatum, comme au
 // Lohn) ; `tag` reste la clé ISO de toutes les portes du zeitbefund.
 import { berlinDatum } from "../../../lib/dates.js";
@@ -1117,6 +1117,7 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
     ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "")
     : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : istSperre);   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
 
+  const IstFeld = sicht === "sakra" ? ZeitFeld : "input"; const istKlasse = sicht === "sakra" ? "inp ze-zf" : "inp ze-inp";   // 09.11 2c
   const zid = (sp) => zellId(z.id, sp);
   const aktiv = (sp) => (zelle === zid(sp) ? " ze-zelle-an" : "");
   // La case DÉPLIÉE (Entrée) : elle appartient à cette ligne, et elle nomme
@@ -1147,10 +1148,12 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
       {sicht !== "sakra" ? (<td className="ze-plan" data-label={tt("Ist (Sakra/Team)")} data-anker="ze-ist-gemeldet">{zMeldung || <span className="ze-unbekannt">{tt("nicht gemeldet")}</span>}{zMeldung && z.ist.meldung.wer ? <span className="ze-funktion">{tt("durch")} {z.ist.meldung.wer}</span> : null}</td>) : null}<td className={`ze-ist${aktiv("ist")}`} data-label={sicht === "lohn" ? tt("Ist (Lohn-Manager)") : tt("Ist")}>
         <div className="ze-zeit" data-zelle={zid("ist")} tabIndex={0}
           onFocus={() => setZelle(zid("ist"))}>
-          <input className="inp ze-inp" type="time" value={von} aria-label={tt("Ist von")}
+          {/* 09.11 MA-DESIGN-2c (APRÈS-A, recette MA réelle) : chez la Sakra (Plan MA), le champ d'heure de la maison
+              (ZeitFeld : « 07:00 Uhr » + icône), jamais l'input[time] nu du navigateur. Les vues Dispo gardent le leur. */}
+          <IstFeld className={istKlasse} type="time" value={von} aria-label={tt("Ist von")}
             data-anker="ze-ist-von" disabled={!!sperrIst || laeuft}
             title={sperrIst} onChange={(e) => setVon(e.target.value)} />
-          <input className="inp ze-inp" type="time" value={bis} aria-label={tt("Ist bis")}
+          <IstFeld className={istKlasse} type="time" value={bis} aria-label={tt("Ist bis")}
             data-anker="ze-ist-bis" disabled={!!sperrIst || laeuft}
             title={sperrIst} onChange={(e) => setBis(e.target.value)} />
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
