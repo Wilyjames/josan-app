@@ -1114,3 +1114,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette.teamapp .m .bub>.km-antw[data-zeigen]{display:flex;width:max-content}
 @media (hover:hover){#komm-maquette.teamapp .m:is(:hover,:focus-within) .bub>.km-antw{display:flex;width:max-content}}
 #komm-maquette.teamapp #chead[data-anker="team.ma.kopf"] .who>.av.sm{color:#fff;background:var(--ab);box-shadow:none;border-color:transparent}
+/* 09.11 KOMM-12 (capture de Wilfrid : « la photo est bien mise, mais la miniature n'est pas la même ») : le dégradé de l'en-tête
+   (#chead .who>.av, l.689, `background:` raccourci) remettait background-size à auto — la photo du groupe s'affichait à sa
+   taille réelle, on n'en voyait qu'un coin. La miniature reprend le cadrage de Gruppeninfo. */
+#komm-maquette.teamapp #chead .who>.av.km-av-foto,#komm-maquette.teamapp .chead .who>.av.km-av-foto{background-color:var(--flaeche);background-size:cover;background-position:center;background-repeat:no-repeat}
