@@ -101,6 +101,22 @@ export function wartetSeitText(seit, jetzt = new Date()) {
   return tage === 1 ? "seit 1 Tag" : `seit ${tage} Tagen`;
 }
 
+/** ANFR-1 (09.11.2026 · Wilfrid : « le texte doit être plus premium… mieux
+ *  dargestellt ») : DIE DAUER ALLEIN, für die Zeile — « eben », « 12 Min. »,
+ *  « 3 Std. », « 1 Tag », « 20 Tage ». Der ganze Satz (`wartetSeitText`)
+ *  bleibt im `aria-label` : kürzer im Auge, gleich für den Schirmleser. */
+export function warteKurz(seit, jetzt = new Date()) {
+  const t = ms(seit);
+  if (!Number.isFinite(t)) return "";
+  const min = Math.max(0, Math.round((+jetzt - t) / 60000));
+  if (min < 2) return "eben";
+  if (min < 60) return `${min} Min.`;
+  const std = Math.floor(min / 60);
+  if (std < 24) return `${std} Std.`;
+  const tage = Math.floor(std / 24);
+  return tage === 1 ? "1 Tag" : `${tage} Tage`;
+}
+
 /** Tage bis zu einem Datum (Kalendertage, negativ = vorbei). */
 function tageBis(datum, jetzt) {
   const t = ms(/^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) ? `${datum}T12:00:00Z` : datum);
@@ -276,6 +292,29 @@ export function sortiereWarteschlange(zeilen) {
   return [...(zeilen || [])].sort((a, b) => (b.prioritaet - a.prioritaet)
     || (zeit(a) - zeit(b)) || (termin(a) - termin(b))
     || clean(a.maName).localeCompare(clean(b.maName), "de") || String(a.id).localeCompare(String(b.id)));
+}
+
+/**
+ * ANFR-1 : DIE BÄNDER DER SCHLANGE — « mieux sortiert » (Wilfrid, 09.11.2026).
+ * Die Disposition liest von oben nach unten : was überfällig ist, dann was
+ * diese Woche fällig wird, dann das Neue. Die Reihenfolge INNERHALB eines
+ * Bandes bleibt die der Schlange (das Älteste vorn) — nichts wird umgestellt,
+ * nur benannt. Die Dringlichkeit ist dieselbe (`dringlichkeit`), kein neues
+ * Recht, keine neue Regel.
+ */
+export const GRUPPEN = Object.freeze([
+  { id: "dringend", prio: 3, titel: "Dringend", unter: "überfällig oder heute fällig" },
+  { id: "bald", prio: 2, titel: "Diese Woche", unter: "wartet seit einem Tag oder wird bald fällig" },
+  { id: "neu", prio: 1, titel: "Neu", unter: "heute eingegangen" },
+]);
+
+/** Die Schlange in ihren Bändern ; ein leeres Band erscheint nicht.
+ *  @returns {{ id, prio, titel, unter, zeilen }[]} */
+export function gruppiereWarteschlange(zeilen) {
+  const sortiert = sortiereWarteschlange(zeilen);
+  return GRUPPEN
+    .map((g) => ({ ...g, zeilen: sortiert.filter((z) => z.prioritaet === g.prio) }))
+    .filter((g) => g.zeilen.length > 0);
 }
 
 /**
